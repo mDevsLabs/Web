@@ -145,14 +145,13 @@
   --md-font: var(--font-sans);
   --md-text: var(--foreground);
   --md-bg: var(--background);
-  --md-surface: oklch(1 0 0 / 0.82);
+  --md-surface: oklch(1 0 0 / 0.94);
   --md-solid: oklch(1 0 0);
-  --md-border: oklch(0.9 0 0 / 0.8);
-  --md-highlight: oklch(1 0 0 / 0.95);
-  --md-shadow:
-    0 16px 40px -20px oklch(0 0 0 / 0.08), 0 2px 8px -4px oklch(0 0 0 / 0.04);
-  --md-blur: 16px;
-  --md-radius: var(--radius);
+  --md-border: oklch(0.9 0 0 / 0.72);
+  --md-highlight: transparent;
+  --md-shadow: 0 1px 2px oklch(0 0 0 / 0.03);
+  --md-blur: 10px;
+  --md-radius: 0.75rem;
   --md-input-radius: 0.5rem;
   --md-focus: var(--ring);
   --md-success: var(--success);
@@ -216,14 +215,13 @@
   --md-font: var(--font-sans);
   --md-text: var(--foreground);
   --md-bg: var(--background);
-  --md-surface: oklch(0.18 0 0 / 0.82);
+  --md-surface: oklch(0.18 0 0 / 0.92);
   --md-solid: oklch(0.16 0 0);
-  --md-border: oklch(0.28 0 0 / 0.65);
-  --md-highlight: oklch(1 0 0 / 0.1);
-  --md-shadow:
-    0 18px 48px -20px oklch(0 0 0 / 0.5), 0 3px 10px -4px oklch(0 0 0 / 0.35);
-  --md-blur: 16px;
-  --md-radius: var(--radius);
+  --md-border: oklch(0.28 0 0 / 0.6);
+  --md-highlight: transparent;
+  --md-shadow: 0 1px 2px oklch(0 0 0 / 0.28);
+  --md-blur: 10px;
+  --md-radius: 0.75rem;
   --md-input-radius: 0.5rem;
   --md-focus: var(--ring);
   --md-success: var(--success);
@@ -468,18 +466,18 @@
 }
 
 @utility surface-quizzly-card {
-  background-color: rgba(255, 255, 255, 0.95);
-  border-color: color-mix(in oklab, #2563eb 15%, #e2e8f0);
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: color-mix(in oklab, #2563eb 12%, #e2e8f0);
   border-width: 1px;
-  border-radius: 1.5rem;
-  box-shadow: 0 4px 20px -2px rgba(37, 99, 235, 0.06);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   backdrop-filter: blur(8px);
 }
 
 .dark .quizzly-root .surface-quizzly-card {
-  background-color: rgba(15, 23, 42, 0.9);
-  border-color: color-mix(in oklab, #3b82f6 25%, #1e293b);
-  box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.4);
+  background-color: rgba(15, 23, 42, 0.92);
+  border-color: color-mix(in oklab, #3b82f6 20%, #1e293b);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -558,8 +556,9 @@ html.dark .md-root {
   h4,
   h5,
   h6 {
-    line-height: 1.2;
-    letter-spacing: -0.025em;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
   }
 
   p {
@@ -793,18 +792,15 @@ textarea:focus-visible {
  * reflet spéculaire supérieur et ombre volumétrique.
  */
 @utility surface-card {
-  box-shadow:
-    inset 0 1px 0 var(--md-highlight),
-    var(--md-shadow);
-  @apply rounded-xl border border-border/70 bg-card/85 p-4 sm:p-6 backdrop-blur-md;
+  box-shadow: var(--md-shadow);
+  @apply rounded-xl border border-border/65 bg-card/90 p-4 sm:p-5 backdrop-blur-sm;
 }
 
 /**
- * Surface secondaire : encadré feutré avec flou doux et liseré supérieur.
+ * Surface secondaire : encadré feutré avec bordure discrète.
  */
 @utility surface-muted {
-  box-shadow: inset 0 1px 0 var(--md-highlight);
-  @apply rounded-xl border border-border/50 bg-muted/40 p-4 backdrop-blur-sm;
+  @apply rounded-xl border border-border/45 bg-muted/35 p-4 backdrop-blur-sm;
 }
 
 /**
@@ -816,15 +812,14 @@ textarea:focus-visible {
 @utility chip {
   color: var(--muted-foreground);
   background-color: color-mix(in oklab, var(--foreground) 3%, transparent);
-  border-color: color-mix(in oklab, var(--border) 80%, transparent);
-  box-shadow: inset 0 1px 0 var(--md-highlight);
+  border-color: color-mix(in oklab, var(--border) 75%, transparent);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all;
+  @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-normal transition-all;
 
   &:hover {
     color: var(--foreground);
-    background-color: color-mix(in oklab, var(--foreground) 7%, transparent);
+    background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
     border-color: color-mix(in oklab, var(--border) 95%, transparent);
   }
 
@@ -832,8 +827,9 @@ textarea:focus-visible {
     color: var(--background);
     background-color: var(--foreground);
     border-color: var(--foreground);
-    box-shadow: 0 2px 8px -2px
-      color-mix(in oklab, var(--foreground) 30%, transparent);
+    font-weight: 500;
+    box-shadow: 0 1px 4px -1px
+      color-mix(in oklab, var(--foreground) 18%, transparent);
   }
 
   /*
@@ -885,11 +881,9 @@ html[data-economy="true"] *::after {
   background: var(--md-surface);
   border: 1px solid var(--md-border);
   border-radius: var(--radius);
-  box-shadow:
-    inset 0 1px 0 var(--md-highlight),
-    var(--md-shadow);
-  -webkit-backdrop-filter: blur(var(--md-blur)) saturate(145%);
-  backdrop-filter: blur(var(--md-blur)) saturate(145%);
+  box-shadow: var(--md-shadow);
+  -webkit-backdrop-filter: blur(var(--md-blur));
+  backdrop-filter: blur(var(--md-blur));
 }
 
 /**
@@ -1162,9 +1156,8 @@ html[data-economy="true"] *::after {
 }
 
 [data-sidebar="sidebar"] {
-  background-color: color-mix(in oklab, var(--sidebar) 85%, transparent);
+  background-color: color-mix(in oklab, var(--sidebar) 90%, transparent);
   border-right: 1px solid var(--sidebar-border);
-  box-shadow: inset -1px 0 0 var(--md-highlight);
   -webkit-backdrop-filter: blur(var(--md-blur));
   backdrop-filter: blur(var(--md-blur));
 }
@@ -1177,40 +1170,35 @@ html[data-economy="true"] *::after {
   background-color: var(--background);
 }
 .dark .border-border\/40 {
-  border-color: oklch(0.28 0 0 / 0.6);
+  border-color: oklch(0.28 0 0 / 0.55);
 }
 
 /* Chrome & Navigation Liquid Glass (@mdevs/ui) */
 .dark [data-sidebar="sidebar"] {
-  background-color: color-mix(in oklab, var(--sidebar) 80%, transparent);
-  box-shadow: inset -1px 0 0 var(--md-highlight);
+  background-color: color-mix(in oklab, var(--sidebar) 88%, transparent);
 }
 
 [data-sidebar="menu-button"]:hover,
 [data-sidebar="menu-sub-button"]:hover {
   background-color: color-mix(
     in oklab,
-    var(--sidebar-foreground) 6%,
+    var(--sidebar-foreground) 5%,
     transparent
   );
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
 }
 
 [data-sidebar="menu-button"][data-active="true"] {
   background-color: color-mix(
     in oklab,
-    var(--sidebar-foreground) 10%,
+    var(--sidebar-foreground) 8%,
     transparent
   );
-  box-shadow: inset 0 1px 0 var(--md-highlight);
 }
 
 /* Chat Header Liquid Glass */
 .chat-header-glass {
-  background-color: color-mix(in oklab, var(--background) 80%, transparent);
+  background-color: color-mix(in oklab, var(--background) 88%, transparent);
   border-bottom: 1px solid var(--border);
-  box-shadow: inset 0 -1px 0 var(--md-highlight);
   -webkit-backdrop-filter: blur(var(--md-blur));
   backdrop-filter: blur(var(--md-blur));
 }

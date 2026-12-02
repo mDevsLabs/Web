@@ -369,7 +369,7 @@ function PureChatHeader({
           <DropdownMenuTrigger asChild>
             <Button
               aria-label="Options de conversation"
-              className="h-8 rounded-xl text-xs gap-1.5 px-2.5 border border-border/60 hover:bg-muted"
+              className="h-10 min-h-[40px] rounded-xl text-xs gap-1.5 px-2.5 border border-border/60 hover:bg-muted md:h-8 md:min-h-0"
               size="sm"
               variant="ghost"
             >

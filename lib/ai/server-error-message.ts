@@ -38,10 +38,14 @@ function readUpstreamStatus(error: unknown, depth = 0): number | null {
   const candidate = error as {
     errors?: unknown[];
     lastError?: unknown;
+    status?: unknown;
     statusCode?: unknown;
   };
   if (typeof candidate.statusCode === "number") {
     return candidate.statusCode;
+  }
+  if (typeof candidate.status === "number") {
+    return candidate.status;
   }
   return (
     readUpstreamStatus(candidate.lastError, depth + 1) ??
@@ -96,7 +100,7 @@ const TECHNICAL_OR_GENERIC_PATTERNS: readonly RegExp[] = [
   /nos serveurs rencontrent des difficult/i,
   /failed to fetch|networkerror|load failed|fetch failed|econnrefused|etimedout|socket hang up/i,
   /\babort(?:ed|error)?\b|terminated/i,
-  /openrouter|cometapi|ai_apicallerror|ai_typevalidationerror|type validation failed|jsonparseerror/i,
+  /openrouter|cometapi|instabox|ai_apicallerror|ai_typevalidationerror|type validation failed|jsonparseerror/i,
   /provider returned error|no endpoints found|invalid json|unexpected token/i,
   /cl[ée] api|api key|service unavailable|bad gateway|gateway timeout|internal server error/i,
   /base de donn[ée]es|sch[ée]ma de la base|failed query|sqlstate|postgres/i,

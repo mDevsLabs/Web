@@ -20,6 +20,8 @@ import {
   releaseWeeklySpeechQuota,
   reserveWeeklySpeechQuota,
 } from "@/lib/db/queries/generations";
+import { createDevNoAiAudioDataUrl } from "@/lib/dev/mock-ai";
+import { isDevNoAiEnabled } from "@/lib/dev/preview";
 import { getTierSpeechWeeklyLimit } from "@/lib/plans/tier-limits";
 
 // Un corps de synthèse vocale se mesure en kilo-octets, pas en méga-octets :
@@ -112,6 +114,23 @@ export async function POST(req: NextRequest) {
       return errorResponse("invalid_request", {
         details: { allowed: ALLOWED_AUDIO_FORMATS },
         message: `Format audio non pris en charge. Formats autorisés : ${ALLOWED_AUDIO_FORMATS.join(", ")}.`,
+      });
+    }
+
+    if (isDevNoAiEnabled()) {
+      const audioUrl = createDevNoAiAudioDataUrl();
+      return NextResponse.json({
+        audio_url: audioUrl,
+        character_count: input.length,
+        created: Math.floor(Date.now() / 1000),
+        format: "wav",
+        id: `audio_dev_${Date.now()}`,
+        mime_type: "audio/wav",
+        model: requestedModel || "dev-no-ai",
+        success: true,
+        text: input,
+        tokens_used: 0,
+        voice: requestedVoice || "alloy",
       });
     }
 

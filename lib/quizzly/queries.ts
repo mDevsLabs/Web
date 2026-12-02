@@ -88,7 +88,9 @@ export type ResumeQuizzly = {
   avatarUrl: string | null;
   dailyGiftClaimed: boolean;
   displayName: string;
+  equippedBadge: string | null;
   equippedFrame: string | null;
+  equippedTitle: string | null;
   gems: number;
   giftsReceived?: QuizzlyGift[];
   hearts: number;
@@ -97,7 +99,9 @@ export type ResumeQuizzly = {
   leagueShieldWeek: string | null;
   modelId: string | null;
   niveau: number;
+  ownedBadges: string[];
   ownedFrames: string[];
+  ownedTitles: string[];
   pendingFriends: number;
   schoolYear: SchoolYear;
   streakBest: number;
@@ -248,7 +252,9 @@ export async function resumeQuizzly(
     avatarUrl: nom.avatarUrl,
     dailyGiftClaimed: !offreDuJourDisponible(profil.lastDailyGift, aujourdhui),
     displayName: nom.displayName,
+    equippedBadge: cosmetiques.equippedBadge ?? null,
     equippedFrame: cosmetiques.equippedFrame,
+    equippedTitle: cosmetiques.equippedTitle ?? null,
     gems: profil.gems,
     giftsReceived: cosmetiques.giftsReceived || [],
     hearts: profil.hearts,
@@ -257,7 +263,9 @@ export async function resumeQuizzly(
     leagueShieldWeek: profil.leagueShieldWeek,
     modelId: profil.modelId,
     niveau: niveau.niveau,
+    ownedBadges: cosmetiques.ownedBadges ?? [],
     ownedFrames: cosmetiques.ownedFrames,
+    ownedTitles: cosmetiques.ownedTitles ?? [],
     pendingFriends: 0,
     schoolYear: annee,
     streakBest: recordSerie(profil.streakCount, profil.streakBest),
@@ -321,23 +329,62 @@ export async function enregistrerMatieres(
     .where(eq(quizzlyProfile.userId, userId));
 }
 
-export async function equiperCadre(
+async function equiperCosmetique(
   userId: string,
-  cadre: string | null
+  categorie: "badge" | "frame" | "title",
+  valeur: string | null
 ): Promise<{ message: string; ok: false } | { ok: true }> {
   const profil = await assurerProfil(userId);
   const cosmetiques = normaliserCosmetiques(profil.cosmetics);
-  if (cadre && !cosmetiques.ownedFrames.includes(cadre)) {
-    return { message: "Ce cadre n'est pas dans votre collection.", ok: false };
+  const possession =
+    categorie === "frame"
+      ? cosmetiques.ownedFrames
+      : categorie === "title"
+        ? (cosmetiques.ownedTitles ?? [])
+        : (cosmetiques.ownedBadges ?? []);
+  if (valeur && !possession.includes(valeur)) {
+    const messages = {
+      badge: "Cet insigne n'est pas dans votre collection.",
+      frame: "Ce cadre n'est pas dans votre collection.",
+      title: "Ce titre n'est pas dans votre collection.",
+    };
+    return { message: messages[categorie], ok: false };
   }
+  const champ =
+    categorie === "frame"
+      ? { equippedFrame: valeur }
+      : categorie === "title"
+        ? { equippedTitle: valeur }
+        : { equippedBadge: valeur };
   await getDb()
     .update(quizzlyProfile)
     .set({
-      cosmetics: { ...cosmetiques, equippedFrame: cadre },
+      cosmetics: { ...cosmetiques, ...champ },
       updatedAt: new Date(),
     })
     .where(eq(quizzlyProfile.userId, userId));
   return { ok: true };
+}
+
+export function equiperCadre(
+  userId: string,
+  cadre: string | null
+): Promise<{ message: string; ok: false } | { ok: true }> {
+  return equiperCosmetique(userId, "frame", cadre);
+}
+
+export function equiperTitre(
+  userId: string,
+  titre: string | null
+): Promise<{ message: string; ok: false } | { ok: true }> {
+  return equiperCosmetique(userId, "title", titre);
+}
+
+export function equiperInsigne(
+  userId: string,
+  insigne: string | null
+): Promise<{ message: string; ok: false } | { ok: true }> {
+  return equiperCosmetique(userId, "badge", insigne);
 }
 
 export async function enregistrerModeleQuizzly(
@@ -977,20 +1024,24 @@ export async function reclamerQuete(
 }
 
 /**
- * Articles et offres ajoutés par `scripts/admin.ts`. Une ligne dont le `kind`
- * est illisible est ignorée : une entrée corrompue ne doit pas casser la
- * boutique entière.
+ * Articles de la boutique Quizzly lus depuis PostgreSQL (catalogue initial
+ * migré + ajouts admin via `scripts/admin.ts`). Une ligne dont le `kind`
+ * est illisible ou désactivée est ignorée.
  */
 export async function listerArticlesPersonnalises(): Promise<ShopItem[]> {
   await dbReady();
   const lignes = await getDb()
     .select()
     .from(quizzlyShopItem)
+    .where(eq(quizzlyShopItem.isActive, true))
     .orderBy(desc(quizzlyShopItem.createdAt));
   return lignes.flatMap((ligne) =>
     estKindBoutique(ligne.kind)
       ? [
           {
+            ...(ligne.boostMs ? { boostMs: ligne.boostMs } : {}),
+            ...(ligne.freezeAmount ? { freezeAmount: ligne.freezeAmount } : {}),
+            ...(ligne.heartsAmount ? { heartsAmount: ligne.heartsAmount } : {}),
             description: ligne.description,
             id: ligne.id,
             kind: ligne.kind,
@@ -1045,7 +1096,9 @@ export async function acheterArticle(
       hearts: regen.hearts,
       lastDailyGift: profil.lastDailyGift,
       leagueShieldWeek: profil.leagueShieldWeek,
+      ownedBadges: cosmetiques.ownedBadges ?? [],
       ownedFrames: cosmetiques.ownedFrames,
+      ownedTitles: cosmetiques.ownedTitles ?? [],
       streakFreezes: profil.streakFreezes,
       xpBoostUntil: profil.xpBoostUntil,
     };
@@ -1055,22 +1108,38 @@ export async function acheterArticle(
     }
     const suivant = appliquerAchat(article, portefeuille, contexte);
     const ownedFrames = suivant.ownedFrames;
+    const ownedTitles = suivant.ownedTitles ?? cosmetiques.ownedTitles ?? [];
+    const ownedBadges = suivant.ownedBadges ?? cosmetiques.ownedBadges ?? [];
     const equippedFrame =
       article.kind === "frame" ? article.id : cosmetiques.equippedFrame;
+    const equippedTitle =
+      article.kind === "title"
+        ? article.id
+        : (cosmetiques.equippedTitle ?? null);
+    const equippedBadge =
+      article.kind === "badge"
+        ? article.id
+        : (cosmetiques.equippedBadge ?? null);
     await tx
       .update(quizzlyProfile)
       .set({
         cosmetics: {
           customItems: cosmetiques.customItems,
+          equippedBadge,
           equippedFrame,
+          equippedTitle,
           giftsReceived: cosmetiques.giftsReceived,
           giftsSent: cosmetiques.giftsSent,
+          ownedBadges,
           ownedFrames,
+          ownedTitles,
         },
         gems: suivant.gems,
         hearts: suivant.hearts,
         heartsUpdatedAt:
-          article.kind === "hearts" ? maintenant : regen.heartsUpdatedAt,
+          article.kind === "hearts" && suivant.hearts >= HEARTS_MAX
+            ? maintenant
+            : regen.heartsUpdatedAt,
         lastDailyGift: suivant.lastDailyGift,
         leagueShieldWeek: suivant.leagueShieldWeek,
         streakFreezes: suivant.streakFreezes,

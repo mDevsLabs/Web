@@ -28,9 +28,11 @@ import { installLandscapeGuard } from './landscape.ts';
 import { loadingProgress, nextPaint } from './preload.ts';
 import { clearRoot, setRoot, toggleRootClass } from './root.ts';
 import { disposeArsenalViewer } from './ui/weapon-viewer.ts';
-import { loadProfile, loadSettings, flushProfileSave, saveSettings } from './storage.ts';
+import { loadProfile, loadSettings, flushProfileSave, saveSettings, normalizeSettings } from './storage.ts';
+import type { Settings } from './types.ts';
 import { preloadMenuPages } from './ui/page-loader.ts';
 import { UI } from './ui.ts';
+import { blackworldLogo } from './ui/brand-logos.ts';
 
 /**
  * Instance montée courante, et sa fonction de libération.
@@ -141,9 +143,9 @@ function preparerConteneur(conteneur: HTMLElement): {
     const boot = document.createElement('div');
     boot.id = 'boot';
     boot.innerHTML =
-      '<div class="boot-emblem">B<span>∕</span></div><p>BLACKLINE</p>' +
+      `<div class="boot-emblem">${blackworldLogo('boot')}</div><p>BLACKWORLD</p>` +
       '<div class="boot-bar" role="progressbar" aria-label="Préchargement du jeu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i style="width:0%"></i></div>' +
-      '<output>0 %</output><span id="boot-status">PRÉPARATION DU THÉÂTRE D’OPÉRATIONS</span>';
+      '<output>0 %</output><span id="boot-status">OUVERTURE DE BLACKOWL</span>';
     conteneur.appendChild(boot);
   }
 
@@ -156,6 +158,25 @@ function preparerConteneur(conteneur: HTMLElement): {
  * La promesse se résout quand le moteur est prêt (ou quand l'échec a été
  * signalé) : l'hôte peut alors masquer son propre écran de chargement.
  */
+const CLES_PROTO_INTERDITES = new Set(['__proto__', 'constructor', 'prototype']);
+
+/** Fusionne un patch hôte sur les réglages sans toucher au prototype. */
+function mergeHoteSettings(base: Settings, patch: unknown): Record<string, unknown> {
+  const cible: Record<string, unknown> = { ...base };
+  if (patch && typeof patch === 'object' && !Array.isArray(patch)) {
+    for (const cle of Object.keys(patch as Record<string, unknown>)) {
+      if (CLES_PROTO_INTERDITES.has(cle)) continue;
+      const valeur = (patch as Record<string, unknown>)[cle];
+      if (valeur === undefined) continue;
+      cible[cle] = valeur;
+    }
+  }
+  // `avatarUrl` re-validée par `normalizeSettings` ; on borne la longueur ici.
+  if (typeof cible.avatarUrl === 'string') cible.avatarUrl = cible.avatarUrl.slice(0, 2048);
+  if (typeof cible.callsign === 'string') cible.callsign = cible.callsign.slice(0, 18);
+  return cible;
+}
+
 export async function mountBlackline(
   options: MountOptions = {}
 ): Promise<UI | null> {
@@ -192,7 +213,20 @@ export async function mountBlackline(
   // `localStorage` n'est qu'un cache local. Un réglage absent de la base
   // conserve sa valeur locale.
   if (options.settings) {
-    Object.assign(settings, options.settings);
+    // Fusion sûre des réglages de l'hôte (« la base de données fait foi ») :
+    //  • `Object.assign` est interdit : un `__proto__` dans `options.settings`
+    //    polluerait le prototype. On utilise le spread (own-props uniquement)
+    //    PUIS `normalizeSettings`, qui ne retient que des clés connues.
+    //  • `__proto__` / `constructor` / `prototype` sont rejetés.
+    //  • clés `undefined` ignorées (un réglage absent conserve sa valeur locale).
+    //  • `avatarUrl` est re-validée (`https?:`, `/`, `data:image/` non-SVG, pas
+    //    `javascript:`, bornée). `callsign` est re-tronquée à 18.
+    const fusionnees = normalizeSettings(mergeHoteSettings(settings, options.settings), mobile);
+    // Copie clé par clé vers l'objet mutable du jeu ; clés inconnues/dangereuses rejetées.
+    for (const cle of Object.keys(fusionnees)) {
+      if (CLES_PROTO_INTERDITES.has(cle)) continue;
+      (settings as unknown as Record<string, unknown>)[cle] = (fusionnees as unknown as Record<string, unknown>)[cle];
+    }
   }
   const profile = loadProfile();
   const ui = new UI(app, settings, profile, mobile);

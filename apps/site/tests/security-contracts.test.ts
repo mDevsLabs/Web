@@ -30,12 +30,8 @@ describe("security contracts", () => {
     for (const path of [
       "components/onboarding/steps-main.config.ts",
       "components/onboarding/onboarding-card.tsx",
-      "docs/documentation/2-authentification.md",
       "docs/news/cles-api-v2/index.md",
       "docs/news/api-v2/index.md",
-      "docs/documentation/guide-security-privacy.md",
-      "docs/documentation/politique-confidentialite-stockage.md",
-      "docs/documentation/terms-and-licensing.md",
     ]) {
       const source = read(path).toLowerCase();
       expect(source).not.toContain("seul le hash");

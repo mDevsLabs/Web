@@ -29,6 +29,7 @@ export type ChatModel = {
   id: string;
   name: string;
   provider: string;
+  fournisseur?: string;
   description: string;
   maxContext?: number;
   maxOutput?: number;
@@ -330,6 +331,245 @@ export const FALLBACK_MODELS: ChatModel[] = [
       "reasoning",
     ],
   },
+  // Modèles mAI hébergés dans le cloud sur le serveur Instabox (repli si DB + /v1/models indisponibles).
+  {
+    architecture: {
+      input_modalities: ["text", "image"],
+      modality: "text+image->text",
+      output_modalities: ["text"],
+    },
+    description:
+      "Modèle léger 4B de la gamme mAI-1.5 hébergé dans le cloud sur Instabox",
+    fournisseur: "mai-api",
+    id: "mAI-1.5-Light",
+    isFree: true,
+    maxContext: 262_144,
+    maxOutput: 32_768,
+    name: "mAI-1.5-Light",
+    provider: "mdevslabs",
+    reasoning: {
+      default_enabled: false,
+      mandatory: false,
+    },
+    supported_parameters: [
+      "max_tokens",
+      "temperature",
+      "top_p",
+      "stream",
+      "stop",
+      "tools",
+      "response_format",
+      "seed",
+    ],
+  },
+  {
+    architecture: {
+      input_modalities: ["text", "image"],
+      modality: "text+image->text",
+      output_modalities: ["text"],
+    },
+    description:
+      "Modèle léger 3B de la gamme mAI-1.2 hébergé dans le cloud sur Instabox",
+    fournisseur: "mai-api",
+    id: "mAI-1.2-Light",
+    isFree: true,
+    maxContext: 262_144,
+    maxOutput: 16_384,
+    name: "mAI-1.2-Light",
+    provider: "mdevslabs",
+    reasoning: {
+      default_enabled: false,
+      mandatory: false,
+    },
+    supported_parameters: [
+      "max_tokens",
+      "temperature",
+      "top_p",
+      "stream",
+      "stop",
+      "tools",
+      "response_format",
+      "seed",
+    ],
+  },
+  {
+    architecture: {
+      input_modalities: ["text"],
+      modality: "text->text",
+      output_modalities: ["text"],
+    },
+    description:
+      "Modèle léger 3B première génération hébergé dans le cloud sur Instabox",
+    fournisseur: "mai-api",
+    id: "mAI-1-Light",
+    isFree: true,
+    maxContext: 131_072,
+    maxOutput: 8192,
+    name: "mAI-1-Light",
+    provider: "mdevslabs",
+    reasoning: {
+      default_enabled: false,
+      mandatory: false,
+    },
+    supported_parameters: [
+      "max_tokens",
+      "temperature",
+      "top_p",
+      "stream",
+      "stop",
+      "response_format",
+      "seed",
+    ],
+  },
+  {
+    architecture: {
+      input_modalities: ["text", "image"],
+      modality: "text+image->text",
+      output_modalities: ["text"],
+    },
+    description:
+      "Modèle polyvalent 27B de la gamme mAI-1.5 hébergé dans le cloud sur Instabox",
+    fournisseur: "mai-api",
+    id: "mAI-1.5-Opal",
+    isFree: false,
+    maxContext: 262_144,
+    maxOutput: 32_768,
+    name: "mAI-1.5-Opal",
+    provider: "mdevslabs",
+    reasoning: {
+      default_enabled: false,
+      mandatory: false,
+    },
+    supported_parameters: [
+      "max_tokens",
+      "temperature",
+      "top_p",
+      "stream",
+      "stop",
+      "tools",
+      "response_format",
+      "seed",
+    ],
+  },
+  {
+    architecture: {
+      input_modalities: ["text", "image"],
+      modality: "text+image->text",
+      output_modalities: ["text"],
+    },
+    description:
+      "Modèle haute performance 9B de la gamme mAI-1.5 hébergé dans le cloud sur Instabox",
+    fournisseur: "mai-api",
+    id: "mAI-1.5-Apex",
+    isFree: false,
+    maxContext: 262_144,
+    maxOutput: 32_768,
+    name: "mAI-1.5-Apex",
+    provider: "mdevslabs",
+    reasoning: {
+      default_enabled: false,
+      mandatory: false,
+    },
+    supported_parameters: [
+      "max_tokens",
+      "temperature",
+      "top_p",
+      "stream",
+      "stop",
+      "tools",
+      "response_format",
+      "seed",
+    ],
+  },
+  {
+    architecture: {
+      input_modalities: ["text"],
+      modality: "text->text",
+      output_modalities: ["text"],
+    },
+    description:
+      "Modèle polyvalent 33B de la gamme mAI-1.2 hébergé dans le cloud sur Instabox",
+    fournisseur: "mai-api",
+    id: "mAI-1.2-Opal",
+    isFree: false,
+    maxContext: 262_144,
+    maxOutput: 32_768,
+    name: "mAI-1.2-Opal",
+    provider: "mdevslabs",
+    reasoning: {
+      default_enabled: false,
+      mandatory: false,
+    },
+    supported_parameters: [
+      "max_tokens",
+      "temperature",
+      "top_p",
+      "stream",
+      "stop",
+      "tools",
+      "response_format",
+      "seed",
+    ],
+  },
+  {
+    architecture: {
+      input_modalities: ["text", "image"],
+      modality: "text+image->text",
+      output_modalities: ["text"],
+    },
+    description:
+      "Modèle haute performance 9B de la gamme mAI-1.2 hébergé dans le cloud sur Instabox",
+    fournisseur: "mai-api",
+    id: "mAI-1.2-Apex",
+    isFree: false,
+    maxContext: 262_144,
+    maxOutput: 32_768,
+    name: "mAI-1.2-Apex",
+    provider: "mdevslabs",
+    reasoning: {
+      default_enabled: false,
+      mandatory: false,
+    },
+    supported_parameters: [
+      "max_tokens",
+      "temperature",
+      "top_p",
+      "stream",
+      "stop",
+      "tools",
+      "response_format",
+      "seed",
+    ],
+  },
+  {
+    architecture: {
+      input_modalities: ["text", "image"],
+      modality: "text+image->text",
+      output_modalities: ["text"],
+    },
+    description:
+      "Modèle multimodal 12B première génération hébergé dans le cloud sur Instabox",
+    fournisseur: "mai-api",
+    id: "mAI-1",
+    isFree: false,
+    maxContext: 262_144,
+    maxOutput: 16_384,
+    name: "mAI-1",
+    provider: "mdevslabs",
+    reasoning: {
+      default_enabled: false,
+      mandatory: false,
+    },
+    supported_parameters: [
+      "max_tokens",
+      "temperature",
+      "top_p",
+      "stream",
+      "stop",
+      "response_format",
+      "seed",
+    ],
+  },
 ];
 
 export const chatModels = FALLBACK_MODELS;
@@ -435,6 +675,14 @@ function formatTechnicalModelSlug(rawSlug: string): string {
     "llama-3.1-8b-instruct": "Llama 3.1 8B Instruct",
     "llama-3.1-70b-instruct": "Llama 3.1 70B Instruct",
     "llama-3.3-70b-instruct": "Llama 3.3 70B Instruct",
+    "mai-1": "mAI-1",
+    "mai-1-light": "mAI-1-Light",
+    "mai-1.2-apex": "mAI-1.2-Apex",
+    "mai-1.2-light": "mAI-1.2-Light",
+    "mai-1.2-opal": "mAI-1.2-Opal",
+    "mai-1.5-apex": "mAI-1.5-Apex",
+    "mai-1.5-light": "mAI-1.5-Light",
+    "mai-1.5-opal": "mAI-1.5-Opal",
     "mai-2": "mAI-2",
     "mai-2-mini": "mAI-2 Mini",
     "mai-2.5-apex": "mAI-2.5 Apex",
@@ -606,7 +854,10 @@ export function getModelCapabilities(
     lower.includes("vision") ||
     lower.includes("multimodal") ||
     lower.includes("mdevslabs/mai") ||
-    lower.includes("mai-1.5");
+    lower.includes("mai-1.5") ||
+    lower === "mai-1" ||
+    lower === "mai-1.2-light" ||
+    lower === "mai-1.2-apex";
 
   let isImage: boolean;
   let isFile: boolean;
@@ -630,17 +881,18 @@ export function getModelCapabilities(
     supportedParams.length > 0
       ? supportedParams.includes("tools") ||
         supportedParams.includes("function_calling")
-      : lower.includes("gemini") ||
-        lower.includes("gpt-4") ||
-        lower.includes("gpt-3.5") ||
-        lower.includes("claude") ||
-        lower.includes("llama-3.3") ||
-        lower.includes("llama-3.1") ||
-        lower.includes("qwen-2.5") ||
-        lower.includes("mistral") ||
-        lower.includes("apex") ||
-        lower.includes("opal") ||
-        lower.includes("light");
+      : (lower.includes("gemini") ||
+          lower.includes("gpt-4") ||
+          lower.includes("gpt-3.5") ||
+          lower.includes("claude") ||
+          lower.includes("llama-3.3") ||
+          lower.includes("llama-3.1") ||
+          lower.includes("qwen-2.5") ||
+          lower.includes("mistral") ||
+          lower.includes("apex") ||
+          lower.includes("opal") ||
+          lower.includes("light")) &&
+        !/^(?:mdevslabs\/)?mai-1(?:-light)?$/.test(lower);
 
   // 4. Détection du raisonnement (Reasoning / Thinking)
   //

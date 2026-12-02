@@ -10,9 +10,11 @@
  *
  * LE CHEMIN, ÉTAPE PAR ÉTAPE
  *
- *  1. La CONFIRMATION D'ÂGE est demandée. Tant qu'elle n'est pas donnée, le
- *     bundle du jeu n'est même pas demandé : pas de moteur, pas de texture,
- *     pas de bande passante.
+ *  1. La CONFIRMATION D'ÂGE est demandée. Elle est reposée à chaque lancement
+ *     par défaut ; si l'utilisateur a coché « Ne plus demander », l'accord est
+ *     relu dans le `localStorage` de l'appareil (jamais en base). Tant qu'elle
+ *     n'est pas donnée, le bundle du jeu n'est même pas demandé : pas de
+ *     moteur, pas de texture, pas de bande passante.
  *
  *  2. Le BUNDLE est chargé. Son nom est FIXE (`/blackline/assets/blackline.js`)
  *     mais son Cache-Control est `no-cache` : le navigateur revalide l'entrée
@@ -51,11 +53,16 @@ import { useSWRConfig } from "swr";
 import { BlacklineAgeGate } from "@/components/blackline/age-gate";
 import { Button } from "@/components/ui/button";
 import {
+  hasStoredAgeConfirmation,
+  storeAgeConfirmation,
+} from "@/lib/blackline/age-confirmation";
+import {
   type DevicePowerProfile,
   deriveSessionDerogation,
   readDevicePowerProfile,
   type SessionDerogation,
 } from "@/lib/blackline/power";
+import { normalizeBlacklineSettings } from "@/lib/blackline/settings";
 import { versIndicatif } from "@/lib/quizzly/name";
 import { useEconomy } from "@/lib/resources/economy";
 
@@ -107,9 +114,14 @@ export function BlacklineHost({
   settings,
 }: BlacklineHostProps) {
   const { mutate } = useSWRConfig();
-  // La confirmation d'âge vit ici, et NULLE PART : ni base, ni localStorage,
-  // ni cookie. Un rechargement repose la question.
-  const [age, setAge] = useState<"pending" | "accepted" | "refused">("pending");
+  // La confirmation d'âge est reposée à CHAQUE lancement par défaut. L'accord
+  // n'est retenu — sur cet appareil seulement — que si l'utilisateur a coché
+  // « Ne plus demander » : il vit alors dans le `localStorage`, jamais en base
+  // ni sur le compte. `verification` couvre la lecture de cette mémoire, qui
+  // n'a pas sa place dans le rendu serveur (mismatch d'hydratation garanti).
+  const [age, setAge] = useState<
+    "verification" | "pending" | "accepted" | "refused"
+  >("verification");
   const [chargement, setChargement] = useState<
     "inactif" | "chargement" | "pret"
   >("inactif");
@@ -122,6 +134,15 @@ export function BlacklineHost({
   const [power, setPower] = useState<DevicePowerProfile | null>(null);
   const [derogation, setDerogation] = useState<SessionDerogation | null>(null);
   const [derogationLue, setDerogationLue] = useState(false);
+
+  // La mémoire d'appareil est relue AU MONTAGE. Le rendu serveur ne peut pas
+  // la connaître : la lire pendant le rendu produirait un mismatch
+  // d'hydratation. L'état `verification` affiche donc le conteneur neutre une
+  // fraction de seconde, sans faire clignoter la question pour qui a déjà
+  // répondu.
+  useEffect(() => {
+    setAge(hasStoredAgeConfirmation() ? "accepted" : "pending");
+  }, []);
 
   // État de la modale d'édition du profil (pseudo + avatar synchronisés sur toute la suite)
   const [editionProfilOuverte, setEditionProfilOuverte] = useState(false);
@@ -169,6 +190,50 @@ export function BlacklineHost({
       window.removeEventListener("blackline:edit-profile", ouvrirEditionProfil);
     };
   }, [avatarActuel, pseudoActuel]);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const surMiseAJourReglages = (event: Event) => {
+      const detail = (
+        event as CustomEvent<{ settings?: Record<string, unknown> }>
+      ).detail;
+      if (!detail?.settings || typeof detail.settings !== "object") {
+        return;
+      }
+      const normalises = normalizeBlacklineSettings({
+        ...(reglagesRef.current ?? {}),
+        ...detail.settings,
+      });
+      reglagesRef.current = normalises;
+      if (timer !== undefined) {
+        clearTimeout(timer);
+      }
+      timer = setTimeout(async () => {
+        try {
+          const reponse = await fetch("/api/blackline/settings", {
+            body: JSON.stringify({ settings: normalises }),
+            headers: { "Content-Type": "application/json" },
+            method: "PUT",
+          });
+          if (reponse.ok) {
+            void mutate("/api/blackline/settings");
+          }
+        } catch {
+          // Repli localStorage conservé si hors ligne ou session absente.
+        }
+      }, 450);
+    };
+    window.addEventListener("blackline:settings-updated", surMiseAJourReglages);
+    return () => {
+      window.removeEventListener(
+        "blackline:settings-updated",
+        surMiseAJourReglages
+      );
+      if (timer !== undefined) {
+        clearTimeout(timer);
+      }
+    };
+  }, [mutate]);
 
   const televerserAvatar = async (
     evenement: React.ChangeEvent<HTMLInputElement>
@@ -541,7 +606,7 @@ export function BlacklineHost({
                 value={pseudoSaisi}
               />
               <span className="text-[11px] text-[#c6dd94]/70">
-                Synchronisé avec Vibe, Quizzly et le compte mAI en général.
+                Identité d&apos;opérateur utilisée dans BlackWorld et BlackLine.
               </span>
             </div>
 
@@ -631,7 +696,12 @@ export function BlacklineHost({
       {age === "pending" && (
         <BlacklineAgeGate
           derogation={derogation}
-          onDecide={(result) => {
+          onDecide={({ remember, result }) => {
+            // Un refus n'écrit jamais, même si la case a été cochée : seule
+            // une acceptation explicite peut être retenue.
+            if (result === "accepted" && remember) {
+              storeAgeConfirmation();
+            }
             setAge(result);
             if (result === "refused") {
               toast.info(

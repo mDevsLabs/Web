@@ -116,9 +116,11 @@ const REQUIRED_TABLES = [
   // Migration 0079 : sans ces tables, le Coach n'a pas d'historique.
   "QuizzlyCoachConversation",
   "QuizzlyCoachMessage",
-  // Migration 0082 : catalogue persistant de la boutique. Sans cette table,
-  // les articles ajoutés par `scripts/admin.ts` ne sont jamais lus.
+  // Migration 0082 & 0095 : catalogues boutiques Quizzly / BlackWorld et Pass mensuel.
   "QuizzlyShopItem",
+  "BlackworldShopItem",
+  "BlackworldPassTier",
+  "BlackworldPassProgress",
   // Migration 0085 : fenêtres de maintenance et verrouillage du site.
   "MaintenanceWindow",
   // Migration 0087 : codes de vérification OTP (migration Val Town SQLite vers Neon).
@@ -166,6 +168,18 @@ const REQUIRED_COLUMNS = [
   { column: "description", table: "QuizzlyShopItem" },
   { column: "kind", table: "QuizzlyShopItem" },
   { column: "price", table: "QuizzlyShopItem" },
+  { column: "source", table: "QuizzlyShopItem" },
+  { column: "isActive", table: "QuizzlyShopItem" },
+  // Migration 0095 : boutique BlackWorld et BlackWorld Pass mensuel.
+  { column: "kind", table: "BlackworldShopItem" },
+  { column: "target", table: "BlackworldShopItem" },
+  { column: "name", table: "BlackworldShopItem" },
+  { column: "price", table: "BlackworldShopItem" },
+  { column: "monthKey", table: "BlackworldPassTier" },
+  { column: "tier", table: "BlackworldPassTier" },
+  { column: "costBw", table: "BlackworldPassTier" },
+  { column: "monthKey", table: "BlackworldPassProgress" },
+  { column: "claimedTiers", table: "BlackworldPassProgress" },
   { column: "periodKey", table: "QuizzlyQuestDraw" },
   // Migration 0079 : l'historique du Coach relit le titre, le texte et le compte.
   { column: "title", table: "QuizzlyCoachConversation" },

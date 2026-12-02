@@ -16,6 +16,7 @@ import {
   UserIcon,
   XIcon,
 } from "@mdevs/icons";
+import { Button } from "@mdevs/ui";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -40,7 +41,9 @@ export type ResumeClient = {
   avatarUrl: string | null;
   dailyGiftClaimed: boolean;
   displayName: string;
+  equippedBadge?: string | null;
   equippedFrame: string | null;
+  equippedTitle?: string | null;
   gems: number;
   giftsReceived?: any[];
   hearts: number;
@@ -49,7 +52,9 @@ export type ResumeClient = {
   leagueShieldWeek: string | null;
   modelId: string | null;
   niveau: number;
+  ownedBadges?: string[];
   ownedFrames: string[];
+  ownedTitles?: string[];
   pendingFriends: number;
   schoolYear: string;
   streakBest: number;
@@ -291,7 +296,7 @@ export function QuizzlyShell({ children }: { children: ReactNode }) {
     <MotionConfig reducedMotion="user">
       <div
         className={cn(
-          "quizzly-root flex h-dvh overflow-hidden text-foreground",
+          "quizzly-root md-root flex h-dvh overflow-hidden text-foreground",
           fondBlancForce
             ? "bg-white text-slate-900 [background-image:none]"
             : aQuizzyVisible &&
@@ -311,15 +316,17 @@ export function QuizzlyShell({ children }: { children: ReactNode }) {
           <MenuSections etiquettes />
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="flex flex-wrap items-center gap-2 border-b border-q-level/20 px-3 py-2.5 sm:gap-3 sm:px-4">
-            <button
+          <header className="flex flex-wrap items-center gap-2 border-b border-q-level/15 px-3 py-2.5 sm:gap-3 sm:px-4">
+            <Button
               aria-label="Ouvrir le menu Quizzly"
               className="flex size-11 shrink-0 items-center justify-center rounded-xl text-q-level transition-colors hover:bg-q-level/10 active:scale-95 md:hidden"
               onClick={() => setMenuOuvert(true)}
+              size="sm"
               type="button"
+              variant="ghost"
             >
               <MenuIcon className="size-5" />
-            </button>
+            </Button>
             <div className="min-w-0 flex-1">
               {data ? (
                 <BarreNiveau
@@ -446,25 +453,27 @@ export function QuizzlyShell({ children }: { children: ReactNode }) {
               onClick={() => setMenuOuvert(false)}
               type="button"
             />
-            <aside className="relative z-10 flex h-full w-[min(20rem,85vw)] flex-col gap-4 overflow-y-auto border-r border-q-level/20 bg-background px-3 pt-[calc(env(safe-area-inset-top)+1rem)] pb-[calc(env(safe-area-inset-bottom)+1rem)] shadow-xl">
+            <aside className="relative z-10 flex h-full w-[min(20rem,85vw)] flex-col gap-4 overflow-y-auto border-r border-q-level/15 bg-background px-3 pt-[calc(env(safe-area-inset-top)+1rem)] pb-[calc(env(safe-area-inset-bottom)+1rem)] shadow-md">
               <div className="flex items-center justify-between">
                 <AppSwitcherMenu currentAppOverride="quizzly">
                   <button
-                    className="flex items-center gap-2 rounded-full px-2 py-1 text-sm font-semibold"
+                    className="flex items-center gap-2 rounded-full px-2 py-1 text-sm font-medium"
                     type="button"
                   >
                     <GraduationCapIcon className="size-4 text-q-level" />
                     Quizzly
                   </button>
                 </AppSwitcherMenu>
-                <button
+                <Button
                   aria-label="Fermer le menu"
-                  className="rounded-xl p-2"
+                  className="size-10 rounded-xl p-0"
                   onClick={() => setMenuOuvert(false)}
+                  size="sm"
                   type="button"
+                  variant="ghost"
                 >
                   <XIcon className="size-4" />
-                </button>
+                </Button>
               </div>
               <MenuSections
                 etiquettes

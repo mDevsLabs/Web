@@ -67,7 +67,8 @@ La CI, elle, installe depuis la racine avec `npm ci --prefix apps/blackline`.
 - **Démontage obligatoire** : `Game.dispose()` arrête la boucle et lâche le
   contexte WebGL (`forceContextLoss`). Sans `unmount`, le navigateur refuse
   d'ouvrir un contexte suivant et le moteur tourne dans le vide.
-- **Âge** : PEGI 16, redemandé à chaque lancement, **jamais** persisté.
+- **Âge** : PEGI 16, redemandé à chaque lancement par défaut ; l'opt-out
+  « Ne plus demander » est stocké dans le navigateur, **jamais** sur le compte.
 - **Progression locale**, réglages seuls partagés par compte (`BlacklineSettings`) ;
   le serveur normalise, l'interface ne recalcule rien.
 

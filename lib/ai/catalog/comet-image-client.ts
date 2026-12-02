@@ -17,6 +17,9 @@
  * pas envoyés : l'amont les refuse sur certains modèles.
  */
 
+import { createDevNoAiImageDataUrl } from "@/lib/dev/mock-ai";
+import { isDevNoAiEnabled } from "@/lib/dev/preview";
+
 const COMET_BASE_URL = "https://api.cometapi.com";
 const FLUX_POLL_INTERVAL_MS = 2000;
 const FLUX_POLL_TIMEOUT_MS = 100_000;
@@ -233,6 +236,16 @@ async function generateOpenAiStandard(
 export function generateCometImage(
   params: CometImageParams
 ): Promise<CometImageResult> {
+  if (isDevNoAiEnabled()) {
+    return Promise.resolve({
+      url: createDevNoAiImageDataUrl({
+        height: params.height,
+        modelId: params.modelId,
+        prompt: params.prompt,
+        width: params.width,
+      }),
+    });
+  }
   return isFluxModelId(params.modelId)
     ? generateFlux(params)
     : generateOpenAiStandard(params);

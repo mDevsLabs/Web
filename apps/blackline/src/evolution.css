@@ -14,3 +14,19 @@
 
 .skin-picker{margin:20px 0}.skin-picker>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.skin-card{border:1px solid #77836b55;background:#182620;color:#cbd5c5;text-align:left;padding:10px;border-radius:4px;cursor:pointer}.skin-card.selected{border-color:#c6dd94;box-shadow:inset 0 0 0 1px #c6dd9455}.skin-card:disabled{opacity:.45;cursor:default}.skin-card i{display:block;height:35px;margin-bottom:8px;background:linear-gradient(135deg,var(--skin-body) 50%,var(--skin-accent) 51%,var(--skin-body) 56%);border-radius:3px}.skin-card .skin-arctic{background:repeating-conic-gradient(from 24deg,var(--skin-body) 0% 25%,var(--skin-accent) 0% 50%) 0/35px 25px}.skin-card .skin-night{background:repeating-linear-gradient(90deg,transparent 0 18px,var(--skin-accent) 18px 20px),repeating-linear-gradient(0deg,var(--skin-body) 0 19px,var(--skin-accent) 19px 21px)}.skin-card b,.skin-card small{display:block}.skin-card small{font-size:10px;line-height:1.5;margin-top:4px;color:#a8b5a5}
 #landscape-gate[hidden]{display:none!important}#landscape-gate{position:fixed;inset:0;z-index:10000;background:radial-gradient(ellipse at top,#304537,#101b17 65%);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:25px;text-align:center;gap:20px;color:#e4ecdf}#landscape-gate h1{font-size:clamp(24px,7vw,40px);margin:0}#landscape-gate p{color:#b3c3b4;line-height:1.7;margin:0}#landscape-gate small{max-width:300px;font-size:12px;line-height:1.5;color:#91a190}.rotate-device{font-size:80px;line-height:1;color:#c6dd94}.portrait-blocked #boot{display:none}.portrait-blocked #game-canvas{visibility:hidden}@media(max-width:740px){.skin-card{padding:7px}.skin-picker>div{gap:5px}.skin-card small{font-size:9px}}
+
+/* Optiques : le blackout ne revient que dans la lunette sniper. */
+.scope-overlay{z-index:0}
+.scope-reticle{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:.94;filter:drop-shadow(0 0 1.5px #000)}
+.scope-overlay.sniper,.touch-device .scope-overlay.sniper{width:min(78vh,88vw);height:min(78vh,88vw);border:7px solid #0c120f;outline:1px solid #9cb09255;background:radial-gradient(circle at 50% 46%,#8aa09a10,transparent 64%);box-shadow:0 0 0 100vmax #020604f5,inset 0 0 55px #000,inset 0 0 8px #000}
+.scope-overlay.sniper>i,.scope-overlay.sniper>b,.scope-overlay.reflex>i,.scope-overlay.reflex>b{display:none}
+.scope-overlay.sniper .scope-calibration,.scope-overlay.reflex .scope-calibration{display:block;bottom:12%;font-size:8px;letter-spacing:1.6px;color:#d5e4c8c4;text-shadow:0 1px 3px #000}
+.scope-overlay.sniper .scope-ticks{opacity:.35}
+.scope-overlay.reflex,.touch-device .scope-overlay.reflex{width:min(34vmin,var(--optic-size,30vmin));height:min(34vmin,var(--optic-size,30vmin));border:3px solid #0e1511d9;outline:1px solid #b7c9a866;background:radial-gradient(circle,transparent 0 62%,#080d0acc 64% 100%);box-shadow:inset 0 0 22px #000000b8,0 0 0 1px #00000066}
+.scope-overlay.reflex .scope-reticle{opacity:.85}
+.scope-overlay.compact .scope-reticle{opacity:.7}
+/* Voile de fumée : au-dessus du blackout, sous les panneaux du HUD. */
+.smoke-veil{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .16s linear;background:radial-gradient(ellipse at 30% 55%,#b8c4b7b8,transparent 54%),radial-gradient(ellipse at 72% 38%,#9eaa9da8,transparent 58%),radial-gradient(ellipse at 52% 72%,#c1cabe96,transparent 62%);filter:blur(1px) saturate(.72)}
+.smoke-veil.visible{opacity:1}
+.hud.throwing .crosshair{opacity:0!important}
+@media(orientation:portrait){.touch-device .scope-overlay.sniper{width:min(75vw,78vh);height:min(75vw,78vh)}.touch-device .scope-overlay.reflex{width:min(50vw,34vh);height:min(50vw,34vh)}}

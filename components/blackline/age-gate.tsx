@@ -19,12 +19,13 @@
  *   3. CE QUE ÇA DEMANDE — la confirmation d'âge, qui reste la dernière
  *      action avant le montage du moteur.
  *
- * LA RÈGLE DE L'ÂGE NE CHANGE PAS
+ * LA RÈGLE DE L'ÂGE A CHANGÉ ICI, ET NULLE PART AILLEURS
  *
- * La confirmation est demandée à CHAQUE entrée dans le jeu, et rien n'est
- * écrit : ni en base, ni dans le `localStorage`, ni dans un cookie. Elle vit
- * dans l'état du composant. La refonte ne touche pas à ce contrat — elle range
- * simplement la question dans un écran qui l'explique.
+ * La confirmation est demandée à CHAQUE entrée par défaut. L'utilisateur peut
+ * cocher « Ne plus demander sur cet appareil » (décoché) : l'hôte retient alors
+ * l'accord dans le `localStorage` du navigateur, jamais en base ni sur le
+ * compte. Le composant, lui, reste PUR : il ne lit ni n'écrit le stockage, il
+ * rend une décision et l'hôte l'applique.
  *
  * L'ÉCRAN EST UN DIALOGUE
  *
@@ -44,6 +45,7 @@ import {
   UsersIcon,
   ZapIcon,
 } from "@mdevs/icons";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   type DevicePowerProfile,
@@ -53,8 +55,14 @@ import {
 
 export type AgeGateResult = "accepted" | "refused";
 
+/** Décision rendue par l'écran : la réponse, et l'intention de la retenir. */
+export type AgeGateDecision = {
+  remember: boolean;
+  result: AgeGateResult;
+};
+
 type BlacklineAgeGateProps = {
-  onDecide: (result: AgeGateResult) => void;
+  onDecide: (decision: AgeGateDecision) => void;
   /** Profil énergétique lu par l'hôte, s'il a pu être obtenu. */
   power?: DevicePowerProfile | null;
   /** Dérogation de session décidée par l'hôte (jamais écrite en base). */
@@ -65,8 +73,8 @@ type BlacklineAgeGateProps = {
 const PROMESSES = [
   {
     icon: UsersIcon,
-    text: "Quatre alliés et quatre ennemis au plus, quatre modes, quatre secteurs.",
-    title: "Solo contre bots",
+    text: "Monde ouvert Blackowl et 4 modes d’escouade en arènes tactiques.",
+    title: "Deux expériences",
   },
   {
     icon: TrophyIcon,
@@ -80,12 +88,12 @@ const PROMESSES = [
   },
 ] as const;
 
-/** Chiffres de la fiche technique. */
+/** Chiffres de présentation des deux expériences. */
 const CHIFFRES = [
+  { label: "Quartiers", value: "6" },
   { label: "Arènes", value: "4" },
-  { label: "Modes", value: "4" },
-  { label: "Armes", value: "8" },
-  { label: "Tokens IA", value: "0" },
+  { label: "Modes", value: "4 + BW" },
+  { label: "Armes", value: "12" },
 ] as const;
 
 export function BlacklineAgeGate({
@@ -94,6 +102,8 @@ export function BlacklineAgeGate({
   derogation = null,
 }: BlacklineAgeGateProps) {
   const [refuse, setRefuse] = useState(false);
+  // Décoché par défaut : personne ne renonce à la question sans le dire.
+  const [remember, setRemember] = useState(false);
   const confirmerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -139,9 +149,11 @@ export function BlacklineAgeGate({
               CHAQUE ANGLE <span className="text-[#c6dd94]">COMPTE.</span>
             </p>
             <p className="max-w-prose text-sm leading-relaxed text-[#c6dd94]/75">
-              FPS tactique en solo : prenez les toits, tenez la ligne, survivez
-              aux vagues. Aucune dépense de token, aucune synchronisation en
-              ligne — le moteur tourne dans cet onglet.
+              Explorez librement la métropole de Blackowl dans{" "}
+              <strong className="text-[#eef4e4]">BlackWorld</strong> ou
+              commandez votre escouade dans les 4 modes de{" "}
+              <strong className="text-[#eef4e4]">BlackLine Classique</strong> —
+              directement dans cet onglet.
             </p>
             <dl className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {CHIFFRES.map((chiffre) => (
@@ -204,20 +216,31 @@ export function BlacklineAgeGate({
         </section>
 
         {/* Confirmation d'âge — la dernière question avant le moteur. */}
-        <section className="surface-card flex flex-col gap-3 border-white/10 bg-white/[0.03] p-4 sm:p-5">
-          <h2
-            className="flex items-center gap-2 text-base font-bold text-[#eef4e4]"
-            id="blackline-age-titre"
-          >
-            <ShieldAlertIcon className="size-4 text-[#e89473]" />
-            Un jeu de combat, classé 16+
-          </h2>
-          <p className="text-sm text-[#c6dd94]/75">
-            Le jeu représente des armes à feu, des affrontements et des
-            éliminations. Il s&apos;adresse aux personnes de{" "}
-            <strong>16 ans ou plus</strong>. Votre âge est demandé à chaque
-            lancement et n&apos;est ni enregistré ni mémorisé.
-          </p>
+        <section className="surface-card flex flex-col gap-4 border-white/10 bg-white/[0.03] p-4 sm:p-5">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+            <Image
+              alt="Classification PEGI 16"
+              className="h-auto w-24 shrink-0 rounded-lg ring-1 ring-white/20"
+              height={610}
+              src="/images/blackline/pegi-16.jpg"
+              width={500}
+            />
+            <div className="flex flex-col gap-2">
+              <h2
+                className="flex items-center gap-2 text-base font-bold text-[#eef4e4]"
+                id="blackline-age-titre"
+              >
+                <ShieldAlertIcon className="size-4 text-[#e89473]" />
+                Un jeu de combat, classé 16+
+              </h2>
+              <p className="text-sm text-[#c6dd94]/75">
+                Le jeu représente des armes à feu, des affrontements et des
+                éliminations. Il s&apos;adresse aux personnes de{" "}
+                <strong>16 ans ou plus</strong>. Par défaut, cette confirmation
+                vous est redemandée à chaque lancement.
+              </p>
+            </div>
+          </div>
 
           {refuse ? (
             <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-black/25 p-3">
@@ -233,23 +256,44 @@ export function BlacklineAgeGate({
               </a>
             </div>
           ) : (
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <button
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#c6dd94] px-4 py-2 text-sm font-medium text-[#0f1714] transition-colors hover:bg-[#d6e9ac] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6dd94]"
-                onClick={() => onDecide("accepted")}
-                ref={confirmerRef}
-                type="button"
-              >
-                <CrosshairIcon className="size-4" />
-                J&apos;ai 16 ans ou plus — lancer le jeu
-              </button>
-              <button
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6dd94] sm:ml-auto"
-                onClick={() => setRefuse(true)}
-                type="button"
-              >
-                J&apos;ai moins de 16 ans
-              </button>
+            <div className="flex flex-col gap-3">
+              <label className="flex w-fit cursor-pointer items-start gap-2.5 rounded-xl border border-white/10 bg-black/20 px-3 py-2.5">
+                <input
+                  checked={remember}
+                  className="mt-0.5 size-4 shrink-0 cursor-pointer accent-[#c6dd94] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6dd94]"
+                  id="blackline-age-remember"
+                  onChange={(event) => setRemember(event.target.checked)}
+                  type="checkbox"
+                />
+                <span className="flex flex-col gap-0.5">
+                  <span className="text-xs font-semibold text-[#eef4e4]">
+                    Ne plus demander sur cet appareil
+                  </span>
+                  <span className="text-[11px] leading-relaxed text-[#c6dd94]/70">
+                    L&apos;accord reste sur ce navigateur, jamais sur votre
+                    compte. Il se révoque dans les paramètres de Blackline.
+                  </span>
+                </span>
+              </label>
+
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <button
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#c6dd94] px-4 py-2 text-sm font-medium text-[#0f1714] transition-colors hover:bg-[#d6e9ac] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6dd94]"
+                  onClick={() => onDecide({ remember, result: "accepted" })}
+                  ref={confirmerRef}
+                  type="button"
+                >
+                  <CrosshairIcon className="size-4" />
+                  J&apos;ai 16 ans ou plus — lancer le jeu
+                </button>
+                <button
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6dd94] sm:ml-auto"
+                  onClick={() => setRefuse(true)}
+                  type="button"
+                >
+                  J&apos;ai moins de 16 ans
+                </button>
+              </div>
             </div>
           )}
         </section>

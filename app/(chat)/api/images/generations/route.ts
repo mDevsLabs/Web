@@ -13,6 +13,8 @@ import {
   releaseImageGenerationReservation,
   reserveDailyImageQuota,
 } from "@/lib/db/queries/generations";
+import { createDevNoAiImageDataUrl } from "@/lib/dev/mock-ai";
+import { isDevNoAiEnabled } from "@/lib/dev/preview";
 import { getTierImageDailyLimit } from "@/lib/plans/tier-limits";
 import { formatImageSrc } from "@/lib/utils";
 
@@ -72,6 +74,17 @@ export async function POST(req: NextRequest) {
       });
     }
     const { height, prompt, width } = parsed.data;
+    if (isDevNoAiEnabled()) {
+      const mockUrl = createDevNoAiImageDataUrl({
+        height,
+        modelId: parsed.data.model || "dev-no-ai",
+        prompt,
+        width,
+      });
+      return NextResponse.json({
+        data: [{ url: mockUrl }],
+      });
+    }
     const resolvedModel = await resolveCometImageModelForRequest({
       allowLegacyFallback: true,
       requestedModel: parsed.data.model,

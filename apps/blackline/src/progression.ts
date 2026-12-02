@@ -1,3 +1,4 @@
+import type { Collection } from '../lib/game/shop-catalog.js';
 import { normalizeWeaponProgress,weaponLevel } from '../lib/game/weapon-progress.js';
 import type { SkinId } from './skin-catalog.ts';
 import type { WeaponSpec } from './types.ts';
@@ -11,7 +12,7 @@ export const UPGRADES=[
   {id:'match-barrel' as const,name:'Canon de précision',level:7,description:'Portée +15 % · dispersion −10 %'},
 ];
 const integer=(v:unknown)=>Math.min(10_000_000,Math.max(0,Math.floor(Number.isFinite(Number(v))?Number(v):0)));
-export function normalizeProgress(value:unknown):ProgressBook {return normalizeWeaponProgress(value);}
+export function normalizeProgress(value:unknown,collection?:Collection):ProgressBook {return normalizeWeaponProgress(value,collection);}
 export function awardWeaponXP(book:ProgressBook,id:string,xp:number,kill=false,head=false){
   const state=book[id]??={xp:0,kills:0,headshots:0,equipped:[],progressVersion:2,power:0},oldLevel=weaponLevel(state.xp);
   state.xp=integer(state.xp+Math.max(0,xp));if(kill)state.kills=integer(state.kills+1);if(kill&&head)state.headshots=integer(state.headshots+1);

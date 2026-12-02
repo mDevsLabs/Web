@@ -13,6 +13,7 @@ import { TouchInput } from '../src/input.ts';
 
 test('le rechargement extrait, masque, réinsère le chargeur puis revient exactement au repos',()=>{
   for(const w of WEAPONS){
+    if(w.melee)continue;
     const gun=createWeapon(w,true),mag=gun.getObjectByName('magazine')!,hand=gun.getObjectByName('support-hand')!,bolt=gun.getObjectByName('charging-handle')!;
     const rests=[mag.position.clone(),hand.position.clone(),bolt.position.clone()];
     animateWeaponParts(gun,.35,0);assert.ok(mag.position.y<rests[0].y-.2);assert.ok(hand.position.y<rests[1].y);assert.equal(mag.visible,true);
@@ -64,8 +65,8 @@ function playerGame(){
 test('les automatiques utilisent une optique claire avec moins de zoom que le sniper, avec arme visible et optique ouverte',()=>{
   for(const w of WEAPONS){const {game,player}=playerGame();game.switchWeapon(w.id);game.aimDown=true;
     for(let i=0;i<40;i++)game.updatePlayer(1/60);
-    assert.equal(game.scoped(),true);assert.equal(game.gun.visible,true);assert.ok(Math.abs(game.camera.fov-game.aimFov())<1);
-    if((w.model??w.id)!=='dmr')assert.ok(w.zoom>WEAPONS[2].zoom*1.8);
+    assert.equal(game.scoped(),!w.melee);assert.equal(game.gun.visible,true);if(!w.melee)assert.ok(Math.abs(game.camera.fov-game.aimFov())<1);
+    if(w.id!=='dmr'&&w.id!=='marksman')assert.ok(w.zoom>WEAPONS[2].zoom*1.8);
     player.reloadTime=.5;game.updatePlayer(1/60);assert.equal(game.scoped(),false);assert.equal(game.gun.visible,true);
     game.aimDown=false;player.reloadTime=0;for(let i=0;i<40;i++)game.updatePlayer(1/60);assert.equal(game.gun.visible,true);assert.ok(game.camera.fov>83);
   }

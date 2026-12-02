@@ -3,9 +3,12 @@
 import {
   CheckIcon,
   ChevronDownIcon,
+  ChevronRightIcon,
+  GraduationCapIcon,
   LockIcon,
   SparklesIcon,
 } from "@mdevs/icons";
+import { Spinner } from "@mdevs/ui";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -65,23 +68,23 @@ function MenuDeroulantClasse({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className="flex w-full items-center justify-between gap-2 rounded-2xl border border-blue-200/80 bg-white/90 px-3.5 py-2.5 text-xs font-bold text-slate-800 shadow-xs transition-all hover:border-blue-400 hover:bg-blue-50/50 dark:border-blue-900/60 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+        className="flex min-h-11 w-full items-center justify-between gap-2 rounded-2xl border border-blue-200/80 bg-white/95 px-3.5 py-2 text-xs font-medium text-slate-800 shadow-xs transition-colors hover:border-blue-400 hover:bg-blue-50/50 sm:min-h-9 dark:border-blue-900/60 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
         disabled={desactive}
         type="button"
       >
         <span className="flex items-center gap-2 truncate">
-          <span className="text-slate-400 dark:text-slate-500">🎓</span>
+          <GraduationCapIcon className="size-3.5 shrink-0 text-slate-400 dark:text-slate-500" />
           <span className="truncate">
             {actif?.label ?? "Choisir la classe"}
           </span>
         </span>
         <ChevronDownIcon className="size-3.5 text-slate-400 shrink-0" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="max-h-80 w-56 rounded-2xl p-1.5 shadow-lg border-blue-100 dark:border-blue-950">
+      <DropdownMenuContent className="max-h-80 w-56 rounded-xl p-1 border-blue-100 dark:border-blue-950">
         {options.map((option) => (
           <DropdownMenuItem
             className={cn(
-              "cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold",
+              "cursor-pointer rounded-lg px-3 py-2 text-xs font-medium",
               option.id === valeur &&
                 "bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-300"
             )}
@@ -145,7 +148,7 @@ export function ParcoursQuizzly() {
     return (
       <div className="flex h-64 items-center justify-center p-8 text-sm text-slate-500">
         <div className="flex items-center gap-2">
-          <div className="size-4 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
+          <Spinner label="Chargement du parcours" />
           <span>Chargement du parcours…</span>
         </div>
       </div>
@@ -171,7 +174,7 @@ export function ParcoursQuizzly() {
           <div className="mx-auto flex size-14 items-center justify-center rounded-3xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-300">
             <SparklesIcon className="size-7" />
           </div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-xl font-semibold text-slate-900 dark:text-white">
             Quelle est votre classe ?
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -223,9 +226,9 @@ export function ParcoursQuizzly() {
             {data.subjects.map((entree) => (
               <button
                 className={cn(
-                  "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-all",
+                  "inline-flex min-h-10 shrink-0 touch-manipulation items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
                   entree.id === matiere?.id
-                    ? "bg-blue-600 text-white shadow-xs"
+                    ? "bg-blue-600 text-white"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
                 )}
                 key={entree.id}
@@ -242,9 +245,9 @@ export function ParcoursQuizzly() {
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         {/* Volet Latéral des Matières (Desktop - 3.5 / 12) */}
-        <aside className="sticky top-6 hidden max-h-[calc(100dvh-6rem)] shrink-0 flex-col gap-4 overflow-y-auto rounded-3xl border border-blue-100 bg-white p-4 shadow-sm shadow-blue-500/5 sm:flex lg:col-span-3 dark:border-blue-900/40 dark:bg-slate-900">
+        <aside className="sticky top-6 hidden max-h-[calc(100dvh-6rem)] shrink-0 flex-col gap-4 overflow-y-auto rounded-2xl border border-blue-100/90 bg-white p-4 shadow-xs sm:flex lg:col-span-3 dark:border-blue-900/40 dark:bg-slate-900">
           <div>
-            <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-slate-400">
               Ma classe
             </span>
             <MenuDeroulantClasse
@@ -261,7 +264,7 @@ export function ParcoursQuizzly() {
           </div>
 
           <div className="border-t border-slate-100 pt-3 dark:border-slate-800">
-            <span className="mb-2 block text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <span className="mb-2 block text-[11px] font-medium uppercase tracking-wider text-slate-400">
               Matières au programme
             </span>
             <nav aria-label="Matières" className="flex flex-col gap-1">
@@ -270,9 +273,9 @@ export function ParcoursQuizzly() {
                 return (
                   <button
                     className={cn(
-                      "group flex items-center justify-between rounded-2xl px-3 py-2.5 text-left text-xs font-bold transition-all",
+                      "group flex items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-medium transition-colors",
                       actif
-                        ? "bg-blue-50 text-blue-700 shadow-xs ring-1 ring-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:ring-blue-800"
+                        ? "bg-blue-50 text-blue-700 ring-1 ring-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:ring-blue-800"
                         : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200"
                     )}
                     key={entree.id}
@@ -284,9 +287,7 @@ export function ParcoursQuizzly() {
                       <span className="truncate">{entree.label}</span>
                     </div>
                     {actif && (
-                      <span className="text-blue-600 dark:text-blue-400">
-                        &gt;
-                      </span>
+                      <ChevronRightIcon className="size-3.5 shrink-0 text-blue-600 dark:text-blue-400" />
                     )}
                   </button>
                 );
@@ -310,12 +311,12 @@ export function ParcoursQuizzly() {
                 {/* En-tête du Chapitre */}
                 <div className="flex flex-col justify-between gap-4 border-b border-blue-100/80 pb-6 sm:flex-row sm:items-center dark:border-blue-900/30">
                   <div className="flex flex-col gap-1">
-                    <div className="flex items-center gap-2 text-xs font-bold text-blue-600 dark:text-blue-400">
+                    <div className="flex items-center gap-2 text-xs font-medium text-blue-600 dark:text-blue-400">
                       <span>{matiere.label}</span>
                       <span>›</span>
                       <span>Chapitre {chapIndex + 1}</span>
                     </div>
-                    <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+                    <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
                       {chapitre.title}
                     </h1>
                   </div>
@@ -342,7 +343,7 @@ export function ParcoursQuizzly() {
 
                     return (
                       <div className="flex flex-col gap-4" key={unite.id}>
-                        <h2 className="text-xs font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                        <h2 className="text-xs font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500">
                           {unite.title}
                         </h2>
 
@@ -360,12 +361,12 @@ export function ParcoursQuizzly() {
                                   {quiz.unlocked ? (
                                     <Link
                                       className={cn(
-                                        "relative flex size-16 items-center justify-center rounded-full text-base font-extrabold transition-all shadow-md",
+                                        "relative flex size-16 items-center justify-center rounded-full text-base font-semibold transition-all shadow-xs",
                                         quiz.passed
-                                          ? "border-2 border-emerald-500 bg-emerald-500 text-white shadow-emerald-500/20 hover:scale-105"
+                                          ? "border border-emerald-500 bg-emerald-500 text-white hover:scale-105"
                                           : estCourant
-                                            ? "border-3 border-blue-500 bg-blue-600 text-white shadow-lg shadow-blue-500/30 ring-4 ring-blue-500/20 q-float hover:scale-105"
-                                            : "border-2 border-blue-400 bg-blue-500 text-white shadow-blue-500/20 hover:scale-105"
+                                            ? "border-2 border-blue-500 bg-blue-600 text-white ring-4 ring-blue-500/15 q-float hover:scale-105"
+                                            : "border border-blue-400 bg-blue-500 text-white hover:scale-105"
                                       )}
                                       href={`/quizzly/quiz/${quiz.id}`}
                                       title={quiz.title}
@@ -378,14 +379,14 @@ export function ParcoursQuizzly() {
                                       )}
 
                                       {quiz.passed ? (
-                                        <CheckIcon className="size-6 stroke-[3]" />
+                                        <CheckIcon className="size-6" />
                                       ) : (
                                         <span>{quizIdx + 1}</span>
                                       )}
                                     </Link>
                                   ) : (
                                     <div
-                                      className="flex size-16 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-slate-400 shadow-inner dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-600"
+                                      className="flex size-16 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-slate-400 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-600"
                                       title={quiz.title}
                                     >
                                       <LockIcon className="size-5" />
@@ -393,7 +394,7 @@ export function ParcoursQuizzly() {
                                   )}
 
                                   {/* Titre de l'étape sous le nœud */}
-                                  <span className="mt-2.5 line-clamp-2 text-[11px] font-bold leading-tight text-slate-700 group-hover:text-blue-600 dark:text-slate-300 dark:group-hover:text-blue-400">
+                                  <span className="mt-2.5 line-clamp-2 text-[11px] font-medium leading-tight text-slate-700 group-hover:text-blue-600 dark:text-slate-300 dark:group-hover:text-blue-400">
                                     {quiz.title}
                                   </span>
                                 </li>

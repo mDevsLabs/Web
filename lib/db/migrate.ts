@@ -910,6 +910,20 @@ const runMigrate = async () => {
   } catch (error) {
     noteIgnoredStep(error);
   }
+  // Migration 0094 : autoriser le fournisseur Instabox ('mai-api') dans openrouter_models.
+  try {
+    await connection`
+      DO $$ BEGIN
+        IF to_regclass('public.openrouter_models') IS NOT NULL THEN
+          ALTER TABLE public.openrouter_models DROP CONSTRAINT IF EXISTS "openrouter_models_fournisseur_check";
+          ALTER TABLE public.openrouter_models ADD CONSTRAINT "openrouter_models_fournisseur_check"
+            CHECK ("fournisseur" IN ('openrouter', 'cometapi', 'mai-api'));
+        END IF;
+      END $$
+    `;
+  } catch (error) {
+    noteIgnoredStep(error);
+  }
   // Migration 0062 : préférences de recherche mAI Search. Elles sont lues à
   // chaque chargement de la page des paramètres ET par la route de
   // recherche : sans elles, la lecture des préférences échoue en 42703 et

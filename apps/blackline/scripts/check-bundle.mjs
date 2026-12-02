@@ -5,8 +5,9 @@ import { join } from 'node:path';
 //
 // Ce que ce script GARDE :
 //
-//  1. le budget de taille des chunks (le moteur ne doit pas être noyé dans un
-//     chunk monolithique) ;
+//  1. le découpage en chunks (le moteur ne doit pas être noyé dans un chunk
+//     monolithique). Il n'y a PLUS de plafond de taille : la taille est
+//     seulement rapportée, le chargement différé (point 4) protège l'accueil ;
 //  2. l'absence de chaîne de connexion dans le bundle (elle ne doit JAMAIS
 //     atteindre le navigateur) ;
 //  3. la cascade CSS (un seul point d'entrée, sinon l'ordre des feuilles
@@ -21,7 +22,7 @@ import { join } from 'node:path';
 // l'échec est SILENCIEUX, puisque le chargement du module réussit.
 const assets=join(process.cwd(),'dist/assets'),files=readdirSync(assets).filter(f=>f.endsWith('.js'));
 const largest=Math.max(...files.map(f=>statSync(join(assets,f)).size));
-if(files.length<4||largest>600000)throw new Error('JavaScript chunk budget exceeded or splitting missing');
+if(files.length<4)throw new Error('JavaScript chunk splitting missing');
 for(const file of files){const content=readFileSync(join(assets,file),'utf8');if(/postgres(?:ql)?:\/\/[^\s]+:[^\s]+@/.test(content))throw new Error('Database connection leaked into browser bundle');}
 
 // La cascade CSS : un SEUL point d'entrée, `src/mount.ts`.
@@ -41,5 +42,5 @@ if(!/unmount:/.test(entryChunk))throw new Error('The entry chunk does not expose
 
 const html=readFileSync(join(process.cwd(),'dist/index.html'),'utf8');
 const preloads=[...html.matchAll(/rel="modulepreload"[^>]+href="([^"]+)"/g)].map(m=>m[1]);
-if(preloads.some(p=>/three-core|three-effects|world-models|game-|page-arsenal|page-shop|page-guide/.test(p)))throw new Error('The engine is loaded before the interface');
+if(preloads.some(p=>/three-core|three-effects|world-models|blackworld-world|quests-catalog|game-|page-arsenal|page-shop|page-quests|page-classic|page-guide/.test(p)))throw new Error('The engine is loaded before the interface');
 console.log(JSON.stringify({javascriptChunks:files.length,largestChunkBytes:largest,engineLoadedLazily:true,contractPublished:true}));

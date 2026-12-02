@@ -923,7 +923,7 @@ export async function markdownToPdf(
   markdown: string,
   title?: string
 ): Promise<Uint8Array> {
-  const imported = (await import("pdfkit")) as {
+  const imported = (await import("pdfkit")) as unknown as {
     default?: new (options?: { margin?: number; size?: string }) => PdfDoc;
   };
   const Ctor =

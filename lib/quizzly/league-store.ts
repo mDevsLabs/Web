@@ -33,11 +33,18 @@ import {
   semaineSuivante,
   seuilsLigue,
 } from "@/lib/quizzly/leagues";
-import { jourParis, semaineIso } from "@/lib/quizzly/rules";
+import {
+  jourParis,
+  normaliserCosmetiques,
+  semaineIso,
+} from "@/lib/quizzly/rules";
 
 const VERROU = "quizzly-league";
 
 export type LigneClasse = {
+  equippedBadge: string | null;
+  equippedFrame: string | null;
+  equippedTitle: string | null;
   league: LeagueId;
   rank: number;
   totalXp: number;
@@ -279,6 +286,7 @@ export async function lireCohorte(
   const [lignes, profil] = await Promise.all([
     db
       .select({
+        cosmetics: quizzlyProfile.cosmetics,
         totalXp: quizzlyProfile.xp,
         userId: quizzlyLeagueSeat.userId,
         weeklyXp: quizzlyLeagueSeat.weeklyXp,
@@ -296,6 +304,12 @@ export async function lireCohorte(
       .limit(1),
   ]);
   const league = ligueOuBronze(siege.league);
+  const cosmetiquesParId = new Map(
+    lignes.map((ligne) => [
+      ligne.userId,
+      normaliserCosmetiques(ligne.cosmetics),
+    ])
+  );
   const membres: MembreCohorte[] = lignes.map((ligne) => ({
     league,
     shield: ligne.userId === userId && profil[0]?.leagueShieldWeek === weekKey,
@@ -307,13 +321,19 @@ export async function lireCohorte(
   return {
     clotureAt: clotureLigueParis(weekKey),
     league,
-    lignes: tries.map((ligne, index) => ({
-      league,
-      rank: index + 1,
-      totalXp: ligne.totalXp,
-      userId: ligne.userId,
-      weeklyXp: ligne.weeklyXp,
-    })),
+    lignes: tries.map((ligne, index) => {
+      const cos = cosmetiquesParId.get(ligne.userId);
+      return {
+        equippedBadge: cos?.equippedBadge ?? null,
+        equippedFrame: cos?.equippedFrame ?? null,
+        equippedTitle: cos?.equippedTitle ?? null,
+        league,
+        rank: index + 1,
+        totalXp: ligne.totalXp,
+        userId: ligne.userId,
+        weeklyXp: ligne.weeklyXp,
+      };
+    }),
     liguePrecedente: liguePrecedente(league),
     ligueSuivante: ligueSuivante(league),
     moi: seuilsLigue(membres, userId),

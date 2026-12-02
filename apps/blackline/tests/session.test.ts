@@ -16,13 +16,13 @@ function session(request:()=>unknown=()=>undefined,alive=true){
   return {g,states,notices};
 }
 test('les verres des trois viseurs 3D laissent voir le terrain au lieu de le masquer',()=>{
-  for(const w of WEAPONS){const gun=createWeapon(w,true),glass:T.Material[]=[];
+  for(const w of WEAPONS){if(w.melee)continue;const gun=createWeapon(w,true),glass:T.Material[]=[];
     gun.traverse(o=>{if(o instanceof T.Mesh&&!Array.isArray(o.material)&&o.material instanceof T.MeshPhysicalMaterial)glass.push(o.material);});
     assert.ok(glass.length>0);assert.ok(glass.every(m=>m.transparent&&m.opacity<.2&&!m.depthWrite));disposeModel(gun);
   }
 });
 test('le centre des trois optiques est ouvert : aucune plaque ni bouchon opaque sur l’axe',()=>{
-  for(const w of WEAPONS){const gun=createWeapon(w),height=w.id==='dmr'?.21:w.id==='pistol'?.16:.23;gun.updateMatrixWorld(true);
+  for(const w of WEAPONS){if(w.melee)continue;const gun=createWeapon(w),height=w.id==='dmr'||w.id==='marksman'?.21:w.id==='pistol'||w.id==='revolver'?.16:.23;gun.updateMatrixWorld(true);
     const ray=new T.Raycaster(new T.Vector3(0,height,.2),new T.Vector3(0,0,-1),0,.8);
     const opaque=ray.intersectObject(gun,true).filter(hit=>{const mat=(hit.object as T.Mesh).material;return !Array.isArray(mat)&&!mat.transparent;});
     assert.equal(opaque.length,0,`${w.name} : ouverture masquée`);disposeModel(gun);

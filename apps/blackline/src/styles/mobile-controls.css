@@ -2,10 +2,56 @@
 .touch-look-zone{position:absolute;inset:0 0 0 28%;pointer-events:auto;touch-action:none}
 .touch-button,.touch-weapon,.touch-joystick{pointer-events:auto;touch-action:none}
 .touch-button{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:50px;height:50px;padding:3px;border:1px solid #d9e4d865;border-radius:50%;background:#102119aa;color:#e4eddd;text-shadow:0 1px 4px #000;transition:background .1s,border-color .1s}
+.touch-button[hidden]{display:none!important}
 .touch-button .icon{width:21px;height:21px}
 .touch-button>span{font:7px 'Courier New',monospace;letter-spacing:.3px}
 .touch-button:active,.touch-weapon:active{transform:none}
 .touch-button.pressed,.touch-button.active,.touch-weapon.pressed,.touch-weapon.active{background:#526b31bf;border-color:var(--lime);color:#e8f5d6}
+.touch-drive-only{display:none!important}
+.hud.vehicle-active ~ .touch-controls .touch-fire,
+.hud.vehicle-active ~ .touch-controls .touch-aim,
+.hud.vehicle-active ~ .touch-controls .touch-reload,
+.hud.vehicle-active ~ .touch-controls .touch-crouch,
+.hud.vehicle-active ~ .touch-controls .touch-grenade,
+.hud.vehicle-active ~ .touch-controls .touch-melee,
+.hud.vehicle-active ~ .touch-controls .touch-weapons,
+.hud.tram-active ~ .touch-controls .touch-fire,
+.hud.tram-active ~ .touch-controls .touch-aim,
+.hud.tram-active ~ .touch-controls .touch-reload,
+.hud.tram-active ~ .touch-controls .touch-crouch,
+.hud.tram-active ~ .touch-controls .touch-grenade,
+.hud.tram-active ~ .touch-controls .touch-melee,
+.hud.tram-active ~ .touch-controls .touch-weapons,
+.hud.tram-active ~ .touch-controls .touch-sprint,
+.hud.tram-active ~ .touch-controls .touch-jump,
+.hud.tram-active ~ .touch-controls .touch-interact,
+.hud.tram-active ~ .touch-controls .auto-fire-status,
+.hud.tram-only-active ~ .touch-controls .touch-joystick,
+.hud.seated-active ~ .touch-controls .touch-fire,
+.hud.seated-active ~ .touch-controls .touch-aim,
+.hud.seated-active ~ .touch-controls .touch-reload,
+.hud.seated-active ~ .touch-controls .touch-crouch,
+.hud.seated-active ~ .touch-controls .touch-grenade,
+.hud.seated-active ~ .touch-controls .touch-melee,
+.hud.seated-active ~ .touch-controls .touch-weapons{display:none!important}
+.hud.tram-only-active ~ .touch-controls .touch-look-zone{inset:0 0 140px 0}
+.hud.vehicle-active ~ .touch-controls .touch-drive-only{display:flex!important}
+.hud.bus-active ~ .touch-controls .touch-drive-gas,
+.hud.bus-active ~ .touch-controls .touch-drive-brake,
+.hud.truck-active ~ .touch-controls .touch-drive-gas,
+.hud.truck-active ~ .touch-controls .touch-drive-brake{display:flex!important;bottom:136px}
+.touch-drive-gas{width:68px;height:78px;right:14px;bottom:18px;border-radius:14px;border:2px solid #9be68aa8;background:#1e3f22c9}
+.touch-drive-gas.pressed{background:#3f7a38e0;border-color:#d4f5b8}
+.touch-drive-brake{width:62px;height:68px;right:92px;bottom:18px;border-radius:14px;border:2px solid #f09572a6;background:#3e1d1bc9}
+.touch-drive-brake.pressed{background:#7d2e28e0;border-color:#ffc4b0}
+.touch-drive-horn{width:48px;height:48px;right:20px;bottom:108px;border-radius:12px;background:#1b2b34c9}
+.hud.vehicle-active ~ .touch-controls .touch-jump{right:98px;bottom:102px;width:52px;height:52px}
+.hud.vehicle-active ~ .touch-controls .touch-sprint{left:140px;bottom:26px;width:54px;height:54px;border-color:#f0c954a6}
+.hud.bw-dialogue-open ~ .touch-controls .touch-fire,
+.hud.bw-dialogue-open ~ .touch-controls .touch-aim,
+.hud.bw-dialogue-open ~ .touch-controls .touch-reload,
+.hud.bw-dialogue-open ~ .touch-controls .touch-melee,
+.hud.bw-dialogue-open ~ .touch-controls .touch-interact{opacity:.18;pointer-events:none}
 .touch-fire{width:76px;height:76px;right:14px;bottom:80px;border:2px solid #d3e6a4a6;background:#253d22a6}
 .touch-fire .icon{width:32px;height:32px}
 .touch-fire>span{font-size:10px;letter-spacing:1px}
@@ -21,10 +67,10 @@
 .joystick-knob{width:42px;height:42px;border:1px solid #e2eccfa0;border-radius:50%;background:#bdcdae40;box-shadow:0 2px 14px #00000033;pointer-events:none;will-change:transform}
 .touch-joystick.pressed .joystick-knob{background:#d8e8b878;border-color:var(--lime)}
 .touch-joystick>span{position:absolute;bottom:9px;font:7px 'Courier New',monospace;color:#dce8ce;pointer-events:none}
-.touch-toolbar{position:absolute;right:6px;top:6px;display:flex;gap:6px;pointer-events:none}
-.touch-toolbar .touch-button{position:relative;width:44px;height:44px;border-radius:7px;background:#142319c9}
-.touch-toolbar .icon{width:17px;height:17px}
-.touch-toolbar .touch-button>span{font-size:6px}
+.touch-toolbar{position:absolute;right:8px;top:8px;display:flex;gap:7px;pointer-events:none}
+.touch-toolbar .touch-button{position:relative;width:46px;height:46px;border-radius:10px;background:#142319d9}
+.touch-toolbar .icon{width:18px;height:18px}
+.touch-toolbar .touch-button>span{font-size:6.5px;font-weight:700}
 .touch-weapons{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:7px;pointer-events:none}
 .touch-weapon{width:44px;height:46px;border:1px solid #d4dfc85c;background:#102119a6;border-radius:6px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .touch-weapon>b{font:14px Blackline,Impact,sans-serif}

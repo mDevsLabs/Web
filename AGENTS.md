@@ -538,9 +538,11 @@ Cinq règles à ne pas contourner:
   composants étaient sur des sélecteurs nus.
 - **Le jeu ne touche jamais `<html>`**: ses classes et ses variables CSS
   passent par `apps/blackline/src/root.ts`, qui pointe sur la racine du jeu.
-- **L'âge n'est jamais persisté**: la confirmation PEGI 16 est demandée à
-  chaque lancement et vit dans l'état du composant. Ni base, ni
-  `localStorage`, ni cookie.
+- **La confirmation d'âge n'est jamais stockée sur le compte**: la question
+  PEGI 16 est reposée à chaque lancement par défaut. L'opt-out « Ne plus
+  demander » vit dans le `localStorage` de **l'appareil** (clé versionnée
+  `mai.blackline.age-confirmation`), jamais en base ni dans un cookie, et se
+  révoque depuis Paramètres → Applications → Blackline.
 - **La progression reste locale**: seuls les *réglages* sont partagés par
   compte (`BlacklineSettings`, migration 0064). Blackline a volontairement
   retiré la synchronisation en ligne.

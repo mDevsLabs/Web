@@ -26,7 +26,7 @@ const CARD_W = 1080;
 const CARD_H = 1350;
 const QR_BADGE_SIZE = 340;
 const QR_SIZE = 280;
-const FONT_STACK = '"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+const FONT_STACK = '"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 
 function loadImage(src: string | null | undefined, crossOrigin = false): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {

@@ -18,6 +18,8 @@ import {
   releaseWeeklySpeechQuota,
   reserveWeeklySpeechQuota,
 } from "@/lib/db/queries/generations";
+import { createDevNoAiAudioDataUrl } from "@/lib/dev/mock-ai";
+import { isDevNoAiEnabled } from "@/lib/dev/preview";
 import { getTierSpeechWeeklyLimit } from "@/lib/plans/tier-limits";
 
 // Cœur de synthèse vocale, extrait de l'outil du Chat
@@ -70,6 +72,19 @@ export async function generateAudioViaMai(params: {
     }
     if (!text.trim()) {
       return { error: "Le texte à synthétiser est obligatoire." };
+    }
+
+    if (isDevNoAiEnabled()) {
+      const audioUrl = createDevNoAiAudioDataUrl();
+      params.onAudio?.(audioUrl);
+      return {
+        audio_url: audioUrl,
+        character_count: text.length,
+        model: params.request.model || "dev-no-ai",
+        text,
+        tokens_used: 0,
+        voice: params.request.voice || "alloy",
+      };
     }
 
     const openRouterApiKey = process.env.OPENROUTER_API_KEY;

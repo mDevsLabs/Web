@@ -5,6 +5,7 @@ import { getLanguageModel } from "@/lib/ai/providers";
 import { createReasoningDetailsSink } from "@/lib/ai/reasoning-details";
 import {
   getModelCapabilitiesFor,
+  isModelAllowedForTier,
   resolveReasoningEffort,
 } from "@/lib/ai/registry";
 import { MAI_SERVER_DIFFICULTIES_MESSAGE } from "@/lib/ai/server-error-message";
@@ -187,7 +188,24 @@ export async function POST(request: Request) {
         : getPluginInstallationsByUserId({ userId: ctx.userId }),
       fetchUserModels(ctx.maiUser),
     ]);
-    const modelCapabilities = getModelCapabilitiesFor(ctx.chatModel, models);
+    const requestedCatalogModel = models.find(
+      (candidate) =>
+        candidate.id === ctx.chatModel ||
+        candidate.id.toLowerCase() === ctx.chatModel.toLowerCase()
+    );
+    if (
+      !isModelAllowedForTier(ctx.chatModel, ctx.maiUser.tier, {
+        fournisseur: requestedCatalogModel?.fournisseur,
+        isFree: requestedCatalogModel?.isFree,
+      })
+    ) {
+      return errorResponse("model_access_denied", {
+        message:
+          "Ce modèle est réservé aux forfaits mAI Plus, Pro et Max. Passez à un forfait supérieur ou choisissez un modèle gratuit.",
+      });
+    }
+    const effectiveModelId = requestedCatalogModel?.id ?? ctx.chatModel;
+    const modelCapabilities = getModelCapabilitiesFor(effectiveModelId, models);
     const toolsSupported = modelCapabilities.tools;
     const reasoningSupported = modelCapabilities.reasoning;
     const resolvedReasoning = resolveReasoningEffort({
@@ -243,8 +261,9 @@ export async function POST(request: Request) {
     const reasoningSink = createReasoningDetailsSink();
     let model: ReturnType<typeof getLanguageModel>;
     try {
-      model = getLanguageModel(ctx.chatModel, {
+      model = getLanguageModel(effectiveModelId, {
         apiKey: ctx.userApiKey,
+        fournisseur: requestedCatalogModel?.fournisseur ?? null,
         reasoningSink,
         sessionToken: ctx.sessionToken,
         userId: ctx.maiUser.id,

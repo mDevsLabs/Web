@@ -86,7 +86,7 @@ export function PillSwitcher<T extends string>({
     <div
       aria-label={ariaLabel}
       className={cn(
-        "relative inline-flex items-center rounded-full border border-border/40 bg-muted/50 p-1 shadow-inner",
+        "md-root relative inline-flex items-center rounded-full border border-border/50 bg-muted/45 p-1",
         size === "sm" ? "gap-0.5" : "gap-1",
         className
       )}
@@ -100,7 +100,7 @@ export function PillSwitcher<T extends string>({
           <button
             aria-selected={isActive}
             className={cn(
-              "relative cursor-pointer rounded-full font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+              "relative cursor-pointer rounded-full font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
               size === "sm"
                 ? "px-3 py-1 text-xs"
                 : "px-5 py-1.5 text-sm sm:px-7 sm:py-2",
@@ -118,7 +118,7 @@ export function PillSwitcher<T extends string>({
             {isActive ? (
               <motion.span
                 aria-hidden
-                className="absolute inset-0 rounded-full border border-border/50 bg-background shadow-sm"
+                className="absolute inset-0 rounded-full border border-border/50 bg-background"
                 layoutId={layoutId}
                 transition={{ damping: 26, stiffness: 380, type: "spring" }}
               />

@@ -42,8 +42,29 @@ const FEATURED_MAI_MODEL_IDS = [
   ...MAI_2_MODEL_IDS,
 ] as const;
 
+/**
+ * Ordre d'affichage des modèles locaux hébergés sur Instabox dans le groupe mAI
+ * (toujours après mAI-2.5 et mAI-2, sans label Recommandé).
+ */
+const INSTABOX_MAI_DISPLAY_ORDER = [
+  "mai-1.5-opal",
+  "mai-1.5-apex",
+  "mai-1.5-light",
+  "mai-1.2-opal",
+  "mai-1.2-apex",
+  "mai-1.2-light",
+  "mai-1",
+  "mai-1-light",
+] as const;
+
 function stripMaiPrefix(modelId: string): string {
   return (modelId || "").toLowerCase().replace(/^mdevslabs\//, "");
+}
+
+function instaboxMaiRank(modelId: string): number {
+  const id = stripMaiPrefix(modelId);
+  const index = (INSTABOX_MAI_DISPLAY_ORDER as readonly string[]).indexOf(id);
+  return index === -1 ? Number.MAX_SAFE_INTEGER : index;
 }
 
 /**
@@ -118,6 +139,7 @@ export function sortModelsForDisplay(models: SharedModel[]): SharedModel[] {
   }
 
   featured.sort((a, b) => featuredMaiRank(a.id) - featuredMaiRank(b.id));
+  autresMai.sort((a, b) => instaboxMaiRank(a.id) - instaboxMaiRank(b.id));
 
   return [...featured, ...autresMai, ...tiers];
 }

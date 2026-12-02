@@ -1,114 +1,36 @@
+import {
+  KeyboardIcon,
+  MonitorIcon,
+  MoreVerticalIcon,
+  PlayIcon,
+  SearchIcon,
+  SquareTerminalIcon,
+  SunIcon,
+  TerminalIcon,
+} from "@mdevs/icons";
+
 export function IconAppearanceNav() {
-  return (
-    <svg
-      aria-hidden
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <circle cx="12" cy="12" r="4" />
-      <path
-        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
+  return <SunIcon aria-hidden size={16} />;
 }
 
 export function IconTerminalNav() {
-  return (
-    <svg
-      aria-hidden
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <rect height="16" rx="2.5" width="18" x="3" y="4" />
-      <path
-        d="M7 9l3 3-3 3M12 15h5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <TerminalIcon aria-hidden size={16} />;
 }
 
 export function IconHotkeysNav() {
-  return (
-    <svg
-      aria-hidden
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <rect height="14" rx="2" width="20" x="2" y="5" />
-      <path d="M6 9h4M14 9h4M6 13h2M10 13h8M6 17h6" strokeLinecap="round" />
-    </svg>
-  );
+  return <KeyboardIcon aria-hidden size={16} />;
 }
 
 export function IconSearchSmall() {
-  return (
-    <svg
-      aria-hidden
-      fill="none"
-      height="14"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="14"
-    >
-      <circle cx="11" cy="11" r="7" />
-      <path d="M21 21l-4.3-4.3" strokeLinecap="round" />
-    </svg>
-  );
+  return <SearchIcon aria-hidden size={14} />;
 }
 
 export function IconProfileTerminal() {
-  return (
-    <svg
-      aria-hidden
-      fill="none"
-      height="18"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      viewBox="0 0 24 24"
-      width="18"
-    >
-      <rect height="14" rx="2.2" width="16" x="4" y="5" />
-      <path
-        d="M8 10l2.6 2.2L8 14.4M12.6 14.5H16"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <SquareTerminalIcon aria-hidden size={18} />;
 }
 
 export function IconProfileMonitor() {
-  return (
-    <svg
-      aria-hidden
-      fill="none"
-      height="18"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      viewBox="0 0 24 24"
-      width="18"
-    >
-      <rect height="11" rx="2.2" width="16" x="4" y="5" />
-      <path d="M9 19h6M12 16v3" strokeLinecap="round" />
-    </svg>
-  );
+  return <MonitorIcon aria-hidden size={18} />;
 }
 
 export function IconProfileWindows() {
@@ -159,31 +81,9 @@ export function IconProfileBash() {
 }
 
 export function IconPlaySmall() {
-  return (
-    <svg
-      aria-hidden
-      fill="currentColor"
-      height="16"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <path d="M8 6.5v11l9-5.5z" />
-    </svg>
-  );
+  return <PlayIcon aria-hidden size={16} />;
 }
 
 export function IconMoreVerticalSmall() {
-  return (
-    <svg
-      aria-hidden
-      fill="currentColor"
-      height="16"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <circle cx="12" cy="5" r="1.9" />
-      <circle cx="12" cy="12" r="1.9" />
-      <circle cx="12" cy="19" r="1.9" />
-    </svg>
-  );
+  return <MoreVerticalIcon aria-hidden size={16} />;
 }

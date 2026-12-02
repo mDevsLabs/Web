@@ -1,6 +1,7 @@
 "use client";
 
 import { AlertTriangleIcon } from "@mdevs/icons";
+import { Button, Textarea } from "@mdevs/ui";
 import { type FormEvent, useState } from "react";
 import {
   Dialog,
@@ -77,12 +78,14 @@ export function FormulaireSignalement({
       ) : (
         <Dialog onOpenChange={setOuvert} open={ouvert}>
           <DialogTrigger asChild>
-            <button
-              className="chip min-h-11 w-fit touch-manipulation sm:min-h-0"
+            <Button
+              className="min-h-11 w-fit touch-manipulation rounded-full sm:min-h-9"
+              size="sm"
               type="button"
+              variant="outline"
             >
               Signaler
-            </button>
+            </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
@@ -104,8 +107,8 @@ export function FormulaireSignalement({
             >
               <label className="flex flex-col gap-1 text-xs text-muted-foreground">
                 Question {questionNumber} · {subjectLabel}
-                <textarea
-                  className="field-input min-h-20 w-full px-3 py-2 text-sm text-foreground"
+                <Textarea
+                  className="min-h-20 w-full px-3 py-2 text-sm text-foreground"
                   maxLength={1000}
                   onChange={(event) => setMessage(event.target.value)}
                   placeholder="Décrivez ce qui est incorrect."
@@ -117,13 +120,15 @@ export function FormulaireSignalement({
                 <p className="text-xs text-destructive">{erreur}</p>
               ) : null}
               <DialogFooter>
-                <button
-                  className="w-fit rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background disabled:opacity-40"
+                <Button
+                  className="min-h-11 w-fit rounded-full px-4 sm:min-h-9"
                   disabled={envoi || message.trim().length === 0}
+                  size="sm"
                   type="submit"
+                  variant="solid"
                 >
                   {envoi ? "Envoi…" : "Envoyer le signalement"}
-                </button>
+                </Button>
               </DialogFooter>
             </form>
           </DialogContent>

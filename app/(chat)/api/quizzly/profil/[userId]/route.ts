@@ -89,7 +89,9 @@ export async function GET(
       {
         avatarUrl: portrait?.avatarUrl ?? null,
         displayName: portrait?.displayName ?? "Élève",
+        equippedBadge: cosmetiques.equippedBadge ?? null,
         equippedFrame: cosmetiques.equippedFrame,
+        equippedTitle: cosmetiques.equippedTitle ?? null,
         isMe: userId === session.userId,
         league: ligueOuBronze(profil.league),
         niveau: niveau.niveau,

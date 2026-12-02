@@ -181,12 +181,17 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
               <p className="text-slate-600 text-base mt-2 max-w-xl">
                 {model.tagline}
               </p>
-              {isCloud && (
+              {(isCloud || model.cloudAccess) && (
                 <p className="text-slate-500 text-xs mt-1.5">
                   {model.releaseDate.split("/").length === 2
                     ? `Sortie en ${model.releaseDate}`
                     : `Sortie le ${model.releaseDate}`}{" "}
-                  · Exécution cloud sur la plateforme mAI
+                  ·{" "}
+                  {isCloud
+                    ? "Exécution cloud sur la plateforme mAI"
+                    : model.cloudAccess === "free"
+                      ? "Exécution locale (Ollama) et cloud Instabox (Gratuit)"
+                      : "Exécution locale (Ollama) et cloud Instabox (Plus, Pro, Max)"}
                 </p>
               )}
             </div>
@@ -323,9 +328,39 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
         </div>
       )}
 
-      {/* ─── Modèles locaux : installation & intégrations ─────────────────── */}
+      {/* ─── Modèles locaux : disponibilité cloud Instabox + installation ──── */}
       {!isCloud && (
         <>
+          {model.cloudAccess && (
+            <div className="bg-gradient-to-br from-slate-900 via-slate-950 to-blue-950 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden border border-slate-800">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-3 rounded-xl bg-sky-500/20 text-sky-400 border border-sky-500/30">
+                    <Cloud className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h2 className="text-xl font-bold">
+                      Disponible dans le cloud sur Instabox
+                    </h2>
+                    <p className="text-xs text-slate-400">
+                      {model.cloudAccess === "free"
+                        ? "Inclus gratuitement pour tous les utilisateurs (label Gratuit) directement dans mAI Web."
+                        : "Réservé aux forfaits Plus, Pro et Max directement dans mAI Web — aucune installation locale requise."}
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition-all self-start md:self-center"
+                  href="/"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Utiliser dans mAI Web
+                </a>
+              </div>
+            </div>
+          )}
+
           <div className="bg-gradient-to-br from-slate-900 via-slate-950 to-blue-950 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden border border-slate-800">
             <div className="flex items-center gap-3 mb-4">
               <div className="p-3 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-500/30">

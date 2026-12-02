@@ -2987,6 +2987,96 @@ export const blacklineSettings = pgTable("BlacklineSettings", {
 
 export type BlacklineSettings = InferSelectModel<typeof blacklineSettings>;
 
+// Catalogue persistant de la boutique BlackWorld / BlackLine (migration 0095).
+// Centralise tous les articles (catalogue initial + ajouts via `scripts/admin.ts`).
+export const blackworldShopItem = pgTable("BlackworldShopItem", {
+  color: varchar("color", { length: 16 }).notNull().default("#9fb4bd"),
+  createdAt: timestamp("createdAt").notNull().defaultNow(),
+  description: varchar("description", { length: 320 }).notNull(),
+  id: varchar("id", { length: 64 }).primaryKey(),
+  isActive: boolean("isActive").notNull().default(true),
+  kind: varchar("kind", { length: 20 }).notNull(),
+  metadata: jsonb("metadata")
+    .$type<Record<string, unknown>>()
+    .notNull()
+    .default({}),
+  name: varchar("name", { length: 80 }).notNull(),
+  price: integer("price").notNull(),
+  rarity: varchar("rarity", { length: 24 }).notNull().default("STANDARD"),
+  source: varchar("source", { length: 16 }).notNull().default("admin"),
+  subtitle: varchar("subtitle", { length: 120 }).notNull(),
+  target: varchar("target", { length: 64 }).notNull(),
+});
+
+export type BlackworldShopItem = InferSelectModel<typeof blackworldShopItem>;
+
+// Paliers personnalisés ou mensuels du BlackWorld Pass (migration 0095).
+// Clé composite `(monthKey, tier)` pour 50 étapes par mois (150 BW chacune).
+export const blackworldPassTier = pgTable(
+  "BlackworldPassTier",
+  {
+    boostDurationMin: integer("boostDurationMin").notNull().default(30),
+    boostKind: varchar("boostKind", { length: 24 }).notNull(),
+    boostLabel: varchar("boostLabel", { length: 80 }).notNull(),
+    boostValue: integer("boostValue").notNull().default(15),
+    color: varchar("color", { length: 16 }).notNull().default("#52e6c8"),
+    costBw: integer("costBw").notNull().default(150),
+    createdAt: timestamp("createdAt").notNull().defaultNow(),
+    metadata: jsonb("metadata")
+      .$type<Record<string, unknown>>()
+      .notNull()
+      .default({}),
+    monthKey: varchar("monthKey", { length: 7 }).notNull(),
+    rewardDescription: varchar("rewardDescription", { length: 240 }).notNull(),
+    rewardKind: varchar("rewardKind", { length: 24 }).notNull(),
+    rewardName: varchar("rewardName", { length: 80 }).notNull(),
+    rewardTarget: varchar("rewardTarget", { length: 64 }).notNull(),
+    tier: integer("tier").notNull(),
+  },
+  (table) => [
+    primaryKey({
+      columns: [table.monthKey, table.tier],
+      name: "BlackworldPassTier_pkey",
+    }),
+  ]
+);
+
+export type BlackworldPassTier = InferSelectModel<typeof blackworldPassTier>;
+
+export type BlackworldActiveBoostRecord = {
+  expiresAt: string;
+  id: string;
+  kind: string;
+  label: string;
+  value: number;
+};
+
+// Progression mensuelle d'un compte sur le BlackWorld Pass (migration 0095).
+// La clé composite `(userId, monthKey)` assure la réinitialisation chaque mois.
+export const blackworldPassProgress = pgTable(
+  "BlackworldPassProgress",
+  {
+    activeBoosts: jsonb("activeBoosts")
+      .$type<BlackworldActiveBoostRecord[]>()
+      .notNull()
+      .default([]),
+    claimedTiers: jsonb("claimedTiers").$type<number[]>().notNull().default([]),
+    monthKey: varchar("monthKey", { length: 7 }).notNull(),
+    updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+    userId: text("userId").notNull(),
+  },
+  (table) => [
+    primaryKey({
+      columns: [table.userId, table.monthKey],
+      name: "BlackworldPassProgress_pkey",
+    }),
+  ]
+);
+
+export type BlackworldPassProgress = InferSelectModel<
+  typeof blackworldPassProgress
+>;
+
 // ─────────────────────────────────────────────
 // QUIZZLY (migration 0073) : parcours, cœurs, série et quêtes
 // ─────────────────────────────────────────────
@@ -3029,16 +3119,21 @@ export const quizzlyProfile = pgTable("QuizzlyProfile", {
 
 export type QuizzlyProfile = InferSelectModel<typeof quizzlyProfile>;
 
-// Catalogue persistant de la boutique Quizzly (migration 0082). Le catalogue
-// statique de `lib/quizzly/shop.ts` reste la base ; cette table porte les
-// articles et offres ajoutés par `scripts/admin.ts`, sans redéploiement.
+// Catalogue persistant de la boutique Quizzly (migrations 0082 & 0095).
+// Contient désormais le catalogue complet (articles initiaux migrés + ajouts
+// réalisés via `scripts/admin.ts`).
 export const quizzlyShopItem = pgTable("QuizzlyShopItem", {
+  boostMs: integer("boostMs"),
   createdAt: timestamp("createdAt").notNull().defaultNow(),
   description: varchar("description", { length: 300 }).notNull(),
+  freezeAmount: integer("freezeAmount"),
+  heartsAmount: integer("heartsAmount"),
   id: varchar("id", { length: 40 }).primaryKey(),
+  isActive: boolean("isActive").notNull().default(true),
   kind: varchar("kind", { length: 12 }).notNull(),
   label: varchar("label", { length: 60 }).notNull(),
   price: integer("price").notNull().default(0),
+  source: varchar("source", { length: 16 }).notNull().default("admin"),
 });
 
 export type QuizzlyShopItem = InferSelectModel<typeof quizzlyShopItem>;

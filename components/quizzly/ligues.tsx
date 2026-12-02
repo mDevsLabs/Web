@@ -4,17 +4,18 @@ import {
   CheckIcon,
   FlameIcon,
   HeartIcon,
-  SparklesIcon,
+  ShieldIcon,
   TrophyIcon,
-  XIcon,
   ZapIcon,
 } from "@mdevs/icons";
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { Badge, Button, Dialog, Spinner } from "@mdevs/ui";
+import { motion } from "framer-motion";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { IconeClasse, IconeLigue, nomLigue } from "@/components/quizzly/icones";
 import { BarreNiveau } from "@/components/quizzly/niveau";
+import { InsigneQuizzly } from "@/components/quizzly/vignettes";
 import {
   ECHELLE_LIGUES,
   estLigue,
@@ -22,13 +23,16 @@ import {
   type SeuilsLigue,
 } from "@/lib/quizzly/leagues";
 import { libelleAnnee, type SchoolYear } from "@/lib/quizzly/program";
-import { classeCadre } from "@/lib/quizzly/shop";
+import { classeCadre, libelleArticle } from "@/lib/quizzly/shop";
 import { playClickSound, playFanfareSound } from "@/lib/quizzly/sound-effects";
 import { cn, fetcher } from "@/lib/utils";
 
 type Ligne = {
   avatarUrl: string | null;
   displayName: string;
+  equippedBadge?: string | null;
+  equippedFrame?: string | null;
+  equippedTitle?: string | null;
   me: boolean;
   rank: number;
   userId: string;
@@ -86,7 +90,9 @@ function formaterCloture(iso: string): string {
 type ProfilPublic = {
   avatarUrl: string | null;
   displayName: string;
+  equippedBadge?: string | null;
   equippedFrame: string | null;
+  equippedTitle?: string | null;
   isMe: boolean;
   league: LeagueId;
   niveau: number;
@@ -103,14 +109,16 @@ type ProfilPublic = {
 };
 
 function ModalActiviteJoueur({
+  container,
   onClose,
   userId,
 }: {
+  container: HTMLElement | null;
   onClose: () => void;
-  userId: string;
+  userId: string | null;
 }) {
   const { data: profil, isLoading } = useSWR<ProfilPublic>(
-    `/api/quizzly/profil/${userId}`,
+    userId ? `/api/quizzly/profil/${userId}` : null,
     fetcher
   );
   const [encourage, setEncourage] = useState(false);
@@ -119,7 +127,7 @@ function ModalActiviteJoueur({
     playFanfareSound();
     setEncourage(true);
     toast.success(
-      `Encouragement envoyé à ${profil?.displayName || "l'élève"} ! 🎉`,
+      `Encouragement envoyé à ${profil?.displayName || "l'élève"} !`,
       {
         description: "Votre message de soutien a été transmis avec succès.",
       }
@@ -127,33 +135,23 @@ function ModalActiviteJoueur({
   }
 
   return (
-    <div
-      aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-      role="dialog"
+    <Dialog
+      closeLabel="Fermer"
+      container={container}
+      onOpenChange={(open) => {
+        if (!open) {
+          playClickSound();
+          setEncourage(false);
+          onClose();
+        }
+      }}
+      open={Boolean(userId)}
+      title={profil?.displayName ?? "Activité de l'élève"}
     >
-      <motion.div
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        className="surface-quizzly-card relative flex w-full max-w-md flex-col gap-5 rounded-3xl border border-q-border/40 bg-card p-6 shadow-2xl"
-        exit={{ opacity: 0, scale: 0.95, y: 10 }}
-        initial={{ opacity: 0, scale: 0.95, y: 10 }}
-        transition={{ duration: 0.2 }}
-      >
-        <button
-          aria-label="Fermer"
-          className="absolute top-4 right-4 rounded-full p-2 text-muted-foreground hover:bg-q-level/10 hover:text-foreground transition-colors"
-          onClick={() => {
-            playClickSound();
-            onClose();
-          }}
-          type="button"
-        >
-          <XIcon className="size-5" />
-        </button>
-
+      <div className="flex flex-col gap-5 pt-2">
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center py-12 gap-3">
-            <SparklesIcon className="size-8 text-q-level animate-spin" />
+          <div className="flex flex-col items-center justify-center gap-3 py-10">
+            <Spinner label="Chargement de l'activité" />
             <p className="text-sm text-muted-foreground">
               Chargement de l'activité…
             </p>
@@ -175,7 +173,7 @@ function ModalActiviteJoueur({
               ) : (
                 <div
                   className={cn(
-                    "flex size-16 items-center justify-center rounded-full bg-q-level/15 text-xl font-bold text-q-level shrink-0 ring-2 ring-q-border/40",
+                    "flex size-16 items-center justify-center rounded-full bg-q-level/15 text-xl font-medium text-q-level shrink-0 ring-2 ring-q-border/40",
                     classeCadre(profil.equippedFrame)
                   )}
                 >
@@ -184,20 +182,32 @@ function ModalActiviteJoueur({
               )}
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <h3 className="truncate text-lg font-bold text-foreground">
+                  <span className="truncate text-base font-semibold text-foreground">
                     {profil.displayName}
-                  </h3>
+                  </span>
+                  <InsigneQuizzly id={profil.equippedBadge} />
                   {profil.isMe && (
-                    <span className="rounded-full bg-q-level/20 px-2 py-0.5 text-[10px] font-bold text-q-level">
+                    <Badge
+                      className="bg-q-level/15 text-[10px] text-q-level"
+                      tone="accent"
+                    >
                       Vous
-                    </span>
+                    </Badge>
                   )}
                 </div>
+                {profil.equippedTitle ? (
+                  <Badge
+                    className="mt-1 bg-q-level/12 text-[11px] text-q-level"
+                    tone="accent"
+                  >
+                    {libelleArticle(profil.equippedTitle)}
+                  </Badge>
+                ) : null}
                 <p className="truncate text-xs text-muted-foreground">
                   {profil.username ? `@${profil.username}` : "Élève Quizzly"}
                 </p>
-                <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-q-level">
-                  <IconeLigue className="size-3.5" league={profil.league} />
+                <div className="mt-1 flex items-center gap-1.5 text-xs font-medium text-q-level">
+                  <IconeLigue className="size-4" league={profil.league} />
                   <span>Ligue {nomLigue(profil.league)}</span>
                 </div>
               </div>
@@ -218,7 +228,7 @@ function ModalActiviteJoueur({
                 <span className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
                   <ZapIcon className="size-3.5 text-q-level" /> XP Semaine
                 </span>
-                <span className="text-base font-bold text-foreground">
+                <span className="text-base font-semibold text-foreground">
                   {profil.weeklyXp.toLocaleString("fr-FR")} XP
                 </span>
               </div>
@@ -227,7 +237,7 @@ function ModalActiviteJoueur({
                 <span className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
                   <TrophyIcon className="size-3.5 text-amber-500" /> XP Totale
                 </span>
-                <span className="text-base font-bold text-foreground">
+                <span className="text-base font-semibold text-foreground">
                   {profil.xp.toLocaleString("fr-FR")} XP
                 </span>
               </div>
@@ -237,7 +247,7 @@ function ModalActiviteJoueur({
                   <FlameIcon className="size-3.5 text-orange-500" /> Série en
                   cours
                 </span>
-                <span className="text-base font-bold text-foreground">
+                <span className="text-base font-semibold text-foreground">
                   {profil.streakCount} jour{profil.streakCount > 1 ? "s" : ""}
                 </span>
                 <span className="text-[10px] text-muted-foreground">
@@ -250,7 +260,7 @@ function ModalActiviteJoueur({
                   <CheckIcon className="size-3.5 text-emerald-500" /> Quiz
                   validés
                 </span>
-                <span className="text-base font-bold text-foreground">
+                <span className="text-base font-semibold text-foreground">
                   {profil.quizzesPassedCount}
                 </span>
                 <div className="flex items-center gap-1 text-[10px] text-muted-foreground truncate">
@@ -264,16 +274,18 @@ function ModalActiviteJoueur({
 
             {/* Action d'encouragement */}
             {!profil.isMe && (
-              <button
+              <Button
                 className={cn(
-                  "flex items-center justify-center gap-2 rounded-2xl py-3 px-4 text-sm font-bold shadow-md transition-all active:scale-[0.98]",
+                  "min-h-11 w-full rounded-xl text-sm font-medium",
                   encourage
                     ? "bg-emerald-600 text-white cursor-default"
                     : "bg-q-level text-q-on hover:opacity-90"
                 )}
                 disabled={encourage}
                 onClick={envoyerEncouragement}
+                size="md"
                 type="button"
+                variant="solid"
               >
                 {encourage ? (
                   <>
@@ -283,10 +295,10 @@ function ModalActiviteJoueur({
                 ) : (
                   <>
                     <HeartIcon className="size-4 fill-current" />
-                    Envoyer un encouragement 👏
+                    Envoyer un encouragement
                   </>
                 )}
-              </button>
+              </Button>
             )}
           </>
         ) : (
@@ -294,8 +306,8 @@ function ModalActiviteJoueur({
             Impossible de charger le profil de cet élève.
           </div>
         )}
-      </motion.div>
-    </div>
+      </div>
+    </Dialog>
   );
 }
 
@@ -338,28 +350,35 @@ function CartePosition({ classement }: { classement: Classement }) {
         )
       : null;
   return (
-    <div className="surface-quizzly-card rounded-3xl border border-q-border/40 bg-card p-5 shadow-sm">
+    <div className="surface-quizzly-card p-5">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-bold text-foreground">
+          <p className="text-sm font-semibold text-foreground">
             {moi.rang}ᵉ sur {moi.taille}
           </p>
           <p className="text-xs text-muted-foreground">
             {moi.xpMoi.toLocaleString("fr-FR")} XP cette semaine
           </p>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {classement.shieldActif && (
-            <span className="rounded-full bg-info/15 px-2.5 py-0.5 text-[11px] font-bold text-info">
-              🛡 Bouclier actif
-            </span>
+            <Badge
+              className="inline-flex items-center gap-1 text-[11px] text-info"
+              tone="accent"
+            >
+              <ShieldIcon className="size-3" />
+              <span>Bouclier actif</span>
+            </Badge>
           )}
-          <span className="rounded-full bg-q-level/15 px-2.5 py-0.5 text-[11px] font-bold text-q-level">
+          <Badge
+            className="bg-q-level/15 text-[11px] text-q-level"
+            tone="accent"
+          >
             Objectif : {viseur}
-          </span>
+          </Badge>
         </div>
       </div>
-      <p className="mt-2 text-xs font-semibold text-foreground">{ligneEcart}</p>
+      <p className="mt-2 text-xs font-medium text-foreground">{ligneEcart}</p>
       {progression !== null && (
         <div className="mt-3">
           <div className="h-2 overflow-hidden rounded-full bg-muted">
@@ -383,7 +402,7 @@ function CartePosition({ classement }: { classement: Classement }) {
         peutDescendre &&
         moi.dansZoneRelagation &&
         !classement.shieldActif && (
-          <p className="mt-2 rounded-2xl border border-destructive/20 bg-destructive/5 px-3 py-2 text-[11px] font-semibold text-destructive">
+          <p className="mt-2 rounded-2xl border border-destructive/20 bg-destructive/5 px-3 py-2 text-[11px] font-medium text-destructive">
             Dernier sprint conseillé : une victoire de quiz suffit souvent à
             remonter.
           </p>
@@ -393,6 +412,7 @@ function CartePosition({ classement }: { classement: Classement }) {
 }
 
 export function LiguesQuizzly() {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const { data, error, isLoading } = useSWR<Classement>(
     "/api/quizzly/ligues",
     fetcher
@@ -404,8 +424,8 @@ export function LiguesQuizzly() {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center p-12 gap-3 text-muted-foreground">
-        <SparklesIcon className="size-8 text-q-level animate-spin" />
+      <div className="flex flex-col items-center justify-center gap-3 p-12 text-muted-foreground">
+        <Spinner label="Chargement de la ligue" />
         <p className="text-sm">Chargement de la ligue…</p>
       </div>
     );
@@ -420,20 +440,23 @@ export function LiguesQuizzly() {
   }
 
   return (
-    <section className="mx-auto flex max-w-xl flex-col gap-5 p-4 sm:p-6">
+    <section
+      className="mx-auto flex max-w-xl flex-col gap-5 p-4 sm:p-6"
+      ref={sectionRef}
+    >
       {/* En-tête de ligue */}
-      <div className="surface-quizzly-card flex items-center gap-4 rounded-3xl border border-q-border/40 bg-card p-5 shadow-sm">
-        <div className="flex size-14 items-center justify-center rounded-2xl bg-q-level/10 ring-2 ring-q-border/30 shrink-0">
-          <IconeLigue className="size-9" league={data.league} />
+      <div className="surface-quizzly-card flex items-center gap-4 p-5">
+        <div className="flex size-14 items-center justify-center rounded-2xl bg-q-level/10 ring-1 ring-q-border/30 shrink-0">
+          <IconeLigue className="size-10" league={data.league} />
         </div>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold text-foreground">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-xl font-semibold text-foreground">
               Ligue {nomLigue(data.league)}
             </h1>
-            <span className="rounded-full bg-q-level/15 px-2.5 py-0.5 text-xs font-semibold text-q-level">
+            <Badge className="bg-q-level/15 text-xs text-q-level" tone="accent">
               Semaine {data.weekKey}
-            </span>
+            </Badge>
           </div>
           <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
             Les 5 premiers montent dans la division supérieure, les 5 derniers
@@ -461,34 +484,34 @@ export function LiguesQuizzly() {
               className={cn(
                 "flex flex-1 flex-col items-center gap-1 rounded-2xl border px-1 py-2 text-center",
                 active
-                  ? "border-q-level bg-q-level/10 shadow-sm"
+                  ? "border-q-level bg-q-level/10"
                   : precedente || suivante
                     ? "border-q-border/50 bg-card"
                     : "border-q-border/30 bg-card/60 opacity-60"
               )}
               key={etape.id}
             >
-              <IconeLigue className="size-5" league={etape.id} />
+              <IconeLigue className="size-6" league={etape.id} />
               <span
                 className={cn(
-                  "text-[10px] font-bold leading-tight",
+                  "text-[10px] font-medium leading-tight",
                   active ? "text-foreground" : "text-muted-foreground"
                 )}
               >
                 {etape.libelle}
               </span>
               {active && (
-                <span className="rounded-full bg-q-level px-1.5 py-0.2 text-[8px] font-bold text-q-on">
+                <span className="rounded-full bg-q-level px-1.5 py-0.2 text-[8px] font-medium text-q-on">
                   Vous
                 </span>
               )}
               {suivante && !active && (
-                <span className="text-[8px] font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="text-[8px] font-medium text-emerald-600 dark:text-emerald-400">
                   Prochaine ↑
                 </span>
               )}
               {precedente && !active && (
-                <span className="text-[8px] font-semibold text-destructive">
+                <span className="text-[8px] font-medium text-destructive">
                   Risque ↓
                 </span>
               )}
@@ -516,9 +539,9 @@ export function LiguesQuizzly() {
           return (
             <motion.li
               className={cn(
-                "group surface-quizzly-card relative flex items-center gap-3.5 rounded-2xl border p-3.5 sm:px-4 cursor-pointer transition-all hover:border-q-level/60 hover:shadow-md active:scale-[0.99]",
+                "group surface-quizzly-card relative flex min-h-14 cursor-pointer items-center gap-3.5 rounded-2xl border p-3.5 sm:px-4 transition-colors hover:border-q-level/60 active:scale-[0.99]",
                 ligne.me
-                  ? "border-q-level/60 bg-q-level/10 shadow-sm ring-1 ring-q-level/30"
+                  ? "border-q-level/60 bg-q-level/10 ring-1 ring-q-level/30"
                   : "border-q-border/30 bg-card hover:bg-q-level/5",
                 estPromotion && !ligne.me && "border-emerald-500/30",
                 estRelegation && !ligne.me && "border-destructive/20 opacity-90"
@@ -528,6 +551,15 @@ export function LiguesQuizzly() {
                 playClickSound();
                 setJoueurSelectionne(ligne.userId);
               }}
+              onKeyDown={(evenement) => {
+                if (evenement.key === "Enter" || evenement.key === " ") {
+                  evenement.preventDefault();
+                  playClickSound();
+                  setJoueurSelectionne(ligne.userId);
+                }
+              }}
+              role="button"
+              tabIndex={0}
               whileHover={{ x: 2 }}
             >
               {/* Rang */}
@@ -535,7 +567,7 @@ export function LiguesQuizzly() {
                 {estTop3 ? (
                   <span
                     className={cn(
-                      "flex size-6 items-center justify-center rounded-full text-xs font-bold text-white shadow-sm",
+                      "flex size-6 items-center justify-center rounded-full text-xs font-medium text-white",
                       ligne.rank === 1 && "bg-amber-500 ring-2 ring-amber-300",
                       ligne.rank === 2 && "bg-slate-400 ring-2 ring-slate-300",
                       ligne.rank === 3 && "bg-amber-700 ring-2 ring-amber-500"
@@ -544,7 +576,7 @@ export function LiguesQuizzly() {
                     {ligne.rank}
                   </span>
                 ) : (
-                  <span className="text-sm font-semibold text-muted-foreground">
+                  <span className="text-sm font-medium text-muted-foreground">
                     {ligne.rank}
                   </span>
                 )}
@@ -556,11 +588,19 @@ export function LiguesQuizzly() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     alt=""
-                    className="size-10 rounded-full object-cover ring-1 ring-q-border/40"
+                    className={cn(
+                      "size-10 rounded-full object-cover",
+                      classeCadre(ligne.equippedFrame ?? null)
+                    )}
                     src={ligne.avatarUrl}
                   />
                 ) : (
-                  <div className="flex size-10 items-center justify-center rounded-full bg-q-level/15 text-sm font-bold text-q-level ring-1 ring-q-border/40">
+                  <div
+                    className={cn(
+                      "flex size-10 items-center justify-center rounded-full bg-q-level/15 text-sm font-medium text-q-level",
+                      classeCadre(ligne.equippedFrame ?? null)
+                    )}
+                  >
                     {ligne.displayName.slice(0, 1).toUpperCase() || "?"}
                   </div>
                 )}
@@ -569,33 +609,37 @@ export function LiguesQuizzly() {
               {/* Nom & Pseudo */}
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <p className="truncate text-sm font-bold text-foreground">
+                  <p className="truncate text-sm font-medium text-foreground">
                     {ligne.displayName}
                   </p>
+                  <InsigneQuizzly className="p-0.5" id={ligne.equippedBadge} />
                   {ligne.me && (
-                    <span className="rounded-full bg-q-level px-1.5 py-0.2 text-[9px] font-bold text-q-on">
+                    <span className="rounded-full bg-q-level px-1.5 py-0.2 text-[9px] font-medium text-q-on">
                       Vous
                     </span>
                   )}
                 </div>
                 <p className="truncate text-xs text-muted-foreground">
                   {ligne.username ? `@${ligne.username}` : "Élève"}
+                  {ligne.equippedTitle
+                    ? ` · ${libelleArticle(ligne.equippedTitle)}`
+                    : ""}
                 </p>
               </div>
 
               {/* XP & Badge statut */}
               <div className="flex items-center gap-2 text-right shrink-0">
                 <div className="flex flex-col items-end">
-                  <span className="text-sm font-bold text-q-level">
+                  <span className="text-sm font-semibold text-q-level">
                     {ligne.weeklyXp.toLocaleString("fr-FR")} XP
                   </span>
                   {estPromotion && (
-                    <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                    <span className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
                       Zone de montée ↑
                     </span>
                   )}
                   {estRelegation && (
-                    <span className="text-[10px] font-semibold text-destructive">
+                    <span className="text-[10px] font-medium text-destructive">
                       Relégation ↓
                     </span>
                   )}
@@ -607,14 +651,11 @@ export function LiguesQuizzly() {
       </ol>
 
       {/* Modale d'activité du joueur */}
-      <AnimatePresence>
-        {joueurSelectionne && (
-          <ModalActiviteJoueur
-            onClose={() => setJoueurSelectionne(null)}
-            userId={joueurSelectionne}
-          />
-        )}
-      </AnimatePresence>
+      <ModalActiviteJoueur
+        container={sectionRef.current}
+        onClose={() => setJoueurSelectionne(null)}
+        userId={joueurSelectionne}
+      />
     </section>
   );
 }

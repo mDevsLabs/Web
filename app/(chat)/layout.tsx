@@ -4,6 +4,7 @@ import { AppSidebar } from "@/components/chat/app-sidebar";
 import { ChatHost } from "@/components/chat/chat-host";
 import { DataStreamProvider } from "@/components/chat/data-stream-provider";
 import { NotificationPermissionGate } from "@/components/chat/notification-permission-gate";
+import { DevPreviewBadge } from "@/components/common/dev-preview-badge";
 import {
   RouteSkeleton,
   SidebarSkeleton,
@@ -15,6 +16,7 @@ import { AgentModeProvider } from "@/hooks/use-agent-mode";
 import { SharedDraftProvider } from "@/hooks/use-shared-draft";
 import { getMaiUser } from "@/lib/auth/session";
 import { MAI_SESSION_COOKIE } from "@/lib/constants";
+import { isDevNoAiEnabled, isDevPreviewEnabled } from "@/lib/dev/preview";
 import { EconomyProvider } from "@/lib/resources/economy";
 
 // Coque affichée pendant la résolution de session du layout.
@@ -112,6 +114,9 @@ async function SidebarShell({ children }: { children: React.ReactNode }) {
               </div>
               <OnboardingTutorial />
               <NotificationPermissionGate />
+              {isDevPreviewEnabled() ? (
+                <DevPreviewBadge noAi={isDevNoAiEnabled()} />
+              ) : null}
             </SidebarInset>
           </AgentModeProvider>
         </ActiveChatProvider>

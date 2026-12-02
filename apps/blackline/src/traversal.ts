@@ -1,4 +1,4 @@
-import { circleBlocked,clamp } from './math.ts';
+import { circleBlocked,clamp,pointInBoxXZ } from './math.ts';
 import { nearBoxes } from './spatial.ts';
 import type { Box,Prop,Vec2,Vec3 } from './types.ts';
 
@@ -20,19 +20,23 @@ export function ladderStep(l:Ladder,y:number,input:number,dt:number){
   return {y:next,finished:input>0&&next>=l.roofY?'roof':input<0&&next<=0?'ground':null};
 }
 // Support and landings use the top of the actual collider, including elevated objects.
-export function supportHeight(p:Vec2,feet:number,boxes:Box[]){
-  let floor=0;
+export function supportHeight(p:Vec2,feet:number,boxes:Box[],groundHeight?:(x:number,z:number)=>number){
+  let floor=groundHeight?groundHeight(p.x,p.z):0;
   for(const b of nearBoxes(boxes,p,.4)){if(b.solid===false)continue;const top=(b.y??0)+b.h;
-    if(Math.hypot(p.x-clamp(p.x,b.x-b.w/2,b.x+b.w/2),p.z-clamp(p.z,b.z-b.d/2,b.z+b.d/2))<.35&&top<=feet+.025)floor=Math.max(floor,top);
+    if(top<=feet+.025&&pointInBoxXZ(p,.35,b))floor=Math.max(floor,top);
   }return floor;
 }
-export function verticalStep(p:Vec3,velocity:number,grounded:boolean,dt:number,boxes:Box[],height=1.63){
-  const floor=supportHeight(p,p.y,boxes);
-  if(grounded&&Math.abs(p.y-floor)<.025&&velocity<=0)return {y:floor,velocity:0,grounded:true};
+export function verticalStep(p:Vec3,velocity:number,grounded:boolean,dt:number,boxes:Box[],height=1.63,groundHeight?:(x:number,z:number)=>number){
+  const terrainFloor=groundHeight?groundHeight(p.x,p.z):0;
+  const floor=supportHeight(p,p.y,boxes,groundHeight);
+  const hugBand=groundHeight&&Math.abs(floor-terrainFloor)<.03?.54:.38;
+  if(grounded&&velocity<=0&&((p.y>=floor&&p.y-floor<=hugBand)||Math.abs(p.y-floor)<.025)){
+    return {y:floor,velocity:0,grounded:true};
+  }
   velocity-=GRAVITY*dt;let y=p.y+velocity*dt;
   if(velocity>0){
     for(const b of nearBoxes(boxes,p,.4)){if(b.solid===false)continue;const bottom=b.y??0;
-      if(bottom>p.y+height-.01&&bottom<=y+height&&Math.abs(p.x-b.x)<b.w/2+.3&&Math.abs(p.z-b.z)<b.d/2+.3){y=bottom-height;velocity=0;}
+      if(bottom>p.y+height-.01&&bottom<=y+height&&pointInBoxXZ(p,.3,b)){y=bottom-height;velocity=0;}
     }
   }else if(y<=floor){y=floor;velocity=0;grounded=true;return {y,velocity,grounded};}
   return {y,velocity,grounded:false};

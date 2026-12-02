@@ -5,7 +5,6 @@ import {
   GraduationCapIcon,
   HeartIcon,
   LightbulbIcon,
-  Loader2Icon,
   MessageSquareIcon,
   MoreHorizontalIcon,
   PaperclipIcon,
@@ -15,6 +14,7 @@ import {
   SparklesIcon,
   XIcon,
 } from "@mdevs/icons";
+import { Badge, Button, Input, Spinner, Textarea } from "@mdevs/ui";
 import { useRouter } from "next/navigation";
 import {
   type ChangeEvent,
@@ -697,9 +697,9 @@ export function CoachQuizzly({
         )}
       >
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-base font-bold text-slate-900">Historique</h2>
-          <button
-            className="flex items-center gap-1.5 rounded-xl bg-q-level px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-95"
+          <h2 className="text-base font-medium text-slate-900">Historique</h2>
+          <Button
+            className="rounded-xl bg-q-level px-3 text-xs font-medium text-white hover:opacity-90"
             onClick={() => {
               playClickSound();
               setMontrerErreurs(false);
@@ -708,11 +708,13 @@ export function CoachQuizzly({
               setPiecesJointes([]);
               router.replace("/quizzly/coach", { scroll: false });
             }}
+            size="sm"
             type="button"
+            variant="solid"
           >
-            <PlusIcon className="size-3.5 stroke-[2.5]" />
+            <PlusIcon className="size-3.5" />
             Nouveau
-          </button>
+          </Button>
         </div>
 
         {conversations.length === 0 ? (
@@ -752,8 +754,8 @@ export function CoachQuizzly({
                         });
                       }}
                     >
-                      <input
-                        className="field-input bg-white text-xs text-slate-900"
+                      <Input
+                        className="h-8 bg-white text-xs text-slate-900"
                         maxLength={80}
                         onChange={(evenement) =>
                           setRenommage({
@@ -764,12 +766,14 @@ export function CoachQuizzly({
                         }
                         value={renommage.text}
                       />
-                      <button
-                        className="rounded-lg bg-q-level px-2 py-0.5 text-xs font-bold text-white"
+                      <Button
+                        className="h-7 rounded-lg bg-q-level px-2 text-xs font-medium text-white"
+                        size="sm"
                         type="submit"
+                        variant="solid"
                       >
                         Enregistrer
-                      </button>
+                      </Button>
                     </form>
                   ) : (
                     <button
@@ -849,14 +853,16 @@ export function CoachQuizzly({
         {/* En-tête */}
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3">
           <div className="flex items-center gap-2">
-            <button
-              className="rounded-xl border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 md:hidden"
+            <Button
+              className="min-h-10 rounded-xl px-2.5 text-xs font-medium text-slate-700 md:hidden"
               onClick={() => setHistoriqueOuvert((valeur) => !valeur)}
+              size="sm"
               type="button"
+              variant="outline"
             >
               Historique
-            </button>
-            <h1 className="truncate text-base font-bold text-slate-900">
+            </Button>
+            <h1 className="truncate text-base font-medium text-slate-900">
               {titreActif}
             </h1>
           </div>
@@ -903,7 +909,7 @@ export function CoachQuizzly({
                 />
               </div>
 
-              <h2 className="text-xl font-bold text-slate-900">
+              <h2 className="text-xl font-semibold text-slate-900">
                 Écris une question, ou choisis une action.
               </h2>
               <p className="mt-1 max-w-sm text-xs text-slate-500">
@@ -912,16 +918,19 @@ export function CoachQuizzly({
               </p>
 
               {sheetTitle && (
-                <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-q-level/30 bg-q-level/10 px-3 py-1 text-xs font-semibold text-q-level">
+                <Badge
+                  className="mt-3 inline-flex items-center gap-1.5 border border-q-level/30 bg-q-level/10 px-3 py-1 text-xs font-medium text-q-level"
+                  tone="accent"
+                >
                   <GraduationCapIcon className="size-3.5" />
                   <span>Fiche active : {sheetTitle}</span>
-                </div>
+                </Badge>
               )}
 
               {/* Boutons d'actions rapides */}
               <div className="mt-6 flex max-w-lg flex-wrap justify-center gap-2.5">
                 <button
-                  className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-800 shadow-xs transition-all hover:border-q-level/60 hover:bg-blue-50/60 active:scale-95"
+                  className="flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-800 transition-colors hover:border-q-level/60 hover:bg-blue-50/60 active:scale-95"
                   onClick={() => {
                     setMontrerErreurs(true);
                   }}
@@ -932,7 +941,7 @@ export function CoachQuizzly({
                 </button>
 
                 <button
-                  className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-800 shadow-xs transition-all hover:border-q-level/60 hover:bg-blue-50/60 active:scale-95"
+                  className="flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-800 transition-colors hover:border-q-level/60 hover:bg-blue-50/60 active:scale-95"
                   onClick={() => {
                     setMontrerErreurs(false);
                     void demander({ intent: "summary" });
@@ -944,7 +953,7 @@ export function CoachQuizzly({
                 </button>
 
                 <button
-                  className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-800 shadow-xs transition-all hover:border-q-level/60 hover:bg-blue-50/60 active:scale-95"
+                  className="flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-800 transition-colors hover:border-q-level/60 hover:bg-blue-50/60 active:scale-95"
                   onClick={() => {
                     setMontrerErreurs(false);
                     void demander({ intent: "encourage" });
@@ -957,7 +966,7 @@ export function CoachQuizzly({
 
                 {sheetTitle && (
                   <button
-                    className="flex items-center gap-2 rounded-2xl border border-q-level/40 bg-q-level/10 px-4 py-2.5 text-xs font-bold text-q-level shadow-xs transition-all hover:bg-q-level/20 active:scale-95"
+                    className="flex min-h-11 items-center gap-2 rounded-2xl border border-q-level/40 bg-q-level/10 px-4 py-2.5 text-xs font-medium text-q-level transition-colors hover:bg-q-level/20 active:scale-95"
                     onClick={() => {
                       setMontrerErreurs(false);
                       void demander({
@@ -1229,11 +1238,11 @@ export function CoachQuizzly({
             </div>
           ) : null}
 
-          <div className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-1.5 shadow-xs focus-within:border-q-level focus-within:ring-2 focus-within:ring-q-level/20">
+          <div className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-1.5 focus-within:border-q-level focus-within:ring-2 focus-within:ring-q-level/15">
             <button
               aria-label="Joindre une image"
               className={cn(
-                "shrink-0 p-1.5 transition-colors",
+                "shrink-0 min-h-10 min-w-10 flex items-center justify-center rounded-lg p-1.5 transition-colors sm:min-h-8 sm:min-w-8",
                 hasStrictCaps && !supporteImages
                   ? "text-slate-300 hover:text-destructive"
                   : "text-slate-500 hover:text-q-level"
@@ -1255,14 +1264,14 @@ export function CoachQuizzly({
               type="button"
             >
               {envoiFichier ? (
-                <Loader2Icon className="size-4 animate-spin text-q-level" />
+                <Spinner label="Chargement de l'image" />
               ) : (
                 <PaperclipIcon className="size-4" />
               )}
             </button>
 
-            <textarea
-              className="max-h-28 min-h-9 flex-1 resize-none bg-transparent py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+            <Textarea
+              className="max-h-28 min-h-9 flex-1 resize-none border-0 bg-transparent py-2 text-sm text-slate-900 shadow-none placeholder:text-slate-400 focus:ring-0 focus:outline-none"
               disabled={enCours || complet}
               id="quizzly-coach-saisie"
               maxLength={2000}
@@ -1279,14 +1288,14 @@ export function CoachQuizzly({
               value={brouillon}
             />
 
-            <button
+            <Button
               className={cn(
-                "flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold shadow-xs transition-all",
+                "flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl px-4 text-xs font-medium sm:min-h-8",
                 (brouillon.trim().length > 0 || piecesJointes.length > 0) &&
                   !enCours &&
                   !complet &&
                   !envoiFichier
-                  ? "cursor-pointer bg-q-level text-white hover:opacity-90 active:scale-95"
+                  ? "cursor-pointer bg-q-level text-white hover:opacity-90"
                   : "cursor-not-allowed bg-slate-100 text-slate-400"
               )}
               disabled={
@@ -1295,11 +1304,13 @@ export function CoachQuizzly({
                 envoiFichier ||
                 (brouillon.trim().length === 0 && piecesJointes.length === 0)
               }
+              size="sm"
               type="submit"
+              variant="solid"
             >
               <SendIcon className="size-3.5" />
               <span>Envoyer</span>
-            </button>
+            </Button>
           </div>
 
           {hasStrictCaps && !supporteImages ? (

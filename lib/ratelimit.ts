@@ -406,6 +406,7 @@ export async function checkChatPinResetSend({
 // Même mécanique que l'authentification : deux seaux (utilisateur, IP), Redis
 // avec repli mémoire borné, seuils regroupés ici pour rester lisibles.
 export type ApiRateLimitAction =
+  | "blackline_settings"
   | "image_generation"
   | "audio_generation"
   | "memory_import"
@@ -429,6 +430,11 @@ const API_RATE_LIMITS: Record<
   ApiRateLimitAction,
   { user: BucketPolicy; ip: BucketPolicy }
 > = {
+  // Écriture des réglages Blackline : fréquence faible, anti-spam / DoS.
+  blackline_settings: {
+    ip: { limit: 300, windowSeconds: 900 },
+    user: { limit: 120, windowSeconds: 900 },
+  },
   audio_generation: {
     ip: { limit: 90, windowSeconds: 3600 },
     user: { limit: 30, windowSeconds: 3600 },

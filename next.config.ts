@@ -138,6 +138,9 @@ function buildContentSecurityPolicy(): string {
       "https://cdn.jsdelivr.net",
       "https://cdn.tailwindcss.com",
       "https://unpkg.com",
+      // Blackline compile le WebAssembly de sa physique (Rapier). N'autorise
+      // QUE la compilation Wasm, pas `eval` sur du JavaScript.
+      "'wasm-unsafe-eval'",
       ...(isDev ? ["'unsafe-eval'"] : []),
     ],
     "style-src": ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net"],

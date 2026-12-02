@@ -8,6 +8,7 @@ import {
 } from "@/lib/api/error-response";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
 import { recordTokenUsage } from "@/lib/db/queries";
+import { isDevNoAiEnabled } from "@/lib/dev/preview";
 import {
   DEFAULT_TRANSLATION_TARGET,
   normalizeTranslationTarget,
@@ -98,6 +99,18 @@ export async function POST(request: Request) {
   }
 
   try {
+    if (isDevNoAiEnabled()) {
+      const result: TranslateResult = {
+        cached: false,
+        detectedLanguage: "fr",
+        provider: "dev-no-ai",
+        sameLanguage: false,
+        targetLang,
+        translation: `[Mode Dev · ${targetLang.toUpperCase()}] ${text}`,
+      };
+      return Response.json(result, { status: 200 });
+    }
+
     // ── Moteur nominal : DeepL direct si clé configurée ────────────────────
     const deeplKey = process.env.DEEPL_API_KEY;
     if (deeplKey) {

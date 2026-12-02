@@ -2,7 +2,7 @@
  * Catalogues de quêtes Quizzly.
  *
  * Les questions du parcours vivent dans `curriculum`. Les quêtes, elles,
- * vivent ici : 100 quotidiennes et 100 hebdomadaires. Le serveur en tire
+ * vivent ici : 600 quotidiennes et 600 hebdomadaires. Le serveur en tire
  * une par mesure, la même pour tout le monde, et fige le résultat pour
  * la période. Le client ne choisit ni la quête ni la récompense.
  */
@@ -20,6 +20,8 @@ import {
   type QueteDefinition,
   XP_QUETE_QUOTIDIENNE,
 } from "@/lib/quizzly/rules";
+
+export const NOMBRE_QUETES_PAR_CATALOGUE = 600;
 
 const mesureSchema = z.enum(MESURES_HEBDOMADAIRES);
 
@@ -44,7 +46,10 @@ function publier(
   mesures: readonly MesureQuete[],
   monnaie: MonnaieQuete
 ): QuetePubliee[] {
-  const parsed = z.array(queteSchema).length(100).safeParse(brut);
+  const parsed = z
+    .array(queteSchema)
+    .length(NOMBRE_QUETES_PAR_CATALOGUE)
+    .safeParse(brut);
   if (!parsed.success) {
     throw new Error(
       `Catalogue Quizzly ${portee} illisible : ${parsed.error.issues[0]?.message ?? "forme refusée"}.`
@@ -52,11 +57,16 @@ function publier(
   }
   const vus = new Set<string>();
   const titres = new Set<string>();
+  const descriptions = new Set<string>();
   return parsed.data.map((quete) => {
     if (!quete.id.startsWith(`${prefixe}-`)) {
       throw new Error(`Identifiant de quête inattendu : ${quete.id}.`);
     }
-    if (vus.has(quete.id) || titres.has(quete.titre)) {
+    if (
+      vus.has(quete.id) ||
+      titres.has(quete.titre) ||
+      descriptions.has(quete.description)
+    ) {
       throw new Error(`Quête dupliquée : ${quete.id}.`);
     }
     if (!mesures.includes(quete.mesure)) {
@@ -68,6 +78,7 @@ function publier(
     controlerObjectif(quete);
     vus.add(quete.id);
     titres.add(quete.titre);
+    descriptions.add(quete.description);
     return { ...quete, portee };
   });
 }

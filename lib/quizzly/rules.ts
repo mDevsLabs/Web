@@ -66,10 +66,14 @@ export type StreakState = {
 
 export type Cosmetics = {
   customItems?: ShopItem[];
+  equippedBadge?: string | null;
   equippedFrame: string | null;
+  equippedTitle?: string | null;
   giftsReceived?: QuizzlyGift[];
   giftsSent?: QuizzlyGift[];
+  ownedBadges?: string[];
   ownedFrames: string[];
+  ownedTitles?: string[];
 };
 
 export type Wallet = {
@@ -77,7 +81,9 @@ export type Wallet = {
   hearts: number;
   lastDailyGift?: string | null;
   leagueShieldWeek?: string | null;
+  ownedBadges?: string[];
   ownedFrames: string[];
+  ownedTitles?: string[];
   streakFreezes: number;
   xpBoostUntil?: Date | null;
 };
@@ -129,10 +135,14 @@ export function boosterActif(fin: Date | null, maintenant: Date): boolean {
   return resteBooster(fin, maintenant) > 0;
 }
 
-/** Prolonge de 10 minutes, sans dépasser 30 minutes à partir de maintenant. */
-export function prolongerBooster(fin: Date | null, maintenant: Date): Date {
+/** Prolonge le booster de `dureeMs` (défaut 10 min), sans dépasser 30 min. */
+export function prolongerBooster(
+  fin: Date | null,
+  maintenant: Date,
+  dureeMs = XP_BOOST_MS
+): Date {
   const reste = resteBooster(fin, maintenant);
-  const ajoute = Math.min(XP_BOOST_MS, Math.max(0, XP_BOOST_CAP_MS - reste));
+  const ajoute = Math.min(dureeMs, Math.max(0, XP_BOOST_CAP_MS - reste));
   return new Date(maintenant.getTime() + reste + ajoute);
 }
 
@@ -377,19 +387,11 @@ export function idsDebloques(
   return ouverts;
 }
 
-export function normaliserCosmetiques(valeur: unknown): Cosmetics {
-  if (!valeur || typeof valeur !== "object" || Array.isArray(valeur)) {
-    return {
-      customItems: [],
-      equippedFrame: null,
-      giftsReceived: [],
-      giftsSent: [],
-      ownedFrames: [],
-    };
+function normaliserIdsCosmetiques(bruts: unknown): string[] {
+  if (!Array.isArray(bruts)) {
+    return [];
   }
-  const source = valeur as Record<string, unknown>;
-  const bruts = Array.isArray(source.ownedFrames) ? source.ownedFrames : [];
-  const ownedFrames = [
+  return [
     ...new Set(
       bruts.filter(
         (entree): entree is string =>
@@ -397,8 +399,32 @@ export function normaliserCosmetiques(valeur: unknown): Cosmetics {
       )
     ),
   ];
+}
+
+export function normaliserCosmetiques(valeur: unknown): Cosmetics {
+  if (!valeur || typeof valeur !== "object" || Array.isArray(valeur)) {
+    return {
+      customItems: [],
+      equippedBadge: null,
+      equippedFrame: null,
+      equippedTitle: null,
+      giftsReceived: [],
+      giftsSent: [],
+      ownedBadges: [],
+      ownedFrames: [],
+      ownedTitles: [],
+    };
+  }
+  const source = valeur as Record<string, unknown>;
+  const ownedFrames = normaliserIdsCosmetiques(source.ownedFrames);
+  const ownedTitles = normaliserIdsCosmetiques(source.ownedTitles);
+  const ownedBadges = normaliserIdsCosmetiques(source.ownedBadges);
   const equipe =
     typeof source.equippedFrame === "string" ? source.equippedFrame : null;
+  const equipeTitre =
+    typeof source.equippedTitle === "string" ? source.equippedTitle : null;
+  const equipeBadge =
+    typeof source.equippedBadge === "string" ? source.equippedBadge : null;
   const giftsReceived = Array.isArray(source.giftsReceived)
     ? (source.giftsReceived as QuizzlyGift[])
     : [];
@@ -410,10 +436,16 @@ export function normaliserCosmetiques(valeur: unknown): Cosmetics {
     : [];
   return {
     customItems,
+    equippedBadge:
+      equipeBadge && ownedBadges.includes(equipeBadge) ? equipeBadge : null,
     equippedFrame: equipe && ownedFrames.includes(equipe) ? equipe : null,
+    equippedTitle:
+      equipeTitre && ownedTitles.includes(equipeTitre) ? equipeTitre : null,
     giftsReceived,
     giftsSent,
+    ownedBadges,
     ownedFrames,
+    ownedTitles,
   };
 }
 
@@ -441,17 +473,31 @@ export function achatImpossible(
   if (portefeuille.gems < article.price) {
     return "Pas assez de gemmes.";
   }
-  if (
-    article.kind === "freeze" &&
-    portefeuille.streakFreezes >= STREAK_FREEZE_MAX
-  ) {
-    return "Vous avez déjà le nombre maximal de gels.";
+  if (article.kind === "freeze") {
+    const ajoutGels = article.freezeAmount ?? 1;
+    if (portefeuille.streakFreezes + ajoutGels > STREAK_FREEZE_MAX) {
+      return ajoutGels > 1 && portefeuille.streakFreezes < STREAK_FREEZE_MAX
+        ? "Pas assez de place pour ce lot de gels (2 maximum)."
+        : "Vous avez déjà le nombre maximal de gels.";
+    }
   }
   if (
     article.kind === "frame" &&
     portefeuille.ownedFrames.includes(article.id)
   ) {
     return "Vous possédez déjà ce cadre.";
+  }
+  if (
+    article.kind === "title" &&
+    (portefeuille.ownedTitles ?? []).includes(article.id)
+  ) {
+    return "Vous possédez déjà ce titre.";
+  }
+  if (
+    article.kind === "badge" &&
+    (portefeuille.ownedBadges ?? []).includes(article.id)
+  ) {
+    return "Vous possédez déjà cet insigne.";
   }
   if (article.kind === "hearts" && portefeuille.hearts >= HEARTS_MAX) {
     return "Vos cœurs sont déjà au complet.";
@@ -479,18 +525,35 @@ export function appliquerAchat(
   const moment = contexteAchat(contexte);
   const suivant: Wallet = {
     gems: portefeuille.gems - article.price,
-    hearts: article.kind === "hearts" ? HEARTS_MAX : portefeuille.hearts,
+    hearts:
+      article.kind === "hearts"
+        ? Math.min(
+            HEARTS_MAX,
+            portefeuille.hearts + (article.heartsAmount ?? HEARTS_MAX)
+          )
+        : portefeuille.hearts,
     lastDailyGift: portefeuille.lastDailyGift ?? null,
     leagueShieldWeek: portefeuille.leagueShieldWeek ?? null,
+    ownedBadges: [...(portefeuille.ownedBadges ?? [])],
     ownedFrames: [...portefeuille.ownedFrames],
+    ownedTitles: [...(portefeuille.ownedTitles ?? [])],
     streakFreezes: portefeuille.streakFreezes,
     xpBoostUntil: portefeuille.xpBoostUntil ?? null,
   };
   if (article.kind === "freeze") {
-    suivant.streakFreezes += 1;
+    suivant.streakFreezes = Math.min(
+      STREAK_FREEZE_MAX,
+      suivant.streakFreezes + (article.freezeAmount ?? 1)
+    );
   }
   if (article.kind === "frame") {
     suivant.ownedFrames.push(article.id);
+  }
+  if (article.kind === "title") {
+    suivant.ownedTitles?.push(article.id);
+  }
+  if (article.kind === "badge") {
+    suivant.ownedBadges?.push(article.id);
   }
   if (article.kind === "daily") {
     suivant.gems = portefeuille.gems + DAILY_GIFT_GEMS;
@@ -499,7 +562,8 @@ export function appliquerAchat(
   if (article.kind === "boost") {
     suivant.xpBoostUntil = prolongerBooster(
       portefeuille.xpBoostUntil ?? null,
-      moment.maintenant
+      moment.maintenant,
+      article.boostMs ?? XP_BOOST_MS
     );
   }
   if (article.kind === "shield") {

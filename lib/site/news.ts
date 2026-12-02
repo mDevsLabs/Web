@@ -22,12 +22,13 @@ export type NewsArticle = {
   slug: string;
   title: string;
   description: string;
-  author: string;
   date: string;
   label?: string;
   /** Catégorie de l'article (repli sur `label` si absente). */
   category?: string;
   visibility?: NewsVisibility;
+  /** Article épinglé : mis à l'avant (tri `pinned` d'abord, puis date décroissante). */
+  pinned: boolean;
   image?: string;
   /** Force le type de média de couverture (sinon détection par extension). */
   imageType?: "image" | "video";
@@ -139,7 +140,6 @@ function readArticle(slug: string): NewsArticle | null {
     const metadata = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
     return {
       attachment: readAttachment(slug, metadata.pdf) ?? undefined,
-      author: metadata.author || "Inconnu",
       category: metadata.category || metadata.label,
       content: fs.readFileSync(mdPath, "utf8"),
       date: metadata.date || "Date inconnue",
@@ -149,6 +149,8 @@ function readArticle(slug: string): NewsArticle | null {
       label: metadata.label,
       slug,
       title: metadata.title || "Sans titre",
+      // Épinglé : booléen strict. `true` uniquement ; absent/illisible = false.
+      pinned: metadata.pinned === true,
       visibility: metadata.visibility,
     };
   } catch (e) {
@@ -182,8 +184,12 @@ function loadAllNewsArticles(): NewsArticle[] {
     if (article) articles.push(article);
   }
 
-  // Tri par date décroissante (format ISO ou comparaison de chaînes simple).
-  cachedArticles = articles.sort((a, b) => b.date.localeCompare(a.date));
+  // Tri STABLE : articles épinglés d'abord (« mise à l'avant »), puis date
+  // ISO décroissante. L'ordre relatif intra-groupe est préservé.
+  cachedArticles = articles.sort(
+    (a, b) =>
+      Number(b.pinned) - Number(a.pinned) || b.date.localeCompare(a.date)
+  );
   return cachedArticles;
 }
 

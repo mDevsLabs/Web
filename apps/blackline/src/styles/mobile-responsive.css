@@ -60,6 +60,10 @@
   .touch-device .pause-help{display:none}
   .touch-device .pause-card>.primary-button,.touch-device .pause-card>.secondary-button{height:46px;margin-bottom:8px}
   .touch-device .compass,.touch-device .kill-feed{display:none}
+  .touch-device .hud.bw-active .bw-event-card{top:52px}
+  .touch-device .hud.bw-active .bw-district-bar #bw-rep-badge,
+  .touch-device .hud.bw-active .bw-district-bar #bw-time-badge{display:none}
+  .touch-device .bw-dialogue-box{bottom:calc(54px + var(--safe-bottom));width:min(420px,calc(100% - 2.5rem));max-height:calc(100dvh - 96px - var(--safe-top) - var(--safe-bottom));padding:.65rem .8rem}
   .touch-device .results h1{font-size:56px}
   .touch-device .result-stats{margin:20px 0;padding:20px 0}
 }

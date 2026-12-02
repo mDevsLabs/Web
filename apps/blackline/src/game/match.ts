@@ -1,3 +1,6 @@
+import * as T from 'three';
+import { BlackWorldController } from '../blackworld/blackworld-controller.ts';
+import { NPC_LOD, NPC_LOD_MOBILE, visualTier } from '../blackworld/visual-lod.ts';
 import {freshMatchStats} from '../match-stats.ts';
 import {normalizeMatchConfig,teamCounts} from '../match-config.ts';
 import {circleBlocked} from '../math.ts';
@@ -12,33 +15,127 @@ import { createMap } from '../maps.ts';
 import { clamp,damp,distance,visible } from '../math.ts';
 import { collectSupply,createSupplies,hardpointAt,pointControl } from '../mission.ts';
 import { Navigation } from '../navigation.ts';
-import { aimSoldierArms } from '../render/soldier-pose.ts';
+import { advanceWalkPhase, computeGaitPose, resolveGaitStyle } from '../render/character-gait.ts';
+import { applySoldierLod, type SoldierVisual } from '../render/soldiers.ts';
+import { aimSoldierArms, relaxDeadArms } from '../render/soldier-pose.ts';
 import { captureObjective,outcome,tickObjectives } from '../rules.ts';
 import { COYOTE_TIME } from '../traversal.ts';
-import type { MatchConfig,MatchResult,Team } from '../types.ts';
+import type { BlackWorldSave,MatchConfig,MatchResult,Team } from '../types.ts';
 import { MODES,WEAPONS,weaponById } from '../types.ts';
 import { animateWeaponParts } from '../viewmodel.ts';
+import { fallPose } from './death-fall.ts';
 import { World,createSoldier,disposeModel } from '../world.ts';
 
 import type { Game } from '../game.ts';
 const NAMES=['GHOST','NOVA','REAPER','ECHO','VIPER','ATLAS','BISHOP','ROOK','HAVOC','SPECTRE','FROST','RAVEN','HUNTER','JAEGER','ORION','COBRA','ONYX','TALON','VENOM','WOLF'];
-export function setMap(this:Game,id:MatchConfig['map']):void{if(this.world.map.id===id)return;this.world.dispose();this.world=new World(this.scene,createMap(id),this.mobile);this.nav=new Navigation(this.world.map.width,this.world.map.depth,this.world.map.props);this.world.setObjectivesVisible(this.state!=='menu'&&(this.config.mode==='domination'||this.config.mode==='hardpoint'));this.applySettings(this.settings);}
+export function setMap(this:Game,id:MatchConfig['map']):void{
+  if(this.world.map.id===id)return;
+  this.world.dispose();
+  this.world=new World(this.scene,createMap(id),this.mobile);
+  this.nav=new Navigation(this.world.map.width,this.world.map.depth,this.world.map.props);
+  this.camera.far=id==='blackowl'?(this.mobile?420:620):600;
+  this.camera.updateProjectionMatrix();
+  this.world.setObjectivesVisible(this.state!=='menu'&&(this.config.mode==='domination'||this.config.mode==='hardpoint'));
+  this.applySettings(this.settings);
+}
 export function menuMap(this:Game,id:MatchConfig['map']):void{if(this.state==='menu')this.setMap(id);}
-export function clearActors(this:Game):void{for(const v of this.visuals.values()){this.scene.remove(v.root);disposeModel(v.root);}this.visuals.clear();this.actors=[];this.brains=[];for(const g of this.grenades){this.scene.remove(g.mesh);disposeEquipment(g.mesh);}this.grenades=[];this.supplyVisuals?.dispose();this.supplyVisuals=null;this.supplies=[];this.orders.clear();this.effects.clear();}
-export function start(this:Game,config:MatchConfig):void{
+const MAX_ENEMY_MARKERS=32;
+const MARKER_OBJECT=new T.Object3D();
+const MARKER_COLOR=new T.Color();
+
+/**
+ * Applique un fondu d'opacité propre sur un PNJ éliminé en clonant localement
+ * ses matériaux (sans jamais toucher le cache global partagé de `primitives.ts`,
+ * et sans jamais modifier l'échelle du corps).
+ */
+export function applyCorpseOpacity(v:SoldierVisual,opacity:number):void {
+  const clamped=clamp(opacity,0,1);
+  if(clamped>=0.995){
+    if(v.fadeMaterials){
+      for(const m of v.fadeMaterials){m.opacity=1;m.transparent=false;m.depthWrite=true;}
+    }
+    return;
+  }
+  if(!v.fadeMaterials){
+    const clones:T.Material[]=[];
+    v.root.traverse((o)=>{
+      if(!(o instanceof T.Mesh)||!o.material)return;
+      if(Array.isArray(o.material)){
+        o.material=o.material.map((m)=>{const c=m.clone();c.userData.ownedFadeMat=true;c.transparent=true;c.depthWrite=false;clones.push(c);return c;});
+      }else{
+        const c=o.material.clone();
+        c.userData.ownedFadeMat=true;
+        c.transparent=true;
+        c.depthWrite=false;
+        o.material=c;
+        clones.push(c);
+      }
+    });
+    v.fadeMaterials=clones;
+  }
+  for(const m of v.fadeMaterials){
+    m.transparent=true;
+    m.depthWrite=false;
+    m.opacity=clamped;
+  }
+}
+
+export function clearActors(this:Game):void{
+  this.blackworld?.clear();this.blackworld=null;
+  if(this.enemyMarkers){
+    this.scene?.remove?.(this.enemyMarkers);
+    this.enemyMarkers.geometry.dispose();
+    (this.enemyMarkers.material as T.Material).dispose();
+    this.enemyMarkers=null;
+  }
+  for(const v of this.visuals.values()){this.scene.remove(v.root);disposeModel(v.root);}this.visuals.clear();this.actors=[];this.brains=[];for(const g of this.grenades){this.scene.remove(g.mesh);disposeEquipment(g.mesh);}this.grenades=[];this.smokeClouds=[];this.smokeVolume?.clear();this.cancelGrenadeThrow();this.supplyVisuals?.dispose();this.supplyVisuals=null;this.supplies=[];this.orders.clear();this.effects.clear();
+}
+export function start(this:Game,config:MatchConfig,bwSaved?:BlackWorldSave):void{
     if(landscapeBlocked(this.mobile)){this.hooks.event('notice',{text:'Tournez votre téléphone en paysage pour jouer.'});return;}
-    try{this.audio.init();}catch{this.hooks.event('notice',{text:'Audio indisponible : la partie continue sans son.'});}this.touch.reset();this.clearActors();this.weaponXP={};this.collection=normalizeCollection(this.collection,10_000_000);this.career=normalizeCareer(this.career,this.collection);this.config={...normalizeMatchConfig(config),weapon:this.career.loadout.includes(config.weapon)&&ownsWeapon(this.collection,config.weapon)?config.weapon:this.career.loadout.find(id=>WEAPONS.some(w=>w.id===id))!};config=this.config;this.setMap(config.map);this.stats=freshMatchStats();this.time=0;this.matchTime=0;this.score=[0,0];this.wave=1;this.waveNext=0;this.streak=0;this.bestStreak=0;this.shots=0;this.hits=0;this.playerScore=0;this.scoreTick=0;this.respawns=0;this.noises=[];this.intel=[new Map(),new Map()];this.stamina=100;this.adaptiveScale=1;this.resize();
-    this.player=createActor(0,this.settings.callsign||'OPÉRATEUR',0,weaponById(config.weapon),true);this.actors=[this.player];this.inventory.clear();for(const w of WEAPONS.filter(w=>this.career.loadout.includes(w.id)))this.inventory.set(w.id,{ammo:w.mag,reserve:w.reserve});this.spawn(this.player);this.switchWeapon(config.weapon);const self=createSoldier(0,this.player.weapon,this.career.appearance.self,this.progress?.[this.player.weapon.id]?.skin??'factory');this.visuals.set(0,self);this.scene.add(self.root);this.grenadeCount=this.career.loadout.includes('grenade')?2:0;this.medkitCount=this.career.loadout.includes('medkit')?1:0;this.velocityY=0;this.grounded=true;this.eyeHeight=1.63;this.keys.clear();this.mouseDown=false;this.aimDown=false;this.hitTime=0;this.damageFlash=0;this.waveNext=0;
+    try{this.audio.init();}catch{this.hooks.event('notice',{text:'Audio indisponible : la partie continue sans son.'});}this.touch.reset();this.clearActors();this.weaponXP={};this.collection=normalizeCollection(this.collection,10_000_000,10_000_000);this.career=normalizeCareer(this.career,this.collection);this.config={...normalizeMatchConfig(config),weapon:this.career.loadout.includes(config.weapon)&&ownsWeapon(this.collection,config.weapon)?config.weapon:this.career.loadout.find(id=>WEAPONS.some(w=>w.id===id))!};config=this.config;this.setMap(config.map);this.stats=freshMatchStats();this.time=0;this.matchTime=0;this.score=[0,0];this.wave=1;this.waveNext=0;this.streak=0;this.bestStreak=0;this.shots=0;this.hits=0;this.playerScore=0;this.scoreTick=0;this.respawns=0;this.noises=[];this.intel=[new Map(),new Map()];this.stamina=100;this.adaptiveScale=1;this.resize();
+    this.player=createActor(0,this.settings.callsign||'OPÉRATEUR',0,weaponById(config.weapon),true);this.actors=[this.player];this.inventory.clear();for(const w of WEAPONS.filter(w=>this.career.loadout.includes(w.id)))this.inventory.set(w.id,{ammo:w.mag,reserve:w.reserve});this.spawn(this.player);this.switchWeapon(config.weapon);const self=createSoldier(0,this.player.weapon,this.career.appearance.self,this.progress?.[this.player.weapon.id]?.skin??'factory');this.visuals.set(0,self);this.scene.add(self.root);this.grenadeCount=this.career.loadout.includes('grenade')?2:0;this.smokeCount=this.career.loadout.includes('smoke')?2:0;this.flashCount=this.career.loadout.includes('flash')?2:0;this.armorCount=this.career.loadout.includes('armor')?2:0;this.medkitCount=this.career.loadout.includes('medkit')?1:0;this.uavUntil=0;this.overchargeUntil=0;this.flashBlind=0;this.inspectTime=0;this.meleeTime=0;this.playerOrder='assault';this.velocityY=0;this.grounded=true;this.isSwimming=false;this.swimStrokeTime=0;this.eyeHeight=1.63;this.keys.clear();this.mouseDown=false;this.aimDown=false;this.hitTime=0;this.damageFlash=0;this.waveNext=0;
+    if(config.mode==='blackworld'){
+      this.objectives=[];this.supplies=[];this.pointIndex=-1;this.holdTime=0;this.nextSquad=0;this.orders=new Map();
+      this.blackworld=new BlackWorldController(this);
+      this.blackworld.start(bwSaved);
+      this.world.openWorld?.streamAround(this.player,9);
+      this.setState('playing');
+      this.hooks.event('start',{mode:'BLACKWORLD',map:'BLACKOWL'});
+      if(!this.mobile)this.lockMouse();
+      return;
+    }
     this.objectives=this.world.map.objectives.map((p,i)=>({...p,id:String.fromCharCode(65+i),owner:-1,progress:0,contested:false}));this.pointIndex=-1;this.holdTime=0;this.nextSquad=0;this.orders=new Map();this.world.setObjectivesVisible(config.mode==='domination'||config.mode==='hardpoint',config.mode==='hardpoint'?hardpointAt(0).index:undefined);
     this.supplies=createSupplies(this.world.map,this.nav);this.supplyVisuals=new SupplyVisuals(this.scene,this.supplies);
     const counts=teamCounts(config);for(let i=1;i<=counts.allies;i++)this.addBot(i,0);if(config.mode==='survival')this.spawnWave();else for(let i=1;i<=counts.enemies;i++)this.addBot(counts.allies+i,1);
     this.setState('playing');this.hooks.event('start',{mode:MODES[config.mode].name,map:this.world.map.name});if(!this.mobile)this.lockMouse();
   }
-export function addBot(this:Game,id:number,team:Team):void{const w=WEAPONS[id%5===0?2:id%4===0?1:0],a=createActor(id,NAMES[(id-1)%NAMES.length]+(id>20?'-'+id:''),team,w);this.spawn(a);if(this.config.mode==='survival')a.hp=100+Math.min(60,(this.wave-1)*6);const v=createSoldier(team,w,this.career.appearance[team===0?'ally':'enemy']);this.visuals.set(id,v);this.scene.add(v.root);this.actors.push(a);this.brains.push(new BotBrain(a,this.config.difficulty,this.world.map));}
+export function addBot(this:Game,id:number,team:Team):void{
+  const pool=['ar','smg','dmr','carbine','burst','pdw','shotgun','revolver'];
+  const w=weaponById(pool[id%pool.length]);
+  const a=createActor(id,NAMES[(id-1)%NAMES.length]+(id>20?'-'+id:''),team,w);
+  this.spawn(a);
+  if(this.config.mode==='survival'){
+    a.hp=100+Math.min(60,(this.wave-1)*6);
+    if(this.wave%5===0)a.armor=50;
+  }
+  const v=createSoldier(team,w,this.career.appearance[team===0?'ally':'enemy']);this.visuals.set(id,v);this.scene.add(v.root);this.actors.push(a);this.brains.push(new BotBrain(a,this.config.difficulty,this.world.map));
+}
 export function spawn(this:Game,a:Actor):void{
-    const spots=this.world.map.spawns[a.team],others=this.actors.filter(o=>o!==a&&o.alive),enemies=others.filter(o=>o.team!==a.team),friends=others.filter(o=>o.team===a.team);let p=spots[0],bestScore=-Infinity;
-    for(const spot of spots)for(const dx of [-3,0,3])for(const dz of [-3,0,3]){const cell=this.nav.nearest({x:spot.x+dx,z:spot.z+dz});if(cell<0)continue;const candidate=this.nav.point(cell);if(circleBlocked(candidate,.36,this.world.map.props,0,1.63))continue;const enemy=enemies.length?Math.min(...enemies.map(e=>distance(e,candidate))):20,space=friends.length?Math.min(...friends.map(f=>distance(f,candidate))):10,score=enemy+Math.min(5,space)*2-(space<.85?100:0)+Math.random()*.2;if(score>bestScore){bestScore=score;p=candidate;}}
-    Object.assign(a,{x:p.x,y:0,z:p.z,hp:100,alive:true,vx:0,vz:0,yaw:a.team===0?Math.PI*.72:-Math.PI*.28,pitch:0,ammo:a.weapon.mag,reserve:a.weapon.reserve,reloadTime:0,fireTime:0,crouch:false,protectedTime:2.25,respawnTime:0,lastDamaged:-99,shotAge:10});a.damageFrom.clear();if(a.player){this.climbExit=null;this.climbEntry=null;this.ladderPaused=false;this.activeLadder=null;this.jumpBuffer=0;this.fireBuffer=0;this.coyoteTime=COYOTE_TIME;this.aimAmount=0;this.camera.fov=this.settings.fov;this.grenadeCount=this.career.loadout.includes('grenade')?2:0;this.medkitCount=this.career.loadout.includes('medkit')?1:0;this.velocityY=0;this.grounded=true;this.shotPulse=0;this.viewKick=0;this.reloadStage=0;animateWeaponParts(this.gun,1,0);this.gun.visible=true;this.inventory.clear();for(const w of WEAPONS.filter(w=>this.career.loadout.includes(w.id)))this.inventory.set(w.id,{ammo:w.mag,reserve:w.reserve});}
+    const spots=this.world.map.spawns[a.team];
+    let p=spots[0];
+    if(this.config.mode!=='blackworld'){
+      const others=this.actors.filter(o=>o!==a&&o.alive),enemies=others.filter(o=>o.team!==a.team),friends=others.filter(o=>o.team===a.team);let bestScore=-Infinity;
+      for(const spot of spots)for(const dx of [-3,0,3])for(const dz of [-3,0,3]){const cell=this.nav.nearest({x:spot.x+dx,z:spot.z+dz});if(cell<0)continue;const candidate=this.nav.point(cell);if(circleBlocked(candidate,.36,this.world.map.props,0,1.63))continue;const enemy=enemies.length?Math.min(...enemies.map(e=>distance(e,candidate))):20,space=friends.length?Math.min(...friends.map(f=>distance(f,candidate))):10,score=enemy+Math.min(5,space)*2-(space<.85?100:0)+Math.random()*.2;if(score>bestScore){bestScore=score;p=candidate;}}
+    }else if(a.player){
+      const medicalRespawn=this.blackworld?.nearestRespawnPoint();
+      if(medicalRespawn){
+        p={x:medicalRespawn.x,z:medicalRespawn.z};
+        this.hooks.event('notice',{text:`Pris en charge devant ${medicalRespawn.label} · Santé 100 HP.`});
+      }else{
+        p={x:0,z:24};
+      }
+    }
+    Object.assign(a,{x:p.x,y:0,z:p.z,hp:100,armor:0,alive:true,vx:0,vz:0,yaw:a.team===0?Math.PI*.72:-Math.PI*.28,pitch:0,ammo:a.weapon.mag,reserve:a.weapon.reserve,reloadTime:0,fireTime:0,crouch:false,protectedTime:2.25,respawnTime:0,lastDamaged:-99,shotAge:10,knockX:0,knockZ:0,fallX:undefined,fallZ:undefined});a.damageFrom.clear();if(a.player){this.crouchToggled=false;this.crouchHoldStart=null;this.moveVx=0;this.moveVz=0;this.landingDip=0;this.climbExit=null;this.climbEntry=null;this.ladderPaused=false;this.activeLadder=null;this.jumpBuffer=0;this.fireBuffer=0;this.coyoteTime=COYOTE_TIME;this.aimAmount=0;this.camera.fov=this.settings.fov;this.grenadeCount=this.career.loadout.includes('grenade')?2:0;this.smokeCount=this.career.loadout.includes('smoke')?2:0;this.flashCount=this.career.loadout.includes('flash')?2:0;this.armorCount=this.career.loadout.includes('armor')?2:0;this.medkitCount=this.career.loadout.includes('medkit')?1:0;this.flashBlind=0;this.inspectTime=0;this.meleeTime=0;this.velocityY=0;this.grounded=true;this.shotPulse=0;this.viewKick=0;this.reloadStage=0;this.cancelGrenadeThrow();animateWeaponParts(this.gun,1,0);this.gun.visible=true;this.inventory.clear();for(const w of WEAPONS.filter(w=>this.career.loadout.includes(w.id)))this.inventory.set(w.id,{ammo:w.mag,reserve:w.reserve});}
   }
 export function spawnWave(this:Game):void{for(const a of this.actors.filter(a=>a.team===1)){const v=this.visuals.get(a.id);if(v){this.scene.remove(v.root);disposeModel(v.root);this.visuals.delete(a.id);}}this.actors=this.actors.filter(a=>a.team===0);this.brains=this.brains.filter(b=>b.actor.team===0);const counts=teamCounts(this.config);for(let i=1;i<=counts.enemies;i++)this.addBot(counts.allies+i,1);this.hooks.event('wave',{wave:this.wave,count:counts.enemies});this.audio.tone(180,.3,'triangle',.15);}
 export function updateModes(this:Game,dt:number):void{
@@ -65,17 +162,178 @@ export function updateModes(this:Game,dt:number):void{
     const result=outcome(this.score,this.config.mode,this.matchTime,this.config.duration);if(result)this.finish(result==='win',result==='draw');
   }
 export function updateVisuals(this:Game,dt:number):void{
+    let markerCount=0;
+    const canMark=Boolean(this.scene&&this.player&&this.world?.map?.props);
+    if(canMark&&!this.enemyMarkers){
+      const geom=new T.OctahedronGeometry(.125,0);
+      geom.scale(.9,1.45,.9);
+      const mat=new T.MeshBasicMaterial({color:0xffffff,toneMapped:false,transparent:true,opacity:.92});
+      this.enemyMarkers=new T.InstancedMesh(geom,mat,MAX_ENEMY_MARKERS);
+      this.enemyMarkers.name='enemy-markers';
+      this.enemyMarkers.frustumCulled=false;
+      this.enemyMarkers.count=0;
+      this.scene.add(this.enemyMarkers);
+    }
+    const staticProps=this.world?.map?.props;
+    const dynProps=canMark?this.dynamicCollisionBoxes?.():undefined;
     for(const a of this.actors){
       const v=this.visuals.get(a.id);if(!v)continue;
-      v.root.visible=a.player?(this.thirdPerson()||this.settings.cameraMode==='third'&&!a.alive):a.alive||a.respawnTime>1;if(!v.root.visible)continue;v.root.position.set(a.x,a.y,a.z);v.root.rotation.y=a.yaw;
-      if(!a.alive){v.root.position.y=a.y+.28;v.root.rotation.z=damp(v.root.rotation.z,1.5,6,dt);continue;}
+      // Ordre YXZ : l'inclinaison reste dans le repère du personnage (voir death-fall.ts).
+      if(v.root.rotation.order!=='YXZ')v.root.rotation.order='YXZ';
+      const bwNpc=this.blackworld?.npcs?.get?.(a.id);
+      const speed=Math.hypot(a.vx,a.vz);
+      const forwardVel=-a.vx*Math.sin(a.yaw)-a.vz*Math.cos(a.yaw);
+      const strafeVel=a.vx*Math.cos(a.yaw)-a.vz*Math.sin(a.yaw);
+      const posture=bwNpc?.posture??'defending';
+      const gaitStyle=resolveGaitStyle(bwNpc?.wardrobe??v.gaitArchetype,posture);
+      v.walkPhase=advanceWalkPhase(v.walkPhase??(a.id*1.37),speed,dt,gaitStyle);
+      const gait=computeGaitPose(v.walkPhase,speed,gaitStyle,a.crouch,a.id,this.time,a.tacticalState==='search',forwardVel,strafeVel);
+      const baseScale=v.heightScale??1;
+      // Marqueur tactique 3D léger au-dessus des ennemis proches visibles (jamais sur les civils)
+      if(canMark&&this.enemyMarkers&&markerCount<MAX_ENEMY_MARKERS&&!a.player&&a.alive&&staticProps){
+        const isEnemy=bwNpc?bwNpc.role==='enemy':a.team!==this.player.team;
+        if(isEnemy){
+          const dPlayer=distance(this.player,a);
+          if(dPlayer<52&&visible(this.eye(this.player),{x:a.x,y:a.y+1.82*baseScale,z:a.z},staticProps,dynProps)){
+            const markerY=a.y+(a.crouch?1.64:2.05)*baseScale+Math.sin(this.time*3.2+a.id)*.035;
+            MARKER_OBJECT.position.set(a.x,markerY,a.z);
+            MARKER_OBJECT.rotation.set(0,this.time*1.6+a.id,0);
+            const scale=clamp(.85+dPlayer*.016,.85,1.55);
+            MARKER_OBJECT.scale.setScalar(scale);
+            MARKER_OBJECT.updateMatrix();
+            this.enemyMarkers.setMatrixAt(markerCount,MARKER_OBJECT.matrix);
+            const activeHostile=!bwNpc||bwNpc.posture==='hostile'||bwNpc.posture==='flanking'||bwNpc.posture==='taking_cover'||bwNpc.posture==='defending';
+            MARKER_COLOR.setHex(activeHostile?0xff3d30:0xf5a63d);
+            this.enemyMarkers.setColorAt(markerCount,MARKER_COLOR);
+            markerCount++;
+          }
+        }
+      }
+      // LOD PNJ : le corps complet est articulé sous 20 m. Entre 20 et 60 m
+      // le modèle sculpté garde un cycle de marche léger (bob + balancement).
+      if(bwNpc&&v.full&&v.mid&&v.far){
+        const distanceToPlayer=distance(this.player,a);
+        const tier=visualTier(distanceToPlayer,v.lod==='cull'?undefined:v.lod,this.mobile?NPC_LOD_MOBILE:NPC_LOD);
+        if(tier!==v.lod)applySoldierLod(v,tier);
+        v.root.position.set(a.x,a.y,a.z);v.root.rotation.y=a.yaw;
+        if(tier==='cull'){v.root.visible=false;continue;}
+        v.root.visible=true;
+        if(tier!=='full'){
+          if(!a.alive){
+            v.deathTime=(v.deathTime??0)+dt;
+            const collapseT=clamp(v.deathTime/0.52,0,1);
+            const fallEase=1-(1-collapseT)*(1-collapseT);
+            v.root.position.y=bwNpc?a.y+.24*fallEase:a.y+.28;
+            v.root.scale.setScalar(baseScale);
+            const fall=fallPose(a.fallX===undefined?null:{x:a.fallX,z:a.fallZ??0},a.yaw);
+            v.root.rotation.x=damp(v.root.rotation.x,fall.x,10,dt);
+            v.root.rotation.z=damp(v.root.rotation.z,fall.z,10,dt);
+            v.mid.position.y=0;v.mid.rotation.set(0,0,0);
+            const fadeLin=clamp(a.respawnTime/1.8,0,1);
+            applyCorpseOpacity(v,fadeLin*fadeLin*(3-2*fadeLin));
+          }else{
+            if(v.deathTime){v.deathTime=0;applyCorpseOpacity(v,1);}
+            if(Math.abs(v.root.rotation.x)>.04)v.root.rotation.x=damp(v.root.rotation.x,0,14,dt);
+            if(Math.abs(v.root.rotation.z)>.04)v.root.rotation.z=damp(v.root.rotation.z,0,14,dt);
+            if(tier==='mid'){
+              v.mid.position.y=gait.midBobY;
+              v.mid.rotation.set(gait.midPitchX,gait.torsoYaw*.85,gait.midRollZ);
+            }
+          }
+          continue;
+        }
+      }
+      v.root.visible=!a.player&&(a.alive||a.respawnTime>(bwNpc?0.05:1));if(!v.root.visible)continue;v.root.position.set(a.x,a.y,a.z);v.root.rotation.y=a.yaw;
+      if(!a.alive){
+        // Chute articulée réaliste (échelle strictement constante : zéro effet de dégonflement)
+        // + arme posée à plat au sol + fondu d'opacité progressif lors des dernières 1,8 s.
+        v.deathTime=(v.deathTime??0)+dt;
+        const collapseT=clamp(v.deathTime/0.54,0,1);
+        const fallEase=1-(1-collapseT)*(1-collapseT);
+        const sideSign=a.id%2===0?1:-1;
+        v.root.position.y=bwNpc?a.y+.24*fallEase:a.y+.28;
+        v.root.scale.setScalar(baseScale);
+        v.leftLeg.rotation.x=damp(v.leftLeg.rotation.x,sideSign>0?.14:-.22,9,dt);
+        v.rightLeg.rotation.x=damp(v.rightLeg.rotation.x,sideSign>0?-.24:.12,9,dt);
+        v.leftLeg.rotation.z=damp(v.leftLeg.rotation.z,-.11,9,dt);
+        v.rightLeg.rotation.z=damp(v.rightLeg.rotation.z,.13,9,dt);
+        if(v.leftKnee)v.leftKnee.rotation.x=damp(v.leftKnee.rotation.x,sideSign>0?.46:.18,9,dt);
+        if(v.rightKnee)v.rightKnee.rotation.x=damp(v.rightKnee.rotation.x,sideSign>0?.22:.52,9,dt);
+        if(v.leftFoot)v.leftFoot.rotation.x=damp(v.leftFoot.rotation.x,.22,9,dt);
+        if(v.rightFoot)v.rightFoot.rotation.x=damp(v.rightFoot.rotation.x,.18,9,dt);
+        v.head.rotation.set(damp(v.head.rotation.x,.14,8,dt),damp(v.head.rotation.y,sideSign*.45,8,dt),damp(v.head.rotation.z,sideSign*.18,8,dt));
+        if(v.full)v.full.rotation.set(0,0,0);
+        const fall=fallPose(a.fallX===undefined?null:{x:a.fallX,z:a.fallZ??0},a.yaw);
+        v.root.rotation.x=damp(v.root.rotation.x,fall.x,9.5,dt);
+        v.root.rotation.z=damp(v.root.rotation.z,fall.z+sideSign*.08,8.5,dt);
+        relaxDeadArms(v,a.id,fallEase);
+        // Lâcher d'arme : bascule sur le côté au niveau du sol (ne reste plus plantée dans le torse)
+        if(v.weapon.visible){
+          v.weapon.position.set(
+            damp(v.weapon.position.x,.36*sideSign,10,dt),
+            damp(v.weapon.position.y,.42,10,dt),
+            damp(v.weapon.position.z,-.08,10,dt)
+          );
+          v.weapon.rotation.set(
+            damp(v.weapon.rotation.x,0,10,dt),
+            damp(v.weapon.rotation.y,.35*sideSign,10,dt),
+            damp(v.weapon.rotation.z,Math.PI*.48*sideSign,10,dt)
+          );
+        }
+        if(bwNpc){
+          const fadeLin=clamp(a.respawnTime/1.8,0,1);
+          applyCorpseOpacity(v,fadeLin*fadeLin*(3-2*fadeLin));
+        }
+        continue;
+      }
+      if(v.deathTime){v.deathTime=0;applyCorpseOpacity(v,1);}
+      if(Math.abs(v.root.rotation.x)>.05)v.root.rotation.x=damp(v.root.rotation.x,0,14,dt);
+      const flinch=(a.flinchUntil??0)>this.time?Math.sin((a.flinchUntil!-this.time)*45)*.18:0;
       const pose=animateWeaponParts(v.weapon,reloadProgress(a.reloadTime,a.weapon.reload),Math.max(0,1-a.shotAge*20));
-      if(Math.abs(v.root.rotation.z)>.3)v.root.rotation.z=0;v.root.scale.y=damp(v.root.scale.y,a.crouch?.75:1,10,dt);
-      const speed=Math.hypot(a.vx,a.vz),moving=speed>1,swing=moving?Math.sin(this.time*(speed>4.5?12:8)+a.id)*(a.crouch?.25:.48):0;
-      const lateral=a.vx*Math.cos(a.yaw)-a.vz*Math.sin(a.yaw);v.root.rotation.z=damp(v.root.rotation.z,clamp(-lateral*.018,-.1,.1),8,dt);v.root.position.y+=moving?Math.abs(Math.sin(this.time*9+a.id))*.027:Math.sin(this.time*2+a.id)*.007;
-      v.leftLeg.rotation.x=swing;v.rightLeg.rotation.x=-swing;v.leftLeg.rotation.z=-.018;v.rightLeg.rotation.z=.018;v.head.rotation.x=a.pitch*.6;v.head.rotation.y=a.tacticalState==='search'?Math.sin(this.time*1.4+a.id)*.25:0;
-      v.weapon.rotation.x=a.pitch+pose.pitch*.6;v.weapon.position.y=1.16-pose.drop;
-      aimSoldierArms(v);
+      if(Math.abs(v.root.rotation.z)>.3)v.root.rotation.z=0;
+      v.root.scale.set(baseScale,damp(v.root.scale.y,(a.crouch?.78:1)*baseScale,10,dt),baseScale);
+      const lateral=strafeVel;
+      v.root.rotation.z=damp(v.root.rotation.z,clamp(-lateral*.018+gait.hipSwayZ,-.12,.12),9,dt);
+      v.root.position.y+=gait.pelvisBobY;
+      if(v.full){
+        v.full.rotation.x=damp(v.full.rotation.x,gait.torsoPitch,10,dt);
+        v.full.rotation.y=damp(v.full.rotation.y,v.weapon.visible?gait.torsoYaw*.35:gait.torsoYaw,10,dt);
+      }
+      v.leftLeg.rotation.x=gait.leftHipX;v.rightLeg.rotation.x=gait.rightHipX;
+      v.leftLeg.rotation.z=-.018+gait.leftHipZ;v.rightLeg.rotation.z=.018+gait.rightHipZ;
+      if(v.leftKnee)v.leftKnee.rotation.x=gait.leftKneeX;
+      if(v.rightKnee)v.rightKnee.rotation.x=gait.rightKneeX;
+      if(v.leftFoot)v.leftFoot.rotation.x=gait.leftFootX;
+      if(v.rightFoot)v.rightFoot.rotation.x=gait.rightFootX;
+      v.head.rotation.x=a.pitch*.6+gait.headPitch+flinch;
+      v.head.rotation.y=v.weapon.visible?(a.tacticalState==='search'?gait.headYaw:0):gait.headYaw;
+      const targetAim=v.weapon.visible
+        ?(bwNpc
+          ?(bwNpc.posture==='calm'&&a.shotAge>2.2?.05:bwNpc.posture==='wary'?.62:1)
+          :(a.shotAge<2.2||a.tacticalState==='engage'||a.tacticalState==='cover'?1:.2))
+        :0;
+      const aimBlend=v.aimBlend=damp(v.aimBlend??targetAim,targetAim,7.5,dt);
+      const lowReadyY=.99+gait.pelvisBobY*.5;
+      const combatY=1.16-pose.drop;
+      v.weapon.position.set(
+        .035+(aimBlend*.065),
+        lowReadyY+(combatY-lowReadyY)*aimBlend,
+        -.25+(aimBlend*.03)
+      );
+      const lowPitch=-.36+gait.leftArmSwing*.14;
+      const combatPitch=a.pitch+pose.pitch*.6+flinch;
+      v.weapon.rotation.set(
+        lowPitch+(combatPitch-lowPitch)*aimBlend,
+        .52*(1-aimBlend),
+        -.14*(1-aimBlend)
+      );
+      if(v.carriedParcel)v.carriedParcel.visible=Boolean(v.carryingParcel);
+      aimSoldierArms(v,v.weapon.visible,posture,this.time,a.id,speed,gait,aimBlend,Boolean(v.carryingParcel));
+    }
+    if(this.enemyMarkers){
+      this.enemyMarkers.count=markerCount;
+      this.enemyMarkers.instanceMatrix.needsUpdate=true;
+      if(this.enemyMarkers.instanceColor)this.enemyMarkers.instanceColor.needsUpdate=true;
     }
   }
 export function updateSupplies(this:Game):void{

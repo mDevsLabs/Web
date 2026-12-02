@@ -1,31 +1,159 @@
+import { FUSE_BY_KIND } from './grenade-physics.ts';
 import type { AIContext } from '../ai.ts';
 import type { Game } from '../game.ts';
-import { damp } from '../math.ts';
+import { clamp,damp,visible } from '../math.ts';
 import { squadOrders } from '../squad.ts';
 import { scheduleFrame,suspendFrame } from './frame-control.ts';
 import { FramePacer } from './frame-pacer.ts';
-import { idleRender,targetFPS } from './performance-policy.ts';
-import { simulationSlices } from './timing.ts';
+import { updatePostFx } from './post-fx.ts';
+import { adaptiveEnabled,adaptiveFloor,idleRender,stepAdaptiveResolution,targetFPS } from './performance-policy.ts';
+import { FixedStepClock,MAX_FRAME_TIME } from './timing.ts';
+
+type Point={x:number;y:number;z:number};
+type Interpolation={clock:FixedStepClock;prevCam:Point;currCam:Point;hasCam:boolean;renderedCam:boolean;stepYaw:number;stepPitch:number;prev:Map<number,Point>};
+/** Au-delà, on considère un téléport (respawn) : pas d'interpolation. */
+const TELEPORT=3;
+const states=new WeakMap<Game,Interpolation>();
+function interpolation(game:Game):Interpolation{let s=states.get(game);if(!s){s={clock:new FixedStepClock(),prevCam:{x:0,y:0,z:0},currCam:{x:0,y:0,z:0},hasCam:false,renderedCam:false,stepYaw:0,stepPitch:0,prev:new Map()};states.set(game,s);}return s;}
+const copy=(to:Point,from:Point)=>{to.x=from.x;to.y=from.y;to.z=from.z;};
+const far=(a:Point,b:Point)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y)+Math.abs(a.z-b.z)>TELEPORT;
+function capturePrevious(game:Game,it:Interpolation){
+  copy(it.prevCam,it.hasCam?it.currCam:game.camera.position);
+  for(const a of game.actors){const p=it.prev.get(a.id);if(p)copy(p,a);else it.prev.set(a.id,{x:a.x,y:a.y,z:a.z});}
+}
+function captureCurrent(game:Game,it:Interpolation){copy(it.currCam,game.camera.position);it.hasCam=true;it.stepYaw=game.player?.yaw??0;it.stepPitch=game.player?.pitch??0;}
+/** Rendu entre les deux derniers pas fixes (alpha) + rotation souris appliquée sans attendre le prochain pas. */
+function applyInterpolation(game:Game,it:Interpolation){
+  if(!it.hasCam)return;const back=1-it.clock.alpha;
+  if(!far(it.prevCam,it.currCam)){const c=game.camera.position;c.set(it.currCam.x-(it.currCam.x-it.prevCam.x)*back,it.currCam.y-(it.currCam.y-it.prevCam.y)*back,it.currCam.z-(it.currCam.z-it.prevCam.z)*back);it.renderedCam=true;}
+  if(game.state==='playing'&&game.player){game.camera.rotation.y+=game.player.yaw-it.stepYaw;game.camera.rotation.x+=game.player.pitch-it.stepPitch;it.stepYaw=game.player.yaw;it.stepPitch=game.player.pitch;}
+  for(const a of game.actors){const p=it.prev.get(a.id),v=game.visuals.get(a.id);if(!p||!v||!v.root.visible||far(p,a))continue;v.root.position.x-=(a.x-p.x)*back;v.root.position.y-=(a.y-p.y)*back;v.root.position.z-=(a.z-p.z)*back;}
+}
+/** La simulation (visée, tirs) doit relire la position exacte du dernier pas, pas la position interpolée. */
+function restoreSimulated(game:Game){const it=states.get(game);if(!it?.renderedCam)return;game.camera.position.set(it.currCam.x,it.currCam.y,it.currCam.z);it.renderedCam=false;}
+/** À appeler quand la simulation reprend (pause, respawn, changement de carte) pour repartir d'un état propre. */
+export function resetInterpolation(game:Game){const it=states.get(game);if(!it)return;it.clock.reset();it.hasCam=false;it.renderedCam=false;it.prev.clear();}
 export function renderFrame(this:Game,now:number):void{
-    this.frameRequest=undefined;if(this.disposed||this.preparing)return;if(document.hidden){suspendFrame.call(this);return;}const idle=idleRender(this.state,this.settings);if(idle&&this.renderDirty===false)return;this.pacer??=new FramePacer();const limit=targetFPS(this.state,this.settings);if(!this.pacer.due(now,limit)){scheduleFrame.call(this,this.pacer.delay(performance.now()));return;}this.pacer.rendered(now);const rawDt=(now-this.lastFrame)/1000,dt=Math.min(.1,Math.max(.001,rawDt));this.lastFrame=now;this.frames++;this.fpsTime+=rawDt;
+    this.frameRequest=undefined;if(this.disposed||this.preparing)return;if(document.hidden){suspendFrame.call(this);return;}const idle=idleRender(this.state,this.settings);if(idle&&this.renderDirty===false)return;this.pacer??=new FramePacer();const limit=targetFPS(this.state,this.settings,false,this.displayHz);if(!this.pacer.due(now,limit)){scheduleFrame.call(this,this.pacer.delay(performance.now()));return;}this.pacer.rendered(now);const rawDt=(now-this.lastFrame)/1000,dt=Math.min(.1,Math.max(.001,rawDt));this.lastFrame=now;this.frames++;this.fpsTime+=rawDt;
     if(this.fpsTime>=1){this.fps=Math.round(this.frames/this.fpsTime);this.frames=0;this.fpsTime=0;this.hooks.performance(this.fps,this.resolution);
-      if(this.settings.adaptive&&(this.state==='playing'||this.state==='dead')){if(this.fps<limit*.76)this.slowTime++;else if(this.fps>limit*.96)this.slowTime--;else this.slowTime=0;if(this.slowTime>=3&&this.adaptiveScale>.53){this.adaptiveScale=Math.max(.5,this.adaptiveScale-.1);this.slowTime=0;this.resize();}else if(this.slowTime<=-7&&this.adaptiveScale<1){this.adaptiveScale=Math.min(1,this.adaptiveScale+.05);this.slowTime=0;this.resize();}}
+      if(adaptiveEnabled(this.settings)&&(this.state==='playing'||this.state==='dead')){
+        const floor=adaptiveFloor(this.mobile,this.settings.quality==='performance'?'performance':'auto');
+        const next=stepAdaptiveResolution(this.adaptiveScale,this.slowTime,this.fps,limit,floor);
+        this.slowTime=next.streak;
+        if(next.scale!==this.adaptiveScale){this.adaptiveScale=next.scale;this.resize();}
+        // Auto : résolution au minimum et toujours lent → palier inférieur ; longue fluidité à pleine résolution → palier supérieur.
+        if(this.settings.quality==='auto'&&!this.settings.batterySaver){const tier=this.autoQuality.sample(this.fps,limit,this.adaptiveScale<=adaptiveFloor(this.mobile,'auto')+.01,this.adaptiveScale>=1);if(tier){this.applySettings(this.settings,true);this.hooks.event('notice',{text:`Qualité automatique : ${tier==='ultra'?'Ultra':tier==='balanced'?'Équilibrée':'Performance'}.`});}}}
     }
-    if(this.state==='menu'){this.menuTime+=this.settings.reduceMotion||this.settings.batterySaver?0:dt;this.camera.position.set(-31+Math.sin(this.menuTime*.055)*4,13+Math.sin(this.menuTime*.08)*.45,38+Math.cos(this.menuTime*.055)*3);this.camera.lookAt(4,2,-7);if(!this.settings.batterySaver){this.world.update(dt);this.effects.update(dt);}}
+    if(this.state==='menu'){
+      this.menuTime+=this.settings.reduceMotion||this.settings.batterySaver?0:dt;
+      if(this.world.map.id==='blackowl'){
+        this.camera.position.set(Math.sin(this.menuTime*.06)*54,26+Math.sin(this.menuTime*.09)*2.5,58+Math.cos(this.menuTime*.06)*38);
+        this.camera.lookAt(0,9,-22);
+      }else{
+        this.camera.position.set(-31+Math.sin(this.menuTime*.055)*4,13+Math.sin(this.menuTime*.08)*.45,38+Math.cos(this.menuTime*.055)*3);
+        this.camera.lookAt(4,2,-7);
+      }
+      if(!this.settings.batterySaver){this.world.update(dt);this.effects.update(dt);}
+    }
     else if(this.state==='playing'||this.state==='dead'){
-      let simulated=0;for(const slice of simulationSlices(rawDt)){simulated+=slice;const dt=slice;if(this.state!=='playing'&&this.state!=='dead')break;
+      const it=interpolation(this),steps=it.clock.advance(rawDt),frameDt=Number.isFinite(rawDt)?Math.min(MAX_FRAME_TIME,Math.max(0,rawDt)):0;
+      for(let step=0;step<steps;step++){const dt=it.clock.step;if(this.state!=='playing'&&this.state!=='dead')break;
+      capturePrevious(this,it);
       this.time+=dt;this.matchTime+=dt;this.updatePlayer(dt);
       if(this.state==='playing'||this.state==='dead'){
-        const ctx:AIContext={time:this.time,map:this.world.map,nav:this.nav,actors:this.actors,objectives:this.objectives,mode:this.config.mode,noises:this.noises,intel:this.intel,supplies:this.supplies,orders:this.orders,hazards:this.grenades.map(g=>({position:{x:g.mesh.position.x,y:g.mesh.position.y,z:g.mesh.position.z},remaining:2.5-g.age,team:g.owner.team})),grenade:(a,target)=>this.throwBotGrenade(a,target),shoot:(a,d)=>this.shoot(a,d)};
-        if(this.time>=this.nextSquad){for(const reports of this.intel)for(const [id,r]of reports)if(this.time-r.time>6)reports.delete(id);this.orders=squadOrders(ctx);ctx.orders=this.orders;this.nextSquad=this.time+.65;}
-        for(const b of this.brains){if(!b.actor.alive&&(this.config.mode!=='survival'||b.actor.team===0)){b.actor.respawnTime-=dt;if(b.actor.respawnTime<=0){this.spawn(b.actor);b.reset();}}else if(!b.actor.alive)b.actor.respawnTime-=dt;b.step(dt,ctx);}
-        this.noises=this.noises.filter(n=>this.time-n.time<3);this.updateGrenades(dt);this.updateSupplies();this.updateModes(dt);this.hitTime=Math.max(0,this.hitTime-dt);this.damageFlash=damp(this.damageFlash,0,4,dt);
+        if(this.config.mode==='blackworld'&&this.blackworld){
+          this.blackworld.step(dt);
+        }else{
+          const ctx:AIContext={time:this.time,map:this.world.map,nav:this.nav,actors:this.actors,objectives:this.objectives,mode:this.config.mode,dynamicProps:this.world.dynamicCollisionBoxes?.()??[],noises:this.noises,intel:this.intel,supplies:this.supplies,orders:this.orders,playerOrder:this.playerOrder,smokeClouds:this.smokeClouds,hazards:this.grenades.map(g=>({position:{x:g.mesh.position.x,y:g.mesh.position.y,z:g.mesh.position.z},remaining:FUSE_BY_KIND[g.kind??'frag']-g.body.age,team:g.owner.team})),grenade:(a,target)=>this.throwBotGrenade(a,target),shoot:(a,d)=>this.shoot(a,d)};
+          if(this.time>=this.nextSquad){for(const reports of this.intel)for(const [id,r]of reports)if(this.time-r.time>6)reports.delete(id);this.orders=squadOrders(ctx);ctx.orders=this.orders;this.nextSquad=this.time+.65;}
+          for(const b of this.brains){if(!b.actor.alive&&(this.config.mode!=='survival'||b.actor.team===0)){b.actor.respawnTime-=dt;if(b.actor.respawnTime<=0){this.spawn(b.actor);b.reset();}}else if(!b.actor.alive)b.actor.respawnTime-=dt;b.step(dt,ctx);}
+          this.updateSupplies();this.updateModes(dt);
+        }
+        this.noises=this.noises.filter(n=>this.time-n.time<3);this.updateGrenades(dt);this.hitTime=Math.max(0,this.hitTime-dt);this.damageFlash=damp(this.damageFlash,0,4,dt);
       }
-      this.hudTime+=dt;}this.updateVisuals(simulated);this.world.update(simulated);this.effects.update(simulated);if(this.hudTime>1/(this.settings.batterySaver?15:30)||this.hitTime>.14){this.hudTime=0;this.hooks.hud(this.snapshot());}
+      this.hudTime+=dt;captureCurrent(this,it);}this.updateVisuals(frameDt);applyInterpolation(this,it);this.world.update(frameDt,this.player,this.config.mode==='blackworld'?{
+        onExplosion:(pos)=>{this.effects.aircraftExplosion(pos);this.world.openWorld?.impulsePropsAt(pos,16,13);this.audio.explosion(Math.hypot(pos.x-this.player.x,pos.z-this.player.z));},
+        onCrashTrail:(pos,burning)=>{this.effects.aircraftTrail(pos,burning);},
+        onRetaliateShot:(from,to)=>{
+          const spreadX=(Math.random()-.5)*4.2,spreadZ=(Math.random()-.5)*4.2;
+          const aimTo={x:to.x+spreadX,y:to.y+(Math.random()-.5)*1.5,z:to.z+spreadZ};
+          this.effects.shot(from,aimTo,false,'lmg','standard');
+          this.audio.shot('lmg',Math.hypot(from.x-this.player.x,from.z-this.player.z),0,false);
+          if(this.player.alive&&Math.hypot(spreadX,spreadZ)<2.1&&visible(from,this.eye(this.player),this.world.map.props,this.world.dynamicCollisionBoxes())){
+            this.damageFlash=Math.max(this.damageFlash,.42);
+            this.player.hp=Math.max(5,this.player.hp-9);
+            this.player.lastDamaged=this.time;
+            this.audio.burst(.14,520,.18);
+          }
+        },
+      }:undefined,this.config.mode==='blackworld'?{
+        player:this.player,
+        actors:this.actors,
+        staticProps:this.world.map.props,
+        obstacles:[...(this.blackworld?.vehicles.trafficObstacles()??[]),...(this.blackworld?.buses.trafficObstacles()??[]),...(this.blackworld?.trams.trafficObstacles()??[]),...(this.blackworld?.trucks.trafficObstacles()??[])],
+        tramCrossings:this.blackworld?.trams.activeCrossings(),
+        onHorn:(dist,heavy)=>this.audio.horn?.(dist,heavy),
+        onAccident:(kind,pos,dirX,dirZ,speed)=>{
+          const dPlayer=Math.hypot(pos.x-this.player.x,pos.z-this.player.z);
+          this.audio.vehicleImpact?.(clamp(dPlayer,0,65));
+          if(dPlayer<95){
+            this.effects.impact(pos,false,{x:-dirX,y:.3,z:-dirZ},true,'metal');
+            this.effects.puff(pos,3,.65,1.1,0x7d7a72);
+          }
+          if(kind==='decor'){
+            this.world.openWorld?.destructibles.handleVehicleImpact(pos,dirX,dirZ,speed,this.effects,this.audio,(x,z)=>this.world.openWorld?.rebuildChunkAt(x,z));
+          }
+          this.blackworld?.noteTrafficAccident(kind,pos);
+        },
+        onAccidentSmoke:(pos)=>{
+          if(Math.hypot(pos.x-this.player.x,pos.z-this.player.z)<85){
+            this.effects.puff(pos,1,.45,1.2,0x5a5a56);
+          }
+        },
+        onImpact:(actorRef,dmg,pushX,pushZ,dist)=>{
+          this.audio.vehicleImpact?.(dist);
+          const actor=actorRef.player?this.player:this.actors.find(x=>x.id===actorRef.id);
+          if(!actor)return;
+          if(actor.player&&this.blackworld?.vehicles.active){this.blackworld.vehicles.trafficHit(dmg,pushX,pushZ);return;}
+          if(actor.player){
+            this.moveVx=(this.moveVx??0)+pushX;
+            this.moveVz=(this.moveVz??0)+pushZ;
+            this.viewKick=Math.min(1,(this.viewKick??0)+.55);
+            this.damageFlash=Math.max(this.damageFlash,.55);
+            if(dmg>0){
+              if(actor.hp<=dmg){
+                this.damage(actor,dmg,{...actor,id:-99,name:'CIRCULATION',team:1,player:false},false,'shot');
+              }else{
+                actor.hp=Math.max(1,actor.hp-dmg);
+                actor.lastDamaged=this.time;
+              }
+            }
+          }else if(dmg>0){
+            if(actor.hp<=dmg){
+              this.damage(actor,dmg,{...actor,id:-99,name:'TRAFIC',team:actor.team===0?1:0,player:false},false,'shot');
+            }else{
+              actor.hp=Math.max(1,actor.hp-dmg);
+              actor.flinchUntil=this.time+.32;
+              actor.lastDamaged=this.time;
+            }
+          }
+        },
+      }:undefined,{x:-Math.sin(this.camera.rotation.y),z:-Math.cos(this.camera.rotation.y)});if(this.config.mode==='blackworld'&&this.world.openWorld){const amb=this.world.openWorld.sampleAmbience(this.player);this.audio.updateBlackworldAmbience({...amb,indoor:this.indoor,dt:frameDt});}this.effects.update(frameDt);if(this.hudTime>1/(this.settings.batterySaver?15:30)||this.hitTime>.14){this.hudTime=0;this.hooks.hud(this.snapshot());}
     }
-    this.film.uniforms.time.value=now*.001;
-    // Render the full Ultra shadow map at 60 Hz (30 in economy), independent of a 120 Hz image.
-    if(this.renderer.shadowMap&&now-(this.lastShadowFrame??0)>=1000/(this.settings.batterySaver?30:60)-.75){this.renderer.shadowMap.needsUpdate=true;this.lastShadowFrame=now;}
+    this.film.uniforms.time.value=now*.001;updatePostFx(this);
+    // Un déplacement de l’ancre invalide la carte d’ombres sur cette image.
+    const shadowMap = this.renderer.shadowMap;
+    if (shadowMap?.enabled) {
+      const anchorMoved = this.world.openWorld?.consumeShadowRefresh() ?? false;
+      const interval = 1000 / (this.settings.batterySaver ? 30 : 70) - .75;
+      if (anchorMoved || now - (this.lastShadowFrame ?? 0) >= interval) {
+        shadowMap.needsUpdate = true;
+        this.lastShadowFrame = now;
+      }
+    }
+    if (this.state === 'playing') {
+      this.world.openWorld?.warmChunkAssets(this.renderer, this.camera, this.composer.readBuffer);
+    }
     this.composer.render();if(this.state==='playing'||this.state==='paused'){this.renderer.autoClear=false;this.renderer.clearDepth();if(this.gun.visible)this.renderer.render(this.gunScene,this.gunCamera);this.renderer.autoClear=true;}
-    this.renderDirty=false;if(!idle)scheduleFrame.call(this,this.pacer.delay(performance.now()));
+    restoreSimulated(this);this.renderDirty=false;if(!idle)scheduleFrame.call(this,this.pacer.delay(performance.now()));
   }

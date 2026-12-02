@@ -25,5 +25,5 @@ test('les anciennes API sont retirées et ne tentent aucune connexion',async()=>
 });
 test('les migrations SQL gardent les littéraux et les blocs intacts',()=>{
   assert.deepEqual(splitSQL("SELECT 'a;b'; SELECT $$c;d$$; -- tail\nSELECT 3;"),["SELECT 'a;b'",'SELECT $$c;d$$','-- tail\nSELECT 3']);assert.throws(()=>splitSQL("SELECT 'broken"));
-  const dir=new URL('../lib/db/migrations/',import.meta.url);let count=0;for(const file of readdirSync(dir)){const source=readFileSync(new URL(file,dir),'utf8');count+=splitSQL(source).length;assert.ok(!/DROP TABLE/i.test(source));}assert.ok(count>=8);
+  const dir=new URL('../lib/db/migrations/',import.meta.url);let count=0;for(const file of readdirSync(dir)){const source=readFileSync(new URL(file,dir),'utf8'),code=source.replace(/\/\*[\s\S]*?\*\//g,'').replace(/--[^\n]*/g,'');count+=splitSQL(source).length;assert.ok(!/DROP TABLE/i.test(code));}assert.ok(count>=8);
 });

@@ -1,6 +1,7 @@
 "use client";
 
-import { GiftIcon } from "@mdevs/icons";
+import { GiftIcon, HeartIcon, ShieldIcon, ZapIcon } from "@mdevs/icons";
+import { Badge, Button, Spinner } from "@mdevs/ui";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -8,20 +9,63 @@ import useSWR from "swr";
 import { ConfettisBonneReponse } from "@/components/quizzly/confetti";
 import { useResumeQuizzly } from "@/components/quizzly/shell";
 import { VignetteArticle } from "@/components/quizzly/vignettes";
-import type { ShopItem } from "@/lib/quizzly/shop";
+import { HEARTS_MAX, STREAK_FREEZE_MAX } from "@/lib/quizzly/rules";
+import type { ShopItem, ShopKind } from "@/lib/quizzly/shop";
 import { cn, fetcher } from "@/lib/utils";
 
 type Boutique = {
   dailyGiftClaimed: boolean;
+  equippedBadge?: string | null;
+  equippedFrame?: string | null;
+  equippedTitle?: string | null;
   gems: number;
   hearts: number;
   items: ShopItem[];
   leagueShieldWeek: string | null;
+  ownedBadges?: string[];
   ownedFrames: string[];
+  ownedTitles?: string[];
   streakFreezes: number;
   weekKey: string;
   xpBoostUntil: string | null;
 };
+
+type CategorieFiltre = "all" | "badge" | "bonus" | "frame" | "title";
+
+const FILTRES_BOUTIQUE: readonly { id: CategorieFiltre; label: string }[] = [
+  { id: "all", label: "Tout" },
+  { id: "bonus", label: "Bonus & Cœurs" },
+  { id: "frame", label: "Cadres" },
+  { id: "title", label: "Titres" },
+  { id: "badge", label: "Insignes" },
+];
+
+const ETIQUETTE_KIND: Record<ShopKind, string> = {
+  badge: "Insigne",
+  boost: "Booster",
+  daily: "Cadeau",
+  frame: "Cadre",
+  freeze: "Protection",
+  hearts: "Soin",
+  shield: "Ligue",
+  title: "Titre",
+};
+
+function correspondFiltre(kind: ShopKind, filtre: CategorieFiltre): boolean {
+  if (filtre === "all") {
+    return true;
+  }
+  if (filtre === "bonus") {
+    return (
+      kind === "daily" ||
+      kind === "boost" ||
+      kind === "shield" ||
+      kind === "freeze" ||
+      kind === "hearts"
+    );
+  }
+  return kind === filtre;
+}
 
 export function BoutiqueQuizzly() {
   const resume = useResumeQuizzly();
@@ -30,6 +74,7 @@ export function BoutiqueQuizzly() {
     fetcher
   );
 
+  const [filtre, setFiltre] = useState<CategorieFiltre>("all");
   const [message, setMessage] = useState<string | null>(null);
   const [enCours, setEnCours] = useState<string | null>(null);
   const [fete, setFete] = useState<string | null>(null);
@@ -91,7 +136,7 @@ export function BoutiqueQuizzly() {
     return (
       <div className="flex h-64 items-center justify-center p-8 text-sm text-slate-500">
         <div className="flex items-center gap-2">
-          <div className="size-4 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
+          <Spinner label="Chargement de la boutique" />
           <span>Chargement de la boutique…</span>
         </div>
       </div>
@@ -105,6 +150,15 @@ export function BoutiqueQuizzly() {
     );
   }
 
+  const ownedTitles = data.ownedTitles ?? [];
+  const ownedBadges = data.ownedBadges ?? [];
+  const articlesVisibles = data.items.filter((article) =>
+    correspondFiltre(article.kind, filtre)
+  );
+  const boosterActif =
+    data.xpBoostUntil !== null && Date.parse(data.xpBoostUntil) > Date.now();
+  const bouclierActif = data.leagueShieldWeek === data.weekKey;
+
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
       <ConfettisBonneReponse actif={confettis} />
@@ -112,30 +166,86 @@ export function BoutiqueQuizzly() {
       {/* En-tête avec compteurs */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-blue-100 pb-5 dark:border-blue-900/30">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
             Boutique & Récompenses
           </h1>
-          <p className="mt-1 text-sm font-semibold text-slate-500 dark:text-slate-400">
-            <span className="text-blue-600 dark:text-blue-400 font-bold">
+          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">
               {data.gems} gemmes
-            </span>{" "}
-            · {data.streakFreezes} gel{data.streakFreezes > 1 ? "s" : ""} de
-            série
-          </p>
+            </span>
+            <span>·</span>
+            <span>
+              {data.streakFreezes} / {STREAK_FREEZE_MAX} gel
+              {data.streakFreezes > 1 ? "s" : ""} de série
+            </span>
+            <span>·</span>
+            <span className="inline-flex items-center gap-1">
+              <HeartIcon className="size-3.5 text-rose-500" />
+              {data.hearts} / {HEARTS_MAX} cœurs
+            </span>
+            {boosterActif ? (
+              <Badge
+                className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400"
+                tone="accent"
+              >
+                <ZapIcon className="size-3" />
+                Double XP actif
+              </Badge>
+            ) : null}
+            {bouclierActif ? (
+              <Badge
+                className="inline-flex items-center gap-1 text-sky-600 dark:text-sky-400"
+                tone="accent"
+              >
+                <ShieldIcon className="size-3" />
+                Bouclier actif
+              </Badge>
+            ) : null}
+          </div>
         </div>
 
-        <button
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-blue-500/20 transition-all hover:bg-blue-500 active:scale-95"
+        <Button
+          className="min-h-11 rounded-full bg-blue-600 px-5 text-xs font-medium text-white hover:bg-blue-500 sm:min-h-9"
           onClick={() =>
             toast.info(
               "Choisissez un ami dans votre liste d'amis pour lui offrir un cadeau !"
             )
           }
+          size="sm"
           type="button"
+          variant="solid"
         >
           <GiftIcon className="size-4" />
           <span>Offrir un cadeau</span>
-        </button>
+        </Button>
+      </div>
+
+      {/* Filtres de catégories */}
+      <div
+        aria-label="Catégories de la boutique"
+        className="flex flex-wrap items-center gap-2"
+        role="tablist"
+      >
+        {FILTRES_BOUTIQUE.map((onglet) => {
+          const compte = data.items.filter((article) =>
+            correspondFiltre(article.kind, onglet.id)
+          ).length;
+          const actif = filtre === onglet.id;
+          return (
+            <button
+              aria-selected={actif}
+              className="chip min-h-11 cursor-pointer touch-manipulation gap-1.5 px-4 text-xs font-medium sm:min-h-0"
+              data-active={actif ? "true" : "false"}
+              key={onglet.id}
+              onClick={() => setFiltre(onglet.id)}
+              role="tab"
+              type="button"
+            >
+              <span>{onglet.label}</span>
+              <span className="text-[11px] opacity-75">({compte})</span>
+            </button>
+          );
+        })}
       </div>
 
       <AnimatePresence>
@@ -151,27 +261,36 @@ export function BoutiqueQuizzly() {
         ) : null}
       </AnimatePresence>
 
-      {/* Grille des articles de la boutique (2x3 sur desktop) */}
+      {/* Grille des articles de la boutique */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {data.items.map((article) => {
+        {articlesVisibles.map((article) => {
           const possede =
-            article.kind === "frame" && data.ownedFrames.includes(article.id);
+            (article.kind === "frame" &&
+              data.ownedFrames.includes(article.id)) ||
+            (article.kind === "title" && ownedTitles.includes(article.id)) ||
+            (article.kind === "badge" && ownedBadges.includes(article.id));
+          const equipe =
+            (article.kind === "frame" && data.equippedFrame === article.id) ||
+            (article.kind === "title" && data.equippedTitle === article.id) ||
+            (article.kind === "badge" && data.equippedBadge === article.id);
           const cadeauPris = article.kind === "daily" && data.dailyGiftClaimed;
           const bouclierPose =
             article.kind === "shield" && data.leagueShieldWeek === data.weekKey;
-          const libelle = possede
-            ? "Possédé"
-            : cadeauPris
-              ? "Récupéré"
-              : bouclierPose
-                ? "Actif"
-                : article.kind === "daily"
-                  ? "Récupérer"
-                  : article.kind === "boost" || article.kind === "shield"
-                    ? "Activer"
-                    : enCours === article.id
-                      ? "Achat…"
-                      : "Acheter";
+          const libelle = equipe
+            ? "Équipé"
+            : possede
+              ? "Possédé"
+              : cadeauPris
+                ? "Récupéré"
+                : bouclierPose
+                  ? "Actif"
+                  : article.kind === "daily"
+                    ? "Récupérer"
+                    : article.kind === "boost" || article.kind === "shield"
+                      ? "Activer"
+                      : enCours === article.id
+                        ? "Achat…"
+                        : "Acheter";
 
           return (
             <motion.div
@@ -182,7 +301,7 @@ export function BoutiqueQuizzly() {
                     ? { rotate: [0, -1.5, 1.5, 0], scale: [1, 1.04, 1] }
                     : { scale: 1, x: 0 }
               }
-              className="surface-quizzly-card group flex flex-col justify-between p-6 transition-all hover:border-blue-300/80 hover:shadow-md hover:shadow-blue-500/10 dark:hover:border-blue-800"
+              className="surface-quizzly-card group flex flex-col justify-between p-6 transition-colors hover:border-blue-300/80 dark:hover:border-blue-800"
               key={article.id}
               transition={{ duration: secousse === article.id ? 0.35 : 0.45 }}
             >
@@ -193,7 +312,7 @@ export function BoutiqueQuizzly() {
                     {fete === article.id && (
                       <motion.span
                         animate={{ opacity: 1, y: -8 }}
-                        className="absolute -top-2 right-0 rounded-full bg-blue-600 px-2.5 py-1 text-xs font-extrabold text-white shadow-md shadow-blue-500/30"
+                        className="absolute -top-2 right-0 rounded-full bg-blue-600 px-2.5 py-1 text-xs font-medium text-white shadow-xs"
                         exit={{ opacity: 0 }}
                         initial={{ opacity: 0, y: 8 }}
                       >
@@ -203,16 +322,21 @@ export function BoutiqueQuizzly() {
                   </AnimatePresence>
                 </div>
 
-                <div className="flex flex-1 flex-col gap-1 min-w-0">
-                  <h2 className="text-base font-bold text-slate-900 truncate dark:text-white">
-                    {article.label}
-                  </h2>
-                  <p className="text-sm font-extrabold text-blue-600 dark:text-blue-400">
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="truncate text-base font-medium text-slate-900 dark:text-white">
+                      {article.label}
+                    </h2>
+                    <Badge className="shrink-0 text-[10px]" tone="neutral">
+                      {ETIQUETTE_KIND[article.kind]}
+                    </Badge>
+                  </div>
+                  <p className="text-sm font-semibold text-blue-600 dark:text-blue-400">
                     {article.price === 0
                       ? "Gratuit"
                       : `${article.price} gemmes`}
                   </p>
-                  <p className="mt-1 line-clamp-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 line-clamp-2 text-xs font-normal text-slate-500 dark:text-slate-400">
                     {article.description}
                   </p>
                 </div>
@@ -220,12 +344,12 @@ export function BoutiqueQuizzly() {
 
               {/* Boutons d'action */}
               <div className="mt-5 flex items-center gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
-                <button
+                <Button
                   className={cn(
-                    "flex-1 cursor-pointer rounded-full py-2.5 px-4 text-xs font-bold transition-all text-center",
+                    "min-h-11 flex-1 touch-manipulation rounded-full px-4 text-center text-xs font-medium sm:min-h-9",
                     possede || cadeauPris || bouclierPose
                       ? "cursor-default bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500"
-                      : "bg-blue-600 text-white shadow-sm hover:bg-blue-500 hover:shadow-md hover:shadow-blue-500/20 active:scale-95"
+                      : "bg-blue-600 text-white hover:bg-blue-500"
                   )}
                   disabled={
                     possede ||
@@ -234,19 +358,25 @@ export function BoutiqueQuizzly() {
                     enCours === article.id
                   }
                   onClick={() => acheter(article)}
+                  size="sm"
                   type="button"
+                  variant={
+                    possede || cadeauPris || bouclierPose ? "soft" : "solid"
+                  }
                 >
                   {enCours === article.id ? "Achat…" : libelle}
-                </button>
+                </Button>
 
                 {article.kind !== "daily" && (
-                  <button
-                    className="cursor-pointer rounded-full border border-blue-200 bg-blue-50/60 px-4 py-2.5 text-xs font-bold text-blue-700 transition-all hover:bg-blue-100 active:scale-95 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-900/60"
+                  <Button
+                    className="min-h-11 touch-manipulation rounded-full border border-blue-200 bg-blue-50/60 px-4 text-xs font-medium text-blue-700 hover:bg-blue-100 sm:min-h-9 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-900/60"
                     onClick={() => offrir(article)}
+                    size="sm"
                     type="button"
+                    variant="outline"
                   >
                     Offrir
-                  </button>
+                  </Button>
                 )}
               </div>
             </motion.div>

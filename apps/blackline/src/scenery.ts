@@ -6,7 +6,7 @@ import type { Batch } from './world.ts';
 
 export const skyVertex='varying vec3 vPos;void main(){vPos=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 export const skyFragment=`
-varying vec3 vPos;uniform vec3 top;uniform vec3 bottom;uniform vec3 sun;uniform float time;
+varying vec3 vPos;uniform vec3 top;uniform vec3 bottom;uniform vec3 sun;uniform float time;uniform float night;uniform vec3 moon;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
 void main(){vec3 p=normalize(vPos);vec3 sunDir=normalize(sun);float h=clamp(p.y*1.5,0.,1.);
@@ -16,7 +16,11 @@ vec2 uv=p.xz/max(.14,p.y)*1.75+vec2(time*.003,0.);float n=noise(uv)*.54+noise(uv
 float cloud=smoothstep(.47,.74,n)*smoothstep(.025,.24,p.y);float rim=smoothstep(.47,.59,n)*(1.-smoothstep(.59,.73,n));
 float sunLit=pow(max(dot(p,sunDir),0.),6.);
 vec3 cloudColor=mix(bottom,vec3(.95,.97,.99),.6)+vec3(.16,.11,.05)*(rim+sunLit*.45);c=mix(c,cloudColor,cloud*.8);
-float s=pow(max(dot(p,sunDir),0.),420.);float glow=pow(max(dot(p,sunDir),0.),10.);c+=vec3(1.,.72,.4)*s*2.2+vec3(.17,.1,.04)*glow;
+float s=pow(max(dot(p,sunDir),0.),420.);float glow=pow(max(dot(p,sunDir),0.),10.);float sunUp=smoothstep(-.06,.08,sunDir.y);c+=(vec3(1.,.72,.4)*s*2.2+vec3(.17,.1,.04)*glow)*sunUp;
+if(night>.001){vec2 sp=vec2(atan(p.z,p.x)*48.,asin(clamp(p.y,-1.,1.))*96.);vec2 cell=floor(sp);vec2 f=fract(sp)-.5;float r=hash(cell);
+float star=step(.985,r)*smoothstep(.16,0.,length(f))*(.6+.4*sin(time*(1.5+r*3.)+r*40.));star*=smoothstep(.04,.3,p.y)*(1.-cloud*.9);
+vec3 moonDir=normalize(moon);float md=max(dot(p,moonDir),0.);float disc=smoothstep(.99935,.9997,md);float halo=pow(md,90.)*.35+pow(md,12.)*.08;
+float crater=noise(p.xy*180.)*.25;c+=(vec3(.85,.9,1.)*star*1.4+vec3(.86,.9,1.)*disc*(1.05-crater)+vec3(.32,.4,.58)*halo*(1.-cloud*.6))*night;}
 gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
@@ -44,7 +48,12 @@ c+=vec3(1.,.75,.42)*sparkle*.78;gl_FragColor=vec4(c,1.);
 function contactTexture(){
   const bytes=new Uint8Array(64*64*4);
   for(let y=0;y<64;y++)for(let x=0;x<64;x++){const i=(y*64+x)*4,edge=Math.max(Math.abs(x-31.5),Math.abs(y-31.5))/32;bytes[i+3]=Math.round((1-T.MathUtils.smoothstep(edge,.55,1))*140);}
-  const t=new T.DataTexture(bytes,64,64);t.magFilter=T.LinearFilter;t.needsUpdate=true;return t;
+  const t=new T.DataTexture(bytes,64,64);
+  t.magFilter=T.LinearFilter;
+  t.minFilter=T.LinearMipmapLinearFilter;
+  t.generateMipmaps=true;
+  t.needsUpdate=true;
+  return t;
 }
 export function buildScenery(map:MapData,base:Batch,detail:Batch,root:T.Group){
   const harbor=map.id==='harbor',random=seeded(harbor?5091:9321),owned:T.Material[]=[],textures:T.Texture[]=[],flags:T.Mesh[]=[];

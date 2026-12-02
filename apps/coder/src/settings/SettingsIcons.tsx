@@ -1,3 +1,21 @@
+import {
+  ArrowLeftIcon,
+  BarChart2Icon,
+  BotIcon,
+  CpuIcon,
+  DatabaseIcon,
+  GlobeIcon,
+  ListChecksIcon,
+  PencilIcon,
+  PlugIcon,
+  PuzzleIcon,
+  RefreshCwIcon,
+  SearchIcon,
+  ShieldCheckIcon,
+  SlidersHorizontalIcon,
+  SunIcon,
+  UsersIcon,
+} from "@mdevs/icons";
 import type { OAuthProviderKind } from "../modelCatalog";
 
 export type SettingsNavId =
@@ -17,85 +35,19 @@ export type SettingsNavId =
   | "browser";
 
 export function IconSlidersNav({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
-      <circle cx="9" cy="6" fill="var(--void-bg-0)" r="2" />
-      <circle cx="15" cy="12" fill="var(--void-bg-0)" r="2" />
-      <circle cx="11" cy="18" fill="var(--void-bg-0)" r="2" />
-    </svg>
-  );
+  return <SlidersHorizontalIcon aria-hidden className={className} size={16} />;
 }
 
 export function IconShieldNav({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <path
-        d="M12 3 5 6v5c0 4.5 2.7 8.6 7 10 4.3-1.4 7-5.5 7-10V6l-7-3Z"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="m9.5 12 2 2 3.5-4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <ShieldCheckIcon aria-hidden className={className} size={16} />;
 }
 
 export function IconChip({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <rect height="8" rx="2" width="16" x="4" y="8" />
-      <path d="M9 12h.01M15 12h.01" strokeLinecap="round" />
-    </svg>
-  );
+  return <CpuIcon aria-hidden className={className} size={16} />;
 }
 
 export function IconSearch({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <circle cx="11" cy="11" r="7" />
-      <path d="M21 21l-4.3-4.3" strokeLinecap="round" />
-    </svg>
-  );
+  return <SearchIcon aria-hidden className={className} size={16} />;
 }
 
 export function IconCodexLogo({ className }: { className?: string }) {
@@ -283,228 +235,47 @@ export function OAuthProviderMark({ provider }: { provider: OAuthProviderKind })
 }
 
 export function IconBack({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <path
-        d="M19 12H5M12 19l-7-7 7-7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <ArrowLeftIcon aria-hidden className={className} size={16} />;
 }
 
 export function IconPlug({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <path
-        d="M12 22v-6M9 8V2M15 8V2M12 16a4 4 0 00-4-4V8h8v4a4 4 0 00-4 4z"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
+  return <PlugIcon aria-hidden className={className} size={16} />;
 }
 
 export function IconEditor({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <path
-        d="M4 20h4l10-10a2 2 0 0 0-4-4L4 16v4Z"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path d="m13.5 6.5 4 4" strokeLinecap="round" />
-    </svg>
-  );
+  return <PencilIcon aria-hidden className={className} size={16} />;
 }
 
 export function IconBotNav({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <rect height="11" rx="3" width="14" x="5" y="8" />
-      <path
-        d="M12 3v3M8 13h.01M16 13h.01M9 19v2M15 19v2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
+  return <BotIcon aria-hidden className={className} size={16} />;
 }
 
 export function IconTeamNav({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <circle cx="7" cy="9" r="2" />
-      <circle cx="12" cy="7" r="2" />
-      <circle cx="17" cy="9" r="2" />
-      <path
-        d="M4 18a3 3 0 0 1 6 0M9 18a3 3 0 0 1 6 0M14 18a3 3 0 0 1 6 0"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
+  return <UsersIcon aria-hidden className={className} size={16} />;
 }
 
 export function IconListChecks({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <path
-        d="m4 7 2 2 3-3M4 17 6 19 9 16M13 7h7M13 17h7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <ListChecksIcon aria-hidden className={className} size={16} />;
 }
 
 export function IconDatabase({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <ellipse cx="12" cy="5" rx="7" ry="3" />
-      <path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" />
-    </svg>
-  );
+  return <DatabaseIcon aria-hidden className={className} size={16} />;
 }
 
 export function IconPuzzle({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <path
-        d="M10 5a2 2 0 1 1 4 0v1h3a1 1 0 0 1 1 1v3h-1a2 2 0 1 0 0 4h1v3a1 1 0 0 1-1 1h-3v-1a2 2 0 1 0-4 0v1H7a1 1 0 0 1-1-1v-3h1a2 2 0 1 0 0-4H6V7a1 1 0 0 1 1-1h3V5Z"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <PuzzleIcon aria-hidden className={className} size={16} />;
 }
 
 export function IconBrowserNav({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <rect height="16" rx="2" width="18" x="3" y="4" />
-      <path d="M3 8h18" strokeLinecap="round" />
-      <circle cx="12" cy="14" r="3.25" />
-      <path d="M8.75 14h6.5M12 10.75v6.5" strokeLinecap="round" />
-    </svg>
-  );
+  return <GlobeIcon aria-hidden className={className} size={16} />;
 }
 
 export function IconBarChart({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <path d="M18 20V10M12 20V4M6 20v-6" strokeLinecap="round" />
-    </svg>
-  );
+  return <BarChart2Icon aria-hidden className={className} size={16} />;
 }
 
 export function IconSunNav({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      fill="none"
-      height="16"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-      width="16"
-    >
-      <circle cx="12" cy="12" r="4" />
-      <path
-        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
+  return <SunIcon aria-hidden className={className} size={16} />;
 }
 
 export function navIcon(id: SettingsNavId) {
@@ -528,23 +299,7 @@ export function navIcon(id: SettingsNavId) {
     case "indexing":
       return <IconDatabase />;
     case "autoUpdate":
-      return (
-        <svg
-          aria-hidden
-          fill="none"
-          height="16"
-          stroke="currentColor"
-          strokeWidth="2"
-          viewBox="0 0 24 24"
-          width="16"
-        >
-          <path
-            d="M21 12a9 9 0 1 1-6.2-8.6M21 3v5h-5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
+      return <RefreshCwIcon aria-hidden size={16} />;
     case "browser":
       return <IconBrowserNav />;
     case "plugins":

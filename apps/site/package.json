@@ -6,25 +6,27 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "eslint app components lib tests vitest.config.ts --no-error-on-unmatched-pattern",
-    "lint:all": "eslint .",
+    "start": "next start",
+    "check": "oxlint app components lib tests vitest.config.ts",
+    "lint": "oxlint app components lib tests vitest.config.ts",
+    "lint:all": "oxlint .",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "setup": "pnpm install",
-    "reset:api": "../../node_modules/.bin/tsx ../../scripts/admin.ts --reset-api",
-    "reset:mai": "../../node_modules/.bin/tsx ../../scripts/admin.ts --reset-mai",
-    "reset:images": "../../node_modules/.bin/tsx ../../scripts/admin.ts --reset-images",
-    "reset:all": "../../node_modules/.bin/tsx ../../scripts/admin.ts --reset-all",
-    "reset:audio": "../../node_modules/.bin/tsx ../../scripts/admin.ts --reset-audio",
-    "admin": "../../node_modules/.bin/tsx ../../scripts/admin.ts",
-    "newsletter:send": "../../node_modules/.bin/tsx ../../scripts/newsletter-send.ts",
-    "code:create": "../../node_modules/.bin/tsx ../../scripts/admin.ts --codes"
+    "setup": "pnpm install --ignore-workspace",
+    "reset:api": "pnpm --dir ../.. exec tsx scripts/admin.ts --reset-api",
+    "reset:mai": "pnpm --dir ../.. exec tsx scripts/admin.ts --reset-mai",
+    "reset:images": "pnpm --dir ../.. exec tsx scripts/admin.ts --reset-images",
+    "reset:all": "pnpm --dir ../.. exec tsx scripts/admin.ts --reset-all",
+    "reset:audio": "pnpm --dir ../.. exec tsx scripts/admin.ts --reset-audio",
+    "admin": "pnpm --dir ../.. exec tsx scripts/admin.ts",
+    "newsletter:send": "pnpm --dir ../.. exec tsx scripts/newsletter-send.ts",
+    "code:create": "pnpm --dir ../.. exec tsx scripts/admin.ts --codes"
   },
   "dependencies": {
     "@mdevs/icons": "file:../../packages/icons",
     "@mdevs/ui": "file:../../packages/ui",
-    "@neondatabase/serverless": "^1.2.1",
+    "@neondatabase/serverless": "^1.2.2",
     "@tailwindcss/typography": "^0.5.20",
     "aws4fetch": "^1.0.20",
     "cmdk": "^1.1.1",
@@ -39,30 +41,25 @@
     "react-hot-toast": "^2.6.1",
     "react-markdown": "^10.1.0",
     "react-use": "^17.6.1",
-    "recharts": "^3.11.0",
+    "recharts": "^3.11.2",
     "remark-gfm": "^4.0.1",
     "server-only": "^0.0.1",
     "sharp": "^0.35.5"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^24.19.2",
+    "@types/node": "^26.6.11",
     "@types/nodemailer": "^8.0.2",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@typescript-eslint/eslint-plugin": "^8.73.0",
-    "@typescript-eslint/parser": "^8.73.0",
-    "eslint": "^9.39.5",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "postcss": "^8.5.33",
+    "oxlint": "^1.95.0",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
-    "typescript": "~6.0.3",
-    "vitest": "^5.1.1"
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@10.32.1",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   }
 }

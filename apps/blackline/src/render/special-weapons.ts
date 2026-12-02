@@ -1,13 +1,14 @@
 import * as T from 'three';
+import type { UpgradeId } from '../progression.ts';
 import type { SkinId } from '../skin-catalog.ts';
 import { applyWeaponSkin } from '../skins.ts';
 import { finishMaterial } from '../surfaces.ts';
 import type { WeaponSpec } from '../types.ts';
 import { createMuzzleFlash } from '../viewmodel.ts';
+import { addReflexOptic } from './optic-detail.ts';
 import { material,meshBeveledBox,meshBox,meshCylinder,optimizeModel } from './primitives.ts';
-import { opticGlass } from './weapon-common.ts';
-import { addWeaponDetails } from './weapon-detail.ts';
-export function createSpecialWeapon(w:WeaponSpec,firstPerson:boolean,skin:SkinId){
+import { addWeaponAttachments,addWeaponDetails } from './weapon-detail.ts';
+export function createSpecialWeapon(w:WeaponSpec,firstPerson:boolean,skin:SkinId,equipped:UpgradeId[]=[]){
   const root=new T.Group(),steel=0x181e22,tan=0x73715a,shotgun=w.id==='shotgun',body=w.color;
   meshBeveledBox(shotgun?.145:.19,shotgun?.17:.23,shotgun?.47:.59,0,0,-.11,body,root,.5,.5);
   meshBox(.12,.08,.43,0,.092,-.11,steel,root,.5,.4);
@@ -31,11 +32,9 @@ export function createSpecialWeapon(w:WeaponSpec,firstPerson:boolean,skin:SkinId
     for(const side of [-1,1]){const leg=meshBox(.022,.28,.025,side*.07,-.13,-.72,steel,root);leg.rotation.z=side*.28;}
     meshBox(.02,.13,.02,.11,.15,-.22,steel,root);meshBox(.17,.02,.02,.03,.21,-.22,steel,root);
   }
-  meshBox(.08,.06,.09,0,.137,-.06,steel,root);const tube=meshCylinder(.068,.068,.09,steel,root,0,.23,-.064,24,true);tube.rotation.x=Math.PI/2;
-  const lens=new T.Mesh(new T.CircleGeometry(.061,24),opticGlass);lens.position.set(0,.23,-.019);root.add(lens);
-  const rim=new T.Mesh(new T.TorusGeometry(.066,.007,8,24),material(steel,.5,.5));rim.position.copy(lens.position);root.add(rim);
+  addReflexOptic(root,.23,-.064,steel,.061);
   root.userData.muzzle=new T.Vector3(0,.037,muzzle-.01);root.userData.weaponId=w.id;
   if(firstPerson){const hand=new T.Group();hand.name='support-hand';hand.position.set(-.11,-.18,-.34);root.add(hand);meshBox(.11,.09,.13,0,0,0,0x343b34,hand);meshBox(.105,.1,.13,.07,-.15,.09,0x343b34,root);const arm=meshCylinder(.07,.085,.29,0x525a4a,root,.14,-.23,.29);arm.rotation.x=-.6;}
-  addWeaponDetails(root,w);root.traverse(o=>{if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial&&!o.material.transparent)finishMaterial(o.material,o.material.metalness>=.5?'metal':'polymer');});applyWeaponSkin(root,body,skin);optimizeModel(root);
+  addWeaponDetails(root,w);addWeaponAttachments(root,w,equipped);root.traverse(o=>{if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial&&!o.material.transparent)finishMaterial(o.material,o.material.metalness>=.5?'metal':'polymer');});applyWeaponSkin(root,body,skin);optimizeModel(root);
   if(firstPerson){root.traverse(o=>{if(o instanceof T.Mesh){o.castShadow=false;o.receiveShadow=false;o.frustumCulled=false;}});const flash=createMuzzleFlash();flash.position.copy(root.userData.muzzle);root.add(flash);}return root;
 }

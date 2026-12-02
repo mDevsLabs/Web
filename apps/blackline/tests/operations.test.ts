@@ -14,6 +14,7 @@ import { Game } from '../src/game.ts';
 import { UI } from '../src/ui.ts';
 import { outcome } from '../src/rules.ts';
 import { SupplyVisuals, createGrenade, disposeEquipment } from '../src/equipment.ts';
+import { classicMarkup } from '../src/ui/pages/classic.ts';
 import { surfaceMaps } from '../src/surfaces.ts';
 
 function context():AIContext{
@@ -92,9 +93,10 @@ test('la retraite tient compte seulement des ennemis vus et des soutiens proches
 test('les cartes PBR sont déterministes, mises en cache et correctement encodées',()=>{
   for(const kind of ['metal','polymer','fabric','camo'] as const){const maps=surfaceMaps(kind);assert.equal(surfaceMaps(kind),maps);assert.equal(maps.color.colorSpace,T.SRGBColorSpace);assert.equal(maps.normal.colorSpace,T.NoColorSpace);assert.equal(maps.roughness.colorSpace,T.NoColorSpace);for(const t of Object.values(maps)){assert.equal(t.image.width,256);assert.ok(t.generateMipmaps);assert.equal(t.wrapS,T.RepeatWrapping);}}
 });
-test('les quatre modes sont exposés par le menu PC et mobile',()=>{
-  for(const mobile of [false,true]){const ui=Object.assign(Object.create(UI.prototype),{mobile,settings:{...DEFAULT_SETTINGS},config:{mode:'hardpoint',map:'harbor',weapon:'ar',bots:7,difficulty:'regular',duration:300},profile:{xp:0,matches:0}}) as UI;
-    const page=ui.playPage();assert.equal((page.match(/data-mode=/g)??[]).length,4);assert.ok(page.includes('POINT STRATÉGIQUE'));assert.ok(page.includes('data-mode="hardpoint" aria-pressed="true"'));assert.ok(page.includes('4 MODES'));
+test('BlackWorld est exposé à l’accueil et les quatre modes classiques dans l’onglet Classique (PC et mobile)',()=>{
+  for(const mobile of [false,true]){const ui=Object.assign(Object.create(UI.prototype),{mobile,settings:{...DEFAULT_SETTINGS},config:{mode:'hardpoint',map:'harbor',weapon:'ar',bots:7,difficulty:'regular',duration:300},profile:{xp:0,matches:0,kills:0}}) as UI;
+    const home=ui.playPage();assert.ok(home.includes('BLACKOWL'));assert.ok(home.includes('id="bw-deploy"'));
+    const page=classicMarkup(ui);assert.equal((page.match(/data-mode=/g)??[]).length,4);assert.ok(page.includes('POINT STRATÉGIQUE'));assert.ok(page.includes('data-mode="hardpoint" aria-pressed="true"'));assert.ok(page.includes('4 MODES CLASSIQUES'));
   }
 });
 for(const id of ['harbor','outpost'] as const)test(`${id} : directeur tactique, point tournant et ravitaillement restent valides pendant 90 secondes`,()=>{

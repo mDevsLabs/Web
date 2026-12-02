@@ -17,6 +17,12 @@
 import "server-only";
 import { cache } from "react";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
+import {
+  DEV_PREVIEW_TIER,
+  DEV_PREVIEW_USER_ID,
+  isDevPreviewEnabled,
+  isDevPreviewToken,
+} from "@/lib/dev/preview";
 import { vibeSql } from "./db";
 import { isUserIdForCast, userIdCast } from "./schema";
 
@@ -28,12 +34,19 @@ export type VibeIdentity = {
 };
 
 async function resolveVibeIdentityOnce(): Promise<VibeIdentity | null> {
-  const sql = vibeSql();
-  if (!sql) {
-    return null;
-  }
   const token = await getMaiSessionToken();
   if (!token) {
+    return null;
+  }
+  if (isDevPreviewEnabled() && isDevPreviewToken(token)) {
+    return {
+      tier: DEV_PREVIEW_TIER,
+      userId: DEV_PREVIEW_USER_ID,
+      username: "devlocal",
+    };
+  }
+  const sql = vibeSql();
+  if (!sql) {
     return null;
   }
   // getMaiUser applique sa propre vérification (signature locale, sinon

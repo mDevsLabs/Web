@@ -1,9 +1,9 @@
 import { clamp } from './math.ts';
 import type { Quality } from './types.ts';
 
-export type TouchAction='view'|'heal'|'fire'|'aim'|'jump'|'crouch'|'reload'|'grenade'|'melee'|'sprint'|'pause'|'score'|'interact'|'weapon-1'|'weapon-2'|'weapon-3'|'weapon-4'|'weapon-5'|'weapon-6';
+export type TouchAction='heal'|'fire'|'aim'|'jump'|'crouch'|'reload'|'grenade'|'melee'|'sprint'|'pause'|'score'|'bw-map'|'bw-missions'|'bw-phone'|'interact'|'drive-gas'|'drive-brake'|'drive-horn'|'weapon-1'|'weapon-2'|'weapon-3'|'weapon-4'|'weapon-5'|'weapon-6';
 type Point={x:number;y:number};
-type Pointer={role:'move'|'look'|'fire'|'action';previous:Point;center:Point;radius:number};
+type Pointer={role:'move'|'look'|'fire'|'action'|'gas'|'brake';previous:Point;center:Point;radius:number};
 
 export function touchDevice(coarse:boolean,maxTouchPoints:number,width:number){return coarse||(maxTouchPoints>0&&width<=1024);}
 export function isTouchDevice(){return typeof window!=='undefined'&&touchDevice(window.matchMedia('(pointer: coarse)').matches,navigator.maxTouchPoints,innerWidth);}
@@ -29,6 +29,8 @@ export class TouchInput {
   pointers=new Map<number,Pointer>();moveId:number|null=null;
   deadzone=.09;side=0;forward=0;aim=false;sprint=false;crouch=false;scoreboard=false;
   get firing(){return [...this.pointers.values()].some(p=>p.role==='fire');}
+  get gas(){return [...this.pointers.values()].some(p=>p.role==='gas');}
+  get brake(){return [...this.pointers.values()].some(p=>p.role==='brake');}
   begin(id:number,role:Pointer['role'],point:Point,center=point,radius=48){
     if(this.pointers.has(id)||(role==='move'&&this.moveId!==null))return false;
     this.pointers.set(id,{role,previous:{...point},center:{...center},radius});

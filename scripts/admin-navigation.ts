@@ -73,9 +73,15 @@ const commands = [
   },
   {
     id: "13",
-    label: "Boutique Quizzly",
-    group: "Quizzly",
-    aliases: ["shop", "boutique", "quizzly"],
+    label: "Boutiques & récompenses (Quizzly / BlackWorld)",
+    group: "Boutiques",
+    aliases: ["shop", "shops", "boutique", "boutiques", "quizzly"],
+  },
+  {
+    id: "17",
+    label: "Boutique & Pass BlackWorld (direct)",
+    group: "Boutiques",
+    aliases: ["blackworld", "bw", "pass", "blackline"],
   },
   {
     id: "14",

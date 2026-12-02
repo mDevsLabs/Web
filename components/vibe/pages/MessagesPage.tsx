@@ -12,22 +12,20 @@ import { useConfirmDialog } from "@/components/vibe/common/ConfirmDialog";
 import { htmlToPlainText } from "@/components/vibe/common/RichContent";
 import { sanitizeRichHtml } from "@/components/vibe/common/richSanitizer";
 import {
-  AddMembersModal,
   type AttachedMedia,
   ConversationHeader,
   ConversationList,
-  CreateGroupModal,
   dmDraftKey,
-  ForwardModal,
-  GroupManagementModal,
   MessageComposer,
-  MessageInfoModal,
   MessageItem,
-  RenameConversationModal,
-  ReportConversationModal,
-  ThemeModal,
 } from "@/components/vibe/messages";
 import type { MessageRichInputHandle } from "@/components/vibe/messages/MessageRichInput";
+import {
+  ActiveConversationModals,
+  GroupModalsOverlay,
+} from "@/components/vibe/messages/MessagesModals";
+import { useMessagesGroupAndModeration } from "@/components/vibe/messages/useMessagesGroupAndModeration";
+import { useMessagesItemActions } from "@/components/vibe/messages/useMessagesItemActions";
 import { useAuth } from "@/lib/vibe/context/AuthContext";
 import {
   CHAT_BACKGROUND_THEMES,
@@ -37,7 +35,6 @@ import { useMotionPrefs } from "@/lib/vibe/hooks/useMotionPrefs";
 import { useSpeechRecognition } from "@/lib/vibe/hooks/useSpeechRecognition";
 import { ApiService, browserToDeepLCode } from "@/lib/vibe/services/api";
 import { haptics } from "@/lib/vibe/services/haptics";
-import { NotificationService } from "@/lib/vibe/services/notificationService";
 import { RealtimeService } from "@/lib/vibe/services/realtimeService";
 import {
   formatMediaLimit,
@@ -49,7 +46,6 @@ import type {
   DMConversation,
   VibeBookPost,
 } from "@/lib/vibe/types/vibe";
-import { toVibeAbsoluteUrl } from "../router";
 
 export const MessagesPage: React.FC<{
   hydration?: import("@/lib/vibe/types/vibe").VibeHydrationSeed<unknown>;
@@ -799,83 +795,6 @@ export const MessagesPage: React.FC<{
   };
 
   // ── Conversations de groupe (migration 019) ──
-  const handleCreateGroup = async () => {
-    if (groupSelected.length === 0 || isCreatingGroup) return;
-    setIsCreatingGroup(true);
-    setErrorMessage(null);
-    try {
-      const res = await ApiService.createGroup(
-        groupName.trim() || "Nouveau groupe",
-        groupSelected.map((u) => u.id)
-      );
-      setGroupModalOpen(false);
-      setGroupName("");
-      setGroupSelected([]);
-      haptics.success();
-      await fetchConversations();
-      // Ouvre directement la nouvelle conversation de groupe
-      setActivePartnerId(`group:${res.conversation_id}`);
-      setActivePartner({
-        id: `group:${res.conversation_id}`,
-        username: res.name,
-      });
-      fetchMessages(`group:${res.conversation_id}`);
-    } catch (err: any) {
-      setErrorMessage(err.message || "Erreur lors de la création du groupe.");
-    } finally {
-      setIsCreatingGroup(false);
-    }
-  };
-
-  const handleAddMembers = async () => {
-    if (!groupId || addMembersSelected.length === 0) return;
-    setIsCreatingGroup(true);
-    try {
-      await ApiService.addGroupMembers(
-        groupId,
-        addMembersSelected.map((u) => u.id)
-      );
-      setAddMembersOpen(false);
-      setAddMembersSelected([]);
-      haptics.success();
-      fetchConversations();
-      if (activePartnerId) fetchMessages(activePartnerId);
-      if (groupId) {
-        ApiService.getGroup(groupId)
-          .then((res) => res?.group && setActiveGroupInfo(res.group))
-          .catch(() => {});
-      }
-    } catch (err: any) {
-      setErrorMessage(err.message || "Erreur lors de l'ajout des membres.");
-    } finally {
-      setIsCreatingGroup(false);
-    }
-  };
-
-  const handleRemoveMember = async (memberUserId: string) => {
-    if (!groupId) return;
-    const ok = await confirm({
-      confirmLabel: "Retirer",
-      message: "Cette personne n'aura plus accès à la conversation de groupe.",
-      title: "Retirer ce membre ?",
-      tone: "danger",
-    });
-    if (!ok) return;
-    try {
-      await ApiService.removeGroupMember(groupId, memberUserId);
-      haptics.light();
-      fetchConversations();
-      if (activePartnerId) fetchMessages(activePartnerId);
-      if (groupId) {
-        ApiService.getGroup(groupId)
-          .then((res) => res?.group && setActiveGroupInfo(res.group))
-          .catch(() => {});
-      }
-    } catch (err: any) {
-      setErrorMessage(err.message || "Erreur lors du retrait du membre.");
-    }
-  };
-
   const { confirm, confirmInput, confirmDialog } = useConfirmDialog();
 
   // Admin fiable dès l'ouverture du menu (activeConv peut être null au 1er rendu)
@@ -905,236 +824,85 @@ export const MessagesPage: React.FC<{
   };
 
   // ── Modération conversation ──
-  const handleRenameConversation = async (value: string) => {
-    if (!activePartnerId || isModerating) return;
-    setIsModerating(true);
-    try {
-      await ApiService.renameConversation(activePartnerId, value);
-      setRenameModalOpen(false);
-      setConvMenuOpen(false);
-      fetchConversations();
-    } catch (err: any) {
-      setErrorMessage(err.message || "Erreur lors du renommage.");
-    } finally {
-      setIsModerating(false);
-    }
-  };
 
-  const handleReportConversation = async (reason: string) => {
-    if (!activePartnerId || isModerating) return;
-    setIsModerating(true);
-    try {
-      await ApiService.reportConversation(activePartnerId, reason);
-      setReportModalOpen(false);
-      setConvMenuOpen(false);
-      setErrorMessage(null);
-      NotificationService.showInAppToast(
-        "Signalement transmis",
-        "Merci de nous aider à garder Vibe sûr.",
-        "success"
-      );
-    } catch (err: any) {
-      setErrorMessage(err.message || "Erreur lors du signalement.");
-    } finally {
-      setIsModerating(false);
-    }
-  };
+  const {
+    handleAddMembers,
+    handleBlockPartner,
+    handleCreateGroup,
+    handleDeleteConversation,
+    handleDeleteGroup,
+    handleGroupAvatarSelected,
+    handleMarkUnread,
+    handleRemoveMember,
+    handleRenameConversation,
+    handleReportConversation,
+    handleSaveGroupName,
+    handleTransferAdmin,
+  } = useMessagesGroupAndModeration({
+    activePartner,
+    activePartnerBlocked,
+    activePartnerId,
+    addMembersSelected,
+    confirm,
+    fetchConversations,
+    fetchMessages,
+    groupId,
+    groupMembers,
+    groupName,
+    groupNameDraft,
+    groupSaving,
+    groupSelected,
+    isCreatingGroup,
+    isModerating,
+    setActiveGroupInfo,
+    setActivePartner,
+    setActivePartnerId,
+    setAddMembersOpen,
+    setAddMembersSelected,
+    setConvMenuOpen,
+    setErrorMessage,
+    setGroupAvatarUploading,
+    setGroupInfoOpen,
+    setGroupModalOpen,
+    setGroupName,
+    setGroupSaving,
+    setGroupSelected,
+    setIsCreatingGroup,
+    setIsModerating,
+    setMessages,
+    setRenameModalOpen,
+    setReportModalOpen,
+  });
 
-  const handleBlockPartner = async () => {
-    if (!activePartnerId || isModerating) return;
-    setIsModerating(true);
-    try {
-      if (activePartnerBlocked) {
-        await ApiService.unblockUser(activePartnerId);
-      } else {
-        const ok = await confirm({
-          confirmLabel: "Bloquer",
-          message: "Cette personne ne pourra plus vous envoyer de messages.",
-          title: `Bloquer @${activePartner?.username} ?`,
-          tone: "danger",
-        });
-        if (!ok) {
-          setIsModerating(false);
-          return;
-        }
-        await ApiService.blockUser(activePartnerId);
-      }
-      setConvMenuOpen(false);
-      fetchConversations();
-    } catch (err: any) {
-      setErrorMessage(err.message || "Erreur lors du blocage.");
-    } finally {
-      setIsModerating(false);
-    }
-  };
-
-  const handleDeleteConversation = async () => {
-    if (!activePartnerId || isModerating) return;
-    const ok = await confirm({
-      confirmLabel: "Supprimer",
-      message:
-        "Cette conversation et tous ses messages seront supprimés définitivement.",
-      title: "Supprimer la conversation ?",
-      tone: "danger",
-    });
-    if (!ok) return;
-    setIsModerating(true);
-    try {
-      await ApiService.deleteConversation(activePartnerId);
-      setActivePartnerId(null);
-      setActivePartner(null);
-      setMessages([]);
-      setConvMenuOpen(false);
-      fetchConversations();
-    } catch (err: any) {
-      setErrorMessage(err.message || "Erreur lors de la suppression.");
-    } finally {
-      setIsModerating(false);
-    }
-  };
-
-  const handleDeleteMessage = async (m: DirectMessage) => {
-    setActionMenuFor(null);
-    const ok = await confirm({
-      confirmLabel: "Supprimer",
-      message: "Le message sera supprimé pour tout le monde.",
-      title: "Supprimer ce message ?",
-      tone: "danger",
-    });
-    if (!ok) return;
-    const snapshot = messages;
-    setMessages((prev) => prev.filter((x) => x.id !== m.id));
-    setPinnedMessages((prev) =>
-      prev.filter((p) => String(p.id) !== String(m.id))
-    );
-    try {
-      await ApiService.deleteMessage(String(m.id));
-    } catch (err: any) {
-      setMessages(snapshot);
-      setErrorMessage(err.message || "Impossible de supprimer le message.");
-    }
-  };
-
-  /** Traduction d'un message (langue cible choisie ou langue par défaut), mémorisée côté serveur. */
-  const handleTranslateMessage = async (
-    m: DirectMessage,
-    targetLang?: string
-  ) => {
-    setActionMenuFor(null);
-    setTranslatePickerFor(null);
-    if (translations[m.id] && !targetLang) return;
-    const target = (
-      targetLang ||
-      translateLang ||
-      browserToDeepLCode(navigator.language || "fr-FR")
-    ).toUpperCase();
-    if (targetLang) {
-      setTranslateLang(target);
-      try {
-        localStorage.setItem("vibe_dm_translate_lang", target);
-      } catch {}
-    }
-    setTranslatingIds((prev) => new Set(prev).add(String(m.id)));
-    try {
-      const plain = htmlToPlainText(m.content);
-      const res = await ApiService.translateText(plain, target);
-      if (res?.translation) {
-        setTranslations((prev) => ({ ...prev, [m.id]: res.translation }));
-        haptics.success();
-        // Mémorisation serveur (survit au rechargement, partagée entre appareils)
-        ApiService.saveMessageTranslation(
-          String(m.id),
-          target,
-          res.translation,
-          (res as any).detected_language
-        ).catch(() => {});
-      }
-    } catch (err: any) {
-      setErrorMessage(err?.message || "Traduction impossible.");
-    } finally {
-      setTranslatingIds((prev) => {
-        const next = new Set(prev);
-        next.delete(String(m.id));
-        return next;
-      });
-    }
-  };
-
-  /** Supprime le message pour soi uniquement (les autres membres le conservent). */
-  const handleHideMessage = async (m: DirectMessage) => {
-    setActionMenuFor(null);
-    const snapshot = messages;
-    setMessages((prev) => prev.filter((x) => String(x.id) !== String(m.id)));
-    setPinnedMessages((prev) =>
-      prev.filter((p) => String(p.id) !== String(m.id))
-    );
-    try {
-      await ApiService.hideMessage(String(m.id));
-      haptics.success();
-    } catch (err: any) {
-      setMessages(snapshot);
-      setErrorMessage(err.message || "Impossible de masquer le message.");
-    }
-  };
-
-  /** Copie le permalien du message (?conv=…&msg=…) dans le presse-papiers. */
-  const handleCopyMessageLink = async (m: DirectMessage) => {
-    setActionMenuFor(null);
-    try {
-      const url = toVibeAbsoluteUrl(
-        `/messages?conv=${encodeURIComponent(String(activePartnerId))}&msg=${m.id}`
-      );
-      await navigator.clipboard.writeText(url);
-      haptics.success();
-      NotificationService.showInAppToast(
-        "Copié",
-        "Lien du message copié dans le presse-papiers.",
-        "success"
-      );
-    } catch {
-      haptics.error();
-      NotificationService.showInAppToast(
-        "Erreur",
-        "Impossible de copier le lien du message.",
-        "error"
-      );
-    }
-  };
-
-  /** Épingle / désépingle un message (max 3 par conversation). */
-  const handleTogglePin = async (m: DirectMessage) => {
-    setActionMenuFor(null);
-    if (!activePartnerId) return;
-    const isPinned = pinnedMessages.some((p) => String(p.id) === String(m.id));
-    try {
-      if (isPinned) {
-        await ApiService.unpinMessage(activePartnerId, String(m.id));
-        setPinnedMessages((prev) =>
-          prev.filter((p) => String(p.id) !== String(m.id))
-        );
-      } else {
-        await ApiService.pinMessage(activePartnerId, String(m.id));
-        if (activePartnerId) fetchMessages(activePartnerId);
-      }
-      haptics.success();
-    } catch (err: any) {
-      haptics.error();
-      setErrorMessage(err?.message || "L'épinglage a échoué.");
-    }
-  };
-
-  /** Marque manuellement la conversation comme non lue (menu conversation). */
-  const handleMarkUnread = async () => {
-    if (!activePartnerId) return;
-    setConvMenuOpen(false);
-    try {
-      await ApiService.markConversationUnread(activePartnerId);
-      haptics.success();
-      fetchConversations();
-    } catch (err: any) {
-      setErrorMessage(err?.message || "Marquage impossible.");
-    }
-  };
+  const {
+    handleCopyMessage,
+    handleCopyMessageLink,
+    handleDeleteMessage,
+    handleForwardTo,
+    handleHideMessage,
+    handleTogglePin,
+    handleToggleReaction,
+    handleTranslateMessage,
+  } = useMessagesItemActions({
+    activePartnerId,
+    confirm,
+    fetchMessages,
+    forwardingMessage,
+    messages,
+    pinnedMessages,
+    playMotion,
+    setActionMenuFor,
+    setErrorMessage,
+    setForwardingMessage,
+    setMessages,
+    setPinnedMessages,
+    setTranslateLang,
+    setTranslatePickerFor,
+    setTranslatingIds,
+    setTranslations,
+    translateLang,
+    translations,
+  });
 
   /** Recherche dans la conversation : filtre local puis API si < 3 résultats. */
   useEffect(() => {
@@ -1454,181 +1222,6 @@ export const MessagesPage: React.FC<{
     } finally {
       setIsSending(false);
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  const handleToggleReaction = async (m: DirectMessage, emoji: string) => {
-    if (String(m.id).startsWith("temp")) return;
-    setActionMenuFor(null);
-    // Mise à jour optimiste
-    setMessages((prev) =>
-      prev.map((msg) => {
-        if (msg.id !== m.id) return msg;
-        const reactions: { emoji: string; count: number; mine: boolean }[] = [
-          ...((msg as any).reactions || []),
-        ];
-        const g = reactions.find((r) => r.emoji === emoji);
-        if (g) {
-          if (g.mine) {
-            g.count -= 1;
-            g.mine = false;
-            if (g.count <= 0) g.count = 0;
-            playMotion("unlike");
-          } else {
-            g.count += 1;
-            g.mine = true;
-            playMotion("like");
-          }
-        } else {
-          reactions.push({ count: 1, emoji, mine: true });
-          playMotion("like");
-        }
-        return {
-          ...msg,
-          reactions: reactions.filter((r) => r.count > 0),
-        } as any;
-      })
-    );
-    try {
-      await ApiService.reactToMessage(String(m.id), emoji);
-    } catch {
-      fetchMessages(activePartnerId!); // resynchro en cas d'échec
-    }
-  };
-
-  const handleCopyMessage = async (m: DirectMessage) => {
-    setActionMenuFor(null);
-    try {
-      await navigator.clipboard.writeText(htmlToPlainText(m.content));
-      haptics.success();
-      NotificationService.showInAppToast(
-        "Copié",
-        "Message copié dans le presse-papiers.",
-        "success"
-      );
-    } catch {
-      haptics.error();
-      NotificationService.showInAppToast(
-        "Erreur",
-        "Impossible de copier le message.",
-        "error"
-      );
-    }
-  };
-
-  const handleForwardTo = async (conv: DMConversation) => {
-    if (!forwardingMessage) return;
-    try {
-      await ApiService.sendMessage(
-        conv.is_group ? (undefined as unknown as number) : conv.partner_id,
-        forwardingMessage.content,
-        undefined,
-        undefined,
-        conv.is_group ? conv.partner_id : undefined,
-        { message_id: String(forwardingMessage.id) }
-      );
-      setForwardingMessage(null);
-      NotificationService.showInAppToast(
-        "Transféré",
-        "Le message a été transféré.",
-        "success"
-      );
-    } catch (err: any) {
-      NotificationService.showInAppToast(
-        "Erreur",
-        err.message || "Erreur lors du transfert.",
-        "error"
-      );
-    }
-  };
-
-  // ── Gestion du groupe : photo, nom, administration, suppression ──
-  const handleGroupAvatarSelected = async (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const file = e.target.files?.[0];
-    e.target.value = "";
-    if (!file || !groupId) return;
-    if (!file.type.startsWith("image/")) {
-      setErrorMessage("Choisissez un fichier image pour la photo du groupe.");
-      return;
-    }
-    setGroupAvatarUploading(true);
-    try {
-      const up = await ApiService.uploadFile(file);
-      if (up?.url) {
-        await ApiService.updateGroup(groupId, { avatar_url: up.url });
-        haptics.success();
-        fetchConversations();
-        const res = await ApiService.getGroup(groupId);
-        if (res?.group) setActiveGroupInfo(res.group);
-      }
-    } catch (err: any) {
-      setErrorMessage(
-        err.message || "Impossible de changer la photo du groupe."
-      );
-    } finally {
-      setGroupAvatarUploading(false);
-    }
-  };
-
-  const handleSaveGroupName = async () => {
-    if (!groupId || !groupNameDraft.trim() || groupSaving) return;
-    setGroupSaving(true);
-    try {
-      await ApiService.updateGroup(groupId, { name: groupNameDraft.trim() });
-      haptics.success();
-      fetchConversations();
-      setGroupInfoOpen(false);
-    } catch (err: any) {
-      setErrorMessage(err.message || "Impossible de renommer le groupe.");
-    } finally {
-      setGroupSaving(false);
-    }
-  };
-
-  const handleTransferAdmin = async (targetUserId: string | number) => {
-    if (!groupId) return;
-    const target = groupMembers.find(
-      (mm) => String(mm.user_id) === String(targetUserId)
-    );
-    const ok = await confirm({
-      confirmLabel: "Nommer admin",
-      message: `@${target?.username || "ce membre"} deviendra administrateur du groupe. Vous deviendrez simple membre.`,
-      title: "Nommer ce membre administrateur ?",
-    });
-    if (!ok) return;
-    try {
-      await ApiService.transferGroupAdmin(groupId, targetUserId);
-      haptics.success();
-      const res = await ApiService.getGroup(groupId);
-      if (res?.group) setActiveGroupInfo(res.group);
-      fetchConversations();
-    } catch (err: any) {
-      setErrorMessage(err.message || "Transfert impossible.");
-    }
-  };
-
-  const handleDeleteGroup = async () => {
-    if (!groupId) return;
-    const ok = await confirm({
-      confirmLabel: "Supprimer",
-      message:
-        "Le groupe et tous ses messages seront définitivement supprimés. Cette action est irréversible.",
-      title: "Supprimer ce groupe ?",
-      tone: "danger",
-    });
-    if (!ok) return;
-    try {
-      await ApiService.deleteGroup(groupId);
-      setGroupInfoOpen(false);
-      setConvMenuOpen(false);
-      setActivePartnerId(null);
-      setActivePartner(null);
-      setMessages([]);
-      fetchConversations();
-    } catch (err: any) {
-      setErrorMessage(err.message || "Suppression du groupe impossible.");
     }
   };
 
@@ -2093,79 +1686,48 @@ export const MessagesPage: React.FC<{
               toolQuery={toolQuery}
             />
 
-            {/* Modale de renommage de conversation */}
-            <RenameConversationModal
-              busy={isModerating}
-              fallbackName={
-                activePartner?.display_name || activePartner?.username
-              }
-              initialValue={activeConv?.custom_name || ""}
-              onClose={() => setRenameModalOpen(false)}
-              onSave={handleRenameConversation}
-              open={renameModalOpen}
-            />
-
-            {/* Modale de signalement */}
-            <ReportConversationModal
-              busy={isModerating}
-              onClose={() => setReportModalOpen(false)}
-              onSubmit={handleReportConversation}
-              open={reportModalOpen}
-              username={activePartner?.username}
-            />
-
-            {/* Modale d'informations et de gestion du groupe */}
-            <GroupManagementModal
+            <ActiveConversationModals
               activeConv={activeConv}
               activeGroupInfo={activeGroupInfo}
+              activePartner={activePartner}
+              chatBackgroundTheme={chatBackgroundTheme}
+              conversations={conversations}
               currentUserId={user?.id}
+              forwardingMessage={forwardingMessage}
               groupAvatarInputRef={groupAvatarInputRef}
               groupAvatarUploading={groupAvatarUploading}
               groupId={groupId}
+              groupInfoOpen={groupInfoOpen}
               groupIsAdmin={groupIsAdmin}
               groupMembers={groupMembers}
               groupNameDraft={groupNameDraft}
               groupSaving={groupSaving}
-              onAvatarSelected={handleGroupAvatarSelected}
-              onChangeGroupNameDraft={(val) => setGroupNameDraft(val)}
-              onClose={() => setGroupInfoOpen(false)}
-              onDeleteGroup={handleDeleteGroup}
-              onRemoveMember={(userId) => handleRemoveMember(userId)}
-              onSaveGroupName={handleSaveGroupName}
-              onTransferAdmin={(userId) => handleTransferAdmin(userId)}
-              open={groupInfoOpen && isGroupConv && Boolean(groupId)}
-            />
-
-            {/* Modale de transfert */}
-            <ForwardModal
-              conversations={conversations}
-              message={forwardingMessage}
-              onClose={() => setForwardingMessage(null)}
-              onForwardTo={handleForwardTo}
-            />
-
-            {/* Modale d'informations sur le message */}
-            <MessageInfoModal
-              message={infoModalMessage}
-              onClose={() => setInfoModalMessage(null)}
-            />
-
-            {/* Modale de personnalisation du thème de discussion */}
-            <ThemeModal
-              chatBackgroundTheme={chatBackgroundTheme}
+              handleDeleteGroup={handleDeleteGroup}
+              handleForwardTo={handleForwardTo}
+              handleGroupAvatarSelected={handleGroupAvatarSelected}
+              handleRemoveMember={handleRemoveMember}
+              handleRenameConversation={handleRenameConversation}
+              handleReportConversation={handleReportConversation}
+              handleSaveGroupName={handleSaveGroupName}
+              handleTransferAdmin={handleTransferAdmin}
+              infoModalMessage={infoModalMessage}
+              isGroupConv={isGroupConv}
+              isModerating={isModerating}
               messageBubbleShape={messageBubbleShape}
               messageBubbleTheme={messageBubbleTheme}
-              onChangeChatBackgroundTheme={(bgId) =>
-                setChatBackgroundTheme(bgId)
-              }
-              onChangeMessageBubbleShape={(shape) =>
-                setMessageBubbleShape(shape)
-              }
-              onChangeMessageBubbleTheme={(themeId) =>
-                setMessageBubbleTheme(themeId)
-              }
-              onClose={() => setThemeModalOpen(false)}
-              open={themeModalOpen}
+              renameModalOpen={renameModalOpen}
+              reportModalOpen={reportModalOpen}
+              setChatBackgroundTheme={setChatBackgroundTheme}
+              setForwardingMessage={setForwardingMessage}
+              setGroupInfoOpen={setGroupInfoOpen}
+              setGroupNameDraft={setGroupNameDraft}
+              setInfoModalMessage={setInfoModalMessage}
+              setMessageBubbleShape={setMessageBubbleShape}
+              setMessageBubbleTheme={setMessageBubbleTheme}
+              setRenameModalOpen={setRenameModalOpen}
+              setReportModalOpen={setReportModalOpen}
+              setThemeModalOpen={setThemeModalOpen}
+              themeModalOpen={themeModalOpen}
             />
           </>
         ) : (
@@ -2182,41 +1744,22 @@ export const MessagesPage: React.FC<{
         )}
       </div>
 
-      {/* Modale : créer un groupe */}
-      <CreateGroupModal
-        busy={isCreatingGroup}
-        name={groupName}
-        onClose={() => setGroupModalOpen(false)}
-        onCreate={handleCreateGroup}
-        onNameChange={setGroupName}
-        onToggleUser={(u) =>
-          setGroupSelected((prev) =>
-            prev.some((s) => String(s.id) === String(u.id))
-              ? prev.filter((s) => String(s.id) !== String(u.id))
-              : [...prev, u]
-          )
-        }
-        open={groupModalOpen}
-        selected={groupSelected}
+      <GroupModalsOverlay
+        addMembersOpen={addMembersOpen}
+        addMembersSelected={addMembersSelected}
+        existingGroupMemberIds={existingGroupMemberIds}
+        groupModalOpen={groupModalOpen}
+        groupName={groupName}
+        groupSelected={groupSelected}
+        handleAddMembers={handleAddMembers}
+        handleCreateGroup={handleCreateGroup}
+        isCreatingGroup={isCreatingGroup}
+        setAddMembersOpen={setAddMembersOpen}
+        setAddMembersSelected={setAddMembersSelected}
+        setGroupModalOpen={setGroupModalOpen}
+        setGroupName={setGroupName}
+        setGroupSelected={setGroupSelected}
       />
-
-      {/* Modale : ajouter des membres au groupe (admin) */}
-      <AddMembersModal
-        busy={isCreatingGroup}
-        existingMemberIds={existingGroupMemberIds}
-        onAdd={handleAddMembers}
-        onClose={() => setAddMembersOpen(false)}
-        onToggleUser={(u) =>
-          setAddMembersSelected((prev) =>
-            prev.some((s) => String(s.id) === String(u.id))
-              ? prev.filter((s) => String(s.id) !== String(u.id))
-              : [...prev, u]
-          )
-        }
-        open={addMembersOpen}
-        selected={addMembersSelected}
-      />
-
       {confirmDialog}
     </div>
   );

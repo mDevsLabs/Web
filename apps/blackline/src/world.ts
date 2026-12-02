@@ -1,4 +1,7 @@
 import * as T from 'three';
+import { BlackowlWorldRenderer, type TrafficCallbacks } from './blackworld/chunk-streamer.ts';
+import type { AerialCallbacks } from './blackworld/aerial-traffic.ts';
+import { getBlackowlCity } from './blackworld/city-generator.ts';
 import {arenaDressing} from './render/arena-dressing.ts';
 import {ARENAS} from './maps/catalog.ts';
 import { seeded } from './math.ts';
@@ -9,7 +12,7 @@ import { Batch,geometries,material,sharedBox } from './render/primitives.ts';
 import { SignAtlas } from './render/sign-atlas.ts';
 import { noiseTexture } from './render/textures.ts';
 import { buildScenery } from './scenery.ts';
-import type { MapData } from './types.ts';
+import type { Box,MapData,Quality,Vec3 } from './types.ts';
 import * as ambience from './world/ambience.ts';
 import * as objectives from './world/objectives.ts';
 import * as props from './world/props.ts';
@@ -24,7 +27,15 @@ export class World {
   textures:T.Texture[]=[];water:T.ShaderMaterial|null=null;dust:T.Points|null=null;time=0;
   sky:T.ShaderMaterial|null=null;sceneryFlags:T.Mesh[]=[];
   signAtlas:SignAtlas|null=null;owned:T.Material[]=[];
-  constructor(readonly scene:T.Scene,readonly map:MapData,readonly mobile=false){this.build();scene.add(this.root);}
+  openWorld:BlackowlWorldRenderer|null=null;
+  constructor(readonly scene:T.Scene,readonly map:MapData,readonly mobile=false){
+    if(map.id==='blackowl'){
+      this.openWorld=new BlackowlWorldRenderer(scene,getBlackowlCity(),mobile);
+      this.root=this.openWorld.root;
+      return;
+    }
+    this.build();scene.add(this.root);
+  }
   build(){
     const harbor=this.map.id==='harbor',theme=ARENAS[this.map.id],rand=seeded(harbor?450:873),b=new Batch(),detail=new Batch();
     this.scene.fog=new T.FogExp2(theme.fog,this.map.id==='forest'?.010:harbor?.0078:.0068);
@@ -86,9 +97,10 @@ export class World {
   ocean(...args:Parameters<typeof ambience.ocean>):ReturnType<typeof ambience.ocean>{return ambience.ocean.apply(this,args);}
   atmosphere(...args:Parameters<typeof ambience.atmosphere>):ReturnType<typeof ambience.atmosphere>{return ambience.atmosphere.apply(this,args);}
   objective(...args:Parameters<typeof objectives.objective>):ReturnType<typeof objectives.objective>{return objectives.objective.apply(this,args);}
-  update(...args:Parameters<typeof objectives.update>):ReturnType<typeof objectives.update>{return objectives.update.apply(this,args);}
-  setObjectivesVisible(...args:Parameters<typeof objectives.setObjectivesVisible>):ReturnType<typeof objectives.setObjectivesVisible>{return objectives.setObjectivesVisible.apply(this,args);}
-  setQuality(...args:Parameters<typeof objectives.setQuality>):ReturnType<typeof objectives.setQuality>{return objectives.setQuality.apply(this,args);}
-  setObjective(...args:Parameters<typeof objectives.setObjective>):ReturnType<typeof objectives.setObjective>{return objectives.setObjective.apply(this,args);}
-  dispose(){this.scene.remove(this.root);this.root.traverse(o=>{if(o instanceof T.DirectionalLight)o.shadow.dispose();if(o instanceof T.Mesh||o instanceof T.Points){if(![...geometries.values()].includes(o.geometry))o.geometry.dispose();}});for(const t of this.textures)t.dispose();for(const m of this.owned)m.dispose();for(const p of this.collision)(p as T.Mesh).material instanceof T.Material&&((p as T.Mesh).material as T.Material).dispose();this.collision=[];}
+  dynamicCollisionBoxes():Box[]{return this.openWorld?.dynamicColliders()??[];}
+  update(dt:number,playerPos?:Vec3,aerialCallbacks?:AerialCallbacks,trafficCallbacks?:TrafficCallbacks,cameraDir?:{x:number;z:number}){if(this.openWorld){this.openWorld.update(dt,playerPos,aerialCallbacks,trafficCallbacks,cameraDir);return;}return objectives.update.call(this,dt);}
+  setObjectivesVisible(...args:Parameters<typeof objectives.setObjectivesVisible>):ReturnType<typeof objectives.setObjectivesVisible>{if(this.openWorld)return;return objectives.setObjectivesVisible.apply(this,args);}
+  setQuality(quality:Quality){if(this.openWorld){this.openWorld.setQuality(quality);return;}return objectives.setQuality.call(this,quality);}
+  setObjective(...args:Parameters<typeof objectives.setObjective>):ReturnType<typeof objectives.setObjective>{if(this.openWorld)return;return objectives.setObjective.apply(this,args);}
+  dispose(){if(this.openWorld){this.openWorld.dispose();this.openWorld=null;return;}this.scene.remove(this.root);this.root.traverse(o=>{if(o instanceof T.DirectionalLight)o.shadow.dispose();if(o instanceof T.Mesh||o instanceof T.Points){if(![...geometries.values()].includes(o.geometry))o.geometry.dispose();}});for(const t of this.textures)t.dispose();for(const m of this.owned)m.dispose();for(const p of this.collision)(p as T.Mesh).material instanceof T.Material&&((p as T.Mesh).material as T.Material).dispose();this.collision=[];}
 }

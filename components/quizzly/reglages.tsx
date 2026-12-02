@@ -86,7 +86,7 @@ export function ReglagesQuizzly() {
   return (
     <div className="flex flex-col gap-4">
       <div className="surface-card flex flex-col gap-3">
-        <h2 className="text-sm font-semibold">Classe</h2>
+        <h2 className="text-sm font-medium">Classe</h2>
         <div className="flex flex-wrap gap-2">
           {SCHOOL_YEARS.map((year) => (
             <button
@@ -98,7 +98,7 @@ export function ReglagesQuizzly() {
               type="button"
             >
               <IconeClasse
-                className="inline-flex size-6 items-center justify-center rounded-full text-[9px] font-bold"
+                className="inline-flex size-6 items-center justify-center rounded-full text-[9px] font-medium"
                 year={year}
               />
               {libelleAnnee(year)}
@@ -108,7 +108,7 @@ export function ReglagesQuizzly() {
       </div>
 
       <div className="surface-card flex flex-col gap-3">
-        <h2 className="text-sm font-semibold">Matières</h2>
+        <h2 className="text-sm font-medium">Matières</h2>
         <p className="text-xs text-muted-foreground">
           Sans sélection, le parcours montre toutes les matières de la classe.
           Changer de classe remet cette liste à zéro.
@@ -134,7 +134,7 @@ export function ReglagesQuizzly() {
       </div>
 
       <div className="surface-card flex flex-col gap-3">
-        <h2 className="text-sm font-semibold">Modèle du Coach</h2>
+        <h2 className="text-sm font-medium">Modèle du Coach</h2>
         <p className="text-xs text-muted-foreground">
           Ce modèle répond dans la section Coach. Sans choix, c'est le modèle
           par défaut du compte.

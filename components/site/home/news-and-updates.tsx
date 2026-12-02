@@ -80,6 +80,11 @@ export function NewsAndUpdates({ news }: { news: NewsArticle[] }) {
                     <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700">
                       {article.category || article.label || "Article"}
                     </span>
+                    {article.pinned && (
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">
+                        Épinglé
+                      </span>
+                    )}
                     <span className="text-xs text-slate-400 font-medium flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5" />
                       {article.date}

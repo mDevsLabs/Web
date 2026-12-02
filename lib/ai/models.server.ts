@@ -1,5 +1,15 @@
 import "server-only";
 
+import {
+  INSTABOX_FOURNISSEUR,
+  isInstaboxFamilyModelId,
+  isInstaboxFreeModelId,
+  isInstaboxModelAccessAllowed,
+} from "@/lib/ai/instabox-access";
+import {
+  registerInstaboxModelIds,
+  resolveLiveInstaboxChatModels,
+} from "@/lib/ai/instabox-models";
 import { isPaidTier } from "@/lib/auth/plan";
 import { getMaiUser } from "@/lib/auth/session";
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
@@ -40,15 +50,20 @@ function mapStoredModelToChatModel(stored: StoredModel): ChatModel {
     typeof stored.overrides?.isFree === "boolean"
       ? stored.overrides.isFree
       : undefined;
+  const isInstabox =
+    eff.fournisseur === INSTABOX_FOURNISSEUR || isInstaboxFamilyModelId(eff.id);
   const isFree =
     explicitIsFree ??
-    (isFreeModelId(eff.id) ||
-      isFreeMaiCloudModelId(eff.id) ||
-      fallbackFmt.isFree);
+    (isInstabox
+      ? isInstaboxFreeModelId(eff.id)
+      : isFreeModelId(eff.id) ||
+        isFreeMaiCloudModelId(eff.id) ||
+        fallbackFmt.isFree);
 
   return {
     architecture: eff.architecture,
     description: eff.description || `Modèle ${eff.owned_by || eff.provider}`,
+    fournisseur: eff.fournisseur,
     id: eff.id,
     isFree,
     maxContext: eff.maxContext || 128_000,
@@ -64,7 +79,9 @@ function mapStoredModelToChatModel(stored: StoredModel): ChatModel {
 
 function buildSovereignModels(byId: Map<string, StoredModel>): ChatModel[] {
   const sovereignTemplates = FALLBACK_MODELS.filter(
-    (model) => model.provider === "mdevslabs"
+    (model) =>
+      model.provider === "mdevslabs" &&
+      model.fournisseur !== INSTABOX_FOURNISSEUR
   );
 
   return sovereignTemplates.map((template) => {
@@ -105,14 +122,28 @@ function filterChatModelsByAccess(
   models: readonly ChatModel[],
   paid: boolean
 ): ChatModel[] {
-  const filtered = models.filter(
-    (model) =>
-      !isBatchModelId(model.id) &&
-      (paid ||
-        Boolean(model.isFree) ||
-        isFreeModelId(model.id) ||
-        isFreeMaiCloudModelId(model.id))
-  );
+  const tier = paid ? "plus" : "free";
+  const filtered = models.filter((model) => {
+    if (isBatchModelId(model.id)) {
+      return false;
+    }
+    if (
+      !isInstaboxModelAccessAllowed({
+        fournisseur: model.fournisseur,
+        isFreeOverride: model.isFree,
+        modelId: model.id,
+        tier,
+      })
+    ) {
+      return false;
+    }
+    return (
+      paid ||
+      Boolean(model.isFree) ||
+      isFreeModelId(model.id) ||
+      isFreeMaiCloudModelId(model.id)
+    );
+  });
   return filtered.length > 0
     ? filtered
     : FALLBACK_MODELS.filter(
@@ -135,10 +166,42 @@ async function readNeonChatCatalog(): Promise<{
       return null;
     }
     const sql = raw as unknown as SqlClient;
-    const catalog = await getModelCatalog(sql);
+    const [catalog, liveInstabox] = await Promise.all([
+      getModelCatalog(sql),
+      resolveLiveInstaboxChatModels().catch(() => null),
+    ]);
+
+    const storedInstaboxIds = catalog.models
+      .filter((model) => model.fournisseur === INSTABOX_FOURNISSEUR)
+      .map((model) => model.id);
+    if (storedInstaboxIds.length > 0) {
+      registerInstaboxModelIds(storedInstaboxIds);
+    }
+
+    const enrichedLiveInstabox = liveInstabox
+      ? await resolveLiveInstaboxChatModels({
+          byId: catalog.byId,
+          sql,
+        }).catch(() => liveInstabox)
+      : null;
 
     const dbChatModels = catalog.models
-      .filter((model) => isPublicChatModel(model) && !isBatchModelId(model.id))
+      .filter((model) => {
+        if (!isPublicChatModel(model) || isBatchModelId(model.id)) {
+          return false;
+        }
+        // Si le catalogue live Instabox a répondu, il fait autorité sur la
+        // présence des modèles `mai-api` (un modèle supprimé disparaît et un
+        // nouveau modèle apparaît sans attendre de cron).
+        if (
+          enrichedLiveInstabox &&
+          (model.fournisseur === INSTABOX_FOURNISSEUR ||
+            isInstaboxFamilyModelId(model.id))
+        ) {
+          return false;
+        }
+        return true;
+      })
       .map(mapStoredModelToChatModel);
 
     const sovereignModels = buildSovereignModels(catalog.byId);
@@ -146,7 +209,11 @@ async function readNeonChatCatalog(): Promise<{
     const seen = new Set<string>();
     const combined: ChatModel[] = [];
 
-    for (const model of [...sovereignModels, ...dbChatModels]) {
+    for (const model of [
+      ...sovereignModels,
+      ...(enrichedLiveInstabox ?? []),
+      ...dbChatModels,
+    ]) {
       if (!model.id || isBatchModelId(model.id) || seen.has(model.id)) {
         continue;
       }
@@ -205,11 +272,25 @@ export async function fetchUserModels(
       );
     }
 
+    const liveInstabox = await resolveLiveInstaboxChatModels().catch(
+      () => null
+    );
+    const baseModels = liveInstabox
+      ? [
+          ...FALLBACK_MODELS.filter(
+            (m) =>
+              m.fournisseur !== INSTABOX_FOURNISSEUR &&
+              !isInstaboxFamilyModelId(m.id)
+          ),
+          ...liveInstabox,
+        ]
+      : FALLBACK_MODELS;
+
     if (user) {
-      return filterChatModelsByAccess(FALLBACK_MODELS, isPaidTier(user.tier));
+      return filterChatModelsByAccess(baseModels, isPaidTier(user.tier));
     }
 
-    return FALLBACK_MODELS;
+    return baseModels;
   } catch (err) {
     console.error("Erreur fetchUserModels:", err);
     return FALLBACK_MODELS;

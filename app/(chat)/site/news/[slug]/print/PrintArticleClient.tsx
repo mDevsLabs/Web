@@ -15,7 +15,6 @@ export default function PrintArticleClient({
     slug: string;
     title: string;
     content: string;
-    author: string;
     date: string;
     description: string;
   };
@@ -55,7 +54,6 @@ export default function PrintArticleClient({
 
       <div className="bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-8 md:p-12">
         <PrintContent
-          author={article.author}
           content={article.content}
           date={article.date}
           description={article.description}

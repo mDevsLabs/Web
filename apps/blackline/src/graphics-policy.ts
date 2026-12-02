@@ -6,7 +6,7 @@ export const RESOLUTIONS:Record<Exclude<RenderResolution,'auto'|'native'>,[numbe
 // Explicit UHD modes supersample even on a smaller display; auto keeps the mobile budget.
 // Auto never exceeds the display's own pixel density: supersampling a 1080p screen
 // to 4K quadrupled every render target (≈ 4× GPU memory) for a barely visible gain.
-export function renderDimensions(width:number,height:number,dpr:number,budget:{pixels:number;ratio:number},mode:RenderResolution='auto',limits?:RenderLimits,adaptiveScale=1){
+export function renderDimensions(width:number,height:number,dpr:number,budget:{pixels:number;ratio:number},mode:RenderResolution='auto',limits?:RenderLimits,adaptiveScale=1,minScale=0.5){
   const w=Math.max(1,Math.round(width)||1),h=Math.max(1,Math.round(height)||1);
   const density=Math.max(1,Number.isFinite(dpr)?dpr:1);
   let ratio=mode==='auto'?Math.min(budget.ratio,density,Math.sqrt(budget.pixels/(w*h))):mode==='native'?Math.max(1,Math.min(4,Number.isFinite(dpr)?dpr:1)):Math.min(RESOLUTIONS[mode][0]/w,RESOLUTIONS[mode][1]/h);
@@ -14,7 +14,7 @@ export function renderDimensions(width:number,height:number,dpr:number,budget:{p
   const maxW=Math.max(1,Math.min(7680,limits?.maxTextureSize??7680,limits?.maxRenderbufferSize??7680,limits?.maxViewportWidth??7680));
   const maxH=Math.max(1,Math.min(7680,limits?.maxTextureSize??7680,limits?.maxRenderbufferSize??7680,limits?.maxViewportHeight??7680));
   const hardwareScale=Math.min(1,maxW/requestedWidth,maxH/requestedHeight,Math.sqrt(7680*4320/(requestedWidth*requestedHeight)));
-  ratio*=hardwareScale*Math.max(.5,Math.min(1,adaptiveScale));
+  ratio*=hardwareScale*Math.max(minScale,Math.min(1,adaptiveScale));
   return {ratio,width:Math.max(1,Math.floor(w*ratio)),height:Math.max(1,Math.floor(h*ratio)),limited:hardwareScale<.9999,requestedWidth,requestedHeight};
 }
 export function graphicsPreset(id:string):Partial<Settings>{return {quality:'ultra',renderResolution:id==='uhd'?'8k':id==='4k'?'4k':'auto',adaptive:false};}

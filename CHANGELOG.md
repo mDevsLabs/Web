@@ -7,6 +7,7 @@
 * **Introducing mAI-2.5** : nous introduisons notre nouvelle génération de modèles : mAI-2.5 Opal, Apex et Omni !
 * **Suivi de l’utilisation** : dans les conversations, une jauge exprime la consommation en pourcentage du forfait plutôt qu’en nombre de jetons par message. Elle se remet à zéro chaque lundi à 00:00 UTC. L’API publique mAI n’impose plus de quota de requêtes distinct.
 * **Changement de forfait** : depuis la page des tarifs, vous pouvez activer un forfait avec un code ou revenir au forfait Free sans code.
+* **BlackWorld** : nous ajoutons BlackWorld, un nouveau monde ouvert au sein même de BlackLine. Pour le moment, BlackWorld reste une version bêta mais très complète !
 
 ### Améliorations
 

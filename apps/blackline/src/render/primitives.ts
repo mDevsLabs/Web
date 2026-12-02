@@ -19,11 +19,14 @@ export function optimizeModel(group:T.Group){
     if(mixed)for(let i=0;i<list.length;i++)if(list[i].index){const original=list[i];list[i]=original.toNonIndexed();original.dispose();}
     const g=mergeGeometries(list,false);for(const original of list)original.dispose();if(!g)throw new Error('Weapon geometry batch is incompatible');g.userData.dynamicMerged=true;const m=new T.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;group.add(m);}
 }
-export function disposeModel(root:T.Group){root.traverse(o=>{if(o instanceof T.Mesh&&o.geometry.userData.dynamicMerged)o.geometry.dispose();});}
+export function disposeModel(root:T.Group){root.traverse(o=>{if(!(o instanceof T.Mesh))return;if(o.geometry.userData.dynamicMerged)o.geometry.dispose();const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of mats)if(m?.userData?.ownedFadeMat)m.dispose();});}
 export class Batch {
   entries=new Map<T.Material,T.BufferGeometry[]>();
-  box(w:number,h:number,d:number,x:number,y:number,z:number,mat:T.Material,ry=0,rz=0,tile=false){const g=sharedBox().clone(),m=new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(0,ry,rz)),new T.Vector3(w,h,d));if(tile){const uv=g.attributes.uv;for(let i=0;i<uv.count;i++){const face=Math.floor(i/4);uv.setXY(i,uv.getX(i)*(face<2?d:w)/3,uv.getY(i)*(face>=2&&face<4?d:h)/3);}}g.applyMatrix4(m);this.add(g,mat);}
-  cylinder(r:number,h:number,x:number,y:number,z:number,mat:T.Material,rz=0){const g=new T.CylinderGeometry(r,r,h,10);g.rotateZ(rz);g.translate(x,y,z);this.add(g,mat);}
+  yOffset=0;
+  box(w:number,h:number,d:number,x:number,y:number,z:number,mat:T.Material,ry=0,rz=0,tile=false,rx=0){const g=sharedBox().clone(),m=new T.Matrix4().compose(new T.Vector3(x,y+this.yOffset,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz,'YXZ')),new T.Vector3(w,h,d));if(tile){const uv=g.attributes.uv;for(let i=0;i<uv.count;i++){const face=Math.floor(i/4);uv.setXY(i,uv.getX(i)*(face<2?d:w)/3,uv.getY(i)*(face>=2&&face<4?d:h)/3);}}g.applyMatrix4(m);this.add(g,mat);}
+  cylinder(r:number,h:number,x:number,y:number,z:number,mat:T.Material,rz=0,ry=0,segments=10,rTop=r){const g=new T.CylinderGeometry(rTop,r,h,segments);if(rz)g.rotateZ(rz);if(ry)g.rotateY(ry);g.translate(x,y+this.yOffset,z);this.add(g,mat);}
+  cone(r:number,h:number,x:number,y:number,z:number,mat:T.Material,segments=10,ry=0){const g=new T.ConeGeometry(r,h,segments);if(ry)g.rotateY(ry);g.translate(x,y+this.yOffset,z);this.add(g,mat);}
+  dome(r:number,x:number,y:number,z:number,mat:T.Material,segments=14,scaleY=0.72){const g=new T.SphereGeometry(r,segments,Math.max(6,Math.floor(segments/2)),0,Math.PI*2,0,Math.PI/2);g.scale(1,scaleY,1);g.translate(x,y+this.yOffset,z);this.add(g,mat);}
   add(g:T.BufferGeometry,mat:T.Material){const list=this.entries.get(mat)??[];list.push(g);this.entries.set(mat,list);}
-  finish(root:T.Group){for(const [m,list]of this.entries){const geometry=mergeGeometries(list,false);if(geometry){const mesh=new T.Mesh(geometry,m);mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);}for(const g of list)g.dispose();}this.entries.clear();}
+  finish(root:T.Group){for(const [m,list]of this.entries){const mixed=list.some(g=>g.index)&&list.some(g=>!g.index);if(mixed)for(let i=0;i<list.length;i++)if(list[i].index){const original=list[i];list[i]=original.toNonIndexed();original.dispose();}const geometry=mergeGeometries(list,false);if(geometry){const mesh=new T.Mesh(geometry,m);mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);}for(const g of list)g.dispose();}this.entries.clear();}
 }

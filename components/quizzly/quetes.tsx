@@ -1,6 +1,7 @@
 "use client";
 
 import { AlertCircleIcon } from "@mdevs/icons";
+import { Button } from "@mdevs/ui";
 import {
   AnimatePresence,
   motion,
@@ -120,7 +121,7 @@ function CarteQuete({
             <h3 className="text-sm font-semibold">{quete.label}</h3>
             <p className="text-sm text-muted-foreground">{quete.description}</p>
           </div>
-          <span className={`shrink-0 text-xs font-semibold ${groupe.texte}`}>
+          <span className={`shrink-0 text-xs font-medium ${groupe.texte}`}>
             {recompense}
           </span>
         </div>
@@ -136,24 +137,24 @@ function CarteQuete({
           </p>
         </div>
         <div className="flex flex-col gap-1.5 pl-2">
-          <button
+          <Button
             aria-disabled={!terminee && !quete.claimed}
             className={cn(
-              "chip min-h-11 w-fit touch-manipulation transition-colors sm:min-h-0",
+              "min-h-11 w-fit touch-manipulation rounded-full transition-colors sm:min-h-9",
               quete.claimed && "cursor-default opacity-60",
-              !terminee &&
-                !quete.claimed &&
-                "cursor-not-allowed opacity-60 hover:border-border/80 hover:bg-transparent hover:text-muted-foreground"
+              !terminee && !quete.claimed && "cursor-not-allowed opacity-60"
             )}
             data-active={quete.claimed || terminee ? "true" : "false"}
             disabled={quete.claimed}
             onClick={() => {
               onReclamer(quete);
             }}
+            size="sm"
             type="button"
+            variant={quete.claimed || terminee ? "solid" : "outline"}
           >
             {quete.claimed ? "Réclamée" : "Réclamer"}
-          </button>
+          </Button>
           <AnimatePresence initial={false}>
             {estRefusee && refus ? (
               <motion.p
@@ -298,7 +299,7 @@ export function QuetesQuizzly() {
   return (
     <section className="mx-auto flex max-w-3xl flex-col gap-8 p-4 sm:p-6">
       <div>
-        <h1 className="text-2xl font-semibold">Quêtes</h1>
+        <h1 className="text-2xl font-medium tracking-tight">Quêtes</h1>
         <p className="text-sm text-muted-foreground">
           Trois quêtes du jour, en XP. Cinq quêtes de la semaine, en gemmes.
         </p>
@@ -308,7 +309,7 @@ export function QuetesQuizzly() {
           <motion.p
             animate={{ opacity: 1, y: 0 }}
             className={cn(
-              "flex items-center gap-2 text-sm font-semibold",
+              "flex items-center gap-2 text-sm font-medium",
               message.erreur ? "text-destructive" : "text-q-level"
             )}
             exit={{ opacity: 0 }}
@@ -325,7 +326,7 @@ export function QuetesQuizzly() {
       {groupes.map((groupe) => (
         <div className="flex flex-col gap-3" key={groupe.id}>
           <h2
-            className={`text-xs font-semibold uppercase tracking-wide ${groupe.texte}`}
+            className={`text-xs font-medium uppercase tracking-wide ${groupe.texte}`}
           >
             {groupe.titre}
           </h2>

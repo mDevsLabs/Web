@@ -45,7 +45,7 @@ export const APP_CATALOG: Record<AppKey, AppCatalogEntry> = {
   blackline: {
     description: "Détendez-vous en attendant votre agent !",
     key: "blackline",
-    label: "Blackline",
+    label: "BlackWorld",
     // Jeu 3D embarqué : la page hôte monte le bundle statique du jeu.
     path: "/blackline",
     pathPrefix: "/blackline",

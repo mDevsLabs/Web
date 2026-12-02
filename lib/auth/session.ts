@@ -1,6 +1,12 @@
 import { jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { MAI_API_URL, MAI_SESSION_COOKIE } from "@/lib/constants";
+import {
+  DEV_PREVIEW_SESSION_TOKEN,
+  getDevPreviewUser,
+  isDevPreviewEnabled,
+  isDevPreviewToken,
+} from "@/lib/dev/preview";
 import { getTierChatWeeklyLimit } from "@/lib/plans/tier-limits";
 
 export { MAI_SESSION_COOKIE } from "@/lib/constants";
@@ -22,9 +28,12 @@ export async function getMaiSessionToken(): Promise<string | null> {
   try {
     const cookieStore = await cookies();
     const token = cookieStore.get(MAI_SESSION_COOKIE)?.value;
-    return token || null;
+    if (token) {
+      return token;
+    }
+    return isDevPreviewEnabled() ? DEV_PREVIEW_SESSION_TOKEN : null;
   } catch {
-    return null;
+    return isDevPreviewEnabled() ? DEV_PREVIEW_SESSION_TOKEN : null;
   }
 }
 
@@ -521,6 +530,9 @@ export async function resolveMaiSession(
   tokenInput?: string | null
 ): Promise<MaiSessionResolution> {
   const token = tokenInput || (await getMaiSessionToken());
+  if (isDevPreviewEnabled() && (!token || isDevPreviewToken(token))) {
+    return { status: "ok", user: getDevPreviewUser() };
+  }
   if (!token) {
     return { status: "refused" };
   }

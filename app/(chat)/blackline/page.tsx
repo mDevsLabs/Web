@@ -19,8 +19,8 @@ import { superposerIndicatif } from "@/lib/quizzly/name";
 
 export const metadata: Metadata = {
   description:
-    "BLACKLINE — FPS tactique 3D en solo contre des bots. Quatre arènes, huit armes, progression locale. Classé PEGI 16.",
-  title: "Blackline | mAI",
+    "BLACKWORLD & BLACKLINE — Monde ouvert métropolitain de Blackowl et FPS tactique d'escouade en arènes. Classé PEGI 16.",
+  title: "BlackWorld & Blackline | mAI",
 };
 
 export default async function BlacklinePage() {

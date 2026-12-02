@@ -22,9 +22,17 @@ export async function accountFromRequest(request,sql){
   const token=accountToken(request);if(!token||!authConfigured())return null;
   const rows=await sql`SELECT a.id,a.player_id,a.email,p.callsign FROM account_sessions s JOIN accounts a ON a.id=s.account_id JOIN players p ON p.id=a.player_id WHERE s.token_hash=${tokenHash(token)} AND s.expires_at>now()`;return rows[0]??null;
 }
+// `guest` (identifiant joueur invité) est validé UUID v4-ish puis lié : un
+// joueur déjà rattaché à un compte ne peut pas être usurpé. Toute erreur
+// (ex. uuid invalide, base indisponible) -> null, jamais de fuite ni de 500.
+const UUID_RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export async function resolvePlayer(request,sql,guest){
   const account=await accountFromRequest(request,sql);if(account)return account.player_id;
-  if(!guest)return null;const owner=await sql`SELECT id FROM accounts WHERE player_id=${guest}`;return owner.length?null:guest;
+  if(!guest||!UUID_RE.test(guest))return null;
+  try{
+    const owner=await sql`SELECT id FROM accounts WHERE player_id=${guest}`;
+    return owner.length?null:guest;
+  }catch{return null;}
 }
 export function rateKey(label){return createHmac('sha256',process.env.SESSION_SECRET).update(label).digest('hex');}
 export async function rateAllowed(sql,key,max){

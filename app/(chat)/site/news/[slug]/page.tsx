@@ -2,7 +2,6 @@ import {
   ArrowLeftIcon as ArrowLeft,
   CalendarIcon as Calendar,
   ClockIcon as Clock,
-  UserIcon as User,
 } from "@mdevs/icons";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
@@ -83,10 +82,6 @@ export default async function ArticlePage({
         )}
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-500 mb-10 pb-10 border-b border-black/5">
-          <span className="flex items-center gap-1.5">
-            <User className="w-4 h-4" />
-            {article.author}
-          </span>
           <span className="flex items-center gap-1.5">
             <Calendar className="w-4 h-4" />
             {formatDate(article.date)}

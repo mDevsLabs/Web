@@ -34,7 +34,7 @@ describe("version Node.js épinglée", () => {
       }
       const hardcoded = read(join(dir, file))
         .split("\n")
-        .filter((line) => /^\s+node-version:\s*22\b/.test(line));
+        .filter((line) => /^\s+node-version:\s*(?:22|24)\b/.test(line));
       expect(hardcoded, file).toEqual([]);
     }
   });

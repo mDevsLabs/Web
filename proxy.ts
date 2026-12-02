@@ -6,6 +6,10 @@ import {
   MAI_MAINTENANCE_BYPASS_COOKIE,
   MAI_SESSION_COOKIE,
 } from "./lib/constants";
+import {
+  isAllowedDevPreviewHost,
+  isDevPreviewEnabled,
+} from "./lib/dev/preview";
 import { isMaintenanceBypassValid } from "./lib/maintenance/maintenance-bypass";
 import {
   estExempteDeMaintenance,
@@ -187,6 +191,14 @@ export async function proxy(request: NextRequest) {
   // 1. Utilisateur non authentifié tentant d'accéder à une route privée
   if (!token) {
     if (isAuthRoute) {
+      return NextResponse.next();
+    }
+    // Mode Aperçu Dev local (localhost uniquement, jamais en prod/CI/tests) :
+    // laisse accéder à toutes les pages et API sans connexion pour tester les visuels.
+    if (
+      isDevPreviewEnabled() &&
+      isAllowedDevPreviewHost(request.nextUrl.hostname)
+    ) {
       return NextResponse.next();
     }
     // Les API doivent répondre 401 JSON (enveloppe d'erreur unifiée), pas un

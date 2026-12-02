@@ -54,7 +54,7 @@ export function BarreNiveau({
         compact ? "w-full max-w-36" : "w-full max-w-xs"
       )}
     >
-      <div className="flex items-baseline justify-between gap-3 text-xs font-semibold">
+      <div className="flex items-baseline justify-between gap-3 text-xs font-medium">
         <span className="text-q-level">Niveau {niveau}</span>
         <span className="text-muted-foreground">
           {xpDansPalier} / {xpPalier} XP

@@ -23,6 +23,7 @@ type ModelCardData = {
   tagline: string;
   parameters?: string;
   cloud?: boolean;
+  cloudTier?: "free" | "paid";
   vision: boolean;
   context: string;
   releaseDate: string;
@@ -158,10 +159,11 @@ const models15: ModelCardData[] = [
     badge: "4B • Vision • Tools • 256K",
     bannerImage: "/site/mai-1.5-light/mAI-1.5-Light.png",
     borderHover: "hover:border-cyan-400/40",
+    cloudTier: "free",
     color: "from-cyan-400 to-blue-500",
     context: "256K tokens",
     description:
-      "Assistant IA local ultra-rapide et multimodal de nouvelle génération 1.5. Léger (4B), équipé de la vision, du raisonnement approfondi (thinking) et des appels d'outils (tools) 100% en local.",
+      "Assistant IA ultra-rapide et multimodal de nouvelle génération 1.5 (local Ollama et cloud gratuit Instabox). Léger (4B), équipé de la vision, du raisonnement approfondi (thinking) et des appels d'outils.",
     id: "mai-1.5-light",
     name: "mAI-1.5-Light",
     num: "01",
@@ -185,10 +187,11 @@ const models15: ModelCardData[] = [
     badge: "9B • Vision • Tools • 256K",
     bannerImage: "/site/mai-1.5-apex/mAI-1.5-Apex.png",
     borderHover: "hover:border-amber-500/40",
+    cloudTier: "paid",
     color: "from-amber-500 to-rose-600",
     context: "256K tokens",
     description:
-      "Le modèle Flagship d'élite de la série 1.5. Avec 9 milliards de paramètres, il combine une puissance de calcul maximale, la vision haute précision, le raisonnement (thinking) et l'exécution d'outils.",
+      "Le modèle Flagship d'élite de la série 1.5 (local Ollama et cloud Instabox pour Plus, Pro et Max). Avec 9 milliards de paramètres, il combine puissance de calcul, vision haute précision, thinking et outils.",
     id: "mai-1.5-apex",
     name: "mAI-1.5-Apex",
     num: "02",
@@ -206,10 +209,11 @@ const models15: ModelCardData[] = [
     badge: "27B • Vision • Tools • 256K",
     bannerImage: "/site/mai-1.5-opal/mAI-1.5-Opal.png",
     borderHover: "hover:border-indigo-500/40",
+    cloudTier: "paid",
     color: "from-indigo-500 to-purple-600",
     context: "256K tokens",
     description:
-      "L'équilibre parfait entre vélocité et haute intelligence. Modèle 27B surpuissant avec vision multimodale, raisonnement pas-à-pas (thinking) et function calling (tools) pour les projets exigeants.",
+      "L'équilibre parfait entre vélocité et haute intelligence (local Ollama et cloud Instabox pour Plus, Pro et Max). Modèle 27B surpuissant avec vision multimodale, thinking et function calling.",
     id: "mai-1.5-opal",
     name: "mAI-1.5-Opal",
     num: "03",
@@ -236,10 +240,11 @@ const models12: ModelCardData[] = [
     badge: "3B • Vision • 256K",
     bannerImage: "/site/mai-1.2-light/mai-1.2-light.png",
     borderHover: "hover:border-emerald-400/40",
+    cloudTier: "free",
     color: "from-emerald-400 to-teal-500",
     context: "256K tokens",
     description:
-      "Assistant IA local ultra-rapide et multimodal. Léger, capable de voir tes visuels et de gérer tes requêtes au quotidien — productivité, code, résumé et analyse d'images sans envoyer tes données dans le cloud.",
+      "Assistant IA ultra-rapide et multimodal (local Ollama ou cloud gratuit Instabox). Léger, capable d'analyser vos visuels et de gérer vos requêtes au quotidien : productivité, code, résumé et vision.",
     id: "mai-1.2-light",
     name: "mAI-1.2-Light",
     num: "01",
@@ -254,7 +259,7 @@ const models12: ModelCardData[] = [
       "3B Paramètres",
       "Vision Multimodale",
       "Contexte 256K",
-      "Local-first",
+      "Cloud & Local",
     ],
     vision: true,
   },
@@ -262,10 +267,11 @@ const models12: ModelCardData[] = [
     badge: "9B • Vision • 256K",
     bannerImage: "/site/mai-1.2-apex/mai-1.2-apex.png",
     borderHover: "hover:border-rose-500/40",
+    cloudTier: "paid",
     color: "from-rose-500 to-orange-500",
     context: "256K tokens",
     description:
-      "Le top tier de la famille mAI. Conçu pour les performances maximales avec vision multimodale, raisonnement avancé, code complexe et RAG lourd — tout en gardant 100% de tes données en local.",
+      "Le top tier de la famille mAI-1.2 (local Ollama et cloud Instabox pour Plus, Pro et Max). Conçu pour les performances maximales avec vision multimodale, raisonnement avancé et code complexe.",
     id: "mai-1.2-apex",
     name: "mAI-1.2-Apex",
     num: "02",
@@ -275,7 +281,7 @@ const models12: ModelCardData[] = [
     serieColor: "text-rose-600",
     shadowHover: "hover:shadow-[0_8px_32px_0_rgba(244,63,94,0.25)]",
     squareImage: "/site/mai-1.2-apex/mai-1.2-apex.png",
-    tagline: "Puissance brute, zéro cloud, performances Apex.",
+    tagline: "Performances Apex en local ou dans le cloud Instabox.",
     tags: [
       "9B Paramètres",
       "Vision Multimodale",
@@ -288,10 +294,11 @@ const models12: ModelCardData[] = [
     badge: "33B • 256K",
     bannerImage: "/site/mai-1.2-opal/mai-1.2-opal.png",
     borderHover: "hover:border-violet-500/40",
+    cloudTier: "paid",
     color: "from-violet-500 to-purple-600",
     context: "256K tokens",
     description:
-      "Le sweet spot parfait entre rapidité et intelligence. Équilibré et ultra-fluide, pour la productivité, le code, les résumés et le RAG sans envoyer vos données dans le cloud.",
+      "Le sweet spot parfait entre rapidité et intelligence (local Ollama et cloud Instabox pour Plus, Pro et Max). Équilibré et ultra-fluide pour la rédaction, le code et l'analyse.",
     id: "mai-1.2-opal",
     name: "mAI-1.2-Opal",
     num: "03",
@@ -302,12 +309,7 @@ const models12: ModelCardData[] = [
     shadowHover: "hover:shadow-[0_8px_32px_0_rgba(139,92,246,0.25)]",
     squareImage: "/site/mai-1.2-opal/mai-1.2-opal.png",
     tagline: "L'équilibre parfait : puissance et fluidité.",
-    tags: [
-      "33B Paramètres",
-      "Vision Multimodale",
-      "Contexte 256K",
-      "Équilibré",
-    ],
+    tags: ["33B Paramètres", "Texte & Code", "Contexte 256K", "Équilibré"],
     vision: false,
   },
 ];
@@ -317,10 +319,11 @@ const models1: ModelCardData[] = [
     badge: "12B • Vision • 256K",
     bannerImage: "/site/mai-1/mai-1.png",
     borderHover: "hover:border-purple-500/40",
+    cloudTier: "paid",
     color: "from-purple-500 to-indigo-600",
     context: "256K tokens",
     description:
-      "Assistant IA local puissant, multimodal et orienté productivité. Propulsé par Gemma 4 12B, conçu pour le raisonnement, le code et l'analyse d'images.",
+      "Assistant IA multimodal puissant orienté productivité (local Ollama et cloud Instabox pour Plus, Pro et Max). Propulsé par Gemma 4 12B, conçu pour le raisonnement, le code et la vision.",
     id: "mai-1",
     name: "mAI-1",
     num: "01",
@@ -335,7 +338,7 @@ const models1: ModelCardData[] = [
       "12B Paramètres",
       "Vision Multimodale",
       "Contexte 256K",
-      "Local-first",
+      "Cloud & Local",
     ],
     vision: true,
   },
@@ -343,10 +346,11 @@ const models1: ModelCardData[] = [
     badge: "3B • Ultra Rapide • 128K",
     bannerImage: "/site/mai-1-light/mai-1-light.png",
     borderHover: "hover:border-blue-500/40",
+    cloudTier: "free",
     color: "from-blue-500 to-cyan-500",
     context: "128K tokens",
     description:
-      "Assistant IA local ultra-léger et rapide. Propulsé par IBM Granite 4.1 3B, adapté aux machines modestes pour les réponses instantanées et le travail quotidien.",
+      "Assistant IA ultra-léger et rapide (local Ollama et cloud gratuit Instabox). Adapté à tous les usages pour les réponses instantanées et le travail quotidien.",
     id: "mai-1-light",
     name: "mAI-1-Light",
     num: "02",
@@ -356,7 +360,7 @@ const models1: ModelCardData[] = [
     serieColor: "text-blue-600",
     shadowHover: "hover:shadow-[0_8px_32px_0_rgba(59,130,246,0.25)]",
     squareImage: "/site/mai-1-light/mai-1-light-carre.png",
-    tagline: "Vitesse, efficacité et légèreté sur n'importe quel ordinateur.",
+    tagline: "Vitesse, efficacité et légèreté en local ou dans le cloud.",
     tags: [
       "3B Paramètres",
       "Texte Uniquement",
@@ -400,6 +404,20 @@ function ModelCard({ model, index }: { model: ModelCardData; index: number }) {
             <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
               {model.name}
             </h2>
+            {model.cloudTier && (
+              <span
+                className={`mt-1 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
+                  model.cloudTier === "free"
+                    ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-700"
+                    : "bg-slate-900/5 border-slate-900/15 text-slate-700"
+                }`}
+              >
+                <Cloud className="w-3 h-3" />
+                {model.cloudTier === "free"
+                  ? "Cloud Instabox · Gratuit"
+                  : "Cloud Instabox · Plus, Pro, Max"}
+              </span>
+            )}
           </div>
         </div>
 
@@ -503,8 +521,8 @@ export default function ModelsPage() {
           transition={{ delay: 0.1 }}
         >
           Explorez la gamme de modèles mAI : les générations cloud mAI-2.5 et
-          mAI-2 sur la plateforme mAI, et les modèles open-weights exécutables
-          localement via Ollama.
+          mAI-2 sur la plateforme mAI, et les modèles mAI-1, mAI-1.2 et mAI-1.5
+          disponibles en local via Ollama ainsi que dans le cloud via Instabox.
         </motion.p>
 
         <motion.div
@@ -591,9 +609,10 @@ export default function ModelsPage() {
             </span>
           </h2>
           <p className="text-slate-500 text-sm font-light mt-1 max-w-2xl">
-            La toute dernière génération mAI : vision multimodale intégrée, mode
-            thinking (raisonnement étape par étape) et support natif des appels
-            d'outils (tools) 100% en local.
+            Vision multimodale intégrée, mode thinking et support natif des
+            outils (tools) : exécutable en local via Ollama ou dans le cloud
+            Instabox (mAI-1.5-Light gratuit pour tous ; Apex et Opal réservés
+            aux forfaits Plus, Pro et Max).
           </p>
         </div>
 
@@ -620,9 +639,10 @@ export default function ModelsPage() {
             </span>
           </h2>
           <p className="text-slate-500 text-sm font-light mt-1 max-w-2xl">
-            Rapides et intelligents, 100% en local via Ollama. Tous les modèles
-            mAI-1.2 sont multimodaux, à l'exception de mAI-1.2-Opal, qui reste
-            orienté texte.
+            Rapides et intelligents, en local via Ollama ou dans le cloud
+            Instabox (mAI-1.2-Light gratuit pour tous ; mAI-1.2-Apex et
+            mAI-1.2-Opal réservés aux forfaits Plus, Pro et Max). Tous les
+            modèles mAI-1.2 sont multimodaux, à l'exception de mAI-1.2-Opal.
           </p>
         </div>
 
@@ -649,8 +669,10 @@ export default function ModelsPage() {
             </span>
           </h2>
           <p className="text-slate-500 text-sm font-light mt-1 max-w-2xl">
-            La première génération de modèles locaux mDevsLabs. Robustes,
-            éprouvés et toujours disponibles via Ollama.
+            La première génération de modèles open-weights mDevsLabs, toujours
+            exécutable en local via Ollama et accessible dans le cloud Instabox
+            (mAI-1-Light gratuit pour tous ; mAI-1 réservé aux forfaits Plus,
+            Pro et Max).
           </p>
         </div>
 

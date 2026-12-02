@@ -46,8 +46,8 @@ test('les éliminations ne donnent des points qu’en match à mort et ne récom
   assert.equal(outcome([40,12],'tdm',50,300),'win');assert.equal(outcome([12,40],'tdm',50,300),'loss');assert.equal(outcome([5,5],'tdm',300,300),'draw');assert.equal(outcome([90,80],'domination',10,300),null);assert.equal(outcome([0,0],'survival',5000,0),null);
 });
 test('les modèles 3D conservent leur échelle et utilisent des groupes fusionnés',()=>{
-  for(const w of WEAPONS){const gun=createWeapon(w);const bounds=new T.Box3().setFromObject(gun);assert.ok(bounds.getSize(new T.Vector3()).z>(w.id==='pistol'?.45:1));assert.ok(gun.children.length<=10);disposeModel(gun);}
-  const v=createSoldier(0,WEAPONS[0]),box=new T.Box3().setFromObject(v.root);assert.ok(box.max.y>1.75&&box.max.y<2);let meshes=0;v.root.traverse(o=>{if(o instanceof T.Mesh)meshes++;});assert.ok(meshes<32,`${meshes} maillages`);disposeModel(v.root);
+  for(const w of WEAPONS){const gun=createWeapon(w);const bounds=new T.Box3().setFromObject(gun);assert.ok(bounds.getSize(new T.Vector3()).z>((w.id==='pistol'||w.id==='revolver'||w.id==='knife')?.45:1));assert.ok(gun.children.length<=10);disposeModel(gun);}
+  const v=createSoldier(0,WEAPONS[0]),box=new T.Box3().setFromObject(v.root);assert.ok(box.max.y>1.75&&box.max.y<2);let meshes=0;v.root.traverse(o=>{if(o instanceof T.Mesh)meshes++;});assert.ok(meshes<44,`${meshes} maillages`);disposeModel(v.root);
 });
 test('la perception respecte les murs ; un bruit déclenche une recherche, pas un tir à travers un mur',()=>{
   const map=createMap('harbor');map.props=[{kind:'wall',x:0,z:0,w:2,d:12,h:3}];

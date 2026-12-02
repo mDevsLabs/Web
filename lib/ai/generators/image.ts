@@ -13,6 +13,8 @@ import {
   releaseImageGenerationReservation,
   reserveDailyImageQuota,
 } from "@/lib/db/queries/generations";
+import { createDevNoAiImageDataUrl } from "@/lib/dev/mock-ai";
+import { isDevNoAiEnabled } from "@/lib/dev/preview";
 import { getTierImageDailyLimit } from "@/lib/plans/tier-limits";
 import { formatImageSrc } from "@/lib/utils";
 
@@ -54,6 +56,22 @@ export async function generateImageViaMai(params: {
   const { prompt, negativePrompt } = params.request;
   const width = params.request.width || 1024;
   const height = params.request.height || 1024;
+
+  if (isDevNoAiEnabled()) {
+    const imageUrl = createDevNoAiImageDataUrl({
+      height,
+      modelId: "dev-no-ai",
+      prompt,
+      width,
+    });
+    params.onImage?.(imageUrl);
+    return {
+      height,
+      image_url: imageUrl,
+      prompt,
+      width,
+    };
+  }
 
   try {
     const token = await params.resolveToken();

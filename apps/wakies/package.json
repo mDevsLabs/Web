@@ -5,14 +5,15 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "dev": "pnpm --dir ../.. dev",
-    "build": "pnpm --dir ../.. build",
+    "dev": "pnpm --dir ../.. run dev",
+    "build": "pnpm --dir ../.. run build",
+    "check": "pnpm --dir ../.. run check",
     "test": "pnpm --dir ../.. exec vitest run tests/unit/wakies",
-    "typecheck": "pnpm --dir ../.. typecheck",
+    "typecheck": "pnpm --dir ../.. run typecheck",
     "source:check": "node ../../scripts/check-wakies-source.mjs"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "packageManager": "pnpm@10.32.1"
 }

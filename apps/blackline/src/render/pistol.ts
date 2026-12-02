@@ -1,19 +1,20 @@
 import * as T from 'three';
+import type { UpgradeId } from '../progression.ts';
 import type { SkinId } from '../skin-catalog.ts';
 import { applyWeaponSkin } from '../skins.ts';
 import { finishMaterial } from '../surfaces.ts';
 import type { WeaponSpec } from '../types.ts';
 import { createMuzzleFlash } from '../viewmodel.ts';
 import { geometries,material,meshBox,meshCylinder,optimizeModel } from './primitives.ts';
-import { opticGlass } from './weapon-common.ts';
-import { addWeaponDetails } from './weapon-detail.ts';
+import { opticGlass, redDotMat } from './weapon-common.ts';
+import { addWeaponAttachments,addWeaponDetails } from './weapon-detail.ts';
 // The side profile is extruded across X so the silhouette stays recognisable from every angle.
 function pistolProfile(key:string,points:[number,number][],width:number,color:number,parent:T.Group,metal=.1){
   let geometry=geometries.get(key);
   if(!geometry){const shape=new T.Shape();points.forEach(([z,y],i)=>i?shape.lineTo(z,y):shape.moveTo(z,y));shape.closePath();geometry=new T.ExtrudeGeometry(shape,{depth:width,bevelEnabled:true,bevelSize:.006,bevelThickness:.004,bevelSegments:2,steps:1,curveSegments:8});geometry.rotateY(-Math.PI/2);geometry.translate(width/2,0,0);geometries.set(key,geometry);}
   const mesh=new T.Mesh(geometry,material(color,metal,.5));parent.add(mesh);return mesh;
 }
-export function createPistol(w:WeaponSpec,firstPerson:boolean,skin:SkinId){
+export function createPistol(w:WeaponSpec,firstPerson:boolean,skin:SkinId,equipped:UpgradeId[]=[]){
   const root=new T.Group(),steel=0x181e22,polymer=w.color,tan=0x73715a;
   const slide=new T.Group();slide.name='charging-handle';slide.position.set(0,.087,-.10);root.add(slide);
   pistolProfile('pistol-slide-v7',[[-.265,-.036],[-.265,.027],[-.246,.050],[.123,.050],[.153,.018],[.149,-.036]],.127,steel,slide,.65);
@@ -38,6 +39,7 @@ export function createPistol(w:WeaponSpec,firstPerson:boolean,skin:SkinId){
   meshBox(.009,.025,.084,.073,.11,-.081,tan,root,.5);meshBox(.009,.012,.055,-.065,.009,-.030,steel,root,.5);
   meshBox(.012,.013,.018,0,.15,-.326,tan,root);for(const side of [-1,1])meshBox(.013,.015,.023,side*.032,.146,.046,steel,root);
   const glass=new T.Mesh(new T.CircleGeometry(.032,24),opticGlass);glass.position.set(0,.16,-.019);root.add(glass);
+  if(firstPerson){const dot=new T.Mesh(new T.CircleGeometry(.0035,10),redDotMat);dot.position.set(0,.16,-.021);root.add(dot);}
   const rim=new T.Mesh(new T.TorusGeometry(.038,.004,8,24),material(steel,.5,.4));rim.position.copy(glass.position);root.add(rim);meshBox(.07,.012,.035,0,.116,-.019,steel,root);
   root.userData.muzzle=new T.Vector3(0,.084,-.398);
   if(firstPerson){
@@ -46,6 +48,7 @@ export function createPistol(w:WeaponSpec,firstPerson:boolean,skin:SkinId){
     for(const side of [-1,1]){const arm=meshCylinder(.059,.078,.28,0x525a4a,root,side*.106,-.239,.218);arm.rotation.x=-.6;arm.rotation.z=side*.23;}
   }
   addWeaponDetails(root,w);
+  addWeaponAttachments(root,w,equipped);
   root.traverse(o=>{if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial&&!o.material.transparent)finishMaterial(o.material,o.material.metalness>=.5?'metal':'polymer');});
   root.userData.weaponId=w.id;applyWeaponSkin(root,w.color,skin);optimizeModel(root);if(firstPerson){root.traverse(o=>{if(o instanceof T.Mesh){o.castShadow=false;o.receiveShadow=false;o.frustumCulled=false;}});const flash=createMuzzleFlash();flash.position.copy(root.userData.muzzle);root.add(flash);}return root;
 }

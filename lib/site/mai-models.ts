@@ -12,6 +12,7 @@ export interface MAIModelDetail {
   };
   /** Modèle servi dans le cloud via l'API mAI (pas de distribution locale). */
   cloud?: boolean;
+  cloudAccess?: "free" | "paid";
   contextWindow: number;
   description: string;
   /** Tag Hugging Face (modèles locaux uniquement). */
@@ -181,6 +182,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1.5-Light",
     ollamaTag: "mDevsLabs/mAI-1.5-Light",
     parameters: "4B",
+    cloudAccess: "free",
     recommendedHardware: {
       minVram: "4GB",
       ram: "8GB",
@@ -212,6 +214,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1.5-Apex",
     ollamaTag: "mDevsLabs/mAI-1.5-Apex",
     parameters: "9B",
+    cloudAccess: "paid",
     recommendedHardware: {
       minVram: "8GB",
       ram: "16GB",
@@ -243,6 +246,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1.5-Opal",
     ollamaTag: "mDevsLabs/mAI-1.5-Opal",
     parameters: "27B",
+    cloudAccess: "paid",
     recommendedHardware: {
       minVram: "16GB",
       ram: "32GB",
@@ -274,6 +278,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1.2-Light",
     ollamaTag: "mDevsLabs/mAI-1.2-Light",
     parameters: "3B",
+    cloudAccess: "free",
     recommendedHardware: {
       minVram: "4GB",
       ram: "8GB",
@@ -305,6 +310,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1.2-Apex",
     ollamaTag: "mDevsLabs/mAI-1.2-Apex",
     parameters: "9B",
+    cloudAccess: "paid",
     recommendedHardware: {
       minVram: "8GB",
       ram: "16GB",
@@ -336,6 +342,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1.2-Opal",
     ollamaTag: "mDevsLabs/mAI-1.2-Opal",
     parameters: "33B",
+    cloudAccess: "paid",
     recommendedHardware: {
       minVram: "16GB",
       ram: "32GB",
@@ -367,6 +374,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1",
     ollamaTag: "mDevsLabs/mAI-1",
     parameters: "12B",
+    cloudAccess: "paid",
     recommendedHardware: {
       minVram: "8GB",
       ram: "16GB",
@@ -398,6 +406,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1-Light",
     ollamaTag: "mDevsLabs/mAI-1-Light",
     parameters: "3B",
+    cloudAccess: "free",
     recommendedHardware: {
       minVram: "2GB",
       ram: "8GB",

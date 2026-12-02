@@ -4,7 +4,7 @@ export type SqlClient = (
 ) => Promise<any[]>;
 
 export type ModelType = "chat" | "audio" | "image";
-export type ModelFournisseur = "openrouter" | "cometapi";
+export type ModelFournisseur = "openrouter" | "cometapi" | "mai-api";
 
 export interface StoredModel {
   architecture: Record<string, any>;
@@ -42,6 +42,28 @@ export function isFreeModelId(id: string): boolean {
   return id.endsWith(":free");
 }
 
+function stripInstaboxPrefix(id: string): string {
+  return id
+    .trim()
+    .replace(/^mdevslabs\//i, "")
+    .toLowerCase();
+}
+
+export function isInstaboxFamilyModelId(id: string): boolean {
+  return /^mai-1(?:\.\d+)?(?:$|-|:)/.test(stripInstaboxPrefix(id));
+}
+
+export function isFreeInstaboxModelId(id: string): boolean {
+  const normalized = stripInstaboxPrefix(id);
+  if (!normalized) return false;
+  if (normalized.endsWith(":free")) return true;
+  return (
+    /(?:^|-)light(?:$|:|-)/.test(normalized) &&
+    !/(?:^|-)apex(?:$|:|-)/.test(normalized) &&
+    !/(?:^|-)opal(?:$|:|-)/.test(normalized)
+  );
+}
+
 function providerFromName(name: unknown, modelId: string): string | null {
   if (typeof name !== "string") return null;
   const match = name.match(/^\s*([^:]+?)\s*:\s*(.+?)\s*$/);
@@ -58,13 +80,21 @@ function providerFromName(name: unknown, modelId: string): string | null {
 
 function displayProvider(model: StoredModel): string {
   const provider = effectiveProvider(model);
-  if (provider && provider !== "openrouter" && provider !== "cometapi") {
+  if (
+    provider &&
+    provider !== "openrouter" &&
+    provider !== "cometapi" &&
+    provider !== "mai-api"
+  ) {
     return provider
       .replace(
         /[-_]+([a-z])/gi,
         (_match, letter: string) => ` ${letter.toUpperCase()}`
       )
       .replace(/^([a-z])/i, (letter) => letter.toUpperCase());
+  }
+  if (effectiveFournisseur(model) === "mai-api") {
+    return "mDevsLabs";
   }
   const upstreamName = model.upstream?.name;
   const nameProvider =
@@ -110,12 +140,14 @@ export function effectiveType(model: StoredModel): ModelType {
 }
 
 export function effectiveProvider(model: StoredModel): string {
-  return String(
-    model.overrides.provider ??
-      model.provider ??
-      model.id.split("/")[0] ??
-      "inconnu"
-  );
+  const explicitProvider = model.overrides.provider ?? model.provider;
+  if (explicitProvider) {
+    return String(explicitProvider);
+  }
+  if (effectiveFournisseur(model) === "mai-api") {
+    return "mDevsLabs";
+  }
+  return String(model.id.split("/")[0] ?? "inconnu");
 }
 
 export function effectiveFournisseur(model: StoredModel): string {
@@ -238,14 +270,19 @@ function structuralBaseline(
     if (
       !row.provider ||
       row.provider === "openrouter" ||
-      row.provider === "cometapi"
+      row.provider === "cometapi" ||
+      row.provider === "mai-api"
     ) {
       return undefined;
+    }
+    if (row.fournisseur === "mai-api") {
+      return "mDevsLabs";
     }
     return row.id.split("/")[0] || "inconnu";
   }
   if (field === "type") {
     if (row.fournisseur === "cometapi") return "image";
+    if (row.fournisseur === "mai-api") return "chat";
     const upstream = isObject(row.upstream) ? row.upstream : {};
     return detectOpenRouterModelType({ ...upstream, id: row.id });
   }
@@ -569,7 +606,13 @@ export async function getModelCatalog(sql: SqlClient): Promise<ModelCatalog> {
 async function sqlQueryCatalog(sql: SqlClient): Promise<StoredModel[]> {
   return await sql`
     SELECT id, model_number,
-      COALESCE(NULLIF(provider, ''), split_part(id, '/', 1)) as provider,
+      COALESCE(
+        NULLIF(provider, ''),
+        CASE
+          WHEN fournisseur = 'mai-api' THEN 'mDevsLabs'
+          ELSE split_part(id, '/', 1)
+        END
+      ) as provider,
       COALESCE(fournisseur, 'openrouter') as fournisseur,
       COALESCE(type, 'chat') as type,
       name, description, created, context_length,
@@ -596,26 +639,71 @@ export async function requireChatModel(
       "Un identifiant de modèle valide est requis."
     );
   }
+  const normalizedRequested = requested.toLowerCase();
   const isFreeMaiCloud =
-    requested === "mai-2" ||
-    requested === "mai-2-mini" ||
-    requested === "mai-2.5-omni";
+    normalizedRequested === "mai-2" ||
+    normalizedRequested === "mai-2-mini" ||
+    normalizedRequested === "mai-2.5-omni";
 
-  if (!paid && !isFreeMaiCloud && !isFreeModelId(requested)) {
+  const mightBeDynamicFreeInstabox =
+    !requested.includes("/") && isFreeInstaboxModelId(requested);
+
+  const allowedAtGate =
+    paid ||
+    isFreeMaiCloud ||
+    isFreeModelId(requested) ||
+    (isInstaboxFamilyModelId(requested)
+      ? isFreeInstaboxModelId(requested)
+      : mightBeDynamicFreeInstabox);
+
+  if (!allowedAtGate) {
     throw new ModelAccessError(
       403,
       "model_access_denied",
-      "Le forfait Free autorise uniquement les modèles :free et les modèles mAI gratuits (mAI-2, mAI-2-Mini, mAI-2.5-Omni). Les modèles mAI-2.5 Opal et Apex nécessitent un forfait Plus, Pro ou Max."
+      "Le forfait Free autorise uniquement les modèles :free et les modèles mAI gratuits (mAI-2, mAI-2-Mini, mAI-2.5-Omni, mAI-1-Light, mAI-1.2-Light, mAI-1.5-Light). Les modèles mAI-1, mAI-1.2/1.5 Apex et Opal et mAI-2.5 Opal et Apex nécessitent un forfait Plus, Pro ou Max."
     );
   }
   const catalog = await getModelCatalog(sql);
-  const model = catalog.byId.get(aliasBackend || requested);
+  const lookupKey = aliasBackend || requested;
+  let model = catalog.byId.get(lookupKey);
+  if (!model && !lookupKey.includes("/")) {
+    const strippedLookup = stripInstaboxPrefix(lookupKey);
+    for (const candidate of catalog.models) {
+      if (candidate.id.toLowerCase() === strippedLookup) {
+        model = candidate;
+        break;
+      }
+    }
+  }
   if (!model) {
     throw new ModelAccessError(
       404,
       "model_not_found",
       "Ce modèle est absent du catalogue."
     );
+  }
+  if (!paid) {
+    const fournisseur = effectiveFournisseur(model);
+    if (fournisseur === "mai-api") {
+      const explicitFree =
+        typeof model.overrides?.isFree === "boolean"
+          ? model.overrides.isFree
+          : null;
+      const isFreeInstabox = explicitFree ?? isFreeInstaboxModelId(model.id);
+      if (!isFreeInstabox) {
+        throw new ModelAccessError(
+          403,
+          "model_access_denied",
+          "Ce modèle mAI Instabox nécessite un forfait Plus, Pro ou Max."
+        );
+      }
+    } else if (!isFreeMaiCloud && !isFreeModelId(requested)) {
+      throw new ModelAccessError(
+        403,
+        "model_access_denied",
+        "Le forfait Free autorise uniquement les modèles :free et les modèles mAI gratuits."
+      );
+    }
   }
   if (!model.isActive) {
     throw new ModelAccessError(

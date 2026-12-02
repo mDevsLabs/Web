@@ -65,7 +65,7 @@ describe("Blackline dans le catalogue des applications", () => {
   it("pointe vers sa route et son préfixe", () => {
     expect(APP_CATALOG.blackline.path).toBe("/blackline");
     expect(APP_CATALOG.blackline.pathPrefix).toBe("/blackline");
-    expect(APP_CATALOG.blackline.label).toBe("Blackline");
+    expect(APP_CATALOG.blackline.label).toBe("BlackWorld");
   });
 
   it("porte la description affichée dans le menu", () => {

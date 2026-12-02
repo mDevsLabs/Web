@@ -41,6 +41,9 @@ export default defineConfig({
     // n'exposerait qu'un seul jeu d'exports — celui que l'hôte cherche.
     target: 'es2022',
     sourcemap: false,
+    // Plus de budget de taille : le moteur (Rapier, rendu avancé) est chargé
+    // à la demande, seul l'écran d'accueil doit rester léger (cf. check-bundle).
+    chunkSizeWarningLimit: 8192,
     // Les NOMS de fonction et de classe sont conservés : ils apparaissent
     // dans les traces d'erreur et dans le débogueur, où un nom minifié est
     // illisible. Le contrat d'intégration, lui, passe par un OBJET (voir
@@ -101,11 +104,39 @@ export default defineConfig({
           // moteur dans le chunk d'entrée — et le contrôle du bundle
           // échouait.
           if (id.endsWith('/src/ui/weapon-viewer-impl.ts')) return undefined;
+          if (id.endsWith('/src/ui/bw-overlay.ts')) return undefined;
+          if (id.endsWith('/src/ui/bw-phone.ts')) return undefined;
+          if (id.endsWith('/src/ui/phone-icons.ts')) return undefined;
           if (id.includes('node_modules/three/examples')) return 'three-effects';
           if (id.includes('node_modules/three')) return 'three-core';
           if (
+            id.includes('/src/quests/quotidiennes.json') ||
+            id.includes('/src/quests/hebdomadaires.json') ||
+            id.endsWith('/src/quests/quest-catalog.ts')
+          )
+            return 'quests-catalog';
+          if (
             id.includes('/src/world/') ||
-            id.endsWith('/src/architecture.ts')
+            id.endsWith('/src/architecture.ts') ||
+            (id.includes('/src/blackworld/') &&
+              !id.endsWith('/src/blackworld/districts.ts') &&
+              !id.endsWith('/src/blackworld/buildings-data.ts') &&
+              !id.endsWith('/src/blackworld/city-layout.ts') &&
+              !id.endsWith('/src/blackworld/city-generator.ts') &&
+              !id.endsWith('/src/blackworld/missions.ts') &&
+              !id.endsWith('/src/blackworld/player-house-layout.ts') &&
+              !id.endsWith('/src/blackworld/player-house-interactions.ts') &&
+              !id.endsWith('/src/blackworld/vehicle-catalog.ts') &&
+              !id.endsWith('/src/blackworld/world-time.ts') &&
+              !id.endsWith('/src/blackworld/blackworld-pass.ts') &&
+              !id.endsWith('/src/blackworld/tram-layout.ts') &&
+              !id.endsWith('/src/blackworld/tram-physics.ts') &&
+              !id.endsWith('/src/blackworld/tram-switches.ts') &&
+              !id.endsWith('/src/blackworld/bus-layout.ts') &&
+              !id.endsWith('/src/blackworld/bus-physics.ts') &&
+              !id.endsWith('/src/blackworld/truck-layout.ts') &&
+              !id.endsWith('/src/blackworld/truck-physics.ts') &&
+              !id.endsWith('/src/blackworld/logistics-contracts.ts'))
           )
             return 'world-models';
           if (
@@ -122,6 +153,8 @@ export default defineConfig({
             return 'world-models';
           if (id.endsWith('/src/ui/arsenal.ts')) return 'page-arsenal';
           if (id.endsWith('/src/ui/pages/shop.ts')) return 'page-shop';
+          if (id.endsWith('/src/ui/pages/quests.ts')) return 'page-quests';
+          if (id.endsWith('/src/ui/pages/classic.ts')) return 'page-classic';
           if (id.endsWith('/src/ui/pages/guide.ts')) return 'page-guide';
           if (id.includes('/src/ui/')) return 'interface';
         },

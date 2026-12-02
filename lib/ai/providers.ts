@@ -1,4 +1,16 @@
 import { createOpenAI } from "@ai-sdk/openai";
+import type { LanguageModel } from "ai";
+import {
+  INSTABOX_FOURNISSEUR,
+  isInstaboxFamilyModelId,
+} from "@/lib/ai/instabox-access";
+import { createInstaboxLanguageModel } from "@/lib/ai/instabox-client";
+import {
+  fetchLiveInstaboxModels,
+  resolveRegisteredInstaboxModelId,
+} from "@/lib/ai/instabox-models";
+import { createDevNoAiLanguageModel } from "@/lib/dev/mock-ai";
+import { isDevNoAiEnabled } from "@/lib/dev/preview";
 import { injectMaiIdentityPrompt } from "@/mai-identity";
 import { titleModel } from "./models";
 import type { ReasoningDetailsSink } from "./reasoning-details";
@@ -391,6 +403,7 @@ export function getLanguageModel(
   modelId: string,
   options?: {
     apiKey?: string | null;
+    fournisseur?: string | null;
     sessionToken?: string | null;
     userId?: string | null;
     /**
@@ -400,7 +413,84 @@ export function getLanguageModel(
      */
     reasoningSink?: ReasoningDetailsSink;
   }
-) {
+): LanguageModel {
+  if (isDevNoAiEnabled()) {
+    return createDevNoAiLanguageModel(modelId);
+  }
+
+  const normalizedLower = modelId.toLowerCase().trim();
+  const isKnownOpenRouterAlias = Boolean(MAI_BACKING_MODELS[normalizedLower]);
+
+  if (!isKnownOpenRouterAlias) {
+    const registeredInstaboxId = resolveRegisteredInstaboxModelId(modelId);
+    if (
+      options?.fournisseur === INSTABOX_FOURNISSEUR ||
+      registeredInstaboxId ||
+      isInstaboxFamilyModelId(modelId)
+    ) {
+      return createInstaboxLanguageModel(
+        registeredInstaboxId ?? modelId.trim()
+      );
+    }
+
+    // Modèle dynamique sans `/` inconnu sur une instance froide : vérifier
+    // paresseusement auprès de `GET /v1/models` au premier appel avant de
+    // décider entre Instabox et OpenRouter.
+    if (!modelId.includes("/") && options?.fournisseur !== "openrouter") {
+      return createLazyRoutedLanguageModel(modelId, options);
+    }
+  }
+
+  return createOpenRouterLanguageModel(modelId, options);
+}
+
+function createLazyRoutedLanguageModel(
+  modelId: string,
+  options?: {
+    apiKey?: string | null;
+    sessionToken?: string | null;
+    userId?: string | null;
+    reasoningSink?: ReasoningDetailsSink;
+  }
+): LanguageModel {
+  const resolveDelegate = async (): Promise<LanguageModel> => {
+    await fetchLiveInstaboxModels().catch(() => null);
+    const registeredId = resolveRegisteredInstaboxModelId(modelId);
+    if (registeredId) {
+      return createInstaboxLanguageModel(registeredId);
+    }
+    return createOpenRouterLanguageModel(modelId, options);
+  };
+
+  return {
+    doGenerate: async (callOptions: unknown) => {
+      const delegate = (await resolveDelegate()) as unknown as {
+        doGenerate: (opts: unknown) => Promise<unknown>;
+      };
+      return delegate.doGenerate(callOptions);
+    },
+    doStream: async (callOptions: unknown) => {
+      const delegate = (await resolveDelegate()) as unknown as {
+        doStream: (opts: unknown) => Promise<unknown>;
+      };
+      return delegate.doStream(callOptions);
+    },
+    modelId,
+    provider: "mai-router",
+    specificationVersion: "v3",
+    supportedUrls: {},
+  } as unknown as LanguageModel;
+}
+
+function createOpenRouterLanguageModel(
+  modelId: string,
+  options?: {
+    apiKey?: string | null;
+    sessionToken?: string | null;
+    userId?: string | null;
+    reasoningSink?: ReasoningDetailsSink;
+  }
+): LanguageModel {
   // Redirection directe vers OpenRouter API v1 (sans passer par Val Town)
   const openRouterBaseUrl =
     process.env.OPENROUTER_BASE_URL?.replace(/\/+$/, "") ||
@@ -515,6 +605,9 @@ export function getTitleModel(options?: {
   userId?: string | null;
   tier?: string | null;
 }) {
+  if (isDevNoAiEnabled()) {
+    return createDevNoAiLanguageModel(titleModel.id, { kind: "title" });
+  }
   return getLanguageModel(
     resolveTierCompatibleModelId(titleModel.id, options?.tier),
     options

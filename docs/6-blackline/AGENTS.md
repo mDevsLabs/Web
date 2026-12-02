@@ -51,16 +51,25 @@ code du jeu est une régression: il repeindrait l'hôte.
 > il possède le document, et la feuille d'origine s'y applique. C'est le MÊME
 > code: `root.ts` ne connaît pas la différence.
 
-### Règle n° 4 — L'âge n'est JAMAIS persisté
+### Règle n° 4 — La confirmation d'âge n'est JAMAIS stockée sur le COMPTE
 
-Blackline est classé **PEGI 16**. La confirmation d'âge est demandée **à
-chaque lancement** et n'est écrite **ni en base, ni en `localStorage`, ni en
-cookie**. Elle vit dans l'état du composant `components/blackline/age-gate.tsx`.
+Blackline est classé **PEGI 16**. Par défaut, la confirmation est demandée **à
+chaque lancement** : rien n'est écrit en base, ni dans un cookie, ni sur le
+compte.
 
-Un rechargement de page — ou une navigation qui quitte `/blackline` puis y
-revient — repose la question. C'est le comportement demandé, et c'est le plus
-simple à auditer: il n'y a rien à purger, donc rien qui puisse survivre par
-accident.
+L'utilisateur peut cocher **« Ne plus demander sur cet appareil »** (décoché par
+défaut). L'accord est alors écrit dans le `localStorage` uniquement, sous la clé
+versionnée `mai.blackline.age-confirmation`
+(`lib/blackline/age-confirmation.ts`), et uniquement après une acceptation
+explicite. Une valeur absente, inconnue ou illisible vaut « non confirmé » : la
+question revient. La portée est **le navigateur**, pas la personne : un autre
+profil mAI sur le même appareil en hérite. C'est réversible depuis
+Paramètres → Applications → Blackline, et un échec d'écriture ne bloque jamais
+l'accès.
+
+Le composant `components/blackline/age-gate.tsx` reste **pur** : il ne lit ni
+n'écrit le stockage. La décision et la mémorisation appartiennent à
+`components/blackline/blackline-host.tsx`.
 
 ### Règle n° 5 — La PROGRESSION reste locale
 
@@ -159,6 +168,91 @@ thème, le modèle par défaut ou le mode de création.
 L'interface (`components/blackline/blackline-settings-section.tsx`) ne
 **recalcule** aucun réglage: elle affiche ce que le serveur renvoie et lui
 renvoie ce que l'utilisateur a choisi.
+
+---
+
+### Règle n° 7 — La performance se règle par le LOD avant la résolution
+
+Ne jamais réintroduire une cible fixe de 140 FPS : `Game` mesure la fréquence
+de l’écran et plafonne la boucle à celle-ci (60/90/120/144, maximum 140).
+La résolution native est prioritaire ; le plancher adaptatif est de 75 %
+desktop (70 % mobile, 50 % en Performance explicite). `applySettings` ne doit
+pas remettre `adaptiveScale` à 1 : on descend d’abord le LOD, les ombres et
+les particules.
+
+Toute distance de LOD passe par `src/blackworld/visual-lod.ts` (module pur,
+hystérésis 12 %). Les PNJ restent complets sous 20 m, simplifiés de 20 à 60 m,
+en silhouette de 60 à 170 m, puis disparaissent. Les chunks sont en détail sous
+90 m, en enveloppe sous 300 m ; les arbres à 220 m. Les enseignes sont
+fusionnées par chunk et masquées près de la caméra.
+
+### Règle n° 8 — Aucune fusillade sans provocation
+
+`src/blackworld/provocation.ts` est la seule autorité : vue seule = `wary`,
+jamais `hostile`. Une visée de 1,5 s à moins de 22 m, un tir à moins de 25 m
+avec ligne de vue, des dégâts, la mort d’un membre de faction ou une prime
+sont des provocations. Le directeur ne reçoit plus les tirs/éliminations des
+PNJ ; il garde un silence de 60 s, un cooldown de 2–4 min et des cibles
+mémorisées par ID. Ne pas réintroduire de renforts périodiques : le plafond
+est de 3 ennemis et 2 défenseurs, recrutés une seule fois. `isHostile` ne
+considère que les cibles de l’évènement et les PNJ provoqués.
+
+Les escarmouches PNJ-PNJ sont rares : une seule à la fois, au plus une toutes
+les 5 min, à plus de 80 m et hors cône de vision ; elles se dissipent sous
+50 m. Les citoyens pacifiques ne construisent pas de modèle d’arme tant qu’ils
+ne sont pas recrutés.
+
+### Règle n° 9 — Difficulté BlackWorld : un seul module fait foi
+
+`src/blackworld/difficulty.ts` (pur) définit `easy` / `normal` / `hard` et
+toutes les mises à l'échelle : nombre d'ennemis, portée de vue, réactivité et
+dispersion des tirs ennemis, durée des missions, récompenses de combat (pas
+5 BW / 10 XP), prix de la boutique (bornés de ×0,85 à ×1,2 côté
+`lib/game/shop-catalog.js`) et PV des véhicules. La difficulté se change à
+tout moment (accueil ou pause) sans recharger la partie ; `Game.setBlackWorldDifficulty`
+la propage au directeur et aux missions. L'exploration n'est jamais majorée.
+Le plafond d'une fusillade (3 ennemis en `normal`, règle n° 8) suit
+`scaleEnemyCount`, et le plafond global de combattants `maxCombatants`.
+
+### Règle n° 10 — Véhicules : physique pure, un seul contrôleur
+
+| Module | Rôle |
+|---|---|
+| `src/blackworld/vehicle-physics.ts` | Physique **pure** (aucun Three.js) : voiture et moto, adhérence bornée, frein à main / dérapage, inclinaison moto, suspension, collisions OBB et rebonds, dégâts selon la vitesse. Avant = `(sin yaw, cos yaw)`, braquage > 0 = droite. |
+| `src/blackworld/vehicle-health.ts` | Vie **pure** : intact → fumée (< 45 %) → feu (≤ 18 %) → explosion après `BURN_FUSE` = 6 s. Un coup fatal laisse toujours au moins 2 s pour sauter. Réapparition après 120 s. |
+| `src/blackworld/npc-reactions.ts` | Réactions **pures** des PNJ : esquive des véhicules lancés, durée de panique des témoins, répliques. |
+| `src/blackworld/vehicle-controller.ts` | Seul lien avec le jeu : montée / descente (`E`), vol d'une voiture du trafic (conducteur éjecté qui fuit), caméra 3ᵉ personne, dégâts, explosions, traces de pneus, son moteur, vibrations. |
+
+Règles à respecter :
+
+- **Pas de tir, de grenade ni de mêlée au volant** : `firePlayer`,
+  `throwGrenade` et `melee` sortent tôt quand `blackworld.vehicles.active`.
+- Au volant, `Sprint` = boost et `Saut` = frein à main (bouton tactile :
+  impulsion de 0,45 s). `updatePlayer` délègue entièrement à
+  `vehicles.updateDriver(dt)`.
+- La carrosserie absorbe 70 % des dégâts reçus par le conducteur (20 % sur une
+  moto). Les dégâts d'accident (source `id: -98`) ne sont **jamais** absorbés :
+  ils sont déjà calculés pour l'occupant.
+- Une voiture garée réquisitionnée est retirée du chunk (`rebuildChunkAt`) et
+  son collider statique passe en `solid: false` ; tout est restauré à son
+  retour. Une voiture du trafic passe par `RoadTrafficSystem.requisition` /
+  `restore` ; le trafic ignore les voitures `driven` et contourne les
+  véhicules abandonnés (`obstacles`).
+- Au plus 6 véhicules gérés à la fois ; le plus ancien abandonné est recyclé.
+- Les distances de LOD des véhicules passent par `VEHICLE_LOD`
+  (`visual-lod.ts`), comme le reste du monde.
+- Les vibrations ne se déclenchent que sur mobile, si le réglage `vibration`
+  est actif et que les mouvements réduits sont désactivés. Le réglage est
+  normalisé par `lib/blackline/settings.ts` et exposé dans la section
+  « Commandes tactiles » des réglages Blackline.
+
+### Règle n° 11 — Bâtiments visitables
+
+Les lieux visitables se déclarent dans `src/blackworld/city-layout.ts`
+(`PLAZA_ADJACENT_LANDMARKS` ou `SLOT_LANDMARKS`, sur une parcelle d'îlot
+**libre**, hors places et zones de loisirs). Les interactions découlent de
+l'archétype. Blackowl compte aujourd'hui **88 bâtiments visitables** ; le test
+de non-chevauchement de `tests/blackworld.test.ts` doit rester vert.
 
 ---
 
