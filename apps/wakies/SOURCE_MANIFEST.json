@@ -708,15 +708,15 @@
     {
       "target": "integration/web/style.css",
       "kind": "text",
-      "sha256": "720d01bdb3352ee8c2440bc3ffdb9196b659edbb10740f6466403e29b86e94cb",
-      "bytes": 95491,
+      "sha256": "6e7b2b0f125ac1e75dfe9bffe8ff8a68a450afdefe2443e64c6ab970c4dc69fc",
+      "bytes": 95500,
       "origin": "local"
     },
     {
       "target": "package.json",
       "kind": "text",
-      "sha256": "6aa8c794871e2a3a502001f927f48cc44ffe83e48e779959f08492f9ea5d7c72",
-      "bytes": 458,
+      "sha256": "bfa4d9a8b5e0d884023fdab1ae17b614497f09ef2ce054a1ab609d8bb8f97c61",
+      "bytes": 513,
       "file": "package.json",
       "upstreamSha256": "b1eb2d41ead969b5ebda8d49240fe764b17aff491c89f40ef788b3c36f962547"
     },
@@ -825,7 +825,7 @@
     {
       "target": "package.json",
       "upstreamSha256": "b1eb2d41ead969b5ebda8d49240fe764b17aff491c89f40ef788b3c36f962547",
-      "retainedSha256": "6aa8c794871e2a3a502001f927f48cc44ffe83e48e779959f08492f9ea5d7c72",
+      "retainedSha256": "bfa4d9a8b5e0d884023fdab1ae17b614497f09ef2ce054a1ab609d8bb8f97c61",
       "reason": "Substitution par le gabarit de l’hôte mAI (PROVENANCE.json, replacedUpstreamFiles)."
     }
   ],
