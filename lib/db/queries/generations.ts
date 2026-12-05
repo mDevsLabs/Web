@@ -77,14 +77,51 @@ export function estimateSpeechTokens(text: string): number {
   return Math.max(1, Math.ceil(text.trim().length / 3.5));
 }
 
+// Déduplique les clés d'identité d'un compte (id, e-mail, pseudo).
+function normalizeUserKeys(
+  userIdOrKeys: string | Array<string | null | undefined>
+): string[] {
+  const raw = Array.isArray(userIdOrKeys) ? userIdOrKeys : [userIdOrKeys];
+  const keys: string[] = [];
+  for (const candidate of raw) {
+    if (typeof candidate !== "string") continue;
+    const trimmed = candidate.trim();
+    if (trimmed && !keys.includes(trimmed)) {
+      keys.push(trimmed);
+    }
+  }
+  return keys;
+}
+
+// Filtre partagé entre le comptage d'usage et la réservation atomique d'images.
+function buildTodayImageUsageFilter(keys: string[]) {
+  const today = new Date();
+  today.setUTCHours(0, 0, 0, 0);
+  const staleCutoff = new Date(Date.now() - IMAGE_RESERVATION_TTL_MS);
+  const ownerFilter =
+    keys.length === 1
+      ? eq(mprojectsImageGenerations.userId, keys[0])
+      : inArray(mprojectsImageGenerations.userId, keys);
+
+  return and(
+    ownerFilter,
+    gte(mprojectsImageGenerations.createdAt, today),
+    or(
+      eq(mprojectsImageGenerations.status, "completed"),
+      and(
+        eq(mprojectsImageGenerations.status, "pending"),
+        gte(mprojectsImageGenerations.createdAt, staleCutoff)
+      )
+    )
+  );
+}
+
 // Consommation Speech de la semaine. Les lignes historiques sont indexées par
 // identifiant, e-mail ou nom d'utilisateur : on additionne les clés fournies.
 export async function getWeeklySpeechUsage(
   userKeys: Array<string | null | undefined>
 ): Promise<{ requestsCount: number; tokensUsed: number }> {
-  const keys = [
-    ...new Set(userKeys.filter((key): key is string => Boolean(key))),
-  ];
+  const keys = normalizeUserKeys(userKeys);
   if (keys.length === 0) {
     return { requestsCount: 0, tokensUsed: 0 };
   }
@@ -284,31 +321,19 @@ export async function getImageGenerations(params: {
 }
 
 export async function countTodayImageGenerations(
-  userId: string
+  userIdOrKeys: string | Array<string | null | undefined>
 ): Promise<number> {
+  const keys = normalizeUserKeys(userIdOrKeys);
+  if (keys.length === 0) {
+    return 0;
+  }
   const db = await dbReady();
-  const today = new Date();
-  today.setUTCHours(0, 0, 0, 0);
-  const staleCutoff = new Date(Date.now() - IMAGE_RESERVATION_TTL_MS);
-
   const res = await db
     .select({ count: count() })
     .from(mprojectsImageGenerations)
-    .where(
-      and(
-        eq(mprojectsImageGenerations.userId, userId),
-        gte(mprojectsImageGenerations.createdAt, today),
-        or(
-          eq(mprojectsImageGenerations.status, "completed"),
-          and(
-            eq(mprojectsImageGenerations.status, "pending"),
-            gte(mprojectsImageGenerations.createdAt, staleCutoff)
-          )
-        )
-      )
-    );
+    .where(buildTodayImageUsageFilter(keys));
 
-  return res[0]?.count ?? 0;
+  return Number(res[0]?.count ?? 0);
 }
 
 export type ImageQuotaReservationResult =
@@ -338,12 +363,14 @@ export async function reserveDailyImageQuota(params: {
   prompt: string;
   title?: string;
   userId: string;
+  userKeys?: Array<string | null | undefined>;
   width?: number;
 }): Promise<ImageQuotaReservationResult> {
   const db = await dbReady();
-  const today = new Date();
-  today.setUTCHours(0, 0, 0, 0);
-  const staleCutoff = new Date(Date.now() - IMAGE_RESERVATION_TTL_MS);
+  const keys = normalizeUserKeys([params.userId, ...(params.userKeys ?? [])]);
+  if (keys.length === 0) {
+    keys.push(params.userId);
+  }
   const lockKey = `image_quota:${params.userId}`;
 
   return db.transaction(async (tx) => {
@@ -352,19 +379,7 @@ export async function reserveDailyImageQuota(params: {
     const res = await tx
       .select({ count: count() })
       .from(mprojectsImageGenerations)
-      .where(
-        and(
-          eq(mprojectsImageGenerations.userId, params.userId),
-          gte(mprojectsImageGenerations.createdAt, today),
-          or(
-            eq(mprojectsImageGenerations.status, "completed"),
-            and(
-              eq(mprojectsImageGenerations.status, "pending"),
-              gte(mprojectsImageGenerations.createdAt, staleCutoff)
-            )
-          )
-        )
-      );
+      .where(buildTodayImageUsageFilter(keys));
 
     const usedToday = Number(res[0]?.count ?? 0);
     if (params.dailyLimit > 0 && usedToday >= params.dailyLimit) {

@@ -64,7 +64,7 @@ export async function fetchUsageBundle({
   const warnings: string[] = [];
 
   const userTier = fallbackUser?.tier || "Free";
-  const userId = fallbackUser?.id || "";
+  const userId = fallbackUser?.id || fallbackUser?.email || "";
 
   const now = new Date();
   const monday = getUtcWeekStart(now);
@@ -89,7 +89,10 @@ export async function fetchUsageBundle({
     try {
       const [storage, imagesCount, speech] = await Promise.all([
         getUserCloudStorage(userId, userTier),
-        countTodayImageGenerations(userId),
+        countTodayImageGenerations([userId, fallbackUser?.email]).catch(() => {
+          warnings.push("images");
+          return 0;
+        }),
         // Tolérant : une lecture Speech en échec ne masque pas le reste.
         getWeeklySpeechUsage([
           userId,

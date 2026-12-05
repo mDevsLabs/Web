@@ -10,6 +10,7 @@ import { useAgentStream } from "@/components/agent/agent-stream-provider";
 import { useDataStream } from "@/components/chat/data-stream-provider";
 import { getChatHistoryPaginationKey } from "@/components/chat/sidebar-history";
 import type { VisibilityType } from "@/components/chat/visibility-selector";
+import { refreshSettingsForce } from "@/hooks/use-settings";
 import type {
   AgentStepRecord,
   AgentToolActivity,
@@ -302,6 +303,14 @@ export function useAgentChat({
       if (dataPart.type === "data-waiting-status") {
         setWaitingStatus(dataPart.data);
         return;
+      }
+      if (
+        dataPart.type === "data-agent-tool" &&
+        dataPart.data.status === "completed" &&
+        (dataPart.data.toolId === "generate_image" ||
+          dataPart.data.toolId === "generate_audio")
+      ) {
+        void refreshSettingsForce({ coalesce: false });
       }
       applyDataPart(dataPart);
     },

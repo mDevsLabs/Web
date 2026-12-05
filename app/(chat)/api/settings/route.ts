@@ -208,10 +208,15 @@ export async function GET(req: NextRequest) {
   const url = new URL(req.url);
   const force = url.searchParams.get("force") === "true";
 
-  if (!force) {
+  if (force) {
+    invalidateSettingsCache(token);
+    invalidateMaiUserCache(token);
+  } else {
     const cached = getCachedSettings(token);
     if (cached) {
-      return NextResponse.json(cached);
+      return NextResponse.json(cached, {
+        headers: { "Cache-Control": "private, no-store" },
+      });
     }
   }
 
@@ -224,7 +229,9 @@ export async function GET(req: NextRequest) {
 
     setCachedSettings(token, result);
 
-    return NextResponse.json(result);
+    return NextResponse.json(result, {
+      headers: { "Cache-Control": "private, no-store" },
+    });
   } catch (error) {
     logError("Erreur Settings GET", error);
     return errorResponse("internal_error", { message: "Erreur serveur." });

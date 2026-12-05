@@ -363,6 +363,9 @@ export function AudioWorkspace({ modeSwitcher }: AudioWorkspaceProps = {}) {
       const data = await res.json();
 
       if (!res.ok || !data.success) {
+        if (res.status === 429) {
+          mutateUsage();
+        }
         const errMsg =
           extractApiErrorMessage(data) || "Erreur lors de la synthèse vocale";
         throw new Error(errMsg);

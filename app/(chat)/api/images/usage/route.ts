@@ -11,13 +11,13 @@ export async function GET() {
   }
 
   const user = await getMaiUser(token);
-  if (!user?.id) {
+  if (!(user?.id || user?.email)) {
     return errorResponse("auth_required", { message: "Non authentifié." });
   }
 
   const tier = user.tier || "Free";
   const dailyLimit = getTierLimits(tier).imagesPerDay;
-  const usedToday = await countTodayImageGenerations(user.id);
+  const usedToday = await countTodayImageGenerations([user.id, user.email]);
   const remaining = Math.max(0, dailyLimit - usedToday);
 
   const now = new Date();
@@ -32,11 +32,14 @@ export async function GET() {
     )
   ).toISOString();
 
-  return NextResponse.json({
-    dailyLimit,
-    plan: tier,
-    remaining,
-    resetAt,
-    usedToday,
-  });
+  return NextResponse.json(
+    {
+      dailyLimit,
+      plan: tier,
+      remaining,
+      resetAt,
+      usedToday,
+    },
+    { headers: { "Cache-Control": "private, no-store" } }
+  );
 }

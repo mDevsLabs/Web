@@ -1,5 +1,6 @@
 import "server-only";
 
+import { invalidateSettingsCache } from "@/lib/account/settings-cache";
 import {
   CometImageError,
   generateCometImage,
@@ -125,6 +126,7 @@ export async function generateImageViaMai(params: {
         negativePrompt,
         prompt,
         userId: params.userId,
+        userKeys: [user?.id, user?.email, params.userId],
         width: targetWidth,
       });
     } catch (quotaError) {
@@ -141,6 +143,7 @@ export async function generateImageViaMai(params: {
         used: reservation.used,
       };
     }
+    invalidateSettingsCache(token);
 
     const releaseReservation = async () => {
       try {
@@ -148,6 +151,7 @@ export async function generateImageViaMai(params: {
           reservationId: reservation.reservationId,
           userId: params.userId,
         });
+        invalidateSettingsCache(token);
       } catch (releaseError) {
         logError("Erreur libération réservation quota image", releaseError);
       }
@@ -189,6 +193,7 @@ export async function generateImageViaMai(params: {
         reservationId: reservation.reservationId,
         userId: params.userId,
       });
+      invalidateSettingsCache(token);
     } catch (dbErr) {
       logError("Erreur confirmation réservation image en base", dbErr);
     }

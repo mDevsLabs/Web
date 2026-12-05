@@ -248,6 +248,9 @@ export function ImageWorkspace({ modeSwitcher }: ImageWorkspaceProps = {}) {
       const data = await res.json();
 
       if (!res.ok) {
+        if (res.status === 429) {
+          mutateUsage();
+        }
         const errMsg =
           extractApiErrorMessage(data) || "Erreur lors de la génération";
         throw new Error(errMsg);
@@ -335,6 +338,7 @@ export function ImageWorkspace({ modeSwitcher }: ImageWorkspaceProps = {}) {
       });
       if (!res.ok) throw new Error("Erreur de suppression");
       toast.success("Image supprimée de l'historique");
+      mutateUsage();
       mutateHistory();
       if (currentResult?.id === id) {
         setCurrentResult(null);

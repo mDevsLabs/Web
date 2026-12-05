@@ -13,7 +13,7 @@ import { BotGlyph } from "@/components/agents/bot-avatar";
 import {
   resolveImagesUsage,
   resolveSpeechUsage,
-  useSettings,
+  useFreshSettings,
 } from "@/hooks/use-settings";
 import { APP_PRICING_URL } from "@/lib/constants";
 import { getTierStorageBytes } from "@/lib/plans/tier-limits";
@@ -42,7 +42,7 @@ function formatDate(dateStr?: string) {
 }
 
 export function UsageTab() {
-  const { data: settingsData } = useSettings({ revalidateOnFocus: true });
+  const { data: settingsData } = useFreshSettings();
   const profile = settingsData?.user ?? null;
   const aiUsage = settingsData?.aiUsage ?? null;
   const cloudUsage = settingsData?.cloudUsage ?? null;

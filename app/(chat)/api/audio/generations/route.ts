@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { invalidateSettingsCache } from "@/lib/account/settings-cache";
 import { resolveSpeechModelForRequest } from "@/lib/ai/catalog/media-models";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
@@ -14,6 +15,7 @@ import {
   wrapPcm16AsWav,
 } from "@/lib/audio/format";
 import { requireUser } from "@/lib/auth/require-user";
+import { getMaiSessionToken } from "@/lib/auth/session";
 import {
   estimateSpeechTokens,
   recordSpeechGeneration,
@@ -65,7 +67,8 @@ export async function POST(req: NextRequest) {
   try {
     // Session vérifiée obligatoire : la simple présence d'un cookie suffisait
     // auparavant à déclencher un appel payé avec la clé de la plateforme.
-    const auth = await requireUser();
+    const token = await getMaiSessionToken();
+    const auth = await requireUser(token ?? undefined);
     if (!auth) {
       return errorResponse("auth_required", {
         message: "Non authentifié. Veuillez vous connecter.",
@@ -195,6 +198,9 @@ export async function POST(req: NextRequest) {
           "Votre quota hebdomadaire de synthèse vocale est épuisé. Réinitialisation lundi à minuit UTC.",
       });
     }
+    if (token) {
+      invalidateSettingsCache(token);
+    }
 
     const releaseReservation = async () => {
       try {
@@ -203,6 +209,9 @@ export async function POST(req: NextRequest) {
           userId,
           weekStart: reservation.weekStart,
         });
+        if (token) {
+          invalidateSettingsCache(token);
+        }
       } catch (releaseErr) {
         logError("Erreur libération réservation quota Speech", releaseErr);
       }

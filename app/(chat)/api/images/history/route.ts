@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { invalidateSettingsCache } from "@/lib/account/settings-cache";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
@@ -102,6 +103,9 @@ export async function DELETE(req: NextRequest) {
       purgeAll,
       userId,
     });
+    if (res.success) {
+      invalidateSettingsCache(token);
+    }
 
     return NextResponse.json({ success: res.success });
   } catch (error) {

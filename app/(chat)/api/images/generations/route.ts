@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { invalidateSettingsCache } from "@/lib/account/settings-cache";
 import {
   CometImageError,
   generateCometImage,
@@ -8,6 +9,7 @@ import { resolveCometImageModelForRequest } from "@/lib/ai/catalog/media-models"
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
+import { getMaiSessionToken } from "@/lib/auth/session";
 import {
   confirmImageGenerationReservation,
   releaseImageGenerationReservation,
@@ -117,7 +119,8 @@ export const maxDuration = 120;
 export async function POST(req: NextRequest) {
   try {
     // Session vérifiée obligatoire avant tout appel payé avec la clé plateforme.
-    const auth = await requireUser();
+    const token = await getMaiSessionToken();
+    const auth = await requireUser(token ?? undefined);
     if (!auth) {
       return errorResponse("auth_required");
     }
@@ -191,6 +194,7 @@ export async function POST(req: NextRequest) {
       negativePrompt,
       prompt,
       userId,
+      userKeys: [user.id, user.email],
       width,
     });
     if (!reservation.ok) {
@@ -199,6 +203,9 @@ export async function POST(req: NextRequest) {
         message: `Votre quota journalier de génération d'images est épuisé (${reservation.used}/${reservation.limit} images). Réinitialisation à minuit UTC.`,
       });
     }
+    if (token) {
+      invalidateSettingsCache(token);
+    }
 
     const releaseReservation = async () => {
       try {
@@ -206,6 +213,9 @@ export async function POST(req: NextRequest) {
           reservationId: reservation.reservationId,
           userId,
         });
+        if (token) {
+          invalidateSettingsCache(token);
+        }
       } catch (releaseErr) {
         logError("Erreur libération réservation quota image", releaseErr);
       }
@@ -265,6 +275,9 @@ export async function POST(req: NextRequest) {
         reservationId: reservation.reservationId,
         userId,
       });
+      if (token) {
+        invalidateSettingsCache(token);
+      }
     } catch (dbErr) {
       logError("Erreur confirmation réservation image en base", dbErr);
     }

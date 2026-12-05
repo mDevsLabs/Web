@@ -1,5 +1,6 @@
 import "server-only";
 
+import { invalidateSettingsCache } from "@/lib/account/settings-cache";
 import { resolveSpeechModelForRequest } from "@/lib/ai/catalog/media-models";
 import { logError } from "@/lib/api/error-response";
 import {
@@ -121,6 +122,7 @@ export async function generateAudioViaMai(params: {
         used: reservation.used,
       };
     }
+    invalidateSettingsCache(token);
 
     const releaseReservation = async () => {
       try {
@@ -129,6 +131,7 @@ export async function generateAudioViaMai(params: {
           userId: params.userId,
           weekStart: reservation.weekStart,
         });
+        invalidateSettingsCache(token);
       } catch (releaseError) {
         logError("Erreur libération réservation quota Speech", releaseError);
       }
