@@ -1,19 +1,31 @@
 /**
- * Médailles de ligue et jetons de classe.
+ * Médailles de ligue et jetons de classe via @mdevs/icons.
  * La couleur vient des variables de `.quizzly-root`.
  */
 
+import {
+  AwardIcon,
+  CrownIcon,
+  GemIcon,
+  MedalIcon,
+  ShieldIcon,
+  SparklesIcon,
+} from "@mdevs/icons";
+import type { ComponentType } from "react";
 import type { LeagueId } from "@/lib/quizzly/leagues";
 import { libelleLigue } from "@/lib/quizzly/leagues";
 import { libelleAnnee, type SchoolYear } from "@/lib/quizzly/program";
+import { cn } from "@/lib/utils";
 
-const LETTRE: Record<LeagueId, string> = {
-  bronze: "B",
-  champion: "C",
-  diamond: "D",
-  gold: "O",
-  platinum: "P",
-  silver: "A",
+type IconeComp = ComponentType<{ className?: string }>;
+
+const ICONE_PAR_LIGUE: Record<LeagueId, IconeComp> = {
+  bronze: ShieldIcon,
+  champion: CrownIcon,
+  diamond: SparklesIcon,
+  gold: AwardIcon,
+  platinum: GemIcon,
+  silver: MedalIcon,
 };
 
 export function IconeLigue({
@@ -23,28 +35,21 @@ export function IconeLigue({
   className?: string;
   league: LeagueId;
 }) {
+  const Icone = ICONE_PAR_LIGUE[league] ?? ShieldIcon;
   return (
-    <svg
+    <span
       aria-hidden
-      className={className ?? "size-5"}
-      style={{ color: `var(--q-league-${league})` }}
-      viewBox="0 0 32 32"
+      className={cn(
+        "inline-flex size-7 shrink-0 items-center justify-center rounded-full",
+        className
+      )}
+      style={{
+        background: `color-mix(in oklch, var(--q-league-${league}) 14%, transparent)`,
+        color: `var(--q-league-${league})`,
+      }}
     >
-      <path
-        d="M16 2 28 7v9c0 7.2-4.6 12-12 14C8.6 28 4 23.2 4 16V7z"
-        fill="currentColor"
-      />
-      <text
-        fill="white"
-        fontSize="11"
-        fontWeight="700"
-        textAnchor="middle"
-        x="16"
-        y="19"
-      >
-        {LETTRE[league]}
-      </text>
-    </svg>
+      <Icone aria-hidden className="size-[62%]" />
+    </span>
   );
 }
 
@@ -71,10 +76,10 @@ export function IconeClasse({
       aria-hidden
       className={
         className ??
-        "inline-flex size-8 items-center justify-center rounded-full text-[10px] font-bold"
+        "inline-flex size-8 items-center justify-center rounded-full text-[10px] font-medium"
       }
       style={{
-        background: `color-mix(in oklch, var(--q-year-${year}) 22%, transparent)`,
+        background: `color-mix(in oklch, var(--q-year-${year}) 20%, transparent)`,
         color: `var(--q-year-${year})`,
       }}
     >

@@ -33,6 +33,9 @@ export async function GET() {
           return {
             avatarUrl: portrait?.avatarUrl ?? null,
             displayName: portrait?.displayName ?? "Élève",
+            equippedBadge: ligne.equippedBadge,
+            equippedFrame: ligne.equippedFrame,
+            equippedTitle: ligne.equippedTitle,
             me: ligne.userId === session.userId,
             rank: ligne.rank,
             userId: ligne.userId,

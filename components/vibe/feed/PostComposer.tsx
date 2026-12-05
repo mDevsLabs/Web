@@ -8,22 +8,9 @@
 
 import {
   AlertCircleIcon as AlertCircle,
-  BarChart2Icon as BarChart2,
-  BookHeartIcon as BookHeart,
-  CalendarClockIcon as CalendarClock,
-  CheckIcon as Check,
-  ClockIcon as Clock,
   FileTextIcon as FileText,
-  GlobeIcon as Globe,
-  ImageIcon,
   Loader2Icon as Loader2,
-  LockIcon as Lock,
-  MicIcon as Mic,
-  MicOffIcon as MicOff,
-  SendIcon as Send,
-  SparklesIcon as Sparkles,
   Undo2Icon as Undo2,
-  UsersIcon as Users,
   Wand2Icon as Wand2,
   XIcon as X,
 } from "@mdevs/icons";
@@ -64,7 +51,17 @@ import {
 } from "@/lib/vibe/services/tierLimits";
 import type { Post } from "@/lib/vibe/types/vibe";
 
-type PostVisibility = "public" | "followers" | "circle" | "private";
+import { PostComposerPanels } from "./PostComposerPanels";
+import { PostComposerToolbar } from "./PostComposerToolbar";
+import {
+  formatDraftDate,
+  formatScheduleLabel,
+  type PostVisibility,
+  SCHEDULED_TIERS,
+  toLocalInputValue,
+  type UploadedMedia,
+  VISIBILITY_OPTIONS,
+} from "./postComposerUtils";
 
 interface PostComposerProps {
   /** Post en cours de modification (mode édition). */
@@ -78,83 +75,6 @@ interface PostComposerProps {
   onPostCreated: () => void;
   placeholder?: string;
 }
-
-interface UploadedMedia {
-  alt_text?: string;
-  file_name?: string;
-  media_type: "image" | "video";
-  mime_type?: string;
-  size?: number;
-  url: string;
-}
-
-const SCHEDULED_TIERS = ["Plus", "Pro", "Max"];
-
-/** Options d'audience d'une publication. */
-const VISIBILITY_OPTIONS: Array<{
-  value: PostVisibility;
-  label: string;
-  hint: string;
-}> = [
-  {
-    hint: "Tout le monde peut voir cette publication",
-    label: "Public",
-    value: "public",
-  },
-  {
-    hint: "Seuls vos abonnés verront cette publication",
-    label: "Abonnés uniquement",
-    value: "followers",
-  },
-  {
-    hint: "Uniquement les membres de votre cercle",
-    label: "Cercle Privé",
-    value: "circle",
-  },
-];
-
-/** Tons proposés pour la réécriture mAI. */
-const AI_TONES: Array<{ value: string; label: string }> = [
-  { label: "Professionnel", value: "professionnel" },
-  { label: "Amical", value: "amical" },
-  { label: "Humoristique", value: "humoristique" },
-  { label: "Direct", value: "direct" },
-  { label: "Inspirant", value: "inspirant" },
-];
-
-/** Formatte une valeur datetime-local pour l'affichage français. */
-const formatScheduleLabel = (localValue: string): string => {
-  try {
-    const d = new Date(localValue);
-    return d.toLocaleString("fr-FR", {
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      month: "short",
-      weekday: "short",
-    });
-  } catch {
-    return localValue;
-  }
-};
-
-/** Formate la date de sauvegarde d'un brouillon pour le bandeau de reprise. */
-const formatDraftDate = (ts: number): string => {
-  try {
-    const d = new Date(ts);
-    const sameDay = new Date().toDateString() === d.toDateString();
-    return sameDay
-      ? `aujourd'hui à ${d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`
-      : d.toLocaleString("fr-FR", {
-          day: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-          month: "short",
-        });
-  } catch {
-    return "";
-  }
-};
 
 export const PostComposer: React.FC<PostComposerProps> = ({
   onPostCreated,
@@ -1033,648 +953,84 @@ export const PostComposer: React.FC<PostComposerProps> = ({
             </div>
           )}
 
-          {/* Multi-Media Previews (images / vidéos, budget de taille par forfait) + légendes */}
-          {mediaList.length > 0 && (
-            <div className="space-y-2 shrink-0">
-              {mediaList.length > 1 && (
-                <div className="flex items-center justify-end">
-                  <button
-                    className={`text-[11px] font-bold px-2.5 py-1 rounded-full border transition-colors ${
-                      carouselMode
-                        ? "bg-white text-black border-white"
-                        : "border-zinc-700 text-zinc-400 hover:text-white"
-                    }`}
-                    onClick={() => setCarouselMode(!carouselMode)}
-                    title={
-                      carouselMode
-                        ? "Afficher en grille"
-                        : "Afficher en carrousel"
-                    }
-                    type="button"
-                  >
-                    {carouselMode ? "Grille" : "Carrousel"}
-                  </button>
-                </div>
-              )}
-              <div
-                className={
-                  carouselMode && mediaList.length > 1
-                    ? "flex gap-2 overflow-x-auto rounded-2xl pb-1 snap-x"
-                    : `grid gap-2 rounded-2xl overflow-hidden ${mediaList.length === 1 ? "grid-cols-1" : mediaList.length === 2 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3"}`
-                }
-              >
-                {mediaList.map((m, idx) => (
-                  <div
-                    className={`relative group rounded-xl overflow-hidden border bg-zinc-950 aspect-video flex items-center justify-center cursor-grab active:cursor-grabbing ${
-                      carouselMode && mediaList.length > 1
-                        ? "min-w-[75%] snap-center"
-                        : ""
-                    } ${dragIndex === idx ? "border-white opacity-60" : "border-zinc-800"}`}
-                    draggable
-                    key={m.url + idx}
-                    onDragOver={(e) => e.preventDefault()}
-                    onDragStart={() => setDragIndex(idx)}
-                    onDrop={() => handleMediaDrop(idx)}
-                    title="Glisser-déposer pour réordonner"
-                  >
-                    {m.media_type === "video" ? (
-                      <video
-                        className="w-full h-full object-cover"
-                        controls
-                        src={m.url}
-                      />
-                    ) : (
-                      <img
-                        alt={m.alt_text || "Média"}
-                        className="w-full h-full object-cover"
-                        src={m.url}
-                      />
-                    )}
-                    <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-black/80 text-white text-[10px] font-mono">
-                      {idx + 1}/{mediaList.length}
-                    </span>
-                    <button
-                      className="absolute top-1.5 right-1.5 p-1.5 rounded-full bg-black/80 text-white hover:bg-black transition-colors"
-                      onClick={() => handleRemoveMedia(idx)}
-                      title="Retirer le média"
-                      type="button"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-              {/* Légendes des médias */}
-              <div className="space-y-1.5">
-                {mediaList.map((m, idx) => (
-                  <div
-                    className="flex items-center gap-2"
-                    key={`caption-${idx}`}
-                  >
-                    <span className="text-[10px] font-mono text-zinc-600 w-8 shrink-0">
-                      {m.media_type === "video" ? "VIDÉO" : "IMAGE"} {idx + 1}
-                    </span>
-                    <input
-                      className="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-600"
-                      maxLength={280}
-                      onChange={(e) => handleCaptionChange(idx, e.target.value)}
-                      placeholder={"Ajouter une légende…"}
-                      type="text"
-                      value={m.alt_text || ""}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+          <PostComposerPanels
+            canSchedule={canSchedule}
+            carouselMode={carouselMode}
+            collabQuery={collabQuery}
+            collabResults={collabResults}
+            collabSearching={collabSearching}
+            collabSelected={collabSelected}
+            dragIndex={dragIndex}
+            handleCaptionChange={handleCaptionChange}
+            handleMediaDrop={handleMediaDrop}
+            handleRemoveMedia={handleRemoveMedia}
+            isEditing={isEditing}
+            isScheduleValid={isScheduleValid}
+            mediaList={mediaList}
+            minScheduleTime={minScheduleTime}
+            pollDuration={pollDuration}
+            pollOptions={pollOptions}
+            pollQuestion={pollQuestion}
+            scheduledAt={scheduledAt}
+            setCarouselMode={setCarouselMode}
+            setCollabQuery={setCollabQuery}
+            setCollabSelected={setCollabSelected}
+            setDragIndex={setDragIndex}
+            setPollDuration={setPollDuration}
+            setPollOptions={setPollOptions}
+            setPollQuestion={setPollQuestion}
+            setScheduledAt={setScheduledAt}
+            setShowCollab={setShowCollab}
+            setShowPoll={setShowPoll}
+            showCollab={showCollab}
+            showPoll={showPoll}
+            showSchedule={showSchedule}
+          />
 
-          {/* Panneau de planification */}
-          {showSchedule && (
-            <div className="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-2 shrink-0">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                  <CalendarClock className="w-3.5 h-3.5" />
-                  Planifier la publication
-                </span>
-                {canSchedule && scheduledAt && isScheduleValid && (
-                  <span className="text-[11px] text-zinc-400 flex items-center gap-1">
-                    <Check className="w-3 h-3 text-white" />
-                    {formatScheduleLabel(scheduledAt)}
-                  </span>
-                )}
-              </div>
-              {canSchedule ? (
-                <input
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-black border border-zinc-800 text-sm text-white focus:outline-none focus:border-zinc-500"
-                  min={minScheduleTime}
-                  onChange={(e) => setScheduledAt(e.target.value)}
-                  type="datetime-local"
-                  value={scheduledAt}
-                />
-              ) : (
-                <div className="flex items-center gap-2 text-xs text-zinc-400">
-                  <Lock className="w-3.5 h-3.5 shrink-0" />
-                  <span>
-                    Fonctionnalité réservée aux abonnés{" "}
-                    <strong className="text-white">Plus · Pro · Max</strong>.
-                  </span>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Panneau sondage */}
-          {showPoll && !isEditing && (
-            <div
-              className="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-2.5 shrink-0"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                  <BarChart2 className="w-3.5 h-3.5" />
-                  Sondage
-                </span>
-                <button
-                  className="p-1 rounded-full text-zinc-500 hover:text-white transition-colors"
-                  onClick={() => setShowPoll(false)}
-                  title="Retirer le sondage"
-                  type="button"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-              <input
-                className="w-full px-3 py-2 rounded-xl bg-black border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
-                maxLength={120}
-                onChange={(e) => setPollQuestion(e.target.value)}
-                placeholder="Question (optionnel, 120 car.)"
-                type="text"
-                value={pollQuestion}
-              />
-              {pollOptions.map((opt, i) => (
-                <div className="flex items-center gap-2" key={i}>
-                  <input
-                    className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
-                    maxLength={80}
-                    onChange={(e) =>
-                      setPollOptions((prev) =>
-                        prev.map((o, j) => (j === i ? e.target.value : o))
-                      )
-                    }
-                    placeholder={`Option ${i + 1}`}
-                    type="text"
-                    value={opt}
-                  />
-                  {pollOptions.length > 2 && (
-                    <button
-                      className="p-1.5 rounded-full text-zinc-500 hover:text-white transition-colors"
-                      onClick={() =>
-                        setPollOptions((prev) => prev.filter((_, j) => j !== i))
-                      }
-                      title="Retirer cette option"
-                      type="button"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
-              ))}
-              <div className="flex items-center gap-2">
-                {pollOptions.length < 4 && (
-                  <button
-                    className="text-[11px] font-bold text-zinc-300 hover:text-white transition-colors"
-                    onClick={() => setPollOptions((prev) => [...prev, ""])}
-                    type="button"
-                  >
-                    + Ajouter une option ({pollOptions.length}/4)
-                  </button>
-                )}
-                <select
-                  className="ml-auto px-2 py-1.5 rounded-xl bg-black border border-zinc-800 text-xs text-white focus:outline-none"
-                  onChange={(e) => setPollDuration(Number(e.target.value))}
-                  title="Durée du sondage"
-                  value={pollDuration}
-                >
-                  <option value={1}>1 heure</option>
-                  <option value={24}>24 heures</option>
-                  <option value={72}>3 jours</option>
-                  <option value={168}>7 jours</option>
-                </select>
-              </div>
-            </div>
-          )}
-
-          {/* Panneau co-auteur */}
-          {showCollab && !isEditing && (
-            <div
-              className="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-2.5 shrink-0"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                  <Users className="w-3.5 h-3.5" />
-                  Co-auteur
-                </span>
-                <button
-                  className="p-1 rounded-full text-zinc-500 hover:text-white transition-colors"
-                  onClick={() => {
-                    setShowCollab(false);
-                    setCollabSelected(null);
-                    setCollabQuery("");
-                  }}
-                  title="Retirer le co-auteur"
-                  type="button"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-              {collabSelected ? (
-                <div className="flex items-center gap-2.5">
-                  <ProfileAvatar
-                    alt={collabSelected.username}
-                    className="border border-zinc-700"
-                    fallbackName={collabSelected.username}
-                    size="sm"
-                    src={collabSelected.avatar_url}
-                  />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs font-bold text-white truncate">
-                      @{collabSelected.username}
-                    </p>
-                    <p className="text-[10px] text-amber-400">
-                      Invitation en attente
-                    </p>
-                  </div>
-                  <button
-                    className="text-[11px] text-zinc-400 hover:text-white"
-                    onClick={() => setCollabSelected(null)}
-                    type="button"
-                  >
-                    Retirer
-                  </button>
-                </div>
-              ) : (
-                <>
-                  <input
-                    className="w-full px-3 py-2 rounded-xl bg-black border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
-                    onChange={(e) => setCollabQuery(e.target.value)}
-                    placeholder="Rechercher un utilisateur…"
-                    type="text"
-                    value={collabQuery}
-                  />
-                  {collabSearching && (
-                    <p className="text-[11px] text-zinc-500">Recherche…</p>
-                  )}
-                  {collabResults.map((u) => (
-                    <button
-                      className="w-full flex items-center gap-2.5 p-1.5 rounded-xl hover:bg-zinc-900 transition-colors text-left"
-                      key={u.id}
-                      onClick={() =>
-                        setCollabSelected({
-                          avatar_url: u.avatar_url,
-                          display_name: u.display_name,
-                          username: u.username,
-                        })
-                      }
-                      type="button"
-                    >
-                      <ProfileAvatar
-                        alt={u.username}
-                        className="border border-zinc-700"
-                        fallbackName={u.username}
-                        size="sm"
-                        src={u.avatar_url}
-                      />
-                      <span className="text-xs text-white font-semibold truncate">
-                        @{u.username}
-                      </span>
-                    </button>
-                  ))}
-                </>
-              )}
-            </div>
-          )}
-
-          {/* Action Tools Bar */}
-          <div
-            className={`flex items-center justify-between border-t border-zinc-900 shrink-0 ${
-              isModal ? "pt-3.5 mt-auto pb-safe sm:pb-0" : "pt-2"
-            }`}
-          >
-            <div className="flex items-center gap-1 sm:gap-2">
-              <input
-                accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"
-                className="hidden"
-                multiple
-                onChange={handleFilesSelected}
-                ref={fileInputRef}
-                type="file"
-              />
-
-              {/* Bouton unique pour l'import de photos ET vidéos */}
-              <button
-                className="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
-                disabled={isUploading}
-                onClick={() => fileInputRef.current?.click()}
-                title={`Ajouter photos ou vidéos (max ${mediaLimitLabel} au total)`}
-                type="button"
-              >
-                <ImageIcon className="w-4 h-4" />
-              </button>
-
-              {/* Référencer un Livre public (@livre) — carte sous la Vibe */}
-              <button
-                className="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
-                onClick={() => setShowBookAttach(true)}
-                title="Référencer un Livre (@livre) : carte affichée sous la Vibe"
-                type="button"
-              >
-                <BookHeart className="w-4 h-4" />
-              </button>
-
-              {/* Outils mAI : continuation Tab + actions rapides sur le brouillon */}
-              <div className="relative" onClick={(e) => e.stopPropagation()}>
-                <button
-                  className={`p-2 rounded-full transition-colors ${
-                    aiMenuOpen || aiBusy
-                      ? "bg-violet-500/20 text-violet-300"
-                      : "text-zinc-400 hover:text-white hover:bg-zinc-900"
-                  }`}
-                  disabled={aiBusy}
-                  onClick={() => setAiMenuOpen(!aiMenuOpen)}
-                  title="mAI : corriger l'orthographe, allonger, réduire, changer le ton"
-                  type="button"
-                >
-                  {aiBusy ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <Wand2 className="w-4 h-4" />
-                  )}
-                </button>
-
-                {aiMenuOpen && (
-                  <div className="absolute left-0 bottom-full mb-1 z-20 w-56 vibe-menu rounded-2xl p-1.5 space-y-1 shadow-2xl">
-                    <p className="px-3 pt-1 pb-0.5 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
-                      mAI transforme votre brouillon
-                    </p>
-                    <button
-                      className="w-full text-left px-3 py-2 rounded-xl text-xs text-zinc-300 hover:text-white hover:bg-zinc-800 disabled:opacity-40 flex items-center gap-2"
-                      disabled={!contentText.trim()}
-                      onClick={() => applyAiAction("fix_spelling")}
-                      type="button"
-                    >
-                      <Check className="w-3.5 h-3.5 text-white" />
-                      Corriger l'orthographe
-                    </button>
-                    <button
-                      className="w-full text-left px-3 py-2 rounded-xl text-xs text-zinc-300 hover:text-white hover:bg-zinc-800 disabled:opacity-40 flex items-center gap-2"
-                      disabled={!contentText.trim()}
-                      onClick={() => applyAiAction("lengthen")}
-                      type="button"
-                    >
-                      <span className="w-3.5 h-3.5 flex items-center justify-center text-white text-xs font-bold">
-                        +
-                      </span>
-                      Allonger
-                    </button>
-                    <button
-                      className="w-full text-left px-3 py-2 rounded-xl text-xs text-zinc-300 hover:text-white hover:bg-zinc-800 disabled:opacity-40 flex items-center gap-2"
-                      disabled={!contentText.trim()}
-                      onClick={() => applyAiAction("shorten")}
-                      type="button"
-                    >
-                      <span className="w-3.5 h-3.5 flex items-center justify-center text-white text-xs font-bold">
-                        −
-                      </span>
-                      Réduire
-                    </button>
-                    <div className="border-t border-zinc-800 my-1" />
-                    <p className="px-3 pb-0.5 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
-                      Changer le ton
-                    </p>
-                    {AI_TONES.map((t) => (
-                      <button
-                        className="w-full text-left px-3 py-1.5 rounded-xl text-xs text-zinc-300 hover:text-white hover:bg-zinc-800 disabled:opacity-40"
-                        disabled={!contentText.trim()}
-                        key={t.value}
-                        onClick={() => applyAiAction("tone", t.value)}
-                        type="button"
-                      >
-                        {t.label}
-                      </button>
-                    ))}
-                    <div className="border-t border-zinc-800 my-1" />
-                    <button
-                      className="w-full text-left px-3 py-2 rounded-xl text-xs text-zinc-300 hover:text-white hover:bg-zinc-800 flex items-center gap-2"
-                      onClick={() => {
-                        setAiCompletionEnabled(!aiCompletionEnabled);
-                        setAiMenuOpen(false);
-                      }}
-                      type="button"
-                    >
-                      <Sparkles className="w-3.5 h-3.5 text-white" />
-                      <span className="flex-1">
-                        Suggestions automatiques (Tab)
-                      </span>
-                      {aiCompletionEnabled && (
-                        <Check className="w-3 h-3 ml-auto" />
-                      )}
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              {/* Audience : Public / Abonnés uniquement / Cercle Privé */}
-              <div className="relative" onClick={(e) => e.stopPropagation()}>
-                <button
-                  className={`flex items-center gap-1 px-2 py-1.5 rounded-full transition-colors text-[11px] font-bold ${
-                    showVisibility || visibility !== "public"
-                      ? "bg-white/10 text-white"
-                      : "text-zinc-400 hover:text-white hover:bg-zinc-900"
-                  }`}
-                  onClick={() => setShowVisibility(!showVisibility)}
-                  title={`Audience : ${activeVisibility.label} — cliquer pour changer`}
-                  type="button"
-                >
-                  {visibility === "public" && <Globe className="w-3.5 h-3.5" />}
-                  {visibility === "followers" && (
-                    <Users className="w-3.5 h-3.5" />
-                  )}
-                  {(visibility === "circle" || visibility === "private") && (
-                    <span className="relative inline-flex">
-                      <Users className="w-3.5 h-3.5" />
-                      <Lock className="w-2 h-2 absolute -top-0.5 -right-0.5" />
-                    </span>
-                  )}
-                  <span className="hidden sm:inline max-w-[9rem] truncate">
-                    {visibility === "private"
-                      ? "Privé"
-                      : activeVisibility.label}
-                  </span>
-                </button>
-
-                {showVisibility && (
-                  <div className="absolute left-0 bottom-full mb-1 z-20 w-56 vibe-menu rounded-2xl p-1.5 space-y-1 shadow-2xl">
-                    {VISIBILITY_OPTIONS.map((opt) => (
-                      <button
-                        className="w-full text-left px-3 py-2 rounded-xl hover:bg-zinc-800 flex items-start gap-2"
-                        key={opt.value}
-                        onClick={() => {
-                          setVisibility(opt.value);
-                          setShowVisibility(false);
-                        }}
-                        type="button"
-                      >
-                        <span className="mt-0.5 w-3.5 flex justify-center shrink-0">
-                          {opt.value === "public" && (
-                            <Globe className="w-3.5 h-3.5 text-white" />
-                          )}
-                          {opt.value === "followers" && (
-                            <Users className="w-3.5 h-3.5 text-white" />
-                          )}
-                          {opt.value === "circle" && (
-                            <span className="inline-flex relative">
-                              <Users className="w-3.5 h-3.5 text-white" />
-                              <Lock className="w-2 h-2 absolute -top-0.5 -right-0.5 text-white" />
-                            </span>
-                          )}
-                        </span>
-                        <span className="min-w-0">
-                          <span
-                            className={`block text-xs font-bold ${visibility === opt.value ? "text-white" : "text-zinc-300"}`}
-                          >
-                            {opt.label}
-                          </span>
-                          <span className="block text-[10px] text-zinc-500 leading-snug">
-                            {opt.hint}
-                          </span>
-                        </span>
-                        {visibility === opt.value && (
-                          <Check className="w-3 h-3 ml-auto mt-1 shrink-0" />
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Planification (Plus / Pro / Max) */}
-              {!isEditing && (
-                <button
-                  className={`p-2 rounded-full transition-colors relative ${
-                    showSchedule || scheduledAt
-                      ? "bg-white text-black"
-                      : "text-zinc-400 hover:text-white hover:bg-zinc-900"
-                  }`}
-                  onClick={() => setShowSchedule(!showSchedule)}
-                  title={
-                    canSchedule
-                      ? "Planifier la publication"
-                      : "Planification réservée aux abonnés Plus · Pro · Max"
-                  }
-                  type="button"
-                >
-                  {canSchedule ? (
-                    <Clock className="w-4 h-4" />
-                  ) : (
-                    <CalendarClock className="w-4 h-4" />
-                  )}
-                  {!canSchedule && (
-                    <Lock className="w-2 h-2 absolute top-1 right-1 text-zinc-400" />
-                  )}
-                </button>
-              )}
-
-              {/* Sondage */}
-              {!isEditing && (
-                <button
-                  className={`p-2 rounded-full transition-colors ${
-                    showPoll
-                      ? "bg-white text-black"
-                      : "text-zinc-400 hover:text-white hover:bg-zinc-900"
-                  }`}
-                  onClick={() => setShowPoll(!showPoll)}
-                  title="Ajouter un sondage (2-4 options)"
-                  type="button"
-                >
-                  <BarChart2 className="w-4 h-4" />
-                </button>
-              )}
-
-              {/* Co-auteur */}
-              {!isEditing && (
-                <button
-                  className={`p-2 rounded-full transition-colors ${
-                    showCollab || collabSelected
-                      ? "bg-white text-black"
-                      : "text-zinc-400 hover:text-white hover:bg-zinc-900"
-                  }`}
-                  onClick={() => setShowCollab(!showCollab)}
-                  title="Inviter un co-auteur"
-                  type="button"
-                >
-                  <Users className="w-4 h-4" />
-                </button>
-              )}
-
-              {/* Badge « Créé avec l'IA » (défaut = réglage posts_ai_generated_by_default) */}
-              {!isEditing && (
-                <button
-                  className={`p-2 rounded-full transition-colors ${
-                    isAIGenerated
-                      ? "bg-violet-500/20 text-violet-300"
-                      : "text-zinc-400 hover:text-white hover:bg-zinc-900"
-                  }`}
-                  onClick={() => setIsAIGenerated(!isAIGenerated)}
-                  title={
-                    isAIGenerated
-                      ? "Publication marquée « créée avec l'IA » — cliquer pour retirer"
-                      : "Marquer cette publication comme créée avec l'IA"
-                  }
-                  type="button"
-                >
-                  <Sparkles className="w-4 h-4" />
-                </button>
-              )}
-
-              {isSupported && (
-                <button
-                  className={`p-2 rounded-full transition-colors ${
-                    isListening
-                      ? "bg-red-500 text-white animate-pulse"
-                      : "text-zinc-400 hover:text-white hover:bg-zinc-900"
-                  }`}
-                  onClick={isListening ? stopListening : startListening}
-                  title={isListening ? "Arrêter la dictée" : "Dicter la vibe"}
-                  type="button"
-                >
-                  {isListening ? (
-                    <MicOff className="w-4 h-4" />
-                  ) : (
-                    <Mic className="w-4 h-4" />
-                  )}
-                </button>
-              )}
-            </div>
-
-            <div className="flex items-center gap-3">
-              <span className="text-[11px] font-mono text-zinc-500 max-w-24 truncate">
-                {scheduledAt && validateSchedule() === null
-                  ? `⏱ ${formatScheduleLabel(scheduledAt)}`
-                  : ""}
-              </span>
-
-              <button
-                className={`py-2 px-5 rounded-full bg-white text-black font-bold text-xs hover:brightness-90 transition-all flex items-center gap-1.5 shadow-lg disabled:opacity-40 ${justSent ? "animate-pop" : ""}`}
-                disabled={submitDisabled && !justSent}
-                onClick={handleSubmit}
-                style={{
-                  backgroundColor: justSent
-                    ? "#22c55e"
-                    : "var(--vibe-accent, #ffffff)",
-                }}
-              >
-                {justSent ? (
-                  <Check className="w-3.5 h-3.5" />
-                ) : isSubmitting ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                ) : scheduledAt && canSchedule ? (
-                  <CalendarClock className="w-3.5 h-3.5" />
-                ) : (
-                  <Send className="w-3.5 h-3.5" />
-                )}
-                <span>
-                  {justSent
-                    ? "Publié !"
-                    : isEditing
-                      ? "Enregistrer"
-                      : scheduledAt && canSchedule
-                        ? "Planifier"
-                        : "Poster une vibe"}
-                </span>
-              </button>
-            </div>
-          </div>
+          <PostComposerToolbar
+            activeVisibility={activeVisibility}
+            aiBusy={aiBusy}
+            aiCompletionEnabled={aiCompletionEnabled}
+            aiMenuOpen={aiMenuOpen}
+            applyAiAction={applyAiAction}
+            canSchedule={canSchedule}
+            collabSelected={collabSelected}
+            contentText={contentText}
+            fileInputRef={fileInputRef}
+            handleFilesSelected={handleFilesSelected}
+            handleSubmit={handleSubmit}
+            isAIGenerated={isAIGenerated}
+            isEditing={isEditing}
+            isListening={isListening}
+            isModal={isModal}
+            isSubmitting={isSubmitting}
+            isSupported={isSupported}
+            isUploading={isUploading}
+            justSent={justSent}
+            mediaLimitLabel={mediaLimitLabel}
+            mediaListLength={mediaList.length}
+            scheduledAt={scheduledAt}
+            setAiCompletionEnabled={setAiCompletionEnabled}
+            setAiMenuOpen={setAiMenuOpen}
+            setIsAIGenerated={setIsAIGenerated}
+            setShowBookAttach={setShowBookAttach}
+            setShowCollab={setShowCollab}
+            setShowPoll={setShowPoll}
+            setShowSchedule={setShowSchedule}
+            setShowVisibility={setShowVisibility}
+            setVisibility={setVisibility}
+            showBookAttach={showBookAttach}
+            showCollab={showCollab}
+            showPoll={showPoll}
+            showSchedule={showSchedule}
+            showVisibility={showVisibility}
+            startListening={startListening}
+            stopListening={stopListening}
+            submitDisabled={submitDisabled}
+            userTier={user?.tier}
+            validateSchedule={validateSchedule}
+            visibility={visibility}
+          />
         </div>
       </div>
 
@@ -1687,14 +1043,3 @@ export const PostComposer: React.FC<PostComposerProps> = ({
     </div>
   );
 };
-
-/** Convertit une date ISO en valeur utilisable par <input type="datetime-local">. */
-function toLocalInputValue(iso: string): string {
-  try {
-    const d = new Date(iso);
-    const pad = (n: number) => String(n).padStart(2, "0");
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-  } catch {
-    return "";
-  }
-}

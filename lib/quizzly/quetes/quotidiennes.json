@@ -898,5 +898,4505 @@
     "objectif": 20,
     "recompense": 10,
     "titre": "Vingt étoiles"
+  },
+  {
+    "description": "Valide un quiz dès le matin pour boucler cette quête du jour.",
+    "id": "qd-101",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Réveil studieux"
+  },
+  {
+    "description": "Enchaîne deux quiz validés dès le matin avant la fin de la journée.",
+    "id": "qd-102",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double réveil studieux"
+  },
+  {
+    "description": "Complète trois quiz validés dès le matin aujourd'hui.",
+    "id": "qd-103",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Triple réveil studieux"
+  },
+  {
+    "description": "Valide un quiz à la fraîcheur du jour pour boucler cette quête du jour.",
+    "id": "qd-104",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Lueur d'aurore"
+  },
+  {
+    "description": "Enchaîne deux quiz validés à la fraîcheur du jour avant la fin de la journée.",
+    "id": "qd-105",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux lueurs d'aurore"
+  },
+  {
+    "description": "Complète trois quiz validés à la fraîcheur du jour aujourd'hui.",
+    "id": "qd-106",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois lueurs d'aurore"
+  },
+  {
+    "description": "Valide un quiz entre deux moments libres pour boucler cette quête du jour.",
+    "id": "qd-107",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Pause de récré"
+  },
+  {
+    "description": "Enchaîne deux quiz validés entre deux moments libres avant la fin de la journée.",
+    "id": "qd-108",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux pauses de récré"
+  },
+  {
+    "description": "Complète trois quiz validés entre deux moments libres aujourd'hui.",
+    "id": "qd-109",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois pauses de récré"
+  },
+  {
+    "description": "Valide un quiz autour de la pause de midi pour boucler cette quête du jour.",
+    "id": "qd-110",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Coup de midi"
+  },
+  {
+    "description": "Enchaîne deux quiz validés autour de la pause de midi avant la fin de la journée.",
+    "id": "qd-111",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double coup de midi"
+  },
+  {
+    "description": "Complète trois quiz validés autour de la pause de midi aujourd'hui.",
+    "id": "qd-112",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Triple coup de midi"
+  },
+  {
+    "description": "Valide un quiz pendant ta pause de l'après-midi pour boucler cette quête du jour.",
+    "id": "qd-113",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Instant du goûter"
+  },
+  {
+    "description": "Enchaîne deux quiz validés pendant ta pause de l'après-midi avant la fin de la journée.",
+    "id": "qd-114",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux instants du goûter"
+  },
+  {
+    "description": "Complète trois quiz validés pendant ta pause de l'après-midi aujourd'hui.",
+    "id": "qd-115",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois instants du goûter"
+  },
+  {
+    "description": "Valide un quiz avant que le jour ne tombe pour boucler cette quête du jour.",
+    "id": "qd-116",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Fin d'après-midi"
+  },
+  {
+    "description": "Enchaîne deux quiz validés avant que le jour ne tombe avant la fin de la journée.",
+    "id": "qd-117",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double fin d'après-midi"
+  },
+  {
+    "description": "Complète trois quiz validés avant que le jour ne tombe aujourd'hui.",
+    "id": "qd-118",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Triple fin d'après-midi"
+  },
+  {
+    "description": "Valide un quiz en fin de soirée pour boucler cette quête du jour.",
+    "id": "qd-119",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Veillée studieuse"
+  },
+  {
+    "description": "Enchaîne deux quiz validés en fin de soirée avant la fin de la journée.",
+    "id": "qd-120",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double veillée studieuse"
+  },
+  {
+    "description": "Complète trois quiz validés en fin de soirée aujourd'hui.",
+    "id": "qd-121",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Triple veillée studieuse"
+  },
+  {
+    "description": "Valide un quiz avant le passage à minuit pour boucler cette quête du jour.",
+    "id": "qd-122",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Avant minuit"
+  },
+  {
+    "description": "Enchaîne deux quiz validés avant le passage à minuit avant la fin de la journée.",
+    "id": "qd-123",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double étape avant minuit"
+  },
+  {
+    "description": "Complète trois quiz validés avant le passage à minuit aujourd'hui.",
+    "id": "qd-124",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Triple étape avant minuit"
+  },
+  {
+    "description": "Valide un quiz sur ton cahier du jour pour boucler cette quête du jour.",
+    "id": "qd-125",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Page du cahier"
+  },
+  {
+    "description": "Enchaîne deux quiz validés sur ton cahier du jour avant la fin de la journée.",
+    "id": "qd-126",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux pages du cahier"
+  },
+  {
+    "description": "Complète trois quiz validés sur ton cahier du jour aujourd'hui.",
+    "id": "qd-127",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois pages du cahier"
+  },
+  {
+    "description": "Valide un quiz dans ton carnet de révision pour boucler cette quête du jour.",
+    "id": "qd-128",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Note de carnet"
+  },
+  {
+    "description": "Enchaîne deux quiz validés dans ton carnet de révision avant la fin de la journée.",
+    "id": "qd-129",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux notes de carnet"
+  },
+  {
+    "description": "Complète trois quiz validés dans ton carnet de révision aujourd'hui.",
+    "id": "qd-130",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois notes de carnet"
+  },
+  {
+    "description": "Valide un quiz pour ranger ton classeur pour boucler cette quête du jour.",
+    "id": "qd-131",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Onglet du classeur"
+  },
+  {
+    "description": "Enchaîne deux quiz validés pour ranger ton classeur avant la fin de la journée.",
+    "id": "qd-132",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux onglets du classeur"
+  },
+  {
+    "description": "Complète trois quiz validés pour ranger ton classeur aujourd'hui.",
+    "id": "qd-133",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois onglets du classeur"
+  },
+  {
+    "description": "Valide un quiz dans les cases de ton agenda pour boucler cette quête du jour.",
+    "id": "qd-134",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Case d'agenda"
+  },
+  {
+    "description": "Enchaîne deux quiz validés dans les cases de ton agenda avant la fin de la journée.",
+    "id": "qd-135",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux cases d'agenda"
+  },
+  {
+    "description": "Complète trois quiz validés dans les cases de ton agenda aujourd'hui.",
+    "id": "qd-136",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois cases d'agenda"
+  },
+  {
+    "description": "Valide un quiz sur ton ardoise de révision pour boucler cette quête du jour.",
+    "id": "qd-137",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Trait d'ardoise"
+  },
+  {
+    "description": "Enchaîne deux quiz validés sur ton ardoise de révision avant la fin de la journée.",
+    "id": "qd-138",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux traits d'ardoise"
+  },
+  {
+    "description": "Complète trois quiz validés sur ton ardoise de révision aujourd'hui.",
+    "id": "qd-139",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois traits d'ardoise"
+  },
+  {
+    "description": "Valide un quiz comme au tableau de classe pour boucler cette quête du jour.",
+    "id": "qd-140",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Passage au tableau"
+  },
+  {
+    "description": "Enchaîne deux quiz validés comme au tableau de classe avant la fin de la journée.",
+    "id": "qd-141",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux passages au tableau"
+  },
+  {
+    "description": "Complète trois quiz validés comme au tableau de classe aujourd'hui.",
+    "id": "qd-142",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois passages au tableau"
+  },
+  {
+    "description": "Valide un quiz depuis ton pupitre pour boucler cette quête du jour.",
+    "id": "qd-143",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Tour de pupitre"
+  },
+  {
+    "description": "Enchaîne deux quiz validés depuis ton pupitre avant la fin de la journée.",
+    "id": "qd-144",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux tours de pupitre"
+  },
+  {
+    "description": "Complète trois quiz validés depuis ton pupitre aujourd'hui.",
+    "id": "qd-145",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois tours de pupitre"
+  },
+  {
+    "description": "Valide un quiz d'une plume assurée pour boucler cette quête du jour.",
+    "id": "qd-146",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Coup de plume"
+  },
+  {
+    "description": "Enchaîne deux quiz validés d'une plume assurée avant la fin de la journée.",
+    "id": "qd-147",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux coups de plume"
+  },
+  {
+    "description": "Complète trois quiz validés d'une plume assurée aujourd'hui.",
+    "id": "qd-148",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois coups de plume"
+  },
+  {
+    "description": "Valide un quiz crayon en main pour boucler cette quête du jour.",
+    "id": "qd-149",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Mine affûtée"
+  },
+  {
+    "description": "Enchaîne deux quiz validés crayon en main avant la fin de la journée.",
+    "id": "qd-150",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux mines affûtées"
+  },
+  {
+    "description": "Complète trois quiz validés crayon en main aujourd'hui.",
+    "id": "qd-151",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois mines affûtées"
+  },
+  {
+    "description": "Valide un quiz avec un signet bien placé pour boucler cette quête du jour.",
+    "id": "qd-152",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Signet posé"
+  },
+  {
+    "description": "Enchaîne deux quiz validés avec un signet bien placé avant la fin de la journée.",
+    "id": "qd-153",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux signets posés"
+  },
+  {
+    "description": "Complète trois quiz validés avec un signet bien placé aujourd'hui.",
+    "id": "qd-154",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois signets posés"
+  },
+  {
+    "description": "Valide un quiz pour ancrer tes fiches pour boucler cette quête du jour.",
+    "id": "qd-155",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Fiche mémo"
+  },
+  {
+    "description": "Enchaîne deux quiz validés pour ancrer tes fiches avant la fin de la journée.",
+    "id": "qd-156",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux fiches mémo"
+  },
+  {
+    "description": "Complète trois quiz validés pour ancrer tes fiches aujourd'hui.",
+    "id": "qd-157",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois fiches mémo"
+  },
+  {
+    "description": "Valide un quiz au déballage du cartable pour boucler cette quête du jour.",
+    "id": "qd-158",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Départ du cartable"
+  },
+  {
+    "description": "Enchaîne deux quiz validés au déballage du cartable avant la fin de la journée.",
+    "id": "qd-159",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux chapitres du cartable"
+  },
+  {
+    "description": "Complète trois quiz validés au déballage du cartable aujourd'hui.",
+    "id": "qd-160",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois chapitres du cartable"
+  },
+  {
+    "description": "Valide un quiz le long du sentier pour boucler cette quête du jour.",
+    "id": "qd-161",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Pas sur le sentier"
+  },
+  {
+    "description": "Enchaîne deux quiz validés le long du sentier avant la fin de la journée.",
+    "id": "qd-162",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux pas sur le sentier"
+  },
+  {
+    "description": "Complète trois quiz validés le long du sentier aujourd'hui.",
+    "id": "qd-163",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois pas sur le sentier"
+  },
+  {
+    "description": "Valide un quiz sur ta piste d'entraînement pour boucler cette quête du jour.",
+    "id": "qd-164",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Élan sur la piste"
+  },
+  {
+    "description": "Enchaîne deux quiz validés sur ta piste d'entraînement avant la fin de la journée.",
+    "id": "qd-165",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux élans sur la piste"
+  },
+  {
+    "description": "Complète trois quiz validés sur ta piste d'entraînement aujourd'hui.",
+    "id": "qd-166",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois élans sur la piste"
+  },
+  {
+    "description": "Valide un quiz en direction du sommet pour boucler cette quête du jour.",
+    "id": "qd-167",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Premier col"
+  },
+  {
+    "description": "Enchaîne deux quiz validés en direction du sommet avant la fin de la journée.",
+    "id": "qd-168",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux cols franchis"
+  },
+  {
+    "description": "Complète trois quiz validés en direction du sommet aujourd'hui.",
+    "id": "qd-169",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois cols franchis"
+  },
+  {
+    "description": "Valide un quiz sous la lumière du phare pour boucler cette quête du jour.",
+    "id": "qd-170",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Feu du phare"
+  },
+  {
+    "description": "Enchaîne deux quiz validés sous la lumière du phare avant la fin de la journée.",
+    "id": "qd-171",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux feux du phare"
+  },
+  {
+    "description": "Complète trois quiz validés sous la lumière du phare aujourd'hui.",
+    "id": "qd-172",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois feux du phare"
+  },
+  {
+    "description": "Valide un quiz boussole en main pour boucler cette quête du jour.",
+    "id": "qd-173",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Cap de boussole"
+  },
+  {
+    "description": "Enchaîne deux quiz validés boussole en main avant la fin de la journée.",
+    "id": "qd-174",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux caps de boussole"
+  },
+  {
+    "description": "Complète trois quiz validés boussole en main aujourd'hui.",
+    "id": "qd-175",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois caps de boussole"
+  },
+  {
+    "description": "Valide un quiz au fil de ton voyage pour boucler cette quête du jour.",
+    "id": "qd-176",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Courte escale"
+  },
+  {
+    "description": "Enchaîne deux quiz validés au fil de ton voyage avant la fin de la journée.",
+    "id": "qd-177",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double escale"
+  },
+  {
+    "description": "Complète trois quiz validés au fil de ton voyage aujourd'hui.",
+    "id": "qd-178",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Triple escale"
+  },
+  {
+    "description": "Valide un quiz comme un équipage soudé pour boucler cette quête du jour.",
+    "id": "qd-179",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Quart d'équipage"
+  },
+  {
+    "description": "Enchaîne deux quiz validés comme un équipage soudé avant la fin de la journée.",
+    "id": "qd-180",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux quarts d'équipage"
+  },
+  {
+    "description": "Complète trois quiz validés comme un équipage soudé aujourd'hui.",
+    "id": "qd-181",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois quarts d'équipage"
+  },
+  {
+    "description": "Valide un quiz dans ton atelier de révision pour boucler cette quête du jour.",
+    "id": "qd-182",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Tour d'atelier"
+  },
+  {
+    "description": "Enchaîne deux quiz validés dans ton atelier de révision avant la fin de la journée.",
+    "id": "qd-183",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux tours d'atelier"
+  },
+  {
+    "description": "Complète trois quiz validés dans ton atelier de révision aujourd'hui.",
+    "id": "qd-184",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois tours d'atelier"
+  },
+  {
+    "description": "Valide un quiz pour forger tes bases pour boucler cette quête du jour.",
+    "id": "qd-185",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Coup de forge"
+  },
+  {
+    "description": "Enchaîne deux quiz validés pour forger tes bases avant la fin de la journée.",
+    "id": "qd-186",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux coups de forge"
+  },
+  {
+    "description": "Complète trois quiz validés pour forger tes bases aujourd'hui.",
+    "id": "qd-187",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois coups de forge"
+  },
+  {
+    "description": "Valide un quiz en mode laboratoire pour boucler cette quête du jour.",
+    "id": "qd-188",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Essai de labo"
+  },
+  {
+    "description": "Enchaîne deux quiz validés en mode laboratoire avant la fin de la journée.",
+    "id": "qd-189",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux essais de labo"
+  },
+  {
+    "description": "Complète trois quiz validés en mode laboratoire aujourd'hui.",
+    "id": "qd-190",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois essais de labo"
+  },
+  {
+    "description": "Valide un quiz depuis l'observatoire pour boucler cette quête du jour.",
+    "id": "qd-191",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Coup d'observatoire"
+  },
+  {
+    "description": "Enchaîne deux quiz validés depuis l'observatoire avant la fin de la journée.",
+    "id": "qd-192",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux coups d'observatoire"
+  },
+  {
+    "description": "Complète trois quiz validés depuis l'observatoire aujourd'hui.",
+    "id": "qd-193",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois coups d'observatoire"
+  },
+  {
+    "description": "Valide un quiz pour allumer ta constellation pour boucler cette quête du jour.",
+    "id": "qd-194",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Éclat d'étoile"
+  },
+  {
+    "description": "Enchaîne deux quiz validés pour allumer ta constellation avant la fin de la journée.",
+    "id": "qd-195",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux éclats d'étoile"
+  },
+  {
+    "description": "Complète trois quiz validés pour allumer ta constellation aujourd'hui.",
+    "id": "qd-196",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois éclats d'étoile"
+  },
+  {
+    "description": "Valide un quiz en gardant ton orbite pour boucler cette quête du jour.",
+    "id": "qd-197",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Mise en orbite"
+  },
+  {
+    "description": "Enchaîne deux quiz validés en gardant ton orbite avant la fin de la journée.",
+    "id": "qd-198",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double mise en orbite"
+  },
+  {
+    "description": "Complète trois quiz validés en gardant ton orbite aujourd'hui.",
+    "id": "qd-199",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Triple mise en orbite"
+  },
+  {
+    "description": "Valide un quiz à la vitesse d'une comète pour boucler cette quête du jour.",
+    "id": "qd-200",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Passage de comète"
+  },
+  {
+    "description": "Enchaîne deux quiz validés à la vitesse d'une comète avant la fin de la journée.",
+    "id": "qd-201",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux passages de comète"
+  },
+  {
+    "description": "Complète trois quiz validés à la vitesse d'une comète aujourd'hui.",
+    "id": "qd-202",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois passages de comète"
+  },
+  {
+    "description": "Valide un quiz au rythme de l'horloge pour boucler cette quête du jour.",
+    "id": "qd-203",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Tic d'horloge"
+  },
+  {
+    "description": "Enchaîne deux quiz validés au rythme de l'horloge avant la fin de la journée.",
+    "id": "qd-204",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux tics d'horloge"
+  },
+  {
+    "description": "Complète trois quiz validés au rythme de l'horloge aujourd'hui.",
+    "id": "qd-205",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois tics d'horloge"
+  },
+  {
+    "description": "Valide un quiz avant la fin du sablier pour boucler cette quête du jour.",
+    "id": "qd-206",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Grain de sablier"
+  },
+  {
+    "description": "Enchaîne deux quiz validés avant la fin du sablier avant la fin de la journée.",
+    "id": "qd-207",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux grains de sablier"
+  },
+  {
+    "description": "Complète trois quiz validés avant la fin du sablier aujourd'hui.",
+    "id": "qd-208",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois grains de sablier"
+  },
+  {
+    "description": "Valide un quiz avec la régularité du métronome pour boucler cette quête du jour.",
+    "id": "qd-209",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Temps de métronome"
+  },
+  {
+    "description": "Enchaîne deux quiz validés avec la régularité du métronome avant la fin de la journée.",
+    "id": "qd-210",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux temps de métronome"
+  },
+  {
+    "description": "Complète trois quiz validés avec la régularité du métronome aujourd'hui.",
+    "id": "qd-211",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois temps de métronome"
+  },
+  {
+    "description": "Valide un quiz comme un coureur de relais pour boucler cette quête du jour.",
+    "id": "qd-212",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Passage de relais"
+  },
+  {
+    "description": "Enchaîne deux quiz validés comme un coureur de relais avant la fin de la journée.",
+    "id": "qd-213",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux passages de relais"
+  },
+  {
+    "description": "Complète trois quiz validés comme un coureur de relais aujourd'hui.",
+    "id": "qd-214",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois passages de relais"
+  },
+  {
+    "description": "Valide un quiz d'un sprint bien mené pour boucler cette quête du jour.",
+    "id": "qd-215",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Sprint éclair"
+  },
+  {
+    "description": "Enchaîne deux quiz validés d'un sprint bien mené avant la fin de la journée.",
+    "id": "qd-216",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double sprint éclair"
+  },
+  {
+    "description": "Complète trois quiz validés d'un sprint bien mené aujourd'hui.",
+    "id": "qd-217",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Triple sprint éclair"
+  },
+  {
+    "description": "Valide un quiz d'une foulée souple pour boucler cette quête du jour.",
+    "id": "qd-218",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Belle foulée"
+  },
+  {
+    "description": "Enchaîne deux quiz validés d'une foulée souple avant la fin de la journée.",
+    "id": "qd-219",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux belles foulées"
+  },
+  {
+    "description": "Complète trois quiz validés d'une foulée souple aujourd'hui.",
+    "id": "qd-220",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois belles foulées"
+  },
+  {
+    "description": "Valide un quiz comme des fruits du verger pour boucler cette quête du jour.",
+    "id": "qd-221",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Premier fruit"
+  },
+  {
+    "description": "Enchaîne deux quiz validés comme des fruits du verger avant la fin de la journée.",
+    "id": "qd-222",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux fruits mûrs"
+  },
+  {
+    "description": "Complète trois quiz validés comme des fruits du verger aujourd'hui.",
+    "id": "qd-223",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois fruits mûrs"
+  },
+  {
+    "description": "Valide un quiz pour bâtir ta charpente pour boucler cette quête du jour.",
+    "id": "qd-224",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Poutre posée"
+  },
+  {
+    "description": "Enchaîne deux quiz validés pour bâtir ta charpente avant la fin de la journée.",
+    "id": "qd-225",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux poutres posées"
+  },
+  {
+    "description": "Complète trois quiz validés pour bâtir ta charpente aujourd'hui.",
+    "id": "qd-226",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois poutres posées"
+  },
+  {
+    "description": "Valide un quiz avec la bonne clé pour boucler cette quête du jour.",
+    "id": "qd-227",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Serrure ouverte"
+  },
+  {
+    "description": "Enchaîne deux quiz validés avec la bonne clé avant la fin de la journée.",
+    "id": "qd-228",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux serrures ouvertes"
+  },
+  {
+    "description": "Complète trois quiz validés avec la bonne clé aujourd'hui.",
+    "id": "qd-229",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois serrures ouvertes"
+  },
+  {
+    "description": "Valide un quiz pour ouvrir le coffre pour boucler cette quête du jour.",
+    "id": "qd-230",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Loquet du coffre"
+  },
+  {
+    "description": "Enchaîne deux quiz validés pour ouvrir le coffre avant la fin de la journée.",
+    "id": "qd-231",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux loquets du coffre"
+  },
+  {
+    "description": "Complète trois quiz validés pour ouvrir le coffre aujourd'hui.",
+    "id": "qd-232",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois loquets du coffre"
+  },
+  {
+    "description": "Valide un quiz sur ta partition du jour pour boucler cette quête du jour.",
+    "id": "qd-233",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Première mesure"
+  },
+  {
+    "description": "Enchaîne deux quiz validés sur ta partition du jour avant la fin de la journée.",
+    "id": "qd-234",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux mesures justes"
+  },
+  {
+    "description": "Complète trois quiz validés sur ta partition du jour aujourd'hui.",
+    "id": "qd-235",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois mesures justes"
+  },
+  {
+    "description": "Valide un quiz en répétant tes gammes pour boucler cette quête du jour.",
+    "id": "qd-236",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Gamme travaillée"
+  },
+  {
+    "description": "Enchaîne deux quiz validés en répétant tes gammes avant la fin de la journée.",
+    "id": "qd-237",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux gammes travaillées"
+  },
+  {
+    "description": "Complète trois quiz validés en répétant tes gammes aujourd'hui.",
+    "id": "qd-238",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois gammes travaillées"
+  },
+  {
+    "description": "Valide un quiz à grands traits nets pour boucler cette quête du jour.",
+    "id": "qd-239",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Esquisse nette"
+  },
+  {
+    "description": "Enchaîne deux quiz validés à grands traits nets avant la fin de la journée.",
+    "id": "qd-240",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux esquisses nettes"
+  },
+  {
+    "description": "Complète trois quiz validés à grands traits nets aujourd'hui.",
+    "id": "qd-241",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois esquisses nettes"
+  },
+  {
+    "description": "Valide un quiz sur la fresque du savoir pour boucler cette quête du jour.",
+    "id": "qd-242",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Panneau de fresque"
+  },
+  {
+    "description": "Enchaîne deux quiz validés sur la fresque du savoir avant la fin de la journée.",
+    "id": "qd-243",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux panneaux de fresque"
+  },
+  {
+    "description": "Complète trois quiz validés sur la fresque du savoir aujourd'hui.",
+    "id": "qd-244",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois panneaux de fresque"
+  },
+  {
+    "description": "Valide un quiz sur la carte du programme pour boucler cette quête du jour.",
+    "id": "qd-245",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Passage de méridien"
+  },
+  {
+    "description": "Enchaîne deux quiz validés sur la carte du programme avant la fin de la journée.",
+    "id": "qd-246",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux méridiens franchis"
+  },
+  {
+    "description": "Complète trois quiz validés sur la carte du programme aujourd'hui.",
+    "id": "qd-247",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois méridiens franchis"
+  },
+  {
+    "description": "Valide un quiz pour préparer tes examens pour boucler cette quête du jour.",
+    "id": "qd-248",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Réflexe examen"
+  },
+  {
+    "description": "Enchaîne deux quiz validés pour préparer tes examens avant la fin de la journée.",
+    "id": "qd-249",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux réflexes examen"
+  },
+  {
+    "description": "Complète trois quiz validés pour préparer tes examens aujourd'hui.",
+    "id": "qd-250",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois réflexes examen"
+  },
+  {
+    "description": "Valide un quiz pour chauffer les neurones pour boucler cette quête du jour.",
+    "id": "qd-251",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Échauffement validé"
+  },
+  {
+    "description": "Enchaîne deux quiz validés pour chauffer les neurones avant la fin de la journée.",
+    "id": "qd-252",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double échauffement"
+  },
+  {
+    "description": "Complète trois quiz validés pour chauffer les neurones aujourd'hui.",
+    "id": "qd-253",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Triple échauffement"
+  },
+  {
+    "description": "Valide un quiz avec un déclic immédiat pour boucler cette quête du jour.",
+    "id": "qd-254",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Le déclic"
+  },
+  {
+    "description": "Enchaîne deux quiz validés avec un déclic immédiat avant la fin de la journée.",
+    "id": "qd-255",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double déclic"
+  },
+  {
+    "description": "Complète trois quiz validés avec un déclic immédiat aujourd'hui.",
+    "id": "qd-256",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Triple déclic"
+  },
+  {
+    "description": "Valide un quiz pour ancrer la leçon pour boucler cette quête du jour.",
+    "id": "qd-257",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Point d'ancrage"
+  },
+  {
+    "description": "Enchaîne deux quiz validés pour ancrer la leçon avant la fin de la journée.",
+    "id": "qd-258",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux points d'ancrage"
+  },
+  {
+    "description": "Complète trois quiz validés pour ancrer la leçon aujourd'hui.",
+    "id": "qd-259",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois points d'ancrage"
+  },
+  {
+    "description": "Valide un quiz dans l'arène du savoir pour boucler cette quête du jour.",
+    "id": "qd-260",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Assaut amical"
+  },
+  {
+    "description": "Enchaîne deux quiz validés dans l'arène du savoir avant la fin de la journée.",
+    "id": "qd-261",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux assauts gagnés"
+  },
+  {
+    "description": "Complète trois quiz validés dans l'arène du savoir aujourd'hui.",
+    "id": "qd-262",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 3,
+    "recompense": 10,
+    "titre": "Trois assauts gagnés"
+  },
+  {
+    "description": "Valide un quiz d'une rive à l'autre pour boucler cette quête du jour.",
+    "id": "qd-263",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Pont franchi"
+  },
+  {
+    "description": "Enchaîne deux quiz validés d'une rive à l'autre avant la fin de la journée.",
+    "id": "qd-264",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux ponts franchis"
+  },
+  {
+    "description": "Valide un quiz dans le sillage de Quizzy pour boucler cette quête du jour.",
+    "id": "qd-265",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Trace dans le sillage"
+  },
+  {
+    "description": "Enchaîne deux quiz validés dans le sillage de Quizzy avant la fin de la journée.",
+    "id": "qd-266",
+    "mesure": "quiz_valide",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux traces dans le sillage"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans la moindre erreur.",
+    "id": "qd-267",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Visée pure"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans la moindre erreur.",
+    "id": "qd-268",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double visée pure"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans aucune fausse note.",
+    "id": "qd-269",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Ligne claire"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans aucune fausse note.",
+    "id": "qd-270",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux lignes claires"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix avec une précision d'horloger.",
+    "id": "qd-271",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Horloger précis"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, avec une précision d'horloger.",
+    "id": "qd-272",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux coups d'horloger"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix clair comme du cristal.",
+    "id": "qd-273",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Cristal intact"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, clair comme du cristal.",
+    "id": "qd-274",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux cristaux intacts"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans la moindre rayure.",
+    "id": "qd-275",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Miroir net"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans la moindre rayure.",
+    "id": "qd-276",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux miroirs nets"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix en plein cœur de la cible.",
+    "id": "qd-277",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Cible au centre"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, en plein cœur de la cible.",
+    "id": "qd-278",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux cibles au centre"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix d'une main totalement sûre.",
+    "id": "qd-279",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Main sûre"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, d'une main totalement sûre.",
+    "id": "qd-280",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux mains sûres"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix avec un œil de lynx sur chaque énoncé.",
+    "id": "qd-281",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Œil de lynx"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, avec un œil de lynx sur chaque énoncé.",
+    "id": "qd-282",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double œil de lynx"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans une seule marque rouge.",
+    "id": "qd-283",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Feuillet immaculé"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans une seule marque rouge.",
+    "id": "qd-284",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux feuillets immaculés"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix à l'encre sans bavure.",
+    "id": "qd-285",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Encre pure"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, à l'encre sans bavure.",
+    "id": "qd-286",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux pages d'encre pure"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans laisser filtrer la moindre coquille.",
+    "id": "qd-287",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Zéro coquille"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans laisser filtrer la moindre coquille.",
+    "id": "qd-288",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double zéro coquille"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix en décrochant le dix sur dix.",
+    "id": "qd-289",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Note maximale"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, en décrochant le dix sur dix.",
+    "id": "qd-290",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux notes maximales"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix tel un diamant sans défaut.",
+    "id": "qd-291",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Diamant brut"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, tel un diamant sans défaut.",
+    "id": "qd-292",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux diamants nets"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix avec la justesse d'un compas.",
+    "id": "qd-293",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Compas exact"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, avec la justesse d'un compas.",
+    "id": "qd-294",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux tracés au compas"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix avec la droiture de l'équerre.",
+    "id": "qd-295",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Équerre droite"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, avec la droiture de l'équerre.",
+    "id": "qd-296",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux angles droits"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix d'un tir droit au but.",
+    "id": "qd-297",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Flèche d'or"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, d'un tir droit au but.",
+    "id": "qd-298",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux flèches d'or"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix en gardant un calme olympien.",
+    "id": "qd-299",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Calme olympien"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, en gardant un calme olympien.",
+    "id": "qd-300",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double calme olympien"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix avec un sang-froid exemplaire.",
+    "id": "qd-301",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Sang-froid total"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, avec un sang-froid exemplaire.",
+    "id": "qd-302",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double sang-froid"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix grâce à une lecture attentive.",
+    "id": "qd-303",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Lecture attentive"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, grâce à une lecture attentive.",
+    "id": "qd-304",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double lecture attentive"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix avec un esprit vif du début à la fin.",
+    "id": "qd-305",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Esprit vif"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, avec un esprit vif du début à la fin.",
+    "id": "qd-306",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux éclairs d'esprit"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix en scellant un sans-faute net.",
+    "id": "qd-307",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Sceau d'argent"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, en scellant un sans-faute net.",
+    "id": "qd-308",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux sceaux d'argent"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans rature sur le parchemin.",
+    "id": "qd-309",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Parchemin vierge"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans rature sur le parchemin.",
+    "id": "qd-310",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux parchemins vierges"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix en tenant l'équilibre parfait.",
+    "id": "qd-311",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Équilibre parfait"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, en tenant l'équilibre parfait.",
+    "id": "qd-312",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double équilibre parfait"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans faux pas dans les réponses.",
+    "id": "qd-313",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Calcul juste"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans faux pas dans les réponses.",
+    "id": "qd-314",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux calculs justes"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix d'une plume calme et assurée.",
+    "id": "qd-315",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Plume sereine"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, d'une plume calme et assurée.",
+    "id": "qd-316",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux plumes sereines"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans fausse note sur dix questions.",
+    "id": "qd-317",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Accord pur"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans fausse note sur dix questions.",
+    "id": "qd-318",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux accords purs"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix digne d'une médaille d'or.",
+    "id": "qd-319",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Médaille de précision"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, digne d'une médaille d'or.",
+    "id": "qd-320",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux médailles de précision"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix dans une limpidité totale.",
+    "id": "qd-321",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Sommet limpide"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, dans une limpidité totale.",
+    "id": "qd-322",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux sommets limpides"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sur une feuille entièrement juste.",
+    "id": "qd-323",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Feuille dorée"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sur une feuille entièrement juste.",
+    "id": "qd-324",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux feuilles dorées"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix dix fois approuvé sans réserve.",
+    "id": "qd-325",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Verdict unanime"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, dix fois approuvé sans réserve.",
+    "id": "qd-326",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux verdicts unanimes"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans dévier d'un degré.",
+    "id": "qd-327",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Boussole fidèle"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans dévier d'un degré.",
+    "id": "qd-328",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux caps fidèles"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix avec zéro faute du premier au dixième item.",
+    "id": "qd-329",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Point zéro"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, avec zéro faute du premier au dixième item.",
+    "id": "qd-330",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double point zéro"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix en montrant une maîtrise nette.",
+    "id": "qd-331",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Maîtrise nette"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, en montrant une maîtrise nette.",
+    "id": "qd-332",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double maîtrise nette"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix en cochant toutes les bonnes cases.",
+    "id": "qd-333",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Plein dix"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, en cochant toutes les bonnes cases.",
+    "id": "qd-334",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux pleins dix"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans trébucher sur un seul piège.",
+    "id": "qd-335",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Sans faux pas"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans trébucher sur un seul piège.",
+    "id": "qd-336",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux parcours sans faux pas"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix en maîtrisant chaque question.",
+    "id": "qd-337",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Brillant succès"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, en maîtrisant chaque question.",
+    "id": "qd-338",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux brillants succès"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix d'un seul trait irréprochable.",
+    "id": "qd-339",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Trait parfait"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, d'un seul trait irréprochable.",
+    "id": "qd-340",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux traits parfaits"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix avec une clarté sans faille.",
+    "id": "qd-341",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Pure clarté"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, avec une clarté sans faille.",
+    "id": "qd-342",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double clarté"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix en répondant avec sérénité.",
+    "id": "qd-343",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Sérénité totale"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, en répondant avec sérénité.",
+    "id": "qd-344",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double sérénité"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix pour la justesse de tes choix.",
+    "id": "qd-345",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Justesse d'or"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, pour la justesse de tes choix.",
+    "id": "qd-346",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux justesses d'or"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix à chaque question validée.",
+    "id": "qd-347",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Geste précis"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, à chaque question validée.",
+    "id": "qd-348",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux gestes précis"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix solide sur les dix réponses.",
+    "id": "qd-349",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Acier trempé"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, solide sur les dix réponses.",
+    "id": "qd-350",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double acier trempé"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix en relisant chaque proposition.",
+    "id": "qd-351",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Vérification parfaite"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, en relisant chaque proposition.",
+    "id": "qd-352",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double vérification"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix dans une harmonie de dix réponses justes.",
+    "id": "qd-353",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Harmonie complète"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, dans une harmonie de dix réponses justes.",
+    "id": "qd-354",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double harmonie"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix comme un véritable coup de maître.",
+    "id": "qd-355",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Coup de maître"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, comme un véritable coup de maître.",
+    "id": "qd-356",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux coups de maître"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix avec une rigueur exemplaire.",
+    "id": "qd-357",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Rigueur absolue"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, avec une rigueur exemplaire.",
+    "id": "qd-358",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double rigueur"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans le moindre faux semblant.",
+    "id": "qd-359",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Source pure"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans le moindre faux semblant.",
+    "id": "qd-360",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux sources pures"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix fidèle à la bonne réponse à chaque fois.",
+    "id": "qd-361",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Reflet fidèle"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, fidèle à la bonne réponse à chaque fois.",
+    "id": "qd-362",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux reflets fidèles"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix avec une finesse d'analyse constante.",
+    "id": "qd-363",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Lame fine"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, avec une finesse d'analyse constante.",
+    "id": "qd-364",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux lames fines"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix avec une balance exacte.",
+    "id": "qd-365",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Poids exact"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, avec une balance exacte.",
+    "id": "qd-366",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux poids exacts"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix à la hauteur de la note parfaite.",
+    "id": "qd-367",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Mètre étalon"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, à la hauteur de la note parfaite.",
+    "id": "qd-368",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux mètres étalons"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix avec un fini impeccable.",
+    "id": "qd-369",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Verre poli"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, avec un fini impeccable.",
+    "id": "qd-370",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux verres polis"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix précis comme une aiguille d'horloge.",
+    "id": "qd-371",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Aiguille d'or"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, précis comme une aiguille d'horloge.",
+    "id": "qd-372",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux aiguilles d'or"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix carré sur chacune des dix questions.",
+    "id": "qd-373",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Savoir carré"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, carré sur chacune des dix questions.",
+    "id": "qd-374",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double savoir carré"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans laisser place au doute.",
+    "id": "qd-375",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Savoir tranchant"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans laisser place au doute.",
+    "id": "qd-376",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double savoir tranchant"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix aussi rare qu'une copie parfaite.",
+    "id": "qd-377",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Perle rare"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, aussi rare qu'une copie parfaite.",
+    "id": "qd-378",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux perles rares"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix au sommet du score maximal.",
+    "id": "qd-379",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Soleil au zénith"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, au sommet du score maximal.",
+    "id": "qd-380",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double zénith"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans détour ni hésitation.",
+    "id": "qd-381",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Rayon droit"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans détour ni hésitation.",
+    "id": "qd-382",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux rayons droits"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans fausse route jusqu'au bout.",
+    "id": "qd-383",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Étoile polaire"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans fausse route jusqu'au bout.",
+    "id": "qd-384",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux étoiles polaires"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix avec cent pour cent de réussite.",
+    "id": "qd-385",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Cercle clos"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, avec cent pour cent de réussite.",
+    "id": "qd-386",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux cercles clos"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix dans un exercice d'une propreté rare.",
+    "id": "qd-387",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Élan propre"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, dans un exercice d'une propreté rare.",
+    "id": "qd-388",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux élans propres"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans une ombre d'erreur.",
+    "id": "qd-389",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Touche finale"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans une ombre d'erreur.",
+    "id": "qd-390",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux touches finales"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sous le sceau de la perfection.",
+    "id": "qd-391",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Sceau royal"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sous le sceau de la perfection.",
+    "id": "qd-392",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux sceaux royaux"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans aucune tache au tableau.",
+    "id": "qd-393",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Fleur de lys"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans aucune tache au tableau.",
+    "id": "qd-394",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux fleurs sans tache"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix au millimètre près.",
+    "id": "qd-395",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Papier millimétré"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, au millimètre près.",
+    "id": "qd-396",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux feuilles millimétrées"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix franchissant chaque haie sans la toucher.",
+    "id": "qd-397",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Saut sans faute"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, franchissant chaque haie sans la toucher.",
+    "id": "qd-398",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux sauts sans faute"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sur le fil de l'attention parfaite.",
+    "id": "qd-399",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Fil tendu"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sur le fil de l'attention parfaite.",
+    "id": "qd-400",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux fils tendus"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans creux ni accroc.",
+    "id": "qd-401",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Courbe idéale"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans creux ni accroc.",
+    "id": "qd-402",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux courbes idéales"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix d'une netteté irréprochable.",
+    "id": "qd-403",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Signal limpide"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, d'une netteté irréprochable.",
+    "id": "qd-404",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux signaux limpides"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix attentif à chaque piège.",
+    "id": "qd-405",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Écoute active"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, attentif à chaque piège.",
+    "id": "qd-406",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double écoute active"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix avec dix réponses franches et justes.",
+    "id": "qd-407",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Réponse franche"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, avec dix réponses franches et justes.",
+    "id": "qd-408",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux séries franches"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix en atteignant la note pleine.",
+    "id": "qd-409",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Plénitude du jour"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, en atteignant la note pleine.",
+    "id": "qd-410",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double plénitude"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix proprement, sans aucune bavure.",
+    "id": "qd-411",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Sans bavure"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, proprement, sans aucune bavure.",
+    "id": "qd-412",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux copies sans bavure"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix en déjouant chaque distracteur.",
+    "id": "qd-413",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Finesse d'esprit"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, en déjouant chaque distracteur.",
+    "id": "qd-414",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double finesse"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix vigilant du début à la fin.",
+    "id": "qd-415",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Vigilance d'or"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, vigilant du début à la fin.",
+    "id": "qd-416",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double vigilance"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix digne des meilleurs bulletins.",
+    "id": "qd-417",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Netteté scolaire"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, digne des meilleurs bulletins.",
+    "id": "qd-418",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double netteté"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix frappant juste sur chaque question.",
+    "id": "qd-419",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Coup juste"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, frappant juste sur chaque question.",
+    "id": "qd-420",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux coups justes"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix à la seconde juste.",
+    "id": "qd-421",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Méridienne exacte"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, à la seconde juste.",
+    "id": "qd-422",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux méridiennes exactes"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans la moindre fausse note.",
+    "id": "qd-423",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Partition sans erreur"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans la moindre fausse note.",
+    "id": "qd-424",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux partitions nettes"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix affichant un bilan immaculé.",
+    "id": "qd-425",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Bilan immaculé"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, affichant un bilan immaculé.",
+    "id": "qd-426",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux bilans immaculés"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sans gaspiller un seul cœur.",
+    "id": "qd-427",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Cœur attentif"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, sans gaspiller un seul cœur.",
+    "id": "qd-428",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double attention"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix signé par un sans-faute franc.",
+    "id": "qd-429",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Triomphe net"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, signé par un sans-faute franc.",
+    "id": "qd-430",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Double triomphe net"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix d'une précision exemplaire.",
+    "id": "qd-431",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Parcours modèle"
+  },
+  {
+    "description": "Signe deux quiz parfaits aujourd'hui, d'une précision exemplaire.",
+    "id": "qd-432",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 2,
+    "recompense": 10,
+    "titre": "Deux parcours modèles"
+  },
+  {
+    "description": "Réussis un quiz à dix sur dix sous un ciel sans aucun nuage.",
+    "id": "qd-433",
+    "mesure": "sans_faute",
+    "monnaie": "xp",
+    "objectif": 1,
+    "recompense": 10,
+    "titre": "Sommet sans nuage"
+  },
+  {
+    "description": "Enfile huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-434",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit perles"
+  },
+  {
+    "description": "Enfile dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-435",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix perles"
+  },
+  {
+    "description": "Enfile douze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-436",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 12,
+    "recompense": 10,
+    "titre": "Douze perles"
+  },
+  {
+    "description": "Enfile quinze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-437",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 15,
+    "recompense": 10,
+    "titre": "Quinze perles"
+  },
+  {
+    "description": "Enfile seize bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-438",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 16,
+    "recompense": 10,
+    "titre": "Seize perles"
+  },
+  {
+    "description": "Enfile dix-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-439",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 18,
+    "recompense": 10,
+    "titre": "Dix-huit perles"
+  },
+  {
+    "description": "Enfile vingt bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-440",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 20,
+    "recompense": 10,
+    "titre": "Vingt perles"
+  },
+  {
+    "description": "Enfile vingt-quatre bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-441",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 24,
+    "recompense": 10,
+    "titre": "Vingt-quatre perles"
+  },
+  {
+    "description": "Enfile vingt-cinq bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-442",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 25,
+    "recompense": 10,
+    "titre": "Vingt-cinq perles"
+  },
+  {
+    "description": "Enfile vingt-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-443",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 28,
+    "recompense": 10,
+    "titre": "Vingt-huit perles"
+  },
+  {
+    "description": "Enfile trente bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-444",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 30,
+    "recompense": 10,
+    "titre": "Trente perles"
+  },
+  {
+    "description": "Allume huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-445",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit étincelles"
+  },
+  {
+    "description": "Allume dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-446",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix étincelles"
+  },
+  {
+    "description": "Allume douze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-447",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 12,
+    "recompense": 10,
+    "titre": "Douze étincelles"
+  },
+  {
+    "description": "Allume quinze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-448",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 15,
+    "recompense": 10,
+    "titre": "Quinze étincelles"
+  },
+  {
+    "description": "Allume seize bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-449",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 16,
+    "recompense": 10,
+    "titre": "Seize étincelles"
+  },
+  {
+    "description": "Allume dix-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-450",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 18,
+    "recompense": 10,
+    "titre": "Dix-huit étincelles"
+  },
+  {
+    "description": "Allume vingt bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-451",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 20,
+    "recompense": 10,
+    "titre": "Vingt étincelles"
+  },
+  {
+    "description": "Allume vingt-quatre bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-452",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 24,
+    "recompense": 10,
+    "titre": "Vingt-quatre étincelles"
+  },
+  {
+    "description": "Allume vingt-cinq bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-453",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 25,
+    "recompense": 10,
+    "titre": "Vingt-cinq étincelles"
+  },
+  {
+    "description": "Allume vingt-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-454",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 28,
+    "recompense": 10,
+    "titre": "Vingt-huit étincelles"
+  },
+  {
+    "description": "Allume trente bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-455",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 30,
+    "recompense": 10,
+    "titre": "Trente étincelles"
+  },
+  {
+    "description": "Récolte huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-456",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit pépites"
+  },
+  {
+    "description": "Récolte dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-457",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix pépites"
+  },
+  {
+    "description": "Récolte douze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-458",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 12,
+    "recompense": 10,
+    "titre": "Douze pépites"
+  },
+  {
+    "description": "Récolte quinze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-459",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 15,
+    "recompense": 10,
+    "titre": "Quinze pépites"
+  },
+  {
+    "description": "Récolte seize bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-460",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 16,
+    "recompense": 10,
+    "titre": "Seize pépites"
+  },
+  {
+    "description": "Récolte dix-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-461",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 18,
+    "recompense": 10,
+    "titre": "Dix-huit pépites"
+  },
+  {
+    "description": "Récolte vingt bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-462",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 20,
+    "recompense": 10,
+    "titre": "Vingt pépites"
+  },
+  {
+    "description": "Récolte vingt-quatre bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-463",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 24,
+    "recompense": 10,
+    "titre": "Vingt-quatre pépites"
+  },
+  {
+    "description": "Récolte vingt-cinq bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-464",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 25,
+    "recompense": 10,
+    "titre": "Vingt-cinq pépites"
+  },
+  {
+    "description": "Récolte vingt-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-465",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 28,
+    "recompense": 10,
+    "titre": "Vingt-huit pépites"
+  },
+  {
+    "description": "Récolte trente bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-466",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 30,
+    "recompense": 10,
+    "titre": "Trente pépites"
+  },
+  {
+    "description": "Gravis huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-467",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit marches"
+  },
+  {
+    "description": "Gravis dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-468",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix marches"
+  },
+  {
+    "description": "Gravis douze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-469",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 12,
+    "recompense": 10,
+    "titre": "Douze marches"
+  },
+  {
+    "description": "Gravis quinze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-470",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 15,
+    "recompense": 10,
+    "titre": "Quinze marches"
+  },
+  {
+    "description": "Gravis seize bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-471",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 16,
+    "recompense": 10,
+    "titre": "Seize marches"
+  },
+  {
+    "description": "Gravis dix-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-472",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 18,
+    "recompense": 10,
+    "titre": "Dix-huit marches"
+  },
+  {
+    "description": "Gravis vingt bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-473",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 20,
+    "recompense": 10,
+    "titre": "Vingt marches"
+  },
+  {
+    "description": "Gravis vingt-quatre bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-474",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 24,
+    "recompense": 10,
+    "titre": "Vingt-quatre marches"
+  },
+  {
+    "description": "Gravis vingt-cinq bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-475",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 25,
+    "recompense": 10,
+    "titre": "Vingt-cinq marches"
+  },
+  {
+    "description": "Gravis vingt-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-476",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 28,
+    "recompense": 10,
+    "titre": "Vingt-huit marches"
+  },
+  {
+    "description": "Gravis trente bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-477",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 30,
+    "recompense": 10,
+    "titre": "Trente marches"
+  },
+  {
+    "description": "Assemble huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-478",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit briques"
+  },
+  {
+    "description": "Assemble dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-479",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix briques"
+  },
+  {
+    "description": "Assemble douze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-480",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 12,
+    "recompense": 10,
+    "titre": "Douze briques"
+  },
+  {
+    "description": "Assemble quinze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-481",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 15,
+    "recompense": 10,
+    "titre": "Quinze briques"
+  },
+  {
+    "description": "Assemble seize bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-482",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 16,
+    "recompense": 10,
+    "titre": "Seize briques"
+  },
+  {
+    "description": "Assemble dix-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-483",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 18,
+    "recompense": 10,
+    "titre": "Dix-huit briques"
+  },
+  {
+    "description": "Assemble vingt bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-484",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 20,
+    "recompense": 10,
+    "titre": "Vingt briques"
+  },
+  {
+    "description": "Assemble vingt-quatre bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-485",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 24,
+    "recompense": 10,
+    "titre": "Vingt-quatre briques"
+  },
+  {
+    "description": "Assemble vingt-cinq bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-486",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 25,
+    "recompense": 10,
+    "titre": "Vingt-cinq briques"
+  },
+  {
+    "description": "Assemble vingt-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-487",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 28,
+    "recompense": 10,
+    "titre": "Vingt-huit briques"
+  },
+  {
+    "description": "Assemble trente bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-488",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 30,
+    "recompense": 10,
+    "titre": "Trente briques"
+  },
+  {
+    "description": "Sème huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-489",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit graines"
+  },
+  {
+    "description": "Sème dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-490",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix graines"
+  },
+  {
+    "description": "Sème douze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-491",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 12,
+    "recompense": 10,
+    "titre": "Douze graines"
+  },
+  {
+    "description": "Sème quinze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-492",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 15,
+    "recompense": 10,
+    "titre": "Quinze graines"
+  },
+  {
+    "description": "Sème seize bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-493",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 16,
+    "recompense": 10,
+    "titre": "Seize graines"
+  },
+  {
+    "description": "Sème dix-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-494",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 18,
+    "recompense": 10,
+    "titre": "Dix-huit graines"
+  },
+  {
+    "description": "Sème vingt bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-495",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 20,
+    "recompense": 10,
+    "titre": "Vingt graines"
+  },
+  {
+    "description": "Sème vingt-quatre bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-496",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 24,
+    "recompense": 10,
+    "titre": "Vingt-quatre graines"
+  },
+  {
+    "description": "Sème vingt-cinq bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-497",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 25,
+    "recompense": 10,
+    "titre": "Vingt-cinq graines"
+  },
+  {
+    "description": "Sème vingt-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-498",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 28,
+    "recompense": 10,
+    "titre": "Vingt-huit graines"
+  },
+  {
+    "description": "Sème trente bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-499",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 30,
+    "recompense": 10,
+    "titre": "Trente graines"
+  },
+  {
+    "description": "Rassemble huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-500",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit clés"
+  },
+  {
+    "description": "Rassemble dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-501",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix clés"
+  },
+  {
+    "description": "Rassemble douze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-502",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 12,
+    "recompense": 10,
+    "titre": "Douze clés"
+  },
+  {
+    "description": "Rassemble quinze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-503",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 15,
+    "recompense": 10,
+    "titre": "Quinze clés"
+  },
+  {
+    "description": "Rassemble seize bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-504",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 16,
+    "recompense": 10,
+    "titre": "Seize clés"
+  },
+  {
+    "description": "Rassemble dix-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-505",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 18,
+    "recompense": 10,
+    "titre": "Dix-huit clés"
+  },
+  {
+    "description": "Rassemble vingt bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-506",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 20,
+    "recompense": 10,
+    "titre": "Vingt clés"
+  },
+  {
+    "description": "Rassemble vingt-quatre bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-507",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 24,
+    "recompense": 10,
+    "titre": "Vingt-quatre clés"
+  },
+  {
+    "description": "Rassemble vingt-cinq bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-508",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 25,
+    "recompense": 10,
+    "titre": "Vingt-cinq clés"
+  },
+  {
+    "description": "Rassemble vingt-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-509",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 28,
+    "recompense": 10,
+    "titre": "Vingt-huit clés"
+  },
+  {
+    "description": "Rassemble trente bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-510",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 30,
+    "recompense": 10,
+    "titre": "Trente clés"
+  },
+  {
+    "description": "Collecte huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-511",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit éclats"
+  },
+  {
+    "description": "Collecte dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-512",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix éclats"
+  },
+  {
+    "description": "Collecte douze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-513",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 12,
+    "recompense": 10,
+    "titre": "Douze éclats"
+  },
+  {
+    "description": "Collecte quinze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-514",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 15,
+    "recompense": 10,
+    "titre": "Quinze éclats"
+  },
+  {
+    "description": "Collecte seize bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-515",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 16,
+    "recompense": 10,
+    "titre": "Seize éclats"
+  },
+  {
+    "description": "Collecte dix-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-516",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 18,
+    "recompense": 10,
+    "titre": "Dix-huit éclats"
+  },
+  {
+    "description": "Collecte vingt bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-517",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 20,
+    "recompense": 10,
+    "titre": "Vingt éclats"
+  },
+  {
+    "description": "Collecte vingt-quatre bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-518",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 24,
+    "recompense": 10,
+    "titre": "Vingt-quatre éclats"
+  },
+  {
+    "description": "Collecte vingt-cinq bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-519",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 25,
+    "recompense": 10,
+    "titre": "Vingt-cinq éclats"
+  },
+  {
+    "description": "Collecte vingt-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-520",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 28,
+    "recompense": 10,
+    "titre": "Vingt-huit éclats"
+  },
+  {
+    "description": "Collecte trente bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-521",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 30,
+    "recompense": 10,
+    "titre": "Trente éclats"
+  },
+  {
+    "description": "Pose huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-522",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit jalons"
+  },
+  {
+    "description": "Pose dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-523",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix jalons"
+  },
+  {
+    "description": "Pose douze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-524",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 12,
+    "recompense": 10,
+    "titre": "Douze jalons"
+  },
+  {
+    "description": "Pose quinze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-525",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 15,
+    "recompense": 10,
+    "titre": "Quinze jalons"
+  },
+  {
+    "description": "Pose seize bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-526",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 16,
+    "recompense": 10,
+    "titre": "Seize jalons"
+  },
+  {
+    "description": "Pose dix-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-527",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 18,
+    "recompense": 10,
+    "titre": "Dix-huit jalons"
+  },
+  {
+    "description": "Pose vingt bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-528",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 20,
+    "recompense": 10,
+    "titre": "Vingt jalons"
+  },
+  {
+    "description": "Pose vingt-quatre bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-529",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 24,
+    "recompense": 10,
+    "titre": "Vingt-quatre jalons"
+  },
+  {
+    "description": "Pose vingt-cinq bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-530",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 25,
+    "recompense": 10,
+    "titre": "Vingt-cinq jalons"
+  },
+  {
+    "description": "Pose vingt-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-531",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 28,
+    "recompense": 10,
+    "titre": "Vingt-huit jalons"
+  },
+  {
+    "description": "Pose trente bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-532",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 30,
+    "recompense": 10,
+    "titre": "Trente jalons"
+  },
+  {
+    "description": "Valide huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-533",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit points d'ancrage"
+  },
+  {
+    "description": "Valide dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-534",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix points d'ancrage"
+  },
+  {
+    "description": "Valide douze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-535",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 12,
+    "recompense": 10,
+    "titre": "Douze points d'ancrage"
+  },
+  {
+    "description": "Valide quinze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-536",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 15,
+    "recompense": 10,
+    "titre": "Quinze points d'ancrage"
+  },
+  {
+    "description": "Valide seize bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-537",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 16,
+    "recompense": 10,
+    "titre": "Seize points d'ancrage"
+  },
+  {
+    "description": "Valide dix-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-538",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 18,
+    "recompense": 10,
+    "titre": "Dix-huit points d'ancrage"
+  },
+  {
+    "description": "Valide vingt bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-539",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 20,
+    "recompense": 10,
+    "titre": "Vingt points d'ancrage"
+  },
+  {
+    "description": "Valide vingt-quatre bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-540",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 24,
+    "recompense": 10,
+    "titre": "Vingt-quatre points d'ancrage"
+  },
+  {
+    "description": "Valide vingt-cinq bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-541",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 25,
+    "recompense": 10,
+    "titre": "Vingt-cinq points d'ancrage"
+  },
+  {
+    "description": "Valide vingt-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-542",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 28,
+    "recompense": 10,
+    "titre": "Vingt-huit points d'ancrage"
+  },
+  {
+    "description": "Valide trente bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-543",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 30,
+    "recompense": 10,
+    "titre": "Trente points d'ancrage"
+  },
+  {
+    "description": "Fixe huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-544",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit repères"
+  },
+  {
+    "description": "Fixe dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-545",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix repères"
+  },
+  {
+    "description": "Fixe douze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-546",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 12,
+    "recompense": 10,
+    "titre": "Douze repères"
+  },
+  {
+    "description": "Fixe quinze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-547",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 15,
+    "recompense": 10,
+    "titre": "Quinze repères"
+  },
+  {
+    "description": "Fixe seize bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-548",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 16,
+    "recompense": 10,
+    "titre": "Seize repères"
+  },
+  {
+    "description": "Fixe dix-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-549",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 18,
+    "recompense": 10,
+    "titre": "Dix-huit repères"
+  },
+  {
+    "description": "Fixe vingt bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-550",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 20,
+    "recompense": 10,
+    "titre": "Vingt repères"
+  },
+  {
+    "description": "Fixe vingt-quatre bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-551",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 24,
+    "recompense": 10,
+    "titre": "Vingt-quatre repères"
+  },
+  {
+    "description": "Fixe vingt-cinq bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-552",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 25,
+    "recompense": 10,
+    "titre": "Vingt-cinq repères"
+  },
+  {
+    "description": "Fixe vingt-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-553",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 28,
+    "recompense": 10,
+    "titre": "Vingt-huit repères"
+  },
+  {
+    "description": "Fixe trente bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-554",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 30,
+    "recompense": 10,
+    "titre": "Trente repères"
+  },
+  {
+    "description": "Accumule huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-555",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit rayons de savoir"
+  },
+  {
+    "description": "Accumule dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-556",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix rayons de savoir"
+  },
+  {
+    "description": "Accumule douze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-557",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 12,
+    "recompense": 10,
+    "titre": "Douze rayons de savoir"
+  },
+  {
+    "description": "Accumule quinze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-558",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 15,
+    "recompense": 10,
+    "titre": "Quinze rayons de savoir"
+  },
+  {
+    "description": "Accumule seize bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-559",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 16,
+    "recompense": 10,
+    "titre": "Seize rayons de savoir"
+  },
+  {
+    "description": "Accumule dix-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-560",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 18,
+    "recompense": 10,
+    "titre": "Dix-huit rayons de savoir"
+  },
+  {
+    "description": "Accumule vingt bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-561",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 20,
+    "recompense": 10,
+    "titre": "Vingt rayons de savoir"
+  },
+  {
+    "description": "Accumule vingt-quatre bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-562",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 24,
+    "recompense": 10,
+    "titre": "Vingt-quatre rayons de savoir"
+  },
+  {
+    "description": "Accumule vingt-cinq bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-563",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 25,
+    "recompense": 10,
+    "titre": "Vingt-cinq rayons de savoir"
+  },
+  {
+    "description": "Accumule vingt-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-564",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 28,
+    "recompense": 10,
+    "titre": "Vingt-huit rayons de savoir"
+  },
+  {
+    "description": "Accumule trente bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-565",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 30,
+    "recompense": 10,
+    "titre": "Trente rayons de savoir"
+  },
+  {
+    "description": "Engrange huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-566",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit grains de mémoire"
+  },
+  {
+    "description": "Engrange dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-567",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix grains de mémoire"
+  },
+  {
+    "description": "Engrange douze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-568",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 12,
+    "recompense": 10,
+    "titre": "Douze grains de mémoire"
+  },
+  {
+    "description": "Engrange quinze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-569",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 15,
+    "recompense": 10,
+    "titre": "Quinze grains de mémoire"
+  },
+  {
+    "description": "Engrange seize bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-570",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 16,
+    "recompense": 10,
+    "titre": "Seize grains de mémoire"
+  },
+  {
+    "description": "Engrange dix-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-571",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 18,
+    "recompense": 10,
+    "titre": "Dix-huit grains de mémoire"
+  },
+  {
+    "description": "Engrange vingt bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-572",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 20,
+    "recompense": 10,
+    "titre": "Vingt grains de mémoire"
+  },
+  {
+    "description": "Engrange vingt-quatre bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-573",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 24,
+    "recompense": 10,
+    "titre": "Vingt-quatre grains de mémoire"
+  },
+  {
+    "description": "Engrange vingt-cinq bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-574",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 25,
+    "recompense": 10,
+    "titre": "Vingt-cinq grains de mémoire"
+  },
+  {
+    "description": "Engrange vingt-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-575",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 28,
+    "recompense": 10,
+    "titre": "Vingt-huit grains de mémoire"
+  },
+  {
+    "description": "Engrange trente bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-576",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 30,
+    "recompense": 10,
+    "titre": "Trente grains de mémoire"
+  },
+  {
+    "description": "Tamponne huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-577",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit sceaux de réussite"
+  },
+  {
+    "description": "Tamponne dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-578",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix sceaux de réussite"
+  },
+  {
+    "description": "Tamponne douze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-579",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 12,
+    "recompense": 10,
+    "titre": "Douze sceaux de réussite"
+  },
+  {
+    "description": "Tamponne quinze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-580",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 15,
+    "recompense": 10,
+    "titre": "Quinze sceaux de réussite"
+  },
+  {
+    "description": "Tamponne seize bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-581",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 16,
+    "recompense": 10,
+    "titre": "Seize sceaux de réussite"
+  },
+  {
+    "description": "Tamponne dix-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-582",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 18,
+    "recompense": 10,
+    "titre": "Dix-huit sceaux de réussite"
+  },
+  {
+    "description": "Tamponne vingt bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-583",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 20,
+    "recompense": 10,
+    "titre": "Vingt sceaux de réussite"
+  },
+  {
+    "description": "Tamponne vingt-quatre bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-584",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 24,
+    "recompense": 10,
+    "titre": "Vingt-quatre sceaux de réussite"
+  },
+  {
+    "description": "Tamponne vingt-cinq bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-585",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 25,
+    "recompense": 10,
+    "titre": "Vingt-cinq sceaux de réussite"
+  },
+  {
+    "description": "Tamponne vingt-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-586",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 28,
+    "recompense": 10,
+    "titre": "Vingt-huit sceaux de réussite"
+  },
+  {
+    "description": "Tamponne trente bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-587",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 30,
+    "recompense": 10,
+    "titre": "Trente sceaux de réussite"
+  },
+  {
+    "description": "Remplis huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-588",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit feuillets justes"
+  },
+  {
+    "description": "Remplis dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-589",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix feuillets justes"
+  },
+  {
+    "description": "Remplis douze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-590",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 12,
+    "recompense": 10,
+    "titre": "Douze feuillets justes"
+  },
+  {
+    "description": "Remplis quinze bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-591",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 15,
+    "recompense": 10,
+    "titre": "Quinze feuillets justes"
+  },
+  {
+    "description": "Remplis seize bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-592",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 16,
+    "recompense": 10,
+    "titre": "Seize feuillets justes"
+  },
+  {
+    "description": "Remplis dix-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-593",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 18,
+    "recompense": 10,
+    "titre": "Dix-huit feuillets justes"
+  },
+  {
+    "description": "Remplis vingt bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-594",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 20,
+    "recompense": 10,
+    "titre": "Vingt feuillets justes"
+  },
+  {
+    "description": "Remplis vingt-quatre bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-595",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 24,
+    "recompense": 10,
+    "titre": "Vingt-quatre feuillets justes"
+  },
+  {
+    "description": "Remplis vingt-cinq bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-596",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 25,
+    "recompense": 10,
+    "titre": "Vingt-cinq feuillets justes"
+  },
+  {
+    "description": "Remplis vingt-huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-597",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 28,
+    "recompense": 10,
+    "titre": "Vingt-huit feuillets justes"
+  },
+  {
+    "description": "Remplis trente bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-598",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 30,
+    "recompense": 10,
+    "titre": "Trente feuillets justes"
+  },
+  {
+    "description": "Empile huit bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-599",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 8,
+    "recompense": 10,
+    "titre": "Huit jetons de maîtrise"
+  },
+  {
+    "description": "Empile dix bonnes réponses sur tes premières validations du jour.",
+    "id": "qd-600",
+    "mesure": "bonnes_reponses",
+    "monnaie": "xp",
+    "objectif": 10,
+    "recompense": 10,
+    "titre": "Dix jetons de maîtrise"
   }
 ]

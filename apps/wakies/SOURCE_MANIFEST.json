@@ -101,7 +101,7 @@
     {
       "target": "apps/mobile/package.json",
       "kind": "text",
-      "sha256": "4f17c7bf427c699fdc45a371f28b6c162dc08ac2df720335b37d85c40ac690df",
+      "sha256": "7c6f886a389d82af90dc2dcbd48f16ad5380eb6beae7131fc5a2618078050b5e",
       "bytes": 1538,
       "file": "apps/mobile/package.json",
       "upstreamSha256": "0f24bb6c06fbcbd2529398012178e818ae0168455b382a734c548eca2ad27ee1"
@@ -708,15 +708,15 @@
     {
       "target": "integration/web/style.css",
       "kind": "text",
-      "sha256": "720d01bdb3352ee8c2440bc3ffdb9196b659edbb10740f6466403e29b86e94cb",
-      "bytes": 95491,
+      "sha256": "6e7b2b0f125ac1e75dfe9bffe8ff8a68a450afdefe2443e64c6ab970c4dc69fc",
+      "bytes": 95500,
       "origin": "local"
     },
     {
       "target": "package.json",
       "kind": "text",
-      "sha256": "aaf9e7467cf1183fed9d52658fa33ad243f38d4c51c295425dfbacfd0e6509ae",
-      "bytes": 458,
+      "sha256": "bfa4d9a8b5e0d884023fdab1ae17b614497f09ef2ce054a1ab609d8bb8f97c61",
+      "bytes": 513,
       "file": "package.json",
       "upstreamSha256": "b1eb2d41ead969b5ebda8d49240fe764b17aff491c89f40ef788b3c36f962547"
     },
@@ -783,7 +783,7 @@
     {
       "target": "apps/mobile/package.json",
       "upstreamSha256": "0f24bb6c06fbcbd2529398012178e818ae0168455b382a734c548eca2ad27ee1",
-      "retainedSha256": "4f17c7bf427c699fdc45a371f28b6c162dc08ac2df720335b37d85c40ac690df",
+      "retainedSha256": "7c6f886a389d82af90dc2dcbd48f16ad5380eb6beae7131fc5a2618078050b5e",
       "reason": "Gabarit du paquet mobile adapté au portage mAI."
     },
     {
@@ -825,7 +825,7 @@
     {
       "target": "package.json",
       "upstreamSha256": "b1eb2d41ead969b5ebda8d49240fe764b17aff491c89f40ef788b3c36f962547",
-      "retainedSha256": "aaf9e7467cf1183fed9d52658fa33ad243f38d4c51c295425dfbacfd0e6509ae",
+      "retainedSha256": "bfa4d9a8b5e0d884023fdab1ae17b614497f09ef2ce054a1ab609d8bb8f97c61",
       "reason": "Substitution par le gabarit de l’hôte mAI (PROVENANCE.json, replacedUpstreamFiles)."
     }
   ],

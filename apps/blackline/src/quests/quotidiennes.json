@@ -1,0 +1,1802 @@
+[
+  {
+    "description": "Éliminez 4 hostiles dans Blackowl ou en opération classique.",
+    "id": "bw-qd-001",
+    "mesure": "eliminations",
+    "objectif": 4,
+    "recompenseBw": 95,
+    "recompenseXp": 180,
+    "titre": "Patrouille d’ouverture"
+  },
+  {
+    "description": "Neutralisez 6 ennemis armés avant la fin de la journée.",
+    "id": "bw-qd-002",
+    "mesure": "eliminations",
+    "objectif": 6,
+    "recompenseBw": 105,
+    "recompenseXp": 200,
+    "titre": "Nettoyage de secteur"
+  },
+  {
+    "description": "Cumulez 8 éliminations d’hostiles aujourd’hui.",
+    "id": "bw-qd-003",
+    "mesure": "eliminations",
+    "objectif": 8,
+    "recompenseBw": 115,
+    "recompenseXp": 220,
+    "titre": "Ligne de front active"
+  },
+  {
+    "description": "Abattez 10 adversaires au fil de vos engagements du jour.",
+    "id": "bw-qd-004",
+    "mesure": "eliminations",
+    "objectif": 10,
+    "recompenseBw": 125,
+    "recompenseXp": 240,
+    "titre": "Pression constante"
+  },
+  {
+    "description": "Atteignez 12 éliminations sur vos sorties du jour.",
+    "id": "bw-qd-005",
+    "mesure": "eliminations",
+    "objectif": 12,
+    "recompenseBw": 135,
+    "recompenseXp": 260,
+    "titre": "Cadence d’opérateur"
+  },
+  {
+    "description": "Neutralisez 14 hostiles menaçant la tranquillité de Blackowl.",
+    "id": "bw-qd-006",
+    "mesure": "eliminations",
+    "objectif": 14,
+    "recompenseBw": 145,
+    "recompenseXp": 280,
+    "titre": "Chasseur d’Owl"
+  },
+  {
+    "description": "Inscrivez 16 éliminations au compteur avant minuit.",
+    "id": "bw-qd-007",
+    "mesure": "eliminations",
+    "objectif": 16,
+    "recompenseBw": 160,
+    "recompenseXp": 300,
+    "titre": "Baroud urbain"
+  },
+  {
+    "description": "Éliminez 18 hostiles pour imposer votre présence sur le terrain.",
+    "id": "bw-qd-008",
+    "mesure": "eliminations",
+    "objectif": 18,
+    "recompenseBw": 170,
+    "recompenseXp": 320,
+    "titre": "Supériorité tactique"
+  },
+  {
+    "description": "Commencez la journée en neutralisant 5 hostiles.",
+    "id": "bw-qd-009",
+    "mesure": "eliminations",
+    "objectif": 5,
+    "recompenseBw": 100,
+    "recompenseXp": 190,
+    "titre": "Premier balayage"
+  },
+  {
+    "description": "Écartez 7 menaces armées lors de vos patrouilles.",
+    "id": "bw-qd-010",
+    "mesure": "eliminations",
+    "objectif": 7,
+    "recompenseBw": 110,
+    "recompenseXp": 210,
+    "titre": "Ronde offensive"
+  },
+  {
+    "description": "Répondez au feu en éliminant 9 hostiles aujourd’hui.",
+    "id": "bw-qd-011",
+    "mesure": "eliminations",
+    "objectif": 9,
+    "recompenseBw": 120,
+    "recompenseXp": 230,
+    "titre": "Riposte immédiate"
+  },
+  {
+    "description": "Dégagez les rues en abattant 11 combattants ennemis.",
+    "id": "bw-qd-012",
+    "mesure": "eliminations",
+    "objectif": 11,
+    "recompenseBw": 130,
+    "recompenseXp": 250,
+    "titre": "Couloir dégagé"
+  },
+  {
+    "description": "Accumulez 13 éliminations nettes dans la journée.",
+    "id": "bw-qd-013",
+    "mesure": "eliminations",
+    "objectif": 13,
+    "recompenseBw": 140,
+    "recompenseXp": 270,
+    "titre": "Frappe chirurgicale"
+  },
+  {
+    "description": "Sortez vainqueur en neutralisant 15 cibles hostiles.",
+    "id": "bw-qd-014",
+    "mesure": "eliminations",
+    "objectif": 15,
+    "recompenseBw": 150,
+    "recompenseXp": 290,
+    "titre": "Escarmouche gagnée"
+  },
+  {
+    "description": "Brisez l’offensive ennemie avec 17 éliminations aujourd’hui.",
+    "id": "bw-qd-015",
+    "mesure": "eliminations",
+    "objectif": 17,
+    "recompenseBw": 165,
+    "recompenseXp": 310,
+    "titre": "Vague stoppée"
+  },
+  {
+    "description": "Protégez les avenues de Blackowl en éliminant 5 hostiles.",
+    "id": "bw-qd-016",
+    "mesure": "eliminations",
+    "objectif": 5,
+    "recompenseBw": 100,
+    "recompenseXp": 190,
+    "titre": "Gardien des avenues"
+  },
+  {
+    "description": "Abattez 7 adversaires lors de vos déploiements quotidiens.",
+    "id": "bw-qd-017",
+    "mesure": "eliminations",
+    "objectif": 7,
+    "recompenseBw": 110,
+    "recompenseXp": 210,
+    "titre": "Sentinelle du jour"
+  },
+  {
+    "description": "Faites tomber 9 hostiles sur les points chauds de la ville.",
+    "id": "bw-qd-018",
+    "mesure": "eliminations",
+    "objectif": 9,
+    "recompenseBw": 120,
+    "recompenseXp": 230,
+    "titre": "Intervention rapide"
+  },
+  {
+    "description": "Inversez le rapport de force avec 11 éliminations aujourd’hui.",
+    "id": "bw-qd-019",
+    "mesure": "eliminations",
+    "objectif": 11,
+    "recompenseBw": 130,
+    "recompenseXp": 250,
+    "titre": "Contre-attaque"
+  },
+  {
+    "description": "Maintenez la cadence jusqu’à 13 ennemis neutralisés.",
+    "id": "bw-qd-020",
+    "mesure": "eliminations",
+    "objectif": 13,
+    "recompenseBw": 140,
+    "recompenseXp": 270,
+    "titre": "Impact soutenu"
+  },
+  {
+    "description": "Ramenez le calme en éliminant 15 hostiles armés.",
+    "id": "bw-qd-021",
+    "mesure": "eliminations",
+    "objectif": 15,
+    "recompenseBw": 150,
+    "recompenseXp": 290,
+    "titre": "Ordre rétabli"
+  },
+  {
+    "description": "Six ennemis hors d’état de nuire suffisent pour cette prime.",
+    "id": "bw-qd-022",
+    "mesure": "eliminations",
+    "objectif": 6,
+    "recompenseBw": 105,
+    "recompenseXp": 200,
+    "titre": "Terrain maîtrisé"
+  },
+  {
+    "description": "Validez huit éliminations confirmées avant ce soir.",
+    "id": "bw-qd-023",
+    "mesure": "eliminations",
+    "objectif": 8,
+    "recompenseBw": 115,
+    "recompenseXp": 220,
+    "titre": "Huit cibles nettes"
+  },
+  {
+    "description": "Retirez dix hostiles des rues de Blackowl aujourd’hui.",
+    "id": "bw-qd-024",
+    "mesure": "eliminations",
+    "objectif": 10,
+    "recompenseBw": 125,
+    "recompenseXp": 240,
+    "titre": "Dix en moins"
+  },
+  {
+    "description": "Douze hostiles neutralisés closent ce contrat quotidien.",
+    "id": "bw-qd-025",
+    "mesure": "eliminations",
+    "objectif": 12,
+    "recompenseBw": 135,
+    "recompenseXp": 260,
+    "titre": "Douzaine tactique"
+  },
+  {
+    "description": "Réussissez 2 tirs à la tête sur des hostiles aujourd’hui.",
+    "id": "bw-qd-026",
+    "mesure": "tirs_tete",
+    "objectif": 2,
+    "recompenseBw": 100,
+    "recompenseXp": 190,
+    "titre": "Visée chirurgicale"
+  },
+  {
+    "description": "Placez 3 éliminations par tir à la tête avant minuit.",
+    "id": "bw-qd-027",
+    "mesure": "tirs_tete",
+    "objectif": 3,
+    "recompenseBw": 110,
+    "recompenseXp": 210,
+    "titre": "Ligne de mire"
+  },
+  {
+    "description": "Obtenez 4 tirs à la tête fatals lors de vos combats du jour.",
+    "id": "bw-qd-028",
+    "mesure": "tirs_tete",
+    "objectif": 4,
+    "recompenseBw": 125,
+    "recompenseXp": 230,
+    "titre": "Froid et précis"
+  },
+  {
+    "description": "Démontrez votre précision avec 5 tirs à la tête aujourd’hui.",
+    "id": "bw-qd-029",
+    "mesure": "tirs_tete",
+    "objectif": 5,
+    "recompenseBw": 135,
+    "recompenseXp": 250,
+    "titre": "Œil de hibou"
+  },
+  {
+    "description": "Alignez 6 tirs à la tête sur des ennemis armés.",
+    "id": "bw-qd-030",
+    "mesure": "tirs_tete",
+    "objectif": 6,
+    "recompenseBw": 150,
+    "recompenseXp": 270,
+    "titre": "Calibre maîtrisé"
+  },
+  {
+    "description": "Enchaînez 7 éliminations par tir à la tête aujourd’hui.",
+    "id": "bw-qd-031",
+    "mesure": "tirs_tete",
+    "objectif": 7,
+    "recompenseBw": 160,
+    "recompenseXp": 290,
+    "titre": "Tireur d’élite"
+  },
+  {
+    "description": "Réussissez 8 tirs à la tête avant la fin du jour.",
+    "id": "bw-qd-032",
+    "mesure": "tirs_tete",
+    "objectif": 8,
+    "recompenseBw": 175,
+    "recompenseXp": 310,
+    "titre": "Coup parfait"
+  },
+  {
+    "description": "Deux tirs précis à la tête remplissent cette quête.",
+    "id": "bw-qd-033",
+    "mesure": "tirs_tete",
+    "objectif": 2,
+    "recompenseBw": 100,
+    "recompenseXp": 190,
+    "titre": "Deux points nets"
+  },
+  {
+    "description": "Trois tirs à la tête confirmés sur la journée.",
+    "id": "bw-qd-034",
+    "mesure": "tirs_tete",
+    "objectif": 3,
+    "recompenseBw": 110,
+    "recompenseXp": 210,
+    "titre": "Trio de précision"
+  },
+  {
+    "description": "Quatre éliminations critiques à la tête aujourd’hui.",
+    "id": "bw-qd-035",
+    "mesure": "tirs_tete",
+    "objectif": 4,
+    "recompenseBw": 125,
+    "recompenseXp": 230,
+    "titre": "Quatre impacts hauts"
+  },
+  {
+    "description": "Cinq tirs à la tête nets sans trembler.",
+    "id": "bw-qd-036",
+    "mesure": "tirs_tete",
+    "objectif": 5,
+    "recompenseBw": 135,
+    "recompenseXp": 250,
+    "titre": "Cinq coups justes"
+  },
+  {
+    "description": "Six éliminations par tir à la tête au compteur du jour.",
+    "id": "bw-qd-037",
+    "mesure": "tirs_tete",
+    "objectif": 6,
+    "recompenseBw": 150,
+    "recompenseXp": 270,
+    "titre": "Optique réglée"
+  },
+  {
+    "description": "Sept tirs à la tête prouvent votre maîtrise de la visée.",
+    "id": "bw-qd-038",
+    "mesure": "tirs_tete",
+    "objectif": 7,
+    "recompenseBw": 160,
+    "recompenseXp": 290,
+    "titre": "Haute précision"
+  },
+  {
+    "description": "Prenez votre temps et signez 2 tirs à la tête aujourd’hui.",
+    "id": "bw-qd-039",
+    "mesure": "tirs_tete",
+    "objectif": 2,
+    "recompenseBw": 100,
+    "recompenseXp": 190,
+    "titre": "Focus absolu"
+  },
+  {
+    "description": "Surprenez vos cibles avec 3 tirs à la tête mortels.",
+    "id": "bw-qd-040",
+    "mesure": "tirs_tete",
+    "objectif": 3,
+    "recompenseBw": 110,
+    "recompenseXp": 210,
+    "titre": "Angle mort"
+  },
+  {
+    "description": "Maîtrisez le recul pour réussir 4 tirs à la tête.",
+    "id": "bw-qd-041",
+    "mesure": "tirs_tete",
+    "objectif": 4,
+    "recompenseBw": 125,
+    "recompenseXp": 230,
+    "titre": "Discipline de feu"
+  },
+  {
+    "description": "Économisez vos munitions : 5 éliminations à la tête.",
+    "id": "bw-qd-042",
+    "mesure": "tirs_tete",
+    "objectif": 5,
+    "recompenseBw": 135,
+    "recompenseXp": 250,
+    "titre": "Zéro gaspillage"
+  },
+  {
+    "description": "Faites mouche 6 fois à la tête sur le terrain.",
+    "id": "bw-qd-043",
+    "mesure": "tirs_tete",
+    "objectif": 6,
+    "recompenseBw": 150,
+    "recompenseXp": 270,
+    "titre": "Sniper d’Owl"
+  },
+  {
+    "description": "Maintenez le réticule stable pour 3 tirs à la tête.",
+    "id": "bw-qd-044",
+    "mesure": "tirs_tete",
+    "objectif": 3,
+    "recompenseBw": 110,
+    "recompenseXp": 210,
+    "titre": "Réticule d’acier"
+  },
+  {
+    "description": "Quatre tirs à la tête valident ce défi balistique.",
+    "id": "bw-qd-045",
+    "mesure": "tirs_tete",
+    "objectif": 4,
+    "recompenseBw": 125,
+    "recompenseXp": 230,
+    "titre": "Balistique fine"
+  },
+  {
+    "description": "Neutralisez 5 hostiles d’un tir décisif à la tête.",
+    "id": "bw-qd-046",
+    "mesure": "tirs_tete",
+    "objectif": 5,
+    "recompenseBw": 135,
+    "recompenseXp": 250,
+    "titre": "Cible prioritaire"
+  },
+  {
+    "description": "Six tirs à la tête au cœur des avenues et bâtiments.",
+    "id": "bw-qd-047",
+    "mesure": "tirs_tete",
+    "objectif": 6,
+    "recompenseBw": 150,
+    "recompenseXp": 270,
+    "titre": "Précision urbaine"
+  },
+  {
+    "description": "Deux éliminations critiques à la tête suffisent aujourd’hui.",
+    "id": "bw-qd-048",
+    "mesure": "tirs_tete",
+    "objectif": 2,
+    "recompenseBw": 100,
+    "recompenseXp": 190,
+    "titre": "Double impact"
+  },
+  {
+    "description": "Posez le point rouge et signez 4 tirs à la tête.",
+    "id": "bw-qd-049",
+    "mesure": "tirs_tete",
+    "objectif": 4,
+    "recompenseBw": 125,
+    "recompenseXp": 230,
+    "titre": "Point rouge"
+  },
+  {
+    "description": "Huit tirs à la tête fatals avant minuit : l’élite du jour.",
+    "id": "bw-qd-050",
+    "mesure": "tirs_tete",
+    "objectif": 8,
+    "recompenseBw": 175,
+    "recompenseXp": 310,
+    "titre": "Couronne du tireur"
+  },
+  {
+    "description": "Terminez victorieusement 1 fusillade dans les rues de Blackowl.",
+    "id": "bw-qd-051",
+    "mesure": "fusillades_resolues",
+    "objectif": 1,
+    "recompenseBw": 95,
+    "recompenseXp": 190,
+    "titre": "Échauffourée maîtrisée"
+  },
+  {
+    "description": "Résolvez 2 fusillades dynamiques en monde ouvert aujourd’hui.",
+    "id": "bw-qd-052",
+    "mesure": "fusillades_resolues",
+    "objectif": 2,
+    "recompenseBw": 130,
+    "recompenseXp": 240,
+    "titre": "Deux feux éteints"
+  },
+  {
+    "description": "Remportez 3 fusillades dans les quartiers de Blackowl.",
+    "id": "bw-qd-053",
+    "mesure": "fusillades_resolues",
+    "objectif": 3,
+    "recompenseBw": 160,
+    "recompenseXp": 290,
+    "titre": "Triple intervention"
+  },
+  {
+    "description": "Clôturez 4 fusillades victorieuses avant minuit.",
+    "id": "bw-qd-054",
+    "mesure": "fusillades_resolues",
+    "objectif": 4,
+    "recompenseBw": 190,
+    "recompenseXp": 340,
+    "titre": "Pacificateur du jour"
+  },
+  {
+    "description": "Répondez à une alerte et remportez 1 fusillade.",
+    "id": "bw-qd-055",
+    "mesure": "fusillades_resolues",
+    "objectif": 1,
+    "recompenseBw": 95,
+    "recompenseXp": 190,
+    "titre": "Alerte de secteur"
+  },
+  {
+    "description": "Sortez indemne et vainqueur de 2 fusillades aujourd’hui.",
+    "id": "bw-qd-056",
+    "mesure": "fusillades_resolues",
+    "objectif": 2,
+    "recompenseBw": 130,
+    "recompenseXp": 240,
+    "titre": "Feu croisé"
+  },
+  {
+    "description": "Sécurisez le périmètre lors de 3 fusillades urbaines.",
+    "id": "bw-qd-057",
+    "mesure": "fusillades_resolues",
+    "objectif": 3,
+    "recompenseBw": 160,
+    "recompenseXp": 290,
+    "titre": "Rue sécurisée"
+  },
+  {
+    "description": "Enchaînez 4 victoires en fusillade dans Blackowl.",
+    "id": "bw-qd-058",
+    "mesure": "fusillades_resolues",
+    "objectif": 4,
+    "recompenseBw": 190,
+    "recompenseXp": 340,
+    "titre": "Gardien de quartier"
+  },
+  {
+    "description": "Ne reculez pas : gagnez 1 fusillade dans BlackWorld.",
+    "id": "bw-qd-059",
+    "mesure": "fusillades_resolues",
+    "objectif": 1,
+    "recompenseBw": 95,
+    "recompenseXp": 190,
+    "titre": "Première étincelle"
+  },
+  {
+    "description": "Deux fusillades réglées avec succès dans la journée.",
+    "id": "bw-qd-060",
+    "mesure": "fusillades_resolues",
+    "objectif": 2,
+    "recompenseBw": 130,
+    "recompenseXp": 240,
+    "titre": "Double riposte"
+  },
+  {
+    "description": "Éteignez 3 foyers de fusillade sur la carte ouverte.",
+    "id": "bw-qd-061",
+    "mesure": "fusillades_resolues",
+    "objectif": 3,
+    "recompenseBw": 160,
+    "recompenseXp": 290,
+    "titre": "Trois foyers calmes"
+  },
+  {
+    "description": "Dominez 4 affrontements spontanés dans Blackowl.",
+    "id": "bw-qd-062",
+    "mesure": "fusillades_resolues",
+    "objectif": 4,
+    "recompenseBw": 190,
+    "recompenseXp": 340,
+    "titre": "Maître du pavé"
+  },
+  {
+    "description": "Mettez fin à 1 fusillade hostile aujourd’hui.",
+    "id": "bw-qd-063",
+    "mesure": "fusillades_resolues",
+    "objectif": 1,
+    "recompenseBw": 95,
+    "recompenseXp": 190,
+    "titre": "Coup d’arrêt"
+  },
+  {
+    "description": "Traversez Blackowl et remportez 2 fusillades.",
+    "id": "bw-qd-064",
+    "mesure": "fusillades_resolues",
+    "objectif": 2,
+    "recompenseBw": 130,
+    "recompenseXp": 240,
+    "titre": "Patrouille musclée"
+  },
+  {
+    "description": "Survivez et triomphez lors de 3 fusillades dynamiques.",
+    "id": "bw-qd-065",
+    "mesure": "fusillades_resolues",
+    "objectif": 3,
+    "recompenseBw": 160,
+    "recompenseXp": 290,
+    "titre": "Brise-embuscade"
+  },
+  {
+    "description": "Soutenez le quartier en remportant 1 fusillade.",
+    "id": "bw-qd-066",
+    "mesure": "fusillades_resolues",
+    "objectif": 1,
+    "recompenseBw": 95,
+    "recompenseXp": 190,
+    "titre": "Défense active"
+  },
+  {
+    "description": "Intervenez sur 2 fusillades et neutralisez la menace.",
+    "id": "bw-qd-067",
+    "mesure": "fusillades_resolues",
+    "objectif": 2,
+    "recompenseBw": 130,
+    "recompenseXp": 240,
+    "titre": "Deux appels d’urgence"
+  },
+  {
+    "description": "Rendez 3 zones sûres après autant de fusillades.",
+    "id": "bw-qd-068",
+    "mesure": "fusillades_resolues",
+    "objectif": 3,
+    "recompenseBw": 160,
+    "recompenseXp": 290,
+    "titre": "Trois secteurs sauvés"
+  },
+  {
+    "description": "Remportez 2 fusillades intenses en monde ouvert.",
+    "id": "bw-qd-069",
+    "mesure": "fusillades_resolues",
+    "objectif": 2,
+    "recompenseBw": 130,
+    "recompenseXp": 240,
+    "titre": "Choc urbain"
+  },
+  {
+    "description": "Gardez votre sang-froid sur 3 fusillades victorieuses.",
+    "id": "bw-qd-070",
+    "mesure": "fusillades_resolues",
+    "objectif": 3,
+    "recompenseBw": 160,
+    "recompenseXp": 290,
+    "titre": "Sous pression"
+  },
+  {
+    "description": "Une fusillade remportée dans Blackowl valide ce contrat.",
+    "id": "bw-qd-071",
+    "mesure": "fusillades_resolues",
+    "objectif": 1,
+    "recompenseBw": 95,
+    "recompenseXp": 190,
+    "titre": "Intervention d’Owl"
+  },
+  {
+    "description": "Gagnez 2 fusillades dans les quartiers de votre choix.",
+    "id": "bw-qd-072",
+    "mesure": "fusillades_resolues",
+    "objectif": 2,
+    "recompenseBw": 130,
+    "recompenseXp": 240,
+    "titre": "Double victoire locale"
+  },
+  {
+    "description": "Trois fusillades remportées sur une seule journée.",
+    "id": "bw-qd-073",
+    "mesure": "fusillades_resolues",
+    "objectif": 3,
+    "recompenseBw": 160,
+    "recompenseXp": 290,
+    "titre": "Trio de terrain"
+  },
+  {
+    "description": "Sortez triomphant de 4 fusillades avant minuit.",
+    "id": "bw-qd-074",
+    "mesure": "fusillades_resolues",
+    "objectif": 4,
+    "recompenseBw": 190,
+    "recompenseXp": 340,
+    "titre": "Pluie de douilles"
+  },
+  {
+    "description": "Restez debout à la fin de 2 fusillades dans Blackowl.",
+    "id": "bw-qd-075",
+    "mesure": "fusillades_resolues",
+    "objectif": 2,
+    "recompenseBw": 130,
+    "recompenseXp": 240,
+    "titre": "Dernier debout"
+  },
+  {
+    "description": "Réussissez 1 évènement temporaire déclenché par une fusillade.",
+    "id": "bw-qd-076",
+    "mesure": "evenements_reussis",
+    "objectif": 1,
+    "recompenseBw": 105,
+    "recompenseXp": 210,
+    "titre": "Évènement éclair"
+  },
+  {
+    "description": "Validez 2 évènements temporaires dans Blackowl aujourd’hui.",
+    "id": "bw-qd-077",
+    "mesure": "evenements_reussis",
+    "objectif": 2,
+    "recompenseBw": 140,
+    "recompenseXp": 270,
+    "titre": "Double opportunité"
+  },
+  {
+    "description": "Accomplissez 3 évènements temporaires avant la fin du jour.",
+    "id": "bw-qd-078",
+    "mesure": "evenements_reussis",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 330,
+    "titre": "Triplé dynamique"
+  },
+  {
+    "description": "Répondez à 1 évènement d’urgence temporaire avec succès.",
+    "id": "bw-qd-079",
+    "mesure": "evenements_reussis",
+    "objectif": 1,
+    "recompenseBw": 105,
+    "recompenseXp": 210,
+    "titre": "Urgence résolue"
+  },
+  {
+    "description": "Menez à bien 2 évènements temporaires de quartier.",
+    "id": "bw-qd-080",
+    "mesure": "evenements_reussis",
+    "objectif": 2,
+    "recompenseBw": 140,
+    "recompenseXp": 270,
+    "titre": "Deux primes encaissées"
+  },
+  {
+    "description": "Complétez 3 évènements chronométrés dans BlackWorld.",
+    "id": "bw-qd-081",
+    "mesure": "evenements_reussis",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 330,
+    "titre": "Trois contrats express"
+  },
+  {
+    "description": "Bouclez 1 évènement temporaire avant la fin du chrono.",
+    "id": "bw-qd-082",
+    "mesure": "evenements_reussis",
+    "objectif": 1,
+    "recompenseBw": 105,
+    "recompenseXp": 210,
+    "titre": "Réactivité maximale"
+  },
+  {
+    "description": "Battez le chrono sur 2 évènements temporaires.",
+    "id": "bw-qd-083",
+    "mesure": "evenements_reussis",
+    "objectif": 2,
+    "recompenseBw": 140,
+    "recompenseXp": 270,
+    "titre": "Sous le chronomètre"
+  },
+  {
+    "description": "Triomphez de 3 évènements temporaires aujourd’hui.",
+    "id": "bw-qd-084",
+    "mesure": "evenements_reussis",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 330,
+    "titre": "Sans perdre une seconde"
+  },
+  {
+    "description": "Réussissez 1 évènement de protection ou d’embuscade.",
+    "id": "bw-qd-085",
+    "mesure": "evenements_reussis",
+    "objectif": 1,
+    "recompenseBw": 105,
+    "recompenseXp": 210,
+    "titre": "Sauvetage express"
+  },
+  {
+    "description": "Accomplissez 2 évènements de fusillade sur la journée.",
+    "id": "bw-qd-086",
+    "mesure": "evenements_reussis",
+    "objectif": 2,
+    "recompenseBw": 140,
+    "recompenseXp": 270,
+    "titre": "Double sauvetage"
+  },
+  {
+    "description": "Enchaînez 3 succès d’évènements temporaires.",
+    "id": "bw-qd-087",
+    "mesure": "evenements_reussis",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 330,
+    "titre": "Héros de Blackowl"
+  },
+  {
+    "description": "Transformez une fusillade en victoire sur 1 évènement.",
+    "id": "bw-qd-088",
+    "mesure": "evenements_reussis",
+    "objectif": 1,
+    "recompenseBw": 105,
+    "recompenseXp": 210,
+    "titre": "Mission imprévue"
+  },
+  {
+    "description": "Maîtrisez 2 évènements imprévus dans les rues.",
+    "id": "bw-qd-089",
+    "mesure": "evenements_reussis",
+    "objectif": 2,
+    "recompenseBw": 140,
+    "recompenseXp": 270,
+    "titre": "Deux imprévus gérés"
+  },
+  {
+    "description": "Ne manquez rien : 3 évènements réussis aujourd’hui.",
+    "id": "bw-qd-090",
+    "mesure": "evenements_reussis",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 330,
+    "titre": "Triple réactivité"
+  },
+  {
+    "description": "Suivez la balise et validez 1 évènement temporaire.",
+    "id": "bw-qd-091",
+    "mesure": "evenements_reussis",
+    "objectif": 1,
+    "recompenseBw": 105,
+    "recompenseXp": 210,
+    "titre": "Signal prioritaire"
+  },
+  {
+    "description": "Couvrez 2 balises d’évènement temporaire aujourd’hui.",
+    "id": "bw-qd-092",
+    "mesure": "evenements_reussis",
+    "objectif": 2,
+    "recompenseBw": 140,
+    "recompenseXp": 270,
+    "titre": "Deux balises validées"
+  },
+  {
+    "description": "Sécurisez 3 évènements temporaires dans Blackowl.",
+    "id": "bw-qd-093",
+    "mesure": "evenements_reussis",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 330,
+    "titre": "Trois balises gagnées"
+  },
+  {
+    "description": "Remportez 1 évènement de terrain aujourd’hui.",
+    "id": "bw-qd-094",
+    "mesure": "evenements_reussis",
+    "objectif": 1,
+    "recompenseBw": 105,
+    "recompenseXp": 210,
+    "titre": "Prime sur cible"
+  },
+  {
+    "description": "Deux évènements de fusillade accomplis avant minuit.",
+    "id": "bw-qd-095",
+    "mesure": "evenements_reussis",
+    "objectif": 2,
+    "recompenseBw": 140,
+    "recompenseXp": 270,
+    "titre": "Chasseur d’évènements"
+  },
+  {
+    "description": "Trois évènements temporaires bouclés dans les temps.",
+    "id": "bw-qd-096",
+    "mesure": "evenements_reussis",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 330,
+    "titre": "Maître du tempo"
+  },
+  {
+    "description": "Une seule alerte temporaire réussie suffit ici.",
+    "id": "bw-qd-097",
+    "mesure": "evenements_reussis",
+    "objectif": 1,
+    "recompenseBw": 105,
+    "recompenseXp": 210,
+    "titre": "Alerte maîtrisée"
+  },
+  {
+    "description": "Deux évènements temporaires terminés avec brio.",
+    "id": "bw-qd-098",
+    "mesure": "evenements_reussis",
+    "objectif": 2,
+    "recompenseBw": 140,
+    "recompenseXp": 270,
+    "titre": "Deux interventions nettes"
+  },
+  {
+    "description": "Relevez et gagnez 3 évènements temporaires du jour.",
+    "id": "bw-qd-099",
+    "mesure": "evenements_reussis",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 330,
+    "titre": "Trois défis relevés"
+  },
+  {
+    "description": "Profitez des fusillades pour réussir 2 évènements.",
+    "id": "bw-qd-100",
+    "mesure": "evenements_reussis",
+    "objectif": 2,
+    "recompenseBw": 140,
+    "recompenseXp": 270,
+    "titre": "Opportuniste tactique"
+  },
+  {
+    "description": "Traversez 2 quartiers différents de Blackowl aujourd’hui.",
+    "id": "bw-qd-101",
+    "mesure": "quartiers_visites",
+    "objectif": 2,
+    "recompenseBw": 90,
+    "recompenseXp": 170,
+    "titre": "Promenade à Blackowl"
+  },
+  {
+    "description": "Visitez 3 quartiers distincts de la métropole.",
+    "id": "bw-qd-102",
+    "mesure": "quartiers_visites",
+    "objectif": 3,
+    "recompenseBw": 110,
+    "recompenseXp": 200,
+    "titre": "Trio d’ambiances"
+  },
+  {
+    "description": "Explorez 4 des 6 quartiers de Blackowl dans la journée.",
+    "id": "bw-qd-103",
+    "mesure": "quartiers_visites",
+    "objectif": 4,
+    "recompenseBw": 130,
+    "recompenseXp": 230,
+    "titre": "Quatre horizons"
+  },
+  {
+    "description": "Parcourez 5 quartiers différents avant minuit.",
+    "id": "bw-qd-104",
+    "mesure": "quartiers_visites",
+    "objectif": 5,
+    "recompenseBw": 145,
+    "recompenseXp": 260,
+    "titre": "Presque toute la ville"
+  },
+  {
+    "description": "Visitez les 6 quartiers de Blackowl en une journée.",
+    "id": "bw-qd-105",
+    "mesure": "quartiers_visites",
+    "objectif": 6,
+    "recompenseBw": 165,
+    "recompenseXp": 290,
+    "titre": "Grand tour de Blackowl"
+  },
+  {
+    "description": "Quittez le centre Owl pour explorer au moins 2 quartiers.",
+    "id": "bw-qd-106",
+    "mesure": "quartiers_visites",
+    "objectif": 2,
+    "recompenseBw": 90,
+    "recompenseXp": 170,
+    "titre": "Sortie d’Owl"
+  },
+  {
+    "description": "Faites étape dans 3 quartiers variés de la ville.",
+    "id": "bw-qd-107",
+    "mesure": "quartiers_visites",
+    "objectif": 3,
+    "recompenseBw": 110,
+    "recompenseXp": 200,
+    "titre": "Cap périphérique"
+  },
+  {
+    "description": "Parcourez 4 environnements distincts de Blackowl.",
+    "id": "bw-qd-108",
+    "mesure": "quartiers_visites",
+    "objectif": 4,
+    "recompenseBw": 130,
+    "recompenseXp": 230,
+    "titre": "Entre glace et feu"
+  },
+  {
+    "description": "Posez le pied dans 5 quartiers différents aujourd’hui.",
+    "id": "bw-qd-109",
+    "mesure": "quartiers_visites",
+    "objectif": 5,
+    "recompenseBw": 145,
+    "recompenseXp": 260,
+    "titre": "Nomade urbain"
+  },
+  {
+    "description": "Couvrez les 6 environnements de Blackowl sans exception.",
+    "id": "bw-qd-110",
+    "mesure": "quartiers_visites",
+    "objectif": 6,
+    "recompenseBw": 165,
+    "recompenseXp": 290,
+    "titre": "Cartographe intégral"
+  },
+  {
+    "description": "Reconnaissance rapide sur 2 quartiers de Blackowl.",
+    "id": "bw-qd-111",
+    "mesure": "quartiers_visites",
+    "objectif": 2,
+    "recompenseBw": 90,
+    "recompenseXp": 170,
+    "titre": "Deux secteurs reconnus"
+  },
+  {
+    "description": "Franchissez les limites de 3 quartiers différents.",
+    "id": "bw-qd-112",
+    "mesure": "quartiers_visites",
+    "objectif": 3,
+    "recompenseBw": 110,
+    "recompenseXp": 200,
+    "titre": "Trois frontières"
+  },
+  {
+    "description": "Traversez 4 atmosphères urbaines aujourd’hui.",
+    "id": "bw-qd-113",
+    "mesure": "quartiers_visites",
+    "objectif": 4,
+    "recompenseBw": 130,
+    "recompenseXp": 230,
+    "titre": "Quatre climats"
+  },
+  {
+    "description": "Inspectez 5 des 6 quartiers de la métropole.",
+    "id": "bw-qd-114",
+    "mesure": "quartiers_visites",
+    "objectif": 5,
+    "recompenseBw": 145,
+    "recompenseXp": 260,
+    "titre": "Cinq territoires"
+  },
+  {
+    "description": "Visitez Owl, Sylva, Givremur, Braise, Port-Aigue et Apex-Chantier.",
+    "id": "bw-qd-115",
+    "mesure": "quartiers_visites",
+    "objectif": 6,
+    "recompenseBw": 165,
+    "recompenseXp": 290,
+    "titre": "Tour complet des six"
+  },
+  {
+    "description": "Reliez 2 quartiers de Blackowl à pied.",
+    "id": "bw-qd-116",
+    "mesure": "quartiers_visites",
+    "objectif": 2,
+    "recompenseBw": 90,
+    "recompenseXp": 170,
+    "titre": "Ronde inter-quartiers"
+  },
+  {
+    "description": "Tracez un itinéraire passant par 3 quartiers.",
+    "id": "bw-qd-117",
+    "mesure": "quartiers_visites",
+    "objectif": 3,
+    "recompenseBw": 110,
+    "recompenseXp": 200,
+    "titre": "Itinéraire tactique"
+  },
+  {
+    "description": "Couvrez 4 quartiers distincts lors de vos déplacements.",
+    "id": "bw-qd-118",
+    "mesure": "quartiers_visites",
+    "objectif": 4,
+    "recompenseBw": 130,
+    "recompenseXp": 230,
+    "titre": "Expédition métropolitaine"
+  },
+  {
+    "description": "Poussez votre patrouille à travers 5 quartiers.",
+    "id": "bw-qd-119",
+    "mesure": "quartiers_visites",
+    "objectif": 5,
+    "recompenseBw": 145,
+    "recompenseXp": 260,
+    "titre": "Patrouille longue portée"
+  },
+  {
+    "description": "Faites le tour complet des 6 quartiers aujourd’hui.",
+    "id": "bw-qd-120",
+    "mesure": "quartiers_visites",
+    "objectif": 6,
+    "recompenseBw": 165,
+    "recompenseXp": 290,
+    "titre": "Souverain de Blackowl"
+  },
+  {
+    "description": "Passez d’un quartier à un autre : 2 quartiers visités.",
+    "id": "bw-qd-121",
+    "mesure": "quartiers_visites",
+    "objectif": 2,
+    "recompenseBw": 90,
+    "recompenseXp": 170,
+    "titre": "Double ambiance"
+  },
+  {
+    "description": "Trois quartiers reconnus au compteur du jour.",
+    "id": "bw-qd-122",
+    "mesure": "quartiers_visites",
+    "objectif": 3,
+    "recompenseBw": 110,
+    "recompenseXp": 200,
+    "titre": "Triple reconnaissance"
+  },
+  {
+    "description": "Quatre quartiers explorés avant la fin de la journée.",
+    "id": "bw-qd-123",
+    "mesure": "quartiers_visites",
+    "objectif": 4,
+    "recompenseBw": 130,
+    "recompenseXp": 230,
+    "titre": "Quatre points cardinaux"
+  },
+  {
+    "description": "Balayez cinq quartiers distincts de la carte ouverte.",
+    "id": "bw-qd-124",
+    "mesure": "quartiers_visites",
+    "objectif": 5,
+    "recompenseBw": 145,
+    "recompenseXp": 260,
+    "titre": "Cinq zones balayées"
+  },
+  {
+    "description": "Explorez les six visages de Blackowl aujourd’hui.",
+    "id": "bw-qd-125",
+    "mesure": "quartiers_visites",
+    "objectif": 6,
+    "recompenseBw": 165,
+    "recompenseXp": 290,
+    "titre": "Voyageur des six mondes"
+  },
+  {
+    "description": "Entrez et visitez 2 bâtiments différents dans Blackowl.",
+    "id": "bw-qd-126",
+    "mesure": "batiments_explores",
+    "objectif": 2,
+    "recompenseBw": 95,
+    "recompenseXp": 180,
+    "titre": "Portes ouvertes"
+  },
+  {
+    "description": "Explorez l’intérieur de 3 bâtiments aujourd’hui.",
+    "id": "bw-qd-127",
+    "mesure": "batiments_explores",
+    "objectif": 3,
+    "recompenseBw": 110,
+    "recompenseXp": 205,
+    "titre": "Curiosité urbaine"
+  },
+  {
+    "description": "Visitez 4 bâtiments distincts (boutiques, bureaux, restos…).",
+    "id": "bw-qd-128",
+    "mesure": "batiments_explores",
+    "objectif": 4,
+    "recompenseBw": 125,
+    "recompenseXp": 230,
+    "titre": "Architecture vivante"
+  },
+  {
+    "description": "Inspectez l’intérieur de 5 édifices de Blackowl.",
+    "id": "bw-qd-129",
+    "mesure": "batiments_explores",
+    "objectif": 5,
+    "recompenseBw": 140,
+    "recompenseXp": 255,
+    "titre": "Inspecteur de terrain"
+  },
+  {
+    "description": "Franchissez le seuil de 6 bâtiments visitables aujourd’hui.",
+    "id": "bw-qd-130",
+    "mesure": "batiments_explores",
+    "objectif": 6,
+    "recompenseBw": 160,
+    "recompenseXp": 280,
+    "titre": "Passe-partout"
+  },
+  {
+    "description": "Visitez 7 bâtiments différents dans la métropole.",
+    "id": "bw-qd-131",
+    "mesure": "batiments_explores",
+    "objectif": 7,
+    "recompenseBw": 175,
+    "recompenseXp": 305,
+    "titre": "Exploration totale"
+  },
+  {
+    "description": "Visitez 2 lieux couverts ou commerces de la ville.",
+    "id": "bw-qd-132",
+    "mesure": "batiments_explores",
+    "objectif": 2,
+    "recompenseBw": 95,
+    "recompenseXp": 180,
+    "titre": "Tour des commerces"
+  },
+  {
+    "description": "Pénétrez dans 3 bâtiments visitables avant minuit.",
+    "id": "bw-qd-133",
+    "mesure": "batiments_explores",
+    "objectif": 3,
+    "recompenseBw": 110,
+    "recompenseXp": 205,
+    "titre": "Trois intérieurs"
+  },
+  {
+    "description": "Découvrez 4 adresses accessibles à travers les quartiers.",
+    "id": "bw-qd-134",
+    "mesure": "batiments_explores",
+    "objectif": 4,
+    "recompenseBw": 125,
+    "recompenseXp": 230,
+    "titre": "Quatre adresses"
+  },
+  {
+    "description": "Passez par 5 bâtiments emblématiques de Blackowl.",
+    "id": "bw-qd-135",
+    "mesure": "batiments_explores",
+    "objectif": 5,
+    "recompenseBw": 140,
+    "recompenseXp": 255,
+    "titre": "Cinq lieux clés"
+  },
+  {
+    "description": "Explorez 6 intérieurs variés (cinéma, chantier, bureaux…).",
+    "id": "bw-qd-136",
+    "mesure": "batiments_explores",
+    "objectif": 6,
+    "recompenseBw": 160,
+    "recompenseXp": 280,
+    "titre": "Six visites guidées"
+  },
+  {
+    "description": "Sept bâtiments visités sur la journée.",
+    "id": "bw-qd-137",
+    "mesure": "batiments_explores",
+    "objectif": 7,
+    "recompenseBw": 175,
+    "recompenseXp": 305,
+    "titre": "Sept seuils franchis"
+  },
+  {
+    "description": "Effectuez un repérage dans 2 bâtiments de Blackowl.",
+    "id": "bw-qd-138",
+    "mesure": "batiments_explores",
+    "objectif": 2,
+    "recompenseBw": 95,
+    "recompenseXp": 180,
+    "titre": "Repérage intérieur"
+  },
+  {
+    "description": "Visitez 3 structures accessibles au public.",
+    "id": "bw-qd-139",
+    "mesure": "batiments_explores",
+    "objectif": 3,
+    "recompenseBw": 110,
+    "recompenseXp": 205,
+    "titre": "Abri et commerce"
+  },
+  {
+    "description": "Explorez 4 édifices aux fonctions différentes.",
+    "id": "bw-qd-140",
+    "mesure": "batiments_explores",
+    "objectif": 4,
+    "recompenseBw": 125,
+    "recompenseXp": 230,
+    "titre": "De la boutique au chantier"
+  },
+  {
+    "description": "Parcourez l’intérieur de 5 bâtiments ouverts.",
+    "id": "bw-qd-141",
+    "mesure": "batiments_explores",
+    "objectif": 5,
+    "recompenseBw": 140,
+    "recompenseXp": 255,
+    "titre": "Cinq étages et halls"
+  },
+  {
+    "description": "Entrez dans 6 bâtiments distincts aujourd’hui.",
+    "id": "bw-qd-142",
+    "mesure": "batiments_explores",
+    "objectif": 6,
+    "recompenseBw": 160,
+    "recompenseXp": 280,
+    "titre": "Six enseignes"
+  },
+  {
+    "description": "Visitez 7 édifices de Blackowl en une seule journée.",
+    "id": "bw-qd-143",
+    "mesure": "batiments_explores",
+    "objectif": 7,
+    "recompenseBw": 175,
+    "recompenseXp": 305,
+    "titre": "Guide architectural"
+  },
+  {
+    "description": "Entrez dans 2 bâtiments pendant votre sortie.",
+    "id": "bw-qd-144",
+    "mesure": "batiments_explores",
+    "objectif": 2,
+    "recompenseBw": 95,
+    "recompenseXp": 180,
+    "titre": "Pause en intérieur"
+  },
+  {
+    "description": "Trois bâtiments explorés suffisent pour cette quête.",
+    "id": "bw-qd-145",
+    "mesure": "batiments_explores",
+    "objectif": 3,
+    "recompenseBw": 110,
+    "recompenseXp": 205,
+    "titre": "Triple visite"
+  },
+  {
+    "description": "Vérifiez l’intérieur de 4 bâtiments de la ville.",
+    "id": "bw-qd-146",
+    "mesure": "batiments_explores",
+    "objectif": 4,
+    "recompenseBw": 125,
+    "recompenseXp": 230,
+    "titre": "Quartier à la loupe"
+  },
+  {
+    "description": "Poussez la porte de 5 bâtiments visitables.",
+    "id": "bw-qd-147",
+    "mesure": "batiments_explores",
+    "objectif": 5,
+    "recompenseBw": 140,
+    "recompenseXp": 255,
+    "titre": "Cinq portes poussées"
+  },
+  {
+    "description": "Explorez 6 intérieurs distincts sur la carte ouverte.",
+    "id": "bw-qd-148",
+    "mesure": "batiments_explores",
+    "objectif": 6,
+    "recompenseBw": 160,
+    "recompenseXp": 280,
+    "titre": "Six lieux explorés"
+  },
+  {
+    "description": "Sept bâtiments visités avant la fin du jour.",
+    "id": "bw-qd-149",
+    "mesure": "batiments_explores",
+    "objectif": 7,
+    "recompenseBw": 175,
+    "recompenseXp": 305,
+    "titre": "Grand explorateur"
+  },
+  {
+    "description": "Inspectez 3 bâtiments stratégiques de Blackowl.",
+    "id": "bw-qd-150",
+    "mesure": "batiments_explores",
+    "objectif": 3,
+    "recompenseBw": 110,
+    "recompenseXp": 205,
+    "titre": "Visite de contrôle"
+  },
+  {
+    "description": "Discutez avec 2 citoyens via les dialogues à double choix.",
+    "id": "bw-qd-151",
+    "mesure": "dialogues_citoyens",
+    "objectif": 2,
+    "recompenseBw": 95,
+    "recompenseXp": 178,
+    "titre": "À l’écoute d’Owl"
+  },
+  {
+    "description": "Menez 3 discussions à choix avec des habitants de Blackowl.",
+    "id": "bw-qd-152",
+    "mesure": "dialogues_citoyens",
+    "objectif": 3,
+    "recompenseBw": 115,
+    "recompenseXp": 206,
+    "titre": "Voix des rues"
+  },
+  {
+    "description": "Échangez avec 4 citoyens au fil de votre exploration.",
+    "id": "bw-qd-153",
+    "mesure": "dialogues_citoyens",
+    "objectif": 4,
+    "recompenseBw": 130,
+    "recompenseXp": 234,
+    "titre": "Diplomate urbain"
+  },
+  {
+    "description": "Complétez 5 dialogues à double choix aujourd’hui.",
+    "id": "bw-qd-154",
+    "mesure": "dialogues_citoyens",
+    "objectif": 5,
+    "recompenseBw": 150,
+    "recompenseXp": 262,
+    "titre": "Réseau local"
+  },
+  {
+    "description": "Parlez à 6 citoyens différents dans les quartiers.",
+    "id": "bw-qd-155",
+    "mesure": "dialogues_citoyens",
+    "objectif": 6,
+    "recompenseBw": 165,
+    "recompenseXp": 290,
+    "titre": "Proche du peuple"
+  },
+  {
+    "description": "Prenez le temps de répondre à 2 citoyens.",
+    "id": "bw-qd-156",
+    "mesure": "dialogues_citoyens",
+    "objectif": 2,
+    "recompenseBw": 95,
+    "recompenseXp": 178,
+    "titre": "Deux conversations"
+  },
+  {
+    "description": "Recueillez 3 témoignages en parlant aux habitants.",
+    "id": "bw-qd-157",
+    "mesure": "dialogues_citoyens",
+    "objectif": 3,
+    "recompenseBw": 115,
+    "recompenseXp": 206,
+    "titre": "Trois témoignages"
+  },
+  {
+    "description": "Tranchez 4 dialogues citoyens à double choix.",
+    "id": "bw-qd-158",
+    "mesure": "dialogues_citoyens",
+    "objectif": 4,
+    "recompenseBw": 130,
+    "recompenseXp": 234,
+    "titre": "Quatre choix posés"
+  },
+  {
+    "description": "Faites 5 rencontres interactives dans Blackowl.",
+    "id": "bw-qd-159",
+    "mesure": "dialogues_citoyens",
+    "objectif": 5,
+    "recompenseBw": 150,
+    "recompenseXp": 262,
+    "titre": "Cinq rencontres"
+  },
+  {
+    "description": "Complétez 6 discussions citoyennes avant minuit.",
+    "id": "bw-qd-160",
+    "mesure": "dialogues_citoyens",
+    "objectif": 6,
+    "recompenseBw": 165,
+    "recompenseXp": 290,
+    "titre": "Six échanges clés"
+  },
+  {
+    "description": "Parlez à 2 passants pour prendre le pouls de la ville.",
+    "id": "bw-qd-161",
+    "mesure": "dialogues_citoyens",
+    "objectif": 2,
+    "recompenseBw": 95,
+    "recompenseXp": 178,
+    "titre": "Rumeur de quartier"
+  },
+  {
+    "description": "Établissez le contact avec 3 citoyens aujourd’hui.",
+    "id": "bw-qd-162",
+    "mesure": "dialogues_citoyens",
+    "objectif": 3,
+    "recompenseBw": 115,
+    "recompenseXp": 206,
+    "titre": "Trio de contacts"
+  },
+  {
+    "description": "Écoutez et répondez à 4 habitants de Blackowl.",
+    "id": "bw-qd-163",
+    "mesure": "dialogues_citoyens",
+    "objectif": 4,
+    "recompenseBw": 130,
+    "recompenseXp": 234,
+    "titre": "Quatre voix entendues"
+  },
+  {
+    "description": "Engagez 5 conversations à choix dans la métropole.",
+    "id": "bw-qd-164",
+    "mesure": "dialogues_citoyens",
+    "objectif": 5,
+    "recompenseBw": 150,
+    "recompenseXp": 262,
+    "titre": "Cinq alliés potentiels"
+  },
+  {
+    "description": "Six discussions citoyennes bouclées aujourd’hui.",
+    "id": "bw-qd-165",
+    "mesure": "dialogues_citoyens",
+    "objectif": 6,
+    "recompenseBw": 165,
+    "recompenseXp": 290,
+    "titre": "Six dialogues menés"
+  },
+  {
+    "description": "Discutez avec 2 citoyens en appuyant sur Interagir.",
+    "id": "bw-qd-166",
+    "mesure": "dialogues_citoyens",
+    "objectif": 2,
+    "recompenseBw": 95,
+    "recompenseXp": 178,
+    "titre": "Premier lien"
+  },
+  {
+    "description": "Enrichissez vos renseignements via 3 dialogues.",
+    "id": "bw-qd-167",
+    "mesure": "dialogues_citoyens",
+    "objectif": 3,
+    "recompenseBw": 115,
+    "recompenseXp": 206,
+    "titre": "Carnet de contacts"
+  },
+  {
+    "description": "Prenez 4 décisions lors de discussions citoyennes.",
+    "id": "bw-qd-168",
+    "mesure": "dialogues_citoyens",
+    "objectif": 4,
+    "recompenseBw": 130,
+    "recompenseXp": 234,
+    "titre": "Arbitre des rues"
+  },
+  {
+    "description": "Menez 5 dialogues à leur conclusion aujourd’hui.",
+    "id": "bw-qd-169",
+    "mesure": "dialogues_citoyens",
+    "objectif": 5,
+    "recompenseBw": 150,
+    "recompenseXp": 262,
+    "titre": "Cinq conseils échangés"
+  },
+  {
+    "description": "Parlez à 6 habitants répartis dans Blackowl.",
+    "id": "bw-qd-170",
+    "mesure": "dialogues_citoyens",
+    "objectif": 6,
+    "recompenseBw": 165,
+    "recompenseXp": 290,
+    "titre": "Ambassadeur d’Owl"
+  },
+  {
+    "description": "Deux dialogues terminés valident cette quête.",
+    "id": "bw-qd-171",
+    "mesure": "dialogues_citoyens",
+    "objectif": 2,
+    "recompenseBw": 95,
+    "recompenseXp": 178,
+    "titre": "Deux avis recueillis"
+  },
+  {
+    "description": "Faites 3 choix de dialogue avec les citoyens.",
+    "id": "bw-qd-172",
+    "mesure": "dialogues_citoyens",
+    "objectif": 3,
+    "recompenseBw": 115,
+    "recompenseXp": 206,
+    "titre": "Trois décisions"
+  },
+  {
+    "description": "Terminez 4 conversations interactives aujourd’hui.",
+    "id": "bw-qd-173",
+    "mesure": "dialogues_citoyens",
+    "objectif": 4,
+    "recompenseBw": 130,
+    "recompenseXp": 234,
+    "titre": "Quatre entretiens"
+  },
+  {
+    "description": "Cinq discussions citoyennes menées à terme.",
+    "id": "bw-qd-174",
+    "mesure": "dialogues_citoyens",
+    "objectif": 5,
+    "recompenseBw": 150,
+    "recompenseXp": 262,
+    "titre": "Cinq échanges utiles"
+  },
+  {
+    "description": "Échangez avec six citoyens avant la fin du jour.",
+    "id": "bw-qd-175",
+    "mesure": "dialogues_citoyens",
+    "objectif": 6,
+    "recompenseBw": 165,
+    "recompenseXp": 290,
+    "titre": "Six visages connus"
+  },
+  {
+    "description": "Terminez 1 opération en mode BlackLine Classique aujourd’hui.",
+    "id": "bw-qd-176",
+    "mesure": "operations_classiques",
+    "objectif": 1,
+    "recompenseBw": 95,
+    "recompenseXp": 180,
+    "titre": "Retour en arène"
+  },
+  {
+    "description": "Complétez 2 opérations sur les arènes BlackLine Classique.",
+    "id": "bw-qd-177",
+    "mesure": "operations_classiques",
+    "objectif": 2,
+    "recompenseBw": 135,
+    "recompenseXp": 245,
+    "titre": "Double manche classique"
+  },
+  {
+    "description": "Jouez et terminez 3 parties en mode Classique avant minuit.",
+    "id": "bw-qd-178",
+    "mesure": "operations_classiques",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 310,
+    "titre": "Trio d’arènes"
+  },
+  {
+    "description": "Une opération classique terminée valide cette prime BW.",
+    "id": "bw-qd-179",
+    "mesure": "operations_classiques",
+    "objectif": 1,
+    "recompenseBw": 95,
+    "recompenseXp": 180,
+    "titre": "Échauffement tactique"
+  },
+  {
+    "description": "Enchaînez 2 opérations dans l’onglet BlackLine Classique.",
+    "id": "bw-qd-180",
+    "mesure": "operations_classiques",
+    "objectif": 2,
+    "recompenseBw": 135,
+    "recompenseXp": 245,
+    "titre": "Deux déploiements"
+  },
+  {
+    "description": "Terminez 3 opérations classiques sur les secteurs historiques.",
+    "id": "bw-qd-181",
+    "mesure": "operations_classiques",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 310,
+    "titre": "Trois missions d’escouade"
+  },
+  {
+    "description": "Complétez 1 partie classique (Match à mort, Domination, Point ou Survie).",
+    "id": "bw-qd-182",
+    "mesure": "operations_classiques",
+    "objectif": 1,
+    "recompenseBw": 95,
+    "recompenseXp": 180,
+    "titre": "Rappel des bases"
+  },
+  {
+    "description": "Bouclez 2 opérations sur les cartes classiques aujourd’hui.",
+    "id": "bw-qd-183",
+    "mesure": "operations_classiques",
+    "objectif": 2,
+    "recompenseBw": 135,
+    "recompenseXp": 245,
+    "titre": "Deux terrains maîtrisés"
+  },
+  {
+    "description": "Terminez 3 déploiements classiques dans la journée.",
+    "id": "bw-qd-184",
+    "mesure": "operations_classiques",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 310,
+    "titre": "Trois engagements"
+  },
+  {
+    "description": "Lancez et terminez 1 partie en mode Classique.",
+    "id": "bw-qd-185",
+    "mesure": "operations_classiques",
+    "objectif": 1,
+    "recompenseBw": 95,
+    "recompenseXp": 180,
+    "titre": "Opération éclair"
+  },
+  {
+    "description": "Deux rapports d’opération classique enregistrés aujourd’hui.",
+    "id": "bw-qd-186",
+    "mesure": "operations_classiques",
+    "objectif": 2,
+    "recompenseBw": 135,
+    "recompenseXp": 245,
+    "titre": "Binôme d’opérations"
+  },
+  {
+    "description": "Trois opérations classiques menées jusqu’au bout.",
+    "id": "bw-qd-187",
+    "mesure": "operations_classiques",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 310,
+    "titre": "Triple rapport"
+  },
+  {
+    "description": "Terminez 1 opération classique pour remporter votre prime en BW.",
+    "id": "bw-qd-188",
+    "mesure": "operations_classiques",
+    "objectif": 1,
+    "recompenseBw": 95,
+    "recompenseXp": 180,
+    "titre": "Terrain d’exercice"
+  },
+  {
+    "description": "Complétez 2 matchs en mode BlackLine Classique.",
+    "id": "bw-qd-189",
+    "mesure": "operations_classiques",
+    "objectif": 2,
+    "recompenseBw": 135,
+    "recompenseXp": 245,
+    "titre": "Deux simulations"
+  },
+  {
+    "description": "Terminez 3 parties classiques avant minuit.",
+    "id": "bw-qd-190",
+    "mesure": "operations_classiques",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 310,
+    "titre": "Trois sorties tactiques"
+  },
+  {
+    "description": "Rejouez et terminez 1 opération classique aujourd’hui.",
+    "id": "bw-qd-191",
+    "mesure": "operations_classiques",
+    "objectif": 1,
+    "recompenseBw": 95,
+    "recompenseXp": 180,
+    "titre": "Souvenir de Nereïs"
+  },
+  {
+    "description": "Terminez 2 opérations sur les arènes BlackLine.",
+    "id": "bw-qd-192",
+    "mesure": "operations_classiques",
+    "objectif": 2,
+    "recompenseBw": 135,
+    "recompenseXp": 245,
+    "titre": "Deux secteurs classiques"
+  },
+  {
+    "description": "Trois manches classiques complétées aujourd’hui.",
+    "id": "bw-qd-193",
+    "mesure": "operations_classiques",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 310,
+    "titre": "Trois manches bouclées"
+  },
+  {
+    "description": "Effectuez 1 déploiement en mode Classique.",
+    "id": "bw-qd-194",
+    "mesure": "operations_classiques",
+    "objectif": 1,
+    "recompenseBw": 95,
+    "recompenseXp": 180,
+    "titre": "Service régulier"
+  },
+  {
+    "description": "Deux parties classiques terminées au compteur.",
+    "id": "bw-qd-195",
+    "mesure": "operations_classiques",
+    "objectif": 2,
+    "recompenseBw": 135,
+    "recompenseXp": 245,
+    "titre": "Double rotation"
+  },
+  {
+    "description": "Trois opérations classiques réussies ou terminées.",
+    "id": "bw-qd-196",
+    "mesure": "operations_classiques",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 310,
+    "titre": "Triple rotation"
+  },
+  {
+    "description": "Un passage en mode Classique suffit pour cette quête.",
+    "id": "bw-qd-197",
+    "mesure": "operations_classiques",
+    "objectif": 1,
+    "recompenseBw": 95,
+    "recompenseXp": 180,
+    "titre": "Briefing d’arène"
+  },
+  {
+    "description": "Complétez 2 opérations classiques dans la journée.",
+    "id": "bw-qd-198",
+    "mesure": "operations_classiques",
+    "objectif": 2,
+    "recompenseBw": 135,
+    "recompenseXp": 245,
+    "titre": "Deux escouades testées"
+  },
+  {
+    "description": "Terminez 3 matchs classiques avant la fin du jour.",
+    "id": "bw-qd-199",
+    "mesure": "operations_classiques",
+    "objectif": 3,
+    "recompenseBw": 175,
+    "recompenseXp": 310,
+    "titre": "Trois opérations nettes"
+  },
+  {
+    "description": "Deux parties classiques complètes pour rester affûté.",
+    "id": "bw-qd-200",
+    "mesure": "operations_classiques",
+    "objectif": 2,
+    "recompenseBw": 135,
+    "recompenseXp": 245,
+    "titre": "Entraînement complet"
+  }
+]

@@ -3,6 +3,12 @@ import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 import { isMaiSessionRevoked, resolveMaiSession } from "@/lib/auth/session";
 import { MAI_SESSION_COOKIE } from "@/lib/constants";
+import {
+  DEV_PREVIEW_TIER,
+  DEV_PREVIEW_USER_ID,
+  isDevPreviewEnabled,
+  isDevPreviewToken,
+} from "@/lib/dev/preview";
 
 /**
  * Vérification serveur de la session mAI (JWT HS256 signé par le backend Val Town).
@@ -56,6 +62,12 @@ export async function resolveSessionIdentity(
   token: string | null | undefined
 ): Promise<SessionIdentity | null> {
   const cleanToken = token?.trim();
+  if (isDevPreviewEnabled() && (!cleanToken || isDevPreviewToken(cleanToken))) {
+    return {
+      tier: DEV_PREVIEW_TIER,
+      userId: DEV_PREVIEW_USER_ID,
+    };
+  }
   if (!cleanToken) return null;
 
   // Un refus déjà établi ne peut pas être annulé par une signature locale.

@@ -4,6 +4,7 @@ import { isPaidTier, parseCanonicalTier } from "@/lib/auth/plan";
 import type { MaiUser } from "@/lib/auth/session";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
 import { getPersistedTier } from "@/lib/db/users";
+import { isDevPreviewEnabled } from "@/lib/dev/preview";
 import { checkIpRateLimit } from "@/lib/ratelimit";
 
 export type ChatAuth = {
@@ -45,14 +46,16 @@ export async function authenticateChatRequest(): Promise<{
     // Diagnostic : une panne du module botid (réseau, runtime) ne doit plus se
     // confondre avec un vrai refus bot — l'échec est tracé, puis traité comme
     // « non classé » pour ne pas fabriquer un access_denied fantôme. Un vrai
-    // bot reste bloqué par isBot.
-    checkBotId().catch((botIdError: unknown) => {
-      console.warn(
-        "[chat-auth] botid_check_failed code=unavailable",
-        botIdError instanceof Error ? botIdError.message : ""
-      );
-      return null;
-    }),
+    // bot reste bloqué par isBot. En mode Aperçu Dev local, BotID est ignoré.
+    isDevPreviewEnabled()
+      ? Promise.resolve(null)
+      : checkBotId().catch((botIdError: unknown) => {
+          console.warn(
+            "[chat-auth] botid_check_failed code=unavailable",
+            botIdError instanceof Error ? botIdError.message : ""
+          );
+          return null;
+        }),
     getMaiSessionToken(),
     getMaiUser(),
   ]);

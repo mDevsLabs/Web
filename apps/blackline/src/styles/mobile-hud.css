@@ -51,3 +51,31 @@
 .touch-device .combat-toast{font-size:10px}
 .touch-device .grenade-warning{font-size:8px;top:60%;padding:6px 8px}
 
+/* BlackWorld HUD tactile sans chevauchement */
+.touch-device .hud.bw-active .match-header{width:min(238px,calc(100vw - 270px))}
+.touch-device .hud.bw-active .bw-district-bar{padding:4px 9px;gap:2px;border-radius:8px;max-width:100%}
+.touch-device .hud.bw-active .bw-district-bar strong{font-size:9px;letter-spacing:.12em}
+.touch-device .hud.bw-active .bw-district-bar span{font-size:8px;letter-spacing:.06em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.touch-device .hud.bw-active .bw-bar-pills{gap:3px;margin-top:2px}
+.touch-device .hud.bw-active .bw-meta-pill,
+.touch-device .hud.bw-active #bw-rep-badge{font-size:7px;padding:1px 5px;letter-spacing:.5px}
+.touch-device .hud.bw-active .compass{height:24px;margin-top:2px}
+.touch-device .hud.bw-active .hud-right-top{top:0;left:0;right:0;pointer-events:none;align-items:flex-end}
+.touch-device .hud.bw-active .bw-personal-score{margin-top:46px;padding:3px 7px;gap:1px;border-radius:7px;backdrop-filter:none}
+.touch-device .hud.bw-active .bw-personal-score .bw-score-label{font-size:6px}
+.touch-device .hud.bw-active .bw-personal-score strong{font-size:14px}
+.touch-device .hud.bw-active .bw-personal-score small{font-size:7px}
+.touch-device .hud.bw-active #hud-fps{margin-top:2px}
+.touch-device .hud.bw-active .kill-feed{margin-top:8px}
+.touch-device .hud.bw-active .bw-event-card{position:absolute;left:50%;transform:translateX(-50%);top:82px;width:min(242px,calc(100vw - 280px));margin-top:0;padding:6px 8px;gap:3px;border-radius:8px;backdrop-filter:none}
+.touch-device .hud.bw-active .bw-event-card p,
+.touch-device .hud.bw-active .bw-event-card small{display:none}
+.touch-device .bw-dialogue-box{bottom:calc(62px + var(--safe-bottom));width:min(460px,calc(100% - 2rem));max-height:calc(100dvh - 118px - var(--safe-top) - var(--safe-bottom));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:.75rem .9rem;gap:.45rem;backdrop-filter:none}
+.touch-device .bw-dlg-choices button{min-height:44px;padding:.55rem .75rem;font-size:.78rem}
+.touch-device .hud.tram-active .traversal-hint{display:none!important}
+.touch-device .bw-phone-shell{max-height:calc(100dvh - 16px - var(--safe-top) - var(--safe-bottom));max-width:min(420px,calc(100vw - 16px - var(--safe-left) - var(--safe-right)))}
+.touch-device .bw-phone-body{-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.touch-device .bw-phone-icon-btn,.touch-device .bw-phone-app-tile{min-height:44px;touch-action:manipulation}
+.touch-device .bw-phone-kb-hint{display:none}
+.touch-device .bw-modal{max-height:calc(100dvh - 16px - var(--safe-top) - var(--safe-bottom));max-width:calc(100vw - 16px - var(--safe-left) - var(--safe-right));-webkit-overflow-scrolling:touch}
+

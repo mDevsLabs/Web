@@ -405,7 +405,7 @@ racine.walkRules((regle) => {
 // ── 5. Les jetons de police de Vibe, posés sous la racine ───────────────────
 const polices = postcss.parse(`
 ${PORTEUR} {
-  --vibe-font-sans: var(--font-sans, 'Plus Jakarta Sans'), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --vibe-font-sans: var(--font-sans, 'Inter'), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --vibe-font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 }`).nodes;
 racine.prepend(polices);

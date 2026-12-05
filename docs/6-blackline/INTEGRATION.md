@@ -1,8 +1,6 @@
-# Blackline intégré : sources Vite, montage sous /blackline
+# Blackline & BlackWorld 2.0 intégrés : sources Vite, montage sous /blackline
 
-Blackline est un FPS 3D solo (Three.js, TypeScript, Vite) dont la source vit
-dans `apps/blackline/`. L'hôte mAI ne le compile pas : il le **monte**, dans
-une page qui charge le bundle du jeu comme un artefact statique.
+Blackline (`apps/blackline/`) — étendu avec le mode monde ouvert **BlackWorld 2.0 (métropole Blackowl, 1 000 × 1 000 m, 6 quartiers, 8K / 140 FPS, 200+200 quêtes rotatives, monnaie BW)** — est un jeu 3D solo (Three.js, TypeScript, Vite). L'hôte mAI ne le compile pas : il le **monte**, dans une page qui charge le bundle du jeu comme un artefact statique.
 
 ## Vue d'ensemble
 
@@ -16,7 +14,7 @@ une page qui charge le bundle du jeu comme un artefact statique.
 | Route | `/blackline` (groupe `(chat)` : la barre latérale mAI reste visible) |
 | Réglages | table `BlacklineSettings` (migration 0064), par compte |
 | Accès | ouvert à **tous** les forfaits — aucun token IA consommé |
-| Classification | **PEGI 16** — confirmation d'âge à chaque lancement |
+| Classification | **PEGI 16** — confirmation d'âge à chaque lancement par défaut, opt-out local possible |
 
 ## Le montage
 
@@ -129,13 +127,23 @@ sélecteur document survit : il n'écrit jamais de feuille partielle.
 
 ## La confirmation d'âge (16+, PEGI 16)
 
-`components/blackline/age-gate.tsx` est montée **à chaque entrée** dans
-`/blackline`. Elle vit dans l'état du composant : **rien** n'est écrit en
-base, dans le `localStorage` ni dans un cookie. Un rechargement — ou une
-navigation qui quitte le jeu puis y revient — repose la question.
+`components/blackline/age-gate.tsx` affiche le logo officiel PEGI 16
+(`public/images/blackline/pegi-16.jpg`) et la question, **à chaque entrée**
+dans `/blackline` par défaut. L'utilisateur peut cocher « Ne plus demander sur
+cet appareil » (décoché par défaut) : l'accord est alors retenu dans le
+`localStorage` du navigateur (`lib/blackline/age-confirmation.ts`, clé
+`mai.blackline.age-confirmation`, valeur versionnée `pegi-16:v1`) — jamais en
+base, jamais dans un cookie, jamais sur le compte. L'accueil est alors sauté et
+le jeu démarre directement.
 
-Tant que l'âge n'est pas confirmé, le bundle du jeu n'est même pas demandé :
-ni moteur, ni texture, ni bande passante.
+Le stockage est une mémoire d'**APPAREIL** : un autre profil sur le même
+navigateur en hérite. Toute valeur absente ou illisible vaut « non confirmé »
+(fail-safe), et l'écriture n'a lieu qu'après une acceptation explicite. La
+révocation se fait dans Paramètres → Applications → Blackline (« Redemander la
+confirmation d'âge »).
+
+Tant que l'âge n'est pas confirmé (saisi ou mémorisé), le bundle du jeu n'est
+même pas demandé : ni moteur, ni texture, ni bande passante.
 
 ## Les réglages
 
@@ -199,12 +207,90 @@ avant le build Vercel.
 - `/api/blackline/**` est protégé par `proxy.ts` (cookie de session) ; la
   mutation vérifie en plus l'origine de la requête.
 
+## Rendu : cible réelle, LOD et provocations
+
+### La cible de rendu suit l’écran
+
+La cible n’est plus un `140 FPS` fixe. `Game` mesure la fréquence réelle de
+l’écran au démarrage (`sampleDisplayRefresh`, 40 intervalles de
+`requestAnimationFrame`) et plafonne la boucle à cette valeur, dans la limite
+de 140. Sur un écran 60 Hz, la cible est donc 60 : le gouverneur ne peut plus
+être « en échec permanent » et forcer la résolution à 50 %.
+
+La résolution native est prioritaire. Le plancher adaptatif est de **75 %**
+desktop / **70 %** mobile (50 % seulement en mode Performance explicite), et
+`applySettings` ne remet plus `adaptiveScale` à 1 à chaque palier. Le LOD, les
+ombres et les particules descendent avant la définition.
+
+### Bandes de LOD
+
+`src/blackworld/visual-lod.ts` est un module pur, sans Three.js, avec une
+hystérésis de 12 % (10 % pour les chunks) :
+
+| Élément | Complet | Simplifié | Silhouette | Disparition |
+|---|---:|---:|---:|---:|
+| PNJ | < 20 m | 20–60 m | 60–170 m | > 170 m |
+| Bâtiment / chunk | < 90 m | < 300 m | skyline | — |
+| Arbre | < 70 m | < 160 m | < 240 m | > 240 m |
+| Enseigne | < 28 m | < 62 m | < 95 m | > 95 m |
+
+Les PNJ ont trois représentations construites au même endroit : corps complet
+animé, humanoïde simplifié (sans visage ni doigts) et silhouette fusionnée en
+un seul mesh. Les citoyens non recrutés n’instancient pas de fusil. Les ombres
+ne sont projetées que par les chunks proches et les PNJ complets.
+
+Le streaming construit les enveloppes LOD1 d’abord (300 m), puis le détail LOD0
+(90 m) à l’approche ; les chunks lointains ne projettent pas d’ombre. Les
+enseignes sont fusionnées par chunk dans l’atlas (jamais reconstruit en boucle)
+et masquées à moins de 3,6 m ou lorsque le joueur est à l’intérieur du bâtiment.
+
+### Fusillades : provocation uniquement
+
+`src/blackworld/provocation.ts` centralise les causes légitimes :
+
+- visée maintenue **1,5 s** à moins de **22 m** ;
+- tir à moins de **25 m** avec ligne de vue ;
+- dégâts infligés par le joueur ;
+- mort d’un membre de la faction à proximité ;
+- prime acceptée.
+
+La vue seule ne dépasse pas `wary`. Les PNJ provoqués reviennent au calme après
+20 s s’ils sont à plus de 40 m. Le directeur de fusillades n’écoute plus les
+tirs ni les éliminations des PNJ : seuls les actes du joueur ou un évènement
+scripté comptent. Il impose un silence de 60 s au démarrage, un cooldown de
+2–4 min, mémorise les IDs et la zone des cibles, et ne recrute les renforts
+qu’une fois (plafond de 3 ennemis / 2 défenseurs). `isHostile` ne renvoie vrai
+que pour ces cibles ou un PNJ provoqué.
+
+Une escarmouche PNJ-PNJ rare (une seule à la fois, au plus une toutes les 5 min)
+se déclenche à plus de 80 m dans un quartier dangereux, hors cône de vision,
+avec 3 contre 3 au maximum. Elle se dissipe si le joueur approche à moins de
+50 m.
+
+### Réalisme proche
+
+Les armes partagent le même constructeur pour les trois niveaux de LOD :
+rails M-LOK, vis, port d’éjection, levier d’armement, plaque de couche,
+grenadières, hausse/guidon de secours et frein de bouche sont ajoutés près de
+l’optique sans masquer son axe. Les mains de la vue subjective sont posées sur
+la poignée et le garde-main, doigts enroulés.
+
+Les tenues ajoutent col, zip, poches, bretelles, ceinture, genouillères et
+cheville, avec normale/rugosité de tissu. Les Sentinelles alliées ont leur
+propre tenue tactique (`ally_unit`) au lieu d’un costume civil. Les noms sont
+réservés par session : plus deux « GARDE ELSA » simultanés.
+
 ## Limites connues
 
-- La confirmation d'âge est demandée à chaque lancement : c'est le
-  comportement demandé, mais un utilisateur qui change d'application revient
-  au jeu et doit répondre à nouveau.
+- La mémoire de la confirmation d'âge est **par navigateur**, pas par compte
+  ni par personne : un autre profil mAI sur le même appareil hérite de
+  l'accord. La révocation est disponible dans les paramètres de Blackline.
 - Le moteur (522 Ko) est chargé au lancement du jeu, pas à l'entrée dans la
   page : l'interface mAI et l'écran d'âge restent instantanés.
 - La visée exige un pointeur. Le jeu gère un repli sans capture de souris.
 - Sur mobile, le jeu se joue en paysage : le portrait met la partie en pause.
+- Le rendu reste procédural (géométrie et matériaux générés, aucune texture
+externe) : le réalisme proche est stylisé, pas photoréaliste.
+- La mesure de fréquence d’écran utilise 40 images : sur une machine très lente
+ou un onglet masqué au lancement, la cible peut rester à 60 par défaut jusqu’au
+prochain échantillon.

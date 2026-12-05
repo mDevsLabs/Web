@@ -1,9 +1,7 @@
 import type { editor as MonacoEditorNS } from "monaco-editor";
 import {
-  lazy,
   memo,
   type RefObject,
-  Suspense,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -12,17 +10,8 @@ import {
   useState,
   useTransition,
 } from "react";
-import { agentChangeKeyFromDiff } from "../agentChatSegments";
-import {
-  normalizeWorkspaceRelPath,
-  workspaceRelPathsEqual,
-} from "../agentFileChangesFromGit";
-import {
-  clearPersistedAgentFileChanges,
-  hashAgentAssistantContent,
-  readPersistedAgentFileChanges,
-} from "../agentFileChangesPersist";
-import { ChatMarkdown } from "../ChatMarkdown";
+import { workspaceRelPathsEqual } from "../agentFileChangesFromGit";
+import { hashAgentAssistantContent } from "../agentFileChangesPersist";
 // modelCatalog types are re-exported via useSettings hook return type
 import type { ComposerMode } from "../ComposerPlusMenu";
 import { writeStoredColorMode } from "../colorMode";
@@ -31,24 +20,17 @@ import {
   newSegmentId,
   segmentsToWireText,
   segmentsTrimmedEmpty,
-  userMessageToSegments,
 } from "../composerSegments";
-import {
-  computeComposerContextUsedEstimate,
-  DEFAULT_CONTEXT_WINDOW_TOKENS_UI,
-} from "../contextMeterFormat";
 import type {
   AgentPendingPatch,
   AutoUpdateStatus,
   ChatPlanExecutePayload,
   TurnTokenUsage,
 } from "../ipcTypes";
-import { partsToSegments, type UserMessagePart } from "../messageParts";
 import { pendingPlanQuestionFromMessages } from "../planParser";
 import {
   ALL_SETTINGS_NAV_IDS,
   type SettingsNavId,
-  type SettingsPageProps,
 } from "../SettingsPage";
 import { type AtComposerSlot } from "../useComposerAtMention";
 import { MessagesScrollSync } from "./MessagesScrollSync";
@@ -76,15 +58,9 @@ function safeHostFromUrl(url: string): string {
 
 import { AppProvider } from "../AppContext";
 import type { AgentUserInputRequest } from "../agentSessionTypes";
-import { AgentAgentCenterColumn } from "./AgentAgentCenterColumn";
-import { AgentSidebarThreadItem } from "./AgentSidebarThreadItem";
 import { AppShellMenubar } from "./AppShellMenubar";
 import { AppShellOverlays } from "./AppShellOverlays";
 import { AppWorkspaceWelcome } from "./AppWorkspaceWelcome";
-import {
-  isAgentWorkspaceCollapsed,
-  selectAgentSidebarThreadPaths,
-} from "./agentSidebarWorkspaceList";
 import {
   useAppShellChromeCore,
   useAppShellChromeLayout,
@@ -96,18 +72,24 @@ import {
   useAppShellWorkspace,
 } from "./appShellContexts";
 import { runDesktopShellInit } from "./desktopShellInit";
-import type {
-  ShellCenterRightGroupProps,
-  ShellLeftRailGroupProps,
-} from "./ShellWorkspaceColumns";
 import { ShellWorkspaceGrid } from "./ShellWorkspaceGrid";
 import {
   clampSidebarLayout,
   readSidebarLayout,
   type ShellLayoutMode,
 } from "./shellLayoutStorage";
-import { ThreadItem } from "./ThreadItem";
 import { displayThreadTitle } from "./threadRowUi";
+import {
+  useMainWorkspaceComposerAndThreads,
+} from "./useMainWorkspaceComposerAndThreads";
+import { useMainWorkspaceFilePreviewActions } from "./useMainWorkspaceFilePreviewActions";
+import { useMainWorkspaceGitCommit } from "./useMainWorkspaceGitCommit";
+import { useMainWorkspaceLifecycle } from "./useMainWorkspaceLifecycle";
+import {
+  buildAgentPlanSummaryCard,
+  useMainWorkspaceShellProps,
+} from "./useMainWorkspaceShellProps";
+import { useMainWorkspaceThreadsAndWorkspaces } from "./useMainWorkspaceThreadsAndWorkspaces";
 import {
   readStoredWorkspaceLauncher,
   type WorkspaceLauncherTool,
@@ -115,7 +97,6 @@ import {
 } from "./workspaceLaunchers";
 import type { ComposerAnchorSlot } from "../ChatComposer";
 import { ComposerActionsProvider } from "../ComposerActionsContext";
-import { DevProfiler } from "../devProfiler";
 import { useAgentChatPanelProps } from "../hooks/useAgentChatPanelProps";
 import { useAgentFileReview } from "../hooks/useAgentFileReview";
 import { useAgentLeftSidebarProps } from "../hooks/useAgentLeftSidebarProps";
@@ -134,10 +115,7 @@ import {
   type EditorInlineDiffState,
   useEditorTabs,
 } from "../hooks/useEditorTabs";
-import {
-  type AgentConversationFileOpenOptions,
-  useFileOperations,
-} from "../hooks/useFileOperations";
+import { useFileOperations } from "../hooks/useFileOperations";
 import { useLayoutWindows } from "../hooks/useLayoutWindows";
 import { useMenubarMenuReducer } from "../hooks/useMenubarMenuReducer";
 import { useMessagesScroll } from "../hooks/useMessagesScroll";
@@ -164,12 +142,6 @@ import { isPlanMdPath } from "../planExecutedKey";
 import { ensureDraftHasLiveBlocks } from "../streamInflightSnapshot";
 import { streamingStore } from "../streamingStore";
 import { buildTeamWorkflowItems } from "../teamWorkflowItems";
-import type { ChatMessage, ThreadInfo } from "../threadTypes";
-import { normWorkspaceRootKey } from "../workspaceRootKey";
-
-const EditorMainPanel = lazy(() =>
-  import("../EditorMainPanel").then((m) => ({ default: m.EditorMainPanel }))
-);
 
 type LayoutMode = ShellLayoutMode;
 type AgentRightSidebarView =
@@ -181,38 +153,7 @@ type AgentRightSidebarView =
   | "agents";
 type EditorLeftSidebarView = "explorer" | "search" | "git";
 
-import { diffCreatesNewFile, sameStringArray } from "../appDiffUtils";
 import { hideBootSplash } from "../bootSplash";
-
-function workspacePathDisplayName(full: string): string {
-  const norm = full.replace(/\\/g, "/");
-  const parts = norm.split("/").filter(Boolean);
-  return parts[parts.length - 1] ?? full;
-}
-
-function workspacePathParent(full: string): string {
-  const norm = full.replace(/\\/g, "/");
-  const i = norm.lastIndexOf("/");
-  if (i <= 0) {
-    return "";
-  }
-  return norm.slice(0, i);
-}
-
-function buildAutogeneratedCommitMessage(
-  changedPaths: readonly string[]
-): string {
-  const paths = changedPaths.map((path) => path.trim()).filter(Boolean);
-  if (paths.length === 0) {
-    return "chore: update workspace changes";
-  }
-  const first = paths[0]!.split(/[\\/]/).filter(Boolean).pop() ?? paths[0]!;
-  if (paths.length === 1) {
-    return `chore: update ${first}`.slice(0, 72);
-  }
-  return `chore: update ${first} and ${paths.length - 1} more`.slice(0, 72);
-}
-
 
 type OnSendOptions = {
   threadId?: string;
@@ -823,7 +764,6 @@ function AppMainWorkspaceInner() {
     setEditorExplorerCollapsed((prev) => !prev);
     window.requestAnimationFrame(scrollEditorExplorerToTop);
   }, [scrollEditorExplorerToTop]);
-  const [agentWorkspaceOrder, setAgentWorkspaceOrder] = useState<string[]>([]);
   const [uiZoom, setUiZoom] = useState(1);
   const {
     openTabs,
@@ -1022,183 +962,29 @@ function AppMainWorkspaceInner() {
     openSettingsPage("browser");
   }, [openSettingsPage]);
 
-  const workspaceBasename = useMemo(() => {
-    if (!workspace) {
-      return t("app.noWorkspace");
-    }
-    const norm = workspace.replace(/\\/g, "/");
-    const parts = norm.split("/").filter(Boolean);
-    return parts[parts.length - 1] ?? workspace;
-  }, [workspace, t]);
-
-  const quickOpenRecentFiles = useMemo(() => {
-    const seen = new Set<string>();
-    const out: string[] = [];
-    for (let i = openTabs.length - 1; i >= 0; i--) {
-      const p = openTabs[i]?.filePath;
-      if (p && !seen.has(p)) {
-        seen.add(p);
-        out.push(p);
-      }
-    }
-    return out;
-  }, [openTabs]);
-
-  const visibleThreads = useMemo(
-    () => threads.filter((thread) => thread.hasUserMessages),
-    [threads]
-  );
-
-  const { todayThreads, archivedThreads } = useMemo(() => {
-    const q = threadSearch.trim().toLowerCase();
-    const list = q
-      ? visibleThreads.filter(
-          (t) =>
-            t.title.toLowerCase().includes(q) ||
-            (t.subtitleFallback ?? "").toLowerCase().includes(q)
-        )
-      : visibleThreads;
-    const today: ThreadInfo[] = [];
-    const archived: ThreadInfo[] = [];
-    for (const t of list) {
-      if (t.isToday) {
-        today.push(t);
-      } else {
-        archived.push(t);
-      }
-    }
-    return { archivedThreads: archived, todayThreads: today };
-  }, [visibleThreads, threadSearch]);
-
-  const threadsChrono = useMemo(
-    () =>
-      [...visibleThreads].sort(
-        (a, b) =>
-          b.updatedAt - a.updatedAt ||
-          (b.createdAt ?? 0) - (a.createdAt ?? 0) ||
-          a.title.localeCompare(b.title)
-      ),
-    [visibleThreads]
-  );
-
-  const agentSidebarWorkspaceCandidates = useMemo(() => {
-    const seen = new Set<string>();
-    const ordered: string[] = [];
-    for (const path of folderRecents) {
-      if (!path || seen.has(path)) {
-        continue;
-      }
-      seen.add(path);
-      ordered.push(path);
-    }
-    if (workspace && !seen.has(workspace)) {
-      ordered.push(workspace);
-    }
-    return ordered;
-  }, [folderRecents, workspace]);
-
-  // useLayoutEffect：commit 后同步执行，避免 useEffect 异步触发导致在两个 paint 帧间
-  // 出现额外的 agentSidebarWorkspaces 无效渲染。
-  useLayoutEffect(() => {
-    setAgentWorkspaceOrder((prev) => {
-      const candidateSet = new Set(agentSidebarWorkspaceCandidates);
-      const next = prev.filter((path) => candidateSet.has(path));
-      for (const path of agentSidebarWorkspaceCandidates) {
-        if (!next.includes(path)) {
-          next.push(path);
-        }
-      }
-      return sameStringArray(prev, next) ? prev : next;
-    });
-  }, [agentSidebarWorkspaceCandidates]);
-
-  const agentSidebarThreadPaths = useMemo(
-    () =>
-      selectAgentSidebarThreadPaths({
-        currentWorkspace: workspace,
-        hiddenPaths: hiddenAgentWorkspacePaths,
-        orderedPaths: agentWorkspaceOrder,
-      }),
-    [agentWorkspaceOrder, hiddenAgentWorkspacePaths, workspace]
-  );
-
-  const agentSidebarThreadFetchPaths = agentSidebarThreadPaths;
-
-  useEffect(() => {
-    if (!shell) {
-      return;
-    }
-    if (layoutMode !== "agent") {
-      void refreshAgentSidebarThreads([]);
-      return;
-    }
-    void refreshAgentSidebarThreads(agentSidebarThreadFetchPaths);
-  }, [
-    shell,
-    layoutMode,
-    agentSidebarThreadFetchPaths,
-    refreshAgentSidebarThreads,
-  ]);
-
-  const agentSidebarWorkspaces = useMemo(() => {
-    const q = threadSearch.trim().toLowerCase();
-    return agentSidebarThreadPaths.map((path) => {
-      const pathKey = normWorkspaceRootKey(path);
-      const sidebarRows =
-        sidebarThreadsByPathKey[pathKey] ??
-        getCachedThreadsForWorkspace(path) ??
-        [];
-      const currentRows =
-        workspace && pathKey === normWorkspaceRootKey(workspace)
-          ? threads
-          : null;
-      const rowsSource =
-        currentRows && currentRows.some((thread) => thread.hasUserMessages)
-          ? currentRows
-          : sidebarRows;
-      const visible = rowsSource.filter((thread) => thread.hasUserMessages);
-      const list = q
-        ? visible.filter(
-            (t) =>
-              t.title.toLowerCase().includes(q) ||
-              (t.subtitleFallback ?? "").toLowerCase().includes(q)
-          )
-        : visible;
-      const today: ThreadInfo[] = [];
-      const archived: ThreadInfo[] = [];
-      for (const t of list) {
-        if (t.isToday) {
-          today.push(t);
-        } else {
-          archived.push(t);
-        }
-      }
-      return {
-        archivedThreads: archived,
-        isCollapsed: isAgentWorkspaceCollapsed(
-          path,
-          collapsedAgentWorkspacePaths
-        ),
-        isCurrent:
-          !!workspace &&
-          normWorkspaceRootKey(path) === normWorkspaceRootKey(workspace),
-        name: workspaceAliases[path]?.trim() || workspacePathDisplayName(path),
-        parent: workspacePathParent(path),
-        path,
-        threadCount: list.length,
-        todayThreads: today,
-      };
-    });
-  }, [
-    agentSidebarThreadPaths,
-    workspace,
-    threads,
-    sidebarThreadsByPathKey,
-    getCachedThreadsForWorkspace,
-    threadSearch,
-    workspaceAliases,
+  const {
+    agentSidebarWorkspaces,
+    archivedThreads,
+    quickOpenRecentFiles,
+    threadsChrono,
+    todayThreads,
+    workspaceBasename,
+  } = useMainWorkspaceThreadsAndWorkspaces({
     collapsedAgentWorkspacePaths,
-  ]);
+    folderRecents,
+    getCachedThreadsForWorkspace,
+    hiddenAgentWorkspacePaths,
+    layoutMode,
+    openTabs,
+    refreshAgentSidebarThreads,
+    shell,
+    sidebarThreadsByPathKey,
+    t,
+    threadSearch,
+    threads,
+    workspace,
+    workspaceAliases,
+  });
 
   const hasConversation = messages.length > 0 || awaitingReply;
   const normalizedEditorSidebarSearchQuery = editorSidebarSearchQuery
@@ -1391,28 +1177,6 @@ function AppMainWorkspaceInner() {
     [agentSidebarWorkspaces, workspaceMenuPath]
   );
 
-  const resetWorkspaceEphemeralState = useCallback(() => {
-    resetStreamingSession({ clearThread: true });
-    planBuildPendingMarkerRef.current = null;
-    resetAgentReviewState();
-    resetComposerState();
-    setLastTurnUsage(null);
-    resetPlanState();
-    cancelWorkspaceAliasEdit();
-  }, [
-    resetStreamingSession,
-    resetAgentReviewState,
-    resetComposerState,
-    setLastTurnUsage,
-    resetPlanState,
-    cancelWorkspaceAliasEdit,
-  ]);
-
-  const clearWorkspaceConversationState = useCallback(() => {
-    resetWorkspaceEphemeralState();
-    resetThreadState();
-  }, [resetWorkspaceEphemeralState, resetThreadState]);
-
   const {
     executeSkillCreatorSend,
     executeRuleWizardSend,
@@ -1592,265 +1356,46 @@ function AppMainWorkspaceInner() {
     scrollEditorExplorerToTop,
   ]);
 
-  /**
-   * fileChanges 状态恢复：从 localStorage 读取已保留/撤销记录并同批写入 state。
-   * 使用 ref 追踪上次计算的 {threadId, hash}，避免 streaming 期间重复计算。
-   * 被 onMessagesLoaded（loadMessages 的 onLoad 回调）和后续 useEffect 共用。
-   */
-  const fileChangesLastHashRef = useRef<{
-    threadId: string | null;
-    hash: string;
-  }>({ hash: "", threadId: null });
-  const restoreFileChangesState = useCallback(
-    (
-      threadId: string | null,
-      msgs: ChatMessage[],
-      loadedThreadId: string | null
-    ) => {
-      if (!threadId || loadedThreadId !== threadId) {
-        if (
-          fileChangesLastHashRef.current.threadId === null &&
-          fileChangesLastHashRef.current.hash === ""
-        )
-          return;
-        fileChangesLastHashRef.current = { hash: "", threadId: null };
-        setFileChangesDismissed(false);
-        setDismissedFiles(new Set());
-        setRevertedFiles(new Set());
-        setRevertedChangeKeys(new Set());
-        return;
-      }
-      const last = [...msgs].reverse().find((m) => m.role === "assistant");
-      const content = last?.content ?? "";
-      if (!content.trim()) {
-        if (
-          fileChangesLastHashRef.current.threadId === threadId &&
-          fileChangesLastHashRef.current.hash === ""
-        )
-          return;
-        fileChangesLastHashRef.current = { hash: "", threadId };
-        setFileChangesDismissed(false);
-        setDismissedFiles(new Set());
-        setRevertedFiles(new Set());
-        setRevertedChangeKeys(new Set());
-        return;
-      }
-      const hash = hashAgentAssistantContent(content);
-      if (
-        fileChangesLastHashRef.current.threadId === threadId &&
-        fileChangesLastHashRef.current.hash === hash
-      ) {
-        return; // 相同 hash，跳过重复计算
-      }
-      fileChangesLastHashRef.current = { hash, threadId };
-      const stored = readPersistedAgentFileChanges(threadId);
-      if (!stored || stored.contentHash !== hash) {
-        if (stored) clearPersistedAgentFileChanges(threadId);
-        setFileChangesDismissed(false);
-        setDismissedFiles(new Set());
-        setRevertedFiles(new Set());
-        setRevertedChangeKeys(new Set());
-        return;
-      }
-      setFileChangesDismissed(stored.fileChangesDismissed);
-      setDismissedFiles(new Set(stored.dismissedPaths));
-      setRevertedFiles(new Set(stored.revertedPaths));
-      setRevertedChangeKeys(new Set(stored.revertedChangeKeys));
-    },
-    [
-      setFileChangesDismissed,
-      setDismissedFiles,
-      setRevertedFiles,
-      setRevertedChangeKeys,
-    ]
-  );
+  const clearPlanBuildPendingMarker = useCallback(() => {
+    planBuildPendingMarkerRef.current = null;
+  }, [planBuildPendingMarkerRef]);
 
-  /**
-   * loadMessages 的 onLoad 回调：在 startTransition 内与 setMessages 同批执行，
-   * 避免 messages 变化后 useEffect 级联触发额外 render 轮次。
-   */
-  // 上一轮 awaitingReply 状态：用来在 turn 结束（true → false）时同步一次真实快照集合。
-  const prevAwaitingReplyRef = useRef(false);
-  useEffect(() => {
-    const was = prevAwaitingReplyRef.current;
-    prevAwaitingReplyRef.current = awaitingReply;
-    if (was && !awaitingReply && currentId) {
-      void refreshRevertableSnapshots(currentId);
-    }
-  }, [awaitingReply, currentId, refreshRevertableSnapshots]);
-
-  const onMessagesLoaded = useCallback(
-    (
-      msgs: ChatMessage[],
-      threadId: string,
-      extra?: { teamSession?: unknown; agentSession?: unknown }
-    ) => {
-      restoreFileChangesState(threadId, msgs, threadId);
-      // 切换 thread / 启动加载消息后，同步一次"还能撤销"的真实集合，
-      // 让 AgentFileChangesPanel 的撤销按钮按真实快照状态置灰。
-      void refreshRevertableSnapshots(threadId);
-      setRevertNotice(null);
-      if (extra?.teamSession && typeof extra.teamSession === "object") {
-        restoreTeamSession(
-          threadId,
-          extra.teamSession as import("../hooks/useTeamSession").TeamSessionSnapshot
-        );
-      }
-      if (extra?.agentSession && typeof extra.agentSession === "object") {
-        restoreAgentSession(
-          threadId,
-          extra.agentSession as import("../agentSessionTypes").AgentSessionSnapshot
-        );
-        if (shell) {
-          void shell.invoke("agent:getSession", threadId);
-        }
-      }
-    },
-    [
-      restoreFileChangesState,
-      restoreTeamSession,
-      restoreAgentSession,
-      refreshRevertableSnapshots,
-      setRevertNotice,
-      shell,
-    ]
-  );
-
-  useEffect(() => {
-    if (!shell || !currentId) {
-      return;
-    }
-    // 避免与 onSelectThread 中的手动调用重复
-    if (messagesThreadId === currentId) return;
-    void loadMessages(currentId, onMessagesLoaded);
-  }, [shell, currentId, loadMessages, messagesThreadId, onMessagesLoaded]);
-
-  const workspaceSwitchSeqRef = useRef(0);
-  const applyWorkspacePath = useCallback(
-    async (next: string) => {
-      const seq = ++workspaceSwitchSeqRef.current;
-      const mark = (suffix: string) => {
-        try {
-          performance.mark(`void-ws-${seq}-${suffix}`);
-        } catch {
-          /* ignore */
-        }
-      };
-      const measure = (
-        name: string,
-        startSuffix: string,
-        endSuffix: string
-      ) => {
-        try {
-          performance.measure(
-            name,
-            `void-ws-${seq}-${startSuffix}`,
-            `void-ws-${seq}-${endSuffix}`
-          );
-        } catch {
-          /* ignore */
-        }
-      };
-      const t0 = performance.now();
-      console.log(`[perf][renderer] workspace switch START → ${next}`);
-      mark("start");
-      if (
-        workspace &&
-        normWorkspaceRootKey(workspace) !== normWorkspaceRootKey(next)
-      ) {
-        cacheThreadStateForWorkspace(workspace);
-      }
-      resetWorkspaceEphemeralState();
-      const restoredFromCache = restoreThreadStateForWorkspace(next);
-      if (!restoredFromCache) {
-        resetThreadState({ keepSidebarThreads: true });
-      }
-      setWorkspace(next);
-      mark("workspace-set");
-      console.log(
-        `[perf][renderer] workspace:openPath+setState done in ${(performance.now() - t0).toFixed(1)}ms` +
-          (restoredFromCache ? " (cache restored)" : "")
-      );
-      // 后台补齐线程/消息：打开工作区的交互先完成，慢 IPC 不再卡住 workspace 切换。
-      void (async () => {
-        const isLatestWorkspaceSwitch = () =>
-          workspaceSwitchSeqRef.current === seq;
-        const threadId = await refreshThreads({
-          shouldApply: isLatestWorkspaceSwitch,
-        });
-        if (!isLatestWorkspaceSwitch()) {
-          return;
-        }
-        mark("threads-done");
-        measure("void-ws:apply-path:threads", "start", "threads-done");
-        console.log(
-          `[perf][renderer] refreshThreads IPC round-trip done in ${(performance.now() - t0).toFixed(1)}ms`
-        );
-        if (threadId) {
-          await loadMessages(threadId, onMessagesLoaded);
-          if (!isLatestWorkspaceSwitch()) {
-            return;
-          }
-          restoreInFlightThreadUiIfNeeded(threadId);
-          mark("messages-done");
-          measure(
-            "void-ws:apply-path:messages",
-            "threads-done",
-            "messages-done"
-          );
-          console.log(
-            `[perf][renderer] loadMessages done in ${(performance.now() - t0).toFixed(1)}ms`
-          );
-        }
-      })();
-    },
-    [
-      workspace,
-      cacheThreadStateForWorkspace,
-      resetWorkspaceEphemeralState,
-      restoreThreadStateForWorkspace,
-      resetThreadState,
-      setWorkspace,
-      refreshThreads,
-      loadMessages,
-      onMessagesLoaded,
-      restoreInFlightThreadUiIfNeeded,
-    ]
-  );
-
-  const openWorkspaceByPath = useCallback(
-    async (path: string): Promise<boolean> => {
-      if (!shell) {
-        setWorkspacePickerOpen(true);
-        return false;
-      }
-      const r = (await shell.invoke("workspace:openPath", path)) as {
-        ok: boolean;
-        path?: string;
-        error?: string;
-      };
-      if (r.ok && r.path) {
-        // 主进程解析后的根路径与当前 workspace 相同时勿再 applyWorkspacePath，否则会 clearWorkspaceConversationState
-        // 把消息清空（侧栏 threadWorkspaceRoot 与 workspace 字符串略不一致时易误触发）。
-        if (
-          workspace &&
-          normWorkspaceRootKey(r.path) === normWorkspaceRootKey(workspace)
-        ) {
-          if (import.meta.env.DEV) {
-            console.log(
-              "[perf] openWorkspaceByPath: skip apply (resolved path matches current workspace)"
-            );
-          }
-          return true;
-        }
-        await applyWorkspacePath(r.path);
-        return true;
-      }
-      setWorkspacePickerOpen(true);
-      return false;
-    },
-    [shell, applyWorkspacePath, workspace]
-  );
+  const {
+    applyWorkspacePath,
+    clearWorkspaceConversationState,
+    onMessagesLoaded,
+    openWorkspaceByPath,
+  } = useMainWorkspaceLifecycle({
+    awaitingReply,
+    cacheThreadStateForWorkspace,
+    cancelWorkspaceAliasEdit,
+    clearPlanBuildPendingMarker,
+    currentId,
+    loadMessages,
+    messages,
+    messagesThreadId,
+    refreshRevertableSnapshots,
+    refreshThreads,
+    resetAgentReviewState,
+    resetComposerState,
+    resetPlanState,
+    resetStreamingSession,
+    resetThreadState,
+    restoreAgentSession,
+    restoreInFlightThreadUiIfNeeded,
+    restoreTeamSession,
+    restoreThreadStateForWorkspace,
+    setDismissedFiles,
+    setFileChangesDismissed,
+    setLastTurnUsage,
+    setRevertNotice,
+    setRevertedChangeKeys,
+    setRevertedFiles,
+    setWorkspace,
+    setWorkspacePickerOpen,
+    shell,
+    workspace,
+  });
 
   const { executeEditAction } = useEditCommands({
     flashComposerAttachErr,
@@ -2467,14 +2012,6 @@ function AppMainWorkspaceInner() {
     };
   }, [shell, currentId]);
 
-  const handleOpenWorkspaceSkillFile = useCallback(
-    (rel: string) => {
-      setLayoutMode("editor");
-      void openFileInTab(rel);
-    },
-    [openFileInTab]
-  );
-
   const { handleOpenAgentLayoutWindow, handleOpenEditorLayoutWindow } =
     useLayoutWindows({
       composerRichBottomRef,
@@ -2485,214 +2022,35 @@ function AppMainWorkspaceInner() {
       shellLayoutStorageKey,
     });
 
-  const handleDeleteWorkspaceSkillDisk = useCallback(
-    async (skillMdRel: string): Promise<boolean> => {
-      if (!shell) return false;
-      try {
-        const r = (await shell.invoke(
-          "workspace:deleteSkillFromDisk",
-          skillMdRel
-        )) as { ok?: boolean };
-        if (r?.ok) refreshWorkspaceDiskSkills();
-        return !!r?.ok;
-      } catch {
-        return false;
-      }
-    },
-    [shell]
-  );
-
-  const onAgentConversationOpenFile = useCallback(
-    async (
-      rel: string,
-      revealLine?: number,
-      revealEndLine?: number,
-      options?: AgentConversationFileOpenOptions
-    ) => {
-      const normalizedRel = normalizeWorkspaceRelPath(rel);
-      const pathReverted = normalizedRel
-        ? [...revertedFilesRef.current].some((path) =>
-            workspaceRelPathsEqual(path, normalizedRel)
-          )
-        : false;
-      if (pathReverted) {
-        return;
-      }
-      const changeKey =
-        typeof options?.diff === "string" && options.diff.trim()
-          ? agentChangeKeyFromDiff(options.diff)
-          : "";
-      if (changeKey && revertedChangeKeysRef.current.has(changeKey)) {
-        return;
-      }
-      if (layoutMode === "agent") {
-        await openAgentSidebarFilePreview(
-          rel,
-          revealLine,
-          revealEndLine,
-          options
-        );
-        return;
-      }
-      await openFileInTab(rel, revealLine, revealEndLine);
-    },
-    [layoutMode, openAgentSidebarFilePreview, openFileInTab]
-  );
-
-  const onAcceptAgentFilePreviewHunk = useCallback(
-    async (patch: string) => {
-      if (!shell || !currentId || !agentFilePreview || !patch.trim()) {
-        return;
-      }
-      setAgentFilePreviewBusyPatch(patch);
-      try {
-        const result = (await shell.invoke("agent:acceptFileHunk", {
-          chunk: patch,
-          relPath: agentFilePreview.relPath,
-          threadId: currentId,
-        })) as { ok?: boolean; cleared?: boolean; error?: string };
-        if (!result?.ok) {
-          flashComposerAttachErr(
-            result?.error ?? "Unable to accept this change."
-          );
-          return;
-        }
-        if (result.cleared) {
-          dismissAgentChangedFile(agentFilePreview.relPath);
-        }
-        await openAgentSidebarFilePreview(
-          agentFilePreview.relPath,
-          agentFilePreview.revealLine,
-          agentFilePreview.revealEndLine
-        );
-      } finally {
-        setAgentFilePreviewBusyPatch(null);
-      }
-    },
-    [
-      agentFilePreview,
-      currentId,
-      dismissAgentChangedFile,
-      flashComposerAttachErr,
-      openAgentSidebarFilePreview,
-      shell,
-    ]
-  );
-
-  const onRevertAgentFilePreviewHunk = useCallback(
-    async (patch: string) => {
-      if (!shell || !currentId || !agentFilePreview || !patch.trim()) {
-        return;
-      }
-      if (diffCreatesNewFile(agentFilePreview.diff)) {
-        const ok = window.confirm(
-          t("app.filePreviewRevertNewFileConfirm", {
-            path: agentFilePreview.relPath,
-          })
-        );
-        if (!ok) {
-          return;
-        }
-      }
-      setAgentFilePreviewBusyPatch(patch);
-      try {
-        const result = (await shell.invoke("agent:revertFileHunk", {
-          chunk: patch,
-          relPath: agentFilePreview.relPath,
-          threadId: currentId,
-        })) as { ok?: boolean; cleared?: boolean; error?: string };
-        if (!result?.ok) {
-          flashComposerAttachErr(
-            result?.error ?? "Unable to revert this change."
-          );
-          return;
-        }
-        const revertedPatchKey = agentChangeKeyFromDiff(patch);
-        const previewDiffKey = agentChangeKeyFromDiff(agentFilePreview.diff);
-        const revertedRelPath = result.cleared
-          ? agentFilePreview.relPath
-          : undefined;
-        markAgentConversationChangeReverted(revertedPatchKey, revertedRelPath);
-        if (previewDiffKey && previewDiffKey !== revertedPatchKey) {
-          markAgentConversationChangeReverted(previewDiffKey, revertedRelPath);
-        }
-        if (result.cleared) {
-          dismissAgentChangedFile(agentFilePreview.relPath);
-        }
-        await refreshGit();
-        await openAgentSidebarFilePreview(
-          agentFilePreview.relPath,
-          agentFilePreview.revealLine,
-          agentFilePreview.revealEndLine
-        );
-      } finally {
-        setAgentFilePreviewBusyPatch(null);
-      }
-    },
-    [
-      agentFilePreview,
-      currentId,
-      dismissAgentChangedFile,
-      flashComposerAttachErr,
-      markAgentConversationChangeReverted,
-      openAgentSidebarFilePreview,
-      refreshGit,
-      shell,
-      t,
-    ]
-  );
-
-  const onExplorerOpenFile = useCallback(
-    async (
-      rel: string,
-      revealLine?: number,
-      revealEndLine?: number,
-      options?: AgentConversationFileOpenOptions
-    ) => {
-      if (layoutMode === "agent") {
-        await openAgentSidebarFilePreview(
-          rel,
-          revealLine,
-          revealEndLine,
-          options
-        );
-        return;
-      }
-      await openFileInTab(rel, revealLine, revealEndLine, options);
-    },
-    [layoutMode, openAgentSidebarFilePreview, openFileInTab]
-  );
-
-  /** 勿内联箭头传入 useComposerAtMention，否则每轮 render 新引用会拖垮 handleAtKeyDown → sharedComposerProps */
-  const onAtMentionFileChipPreview = useCallback(
-    (relPath: string) => {
-      void onExplorerOpenFile(relPath);
-    },
-    [onExplorerOpenFile]
-  );
-
-  const composerExplorerOpenRel = useCallback(
-    (rel: string) => {
-      void onExplorerOpenFile(rel);
-    },
-    [onExplorerOpenFile]
-  );
-
-  const goToLineInEditor = useCallback((line: number) => {
-    const ed = monacoEditorRef.current;
-    if (!ed || !Number.isFinite(line) || line < 1) {
-      return;
-    }
-    try {
-      const model = ed.getModel();
-      const lc = model?.getLineCount() ?? line;
-      const ln = Math.max(1, Math.min(Math.floor(line), lc));
-      ed.setPosition({ column: 1, lineNumber: ln });
-      ed.revealLineInCenter(ln);
-    } catch {
-      /* ignore */
-    }
-  }, []);
+  const {
+    composerExplorerOpenRel,
+    goToLineInEditor,
+    handleDeleteWorkspaceSkillDisk,
+    handleOpenWorkspaceSkillFile,
+    onAcceptAgentFilePreviewHunk,
+    onAgentConversationOpenFile,
+    onAtMentionFileChipPreview,
+    onExplorerOpenFile,
+    onRevertAgentFilePreviewHunk,
+  } = useMainWorkspaceFilePreviewActions({
+    agentFilePreview,
+    currentId,
+    dismissAgentChangedFile,
+    flashComposerAttachErr,
+    layoutMode,
+    markAgentConversationChangeReverted,
+    monacoEditorRef,
+    openAgentSidebarFilePreview,
+    openFileInTab,
+    refreshGit,
+    refreshWorkspaceDiskSkills,
+    revertedChangeKeysRef,
+    revertedFilesRef,
+    setAgentFilePreviewBusyPatch,
+    setLayoutMode,
+    shell,
+    t,
+  });
 
   const teamSelectedTaskIdForCenter =
     getTeamSession(currentId)?.selectedTaskId ?? null;
@@ -3181,144 +2539,14 @@ function AppMainWorkspaceInner() {
     slashCommand.closeSlashMenu,
   ]);
 
-  const onCommit = useCallback(
-    async (
-      action: "commit" | "commit-push" | "commit-pr",
-      options: { includeUnstaged: boolean; isDraft: boolean; message: string }
-    ): Promise<{ ok: boolean; error?: string; prUrl?: string }> => {
-      if (!shell) {
-        return { error: "Shell unavailable", ok: false };
-      }
-      const message =
-        options.message.trim() ||
-        buildAutogeneratedCommitMessage(
-          agentGitPackRef.current.gitChangedPaths
-        );
-      setGitActionError(null);
-      try {
-        if (options.includeUnstaged) {
-          const stage = (await shell.invoke("git:stageAll")) as
-            | { ok?: boolean; error?: string }
-            | undefined;
-          if (stage && stage.ok === false) {
-            const err = stage.error ?? "git add failed";
-            setGitActionError(err);
-            return { error: err, ok: false };
-          }
-        } else {
-          const probe = (await shell.invoke("git:hasStaged")) as
-            | { ok?: boolean; hasStaged?: boolean; error?: string }
-            | undefined;
-          if (probe?.ok === false) {
-            const err = probe.error ?? "git diff --cached failed";
-            setGitActionError(err);
-            return { error: err, ok: false };
-          }
-          if (!probe?.hasStaged) {
-            const err = t("app.commitNothingStaged");
-            setGitActionError(err);
-            return { error: err, ok: false };
-          }
-        }
-        const commit = (await shell.invoke("git:commit", message)) as
-          | { ok?: boolean; error?: string }
-          | undefined;
-        if (commit && commit.ok === false) {
-          const err = commit.error ?? "git commit failed";
-          setGitActionError(err);
-          return { error: err, ok: false };
-        }
-        setCommitMsg("");
-
-        if (action === "commit") {
-          await refreshGit();
-          return { ok: true };
-        }
-
-        const remote = (await shell.invoke("git:remoteInfo")) as
-          | {
-              ok?: boolean;
-              branch?: string;
-              hasUpstream?: boolean;
-              remoteUrl?: string;
-              defaultBranch?: string;
-              error?: string;
-            }
-          | undefined;
-
-        const branch = remote?.branch ?? "";
-        let pushResult: { ok?: boolean; error?: string } | undefined;
-        if (remote?.ok && remote.hasUpstream) {
-          pushResult = (await shell.invoke("git:push")) as
-            | { ok?: boolean; error?: string }
-            | undefined;
-        } else if (branch) {
-          pushResult = (await shell.invoke("git:pushSetUpstream", {
-            branch,
-          })) as { ok?: boolean; error?: string } | undefined;
-        } else {
-          pushResult = (await shell.invoke("git:push")) as
-            | { ok?: boolean; error?: string }
-            | undefined;
-        }
-        if (pushResult && pushResult.ok === false) {
-          const err = pushResult.error ?? t("app.pushFailed");
-          setGitActionError(err);
-          await refreshGit();
-          return { error: err, ok: false };
-        }
-
-        if (action === "commit-pr") {
-          const { buildCompareUrl } = await import("../gitRemoteUrl");
-          const compareUrl = buildCompareUrl(
-            remote?.remoteUrl ?? "",
-            branch,
-            remote?.defaultBranch || ""
-          );
-          if (!compareUrl) {
-            const err = t("app.commitPrNoRemote");
-            setGitActionError(err);
-            await refreshGit();
-            return { error: err, ok: false };
-          }
-          const finalUrl =
-            options.isDraft && /github\.com/i.test(compareUrl)
-              ? `${compareUrl}${compareUrl.includes("?") ? "&" : "?"}draft=1`
-              : compareUrl;
-          const open = (await shell.invoke(
-            "shell:openExternalUrl",
-            finalUrl
-          )) as { ok?: boolean; error?: string } | undefined;
-          if (open && open.ok === false) {
-            const err = open.error ?? "Could not open PR link";
-            setGitActionError(err);
-            await refreshGit();
-            return { error: err, ok: false, prUrl: finalUrl };
-          }
-          await refreshGit();
-          return { ok: true, prUrl: finalUrl };
-        }
-
-        await refreshGit();
-        return { ok: true };
-      } catch (e) {
-        const err = String(e);
-        setGitActionError(err);
-        return { error: err, ok: false };
-      }
-    },
-    [shell, t, setGitActionError, setCommitMsg, refreshGit]
-  );
-
-  /**
-   * 从 localStorage 恢复「已保留/已撤销全部」或逐文件忽略，绑定当前线程最后一条助手正文。
-   * 降级为 useEffect（不涉及 DOM 测量）：主路径已由 onMessagesLoaded 在 startTransition
-   * 内同批设置，此处仅作为 streaming 期间和 currentId 变化的兜底。
-   * hash 相同时 restoreFileChangesState 内部短路，不触发额外 setState。
-   */
-  useEffect(() => {
-    restoreFileChangesState(currentId, messages, messagesThreadId);
-  }, [currentId, messages, messagesThreadId, restoreFileChangesState]);
+  const { onCommit } = useMainWorkspaceGitCommit({
+    agentGitPackRef,
+    refreshGit,
+    setCommitMsg,
+    setGitActionError,
+    shell,
+    t,
+  });
 
   /**
    * Plan：切回线程或 loadMessages 完成后，若最后一条仍是带 QUESTIONS 的助手消息则恢复弹窗。
@@ -3592,244 +2820,75 @@ function AppMainWorkspaceInner() {
     return () => document.removeEventListener("mousedown", onDoc);
   }, [editorThreadHistoryOpen, editorChatMoreOpen]);
 
-  const onBeforeToggleGitBranchPicker = useCallback(() => {
-    setPlusMenuOpen(false);
-    setModelPickerOpen(false);
-  }, []);
-
-  const composerContextMeter = useMemo(() => {
-    if (!hasSelectedModel || !defaultModel.trim()) {
-      return null;
-    }
-    const entry = modelEntries.find((e) => e.id === defaultModel);
-    const raw = entry?.contextWindowTokens;
-    const isDefaultMax = raw == null || !Number.isFinite(raw) || raw <= 0;
-    const maxTokens = isDefaultMax
-      ? DEFAULT_CONTEXT_WINDOW_TOKENS_UI
-      : Math.floor(raw);
-    const usedEstimate = computeComposerContextUsedEstimate({
-      composerSegments,
-      messages,
-    });
-    return { isDefaultMax, maxTokens, usedEstimate };
-  }, [
-    hasSelectedModel,
-    defaultModel,
-    modelEntries,
-    messages,
+  const {
+    modelPickerAnchorRefForDropdown,
+    onStartInlineResend,
+    plusMenuAnchorRefForDropdown,
+    renderAgentSidebarThreadItem,
+    renderThreadItem,
+    sharedComposerProps,
+  } = useMainWorkspaceComposerAndThreads({
+    agentRightSidebarView,
+    awaitingReply,
+    beginThreadTitleEdit,
+    cancelThreadTitleEdit,
+    clearAgentSession,
+    clearAgentThreadUnread,
+    commitThreadTitleEdit,
+    composerGitBranchAnchorRef,
+    composerMode,
+    composerPlaceholder,
+    composerRichBottomRef,
+    composerRichHeroRef,
+    composerRichInlineRef,
     composerSegments,
-  ]);
-
-  // 共享给 ChatComposer（send/abort/newThread/openFile 由 ComposerActionsContext 注入，避免对象整体因箭头函数重建）
-  const sharedComposerProps = useMemo(
-    () => ({
-      atMentionKeyDown: atMention.handleAtKeyDown,
-      awaitingReply,
-      composerContextMeter,
-      composerGitBranchAnchorRef,
-      composerMode,
-      composerPlaceholder,
-      composerRichBottomRef,
-      composerRichHeroRef,
-      composerRichInlineRef,
-      followUpComposerPlaceholder,
-      hasConversation,
-      modelPickerOpen,
-      modelPillBottomRef,
-      modelPillHeroRef,
-      modelPillInlineRef,
-      modelPillLabel,
-      onBeforeToggleGitBranchPicker,
-      persistComposerAttachments,
-      plusAnchorBottomRef,
-      plusAnchorHeroRef,
-      plusAnchorInlineRef,
-      plusMenuOpen,
-      resendFromUserIndex,
-      setInlineResendSegments,
-      setModelPickerAnchorSlot,
-      setModelPickerOpen,
-      setPlusMenuAnchorSlot,
-      setPlusMenuOpen,
-      setResendFromUserIndex,
-      skillInvokeKeyDown: skillInvoke.handleSkillKeyDown,
-      slashCommandKeyDown: slashCommand.handleSlashKeyDown,
-      syncComposerOverlays,
-    }),
-    [
-      composerRichHeroRef,
-      composerRichBottomRef,
-      composerRichInlineRef,
-      plusAnchorHeroRef,
-      plusAnchorBottomRef,
-      plusAnchorInlineRef,
-      modelPillHeroRef,
-      modelPillBottomRef,
-      modelPillInlineRef,
-      composerMode,
-      hasConversation,
-      composerPlaceholder,
-      followUpComposerPlaceholder,
-      plusMenuOpen,
-      modelPickerOpen,
-      modelPillLabel,
-      awaitingReply,
-      resendFromUserIndex,
-      composerGitBranchAnchorRef,
-      onBeforeToggleGitBranchPicker,
-      composerContextMeter,
-      setPlusMenuAnchorSlot,
-      setModelPickerOpen,
-      setPlusMenuOpen,
-      setModelPickerAnchorSlot,
-      persistComposerAttachments,
-      syncComposerOverlays,
-      setResendFromUserIndex,
-      setInlineResendSegments,
-      skillInvoke.handleSkillKeyDown,
-      slashCommand.handleSlashKeyDown,
-      atMention.handleAtKeyDown,
-    ]
-  );
-
-  /** 内联编辑历史用户消息：v2 消息直接还原 parts；旧消息启发式解析 @ 引用（不拉全量路径列表） */
-  const onStartInlineResend = useCallback(
-    (userMessageIndex: number, content: string, parts?: UserMessagePart[]) => {
-      setPlanQuestion(null);
-      setPlanQuestionRequestId(null);
-      if (currentId) {
-        clearAgentSession(currentId);
-      }
-      if (agentRightSidebarView === "agents") {
-        setAgentRightSidebarOpen(false);
-      }
-      setResendFromUserIndex(userMessageIndex);
-      if (parts && parts.length > 0) {
-        setInlineResendSegments(partsToSegments(parts));
-        return;
-      }
-      setInlineResendSegments(
-        userMessageToSegments(
-          content,
-          undefined,
-          (mergedAgentCustomization.commands ?? []).map(
-            (command) => command.slash
-          )
-        )
-      );
-    },
-    [
-      agentRightSidebarView,
-      clearAgentSession,
-      currentId,
-      mergedAgentCustomization.commands,
-      setPlanQuestion,
-      setPlanQuestionRequestId,
-    ]
-  );
-
-  const plusMenuAnchorRefForDropdown =
-    plusMenuAnchorSlot === "hero"
-      ? plusAnchorHeroRef
-      : plusMenuAnchorSlot === "bottom"
-        ? plusAnchorBottomRef
-        : plusAnchorInlineRef;
-  const modelPickerAnchorRefForDropdown =
-    modelPickerAnchorSlot === "hero"
-      ? modelPillHeroRef
-      : modelPickerAnchorSlot === "bottom"
-        ? modelPillBottomRef
-        : modelPillInlineRef;
-
-  const renderThreadItem = useCallback(
-    (th: ThreadInfo, threadListWorkspace?: string | null) => (
-      <ThreadItem
-        beginThreadTitleEdit={beginThreadTitleEdit}
-        cancelThreadTitleEdit={cancelThreadTitleEdit}
-        commitThreadTitleEdit={commitThreadTitleEdit}
-        confirmDeleteId={confirmDeleteId}
-        currentId={currentId}
-        editingThreadId={editingThreadId}
-        editingThreadTitleDraft={editingThreadTitleDraft}
-        key={th.id}
-        onDeleteThread={onDeleteThread}
-        onSelectThread={onSelectThread}
-        setEditingThreadTitleDraft={setEditingThreadTitleDraft}
-        t={t}
-        th={th}
-        threadListWorkspace={threadListWorkspace}
-        threadTitleDraftRef={threadTitleDraftRef}
-        threadTitleInputRef={threadTitleInputRef}
-        workspace={workspace}
-      />
-    ),
-    [
-      currentId,
-      editingThreadId,
-      editingThreadTitleDraft,
-      t,
-      setEditingThreadTitleDraft,
-      threadTitleDraftRef,
-      threadTitleInputRef,
-      commitThreadTitleEdit,
-      cancelThreadTitleEdit,
-      beginThreadTitleEdit,
-      onSelectThread,
-      confirmDeleteId,
-      onDeleteThread,
-      workspace,
-    ]
-  );
-
-  const renderAgentSidebarThreadItem = useCallback(
-    (th: ThreadInfo, threadListWorkspace?: string | null) => (
-      <AgentSidebarThreadItem
-        awaitingReply={awaitingReply}
-        beginThreadTitleEdit={beginThreadTitleEdit}
-        cancelThreadTitleEdit={cancelThreadTitleEdit}
-        commitThreadTitleEdit={commitThreadTitleEdit}
-        confirmDeleteId={confirmDeleteId}
-        currentId={currentId}
-        editingThreadId={editingThreadId}
-        editingThreadTitleDraft={editingThreadTitleDraft}
-        hasUnreadAgentReply={unreadAgentThreadIds.has(th.id)}
-        key={th.id}
-        onDeleteThread={onDeleteThread}
-        onSelectThread={async (id, root) => {
-          clearAgentThreadUnread(id);
-          await onSelectThread(id, root);
-        }}
-        setEditingThreadTitleDraft={setEditingThreadTitleDraft}
-        streamingThreadId={awaitingReply ? streamingThreadId : null}
-        t={t}
-        th={th}
-        threadListWorkspace={threadListWorkspace}
-        threadTitleDraftRef={threadTitleDraftRef}
-        threadTitleInputRef={threadTitleInputRef}
-        workspace={workspace}
-      />
-    ),
-    [
-      currentId,
-      unreadAgentThreadIds,
-      awaitingReply,
-      streamingThreadId,
-      editingThreadId,
-      editingThreadTitleDraft,
-      t,
-      setEditingThreadTitleDraft,
-      threadTitleDraftRef,
-      threadTitleInputRef,
-      commitThreadTitleEdit,
-      cancelThreadTitleEdit,
-      beginThreadTitleEdit,
-      clearAgentThreadUnread,
-      onSelectThread,
-      confirmDeleteId,
-      onDeleteThread,
-      workspace,
-    ]
-  );
+    confirmDeleteId,
+    currentId,
+    defaultModel,
+    editingThreadId,
+    editingThreadTitleDraft,
+    followUpComposerPlaceholder,
+    handleAtKeyDown: atMention.handleAtKeyDown,
+    handleSkillKeyDown: skillInvoke.handleSkillKeyDown,
+    handleSlashKeyDown: slashCommand.handleSlashKeyDown,
+    hasConversation,
+    hasSelectedModel,
+    mergedAgentCustomization,
+    messages,
+    modelEntries,
+    modelPickerAnchorSlot,
+    modelPickerOpen,
+    modelPillBottomRef,
+    modelPillHeroRef,
+    modelPillInlineRef,
+    modelPillLabel,
+    onDeleteThread,
+    onSelectThread,
+    persistComposerAttachments,
+    plusAnchorBottomRef,
+    plusAnchorHeroRef,
+    plusAnchorInlineRef,
+    plusMenuAnchorSlot,
+    plusMenuOpen,
+    resendFromUserIndex,
+    setAgentRightSidebarOpen,
+    setEditingThreadTitleDraft,
+    setInlineResendSegments,
+    setModelPickerAnchorSlot,
+    setModelPickerOpen,
+    setPlanQuestion,
+    setPlanQuestionRequestId,
+    setPlusMenuAnchorSlot,
+    setPlusMenuOpen,
+    setResendFromUserIndex,
+    streamingThreadId,
+    syncComposerOverlays,
+    t,
+    threadTitleDraftRef,
+    threadTitleInputRef,
+    unreadAgentThreadIds,
+    workspace,
+  });
 
   const agentLeftSidebarProps = useAgentLeftSidebarProps({
     agentSidebarWorkspaces,
@@ -3858,64 +2917,21 @@ function AppMainWorkspaceInner() {
     workspaceNameInputRef,
   });
 
-  /** 未打开工作区时：Agent / Editor 均显示同一套欢迎页（打开项目、最近项目等） */
   const isEditorHomeMode = !workspace;
   const agentPlanSummaryCard = useMemo(
     () =>
-      !awaitingReply && agentPlanEffectivePlan && composerMode === "plan" ? (
-        <section
-          aria-label={t("plan.review.label")}
-          className="ref-plan-brief-card"
-        >
-          <div className="ref-plan-brief-head">
-            <div className="ref-plan-brief-title-stack">
-              <span className="ref-plan-brief-kicker">
-                {t("plan.review.label")}
-              </span>
-              <strong className="ref-plan-brief-title">
-                {agentPlanEffectivePlan.name}
-              </strong>
-            </div>
-            <div className="ref-plan-brief-actions">
-              <button
-                className="ref-plan-brief-review-btn"
-                onClick={() => openAgentRightSidebarView("plan")}
-                type="button"
-              >
-                {t("plan.review.reviewButton")}
-              </button>
-              <button
-                className="ref-agent-plan-build-btn ref-agent-plan-build-btn--summary"
-                disabled={
-                  awaitingReply ||
-                  !agentPlanEffectivePlan ||
-                  !agentPlanBuildModelId.trim() ||
-                  modelPickerItems.length === 0
-                }
-                onClick={() => onPlanBuild(agentPlanBuildModelId)}
-                type="button"
-              >
-                {t("plan.review.build")}
-              </button>
-            </div>
-          </div>
-          <div className="ref-plan-brief-goal">
-            <span className="ref-plan-brief-item-label">
-              {t("plan.review.goal")}
-            </span>
-            <div className="ref-plan-brief-goal-markdown">
-              <ChatMarkdown
-                content={
-                  agentPlanGoalMarkdown ||
-                  agentPlanGoalSummary ||
-                  agentPlanEffectivePlan.overview ||
-                  t("plan.review.summaryEmpty")
-                }
-              />
-            </div>
-          </div>
-        </section>
-      ) : null,
+      buildAgentPlanSummaryCard({
+        agentPlanBuildModelId,
+        agentPlanEffectivePlan,
+        agentPlanGoalMarkdown,
+        agentPlanGoalSummary,
+        awaitingReply,
+        composerMode,
+        modelPickerItemsLength: modelPickerItems.length,
+        onPlanBuild,
+        openAgentRightSidebarView,
+        t,
+      }),
     [
       awaitingReply,
       agentPlanEffectivePlan,
@@ -3923,7 +2939,7 @@ function AppMainWorkspaceInner() {
       t,
       openAgentRightSidebarView,
       agentPlanBuildModelId,
-      modelPickerItems,
+      modelPickerItems.length,
       onPlanBuild,
       agentPlanGoalMarkdown,
       agentPlanGoalSummary,
@@ -4179,173 +3195,6 @@ function AppMainWorkspaceInner() {
     ]
   );
 
-  const shellWorkspaceCenterMain = useMemo(() => {
-    if (layoutMode === "agent") {
-      return (
-        <AgentAgentCenterColumn
-          agentRightSidebarOpen={agentRightSidebarOpen}
-          agentRightSidebarView={agentRightSidebarView}
-          chatPanelProps={agentChatPanelProps}
-          currentThreadTitle={currentThreadTitle}
-          hasAgentPlanSidebarContent={hasAgentPlanSidebarContent}
-          hasConversation={hasConversation}
-          onLaunchWorkspaceWithTool={(tool) => {
-            void launchWorkspaceWithTool(tool);
-          }}
-          onOpenBrowserWindow={() => {
-            void shell?.invoke("browser:openWindow").catch(() => {
-              /* ignore */
-            });
-          }}
-          onOpenWorkspaceFolder={revealWorkspaceInOs}
-          onPlanNewIdea={onPlanNewIdea}
-          t={t}
-          toggleAgentRightSidebarView={toggleAgentRightSidebarView}
-          workspace={workspace}
-          workspaceBasename={workspaceBasename}
-        />
-      );
-    }
-    return (
-      <Suspense
-        fallback={
-          <main
-            aria-busy="true"
-            aria-label={t("app.editorWorkspaceMainAria")}
-            className="ref-center ref-center--editor-workspace ref-center--editor-shell"
-          >
-            <div className="ref-editor-center-split" />
-          </main>
-        }
-      >
-        <DevProfiler id="EditorMainPanel">
-          <EditorMainPanel {...editorMainPanelProps} />
-        </DevProfiler>
-      </Suspense>
-    );
-  }, [
-    layoutMode,
-    t,
-    hasConversation,
-    workspace,
-    workspaceBasename,
-    onPlanNewIdea,
-    revealWorkspaceInOs,
-    hasAgentPlanSidebarContent,
-    agentRightSidebarOpen,
-    agentRightSidebarView,
-    toggleAgentRightSidebarView,
-    shell,
-    launchWorkspaceWithTool,
-    agentChatPanelProps,
-    editorMainPanelProps,
-  ]);
-
-  const shellLeftRailGroupProps = useMemo(
-    (): ShellLeftRailGroupProps => ({
-      agentLeftSidebarProps,
-      beginResizeLeft,
-      editorLeftSidebarProps,
-      layoutMode,
-      leftSidebarOpen,
-      resetRailWidths,
-      t,
-    }),
-    [
-      layoutMode,
-      leftSidebarOpen,
-      t,
-      beginResizeLeft,
-      resetRailWidths,
-      agentLeftSidebarProps,
-      editorLeftSidebarProps,
-    ]
-  );
-
-  const shellCenterRightGroupProps = useMemo(
-    (): ShellCenterRightGroupProps => ({
-      agentChatPanelProps,
-      agentRightSidebarOpen,
-      agentRightSidebarProps,
-      archivedThreads,
-      beginResizeRight,
-      centerMain: shellWorkspaceCenterMain,
-      confirmDeleteId,
-      currentId,
-      editorChatMoreOpen,
-      editorHistoryMenuRef,
-      editorMoreMenuRef,
-      editorThreadHistoryOpen,
-      handleCloseEditorChatMore,
-      handleOpenSettingsGeneral,
-      hasConversation,
-      layoutMode,
-      onDeleteThread,
-      onNewThread,
-      onPlanNewIdea,
-      onSelectThread,
-      renderThreadItem,
-      resetRailWidths,
-      setComposerModePersist,
-      setEditorChatMoreOpen,
-      setEditorThreadHistoryOpen,
-      setThreadSearch,
-      setWorkspaceToolsOpen,
-      t,
-      threadSearch,
-      threadsChrono,
-      todayThreads,
-    }),
-    [
-      layoutMode,
-      agentRightSidebarOpen,
-      t,
-      shellWorkspaceCenterMain,
-      hasConversation,
-      onPlanNewIdea,
-      agentChatPanelProps,
-      agentRightSidebarProps,
-      beginResizeRight,
-      resetRailWidths,
-      threadsChrono,
-      currentId,
-      onSelectThread,
-      confirmDeleteId,
-      onDeleteThread,
-      editorThreadHistoryOpen,
-      setEditorThreadHistoryOpen,
-      editorChatMoreOpen,
-      setEditorChatMoreOpen,
-      editorHistoryMenuRef,
-      editorMoreMenuRef,
-      threadSearch,
-      setThreadSearch,
-      todayThreads,
-      archivedThreads,
-      renderThreadItem,
-      setComposerModePersist,
-      onNewThread,
-      setWorkspaceToolsOpen,
-      handleCloseEditorChatMore,
-      handleOpenSettingsGeneral,
-    ]
-  );
-
-  const composerActions = useMemo(
-    () => ({
-      onAbort,
-      onExplorerOpenFile: composerExplorerOpenRel,
-      onNewThread: composerInvokeNewThread,
-      onSend: composerInvokeSend,
-    }),
-    [
-      composerInvokeSend,
-      onAbort,
-      composerInvokeNewThread,
-      composerExplorerOpenRel,
-    ]
-  );
-
   // 开发环境下追踪切换后的渲染情况
   const appRenderCountRef = useRef(0);
   const lastThreadIdRef = useRef<string | null>(null);
@@ -4390,109 +3239,109 @@ function AppMainWorkspaceInner() {
     }
   });
 
-  const shellSettingsPageProps = useMemo(
-    (): SettingsPageProps => ({
-      agentCustomization: mergedAgentCustomization,
-      appearanceSettings,
-      botIntegrations,
-      colorMode,
-      defaultModel,
-      editorSettings,
-      effectiveColorScheme: effectiveScheme,
-      initialNav: settingsInitialNav,
-      maiAccount,
-      mcpServers,
-      mcpStatuses,
-      modelEntries,
-      modelProviders,
-      onChangeAgentCustomization: onChangeMergedAgentCustomization,
-      onChangeAppearanceSettings: setAppearanceSettings,
-      onChangeBotIntegrations,
-      onChangeColorMode: (m, origin) => void onChangeColorMode(m, origin),
-      onChangeEditorSettings: setEditorSettings,
-      onChangeMcpServers: setMcpServers,
-      onChangeModelEntries,
-      onChangeModelProviders,
-      onChangeProviderIdentity: setProviderIdentity,
-      onChangeTeamSettings: setTeamSettings,
-      onClose: () => void closeSettingsPage(),
-      onDeleteWorkspaceSkillDisk: handleDeleteWorkspaceSkillDisk,
-      onOpenMaiAccount: openMaiAccountModal,
-      onOpenSkillCreator: startSkillCreatorFlow,
-      onOpenWorkspaceSkillFile: handleOpenWorkspaceSkillFile,
-      onPersistLanguage: (loc) => void onPersistLanguage(loc),
-      onPickDefaultModel: (id) => void onPickDefaultModel(id),
-      onRefreshDiskSkills: refreshWorkspaceDiskSkills,
-      onRefreshMcpStatuses,
-      onRestartMcpServer,
-      onStartMcpServer,
-      onStopMcpServer,
-      providerIdentity,
-      shell: shell ?? null,
-      showTransientToast,
-      teamSettings,
-      workspaceOpen: !!workspace,
-    }),
-    [
-      settingsInitialNav,
-      closeSettingsPage,
-      maiAccount,
-      openMaiAccountModal,
-      defaultModel,
-      modelProviders,
-      modelEntries,
-      providerIdentity,
-      onChangeModelProviders,
-      onChangeModelEntries,
-      setProviderIdentity,
-      onPickDefaultModel,
-      mergedAgentCustomization,
-      onChangeMergedAgentCustomization,
-      teamSettings,
-      setTeamSettings,
-      botIntegrations,
-      setBotIntegrations,
-      editorSettings,
-      setEditorSettings,
-      onPersistLanguage,
-      mcpServers,
-      setMcpServers,
-      mcpStatuses,
-      onRefreshMcpStatuses,
-      onStartMcpServer,
-      onStopMcpServer,
-      onRestartMcpServer,
-      shell,
-      workspace,
-      startSkillCreatorFlow,
-      handleOpenWorkspaceSkillFile,
-      handleDeleteWorkspaceSkillDisk,
-      colorMode,
-      onChangeColorMode,
-      effectiveScheme,
-      appearanceSettings,
-      setAppearanceSettings,
-      showTransientToast,
-    ]
-  );
-
-  const composerPlusMcpServers = useMemo(() => {
-    const statusById = new Map(
-      mcpStatuses.map((status) => [status.id, status])
-    );
-    return mcpServers.map((server) => {
-      const status = statusById.get(server.id);
-      return {
-        enabled: server.enabled,
-        error: status?.error,
-        id: server.id,
-        name: server.name,
-        status: status?.status ?? (server.enabled ? "not_started" : "disabled"),
-        toolsCount: status?.tools.length ?? 0,
-        transport: server.transport,
-      };
-    });
-  }, [mcpServers, mcpStatuses]);
+  const {
+    composerActions,
+    composerPlusMcpServers,
+    shellCenterRightGroupProps,
+    shellLeftRailGroupProps,
+    shellSettingsPageProps,
+  } = useMainWorkspaceShellProps({
+    agentChatPanelProps,
+    agentLeftSidebarProps,
+    agentPlanBuildModelId,
+    agentPlanEffectivePlan,
+    agentPlanGoalMarkdown,
+    agentPlanGoalSummary,
+    agentRightSidebarOpen,
+    agentRightSidebarProps,
+    agentRightSidebarView,
+    appearanceSettings,
+    archivedThreads,
+    awaitingReply,
+    beginResizeLeft,
+    beginResizeRight,
+    botIntegrations,
+    closeSettingsPage,
+    colorMode,
+    composerExplorerOpenRel,
+    composerInvokeNewThread,
+    composerInvokeSend,
+    composerMode,
+    confirmDeleteId,
+    currentId,
+    currentThreadTitle,
+    defaultModel,
+    editorChatMoreOpen,
+    editorHistoryMenuRef,
+    editorLeftSidebarProps,
+    editorMainPanelProps,
+    editorMoreMenuRef,
+    editorSettings,
+    editorThreadHistoryOpen,
+    effectiveScheme,
+    handleCloseEditorChatMore,
+    handleDeleteWorkspaceSkillDisk,
+    handleOpenSettingsGeneral,
+    handleOpenWorkspaceSkillFile,
+    hasAgentPlanSidebarContent,
+    hasConversation,
+    ipcOk,
+    launchWorkspaceWithTool,
+    layoutMode,
+    leftSidebarOpen,
+    maiAccount,
+    mcpServers,
+    mcpStatuses,
+    mergedAgentCustomization,
+    modelEntries,
+    modelProviders,
+    onAbort,
+    onChangeBotIntegrations,
+    onChangeColorMode,
+    onChangeMergedAgentCustomization,
+    onChangeModelEntries,
+    onChangeModelProviders,
+    onDeleteThread,
+    onNewThread,
+    onPersistLanguage,
+    onPickDefaultModel,
+    onPlanBuild,
+    onPlanNewIdea,
+    onRefreshDiskSkills: refreshWorkspaceDiskSkills,
+    onRefreshMcpStatuses,
+    onRestartMcpServer,
+    onSelectThread,
+    onStartMcpServer,
+    onStopMcpServer,
+    openAgentRightSidebarView,
+    openMaiAccountModal,
+    providerIdentity,
+    renderThreadItem,
+    resetRailWidths,
+    revealWorkspaceInOs,
+    setAppearanceSettings,
+    setComposerModePersist,
+    setEditorChatMoreOpen,
+    setEditorSettings,
+    setEditorThreadHistoryOpen,
+    setMcpServers,
+    setProviderIdentity,
+    setTeamSettings,
+    setThreadSearch,
+    setWorkspaceToolsOpen,
+    settingsInitialNav,
+    shell,
+    showTransientToast,
+    startSkillCreatorFlow,
+    t,
+    teamSettings,
+    threadSearch,
+    threadsChrono,
+    todayThreads,
+    toggleAgentRightSidebarView,
+    workspace,
+    workspaceBasename,
+  });
 
   return (
     <AppProvider shell={shell} t={t} workspace={workspace}>

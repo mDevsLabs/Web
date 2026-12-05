@@ -8,12 +8,13 @@ class Heap {
 export class Navigation {
   readonly cell=1.25; readonly cols:number; readonly rows:number;readonly blocked:Uint8Array;
   constructor(readonly width:number,readonly depth:number,readonly boxes:Box[]){
+    if(width>250||depth>250){this.cols=0;this.rows=0;this.blocked=new Uint8Array(0);return;}
     this.cols=Math.floor(width/this.cell);this.rows=Math.floor(depth/this.cell);this.blocked=new Uint8Array(this.cols*this.rows);
     for(let i=0;i<this.blocked.length;i++){const p=this.point(i);this.blocked[i]=circleBlocked(p,.49,boxes)?1:0;}
   }
-  point(id:number):Vec2 {return {x:(id%this.cols+.5)*this.cell-this.width/2,z:(Math.floor(id/this.cols)+.5)*this.cell-this.depth/2};}
-  index(p:Vec2){const x=Math.max(0,Math.min(this.cols-1,Math.floor((p.x+this.width/2)/this.cell))),z=Math.max(0,Math.min(this.rows-1,Math.floor((p.z+this.depth/2)/this.cell)));return z*this.cols+x;}
-  nearest(p:Vec2){const id=this.index(p);if(!this.blocked[id])return id;const x=id%this.cols,z=Math.floor(id/this.cols);for(let r=1;r<12;r++)for(let dz=-r;dz<=r;dz++)for(let dx=-r;dx<=r;dx++){if(Math.abs(dx)!==r&&Math.abs(dz)!==r)continue;const nx=x+dx,nz=z+dz;if(nx<0||nz<0||nx>=this.cols||nz>=this.rows)continue;const n=nz*this.cols+nx;if(!this.blocked[n])return n;}return -1;}
+  point(id:number):Vec2 {if(!this.cols)return {x:0,z:0};return {x:(id%this.cols+.5)*this.cell-this.width/2,z:(Math.floor(id/this.cols)+.5)*this.cell-this.depth/2};}
+  index(p:Vec2){if(!this.cols)return -1;const x=Math.max(0,Math.min(this.cols-1,Math.floor((p.x+this.width/2)/this.cell))),z=Math.max(0,Math.min(this.rows-1,Math.floor((p.z+this.depth/2)/this.cell)));return z*this.cols+x;}
+  nearest(p:Vec2){if(!this.cols)return -1;const id=this.index(p);if(!this.blocked[id])return id;const x=id%this.cols,z=Math.floor(id/this.cols);for(let r=1;r<12;r++)for(let dz=-r;dz<=r;dz++)for(let dx=-r;dx<=r;dx++){if(Math.abs(dx)!==r&&Math.abs(dz)!==r)continue;const nx=x+dx,nz=z+dz;if(nx<0||nz<0||nx>=this.cols||nz>=this.rows)continue;const n=nz*this.cols+nx;if(!this.blocked[n])return n;}return -1;}
   path(from:Vec2,to:Vec2):Vec2[]{
     const start=this.nearest(from),goal=this.nearest(to);if(start<0||goal<0)return [];
     if(start===goal)return [this.point(goal)];

@@ -88,7 +88,9 @@ export type ResumeQuizzly = {
   avatarUrl: string | null;
   dailyGiftClaimed: boolean;
   displayName: string;
+  equippedBadge: string | null;
   equippedFrame: string | null;
+  equippedTitle: string | null;
   gems: number;
   giftsReceived?: QuizzlyGift[];
   hearts: number;
@@ -97,7 +99,9 @@ export type ResumeQuizzly = {
   leagueShieldWeek: string | null;
   modelId: string | null;
   niveau: number;
+  ownedBadges: string[];
   ownedFrames: string[];
+  ownedTitles: string[];
   pendingFriends: number;
   schoolYear: SchoolYear;
   streakBest: number;
@@ -147,17 +151,58 @@ export type QueteVue = {
   target: number;
 };
 
+type QuizzlyTx = Parameters<
+  Parameters<ReturnType<typeof getDb>["transaction"]>[0]
+>[0];
+
+async function ajouterXpSemaineDansTx(
+  tx: QuizzlyTx,
+  userId: string,
+  weekKey: string,
+  xp: number
+): Promise<void> {
+  if (xp <= 0) {
+    return;
+  }
+  await tx
+    .update(quizzlyLeagueSeat)
+    .set({
+      weeklyXp: sql`${quizzlyLeagueSeat.weeklyXp} + ${xp}`,
+    })
+    .where(
+      and(
+        eq(quizzlyLeagueSeat.userId, userId),
+        eq(quizzlyLeagueSeat.weekKey, weekKey)
+      )
+    );
+}
+
 async function assurerProfil(userId: string): Promise<QuizzlyProfile> {
   await dbReady();
   const db = getDb();
-  await db.insert(quizzlyProfile).values({ userId }).onConflictDoNothing({
-    target: quizzlyProfile.userId,
-  });
-  const [ligne] = await db
+  // Lecture d'abord : le profil existe dans le cas courant, donc 1 requête au
+  // lieu de 2 (INSERT ON CONFLICT + SELECT). L'insertion n'a lieu qu'à la
+  // première visite.
+  let [ligne] = await db
     .select()
     .from(quizzlyProfile)
     .where(eq(quizzlyProfile.userId, userId))
     .limit(1);
+  if (!ligne) {
+    [ligne] = await db
+      .insert(quizzlyProfile)
+      .values({ userId })
+      .onConflictDoNothing({ target: quizzlyProfile.userId })
+      .returning();
+    if (!ligne) {
+      // Course improbable (deux requêtes simultanées) : relecture.
+      [ligne] = await db
+        .select()
+        .from(quizzlyProfile)
+        .where(eq(quizzlyProfile.userId, userId))
+        .limit(1);
+    }
+  }
   if (!ligne) {
     throw new Error("Profil Quizzly illisible.");
   }
@@ -222,7 +267,9 @@ export async function resumeQuizzly(
     avatarUrl: nom.avatarUrl,
     dailyGiftClaimed: !offreDuJourDisponible(profil.lastDailyGift, aujourdhui),
     displayName: nom.displayName,
+    equippedBadge: cosmetiques.equippedBadge ?? null,
     equippedFrame: cosmetiques.equippedFrame,
+    equippedTitle: cosmetiques.equippedTitle ?? null,
     gems: profil.gems,
     giftsReceived: cosmetiques.giftsReceived || [],
     hearts: profil.hearts,
@@ -231,7 +278,9 @@ export async function resumeQuizzly(
     leagueShieldWeek: profil.leagueShieldWeek,
     modelId: profil.modelId,
     niveau: niveau.niveau,
+    ownedBadges: cosmetiques.ownedBadges ?? [],
     ownedFrames: cosmetiques.ownedFrames,
+    ownedTitles: cosmetiques.ownedTitles ?? [],
     pendingFriends: 0,
     schoolYear: annee,
     streakBest: recordSerie(profil.streakCount, profil.streakBest),
@@ -295,23 +344,62 @@ export async function enregistrerMatieres(
     .where(eq(quizzlyProfile.userId, userId));
 }
 
-export async function equiperCadre(
+async function equiperCosmetique(
   userId: string,
-  cadre: string | null
+  categorie: "badge" | "frame" | "title",
+  valeur: string | null
 ): Promise<{ message: string; ok: false } | { ok: true }> {
   const profil = await assurerProfil(userId);
   const cosmetiques = normaliserCosmetiques(profil.cosmetics);
-  if (cadre && !cosmetiques.ownedFrames.includes(cadre)) {
-    return { message: "Ce cadre n'est pas dans votre collection.", ok: false };
+  const possession =
+    categorie === "frame"
+      ? cosmetiques.ownedFrames
+      : categorie === "title"
+        ? (cosmetiques.ownedTitles ?? [])
+        : (cosmetiques.ownedBadges ?? []);
+  if (valeur && !possession.includes(valeur)) {
+    const messages = {
+      badge: "Cet insigne n'est pas dans votre collection.",
+      frame: "Ce cadre n'est pas dans votre collection.",
+      title: "Ce titre n'est pas dans votre collection.",
+    };
+    return { message: messages[categorie], ok: false };
   }
+  const champ =
+    categorie === "frame"
+      ? { equippedFrame: valeur }
+      : categorie === "title"
+        ? { equippedTitle: valeur }
+        : { equippedBadge: valeur };
   await getDb()
     .update(quizzlyProfile)
     .set({
-      cosmetics: { ...cosmetiques, equippedFrame: cadre },
+      cosmetics: { ...cosmetiques, ...champ },
       updatedAt: new Date(),
     })
     .where(eq(quizzlyProfile.userId, userId));
   return { ok: true };
+}
+
+export function equiperCadre(
+  userId: string,
+  cadre: string | null
+): Promise<{ message: string; ok: false } | { ok: true }> {
+  return equiperCosmetique(userId, "frame", cadre);
+}
+
+export function equiperTitre(
+  userId: string,
+  titre: string | null
+): Promise<{ message: string; ok: false } | { ok: true }> {
+  return equiperCosmetique(userId, "title", titre);
+}
+
+export function equiperInsigne(
+  userId: string,
+  insigne: string | null
+): Promise<{ message: string; ok: false } | { ok: true }> {
+  return equiperCosmetique(userId, "badge", insigne);
 }
 
 export async function enregistrerModeleQuizzly(
@@ -493,19 +581,7 @@ export async function soumettreQuiz(
         xp: profil.xp + gain.xp,
       })
       .where(eq(quizzlyProfile.userId, userId));
-    if (gain.xp > 0) {
-      await tx
-        .update(quizzlyLeagueSeat)
-        .set({
-          weeklyXp: sql`${quizzlyLeagueSeat.weeklyXp} + ${gain.xp}`,
-        })
-        .where(
-          and(
-            eq(quizzlyLeagueSeat.userId, userId),
-            eq(quizzlyLeagueSeat.weekKey, semaineIso(aujourdhui))
-          )
-        );
-    }
+    await ajouterXpSemaineDansTx(tx, userId, semaineIso(aujourdhui), gain.xp);
     const retenu = scoreRetenu(
       existant
         ? { correctCount: existant.correctCount, passed: existant.passed }
@@ -885,8 +961,10 @@ export async function reclamerQuete(
   if (!analyse) {
     return { message: "Quête inconnue.", ok: false };
   }
-  const jour = jourParis(new Date());
-  const periode = analyse.portee === "daily" ? jour : semaineIso(jour);
+  const maintenant = new Date();
+  const jour = jourParis(maintenant);
+  const semaine = semaineIso(jour);
+  const periode = analyse.portee === "daily" ? jour : semaine;
   if (analyse.periode !== periode) {
     return { message: "Cette quête n'est plus d'actualité.", ok: false };
   }
@@ -895,7 +973,14 @@ export async function reclamerQuete(
   if (!definition || !tirage.some((quete) => quete.id === analyse.id)) {
     return { message: "Cette quête n'est pas au programme.", ok: false };
   }
+  const gainXp = definition.monnaie === "xp" ? definition.recompense : 0;
+  if (gainXp > 0) {
+    await cloreLiguesEchues(maintenant);
+  }
   await assurerProfil(userId);
+  if (gainXp > 0) {
+    await assurerSiege(userId, maintenant);
+  }
   const db = getDb();
   return db.transaction(async (tx) => {
     const [profil] = await tx
@@ -934,14 +1019,15 @@ export async function reclamerQuete(
         : profil.xp;
     await tx
       .update(quizzlyQuest)
-      .set({ claimedAt: new Date() })
+      .set({ claimedAt: maintenant })
       .where(
         and(eq(quizzlyQuest.userId, userId), eq(quizzlyQuest.questKey, cle))
       );
     await tx
       .update(quizzlyProfile)
-      .set({ gems, updatedAt: new Date(), xp })
+      .set({ gems, updatedAt: maintenant, xp })
       .where(eq(quizzlyProfile.userId, userId));
+    await ajouterXpSemaineDansTx(tx, userId, semaine, gainXp);
     return {
       gems,
       monnaie: definition.monnaie,
@@ -953,20 +1039,24 @@ export async function reclamerQuete(
 }
 
 /**
- * Articles et offres ajoutés par `scripts/admin.ts`. Une ligne dont le `kind`
- * est illisible est ignorée : une entrée corrompue ne doit pas casser la
- * boutique entière.
+ * Articles de la boutique Quizzly lus depuis PostgreSQL (catalogue initial
+ * migré + ajouts admin via `scripts/admin.ts`). Une ligne dont le `kind`
+ * est illisible ou désactivée est ignorée.
  */
 export async function listerArticlesPersonnalises(): Promise<ShopItem[]> {
   await dbReady();
   const lignes = await getDb()
     .select()
     .from(quizzlyShopItem)
+    .where(eq(quizzlyShopItem.isActive, true))
     .orderBy(desc(quizzlyShopItem.createdAt));
   return lignes.flatMap((ligne) =>
     estKindBoutique(ligne.kind)
       ? [
           {
+            ...(ligne.boostMs ? { boostMs: ligne.boostMs } : {}),
+            ...(ligne.freezeAmount ? { freezeAmount: ligne.freezeAmount } : {}),
+            ...(ligne.heartsAmount ? { heartsAmount: ligne.heartsAmount } : {}),
             description: ligne.description,
             id: ligne.id,
             kind: ligne.kind,
@@ -1021,7 +1111,9 @@ export async function acheterArticle(
       hearts: regen.hearts,
       lastDailyGift: profil.lastDailyGift,
       leagueShieldWeek: profil.leagueShieldWeek,
+      ownedBadges: cosmetiques.ownedBadges ?? [],
       ownedFrames: cosmetiques.ownedFrames,
+      ownedTitles: cosmetiques.ownedTitles ?? [],
       streakFreezes: profil.streakFreezes,
       xpBoostUntil: profil.xpBoostUntil,
     };
@@ -1031,22 +1123,38 @@ export async function acheterArticle(
     }
     const suivant = appliquerAchat(article, portefeuille, contexte);
     const ownedFrames = suivant.ownedFrames;
+    const ownedTitles = suivant.ownedTitles ?? cosmetiques.ownedTitles ?? [];
+    const ownedBadges = suivant.ownedBadges ?? cosmetiques.ownedBadges ?? [];
     const equippedFrame =
       article.kind === "frame" ? article.id : cosmetiques.equippedFrame;
+    const equippedTitle =
+      article.kind === "title"
+        ? article.id
+        : (cosmetiques.equippedTitle ?? null);
+    const equippedBadge =
+      article.kind === "badge"
+        ? article.id
+        : (cosmetiques.equippedBadge ?? null);
     await tx
       .update(quizzlyProfile)
       .set({
         cosmetics: {
           customItems: cosmetiques.customItems,
+          equippedBadge,
           equippedFrame,
+          equippedTitle,
           giftsReceived: cosmetiques.giftsReceived,
           giftsSent: cosmetiques.giftsSent,
+          ownedBadges,
           ownedFrames,
+          ownedTitles,
         },
         gems: suivant.gems,
         hearts: suivant.hearts,
         heartsUpdatedAt:
-          article.kind === "hearts" ? maintenant : regen.heartsUpdatedAt,
+          article.kind === "hearts" && suivant.hearts >= HEARTS_MAX
+            ? maintenant
+            : regen.heartsUpdatedAt,
         lastDailyGift: suivant.lastDailyGift,
         leagueShieldWeek: suivant.leagueShieldWeek,
         streakFreezes: suivant.streakFreezes,

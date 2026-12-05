@@ -30,14 +30,20 @@ test('le mode Auto conserve les budgets mobiles et seule l’adaptation explicit
  const a=renderDimensions(1920,1080,1,budget,'8k',limits,.5);assert.deepEqual([a.width,a.height],[3840,2160]);assert.equal(a.limited,false);
  assert.deepEqual([renderDimensions(1000,500,2,budget,'native',limits).width,renderDimensions(1000,500,2,budget,'native',limits).height],[2000,1000]);
 });
+test('le mode Auto ne suréchantillonne jamais au-delà de la densité de l’écran',()=>{
+ const desktop=renderDimensions(1920,1080,1,budget,'auto',limits);assert.deepEqual([desktop.width,desktop.height],[1920,1080]);assert.equal(desktop.ratio,1);
+ const retina=renderDimensions(1440,900,2,budget,'auto',limits);assert.deepEqual([retina.width,retina.height],[2880,1800]);
+ const bogus=renderDimensions(1920,1080,Number.NaN,budget,'auto',limits);assert.equal(bogus.ratio,1);
+ const explicit=renderDimensions(1920,1080,1,budget,'4k',limits);assert.deepEqual([explicit.width,explicit.height],[3840,2160]);
+});
 test('les profils Ultra sont sauvegardables et l’économie ne baisse jamais les matériaux',()=>{
- for(const id of ['smooth','4k','uhd']){const s=normalizeSettings({...DEFAULT_SETTINGS,...graphicsPreset(id)});assert.equal(s.quality,'ultra');assert.equal(s.adaptive,false);assert.equal(targetFPS('playing',s),120);const save=normalizeSave({settings:s});assert.equal(save.settings.renderResolution,s.renderResolution);}
+ for(const id of ['smooth','4k','uhd']){const s=normalizeSettings({...DEFAULT_SETTINGS,...graphicsPreset(id)});assert.equal(s.quality,'ultra');assert.equal(s.adaptive,false);assert.equal(targetFPS('playing',s),140);const save=normalizeSave({settings:s});assert.equal(save.settings.renderResolution,s.renderResolution);}
  const s=normalizeSettings({...DEFAULT_SETTINGS,renderResolution:'8k',batterySaver:true});assert.equal(s.renderResolution,'8k');assert.equal(targetFPS('playing',s),30);
  assert.equal(normalizeSettings({...DEFAULT_SETTINGS,renderResolution:'32k',fpsLimit:999}).renderResolution,'auto');assert.equal('fpsLimit' in normalizeSettings({...DEFAULT_SETTINGS,fpsLimit:999}),false);
  assert.equal(normalizeSettings({},true).batterySaver,true);
 });
-test('le cadenceur atteint la cible 120 seulement quand le rafraîchissement le permet',()=>{
- for(const refresh of [60,90,120,144,165,240])for(const target of [30,60,90,120]){const pacer=new FramePacer();let frames=0;for(let i=0;i<refresh*10;i++){const now=i*1000/refresh;if(pacer.due(now,target)){pacer.rendered(now);frames++;}}assert.ok(Math.abs(frames-Math.min(refresh,target)*10)<=1,`${refresh}Hz / ${target}FPS : ${frames}`);}
+test('le cadenceur atteint la cible 140 seulement quand le rafraîchissement le permet',()=>{
+ for(const refresh of [60,90,120,140,144,165,240])for(const target of [30,60,90,120,140]){const pacer=new FramePacer();let frames=0;for(let i=0;i<refresh*10;i++){const now=i*1000/refresh;if(pacer.due(now,target)){pacer.rendered(now);frames++;}}assert.ok(Math.abs(frames-Math.min(refresh,target)*10)<=1,`${refresh}Hz / ${target}FPS : ${frames}`);}
 });
 test('le bloom 8K garde ses cinq niveaux sans dépasser le tampon lumineux 960 × 540',()=>{
  const pass=new UltraBloomPass(new T.Vector2(256,256),.16,.62,1.08);pass.setSize(7680,4320);assert.equal(pass.renderTargetBright.width,960);assert.equal(pass.renderTargetBright.height,540);assert.equal(pass.renderTargetsHorizontal.length,5);const count=[pass.renderTargetBright,...pass.renderTargetsHorizontal,...pass.renderTargetsVertical].reduce((n,t)=>n+t.width*t.height,0);assert.ok(count<2_000_000);pass.setSize(844,390);assert.equal(pass.renderTargetBright.width,422);pass.dispose();

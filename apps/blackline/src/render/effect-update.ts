@@ -13,7 +13,8 @@ export function update(this:Effects,dt:number){
     for(const t of this.tracers){if(t.age>=.05)continue;if(t.fresh){t.fresh=false;continue;}t.age+=dt;if(t.age>=.05){t.mesh.visible=false;continue;}const segment=tracerSegment(t.from,t.to,Math.min(.035,t.age+.02),.035);this.placeTracer(t,segment.start,segment.end);}
     for(const m of this.marks)if(m.life>0){m.life-=dt;if(m.life<=0)m.mesh.visible=false;}
     for(const m of this.muzzles)if(m.life>0){m.life-=dt;if(m.life<=0)m.root.visible=false;}
-    for(const w of this.waves){if(w.age>=.65)continue;w.age+=dt;w.mesh.scale.setScalar(.2+w.age*12);w.mesh.material.opacity=Math.max(0,.34*(1-w.age/.65));w.mesh.visible=w.age<.65;}
+    for(const w of this.waves){if(w.age>=.65)continue;w.age+=dt;w.mesh.scale.setScalar(.2+w.age*(w.speed??12));w.mesh.material.opacity=Math.max(0,(w.peak??.34)*(1-w.age/.65));w.mesh.visible=w.age<.65;}
+    for(const s of this.scorches)if(s.life>0){s.life-=dt;s.mesh.material.uniforms.opacity.value=.55*Math.min(1,s.life/4);if(s.life<=0)s.mesh.visible=false;}
     this.flash.intensity*=Math.exp(-dt*22);
   }
 export function integrate(this:Effects,p:Particle,dt:number){if(p.life<=0)return;p.life=Math.max(0,p.life-dt);p.vy-=p.gravity*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(p.y<.035){p.y=.035;p.vy=Math.abs(p.vy)*.24;p.vx*=.88;p.vz*=.88;}}

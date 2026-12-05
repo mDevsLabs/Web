@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { CalendarIcon as Calendar, SparklesIcon as Sparkles, UserIcon as User } from "@mdevs/icons";
+import { CalendarIcon as Calendar, PinIcon as Pin, SparklesIcon as Sparkles } from "@mdevs/icons";
 import { PageSearch } from '@/components/ui/search-bar';
 import { NewsMedia } from '@/components/ui/media';
 import type { NewsArticle } from '@/lib/news';
@@ -37,6 +37,12 @@ function NewsCard({ article, large = false }: { article: NewsListItem; large?: b
           </div>
         )}
 
+        {article.pinned && (
+          <span className="absolute top-4 left-4 md:top-5 md:left-5 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-purple-100 text-purple-700 border border-purple-200 shadow-sm text-xs font-bold uppercase tracking-wider">
+            <Pin className="w-3 h-3" /> Épinglé
+          </span>
+        )}
+
         {(article.category || article.label) && (
           <span className="absolute top-4 right-4 md:top-5 md:right-5 px-3 py-1 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm text-slate-800 text-xs font-bold uppercase tracking-wider">
             {article.category || article.label}
@@ -56,10 +62,6 @@ function NewsCard({ article, large = false }: { article: NewsListItem; large?: b
         </p>
 
         <div className="flex items-center gap-3 text-xs font-medium text-slate-500">
-          <span className="flex items-center gap-1">
-            <User className="w-3.5 h-3.5" />
-            {article.author}
-          </span>
           <span className="flex items-center gap-1">
             <Calendar className="w-3.5 h-3.5" />
             {formatDate(article.date)}
@@ -82,7 +84,7 @@ export function NewsClient({ articles }: { articles: NewsListItem[] }) {
   }, [articles]);
 
   const featured = useMemo(() => {
-    const marked = articles.filter((article) => article.visibility === 'featured');
+    const marked = articles.filter((article) => article.visibility === 'featured' || article.pinned);
     return (marked.length > 0 ? marked : articles).slice(0, 3);
   }, [articles]);
 

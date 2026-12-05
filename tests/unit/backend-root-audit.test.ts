@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
+import { stripTypeScriptTypes } from "node:module";
 import path from "node:path";
 import { runInNewContext } from "node:vm";
-import ts from "typescript";
+import { type AnyNode, parse } from "acorn";
+import { transformSync } from "esbuild";
 import { describe, expect, it, vi } from "vitest";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
@@ -10,40 +12,79 @@ function source(file: string) {
   return readFileSync(path.join(ROOT, file), "utf8");
 }
 
+function parseModuleAst(text: string) {
+  const stripped = stripTypeScriptTypes(text, { mode: "strip" });
+  const program = parse(stripped, {
+    ecmaVersion: "latest",
+    sourceType: "module",
+  });
+  return { program, stripped };
+}
+
+function walkAst(
+  node: unknown,
+  parent: AnyNode | null,
+  visitor: (current: AnyNode, currentParent: AnyNode | null) => void
+) {
+  if (!node || typeof node !== "object") return;
+  if (Array.isArray(node)) {
+    for (const item of node) {
+      walkAst(item, parent, visitor);
+    }
+    return;
+  }
+  const record = node as Record<string, unknown>;
+  if (typeof record.type === "string") {
+    const astNode = node as AnyNode;
+    visitor(astNode, parent);
+    for (const [key, value] of Object.entries(record)) {
+      if (key === "type" || key === "start" || key === "end") continue;
+      walkAst(value, astNode, visitor);
+    }
+    return;
+  }
+  for (const value of Object.values(record)) {
+    walkAst(value, parent, visitor);
+  }
+}
+
 function loadIsolated(file: string, stubs: Record<string, unknown> = {}) {
   let text = source(file);
   if (file === "config.ts") {
-    const ast = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
-    text = ast.statements
+    const { program, stripped } = parseModuleAst(text);
+    text = program.body
       .filter((node) => {
-        if (ts.isFunctionDeclaration(node)) {
+        const decl =
+          node.type === "ExportNamedDeclaration" ? node.declaration : node;
+        if (!decl) return false;
+        if (decl.type === "FunctionDeclaration") {
           return ["rateLimit", "clientIp", "normalizeIp"].includes(
-            node.name?.text ?? ""
+            decl.id?.name ?? ""
           );
         }
         return (
-          ts.isVariableStatement(node) &&
-          node.declarationList.declarations.some((declaration) =>
-            ["rateBuckets", "IPV4_RE", "IPV6_RE"].includes(
-              declaration.name.getText(ast)
-            )
+          decl.type === "VariableDeclaration" &&
+          decl.declarations.some(
+            (declaration) =>
+              declaration.id.type === "Identifier" &&
+              ["rateBuckets", "IPV4_RE", "IPV6_RE"].includes(
+                declaration.id.name
+              )
           )
         );
       })
-      .map((node) => node.getText(ast))
+      .map((node) => stripped.slice(node.start, node.end))
       .join("\n");
   }
-  const { outputText, diagnostics } = ts.transpileModule(text, {
-    compilerOptions: {
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2022,
-    },
-    fileName: file,
-    reportDiagnostics: true,
+  const { code, warnings } = transformSync(text, {
+    format: "cjs",
+    loader: "ts",
+    sourcefile: file,
+    target: "es2022",
   });
-  expect(diagnostics).toEqual([]);
-  const exports: Record<string, any> = {};
-  runInNewContext(outputText, {
+  expect(warnings).toEqual([]);
+  const mod: { exports: Record<string, any> } = { exports: {} };
+  runInNewContext(code, {
     console: { error: vi.fn(), warn: vi.fn() },
     Date,
     // Les fichiers racine tournent sur Val Town (Deno). `Deno.env` est un
@@ -51,7 +92,8 @@ function loadIsolated(file: string, stubs: Record<string, unknown> = {}) {
     // en `ReferenceError: Deno is not defined` et le test échoue pour une
     // raison qui n'a rien à voir avec ce qu'il vérifie.
     Deno: { env: { get: () => undefined } },
-    exports,
+    exports: mod.exports,
+    module: mod,
     require: (name: string) => {
       if (!Object.hasOwn(stubs, name)) {
         throw new Error(`Unstubbed dependency: ${name}`);
@@ -59,7 +101,7 @@ function loadIsolated(file: string, stubs: Record<string, unknown> = {}) {
       return stubs[name];
     },
   });
-  return exports;
+  return mod.exports;
 }
 
 const D = (expr: string) => `\${${expr}}`;
@@ -98,17 +140,13 @@ describe("bounded root backend audit", () => {
   it.each(CALLS)(
     "%s consumes every limiter result and keeps its original key and window",
     (file, expected) => {
-      const ast = ts.createSourceFile(
-        file,
-        source(file),
-        ts.ScriptTarget.Latest,
-        true
-      );
+      const { program, stripped } = parseModuleAst(source(file));
       const calls: string[] = [];
-      function visit(node: ts.Node) {
+      walkAst(program, null, (node, parent) => {
         if (
-          ts.isCallExpression(node) &&
-          node.expression.getText(ast) === "rateLimit"
+          node.type === "CallExpression" &&
+          node.callee.type === "Identifier" &&
+          node.callee.name === "rateLimit"
         ) {
           // `rateLimit` est SYNCHRONE (config.ts) : exiger un `await` était
           // impossible à satisfaire, et échouait pour une raison sans rapport avec
@@ -116,16 +154,18 @@ describe("bounded root backend audit", () => {
           // synchrone est l'appel « flottant » — `rateLimit(...)` seul en
           // statement, qui consomme un quota sans jamais bloquer la requête. On
           // vérifie donc que la valeur de retour sert bien de condition.
-          const parent = node.parent;
           expect(
-            ts.isBinaryExpression(parent) || ts.isPrefixUnaryExpression(parent),
+            parent?.type === "BinaryExpression" ||
+              parent?.type === "UnaryExpression",
             `${file} : appel à rateLimit() dont le retour n'est pas utilisé comme condition`
           ).toBe(true);
-          calls.push(node.arguments.map((arg) => arg.getText(ast)).join(", "));
+          calls.push(
+            node.arguments
+              .map((arg) => stripped.slice(arg.start, arg.end))
+              .join(", ")
+          );
         }
-        ts.forEachChild(node, visit);
-      }
-      visit(ast);
+      });
       expect(calls).toEqual(expected);
     }
   );

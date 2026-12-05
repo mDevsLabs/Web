@@ -31,22 +31,33 @@ import { blacklineSettings } from "@/lib/db/schema";
 export async function getBlacklineSettings(
   userId: string
 ): Promise<Record<string, unknown>> {
+  // LECTURE SEULE : un GET ne crée ni ne modifie rien (cf. sécurité, F-6).
+  // La création/maj de la ligne se fait par `saveBlacklineSettings`
+  // (upsert `onConflictDoUpdate`) ou `ensureBlacklineSettingsRow`.
   await dbReady();
   const db = getDb();
-  const [row] = await db
-    .insert(blacklineSettings)
-    .values({ userId })
-    .onConflictDoNothing({ target: blacklineSettings.userId })
-    .returning();
-  if (row) {
-    return normalizeBlacklineSettings(row.settings);
-  }
   const [existant] = await db
     .select()
     .from(blacklineSettings)
     .where(eq(blacklineSettings.userId, userId))
     .limit(1);
   return normalizeBlacklineSettings(existant?.settings);
+}
+
+/**
+ * Crée la ligne vide du compte si elle n'existe pas (`ON CONFLICT DO NOTHING`).
+ * Distincte de la lecture : appelée explicitement sur les chemins qui
+ * préparent une écriture, jamais par `getBlacklineSettings`.
+ */
+export async function ensureBlacklineSettingsRow(
+  userId: string
+): Promise<void> {
+  await dbReady();
+  const db = getDb();
+  await db
+    .insert(blacklineSettings)
+    .values({ userId })
+    .onConflictDoNothing({ target: blacklineSettings.userId });
 }
 
 /**
