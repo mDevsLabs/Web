@@ -152,7 +152,25 @@ export function BlacklineHost({
       if (!target.closest(".brand")) return;
       event.preventDefault();
       event.stopPropagation();
-      appMenuTriggerRef.current?.click();
+      const declencheur = appMenuTriggerRef.current;
+      if (!declencheur) return;
+      // Radix ouvre son menu sur `pointerdown` (bouton 0, sans Ctrl), jamais
+      // sur `click` : un `.click()` programmatique laissait le menu fermé.
+      // On émet donc un vrai pointerdown souris sur le déclencheur invisible,
+      // avec un repli `click()` si le navigateur n'expose pas PointerEvent.
+      if (typeof PointerEvent === "function") {
+        declencheur.dispatchEvent(
+          new PointerEvent("pointerdown", {
+            bubbles: true,
+            button: 0,
+            buttons: 1,
+            cancelable: true,
+            pointerType: "mouse",
+          })
+        );
+        return;
+      }
+      declencheur.click();
     };
     document.addEventListener("click", handleBrandClick, true);
     return () => document.removeEventListener("click", handleBrandClick, true);

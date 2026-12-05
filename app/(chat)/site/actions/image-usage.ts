@@ -20,5 +20,5 @@ export async function getUserImageUsage(): Promise<{
   if (!identity) {
     return { error: "Authentification requise.", success: false };
   }
-  return getUserImageUsageForUser(identity.userId);
+  return getUserImageUsageForUser(identity.userId, identity.tier);
 }

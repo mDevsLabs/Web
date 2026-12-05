@@ -1,14 +1,13 @@
 /**
  * ============================================================================
  * VIBE SOCIAL PLATFORM — mAI DRAWER (src/components/layout/MAIDrawer.tsx)
- * Retractable slide-over AI assistant with tools, @ and / support & live quotas
+ * Retractable slide-over AI assistant with tools, @ and / support
  * ============================================================================
  */
 
 import {
   ChevronDownIcon as ChevronDown,
   FileTextIcon as FileText,
-  ImageIcon,
   Loader2Icon as Loader2,
   MessagesSquareIcon as MessagesSquare,
   MicIcon as Mic,
@@ -19,7 +18,6 @@ import {
   SparklesIcon as Sparkles,
   SquarePenIcon as SquarePen,
   XIcon as X,
-  ZapIcon as Zap,
 } from "@mdevs/icons";
 import { motion } from "framer-motion";
 import type React from "react";
@@ -143,7 +141,7 @@ export const MAIDrawer: React.FC<MAIDrawerProps> = ({
   attachedPostId,
   onClearAttachedPost,
 }) => {
-  const { user, quotas, refreshQuotas } = useAuth();
+  const { user, refreshQuotas } = useAuth();
   const { animationsEnabled } = useMotionPrefs();
   const availableTools = useAvailableMAITools();
   const [selectedModel, setSelectedModel] =
@@ -777,28 +775,6 @@ export const MAIDrawer: React.FC<MAIDrawerProps> = ({
             >
               <X className="w-5 h-5" />
             </button>
-          </div>
-        </div>
-
-        {/* Quota Strip */}
-        <div className="px-4 py-2.5 bg-zinc-900/50 border-b border-zinc-800/80 flex items-center justify-between text-xs">
-          <div className="flex items-center gap-2 text-zinc-400">
-            <Zap className="w-3.5 h-3.5 text-white" />
-            <span>
-              Tokens hebdo:{" "}
-              <strong className="text-white font-mono">
-                {(quotas?.weeklyTokens.used || 0).toLocaleString()}
-              </strong>
-            </span>
-          </div>
-          <div className="flex items-center gap-2 text-zinc-400">
-            <ImageIcon className="w-3.5 h-3.5 text-white" />
-            <span>
-              Images:{" "}
-              <strong className="text-white font-mono">
-                {quotas?.dailyImages.used || 0}
-              </strong>
-            </span>
           </div>
         </div>
 

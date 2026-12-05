@@ -1,5 +1,28 @@
-import { neon } from "@neondatabase/serverless";
-import { getTierDailyImageLimit, getUserQuotaBoost } from "@/lib/site/tiers";
+import "server-only";
+
+/**
+ * Usage d'images d'un compte, pour la section « Génération d'images » de
+ * `/site/account`.
+ *
+ * POURQUOI CETTE SOURCE
+ *
+ * Cette section lisait `mprojects_daily_image_usage`, une table historique du
+ * backend Val Town que l'hôte Next n'alimente plus : elle affichait donc
+ * toujours « 0 % consommé » alors que les paramètres mAI et la page Création
+ * comptaient la génération réelle. Le compte vient désormais de
+ * `countTodayImageGenerations`, la même fonction que `/api/settings`, et la
+ * limite de `lib/plans/tier-limits.ts` — le serveur tranche, l'affichage suit.
+ *
+ * L'historique est lu par les requêtes Drizzle du compte (filtre `userId`
+ * compris) plutôt que par un SQL direct : une ligne d'un autre compte ne
+ * pourrait pas matcher.
+ */
+
+import {
+  countTodayImageGenerations,
+  getImageGenerations,
+} from "@/lib/db/queries/generations";
+import { getTierImageDailyLimit } from "@/lib/plans/tier-limits";
 
 export interface UserImageUsageData {
   dailyLimit: number;
@@ -19,48 +42,23 @@ export interface UserImageUsageData {
   usedToday: number;
 }
 
-export async function getUserImageUsageForUser(userId: string): Promise<{
+export async function getUserImageUsageForUser(
+  userId: string,
+  tierFromSession?: string
+): Promise<{
   success: boolean;
   data?: UserImageUsageData;
   error?: string;
 }> {
   try {
-    const databaseUrl = process.env.DATABASE_URL;
-    if (!databaseUrl) {
-      throw new Error("DATABASE_URL manquante.");
-    }
+    // Le forfait vient de la session vérifiée quand elle la porte ; un tier
+    // illisible vaut Free, jamais un privilège (fail-safe maison).
+    const tier = tierFromSession?.trim() || "Free";
 
-    const sql = neon(databaseUrl);
-
-    // 1. Récupérer le plan de l'utilisateur
-    const userRows = await sql`
-      SELECT tier FROM users
-      WHERE id::text = ${userId}::text 
-         OR username = ${userId}::text 
-         OR email = ${userId}::text
-      LIMIT 1
-    `;
-    const tier = userRows[0]?.tier || "Free";
-    const imageBoost = await getUserQuotaBoost(sql, userId, "images");
-    const dailyLimit = getTierDailyImageLimit(tier) + imageBoost;
-
-    // 2. Récupérer l'usage du jour
-    const usageRows = await sql`
-      SELECT images_generated 
-      FROM mprojects_daily_image_usage 
-      WHERE user_id = ${userId}::text AND usage_date = CURRENT_DATE 
-      LIMIT 1
-    `;
-    const usedToday = usageRows[0]?.images_generated || 0;
-
-    // 3. Récupérer l'historique des générations
-    const historyRows = await sql`
-      SELECT id, model, prompt, negative_prompt, width, height, image_url, status, created_at
-      FROM mprojects_image_generations
-      WHERE user_id = ${userId}::text
-      ORDER BY created_at DESC
-      LIMIT 30
-    `;
+    const [usedToday, historyResult] = await Promise.all([
+      countTodayImageGenerations(userId),
+      getImageGenerations({ limit: 30, userId }),
+    ]);
 
     const now = new Date();
     const tomorrowMidnight = new Date(
@@ -76,17 +74,17 @@ export async function getUserImageUsageForUser(userId: string): Promise<{
 
     return {
       data: {
-        dailyLimit,
-        history: historyRows.map((r) => ({
-          createdAt: r.created_at,
-          height: r.height,
-          id: r.id,
-          imageUrl: r.image_url,
-          model: r.model,
-          negativePrompt: r.negative_prompt,
-          prompt: r.prompt,
-          status: r.status,
-          width: r.width,
+        dailyLimit: getTierImageDailyLimit(tier),
+        history: historyResult.items.map((row) => ({
+          createdAt: row.created_at ?? "",
+          height: row.height,
+          id: row.id,
+          imageUrl: row.image_url || undefined,
+          model: row.model ?? "",
+          negativePrompt: row.negative_prompt || undefined,
+          prompt: row.prompt,
+          status: row.status,
+          width: row.width,
         })),
         plan: tier,
         resetAt: tomorrowMidnight.toISOString(),
@@ -94,7 +92,7 @@ export async function getUserImageUsageForUser(userId: string): Promise<{
       },
       success: true,
     };
-  } catch (err: any) {
+  } catch (err) {
     console.error("Erreur getUserImageUsage:", err);
     return {
       error: "Impossible de récupérer l'usage image.",

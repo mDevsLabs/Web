@@ -15,13 +15,81 @@ import {
 } from "@/lib/db/queries/generations";
 import { createDevNoAiImageDataUrl } from "@/lib/dev/mock-ai";
 import { isDevNoAiEnabled } from "@/lib/dev/preview";
+import { persistGeneratedImage } from "@/lib/images/storage";
+import { sniffImageMime } from "@/lib/net/fetch-image";
 import { getTierImageDailyLimit } from "@/lib/plans/tier-limits";
 import { formatImageSrc } from "@/lib/utils";
+import { safeFetchBuffer } from "@/lib/web/safe-fetch";
 
 const IMAGE_DIMENSION_DEFAULT = 1024;
 const IMAGE_DIMENSION_MIN = 64;
 const IMAGE_DIMENSION_MAX = 4096;
 const IMAGE_UPSTREAM_TIMEOUT_MS = 120_000;
+const GENERATED_IMAGE_MAX_BYTES = 20 * 1024 * 1024;
+const GENERATED_IMAGE_TIMEOUT_MS = 15_000;
+const GENERATED_IMAGE_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/gif",
+  "image/avif",
+];
+
+/**
+ * Télécharge (ou décode) l'image produite, puis la dépose sur notre stockage.
+ *
+ * L'URL du fournisseur est signée et expire : la conserver reviendrait à
+ * enregistrer une image qui ne s'affiche qu'une fois. Renvoie `null` si les
+ * octets sont indisponibles — l'appelant retombe alors sur `formatImageSrc`.
+ */
+async function persistImageBytes(params: {
+  base64?: string;
+  url?: string;
+  userId: string;
+}): Promise<string | null> {
+  let bytes: Uint8Array | null = null;
+  let contentType = "image/png";
+
+  if (params.base64) {
+    bytes = new Uint8Array(Buffer.from(params.base64, "base64"));
+    contentType = sniffImageMime(bytes) ?? contentType;
+  } else if (params.url) {
+    const fetched = await safeFetchBuffer(params.url, {
+      allowedContentTypes: GENERATED_IMAGE_TYPES,
+      maxBytes: GENERATED_IMAGE_MAX_BYTES,
+      timeoutMs: GENERATED_IMAGE_TIMEOUT_MS,
+    });
+    if (!fetched.ok) {
+      // L'URL porte une signature : seul le statut est journalisé.
+      logError("Image générée : téléchargement amont impossible", {
+        error: fetched.error,
+        status: fetched.status,
+      });
+      return null;
+    }
+    bytes = new Uint8Array(fetched.buffer);
+    contentType =
+      sniffImageMime(bytes) ??
+      (fetched.contentType.split(";")[0]?.trim() || "image/png");
+  }
+
+  if (!bytes) {
+    return null;
+  }
+
+  const stored = await persistGeneratedImage({
+    buffer: bytes,
+    contentType,
+    userId: params.userId,
+  });
+  if (!stored.ok) {
+    logError("Image générée : stockage durable indisponible", {
+      reason: stored.reason,
+    });
+    return null;
+  }
+  return stored.url;
+}
 
 // Dimension tolérante : absente, nulle ou vide → valeur par défaut ; sinon un
 // entier borné (le navigateur n'impose aucune taille à l'amont).
@@ -173,11 +241,27 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    // L'URL du fournisseur est signée et expire (10 minutes chez Black Forest
+    // Labs) : on télécharge l'octet MAINTENANT, puis on le re-sert depuis notre
+    // stockage. Une image dont seule l'URL serait conservée ne s'afficherait
+    // qu'une fois, et serait de toute façon refusée par la CSP `img-src`.
+    let storedImageUrl: string | null = null;
+    try {
+      storedImageUrl = await persistImageBytes({
+        base64: first.b64_json,
+        url: first.url,
+        userId,
+      });
+    } catch (persistErr) {
+      logError("Image générée : persistance impossible", persistErr);
+    }
+    const imageUrl = storedImageUrl ?? formatImageSrc(rawImage);
+
     // Confirmation de la réservation existante : même si cette mise à jour
     // échoue, la ligne `pending` reste comptabilisée (aucun contournement).
     try {
       await confirmImageGenerationReservation({
-        imageUrl: formatImageSrc(rawImage),
+        imageUrl,
         reservationId: reservation.reservationId,
         userId,
       });
@@ -185,9 +269,10 @@ export async function POST(req: NextRequest) {
       logError("Erreur confirmation réservation image en base", dbErr);
     }
 
-    // Projection minimale : seuls les champs lus par l'interface sont renvoyés.
+    // Projection minimale : l'URL renvoyée est celle que la galerie
+    // enregistrera et que l'aperçu affichera — jamais une URL signée tierce.
     return NextResponse.json({
-      data: [{ b64_json: first.b64_json, url: first.url }],
+      data: [{ url: imageUrl }],
     });
   } catch (err) {
     logError("Erreur génération d'image", err);
