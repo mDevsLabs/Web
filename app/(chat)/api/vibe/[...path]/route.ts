@@ -31,9 +31,12 @@ import { vibeBackend } from "@/lib/vibe/server/api/local-app";
 import { mintLocalVibeToken } from "@/lib/vibe/server/api/local-auth";
 import { decideVibeRelayPath } from "@/lib/vibe/server/relay-policy";
 
-/** Le backend porté utilise neon/jose et le streaming Node. */
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+/**
+ * Pas de `runtime` ni de `dynamic` ici : ces configs de segment sont refusées
+ * avec `cacheComponents`. Le runtime Node.js est celui par défaut (neon/jose et
+ * streaming Node), et la route reste dynamique car elle lit la requête
+ * (cookie, en-têtes, corps) à chaque appel.
+ */
 
 /** Méthodes servies. Les autres n'ont jamais existé côté Vibe. */
 const ALLOWED_METHODS = new Set(["DELETE", "GET", "PATCH", "POST", "PUT"]);
