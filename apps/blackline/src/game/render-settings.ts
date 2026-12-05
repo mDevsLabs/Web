@@ -15,26 +15,33 @@ export function applySettings(this:Game,settings:Settings,keepShadowSize=false){
   setRootProperty('--touch-scale',String(settings.touchScale??1));
   this.audio.setVolume(settings.volume);this.player.name=settings.callsign||'OPÉRATEUR';
   this.camera.fov=settings.fov;this.camera.updateProjectionMatrix();
-  const quality=effectiveQuality(settings,this.autoQuality?.tier),budget=renderBudget(quality,this.mobile);
-  this.renderer.shadowMap.enabled=budget.shadows>0;this.renderer.shadowMap.needsUpdate=true;
-  this.bloom.enabled=budget.bloom;
-  this.film.enabled=true;
+  const quality=this.software?'performance':effectiveQuality(settings,this.autoQuality?.tier),budget=renderBudget(quality,this.mobile);
+  this.renderer.shadowMap.enabled=!this.software&&budget.shadows>0;this.renderer.shadowMap.needsUpdate=true;
+  this.bloom.enabled=!this.software&&budget.bloom;
+  // Rendu logiciel : pas de post-traitement plein écran (film/FXAA), trop coûteux sur CPU.
+  this.film.enabled=!this.lowSpec;
   this.film.uniforms.strength.value=0; // Clean UHD image; grain obscures small enemies.
-  this.film.uniforms.clarity.value=quality==='ultra'?.16:quality==='balanced'?.08:0;
+  // Netteté appliquée avant le FXAA : trop forte, elle fait scintiller les arêtes fines à moyenne distance.
+  this.film.uniforms.clarity.value=quality==='ultra'?.08:0;
+  // Rendu logiciel : on éteint les lumières dynamiques (phares, maison, métro) — seuls
+  // l'hémisphère et le soleil restent. Les pools qui réactivent une lumière restent un coût résiduel.
+  if(this.software)this.scene.traverse(o=>{if((o as T.PointLight).isPointLight||(o as T.SpotLight).isSpotLight)o.visible=false;});
   this.effects.setQuality(quality);this.world.setQuality(quality);syncAmbientOcclusion(this,quality);
   const current=Number.isFinite(this.adaptiveScale)?this.adaptiveScale:1;
-  const minScale=adaptiveFloor(this.mobile,settings.quality==='performance'?'performance':'auto');
+  const minScale=this.software?.35:adaptiveFloor(this.mobile,settings.quality==='performance'?'performance':'auto');
   this.adaptiveScale=Math.max(minScale,Math.min(1,current));this.slowTime=0;this.resize();
-  if(!keepShadowSize)this.world.root.traverse(o=>{if(o instanceof T.DirectionalLight&&o.castShadow){const size=budget.shadows||1024;if(o.shadow.mapSize.x!==size){o.shadow.mapSize.set(size,size);o.shadow.map?.dispose();o.shadow.map=null;o.shadow.needsUpdate=true;}}});
+  // keepShadowSize évite seulement de *grossir* la carte en pleine partie : une baisse de palier
+  // libère toujours la mémoire (sinon une carte 4096² reste allouée en Équilibré/Performance).
+  this.world.root.traverse(o=>{if(o instanceof T.DirectionalLight&&o.castShadow){const size=budget.shadows||1024;if(o.shadow.mapSize.x!==size&&(!keepShadowSize||size<o.shadow.mapSize.x)){o.shadow.mapSize.set(size,size);o.shadow.map?.dispose();o.shadow.map=null;o.shadow.needsUpdate=true;}}});
 }
 export function resize(this:Game){
   const viewport=window.visualViewport,w=Math.max(1,Math.round(viewport?.width??innerWidth)),h=Math.max(1,Math.round(viewport?.height??innerHeight));
-  const quality=effectiveQuality(this.settings,this.autoQuality?.tier);
+  const quality=this.software?'performance':effectiveQuality(this.settings,this.autoQuality?.tier);
   const budget=renderBudget(quality,this.mobile);
-  const minScale=adaptiveFloor(this.mobile,this.settings.quality==='performance'?'performance':'auto');
+  const minScale=this.software?.35:adaptiveFloor(this.mobile,this.settings.quality==='performance'?'performance':'auto');
   const current=Number.isFinite(this.adaptiveScale)?this.adaptiveScale:1;
   this.adaptiveScale=Math.max(minScale,Math.min(1,current));
-  const target=renderDimensions(w,h,window.devicePixelRatio??1,budget,this.settings.renderResolution??'auto',this.renderLimits,adaptiveEnabled(this.settings)?this.adaptiveScale:1,minScale);
+  const target=renderDimensions(w,h,window.devicePixelRatio??1,budget,this.settings.renderResolution??'auto',this.renderLimits,adaptiveEnabled(this.settings)?this.adaptiveScale:1,minScale,this.settings.renderHeight??0);
   this.baseRatio=target.ratio;
   this.renderer.setPixelRatio(target.ratio);this.renderer.setSize(w,h,false);
   this.composer.setPixelRatio(target.ratio);this.composer.setSize(w,h);

@@ -39,8 +39,14 @@ if(!/mount:/.test(entryChunk))throw new Error('The entry chunk does not expose a
 // retirer la balise <script>, et le moteur continue de tourner — boucle de
 // rendu active, contexte WebGL jamais relâché.
 if(!/unmount:/.test(entryChunk))throw new Error('The entry chunk does not expose an unmount() contract');
+// L'hôte mAI ne charge PAS `dist/index.html` : il insère directement
+// `blackline.js`. On vérifie donc que ce chunk d'entrée n'importe pas
+// STATIQUEMENT le moteur (three-core / game- / mondes) — sinon le moteur
+// serait préchargé avec l'interface, et le menu attendrait le GPU.
+const staticImports=[...entryChunk.matchAll(/import\s+(?:[^'"]*?\s+from\s+)?["']([^"']+)["']/g)].map(m=>m[1]);
+if(staticImports.some(p=>/three-core|game-|blackworld-world|world-models|three-effects/.test(p)))throw new Error('The host entry chunk statically imports the engine');
 
 const html=readFileSync(join(process.cwd(),'dist/index.html'),'utf8');
 const preloads=[...html.matchAll(/rel="modulepreload"[^>]+href="([^"]+)"/g)].map(m=>m[1]);
 if(preloads.some(p=>/three-core|three-effects|world-models|blackworld-world|quests-catalog|game-|page-arsenal|page-shop|page-quests|page-classic|page-guide/.test(p)))throw new Error('The engine is loaded before the interface');
-console.log(JSON.stringify({javascriptChunks:files.length,largestChunkBytes:largest,engineLoadedLazily:true,contractPublished:true}));
+console.log(JSON.stringify({javascriptChunks:files.length,largestChunkBytes:largest,engineLoadedLazily:true,hostEntryLazy:true,contractPublished:true}));

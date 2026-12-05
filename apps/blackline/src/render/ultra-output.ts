@@ -15,22 +15,19 @@ export const ultraOutputShader={
     float sharpFade=0.;
     if(hasDepth>.5){
       float rawD=texture2D(tDepth,vUv).r;
-      if(rawD<1.){
+      if(rawD<.9998){
         float viewDist=bwLinearDepth(rawD);
         sharpFade=smoothstep(blurStart*.55,blurEnd,viewDist);
         farBlurMix=smoothstep(blurStart,blurEnd,viewDist)*clamp(blurStrength,0.,1.);
         if(farBlurMix>.01){
           float rad=mix(1.1,3.1,farBlurMix);
           vec2 stepUv=resolution.xy*rad;
-          vec2 diagUv=stepUv*.7071;
           vec3 acc=c;
           float wSum=1.;
-          vec2 offs[8];
+          vec2 offs[4];
           offs[0]=vec2(stepUv.x,0.);offs[1]=vec2(-stepUv.x,0.);
           offs[2]=vec2(0.,stepUv.y);offs[3]=vec2(0.,-stepUv.y);
-          offs[4]=vec2(diagUv.x,diagUv.y);offs[5]=vec2(-diagUv.x,diagUv.y);
-          offs[6]=vec2(diagUv.x,-diagUv.y);offs[7]=vec2(-diagUv.x,-diagUv.y);
-          for(int i=0;i<8;i++){
+          for(int i=0;i<4;i++){
             vec2 sUv=clamp(vUv+offs[i],vec2(.001),vec2(.999));
             float sRaw=texture2D(tDepth,sUv).r;
             float sW=sRaw>=1.?1.:smoothstep(blurStart*.72,blurStart,bwLinearDepth(sRaw));

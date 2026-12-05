@@ -10,6 +10,7 @@
 
 import * as T from 'three';
 import type { LogisticsState, ParcelItem } from './logistics-contracts.ts';
+import { disposeOccupantGroup } from './vehicle-occupant-mesh.ts';
 import { TRUCK_LENGTH, TRUCK_WIDTH, WAREHOUSE_HUB, type ParcelKind } from './truck-layout.ts';
 
 function buildParcelVisualMesh(
@@ -177,7 +178,14 @@ export class ParcelCarryVisualSystem {
       }
     }
     for (const [id, grp] of this.groundSlots.entries()) {
-      if (!activeGroundIds.has(id)) grp.visible = false;
+      if (!activeGroundIds.has(id)) {
+        // Retire le groupe du sol et libère ses ressources : sans cela, chaque
+        // tournée accumulait des groupes/Matériaux jusqu'au démontage (fuite).
+        grp.visible = false;
+        grp.removeFromParent();
+        disposeOccupantGroup(grp);
+        this.groundSlots.delete(id);
+      }
     }
 
     // 3. Balises de stationnement camion et de dépôt final

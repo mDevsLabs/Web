@@ -257,9 +257,14 @@ export class GlassPanelSystem {
     const dist = playerPos ? Math.hypot(hitPoint.x - playerPos.x, hitPoint.z - playerPos.z) : 0;
 
     if (rec.hp > 0) {
-      rec.state = 'cracked';
-      this.applyPanelVisual(rec);
-      this.flushMatrices();
+      // Ne réapplique le visuel/matrices qu'à la transition intact→cracked
+      // (une rafale ré-uploadait l'instanceMatrix complet à chaque balle).
+      if (rec.state !== 'cracked') {
+        rec.state = 'cracked';
+        rec.brokenAt = this.time;
+        this.applyPanelVisual(rec);
+        this.flushMatrices();
+      }
       effects?.impact(hitPoint, false, { x: -dir.x, y: -dir.y, z: -dir.z }, false, 'glass');
       audio?.shatterGlass?.(dist + 12);
       return true;
@@ -328,7 +333,9 @@ export class GlassPanelSystem {
     if (!playerPos) return;
     let dirty = false;
     for (const rec of this.panels) {
-      if (rec.isVilla || rec.state !== 'shattered' || rec.brokenAt < 0) continue;
+      // Répare les vitres fissurées ET brisées loin du joueur (une vitre
+      // passée à `cracked` restait fissurée indéfiniment).
+      if (rec.isVilla || rec.state === 'intact' || rec.brokenAt < 0) continue;
       if (this.time - rec.brokenAt < CITY_GLASS_RESPAWN_DELAY) continue;
       if (Math.hypot(rec.prop.x - playerPos.x, rec.prop.z - playerPos.z) < CITY_GLASS_RESPAWN_DIST) continue;
       rec.state = 'intact';

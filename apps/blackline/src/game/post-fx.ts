@@ -39,11 +39,20 @@ const drawSize = new T.Vector2();
 
 /**
  * Occlusion ambiante (GTAO) réservée à l'Ultra sur ordinateur. La passe n'est créée
- * qu'à la première activation (aucun coût mémoire en Balanced / Performance / mobile).
+ * qu'à l'activation et détruite en quittant l'Ultra : ses tampons pleine définition
+ * (normales, profondeur, débruitage) ne restent pas en mémoire en Équilibré / Performance.
  */
 export function syncAmbientOcclusion(game: Game, quality: Quality): void {
   const wanted = quality === 'ultra' && !game.mobile;
-  if (wanted && !game.aoPass) {
+  if (!wanted) {
+    if (game.aoPass) {
+      game.composer.removePass(game.aoPass);
+      game.aoPass.dispose();
+      game.aoPass = null;
+    }
+    return;
+  }
+  if (!game.aoPass) {
     game.renderer.getDrawingBufferSize(drawSize);
     const pass = new GTAOPass(game.scene, game.camera, Math.max(1, drawSize.x), Math.max(1, drawSize.y));
     pass.blendIntensity = 0.85;
@@ -51,7 +60,7 @@ export function syncAmbientOcclusion(game: Game, quality: Quality): void {
     game.composer.insertPass(pass, 1);
     game.aoPass = pass;
   }
-  if (game.aoPass) game.aoPass.enabled = wanted;
+  game.aoPass.enabled = true;
 }
 
 /** Synchronise chaque frame l'étalonnage de quartier, le flou lointain depth-aware et le halo solaire. */

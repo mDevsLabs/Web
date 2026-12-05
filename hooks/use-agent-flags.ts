@@ -40,11 +40,12 @@ export function useAgentFlags() {
     },
     {
       dedupingInterval: 60_000,
-      errorRetryCount: 6,
-      errorRetryInterval: 5000,
+      errorRetryCount: 3,
+      errorRetryInterval: 30_000,
       // Un échec réseau ne doit pas verrouiller l'utilisateur en mode Chat :
-      // on retente au focus et à intervalle régulier jusqu'à récupération.
-      revalidateOnFocus: true,
+      // on retente à intervalle régulier jusqu'à récupération. Pas de
+      // revalidation au focus (rafale de requêtes Neon au retour d'onglet).
+      revalidateOnFocus: false,
       shouldRetryOnError: true,
     }
   );

@@ -28,7 +28,7 @@ import { installLandscapeGuard } from './landscape.ts';
 import { loadingProgress, nextPaint } from './preload.ts';
 import { clearRoot, setRoot, toggleRootClass } from './root.ts';
 import { disposeArsenalViewer } from './ui/weapon-viewer.ts';
-import { loadProfile, loadSettings, flushProfileSave, saveSettings, normalizeSettings } from './storage.ts';
+import { loadProfile, loadSettings, flushProfileSave, saveSettings, normalizeSettings, installStorageFlushListeners } from './storage.ts';
 import type { Settings } from './types.ts';
 import { preloadMenuPages } from './ui/page-loader.ts';
 import { UI } from './ui.ts';
@@ -145,7 +145,7 @@ function preparerConteneur(conteneur: HTMLElement): {
     boot.innerHTML =
       `<div class="boot-emblem">${blackworldLogo('boot')}</div><p>BLACKWORLD</p>` +
       '<div class="boot-bar" role="progressbar" aria-label="Préchargement du jeu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i style="width:0%"></i></div>' +
-      '<output>0 %</output><span id="boot-status">OUVERTURE DE BLACKOWL</span>';
+      '<output>0 %</output>';
     conteneur.appendChild(boot);
   }
 
@@ -196,6 +196,9 @@ export async function mountBlackline(
   if (!conteneur) {
     throw new Error("BLACKLINE : aucun conteneur de montage.");
   }
+  // Les écouteurs de vidage de sauvegarde sont posés au montage (et une seule
+  // fois), plus au chargement du module.
+  installStorageFlushListeners();
 
   const { app, canvas } = preparerConteneur(conteneur);
 
@@ -295,8 +298,11 @@ export async function mountBlackline(
       return null;
     }
     status(20, 'PRÉPARATION DES TEXTURES ULTRA');
+    // Appareil peu puissant : palier Performance explicite, ou Auto sur mobile.
+    const lowEnd = settings.quality === 'performance' || (settings.quality === 'auto' && mobile);
     await preloadAssets(profile, (fraction, label) =>
-      status(20 + fraction * 14, label)
+      status(20 + fraction * 14, label),
+      lowEnd
     );
     await nextPaint();
     if (!isCurrent()) {
@@ -330,7 +336,10 @@ export async function mountBlackline(
     ui.setGame(game);
     game.applySettings(settings);
     updateOrientation.update();
-    // Le moteur est monté : il devient l'instance libérable par l'hôte.
+    // Le moteur est monté : il devient l'instance libérable par l'hôte. Un
+    // montage sans démontage préalable (remontage direct) doit libérer
+    // l'instance précédente, sinon elle fuit (boucle + contexte WebGL).
+    mounted?.dispose();
     mounted = {
       dispose: () => {
         disposeArsenalViewer();
@@ -382,25 +391,32 @@ export async function mountBlackline(
  * L'hôte mAI ne s'en sert pas : il gère lui-même la suspension en arrière-plan
  * et la touche « retour ».
  */
-export function bindNativeEvents(ui: UI): void {
-  window.addEventListener(
-    'blackline:storage-error',
-    () =>
-      ui.notice(
-        'Espace de stockage indisponible. Exportez votre sauvegarde depuis Sauvegarde avant de fermer le jeu.'
-      )
-  );
-  window.addEventListener(
-    'blackline:native-notice',
-    ((event: CustomEvent) => ui.notice(String(event.detail))) as EventListener
-  );
-  window.addEventListener('blackline:background', () => {
+export function bindNativeEvents(ui: UI): () => void {
+  const onStorageError = () =>
+    ui.notice(
+      'Espace de stockage indisponible. Exportez votre sauvegarde depuis Sauvegarde avant de fermer le jeu.'
+    );
+  const onNativeNotice = ((event: CustomEvent) =>
+    ui.notice(String(event.detail))) as EventListener;
+  const onBackground = () => {
     ui.game?.pause();
     flushProfileSave();
-  });
-  window.addEventListener('blackline:back', () => {
+  };
+  const onBack = () => {
     if (ui.game?.state === 'playing' || ui.game?.state === 'dead')
       ui.game.pause();
     else if (ui.game?.state === 'paused') ui.game.resume();
-  });
+  };
+  window.addEventListener('blackline:storage-error', onStorageError);
+  window.addEventListener('blackline:native-notice', onNativeNotice);
+  window.addEventListener('blackline:background', onBackground);
+  window.addEventListener('blackline:back', onBack);
+  // Renvoie le désinstalleur : un second appel (ou le démontage) ne doit pas
+  // laisser d'écouteurs orphelins sur le `window` de l'hôte.
+  return () => {
+    window.removeEventListener('blackline:storage-error', onStorageError);
+    window.removeEventListener('blackline:native-notice', onNativeNotice);
+    window.removeEventListener('blackline:background', onBackground);
+    window.removeEventListener('blackline:back', onBack);
+  };
 }

@@ -126,6 +126,9 @@ export function BlacklineHost({
     "inactif" | "chargement" | "pret"
   >("inactif");
   const [erreur, setErreur] = useState<string | null>(null);
+  // Compteur de tentative de montage : incrémenté par « Réessayer » pour
+  // relancer l'effet de montage (qui est sinon gardé par `scriptRef`).
+  const [tentative, setTentative] = useState(0);
   const conteneurRef = useRef<HTMLDivElement>(null);
   const scriptRef = useRef<HTMLScriptElement | null>(null);
   // Profil énergétique de l'appareil et dérogation de session. Lus une fois,
@@ -406,11 +409,19 @@ export function BlacklineHost({
         ...(reglagesRef.current ?? {}),
         ...(derogationRef.current?.overrides ?? {}),
       };
-      await contrat.mount({
+      const ui = await contrat.mount({
         container: conteneur,
         root: conteneur,
         settings: reglagesSession,
       });
+      // `mount` renvoie `null` en cas d'échec WebGL (il affiche alors son
+      // propre message) : sans ce garde, l'hôte affichait « prêt » et activait
+      // la veille alors que rien n'était monté.
+      if (!ui) {
+        throw new Error(
+          "Le moteur n'a pas pu être monté (WebGL 2 indisponible)."
+        );
+      }
       setChargement("pret");
     } catch (error) {
       console.error("BLACKLINE : montage impossible", error);
@@ -428,6 +439,8 @@ export function BlacklineHost({
   // soit exécuté trouverait un contrat absent — et l'échec serait
   // silencieux, puisque le module arrive une fraction de seconde plus tard.
   useEffect(() => {
+    // `tentative` ne sert qu'à relancer cet effet après « Réessayer ».
+    void tentative;
     if (age !== "accepted") {
       return;
     }
@@ -443,7 +456,15 @@ export function BlacklineHost({
     document.body.appendChild(script);
     scriptRef.current = script;
 
+    let demarre = false;
     const demarrer = () => {
+      // Garde locale : le script (venu du cache) peut déclencher `load` ET le
+      // contrat est déjà publié → sans ce garde, `monterJeu` était appelé deux
+      // fois (double UI, double `setChargement`).
+      if (demarre) {
+        return;
+      }
+      demarre = true;
       void monterJeu();
     };
     script.addEventListener("load", demarrer);
@@ -464,7 +485,7 @@ export function BlacklineHost({
       script.remove();
       scriptRef.current = null;
     };
-  }, [age, monterJeu]);
+  }, [age, monterJeu, tentative]);
 
   if (age === "refused") {
     return (
@@ -684,6 +705,11 @@ export function BlacklineHost({
               onClick={() => {
                 setErreur(null);
                 setChargement("inactif");
+                // Retire la balise et relance le montage via le compteur de
+                // tentative (l'effet est sinon court-circuité par `scriptRef`).
+                scriptRef.current?.remove();
+                scriptRef.current = null;
+                setTentative((t) => t + 1);
               }}
               variant="outline"
             >

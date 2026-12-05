@@ -239,7 +239,8 @@ export function stepSledBody(
     // Si on passe brusquement d'une bosse convexe à haute vitesse, petit décollage naturel
     if (groundY - nextGroundY > 0.36 && speed > 14) {
       s.grounded = false;
-      s.vy = Math.max(-2, (nextGroundY - groundY) / h * 0.45);
+      // `(nextGroundY-groundY)/h` explose quand h est minuscule : on borne vy.
+      s.vy = clamp(((nextGroundY - groundY) / h) * 0.45, -2, 6);
     } else {
       s.y = nextGroundY;
       s.vy = 0;

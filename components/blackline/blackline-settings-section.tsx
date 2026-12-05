@@ -301,20 +301,27 @@ export function BlacklineSettingsSection() {
             valeur={lire("quality", DEFAUTS.quality)}
           />
 
-          <Selecteur
-            id="blackline-resolution"
-            label="Résolution de rendu 3D"
-            note="8K UHD · cible jusqu'à 140 FPS sur écran compatible (la cadence réelle dépend du GPU)."
-            onChange={(valeur) => maj("renderResolution", valeur)}
-            options={[
-              { label: "Auto · densité de l'écran", valeur: "auto" },
-              { label: "Écran · pixels natifs", valeur: "native" },
-              { label: "Full HD · 1920 × 1080", valeur: "1080p" },
-              { label: "QHD · 2560 × 1440", valeur: "1440p" },
-              { label: "4K UHD · 3840 × 2160", valeur: "4k" },
-              { label: "8K UHD · 7680 × 4320", valeur: "8k" },
-            ]}
-            valeur={lire("renderResolution", DEFAUTS.renderResolution)}
+          <Curseur
+            label="Résolution de rendu 3D · hauteur (144p–4K)"
+            max={2160}
+            min={144}
+            onChange={(valeur) => {
+              maj("renderHeight", valeur);
+              maj("renderResolution", "custom");
+            }}
+            pas={1}
+            suffixe=" p"
+            valeur={lire("renderHeight", 1080)}
+          />
+          <Bascule
+            description="Ajuste la résolution en continu à l'appareil (recommandé)."
+            libelle="Résolution automatique"
+            onChange={(valeur) =>
+              maj("renderResolution", valeur ? "auto" : "custom")
+            }
+            valeur={
+              lire("renderResolution", DEFAUTS.renderResolution) === "auto"
+            }
           />
         </div>
 

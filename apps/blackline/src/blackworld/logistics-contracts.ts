@@ -363,6 +363,9 @@ export function cancelActiveContract(state: LogisticsState): boolean {
   for (const r of state.racks) {
     if (r.parcelId && state.activeContract.parcels.some((p) => p.id === r.parcelId)) {
       r.parcelId = null;
+      // Libère aussi l'occupation : sans cela, les cases restaient « occupées »
+      // visuellement et `getOccupiedRackCount` restait élevé après annulation.
+      r.occupied = false;
     }
   }
   state.heldParcelId = null;

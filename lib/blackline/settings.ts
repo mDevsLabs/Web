@@ -31,9 +31,9 @@
 const ENUMS = {
   hitFeedback: ["both", "visual", "audio", "none"],
   motionLevel: ["full", "reduced", "off"],
-  phoneTheme: ["dark", "light"],
+  phoneTheme: ["light", "dark"],
   quality: ["auto", "performance", "balanced", "ultra"],
-  renderResolution: ["auto", "native", "1080p", "1440p", "4k", "8k"],
+  renderResolution: ["auto", "native", "custom", "1080p", "1440p", "4k", "8k"],
   reticleStyle: ["dot", "cross", "circle"],
 } as const;
 
@@ -48,6 +48,7 @@ const NOMBRES = {
   adsZoom: [0.8, 1.2, 1],
   fov: [65, 110, 84],
   grenadePower: [0.65, 1.2, 1],
+  renderHeight: [144, 2160, 1080],
   joystickDeadzone: [0.04, 0.25, 0.09],
   reticleScale: [0.65, 1.6, 1],
   sensitivity: [0.2, 3, 1],

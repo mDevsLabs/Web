@@ -13,7 +13,7 @@
 
 import * as T from 'three';
 import type { Game } from '../game.ts';
-import { clamp, damp } from '../math.ts';
+import { clamp, damp, circleBlocked } from '../math.ts';
 import { advanceWalkPhase, computeGaitPose } from '../render/character-gait.ts';
 import { aimSoldierArms } from '../render/soldier-pose.ts';
 import { WEAPONS, type Box, type Vec2, type Vec3 } from '../types.ts';
@@ -31,6 +31,7 @@ import {
   type ParcelItem,
 } from './logistics-contracts.ts';
 import { createBlackworldNpcVisual } from './npc-visuals.ts';
+import { BLACKOWL_HALF } from './districts.ts';
 import { buildParcelVisualMesh } from './parcel-carry.ts';
 import type { ActiveCrossingBlock } from './tram-controller.ts';
 import {
@@ -574,14 +575,30 @@ export class TruckSystem {
       [-1.75, 2.0],
       [0, -4.6],
     ];
+    const gh = this.game.world.map.groundHeight;
+    const cols = this.game.collisionBoxes({ x: u.state.x, z: u.state.z }, 6);
+    const maxBound = BLACKOWL_HALF - 4;
+    let spot: { x: number; z: number } | null = null;
     for (const [lx, lz] of candidates) {
       const ex = u.state.x + lx * cosY + lz * sinY;
       const ez = u.state.z - lx * sinY + lz * cosY;
-      this.game.player.x = ex;
-      this.game.player.y = 0;
-      this.game.player.z = ez;
-      break;
+      // Ne descend pas dans un mur/décor : on teste la ligne de vue du point de
+      // sortie (auparavant le premier candidat était pris sans vérification).
+      if (
+        Math.abs(ex) < maxBound &&
+        Math.abs(ez) < maxBound &&
+        !circleBlocked({ x: ex, z: ez }, 0.36, cols, (gh ? gh(ex, ez, 0) : 0) + 0.05, 1.6)
+      ) {
+        spot = { x: ex, z: ez };
+        break;
+      }
     }
+    if (!spot) spot = { x: u.state.x, z: u.state.z };
+    this.game.player.x = spot.x;
+    this.game.player.z = spot.z;
+    // Hauteur dérivée du sol (et non 0 codé en dur : un viaduc/quai laissait
+    // le joueur spawner sous le tablier).
+    this.game.player.y = gh ? gh(spot.x, spot.z, 0) : 0;
     this.game.player.vx = 0;
     this.game.player.vz = 0;
     this.game.player.yaw = u.state.yaw + Math.PI;

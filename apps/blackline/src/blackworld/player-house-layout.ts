@@ -27,6 +27,112 @@ export const HOUSE_CENTER_Z = 83.0;
 export const HOUSE_WIDTH = 27.0; // x: [74.0 .. 101.0]
 export const HOUSE_DEPTH = 18.0; // z: [74.0 .. 92.0]
 
+export const HOUSE_STAIR_SPEC = {
+  steps: 20,
+  minX: 86.25,
+  maxX: 88.75,
+  zStart: 83.4,
+  zEnd: 76.4,
+} as const;
+
+export interface HouseStairRailPostSpec {
+  x: number;
+  y: number;
+  z: number;
+  w: number;
+  h: number;
+  d: number;
+  stepTopY: number;
+  bottomY: number;
+  topY: number;
+}
+
+export interface HouseStairRailSideSpec {
+  x: number;
+  rail: {
+    w: number;
+    h: number;
+    d: number;
+    x: number;
+    y: number;
+    z: number;
+    rx: number;
+    zStart: number;
+    zEnd: number;
+    yStart: number;
+    yEnd: number;
+  };
+  posts: HouseStairRailPostSpec[];
+}
+
+/**
+ * Calcule la géométrie exacte des 2 rambardes latérales de l'escalier central
+ * (potelets noirs posés sur les marches et main courante inclinée selon `rx` juste au-dessus).
+ */
+export function getPlayerHouseStairRailingSpec(): HouseStairRailSideSpec[] {
+  const { steps, minX, maxX, zStart, zEnd } = HOUSE_STAIR_SPEC;
+  const run = zStart - zEnd;
+  const stepDepth = run / steps;
+  const stepRise = HOUSE_FLOOR_HEIGHT / steps;
+  const slope = HOUSE_FLOOR_HEIGHT / run;
+  const railPitch = Math.atan2(HOUSE_FLOOR_HEIGHT, run);
+  const railW = 0.06;
+  const railH = 0.06;
+  const postSize = 0.04;
+  const railClearance = 0.9;
+  // Demi-épaisseur verticale d'une barre inclinée de `railPitch` autour de X.
+  const railHalfVertical = railH / 2 / Math.cos(railPitch);
+  const overhangZ = 0.12;
+  const railZStart = zStart - 0.5 * stepDepth + overhangZ;
+  const railZEnd = zStart - (steps - 0.5) * stepDepth - overhangZ;
+  const railMidZ = (railZStart + railZEnd) / 2;
+  const railLength = (railZStart - railZEnd) / Math.cos(railPitch);
+  const stepLineY = (z: number) => stepRise + (zStart - 0.5 * stepDepth - z) * slope;
+  const railCenterY = (z: number) => stepLineY(z) + railClearance;
+  const postSteps = [0, 5, 10, 15, steps - 1];
+
+  return [minX + 0.05, maxX - 0.05].map((railX) => {
+    const posts = postSteps.map((stepIdx) => {
+      const bz = zStart - (stepIdx + 0.5) * stepDepth;
+      const stepTopY = (stepIdx + 1) * stepRise;
+      const bottomY = stepTopY - 0.02;
+      const railUnderY = railCenterY(bz) - railHalfVertical;
+      // Ancre le haut du potelet dans la sous-face inclinée de la main courante (sans dépasser au-dessus).
+      const topY = railUnderY + 0.012;
+      const h = topY - bottomY;
+      return {
+        x: railX,
+        y: (bottomY + topY) / 2,
+        z: bz,
+        w: postSize,
+        h,
+        d: postSize,
+        stepTopY,
+        bottomY,
+        topY,
+      };
+    });
+
+    return {
+      x: railX,
+      rail: {
+        w: railW,
+        h: railH,
+        d: railLength,
+        x: railX,
+        y: railCenterY(railMidZ),
+        z: railMidZ,
+        rx: railPitch,
+        zStart: railZStart,
+        zEnd: railZEnd,
+        yStart: railCenterY(railZStart),
+        yEnd: railCenterY(railZEnd),
+      },
+      posts,
+    };
+  });
+}
+
 export type HouseRoomId =
   | 'entree'
   | 'salon'
@@ -178,7 +284,7 @@ export function roomAtHousePosition(pos: Vec3): HouseRoomSpec | null {
   if (!inMainHouse) {
     return HOUSE_ROOMS[HOUSE_ROOMS.length - 1];
   }
-  const floor: 0 | 1 = pos.y >= 3.2 ? 1 : 0;
+  const floor: 0 | 1 = pos.y >= 2.7 ? 1 : 0;
   for (const room of HOUSE_ROOMS) {
     if (room.id === 'exterieur') continue;
     if (room.floor !== floor) continue;
@@ -232,7 +338,7 @@ function segCrossesV(ax: number, az: number, bx: number, bz: number, xLine: numb
  */
 export function crossesPlayerHousePerimeter(ax: number, az: number, bx: number, bz: number): boolean {
   const { minX, maxX, minZ } = PLAYER_HOUSE_LOT;
-  const fenceZ = 111.8;
+  const fenceZ = 110.5; // Doit rester aligné sur la clôture Sud posée dans getPlayerHouseStructureBoxes()
   if (
     Math.max(ax, bx) < minX ||
     Math.min(ax, bx) > maxX ||
@@ -274,6 +380,8 @@ export interface HouseWallBox {
   room?: HouseRoomId;
   topWalkable?: boolean;
   supportSurface?: boolean;
+  /** Volume purement physique (le rendu 3D détaillé est dessiné par un spec dédié). */
+  collisionOnly?: boolean;
 }
 
 /** Liste complète et déterministe des volumes structurels + meubles solides de la villa. */
@@ -295,7 +403,7 @@ export function getPlayerHouseStructureBoxes(): HouseWallBox[] {
     y: number,
     h: number,
     role: HouseWallBox['role'],
-    opts?: { room?: HouseRoomId; topWalkable?: boolean; supportSurface?: boolean }
+    opts?: { room?: HouseRoomId; topWalkable?: boolean; supportSurface?: boolean; collisionOnly?: boolean }
   ) => {
     const w = rx1 - rx0;
     const d = rz1 - rz0;
@@ -311,6 +419,7 @@ export function getPlayerHouseStructureBoxes(): HouseWallBox[] {
       room: opts?.room,
       topWalkable: opts?.topWalkable,
       supportSurface: opts?.supportSurface,
+      collisionOnly: opts?.collisionOnly,
     });
   };
 
@@ -382,23 +491,33 @@ export function getPlayerHouseStructureBoxes(): HouseWallBox[] {
   add(83.5, 83.6, z1, z1 + 1.6, fy1, 0.96, 'railing');
   add(91.4, 91.5, z1, z1 + 1.6, fy1, 0.96, 'railing');
 
-  // Garde-corps autour de la trémie d'escalier à l'étage
+  // Garde-corps autour de la trémie d'escalier à l'étage + raccords hauts & rampes d'escalier solides
   add(85.88, 86.02, 76.4, 83.62, fy1, 0.95, 'railing');
   add(88.98, 89.12, 76.4, 83.62, fy1, 0.95, 'railing');
   add(85.88, 89.12, 83.52, 83.66, fy1, 0.95, 'railing');
+  // Fermeture physique latérale au débouché haut de l'escalier (comble l'écart x=[86.02..86.30] et [88.70..88.98])
+  add(85.88, 86.37, 76.34, 76.50, fy1, 1.02, 'railing', { collisionOnly: true });
+  add(88.63, 89.12, 76.34, 76.50, fy1, 1.02, 'railing', { collisionOnly: true });
 
   // ── 3. ESCALIER CENTRAL PRATICABLE (RDC -> Étage, 20 marches douces) ──
-  const stairSteps = 20;
-  const stairZStart = 83.4;
-  const stairZEnd = 76.4;
+  const { steps: stairSteps, minX: stairMinX, maxX: stairMaxX, zStart: stairZStart, zEnd: stairZEnd } = HOUSE_STAIR_SPEC;
   const stepDepth = (stairZStart - stairZEnd) / stairSteps; // 0.35 m
   const stepThick = Math.max(0.28, HOUSE_FLOOR_HEIGHT / stairSteps + 0.08);
+  const stairSlope = HOUSE_FLOOR_HEIGHT / (stairZStart - stairZEnd);
+  const stepLineY = (z: number) => HOUSE_FLOOR_HEIGHT / stairSteps + (stairZStart - 0.5 * stepDepth - z) * stairSlope;
   for (let s = 0; s < stairSteps; s++) {
     const topY = ((s + 1) * HOUSE_FLOOR_HEIGHT) / stairSteps;
     const botY = Math.max(0, topY - stepThick);
     const szA = stairZStart - (s + 1) * stepDepth;
     const szB = stairZStart - s * stepDepth + 0.02;
-    add(86.25, 88.75, szA, szB, botY, topY - botY, 'stair', { topWalkable: true });
+    add(stairMinX, stairMaxX, szA, szB, botY, topY - botY, 'stair', { topWalkable: true });
+
+    // Colliders continus des deux rembardes d'escalier (bloquent passage, caméra, objets ET tirs sans boucher le passage sous l'escalier)
+    const railBotY = s < 5 ? 0 : Math.max(0, topY - 0.14);
+    const railTopY = Math.min(HOUSE_FLOOR_HEIGHT + 1.08, stepLineY(szA) + 1.1);
+    const railSpanH = railTopY - railBotY;
+    add(stairMinX - 0.02, stairMinX + 0.12, szA - 0.03, szB + 0.02, railBotY, railSpanH, 'railing', { collisionOnly: true });
+    add(stairMaxX - 0.12, stairMaxX + 0.02, szA - 0.03, szB + 0.02, railBotY, railSpanH, 'railing', { collisionOnly: true });
   }
 
   // ── 4. CLOISONS INTÉRIEURES DU RDC (y = 0..3.38) ──
@@ -458,6 +577,7 @@ export function getPlayerHouseStructureBoxes(): HouseWallBox[] {
   add(75.2, 76.3, 85.2, 88.2, 0, 0.45, 'furniture', { room: 'salon', topWalkable: true, supportSurface: true }); // Méridienne L
   add(77.2, 79.4, 85.8, 87.2, 0, 0.5, 'furniture', { room: 'salon', topWalkable: true, supportSurface: true }); // Table basse
   add(76.4, 80.2, 83.25, 84.0, 0, 0.65, 'furniture', { room: 'salon', topWalkable: true, supportSurface: true }); // Meuble TV
+  add(76.65, 79.95, 83.24, 83.42, 0.65, 1.92, 'furniture', { room: 'salon' }); // Cloison média basse support TV
   add(75.75, 76.25, 83.25, 83.85, 0, 1.22, 'furniture', { room: 'salon' }); // Enceinte Hi-Fi gauche
   add(80.35, 80.85, 83.25, 83.85, 0, 1.22, 'furniture', { room: 'salon' }); // Enceinte Hi-Fi droite
   add(74.4, 75.1, 83.6, 85.0, 0, 2.0, 'furniture', { room: 'salon' }); // Bibliothèque salon
@@ -492,8 +612,8 @@ export function getPlayerHouseStructureBoxes(): HouseWallBox[] {
   add(78.6, 81.4, 74.5, 75.4, fy1, 0.78, 'furniture', { room: 'chambre_sport', supportSurface: true }); // Petit bureau
   add(74.5, 75.3, 78.6, 81.4, fy1, 0.85, 'furniture', { room: 'chambre_sport', supportSurface: true }); // Rack sport
 
-  // Salle de bain (1er Étage NE) : meuble vasque Nord, baignoire Est, douche Sud-Est
-  add(92.6, 96.4, 74.4, 75.2, fy1, 0.88, 'furniture', { room: 'salle_de_bain', supportSurface: true }); // Double vasque
+  // Salle de bain (1er Étage NE) : meuble double vasque contre cloison pleine Sud (fenêtre Nord libre), baignoire Est, douche SE
+  add(93.8, 97.4, 81.9, 82.65, fy1, 0.88, 'furniture', { room: 'salle_de_bain', supportSurface: true }); // Double vasque Sud
   add(98.4, 100.5, 74.8, 77.6, fy1, 0.64, 'furniture', { room: 'salle_de_bain' }); // Baignoire
   add(98.4, 100.5, 79.2, 81.4, fy1, 2.2, 'furniture', { room: 'salle_de_bain' }); // Paroi douche
   add(92.4, 93.4, 80.2, 81.2, fy1, 0.75, 'furniture', { room: 'salle_de_bain' }); // WC
@@ -503,13 +623,15 @@ export function getPlayerHouseStructureBoxes(): HouseWallBox[] {
   add(99.4, 100.5, 83.8, 90.6, fy1, 2.15, 'furniture', { room: 'dressing' }); // Penderies Est
 
   // ── 8. EXTÉRIEUR : MURETS CLÔTURE, BOÎTE AUX LETTRES & MOBILIER TERRASSE ──
-  // Clôture Sud de la propriété (z = 111.8) avec ouvertures larges pour chemin piéton [85.6..89.4] et allée voiture [91.8..100.2]
-  add(70.8, 85.6, 111.6, 112.0, 0, 1.15, 'fence');
-  add(89.4, 91.8, 111.6, 112.0, 0, 1.15, 'fence');
-  add(100.2, 109.2, 111.6, 112.0, 0, 1.15, 'fence');
+  // Clôture Sud de la propriété (z = 110.5, limite du lot / bord intérieur du trottoir sud de 110.5 à 113)
+  // avec ouvertures larges pour chemin piéton [85.6..89.4] et allée voiture [91.8..100.2].
+  // Elle ne doit pas empiéter sur l'axe de marche du trottoir (z ≈ 111.55), sinon le GPS la traverse.
+  add(70.8, 85.6, 110.1, 110.5, 0, 1.15, 'fence');
+  add(89.4, 91.8, 110.1, 110.5, 0, 1.15, 'fence');
+  add(100.2, 109.2, 110.1, 110.5, 0, 1.15, 'fence');
   // Clôtures latérales & fond jardin
-  add(70.8, 71.2, 71.2, 111.8, 0, 1.2, 'fence');
-  add(108.8, 109.2, 71.2, 111.8, 0, 1.2, 'fence');
+  add(70.8, 71.2, 71.2, 110.5, 0, 1.2, 'fence');
+  add(108.8, 109.2, 71.2, 110.5, 0, 1.2, 'fence');
   add(71.0, 109.0, 71.2, 71.6, 0, 1.2, 'fence');
   // Boîte aux lettres sur pilastre
   add(PLAYER_HOUSE_LOT.mailbox.x - 0.35, PLAYER_HOUSE_LOT.mailbox.x + 0.35, PLAYER_HOUSE_LOT.mailbox.z - 0.35, PLAYER_HOUSE_LOT.mailbox.z + 0.35, 0, 1.25, 'fence');

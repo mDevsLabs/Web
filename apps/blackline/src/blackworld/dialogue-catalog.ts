@@ -703,14 +703,17 @@ export const DIALOGUE_SCRIPTS: readonly DialogueScript[] = [
 export function pickDialogueForNpc(
   district: DistrictId,
   role: 'citizen' | 'defender',
-  npcId: number
+  npcId: number,
+  turn = 0
 ): DialogueScript {
   const exact = DIALOGUE_SCRIPTS.filter(
     (s) => s.district === district && (s.roleHint === role || s.roleHint === 'any')
   );
-  if (exact.length > 0) return exact[npcId % exact.length];
   const byDistrict = DIALOGUE_SCRIPTS.filter((s) => s.district === district);
-  if (byDistrict.length > 0) return byDistrict[npcId % byDistrict.length];
   const fallback = DIALOGUE_SCRIPTS.filter((s) => s.district === 'any');
-  return fallback[npcId % fallback.length];
+  const local = exact.length ? exact : byDistrict;
+  // Les sujets généraux évitent de bloquer la rotation dans les quartiers à sujet unique.
+  const pool = local.length > 1 ? local : [...local, ...fallback];
+  const index = ((npcId % pool.length + turn) % pool.length + pool.length) % pool.length;
+  return pool[index];
 }

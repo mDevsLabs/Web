@@ -9,7 +9,7 @@
 
 import "server-only";
 
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { dbReady, getDb } from "@/lib/db/queries";
 import {
   quizzlyLeagueClosure,
@@ -226,12 +226,28 @@ export async function assurerSiege(
         )
       );
     let cohortId: string | null = null;
+    // Un seul GROUP BY au lieu d'un `count(*)` par cohorte : N allers-retours
+    // Neon devenus 1.
+    const comptes = cohortes.length
+      ? await tx
+          .select({
+            cohortId: quizzlyLeagueSeat.cohortId,
+            total: sql<number>`count(*)::int`,
+          })
+          .from(quizzlyLeagueSeat)
+          .where(
+            inArray(
+              quizzlyLeagueSeat.cohortId,
+              cohortes.map((cohorte) => cohorte.id)
+            )
+          )
+          .groupBy(quizzlyLeagueSeat.cohortId)
+      : [];
+    const totalParCohorte = new Map(
+      comptes.map((compte) => [compte.cohortId, Number(compte.total ?? 0)])
+    );
     for (const cohorte of cohortes) {
-      const [compte] = await tx
-        .select({ total: sql<number>`count(*)::int` })
-        .from(quizzlyLeagueSeat)
-        .where(eq(quizzlyLeagueSeat.cohortId, cohorte.id));
-      if (Number(compte?.total ?? 0) < COHORT_SIZE) {
+      if ((totalParCohorte.get(cohorte.id) ?? 0) < COHORT_SIZE) {
         cohortId = cohorte.id;
         break;
       }

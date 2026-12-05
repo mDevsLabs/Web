@@ -20,6 +20,18 @@
 
 import type { DistrictId, Vec2 } from '../types.ts';
 import { districtAt } from './districts.ts';
+import {
+  classifyGradeSegment,
+  FOREST_STREAM_WATER_Y,
+  forestStreamCenterX,
+  registerGroundCutout,
+  sampleSledTrackField,
+  SLED_TRACKS,
+  smoothElevationProfile,
+  terrainHeightAt,
+  waterLevelAt,
+  type GradeKind,
+} from './terrain.ts';
 
 /** Écartement ferroviaire réel (UIC standard, mètres). */
 export const TRACK_GAUGE = 1.435;
@@ -42,7 +54,7 @@ export const TRAM_ROOF_Y = 3.26;
 export const PLATFORM_LENGTH = 24.0;
 export const PLATFORM_HEIGHT = 0.34;
 
-export type TramLineId = 'T1' | 'T2';
+export type TramLineId = 'T1' | 'T2' | 'T3';
 export type TramDirection = 'outbound' | 'inbound';
 
 export interface TramLineMeta {
@@ -71,19 +83,33 @@ export const TRAM_LINES: Readonly<Record<TramLineId, TramLineMeta>> = {
     outboundLabel: 'PORT-RIVIERA',
     inboundLabel: 'GIVREMUR-EST',
   },
+  T3: {
+    id: 'T3',
+    name: 'LIGNE T3 · ROCADE DES 4 BIOMES',
+    colorHex: '#06b6d4',
+    colorNum: 0x06b6d4,
+    outboundLabel: 'LAC · FORÊT · ZOO · CIMES',
+    inboundLabel: 'CIMES · ZOO · FORÊT · LAC',
+  },
 };
 
 export interface TrackPoint {
   /** Abscisse curviligne depuis l'origine de la voie (m). */
   s: number;
   x: number;
+  /** Altitude du plan de roulement (m, 0 en ville, continu sur viaducs/pentes/tunnels T3 & métro). */
+  y: number;
   z: number;
   /** Orientation tangentielle Three.js (`sin yaw = dx, cos yaw = dz`). */
   yaw: number;
+  /** Inclinaison longitudinale (rad, positif en montée). */
+  pitch: number;
   /** Courbure signée (1/m), utilisée pour le crissement de boudin et la vitesse. */
   curvature: number;
   /** Limite de vitesse réglementaire à cet endroit (km/h). */
   speedLimitKmh: number;
+  /** Type d'ouvrage d'art sur ce point (surface, viaduc, pont, tunnel, souterrain). */
+  gradeKind: GradeKind;
 }
 
 export interface TrackSample extends TrackPoint {
@@ -110,6 +136,7 @@ export interface TramStopSpec {
   isTerminus: boolean;
   /** Centre géométrique entre les deux voies. */
   x: number;
+  y?: number;
   z: number;
   /** Axe de la station : 'x' (horizontale) ou 'z' (verticale). */
   axis: 'x' | 'z';
@@ -123,9 +150,15 @@ export interface TramStopSpec {
   platforms: {
     direction: TramDirection;
     x: number;
+    y: number;
     z: number;
     w: number;
     d: number;
+    /** Rotation horizontale (rad) lorsque le quai suit un tronçon oblique. */
+    rotY?: number;
+    /** Vecteur tangent unitaire le long du rail (`sin yaw`, `cos yaw`). */
+    tangentX?: number;
+    tangentZ?: number;
     /** Position piétonne d'attente sûre sur le quai. */
     waitPoint: Vec2;
     /** Vecteur unitaire pointant du quai vers le rail (pour orienter bancs/abris/passagers). */
@@ -144,9 +177,12 @@ export interface TramDepotSpec {
   district: DistrictId;
   /** Centre de la halle de gare. */
   x: number;
+  y?: number;
   z: number;
   w: number;
   d: number;
+  /** Rotation Y optionnelle pour une gare orientée Nord-Sud (ex. Val des Cimes T3). */
+  rotY?: number;
   /** Direction dans laquelle sortent les rames garées vers la ligne principale. */
   exitDirection: TramDirection;
   /** 2 voies de remisage avec rames prêtes pour le joueur. */
@@ -158,6 +194,7 @@ export interface TramDepotSpec {
     parkS: number;
     /** Position du butoir ferroviaire en fond de voie. */
     bufferX: number;
+    bufferY?: number;
     bufferZ: number;
     bufferYaw: number;
   }[];
@@ -185,30 +222,40 @@ export interface TramSpeedSignSpec {
   direction: TramDirection;
   s: number;
   x: number;
+  y?: number;
   z: number;
   yaw: number;
   limitKmh: number;
 }
 
-/** Appareil de voie (aiguillage) reliant le tronc commun central T1 (z = 0) aux branches T2. */
+/** Appareil de voie (aiguillage) reliant les troncs communs & bifurcations T1/T2/T3. */
 export interface TramSwitchSpec {
   id: string;
   label: string;
   /** Position monde de la pointe d'aiguille. */
   x: number;
+  y?: number;
   z: number;
-  /** Orientation tangentielle de la voie droite (T1). */
+  /** Orientation tangentielle de la voie principale. */
   yaw: number;
   /** 'converging' = fusion vers le tronc commun ; 'diverging' = bifurcation hors du tronc commun. */
   kind: 'converging' | 'diverging';
-  /** Branche droite (T1) : sens & abscisse exacte sur la voie T1. */
+  /** Ligne prioritaire par défaut (par défaut 'T1'). */
+  primaryLineId?: TramLineId;
+  /** Ligne secondaire cédant le passage (par défaut 'T2'). */
+  secondaryLineId?: TramLineId;
+  /** Branche principale : sens & abscisse exacte. */
   t1Direction: TramDirection;
   t1S: number;
-  /** Branche déviée (T2) : sens & abscisse exacte sur la voie T2. */
+  /** Branche secondaire : sens & abscisse exacte. */
   t2Direction: TramDirection;
   t2S: number;
   /** Côté de déviation de la lame mobile (+1 = droite, -1 = gauche en repère local). */
   divergeSign: 1 | -1;
+  /** Section partagée à occupation exclusive (ex. viaduc alpin étroit). */
+  sharedSectionId?: string;
+  /** Groupe d'exclusion mutuelle anti-conflit. */
+  conflictGroup?: string;
 }
 
 export interface TramLineData {
@@ -243,20 +290,24 @@ export interface TramNetworkData {
   switches: TramSwitchSpec[];
 }
 
-/** Tous les 5 ronds-points majeurs de Blackowl (pour le contournement C1/C2 des voies T1 & T2). */
+/**
+ * Tous les 5 ronds-points majeurs de Blackowl (pour le contournement C1/C2 des voies T1 & T2).
+ * Valeurs recopiées de `PRELAID_ROUNDABOUTS` (city-layout.ts), qu'on ne peut pas importer ici sans
+ * cycle (city-layout importe tram-layout) : toute modification doit être répercutée dans les deux.
+ */
 const ALL_ROUNDABOUTS = [
-  { x: -120, z: 0, outerRadius: 7.4, islandRadius: 2.35 },
-  { x: 0, z: 0, outerRadius: 8.6, islandRadius: 3.15 },
-  { x: 120, z: 0, outerRadius: 7.4, islandRadius: 2.35 },
-  { x: 0, z: -120, outerRadius: 7.4, islandRadius: 2.35 },
-  { x: 0, z: 120, outerRadius: 7.4, islandRadius: 2.35 },
+  { x: -120, z: 0, outerRadius: 10.4, islandRadius: 3.5 },
+  { x: 0, z: 0, outerRadius: 11.8, islandRadius: 4.2 },
+  { x: 120, z: 0, outerRadius: 10.4, islandRadius: 3.5 },
+  { x: 0, z: -120, outerRadius: 10.4, islandRadius: 3.5 },
+  { x: 0, z: 120, outerRadius: 10.4, islandRadius: 3.5 },
 ] as const;
 
 /** Ronds-points présents sur le Grand Boulevard Z = 0 (alignés avec city-layout.ts). */
 const Z0_ROUNDABOUTS = [
-  { x: -120, z: 0, outerRadius: 7.4, islandRadius: 2.35 },
-  { x: 0, z: 0, outerRadius: 8.6, islandRadius: 3.15 },
-  { x: 120, z: 0, outerRadius: 7.4, islandRadius: 2.35 },
+  { x: -120, z: 0, outerRadius: 10.4, islandRadius: 3.5 },
+  { x: 0, z: 0, outerRadius: 11.8, islandRadius: 4.2 },
+  { x: 120, z: 0, outerRadius: 10.4, islandRadius: 3.5 },
 ] as const;
 
 /** Sommets de l'axe central du circuit rouge en S (de Gare Sylva-Nord à Gare Port-Aigue Sud). */
@@ -324,7 +375,7 @@ const T2_RAW_STOPS: readonly {
   { id: 'tram-t2-gare-nord', name: 'GARE T2 · GIVREMUR-EST', shortName: 'T2 GIVREMUR', x: 396, z: -240, axis: 'x', isTerminus: true, enemyCount: 1 },
   { id: 'tram-t2-sylva-nord', name: 'T2 · SYLVA BELVÉDÈRE', shortName: 'SYLVA BELV.', x: -180, z: -240, axis: 'x', isTerminus: false, enemyCount: 1 },
   { id: 'tram-t2-corniche-ouest', name: 'T2 · CORNICHE OUEST', shortName: 'CORNICHE O.', x: -480, z: 60, axis: 'z', isTerminus: false, enemyCount: 2 },
-  { id: 'tram-t2-braise-sud', name: 'T2 · BRAISE-SUD EXPRESS', shortName: 'BRAISE EXP.', x: -360, z: 360, axis: 'x', isTerminus: false, enemyCount: 2 },
+  { id: 'tram-t2-braise-sud', name: 'T2 · BRAISE-SUD EXPRESS', shortName: 'BRAISE EXP.', x: -300, z: 360, axis: 'x', isTerminus: false, enemyCount: 2 },
   { id: 'tram-t2-braise-est', name: 'T2 · BRAISE NORD-EST', shortName: 'BRAISE N-E', x: -240, z: 180, axis: 'z', isTerminus: false, enemyCount: 1 },
   { id: 'tram-t2-owl-corresp', name: 'OWL CENTRE · CORRESP. T1/T2', shortName: 'OWL T1/T2', x: 60, z: 0, axis: 'x', isTerminus: false, enemyCount: 0 },
   { id: 'tram-t2-port-est', name: 'T2 · PORT-AIGUE DOCKS', shortName: 'PORT DOCKS', x: 240, z: 180, axis: 'z', isTerminus: false, enemyCount: 1 },
@@ -503,7 +554,43 @@ function buildOffsetPolylineWithArcs(
   return raw;
 }
 
-/** Calcule abscisses curvilignes, tangentes, courbures et limites de vitesse d'une voie. */
+function rawT3ElevationAt(x: number, z: number): { y: number; locked?: boolean; minY?: number; maxY?: number } {
+  // Dans la ville centrale (tronc commun Nord T1 z = -360 et approche) : strictement y = 0
+  if (Math.abs(x) <= 502 && Math.abs(z) <= 502) {
+    return { y: 0, locked: true };
+  }
+  // Gare & Dépôt Val des Cimes (esplanade plate verrouillée à 0,45 m aux deux extrémités de boucle)
+  if (x <= -530 && Math.abs(z + 360) < 22) {
+    return { y: 0.45, locked: true };
+  }
+  const ground = terrainHeightAt(x, z);
+  // 1. Tunnels ferroviaires sous les 2 pistes de luge du Massif des Cimes (>= 5,0 m sous la neige !)
+  if (x < -535 && Math.abs(z) < 250) {
+    for (const tr of SLED_TRACKS) {
+      const s = sampleSledTrackField(x, z, tr);
+      if (s.dist < s.width * 0.5 + 15) {
+        return { y: Math.max(4.0, s.trackY - 5.6), maxY: s.trackY - 5.0 };
+      }
+    }
+    // Corniche ferroviaire au-dessus du relief : voie + dégagement, `minY` garantit
+    // qu'elle ne s'enfouit jamais (viaduc/corniche, pas tunnel noir dans la montagne).
+    return { y: ground + 1.5, minY: ground + 1.5 };
+  }
+  // 2. Viaduc ferroviaire sur le Ruisseau d'Émeraude (Forêt Est)
+  if (x > 515 && Math.abs(z) < 460) {
+    const dStream = Math.abs(x - forestStreamCenterX(z));
+    if (dStream < 22) {
+      return { y: Math.max(ground + 0.45, FOREST_STREAM_WATER_Y + 2.8), minY: FOREST_STREAM_WATER_Y + 2.5 };
+    }
+    return { y: Math.max(0.35, ground + 0.08) };
+  }
+  // 3. Promenade du Lac Boréal (Nord) & Esplanade du Bio-Zoo (Sud)
+  if (z < -500) return { y: 0.28 };
+  if (z > 500) return { y: 0.16 };
+  return { y: Math.max(0.05, ground + 0.05) };
+}
+
+/** Calcule abscisses curvilignes, tangentes, courbures, altitudes/pentes 3D et limites de vitesse d'une voie. */
 function finalizeTrack(
   id: string,
   lineId: TramLineId,
@@ -511,12 +598,22 @@ function finalizeTrack(
   rawPoints: readonly Vec2[],
   rawStopsList: readonly { x: number; z: number; isTerminus: boolean }[],
   isDepotSiding = false,
-  mergeInto?: { lineId: TramLineId; direction: TramDirection; mainS: number }
+  mergeInto?: { lineId: TramLineId; direction: TramDirection; mainS: number },
+  withTerrain3D = false
 ): TramTrack {
   const n = rawPoints.length;
   const sArr = new Float64Array(n);
   for (let i = 1; i < n; i++) {
     sArr[i] = sArr[i - 1] + Math.hypot(rawPoints[i].x - rawPoints[i - 1].x, rawPoints[i].z - rawPoints[i - 1].z);
+  }
+
+  let ys: number[] | null = null;
+  if (withTerrain3D && n > 1) {
+    const elevIn = rawPoints.map((pt, i) => {
+      const e = rawT3ElevationAt(pt.x, pt.z);
+      return { s: sArr[i], y: e.y, locked: e.locked, minY: e.minY, maxY: e.maxY };
+    });
+    ys = smoothElevationProfile(elevIn, 0.068, 16);
   }
 
   const points: TrackPoint[] = [];
@@ -542,11 +639,23 @@ function finalizeTrack(
     }
 
     const pt = rawPoints[i];
+    const py = ys ? ys[i] : 0;
+    const yPrev = ys ? ys[Math.max(0, i - 1)] : 0;
+    const yNext = ys ? ys[Math.min(n - 1, i + 1)] : 0;
+    const dsSpan = Math.max(0.5, sArr[Math.min(n - 1, i + 1)] - sArr[Math.max(0, i - 1)]);
+    const pitch = ys ? Math.atan2(yNext - yPrev, dsSpan) : 0;
+    const groundY = withTerrain3D ? terrainHeightAt(pt.x, pt.z) : 0;
+    const waterY = withTerrain3D ? waterLevelAt(pt.x, pt.z) : null;
+    const gradeKind: GradeKind = withTerrain3D ? classifyGradeSegment(py, groundY, waterY) : 'surface';
+
     let limit = isDepotSiding ? 15 : 50;
     if (!isDepotSiding) {
       // Virages serrés 90°
       if (Math.abs(curvature) > 0.032) {
         limit = Math.min(limit, 20);
+      }
+      if (gradeKind === 'tunnel' || gradeKind === 'viaduct') {
+        limit = Math.min(limit, 35);
       }
       // Contournement des ronds-points
       for (const rb of ALL_ROUNDABOUTS) {
@@ -577,10 +686,13 @@ function finalizeTrack(
     points.push({
       s: sArr[i],
       x: pt.x,
+      y: py,
       z: pt.z,
       yaw,
+      pitch,
       curvature,
       speedLimitKmh: limit,
+      gradeKind,
     });
   }
 
@@ -594,7 +706,7 @@ function finalizeTrack(
   };
 }
 
-/** Échantillonne précisément une position, tangente, courbure et limite sur une voie à l'abscisse `s`. */
+/** Échantillonne précisément une position 3D, tangente, pente, courbure et limite sur une voie à l'abscisse `s`. */
 export function sampleTrack(track: TramTrack, rawS: number): TrackSample {
   const pts = track.points;
   const s = Math.max(0, Math.min(track.length, rawS));
@@ -617,24 +729,36 @@ export function sampleTrack(track: TramTrack, rawS: number): TrackSample {
 
   const limit = Math.min(a.speedLimitKmh, b.speedLimitKmh);
   const curvature = a.curvature + (b.curvature - a.curvature) * t;
+  const gradeKind = t < 0.5 ? a.gradeKind : b.gradeKind;
   const zoneLabel =
-    limit <= 15
-      ? 'APPROCHE STATION / GARE'
-      : limit <= 20
-        ? 'COURBE SERRÉE'
-        : limit <= 25
-          ? 'ROND-POINT OWL'
-          : limit <= 30
-            ? 'CARREFOUR ROUTIER'
-            : 'VOIE PRINCIPALE';
+    gradeKind === 'underground'
+      ? 'TUNNEL MÉTRO'
+      : gradeKind === 'tunnel'
+        ? 'TUNNEL ALPIN'
+        : gradeKind === 'viaduct'
+          ? 'VIADUC PANORAMIQUE'
+          : gradeKind === 'bridge'
+            ? 'PONT FERROVIAIRE'
+            : limit <= 15
+              ? 'APPROCHE STATION / GARE'
+              : limit <= 20
+                ? 'COURBE SERRÉE'
+                : limit <= 25
+                  ? 'ROND-POINT OWL'
+                  : limit <= 30
+                    ? 'CARREFOUR ROUTIER'
+                    : 'VOIE PRINCIPALE';
 
   return {
     s,
     x: a.x + (b.x - a.x) * t,
+    y: a.y + (b.y - a.y) * t,
     z: a.z + (b.z - a.z) * t,
     yaw: a.yaw + dy * t,
+    pitch: a.pitch + (b.pitch - a.pitch) * t,
     curvature,
     speedLimitKmh: limit,
+    gradeKind,
     zoneLabel,
   };
 }
@@ -719,6 +843,10 @@ function buildStopsForLine(
     const isMainBlvd = st.axis === 'x' && Math.abs(st.z) < 2;
     const platformWidth = isMainBlvd ? 1.65 : 2.15;
     const gapFromTrackCenter = TRAM_WIDTH / 2 + 0.07 + platformWidth / 2;
+    // L'abri vitré (0,34 m d'épaisseur) longe le bord arrière du quai : sur les quais étroits (1,65 m),
+    // le point d'attente doit rester côté voie pour garder 0,5 m de dégagement avec son collider.
+    const shelterFrontFromCenter = platformWidth / 2 - 0.22 - 0.17;
+    const waitShift = Math.min(0.12, shelterFrontFromCenter - 0.5);
 
     const makePlatform = (dir: TramDirection, smp: TrackSample) => {
       const fx = Math.sin(smp.yaw);
@@ -729,21 +857,31 @@ function buildStopsForLine(
       const pz = smp.z + rz * gapFromTrackCenter;
       const w = st.axis === 'x' ? PLATFORM_LENGTH : platformWidth;
       const d = st.axis === 'x' ? platformWidth : PLATFORM_LENGTH;
+      const isOblique = Math.min(Math.abs(fx), Math.abs(fz)) >= 0.02;
+      const rotY = isOblique ? (st.axis === 'z' ? Math.atan2(fx, fz) : Math.atan2(-fz, fx)) : 0;
+      const tangentX = isOblique ? fx : st.axis === 'x' ? 1 : 0;
+      const tangentZ = isOblique ? fz : st.axis === 'z' ? 1 : 0;
       return {
         direction: dir,
         x: Math.round(px * 100) / 100,
+        y: Math.round(smp.y * 100) / 100,
         z: Math.round(pz * 100) / 100,
         w,
         d,
+        ...(rotY ? { rotY } : {}),
+        tangentX,
+        tangentZ,
         waitPoint: {
-          x: Math.round((smp.x + rx * (gapFromTrackCenter + 0.12)) * 100) / 100,
-          z: Math.round((smp.z + rz * (gapFromTrackCenter + 0.12)) * 100) / 100,
+          x: Math.round((smp.x + rx * (gapFromTrackCenter + waitShift)) * 100) / 100,
+          z: Math.round((smp.z + rz * (gapFromTrackCenter + waitShift)) * 100) / 100,
         },
         faceX: -rx,
         faceZ: -rz,
       };
     };
 
+    const pOut = makePlatform('outbound', outSample);
+    const pIn = makePlatform('inbound', inSample);
     return {
       id: st.id,
       lineId,
@@ -752,19 +890,59 @@ function buildStopsForLine(
       district: districtAt(st.x, st.z),
       isTerminus: st.isTerminus,
       x: st.x,
+      y: Math.round(((pOut.y + pIn.y) * 0.5) * 100) / 100,
       z: st.z,
       axis: st.axis,
       platformWidth,
       outboundS: outProj.s,
       inboundS: inProj.s,
-      platforms: [makePlatform('outbound', outSample), makePlatform('inbound', inSample)],
+      platforms: [pOut, pIn],
       enemyCount: st.enemyCount,
     };
   });
 }
 
-function buildSpeedSignsForLine(lineId: TramLineId, outbound: TramTrack, inbound: TramTrack): TramSpeedSignSpec[] {
+function buildSpeedSignsForLine(
+  lineId: TramLineId,
+  outbound: TramTrack,
+  inbound: TramTrack,
+  allTracks: readonly TramTrack[],
+  allStops: readonly TramStopSpec[],
+  allDepots: readonly TramDepotSpec[]
+): TramSpeedSignSpec[] {
   const speedSigns: TramSpeedSignSpec[] = [];
+
+  const isSignSpotClear = (cx: number, cy: number, cz: number): boolean => {
+    for (const st of allStops) {
+      for (const pl of st.platforms) {
+        if (Math.abs(cy - (pl.y ?? 0)) >= 3.5) continue;
+        const ry = pl.rotY ?? 0;
+        const dx = cx - pl.x;
+        const dz = cz - pl.z;
+        const cos = Math.cos(ry);
+        const sin = Math.sin(ry);
+        const lx = ry ? dx * cos - dz * sin : dx;
+        const lz = ry ? dx * sin + dz * cos : dz;
+        const padW = st.axis === 'x' ? 2.6 : 0.85;
+        const padD = st.axis === 'x' ? 0.85 : 2.6;
+        if (Math.abs(lx) < pl.w * 0.5 + padW && Math.abs(lz) < pl.d * 0.5 + padD) return false;
+      }
+    }
+    for (const dp of allDepots) {
+      if (Math.abs(cy - (dp.y ?? 0)) >= 4.0) continue;
+      if (Math.abs(cx - dp.x) < dp.w * 0.5 + 0.6 && Math.abs(cz - dp.z) < dp.d * 0.5 + 0.6) return false;
+    }
+    // Vérifie la distance continue au segment le plus proche de TOUTES les voies (évite les points clairsemés en ligne droite)
+    for (const tr of allTracks) {
+      const proj = projectPointOnTrack(tr, cx, cz);
+      if (proj.dist < 2.25) {
+        const tp = sampleTrack(tr, proj.s);
+        if (Math.abs(cy - tp.y) < 3.5) return false;
+      }
+    }
+    return true;
+  };
+
   for (const track of [outbound, inbound]) {
     let prevLimit = -1;
     let lastSignS = -100;
@@ -773,24 +951,84 @@ function buildSpeedSignsForLine(lineId: TramLineId, outbound: TramTrack, inbound
       if (pt.speedLimitKmh !== prevLimit && pt.s - lastSignS > 32) {
         prevLimit = pt.speedLimitKmh;
         lastSignS = pt.s;
-        const fx = Math.sin(pt.yaw);
-        const fz = Math.cos(pt.yaw);
-        const rx = -fz;
-        const rz = fx;
-        speedSigns.push({
-          id: `tiv-${lineId}-${track.direction}-${Math.round(pt.s)}`,
-          lineId,
-          direction: track.direction,
-          s: pt.s,
-          x: pt.x + rx * 2.55,
-          z: pt.z + rz * 2.55,
-          yaw: pt.yaw,
-          limitKmh: pt.speedLimitKmh,
-        });
+        let placed: { x: number; y: number; z: number; yaw: number; s: number } | null = null;
+        // Préfère le côté droit extérieur (+2,55 m) en décalant en amont de la station avant de tenter le côté opposé
+        for (const lat of [2.55, 3.65, -2.55, -3.65]) {
+          for (const ds of [0, -16, -20, -24, 16]) {
+            const probeS = pt.s + ds;
+            if (probeS < 4 || probeS > track.length - 4) continue;
+            const smp = ds === 0 ? pt : sampleTrack(track, probeS);
+            const fx = Math.sin(smp.yaw);
+            const fz = Math.cos(smp.yaw);
+            const rx = -fz;
+            const rz = fx;
+            const cx = smp.x + rx * lat;
+            const cz = smp.z + rz * lat;
+            if (isSignSpotClear(cx, smp.y, cz)) {
+              placed = { x: cx, y: Math.round(smp.y * 100) / 100, z: cz, yaw: smp.yaw, s: probeS };
+              break;
+            }
+          }
+          if (placed) break;
+        }
+        if (placed) {
+          speedSigns.push({
+            id: `tiv-${lineId}-${track.direction}-${Math.round(placed.s)}`,
+            lineId,
+            direction: track.direction,
+            s: placed.s,
+            x: placed.x,
+            y: placed.y,
+            z: placed.z,
+            yaw: placed.yaw,
+            limitKmh: pt.speedLimitKmh,
+          });
+        }
       }
     }
   }
   return speedSigns;
+}
+
+/** Retourne le décalage latéral `mastX` et la position monde sûre d'un mât d'aiguillage, hors de toute voie adjacente. */
+export function resolveSwitchMastPlacement(
+  sw: TramSwitchSpec,
+  network: TramNetworkData
+): { mastX: number; worldX: number; worldZ: number } {
+  const tracks = [
+    network.lines.T1.outbound,
+    network.lines.T1.inbound,
+    network.lines.T2.outbound,
+    network.lines.T2.inbound,
+    network.lines.T3.outbound,
+    network.lines.T3.inbound,
+  ];
+  const cos = Math.cos(sw.yaw);
+  const sin = Math.sin(sw.yaw);
+  const lz = -1.2;
+  const sy = sw.y ?? 0;
+  for (const cand of [sw.divergeSign * 2.25, -sw.divergeSign * 2.25, sw.divergeSign * 2.75, -sw.divergeSign * 2.75]) {
+    const wx = sw.x + cand * cos + lz * sin;
+    const wz = sw.z - cand * sin + lz * cos;
+    let clear = true;
+    for (const tr of tracks) {
+      const proj = projectPointOnTrack(tr, wx, wz);
+      if (proj.dist < 2.05) {
+        const tp = sampleTrack(tr, proj.s);
+        if (Math.abs(sy - tp.y) < 3.5) {
+          clear = false;
+          break;
+        }
+      }
+    }
+    if (clear) return { mastX: cand, worldX: wx, worldZ: wz };
+  }
+  const fallback = -sw.divergeSign * 2.25;
+  return {
+    mastX: fallback,
+    worldX: sw.x + fallback * cos + lz * sin,
+    worldZ: sw.z - fallback * sin + lz * cos,
+  };
 }
 
 function buildMapPolyline(outbound: TramTrack, inbound: TramTrack): Vec2[] {
@@ -819,10 +1057,10 @@ export function getTramNetwork(): TramNetworkData {
   const inbound = finalizeTrack('t1-inbound', 'T1', 'inbound', inboundRaw, RAW_STOPS);
   const stops = buildStopsForLine('T1', RAW_STOPS, outbound, inbound);
 
-  const nwSidingA = buildDepotSidingTrack('depot-nw-1', 'T1', 'outbound', -460, -354.6, -408, -358.5, outbound, RAW_STOPS);
-  const nwSidingB = buildDepotSidingTrack('depot-nw-2', 'T1', 'outbound', -460, -365.4, -408, -358.5, outbound, RAW_STOPS);
-  const seSidingA = buildDepotSidingTrack('depot-se-1', 'T1', 'inbound', 460, 234.6, 408, 238.5, inbound, RAW_STOPS);
-  const seSidingB = buildDepotSidingTrack('depot-se-2', 'T1', 'inbound', 460, 245.4, 408, 238.5, inbound, RAW_STOPS);
+  const nwSidingA = buildDepotSidingTrack('depot-nw-1', 'T1', 'outbound', -460, -354.6, -411, -358.5, outbound, RAW_STOPS);
+  const nwSidingB = buildDepotSidingTrack('depot-nw-2', 'T1', 'outbound', -460, -365.4, -411, -358.5, outbound, RAW_STOPS);
+  const seSidingA = buildDepotSidingTrack('depot-se-1', 'T1', 'inbound', 460, 234.6, 411, 238.5, inbound, RAW_STOPS);
+  const seSidingB = buildDepotSidingTrack('depot-se-2', 'T1', 'inbound', 460, 245.4, 411, 238.5, inbound, RAW_STOPS);
 
   const depots: TramDepotSpec[] = [
     {
@@ -891,7 +1129,6 @@ export function getTramNetwork(): TramNetworkData {
     district: districtAt(c.x, c.z),
   }));
 
-  const speedSigns = buildSpeedSignsForLine('T1', outbound, inbound);
   const mapPolyline = buildMapPolyline(outbound, inbound);
 
   // ── 2. LIGNE T2 EXPRESS (AMBRE · GIVREMUR-EST ↔ PORT-RIVIERA, ~3 115 m · 8 ARRÊTS + TRONC COMMUN 480 m) ──
@@ -902,10 +1139,10 @@ export function getTramNetwork(): TramNetworkData {
   const t2Inbound = finalizeTrack('t2-inbound', 'T2', 'inbound', t2InRaw, T2_RAW_STOPS);
   const t2Stops = buildStopsForLine('T2', T2_RAW_STOPS, t2Outbound, t2Inbound);
 
-  const t2NeSidingA = buildDepotSidingTrack('depot-t2-ne-1', 'T2', 'outbound', 460, -245.4, 408, -241.5, t2Outbound, T2_RAW_STOPS);
-  const t2NeSidingB = buildDepotSidingTrack('depot-t2-ne-2', 'T2', 'outbound', 460, -234.6, 408, -241.5, t2Outbound, T2_RAW_STOPS);
-  const t2SeSidingA = buildDepotSidingTrack('depot-t2-se-1', 'T2', 'inbound', 460, 354.6, 408, 358.5, t2Inbound, T2_RAW_STOPS);
-  const t2SeSidingB = buildDepotSidingTrack('depot-t2-se-2', 'T2', 'inbound', 460, 365.4, 408, 358.5, t2Inbound, T2_RAW_STOPS);
+  const t2NeSidingA = buildDepotSidingTrack('depot-t2-ne-1', 'T2', 'outbound', 460, -245.4, 411, -241.5, t2Outbound, T2_RAW_STOPS);
+  const t2NeSidingB = buildDepotSidingTrack('depot-t2-ne-2', 'T2', 'outbound', 460, -234.6, 411, -241.5, t2Outbound, T2_RAW_STOPS);
+  const t2SeSidingA = buildDepotSidingTrack('depot-t2-se-1', 'T2', 'inbound', 460, 354.6, 411, 358.5, t2Inbound, T2_RAW_STOPS);
+  const t2SeSidingB = buildDepotSidingTrack('depot-t2-se-2', 'T2', 'inbound', 460, 365.4, 411, 358.5, t2Inbound, T2_RAW_STOPS);
 
   const t2Depots: TramDepotSpec[] = [
     {
@@ -973,7 +1210,6 @@ export function getTramNetwork(): TramNetworkData {
     district: districtAt(c.x, c.z),
   }));
 
-  const t2SpeedSigns = buildSpeedSignsForLine('T2', t2Outbound, t2Inbound);
   const t2MapPolyline = buildMapPolyline(t2Outbound, t2Inbound);
 
   const t1Line: TramLineData = {
@@ -984,7 +1220,7 @@ export function getTramNetwork(): TramNetworkData {
     stops,
     depots,
     crossings,
-    speedSigns,
+    speedSigns: [],
     mapPolyline,
   };
   const t2Line: TramLineData = {
@@ -995,11 +1231,217 @@ export function getTramNetwork(): TramNetworkData {
     stops: t2Stops,
     depots: t2Depots,
     crossings: t2Crossings,
-    speedSigns: t2SpeedSigns,
+    speedSigns: [],
     mapPolyline: t2MapPolyline,
   };
 
-  // ── 3. LES 4 APPAREILS DE VOIE INTELLIGENTS (JONCTIONS OUEST x=-240 & EST x=+240 DU TRONC COMMUN z=0) ──
+  // ── 2b. LIGNE T3 (CYAN ALPIN · ROCADE PANORAMIQUE DES 4 BIOMES EN 3D + TRONC COMMUN NORD AVEC T1) ──
+  const T3_CENTERLINE_VERTICES: readonly Vec2[] = [
+    { x: -622, z: -360 }, // Sortie ouest boucle / Dépôt Val des Cimes (T3, y = 0,4 m)
+    { x: -546, z: -360 }, // Gare Val des Cimes (T3, sur esplanade terrassée plate y = 0,4 m)
+    { x: -360, z: -360 }, // Raccordement Ouest sur T1 (z = -360)
+    { x: -120, z: -360 }, // Tronc commun Nord avec T1 (240 m) puis bifurcation vers le Lac Nord
+    { x: -120, z: -500 }, // Montée vers Promenade du Lac Boréal (dégagée de m2-lac-boreal & Capitainerie)
+    { x: 60, z: -500 },   // Grand Lac Boréal · Pontons (correspondance M2 / B3)
+    { x: 260, z: -500 },  // Lac Boréal Est
+    { x: 508, z: -500 },  // Angle Nord-Est Lac / Forêt
+    { x: 526, z: -320 },  // Lisière Forêt Nord
+    { x: 556, z: -120 },  // Allée Forestière
+    { x: 574, z: 26 },    // Approche rectiligne Forêt · Clairière Émeraude
+    { x: 574, z: 86 },    // Sortie rectiligne Forêt · Clairière Émeraude (dégagée de m1-foret & pavillon)
+    { x: 574, z: 112 },   // Contournement Sud de m1-foret avant virage vers le ruisseau
+    { x: 668, z: 140 },   // Viaduc ferroviaire sur le Ruisseau d'Émeraude
+    { x: 626, z: 286 },   // Approche rectiligne Forêt · Canopée Sud (yaw aligné oblique)
+    { x: 606, z: 334 },   // Sortie rectiligne Forêt · Canopée Sud
+    { x: 512, z: 504 },   // Angle Sud-Est Bio-Zoo
+    { x: 280, z: 504 },   // Bio-Zoo Est · Marais & Lagon
+    { x: 60, z: 504 },    // Grand Bio-Zoo · Parvis (correspondance M2 / B3, dégagé du carrefour & m2-bio-zoo)
+    { x: -280, z: 504 },  // Bio-Zoo Ouest · Savane
+    { x: -508, z: 504 },  // Angle Sud-Ouest Bio-Zoo / Alpes
+    { x: -568, z: 405 },  // Montée Sud Corniche Alpine
+    { x: -648, z: 266 },  // Approche rectiligne Lac Gelé Belvédère
+    { x: -648, z: 230 },  // Sortie rectiligne Lac Gelé Belvédère (dégagée de bus-b3-lac-gele à -620)
+    { x: -664, z: 158 },  // Tunnel ferroviaire sous la piste de luge Blizzard
+    { x: -664, z: 14 },   // Corniche Alpine · Belvédère (tronçon droit y = 14,2 m)
+    { x: -646, z: -92 },  // Tunnel ferroviaire sous la piste de luge Lynx
+    { x: -606, z: -215 }, // Descente douce Nord Alpine (pente douce vers Val des Cimes)
+    { x: -618, z: -308 }, // Approche Nord boucle Val des Cimes
+    { x: -652, z: -360 }, // Virage Nord-Ouest vers Val des Cimes
+    { x: -622, z: -360 }, // Fermeture boucle continue en amont du dépôt
+  ];
+
+  const T3_RAW_STOPS: {
+    id: string;
+    name: string;
+    shortName: string;
+    x: number;
+    z: number;
+    axis: 'x' | 'z';
+    isTerminus: boolean;
+    enemyCount: number;
+  }[] = [
+    { id: 'tram-t3-gare-cimes', name: 'GARE VAL DES CIMES (T3)', shortName: 'VAL CIMES', x: -546, z: -360, axis: 'x', isTerminus: true, enemyCount: 0 },
+    { id: 'tram-t3-sylva-nord', name: 'SYLVA · CORRESPONDANCE T1/T3', shortName: 'SYLVA T1/T3', x: -180, z: -360, axis: 'x', isTerminus: false, enemyCount: 0 },
+    { id: 'tram-t3-lac-boreal', name: 'GRAND LAC BORÉAL · PONTONS (M2)', shortName: 'LAC BORÉAL', x: 112, z: -500, axis: 'x', isTerminus: false, enemyCount: 0 }, // x = 112 : quai (±12 m) au contact de la Gare Routière Nord (x ≤ 88) sans la chevaucher
+    { id: 'tram-t3-lac-est', name: 'LAC BORÉAL · RIVE EST', shortName: 'RIVE EST', x: 260, z: -500, axis: 'x', isTerminus: false, enemyCount: 0 },
+    { id: 'tram-t3-foret-clairiere', name: 'FORÊT · CLAIRIÈRE ÉMERAUDE (M1)', shortName: 'CLAIRIÈRE', x: 574, z: 60, axis: 'z', isTerminus: false, enemyCount: 0 },
+    { id: 'tram-t3-foret-sud', name: 'FORÊT · CANOPÉE SUD', shortName: 'CANOPÉE SUD', x: 616, z: 310, axis: 'z', isTerminus: false, enemyCount: 0 },
+    { id: 'tram-t3-zoo-est', name: 'BIO-ZOO EST · LAGON', shortName: 'ZOO LAGON', x: 280, z: 504, axis: 'x', isTerminus: false, enemyCount: 0 },
+    { id: 'tram-t3-zoo-parvis', name: 'GRAND BIO-ZOO · PARVIS (M2)', shortName: 'BIO-ZOO', x: 60, z: 504, axis: 'x', isTerminus: false, enemyCount: 0 },
+    { id: 'tram-t3-zoo-ouest', name: 'BIO-ZOO OUEST · SAVANE', shortName: 'ZOO SAVANE', x: -280, z: 504, axis: 'x', isTerminus: false, enemyCount: 0 },
+    { id: 'tram-t3-corniche', name: 'CORNICHE ALPINE · BELVÉDÈRE', shortName: 'CORNICHE', x: -664, z: 42, axis: 'z', isTerminus: false, enemyCount: 0 },
+  ];
+
+  // Construit les 2 voies T3 avec arcs tangents et profil 3D lissé
+  const buildSmoothOffsetLoop = (verts: readonly Vec2[], offset: number): Vec2[] => {
+    const shifted: Vec2[] = [];
+    for (let i = 0; i < verts.length; i++) {
+      const prev = verts[Math.max(0, i - 1)];
+      const cur = verts[i];
+      const next = verts[Math.min(verts.length - 1, i + 1)];
+      // Sur le tronc commun T1 (z = -360, x ∈ [-360..-120]), garde un décalage exact de TRACK_HALF_OFFSET en Z !
+      if (Math.abs(cur.z + 360) < 1 && cur.x >= -532 && cur.x <= -118) {
+        const dirSign = (next.x - prev.x) >= 0 ? 1 : -1;
+        shifted.push({ x: cur.x, z: -360 + dirSign * offset });
+        continue;
+      }
+      const d1x = cur.x - prev.x;
+      const d1z = cur.z - prev.z;
+      const l1 = Math.hypot(d1x, d1z);
+      const d2x = next.x - cur.x;
+      const d2z = next.z - cur.z;
+      const l2 = Math.hypot(d2x, d2z);
+      let nx = 0;
+      let nz = 0;
+      if (l1 > 1e-3) {
+        nx += -d1z / l1;
+        nz += d1x / l1;
+      }
+      if (l2 > 1e-3) {
+        nx += -d2z / l2;
+        nz += d2x / l2;
+      }
+      const nLen = Math.hypot(nx, nz) || 1;
+      shifted.push({ x: cur.x + (nx / nLen) * offset, z: cur.z + (nz / nLen) * offset });
+    }
+    const pts: Vec2[] = [];
+    const pushSeg = (ax: number, az: number, bx: number, bz: number, step = 3.0) => {
+      const dist = Math.hypot(bx - ax, bz - az);
+      const steps = Math.max(1, Math.ceil(dist / step));
+      const start = pts.length === 0 ? 0 : 1;
+      for (let k = start; k <= steps; k++) {
+        const t = k / steps;
+        pts.push({ x: ax + (bx - ax) * t, z: az + (bz - az) * t });
+      }
+    };
+    let px = shifted[0].x;
+    let pz = shifted[0].z;
+    for (let i = 1; i < shifted.length - 1; i++) {
+      const a = shifted[i - 1];
+      const b = shifted[i];
+      const c = shifted[i + 1];
+      const l1 = Math.hypot(b.x - a.x, b.z - a.z);
+      const l2 = Math.hypot(c.x - b.x, c.z - b.z);
+      if (l1 < 1 || l2 < 1) continue;
+      const u1x = (b.x - a.x) / l1;
+      const u1z = (b.z - a.z) / l1;
+      const u2x = (c.x - b.x) / l2;
+      const u2z = (c.z - b.z) / l2;
+      if (u1x * u2x + u1z * u2z > 0.985) {
+        pushSeg(px, pz, b.x, b.z);
+        px = b.x;
+        pz = b.z;
+        continue;
+      }
+      const r = Math.min(18, l1 * 0.34, l2 * 0.34);
+      const p1x = b.x - u1x * r;
+      const p1z = b.z - u1z * r;
+      const p2x = b.x + u2x * r;
+      const p2z = b.z + u2z * r;
+      pushSeg(px, pz, p1x, p1z);
+      for (let k = 1; k <= 10; k++) {
+        const t = k / 10;
+        const omt = 1 - t;
+        pts.push({
+          x: omt * omt * p1x + 2 * omt * t * b.x + t * t * p2x,
+          z: omt * omt * p1z + 2 * omt * t * b.z + t * t * p2z,
+        });
+      }
+      px = p2x;
+      pz = p2z;
+    }
+    const last = shifted[shifted.length - 1];
+    pushSeg(px, pz, last.x, last.z);
+    return pts;
+  };
+
+  const t3OutRaw = buildSmoothOffsetLoop(T3_CENTERLINE_VERTICES, TRACK_HALF_OFFSET);
+  const t3InRaw = buildSmoothOffsetLoop([...T3_CENTERLINE_VERTICES].reverse(), TRACK_HALF_OFFSET);
+  const t3Outbound = finalizeTrack('t3-outbound', 'T3', 'outbound', t3OutRaw, T3_RAW_STOPS, false, undefined, true);
+  const t3Inbound = finalizeTrack('t3-inbound', 'T3', 'inbound', t3InRaw, T3_RAW_STOPS, false, undefined, true);
+  const t3Stops = buildStopsForLine('T3', T3_RAW_STOPS, t3Outbound, t3Inbound);
+
+  const t3DepotY = 0.4; // Calé exactement sur l'esplanade alpine terrassée `pad-t3-val-cimes`
+  const t3SidingA = buildDepotSidingTrack('depot-t3-1', 'T3', 'outbound', -614, -365.4, -562, -358.5, t3Outbound, T3_RAW_STOPS);
+  const t3SidingB = buildDepotSidingTrack('depot-t3-2', 'T3', 'outbound', -614, -354.6, -562, -358.5, t3Outbound, T3_RAW_STOPS);
+  for (const sd of [t3SidingA, t3SidingB]) {
+    for (const pt of sd.points) pt.y = t3DepotY;
+  }
+
+  // Enregistre les découpes de terrain aux entrées/sorties des tunnels alpins T3 (vrais « trous noirs » ouverts)
+  let t3CutIdx = 0;
+  for (let i = 1; i < t3Outbound.points.length - 1; i++) {
+    const prev = t3Outbound.points[i - 1];
+    const cur = t3Outbound.points[i];
+    if ((prev.gradeKind !== 'tunnel' && cur.gradeKind === 'tunnel') || (prev.gradeKind === 'tunnel' && cur.gradeKind !== 'tunnel')) {
+      registerGroundCutout({
+        id: `t3-tunnel-portal-${t3CutIdx++}`,
+        x: cur.x,
+        z: cur.z,
+        w: 9.5,
+        d: 9.5,
+      });
+    }
+  }
+
+  const t3Depots: TramDepotSpec[] = [
+    {
+      id: 'depot-t3-cimes',
+      lineId: 'T3',
+      stopId: 'tram-t3-gare-cimes',
+      name: 'GARE & DÉPÔT VAL DES CIMES (T3)',
+      district: 'montagnes_ouest',
+      x: -578,
+      y: t3DepotY,
+      z: -360,
+      w: 80,
+      d: 16.4,
+      exitDirection: 'outbound',
+      sidings: [
+        { id: 'depot-t3-1', label: 'VOIE D9 · RAME T3-101', track: t3SidingA, parkS: 14, bufferX: -615.2, bufferY: t3DepotY, bufferZ: -365.4, bufferYaw: Math.PI / 2 },
+        { id: 'depot-t3-2', label: 'VOIE D10 · RAME T3-102', track: t3SidingB, parkS: 14, bufferX: -615.2, bufferY: t3DepotY, bufferZ: -354.6, bufferYaw: Math.PI / 2 },
+      ],
+    },
+  ];
+
+  const t3MapPolyline = buildMapPolyline(t3Outbound, t3Inbound);
+  const t3Line: TramLineData = {
+    id: 'T3',
+    meta: TRAM_LINES.T3,
+    outbound: t3Outbound,
+    inbound: t3Inbound,
+    stops: t3Stops,
+    depots: t3Depots,
+    crossings: [],
+    speedSigns: [],
+    mapPolyline: t3MapPolyline,
+  };
+
+  // ── 3. LES 8 APPAREILS DE VOIE INTELLIGENTS (4 TRONC T1/T2 + 4 RACCORDEMENTS T1/T3 & VIADUC ALPIN) ──
+  const swT3AlpS = projectPointOnTrack(t3Outbound, -636, 95);
+  const swT3AlpN = projectPointOnTrack(t3Inbound, -636, 0);
+  const swT3AlpSampleS = sampleTrack(t3Outbound, swT3AlpS.s);
+
   const switches: TramSwitchSpec[] = [
     {
       id: 'sw-west-south',
@@ -1008,11 +1450,14 @@ export function getTramNetwork(): TramNetworkData {
       z: TRACK_HALF_OFFSET,
       yaw: Math.PI / 2,
       kind: 'converging',
+      primaryLineId: 'T1',
+      secondaryLineId: 'T2',
       t1Direction: 'inbound',
       t1S: projectPointOnTrack(inbound, -224.5, TRACK_HALF_OFFSET).s,
       t2Direction: 'outbound',
       t2S: projectPointOnTrack(t2Outbound, -224.5, TRACK_HALF_OFFSET).s,
       divergeSign: 1,
+      conflictGroup: 'trunk-z0-eastbound',
     },
     {
       id: 'sw-west-north',
@@ -1021,11 +1466,14 @@ export function getTramNetwork(): TramNetworkData {
       z: -TRACK_HALF_OFFSET,
       yaw: -Math.PI / 2,
       kind: 'diverging',
+      primaryLineId: 'T1',
+      secondaryLineId: 'T2',
       t1Direction: 'outbound',
       t1S: projectPointOnTrack(outbound, -224.5, -TRACK_HALF_OFFSET).s,
       t2Direction: 'inbound',
       t2S: projectPointOnTrack(t2Inbound, -224.5, -TRACK_HALF_OFFSET).s,
       divergeSign: -1,
+      conflictGroup: 'trunk-z0-westbound',
     },
     {
       id: 'sw-east-south',
@@ -1034,11 +1482,14 @@ export function getTramNetwork(): TramNetworkData {
       z: TRACK_HALF_OFFSET,
       yaw: Math.PI / 2,
       kind: 'diverging',
+      primaryLineId: 'T1',
+      secondaryLineId: 'T2',
       t1Direction: 'inbound',
       t1S: projectPointOnTrack(inbound, 224.5, TRACK_HALF_OFFSET).s,
       t2Direction: 'outbound',
       t2S: projectPointOnTrack(t2Outbound, 224.5, TRACK_HALF_OFFSET).s,
       divergeSign: 1,
+      conflictGroup: 'trunk-z0-eastbound',
     },
     {
       id: 'sw-east-north',
@@ -1047,13 +1498,101 @@ export function getTramNetwork(): TramNetworkData {
       z: -TRACK_HALF_OFFSET,
       yaw: -Math.PI / 2,
       kind: 'converging',
+      primaryLineId: 'T1',
+      secondaryLineId: 'T2',
       t1Direction: 'outbound',
       t1S: projectPointOnTrack(outbound, 224.5, -TRACK_HALF_OFFSET).s,
       t2Direction: 'inbound',
       t2S: projectPointOnTrack(t2Inbound, 224.5, -TRACK_HALF_OFFSET).s,
       divergeSign: -1,
+      conflictGroup: 'trunk-z0-westbound',
+    },
+    // Raccordement Nord T1 ↔ T3 (z = -360 : Voie Principale T1 prioritaire par défaut sur T3)
+    {
+      id: 'sw-t3-north-west',
+      label: 'AIG. SYLVA OUEST (T1/T3)',
+      x: -344,
+      z: -360 + TRACK_HALF_OFFSET,
+      yaw: Math.PI / 2,
+      kind: 'converging',
+      primaryLineId: 'T1',
+      secondaryLineId: 'T3',
+      t1Direction: 'outbound',
+      t1S: projectPointOnTrack(outbound, -344, -360 + TRACK_HALF_OFFSET).s,
+      t2Direction: 'outbound',
+      t2S: projectPointOnTrack(t3Outbound, -344, -360 + TRACK_HALF_OFFSET).s,
+      divergeSign: 1,
+      conflictGroup: 'trunk-z360-outbound',
+    },
+    {
+      id: 'sw-t3-north-east',
+      label: 'AIG. SYLVA EST (BIF. LAC T3)',
+      x: -136,
+      z: -360 + TRACK_HALF_OFFSET,
+      yaw: Math.PI / 2,
+      kind: 'diverging',
+      primaryLineId: 'T1',
+      secondaryLineId: 'T3',
+      t1Direction: 'outbound',
+      t1S: projectPointOnTrack(outbound, -136, -360 + TRACK_HALF_OFFSET).s,
+      t2Direction: 'outbound',
+      t2S: projectPointOnTrack(t3Outbound, -136, -360 + TRACK_HALF_OFFSET).s,
+      divergeSign: -1,
+      conflictGroup: 'trunk-z360-outbound',
+    },
+    {
+      id: 'sw-t3-north-east-in',
+      label: 'AIG. LAC NORD (FUSION T3→T1)',
+      x: -136,
+      z: -360 - TRACK_HALF_OFFSET,
+      yaw: -Math.PI / 2,
+      kind: 'converging',
+      primaryLineId: 'T1',
+      secondaryLineId: 'T3',
+      t1Direction: 'inbound',
+      t1S: projectPointOnTrack(inbound, -136, -360 - TRACK_HALF_OFFSET).s,
+      t2Direction: 'inbound',
+      t2S: projectPointOnTrack(t3Inbound, -136, -360 - TRACK_HALF_OFFSET).s,
+      divergeSign: 1,
+      conflictGroup: 'trunk-z360-inbound',
+    },
+    // Section partagée exclusive sur le Viaduc Alpin de la Corniche Ouest (T3 Aller / Retour : 1 seule rame à la fois !)
+    {
+      id: 'sw-t3-alpine-viaduct',
+      label: 'VIADUC ALPIN (SECTION PARTAGÉE)',
+      x: swT3AlpSampleS.x,
+      y: swT3AlpSampleS.y,
+      z: swT3AlpSampleS.z,
+      yaw: swT3AlpSampleS.yaw,
+      kind: 'converging',
+      primaryLineId: 'T3',
+      secondaryLineId: 'T3',
+      t1Direction: 'outbound',
+      t1S: swT3AlpS.s,
+      t2Direction: 'inbound',
+      t2S: swT3AlpN.s,
+      divergeSign: 1,
+      sharedSectionId: 't3-alpine-viaduct',
     },
   ];
+
+  const allStops = [...stops, ...t2Stops, ...t3Stops];
+  const allDepots = [...depots, ...t2Depots, ...t3Depots];
+  const allTracks: TramTrack[] = [
+    outbound,
+    inbound,
+    t2Outbound,
+    t2Inbound,
+    t3Outbound,
+    t3Inbound,
+    ...allDepots.flatMap((dp) => dp.sidings.map((sd) => sd.track)),
+  ];
+  const speedSigns = buildSpeedSignsForLine('T1', outbound, inbound, allTracks, allStops, allDepots);
+  const t2SpeedSigns = buildSpeedSignsForLine('T2', t2Outbound, t2Inbound, allTracks, allStops, allDepots);
+  const t3SpeedSigns = buildSpeedSignsForLine('T3', t3Outbound, t3Inbound, allTracks, allStops, allDepots);
+  t1Line.speedSigns = speedSigns;
+  t2Line.speedSigns = t2SpeedSigns;
+  t3Line.speedSigns = t3SpeedSigns;
 
   cachedNetwork = {
     outbound,
@@ -1063,11 +1602,11 @@ export function getTramNetwork(): TramNetworkData {
     crossings,
     speedSigns,
     mapPolyline,
-    lines: { T1: t1Line, T2: t2Line },
-    allStops: [...stops, ...t2Stops],
-    allDepots: [...depots, ...t2Depots],
+    lines: { T1: t1Line, T2: t2Line, T3: t3Line },
+    allStops,
+    allDepots,
     allCrossings: [...crossings, ...t2Crossings],
-    allSpeedSigns: [...speedSigns, ...t2SpeedSigns],
+    allSpeedSigns: [...speedSigns, ...t2SpeedSigns, ...t3SpeedSigns],
     switches,
   };
   return cachedNetwork;
@@ -1077,23 +1616,33 @@ export function getTramNetwork(): TramNetworkData {
  * Retourne vrai si le point `(x, z)` empiète sur les voies tramway T1/T2, un quai de station
  * ou l'emprise d'une des quatre gares terminus (écarte voitures garées et mobilier).
  */
+let cachedT3Points: readonly { x: number; z: number }[] | null = null;
+
 export function isInTramCorridor(x: number, z: number, pad = 0.6): boolean {
   const net = getTramNetwork();
-  // 1. Emprise des 4 gares terminus (halles + voies de dépôt T1 & T2)
+  // 1. Emprise des 5 gares terminus (halles + voies de dépôt T1, T2 & T3)
   for (const dp of net.allDepots) {
     if (Math.abs(x - dp.x) < dp.w / 2 + pad && Math.abs(z - dp.z) < dp.d / 2 + pad) {
       return true;
     }
   }
-  // 2. Emprise des 20 arrêts (24 m × quais latéraux T1 & T2)
+  // 2. Emprise des arrêts (y compris quais obliques tournés sur T3)
   for (const st of net.allStops) {
     for (const pl of st.platforms) {
-      if (Math.abs(x - pl.x) < pl.w / 2 + pad && Math.abs(z - pl.z) < pl.d / 2 + pad) {
+      if (pl.rotY) {
+        const cos = Math.cos(pl.rotY);
+        const sin = Math.sin(pl.rotY);
+        const dx = x - pl.x;
+        const dz = z - pl.z;
+        const lx = dx * cos - dz * sin;
+        const lz = dx * sin + dz * cos;
+        if (Math.abs(lx) < pl.w / 2 + pad && Math.abs(lz) < pl.d / 2 + pad) return true;
+      } else if (Math.abs(x - pl.x) < pl.w / 2 + pad && Math.abs(z - pl.z) < pl.d / 2 + pad) {
         return true;
       }
     }
   }
-  // 3. Emprise des corridors ferroviaires T1 & T2 (demi-largeur 3,1 m)
+  // 3. Emprise des corridors ferroviaires T1, T2 & T3 (demi-largeur 3,1 m)
   const halfTrackBand = TRACK_HALF_OFFSET + TRAM_WIDTH / 2 + 0.35 + pad;
   // Ligne T1
   if (Math.abs(z + 360) < halfTrackBand && x >= -465 && x <= 372) return true;
@@ -1107,5 +1656,24 @@ export function isInTramCorridor(x: number, z: number, pad = 0.6): boolean {
   if (Math.abs(z - 360) < halfTrackBand && ((x >= -488 && x <= -232) || (x >= 232 && x <= 465))) return true;
   if (Math.abs(x + 240) < halfTrackBand && z >= -8 && z <= 368) return true;
   if (Math.abs(x - 240) < halfTrackBand && z >= -8 && z <= 368) return true;
+  // Ligne T3 Rocade des 4 Biomes (périphérie & raccords)
+  if (!cachedT3Points) {
+    const pts: { x: number; z: number }[] = [];
+    for (const tr of [net.lines.T3.outbound, net.lines.T3.inbound]) {
+      for (const p of tr.points) {
+        if (Math.abs(p.x) > 480 || Math.abs(p.z) > 480 || p.z < -360) pts.push({ x: p.x, z: p.z });
+      }
+    }
+    cachedT3Points = pts;
+  }
+  if (Math.abs(x) > 465 || Math.abs(z) > 465) {
+    const singleTrackPad = TRAM_WIDTH / 2 + 0.6 + pad;
+    const padSq = singleTrackPad * singleTrackPad;
+    for (const pt of cachedT3Points) {
+      const dx = x - pt.x;
+      const dz = z - pt.z;
+      if (dx * dx + dz * dz < padSq) return true;
+    }
+  }
   return false;
 }

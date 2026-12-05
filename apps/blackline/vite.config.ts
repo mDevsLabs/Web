@@ -106,6 +106,7 @@ export default defineConfig({
           if (id.endsWith('/src/ui/weapon-viewer-impl.ts')) return undefined;
           if (id.endsWith('/src/ui/bw-overlay.ts')) return undefined;
           if (id.endsWith('/src/ui/bw-phone.ts')) return undefined;
+          if (id.endsWith('/src/ui/bw-phone-app.tsx')) return undefined;
           if (id.endsWith('/src/ui/phone-icons.ts')) return undefined;
           if (id.includes('node_modules/three/examples')) return 'three-effects';
           if (id.includes('node_modules/three')) return 'three-core';
@@ -131,7 +132,11 @@ export default defineConfig({
               !id.endsWith('/src/blackworld/blackworld-pass.ts') &&
               !id.endsWith('/src/blackworld/tram-layout.ts') &&
               !id.endsWith('/src/blackworld/tram-physics.ts') &&
+              !id.endsWith('/src/blackworld/tram-physics-types.ts') &&
               !id.endsWith('/src/blackworld/tram-switches.ts') &&
+              !id.endsWith('/src/blackworld/rail-interlocking.ts') &&
+              !id.endsWith('/src/blackworld/vehicle-collision-3d.ts') &&
+              !id.endsWith('/src/blackworld/metro-layout.ts') &&
               !id.endsWith('/src/blackworld/bus-layout.ts') &&
               !id.endsWith('/src/blackworld/bus-physics.ts') &&
               !id.endsWith('/src/blackworld/truck-layout.ts') &&

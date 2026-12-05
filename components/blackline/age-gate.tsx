@@ -90,7 +90,7 @@ const PROMESSES = [
 
 /** Chiffres de présentation des deux expériences. */
 const CHIFFRES = [
-  { label: "Quartiers", value: "6" },
+  { label: "Quartiers", value: "10" },
   { label: "Arènes", value: "4" },
   { label: "Modes", value: "4 + BW" },
   { label: "Armes", value: "12" },

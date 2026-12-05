@@ -52,7 +52,9 @@ export function reloadPlayer(this:Game):void{
   this.audio.reload();this.hooks.event('reload',{tactical:this.tacticalReload});
 }
 export function firePlayer(this:Game,bufferPress=true):void{
-  const a=this.player;if((this.grenadeThrow?.phase??'idle')!=='idle'||this.state!=='playing'||!a.alive||a.reloadTime>0||this.isSwimming||this.activeLadder||this.climbExit||this.blackworld?.vehicles.active||this.blackworld?.trams.isPlayerInTram||this.blackworld?.buses.isPlayerInBus||this.blackworld?.trucks.isPlayerInTruck||this.blackworld?.shouldHideWeapon?.()||(this.blackworld as {isRidingActivity?:()=>boolean}|null)?.isRidingActivity?.())return;
+  const a=this.player;if((this.grenadeThrow?.phase??'idle')!=='idle'||this.state!=='playing'||!a.alive||a.reloadTime>0||this.isSwimming||this.activeLadder||this.climbExit||this.blackworld?.vehicles.active||this.blackworld?.trams.isPlayerInTram||this.blackworld?.metro.isPlayerInMetro||this.blackworld?.buses.isPlayerInBus||this.blackworld?.trucks.isPlayerInTruck||(this.blackworld as {isRidingActivity?:()=>boolean}|null)?.isRidingActivity?.())return;
+  if(bufferPress&&this.blackworld?.tryMinigameAction?.()){this.mouseDown=false;return;}
+  if(this.blackworld?.shouldHideWeapon?.())return;
   if(bufferPress&&this.blackworld?.tryThrowHeldProp()){this.mouseDown=false;return;}
   if(a.weapon.melee){ordnance.melee.call(this);return;}
   if(a.fireTime>1e-6){if(bufferPress&&!a.weapon.automatic&&a.fireTime<=.12)this.fireBuffer=.12;return;}
@@ -234,7 +236,7 @@ export function shoot(this:Game,a:Actor,dir:Vec3):void{
 export function damage(this:Game,target:Actor,amount:number,source:Actor,head=false,kind:'shot'|'grenade'|'melee'='shot'):void{
     // Au volant, la carrosserie encaisse une partie des coups (jamais les accidents, déjà calculés pour le conducteur).
     // Aucun ennemi ne peut blesser le joueur ou attaquer le wagon lorsqu'il conduit le tramway.
-    if(target.player&&(this.blackworld?.trams.isPlayerDriving||this.blackworld?.buses.isPlayerDriving))return;
+    if(target.player&&(this.blackworld?.trams.isPlayerDriving||this.blackworld?.metro.isPlayerDriving||this.blackworld?.buses.isPlayerDriving))return;
     if(target.player&&source.id!==-98&&this.blackworld?.vehicles.active)amount=this.blackworld.vehicles.absorbPlayerDamage(amount);
     if(!target.alive||target.protectedTime>0||!Number.isFinite(amount)||amount<=0)return;this.stats??=freshMatchStats();
     let hpDamage=amount;

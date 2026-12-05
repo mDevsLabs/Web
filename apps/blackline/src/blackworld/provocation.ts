@@ -124,14 +124,17 @@ export function isProvoked(memory: ProvocationMemory, now: number, distance: num
   return !(age > PROVOCATION.calmSeconds && distance > PROVOCATION.calmDistance);
 }
 
-/** Décroissance temporelle : la visée s'oublie après 8 s. */
+/** Décroissance temporelle : la visée s'oublie après 8 s (décroissance en `dt`, indépendante du framerate). */
 export function tickProvocation(
   memory: ProvocationMemory,
   now: number,
-  distance: number
+  distance: number,
+  dt = 0
 ): boolean {
   if (now - memory.lastProvokedAt > PROVOCATION.decaySeconds) {
-    memory.aimTime = Math.max(0, memory.aimTime - 0.5);
+    // Décroissance en `dt` (indépendante du framerate) ; repli sur 0,5 par appel
+    // quand l'appelant ne fournit pas de `dt` (compat. historique + tests).
+    memory.aimTime = Math.max(0, memory.aimTime - (dt > 0 ? dt * 2 : 0.5));
   }
   if (now - memory.lastProvokedAt > PROVOCATION.calmSeconds && distance > PROVOCATION.calmDistance) {
     memory.lastProvokedAt = -99;

@@ -23,6 +23,7 @@ import type { BuildingMaterials } from './buildings.ts';
 import type { BuildingSpec } from './buildings-data.ts';
 import type { HouseDynamicProp } from './player-house-physics.ts';
 import {
+  getPlayerHouseStairRailingSpec,
   getPlayerHouseStructureBoxes,
   HOUSE_CENTER_X,
   HOUSE_CENTER_Z,
@@ -73,6 +74,26 @@ function addFramedArt(lod0: Batch, x: number, y: number, z: number, w: number, h
   const off = rotY === 0 ? 0.03 : rotY === Math.PI ? -0.03 : 0;
   const offX = rotY > 0.5 && rotY < 2 ? 0.03 : rotY < -0.5 ? -0.03 : 0;
   lod0.box(bw, h, bd, x + offX, y, z + off, hMat(artColor, 0.65, 0.05));
+}
+
+/** Miroir mural opaque réfléchissant avec caisson arrière et encadrement (sans transparence vers l'extérieur). */
+function addWallMirror(
+  lod0: Batch,
+  x: number,
+  y: number,
+  z: number,
+  w: number,
+  h: number,
+  rotY: number,
+  frameColor = 0x2a241f
+): void {
+  const isZFace = Math.abs(Math.sin(rotY)) < 0.5;
+  const bw = isZFace ? w : 0.04;
+  const bd = isZFace ? 0.04 : w;
+  lod0.box(bw + (isZFace ? 0.1 : 0.02), h + 0.1, bd + (isZFace ? 0.02 : 0.1), x, y, z, hMat(frameColor, 0.38, 0.72));
+  const offZ = rotY === 0 ? 0.028 : Math.abs(rotY - Math.PI) < 0.05 ? -0.028 : 0;
+  const offX = rotY > 0.5 && rotY < 2 ? 0.028 : rotY < -0.5 ? -0.028 : 0;
+  lod0.box(bw, h, bd, x + offX, y, z + offZ, hMat(0xd4e2e8, 0.06, 0.94));
 }
 
 function addChair(lod0: Batch, x: number, y: number, z: number, rotY: number, seatColor = 0x3b4752): void {
@@ -155,7 +176,7 @@ export function renderPlayerHouseMeshes(
   // ── 2. STRUCTURE, MURS, ESCALIER, TOITURE & VITRAGES ──
   const boxes = getPlayerHouseStructureBoxes();
   for (const b of boxes) {
-    if (b.role === 'furniture') continue; // mobilier sculpté ci-dessous !
+    if (b.role === 'furniture' || b.collisionOnly) continue; // mobilier sculpté & colliders d'escalier rendus via specs dédiés !
     if (b.role === 'railing') {
       // Garde-corps architectural ouvert (main courante + plinthe + potelets fins entourant le vitrage)
       lod0.box(b.w, 0.075, b.d, b.x, b.y + b.h - 0.038, b.z, darkMetal);
@@ -238,8 +259,18 @@ export function renderPlayerHouseMeshes(
   lod0.box(0.08, 0.44, HOUSE_DEPTH + 0.08, 101.04, 0.24, HOUSE_CENTER_Z, stoneTrim);
   lod0.box(12.2, 0.44, 0.08, 80.1, 0.24, 92.04, stoneTrim);
   lod0.box(3.2, 0.44, 0.08, 90.35, 0.24, 92.04, stoneTrim);
-  // Bandeau d'étage ceinturant & appuis de fenêtres pierre saillants
-  lod0.box(HOUSE_WIDTH + 0.18, 0.14, HOUSE_DEPTH + 0.18, HOUSE_CENTER_X, HOUSE_FLOOR_HEIGHT - 0.12, HOUSE_CENTER_Z, stoneTrim);
+  // Bandeau d'étage ceinturant & appuis de fenêtres pierre saillants.
+  // 4 bandes périphériques fines (et NON un pavé plein) : un bandeau plein couvrirait
+  // toute l'emprise à y ≈ 3,48 m et scellerait la trémie d'escalier (dalle grise).
+  const bandY = HOUSE_FLOOR_HEIGHT - 0.12;
+  const hx0 = x - w / 2;
+  const hx1 = x + w / 2;
+  const hz0 = z - d / 2;
+  const hz1 = z + d / 2;
+  lod0.box(w + 0.18, 0.14, 0.2, x, bandY, hz0, stoneTrim);
+  lod0.box(w + 0.18, 0.14, 0.2, x, bandY, hz1, stoneTrim);
+  lod0.box(0.2, 0.14, d + 0.18, hx0, bandY, z, stoneTrim);
+  lod0.box(0.2, 0.14, d + 0.18, hx1, bandY, z, stoneTrim);
   for (const f of [0, 1] as const) {
     const sillY = f * HOUSE_FLOOR_HEIGHT + 0.96;
     lod0.box(HOUSE_WIDTH - 0.8, 0.07, 0.18, HOUSE_CENTER_X, sillY, 73.94, stoneTrim);
@@ -368,23 +399,30 @@ export function renderPlayerHouseMeshes(
   }
 
   // ── 4. MOBILIER INTÉRIEUR RICHE ("MAISON HABITÉE") ──
-  // 4.0 HALL & ESCALIER (console, miroir doré, rampe inox/bois le long des marches)
+  // 4.0 HALL & ESCALIER (console, miroir doré opaque, rampe inox/bois + vitrage trempé fermé le long des marches)
   lod0.box(0.54, 0.84, 1.52, 84.48, 0.5, 90.7, woodAccent); // Console d'entrée
-  lod0.box(0.05, 0.96, 1.15, 84.18, 1.68, 90.7, mats.glass); // Miroir hall
-  lod0.box(0.07, 1.04, 1.23, 84.16, 1.68, 90.7, hMat(0xc49a4c, 0.38, 0.72));
+  addWallMirror(lod0, 84.18, 1.68, 90.7, 1.15, 0.96, Math.PI / 2, 0xc49a4c);
   addDecorPlant(lod0, 90.35, 0.09, 91.0, 0xc77d58, 1.05);
-  addFramedArt(lod0, 87.5, 2.15, 74.26, 2.1, 1.15, 0, 0x3b7a8c);
-  // Mains courantes d'escalier des deux côtés de la volée centrale [z=83.4 -> 76.4]
-  for (const rx of [86.3, 88.7]) {
-    lod0.box(0.06, 0.06, 7.6, rx, 2.65, 79.9, woodAccent, 0.47);
-    for (let p = 0; p <= 4; p++) {
-      const bz = 83.2 - p * 1.65;
-      const by = 0.22 + (p / 4) * 3.45;
-      lod0.box(0.04, 0.86, 0.04, rx, by + 0.42, bz, darkMetal);
+  // Tableau sur cloison pleine Est du Hall (entre portes Arsenal et Garage, jamais devant la baie vitrée Nord)
+  addFramedArt(lod0, 90.84, 2.05, 81.4, 2.0, 1.15, -Math.PI / 2, 0x3b7a8c);
+  // Mains courantes d'escalier des deux côtés de la volée centrale [z=83.4 -> 76.4] + garde-corps vitré fermé
+  for (const side of getPlayerHouseStairRailingSpec()) {
+    const { rail, posts } = side;
+    lod0.box(rail.w, rail.h, rail.d, rail.x, rail.y, rail.z, woodAccent, 0, 0, false, rail.rx);
+    // Panneau vitré trempé incliné reliant les marches au dessous de la main courante
+    lod0.box(0.026, 0.82, rail.d - 0.16, rail.x, rail.y - 0.45, rail.z, mats.glass, 0, 0, false, rail.rx);
+    for (const post of posts) {
+      lod0.box(post.w, post.h, post.d, post.x, post.y, post.z, darkMetal);
     }
+    // Traverse haute de raccord vers la trémie latérale [85.95 / 89.05]
+    const tremiX = side.x < HOUSE_CENTER_X ? 85.95 : 89.05;
+    const capX = (side.x + tremiX) / 2;
+    const capW = Math.abs(side.x - tremiX) + 0.06;
+    lod0.box(capW, 0.06, 0.06, capX, HOUSE_UPPER_Y + 0.92, 76.42, darkMetal);
+    lod0.box(capW - 0.04, 0.84, 0.026, capX, HOUSE_UPPER_Y + 0.48, 76.42, mats.glass);
   }
 
-  // 4.1 SALON (RDC SO) : canapé L à accoudoirs et pieds bois, table basse chanfreinée, meuble TV + barre de son & enceintes Hi-Fi
+  // 4.1 SALON (RDC SO) : canapé L à accoudoirs et pieds bois, table basse chanfreinée, meuble TV + cloison média + barre de son & enceintes Hi-Fi
   lod0.box(4.2, 0.45, 1.15, 77.3, 0.3, 88.8, fabric); // Assise canapé
   lod0.box(4.2, 0.46, 0.26, 77.3, 0.68, 89.25, fabric); // Dossier
   lod0.box(0.24, 0.36, 1.18, 79.42, 0.5, 88.8, fabric); // Accoudoir droit canapé
@@ -402,8 +440,12 @@ export function renderPlayerHouseMeshes(
   lod0.box(0.08, 0.4, 0.08, 77.3, 0.24, 87.05, darkMetal);
   lod0.box(0.08, 0.4, 0.08, 79.3, 0.24, 87.05, darkMetal);
   lod0.box(3.8, 0.56, 0.72, 78.3, 0.36, 83.62, hMat(0x282d32, 0.5, 0.3)); // Meuble TV
+  // Cloison média basse + support vertical ancrant solidement le téléviseur au meuble (aucun écran flottant)
+  lod0.box(3.25, 1.92, 0.14, 78.3, 1.6, 83.32, hMat(0x2b3136, 0.62, 0.18));
+  lod0.box(3.3, 0.06, 0.18, 78.3, 2.57, 83.32, woodAccent);
+  lod0.box(0.24, 1.02, 0.1, 78.3, 1.14, 83.4, darkMetal);
   lod0.box(1.42, 0.08, 0.14, 78.3, 0.68, 83.68, hMat(0x14181b, 0.3, 0.65)); // Barre de son sous TV
-  lod0.box(2.55, 1.42, 0.09, 78.3, 1.65, 83.42, hMat(0x111518, 0.2, 0.6)); // Cadre TV murale
+  lod0.box(2.55, 1.42, 0.09, 78.3, 1.65, 83.43, hMat(0x111518, 0.2, 0.6)); // Cadre TV mural fixée sur cloison média
   // Colonnes Hi-Fi flanquant le téléviseur + ampli central
   for (const sx of [76.0, 80.6]) {
     lod0.box(0.38, 1.15, 0.42, sx, 0.66, 83.55, hMat(0x1c2024, 0.4, 0.55));
@@ -492,18 +534,23 @@ export function renderPlayerHouseMeshes(
   // 4.5 BUREAU + BALCON (1er ÉTAGE CENTRE-SUD)
   lod0.box(1.9, 0.08, 3.4, 84.95, HOUSE_UPPER_Y + 0.76, 88.7, woodAccent); // Bureau PC
   lod0.box(0.12, 0.72, 3.2, 84.15, HOUSE_UPPER_Y + 0.38, 88.7, darkMetal);
-  // Dual/Triple écrans PC lumineux + Tour PC vitrée LED + clavier
+  // Dual/Triple écrans PC lumineux avec pieds sur plateau et cadres complets + Tour PC vitrée LED + clavier
   lod0.box(0.08, 0.52, 0.92, 84.35, HOUSE_UPPER_Y + 1.12, 88.7, darkMetal);
   lod0.box(0.05, 0.44, 0.84, 84.41, HOUSE_UPPER_Y + 1.12, 88.7, mats.getAccent(0x47d7f0, 1.4));
-  lod0.box(0.08, 0.44, 0.55, 84.42, HOUSE_UPPER_Y + 1.08, 87.85, mats.getAccent(0x5ef0a8, 1.1));
+  lod0.box(0.24, 0.03, 0.26, 84.42, HOUSE_UPPER_Y + 0.815, 88.7, darkMetal); // Socle écran principal
+  lod0.box(0.05, 0.16, 0.07, 84.35, HOUSE_UPPER_Y + 0.88, 88.7, darkMetal); // Bras écran principal
+  lod0.box(0.07, 0.48, 0.6, 84.42, HOUSE_UPPER_Y + 1.08, 87.85, darkMetal); // Châssis écran secondaire
+  lod0.box(0.03, 0.41, 0.53, 84.46, HOUSE_UPPER_Y + 1.08, 87.85, mats.getAccent(0x5ef0a8, 1.1));
+  lod0.box(0.2, 0.03, 0.22, 84.46, HOUSE_UPPER_Y + 0.815, 87.85, darkMetal); // Socle écran secondaire
+  lod0.box(0.05, 0.14, 0.06, 84.42, HOUSE_UPPER_Y + 0.87, 87.85, darkMetal); // Bras écran secondaire
   lod0.box(0.46, 0.48, 0.24, 84.55, HOUSE_UPPER_Y + 1.02, 87.2, darkMetal);
   lod0.box(0.03, 0.36, 0.16, 84.79, HOUSE_UPPER_Y + 1.02, 87.2, mats.getAccent(0x52e6c8, 1.5));
   lod0.box(0.2, 0.025, 0.52, 84.95, HOUSE_UPPER_Y + 0.81, 88.7, darkMetal);
   addChair(lod0, 85.8, HOUSE_UPPER_Y, 88.7, -Math.PI / 2, 0x24282c);
-  // Bibliothèque bureau
+  // Bibliothèque bureau + tableau posé sur le pan de mur plein Est de l'entrée Bureau (hors ouverture de porte)
   lod0.box(0.55, 2.0, 2.4, 90.85, HOUSE_UPPER_Y + 1.0, 88.4, woodAccent);
   lod0.box(0.75, 0.88, 1.3, 90.75, HOUSE_UPPER_Y + 0.44, 90.5, darkMetal);
-  addFramedArt(lod0, 87.5, HOUSE_UPPER_Y + 1.9, 86.76, 1.6, 0.95, 0, 0x52889c);
+  addFramedArt(lod0, 90.08, HOUSE_UPPER_Y + 1.9, 86.78, 1.5, 0.92, 0, 0x52889c);
 
   // 4.6 CHAMBRE PRINCIPALE (1er ÉTAGE SO)
   lod0.box(2.75, 0.48, 2.7, 76.8, HOUSE_UPPER_Y + 0.24, 86.8, woodAccent); // Sommier
@@ -525,12 +572,12 @@ export function renderPlayerHouseMeshes(
   lod0.box(0.72, 0.84, 2.7, 74.9, HOUSE_UPPER_Y + 0.42, 80.0, darkMetal); // Rack haltères
   lod0.box(1.9, 0.025, 0.85, 77.6, HOUSE_UPPER_Y + 0.022, 80.0, hMat(0x2f8799, 0.85)); // Tapis de sport
 
-  // 4.8 SALLE DE BAIN COMPLÈTE (1er ÉTAGE NE)
+  // 4.8 SALLE DE BAIN COMPLÈTE (1er ÉTAGE NE) : meuble double vasque & grand miroir opaque sur cloison pleine Sud
   const porcelain = hMat(0xf4f8fa, 0.18, 0.12);
-  lod0.box(3.6, 0.84, 0.75, 94.5, HOUSE_UPPER_Y + 0.42, 74.82, cabinetMat); // Meuble double vasque
-  lod0.box(1.0, 0.14, 0.55, 93.6, HOUSE_UPPER_Y + 0.86, 74.82, porcelain);
-  lod0.box(1.0, 0.14, 0.55, 95.4, HOUSE_UPPER_Y + 0.86, 74.82, porcelain);
-  lod0.box(3.2, 1.05, 0.05, 94.5, HOUSE_UPPER_Y + 1.65, 74.34, mats.glass); // Grand miroir
+  lod0.box(3.5, 0.84, 0.72, 95.6, HOUSE_UPPER_Y + 0.42, 82.26, cabinetMat); // Meuble double vasque Sud
+  lod0.box(1.0, 0.14, 0.55, 94.65, HOUSE_UPPER_Y + 0.86, 82.26, porcelain);
+  lod0.box(1.0, 0.14, 0.55, 96.55, HOUSE_UPPER_Y + 0.86, 82.26, porcelain);
+  addWallMirror(lod0, 95.6, HOUSE_UPPER_Y + 1.65, 82.62, 3.1, 1.05, Math.PI, 0x2a241f); // Grand miroir opaque sur cloison Sud
   lod0.box(1.95, 0.6, 2.55, 99.45, HOUSE_UPPER_Y + 0.3, 76.2, porcelain); // Baignoire
   lod0.box(1.65, 0.34, 2.15, 99.45, HOUSE_UPPER_Y + 0.46, 76.2, hMat(0x74c7e3, 0.12, 0.2)); // Eau calme claire
   // Douche à l'italienne vitrée
@@ -555,7 +602,8 @@ export function renderPlayerHouseMeshes(
   lod0.box(0.42, 0.72, 0.26, 94.0, HOUSE_UPPER_Y + 1.15, 90.4, hMat(0x28363e, 0.7));
   lod0.box(0.32, 0.64, 0.16, 94.0, HOUSE_UPPER_Y + 0.56, 90.4, darkMetal);
   lod0.box(0.24, 0.26, 0.24, 94.0, HOUSE_UPPER_Y + 1.66, 90.4, hMat(0xd6a558, 0.4, 0.4));
-  lod0.box(1.8, 2.1, 0.06, 96.1, HOUSE_UPPER_Y + 1.15, 91.62, mats.glass); // Grand miroir Dressing
+  // Grand miroir opaque du Dressing fixé sur cloison pleine Nord (fenêtre Sud dégagée)
+  addWallMirror(lod0, 96.1, HOUSE_UPPER_Y + 1.15, 82.97, 1.8, 2.1, 0, 0x2a241f);
 }
 
 export interface PlayerHouseVisualState {

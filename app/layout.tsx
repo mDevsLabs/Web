@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { AppDialogHost } from "@/components/common/app-dialog-host";
 import { PlatformBridge } from "@/components/common/platform-bridge";
 import { SuiteCommandBarHost } from "@/components/common/suite-command-bar-host";
+import { SWRProvider } from "@/components/common/swr-provider";
 import { ThemePreferenceSync } from "@/components/common/theme-preference-sync";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -118,25 +119,27 @@ export default function RootLayout({
           enableSystem
         >
           <TooltipProvider>
-            <Suspense fallback={null}>
-              <PlatformBridge />
-            </Suspense>
-            {/* Le thème est partagé par la suite : au montage, la préférence du
-                compte aligne next-themes (voir le composant pour le contrat). */}
-            <ThemePreferenceSync />
-            {children}
-            <AppDialogHost />
-            <Suspense fallback={null}>
-              <SuiteCommandBarHost />
-            </Suspense>
-            <Toaster
-              position="top-center"
-              theme="system"
-              toastOptions={{
-                className:
-                  "!bg-card !text-foreground !border-border/50 !shadow-[var(--shadow-float)] font-sans text-sm",
-              }}
-            />
+            <SWRProvider>
+              <Suspense fallback={null}>
+                <PlatformBridge />
+              </Suspense>
+              {/* Le thème est partagé par la suite : au montage, la préférence du
+                  compte aligne next-themes (voir le composant pour le contrat). */}
+              <ThemePreferenceSync />
+              {children}
+              <AppDialogHost />
+              <Suspense fallback={null}>
+                <SuiteCommandBarHost />
+              </Suspense>
+              <Toaster
+                position="top-center"
+                theme="system"
+                toastOptions={{
+                  className:
+                    "!bg-card !text-foreground !border-border/50 !shadow-[var(--shadow-float)] font-sans text-sm",
+                }}
+              />
+            </SWRProvider>
           </TooltipProvider>
         </ThemeProvider>
       </body>

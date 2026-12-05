@@ -26,6 +26,7 @@ import {
   type VehicleDamageMask,
   type VehicleMeshParts,
 } from './vehicle-destructibles.ts';
+import { buildDetailedVehicleDriverMesh } from './vehicle-occupant-mesh.ts';
 
 export interface TrafficActorRef {
   id: number;
@@ -69,6 +70,8 @@ export interface DrivableMesh {
   hazardMat?: T.MeshStandardMaterial;
   /** Pilote de la moto : masqué dès que la moto est vide / garée / abandonnée. */
   riderGroup?: T.Group;
+  /** Conducteur PNJ assis dans l'habitacle : masqué si conduit par le joueur ou garé vide. */
+  driverGroup?: T.Group;
   /** Béquille latérale de la moto : dépliée à l'arrêt, repliée en conduite. */
   kickstandGroup?: T.Group;
   /** Pièces vitrées & optiques cassables individuellement. */
@@ -102,6 +105,7 @@ interface TrafficCar {
   amberBeacon?: T.MeshStandardMaterial;
   hazardMat?: T.MeshStandardMaterial;
   riderGroup?: T.Group;
+  driverGroup?: T.Group;
   kickstandGroup?: T.Group;
   parts?: VehicleMeshParts;
   damageMask: VehicleDamageMask;
@@ -138,7 +142,8 @@ export function buildTrafficVehicleMesh(
   sm: StreetMaterials,
   ownedGeos: T.BufferGeometry[],
   ownedMats: T.Material[],
-  personalModelId?: PersonalVehicleModelId
+  personalModelId?: PersonalVehicleModelId,
+  driverSeed = Math.abs(color) % 97
 ): {
   group: T.Group;
   wheels: T.Object3D[];
@@ -150,6 +155,7 @@ export function buildTrafficVehicleMesh(
   amberBeacon?: T.MeshStandardMaterial;
   hazardMat?: T.MeshStandardMaterial;
   riderGroup?: T.Group;
+  driverGroup?: T.Group;
   kickstandGroup?: T.Group;
   parts: VehicleMeshParts;
 } {
@@ -346,7 +352,25 @@ export function buildTrafficVehicleMesh(
     const h = 2.42;
     box(w + 0.32, 0.015, len + 0.3, 0, 0.02, 0, sm.shadow);
     box(w - 0.08, 0.22, len - 0.3, 0, 0.38, 0, sm.pole);
-    box(w, h, len, 0, 0.45 + h / 2, 0, paint);
+    // Bas de caisse, toit, volume arrière passagers & poste de conduite ouvert derrière pare-brise
+    box(w, 0.96, len, 0, 0.93, 0, paint);
+    box(w, 0.48, len, 0, 2.63, 0, paint);
+    box(w, h, len - 1.5, 0, 0.45 + h / 2, -0.75, paint);
+    for (const side of [-1, 1]) {
+      box(0.16, 1.02, 0.16, side * (w / 2 - 0.08), 1.9, len / 2 - 0.08, sm.pole);
+    }
+    box(0.84, 0.32, 0.38, 0.48, 1.24, len / 2 - 0.24, sm.pole);
+    box(0.28, 0.28, 0.05, 0.52, 1.56, len / 2 - 0.38, sm.pole, 0.65);
+    const busDriverRig = buildDetailedVehicleDriverMesh({
+      role: 'bus',
+      seed: driverSeed,
+      scale: 0.94,
+      geos: ownedGeos,
+      mats: ownedMats,
+    });
+    const driverGroup = busDriverRig.group;
+    driverGroup.position.set(0.52, 1.18, len / 2 - 0.64);
+    group.add(driverGroup);
     // Baies panoramiques gauche/droite + pare-brise + girouette lumineuse avant
     parts.sideGlassL.push(box(0.06, 0.96, len - 0.65, -w / 2 + 0.01, 1.88, -0.1, sm.carGlass));
     parts.sideGlassR.push(box(0.06, 0.96, len - 0.65, w / 2 - 0.01, 1.88, -0.1, sm.carGlass));
@@ -384,7 +408,7 @@ export function buildTrafficVehicleMesh(
         addWheel(wx, wheelR, wz, wz > 0, tireGeo, rimGeo);
       }
     }
-    return { group, wheels, frontWheels, brakeMesh, brakeMat, hazardMat, parts };
+    return { group, wheels, frontWheels, brakeMesh, brakeMat, hazardMat, driverGroup, parts };
   }
 
   if (variant === 'truck') {
@@ -412,10 +436,27 @@ export function buildTrafficVehicleMesh(
       box(0.08, 0.08, 0.08, side * (w * 0.46), 2.98, boxZ + boxL / 2 - 0.1, sm.trafficAmber);
       box(0.08, 0.08, 0.08, side * (w * 0.46), 2.98, boxZ - boxL / 2 + 0.1, sm.taillight);
     }
-    // Cabine haute avant réaliste + déflecteur aéro + pare-soleil + rétroviseurs doubles + cheminées d'échappement
+    // Cabine haute avant ouverte au niveau du pare-brise avec chauffeur fret + volant
     const cabZ = len * 0.34;
     const cabPaint = sm.getCarPaint(0xdce2e5);
-    box(w * 0.94, 1.98, 2.02, 0, 1.62, cabZ, cabPaint);
+    box(w * 0.94, 0.98, 2.02, 0, 1.12, cabZ, cabPaint);
+    box(w * 0.94, 0.24, 2.02, 0, 2.49, cabZ, cabPaint);
+    box(w * 0.94, 1.16, 0.78, 0, 1.98, cabZ - 0.62, cabPaint);
+    for (const side of [-1, 1]) {
+      box(0.14, 0.92, 0.14, side * (w * 0.42), 2.02, cabZ + 0.94, cabPaint);
+    }
+    box(0.68, 0.24, 0.32, 0.48, 1.62, cabZ + 0.72, sm.pole);
+    box(0.26, 0.26, 0.05, 0.48, 1.84, cabZ + 0.56, sm.pole, 0.6);
+    const truckDriverRig = buildDetailedVehicleDriverMesh({
+      role: 'truck',
+      seed: driverSeed,
+      scale: 0.92,
+      geos: ownedGeos,
+      mats: ownedMats,
+    });
+    const driverGroup = truckDriverRig.group;
+    driverGroup.position.set(0.48, 1.46, cabZ + 0.26);
+    group.add(driverGroup);
     // Déflecteur aérodynamique profilé sur le toit de la cabine
     box(w * 0.86, 0.44, 1.45, 0, 2.8, cabZ - 0.18, cabPaint, 0.24);
     parts.windshield.push(box(w * 0.86, 0.84, 0.1, 0, 2.02, cabZ + 1.0, sm.carGlass, -0.08));
@@ -453,7 +494,7 @@ export function buildTrafficVehicleMesh(
         addWheel(wx, wheelR, wz, wz > 0, tireGeo, rimGeo);
       }
     }
-    return { group, wheels, frontWheels, brakeMesh, brakeMat, hazardMat, parts };
+    return { group, wheels, frontWheels, brakeMesh, brakeMat, hazardMat, driverGroup, parts };
   }
 
   // Berlines, SUV, Patrouilles, Fourgons, Utilitaires & Ambulances haute fidélité
@@ -463,12 +504,14 @@ export function buildTrafficVehicleMesh(
   const isUtility = variant === 'utility';
   const isAmbulance = variant === 'ambulance';
   const isHighRoof = isVan || isUtility || isAmbulance;
+  const isTaxi = variant === 'sedan' && color === 0xdba63a;
   const bodyW = fp.width - 0.06;
   const bodyL = fp.length - 0.1;
   const bodyH = isAmbulance ? 1.55 : isUtility ? 1.38 : isVan ? 1.32 : isSuv ? 0.68 : 0.56;
   const cabinL = isHighRoof ? bodyL * 0.68 : isSuv ? 2.28 : 1.78;
   const cabinH = isHighRoof ? 0.44 : isSuv ? 0.62 : 0.52;
   const deckY = 0.34 + bodyH;
+  let carDriverGroup: T.Group | undefined;
 
   box(bodyW + 0.3, 0.015, bodyL + 0.3, 0, 0.02, 0, sm.shadow);
   box(bodyW - 0.06, 0.16, bodyL - 0.28, 0, 0.28, 0, sm.pole);
@@ -515,15 +558,43 @@ export function buildTrafficVehicleMesh(
         box(0.055, 0.065, cabinL * 0.82, side * (bodyW * 0.36), deckY + cabinH + 0.04, -0.18, sm.chrome);
       }
     }
+    if (isTaxi) {
+      box(0.42, 0.14, 0.16, 0, deckY + cabinH + 0.06, -0.02, sm.trafficAmber);
+    }
+    // Volant & conducteur PNJ assis derrière le pare-brise (visible de l'extérieur)
+    box(0.24, 0.24, 0.05, 0.32, deckY + 0.02, 0.28, sm.pole, 0.52);
+    const carDriverRig = buildDetailedVehicleDriverMesh({
+      role: isPatrol ? 'patrol' : isTaxi ? 'taxi' : 'car',
+      seed: driverSeed,
+      scale: isSuv ? 0.78 : 0.72,
+      geos: ownedGeos,
+      mats: ownedMats,
+    });
+    carDriverGroup = carDriverRig.group;
+    carDriverGroup.position.set(0.32, deckY - 0.14, 0.01);
+    group.add(carDriverGroup);
   } else {
-    // Fourgons, Utilitaires & Ambulances : vrai profil réaliste avec passages de roues, nervures, toit biseauté & double porte arrière
+    // Fourgons, Utilitaires & Ambulances : vrai profil réaliste avec cabine vitrée ouverte sur conducteur
     const rearL = bodyL * 0.72;
     const rearZ = -bodyL * 0.13;
     const hoodL = bodyL * 0.26;
     const hoodZ = bodyL * 0.36;
-    // Partie basse + partie haute légèrement rétrécie (finit le cube rouge rigide de l'image 3)
+    // Partie basse + volume cargo supérieur reculé pour dégager la cabine avant
     box(bodyW, bodyH * 0.56, rearL, 0, 0.34 + bodyH * 0.28, rearZ, paint);
-    box(bodyW - 0.1, bodyH * 0.42, rearL - 0.12, 0, 0.34 + bodyH * 0.76, rearZ, paint);
+    box(bodyW - 0.1, bodyH * 0.42, rearL - 0.68, 0, 0.34 + bodyH * 0.76, rearZ - 0.28, paint);
+    box(bodyW - 0.16, 0.14, 0.68, 0, deckY - 0.06, bodyL * 0.06, paint);
+    // Volant & conducteur PNJ en cabine utilitaire / ambulance
+    box(0.25, 0.25, 0.05, 0.36, 1.18, bodyL * 0.17, sm.pole, 0.5);
+    const vanDriverRig = buildDetailedVehicleDriverMesh({
+      role: isAmbulance ? 'ambulance' : isUtility ? 'utility' : 'car',
+      seed: driverSeed,
+      scale: 0.78,
+      geos: ownedGeos,
+      mats: ownedMats,
+    });
+    carDriverGroup = vanDriverRig.group;
+    carDriverGroup.position.set(0.36, 0.90, bodyL * 0.02);
+    group.add(carDriverGroup);
     // Pavillon biseauté sur le toit
     box(bodyW - 0.22, 0.1, rearL - 0.26, 0, deckY + 0.03, rearZ, paint);
     // Capot avant galbé 2 pans
@@ -655,7 +726,19 @@ export function buildTrafficVehicleMesh(
     box(bodyW - 0.38, 0.08, cabinL * 0.78, 0, deckY + cabinH + 0.04, -0.18, sm.pole);
   }
 
-  return { group, wheels, frontWheels, brakeMesh, brakeMat, blueBeacon, redBeacon, amberBeacon, hazardMat, parts };
+  return {
+    group,
+    wheels,
+    frontWheels,
+    brakeMesh,
+    brakeMat,
+    blueBeacon,
+    redBeacon,
+    amberBeacon,
+    hazardMat,
+    driverGroup: carDriverGroup,
+    parts,
+  };
 }
 
 /**
@@ -779,7 +862,7 @@ export class RoadTrafficSystem {
                 ? 0xd68c2e
                 : TRAFFIC_COLORS[i % TRAFFIC_COLORS.length];
       const fp = vehicleFootprint(lane.variant);
-      const built = buildTrafficVehicleMesh(lane.variant, color, sm, this.ownedGeos, this.ownedMats);
+      const built = buildTrafficVehicleMesh(lane.variant, color, sm, this.ownedGeos, this.ownedMats, undefined, i + 1);
       const baseCruise =
         lane.variant === 'motorcycle'
           ? 12.0
@@ -839,6 +922,7 @@ export class RoadTrafficSystem {
   requisition(index: number): RequisitionedCar {
     const c = this.cars[index];
     c.driven = true;
+    if (c.driverGroup) c.driverGroup.visible = false;
     const speed = c.speed;
     c.speed = 0;
     c.brakeMat.emissiveIntensity = 1.7;
@@ -873,6 +957,7 @@ export class RoadTrafficSystem {
     for (const fw of c.frontWheels ?? []) fw.rotation.set(0, 0, 0);
     c.group.visible = true;
     if (c.riderGroup) c.riderGroup.visible = true;
+    if (c.driverGroup) c.driverGroup.visible = true;
     if (c.kickstandGroup) c.kickstandGroup.visible = false;
     const box = this.colliderCache[index];
     box.solid = true;
@@ -1226,6 +1311,7 @@ export class RoadTrafficSystem {
   }
 
   dispose(): void {
+    this.root.removeFromParent();
     for (const g of this.ownedGeos) g.dispose();
     for (const m of this.ownedMats) m.dispose();
   }

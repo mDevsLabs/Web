@@ -8,11 +8,11 @@ const project=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const pkg=JSON.parse(readFileSync(join(project,'package.json'),'utf8'));
 const filename=`BLACKLINE-${pkg.version}.zip`,output=resolve(process.argv[2]??join(project,filename));
 if(existsSync(output))throw new Error('L’archive existe déjà : choisissez un nouveau chemin pour préserver cette version.');
-if(!existsSync(join(project,'dist/index.html')))throw new Error('Exécutez npm run build avant l’export.');
+if(!existsSync(join(project,'dist/index.html')))throw new Error('Exécutez pnpm run build avant l’export.');
 const temporary=mkdtempSync(join(tmpdir(),'blackline-export-')),folder=`BLACKLINE-${pkg.version}`,staging=join(temporary,folder);
 try{
   // Explicit allowlist: no credentials, dependencies, Git or hosting-local metadata.
-  for(const entry of ['src','public','apps','tests','scripts','dist','api','lib','docs','.github','index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','vercel.json','README.md','CONTRIBUTING.md','.env.example','.gitignore']){
+  for(const entry of ['src','public','apps','tests','scripts','dist','api','lib','docs','.github','index.html','package.json','pnpm-lock.yaml','tsconfig.json','vite.config.ts','vercel.json','README.md','CONTRIBUTING.md','.env.example','.gitignore']){
     const input=join(project,entry);if(existsSync(input))cpSync(input,join(staging,entry),{recursive:true,filter:source=>!['node_modules','android','ios','web','release'].includes(basename(source))&&source!==join(project,'apps','desktop','dist')});
   }
   let commit='export local';try{commit=execFileSync('git',['rev-parse','HEAD'],{cwd:project,encoding:'utf8'}).trim();}catch{}

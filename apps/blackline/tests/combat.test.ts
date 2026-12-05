@@ -46,7 +46,7 @@ test('fumées, douilles, éclairs et marques utilisent des pools bornés et se r
     effects.shot({x:0,y:1.4,z:0},{x:20,y:1.2,z:-10},i%2===0);effects.impact({x:10,y:1,z:0},false,{x:-1,y:0,z:0},i%2===0);effects.eject({x:0,y:1.2,z:0},{x:1,y:0,z:0});effects.update(1/60);
   }
   assert.deepEqual([effects.particles.length,effects.smoke.length,effects.shells.length,effects.marks.length,effects.root.children.length],counts);
-  effects.explosion({x:0,y:.2,z:0});for(let i=0;i<240;i++)effects.update(1/60);
+  effects.explosion({x:0,y:.2,z:0});for(let i=0;i<300;i++)effects.update(1/60);/* 5 s : le plus long panache dure jusqu'à 3,2 s × 1,3 = 4,16 s */
   for(const p of [...effects.particles,...effects.smoke,...effects.shells]){assert.equal(p.life,0);for(const n of [p.x,p.y,p.z])assert.ok(Number.isFinite(n));}
   assert.ok(effects.tracers.every(t=>!t.mesh.visible));assert.ok(effects.muzzles.every(m=>!m.root.visible));
   effects.clear();assert.ok(effects.marks.every(m=>!m.mesh.visible));assert.equal(effects.flash.intensity,0);

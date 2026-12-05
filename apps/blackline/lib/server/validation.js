@@ -5,7 +5,7 @@ export const weaponIds=WEAPON_IDS;
 const capped=(value)=>Number.isFinite(value)?Math.min(10000000,Math.max(0,Math.floor(value))):0;
 
 // Clés de réglages autorisées (liste blanche).
-const SETTINGS_KEYS=['quality','sensitivity','touchSensitivity','volume','fov','adaptive','showFPS','autoSprint','cameraShake','invertY','crosshair','adsZoom','reticleStyle','touchScale','leftHanded','bindings','mobileAutoFire','mobileAimAssist','touchOpacity','toggleAim','hitmarkerSound','screenEffects','reduceMotion','grenadePower','batterySaver','cameraMode','cameraDistance','cameraShoulder','graphicsVersion','renderResolution','autoClimb','autoReload','adsSensitivity','reticleScale','joystickDeadzone','motionLevel','hitFeedback','hitmarkerEnabled','vibration'];
+const SETTINGS_KEYS=['quality','sensitivity','touchSensitivity','volume','fov','adaptive','showFPS','autoSprint','cameraShake','invertY','crosshair','adsZoom','reticleStyle','touchScale','leftHanded','bindings','mobileAutoFire','mobileAimAssist','touchOpacity','toggleAim','hitmarkerSound','screenEffects','reduceMotion','grenadePower','batterySaver','cameraMode','cameraDistance','cameraShoulder','graphicsVersion','renderResolution','renderHeight','autoClimb','autoReload','adsSensitivity','reticleScale','joystickDeadzone','motionLevel','hitFeedback','hitmarkerEnabled','vibration'];
 // Borne de taille des réglages, en octets UTF-8 (alignée sur l'hôte mAI : 32 000).
 const SETTINGS_MAX_BYTES=32000;
 const BLOCKED_KEYS=new Set(['__proto__','constructor','prototype']);

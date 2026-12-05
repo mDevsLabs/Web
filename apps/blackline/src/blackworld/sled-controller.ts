@@ -540,6 +540,7 @@ export class SledController {
   }
 
   dispose(): void {
+    this.root.removeFromParent();
     for (const g of this.ownedGeos) g.dispose();
     for (const m of this.ownedMats) m.dispose();
   }

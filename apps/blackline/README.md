@@ -31,27 +31,28 @@ Le moteur reste **paresseux** : `import('./game.ts')` est dynamique et
 ## Démarrer
 
 `apps/blackline` n'est pas membre du workspace pnpm racine : il a son propre
-`package-lock.json`. Node.js **24** (`engines: >=24 <25`, alors que le dépôt vise
-`>=22`).
+`pnpm-lock.yaml`. Node.js **24** (`.nvmrc` à la racine, `engines: >=24`) et
+pnpm (`packageManager`, via Corepack).
 
 ```sh
 cd apps/blackline
-npm ci
-npm run dev
+pnpm install --frozen-lockfile --ignore-workspace
+pnpm dev
 ```
 
-La CI, elle, installe depuis la racine avec `npm ci --prefix apps/blackline`.
+La CI, elle, installe depuis la racine avec
+`pnpm --dir apps/blackline install --frozen-lockfile --ignore-workspace`.
 
 ## Commandes
 
 | Commande (depuis ce dossier) | Action |
 | --- | --- |
-| `npm run dev` / `preview` | Serveur Vite sur `0.0.0.0` |
-| `npm run build` | Bundle vers `dist/` |
-| `npm run typecheck` | `tsc --noEmit` (le `tsconfig` n'inclut que `src`) |
-| `npm test` | Tests du moteur avec le runner Node, pas Vitest (pas de GPU) |
-| `npm run check:bundle` | Nombre de chunks, taille maximale, absence de secret, contrat `window.blackline` |
-| `npm run export` | Archive ZIP du projet |
+| `pnpm dev` / `preview` | Serveur Vite sur `0.0.0.0` |
+| `pnpm build` | Bundle vers `dist/` |
+| `pnpm typecheck` | `tsc --noEmit` (le `tsconfig` n'inclut que `src`) |
+| `pnpm test` | Tests du moteur avec le runner Node, pas Vitest (pas de GPU) |
+| `pnpm check:bundle` | Nombre de chunks, taille maximale, absence de secret, contrat `window.blackline` |
+| `pnpm export` | Archive ZIP du projet |
 
 ## Intégration dans mAI Web
 

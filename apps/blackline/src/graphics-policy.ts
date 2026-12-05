@@ -1,15 +1,17 @@
 import type { Settings } from './types.ts';
-export type RenderResolution='auto'|'native'|'1080p'|'1440p'|'4k'|'8k';
+export type RenderResolution='auto'|'native'|'custom'|'1080p'|'1440p'|'4k'|'8k';
 export interface RenderLimits {maxTextureSize:number;maxRenderbufferSize:number;maxViewportWidth:number;maxViewportHeight:number;}
-export const RESOLUTIONS:Record<Exclude<RenderResolution,'auto'|'native'>,[number,number]>={'1080p':[1920,1080],'1440p':[2560,1440],'4k':[3840,2160],'8k':[7680,4320]};
+export const RESOLUTIONS:Record<Exclude<RenderResolution,'auto'|'native'|'custom'>,[number,number]>={'1080p':[1920,1080],'1440p':[2560,1440],'4k':[3840,2160],'8k':[7680,4320]};
 // A ceiling on each dimension preserves aspect ratio, including ultrawide and portrait.
 // Explicit UHD modes supersample even on a smaller display; auto keeps the mobile budget.
 // Auto never exceeds the display's own pixel density: supersampling a 1080p screen
 // to 4K quadrupled every render target (≈ 4× GPU memory) for a barely visible gain.
-export function renderDimensions(width:number,height:number,dpr:number,budget:{pixels:number;ratio:number},mode:RenderResolution='auto',limits?:RenderLimits,adaptiveScale=1,minScale=0.5){
+export function renderDimensions(width:number,height:number,dpr:number,budget:{pixels:number;ratio:number},mode:RenderResolution='auto',limits?:RenderLimits,adaptiveScale=1,minScale=0.5,customHeight=0){
   const w=Math.max(1,Math.round(width)||1),h=Math.max(1,Math.round(height)||1);
   const density=Math.max(1,Number.isFinite(dpr)?dpr:1);
-  let ratio=mode==='auto'?Math.min(budget.ratio,density,Math.sqrt(budget.pixels/(w*h))):mode==='native'?Math.max(1,Math.min(4,Number.isFinite(dpr)?dpr:1)):Math.min(RESOLUTIONS[mode][0]/w,RESOLUTIONS[mode][1]/h);
+  // `custom` vise une hauteur verticale précise (144p→4K) : le ratio en découle,
+  // l'aspect est préservé et le plafond matériel s'applique plus bas.
+  let ratio=mode==='auto'?Math.min(budget.ratio,density,Math.sqrt(budget.pixels/(w*h))):mode==='native'?Math.max(1,Math.min(4,Number.isFinite(dpr)?dpr:1)):mode==='custom'?Math.max(.1,(customHeight>0?customHeight:1080)/h):Math.min(RESOLUTIONS[mode][0]/w,RESOLUTIONS[mode][1]/h);
   const requestedWidth=Math.max(1,Math.floor(w*ratio)),requestedHeight=Math.max(1,Math.floor(h*ratio));
   const maxW=Math.max(1,Math.min(7680,limits?.maxTextureSize??7680,limits?.maxRenderbufferSize??7680,limits?.maxViewportWidth??7680));
   const maxH=Math.max(1,Math.min(7680,limits?.maxTextureSize??7680,limits?.maxRenderbufferSize??7680,limits?.maxViewportHeight??7680));

@@ -133,10 +133,10 @@ test('Villa du joueur : nouvelles interactions et réglages téléphone mode cla
   assert.equal(kinds.has('security_panel'), true);
   assert.ok(PLAYER_HOUSE_LOT.drivewayDelivery);
 
-  const sLight = normalizeSettings({ phoneTheme: 'light', showHomeRoute: false });
-  assert.equal(sLight.phoneTheme, 'light');
-  assert.equal(sLight.showHomeRoute, false);
+  const sDark = normalizeSettings({ phoneTheme: 'dark', showHomeRoute: false });
+  assert.equal(sDark.phoneTheme, 'dark');
+  assert.equal(sDark.showHomeRoute, false);
   const sDef = normalizeSettings({});
-  assert.equal(sDef.phoneTheme, 'dark');
+  assert.equal(sDef.phoneTheme, 'light');
   assert.equal(sDef.showHomeRoute, true);
 });

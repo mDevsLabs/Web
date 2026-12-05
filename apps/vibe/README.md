@@ -12,12 +12,12 @@ le port est **généré** depuis certaines de ces sources (voir plus bas).
 
 ## Démarrer
 
-npm fait foi (`package-lock.json` versionné ; la CI lance `npm ci` puis
-`npm run build` avec ce lockfile).
+pnpm fait foi (`pnpm-lock.yaml` versionné, Node.js 24 via le `.nvmrc` racine) ;
+la CI lance `pnpm install --frozen-lockfile --ignore-workspace` puis le build.
 
 ```sh
-npm install
-npm run dev
+pnpm install --ignore-workspace
+pnpm dev
 ```
 
 Le serveur Vite écoute sur le port **3000** en `strictPort` et **mandate** `/api`,
@@ -29,12 +29,12 @@ travailler l'interface.
 
 | Commande | Action |
 | --- | --- |
-| `npm run dev` / `preview` | SPA Vite |
-| `npm run build` | `tsc -b` puis `vite build` |
-| `npm run lint` | oxlint (ce dossier est exclu de Biome) |
-| `npm test` | Renvoie à `test:backend` : `deno test --allow-import --allow-env tests` |
-| `npm run check:backend` / `check:migrations` | `deno check` sur le backend et le migrateur |
-| `npm run migrate` | Migrations SQL via `node scripts/migrate.js` |
+| `pnpm dev` / `preview` | SPA Vite |
+| `pnpm build` | `tsc -b` puis `vite build` |
+| `pnpm lint` | oxlint (ce dossier est exclu de Biome) |
+| `pnpm test` | Renvoie à `test:backend` : `deno test --allow-import --allow-env tests` |
+| `pnpm check:backend` / `check:migrations` | `deno check` sur le backend et le migrateur |
+| `pnpm migrate` | Migrations SQL via `node scripts/migrate.js` |
 
 ## Organisation
 

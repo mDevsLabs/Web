@@ -188,9 +188,17 @@ export class DestructiblePropSystem {
     this.ownedGeos.push(this.boxGeo, this.cylGeo);
   }
 
+  private matCache = new Map<string, T.MeshStandardMaterial>();
   private getMat(color: number, metalness = 0.25, roughness = 0.7): T.MeshStandardMaterial {
-    const m = new T.MeshStandardMaterial({ color, metalness, roughness });
-    this.ownedMats.push(m);
+    // Cache par (couleur, métal, rugosité) : un matériau neuf par débris faisait
+    // croître `ownedMats` sans borne (fuite GPU en session).
+    const key = `${color}:${metalness}:${roughness}`;
+    let m = this.matCache.get(key);
+    if (!m) {
+      m = new T.MeshStandardMaterial({ color, metalness, roughness });
+      this.matCache.set(key, m);
+      this.ownedMats.push(m);
+    }
     return m;
   }
 
@@ -679,6 +687,12 @@ export class DestructiblePropSystem {
         if (this.time - rec.brokenAt < PROP_RESPAWN_DELAY) continue;
         if (Math.hypot(prop.x - playerPos.x, prop.z - playerPos.z) < PROP_RESPAWN_DIST) continue;
         prop.solid = true;
+        // Réarme les réactions au respawn : un lampadaire/abribus brisé
+        // réapparaissait solide mais ne pouvait plus jamais se briser.
+        this.lampBroken.delete(prop);
+        this.busStopGlassBroken.delete(prop);
+        this.propHp.delete(prop);
+        this.foliageCooldown.delete(prop);
         if (rec.removedFromStatic) {
           const content = this.city.chunks.get(rec.chunkKey);
           if (content && !content.staticProps.includes(prop)) {

@@ -42,6 +42,9 @@ export type NpcWardrobeArchetype =
   | 'taxi_driver'
   | 'bus_driver'
   | 'bus_commuter'
+  | 'tram_driver'
+  | 'tram_controller'
+  | 'freight_driver'
   | 'landscaper'
   | 'pharmacist'
   | 'watchmaker'
@@ -652,6 +655,130 @@ export const BUS_NETWORK_NPCS: readonly NpcIdentity[] = [
   },
 ];
 
+/** Nouveaux PNJ nommés du réseau Tramway (wattmen, contrôleurs, conducteurs fret & usagers). */
+export const TRAM_NETWORK_NPCS: readonly NpcIdentity[] = [
+  {
+    id: 'tram-npc-yannick-leroux',
+    firstName: 'Yannick',
+    lastName: 'Leroux',
+    displayName: 'YANNICK LEROUX',
+    profession: 'Wattman Ligne T1',
+    bio: 'Pilote les rames articulées entre Givremur Nord et Port-Aigue Sud.',
+    role: 'citizen',
+    wardrobe: 'tram_driver',
+    homeDistrict: 'givremur',
+    featured: true,
+  },
+  {
+    id: 'tram-npc-corinne-vidal',
+    firstName: 'Corinne',
+    lastName: 'Vidal',
+    displayName: 'CORINNE VIDAL',
+    profession: 'Wattman Ligne T2',
+    bio: 'Maîtrise les courbes serrées du tronc commun Owl-Central à la seconde près.',
+    role: 'citizen',
+    wardrobe: 'tram_driver',
+    homeDistrict: 'port_aigue',
+    featured: true,
+  },
+  {
+    id: 'tram-npc-kamel-mansouri',
+    firstName: 'Kamel',
+    lastName: 'Mansouri',
+    displayName: 'KAMEL MANSOURI',
+    profession: 'Régulateur Tramway',
+    bio: 'Supervise l’espacement des rames T1/T2 et la priorité aux carrefours R24.',
+    role: 'citizen',
+    wardrobe: 'tram_controller',
+    homeDistrict: 'owl',
+    featured: true,
+  },
+  {
+    id: 'tram-npc-sabine-mercier',
+    firstName: 'Sabine',
+    lastName: 'Mercier',
+    displayName: 'SABINE MERCIER',
+    profession: 'Contrôleuse Blackowl Transit',
+    bio: 'Assiste les voyageurs aux correspondances Tram/Bus sur les quais centraux.',
+    role: 'citizen',
+    wardrobe: 'tram_controller',
+    homeDistrict: 'sylva',
+    featured: true,
+  },
+  {
+    id: 'tram-npc-gilles-carpentier',
+    firstName: 'Gilles',
+    lastName: 'Carpentier',
+    displayName: 'GILLES CARPENTIER',
+    profession: 'Chauffeur Poids Lourd BlackFreight',
+    bio: 'Relie l’entrepôt portuaire aux zones logistiques sur semi-remorque.',
+    role: 'citizen',
+    wardrobe: 'freight_driver',
+    homeDistrict: 'braise',
+    featured: true,
+  },
+  {
+    id: 'tram-npc-aurelie-blanchard',
+    firstName: 'Aurélie',
+    lastName: 'Blanchard',
+    displayName: 'AURÉLIE BLANCHARD',
+    profession: 'Conductrice Convoi Logistique',
+    bio: 'Achemine les colis urgents à travers Apex-Chantier en camion porteur.',
+    role: 'citizen',
+    wardrobe: 'freight_driver',
+    homeDistrict: 'apex_chantier',
+    featured: true,
+  },
+  {
+    id: 'tram-npc-sebastien-gauthier',
+    firstName: 'Sébastien',
+    lastName: 'Gauthier',
+    displayName: 'SÉBASTIEN GAUTHIER',
+    profession: 'Technicien Caténaire & Voie',
+    bio: 'Vérifie la tension des lignes aériennes 750V DC et l’aiguillage des jonctions.',
+    role: 'citizen',
+    wardrobe: 'worker',
+    homeDistrict: 'givremur',
+    featured: true,
+  },
+  {
+    id: 'tram-npc-faustine-duval',
+    firstName: 'Faustine',
+    lastName: 'Duval',
+    displayName: 'FAUSTINE DUVAL',
+    profession: 'Usagère Tram T1',
+    bio: 'Emprunte le tramway chaque matin avec son carnet de croquis vers Sylva.',
+    role: 'citizen',
+    wardrobe: 'bus_commuter',
+    homeDistrict: 'sylva',
+    featured: true,
+  },
+  {
+    id: 'tram-npc-hector-boulanger',
+    firstName: 'Hector',
+    lastName: 'Boulanger',
+    displayName: 'HECTOR BOULANGER',
+    profession: 'Médiateur de Quai',
+    bio: 'Veille au calme et à l’embarquement fluide aux stations très fréquentées.',
+    role: 'citizen',
+    wardrobe: 'civic_mediator',
+    homeDistrict: 'owl',
+    featured: true,
+  },
+  {
+    id: 'tram-npc-florian-picard',
+    firstName: 'Florian',
+    lastName: 'Picard',
+    displayName: 'FLORIAN PICARD',
+    profession: 'Dispatcher Gare Routière',
+    bio: 'Synchronise les départs combinés Tramway, Bus et Navettes fret.',
+    role: 'citizen',
+    wardrobe: 'tram_controller',
+    homeDistrict: 'port_aigue',
+    featured: true,
+  },
+];
+
 /** Ennemis nommés patrouillant aux abords des arrêts de bus sensibles (n'attaquent jamais un bus piloté). */
 export const BUS_LINE_ENEMIES: readonly NpcIdentity[] = [
   {
@@ -1074,6 +1201,7 @@ export const NEW_FEATURED_NPCS_V3: readonly NpcIdentity[] = [
 ];
 
 export const ALL_CITIZEN_IDENTITIES: readonly NpcIdentity[] = [
+  ...TRAM_NETWORK_NPCS.filter((n) => n.role === 'citizen'),
   ...NEW_FEATURED_NPCS_V3.filter((n) => n.role === 'citizen'),
   ...NEW_FEATURED_NPCS_V2.filter((n) => n.role === 'citizen'),
   ...NEW_FEATURED_NPCS.filter((n) => n.role === 'citizen'),

@@ -15,6 +15,7 @@ import { homeMarkup } from '../src/ui/pages/home.ts';
 import { classicMarkup } from '../src/ui/pages/classic.ts';
 import { shopMarkup } from '../src/ui/pages/shop.ts';
 import { guideMarkup } from '../src/ui/pages/guide.ts';
+import { DISTRICT_IDS, PERIMETER_BIOME_IDS, URBAN_DISTRICT_IDS } from '../src/blackworld/districts.ts';
 import { hudMarkup } from '../src/ui/hud-markup.ts';
 import { Game } from '../src/game.ts';
 import { normalizeProfile } from '../src/storage.ts';
@@ -88,8 +89,9 @@ test('l’accueil BlackWorld est épuré et les 6 quartiers vivent dans le guide
   const bwGuide = guideMarkup(profile, DEFAULT_SETTINGS, false, 'blackworld', 0);
   assert.ok(bwGuide.includes('data-guide-tab="blackworld"'));
   assert.ok(bwGuide.includes('data-guide-tab="blackline"'));
-  assert.ok(bwGuide.includes('LES 6 QUARTIERS DE BLACKOWL'));
-  assert.equal((bwGuide.match(/class="bw-district-card/g) ?? []).length, 6);
+  assert.ok(bwGuide.includes(`LES ${DISTRICT_IDS.length} SECTEURS &amp; BIOMES DE BLACKOWL`));
+  assert.equal((bwGuide.match(/class="bw-district-card/g) ?? []).length, DISTRICT_IDS.length);
+  assert.equal(DISTRICT_IDS.length, URBAN_DISTRICT_IDS.length + PERIMETER_BIOME_IDS.length);
 
   const blGuide = guideMarkup(profile, DEFAULT_SETTINGS, false, 'blackline', 0);
   assert.ok(blGuide.includes('GUIDE BLACKLINE'));

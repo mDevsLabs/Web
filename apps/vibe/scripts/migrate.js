@@ -42,7 +42,7 @@ const databaseUrl = env.DATABASE_URL?.trim();
 
 if (!databaseUrl) {
   console.error(
-    ' DATABASE_URL est requis. Définissez-la dans l’environnement (par exemple DATABASE_URL=... npm run migrate:ci).'
+    ' DATABASE_URL est requis. Définissez-la dans l’environnement (par exemple DATABASE_URL=... pnpm run migrate:ci).'
   );
   process.exit(1);
 }

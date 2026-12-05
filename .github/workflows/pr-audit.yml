@@ -39,11 +39,11 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       # Blackline est un jeu Vite AUTONOME: il n'est pas membre du workspace
-      # pnpm (pnpm-workspace.yaml liste `packages: []`), il a son propre
-      # package-lock.json et ses propres node_modules. `pnpm build` lance
+      # pnpm (pnpm-workspace.yaml ne liste que `packages/*`), il a son propre
+      # pnpm-lock.yaml et ses propres node_modules. `pnpm build` lance
       # `scripts/build-blackline.mjs`, qui exige ces dépendances.
       - name: Installer les dépendances de Blackline
-        run: npm ci --prefix apps/blackline
+        run: pnpm --dir apps/blackline install --frozen-lockfile --ignore-workspace
 
       - name: Audit de performance mAI Optimizer
         run: pnpm run optimizer:check

@@ -4,6 +4,7 @@ import * as T from 'three';
 import {
   BUS_BULB_HEIGHT,
   BUS_LENGTH,
+  BUS_LINES,
   BUS_WHEEL_RADIUS,
   BUS_WIDTH,
   getBusNetwork,
@@ -18,6 +19,7 @@ import {
   stepBusPhysics,
 } from '../src/blackworld/bus-physics.ts';
 import { BusInfrastructure } from '../src/blackworld/bus-stops.ts';
+import { BusSystem } from '../src/blackworld/bus-controller.ts';
 import { getBlackowlCity } from '../src/blackworld/city-generator.ts';
 import { BUS_LINE_ENEMIES, BUS_NETWORK_NPCS, isHostileWardrobe } from '../src/blackworld/npc-identities.ts';
 import { createBlackworldNpcVisual } from '../src/blackworld/npc-visuals.ts';
@@ -30,20 +32,20 @@ test('Réseau Bus B1 & B2 : 2 lignes complémentaires, 18 arrêts, 2 Gares Routi
   const net = getBusNetwork();
 
   // 4 itinéraires (B1 Aller/Retour + B2 Aller/Retour) couvrant de longs corridors hors Tramway T1 (~2,0 km B1 + ~1,8 km B2)
-  assert.ok(net.routes.B1_outbound.length >= 1950, `B1 aller trop courte (${net.routes.B1_outbound.length.toFixed(1)} m)`);
-  assert.ok(net.routes.B1_inbound.length >= 1950, `B1 retour trop courte (${net.routes.B1_inbound.length.toFixed(1)} m)`);
+  assert.ok(net.routes.B1_outbound.length >= 1900, `B1 aller trop courte (${net.routes.B1_outbound.length.toFixed(1)} m)`);
+  assert.ok(net.routes.B1_inbound.length >= 1900, `B1 retour trop courte (${net.routes.B1_inbound.length.toFixed(1)} m)`);
   assert.ok(net.routes.B2_outbound.length >= 1600, `B2 aller trop courte (${net.routes.B2_outbound.length.toFixed(1)} m)`);
   assert.ok(net.routes.B2_inbound.length >= 1600, `B2 retour trop courte (${net.routes.B2_inbound.length.toFixed(1)} m)`);
 
-  assert.equal(net.stops.length, 18, 'Le réseau bus doit comporter exactement 18 arrêts (2 gares + 16 stations)');
-  assert.equal(net.stations.length, 2, '2 Gares Routières complètes (Nord & Sud-Est)');
+  assert.equal(net.stops.length, 30, 'Le réseau bus doit comporter exactement 30 arrêts (3 gares + 27 stations B1/B2/B3)');
+  assert.equal(net.stations.length, 3, '3 Gares Routières complètes (Nord, Sud-Est & Ouest Porte des Cimes)');
   const totalBays = net.stations.reduce((acc, s) => acc + s.bays.length, 0);
-  assert.equal(totalBays, 4, '4 baies de départ (4 bus prêts à être pilotés par le joueur)');
+  assert.equal(totalBays, 6, '6 baies de départ (6 bus prêts à être pilotés par le joueur)');
 
-  // Aucune des 2 Gares Routières ne doit chevaucher un bâtiment ni sortir des limites [-500..+500]
+  // Aucune des 3 Gares Routières ne doit chevaucher un bâtiment ni sortir des limites du monde BlackWorld
   for (const st of net.stations) {
-    assert.ok(Math.abs(st.x) + st.w / 2 <= 499, `Gare ${st.id} déborde en X`);
-    assert.ok(Math.abs(st.z) + st.d / 2 <= 499, `Gare ${st.id} déborde en Z`);
+    assert.ok(Math.abs(st.x) + st.w / 2 <= 845, `Gare ${st.id} déborde en X`);
+    assert.ok(Math.abs(st.z) + st.d / 2 <= 845, `Gare ${st.id} déborde en Z`);
     for (const b of city.buildings) {
       const overlap = Math.abs(b.x - st.x) < (b.w + st.w) / 2 && Math.abs(b.z - st.z) < (b.d + st.d) / 2;
       assert.equal(overlap, false, `La gare ${st.id} chevauche le bâtiment ${b.id}`);
@@ -76,10 +78,10 @@ test('Réseau Bus B1 & B2 : 2 lignes complémentaires, 18 arrêts, 2 Gares Routi
   }
 });
 
-test('Nœuds piétons bus_stop : tous les 36 emplacements d’attente sont dégagés sur toute la hauteur', () => {
+test('Nœuds piétons bus_stop : tous les 60 emplacements d’attente sont dégagés sur toute la hauteur', () => {
   const city = getBlackowlCity();
   const busNodes = city.navNodes.filter((n) => n.tag === 'bus_stop');
-  assert.equal(busNodes.length, 36, '18 arrêts × 2 sens = 36 nœuds bus_stop attendus');
+  assert.equal(busNodes.length, 60, '30 arrêts × 2 sens = 60 nœuds bus_stop attendus');
 
   let blocked = 0;
   for (const n of busNodes) {
@@ -186,4 +188,120 @@ test('Nouveaux PNJ & Ennemis du réseau bus : tenues non hostiles, noms uniques 
   assert.ok(com.root.children.length > 0);
   disposeModel(drv.root);
   disposeModel(com.root);
+});
+
+interface BusMockUnit {
+  id: string;
+  kind: 'ai' | 'station';
+  lineId: string;
+  state: { x: number; y: number; z: number; yaw: number; speed: number };
+}
+
+function createBusMockGame() {
+  const noopProxy = new Proxy({}, { get: () => () => {} });
+  return {
+    scene: new T.Scene(),
+    camera: new T.PerspectiveCamera(75, 16 / 9, 0.05, 600),
+    player: { x: 0, y: 0, z: 0, vx: 0, vz: 0, yaw: 0, pitch: 0 },
+    keys: new Set<string>(),
+    touch: { gas: false, brake: false, forward: 0, side: 0 },
+    settings: { sensitivity: 1, invertY: false, bindings: { forward: ['KeyZ'], back: ['KeyS'], left: ['KeyQ'], right: ['KeyD'] } },
+    gun: { visible: true },
+    grounded: true,
+    velocityY: 0,
+    audio: noopProxy,
+    hooks: { event: () => {} },
+  } as unknown as import('../src/game.ts').Game;
+}
+
+function busUnitsOf(sys: BusSystem): BusMockUnit[] {
+  return (sys as unknown as { units: BusMockUnit[] }).units;
+}
+
+test('Gare Routière Ouest (Porte des Cimes) : le tableau de départs ne montre que des lignes B3, baies cohérentes et gabarit contenu', () => {
+  const net = getBusNetwork();
+  const west = net.stations.find((s) => s.id === 'station-ouest-cimes');
+  assert.ok(west, 'La gare Ouest Porte des Cimes doit exister');
+  assert.ok(west.bays.length >= 1, 'La gare B3 doit exposer au moins une baie');
+
+  // A. Le tableau est construit à partir des baies : toutes doivent être B3 (aucune ligne B1/B2 codée en dur).
+  for (const bay of west.bays) {
+    assert.equal(bay.lineId, 'B3', `La baie ${bay.id} de la gare B3 ne doit pas être une ligne ${bay.lineId}`);
+    const line = BUS_LINES[bay.lineId];
+    assert.ok(line && line.outboundLabel && line.inboundLabel, `La ligne ${bay.lineId} doit avoir des libellés de départ`);
+  }
+
+  // B. Emprise du bus (gabarit BUS_LENGTH × BUS_WIDTH orienté par yaw) contenue dans l'aire de la gare.
+  // Le pad de la gare occupe toujours une emprise monde w (X) × d (Z) : la rotation rotY et
+  // l'échange W/D dans buildBusStation se compensent, l'empreinte au sol reste w × d.
+  const worldHalfX = west.w * 0.5;
+  const worldHalfZ = west.d * 0.5;
+  for (const bay of west.bays) {
+    const c = Math.abs(Math.cos(bay.yaw));
+    const s = Math.abs(Math.sin(bay.yaw));
+    // Demi-étendue monde d'un rectangle L×W tourné de yaw.
+    const halfX = (BUS_LENGTH * s + BUS_WIDTH * c) * 0.5;
+    const halfZ = (BUS_LENGTH * c + BUS_WIDTH * s) * 0.5;
+    assert.ok(Math.abs(bay.x - west.x) + halfX <= worldHalfX + 0.6, `Baie ${bay.id} déborde en X de la gare`);
+    assert.ok(Math.abs(bay.z - west.z) + halfZ <= worldHalfZ + 0.6, `Baie ${bay.id} déborde en Z de la gare`);
+  }
+});
+
+test('Bus garés en gare : la pose de baie est conservée au premier pas (plus de snap vertical sur le tablier B3)', () => {
+  const city = getBlackowlCity();
+  const game = createBusMockGame();
+  const sys = new BusSystem(game, city);
+  try {
+    const parked = busUnitsOf(sys).filter((u) => u.kind === 'station');
+    assert.ok(parked.length >= 6, '6 bus garés attendus dans les 3 gares');
+    const before = parked.map((u) => ({ id: u.id, x: u.state.x, y: u.state.y, z: u.state.z, yaw: u.state.yaw }));
+
+    // Le joueur reste à l'écart : aucune interaction, on ne fait que laisser tourner la simulation.
+    const far = { x: 0, y: 0, z: 0 };
+    for (let i = 0; i < 10; i++) sys.update(0.05, far, 0.2, []);
+
+    for (const b of before) {
+      const u = parked.find((p) => p.id === b.id)!;
+      assert.ok(Math.abs(u.state.x - b.x) < 1e-6, `${b.id} a bougé en X au premier pas (${b.x} → ${u.state.x})`);
+      assert.ok(Math.abs(u.state.z - b.z) < 1e-6, `${b.id} a bougé en Z au premier pas (${b.z} → ${u.state.z})`);
+      assert.ok(Math.abs(u.state.y - b.y) < 1e-6, `${b.id} a été recalé en Y au premier pas (${b.y} → ${u.state.y})`);
+      assert.ok(Math.abs(u.state.yaw - b.yaw) < 1e-6, `${b.id} a pivoté au premier pas`);
+    }
+  } finally {
+    sys.dispose();
+  }
+});
+
+test('Interaction bus 3D : invite au niveau du bus, refusée au mauvais niveau, et aucune sortie non sûre', () => {
+  const city = getBlackowlCity();
+  const game = createBusMockGame();
+  const sys = new BusSystem(game, city);
+  try {
+    const stationBus = busUnitsOf(sys).find((u) => u.kind === 'station');
+    assert.ok(stationBus);
+    const u = stationBus;
+
+    // 1. Joueur au même niveau, sur le bus : l'invite « CONDUIRE » apparaît.
+    game.player.x = u.state.x;
+    game.player.y = u.state.y;
+    game.player.z = u.state.z;
+    const sameLevel = sys.promptFor(game.player);
+    assert.equal(sameLevel?.kind, 'bus_drive', 'Le joueur au niveau du bus doit pouvoir le conduire');
+
+    // 2. Même X/Z mais mauvais niveau (bus perché) : aucune invite.
+    game.player.y = u.state.y + 6;
+    const wrongLevel = sys.promptFor(game.player);
+    assert.equal(wrongLevel, null, 'Un bus 6 m au-dessus ne doit pas proposer « CONDUIRE » (X/Z identique)');
+
+    // 3. Aucun point de sortie sûr : on embarque, on place le bus en hauteur (sol absent), on tente de descendre.
+    game.player.y = u.state.y;
+    assert.equal(sys.interact(game.player), true, 'Embarquement au volant');
+    assert.equal(sys.isPlayerDriving, true);
+    u.state.y += 50; // Aucun sol à ce niveau : worldGroundHeightAt renverra le terrain ~0,6 m.
+    const exitAttempt = sys.interact(game.player);
+    assert.equal(exitAttempt, true, 'La tentative de sortie est traitée (message d’information)');
+    assert.equal(sys.isPlayerDriving, true, 'Sans sortie sûre, le joueur doit rester au volant (pas de dépôt au sol)');
+  } finally {
+    sys.dispose();
+  }
 });

@@ -380,7 +380,7 @@ export class VehicleController {
     const spot =
       exitCandidates(s, v.spec).find(
         (c) => Math.abs(c.x) < maxBound && Math.abs(c.z) < maxBound && !circleBlocked(c, 0.36, cols, terrainHeightAt(c.x, c.z) + 0.05, 1.6)
-      ) ?? exitCandidates(s, v.spec)[0];
+      ) ?? { x: s.x, z: s.z };
     this.driving = null;
     if (v.mesh.riderGroup) v.mesh.riderGroup.visible = false;
     if (v.mesh.kickstandGroup) v.mesh.kickstandGroup.visible = true;
@@ -425,6 +425,7 @@ export class VehicleController {
     const mats: T.Material[] = [];
     const mesh = buildTrafficVehicleMesh(c.variant, c.color, renderer.streetMats, geos, mats);
     if (mesh.riderGroup) mesh.riderGroup.visible = false;
+    if (mesh.driverGroup) mesh.driverGroup.visible = false;
     if (mesh.kickstandGroup) mesh.kickstandGroup.visible = true;
     this.root.add(mesh.group);
     const spec = vehicleSpecFor(c.variant);
@@ -505,7 +506,14 @@ export class VehicleController {
       if (v === this.driving || v.origin.kind === 'garage') continue;
       if (!oldest || v.idleSince < oldest.idleSince) oldest = v;
     }
-    if (oldest) this.returnToOrigin(oldest);
+    if (oldest) {
+      this.returnToOrigin(oldest);
+      return;
+    }
+    // Aucun véhicule abandonné à libérer : on force le retour d'un véhicule de
+    // garage non conduit pour ne pas laisser la flotte croître sans borne.
+    const garage = this.vehicles.find((v) => v !== this.driving && v.origin.kind === 'garage');
+    if (garage) this.returnToOrigin(garage);
   }
 
   private returnToOrigin(v: ManagedVehicle, disposePermanent = false): void {
@@ -605,9 +613,11 @@ export class VehicleController {
         amberBeacon: built.amberBeacon,
         hazardMat: built.hazardMat,
         riderGroup: built.riderGroup,
+        driverGroup: built.driverGroup,
         kickstandGroup: built.kickstandGroup,
         parts: built.parts,
       };
+      if (mesh.driverGroup) mesh.driverGroup.visible = false;
       this.root.add(mesh.group);
       const spec = personalVehicleSpec(catalog.id);
       const state = createVehicleState(bay.x, bay.z, bay.rotY, bay.y);
@@ -1035,6 +1045,7 @@ export class VehicleController {
       }
     });
     if (v.mesh.riderGroup) v.mesh.riderGroup.visible = false;
+    if (v.mesh.driverGroup) v.mesh.driverGroup.visible = false;
     v.mesh.group.visible = true;
     v.mesh.group.rotation.z += v.spec.kind === 'motorcycle' ? 1.18 : 0.09;
     v.mesh.group.position.y = s.y - 0.05;
@@ -1090,6 +1101,9 @@ export class VehicleController {
       }
     }
     if (m.riderGroup) m.riderGroup.visible = v === this.driving && v.health.condition !== 'destroyed';
+    // Conducteur PNJ visible pour un véhicule du trafic non conduit/garage ; masqué
+    // sinon (un véhicule restauré voyait son conducteur réapparaître puis disparaître).
+    if (m.driverGroup) m.driverGroup.visible = v !== this.driving && v.health.condition !== 'destroyed' && v.origin.kind !== 'garage';
     if (m.kickstandGroup) m.kickstandGroup.visible = v !== this.driving && v.health.condition !== 'destroyed';
     const braking = v.input.handbrake || (v.input.throttle < 0 && forwardSpeed(s) > 0.5);
     m.brakeMat.emissiveIntensity = braking ? 4.4 : 1.7;

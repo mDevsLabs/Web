@@ -6,7 +6,7 @@ import { buildingHeight, FLOOR_HEIGHT } from '../src/blackworld/buildings.ts';
 import { getBlackowlCity } from '../src/blackworld/city-generator.ts';
 import { HARBOR_BOUNDS } from '../src/blackworld/city-layout.ts';
 import { pickDialogueForNpc } from '../src/blackworld/dialogue-catalog.ts';
-import { BLACKOWL_SIZE, DISTRICT_IDS, DISTRICTS, districtAt, sampleAtmosphere } from '../src/blackworld/districts.ts';
+import { BLACKOWL_SIZE, DISTRICT_IDS, DISTRICTS, PERIMETER_BIOME_IDS, districtAt, sampleAtmosphere } from '../src/blackworld/districts.ts';
 import { evaluateNpcDecision } from '../src/blackworld/npc-disposition.ts';
 import {
   createBlackworldNpcVisual,
@@ -311,10 +311,13 @@ test('Plan urbain orthogonal strict : zéro route coupée par un trottoir/place,
   for (let i = 0; i < city.buildings.length; i++) {
     const b = city.buildings[i];
     if (b.x > 240 && b.z > 240) seBuildingsCount++;
+    // Noyau urbain : ±498 m. Les bâtiments des 4 biomes périphériques vivent au-delà, dans les 1 700 m du monde.
+    const inBiome = b.district !== undefined && PERIMETER_BIOME_IDS.includes(b.district);
+    const limit = inBiome ? BLACKOWL_SIZE / 2 - 2 : 498;
     assert.equal(
-      Math.abs(b.x) + b.w / 2 > 498 || Math.abs(b.z) + b.d / 2 > 498,
+      Math.abs(b.x) + b.w / 2 > limit || Math.abs(b.z) + b.d / 2 > limit,
       false,
-      `Bâtiment ${b.id} hors des limites de Blackowl`
+      `Bâtiment ${b.id} hors des limites de ${inBiome ? 'son biome' : 'Blackowl'}`
     );
     for (const r of city.roads) {
       assert.equal(rectOverlap(b, r, 0.05), false, `Bâtiment ${b.id} empiète sur une route`);

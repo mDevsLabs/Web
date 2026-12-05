@@ -23,6 +23,7 @@ import { Batch, geometries, material } from '../render/primitives.ts';
 import { snapShadowAnchor } from './shadow-snap.ts';
 import { SignAtlas } from '../render/sign-atlas.ts';
 import { applyTextureAnisotropy } from '../render/texture-filtering.ts';
+import { simplifyMaterials, disposeSimplifiedMaterials } from '../render/material-simplify.ts';
 import { createLodDither } from '../render/lod-dither.ts';
 import { collectTextures } from '../render/texture-warmup.ts';
 import {
@@ -58,7 +59,9 @@ import {
 import { computeBuildingSignPlacement } from './buildings-data.ts';
 import { chunkCoords, type BlackowlCityData, type ChunkContent } from './city-generator.ts';
 import { BLACKOWL_SIZE, CHUNK_SIZE, CITY_HALF, CITY_SIZE, districtAt, DISTRICTS, OWL_RADIUS, sampleAtmosphere } from './districts.ts';
-import { terrainHeightAt, waterLevelAt } from './terrain.ts';
+import { getMetroPortalCutouts } from './metro-layout.ts';
+import { getGroundCutouts, terrainHeightAt, waterLevelAt } from './terrain.ts';
+import { renderEastQuay } from './east-quay.ts';
 import {
   buildBiomeTerrainChunkGeometry,
   buildChunkWaterGeometry,
@@ -76,8 +79,12 @@ import {
 } from './landscape-decor.ts';
 import { chunkEdgeDistance, chunkTier, streamingLead } from './visual-lod.ts';
 import { AerialTrafficSystem, type AerialCallbacks } from './aerial-traffic.ts';
-import { renderRecreationZones } from './recreation-props.ts';
-import { renderDistrictFlavor } from './district-flavor.ts';
+import {
+  createRecreationMaterials,
+  renderRecreationZones,
+  type RecreationMaterials,
+} from './recreation-props.ts';
+import { renderDistrictFlavor, disposeDistrictFlavorMaterials } from './district-flavor.ts';
 import { RoadTrafficSystem, type TrafficCallbacks } from './road-traffic.ts';
 import { PLAYER_HOUSE_ID, PLAYER_HOUSE_LOT } from './player-house-layout.ts';
 import { PlayerHouseDynamicRig, type PlayerHouseVisualState } from './player-house-meshes.ts';
@@ -124,13 +131,13 @@ interface StreamedChunk {
 const LOD_SETTINGS: Record<Quality, { lod0: number; lod1: number; treeDist: number; particles: number }> = {
   ultra: { lod0: 102, lod1: 240, treeDist: 195, particles: 340 },
   balanced: { lod0: 84, lod1: 198, treeDist: 162, particles: 200 },
-  performance: { lod0: 66, lod1: 158, treeDist: 132, particles: 95 },
+  performance: { lod0: 44, lod1: 112, treeDist: 84, particles: 60 },
 };
 
 const LOD_SETTINGS_MOBILE: Record<Quality, { lod0: number; lod1: number; treeDist: number; particles: number }> = {
   ultra: { lod0: 76, lod1: 170, treeDist: 135, particles: 150 },
   balanced: { lod0: 62, lod1: 138, treeDist: 108, particles: 90 },
-  performance: { lod0: 48, lod1: 110, treeDist: 84, particles: 40 },
+  performance: { lod0: 34, lod1: 80, treeDist: 60, particles: 24 },
 };
 
 /** Étalonnage colorimétrique discret propre à chaque quartier (multiplicateur RVB post-traitement). */
@@ -166,6 +173,7 @@ export class BlackowlWorldRenderer {
   readonly buildingMats: BuildingMaterials;
   readonly streetMats: StreetMaterials;
   readonly landscapeMats: LandscapeMaterials;
+  readonly recreationMats: RecreationMaterials;
   readonly biomeTerrainMat: T.MeshStandardMaterial;
   readonly biomeWaterMat: T.ShaderMaterial;
   readonly biomeMats: BiomeRenderMaterials;
@@ -246,12 +254,36 @@ export class BlackowlWorldRenderer {
   constructor(
     readonly scene: T.Scene,
     readonly city: BlackowlCityData,
-    readonly mobile = false
+    readonly mobile = false,
+    readonly software = false
   ) {
     this.buildingMats = createBuildingMaterials();
     this.streetMats = createStreetMaterials();
     this.landscapeMats = createLandscapeMaterials();
+    this.applyMetroPortalDiscard(this.landscapeMats.gravel);
+    this.applyMetroPortalDiscard(this.landscapeMats.naturalStone);
+    this.applyMetroPortalDiscard(this.landscapeMats.rugBase);
+    this.applyMetroPortalDiscard(this.landscapeMats.rugAccent);
+    this.recreationMats = createRecreationMaterials();
+    for (const groundMat of [
+      this.recreationMats.grassA,
+      this.recreationMats.grassB,
+      this.recreationMats.lawn,
+      this.recreationMats.lineWhite,
+      this.recreationMats.courtBlue,
+      this.recreationMats.courtLightBlue,
+      this.recreationMats.courtClay,
+      this.recreationMats.courtGreen,
+      this.recreationMats.softMat,
+      this.recreationMats.sand,
+      this.recreationMats.concretePad,
+      this.recreationMats.stonePad,
+      this.recreationMats.courtWood,
+    ]) {
+      this.applyMetroPortalDiscard(groundMat);
+    }
     this.biomeTerrainMat = createBiomeTerrainMaterial();
+    this.applyMetroPortalDiscard(this.biomeTerrainMat);
     this.biomeWaterMat = createLakeWaterMaterial();
     this.biomeMats = createBiomeRenderMaterials();
     this.signAtlas = new SignAtlas(mobile);
@@ -274,6 +306,7 @@ export class BlackowlWorldRenderer {
       roughness: 0.78,
       metalness: 0.06,
     });
+    this.applyMetroPortalDiscard(this.plazaMat);
     this.ownedMaterials.push(this.plazaMat);
 
     // 1. Ciel & brouillard atmosphérique (pilotés en continu par sampleAtmosphere)
@@ -438,6 +471,55 @@ export class BlackowlWorldRenderer {
     this.streamAround({ x: -44, y: 0, z: 42 }, 9);
     scene.add(this.root);
     this.root.updateMatrixWorld(true);
+    // Rendu logiciel : matériaux PBR → Lambert (coût par fragment réduit).
+    if (this.software) simplifyMaterials(this.root);
+  }
+
+  /**
+   * Découpe proprement dans le shader de sol/place/trottoir/route/biome les trémies
+   * rectangulaires des bouches de Métro et les portails de tunnels alpins (vrai « trou noir » ouvert).
+   */
+  private applyMetroPortalDiscard(mat: T.MeshStandardMaterial): void {
+    // S'assure que le réseau métro est initialisé pour remplir les découpes
+    const metroCutouts = getMetroPortalCutouts();
+    const extraCutouts = getGroundCutouts();
+    const allCutouts: { x: number; z: number; w: number; d: number }[] = [];
+    const seen = new Set<string>();
+    for (const c of metroCutouts) {
+      const k = `${c.x.toFixed(1)}:${c.z.toFixed(1)}`;
+      if (!seen.has(k)) {
+        seen.add(k);
+        allCutouts.push(c);
+      }
+    }
+    for (const c of extraCutouts) {
+      const k = `${c.x.toFixed(1)}:${c.z.toFixed(1)}`;
+      if (!seen.has(k)) {
+        seen.add(k);
+        allCutouts.push(c);
+      }
+    }
+    if (!allCutouts.length) return;
+    const checks = allCutouts
+      .map(
+        (c) =>
+          `(abs(vMetroCutPos.x - (${c.x.toFixed(2)})) < ${(c.w * 0.5).toFixed(2)} && abs(vMetroCutPos.z - (${c.z.toFixed(2)})) < ${(c.d * 0.5).toFixed(2)})`
+      )
+      .join(' || ');
+    const prevCompile = mat.onBeforeCompile;
+    mat.onBeforeCompile = (shader, renderer) => {
+      prevCompile?.(shader, renderer);
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vMetroCutPos;')
+        .replace(
+          '#include <worldpos_vertex>',
+          '#include <worldpos_vertex>\nvMetroCutPos = (modelMatrix * vec4(transformed, 1.0)).xyz;'
+        );
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vMetroCutPos;')
+        .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\nif (${checks}) discard;`);
+    };
+    mat.customProgramCacheKey = () => `metro-cut-${allCutouts.length}`;
   }
 
   private buildBaseTerrainAndSkyline(): void {
@@ -462,6 +544,7 @@ export class BlackowlWorldRenderer {
       roughness: 0.9,
       metalness: 0.05,
     });
+    this.applyMetroPortalDiscard(baseMat);
     this.ownedMaterials.push(baseMat);
     const baseGeo = new T.PlaneGeometry(CITY_SIZE + 2, CITY_SIZE + 2);
     this.ownedGeometries.push(baseGeo);
@@ -490,6 +573,7 @@ export class BlackowlWorldRenderer {
         metalness,
         ...(emissive ? { emissive: new T.Color(emissive), emissiveIntensity } : {}),
       });
+      this.applyMetroPortalDiscard(m);
       this.ownedMaterials.push(m);
       return m;
     };
@@ -546,6 +630,7 @@ export class BlackowlWorldRenderer {
       clearcoatRoughness: 0.08,
       metalness: 0.06,
     });
+    this.applyMetroPortalDiscard(iceMat);
     this.ownedMaterials.push(iceMat);
     addPolarWedge(-90, -18, iceMat);
     // 4. Apex-Chantier [-18°, +54°] — dalles acier & béton industriel
@@ -638,6 +723,8 @@ export class BlackowlWorldRenderer {
     };
     const paintMat = decal(material(0xe3d28f, 0.05, 0.78));
     const whitePaint = decal(material(0xdfe6dc, 0.05, 0.8));
+    this.applyMetroPortalDiscard(roadMat);
+    this.applyMetroPortalDiscard(sidewalkMat);
     this.ownedMaterials.push(roadMat, sidewalkMat, paintMat, whitePaint);
     this.roadMat = roadMat;
 
@@ -823,10 +910,12 @@ export class BlackowlWorldRenderer {
     renderTrafficLights(content.trafficLights, b0, this.streetMats);
     renderRoundabouts(content.roundabouts, b0, b1, this.streetMats);
     renderUrbanProps(content.staticProps, content.plazas, b0, b1, this.streetMats, this.plazaMat);
-    renderRecreationZones(content.recreationZones, b0, b1, this.streetMats);
+    renderRecreationZones(content.recreationZones, b0, b1, this.streetMats, this.recreationMats);
     renderLandscapeChunk(content.landscape, b0, b1, this.landscapeMats);
     renderDistrictFlavor(content, b0);
     renderBiomePropsChunk(content.biomeProps, b0, b1, this.biomeMats);
+    // Quai pilote de Port-Aigue (tronçon Est) : décor visuel branché par chunk.
+    renderEastQuay(b0, b1, content.centerZ - CHUNK_SIZE / 2, content.centerZ + CHUNK_SIZE / 2);
 
     const biomeMeshes: T.Mesh[] = [];
     if (Math.abs(content.centerX) > CITY_HALF || Math.abs(content.centerZ) > CITY_HALF) {
@@ -1009,6 +1098,15 @@ export class BlackowlWorldRenderer {
     const textures = collectTextures([lod0, lod1, ...trees, ...lamps, ...biomeMeshes, ...(grassMesh ? [grassMesh] : [])]);
     for (const texture of textures) if (this.warmedTextures.has(texture)) textures.delete(texture);
     if (textures.size) this.pendingTextureWarmup.set(content.key, textures);
+    // Rendu logiciel : les nouveaux meshes du chunk passent en Lambert.
+    if (this.software) {
+      simplifyMaterials(lod0);
+      simplifyMaterials(lod1);
+      for (const t of trees) simplifyMaterials(t);
+      for (const l of lamps) simplifyMaterials(l);
+      if (grassMesh) simplifyMaterials(grassMesh);
+      for (const bm of biomeMeshes) simplifyMaterials(bm);
+    }
     return streamed;
   }
 
@@ -1019,10 +1117,14 @@ export class BlackowlWorldRenderer {
   rebuildChunkAt(x: number, z: number): void {
     const chunk = this.chunks.get(chunkCoords(x, z).key);
     if (!chunk) return;
-    const { tier, shadowOn } = chunk;
+    const { tier, shadowOn, detailWaitUntil, shaderWarmup } = chunk;
     this.disposeChunk(chunk);
     const fresh = this.buildChunk(chunk.content);
     fresh.tier = tier;
+    // Préserve l'état transitoire (sinon le rebuild synchrone en pleine frame
+    // provoquait un pop LOD d'une frame).
+    fresh.detailWaitUntil = detailWaitUntil;
+    fresh.shaderWarmup = shaderWarmup;
     if (tier) {
       fresh.lod0.visible = tier === 'detail';
       fresh.lod1.visible = tier === 'shell' || tier === 'far';
@@ -1190,16 +1292,19 @@ export class BlackowlWorldRenderer {
     // Accélère le chargement des chunks très proches (< 85 m) devant le joueur sans bloquer la frame
     const effectiveMaxBuilds = missing.length > 0 && missing[0].dist < 85 ? Math.max(maxBuildsPerFrame, 3) : maxBuildsPerFrame;
     const budgetStart = typeof performance !== 'undefined' ? performance.now() : 0;
+    // Budget par frame réduit en palier Performance : moins de chunks construits par
+    // frame, donc des FPS plus réguliers sur les appareils peu puissants.
+    const buildBudgetMs = this.quality === 'performance' ? 3 : 4.5;
     for (const item of missing) {
       if (built >= effectiveMaxBuilds) break;
-      // Budget ≈ 4,5 ms : garde des FPS stables tout en chargeant vite la vue proche
-      if (built > 0 && typeof performance !== 'undefined' && performance.now() - budgetStart > 4.5) break;
+      // Garde des FPS stables tout en chargeant vite la vue proche.
+      if (built > 0 && typeof performance !== 'undefined' && performance.now() - budgetStart > buildBudgetMs) break;
       this.buildChunk(item.content);
       built++;
     }
 
     const evictDist = cfg.lod1 + 125;
-    for (const chunk of [...this.chunks.values()]) {
+    for (const chunk of this.chunks.values()) {
       const dist = chunkEdgeDistance(playerPos.x, playerPos.z, chunk.content.centerX, chunk.content.centerZ);
       if (dist > evictDist) {
         this.disposeChunk(chunk);
@@ -1496,6 +1601,10 @@ export class BlackowlWorldRenderer {
     cameraDir?: { x: number; z: number }
   ): void {
     this.time += dt;
+    // Palier Performance : on coupe les systèmes purement visuels (trafic aérien,
+    // grues, bouées, micro-physique, vitres, halos de phares) qui ne portent aucun
+    // gameplay mais coûtent chaque frame sur un CPU.
+    const lite = this.quality === 'performance';
     this.sky.uniforms.time.value = this.time;
     this.waterMat.uniforms.time.value = this.time;
     if (this.gpsBeaconGroup.visible) {
@@ -1509,14 +1618,16 @@ export class BlackowlWorldRenderer {
     this.objectiveProps.update(dt);
 
     // Animation urbaine continue : trafic aérien, trafic routier, grues d'Apex, bouées portuaires
-    this.aerialTraffic.update(dt, playerPos, aerialCallbacks);
+    if (!lite) this.aerialTraffic.update(dt, playerPos, aerialCallbacks);
     this.roadTraffic.update(dt, playerPos, trafficCallbacks);
-    for (let i = 0; i < this.rotatingProps.length; i++) {
-      this.rotatingProps[i].rotation.y = Math.sin(this.time * 0.18 + i) * 0.9;
-    }
-    for (const b of this.buoys) {
-      b.mesh.position.y = b.baseY + Math.sin(this.time * 2.1 + b.phase) * 0.16;
-      b.mesh.rotation.z = Math.sin(this.time * 1.7 + b.phase) * 0.08;
+    if (!lite) {
+      for (let i = 0; i < this.rotatingProps.length; i++) {
+        this.rotatingProps[i].rotation.y = Math.sin(this.time * 0.18 + i) * 0.9;
+      }
+      for (const b of this.buoys) {
+        b.mesh.position.y = b.baseY + Math.sin(this.time * 2.1 + b.phase) * 0.16;
+        b.mesh.rotation.z = Math.sin(this.time * 1.7 + b.phase) * 0.08;
+      }
     }
 
     const focus = playerPos ?? { x: -44, y: 0, z: 42 };
@@ -1536,13 +1647,17 @@ export class BlackowlWorldRenderer {
     updateWindUniforms(this.time, wind.dirX, wind.dirZ, wind.strength);
     updateWaterUniforms(this.time, day);
     this.landscapeMats.setEveningFactor(eveningFactor);
-    this.ambientDynamics.update(dt, focus, wind, eveningFactor);
-    this.glassPanels.update(dt, focus);
-    const hlSources = [
-      ...this.roadTraffic.headlightSources(focus),
-      ...(this.vehicleHeadlightHook?.(focus) ?? []),
-    ];
-    this.vehicleLights.update(eveningFactor, hlSources);
+    if (!lite) {
+      this.ambientDynamics.update(dt, focus, wind, eveningFactor);
+      this.glassPanels.update(dt, focus);
+    }
+    if (!lite) {
+      const hlSources = [
+        ...this.roadTraffic.headlightSources(focus),
+        ...(this.vehicleHeadlightHook?.(focus) ?? []),
+      ];
+      this.vehicleLights.update(eveningFactor, hlSources);
+    }
 
     const duskGlow = Math.max(0, 1 - Math.abs(day - 0.5) * 3.2);
     const lightTintR = day + duskGlow * 0.25;
@@ -1670,8 +1785,11 @@ export class BlackowlWorldRenderer {
     this.buildingMats.dispose();
     this.streetMats.dispose();
     this.landscapeMats.dispose();
+    this.recreationMats.dispose();
     this.biomeTerrainMat.dispose();
     this.biomeWaterMat.dispose();
     this.biomeMats.dispose();
+    disposeDistrictFlavorMaterials();
+    disposeSimplifiedMaterials();
   }
 }

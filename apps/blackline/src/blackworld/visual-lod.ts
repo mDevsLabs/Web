@@ -121,6 +121,13 @@ export function chunkTier(
     if (d < lod1 * (1 - h)) return 'shell';
     return d <= lod1 * (1 + h * 4) ? 'far' : 'cull';
   }
+  if (previous === 'cull') {
+    // Hystérésis symétrique : un chunk éteint ne se rallume qu'en repassant sous
+    // la frontière réduite, sinon il clignote à la limite de portée.
+    if (d < lod0 * (1 - h)) return 'detail';
+    if (d < lod1 * (1 - h)) return 'shell';
+    return d <= lod1 * (1 + h * 4) ? 'far' : 'cull';
+  }
   if (d < lod0) return 'detail';
   if (d < lod1) return 'shell';
   return d <= lod1 * 1.4 ? 'far' : 'cull';

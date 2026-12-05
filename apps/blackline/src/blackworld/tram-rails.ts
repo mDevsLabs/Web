@@ -24,6 +24,7 @@ import {
   PLATFORM_LENGTH,
   projectPointOnTrack,
   RAIL_TOP_Y,
+  resolveSwitchMastPlacement,
   TRACK_GAUGE,
   TRACK_SPACING,
   TRAM_LINES,
@@ -31,11 +32,14 @@ import {
   type TramNetworkData,
   type TramTrack,
 } from './tram-layout.ts';
+import type { Box } from '../types.ts';
 import type { TramSignalAspect } from './tram-physics.ts';
 import type { SwitchRuntimeState } from './tram-switches.ts';
+import { terrainHeightAt } from './terrain.ts';
 
 export interface CatenaryPolePlacement {
   px: number;
+  py: number;
   pz: number;
   armX: number;
   armZ: number;
@@ -49,7 +53,7 @@ export interface CatenaryPolePlacement {
 
 /**
  * Calcule des emplacements de poteaux caténaires strictement à l'EXTÉRIEUR des deux voies,
- * avec vérification géométrique contre l'ensemble des rails T1/T2, dépôts, stations,
+ * avec vérification géométrique contre l'ensemble des rails T1/T2/T3, dépôts, stations,
  * carrefours et aiguillages (aucun poteau ne peut transpercer une rame).
  */
 export function computeCatenaryPolePlacements(network: TramNetworkData): CatenaryPolePlacement[] {
@@ -58,6 +62,8 @@ export function computeCatenaryPolePlacements(network: TramNetworkData): Catenar
     network.lines.T1.inbound,
     network.lines.T2.outbound,
     network.lines.T2.inbound,
+    network.lines.T3.outbound,
+    network.lines.T3.inbound,
     ...network.allDepots.flatMap((dp) => dp.sidings.map((sd) => sd.track)),
   ];
   const minTrackClearance = 2.25; // Demi-largeur rame (1,19 m) + rayon poteau (0,11 m) + marge 0,95 m
@@ -105,9 +111,12 @@ export function computeCatenaryPolePlacements(network: TramNetworkData): Catenar
       catenaryDist = 0;
 
       const mx = (a.x + b.x) * 0.5;
+      const my = (a.y + b.y) * 0.5;
       const mz = (a.z + b.z) * 0.5;
-      // Le tronc commun z = 0 est déjà équipé par la ligne T1 : éviter le doublon sur T2
+      if (a.gradeKind === 'tunnel' || a.gradeKind === 'underground') continue;
+      // Les troncs communs z = 0 (T1/T2) et z = -360 (T1/T3) sont déjà équipés par T1 : éviter les doublons
       if (line.id === 'T2' && Math.abs(mz) < 8 && mx >= -255 && mx <= 255) continue;
+      if (line.id === 'T3' && Math.abs(mz + 360) < 8 && mx >= -375 && mx <= -105) continue;
 
       const yaw = Math.atan2(dx, dz);
       const fx = dx / segLen;
@@ -132,6 +141,7 @@ export function computeCatenaryPolePlacements(network: TramNetworkData): Catenar
         if (isPositionClear(px, pz)) {
           placements.push({
             px,
+            py: my,
             pz,
             armX: mx + rx * cand.armCenter,
             armZ: mz + rz * cand.armCenter,
@@ -197,6 +207,8 @@ function makeCanvasTexture(
 
 export class TramInfrastructure {
   readonly root = new T.Group();
+  /** Garde-corps de viaduc et parois de tunnel, exposés aux collisions du jeu. */
+  readonly colliders: Box[] = [];
   private readonly ownedGeos: T.BufferGeometry[] = [];
   private readonly ownedMats: T.Material[] = [];
   private readonly ownedTex: T.Texture[] = [];
@@ -208,6 +220,10 @@ export class TramInfrastructure {
   constructor(private readonly network: TramNetworkData) {
     this.root.name = 'tram-infrastructure';
     this.buildAll();
+  }
+
+  getColliders(): Box[] {
+    return this.colliders;
   }
 
   private addMat<M extends T.Material>(m: M): M {
@@ -228,14 +244,17 @@ export class TramInfrastructure {
     const grooveMat = this.addMat(
       new T.MeshStandardMaterial({ color: 0x181d21, metalness: 0.35, roughness: 0.85 })
     );
+    const ballastMap = transitSurface('ballast', this.ownedTex);
+    const sleeperMap = transitSurface('sleeper', this.ownedTex);
+    const graniteMap = transitSurface('granite', this.ownedTex);
     const bedConcreteMat = this.addMat(
-      new T.MeshStandardMaterial({ color: 0x5c646a, metalness: 0.08, roughness: 0.88 })
+      new T.MeshStandardMaterial({ color: 0x767d82, ...(ballastMap ? { map: ballastMap } : {}), metalness: 0.08, roughness: 0.9 })
     );
     const bedGrassMat = this.addMat(
       new T.MeshStandardMaterial({ color: 0x456e43, metalness: 0.04, roughness: 0.92 })
     );
     const sleeperMat = this.addMat(
-      new T.MeshStandardMaterial({ color: 0x4d433a, metalness: 0.06, roughness: 0.9 })
+      new T.MeshStandardMaterial({ color: 0x6b5d50, ...(sleeperMap ? { map: sleeperMap } : {}), metalness: 0.06, roughness: 0.88 })
     );
     const poleMat = this.addMat(
       new T.MeshStandardMaterial({ color: 0x2c353c, metalness: 0.65, roughness: 0.38 })
@@ -247,7 +266,7 @@ export class TramInfrastructure {
       new T.MeshStandardMaterial({ color: 0x628091, metalness: 0.15, roughness: 0.3 })
     );
     const platformDeckMat = this.addMat(
-      new T.MeshStandardMaterial({ color: 0x9fa8ad, metalness: 0.08, roughness: 0.78 })
+      new T.MeshStandardMaterial({ color: 0xb2babf, ...(graniteMap ? { map: graniteMap } : {}), metalness: 0.08, roughness: 0.78 })
     );
     const platformCurbMat = this.addMat(
       new T.MeshStandardMaterial({ color: 0x444c52, metalness: 0.15, roughness: 0.75 })
@@ -264,7 +283,11 @@ export class TramInfrastructure {
     const amberAccentMat = this.addMat(
       new T.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.25, roughness: 0.38 })
     );
-    const accentForLine = (lineId: TramLineId) => (lineId === 'T2' ? amberAccentMat : redAccentMat);
+    const cyanAccentMat = this.addMat(
+      new T.MeshStandardMaterial({ color: 0x06b6d4, metalness: 0.25, roughness: 0.38 })
+    );
+    const accentForLine = (lineId: TramLineId) =>
+      lineId === 'T2' ? amberAccentMat : lineId === 'T3' ? cyanAccentMat : redAccentMat;
     const glassMat = this.addMat(
       new T.MeshPhysicalMaterial({
         color: 0x8cc3d9,
@@ -286,29 +309,163 @@ export class TramInfrastructure {
     );
     this.stationLampMats.push(stationLedMat);
 
-    // ── 1. VOIES FERRÉES (DOUBLE VOIE PRINCIPALE + 4 VOIES DE DÉPÔT) ──
+    // ── 1. VOIES FERRÉES (DOUBLE VOIE PRINCIPALE T1/T2/T3 + VOIES DE DÉPÔT + VIADUCS & TUNNELS 3D) ──
     const halfGauge = TRACK_GAUGE / 2;
+    const tunnelConcreteMat = this.addMat(
+      new T.MeshStandardMaterial({ color: 0x464e54, roughness: 0.9, metalness: 0.06 })
+    );
     const renderTrack = (track: TramTrack, withSleepers: boolean, withCatenary: boolean) => {
       const pts = track.points;
       let catenaryDist = 0;
       let sleeperDist = 0;
+      let pierDist = 0;
+      let tunnelLampDist = 0;
 
       for (let i = 0; i < pts.length - 1; i++) {
         const a = pts[i];
         const b = pts[i + 1];
         const dx = b.x - a.x;
+        const dy = b.y - a.y;
         const dz = b.z - a.z;
         const segLen = Math.hypot(dx, dz);
         if (segLen < 0.05) continue;
 
         const mx = (a.x + b.x) * 0.5;
+        const my = (a.y + b.y) * 0.5;
         const mz = (a.z + b.z) * 0.5;
         const yaw = Math.atan2(dx, dz);
+        const pitch = Math.atan2(dy, segLen);
+        const seg3DLen = Math.hypot(segLen, dy);
         const fx = dx / segLen;
         const fz = dz / segLen;
         const rx = -fz;
         const rz = fx;
-        const overlapLen = segLen + 0.08;
+        const overlapLen = seg3DLen + 0.1;
+
+        const is3DSlope = Math.abs(pitch) > 0.0025 || Math.abs(my) > 0.03 || a.gradeKind !== 'surface';
+        if (is3DSlope) {
+          const segGrp = new T.Group();
+          segGrp.position.set(mx, my, mz);
+          segGrp.rotation.order = 'YXZ';
+          segGrp.rotation.set(-pitch, yaw, 0);
+
+          const isElevated = a.gradeKind === 'viaduct' || a.gradeKind === 'bridge';
+          const bedH = isElevated ? 0.36 : 0.08;
+          const bedMesh = new T.Mesh(
+            this.addGeo(new T.BoxGeometry(isElevated ? 2.55 : 2.2, bedH, overlapLen)),
+            isElevated ? platformCurbMat : bedConcreteMat
+          );
+          bedMesh.position.set(0, -bedH * 0.5 + 0.015, 0);
+          bedMesh.receiveShadow = true;
+          segGrp.add(bedMesh);
+
+          for (const side of [-1, 1] as const) {
+            const rMesh = new T.Mesh(
+              this.addGeo(new T.BoxGeometry(0.068, 0.036, overlapLen)),
+              steelRailMat
+            );
+            rMesh.position.set(side * halfGauge, RAIL_TOP_Y - 0.018, 0);
+            segGrp.add(rMesh);
+          }
+
+          if (withCatenary) {
+            const wireMesh = new T.Mesh(
+              this.addGeo(new T.BoxGeometry(0.026, 0.026, overlapLen)),
+              wireMat
+            );
+            wireMesh.position.set(0, CATENARY_Y, 0);
+            segGrp.add(wireMesh);
+          }
+
+          // Garde-corps latéral sur viaduc / pont ferroviaire
+          if (isElevated) {
+            const guardGeo = this.addGeo(new T.BoxGeometry(0.12, 0.95, overlapLen));
+            const outerSide = track.direction === 'outbound' ? 1 : -1;
+            const guard = new T.Mesh(guardGeo, poleMat);
+            guard.position.set(outerSide * 1.24, 0.48, 0);
+            segGrp.add(guard);
+            const gx = mx + Math.cos(yaw) * outerSide * 1.24;
+            const gz = mz - Math.sin(yaw) * outerSide * 1.24;
+            this.colliders.push({
+              x: gx,
+              y: my + 0.48,
+              z: gz,
+              w: 0.12,
+              d: overlapLen,
+              h: 0.95,
+              rotY: yaw,
+              obb: true,
+              solid: true,
+            });
+          }
+
+          // Voûte & éclairage de tunnel ferroviaire alpin (ex. sous les pistes de luge)
+          if (a.gradeKind === 'tunnel' && track.direction === 'outbound') {
+            // Tube centré entre les DEUX voies (l'inbound est à +TRACK_SPACING) :
+            // l'ancien profil -4,35/+1,55 laissait la voie retour hors du tunnel.
+            const tunnelCenter = TRACK_SPACING * 0.5;
+            // Tranchée ouverte pour les tronçons faiblement enterrés : une voûte de 5,6 m
+            // dépasserait de la montagne. Les tunnels profonds gardent leur voûte complète.
+            const depth = terrainHeightAt(mx, mz) - my;
+            // La voûte T3 culmine à 5,8 m : en dessous, une voûte dépasserait de la montagne.
+            const openCut = depth < 5.8;
+            const wallH = openCut ? Math.max(1.0, Math.min(2.6, depth + 1.0)) : 5.6;
+            const wallGeo = this.addGeo(new T.BoxGeometry(0.42, wallH, overlapLen + 0.12));
+            const leftW = new T.Mesh(wallGeo, tunnelConcreteMat);
+            leftW.position.set(-1.55, wallH * 0.5 - 0.05, 0);
+            const rightW = new T.Mesh(wallGeo, tunnelConcreteMat);
+            rightW.position.set(TRACK_SPACING + 1.55, wallH * 0.5 - 0.05, 0);
+            segGrp.add(leftW, rightW);
+            if (!openCut) {
+              const roofM = new T.Mesh(
+                this.addGeo(new T.BoxGeometry(6.35, 0.45, overlapLen + 0.12)),
+                tunnelConcreteMat
+              );
+              roofM.position.set(tunnelCenter, 5.55, 0);
+              segGrp.add(roofM);
+            }
+
+            const cosYaw = Math.cos(yaw);
+            const sinYaw = Math.sin(yaw);
+            for (const localX of [-1.55, TRACK_SPACING + 1.55]) {
+              this.colliders.push({
+                x: mx + cosYaw * localX,
+                y: my - 0.05,
+                z: mz - sinYaw * localX,
+                w: 0.42,
+                d: overlapLen + 0.12,
+                h: wallH,
+                rotY: yaw,
+                obb: true,
+                solid: true,
+              });
+            }
+
+            if (!openCut) {
+              tunnelLampDist += segLen;
+              if (tunnelLampDist >= 14) {
+                tunnelLampDist = 0;
+                const lamp = new T.Mesh(this.addGeo(new T.BoxGeometry(2.2, 0.07, 0.4)), stationLedMat);
+                lamp.position.set(tunnelCenter, 5.26, 0);
+                segGrp.add(lamp);
+              }
+            }
+          }
+
+          this.root.add(segGrp);
+
+          // Piles de viaduc ancrées jusqu'au terrain naturel
+          if (isElevated && track.direction === 'outbound') {
+            pierDist += segLen;
+            if (pierDist >= 18) {
+              pierDist = 0;
+              const gY = terrainHeightAt(mx, mz);
+              const pierH = Math.max(0.8, my - gY + 0.5);
+              batch.box(1.1, pierH, 1.1, mx - rx * 1.5, gY + pierH * 0.5 - 0.3, mz - rz * 1.5, platformCurbMat, yaw);
+            }
+          }
+          continue;
+        }
 
         // Plateforme tramway encastrée (gazonnée dans le quartier Sylva pour le réalisme)
         const isSylvaGrass = !withSleepers && mx < -80 && mz < -330;
@@ -317,7 +474,7 @@ export class TramInfrastructure {
           0.022,
           overlapLen,
           mx,
-          0.004,
+          my + 0.004,
           mz,
           isSylvaGrass ? bedGrassMat : bedConcreteMat,
           yaw
@@ -327,29 +484,29 @@ export class TramInfrastructure {
         for (const side of [-1, 1] as const) {
           const rOff = side * halfGauge;
           const gOff = side * (halfGauge - 0.048);
-          batch.box(0.068, 0.036, overlapLen, mx + rx * rOff, RAIL_TOP_Y - 0.018, mz + rz * rOff, steelRailMat, yaw);
-          batch.box(0.044, 0.030, overlapLen, mx + rx * gOff, RAIL_TOP_Y - 0.021, mz + rz * gOff, grooveMat, yaw);
+          batch.box(0.068, 0.036, overlapLen, mx + rx * rOff, my + RAIL_TOP_Y - 0.018, mz + rz * rOff, steelRailMat, yaw);
+          batch.box(0.044, 0.030, overlapLen, mx + rx * gOff, my + RAIL_TOP_Y - 0.021, mz + rz * gOff, grooveMat, yaw);
         }
 
-        // Traverses ferroviaires dans les gares / aiguillages de dépôt
-        if (withSleepers) {
+        // Traverses ferroviaires texturées dans les gares / dépôts / sections hors-ville
+        if (withSleepers || Math.abs(mx) > 498 || Math.abs(mz) > 498) {
           sleeperDist += segLen;
           if (sleeperDist >= 0.95) {
             sleeperDist = 0;
-            batch.box(2.15, 0.024, 0.22, mx, 0.018, mz, sleeperMat, yaw);
+            batch.box(2.15, 0.024, 0.22, mx, my + 0.018, mz, sleeperMat, yaw);
           }
         }
 
         // Fil de contact caténaire (y = CATENARY_Y = 5.15 m) + câble porteur
         if (withCatenary) {
-          batch.box(0.026, 0.026, overlapLen, mx, CATENARY_Y, mz, wireMat, yaw);
-          batch.box(0.02, 0.02, overlapLen, mx, CATENARY_Y + 0.52, mz, wireMat, yaw);
+          batch.box(0.026, 0.026, overlapLen, mx, my + CATENARY_Y, mz, wireMat, yaw);
+          batch.box(0.02, 0.02, overlapLen, mx, my + CATENARY_Y + 0.52, mz, wireMat, yaw);
 
           catenaryDist += segLen;
           if (catenaryDist >= 34) {
             catenaryDist = 0;
             // Pendule vertical entre câble porteur et fil de contact
-            batch.box(0.014, 0.52, 0.014, mx, CATENARY_Y + 0.26, mz, wireMat, yaw);
+            batch.box(0.014, 0.52, 0.014, mx, my + CATENARY_Y + 0.26, mz, wireMat, yaw);
           }
         }
       }
@@ -366,38 +523,43 @@ export class TramInfrastructure {
       }
     }
 
-    // Poteaux caténaires validés strictement à l'extérieur des gabarits ferroviaires T1 & T2
+    // Poteaux caténaires validés strictement à l'extérieur des gabarits ferroviaires T1, T2 & T3
     for (const pole of computeCatenaryPolePlacements(this.network)) {
-      batch.cylinder(0.11, 6.2, pole.px, 3.1, pole.pz, poleMat, 0, 0, 8, 0.085);
-      batch.box(pole.armSpan, 0.08, 0.08, pole.armX, CATENARY_Y + 0.56, pole.armZ, poleMat, pole.yaw);
-      batch.box(0.06, 0.45, 0.06, pole.ins1X, CATENARY_Y + 0.34, pole.ins1Z, insulatorMat, pole.yaw);
-      batch.box(0.06, 0.45, 0.06, pole.ins2X, CATENARY_Y + 0.34, pole.ins2Z, insulatorMat, pole.yaw);
+      batch.cylinder(0.11, 6.2, pole.px, pole.py + 3.1, pole.pz, poleMat, 0, 0, 8, 0.085);
+      batch.box(pole.armSpan, 0.08, 0.08, pole.armX, pole.py + CATENARY_Y + 0.56, pole.armZ, poleMat, pole.yaw);
+      batch.box(0.06, 0.45, 0.06, pole.ins1X, pole.py + CATENARY_Y + 0.34, pole.ins1Z, insulatorMat, pole.yaw);
+      batch.box(0.06, 0.45, 0.06, pole.ins2X, pole.py + CATENARY_Y + 0.34, pole.ins2Z, insulatorMat, pole.yaw);
     }
 
-    // ── 2. 20 ARRÊTS DE TRAMWAY T1 & T2 (QUAIS DE 24,0 M = LONGUEUR EXACTE D'UNE RAME) ──
+    // ── 2. ARRÊTS DE TRAMWAY T1, T2 & T3 (QUAIS DE 24,0 M CALÉS À L'ALTITUDE LOCALE & ROTATION EXACTE) ──
     for (const st of this.network.allStops) {
       const lineAccentMat = accentForLine(st.lineId);
       for (const pl of st.platforms) {
         const isX = st.axis === 'x';
-        const yaw = isX ? 0 : Math.PI / 2;
+        const ry = pl.rotY ?? 0;
+        const tanX = pl.tangentX ?? (isX ? 1 : 0);
+        const tanZ = pl.tangentZ ?? (isX ? 0 : 1);
+        const boardYaw = ry ? (isX ? ry : ry + Math.PI / 2) : isX ? 0 : Math.PI / 2;
+        const py = pl.y ?? 0;
 
-        // Quai surélevé (top = PLATFORM_HEIGHT = 0.34 m) + bordure foncée
-        batch.box(pl.w, PLATFORM_HEIGHT, pl.d, pl.x, PLATFORM_HEIGHT / 2, pl.z, platformDeckMat);
-        batch.box(pl.w + 0.06, 0.10, pl.d + 0.06, pl.x, 0.05, pl.z, platformCurbMat);
+        // Quai surélevé (top = py + PLATFORM_HEIGHT) + bordure foncée
+        batch.box(pl.w, PLATFORM_HEIGHT, pl.d, pl.x, py + PLATFORM_HEIGHT / 2, pl.z, platformDeckMat, ry);
+        batch.box(pl.w + 0.06, 0.10, pl.d + 0.06, pl.x, py + 0.05, pl.z, platformCurbMat, ry);
 
         // Rampes d'accès PMR aux deux extrémités (pente douce marchable)
         const halfLen = PLATFORM_LENGTH / 2;
         for (const endSign of [-1, 1] as const) {
-          const rx = isX ? pl.x + endSign * (halfLen + 0.9) : pl.x;
-          const rz = isX ? pl.z : pl.z + endSign * (halfLen + 0.9);
+          const rx = pl.x + endSign * (halfLen + 0.9) * tanX;
+          const rz = pl.z + endSign * (halfLen + 0.9) * tanZ;
           batch.box(
             isX ? 1.85 : pl.w,
             PLATFORM_HEIGHT * 0.5,
             isX ? pl.d : 1.85,
             rx,
-            PLATFORM_HEIGHT * 0.25,
+            py + PLATFORM_HEIGHT * 0.25,
             rz,
-            platformDeckMat
+            platformDeckMat,
+            ry
           );
         }
 
@@ -410,107 +572,117 @@ export class TramInfrastructure {
           0.012,
           isX ? 0.24 : PLATFORM_LENGTH - 0.4,
           edgeX,
-          PLATFORM_HEIGHT + 0.008,
+          py + PLATFORM_HEIGHT + 0.008,
           edgeZ,
-          tactileYellowMat, 0, 0, true
+          tactileYellowMat,
+          ry,
+          0,
+          true
         );
 
-        // Abri voyageurs moderne (sauf dans les 2 gares déjà couvertes par la grande verrière)
+        // Abri voyageurs moderne (sauf dans les gares déjà couvertes par la grande verrière)
         const backShift = -(st.platformWidth / 2 - 0.22);
         const backX = pl.x + pl.faceX * backShift;
         const backZ = pl.z + pl.faceZ * backShift;
         if (!st.isTerminus) {
           const canopyLen = 13.5;
           const canopyH = 2.75;
-          // 4 piliers acier + auvent vitré + bandeau rouge T1 + éclairage LED
           for (const off of [-5.8, -1.9, 1.9, 5.8]) {
-            const px = backX + (isX ? off : 0);
-            const pz = backZ + (isX ? 0 : off);
-            batch.box(0.11, canopyH, 0.11, px, PLATFORM_HEIGHT + canopyH / 2, pz, poleMat);
+            const px = backX + off * tanX;
+            const pz = backZ + off * tanZ;
+            batch.box(0.11, canopyH, 0.11, px, py + PLATFORM_HEIGHT + canopyH / 2, pz, poleMat, ry);
           }
-          // Fond vitré coupe-vent
           batch.box(
             isX ? canopyLen - 1.2 : 0.06,
             2.15,
             isX ? 0.06 : canopyLen - 1.2,
             backX,
-            PLATFORM_HEIGHT + 1.25,
+            py + PLATFORM_HEIGHT + 1.25,
             backZ,
-            glassMat
+            glassMat,
+            ry
           );
-          // Toit de l'abri
           batch.box(
             isX ? canopyLen : st.platformWidth - 0.15,
             0.12,
             isX ? st.platformWidth - 0.15 : canopyLen,
             pl.x,
-            PLATFORM_HEIGHT + canopyH,
+            py + PLATFORM_HEIGHT + canopyH,
             pl.z,
-            poleMat
+            poleMat,
+            ry
           );
           batch.box(
             isX ? canopyLen + 0.06 : 0.08,
             0.16,
             isX ? 0.08 : canopyLen + 0.06,
             pl.x + pl.faceX * (st.platformWidth / 2 - 0.1),
-            PLATFORM_HEIGHT + canopyH + 0.02,
+            py + PLATFORM_HEIGHT + canopyH + 0.02,
             pl.z + pl.faceZ * (st.platformWidth / 2 - 0.1),
-            lineAccentMat
+            lineAccentMat,
+            ry
           );
-          // Bandeau LED lumineux sous l'auvent
           batch.box(
             isX ? canopyLen - 1.5 : 0.16,
             0.04,
             isX ? 0.16 : canopyLen - 1.5,
             pl.x,
-            PLATFORM_HEIGHT + canopyH - 0.08,
+            py + PLATFORM_HEIGHT + canopyH - 0.08,
             pl.z,
-            stationLedMat
+            stationLedMat,
+            ry
           );
         }
 
-        // 2 bancs de quai + poubelle + distributeur de tickets + totem d'information T1
+        // 2 bancs de quai + corbeille + distributeur de tickets + totem d'information
         const benchOffShift = -(st.platformWidth / 2 - 0.56);
         for (const off of [-3.4, 3.4]) {
-          const bx = pl.x + pl.faceX * benchOffShift + (isX ? off : 0);
-          const bz = pl.z + pl.faceZ * benchOffShift + (isX ? 0 : off);
-          batch.box(isX ? 2.1 : 0.48, 0.07, isX ? 0.48 : 2.1, bx, PLATFORM_HEIGHT + 0.46, bz, woodMat);
-          batch.box(isX ? 1.85 : 0.36, 0.42, isX ? 0.36 : 1.85, bx, PLATFORM_HEIGHT + 0.21, bz, poleMat);
+          const bx = pl.x + pl.faceX * benchOffShift + off * tanX;
+          const bz = pl.z + pl.faceZ * benchOffShift + off * tanZ;
+          batch.box(isX ? 2.1 : 0.48, 0.07, isX ? 0.48 : 2.1, bx, py + PLATFORM_HEIGHT + 0.46, bz, woodMat, ry);
+          batch.box(isX ? 1.85 : 0.36, 0.42, isX ? 0.36 : 1.85, bx, py + PLATFORM_HEIGHT + 0.21, bz, poleMat, ry);
         }
 
-        // Distributeur automatique de titres (borne bleu/rouge en bout de quai)
-        const tx = pl.x + pl.faceX * benchOffShift + (isX ? -8.6 : 0);
-        const tz = pl.z + pl.faceZ * benchOffShift + (isX ? 0 : -8.6);
-        batch.box(isX ? 0.85 : 0.55, 1.92, isX ? 0.55 : 0.85, tx, PLATFORM_HEIGHT + 0.96, tz, poleMat);
+        // Corbeille de quai
+        const binX = pl.x + pl.faceX * benchOffShift + 6.2 * tanX;
+        const binZ = pl.z + pl.faceZ * benchOffShift + 6.2 * tanZ;
+        batch.cylinder(0.18, 0.72, binX, py + PLATFORM_HEIGHT + 0.36, binZ, poleMat, 0, 0, 8);
+
+        // Distributeur automatique de titres
+        const tx = pl.x + pl.faceX * benchOffShift - 8.6 * tanX;
+        const tz = pl.z + pl.faceZ * benchOffShift - 8.6 * tanZ;
+        batch.box(isX ? 0.85 : 0.55, 1.92, isX ? 0.55 : 0.85, tx, py + PLATFORM_HEIGHT + 0.96, tz, poleMat, ry);
         batch.box(
           isX ? 0.72 : 0.06,
           0.42,
           isX ? 0.06 : 0.72,
           tx + pl.faceX * 0.28,
-          PLATFORM_HEIGHT + 1.38,
+          py + PLATFORM_HEIGHT + 1.38,
           tz + pl.faceZ * 0.28,
-          stationLedMat
+          stationLedMat,
+          ry
         );
-        batch.box(isX ? 0.88 : 0.58, 0.18, isX ? 0.58 : 0.88, tx, PLATFORM_HEIGHT + 1.98, tz, lineAccentMat);
+        batch.box(isX ? 0.88 : 0.58, 0.18, isX ? 0.58 : 0.88, tx, py + PLATFORM_HEIGHT + 1.98, tz, lineAccentMat, ry);
 
-        // Totem lumineux d'arrêt avec nom de station lisible (Canvas texture)
-        const totX = pl.x + pl.faceX * benchOffShift + (isX ? 8.8 : 0);
-        const totZ = pl.z + pl.faceZ * benchOffShift + (isX ? 0 : 8.8);
-        batch.box(0.24, 3.1, 0.24, totX, PLATFORM_HEIGHT + 1.55, totZ, poleMat);
-        batch.box(0.28, 0.34, 0.28, totX, PLATFORM_HEIGHT + 3.05, totZ, lineAccentMat);
-        this.addStationBoard(st.lineId, st.shortName, totX, PLATFORM_HEIGHT + 2.38, totZ, yaw);
+        // Totem lumineux d'arrêt avec nom de station lisible
+        const totX = pl.x + pl.faceX * benchOffShift + 8.8 * tanX;
+        const totZ = pl.z + pl.faceZ * benchOffShift + 8.8 * tanZ;
+        batch.box(0.24, 3.1, 0.24, totX, py + PLATFORM_HEIGHT + 1.55, totZ, poleMat, ry);
+        batch.box(0.28, 0.34, 0.28, totX, py + PLATFORM_HEIGHT + 3.05, totZ, lineAccentMat, ry);
+        this.addStationBoard(st.lineId, st.shortName, totX, py + PLATFORM_HEIGHT + 2.38, totZ, boardYaw);
       }
     }
 
-    // ── 3. LES 4 GRANDES GARES TERMINUS T1 & T2 (HALLES COUVERTES + BUTOIRS + PANNEAUX) ──
+    // ── 3. LES 5 GRANDES GARES TERMINUS T1, T2 & T3 (HALLES COUVERTES + BUTOIRS + PANNEAUX) ──
     for (const dp of this.network.allDepots) {
       const dpAccentMat = accentForLine(dp.lineId);
       const hallW = dp.w;
       const hallD = dp.d;
       const roofH = 6.9;
+      const dy = dp.y ?? 0;
 
       // Dalle de gare et trottoirs de service
-      batch.box(hallW, 0.03, hallD, dp.x, 0.008, dp.z, platformCurbMat);
+      batch.box(hallW, 0.06, hallD, dp.x, dy + 0.008, dp.z, platformCurbMat);
 
       // Portiques métalliques en arche tous les 12 m
       const halfW = hallW / 2 - 2;
@@ -518,31 +690,28 @@ export class TramInfrastructure {
         const px = dp.x + ox;
         for (const side of [-1, 1] as const) {
           const pz = dp.z + side * (hallD / 2 - 0.35);
-          batch.box(0.42, roofH, 0.42, px, roofH / 2, pz, poleMat);
+          batch.box(0.42, roofH, 0.42, px, dy + roofH / 2, pz, poleMat);
         }
-        // Poutre transversale supérieure + ferme triangulée
-        batch.box(0.36, 0.45, hallD, px, roofH, dp.z, poleMat);
-        batch.box(0.22, 0.32, hallD * 0.65, px, roofH + 0.55, dp.z, poleMat);
+        batch.box(0.36, 0.45, hallD, px, dy + roofH, dp.z, poleMat);
+        batch.box(0.22, 0.32, hallD * 0.65, px, dy + roofH + 0.55, dp.z, poleMat);
       }
 
-      // Grande verrière transparente + bandeaux latéraux aux couleurs de la ligne + néons de halle
-      batch.box(hallW, 0.14, hallD - 1.2, dp.x, roofH + 0.45, dp.z, glassMat);
+      batch.box(hallW, 0.14, hallD - 1.2, dp.x, dy + roofH + 0.45, dp.z, glassMat);
       for (const side of [-1, 1] as const) {
-        batch.box(hallW + 0.2, 0.46, 0.24, dp.x, roofH + 0.1, dp.z + side * (hallD / 2), dpAccentMat);
-        batch.box(hallW - 6, 0.08, 0.22, dp.x, roofH - 0.32, dp.z + side * 4.1, stationLedMat);
+        batch.box(hallW + 0.2, 0.46, 0.24, dp.x, dy + roofH + 0.1, dp.z + side * (hallD / 2), dpAccentMat);
+        batch.box(hallW - 6, 0.08, 0.22, dp.x, dy + roofH - 0.32, dp.z + side * 4.1, stationLedMat);
       }
 
-      // Fronton d'entrée de gare (enseigne géante côté ligne principale)
       const faceSign = dp.x < 0 ? 1 : -1;
       const frontX = dp.x + faceSign * (hallW / 2);
-      batch.box(0.35, 1.35, hallD + 0.4, frontX, roofH + 0.2, dp.z, poleMat);
-      this.addDepotBanner(dp.lineId, dp.name, frontX + faceSign * 0.24, roofH + 0.2, dp.z, faceSign > 0 ? Math.PI / 2 : -Math.PI / 2);
+      batch.box(0.35, 1.35, hallD + 0.4, frontX, dy + roofH + 0.2, dp.z, poleMat);
+      this.addDepotBanner(dp.lineId, dp.name, frontX + faceSign * 0.24, dy + roofH + 0.2, dp.z, faceSign > 0 ? Math.PI / 2 : -Math.PI / 2);
 
-      // Butoirs ferroviaires hydrauliques au bout de chaque voie de dépôt
       for (const sd of dp.sidings) {
-        batch.box(0.45, 0.95, 1.75, sd.bufferX, 0.5, sd.bufferZ, dpAccentMat);
-        batch.box(0.55, 0.22, 1.82, sd.bufferX, 0.88, sd.bufferZ, whitePaintMat);
-        batch.box(0.85, 0.22, 1.4, sd.bufferX - faceSign * 0.35, 0.15, sd.bufferZ, poleMat);
+        const sy = sd.bufferY ?? dy;
+        batch.box(0.45, 0.95, 1.75, sd.bufferX, sy + 0.5, sd.bufferZ, dpAccentMat);
+        batch.box(0.55, 0.22, 1.82, sd.bufferX, sy + 0.88, sd.bufferZ, whitePaintMat);
+        batch.box(0.85, 0.22, 1.4, sd.bufferX - faceSign * 0.35, sy + 0.15, sd.bufferZ, poleMat);
       }
     }
 
@@ -583,8 +752,9 @@ export class TramInfrastructure {
       const redLeftMats: T.MeshStandardMaterial[] = [];
       const redRightMats: T.MeshStandardMaterial[] = [];
       for (const side of [-1, 1] as const) {
-        const mx = isX ? cr.x + side * (cr.crossRoadHalfW + 1.1) : cr.x + side * (cr.tramRoadHalfW + 1.4);
-        const mz = isX ? cr.z + side * (cr.tramRoadHalfW + 1.4) : cr.z + side * (cr.crossRoadHalfW + 1.1);
+        const extra = cr.x === -120 && cr.z === -360 && side === -1 ? 1.5 : 0;
+        const mx = isX ? cr.x + side * (cr.crossRoadHalfW + 1.1 + extra) : cr.x + side * (cr.tramRoadHalfW + 1.4 + extra);
+        const mz = isX ? cr.z + side * (cr.tramRoadHalfW + 1.4 + extra) : cr.z + side * (cr.crossRoadHalfW + 1.1 + extra);
         batch.cylinder(0.08, 4.1, mx, 2.05, mz, poleMat, 0, 0, 8);
         // Croix de Saint-André rouge et blanche
         const crossRot = isX ? 0 : Math.PI / 2;
@@ -640,13 +810,13 @@ export class TramInfrastructure {
       };
 
       const r17Out = buildR17(
-        isX ? cr.x - cr.crossRoadHalfW - 2.6 : cr.x - 2.75,
-        isX ? cr.z + 2.75 : cr.z - cr.crossRoadHalfW - 2.6,
+        isX ? cr.x - cr.crossRoadHalfW - 2.6 : cr.x - 3.15,
+        isX ? cr.z + 3.15 : cr.z - cr.crossRoadHalfW - 2.6,
         isX ? -Math.PI / 2 : Math.PI
       );
       const r17In = buildR17(
-        isX ? cr.x + cr.crossRoadHalfW + 2.6 : cr.x + 2.75,
-        isX ? cr.z - 2.75 : cr.z + cr.crossRoadHalfW + 2.6,
+        isX ? cr.x + cr.crossRoadHalfW + 2.6 : cr.x + 3.15,
+        isX ? cr.z - 3.15 : cr.z + cr.crossRoadHalfW + 2.6,
         isX ? Math.PI / 2 : 0
       );
 
@@ -666,7 +836,8 @@ export class TramInfrastructure {
     const tivCache = new Map<number, T.MeshStandardMaterial>();
     const tivGeo = this.addGeo(new T.BoxGeometry(0.56, 0.56, 0.05));
     for (const sign of this.network.allSpeedSigns) {
-      batch.cylinder(0.038, 2.55, sign.x, 1.275, sign.z, poleMat, 0, 0, 6);
+      const sy = sign.y ?? 0;
+      batch.cylinder(0.038, 2.55, sign.x, sy + 1.275, sign.z, poleMat, 0, 0, 6);
       let mat = tivCache.get(sign.limitKmh);
       if (!mat) {
         const tex = makeCanvasTexture(128, 128, (ctx, w, h) => {
@@ -695,7 +866,7 @@ export class TramInfrastructure {
         tivCache.set(sign.limitKmh, mat);
       }
       const mesh = new T.Mesh(tivGeo, mat);
-      mesh.position.set(sign.x, 2.45, sign.z);
+      mesh.position.set(sign.x, sy + 2.45, sign.z);
       mesh.rotation.y = sign.yaw + Math.PI;
       this.root.add(mesh);
     }
@@ -722,7 +893,7 @@ export class TramInfrastructure {
 
     for (const sw of this.network.switches) {
       const grp = new T.Group();
-      grp.position.set(sw.x, 0, sw.z);
+      grp.position.set(sw.x, sw.y ?? 0, sw.z);
       grp.rotation.y = sw.yaw;
 
       // Plaque d'acier d'appareil de voie + boîtier moteur jaune/noir
@@ -747,8 +918,8 @@ export class TramInfrastructure {
       const bladeLeft = makeBlade(-halfGauge);
       const bladeRight = makeBlade(halfGauge);
 
-      // Mât de signalisation directionnelle d'aiguillage (↑ T1 / ↗ T2 / ● VERROUILLÉ)
-      const mastX = sw.divergeSign * 2.05;
+      // Mât de signalisation directionnelle d'aiguillage (↑ T1 / ↗ T2 / ● VERROUILLÉ) côté extérieur libre
+      const mastX = resolveSwitchMastPlacement(sw, this.network).mastX;
       const mast = new T.Mesh(switchMastGeo, poleMat);
       mast.position.set(mastX, 1.65, -1.2);
       grp.add(mast);
@@ -923,8 +1094,8 @@ export class TramInfrastructure {
       const angle = st.bladeLerp * 0.085 * rig.divergeSign;
       rig.bladeLeft.rotation.y = angle;
       rig.bladeRight.rotation.y = angle;
-      rig.straightLampMat.emissiveIntensity = st.position === 'T1' ? 3.4 : 0.12;
-      rig.divergeLampMat.emissiveIntensity = st.position === 'T2' ? 3.8 : 0.12;
+      rig.straightLampMat.emissiveIntensity = st.position === (st.spec.primaryLineId ?? 'T1') ? 3.4 : 0.12;
+      rig.divergeLampMat.emissiveIntensity = st.position !== (st.spec.primaryLineId ?? 'T1') ? 3.8 : 0.12;
       rig.lockLampMat.emissiveIntensity = st.lockedByUnitId !== null ? 4.2 : 0.08;
     }
   }

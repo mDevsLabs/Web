@@ -180,14 +180,29 @@ async function ajouterXpSemaineDansTx(
 async function assurerProfil(userId: string): Promise<QuizzlyProfile> {
   await dbReady();
   const db = getDb();
-  await db.insert(quizzlyProfile).values({ userId }).onConflictDoNothing({
-    target: quizzlyProfile.userId,
-  });
-  const [ligne] = await db
+  // Lecture d'abord : le profil existe dans le cas courant, donc 1 requête au
+  // lieu de 2 (INSERT ON CONFLICT + SELECT). L'insertion n'a lieu qu'à la
+  // première visite.
+  let [ligne] = await db
     .select()
     .from(quizzlyProfile)
     .where(eq(quizzlyProfile.userId, userId))
     .limit(1);
+  if (!ligne) {
+    [ligne] = await db
+      .insert(quizzlyProfile)
+      .values({ userId })
+      .onConflictDoNothing({ target: quizzlyProfile.userId })
+      .returning();
+    if (!ligne) {
+      // Course improbable (deux requêtes simultanées) : relecture.
+      [ligne] = await db
+        .select()
+        .from(quizzlyProfile)
+        .where(eq(quizzlyProfile.userId, userId))
+        .limit(1);
+    }
+  }
   if (!ligne) {
     throw new Error("Profil Quizzly illisible.");
   }

@@ -19,10 +19,12 @@
 
 import * as T from 'three';
 import type { Game } from '../game.ts';
-import { clamp, damp } from '../math.ts';
+import { circleBlocked, clamp, damp } from '../math.ts';
 import type { Box, Vec3 } from '../types.ts';
 import type { BlackowlCityData } from './city-generator.ts';
+import { BLACKOWL_HALF } from './districts.ts';
 import {
+  PLATFORM_HEIGHT,
   RAIL_TOP_Y,
   sampleTrack,
   TRAM_FLOOR_Y,
@@ -60,6 +62,9 @@ import {
   type UpcomingSwitchHud,
 } from './tram-switches.ts';
 import { TRAM_LOD, visualTier, type VisualTier } from './visual-lod.ts';
+import { waterLevelAt, worldGroundHeightAt } from './terrain.ts';
+import { predictForwardClearance3D } from './vehicle-collision-3d.ts';
+import { animateOnboardPassengers, buildDetailedVehiclePassengerMesh, disposeOccupantGroup } from './vehicle-occupant-mesh.ts';
 
 export type TramCameraMode = 'cab' | 'exterior' | 'interior';
 export type TramConsoleAction =
@@ -139,6 +144,8 @@ interface OnboardPassengerVisual {
   group: T.Group;
   slotIndex: number;
   carIndex: 0 | 1 | 2;
+  baseYaw: number;
+  phase: number;
 }
 
 interface TramUnit {
@@ -168,64 +175,14 @@ interface TramUnit {
   sparkCooldown: number;
 }
 
-const PASSENGER_COAT_COLORS = [0x3d5c78, 0x8f4d42, 0x45735d, 0xc99642, 0x624d7a, 0x426670, 0x996548];
-const PASSENGER_SKIN_COLORS = [0xd8b194, 0xc29879, 0x9e7457, 0x7a5540];
-
-/** Crée une figurine légère de passager PNJ embarqué à l'intérieur du tramway. */
+/** Crée une figurine articulée détaillée de passager PNJ embarqué à l'intérieur du tramway. */
 function buildOnboardPassengerMesh(
   seed: number,
   seated: boolean,
   ownedGeos: T.BufferGeometry[],
   ownedMats: T.Material[]
 ): T.Group {
-  const g = new T.Group();
-  const coatMat = new T.MeshStandardMaterial({
-    color: PASSENGER_COAT_COLORS[seed % PASSENGER_COAT_COLORS.length],
-    roughness: 0.78,
-  });
-  const pantsMat = new T.MeshStandardMaterial({ color: 0x262e36, roughness: 0.85 });
-  const skinMat = new T.MeshStandardMaterial({
-    color: PASSENGER_SKIN_COLORS[(seed * 3) % PASSENGER_SKIN_COLORS.length],
-    roughness: 0.68,
-  });
-  const hairMat = new T.MeshStandardMaterial({ color: seed % 2 === 0 ? 0x241d18 : 0x5c412d, roughness: 0.82 });
-  ownedMats.push(coatMat, pantsMat, skinMat, hairMat);
-
-  const mkBox = (w: number, h: number, d: number, x: number, y: number, z: number, m: T.Material) => {
-    const geo = new T.BoxGeometry(w, h, d);
-    ownedGeos.push(geo);
-    const mesh = new T.Mesh(geo, m);
-    mesh.position.set(x, y, z);
-    g.add(mesh);
-  };
-  const headGeo = new T.SphereGeometry(0.125, 8, 6);
-  ownedGeos.push(headGeo);
-
-  if (seated) {
-    // Posture assise réaliste sur un siège du tramway
-    mkBox(0.34, 0.14, 0.36, 0, 0.50, 0.08, pantsMat);
-    mkBox(0.11, 0.42, 0.11, -0.09, 0.24, 0.22, pantsMat);
-    mkBox(0.11, 0.42, 0.11, 0.09, 0.24, 0.22, pantsMat);
-    mkBox(0.38, 0.48, 0.22, 0, 0.80, -0.02, coatMat);
-    mkBox(0.10, 0.36, 0.10, -0.22, 0.76, 0.04, coatMat);
-    mkBox(0.10, 0.36, 0.10, 0.22, 0.76, 0.04, coatMat);
-    const head = new T.Mesh(headGeo, skinMat);
-    head.position.set(0, 1.18, 0);
-    g.add(head);
-    mkBox(0.24, 0.08, 0.24, 0, 1.27, -0.01, hairMat);
-  } else {
-    // Posture debout tenant une barre de maintien
-    mkBox(0.12, 0.78, 0.12, -0.09, 0.39, 0, pantsMat);
-    mkBox(0.12, 0.78, 0.12, 0.09, 0.39, 0, pantsMat);
-    mkBox(0.38, 0.54, 0.22, 0, 1.05, 0, coatMat);
-    mkBox(0.10, 0.44, 0.10, -0.23, 1.02, 0.04, coatMat);
-    mkBox(0.10, 0.44, 0.10, 0.23, 1.18, 0.10, coatMat);
-    const head = new T.Mesh(headGeo, skinMat);
-    head.position.set(0, 1.46, 0);
-    g.add(head);
-    mkBox(0.24, 0.08, 0.24, 0, 1.56, 0, hairMat);
-  }
-  return g;
+  return buildDetailedVehiclePassengerMesh(seed, seated, ownedGeos, ownedMats);
 }
 
 /**
@@ -307,6 +264,7 @@ export class TramSystem {
   private hudDriveHold: 'none' | 'forward' | 'reverse' = 'none';
   private crossingBellTimer = 0;
   private passengerSeed = 1;
+  private passengerAnimClock = 0;
   private lastAnnouncedStop = '';
 
   /** Active ou relâche le maintien continu des boutons Avancer / Reculer du pupitre HUD ou mobile. */
@@ -371,18 +329,35 @@ export class TramSystem {
       this.createUnit(`ai-t2-in-${i + 1}`, `T2-0${i + 3}`, 'T2', 'ai', 'inbound', t2.inbound, startS, TRAM_LINES.T2.colorNum);
     }
 
-    // 3. 8 rames garées dans les 4 Gares Terminus T1 & T2 prêtes à être pilotées par le joueur
+    // 2b. 4 rames IA Panoramiques Ligne T3 (2 Aller + 2 Retour — 4 Biomes en 3D) en livrée Cyan Alpin
+    const t3 = this.network.lines.T3;
+    for (let i = 0; i < 2; i++) {
+      const startS = clamp(110 + (i * (t3.outbound.length - 220)) / 2, 50, t3.outbound.length - 60);
+      this.createUnit(`ai-t3-out-${i + 1}`, `T3-0${i + 1}`, 'T3', 'ai', 'outbound', t3.outbound, startS, TRAM_LINES.T3.colorNum);
+    }
+    for (let i = 0; i < 2; i++) {
+      const startS = clamp(160 + (i * (t3.inbound.length - 220)) / 2, 50, t3.inbound.length - 60);
+      this.createUnit(`ai-t3-in-${i + 1}`, `T3-0${i + 3}`, 'T3', 'ai', 'inbound', t3.inbound, startS, TRAM_LINES.T3.colorNum);
+    }
+
+    // 3. 10 rames garées dans les 5 Gares Terminus T1, T2 & T3 prêtes à être pilotées par le joueur
     const t1DepotColors = [0xd6363c, 0x2e86ab, 0xd6363c, 0x2f8f7b];
     const t2DepotColors = [0xf59e0b, 0xd97706, 0xf59e0b, 0xea580c];
+    const t3DepotColors = [0x06b6d4, 0x0891b2];
     let cIdx1 = 0;
     let cIdx2 = 0;
+    let cIdx3 = 0;
     for (const dp of this.network.allDepots) {
       for (const sd of dp.sidings) {
-        const code = sd.label.split('·')[1]?.trim() ?? `${dp.lineId}-10${dp.lineId === 'T1' ? cIdx1 + 1 : cIdx2 + 1}`;
+        const code =
+          sd.label.split('·')[1]?.trim() ??
+          `${dp.lineId}-10${dp.lineId === 'T1' ? cIdx1 + 1 : dp.lineId === 'T2' ? cIdx2 + 1 : cIdx3 + 1}`;
         const color =
           dp.lineId === 'T2'
             ? t2DepotColors[cIdx2++ % t2DepotColors.length]
-            : t1DepotColors[cIdx1++ % t1DepotColors.length];
+            : dp.lineId === 'T3'
+              ? t3DepotColors[cIdx3++ % t3DepotColors.length]
+              : t1DepotColors[cIdx1++ % t1DepotColors.length];
         this.createUnit(
           sd.id,
           code,
@@ -473,6 +448,9 @@ export class TramSystem {
     while (unit.passengers.length > clamped) {
       const removed = unit.passengers.pop()!;
       unit.visual.cars[removed.carIndex].remove(removed.group);
+      // Libère immédiatement les géométries/matériaux du passager retiré (sinon
+      // ils restaient dans ownedGeos/ownedMats jusqu'au démontage : fuite en session).
+      disposeOccupantGroup(removed.group);
     }
     const usedSlots = new Set(unit.passengers.map((p) => p.slotIndex));
     while (unit.passengers.length < clamped) {
@@ -487,17 +465,26 @@ export class TramSystem {
       if (chosen < 0) break;
       usedSlots.add(chosen);
       const sl = slots[chosen];
-      const mesh = buildOnboardPassengerMesh(this.passengerSeed++, sl.seated, this.ownedGeos, this.ownedMats);
+      const seed = this.passengerSeed++;
+      const mesh = buildOnboardPassengerMesh(seed, sl.seated, this.ownedGeos, this.ownedMats);
       mesh.position.set(sl.localX, sl.localY, sl.localZ);
       mesh.rotation.y = sl.facingYaw;
       unit.visual.cars[sl.carIndex].add(mesh);
-      unit.passengers.push({ group: mesh, slotIndex: chosen, carIndex: sl.carIndex });
+      unit.passengers.push({
+        group: mesh,
+        slotIndex: chosen,
+        carIndex: sl.carIndex,
+        baseYaw: sl.facingYaw,
+        phase: seed * 0.7,
+      });
     }
   }
 
   /** Boîtes de collision dynamiques de toutes les rames (désactivées sur la rame du joueur en cabine/passager). */
   getColliders(): Box[] {
     this.colliderCache.length = 0;
+    // Garde-corps de viaduc et parois de tunnel T3, auparavant purement visuels.
+    this.colliderCache.push(...this.infrastructure.getColliders());
     for (const u of this.units) {
       if (u === this.drivingUnit || u === this.passengerUnit) continue;
       this.colliderCache.push(u.boxes[0], u.boxes[1], u.boxes[2]);
@@ -602,8 +589,17 @@ export class TramSystem {
   trafficObstacles(): { x: number; y: number; z: number; radius: number }[] {
     const out: { x: number; y: number; z: number; radius: number }[] = [];
     for (const u of this.units) {
-      for (const car of u.art.cars) {
-        out.push({ x: car.x, y: 0, z: car.z, radius: 1.8 });
+      const cars = u.art.cars;
+      for (let i = 0; i < cars.length; i++) {
+        const car = cars[i];
+        out.push({ x: car.x, y: 0, z: car.z, radius: 1.6 });
+        // Points intermédiaires entre caisses : 3 cercles espacés de ~7,9 m
+        // laissaient des trous où les voitures s'engouffraient dans le flanc.
+        const next = cars[i + 1];
+        if (next) {
+          out.push({ x: car.x + (next.x - car.x) / 3, y: 0, z: car.z + (next.z - car.z) / 3, radius: 1.6 });
+          out.push({ x: car.x + ((next.x - car.x) * 2) / 3, y: 0, z: car.z + ((next.z - car.z) * 2) / 3, radius: 1.6 });
+        }
       }
     }
     return out;
@@ -745,7 +741,14 @@ export class TramSystem {
     unit.state.notch = 0;
     unit.state.emergencyBrake = false;
     const cabCar = unit.state.reverser < 0 ? unit.art.cars[2] : unit.art.cars[0];
-    this.placePlayerOutsideCar(cabCar, unit.direction);
+    const safe = this.safeExitPoint(unit, cabCar);
+    if (!safe) {
+      this.game.hooks.event('notice', {
+        text: 'Descente impossible ici : arrêtez le tramway à un arrêt (pas en tunnel ni sur un viaduc).',
+      });
+      return true;
+    }
+    this.placePlayerOutsideCar(safe);
     this.drivingUnit = null;
     this.game.gun.visible = true;
     this.game.audio.updateTram?.({
@@ -777,7 +780,13 @@ export class TramSystem {
   private exitPassenger(): boolean {
     const unit = this.passengerUnit;
     if (!unit) return false;
-    this.placePlayerOutsideCar(unit.art.cars[1], unit.direction);
+    const safe = this.safeExitPoint(unit, unit.art.cars[1]);
+    if (!safe) {
+      this.passengerStopRequested = true;
+      this.game.hooks.event('notice', { text: 'Descente uniquement à un arrêt : arrêt demandé.' });
+      return true;
+    }
+    this.placePlayerOutsideCar(safe);
     this.passengerUnit = null;
     this.passengerStopRequested = false;
     this.game.gun.visible = true;
@@ -785,20 +794,61 @@ export class TramSystem {
     return true;
   }
 
-  private placePlayerOutsideCar(car: { x: number; z: number; yaw: number }, _dir: TramDirection): void {
+  /** Point de descente sûr : quai à l'arrêt, sinon sol ferme à côté de la voie. */
+  private safeExitPoint(
+    unit: TramUnit,
+    car: { x: number; y: number; z: number; yaw: number }
+  ): Vec3 | null {
+    if (unit.track.mergeInto) {
+      const depot = this.network.allDepots.find((dp) => dp.sidings.some((sd) => sd.track === unit.track));
+      const y = (depot?.y ?? car.y) + 0.05;
+      const rx = -Math.cos(car.yaw);
+      const rz = Math.sin(car.yaw);
+      for (const side of [1, -1] as const) {
+        const x = clamp(car.x + rx * side * 2.8, -BLACKOWL_HALF + 8, BLACKOWL_HALF - 8);
+        const z = clamp(car.z + rz * side * 2.8, -BLACKOWL_HALF + 8, BLACKOWL_HALF - 8);
+        if (!circleBlocked({ x, z }, 0.45, this.city.map.props, y, 1.63)) return { x, y, z };
+      }
+      return null;
+    }
+
+    const stopInfo = this.findNextStop(unit);
+    if (stopInfo.aligned) {
+      const platform = stopInfo.stop.platforms.find((pl) => pl.direction === unit.direction);
+      if (platform) {
+        return {
+          x: platform.waitPoint.x,
+          y: platform.y + PLATFORM_HEIGHT + 0.02,
+          z: platform.waitPoint.z,
+        };
+      }
+    }
+
+    const smp = sampleTrack(unit.track, unit.state.s);
+    if (smp.gradeKind === 'tunnel' || smp.gradeKind === 'viaduct' || smp.gradeKind === 'bridge') return null;
+    const rx = -Math.cos(car.yaw);
+    const rz = Math.sin(car.yaw);
+    for (const side of [1, -1] as const) {
+      const x = clamp(car.x + rx * side * 2.18, -BLACKOWL_HALF + 8, BLACKOWL_HALF - 8);
+      const z = clamp(car.z + rz * side * 2.18, -BLACKOWL_HALF + 8, BLACKOWL_HALF - 8);
+      const y = worldGroundHeightAt(x, z, car.y + 1.2) + 0.03;
+      const water = waterLevelAt(x, z);
+      if (water !== null && y < water + 0.35) continue;
+      if (!circleBlocked({ x, z }, 0.45, this.city.map.props, y, 1.63)) return { x, y, z };
+    }
+    return null;
+  }
+
+  private placePlayerOutsideCar(safe: Vec3): void {
     const p = this.game.player;
-    const fx = Math.sin(car.yaw);
-    const fz = Math.cos(car.yaw);
-    // Descend côté droit (côté quai !) à 2,15 m de l'axe de voie
-    const rx = -fz;
-    const rz = fx;
-    p.x = clamp(car.x + rx * 2.18, -494, 494);
-    p.z = clamp(car.z + rz * 2.18, -494, 494);
-    p.y = 0.36;
+    p.x = safe.x;
+    p.y = safe.y;
+    p.z = safe.z;
     p.vx = 0;
     p.vz = 0;
     this.game.grounded = true;
     this.game.velocityY = 0;
+    this.game.isSwimming = false;
   }
 
   /** Force la sortie immédiate (ex. téléportation maison, voyage rapide ou mort). */
@@ -994,14 +1044,15 @@ export class TramSystem {
       const wz = cabCar.z - eyeLocal.x * sinY + eyeLocal.z * cosY;
 
       p.x = wx;
-      p.y = TRAM_FLOOR_Y;
+      p.y = cabCar.y + TRAM_FLOOR_Y;
       p.z = wz;
       p.vx = Math.sin(cabCar.yaw) * u.state.speed;
       p.vz = Math.cos(cabCar.yaw) * u.state.speed;
       // Three.js caméra regarde vers -Z : un objet regardant +Z (yaw = car.yaw) a une caméra orientée à car.yaw + PI
       const forwardCamYaw = cabCar.yaw + (activeEnd === 0 ? Math.PI : 0);
+      const cabPitchOff = activeEnd === 0 ? cabCar.pitch : -cabCar.pitch;
       p.yaw = forwardCamYaw + this.cabLookYawOffset;
-      p.pitch = this.cabLookPitch;
+      p.pitch = this.cabLookPitch + cabPitchOff;
 
       g.camera.fov = damp(g.camera.fov, this.cameraMode === 'exterior' ? 76 : g.settings.fov, 10, dt);
       g.camera.updateProjectionMatrix();
@@ -1010,12 +1061,12 @@ export class TramSystem {
       if (this.cameraMode === 'cab') {
         // Vue 1re personne réaliste DANS la cabine conducteur face au pupitre 3D et aux rails !
         const sway = Math.sin(u.state.odometer * 0.45) * Math.min(0.012, Math.abs(u.state.speed) * 0.0012);
-        g.camera.position.set(wx, eyeLocal.y + sway, wz);
-        g.camera.rotation.set(this.cabLookPitch, forwardCamYaw + this.cabLookYawOffset, -u.art.maxCurvature * Math.min(0.4, Math.abs(u.state.speed) * 0.04));
+        g.camera.position.set(wx, cabCar.y + eyeLocal.y + sway, wz);
+        g.camera.rotation.set(this.cabLookPitch + cabPitchOff, forwardCamYaw + this.cabLookYawOffset, -u.art.maxCurvature * Math.min(0.4, Math.abs(u.state.speed) * 0.04));
       } else if (this.cameraMode === 'interior') {
         const mid = u.art.cars[1];
-        g.camera.position.set(mid.x, TRAM_FLOOR_Y + 1.52, mid.z);
-        g.camera.rotation.set(this.cabLookPitch, mid.yaw + Math.PI + this.cabLookYawOffset, 0);
+        g.camera.position.set(mid.x, mid.y + TRAM_FLOOR_Y + 1.52, mid.z);
+        g.camera.rotation.set(this.cabLookPitch + mid.pitch, mid.yaw + Math.PI + this.cabLookYawOffset, 0);
       } else {
         // Vue 3e personne panoramique au-dessus de la rame articulée
         const mid = u.art.cars[1];
@@ -1023,8 +1074,8 @@ export class TramSystem {
         const dist = 16.5;
         const camX = mid.x + Math.sin(orbitYaw) * dist;
         const camZ = mid.z + Math.cos(orbitYaw) * dist;
-        g.camera.position.set(camX, 6.2 - this.cabLookPitch * 5.0, camZ);
-        g.camera.lookAt(mid.x, 2.0, mid.z);
+        g.camera.position.set(camX, mid.y + 6.2 - this.cabLookPitch * 5.0, camZ);
+        g.camera.lookAt(mid.x, mid.y + 2.0, mid.z);
       }
       return;
     }
@@ -1047,27 +1098,28 @@ export class TramSystem {
       const lz = this.passengerSeated ? slot.localZ : 0;
       const wx = car.x + lx * cosY + lz * sinY;
       const wz = car.z - lx * sinY + lz * cosY;
-      const eyeY = TRAM_FLOOR_Y + (this.passengerSeated ? 1.18 : 1.62);
+      const eyeY = car.y + TRAM_FLOOR_Y + (this.passengerSeated ? 1.18 : 1.62);
 
       p.x = wx;
-      p.y = TRAM_FLOOR_Y;
+      p.y = car.y + TRAM_FLOOR_Y;
       p.z = wz;
       p.vx = Math.sin(car.yaw) * u.state.speed;
       p.vz = Math.cos(car.yaw) * u.state.speed;
       p.yaw = car.yaw + Math.PI + this.cabLookYawOffset;
-      p.pitch = this.cabLookPitch;
+      p.pitch = this.cabLookPitch + car.pitch;
 
       g.camera.fov = damp(g.camera.fov, g.settings.fov, 10, dt);
       g.camera.updateProjectionMatrix();
       g.camera.position.set(wx, eyeY, wz);
       g.camera.rotation.order = 'YXZ';
-      g.camera.rotation.set(this.cabLookPitch, p.yaw, 0);
+      g.camera.rotation.set(this.cabLookPitch + car.pitch, p.yaw, 0);
     }
   }
 
   /** Met à jour toute la flotte de tramways, les signaux R24/R17, les passagers, les étincelles et l'audio. */
-  step(dt: number, eveningFactor: number): void {
+  step(dt: number, eveningFactor: number, dynamicObstacles: readonly Box[] = []): void {
     const playerPos = this.game.player;
+    this.passengerAnimClock += dt;
 
     // 1. Calcul de l'état des 16 croisements routiers (feux R24 clignotants & signaux R17)
     this.activeCrossingsCache.length = 0;
@@ -1086,8 +1138,9 @@ export class TramSystem {
         }
       }
       this.crossingStates[i].active = approaching;
-      this.crossingStates[i].outboundAspect = approaching ? 'proceed' : 'proceed';
-      this.crossingStates[i].inboundAspect = approaching ? 'proceed' : 'proceed';
+      // R17 : feu rouge (stop) pour la circulation routière à l'approche d'une rame.
+      this.crossingStates[i].outboundAspect = approaching ? 'stop' : 'proceed';
+      this.crossingStates[i].inboundAspect = approaching ? 'stop' : 'proceed';
       if (approaching) {
         this.activeCrossingsCache.push({
           x: cr.x,
@@ -1137,9 +1190,7 @@ export class TramSystem {
           }
           continue;
         }
-        // Bouclier spatial universel sur trajectoire future (empêche toute collision T1↔T2 ou inter-voies)
-        const crossLine = u.lineId !== other.lineId;
-        const safeRad = crossLine ? 3.8 : 2.35;
+        // Bouclier spatial universel sur trajectoire future : protège croisements/convergences sans bloquer les voies parallèles inverses (3 m)
         const oMid = other.art.cars[1];
         const roughDist = Math.hypot(oMid.x - u.art.cars[1].x, oMid.z - u.art.cars[1].z);
         if (roughDist > 110) continue;
@@ -1149,13 +1200,20 @@ export class TramSystem {
           const probeS = u.state.s + travelSign * d;
           if (probeS <= 0 || probeS >= u.track.length) break;
           const pt = sampleTrack(u.track, probeS);
+          const oTravelSign = other.state.speed < -0.05 ? -1 : other.state.reverser < 0 ? -1 : 1;
           let hit = false;
           for (const oc of other.art.cars) {
-            // Sur une même ligne en sens opposé sur double voie parallèle (entraxe 3 m), on ne bloque que s'il y a conflit direct
-            if (!crossLine && Math.cos(oc.yaw - pt.yaw) < -0.7 && Math.hypot(oc.x - pt.x, oc.z - pt.z) > 2.2) {
+            if (Math.abs(oc.y - pt.y) >= 2.2) continue;
+            const ocMotionYaw = oTravelSign < 0 ? oc.yaw + Math.PI : oc.yaw;
+            const dirDot = Math.cos(ocMotionYaw - pt.yaw);
+            const dist = Math.hypot(oc.x - pt.x, oc.z - pt.z);
+            // Deux rames en sens inverse sur double voie parallèle (entraxe 3,0 m, toutes lignes T1/T2/T3) se croisent librement
+            if (dirDot < -0.6 && dist >= 2.48) {
               continue;
             }
-            if (Math.hypot(oc.x - pt.x, oc.z - pt.z) < safeRad) {
+            // Voie parallèle de même sens ou rame garée en remisage : gabarit exact (2,55 m) pour éviter les faux arrêts
+            const safeRad = dirDot > 0.6 ? 2.55 : 3.5;
+            if (dist < safeRad) {
               hit = true;
               break;
             }
@@ -1163,6 +1221,26 @@ export class TramSystem {
           if (hit) {
             clearAhead = Math.min(clearAhead, Math.max(0, d - 16));
             break;
+          }
+        }
+      }
+
+      // Anti-transpercement OBB 3D universel : freine & fait tinter le gong devant tout bus / camion / voiture sur les rails
+      if (dynamicObstacles.length > 0 && Math.abs(u.state.speed) > 0.05) {
+        const frontCar = travelSign > 0 ? u.art.cars[0] : u.art.cars[2];
+        const effYaw = travelSign > 0 ? frontCar.yaw : frontCar.yaw + Math.PI;
+        const noseOrigin = {
+          x: frontCar.x + Math.sin(effYaw) * 3.8,
+          y: frontCar.y,
+          z: frontCar.z + Math.cos(effYaw) * 3.8,
+        };
+        const clr = predictForwardClearance3D(noseOrigin, effYaw, 1.55, 38, dynamicObstacles, 2.5);
+        if (clr.blockingBox) {
+          clearAhead = Math.min(clearAhead, Math.max(0, clr.dist - 2.2));
+          if (!isDriver && u.bellCooldown <= 0 && clr.dist < 24 && Math.abs(u.state.speed) > 1.2) {
+            u.bellCooldown = 2.8;
+            const dP = Math.hypot(frontCar.x - playerPos.x, frontCar.z - playerPos.z);
+            if (dP < 52) this.game.audio.tramBell?.(dP);
           }
         }
       }
@@ -1284,6 +1362,7 @@ export class TramSystem {
         distToSignal: effectiveDistToSignal,
         isPlayer: isDriver,
         driverInput,
+        halfLength: TRAM_LENGTH * 0.5,
       });
 
       // Bascule dynamique de branche T1 ↔ T2 lorsqu'une rame pilotée franchit un aiguillage divergent manœuvré
@@ -1364,6 +1443,9 @@ export class TramSystem {
           isDriver,
           activeEnd
         );
+        if (isDriver || u === this.passengerUnit || tier === 'full') {
+          animateOnboardPassengers(u.passengers, this.passengerAnimClock, u.state.speed);
+        }
 
         // Étincelles électriques réalistes au pantographe en courbe serrée ou au freinage d'urgence
         if (
@@ -1382,9 +1464,10 @@ export class TramSystem {
         }
       }
 
-      // Mise à jour des 3 boîtes de collision OBB des caisses
+      // Mise à jour des 3 boîtes de collision OBB 3D des caisses
       for (let c = 0; c < 3; c++) {
         u.boxes[c].x = u.art.cars[c].x;
+        u.boxes[c].y = u.art.cars[c].y;
         u.boxes[c].z = u.art.cars[c].z;
         u.boxes[c].rotY = u.art.cars[c].yaw;
       }

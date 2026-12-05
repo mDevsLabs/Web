@@ -16,6 +16,8 @@
  */
 
 import * as T from 'three';
+import { Batch } from '../render/primitives.ts';
+import type { Box } from '../types.ts';
 import { transitSurface } from './transit-surfaces.ts';
 import {
   BUS_BULB_HEIGHT,
@@ -27,6 +29,7 @@ import {
   type BusStopBulbSpec,
   type BusStopSpec,
 } from './bus-layout.ts';
+import { registerCoveredRoadDeck, terrainHeightAt, unregisterCoveredRoadDeck } from './terrain.ts';
 
 function makeCanvasTexture(
   w: number,
@@ -227,7 +230,7 @@ function buildStationBannerTexture(title: string, ownedTex: T.Texture[]): T.Canv
 }
 
 /** Tableau lumineux des départs en Gare Routière. */
-function buildDepartureBoardTexture(stationName: string, ownedTex: T.Texture[]): T.CanvasTexture | null {
+function buildDepartureBoardTexture(station: BusStationSpec, ownedTex: T.Texture[]): T.CanvasTexture | null {
   return makeCanvasTexture(
     256,
     160,
@@ -238,14 +241,16 @@ function buildDepartureBoardTexture(stationName: string, ownedTex: T.Texture[]):
       ctx.fillRect(0, 0, w, 28);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 13px monospace';
-      ctx.fillText(`DÉPARTS · ${stationName.slice(0, 14)}`, 10, 19);
+      ctx.fillText(`DÉPARTS · ${station.shortName}`, 10, 19, w - 20);
 
-      const rows = [
-        { line: 'B1', col: '#1d7afc', dest: 'CORNICHE / SE', bay: 'Q1', min: 'À QUAI' },
-        { line: 'B2', col: '#1db978', dest: 'LA VILLA / SYLVA', bay: 'Q2', min: 'À QUAI' },
-        { line: 'B1', col: '#1d7afc', dest: 'BD NORD-SUD', bay: 'Q1', min: '4 MIN' },
-        { line: 'B2', col: '#1db978', dest: 'PORT-AIGUE', bay: 'Q2', min: '6 MIN' },
-      ];
+      const rows = station.bays.map((bay, idx) => {
+        const line = BUS_LINES[bay.lineId];
+        const dest = bay.exitDirection === 'outbound' ? line.outboundLabel : line.inboundLabel;
+        return { line: line.id, col: line.colorHex, dest, bay: `Q${idx + 1}` };
+      });
+      ctx.fillStyle = '#ffd166';
+      ctx.font = 'bold 10px monospace';
+      ctx.fillText('QUAI', 192, 36);
       rows.forEach((r, idx) => {
         const y = 38 + idx * 29;
         ctx.fillStyle = r.col;
@@ -255,9 +260,9 @@ function buildDepartureBoardTexture(stationName: string, ownedTex: T.Texture[]):
         ctx.fillText(r.line, 14, y + 15);
         ctx.fillStyle = '#e6f0f5';
         ctx.font = 'bold 11px monospace';
-        ctx.fillText(r.dest, 42, y + 15);
+        ctx.fillText(r.dest, 42, y + 15, 142);
         ctx.fillStyle = '#ffd166';
-        ctx.fillText(r.min, 192, y + 15);
+        ctx.fillText(r.bay, 192, y + 15);
       });
     },
     ownedTex
@@ -266,14 +271,48 @@ function buildDepartureBoardTexture(stationName: string, ownedTex: T.Texture[]):
 
 export class BusInfrastructure {
   readonly root = new T.Group();
+  /** Murs de tunnel B3 et glissières de viaduc, auparavant purement visuels. */
+  readonly colliders: Box[] = [];
   private readonly ownedGeos: T.BufferGeometry[] = [];
   private readonly ownedMats: T.Material[] = [];
   private readonly ownedTex: T.Texture[] = [];
   private readonly nightGlowMats: T.MeshStandardMaterial[] = [];
+  private readonly coveredDeckProvider: (x: number, z: number, feetY?: number) => number | null;
 
   constructor(private readonly network: BusNetworkData) {
     this.root.name = 'bus-infrastructure';
     this.buildAll();
+    // Tablier des tunnels routiers B3 : sans lui, un piéton dans le tunnel était
+    // téléporté sur la montagne qui le recouvre.
+    this.coveredDeckProvider = (x, z, feetY) => {
+      if (feetY === undefined) return null;
+      const terrain = terrainHeightAt(x, z);
+      let best: number | null = null;
+      for (const s of this.network.roadSegments3D) {
+        if (s.gradeKind !== 'tunnel') continue;
+        const top = s.my + 0.05;
+        // Plafond logique du tablier : la voûte pour un tunnel profond, le terrain
+        // pour une tranchée peu profonde. Un piéton sur la montagne est au-dessus
+        // de ce plafond et n'est donc jamais aspiré ; un piéton dans le tunnel, oui.
+        const ceiling = Math.min(top + 2.6, terrain - 0.05);
+        if (feetY < top - 1.1 || feetY > ceiling) continue;
+        const cos = Math.cos(s.yaw);
+        const sin = Math.sin(s.yaw);
+        const dx = x - s.mx;
+        const dz = z - s.mz;
+        const lx = dx * cos - dz * sin;
+        const lz = dx * sin + dz * cos;
+        if (Math.abs(lx) <= s.width * 0.5 && Math.abs(lz) <= s.len * 0.5 + 0.2) {
+          if (best === null || top > best) best = top;
+        }
+      }
+      return best;
+    };
+    registerCoveredRoadDeck(this.coveredDeckProvider);
+  }
+
+  getColliders(): Box[] {
+    return this.colliders;
   }
 
   private geo<G extends T.BufferGeometry>(g: G): G {
@@ -306,6 +345,7 @@ export class BusInfrastructure {
     );
     const blueAccentMat = this.mat(new T.MeshStandardMaterial({ color: 0x1d7afc, roughness: 0.34, metalness: 0.25 }));
     const greenAccentMat = this.mat(new T.MeshStandardMaterial({ color: 0x1db978, roughness: 0.34, metalness: 0.25 }));
+    const purpleAccentMat = this.mat(new T.MeshStandardMaterial({ color: 0x9333ea, roughness: 0.34, metalness: 0.25 }));
     const canopyLedMat = this.mat(
       new T.MeshStandardMaterial({ color: 0xfff8e6, emissive: 0xffeec2, emissiveIntensity: 0.55, roughness: 0.25 })
     );
@@ -358,10 +398,11 @@ export class BusInfrastructure {
 
     let stopIdx = 0;
 
-    // 1. Construction des 16 arrêts intermédiaires (32 avancées sur la chaussée)
+    // 1. Construction des arrêts intermédiaires (B1, B2 & B3 avec éclairage, abribus, bancs, poubelles)
     for (const stop of this.network.stops) {
       if (stop.isStation) continue;
-      const lineAccent = stop.lineId === 'B1' ? blueAccentMat : greenAccentMat;
+      const lineAccent =
+        stop.lineId === 'B1' ? blueAccentMat : stop.lineId === 'B2' ? greenAccentMat : purpleAccentMat;
       const totemTex = buildStopTotemTexture(stop.lineId, stop.shortName, this.ownedTex);
       const totemMat = this.mat(
         new T.MeshStandardMaterial({
@@ -410,7 +451,7 @@ export class BusInfrastructure {
       }
     }
 
-    // 2. Construction des 2 Gares Routières complètes (Nord & Sud-Est)
+    // 2. Construction des 3 Gares Routières complètes (Nord, Sud-Est & Ouest Porte des Cimes)
     for (const station of this.network.stations) {
       this.buildBusStation(station, {
         concreteMat,
@@ -422,6 +463,7 @@ export class BusInfrastructure {
         glassMat,
         blueAccentMat,
         greenAccentMat,
+        purpleAccentMat,
         canopyLedMat,
         posterMats,
         benchSeatGeo,
@@ -430,6 +472,173 @@ export class BusInfrastructure {
         binGeo,
       });
     }
+
+    // 3. Chaussée 3D panoramique, viaducs, ponts et tunnels alpins de la Ligne B3
+    this.buildB3Roadway3D(concreteMat, curbMat, steelDarkMat, woodMat, canopyLedMat);
+  }
+
+  private buildB3Roadway3D(
+    concreteMat: T.Material,
+    curbMat: T.Material,
+    steelDarkMat: T.Material,
+    woodMat: T.Material,
+    canopyLedMat: T.Material
+  ): void {
+    const segs = this.network.roadSegments3D;
+    if (!segs.length) return;
+    const asphaltMat = this.mat(new T.MeshStandardMaterial({ color: 0x30363c, roughness: 0.88, metalness: 0.05 }));
+    const dashMat = this.mat(new T.MeshStandardMaterial({ color: 0xeaf0ec, roughness: 0.65, metalness: 0.04 }));
+    const tunnelWallMat = this.mat(new T.MeshStandardMaterial({ color: 0x434a50, roughness: 0.9, metalness: 0.06 }));
+    const batch = new Batch();
+    let pierDist = 0;
+    let lightDist = 0;
+
+    for (let i = 0; i < segs.length; i++) {
+      const s = segs[i];
+      const segGroup = new T.Group();
+      segGroup.position.set(s.mx, s.my, s.mz);
+      segGroup.rotation.order = 'YXZ';
+      segGroup.rotation.set(-s.pitch, s.yaw, 0);
+
+      const deckLen = s.len + 0.35;
+      const deckH = s.gradeKind === 'viaduct' || s.gradeKind === 'bridge' ? 0.42 : 0.14;
+      const deckY = -deckH * 0.5 + 0.03;
+      const deckGeo = this.geo(new T.BoxGeometry(s.width, deckH, deckLen));
+      const deckMesh = new T.Mesh(deckGeo, s.gradeKind === 'bridge' && s.mx > 520 ? woodMat : asphaltMat);
+      deckMesh.position.set(0, deckY, 0);
+      deckMesh.receiveShadow = true;
+      segGroup.add(deckMesh);
+
+      // Bordures granit + bandes de rive blanches continues sur la chaussée B3
+      const curbGeo = this.geo(new T.BoxGeometry(0.28, 0.16, deckLen));
+      const edgeLineGeo = this.geo(new T.BoxGeometry(0.12, 0.02, deckLen));
+      for (const side of [-1, 1] as const) {
+        const curb = new T.Mesh(curbGeo, curbMat);
+        curb.position.set(side * (s.width * 0.5 + 0.1), 0.06, 0);
+        const edgeLine = new T.Mesh(edgeLineGeo, dashMat);
+        edgeLine.position.set(side * (s.width * 0.5 - 0.35), 0.045, 0);
+        segGroup.add(curb, edgeLine);
+      }
+
+      // Ligne axiale blanche discontinue
+      if (i % 2 === 0) {
+        const dashGeo = this.geo(new T.BoxGeometry(0.16, 0.02, Math.min(2.4, deckLen * 0.65)));
+        const dash = new T.Mesh(dashGeo, dashMat);
+        dash.position.set(0, 0.045, 0);
+        segGroup.add(dash);
+      }
+
+      // Glissières, murs de soutènement alpins & garde-corps en corniche / viaduc / pont
+      if (s.gradeKind === 'viaduct' || s.gradeKind === 'bridge' || s.my > 2.0) {
+        const railGeo = this.geo(new T.BoxGeometry(0.22, 0.86, deckLen));
+        const cosYaw = Math.cos(s.yaw);
+        const sinYaw = Math.sin(s.yaw);
+        for (const side of [-1, 1] as const) {
+          const localX = side * (s.width * 0.5 - 0.05);
+          const rail = new T.Mesh(railGeo, s.gradeKind === 'bridge' ? steelDarkMat : concreteMat);
+          rail.position.set(localX, 0.44, 0);
+          segGroup.add(rail);
+          this.colliders.push({
+            x: s.mx + cosYaw * localX,
+            y: s.my + 0.44,
+            z: s.mz - sinYaw * localX,
+            w: 0.22,
+            d: deckLen,
+            h: 0.86,
+            rotY: s.yaw,
+            obb: true,
+            solid: true,
+          });
+        }
+        // Mur de soutènement en pierre sous la corniche alpine
+        if (s.my > 2.4 && s.gradeKind === 'surface') {
+          const retWall = new T.Mesh(this.geo(new T.BoxGeometry(s.width + 0.8, 3.6, deckLen)), curbMat);
+          retWall.position.set(0, -1.9, 0);
+          segGroup.add(retWall);
+        }
+      }
+
+      // Voûte, portails noirs opaques et éclairage LED de tunnel routier sous les pistes de luge
+      if (s.gradeKind === 'tunnel') {
+        // Un tronçon faiblement enterré est une tranchée ouverte, pas une voûte de 4,8 m
+        // qui dépasserait de la montagne. Les tunnels profonds gardent leur voûte complète.
+        const depth = terrainHeightAt(s.mx, s.mz) - s.my;
+        // La voûte B3 culmine à 4,9 m : en dessous, une voûte dépasserait de la montagne.
+        const openCut = depth < 5.0;
+        const wallH = openCut ? Math.max(1.0, Math.min(2.4, depth + 1.0)) : 4.8;
+        const wallGeo = this.geo(new T.BoxGeometry(0.55, wallH, deckLen + 0.2));
+        const cosYaw = Math.cos(s.yaw);
+        const sinYaw = Math.sin(s.yaw);
+        for (const side of [-1, 1] as const) {
+          const localX = side * (s.width * 0.5 + 0.22);
+          const wall = new T.Mesh(wallGeo, tunnelWallMat);
+          wall.position.set(localX, wallH * 0.5 - 0.2, 0);
+          segGroup.add(wall);
+          this.colliders.push({
+            x: s.mx + cosYaw * localX,
+            y: s.my - 0.05,
+            z: s.mz - sinYaw * localX,
+            w: 0.55,
+            d: deckLen + 0.2,
+            h: wallH,
+            rotY: s.yaw,
+            obb: true,
+            solid: true,
+          });
+        }
+        if (!openCut) {
+          const roofGeo = this.geo(new T.BoxGeometry(s.width + 1.0, 0.55, deckLen + 0.2));
+          const roof = new T.Mesh(roofGeo, tunnelWallMat);
+          roof.position.set(0, 4.65, 0);
+          segGroup.add(roof);
+
+          // Portail de tunnel massif noir/béton aux transitions surface ↔ tunnel
+          const prevKind = i > 0 ? segs[i - 1].gradeKind : 'surface';
+          const nextKind = i < segs.length - 1 ? segs[i + 1].gradeKind : 'surface';
+          if (prevKind !== 'tunnel' || nextKind !== 'tunnel') {
+            const portalFrame = new T.Mesh(this.geo(new T.BoxGeometry(s.width + 2.2, 1.35, 0.9)), steelDarkMat);
+            portalFrame.position.set(0, 4.95, 0);
+            segGroup.add(portalFrame);
+          }
+
+          lightDist += s.len;
+          if (lightDist >= 12) {
+            lightDist = 0;
+            const lampGeo = this.geo(new T.BoxGeometry(2.6, 0.08, 0.45));
+            const lamp = new T.Mesh(lampGeo, canopyLedMat);
+            lamp.position.set(0, 4.26, 0);
+            segGroup.add(lamp);
+          }
+        }
+      }
+
+      this.root.add(segGroup);
+
+      // Piles de viaduc / pont ancrées jusqu'au terrain naturel
+      if (s.gradeKind === 'viaduct' || s.gradeKind === 'bridge') {
+        pierDist += s.len;
+        if (pierDist >= 18) {
+          pierDist = 0;
+          const groundY = terrainHeightAt(s.mx, s.mz);
+          const pierH = Math.max(0.8, s.my - groundY + 0.6);
+          const rx = -Math.cos(s.yaw);
+          const rz = Math.sin(s.yaw);
+          for (const side of [-1, 1] as const) {
+            batch.box(
+              0.85,
+              pierH,
+              0.85,
+              s.mx + rx * side * (s.width * 0.36),
+              groundY + pierH * 0.5 - 0.3,
+              s.mz + rz * side * (s.width * 0.36),
+              curbMat,
+              s.yaw
+            );
+          }
+        }
+      }
+    }
+    batch.finish(this.root);
   }
 
   private buildStopBulb(
@@ -467,7 +676,7 @@ export class BusInfrastructure {
     }
   ): void {
     const g = new T.Group();
-    g.position.set(bulb.x, 0, bulb.z);
+    g.position.set(bulb.x, bulb.y, bulb.z);
     // Orientation locale : +Z pointe vers la chaussée (faceX, faceZ), +X longe le trottoir
     const facingYaw = Math.atan2(bulb.faceX, bulb.faceZ);
     g.rotation.y = facingYaw;
@@ -482,6 +691,16 @@ export class BusInfrastructure {
     slab.position.set(0, yTop * 0.5, 0);
     slab.receiveShadow = true;
     g.add(slab);
+
+    // Lampadaire d'éclairage public dédié sur l'arrêt
+    const lampPoleGeo = this.geo(new T.CylinderGeometry(0.055, 0.075, 4.4, 8));
+    const lampPole = new T.Mesh(lampPoleGeo, res.steelDarkMat);
+    lampPole.position.set(-5.2, yTop + 2.2, -bulbDepth * 0.5 + 0.35);
+    g.add(lampPole);
+    const lampHeadGeo = this.geo(new T.BoxGeometry(0.42, 0.1, 0.65));
+    const lampHead = new T.Mesh(lampHeadGeo, res.canopyLedMat);
+    lampHead.position.set(-5.2, yTop + 4.35, -bulbDepth * 0.5 + 0.62);
+    g.add(lampHead);
 
     const curbGeo = this.geo(new T.BoxGeometry(bulbLen + 0.08, yTop + 0.012, 0.22));
     const frontCurb = new T.Mesh(curbGeo, res.curbMat);
@@ -616,6 +835,7 @@ export class BusInfrastructure {
       glassMat: T.Material;
       blueAccentMat: T.Material;
       greenAccentMat: T.Material;
+      purpleAccentMat: T.Material;
       canopyLedMat: T.Material;
       posterMats: T.Material[];
       benchSeatGeo: T.BufferGeometry;
@@ -625,12 +845,13 @@ export class BusInfrastructure {
     }
   ): void {
     const g = new T.Group();
-    g.position.set(station.x, 0, station.z);
+    g.position.set(station.x, station.y, station.z);
     // +Z local pointe vers la chaussée
-    g.rotation.y = station.roadDirZ > 0 ? 0 : Math.PI;
+    g.rotation.y = station.rotY ?? (station.roadDirZ > 0 ? 0 : Math.PI);
 
-    const W = station.w;
-    const D = station.d;
+    const rotated = station.rotY !== undefined && Math.abs(Math.sin(station.rotY)) > 0.7;
+    const W = rotated ? station.d : station.w;
+    const D = rotated ? station.w : station.d;
 
     // 1. Esplanade béton complète + trottoir d'embarquement surélevé côté fond
     const padGeo = this.geo(new T.BoxGeometry(W, 0.06, D));
@@ -717,7 +938,7 @@ export class BusInfrastructure {
     g.add(kioskCap);
 
     // Tableau géant des départs LED sur la façade du guichet
-    const boardTex = buildDepartureBoardTexture(station.shortName, this.ownedTex);
+    const boardTex = buildDepartureBoardTexture(station, this.ownedTex);
     const boardMat = this.mat(
       new T.MeshStandardMaterial({
         color: 0xffffff,
@@ -742,12 +963,13 @@ export class BusInfrastructure {
       g.add(m);
     }
 
-    // 4. Quais numérotés (bandes de couleur B1 / B2), 4 bancs bois/acier, affiches & corbeilles
+    const isB3Station = station.bays.every((b) => b.lineId === 'B3');
+    // 4. Quais numérotés (bandes de couleur B1 / B2 / B3), 4 bancs bois/acier, affiches & corbeilles
     const bayStripeGeo = this.geo(new T.BoxGeometry(14.0, 0.04, 0.28));
-    const bayB1 = new T.Mesh(bayStripeGeo, res.blueAccentMat);
+    const bayB1 = new T.Mesh(bayStripeGeo, isB3Station ? res.purpleAccentMat : res.blueAccentMat);
     bayB1.position.set(-14, 0.23, -D * 0.5 + 4.1);
     g.add(bayB1);
-    const bayB2 = new T.Mesh(bayStripeGeo, res.greenAccentMat);
+    const bayB2 = new T.Mesh(bayStripeGeo, isB3Station ? res.purpleAccentMat : res.greenAccentMat);
     bayB2.position.set(14, 0.23, -D * 0.5 + 4.1);
     g.add(bayB2);
 
@@ -795,6 +1017,7 @@ export class BusInfrastructure {
   }
 
   dispose(): void {
+    unregisterCoveredRoadDeck(this.coveredDeckProvider);
     for (const g of this.ownedGeos) g.dispose();
     for (const m of this.ownedMats) m.dispose();
     for (const t of this.ownedTex) t.dispose();

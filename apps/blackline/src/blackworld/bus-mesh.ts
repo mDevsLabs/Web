@@ -33,6 +33,7 @@ import {
 } from './bus-layout.ts';
 import type { BusPhysicsState } from './bus-physics.ts';
 import { transitSurface, transitTexturePool } from './transit-surfaces.ts';
+import { buildDetailedVehicleDriverMesh } from './vehicle-occupant-mesh.ts';
 
 export interface BusPassengerSlot {
   localX: number;
@@ -756,17 +757,16 @@ export function buildBusVisual(lineId: BusLineId, unitCode: string): BusVisual {
   box(bodyGroup, 0.32, 0.1, 0.03, cabX - 0.15, BUS_HEIGHT - 0.62, halfL - 0.28, chromeMat);
   box(bodyGroup, 0.85, 0.14, 0.03, cabX, BUS_HEIGHT - 0.52, halfL - 0.22, darkTrimMat);
 
-  // Chauffeur PNJ stylisé en uniforme (masqué quand le joueur prend le volant)
-  const npcDriver = new T.Group();
-  npcDriver.position.set(cabX, BUS_FLOOR_Y + 0.62, cabZ - 0.1);
-  const drvShirtMat = mat(new T.MeshStandardMaterial({ color: 0x2b5a8e, roughness: 0.68 }));
-  const drvSkinMat = mat(new T.MeshStandardMaterial({ color: 0xd9b092, roughness: 0.65 }));
-  const drvCapMat = mat(new T.MeshStandardMaterial({ color: 0x1a304a, roughness: 0.5 }));
-  box(npcDriver, 0.42, 0.56, 0.24, 0, 0.36, 0, drvShirtMat);
-  const head = new T.Mesh(geo(new T.SphereGeometry(0.13, 10, 8)), drvSkinMat);
-  head.position.set(0, 0.78, 0.02);
-  npcDriver.add(head);
-  box(npcDriver, 0.24, 0.08, 0.28, 0, 0.89, 0.04, drvCapMat);
+  // Chauffeur PNJ articulé en uniforme Blackowl Transit (masqué quand le joueur prend le volant)
+  const driverRig = buildDetailedVehicleDriverMesh({
+    role: 'bus',
+    seed: lineId === 'B1' ? 11 : lineId === 'B2' ? 23 : 37,
+    scale: 0.98,
+    geos: ownedGeos,
+    mats: ownedMats,
+  });
+  const npcDriver = driverRig.group;
+  npcDriver.position.set(cabX, BUS_FLOOR_Y + 0.58, cabZ - 0.11);
   bodyGroup.add(npcDriver);
 
   const cabEyeLocal = { x: cabX, y: BUS_FLOOR_Y + 1.54, z: cabZ - 0.04 };
@@ -779,8 +779,9 @@ export function buildBusVisual(lineId: BusLineId, unitCode: string): BusVisual {
     isPlayerDriving: boolean,
     blinkOn: boolean
   ) => {
-    root.position.set(state.x, 0, state.z);
-    root.rotation.y = state.yaw;
+    root.position.set(state.x, state.y, state.z);
+    root.rotation.order = 'YXZ';
+    root.rotation.set(-state.terrainPitch, state.yaw, state.terrainRoll);
 
     // Suspension pneumatique + agenouillement PMR côté trottoir (-X)
     bodyGroup.position.y = -state.kneelPos * BUS_KNEEL_DROP;
@@ -842,6 +843,12 @@ export function buildBusVisual(lineId: BusLineId, unitCode: string): BusVisual {
     }
     interiorDetail.visible = showInterior;
     npcDriver.visible = !isPlayerDriving;
+    if (!isPlayerDriving) {
+      const steerPush = Math.max(-0.22, Math.min(0.22, state.steeringWheelAngle * 0.14));
+      driverRig.leftArmPivot.rotation.x = driverRig.baseLeftArmPitch + steerPush;
+      driverRig.rightArmPivot.rotation.x = driverRig.baseRightArmPitch - steerPush;
+      driverRig.headGroup.rotation.y = state.steerAngle * 0.22;
+    }
   };
 
   const dispose = () => {

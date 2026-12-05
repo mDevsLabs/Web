@@ -78,7 +78,7 @@ export function hud(this:UI,data:HUDData):void{
           : `<span class="bw-tc-stop">PROCHAIN : <b>${escape(tram.nextStopName)}</b> · ${tram.distToNextStop} m</span>`;
         const sw=tram.upcomingSwitch;
         const switchPill=sw
-          ? `<span class="bw-tc-alert ${sw.locked?'danger':sw.position==='T2'?'warn':'ok'}">AIG. ${sw.dist} m · ${sw.locked?'VERROUILLÉ':sw.position==='T1'?'↑ T1':'↗ T2'}</span>`
+          ? `<span class="bw-tc-alert ${sw.locked||sw.sharedSectionBusy||sw.yieldingToMain?'danger':sw.position!==tram.lineId?'warn':'ok'}">AIG. ${sw.dist} m · ${sw.sharedSectionBusy?'SECTION OCCUPÉE':sw.yieldingToMain?'CÉDER VOIE PRINC.':sw.locked?'VERROUILLÉ':`→ ${sw.position}`}</span>`
           : '';
         const frag=`<div class="bw-tc-driver" style="--tram-accent:${tram.lineColor}">
           <div class="bw-tc-head">
@@ -163,7 +163,7 @@ export function hud(this:UI,data:HUDData):void{
         const rightOn=bus.blinker>0||bus.hazards;
         const frag=`<div class="bw-tc-driver bw-bc-driver" style="--bus-accent:${bus.lineColor}">
           <div class="bw-tc-head">
-            <span class="bw-tc-line ${lineCls}">${bus.lineId}</span>
+            <span class="bw-tc-line ${lineCls}" style="background:${bus.lineColor}">${bus.lineId}</span>
             <strong class="bw-tc-unit">BUS ${escape(bus.unitCode)} → ${escape(bus.destination)}</strong>
             ${stopBadge}
             <span class="bw-tc-pax">${bus.passengersOnboard} PASS.</span>
@@ -401,14 +401,22 @@ export function hud(this:UI,data:HUDData):void{
       }
     }
 
-    // Carte d'évènement temporaire de fusillade
+    // Carte d'évènement temporaire de fusillade ou de défi sportif actif
     const evEl=r['bw-event-card'];
     if(evEl){
       if(bw.event){
         const ev=bw.event;
-        const pct=Math.min(100,Math.round((ev.progress/Math.max(1,ev.targetCount))*100));
+        const pct=ev.holdTargetSeconds>0&&ev.holdSeconds>0
+          ?Math.min(100,Math.round((ev.holdSeconds/ev.holdTargetSeconds)*100))
+          :Math.min(100,Math.round((ev.progress/Math.max(1,ev.targetCount))*100));
+        const metaLeft=ev.statusDetail??`${ev.progress} / ${ev.targetCount}`;
         evEl.classList.add('visible');
-        html('bw-event-card',`<div class="bw-ev-top"><span>⚡ ÉVÈNEMENT TEMPORAIRE</span><b>${Math.ceil(ev.remaining)} S</b></div><strong>${escape(ev.title)}</strong><p>${escape(ev.description)}</p><div class="bw-ev-bar"><i style="width:${pct}%"></i></div><div class="bw-ev-meta"><span>${ev.progress} / ${ev.targetCount}</span><b>+${ev.rewardBw} BW</b></div><small class="${ev.bonusDone?'done':''}">${escape(ev.bonusText)}${ev.bonusDone?' ✓':''}</small>`);
+        html('bw-event-card',`<div class="bw-ev-top"><span>⚡ ÉVÈNEMENT TEMPORAIRE</span><b>${Math.ceil(ev.remaining)} S</b></div><strong>${escape(ev.title)}</strong><p>${escape(ev.description)}</p><div class="bw-ev-bar"><i style="width:${pct}%"></i></div><div class="bw-ev-meta"><span>${escape(metaLeft)}</span><b>+${ev.rewardBw} BW</b></div><small class="${ev.bonusDone?'done':''}">${escape(ev.bonusText)}${ev.bonusDone?' ✓':''}</small>`);
+      }else if((bw as {minigame?:{title:string;subtitle:string;score:number;attemptsDone:number;attemptsMax:number;remainingSec:number;windowActive:boolean;actionHint:string}|null}).minigame){
+        const mg=(bw as {minigame:{title:string;subtitle:string;score:number;attemptsDone:number;attemptsMax:number;remainingSec:number;windowActive:boolean;actionHint:string}}).minigame;
+        const pct=mg.attemptsMax>0?Math.min(100,Math.round((mg.attemptsDone/mg.attemptsMax)*100)):Math.min(100,Math.round((mg.remainingSec/45)*100));
+        evEl.classList.add('visible');
+        html('bw-event-card',`<div class="bw-ev-top"><span>🏆 MINI-JEU EN COURS</span><b>${mg.remainingSec} S</b></div><strong>${escape(mg.title)} · ${escape(mg.subtitle)}</strong><p>${escape(mg.actionHint)}</p><div class="bw-ev-bar"><i style="width:${pct}%"></i></div><div class="bw-ev-meta"><span>${mg.attemptsMax>0?`${mg.attemptsDone} / ${mg.attemptsMax}`:`SCORE ${mg.score}`}</span><b>${mg.score} PTS</b></div><small class="${mg.windowActive?'done':''}">${mg.windowActive?'RENVOYEZ MAINTENANT !':'Éloignez-vous du terrain ou [E] pour jouer'}</small>`);
       }else{
         evEl.classList.remove('visible');
         html('bw-event-card','');

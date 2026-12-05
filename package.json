@@ -33,7 +33,7 @@
     "start": "next start",
     "test": "cross-env PLAYWRIGHT=True playwright test",
     "test:unit": "vitest run",
-    "typecheck": "cross-env NODE_OPTIONS=--max-old-space-size=4096 tsc --noEmit",
+    "typecheck": "tsc --noEmit",
     "typecheck:backend": "tsc -p tsconfig.backend.json"
   },
   "lint-staged": {
@@ -180,6 +180,11 @@
     "node": "^24.22.3"
   },
   "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "bufferutil",
+      "esbuild"
+    ],
     "overrides": {
       "@ai-sdk/provider": "4.0.39",
       "@auth/core": "^0.41.3",

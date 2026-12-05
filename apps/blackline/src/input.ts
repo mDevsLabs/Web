@@ -7,9 +7,15 @@ type Pointer={role:'move'|'look'|'fire'|'action'|'gas'|'brake';previous:Point;ce
 
 export function touchDevice(coarse:boolean,maxTouchPoints:number,width:number){return coarse||(maxTouchPoints>0&&width<=1024);}
 export function isTouchDevice(){return typeof window!=='undefined'&&touchDevice(window.matchMedia('(pointer: coarse)').matches,navigator.maxTouchPoints,innerWidth);}
+/**
+ * Budget de rendu de chaque palier. `pixels` plafonne la définition interne (le ratio d'aspect
+ * est conservé, l'image est ensuite étirée à l'écran) : c'est le levier n° 1 sur la mémoire GPU
+ * partagée et le temps de frame des PC sans carte graphique dédiée.
+ * Ordinateur : Performance 720p · Équilibré 1080p · Ultra natif jusqu'à 4K.
+ */
 export function renderBudget(quality:Quality,mobile:boolean){
-  if(mobile)return quality==='ultra'?{pixels:1920*1080,ratio:1.75,shadows:1024,bloom:true}:quality==='balanced'?{pixels:1280*720,ratio:1.5,shadows:0,bloom:false}:{pixels:960*540,ratio:1,shadows:0,bloom:false};
-  return quality==='ultra'?{pixels:3840*2160,ratio:4,shadows:4096,bloom:true}:quality==='balanced'?{pixels:2560*1440,ratio:1.5,shadows:2048,bloom:true}:{pixels:1920*1080,ratio:1,shadows:0,bloom:false};
+  if(mobile)return quality==='ultra'?{pixels:1920*1080,ratio:1.75,shadows:1024,bloom:true,label:'1080p'}:quality==='balanced'?{pixels:1280*720,ratio:1.5,shadows:0,bloom:false,label:'720p'}:{pixels:960*540,ratio:1,shadows:0,bloom:false,label:'540p'};
+  return quality==='ultra'?{pixels:3840*2160,ratio:4,shadows:4096,bloom:true,label:'4K'}:quality==='balanced'?{pixels:1920*1080,ratio:1,shadows:2048,bloom:true,label:'1080p'}:{pixels:1280*720,ratio:1,shadows:0,bloom:false,label:'720p'};
 }
 export function joystick(dx:number,dy:number,radius=48,deadzone=.09){
   const length=Math.hypot(dx,dy),dead=clamp(deadzone,.04,.25);

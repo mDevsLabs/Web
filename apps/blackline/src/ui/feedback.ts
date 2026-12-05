@@ -4,6 +4,7 @@ import type { InteractionKind } from '../blackworld/buildings-data.ts';
 import type { HUDData } from '../game.ts';
 import { keyLabel } from '../keybindings.ts';
 import { applyBlackWorldDifficulty,bindDifficultyPicker,difficultyPickerMarkup } from './difficulty-picker.ts';
+import { bindQualityPicker,qualityPickerMarkup } from './quality-picker.ts';
 import { visible } from '../math.ts';
 import { evaluateAchievements } from '../quests/achievements.ts';
 import { enregistrerProgresQuete, type MesureQueteBW } from '../quests/quest-types.ts';
@@ -57,10 +58,15 @@ export function showPause(this:UI):void{
   const helpHtml=this.mobile
     ? '<span>JOYSTICK GAUCHE · BOUGER</span><span>SAUT / BAS · SAUTER, ACCROUPIR, GLISSER</span><span>GLISSER À DROITE · REGARDER</span><span>CARTE &amp; INTERAGIR · SUR L’ÉCRAN</span>'
     : `<span><kbd>${escape(moveKeys)} / ${escape(sprintKey)}</kbd> BOUGER / SPRINT</span><span><kbd>${escape(jumpKey)} / ${escape(crouchKeys)}</kbd> SAUTER / ACCROUPIR (GLISSER)</span><span><kbd>${escape(interactKey)}</kbd> INTERAGIR</span><span>${isBW?`<kbd>${escape(missionsKey)} / M</kbd> MISSIONS, QUÊTES &amp; CARTE`:`<kbd>${escape(reloadKey)} / ${escape(grenadeKey)}</kbd> RECHARGER / GRENADE`}</span>`;
-  layer.innerHTML=`<div class="pause-card"><div class="eyebrow"><span class="line"></span> ${isBW?'BLACKWORLD · BLACKOWL':'OPÉRATION SUSPENDUE'}</div><h2>PAUSE<span>.</span></h2><p>${isBW?'Votre progression dans Blackowl, vos missions et vos BW sont sauvegardés automatiquement.':'Le terrain vous attend. La reprise fonctionne aussi sans capture de souris.'}</p><button type="button" class="primary-button" id="resume">REPRENDRE ${icon('play')}</button>${isBW?difficultyPickerMarkup(this.profile.blackworld?.difficulty,true):''}${isBW?`<button type="button" class="secondary-button" id="pause-missions">${this.mobile?'MISSIONS & CONTRATS':`MISSIONS & CONTRATS [${escape(missionsKey)}]`}</button><button type="button" class="secondary-button" id="pause-quests">QUÊTES &amp; RÉCOMPENSES</button><button type="button" class="secondary-button" id="pause-map">${this.mobile?'CARTE DE BLACKOWL':'CARTE DE BLACKOWL [M]'}</button>`:''}<button type="button" class="text-button" id="quit">${isBW?'RETOUR AU MENU BLACKWORLD':'QUITTER L’OPÉRATION'} ${icon('arrow')}</button><div class="pause-help">${helpHtml}</div></div>`;
+  layer.innerHTML=`<div class="pause-card"><div class="eyebrow"><span class="line"></span> ${isBW?'BLACKWORLD · BLACKOWL':'OPÉRATION SUSPENDUE'}</div><h2>PAUSE<span>.</span></h2><p>${isBW?'Votre progression dans Blackowl, vos missions et vos BW sont sauvegardés automatiquement.':'Le terrain vous attend. La reprise fonctionne aussi sans capture de souris.'}</p><button type="button" class="primary-button" id="resume">REPRENDRE ${icon('play')}</button><button type="button" class="secondary-button" id="pause-respawn">RÉAPPARAÎTRE (DÉBLOQUER)</button>${isBW?difficultyPickerMarkup(this.profile.blackworld?.difficulty,true):''}${qualityPickerMarkup(this.settings.quality,this.mobile,this.settings.renderResolution,this.settings.renderHeight??1080)}${isBW?`<button type="button" class="secondary-button" id="pause-missions">${this.mobile?'MISSIONS & CONTRATS':`MISSIONS & CONTRATS [${escape(missionsKey)}]`}</button><button type="button" class="secondary-button" id="pause-quests">QUÊTES &amp; RÉCOMPENSES</button><button type="button" class="secondary-button" id="pause-map">${this.mobile?'CARTE DE BLACKOWL':'CARTE DE BLACKOWL [M]'}</button>`:''}<button type="button" class="text-button" id="quit">${isBW?'RETOUR AU MENU BLACKWORLD':'QUITTER L’OPÉRATION'} ${icon('arrow')}</button><div class="pause-help">${helpHtml}</div></div>`;
   this.app.appendChild(layer);
   layer.querySelector<HTMLButtonElement>('#resume')!.onclick=()=>this.game?.resume();
+  layer.querySelector<HTMLButtonElement>('#pause-respawn')?.addEventListener('click',()=>{
+    layer.remove();
+    this.game?.respawnPlayer();
+  });
   if(isBW)bindDifficultyPicker(layer,d=>applyBlackWorldDifficulty(this,d));
+  bindQualityPicker(layer,this);
   layer.querySelector<HTMLButtonElement>('#pause-missions')?.addEventListener('click',()=>{
     layer.remove();
     void import('./bw-overlay.ts').then((m)=>m.toggleMissionsOverlay(this));
@@ -310,8 +316,17 @@ export function event(this:UI,type:string,data:Record<string,unknown>):void{
     return;
   }
   if(type==='bw-close-overlay'){
-    void import('./bw-overlay.ts').then((m)=>m.closeBwOverlay(this,true));
-    void import('./bw-phone.ts').then((m)=>m.closeSmartphone(this,true));
+    const phone=this.app.querySelector('#bw-phone-layer');
+    if(phone){
+      void import('./bw-phone.ts').then((m)=>{
+        if(this.app.contains(phone))m.closeSmartphone(this,true);
+      });
+    }else{
+      const overlay=this.app.querySelector('#bw-overlay-layer');
+      void import('./bw-overlay.ts').then((m)=>{
+        if(overlay?this.app.contains(overlay):!this.app.querySelector('#bw-phone-layer, #bw-overlay-layer'))m.closeBwOverlay(this,true);
+      });
+    }
     return;
   }
 }

@@ -1,5 +1,15 @@
 # Budget de ressources — Vercel Fluid Active CPU & Neon
 
+> [!IMPORTANT]
+> **Mise à jour du 5 décembre 2026** : le planificateur `cron-master.yml`
+> (toutes les 15 min) et les workflows `cron-*.yml` ont été **supprimés** ;
+> aucun ordonnanceur automatique ne réveille Neon. Les sections ci-dessous qui
+> décrivent un CRON « toutes les 5/15/30 min » (§ 5 N5, § 10, etc.) sont
+> **périmées** et ne reflètent plus l'état du dépôt. Les leviers CU restent
+> valables : ils portent désormais sur le **polling client** (cadence unifiée
+> à 15 min, `revalidateOnFocus` coupé globalement via `SWRProvider`), le cache
+> de session (15 min) et les optimisations SQL (index + N+1).
+
 > Diagnostic établi le 23 novembre 2026 sur la base du code, du build PPR
 > présent dans `.next/` et des quotas publics des deux plateformes.
 >

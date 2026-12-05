@@ -37,6 +37,22 @@ function blooms(): T.MeshStandardMaterial[] {
   return bloomMats;
 }
 
+/**
+ * Libère les matériaux partagés du décor de quartier.
+ *
+ * Ils sont créés paresseusement au niveau du module et survivraient sinon au
+ * démontage du renderer. Les références sont remises à `null` pour qu'un
+ * remontage les recrée proprement.
+ */
+export function disposeDistrictFlavorMaterials(): void {
+  emberMat?.dispose();
+  emberMat = null;
+  if (bloomMats) {
+    for (const m of bloomMats) m.dispose();
+    bloomMats = null;
+  }
+}
+
 function terrace(b0: Batch, x: number, z: number, rand: () => number): void {
   const metal = material(0x2c3236, 0.5, 0.5);
   const top = material(0xd9d2c2, 0, 0.5);

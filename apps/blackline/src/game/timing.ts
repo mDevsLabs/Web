@@ -8,12 +8,18 @@ export const MAX_FRAME_TIME=.1;
 export class FixedStepClock{
   accumulator=0;
   constructor(readonly step=SIMULATION_STEP,readonly maxFrame=MAX_FRAME_TIME){}
-  /** Ajoute le temps écoulé et renvoie le nombre de pas fixes à simuler. */
-  advance(elapsed:number):number{
+  /**
+   * Ajoute le temps écoulé et renvoie le nombre de pas fixes à simuler.
+   * `maxSteps` plafonne le rattrapage : au-delà (très bas FPS), on abandonne le
+   * retard accumulé et on passe en « slow-motion » plutôt que d'empiler une
+   * douzaine de pas d'IA par frame — c'est ce qui faisait chuter un CPU à 3 FPS.
+   */
+  advance(elapsed:number,maxSteps=Infinity):number{
     const time=Number.isFinite(elapsed)?Math.min(this.maxFrame,Math.max(0,elapsed)):0;
     this.accumulator+=time;
-    const steps=Math.floor((this.accumulator+1e-9)/this.step);
-    this.accumulator=Math.max(0,this.accumulator-steps*this.step);
+    let steps=Math.floor((this.accumulator+1e-9)/this.step);
+    if(steps>maxSteps){steps=maxSteps;this.accumulator=0;}
+    else this.accumulator=Math.max(0,this.accumulator-steps*this.step);
     return steps;
   }
   /** Fraction [0,1) entre l'avant-dernier et le dernier état simulé. */

@@ -34,7 +34,17 @@ export const MEMORY_CONTENT_MAX_LENGTH = 2000;
 // ─────────────────────────────────────────────
 export { APP_VERSION } from "@/lib/version";
 export const APP_NAME = "mAI";
-export const APP_COPYRIGHT = `© ${new Date().getFullYear()} mAI — Tous droits réservés`;
+// Année de copyright calculée À LA DEMANDE, jamais au chargement du module.
+// Une lecture d'horloge au niveau module (`new Date()`) fait échouer le
+// prérendu Next.js 16 (cacheComponents) de TOUTE route qui importe ce fichier
+// — dont `/site`, via `lib/auth/session` et le layout `(chat)`. La fonction
+// garde la sémantique « année courante » tout en restant hors du shell
+// prérendu : un appelant serveur doit la placer dans un scope `"use cache"`
+// (ou `<Suspense>` + `connection()`), un appelant client peut l'appeler
+// directement.
+export function getAppCopyright(): string {
+  return `© ${new Date().getFullYear()} mAI — Tous droits réservés`;
+}
 export const APP_SUPPORT_URL = "/site/support";
 export const LEGAL_LINKS = [
   { href: "/site/legal", label: "Mentions légales" },

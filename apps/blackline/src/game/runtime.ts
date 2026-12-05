@@ -37,12 +37,19 @@ export function renderFrame(this:Game,now:number):void{
     this.frameRequest=undefined;if(this.disposed||this.preparing)return;if(document.hidden){suspendFrame.call(this);return;}const idle=idleRender(this.state,this.settings);if(idle&&this.renderDirty===false)return;this.pacer??=new FramePacer();const limit=targetFPS(this.state,this.settings,false,this.displayHz);if(!this.pacer.due(now,limit)){scheduleFrame.call(this,this.pacer.delay(performance.now()));return;}this.pacer.rendered(now);const rawDt=(now-this.lastFrame)/1000,dt=Math.min(.1,Math.max(.001,rawDt));this.lastFrame=now;this.frames++;this.fpsTime+=rawDt;
     if(this.fpsTime>=1){this.fps=Math.round(this.frames/this.fpsTime);this.frames=0;this.fpsTime=0;this.hooks.performance(this.fps,this.resolution);
       if(adaptiveEnabled(this.settings)&&(this.state==='playing'||this.state==='dead')){
-        const floor=adaptiveFloor(this.mobile,this.settings.quality==='performance'?'performance':'auto');
+        const floor=this.software?.35:adaptiveFloor(this.mobile,this.settings.quality==='performance'?'performance':'auto');
         const next=stepAdaptiveResolution(this.adaptiveScale,this.slowTime,this.fps,limit,floor);
         this.slowTime=next.streak;
         if(next.scale!==this.adaptiveScale){this.adaptiveScale=next.scale;this.resize();}
         // Auto : résolution au minimum et toujours lent → palier inférieur ; longue fluidité à pleine résolution → palier supérieur.
         if(this.settings.quality==='auto'&&!this.settings.batterySaver){const tier=this.autoQuality.sample(this.fps,limit,this.adaptiveScale<=adaptiveFloor(this.mobile,'auto')+.01,this.adaptiveScale>=1);if(tier){this.applySettings(this.settings,true);this.hooks.event('notice',{text:`Qualité automatique : ${tier==='ultra'?'Ultra':tier==='balanced'?'Équilibrée':'Performance'}.`});}}}
+      // Repli d'urgence : détection matérielle ratée + FPS bloqué sous 12 en Performance
+      // alors que la résolution est déjà au plancher → on bascule en mode compatible.
+      if(!this.software&&this.settings.quality!=='ultra'&&(this.state==='playing'||this.state==='dead')&&this.fps<12){
+        const fl=adaptiveFloor(this.mobile,this.settings.quality==='performance'?'performance':'auto');
+        if(this.adaptiveScale<=fl+.01){if(++this.slowFallbackCount>=3)this.enableSoftwareFallback();}
+        else this.slowFallbackCount=0;
+      }else if(this.fps>=12)this.slowFallbackCount=0;
     }
     if(this.state==='menu'){
       this.menuTime+=this.settings.reduceMotion||this.settings.batterySaver?0:dt;
@@ -56,7 +63,7 @@ export function renderFrame(this:Game,now:number):void{
       if(!this.settings.batterySaver){this.world.update(dt);this.effects.update(dt);}
     }
     else if(this.state==='playing'||this.state==='dead'){
-      const it=interpolation(this),steps=it.clock.advance(rawDt),frameDt=Number.isFinite(rawDt)?Math.min(MAX_FRAME_TIME,Math.max(0,rawDt)):0;
+      const it=interpolation(this),steps=it.clock.advance(rawDt,this.software?2:8),frameDt=Number.isFinite(rawDt)?Math.min(MAX_FRAME_TIME,Math.max(0,rawDt)):0;
       for(let step=0;step<steps;step++){const dt=it.clock.step;if(this.state!=='playing'&&this.state!=='dead')break;
       capturePrevious(this,it);
       this.time+=dt;this.matchTime+=dt;this.updatePlayer(dt);
@@ -140,20 +147,22 @@ export function renderFrame(this:Game,now:number):void{
         },
       }:undefined,{x:-Math.sin(this.camera.rotation.y),z:-Math.cos(this.camera.rotation.y)});if(this.config.mode==='blackworld'&&this.world.openWorld){const amb=this.world.openWorld.sampleAmbience(this.player);this.audio.updateBlackworldAmbience({...amb,indoor:this.indoor,dt:frameDt});}this.effects.update(frameDt);if(this.hudTime>1/(this.settings.batterySaver?15:30)||this.hitTime>.14){this.hudTime=0;this.hooks.hud(this.snapshot());}
     }
-    this.film.uniforms.time.value=now*.001;updatePostFx(this);
+    this.film.uniforms.time.value=now*.001;if(!this.software)updatePostFx(this);
     // Un déplacement de l’ancre invalide la carte d’ombres sur cette image.
     const shadowMap = this.renderer.shadowMap;
     if (shadowMap?.enabled) {
       const anchorMoved = this.world.openWorld?.consumeShadowRefresh() ?? false;
-      const interval = 1000 / (this.settings.batterySaver ? 30 : 70) - .75;
+      const interval = 1000 / (this.settings.batterySaver ? 20 : 30);
       if (anchorMoved || now - (this.lastShadowFrame ?? 0) >= interval) {
         shadowMap.needsUpdate = true;
         this.lastShadowFrame = now;
       }
     }
-    if (this.state === 'playing') {
+    if (this.state === 'playing' && !this.software) {
       this.world.openWorld?.warmChunkAssets(this.renderer, this.camera, this.composer.readBuffer);
     }
-    this.composer.render();if(this.state==='playing'||this.state==='paused'){this.renderer.autoClear=false;this.renderer.clearDepth();if(this.gun.visible)this.renderer.render(this.gunScene,this.gunCamera);this.renderer.autoClear=true;}
+    // Rendu logiciel : on court-circuite le composeur (post-traitement plein écran) et on
+    // rend la scène directement. Le rendu de l'arme en surimpression reste inchangé.
+    if(this.lowSpec){this.renderer.autoClear=true;this.renderer.render(this.scene,this.camera);}else{this.composer.render();}if(this.state==='playing'||this.state==='paused'){this.renderer.autoClear=false;this.renderer.clearDepth();if(this.gun.visible)this.renderer.render(this.gunScene,this.gunCamera);this.renderer.autoClear=true;}
     restoreSimulated(this);this.renderDirty=false;if(!idle)scheduleFrame.call(this,this.pacer.delay(performance.now()));
   }

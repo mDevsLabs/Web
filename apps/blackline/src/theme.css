@@ -1,4 +1,5 @@
 /* Keep the cascade in this order. Import one stylesheet from main.ts so import sorting cannot change gameplay overlays. */
+@import '@mdevs/ui/styles.css';
 @import './style.css';
 @import './mobile.css';
 @import './combat.css';

@@ -1680,6 +1680,59 @@
   max-width: none;
 }
 
+.pause-card .quality-picker select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: #101b17;
+  color: #e4ecdf;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.pause-card .quality-picker select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.pause-card .quality-picker input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 28px;
+  margin: 0.15rem 0 0.35rem;
+  accent-color: #d4b464;
+  cursor: pointer;
+}
+
+.pause-card .quality-picker input[type="range"]:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pause-card .quality-picker input[type="range"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.pause-card .quality-picker .quality-auto {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #e4ecdf;
+  margin: 0.1rem 0 0.25rem;
+  cursor: pointer;
+}
+
+.pause-card .quality-picker .quality-auto input {
+  width: auto;
+  min-height: 0;
+  accent-color: #d4b464;
+}
+
 /* ── Véhicule conduit : vitesse & état de la carrosserie ── */
 .vehicle-panel {
   margin-top: 6px;
@@ -1977,50 +2030,79 @@
 }
 
 .bw-phone-shell[data-phone-theme='light'] {
-  --ph-bg: linear-gradient(175deg, #f7faf8 0%, #eaf0ed 100%);
-  --ph-border: #c3d0ca;
-  --ph-surface: rgba(255, 255, 255, 0.88);
+  --ph-bg: linear-gradient(180deg, #ffffff 0%, #f4f4f5 100%);
+  --ph-border: #d4d4d8;
+  --ph-surface: rgba(255, 255, 255, 0.94);
   --ph-surface-hover: #ffffff;
-  --ph-surface-hi: linear-gradient(145deg, #e5f5f0, #f4faf8);
-  --ph-line: rgba(20, 38, 32, 0.12);
-  --ph-text: #13211d;
-  --ph-text-soft: #334a43;
-  --ph-muted: #587068;
-  --ph-pill-bg: rgba(255, 255, 255, 0.82);
+  --ph-surface-hi: #fafafa;
+  --ph-line: rgba(9, 9, 11, 0.09);
+  --ph-text: #09090b;
+  --ph-text-soft: #3f3f46;
+  --ph-muted: #71717a;
+  --ph-pill-bg: #f4f4f5;
   --ph-icon-bg: #ffffff;
-  --ph-accent: #0c8a6c;
-  --ph-gold: #9a6b00;
+  --ph-accent: #09090b;
+  --ph-gold: #854d0e;
   --ph-input-bg: #ffffff;
-  box-shadow: 0 28px 65px rgba(10, 22, 18, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+  --md-icon-color: #09090b;
+  color-scheme: light;
+  box-shadow: 0 28px 65px rgba(9, 9, 11, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.96);
 }
 
-.bw-phone-shell[data-phone-theme='light'] .secondary-button {
+.bw-phone-shell[data-phone-theme='light'] .secondary-button,
+.bw-phone-shell[data-phone-theme='light'] .bw-phone-icon-btn {
   background: #ffffff;
-  color: #162621;
-  border-color: rgba(20, 38, 32, 0.2);
+  color: #09090b;
+  border-color: rgba(9, 9, 11, 0.16);
 }
 
-.bw-phone-shell[data-phone-theme='light'] .secondary-button:hover:not(:disabled) {
-  background: #edf5f2;
-  border-color: var(--ph-accent);
+.bw-phone-shell[data-phone-theme='light'] .secondary-button:hover:not(:disabled),
+.bw-phone-shell[data-phone-theme='light'] .bw-phone-icon-btn:hover:not(:disabled) {
+  background: #f4f4f5;
+  border-color: #09090b;
 }
 
 .bw-phone-shell[data-phone-theme='light'] .primary-button {
-  background: #0f766e;
+  background: #09090b;
   color: #ffffff;
-  border-color: #0d665f;
+  border-color: #09090b;
 }
 
 .bw-phone-shell[data-phone-theme='light'] .bw-inline-tabs button {
-  background: rgba(255, 255, 255, 0.85);
-  color: #294039;
-  border-color: rgba(20, 38, 32, 0.14);
+  background: rgba(255, 255, 255, 0.9);
+  color: #09090b;
+  border-color: rgba(9, 9, 11, 0.14);
 }
 
 .bw-phone-shell[data-phone-theme='light'] .bw-inline-tabs button.active {
-  background: #0f766e;
+  background: #09090b;
   color: #ffffff;
-  border-color: #0f766e;
+  border-color: #09090b;
+}
+
+.bw-phone-shell[data-phone-theme='light'] .bw-pi,
+.bw-phone-shell[data-phone-theme='light'] .bw-app-icon,
+.bw-phone-shell[data-phone-theme='light'] .bw-phone-bat .bw-pi {
+  color: #09090b;
+  stroke: #09090b;
+}
+
+.bw-phone-shell[data-phone-theme='light'] .bw-app-icon {
+  background: #ffffff;
+  border-color: rgba(9, 9, 11, 0.14);
+}
+
+.bw-phone-shell[data-phone-theme='light'] .md-button-solid .bw-pi,
+.bw-phone-shell[data-phone-theme='light'] .primary-button .bw-pi {
+  --md-icon-color: #ffffff;
+  color: #ffffff;
+  stroke: #ffffff;
+}
+
+.bw-pi-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .bw-pi {
@@ -2028,6 +2110,39 @@
   vertical-align: -0.18em;
   flex-shrink: 0;
   stroke: currentColor;
+}
+
+.bw-phone-mdevs-card {
+  padding: 0.78rem;
+  font-size: 0.8rem;
+}
+
+.bw-phone-mdevs-card p {
+  font-size: 0.76rem;
+  line-height: 1.42;
+  color: var(--ph-text-soft);
+}
+
+.bw-phone-rep-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid var(--ph-line);
+}
+
+.bw-phone-rep-item:last-child {
+  border-bottom: 0;
+}
+
+.bw-light-btn {
+  justify-content: space-between;
+  width: 100%;
+}
+
+.bw-veh-svg-wrap {
+  display: flex;
+  align-items: center;
 }
 
 @keyframes bw-phone-in {
@@ -2475,19 +2590,12 @@
 }
 
 .bw-pass-tier {
-  display: grid;
-  grid-template-columns: 42px 1fr auto;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.65rem 0.72rem;
-  border-radius: 14px;
-  border: 1px solid var(--ph-line);
-  background: var(--ph-surface);
+  padding: 0.72rem 0.82rem;
 }
 
 .bw-pass-tier.next {
   border-color: var(--ph-accent);
-  box-shadow: 0 0 0 1px rgba(32, 201, 151, 0.25);
+  box-shadow: 0 0 0 1px rgba(9, 9, 11, 0.16);
 }
 
 .bw-phone-shell :is(button, select, input).bw-phone-focus,

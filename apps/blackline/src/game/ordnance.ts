@@ -64,7 +64,7 @@ function applyKnockback(this:Game,dt:number):void{
   for(const a of this.actors){
     const kx=a.knockX??0,kz=a.knockZ??0;
     if(kx===0&&kz===0)continue;
-    if(!a.alive||(a.player&&(this.blackworld?.vehicles.active||this.blackworld?.trams.isPlayerInTram||this.blackworld?.buses.isPlayerInBus||this.blackworld?.trucks.isPlayerInTruck||this.activeLadder||this.climbExit))){a.knockX=0;a.knockZ=0;continue;}
+    if(!a.alive||(a.player&&(this.blackworld?.vehicles.active||this.blackworld?.trams.isPlayerInTram||this.blackworld?.metro.isPlayerInMetro||this.blackworld?.buses.isPlayerInBus||this.blackworld?.trucks.isPlayerInTruck||this.activeLadder||this.climbExit))){a.knockX=0;a.knockZ=0;continue;}
     const boxes=combineCollisionBoxes(this.world.map.props,this.world.dynamicCollisionBoxes?.()??[],a,3);
     const moved=moveCharacter(a,kx*dt,kz*dt,.39,boxes,this.world.map.width,this.world.map.depth,a.crouch?1.1:1.63,false,this.actors,a,.38,this.world.map.groundHeight);
     a.x=moved.x;a.z=moved.z;
@@ -88,7 +88,7 @@ export function launchRocket(this:Game,a:Actor,dir:Vec3):void{
 }
 
 export function throwGrenade(this:Game,requested:'frag'|'smoke'|'flash'='frag'):void{
-  if(this.state!=='playing'||!this.player.alive||this.isSwimming||this.activeLadder||this.climbExit||this.blackworld?.vehicles.active||this.blackworld?.trams.isPlayerInTram||this.blackworld?.buses.isPlayerInBus||this.blackworld?.trucks.isPlayerInTruck||this.blackworld?.shouldHideWeapon?.()||(this.blackworld as {isRidingActivity?:()=>boolean}|null)?.isRidingActivity?.()||(this.grenadeThrow?.phase??'idle')!=='idle')return;
+  if(this.state!=='playing'||!this.player.alive||this.isSwimming||this.activeLadder||this.climbExit||this.blackworld?.vehicles.active||this.blackworld?.trams.isPlayerInTram||this.blackworld?.metro.isPlayerInMetro||this.blackworld?.buses.isPlayerInBus||this.blackworld?.trucks.isPlayerInTruck||this.blackworld?.shouldHideWeapon?.()||(this.blackworld as {isRidingActivity?:()=>boolean}|null)?.isRidingActivity?.()||(this.grenadeThrow?.phase??'idle')!=='idle')return;
   let kind:'frag'|'smoke'|'flash'|null=null;
   if(requested==='smoke'&&(this.smokeCount??0)>0){kind='smoke';this.smokeCount--;}
   else if(requested==='flash'&&(this.flashCount??0)>0){kind='flash';this.flashCount--;}
@@ -130,7 +130,7 @@ export function throwBotGrenade(this:Game,a:Actor,target:Vec3):void{
   this.hooks.event('grenade',{x:p.x,z:p.z});
 }
 export function melee(this:Game):void{
-  if(this.state!=='playing'||!this.player.alive||this.isSwimming||this.player.fireTime>.1||this.activeLadder||this.climbExit||this.blackworld?.vehicles.active||this.blackworld?.trams.isPlayerInTram||this.blackworld?.buses.isPlayerInBus||this.blackworld?.trucks.isPlayerInTruck||this.blackworld?.shouldHideWeapon?.()||(this.blackworld as {isRidingActivity?:()=>boolean}|null)?.isRidingActivity?.()||(this.grenadeThrow?.phase??'idle')!=='idle')return;
+  if(this.state!=='playing'||!this.player.alive||this.isSwimming||this.player.fireTime>.1||this.activeLadder||this.climbExit||this.blackworld?.vehicles.active||this.blackworld?.trams.isPlayerInTram||this.blackworld?.metro.isPlayerInMetro||this.blackworld?.buses.isPlayerInBus||this.blackworld?.trucks.isPlayerInTruck||this.blackworld?.shouldHideWeapon?.()||(this.blackworld as {isRidingActivity?:()=>boolean}|null)?.isRidingActivity?.()||(this.grenadeThrow?.phase??'idle')!=='idle')return;
   const isKnife=!!this.player.weapon.melee;
   this.player.fireTime=isKnife?this.player.weapon.fireInterval:.58;
   this.meleeTime=.42;this.inspectTime=0;

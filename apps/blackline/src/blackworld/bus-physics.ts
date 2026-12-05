@@ -17,7 +17,9 @@
 
 import { clamp } from '../math.ts';
 import type { Box } from '../types.ts';
+import { BLACKOWL_HALF } from './districts.ts';
 import {
+  BUS_HEIGHT,
   BUS_LENGTH,
   BUS_WHEELBASE,
   BUS_WIDTH,
@@ -26,14 +28,20 @@ import {
   sampleBusRoute,
   type BusRoute,
 } from './bus-layout.ts';
+import { terrainSurfaceAt, transitRoadHeightAt } from './terrain.ts';
+import { boxToObb3D, checkObbOverlap3D, resolveVehicleImpact } from './vehicle-collision-3d.ts';
 
 export type BusGear = 'D' | 'N' | 'R';
 export type BusBlinker = -1 | 0 | 1;
 
 export interface BusPhysicsState {
   x: number;
+  y: number;
   z: number;
   yaw: number;
+  /** Inclinaison longitudinale (rad) et transversale (rad) épousant le relief 3D / viaducs. */
+  terrainPitch: number;
+  terrainRoll: number;
   /** Vitesse longitudinale signée (m/s, positive vers l'avant). */
   speed: number;
   /** Angle de braquage actuel des roues avant (rad, positif = gauche). */
@@ -86,11 +94,14 @@ const MAX_STEER_RAD = 0.62;
 const DOOR_SPEED = 0.72; // ~1,4 s d'ouverture/fermeture réaliste
 const KNEEL_SPEED = 0.65; // ~1,5 s d'abaissement pneumatique
 
-export function createBusPhysicsState(x: number, z: number, yaw: number): BusPhysicsState {
+export function createBusPhysicsState(x: number, z: number, yaw: number, y = 0): BusPhysicsState {
   return {
     x,
+    y,
     z,
     yaw,
+    terrainPitch: 0,
+    terrainRoll: 0,
     speed: 0,
     steerAngle: 0,
     steeringWheelAngle: 0,
@@ -222,32 +233,34 @@ export function stepBusPhysics(
   st.steerAngle += clamp(desiredSteerRad - st.steerAngle, -maxDeltaSteer, maxDeltaSteer);
   st.steeringWheelAngle = (st.steerAngle / MAX_STEER_RAD) * (Math.PI * 2.1);
 
-  // 3. Dynamique longitudinale (traction urbaine coupleuse, frein de service, frein de parc)
+  // 3. Dynamique longitudinale avec adhérence réaliste (neige / glace réduisant la motricité et le freinage en montagne)
+  const surfaceKind = terrainSurfaceAt(st.x, st.z);
+  const grip = surfaceKind === 'ice_pond' ? 0.52 : surfaceKind === 'snow' || st.x < -520 ? 0.68 : 1.0;
   const prevSpeed = st.speed;
   const throttle = interlock || st.parkingBrake ? 0 : clamp(input.throttle, 0, 1);
   const brake = clamp(input.brake, 0, 1);
   st.braking = brake > 0.08 || st.parkingBrake || (interlock && Math.abs(st.speed) > 0.05);
 
   if (interlock || st.parkingBrake) {
-    const decel = st.parkingBrake ? 5.8 : 4.2;
+    const decel = (st.parkingBrake ? 5.8 : 4.2) * grip;
     if (Math.abs(st.speed) <= decel * dt) st.speed = 0;
     else st.speed -= Math.sign(st.speed) * decel * dt;
   } else if (st.gear === 'N') {
-    const decel = 0.55 + brake * 5.2;
+    const decel = 0.55 + brake * 5.2 * grip;
     if (Math.abs(st.speed) <= decel * dt) st.speed = 0;
     else st.speed -= Math.sign(st.speed) * decel * dt;
   } else if (st.gear === 'D') {
-    // Moteur diesel/hybride urbain : couple généreux au démarrage (2.2 m/s²), plafonné en douceur à 55 km/h
-    const driveAccel = throttle * 2.25 * (1 - 0.52 * clamp(st.speed / MAX_FWD_SPEED, 0, 1));
+    // Moteur diesel/hybride urbain : couple généreux au démarrage (2.25 m/s²), modulé par l'adhérence au sol
+    const driveAccel = throttle * 2.25 * grip * (1 - 0.52 * clamp(st.speed / MAX_FWD_SPEED, 0, 1));
     const drag = 0.24 + 0.014 * st.speed * st.speed;
-    const brakeDecel = brake * 5.6;
+    const brakeDecel = brake * 5.6 * grip;
     st.speed = clamp(st.speed + (driveAccel - drag - brakeDecel) * dt, 0, MAX_FWD_SPEED);
     if (throttle < 0.02 && st.speed < 0.14) st.speed = 0;
   } else {
     // Marche arrière (R) : throttle recule, brake ralentit
-    const revAccel = throttle * 1.65;
+    const revAccel = throttle * 1.65 * grip;
     const drag = 0.35;
-    const brakeDecel = brake * 5.2;
+    const brakeDecel = brake * 5.2 * grip;
     const mag = Math.max(0, -st.speed + (revAccel - drag - brakeDecel) * dt);
     st.speed = -Math.min(MAX_REV_SPEED, mag);
     if (throttle < 0.02 && Math.abs(st.speed) < 0.12) st.speed = 0;
@@ -255,58 +268,92 @@ export function stepBusPhysics(
 
   st.accel = dt > 1e-4 ? (st.speed - prevSpeed) / dt : 0;
 
-  // 4. Intégration cinématique Ackermann & collisions éventuelles contre le bâti / trottoirs hauts
-  const angularVel = (st.speed / BUS_WHEELBASE) * Math.tan(st.steerAngle);
+  // 4. Intégration cinématique Ackermann & collisions OBB 3D exactes (zéro transpercement bus/tram/voiture/bâti)
+  const angularVel = (st.speed / BUS_WHEELBASE) * Math.tan(st.steerAngle) * (0.78 + 0.22 * grip);
   const nextYaw = wrapAngle(st.yaw + angularVel * dt);
   const avgYaw = wrapAngle(st.yaw + angularVel * dt * 0.5);
-  const nextX = clamp(st.x + Math.sin(avgYaw) * st.speed * dt, -494, 494);
-  const nextZ = clamp(st.z + Math.cos(avgYaw) * st.speed * dt, -494, 494);
+  const worldLimit = BLACKOWL_HALF - 8;
+  const nextX = clamp(st.x + Math.sin(avgYaw) * st.speed * dt, -worldLimit, worldLimit);
+  const nextZ = clamp(st.z + Math.cos(avgYaw) * st.speed * dt, -worldLimit, worldLimit);
 
   let collided = false;
-  if (options.isPlayer && options.colliders && options.colliders.length > 0 && Math.abs(st.speed) > 0.04) {
-    const hw = BUS_WIDTH * 0.5 - 0.1;
-    const hl = BUS_LENGTH * 0.5 - 0.16;
-    const cosY = Math.cos(nextYaw);
-    const sinY = Math.sin(nextYaw);
-    const sampleOffsets: readonly [number, number][] = [
-      [-hw, hl],
-      [hw, hl],
-      [-hw, 0],
-      [hw, 0],
-      [-hw, -hl],
-      [hw, -hl],
-      [0, hl],
-      [0, -hl],
-    ];
+  let impactNx = 0;
+  let impactNz = 0;
+  if (options.isPlayer && options.colliders && options.colliders.length > 0 && Math.abs(st.speed) > 0.03) {
+    const busObb = {
+      x: nextX,
+      y: st.y + 0.35,
+      z: nextZ,
+      hw: BUS_WIDTH * 0.5 - 0.08,
+      h: BUS_HEIGHT - 0.35,
+      hd: BUS_LENGTH * 0.5 - 0.12,
+      yaw: nextYaw,
+    };
     for (const c of options.colliders) {
       if (c.solid === false) continue;
-      // Ignore les dalles basses marchables (avancées de bus / trottoirs <= 0,38 m)
-      const topY = (c.y ?? 0) + c.h;
-      if (topY <= 0.38) continue;
+      const baseY = c.y ?? 0;
+      const topY = baseY + c.h;
+      if (topY <= st.y + 0.38 || baseY > st.y + BUS_HEIGHT + 0.4) continue;
       if (Math.abs(c.x - nextX) > 28 || Math.abs(c.z - nextZ) > 28) continue;
-      const halfCW = c.w * 0.5 + 0.12;
-      const halfCD = c.d * 0.5 + 0.12;
-      for (const [lx, lz] of sampleOffsets) {
-        const wx = nextX + lx * cosY + lz * sinY;
-        const wz = nextZ - lx * sinY + lz * cosY;
-        if (Math.abs(wx - c.x) < halfCW && Math.abs(wz - c.z) < halfCD) {
-          collided = true;
-          break;
-        }
+      const hit = checkObbOverlap3D(busObb, boxToObb3D(c), 0.08);
+      if (hit) {
+        collided = true;
+        impactNx = hit.nx;
+        impactNz = hit.nz;
+        break;
       }
-      if (collided) break;
     }
   }
 
   if (collided) {
-    // Rebond amorti sans jamais traverser un immeuble
-    st.speed *= -0.18;
-    if (Math.abs(st.speed) < 0.35) st.speed = 0;
+    // Résolution physique d'impact : rebond amorti orienté selon la normale SAT, zéro traversée !
+    const imp = resolveVehicleImpact(st.speed, st.yaw, impactNx, impactNz, 0.22);
+    st.speed = Math.abs(imp.nextSpeed) < 0.3 ? 0 : imp.nextSpeed;
   } else {
     st.odometer += st.speed * dt;
     st.x = nextX;
     st.z = nextZ;
     st.yaw = nextYaw;
+  }
+
+  // 4b. Suivi 3D du relief, viaducs, ponts et tunnels (tangage & roulis sur les 4 roues)
+  if (options.route && options.route.lineId === 'B3') {
+    const proj = projectPointOnBusRoute(options.route, st.x, st.z);
+    if (proj.dist < 8.5) {
+      const targetY = proj.point.y;
+      st.y += (targetY - st.y) * Math.min(1, dt * 14);
+      const targetPitch = proj.point.pitch * (Math.cos(st.yaw - proj.point.yaw) >= 0 ? 1 : -1);
+      st.terrainPitch += (targetPitch - st.terrainPitch) * Math.min(1, dt * 10);
+      st.terrainRoll += (0 - st.terrainRoll) * Math.min(1, dt * 10);
+    } else {
+      const fx = Math.sin(st.yaw);
+      const fz = Math.cos(st.yaw);
+      const rx = -fz;
+      const rz = fx;
+      const yF = transitRoadHeightAt(st.x + fx * 3.0, st.z + fz * 3.0);
+      const yB = transitRoadHeightAt(st.x - fx * 3.0, st.z - fz * 3.0);
+      const yL = transitRoadHeightAt(st.x - rx * 1.1, st.z - rz * 1.1);
+      const yR = transitRoadHeightAt(st.x + rx * 1.1, st.z + rz * 1.1);
+      const yC = (yF + yB + yL + yR) * 0.25;
+      st.y += (yC - st.y) * Math.min(1, dt * 14);
+      st.terrainPitch += (Math.atan2(yF - yB, 6.0) - st.terrainPitch) * Math.min(1, dt * 10);
+      st.terrainRoll += (clamp(Math.atan2(yL - yR, 2.2), -0.18, 0.18) - st.terrainRoll) * Math.min(1, dt * 10);
+    }
+  } else {
+    // Suivi du relief routier pour TOUS les bus hors B3 : un bus sur un pont ou
+    // un viaduc hors B3 restait à y=0 et flottait sous/au-dessus du tablier.
+    const fx = Math.sin(st.yaw);
+    const fz = Math.cos(st.yaw);
+    const yF = transitRoadHeightAt(st.x + fx * 3.0, st.z + fz * 3.0);
+    const yB = transitRoadHeightAt(st.x - fx * 3.0, st.z - fz * 3.0);
+    st.y += ((yF + yB) * 0.5 - st.y) * Math.min(1, dt * 14);
+    st.terrainPitch += (Math.atan2(yF - yB, 6.0) - st.terrainPitch) * Math.min(1, dt * 10);
+    st.terrainRoll *= Math.exp(-8 * dt);
+  }
+
+  // Effet gravitaire réaliste en pente montante/descendante
+  if (!interlock && !st.parkingBrake && Math.abs(st.terrainPitch) > 0.012) {
+    st.speed = clamp(st.speed - Math.sin(st.terrainPitch) * 6.2 * dt, -MAX_REV_SPEED, MAX_FWD_SPEED);
   }
 
   // 5. Limitation de vitesse & alerte

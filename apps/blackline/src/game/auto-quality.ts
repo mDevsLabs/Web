@@ -18,9 +18,12 @@ export function readDeviceHints(gl:WebGLRenderingContext|WebGL2RenderingContext,
   return {gpu,cores:nav?.hardwareConcurrency??4,memory:nav?.deviceMemory,mobile,maxTexture:Number(gl.getParameter(gl.MAX_TEXTURE_SIZE))||4096};
 }
 
+/** Vrai si le rendu est logiciel (pas de GPU) : le post-traitement plein écran y est le premier coût. */
+export const isSoftwareRenderer=(h:DeviceHints)=>SOFTWARE.test(h.gpu);
+
 /** Estimation instantanée sans rien rendre. Volontairement prudente : le benchmark peut remonter d'un cran. */
 export function hintQuality(h:DeviceHints):Quality{
-  if(SOFTWARE.test(h.gpu))return 'performance';
+  if(SOFTWARE.test(h.gpu)||(h.memory!==undefined&&h.memory>0&&h.memory<=4))return 'performance';
   if(h.mobile)return HIGH_GPU.test(h.gpu)||(h.memory??4)>=8&&h.cores>=8?'balanced':'performance';
   if(HIGH_GPU.test(h.gpu)&&h.cores>=6&&(h.memory??8)>=8)return 'ultra';
   if(LOW_GPU.test(h.gpu)||h.cores<=4||(h.memory??8)<=4||h.maxTexture<8192)return 'performance';
@@ -53,7 +56,9 @@ export class AutoQualityGovernor{
   /** Secondes de fluidité parfaite exigées avant de remonter : 30 s, puis 90 s, 150 s… */
   get raiseDelay(){return 30*(1+this.drops*2);}
   sample(fps:number,limit:number,resolutionAtMin:boolean,resolutionAtMax:boolean):Quality|null{
-    if(fps<limit*.7&&resolutionAtMin){this.fast=0;if(++this.slow>=4&&qualityRank(this.tier)>0){this.slow=0;this.drops++;this.tier=lowerQuality(this.tier);return this.tier;}return null;}
+    // Descente rapide (3 s sous 75 % de la cible, résolution déjà au plancher) :
+    // sur un appareil peu puissant, mieux vaut perdre un palier que traîner.
+    if(fps<limit*.75&&resolutionAtMin){this.fast=0;if(++this.slow>=3&&qualityRank(this.tier)>0){this.slow=0;this.drops++;this.tier=lowerQuality(this.tier);return this.tier;}return null;}
     this.slow=0;
     if(fps>limit*.97&&resolutionAtMax&&qualityRank(this.tier)<qualityRank(this.ceiling)){if(++this.fast>=this.raiseDelay){this.fast=0;this.tier=raiseQuality(this.tier,this.ceiling);return this.tier;}return null;}
     this.fast=0;return null;

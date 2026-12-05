@@ -20,6 +20,7 @@ import type { Game } from '../game.ts';
 import { clamp, damp } from '../math.ts';
 import type { Box, Vec3 } from '../types.ts';
 import type { BlackowlCityData } from './city-generator.ts';
+import { BLACKOWL_HALF } from './districts.ts';
 import {
   BUS_HEIGHT,
   BUS_LENGTH,
@@ -48,8 +49,16 @@ import {
   type BusPhysicsState,
 } from './bus-physics.ts';
 import { BusInfrastructure } from './bus-stops.ts';
+import { worldGroundHeightAt } from './terrain.ts';
+import { segmentClear } from './world-navigation.ts';
 import type { ActiveCrossingBlock } from './tram-controller.ts';
 import { BUS_LOD, visualTier, type VisualTier } from './visual-lod.ts';
+import { predictForwardClearance3D } from './vehicle-collision-3d.ts';
+import {
+  animateOnboardPassengers,
+  buildDetailedVehiclePassengerMesh,
+  disposeOccupantGroup,
+} from './vehicle-occupant-mesh.ts';
 
 export type BusCameraMode = 'cab' | 'exterior' | 'interior';
 export type BusConsoleAction =
@@ -118,6 +127,8 @@ export interface BusPromptOption {
 interface OnboardBusPassenger {
   group: T.Group;
   slotIndex: number;
+  baseYaw: number;
+  phase: number;
 }
 
 interface BusUnit {
@@ -138,37 +149,12 @@ interface BusUnit {
   lod: VisualTier | undefined;
 }
 
-const PASSENGER_COATS = [0x3d5c78, 0x7c4a52, 0x2f6b5c, 0x5c5346, 0x455a75, 0x946842, 0x384d3e, 0x6b4f73];
-const PASSENGER_SKINS = [0xd8b194, 0xc49a79, 0x9e7457, 0x78553f, 0xe0bca0];
-
 function buildMiniPassenger(seed: number, seated: boolean): T.Group {
-  const g = new T.Group();
-  const coatMat = new T.MeshStandardMaterial({ color: PASSENGER_COATS[seed % PASSENGER_COATS.length], roughness: 0.72 });
-  const pantsMat = new T.MeshStandardMaterial({ color: 0x232a32, roughness: 0.78 });
-  const skinMat = new T.MeshStandardMaterial({ color: PASSENGER_SKINS[seed % PASSENGER_SKINS.length], roughness: 0.65 });
-  const hairMat = new T.MeshStandardMaterial({ color: seed % 3 === 0 ? 0x3b2a1d : 0x1d1a18, roughness: 0.8 });
-
-  const torso = new T.Mesh(new T.BoxGeometry(0.36, 0.5, 0.2), coatMat);
-  torso.position.y = seated ? 0.74 : 1.12;
-  const head = new T.Mesh(new T.SphereGeometry(0.115, 8, 7), skinMat);
-  head.position.y = seated ? 1.12 : 1.5;
-  const hair = new T.Mesh(new T.BoxGeometry(0.22, 0.08, 0.22), hairMat);
-  hair.position.y = seated ? 1.2 : 1.58;
-  const legs = new T.Mesh(new T.BoxGeometry(0.32, seated ? 0.36 : 0.76, seated ? 0.36 : 0.18), pantsMat);
-  legs.position.set(0, seated ? 0.34 : 0.42, seated ? 0.12 : 0);
-  g.add(torso, head, hair, legs);
-  return g;
+  return buildDetailedVehiclePassengerMesh(seed, seated);
 }
 
 function disposeMiniPassenger(g: T.Group): void {
-  g.traverse((obj) => {
-    const m = obj as T.Mesh;
-    if (m.isMesh) {
-      m.geometry?.dispose();
-      if (Array.isArray(m.material)) m.material.forEach((mm) => mm.dispose());
-      else m.material?.dispose();
-    }
-  });
+  disposeOccupantGroup(g);
 }
 
 export class BusSystem {
@@ -187,6 +173,7 @@ export class BusSystem {
   private blinkTimer = 0;
   private lastBlinkOn = false;
   private passengerSeed = 17;
+  private passengerAnimClock = 0;
   private lastAnnouncedStop = '';
 
   constructor(
@@ -214,7 +201,7 @@ export class BusSystem {
   }
 
   private spawnFleet(): void {
-    // 1. 6 bus IA réguliers : 3 sur B1 (Bleu) + 3 sur B2 (Vert), bidirectionnels
+    // 1. 9 bus IA réguliers : 3 sur B1 (Bleu) + 3 sur B2 (Vert) + 3 sur B3 (Violet — 4 Biomes)
     const aiPlan: { id: string; code: string; lineId: BusLineId; dir: BusDirection; frac: number }[] = [
       { id: 'ai-b1-1', code: 'B1-01', lineId: 'B1', dir: 'outbound', frac: 0.12 },
       { id: 'ai-b1-2', code: 'B1-02', lineId: 'B1', dir: 'outbound', frac: 0.56 },
@@ -222,21 +209,24 @@ export class BusSystem {
       { id: 'ai-b2-1', code: 'B2-01', lineId: 'B2', dir: 'outbound', frac: 0.16 },
       { id: 'ai-b2-2', code: 'B2-02', lineId: 'B2', dir: 'outbound', frac: 0.62 },
       { id: 'ai-b2-3', code: 'B2-03', lineId: 'B2', dir: 'inbound', frac: 0.38 },
+      { id: 'ai-b3-1', code: 'B3-01', lineId: 'B3', dir: 'outbound', frac: 0.12 },
+      { id: 'ai-b3-2', code: 'B3-02', lineId: 'B3', dir: 'outbound', frac: 0.55 },
+      { id: 'ai-b3-3', code: 'B3-03', lineId: 'B3', dir: 'inbound', frac: 0.32 },
     ];
     for (const spec of aiPlan) {
       const route = this.network.routes[`${spec.lineId}_${spec.dir}`];
       const pt = sampleBusRoute(route, route.length * spec.frac);
-      const unit = this.createUnit(spec.id, spec.code, spec.lineId, 'ai', spec.dir, route, pt.x, pt.z, pt.yaw);
+      const unit = this.createUnit(spec.id, spec.code, spec.lineId, 'ai', spec.dir, route, pt.x, pt.z, pt.yaw, pt.y);
       unit.state.parkingBrake = false;
       this.syncUnitPassengers(unit, 3 + (this.passengerSeed++ % 6));
     }
 
-    // 2. 4 bus garés dans les 2 Gares Routières (Nord & Sud-Est) prêts à être pilotés par le joueur
+    // 2. 6 bus garés dans les 3 Gares Routières (Nord, Sud-Est & Ouest Porte des Cimes) prêts à être pilotés
     for (const station of this.network.stations) {
       for (const bay of station.bays) {
         const route = this.network.routes[`${bay.lineId}_${bay.exitDirection}`];
         const code = bay.label.split('BUS')[1]?.trim() ?? `${bay.lineId}-100`;
-        const unit = this.createUnit(bay.id, code, bay.lineId, 'station', bay.exitDirection, route, bay.x, bay.z, bay.yaw);
+        const unit = this.createUnit(bay.id, code, bay.lineId, 'station', bay.exitDirection, route, bay.x, bay.z, bay.yaw, bay.y);
         unit.state.parkingBrake = true;
       }
     }
@@ -251,17 +241,19 @@ export class BusSystem {
     route: BusRoute,
     x: number,
     z: number,
-    yaw: number
+    yaw: number,
+    y = 0
   ): BusUnit {
     const visual = buildBusVisual(lineId, code);
     const meta = BUS_LINES[lineId];
     visual.setDestinationText(direction === 'outbound' ? meta.outboundLabel : meta.inboundLabel);
-    const state = createBusPhysicsState(x, z, yaw);
+    const state = createBusPhysicsState(x, z, yaw, y);
     visual.updateVisual(state, 0, 0, true, false, false);
     this.root.add(visual.root);
 
     const box: Box = {
       x,
+      y,
       z,
       w: BUS_WIDTH,
       d: BUS_LENGTH,
@@ -312,17 +304,19 @@ export class BusSystem {
       }
       if (slotIndex < 0) break;
       const slot = unit.visual.passengerSlots[slotIndex];
-      const fig = buildMiniPassenger(this.passengerSeed++, slot.seated);
+      const seed = this.passengerSeed++;
+      const fig = buildMiniPassenger(seed, slot.seated);
       fig.position.set(slot.localX, slot.localY, slot.localZ);
       fig.rotation.y = slot.facingYaw;
       unit.visual.interiorDetail.add(fig);
-      unit.passengers.push({ group: fig, slotIndex });
+      unit.passengers.push({ group: fig, slotIndex, baseYaw: slot.facingYaw, phase: seed * 0.7 });
     }
   }
 
   /** Colliders OBB temps réel de tous les bus (exclut le bus dans lequel le joueur se trouve). */
   getColliders(): Box[] {
-    const out: Box[] = [];
+    // Murs de tunnel B3 et glissières de viaduc : ils manquaient totalement aux collisions.
+    const out: Box[] = [...this.infra.getColliders()];
     for (const u of this.units) {
       if (u === this.drivingUnit || u === this.passengerUnit) continue;
       out.push(u.box);
@@ -396,6 +390,11 @@ export class BusSystem {
       if (d > 7.8) continue;
       const spdKmh = Math.abs(u.state.speed) * 3.6;
       if (spdKmh > 6) continue;
+      // Proximité RÉELLE en 3D : le joueur doit être au niveau du bus (pas un bus perché
+      // sur un viaduc à 6 m au-dessus/au-dessous) et aucune paroi ne doit le séparer de
+      // la porte ou de la cabine. L'invite et la validation partagent la même règle.
+      if (Math.abs(playerPos.y - u.state.y) > 2.5) continue;
+      if (!segmentClear({ x: playerPos.x, z: playerPos.z }, { x: u.state.x, z: u.state.z }, this.city.map.props)) continue;
 
       if (u.kind === 'station') {
         const opt: BusPromptOption = {
@@ -476,7 +475,12 @@ export class BusSystem {
     }
     u.state.speed = 0;
     u.state.parkingBrake = true;
-    this.placePlayerOutsideBus(u);
+    if (!this.placePlayerOutsideBus(u)) {
+      this.game.hooks.event('notice', {
+        text: 'Aucune sortie sûre ici : rapprochez le bus d’un quai ou d’un sol dégagé avant de descendre.',
+      });
+      return true;
+    }
     this.drivingUnit = null;
     this.game.gun.visible = true;
     this.game.audio.updateBus?.({ active: false, speed: 0, throttle: 0, braking: false, distance: 0, interior: false });
@@ -503,7 +507,12 @@ export class BusSystem {
   private exitPassenger(): boolean {
     const u = this.passengerUnit;
     if (!u) return false;
-    this.placePlayerOutsideBus(u);
+    if (!this.placePlayerOutsideBus(u)) {
+      this.game.hooks.event('notice', {
+        text: 'Aucune sortie sûre ici : attendez un quai ou un sol dégagé avant de descendre.',
+      });
+      return true;
+    }
     this.passengerUnit = null;
     this.passengerStopRequested = false;
     this.game.gun.visible = true;
@@ -524,19 +533,39 @@ export class BusSystem {
     this.game.audio.updateBus?.({ active: false, speed: 0, throttle: 0, braking: false, distance: 0, interior: false });
   }
 
-  private placePlayerOutsideBus(u: BusUnit): void {
-    // Dépose le joueur proprement côté trottoir droit (-X local du bus)
+  /**
+   * Dépose le joueur à côté du bus, côté quai de préférence, APRÈS validation du sol,
+   * du dégagement et du niveau. Refuse (renvoie false) s'il n'existe aucune sortie sûre :
+   * on ne fait jamais apparaître le joueur sur la chaussée, dans le vide, ni à travers une
+   * paroi. En tunnel, le sol retenu est le tablier routier (via `worldGroundHeightAt` et
+   * son plafond logique), jamais le terrain sus-jacent.
+   */
+  private placePlayerOutsideBus(u: BusUnit): boolean {
     const cosY = Math.cos(u.state.yaw);
     const sinY = Math.sin(u.state.yaw);
-    const localX = -(BUS_WIDTH * 0.5 + 1.25);
-    const localZ = 3.2;
-    this.game.player.x = clamp(u.state.x + localX * cosY + localZ * sinY, -494, 494);
-    this.game.player.z = clamp(u.state.z - localX * sinY + localZ * cosY, -494, 494);
-    this.game.player.y = 0.25;
-    this.game.player.vx = 0;
-    this.game.player.vz = 0;
-    this.game.velocityY = 0;
-    this.game.grounded = true;
+    const lim = BLACKOWL_HALF - 8;
+    const sideOffset = BUS_WIDTH * 0.5 + 1.25;
+    // Côté trottoir droit (sens de circulation) puis côté gauche en repli.
+    for (const localX of [-sideOffset, sideOffset]) {
+      const localZ = 3.2;
+      const ex = clamp(u.state.x + localX * cosY + localZ * sinY, -lim, lim);
+      const ez = clamp(u.state.z - localX * sinY + localZ * cosY, -lim, lim);
+      // Sol réel au point de sortie, évalué à la hauteur des pieds du bus.
+      const groundY = worldGroundHeightAt(ex, ez, u.state.y + 0.5);
+      // Refuse tout saut de hauteur injustifié (bus sur viaduc, terrain au-dessus…).
+      if (!Number.isFinite(groundY) || Math.abs(groundY - u.state.y) > 1.2) continue;
+      // Aucune paroi / relief ne doit séparer le bus du point de sortie.
+      if (!segmentClear({ x: u.state.x, z: u.state.z }, { x: ex, z: ez }, this.city.map.props)) continue;
+      this.game.player.x = ex;
+      this.game.player.z = ez;
+      this.game.player.y = groundY + 0.05;
+      this.game.player.vx = 0;
+      this.game.player.vz = 0;
+      this.game.velocityY = 0;
+      this.game.grounded = true;
+      return true;
+    }
+    return false;
   }
 
   /** Exécute une commande du pupitre bus (clavier ou bouton HUD cliquable). */
@@ -732,7 +761,7 @@ export class BusSystem {
       const eyeLocal = u.visual.cabEyeLocal;
       const wx = u.state.x + eyeLocal.x * cosY + eyeLocal.z * sinY;
       const wz = u.state.z - eyeLocal.x * sinY + eyeLocal.z * cosY;
-      const wy = eyeLocal.y - u.state.kneelPos * 0.08;
+      const wy = u.state.y + eyeLocal.y - u.state.kneelPos * 0.08 + Math.sin(u.state.terrainPitch) * eyeLocal.z;
 
       p.x = wx;
       p.y = wy - 1.55;
@@ -744,19 +773,19 @@ export class BusSystem {
       if (this.cameraMode === 'cab') {
         g.camera.position.set(wx, wy, wz);
         const targetYaw = u.state.yaw + Math.PI + this.cabLookYawOffset;
-        g.camera.rotation.set(this.cabLookPitch, targetYaw, 0, 'YXZ');
+        g.camera.rotation.set(this.cabLookPitch + u.state.terrainPitch, targetYaw, 0, 'YXZ');
       } else if (this.cameraMode === 'interior') {
         const ix = u.state.x + 0.0 * cosY + 0.5 * sinY;
         const iz = u.state.z - 0.0 * sinY + 0.5 * cosY;
-        g.camera.position.set(ix, 2.02, iz);
-        g.camera.rotation.set(this.cabLookPitch, u.state.yaw + Math.PI + this.cabLookYawOffset, 0, 'YXZ');
+        g.camera.position.set(ix, u.state.y + 2.02, iz);
+        g.camera.rotation.set(this.cabLookPitch + u.state.terrainPitch, u.state.yaw + Math.PI + this.cabLookYawOffset, 0, 'YXZ');
       } else {
         this.exteriorOrbitYaw = damp(this.exteriorOrbitYaw, 0, 1.4, dt);
         const orbitYaw = u.state.yaw + this.exteriorOrbitYaw;
         const camDist = 13.5;
-        const camH = 4.6 + Math.sin(clamp(-this.cabLookPitch, -0.3, 0.5)) * 4.0;
+        const camH = u.state.y + 4.6 + Math.sin(clamp(-this.cabLookPitch, -0.3, 0.5)) * 4.0;
         g.camera.position.set(u.state.x - Math.sin(orbitYaw) * camDist, camH, u.state.z - Math.cos(orbitYaw) * camDist);
-        g.camera.lookAt(u.state.x, 1.85, u.state.z);
+        g.camera.lookAt(u.state.x, u.state.y + 1.85, u.state.z);
       }
       return;
     }
@@ -768,10 +797,10 @@ export class BusSystem {
       const sinY = Math.sin(u.state.yaw);
       const wx = u.state.x + slot.localX * cosY + slot.localZ * sinY;
       const wz = u.state.z - slot.localX * sinY + slot.localZ * cosY;
-      const wy = slot.localY + (slot.seated ? 1.18 : 1.56);
+      const wy = u.state.y + slot.localY + (slot.seated ? 1.18 : 1.56);
 
       p.x = wx;
-      p.y = slot.localY;
+      p.y = u.state.y + slot.localY;
       p.z = wz;
       p.vx = Math.sin(u.state.yaw) * u.state.speed;
       p.vz = Math.cos(u.state.yaw) * u.state.speed;
@@ -779,11 +808,11 @@ export class BusSystem {
 
       if (this.cameraMode === 'exterior') {
         const orbitYaw = u.state.yaw + this.cabLookYawOffset;
-        g.camera.position.set(u.state.x - Math.sin(orbitYaw) * 12.5, 4.4, u.state.z - Math.cos(orbitYaw) * 12.5);
-        g.camera.lookAt(u.state.x, 1.8, u.state.z);
+        g.camera.position.set(u.state.x - Math.sin(orbitYaw) * 12.5, u.state.y + 4.4, u.state.z - Math.cos(orbitYaw) * 12.5);
+        g.camera.lookAt(u.state.x, u.state.y + 1.8, u.state.z);
       } else {
         g.camera.position.set(wx, wy, wz);
-        g.camera.rotation.set(this.cabLookPitch, u.state.yaw + Math.PI + this.cabLookYawOffset, 0, 'YXZ');
+        g.camera.rotation.set(this.cabLookPitch + u.state.terrainPitch, u.state.yaw + Math.PI + this.cabLookYawOffset, 0, 'YXZ');
       }
     }
   }
@@ -833,9 +862,16 @@ export class BusSystem {
     const nextDir: BusDirection = u.direction === 'outbound' ? 'inbound' : 'outbound';
     const nextRoute = this.network.routes[`${u.lineId}_${nextDir}`];
     const startPt = sampleBusRoute(nextRoute, 6);
+    // Garde d'occupation : deux bus de sens opposé visaient le même point de
+    // départ et se chevauchaient.
+    const occupied = this.units.some(
+      (other) => other !== u && Math.hypot(other.state.x - startPt.x, other.state.z - startPt.z) < 14
+    );
+    if (occupied) return;
     u.direction = nextDir;
     u.route = nextRoute;
     u.state.x = startPt.x;
+    u.state.y = startPt.y;
     u.state.z = startPt.z;
     u.state.yaw = startPt.yaw;
     u.state.speed = 0;
@@ -856,6 +892,7 @@ export class BusSystem {
 
     // Cadence réaliste des clignotants (1,3 Hz) + tic-tac cabine si joueur au volant
     this.blinkTimer += dt;
+    this.passengerAnimClock += dt;
     const blinkOn = Math.floor(this.blinkTimer * 2.4) % 2 === 0;
     if (blinkOn !== this.lastBlinkOn) {
       this.lastBlinkOn = blinkOn;
@@ -900,29 +937,59 @@ export class BusSystem {
           const fz = Math.cos(u.state.yaw);
           let nearestAhead = Infinity;
           let avoidLatSign = 0;
-          const inspectObstacle = (ox: number, oz: number, extraLat: number) => {
+          let nearestBehind = Infinity;
+          const inspectObstacle = (ox: number, oz: number, extraLat: number, baseLat = 3.1) => {
             const dx = ox - u.state.x;
             const dz = oz - u.state.z;
             const fwdD = dx * fx + dz * fz;
             const signedLat = -dx * fz + dz * fx;
             const latD = Math.abs(signedLat);
-            if (fwdD > 2.5 && fwdD < 24 && latD < 3.1 + extraLat) {
+            if (fwdD > 2.5 && fwdD < 24 && latD < baseLat + extraLat) {
               if (fwdD < nearestAhead) {
                 nearestAhead = fwdD;
                 avoidLatSign = signedLat >= 0 ? -1 : 1;
               }
             }
           };
+          // Véhicule PNJ qui nous suit de près : freinage arrière doux pour éviter l'accrochage.
+          const inspectFollower = (ox: number, oz: number, extraLat: number) => {
+            const dx = ox - u.state.x;
+            const dz = oz - u.state.z;
+            const fwdD = dx * fx + dz * fz;
+            const latD = Math.abs(-dx * fz + dz * fx);
+            if (fwdD < -2.5 && fwdD > -22 && latD < 3.0 + extraLat && -fwdD < nearestBehind) {
+              nearestBehind = -fwdD;
+            }
+          };
           for (const other of this.units) {
-            if (other !== u) inspectObstacle(other.state.x, other.state.z, 0.8);
+            if (other !== u) {
+              inspectObstacle(other.state.x, other.state.z, 0.8);
+              inspectFollower(other.state.x, other.state.z, 0.8);
+            }
           }
           for (const b of dynamicVehicleBoxes) {
-            inspectObstacle(b.x, b.z, Math.min(1.2, Math.max(b.w, b.d) * 0.25));
+            const extra = Math.min(1.2, Math.max(b.w, b.d) * 0.25);
+            inspectObstacle(b.x, b.z, extra);
+            inspectFollower(b.x, b.z, extra);
+          }
+          // Décors statiques : poteaux, feux, mobilier urbain et voitures garées.
+          // (Les dalles basses ≤ 0,38 m sont déjà ignorées par la physique : on les saute aussi.)
+          // Seuil latéral serré (1,3 m + demi-largeur de l'obstacle) pour ne pas sur-réagir
+          // aux voitures garées qui bordent la voie, tout en évitant tout contact réel.
+          for (const c of staticColliders) {
+            if (c.solid === false) continue;
+            if ((c.y ?? 0) + c.h <= 0.38) continue;
+            if (Math.abs(c.x - u.state.x) > 30 || Math.abs(c.z - u.state.z) > 30) continue;
+            inspectObstacle(c.x, c.z, Math.min(c.w, c.d) * 0.5, 1.3);
           }
           if (nearestAhead < 17.5) {
-            // Freinage automatique doux + léger décalage d'évitement pour empêcher tout accrochage
+            // Freinage automatique doux + léger décalage d'évitement pour empêcher tout accrochage.
             throttle = 0;
-            brake = Math.max(brake, nearestAhead < 12.5 ? 1 : 0.7);
+            // Si un véhicule nous colle à l'arrière, on évite le freinage d'urgence (sauf obstacle
+            // imminent) : c'est le suiveur qui doit garder la distance, pas le bus qui pile.
+            const tailgated = nearestBehind < 7;
+            const brakeLevel = nearestAhead < 9 ? 1 : nearestAhead < 12.5 ? (tailgated ? 0.5 : 0.85) : 0.7;
+            brake = Math.max(brake, brakeLevel);
             if (nearestAhead < 15 && avoidLatSign !== 0 && Math.abs(u.state.speed) > 0.8) {
               steer = avoidLatSign * 0.28;
             }
@@ -975,22 +1042,20 @@ export class BusSystem {
             break;
           }
         }
-        // Anti-collision bus IA ↔ véhicules PNJ / véhicules personnels / tramways
+        // Anti-collision OBB 3D universel : bus IA ↔ tramways (T1/T2/T3), véhicules PNJ, camions & autres bus (même niveau strict)
         if (!stopForObstacle && dynamicVehicleBoxes.length > 0) {
-          for (const vb of dynamicVehicleBoxes) {
-            const dx = vb.x - u.state.x;
-            const dz = vb.z - u.state.z;
-            const fwdD = dx * fx + dz * fz;
-            const latD = Math.abs(-dx * fz + dz * fx);
-            const halfExt = Math.min(3.0, Math.max(vb.w, vb.d) * 0.5);
-            if (fwdD > 2.5 && fwdD < 18.5 + halfExt && latD < 2.8 + Math.min(vb.w, vb.d) * 0.45) {
-              stopForObstacle = true;
-              if (u.hornCooldown <= 0 && Math.abs(u.state.speed) > 2.2) {
-                u.hornCooldown = 4.0;
-                const dP = Math.hypot(u.state.x - playerPos.x, u.state.z - playerPos.z);
-                if (dP < 48) this.game.audio.busHorn?.(dP);
-              }
-              break;
+          const nosePos = {
+            x: u.state.x + fx * (BUS_LENGTH * 0.5),
+            y: u.state.y,
+            z: u.state.z + fz * (BUS_LENGTH * 0.5),
+          };
+          const clr = predictForwardClearance3D(nosePos, u.state.yaw, BUS_WIDTH * 0.5 + 0.65, 22, dynamicVehicleBoxes, 2.5);
+          if (clr.blockingBox) {
+            stopForObstacle = true;
+            if (u.hornCooldown <= 0 && Math.abs(u.state.speed) > 2.2) {
+              u.hornCooldown = 4.0;
+              const dP = Math.hypot(u.state.x - playerPos.x, u.state.z - playerPos.z);
+              if (dP < 48) this.game.audio.busHorn?.(dP);
             }
           }
         }
@@ -1105,12 +1170,18 @@ export class BusSystem {
           isPlayer: false,
         });
       } else {
-        // Bus garé en gare routière : maintient simplement ses animations de portes/suspension
-        stepBusPhysics(u.state, { throttle: 0, brake: 1, steer: 0 }, dt, { isPlayer: false });
+        // Bus garé en gare routière : conserve sa pose de baie tant qu'il est stationné.
+        // Appeler stepBusPhysics (sans route) laissait le suivi de terrain `transitRoadHeightAt`
+        // aspirer la rame vers le tablier du viaduc B3 dès le premier pas (snap vertical de ~6 m
+        // pour bay-ouest-b3-2, à 4 m de la ligne B3). On ne recalcule donc pas la physique d'un
+        // bus à l'arrêt : il garde x/y/z/yaw de sa baie jusqu'au départ.
+        u.state.speed = 0;
+        u.state.accel = 0;
       }
 
-      // Mise à jour du collider OBB
+      // Mise à jour du collider OBB 3D
       u.box.x = u.state.x;
+      u.box.y = u.state.y;
       u.box.z = u.state.z;
       u.box.rotY = u.state.yaw;
 
@@ -1122,6 +1193,9 @@ export class BusSystem {
       u.visual.root.visible = tier !== 'cull';
       if (u.visual.root.visible) {
         u.visual.updateVisual(u.state, dt, eveningFactor, tier === 'full', isDriver, blinkOn);
+        if (tier === 'full') {
+          animateOnboardPassengers(u.passengers, this.passengerAnimClock, u.state.speed);
+        }
       }
 
       if (distPlayer < 45 && (Math.abs(u.state.speed) > 0.25 || isDriver || u === this.passengerUnit)) {

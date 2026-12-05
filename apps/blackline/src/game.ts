@@ -27,7 +27,7 @@ import * as player from './game/player.ts';
 import { warmup } from './game/preparation.ts';
 import * as render_settings from './game/render-settings.ts';
 import { renderFrame,resetInterpolation } from './game/runtime.ts';
-import { AutoQualityGovernor,hintQuality,readDeviceHints,type DeviceHints } from './game/auto-quality.ts';
+import { AutoQualityGovernor,hintQuality,isSoftwareRenderer,readDeviceHints,type DeviceHints } from './game/auto-quality.ts';
 import * as snapshot from './game/snapshot.ts';
 import {freshMatchStats} from './match-stats.ts';
 import { TouchInput,isTouchDevice } from './input.ts';
@@ -77,7 +77,7 @@ export class Game {
   keys=new Set<string>();mouseDown=false;aimDown=false;locked=false;silentPause=false;dialogueClosedAt=0;time=0;matchTime=0;menuTime=0;
   preparing=true;pacer=new FramePacer();renderDirty=true;frameRequest:number|undefined;
   suspended=false;frameTimer:ReturnType<typeof setTimeout>|undefined;
-  renderLimits:RenderLimits|undefined;deviceHints!:DeviceHints;autoQuality!:AutoQualityGovernor;lastShadowFrame=0;lastFrame=0;fps=60;frames=0;fpsTime=0;hudTime=0;resolution='';baseRatio=1;adaptiveScale=1;slowTime=0;displayHz=60;private refreshRequest:number|undefined;
+  renderLimits:RenderLimits|undefined;deviceHints!:DeviceHints;autoQuality!:AutoQualityGovernor;lastShadowFrame=0;lastFrame=0;fps=60;frames=0;fpsTime=0;hudTime=0;resolution='';baseRatio=1;adaptiveScale=1;slowTime=0;displayHz=60;software=false;slowFallbackCount=0;private refreshRequest:number|undefined;private envTarget:T.WebGLRenderTarget|null=null;
   velocityY=0;grounded=true;isSwimming=false;swimStrokeTime=0;eyeHeight=1.63;walkTime=0;stepTime=0;recoil=0;hitTime=0;headshot=false;damageFlash=0;
   aimAmount=0;slideTime=0;slideCooldown=0;slideDir={x:0,z:0};moveVx=0;moveVz=0;landingDip=0;crouchToggled=false;crouchHoldStart:number|null=null;crouchBlockedNoticeAt=-10;wave=1;waveNext=0;streak=0;bestStreak=0;
   intel:[Map<number,{position:{x:number;z:number};time:number}>,Map<number,{position:{x:number;z:number};time:number}>]=[new Map(),new Map()];
@@ -97,8 +97,14 @@ export class Game {
     this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.renderer.shadowMap.autoUpdate=false;
     const gl=this.renderer.getContext(),viewport=gl.getParameter(gl.MAX_VIEWPORT_DIMS) as Int32Array;this.renderLimits={maxTextureSize:this.renderer.capabilities.maxTextureSize,maxRenderbufferSize:gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),maxViewportWidth:viewport[0],maxViewportHeight:viewport[1]};
     this.deviceHints=readDeviceHints(gl,this.mobile);const hinted=hintQuality(this.deviceHints);this.autoQuality=new AutoQualityGovernor(hinted,hinted);
-    const env=outdoorEnvironment(this.renderer);this.scene.environment=env.texture;this.scene.environmentIntensity=.85;
-    const world=new World(this.scene,createMap('blackowl'),this.mobile);this.world=world;this.nav=new Navigation(this.world.map.width,this.world.map.depth,this.world.map.props);this.effects=new Effects(this.scene,this.mobile?140:240);this.smokeVolume=new SmokeVolumeSystem(this.scene,this.mobile);this.camera.far=this.mobile?420:620;this.camera.updateProjectionMatrix();
+    // Rendu logiciel (pas de GPU) : on démarre à mi-résolution, on court-circuite le
+    // post-traitement plein écran (voir render-settings/runtime), on supprime l'IBL
+    // (échantillonnage PMREM par fragment) et le tone-mapping ACES — coûts par pixel
+    // qui pèsent lourd sur un rasteriseur CPU.
+    this.software=isSoftwareRenderer(this.deviceHints);
+    if(this.software){this.adaptiveScale=.5;this.renderer.toneMapping=T.NoToneMapping;}
+    if(!this.software){const env=outdoorEnvironment(this.renderer);this.envTarget=env;this.scene.environment=env.texture;this.scene.environmentIntensity=.85;}
+    const world=new World(this.scene,createMap('blackowl'),this.mobile,this.software);this.world=world;this.nav=new Navigation(this.world.map.width,this.world.map.depth,this.world.map.props);this.effects=new Effects(this.scene,this.mobile?140:240);this.smokeVolume=new SmokeVolumeSystem(this.scene,this.mobile);this.camera.far=this.mobile?420:620;this.camera.updateProjectionMatrix();
     const rt=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType});
     rt.depthTexture=new T.DepthTexture(1,1);
     rt.depthTexture.format=T.DepthFormat;
@@ -178,6 +184,9 @@ export class Game {
     this.career=normalizeCareer(profile.career,this.collection,profile.weapon);
     const activeWeapon=this.career.loadout.includes(profile.weapon)?profile.weapon:this.career.loadout.find(id=>WEAPONS.some(w=>w.id===id))??'ar';
     if(this.state==='playing'||this.state==='paused'){
+      // Libère les modèles d'armes en cache AVANT de vider la Map : le contexte
+      // WebGL est vivant ici, donc les géométries/matériaux fuiraient sinon.
+      for(const cached of this.gunCache.values())disposeModel(cached);
       this.gunCache.clear();
       const prevSelf=this.visuals.get(0);
       if(prevSelf){this.scene.remove(prevSelf.root);disposeModel(prevSelf.root);}
@@ -194,6 +203,29 @@ export class Game {
   interactContext(){if(this.blackworld?.interact())return;this.interactLadder();}
   addBot(...args:Parameters<typeof match.addBot>):ReturnType<typeof match.addBot>{return match.addBot.apply(this,args);}
   spawn(...args:Parameters<typeof match.spawn>):ReturnType<typeof match.spawn>{return match.spawn.apply(this,args);}
+  /** Réapparition manuelle depuis le menu Pause (quitte proprement tout véhicule/siège/métro et replace en surface). */
+  respawnPlayer():void{
+    const bw=this.blackworld;
+    if(bw){
+      bw.trams.forceExit();
+      bw.metro.forceExit();
+      bw.buses.forceExit();
+      bw.trucks.forceExit();
+      if(bw.vehicles.active)bw.vehicles.exit(true);
+      if(bw.seated)bw.standUp();
+    }
+    this.activeLadder=null;
+    this.climbExit=null;
+    this.isSwimming=false;
+    this.velocityY=0;
+    this.grounded=true;
+    this.moveVx=0;
+    this.moveVz=0;
+    this.spawn(this.player);
+    this.gun.visible=true;
+    this.hooks.event('notice',{text:'Réapparition effectuée en surface.'});
+    this.resume();
+  }
   spawnWave(...args:Parameters<typeof match.spawnWave>):ReturnType<typeof match.spawnWave>{return match.spawnWave.apply(this,args);}
   lookMouse(...args:Parameters<typeof controls.lookMouse>):ReturnType<typeof controls.lookMouse>{return controls.lookMouse.apply(this,args);}
   pointerLockChanged(...args:Parameters<typeof controls.pointerLockChanged>):ReturnType<typeof controls.pointerLockChanged>{return controls.pointerLockChanged.apply(this,args);}
@@ -213,10 +245,13 @@ export class Game {
     const trams=this.blackworld?.trams?.getColliders?.();
     const buses=this.blackworld?.buses?.getColliders?.();
     const trucks=this.blackworld?.trucks?.getColliders?.();
+    const metro=this.blackworld?.metro?.getColliders?.();
     const warehouse=this.blackworld?.warehouseVisual?.getColliders?.();
     const zoo=this.blackworld?.zooAnimals?.getDynamicColliders?.();
-    if(!trams?.length&&!buses?.length&&!trucks?.length&&!warehouse?.length&&!zoo?.length)return base;
-    return base.concat(trams??[],buses??[],trucks??[],warehouse??[],zoo??[]);
+    if(!trams?.length&&!buses?.length&&!trucks?.length&&!metro?.length&&!warehouse?.length&&!zoo?.length)return base;
+    // Le métro était absent : `MetroSystem.getColliders()` n'avait aucun appelant, donc
+    // un joueur à pied traversait les rames (barres visibles mais transperçables).
+    return base.concat(trams??[],buses??[],trucks??[],metro??[],warehouse??[],zoo??[]);
   }
   collisionBoxes(center?:Vec2,radius=8):Box[]{
     const stat:Box[]=this.world?.map?.props??[],dyn=this.dynamicCollisionBoxes();
@@ -253,6 +288,26 @@ export class Game {
   snapshot(...args:Parameters<typeof snapshot.snapshot>):ReturnType<typeof snapshot.snapshot>{return snapshot.snapshot.apply(this,args);}
   frame=(now:number)=>renderFrame.call(this,now);
   /**
+   * Vrai si l'appareil ne peut pas assumer le post-traitement plein écran :
+   * rendu logiciel (CPU) OU palier Performance. Dans ce cas on rend la scène
+   * directement, sans composer HDR ni passe film/FXAA.
+   */
+  get lowSpec():boolean{return this.software || (this.settings.quality==='auto' ? (this.autoQuality?.tier??'balanced')==='performance' : this.settings.quality==='performance');}
+  /**
+   * Repli d'urgence : si la détection matérielle a échoué et que le FPS reste très bas
+   * en Performance, on bascule à chaud en comportement « logiciel » (sans IBL, sans
+   * tone-mapping, sans post-traitement, lumières dynamiques coupées, résolution basse).
+   */
+  enableSoftwareFallback(){
+    if(this.software||this.disposed)return;
+    this.software=true;this.slowFallbackCount=0;
+    this.renderer.toneMapping=T.NoToneMapping;
+    this.scene.environment=null;this.envTarget?.dispose?.();this.envTarget=null;
+    this.adaptiveScale=Math.min(this.adaptiveScale,.5);
+    this.applySettings(this.settings,true);
+    this.hooks.event('notice',{text:'Performance très basse · mode compatible activé (sans post-traitement).'});
+  }
+  /**
    * Libère le moteur.
    *
    * SANS CETTE MÉTHODE, le jeu CONTINUE DE TOURNER APRÈS LA SORTIE DE LA
@@ -283,16 +338,30 @@ export class Game {
     this.effects?.dispose?.();
     this.smokeVolume?.dispose?.();
     if(this.grenadeHand){this.grenadeHand.removeFromParent();disposeEquipment(this.grenadeHand);}
+    // Arme courante et armes en cache : modèles GPU jamais libérés auparavant.
+    if(this.gun){this.gun.removeFromParent();disposeModel(this.gun);}
+    for(const cached of this.gunCache.values())disposeModel(cached);
+    this.gunCache.clear();
     if(this.enemyMarkers){this.scene.remove(this.enemyMarkers);this.enemyMarkers.geometry.dispose();(this.enemyMarkers.material as T.Material).dispose();this.enemyMarkers=null;}
     this.blackworld?.dispose?.();
     this.blackworld=null;
     this.world?.dispose?.();
+    // Environnement PMREM : libère la texture ET le render target sous-jacent.
+    this.scene.environment?.dispose?.();
+    this.envTarget?.dispose?.();
+    this.envTarget=null;
+    this.scene.environment=null;
+    // Passes de post-traitement : chacune libère ses matériaux/géométries
+    // (scenePass, bloom, colorOnly, fxaa/film).
+    for(const pass of this.composer?.passes??[])pass.dispose?.();
+    // Textures de profondeur attachées aux render targets du composer.
+    this.composer?.renderTarget1?.depthTexture?.dispose?.();
+    this.composer?.renderTarget2?.depthTexture?.dispose?.();
     this.composer?.dispose?.();
-    this.bloom?.dispose?.();
     this.aoPass?.dispose();this.aoPass=null;
     this.renderer?.dispose?.();
     // 5. Le contexte WebGL : c'est lui qui retient le tampon GPU.
     this.renderer?.forceContextLoss?.();
-    this.actors=[];this.brains=[];this.visuals.clear();this.gunCache.clear();
+    this.actors=[];this.brains=[];this.visuals.clear();
   }
 }

@@ -60,7 +60,13 @@ export async function setMaiSessionToken(token: string) {
 type SessionCacheEntry = { user: MaiUser | null; expiresAt: number };
 
 const userCache = new Map<string, SessionCacheEntry>();
-const CACHE_TTL_MS = 300_000; // 5 minutes de cache en mémoire
+// 15 minutes, pas 5 : chaque expiration force une requête Neon (CTE combinée
+// révocation+compte+usage). À 5 min, un jeton actif réveillait le compute toutes
+// les 5 min — exactement le seuil d'auto-suspend de Neon, donc le compute ne
+// s'endormait jamais pendant une session active. À 15 min, il reste ~10 min de
+// sommeil par cycle. Compromis : la détection de révocation est retardée (l'API
+// distante reste l'autorité ; le cache n'est qu'un fast-path local).
+const CACHE_TTL_MS = 900_000; // 15 minutes de cache en mémoire
 const CACHE_DENIED_TTL_MS = 30_000; // refus : fenêtre courte, le temps qu'une
 //                                    reconnexion (cookie neuf) prenne effet
 const CACHE_LOCAL_FALLBACK_TTL_MS = 15_000; // panne réseau : on réessaie vite

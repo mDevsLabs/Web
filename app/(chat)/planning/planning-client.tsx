@@ -80,7 +80,7 @@ export function PlanningClient({
         filterStatus === "all"
           ? initialSchedules
           : initialSchedules.filter((item) => item.status === filterStatus),
-      refreshInterval: 300_000,
+      refreshInterval: 900_000,
     }
   );
 
@@ -94,7 +94,7 @@ export function PlanningClient({
       fallbackData: initialSchedules.filter(
         (item) => item.status === "pending"
       ),
-      refreshInterval: 600_000,
+      refreshInterval: 900_000,
       revalidateOnFocus: false,
     }
   );

@@ -71,26 +71,36 @@ export function moveCharacter(
   actors?:readonly SolidActor[],
   self?:SolidActor,
   otherRadius=.38,
-  groundHeight?:(x:number,z:number)=>number,
+  groundHeight?:(x:number,z:number,feetY?:number)=>number,
 ){
-  let {x,y,z}=p;const steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.16));
+  let {x,y,z}=p;
+  // Un dx/dz non fini (NaN/Inf) annulerait silencieusement le déplacement et
+  // propagerait le NaN à la position : on le neutralise à zéro.
+  if(!Number.isFinite(dx))dx=0;if(!Number.isFinite(dz))dz=0;
+  const dist=Math.hypot(dx,dz);const steps=Number.isFinite(dist)?Math.max(1,Math.ceil(dist/.16)):1;
   const move=(nx:number,nz:number)=>{
     let nextY=y;
     if(groundHeight&&grounded){
-      const curGround=groundHeight(x,z);
-      const nextGround=groundHeight(nx,nz);
+      const curGround=groundHeight(x,z,y);
+      const nextGround=groundHeight(nx,nz,y);
       const stepDist=Math.hypot(nx-x,nz-z);
-      const nextBoxFloor=supportHeight({x:nx,z:nz},y+.55,boxes);
-      const walkingOnBridge=nextBoxFloor>nextGround+.05;
-      // Bloque l'escalade des falaises verticales (> ~52°) hors escaliers/pontons porteurs.
-      if(!walkingOnBridge&&nextGround-curGround>stepDist*1.28+.24&&y<=curGround+.25)return;
-      if(y<=curGround+.25&&nextGround>y&&nextGround<=y+.52)nextY=nextGround;
+      const nextBoxFloor=supportHeight({x:nx,z:nz},y+.55,boxes,groundHeight);
+      const curBoxFloor=supportHeight({x,z},y+.55,boxes,groundHeight);
+      const walkingOnStructure=nextBoxFloor>nextGround+.04||curBoxFloor>curGround+.04;
+      // Bloque l'escalade des falaises verticales (> ~52°) hors escaliers/escalators/pontons porteurs.
+      if(!walkingOnStructure&&nextGround-curGround>stepDist*1.28+.24&&y<=curGround+.25)return;
+      if(!walkingOnStructure&&y<=curGround+.25&&nextGround>y&&nextGround<=y+.52)nextY=nextGround;
     }
     const blockedWorld=circleBlocked({x:nx,z:nz},r,boxes,nextY,height);
     const blockedActor=actorBlocked({x:nx,y:nextY,z:nz},r,actors,self,height,otherRadius);
     if(!blockedWorld&&!blockedActor){x=nx;z=nz;y=nextY;return;}
     if(!grounded||!blockedWorld)return;
-    const candidates=nearBoxes(boxes,{x:nx,z:nz},r).filter(b=>b.solid!==false).map(b=>(b.y??0)+b.h).filter(top=>top>y+.001&&top<=y+.24).sort((a,b)=>a-b);
+    const candidates=nearBoxes(boxes,{x:nx,z:nz},r)
+      .filter(b=>b.solid!==false)
+      .map(b=>({top:(b.y??0)+b.h,maxStep:(b as {kind?:string}).kind==='stairs'?.46:.38}))
+      .filter(c=>c.top>y+.001&&c.top<=y+c.maxStep)
+      .map(c=>c.top)
+      .sort((a,b)=>a-b);
     for(const top of candidates){
       if(!circleBlocked({x:nx,z:nz},r,boxes,top,height)&&!actorBlocked({x:nx,y:top,z:nz},r,actors,self,height,otherRadius)){x=nx;z=nz;y=top;return;}
     }

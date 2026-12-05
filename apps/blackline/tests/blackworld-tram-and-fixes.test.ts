@@ -20,6 +20,7 @@ import {
   setTramDoors,
   setTramReverser,
   stepTramPhysics,
+  TRAM_MAX_SPEED_MPS,
 } from '../src/blackworld/tram-physics.ts';
 import { TramSwitchController, type SwitchUnitProbe } from '../src/blackworld/tram-switches.ts';
 import { segmentClear } from '../src/blackworld/world-navigation.ts';
@@ -61,8 +62,12 @@ test('Anti-blocage PNJ : tous les nœuds trottoir & quai tramway sont dégagés 
 
   let blockedCount = 0;
   for (const n of navNodes) {
-    // Sur un quai de tramway (dalle topWalkable à 0,34 m), le piéton se tient au-dessus du quai
-    const footY = n.tag === 'tram_platform' ? 0.35 : 0;
+    // Sur un quai de tramway (dalle topWalkable), le piéton se tient sur le dessus du quai réel :
+    // sa hauteur varie avec le terrain (quais surélevés de T2/T3), elle n'est pas constante.
+    const deck = city.map.props
+      .filter((p) => p.kind === 'platform' && p.topWalkable && Math.abs(n.x - p.x) <= p.w / 2 && Math.abs(n.z - p.z) <= p.d / 2)
+      .map((p) => (p.y ?? 0) + p.h);
+    const footY = n.tag === 'tram_platform' ? Math.max(0.35, ...deck) : 0;
     if (circleBlocked(n, 0.45, city.map.props, footY, 1.63)) {
       blockedCount++;
     }
@@ -238,8 +243,8 @@ test('Tramway Ligne T2 Express : tracé plus long que T1, moins d’arrêts (8),
   assert.equal(t2.stops.length, 8, 'La Ligne T2 Express doit comporter 8 arrêts (2 terminus + 6 stations express)');
   assert.ok(t2.stops.length < t1.stops.length, 'T2 doit avoir moins d’arrêts que T1');
   assert.equal(t2.depots.length, 2, 'T2 doit avoir 2 nouvelles Gares Terminus avec dépôt');
-  assert.equal(net.allDepots.length, 4, '4 Gares Terminus tramway au total (2 T1 + 2 T2)');
-  assert.equal(net.allStops.length, 20, '20 arrêts tramway au total (12 T1 + 8 T2)');
+  assert.equal(net.allDepots.length, 5, '5 Gares Terminus tramway au total (2 T1 + 2 T2 + 1 T3)');
+  assert.equal(net.allStops.length, 30, '30 arrêts tramway au total (12 T1 + 8 T2 + 10 T3)');
 
   // Vérifie qu'aucun dépôt T2 ne chevauche de bâtiment
   for (const dp of t2.depots) {
@@ -274,7 +279,7 @@ test('Tramway Ligne T2 Express : tracé plus long que T1, moins d’arrêts (8),
 
 test('Tronc commun T1/T2 et système intelligent d’aiguillage : coïncidence rails, priorité convergente, verrouillage sous rame et bascule joueur', () => {
   const net = getTramNetwork();
-  assert.equal(net.switches.length, 4, 'Le tronc commun doit comporter 4 appareils de voie motorisés');
+  assert.equal(net.switches.length, 8, 'Le réseau tramway T1/T2/T3 doit comporter 8 appareils de voie motorisés');
 
   // 1. Vérifie que les rails T1 et T2 coïncident au centimètre près sur le tronc commun z = 0 (ex. x = -180)
   const sampleNearX = (track: typeof net.outbound, targetX: number) => {
@@ -360,4 +365,82 @@ test('Tronc commun T1/T2 et système intelligent d’aiguillage : coïncidence r
   assert.equal(transfer?.targetLineId, 'T2');
   assert.equal(transfer?.targetDirection, swDiv.t2Direction);
   assert.ok(Math.abs((transfer?.targetS ?? 0) - (swDiv.t2S + 0.8)) < 1e-4);
+});
+
+test('Traction ferroviaire +15 % : effort moteur accru de 1,15 sur les deux branches, sans toucher aux plafonds ni au freinage', () => {
+  const net = getTramNetwork();
+  const track = net.outbound;
+
+  // Cherche une section plate, dégagée, hors zone neige (railGrip = 1) pour isoler l'effort moteur.
+  let flatS = 80;
+  for (let s = 40; s < track.length - 40; s += 1) {
+    const p = sampleTrack(track, s);
+    if (Math.abs(p.pitch) < 0.005 && p.x > -515 && p.gradeKind === 'surface') {
+      flatS = s;
+      break;
+    }
+  }
+
+  // 1. Branche conduite directe (joueur) : accélération initiale = 1,42 × 1,15 × 0,85 − 0,045 ≈ 1,343 m/s².
+  const direct = createTramPhysicsState(flatS, 1);
+  const r1 = stepTramPhysics(direct, {
+    dt: 0.05,
+    track,
+    clearAheadDist: 200,
+    signalAspect: 'proceed',
+    distToSignal: 200,
+    isPlayer: true,
+    driverInput: { throttle: 1, brake: 0 },
+  });
+  // Sans le multiplicateur, l'accélération initiale serait 1,42 × 0,85 − 0,045 ≈ 1,162 m/s².
+  assert.ok(
+    r1.accel > 1.30 && r1.accel < 1.39,
+    `La traction directe doit intégrer le facteur 1,15 (accel=${r1.accel.toFixed(3)} m/s²)`
+  );
+
+  // 2. Branche conduite par crans (IA) : accélération initiale = 1,32 × 1,15 × 1 − 0,045 ≈ 1,473 m/s².
+  const notched = createTramPhysicsState(flatS, 1);
+  notched.notch = 5;
+  const r2 = stepTramPhysics(notched, {
+    dt: 0.05,
+    track,
+    clearAheadDist: 200,
+    signalAspect: 'proceed',
+    distToSignal: 200,
+    isPlayer: false,
+  });
+  // Sans le multiplicateur, l'accélération initiale serait 1,32 − 0,045 ≈ 1,275 m/s².
+  assert.ok(
+    r2.accel > 1.43 && r2.accel < 1.52,
+    `La traction par crans doit intégrer le facteur 1,15 (accel=${r2.accel.toFixed(3)} m/s²)`
+  );
+
+  // 3. Le plafond de vitesse mécanique reste inchangé (60 km/h) : la branche de traction
+  //    directe (joueur) clampe toujours la vitesse à TRAM_MAX_SPEED_MPS.
+  const fast = createTramPhysicsState(flatS, 1);
+  fast.speed = TRAM_MAX_SPEED_MPS - 0.05;
+  stepTramPhysics(fast, {
+    dt: 0.05,
+    track,
+    clearAheadDist: 200,
+    signalAspect: 'proceed',
+    distToSignal: 200,
+    isPlayer: true,
+    driverInput: { throttle: 1, brake: 0 },
+  });
+  assert.ok(fast.speed <= TRAM_MAX_SPEED_MPS + 1e-6, 'Le plafond de vitesse ne doit pas être majoré par la traction');
+
+  // 4. Le frein d'urgence reste inchangé (décélération ~3,35 m/s², non multipliée).
+  const ebrake = createTramPhysicsState(flatS, 1);
+  ebrake.speed = 8;
+  ebrake.emergencyBrake = true;
+  const r3 = stepTramPhysics(ebrake, {
+    dt: 0.05,
+    track,
+    clearAheadDist: 200,
+    signalAspect: 'proceed',
+    distToSignal: 200,
+    isPlayer: true,
+  });
+  assert.ok(r3.accel < -3.0 && r3.accel > -3.6, `Le frein d'urgence ne doit pas être majoré (accel=${r3.accel.toFixed(3)})`);
 });

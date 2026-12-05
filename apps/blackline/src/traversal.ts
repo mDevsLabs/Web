@@ -19,18 +19,18 @@ export function ladderStep(l:Ladder,y:number,input:number,dt:number){
   const next=clamp(y+input*3.6*dt,0,l.roofY);
   return {y:next,finished:input>0&&next>=l.roofY?'roof':input<0&&next<=0?'ground':null};
 }
-// Support and landings use the top of the actual collider, including elevated objects.
-export function supportHeight(p:Vec2,feet:number,boxes:Box[],groundHeight?:(x:number,z:number)=>number){
-  let floor=groundHeight?groundHeight(p.x,p.z):0;
+// Support and landings use the top of the actual collider, including elevated objects and subterranean metro vaults.
+export function supportHeight(p:Vec2,feet:number,boxes:Box[],groundHeight?:(x:number,z:number,feetY?:number)=>number){
+  let floor=groundHeight?groundHeight(p.x,p.z,feet):(feet<-.1?-100:0);
   for(const b of nearBoxes(boxes,p,.4)){if(b.solid===false)continue;const top=(b.y??0)+b.h;
     if(top<=feet+.025&&pointInBoxXZ(p,.35,b))floor=Math.max(floor,top);
   }return floor;
 }
-export function verticalStep(p:Vec3,velocity:number,grounded:boolean,dt:number,boxes:Box[],height=1.63,groundHeight?:(x:number,z:number)=>number){
-  const terrainFloor=groundHeight?groundHeight(p.x,p.z):0;
+export function verticalStep(p:Vec3,velocity:number,grounded:boolean,dt:number,boxes:Box[],height=1.63,groundHeight?:(x:number,z:number,feetY?:number)=>number){
+  const terrainFloor=groundHeight?groundHeight(p.x,p.z,p.y):0;
   const floor=supportHeight(p,p.y,boxes,groundHeight);
-  const hugBand=groundHeight&&Math.abs(floor-terrainFloor)<.03?.54:.38;
-  if(grounded&&velocity<=0&&((p.y>=floor&&p.y-floor<=hugBand)||Math.abs(p.y-floor)<.025)){
+  const hugBand=groundHeight&&Math.abs(floor-terrainFloor)<.03?.54:.42;
+  if(grounded&&velocity<=0&&Math.abs(p.y-floor)<=hugBand){
     return {y:floor,velocity:0,grounded:true};
   }
   velocity-=GRAVITY*dt;let y=p.y+velocity*dt;

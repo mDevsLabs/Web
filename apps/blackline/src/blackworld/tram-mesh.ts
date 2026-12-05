@@ -33,6 +33,7 @@ import {
   type TramLineId,
 } from './tram-layout.ts';
 import type { TramArticulation, TramPhysicsState } from './tram-physics.ts';
+import { buildDetailedVehicleDriverMesh, type DetailedDriverRig } from './vehicle-occupant-mesh.ts';
 
 export interface TramPassengerSlot {
   carIndex: 0 | 1 | 2;
@@ -514,18 +515,18 @@ export function buildTramVisual(liveryAccent = 0xe03a3e, unitCode = 'T1-01', lin
     addBox(parent, W - 0.26, 0.95, 0.08, 0, floorY + 0.48, cabZ - endSign * 0.72, hullDark, 0, 0, 0, false);
     addBox(parent, W - 0.30, 1.55, 0.05, 0, floorY + 1.72, cabZ - endSign * 0.72, glassMat, 0, 0, 0, false);
 
-    // Conducteur PNJ en uniforme Blackowl Transit (masqué quand le joueur conduit)
-    const drv = new T.Group();
+    // Conducteur PNJ articulé en uniforme Blackowl Transit (masqué quand le joueur conduit)
+    const driverRig = buildDetailedVehicleDriverMesh({
+      role: 'tram',
+      seed: lineId === 'T1' ? 7 + (endSign > 0 ? 0 : 1) : 19 + (endSign > 0 ? 0 : 1),
+      scale: 0.96,
+      geos: ownedGeos,
+      mats: ownedMats,
+    });
+    const drv = driverRig.group;
     drv.position.set(0, floorY + 0.54, cabZ - endSign * 0.14);
     drv.rotation.y = endSign > 0 ? 0 : Math.PI;
-    const uniformMat = mat(new T.MeshStandardMaterial({ color: 0x1e354d, roughness: 0.75 }));
-    const skinMat = mat(new T.MeshStandardMaterial({ color: 0xd4a889, roughness: 0.65 }));
-    addBox(drv, 0.42, 0.54, 0.24, 0, 0.32, 0, uniformMat, 0, 0, 0, false);
-    addBox(drv, 0.14, 0.10, 0.06, 0, 0.50, 0.12, stripeRed, 0, 0, 0, false); // Cravate transit
-    const head = new T.Mesh(geo(new T.SphereGeometry(0.135, 10, 8)), skinMat);
-    head.position.set(0, 0.73, 0);
-    drv.add(head);
-    addBox(drv, 0.28, 0.08, 0.28, 0, 0.84, 0.03, uniformMat, 0, 0, 0, false); // Casquette conducteur
+    drv.userData.rig = driverRig;
     parent.add(drv);
     npcDrivers.push(drv);
   };
@@ -728,20 +729,23 @@ export function buildTramVisual(liveryAccent = 0xe03a3e, unitCode = 'T1-01', lin
     // Positionnement exact des 4 bogies sur la spline de rail
     for (let i = 0; i < 4; i++) {
       const b = art.bogies[i];
-      bogies[i].position.set(b.x, 0, b.z);
-      bogies[i].rotation.y = b.yaw;
+      bogies[i].position.set(b.x, b.y, b.z);
+      bogies[i].rotation.order = 'YXZ';
+      bogies[i].rotation.set(-b.pitch, b.yaw, 0);
     }
     // Positionnement des 3 caisses articulées et 2 soufflets
     const carList = [frontCar, centerCar, rearCar];
     for (let i = 0; i < 3; i++) {
       const c = art.cars[i];
-      carList[i].position.set(c.x, 0, c.z);
-      carList[i].rotation.y = c.yaw;
+      carList[i].position.set(c.x, c.y, c.z);
+      carList[i].rotation.order = 'YXZ';
+      carList[i].rotation.set(-c.pitch, c.yaw, 0);
     }
     for (let i = 0; i < 2; i++) {
       const j = art.joints[i];
-      joints[i].position.set(j.x, 0, j.z);
-      joints[i].rotation.y = j.yaw;
+      joints[i].position.set(j.x, j.y, j.z);
+      joints[i].rotation.order = 'YXZ';
+      joints[i].rotation.set(-j.pitch, j.yaw, 0);
     }
 
     // Rotation géométriquement exacte des 16 roues (sans aucun glissement sur le rail !)
@@ -808,9 +812,15 @@ export function buildTramVisual(liveryAccent = 0xe03a3e, unitCode = 'T1-01', lin
       for (const wp of wipers) wp.rotation.z *= 0.85;
     }
 
-    // Visibilité conducteur PNJ (affiché uniquement dans la cabine active des rames IA)
+    // Visibilité et posture conducteur PNJ (affiché uniquement dans la cabine active des rames IA)
     npcDrivers[0].visible = !isPlayerDriving && activeEnd === 0;
     npcDrivers[1].visible = !isPlayerDriving && activeEnd === 1;
+    const activeDriverRig = npcDrivers[activeEnd]?.userData?.rig as DetailedDriverRig | undefined;
+    if (activeDriverRig && !isPlayerDriving) {
+      const notchOffset = (state.notch / 5) * 0.24;
+      activeDriverRig.leftArmPivot.rotation.x = activeDriverRig.baseLeftArmPitch - notchOffset;
+      activeDriverRig.rightArmPivot.rotation.x = activeDriverRig.baseRightArmPitch + notchOffset * 0.5;
+    }
 
     // Position monde du sommet du pantographe (pour étincelles électriques en courbe)
     pantographTopWorld.set(art.cars[1].x, CATENARY_Y, art.cars[1].z);

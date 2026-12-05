@@ -194,7 +194,19 @@ function collidesAtSample(x: number, z: number, colliders: readonly Box[]): bool
     if (b.h <= 0.38) continue;
     const hw = b.w * 0.5 + 0.14;
     const hd = b.d * 0.5 + 0.14;
-    if (Math.abs(x - b.x) < hw && Math.abs(z - b.z) < hd) {
+    let dx = x - b.x;
+    let dz = z - b.z;
+    // Respecte l'orientation du collider (un véhicule/tram à 45° était mal testé).
+    const rot = b.rotY ?? 0;
+    if (rot !== 0) {
+      const c = Math.cos(rot);
+      const s = Math.sin(rot);
+      const lx = dx * c - dz * s;
+      const lz = dx * s + dz * c;
+      dx = lx;
+      dz = lz;
+    }
+    if (Math.abs(dx) < hw && Math.abs(dz) < hd) {
       return true;
     }
   }
@@ -360,7 +372,11 @@ export function stepTruckPhysics(
     const impactSpeed = Math.abs(st.speed);
     shockG += impactSpeed * 0.58;
     st.hullHp = clamp(st.hullHp - impactSpeed * 0.85, 10, 100);
-    st.speed = -st.speed * 0.14;
+    // Arrêt net + léger recul : l'AABB étant élargie de 0.14, inverser la seule
+    // vitesse faisait osciller le camion avant/arrière au pas suivant.
+    st.speed = 0;
+    st.x -= Math.sin(nextYaw) * 0.16;
+    st.z -= Math.cos(nextYaw) * 0.16;
   } else {
     const stepDist = Math.hypot(nextX - st.x, nextZ - st.z);
     st.odometer += stepDist * (st.speed >= 0 ? 1 : -1);

@@ -28,9 +28,9 @@ export class World {
   sky:T.ShaderMaterial|null=null;sceneryFlags:T.Mesh[]=[];
   signAtlas:SignAtlas|null=null;owned:T.Material[]=[];
   openWorld:BlackowlWorldRenderer|null=null;
-  constructor(readonly scene:T.Scene,readonly map:MapData,readonly mobile=false){
+  constructor(readonly scene:T.Scene,readonly map:MapData,readonly mobile=false,readonly software=false){
     if(map.id==='blackowl'){
-      this.openWorld=new BlackowlWorldRenderer(scene,getBlackowlCity(),mobile);
+      this.openWorld=new BlackowlWorldRenderer(scene,getBlackowlCity(),mobile,software);
       this.root=this.openWorld.root;
       return;
     }

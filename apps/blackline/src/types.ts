@@ -68,7 +68,7 @@ export type Objective = Vec2 & { id: string; owner: Team | -1; progress: number;
 export interface MapData {
   id: MapId; name: string; subtitle: string; width: number; depth: number;
   props: Prop[]; spawns: [Vec2[], Vec2[]]; objectives: Vec2[];
-  groundHeight?: (x: number, z: number) => number;
+  groundHeight?: (x: number, z: number, feetY?: number) => number;
 }
 export interface WeaponSpec {
   id: string; name: string; class: string; caliber?: string; description: string;
@@ -78,7 +78,7 @@ export interface WeaponSpec {
   color: number; mobility: number; zoom: number; pellets?:number;model?:string;
 }
 export interface Settings {
-  avatarUrl?:string;renderResolution?:import('./graphics-policy.ts').RenderResolution;graphicsVersion?:2;batterySaver?:boolean;autoClimb?:boolean;autoReload?:boolean;adsSensitivity?:number;reticleScale?:number;joystickDeadzone?:number;motionLevel?:'full'|'reduced'|'off';hitFeedback?:'both'|'visual'|'audio'|'none';hitmarkerEnabled?:boolean;quality: QualitySetting; adaptive: boolean; sensitivity: number; volume: number;
+  avatarUrl?:string;renderResolution?:import('./graphics-policy.ts').RenderResolution;renderHeight?:number;graphicsVersion?:2;batterySaver?:boolean;autoClimb?:boolean;autoReload?:boolean;adsSensitivity?:number;reticleScale?:number;joystickDeadzone?:number;motionLevel?:'full'|'reduced'|'off';hitFeedback?:'both'|'visual'|'audio'|'none';hitmarkerEnabled?:boolean;quality: QualitySetting; adaptive: boolean; sensitivity: number; volume: number;
   fov: number; invertY: boolean; showFPS: boolean; crosshair: string; callsign: string;
   touchSensitivity:number;autoSprint:boolean;cameraShake:boolean;bindings?:KeyBindings;reticleStyle?:'dot'|'cross'|'circle';adsZoom?:number;touchScale?:number;leftHanded?:boolean;mobileAutoFire?:boolean;mobileAimAssist?:boolean;touchOpacity?:number;toggleAim?:boolean;hitmarkerSound?:boolean;screenEffects?:boolean;reduceMotion?:boolean;grenadePower?:number;vibration?:boolean;
   phoneTheme?:'dark'|'light';showHomeRoute?:boolean;
@@ -137,7 +137,7 @@ export const MODES: Record<Mode,{name:string;short:string;description:string;tar
   hardpoint:{name:'POINT STRATÉGIQUE',short:'ROTATION',description:'Un point actif change toutes les 40 secondes. Contrôlez-le pour atteindre 150 points.',target:150},
   survival:{name:'SURVIE',short:'DERNIER REMPART',description:'Affrontez des vagues de plus en plus intenses. Aucun renfort.',target:0}
 };
-export const DEFAULT_SETTINGS:Settings={graphicsVersion:2,renderResolution:'auto',batterySaver:false,autoClimb:true,autoReload:true,adsSensitivity:1,reticleScale:1,joystickDeadzone:.09,motionLevel:'full',hitFeedback:'both',hitmarkerEnabled:true,quality:'auto',adaptive:false,sensitivity:1,volume:.6,fov:84,invertY:false,showFPS:true,crosshair:'#d0e693',callsign:'MATHIAS',touchSensitivity:1,autoSprint:true,cameraShake:true,reticleStyle:'dot',adsZoom:1,touchScale:1,leftHanded:false,mobileAutoFire:true,mobileAimAssist:true,touchOpacity:.8,toggleAim:false,hitmarkerSound:true,screenEffects:true,reduceMotion:false,grenadePower:1,vibration:true,phoneTheme:'dark',showHomeRoute:true};
+export const DEFAULT_SETTINGS:Settings={graphicsVersion:2,renderResolution:'auto',batterySaver:false,autoClimb:true,autoReload:true,adsSensitivity:1,reticleScale:1,joystickDeadzone:.09,motionLevel:'full',hitFeedback:'both',hitmarkerEnabled:true,quality:'auto',adaptive:false,sensitivity:1,volume:.6,fov:84,invertY:false,showFPS:true,crosshair:'#d0e693',callsign:'MATHIAS',touchSensitivity:1,autoSprint:true,cameraShake:true,reticleStyle:'dot',adsZoom:1,touchScale:1,leftHanded:false,mobileAutoFire:true,mobileAimAssist:true,touchOpacity:.8,toggleAim:false,hitmarkerSound:true,screenEffects:true,reduceMotion:false,grenadePower:1,vibration:true,phoneTheme:'light',showHomeRoute:true};
 export const DEFAULT_PROFILE:Profile={xp:0,kills:0,deaths:0,wins:0,matches:0,bestWave:0,bestStreak:0,weapon:'ar'};
 export const rankFor=(xp:number)=>({level:Math.floor(xp/1200)+1,name:xp>=12000?'VÉTÉRAN':xp>=6000?'SERGENT':xp>=2400?'CAPORAL':'RECRUE',progress:(xp%1200)/1200});
 export const weaponById=(id:string)=>WEAPONS.find(w=>w.id===id)??WEAPONS[0];

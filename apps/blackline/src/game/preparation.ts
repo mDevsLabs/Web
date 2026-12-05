@@ -19,7 +19,7 @@ export async function warmup(this:Game,progress:(value:number,label:string)=>voi
   progress(.72,worldReady?'TERRAIN ET TENUES PRÉPARÉS':'PRÉPARATION GRAPHIQUE PARTIELLE');if(!worldReady){this.hooks?.event('notice',{text:'Préparation GPU partielle. Les shaders restants seront compilés à leur première utilisation.'});progress(1,'PRÊT · PRÉPARATION PARTIELLE');this.invalidate?.();return;}
   const gunsReady=await compileStage(()=>this.renderer.compileAsync(preview,this.gunCamera),()=>{preview.clear();},1500);
   if(!gunsReady)this.hooks?.event('notice',{text:'Préparation des optiques partielle. Le jeu reste disponible.'});
-  if(this.settings?.quality==='auto'&&!this.settings.batterySaver&&this.autoQuality&&!benchmarked.has(this)){benchmarked.add(this);progress(.9,'ANALYSE DES PERFORMANCES');await calibrateAutoQuality(this);}
+  if(!this.software&&this.settings?.quality==='auto'&&!this.settings.batterySaver&&this.autoQuality&&!benchmarked.has(this)){benchmarked.add(this);progress(.9,'ANALYSE DES PERFORMANCES');await calibrateAutoQuality(this);}
   progress(1,gunsReady?'PRÊT POUR L’OPÉRATION':'PRÊT · PRÉPARATION PARTIELLE');this.invalidate?.();
 }
 const benchmarked=new WeakSet<Game>();

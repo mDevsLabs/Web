@@ -79,7 +79,7 @@ export function useNotifications(limit = 20) {
     fetcher,
     {
       dedupingInterval: 60_000,
-      refreshInterval: isVeille || isTabHidden ? 0 : 600_000,
+      refreshInterval: isVeille || isTabHidden ? 0 : 900_000,
       revalidateOnFocus: false,
     }
   );
@@ -101,7 +101,7 @@ export function useNotificationsByOrigin(
     origin === "all" ? `?limit=${limit}` : `?limit=${limit}&origins=${origin}`;
   return useSWR<NotificationsResponse>(`/api/notifications${query}`, fetcher, {
     dedupingInterval: 60_000,
-    refreshInterval: isVeille || isTabHidden ? 0 : 300_000,
+    refreshInterval: isVeille || isTabHidden ? 0 : 900_000,
     revalidateOnFocus: false,
   });
 }

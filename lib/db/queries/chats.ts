@@ -617,25 +617,20 @@ export async function bulkUpdateChats({
       await db.update(chat).set({ tags: [] }).where(where);
       return { updated: chatIds.length };
     }
-    const sanitized = tags
-      .map((t) => t.trim().slice(0, 30))
-      .filter(Boolean)
-      .slice(0, 10);
-    // Append mode: merge with existing tags (non-destructif)
-    const existing = await db
-      .select({ id: chat.id, tags: chat.tags })
-      .from(chat)
-      .where(where);
-    await Promise.all(
-      existing.map((row) => {
-        const merged = [...new Set([...(row.tags || []), ...sanitized])].slice(
-          0,
-          10
-        );
-        return db.update(chat).set({ tags: merged }).where(eq(chat.id, row.id));
+    const sanitized = [
+      ...new Set(tags.map((t) => t.trim().slice(0, 30)).filter(Boolean)),
+    ].slice(0, 10);
+    // Append mode: merge avec les tags existants (non-destructif) en UNE seule
+    // requête. Avant : 1 SELECT + N UPDATE (un par chat), ce qui multipliait
+    // les allers-retours Neon à chaque action « tag ».
+    const updated = await db
+      .update(chat)
+      .set({
+        tags: sql`(SELECT ARRAY_AGG(t ORDER BY t) FROM (SELECT DISTINCT t FROM unnest(COALESCE(${chat.tags}, '{}'::text[]) || ${sanitized}::text[]) AS t LIMIT 10) s)`,
       })
-    );
-    return { updated: existing.length };
+      .where(where)
+      .returning({ id: chat.id });
+    return { updated: updated.length };
   }
   return { updated: 0 };
 }
@@ -647,6 +642,8 @@ export async function saveMessages({ messages }: { messages: DBMessage[] }) {
 
     // Met à jour `lastMessageAt` avec l'horodatage le plus récent des messages
     // enregistrés afin que le tri de l'historique reflète le dernier message.
+    // Une seule requête groupée (UPDATE ... FROM VALUES) au lieu d'un UPDATE par
+    // conversation : le lot touchait N chats, donc N allers-retours Neon.
     const latestByChat = new Map<string, number>();
     for (const msg of messages) {
       const ts = msg.createdAt ? new Date(msg.createdAt).getTime() : Date.now();
@@ -655,14 +652,21 @@ export async function saveMessages({ messages }: { messages: DBMessage[] }) {
         latestByChat.set(msg.chatId, ts);
       }
     }
-    for (const [targetChatId, maxMs] of latestByChat) {
-      const iso = new Date(maxMs).toISOString();
-      await db
-        .update(chat)
-        .set({
-          lastMessageAt: sql`GREATEST(${chat.lastMessageAt}, ${iso}::timestamp)`,
-        })
-        .where(eq(chat.id, targetChatId));
+    const latestEntries = [...latestByChat.entries()];
+    if (latestEntries.length > 0) {
+      const values = sql.join(
+        latestEntries.map(
+          ([targetChatId, maxMs]) =>
+            sql`(${targetChatId}::uuid, ${new Date(maxMs).toISOString()}::timestamp)`
+        ),
+        sql`, `
+      );
+      await db.execute(sql`
+        UPDATE "Chat" AS c
+        SET "lastMessageAt" = GREATEST(c."lastMessageAt", v.ts)
+        FROM (VALUES ${values}) AS v(id, ts)
+        WHERE c.id = v.id
+      `);
     }
 
     return result;

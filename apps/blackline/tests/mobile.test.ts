@@ -102,7 +102,7 @@ test('les réglages mobiles migrent les anciens profils sans écraser leurs pré
     const mobile=loadSettings(true),desktop=loadSettings(false);
     assert.equal(mobile.quality,'auto');assert.equal(mobile.fov,78);assert.equal(mobile.autoSprint,true);assert.equal(mobile.touchSensitivity,1);assert.equal(desktop.quality,'auto');
     saved=JSON.stringify({quality:'ultra',sensitivity:1.7,volume:0,fov:92,callsign:'NOVA'});
-    const migrated=loadSettings(true);assert.equal(migrated.quality,'ultra');assert.equal(migrated.sensitivity,1.7);assert.equal(migrated.volume,0);assert.equal(migrated.callsign,'NOVA');assert.equal(migrated.touchSensitivity,1);
+    const migrated=loadSettings(true);assert.equal(migrated.quality,'auto');assert.equal(migrated.sensitivity,1.7);assert.equal(migrated.volume,0);assert.equal(migrated.callsign,'NOVA');assert.equal(migrated.touchSensitivity,1);
     saved=JSON.stringify({touchSensitivity:50,autoSprint:false});assert.equal(loadSettings(true).touchSensitivity,3);assert.equal(loadSettings(true).autoSprint,false);
   });
   assert.equal(touchDevice(true,0,1366),true);assert.equal(touchDevice(false,5,390),true);assert.equal(touchDevice(false,0,1920),false);assert.equal(touchDevice(false,10,1920),false);

@@ -122,8 +122,8 @@ export interface MissionHudSnapshot {
 
 export interface MissionEventOutcome {
   kind: 'step_advanced' | 'completed' | 'failed';
-  /** Cause d'un échec : délai écoulé ou joueur repéré pendant une étape furtive. */
-  reason?: 'timeout' | 'detected';
+  /** Cause d'un échec : délai écoulé, joueur repéré pendant une étape furtive, ou VIP perdu. */
+  reason?: 'timeout' | 'detected' | 'vip_lost';
   mission: MissionDefinition;
   nextStep?: MissionStepSpec;
   grade?: MissionGrade;
@@ -876,10 +876,17 @@ export function generateContracts(
   const pickB =
     farPool.length > 0
       ? farPool[Math.floor(rand() * farPool.length)]
-      : enterables[(Math.floor(rand() * enterables.length) + 1) % enterables.length];
+      : enterables.length > 1
+        ? enterables[(Math.floor(rand() * enterables.length) + 1) % enterables.length]
+        : pickA;
 
   const posA: Vec2 = { x: pickA.x, z: pickA.z + pickA.d / 2 + 2.4 };
-  const posB: Vec2 = { x: pickB.x, z: pickB.z + pickB.d / 2 + 2.4 };
+  // Si un seul bâtiment est « enterable », `pickB` retombe sur `pickA` :
+  // on décale la cible de livraison pour ne pas viser le même point.
+  const posB: Vec2 =
+    pickB.id === pickA.id
+      ? { x: pickA.x + 30, z: pickA.z + 30 }
+      : { x: pickB.x, z: pickB.z + pickB.d / 2 + 2.4 };
   const dPlaza = city.plazas.find((pl) => pl.district === district) ?? city.plazas[0];
   const dName = DISTRICTS[district].short;
 
@@ -1129,6 +1136,23 @@ export class MissionManager {
       collectedPoints: [],
       stealthArmed: false,
     };
+    // L'étape 0 doit être honorée dès l'acceptation (embuscade/escorte VIP) :
+    // le contrôleur ne voyait `spawnAmbush` qu'au passage `step_advanced`.
+    this.pendingInitialStep = true;
+  }
+
+  private pendingInitialStep = false;
+
+  /**
+   * Renvoie (une seule fois) l'étape 0 d'une mission fraîchement acceptée.
+   *
+   * Le contrôleur l'utilise pour déclencher l'embuscade et l'escorte VIP de
+   * l'étape initiale, qui n'étaient auparavant traités qu'au `step_advanced`.
+   */
+  consumeInitialStep(): MissionStepSpec | null {
+    if (!this.pendingInitialStep) return null;
+    this.pendingInitialStep = false;
+    return this.active ? (this.active.def.steps[0] ?? null) : null;
   }
 
   acceptContract(contractId: string): MissionDefinition | null {
@@ -1303,8 +1327,6 @@ export class MissionManager {
       const bonusMet = bonusEval?.met ?? false;
       const grade = this.computeCompletionGrade(cur, bonusMet);
       const mul = grade === 'gold' ? 1.3 : grade === 'silver' ? 1.15 : 1;
-      const totalBw = Math.round(finished.rewardBw * mul);
-      const totalXp = Math.round(finished.rewardXp * mul);
 
       const prevRank =
         this.missionGrades[finished.id] === 'gold'
@@ -1316,6 +1338,12 @@ export class MissionManager {
               : 0;
       const newRank = grade === 'gold' ? 3 : grade === 'silver' ? 2 : 1;
       if (newRank >= prevRank) this.missionGrades[finished.id] = grade;
+      // Rejouer une mission de campagne/secondaire déjà accomplie ne redonne
+      // PAS de prime : sans cette garde, le bouton « REJOUER » dupliquait BW/XP
+      // à l'infini. Les contrats (id unique par graine) restent récompensés.
+      const replay = prevRank > 0 && (finished.kind === 'campaign' || finished.kind === 'side');
+      const totalBw = replay ? 0 : Math.round(finished.rewardBw * mul);
+      const totalXp = replay ? 0 : Math.round(finished.rewardXp * mul);
 
       if (finished.kind === 'campaign') {
         this.completedCampaignIds.add(finished.id);
@@ -1344,7 +1372,7 @@ export class MissionManager {
    * `alert` : niveau d'alerte courant (0..10). Une étape `stealth_reach` s'arme quand l'alerte est
    * sous le seuil ; une fois armée, repasser au-dessus fait échouer la mission (joueur repéré).
    */
-  step(dt: number, playerPos: Vec2, activeBuildingId?: string | null, alert = 0): MissionEventOutcome | null {
+  step(dt: number, playerPos: Vec2, activeBuildingId?: string | null, alert = 0, vip?: { pos: Vec2; alive: boolean }): MissionEventOutcome | null {
     if (!this.active) return null;
     this.active.elapsedSec += dt;
     if (this.active.remainingSec !== null) {
@@ -1359,11 +1387,23 @@ export class MissionManager {
     const st = this.currentStep();
     if (!st) return null;
 
-    if (st.kind === 'reach_location' || st.kind === 'escort_vip') {
+    if (st.kind === 'reach_location') {
       const hitBuilding = !!st.targetBuildingId && activeBuildingId === st.targetBuildingId;
       const hitRadius =
         !!st.targetPos && distance(playerPos, st.targetPos) <= (st.targetRadius ?? 12);
       if (hitBuilding || hitRadius) {
+        return this.advanceOrComplete();
+      }
+    } else if (st.kind === 'escort_vip') {
+      // L'escorte n'est validée que si l'émissaire est VIVANT et parvenu dans
+      // la zone : la seule arrivée du joueur ne suffit plus (le VIP pouvait
+      // mourir sans faire échouer la mission).
+      if (!vip || !vip.alive) {
+        const failed = this.active.def;
+        this.active = null;
+        return { kind: 'failed', mission: failed, reason: 'vip_lost' };
+      }
+      if (st.targetPos && distance(vip.pos, st.targetPos) <= (st.targetRadius ?? 12)) {
         return this.advanceOrComplete();
       }
     } else if (st.kind === 'stealth_reach' && st.targetPos) {
@@ -1434,8 +1474,8 @@ export class MissionManager {
       remainingSec: this.active.remainingSec !== null ? Math.max(0, Math.ceil(this.active.remainingSec)) : null,
       bonusLabel: this.active.def.bonusObjective?.label ?? null,
       bonusStatus: bonusEval?.status ?? null,
-      rewardBw: this.active.def.rewardBw,
-      rewardXp: this.active.def.rewardXp,
+      rewardBw: this.rewardBwOf(this.active.def),
+      rewardXp: this.rewardXpOf(this.active.def),
       district: this.active.def.district,
     };
   }

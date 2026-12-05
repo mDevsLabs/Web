@@ -15,38 +15,138 @@
  */
 
 import * as T from 'three';
-import { Batch, material } from '../render/primitives.ts';
+import { Batch } from '../render/primitives.ts';
 import type { RecreationZone } from './city-layout.ts';
 import { renderDetailedBench, type StreetMaterials } from './street-props.ts';
+
+export interface RecreationMaterials {
+  grassA: T.MeshStandardMaterial;
+  grassB: T.MeshStandardMaterial;
+  lawn: T.MeshStandardMaterial;
+  lineWhite: T.MeshStandardMaterial;
+  courtBlue: T.MeshStandardMaterial;
+  courtLightBlue: T.MeshStandardMaterial;
+  courtClay: T.MeshStandardMaterial;
+  courtGreen: T.MeshStandardMaterial;
+  softMat: T.MeshStandardMaterial;
+  sand: T.MeshStandardMaterial;
+  goalRed: T.MeshStandardMaterial;
+  hoopOrange: T.MeshStandardMaterial;
+  slideYellow: T.MeshStandardMaterial;
+  slideBlue: T.MeshStandardMaterial;
+  slideRed: T.MeshStandardMaterial;
+  netMat: T.MeshStandardMaterial;
+  concrete: T.MeshStandardMaterial;
+  concretePad: T.MeshStandardMaterial;
+  stonePad: T.MeshStandardMaterial;
+  courtWood: T.MeshStandardMaterial;
+  floodGlow: T.MeshStandardMaterial;
+  flowerPink: T.MeshStandardMaterial;
+  flowerGold: T.MeshStandardMaterial;
+  soilMat: T.MeshStandardMaterial;
+  dispose: () => void;
+}
+
+export function createRecreationMaterials(): RecreationMaterials {
+  const owned: T.Material[] = [];
+  const reg = <M extends T.Material>(m: M): M => {
+    owned.push(m);
+    return m;
+  };
+  const std = (color: number, metalness = 0.06, roughness = 0.85) =>
+    reg(new T.MeshStandardMaterial({ color, metalness, roughness }));
+
+  const grassA = std(0x428240, 0.04, 0.94);
+  const grassB = std(0x4e9449, 0.04, 0.94);
+  const lawn = std(0x4c8747, 0.04, 0.94);
+  const lineWhite = std(0xf2f6f0, 0.05, 0.72);
+  const courtBlue = std(0x2d5e88, 0.06, 0.82);
+  const courtLightBlue = std(0x4a82ad, 0.06, 0.82);
+  const courtClay = std(0xb85a3a, 0.06, 0.86);
+  const courtGreen = std(0x2f7558, 0.06, 0.84);
+  const softMat = std(0xd97d48, 0.04, 0.9);
+  const sand = std(0xdec895, 0.04, 0.95);
+  const goalRed = std(0xd63b32, 0.12, 0.58);
+  const hoopOrange = std(0xf06d24, 0.28, 0.45);
+  const slideYellow = std(0xf0bc38, 0.14, 0.48);
+  const slideBlue = std(0x3a8fd6, 0.14, 0.48);
+  const slideRed = std(0xd9463b, 0.14, 0.48);
+  const netMat = std(0xdde6e3, 0.08, 0.85);
+  const concrete = std(0x8c9699, 0.08, 0.84);
+  const concretePad = std(0x8c9699, 0.08, 0.84);
+  const stonePad = std(0x9aa6a8, 0.06, 0.78);
+  const courtWood = std(0x876242, 0.05, 0.82);
+  const floodGlow = reg(new T.MeshStandardMaterial({ color: 0xfff8e6, emissive: 0xfff0cc, emissiveIntensity: 2.8 }));
+  const flowerPink = std(0xe36b88, 0.05, 0.88);
+  const flowerGold = std(0xe8bd4a, 0.05, 0.88);
+  const soilMat = std(0x3a291d, 0.02, 0.96);
+
+  return {
+    grassA,
+    grassB,
+    lawn,
+    lineWhite,
+    courtBlue,
+    courtLightBlue,
+    courtClay,
+    courtGreen,
+    softMat,
+    sand,
+    goalRed,
+    hoopOrange,
+    slideYellow,
+    slideBlue,
+    slideRed,
+    netMat,
+    concrete,
+    concretePad,
+    stonePad,
+    courtWood,
+    floodGlow,
+    flowerPink,
+    flowerGold,
+    soilMat,
+    dispose: () => {
+      for (const m of owned) m.dispose();
+    },
+  };
+}
 
 export function renderRecreationZones(
   zones: readonly RecreationZone[],
   lod0: Batch,
   lod1: Batch,
-  sm: StreetMaterials
+  sm: StreetMaterials,
+  rm: RecreationMaterials
 ): void {
   if (!zones.length) return;
 
-  const grassA = material(0x428240, 0.04, 0.94);
-  const grassB = material(0x4e9449, 0.04, 0.94);
-  const lawn = material(0x4c8747, 0.04, 0.94);
-  const lineWhite = material(0xf2f6f0, 0.05, 0.72);
-  const courtBlue = material(0x2d5e88, 0.06, 0.82);
-  const courtLightBlue = material(0x4a82ad, 0.06, 0.82);
-  const courtClay = material(0xb85a3a, 0.06, 0.86);
-  const courtGreen = material(0x2f7558, 0.06, 0.84);
-  const softMat = material(0xd97d48, 0.04, 0.9);
-  const sand = material(0xdec895, 0.04, 0.95);
-  const goalRed = material(0xd63b32, 0.12, 0.58);
-  const hoopOrange = material(0xf06d24, 0.28, 0.45);
-  const slideYellow = material(0xf0bc38, 0.14, 0.48);
-  const slideBlue = material(0x3a8fd6, 0.14, 0.48);
-  const slideRed = material(0xd9463b, 0.14, 0.48);
-  const netMat = material(0xdde6e3, 0.08, 0.85);
-  const concrete = material(0x8c9699, 0.08, 0.84);
-  const floodGlow = new T.MeshStandardMaterial({ color: 0xfff8e6, emissive: 0xfff0cc, emissiveIntensity: 2.8 });
-  const flowerPink = material(0xe36b88, 0.05, 0.88);
-  const flowerGold = material(0xe8bd4a, 0.05, 0.88);
+  const {
+    grassA,
+    grassB,
+    lawn,
+    lineWhite,
+    courtBlue,
+    courtLightBlue,
+    courtClay,
+    courtGreen,
+    softMat,
+    sand,
+    goalRed,
+    hoopOrange,
+    slideYellow,
+    slideBlue,
+    slideRed,
+    netMat,
+    concrete,
+    concretePad,
+    stonePad,
+    courtWood,
+    floodGlow,
+    flowerPink,
+    flowerGold,
+    soilMat,
+  } = rm;
 
   const addBench = (bx: number, bz: number, ry = 0) => {
     renderDetailedBench(lod0, bx, bz, 2.1, ry, sm);
@@ -217,7 +317,7 @@ export function renderRecreationZones(
       case 'volleyball_court': {
         const cw = z.w - 2.6;
         const cd = z.d - 2.6;
-        lod0.box(z.w, 0.046, z.d, z.x, 0.023, z.z, sm.wood);
+        lod0.box(z.w, 0.046, z.d, z.x, 0.023, z.z, courtWood);
         lod1.box(z.w, 0.046, z.d, z.x, 0.023, z.z, sand);
         lod0.box(z.w - 0.5, 0.056, z.d - 0.5, z.x, 0.028, z.z, sand);
         lod0.box(cw, 0.012, 0.12, z.x, 0.06, z.z - cd / 2, lineWhite);
@@ -264,7 +364,7 @@ export function renderRecreationZones(
 
       case 'playground': {
         // Sol amortissant bordé + portique réaliste avec colliers, chaînes & sièges galbés
-        lod0.box(z.w + 0.36, 0.06, z.d + 0.36, z.x, 0.03, z.z, concrete);
+        lod0.box(z.w + 0.36, 0.06, z.d + 0.36, z.x, 0.03, z.z, concretePad);
         lod0.box(z.w, 0.064, z.d, z.x, 0.034, z.z, softMat);
         lod1.box(z.w, 0.048, z.d, z.x, 0.024, z.z, softMat);
         // 1. Portique double balançoire réaliste (pieds acier en A, platines, colliers, chaînes & assises)
@@ -335,8 +435,8 @@ export function renderRecreationZones(
       }
 
       case 'skatepark': {
-        lod0.box(z.w, 0.048, z.d, z.x, 0.024, z.z, concrete);
-        lod1.box(z.w, 0.048, z.d, z.x, 0.024, z.z, concrete);
+        lod0.box(z.w, 0.048, z.d, z.x, 0.024, z.z, concretePad);
+        lod1.box(z.w, 0.048, z.d, z.x, 0.024, z.z, concretePad);
         // 2 Quarter-pipes face à face + funbox centrale + barre de slide chromée
         for (const side of [-1, 1]) {
           const rx = z.x + side * (z.w * 0.34);
@@ -375,7 +475,7 @@ export function renderRecreationZones(
 
       case 'courtyard_park': {
         // Pelouse nuancée + allées pavées bordées + massifs botaniques réalistes + bancs
-        const padMat = z.district === 'givremur' ? sm.stone : z.district === 'braise' ? concrete : lawn;
+        const padMat = z.district === 'givremur' ? stonePad : z.district === 'braise' ? concretePad : lawn;
         lod0.box(z.w, 0.042, z.d, z.x, 0.021, z.z, padMat);
         lod1.box(z.w, 0.042, z.d, z.x, 0.021, z.z, padMat);
         if (padMat === lawn) {
@@ -383,9 +483,8 @@ export function renderRecreationZones(
           lod0.box(z.w * 0.44, 0.045, z.d * 0.44, z.x + z.w * 0.24, 0.023, z.z - z.d * 0.24, grassA);
         }
         // Allées croisées pavées avec bordures pierre
-        lod0.box(z.w, 0.05, 2.45, z.x, 0.025, z.z, sm.stone);
-        lod0.box(2.45, 0.05, z.d, z.x, 0.025, z.z, sm.stone);
-        const soilMat = material(0x3a291d, 0.02, 0.96);
+        lod0.box(z.w, 0.05, 2.45, z.x, 0.025, z.z, stonePad);
+        lod0.box(2.45, 0.05, z.d, z.x, 0.025, z.z, stonePad);
         for (const [fx, fz] of [
           [z.x - z.w * 0.28, z.z - z.d * 0.28],
           [z.x + z.w * 0.28, z.z + z.d * 0.28],

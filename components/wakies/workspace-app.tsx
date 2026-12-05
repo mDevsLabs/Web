@@ -369,7 +369,7 @@ function WakiesWorkspaceContent({
           );
       },
       refreshInterval: WAKIES_POLL_MS,
-      revalidateOnFocus: true,
+      revalidateOnFocus: false,
     }
   );
 
@@ -438,7 +438,7 @@ function WakiesWorkspaceContent({
     load();
     const timer = setInterval(() => {
       if (document.visibilityState === "visible" && navigator.onLine) load();
-    }, 120_000);
+    }, WAKIES_POLL_MS);
     return () => {
       active = false;
       clearInterval(timer);

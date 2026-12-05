@@ -282,6 +282,32 @@ export function createBlackworldNpcVisual(
       headwear = 'cap';
       headwearColor = 0x1a375c;
       break;
+    case 'tram_driver':
+      // Uniforme wattman Blackowl Transit : veste marine, cravate rouge/cyan et casquette visière
+      topColor = 0x193148;
+      pantsColor = 0x142230;
+      trimColor = 0x28c7b8;
+      headwear = 'cap';
+      headwearColor = 0x162a3d;
+      browMood = 'alert';
+      break;
+    case 'tram_controller':
+      // Contrôleur & régulateur : costume bleu acier, liseré or et badge poitrine
+      topColor = 0x223d59;
+      pantsColor = 0x192433;
+      trimColor = 0xe3be58;
+      headwear = 'cap';
+      headwearColor = 0x182b40;
+      browMood = 'alert';
+      break;
+    case 'freight_driver':
+      // Chauffeur poids lourd / convoi : blouson denim & gilet haute visibilité ambre
+      topColor = 0x1f3856;
+      pantsColor = 0x1f252b;
+      trimColor = 0xf59e0b;
+      headwear = 'cap';
+      headwearColor = 0x1e2c3a;
+      break;
     case 'bus_commuter':
       // Tenue urbaine élégante de voyageur quotidien
       topColor = [0x3d5c78, 0x2e6e5e, 0x7c4f5c, 0x5e6b48][seed % 4];
@@ -520,9 +546,15 @@ export function createBlackworldNpcVisual(
     meshBox(0.11, 0.24, 0.025, 0, 1.24, -0.155, 0xe8e5dd, body, 0.1, 0.7);
     meshBox(0.04, 0.22, 0.028, 0, 1.22, -0.165, 0x8f2e38, body, 0.1, 0.7);
     addWrap('npc-coat', 0.14, -0.14, 0.175, 0.19, 0.21, 0.74, topColor, 0.1, 0.75);
-  } else if (archetype === 'worker') {
-    addWrap('npc-hivis', 0.14, -0.14, 0.2, 0.17, 0.18, 1.14, 0xf2d946, 0.1, 0.5);
+  } else if (archetype === 'worker' || archetype === 'freight_driver') {
+    addWrap('npc-hivis', 0.14, -0.14, 0.2, 0.17, 0.18, 1.14, archetype === 'freight_driver' ? 0xf59e0b : 0xf2d946, 0.1, 0.5);
     meshBeveledBox(0.11, 0.14, 0.14, 0.22, 0.84, 0.02, bootColor, body, 0.1, 0.7);
+  } else if (archetype === 'tram_driver' || archetype === 'tram_controller' || archetype === 'bus_driver') {
+    // Chemise + cravate + insigne Blackowl Transit sur la poitrine
+    meshBox(0.11, 0.24, 0.025, 0, 1.24, -0.155, 0xe8eef4, body, 0.1, 0.7);
+    meshBox(0.04, 0.20, 0.028, 0, 1.22, -0.165, archetype === 'tram_driver' ? 0xd9383a : 0x1f3a5c, body, 0.1, 0.7);
+    meshBox(0.055, 0.065, 0.02, -0.11, 1.24, -0.17, 0xe3be58, body, 0.6, 0.3);
+    meshBox(0.04, 0.09, 0.03, 0.14, 1.32, -0.12, 0x1a1f24, body, 0.3, 0.5);
   } else if (archetype === 'artisan') {
     meshBeveledBox(0.32, 0.4, 0.04, 0, 0.98, -0.145, 0xede8dc, body, 0.1, 0.75);
   } else if (archetype === 'medic') {

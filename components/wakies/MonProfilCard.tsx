@@ -31,7 +31,7 @@ export function MonProfilCard() {
   } = useSWR<MonProfil>(
     ["wakies-my-profile", instance],
     () => api("/me/profile"),
-    { revalidateOnFocus: true }
+    { revalidateOnFocus: false }
   );
   return (
     <article className="memory-card">

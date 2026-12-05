@@ -25,7 +25,7 @@ import { steerCrowd } from '../npc-steering.ts';
 import { combineCollisionBoxes } from '../spatial.ts';
 import { friendlyInLine } from '../tactics.ts';
 import { supportHeight, verticalStep } from '../traversal.ts';
-import type { BankTransactionEntry, BlackWorldSave, DistrictId, Profile, Vec2, Vec3 } from '../types.ts';
+import type { BankTransactionEntry, BlackWorldSave, DistrictId, Profile, Quality, Vec2, Vec3 } from '../types.ts';
 import { WEAPONS, weaponById } from '../types.ts';
 import { disposeModel, type SoldierVisual } from '../world.ts';
 import {
@@ -100,7 +100,9 @@ import {
   type TruckMapMarker,
 } from './truck-controller.ts';
 import { WarehouseLogisticsVisual } from './warehouse-logistics.ts';
+import { MetroSystem, type MetroMapMarker } from './metro-controller.ts';
 import type { WorldPhase } from './world-time.ts';
+import { realTimeHours } from './world-time.ts';
 import { pickDialogueForNpc, type DialogueChoice, type DialogueScript } from './dialogue-catalog.ts';
 import {
   type BlackWorldDifficultyProfile,
@@ -110,10 +112,12 @@ import {
 } from './difficulty.ts';
 import { BLACKOWL_HALF, DISTRICTS, districtAt, isPerimeterBiome } from './districts.ts';
 import { SledController } from './sled-controller.ts';
-import { terrainHeightAt, waterLevelAt } from './terrain.ts';
+import { terrainHeightAt, transitRoadHeightAt, waterLevelAt } from './terrain.ts';
+import { findSafeTravelPoint, type SafeTravelPoint } from './safe-travel.ts';
 import { WatercraftController } from './watercraft-controller.ts';
 import { FishSystem } from './fish-system.ts';
 import { ZooAndWildlifeSystem } from './zoo-animals.ts';
+import { CityMinigamesSystem, type CityMinigameHudSnapshot } from './city-minigames.ts';
 import { ZOO_ENCLOSURES } from './biome-layouts.ts';
 import {
   DIALOGUE_STEPS,
@@ -150,6 +154,7 @@ import {
   BUS_LINE_ENEMIES,
   BUS_NETWORK_NPCS,
   pickNpcIdentity,
+  TRAM_NETWORK_NPCS,
   VENDOR_NPCS,
   type NpcIdentity,
 } from './npc-identities.ts';
@@ -208,6 +213,7 @@ export interface OpenWorldNpc {
   lastX: number;
   lastZ: number;
   /** Ancre de progression nette (détecte les oscillations sur place contre un arbre/trottoir). */
+  dialogueTurn?: number;
   progressAnchorX: number;
   progressAnchorZ: number;
   progressTimer: number;
@@ -227,6 +233,8 @@ export interface OpenWorldNpc {
   ambientSkirmish: boolean;
   /** Renfort temporaire apparu pour une fusillade (libéré après la fin de l'évènement). */
   eventReinforcement?: boolean;
+  /** Identifiant d'évènement `protect_citizens` si ce citoyen est sous escorte. */
+  protectEventId?: string;
 }
 
 export interface ActiveDialogueState {
@@ -250,6 +258,7 @@ export interface ContextPrompt {
     | 'mission_objective'
     | 'vehicle'
     | 'tram'
+    | 'metro'
     | 'bus'
     | 'truck'
     | 'logistics_terminal'
@@ -267,7 +276,8 @@ export interface ContextPrompt {
     | 'fish'
     | 'zoo_train'
     | 'aviary_gate'
-    | 'zoo_plaque';
+    | 'zoo_plaque'
+    | 'minigame';
   label: string;
   sublabel: string;
   npcId?: number;
@@ -319,8 +329,10 @@ export interface BlackWorldSnapshot {
   vehicle: VehicleHud | null;
   /** Tramway actuellement conduit ou emprunté en passager par le joueur (null sinon). */
   tram: TramHudSnapshot | null;
-  /** Position temps réel de toutes les rames T1 pour la mini-carte et la carte [M]. */
+  /** Position temps réel de toutes les rames T1/T2/T3 pour la mini-carte et la carte [M]. */
   trams: TramMapMarker[];
+  /** Position temps réel de toutes les rames Métro M1/M2/M3 pour la mini-carte et la carte [M]. */
+  metros: MetroMapMarker[];
   /** Bus actuellement conduit ou emprunté en passager par le joueur (null sinon). */
   bus: BusHudSnapshot | null;
   /** Position temps réel de tous les bus B1/B2 pour la mini-carte et la carte [M]. */
@@ -348,11 +360,13 @@ export interface BlackWorldSnapshot {
   seated: boolean;
   /** Activité biome en cours (luge, télésiège, barque, pêche, petit train Bio-Zoo). */
   biomeActivity: { kind: string; label: string; detail: string } | null;
+  /** Mini-jeu sportif de ville en cours (basket, foot, handball, tennis, ping-pong, skatepark). */
+  minigame: CityMinigameHudSnapshot | null;
   fishCaught: number;
   bestSledTimes: { lynx: number | null; blizzard: number | null };
 }
 
-const ACTIVE_NPC_CAP = 68;
+const NPC_CAP_ULTRA = 68;
 const ELITE_UNIT_CAP = 2;
 
 /** Bâtiments clés dotés d'un agent de sécurité dédié posté à l'entrée. */
@@ -377,6 +391,7 @@ export class BlackWorldController {
   readonly missions: MissionManager;
   readonly vehicles: VehicleController;
   readonly trams: TramSystem;
+  readonly metro: MetroSystem;
   readonly buses: BusSystem;
   readonly logistics: LogisticsState;
   readonly warehouseVisual: WarehouseLogisticsVisual;
@@ -387,6 +402,7 @@ export class BlackWorldController {
   readonly watercraft: WatercraftController;
   readonly fish: FishSystem;
   readonly zooAnimals: ZooAndWildlifeSystem;
+  readonly minigames: CityMinigamesSystem;
   aircraftDowned = 0;
   airTargetHud: { label: string; hp: number; maxHp: number; retaliating: boolean; until: number } | null = null;
 
@@ -424,6 +440,8 @@ export class BlackWorldController {
 
   private nextNpcId = 100;
   private spawnTimer = 0;
+  /** Identifiant de l'émissaire allié d'une mission `escort_vip` en cours. */
+  private escortVipId: number | null = null;
   private rand = seeded(0xb1ac_7777);
   private lastPlayerShot = -99;
   private lastShootoutWonAt = -99;
@@ -563,7 +581,16 @@ export class BlackWorldController {
   /** Place ou retire le marqueur GPS sur la métropole Blackowl. */
   setGpsTarget(pos: Vec2 | null): void {
     this.gpsTarget = pos;
-    this.game.world.openWorld?.setGpsBeacon(pos ? { x: pos.x, y: 0, z: pos.z } : null);
+    if (!pos) {
+      this.game.world.openWorld?.setGpsBeacon(null);
+      return;
+    }
+    // La balise était plantée à y = 0, donc sous le relief/tablier. On la pose
+    // à la hauteur réelle du sol (ou de la surface de l'eau pour un point lacustre).
+    const ground = transitRoadHeightAt(pos.x, pos.z);
+    const water = waterLevelAt(pos.x, pos.z);
+    const y = (water !== null ? Math.max(ground, water) : ground) + 0.55;
+    this.game.world.openWorld?.setGpsBeacon({ x: pos.x, y, z: pos.z });
   }
 
   /** Synchronise les véhicules stockés dans les 2 emplacements du garage avec le profil. */
@@ -658,16 +685,24 @@ export class BlackWorldController {
     this.game.audio.ui();
   }
 
-  /** Vrai lorsque l'arme du joueur doit être masquée (conduite, assis ou port d'un colis à deux mains). */
+  /** Vrai lorsque l'arme du joueur doit être masquée (conduite, assis, mini-jeu ou port d'un colis à deux mains). */
   shouldHideWeapon(): boolean {
     return Boolean(
       this.logistics.heldParcelId ||
         this.trucks.isPlayerInTruck ||
         this.buses.isPlayerInBus ||
         this.trams.isPlayerInTram ||
+        this.metro.isPlayerInMetro ||
         this.vehicles.active ||
-        this.seated
+        this.seated ||
+        this.minigames.shouldHideWeapon
     );
+  }
+
+  /** Déclenche une action du mini-jeu sportif en cours au clic gauche. */
+  tryMinigameAction(): boolean {
+    if (!this.minigames.isPlaying) return false;
+    return this.minigames.tryPerformAction();
   }
 
   /** Pose temporairement le colis porté au sol [G] pour permettre de dégainer et combattre. */
@@ -750,6 +785,7 @@ export class BlackWorldController {
     this.game.slideTime = 0;
     if (this.vehicles.active) this.vehicles.exit(false);
     if (this.trams.isPlayerInTram) this.trams.forceExit();
+    if (this.metro.isPlayerInMetro) this.metro.forceExit();
     if (this.buses.isPlayerInBus) this.buses.forceExit();
     this.game.player.x = dest.x;
     this.game.player.z = dest.z;
@@ -846,6 +882,20 @@ export class BlackWorldController {
     };
   }
 
+  /**
+   * Plafond de PNJ actifs selon le palier de qualité.
+   * En Performance (et en rendu logiciel, qui force Performance) on plafonne bas :
+   * l'IA tactique des PNJ est le premier coût CPU par pas fixe.
+   */
+  private get npcCap(): number {
+    const tier: Quality = this.game.software
+      ? 'performance'
+      : this.game.settings.quality === 'auto'
+        ? (this.game.autoQuality?.tier ?? 'balanced')
+        : this.game.settings.quality;
+    return tier === 'performance' ? 24 : tier === 'balanced' ? 44 : NPC_CAP_ULTRA;
+  }
+
   /** Profil de difficulté courant, relu à chaque frame : un changement en pause s'applique à chaud. */
   private get difficulty(): BlackWorldDifficultyProfile {
     return difficultyProfile(this.game.bwDifficulty);
@@ -867,6 +917,7 @@ export class BlackWorldController {
       onReaction: (event, pos) => this.reactAround(event, pos),
     });
     this.trams = new TramSystem(game, this.city);
+    this.metro = new MetroSystem(game, this.city);
     this.buses = new BusSystem(game, this.city);
     this.logistics = createLogisticsState(this.city.logisticsNetwork.destinations);
     this.warehouseVisual = new WarehouseLogisticsVisual();
@@ -893,7 +944,8 @@ export class BlackWorldController {
     this.watercraft = new WatercraftController(game);
     this.fish = new FishSystem(game);
     this.zooAnimals = new ZooAndWildlifeSystem(game);
-    this.game.scene.add(this.sleds.root, this.watercraft.root, this.fish.root, this.zooAnimals.root);
+    this.minigames = new CityMinigamesSystem(game, this.city.recreationZones);
+    this.game.scene.add(this.sleds.root, this.watercraft.root, this.fish.root, this.zooAnimals.root, this.minigames.root);
   }
 
   /** Vrai lorsque le joueur pilote/monte une activité biome (luge, télésiège, barque, train Zoo). */
@@ -1014,7 +1066,9 @@ export class BlackWorldController {
       }
     }
     this.vehicles.reset();
+    this.minigames.reset();
     this.trams.forceExit();
+    this.metro.forceExit();
     this.buses.forceExit();
     this.trucks.forceExit();
     this.npcs.clear();
@@ -1059,13 +1113,14 @@ export class BlackWorldController {
         this.balanceSkirmishTeams(focus, outcome.mission.district, outcome.nextStep.spawnAmbush, 1);
       }
       // Étape d'escorte VIP : fait apparaître un émissaire allié qui suit le joueur
-      if (outcome.nextStep?.kind === 'escort_vip' && this.npcs.size < ACTIVE_NPC_CAP) {
+      if (outcome.nextStep?.kind === 'escort_vip' && this.npcs.size < this.npcCap) {
         const p = this.game.player;
         const vipPos = { x: p.x + 2.2, z: p.z + 1.8 };
         const vip = this.spawnNpc('citizen', this.currentDistrict, vipPos);
         if (vip) {
           vip.recruited = true;
           vip.posture = 'following';
+          this.escortVipId = vip.actor.id;
           this.game.hooks.event('notice', {
             text: `Escorte lancée : ${vip.actor.name} vous suit vers le point d’arrivée.`,
           });
@@ -1098,12 +1153,16 @@ export class BlackWorldController {
         missionGrades: { ...this.missions.missionGrades },
         contractsCompleted: this.missions.contractsCompleted,
       });
+      this.escortVipId = null;
       this.syncMissionBeacon();
     } else if (outcome.kind === 'failed') {
+      this.escortVipId = null;
       this.game.hooks.event('notice', {
  text:
           outcome.reason === 'detected'
      ? `Vous avez été repéré : ${outcome.mission.title} échoue — ouvrez [${this.missionsKeyLabel()}] pour la relancer.`
+     : outcome.reason === 'vip_lost'
+     ? `L’émissaire a été perdu : ${outcome.mission.title} échoue — ouvrez [${this.missionsKeyLabel()}] pour la relancer.`
      : `Mission expirée : ${outcome.mission.title} — ouvrez [${this.missionsKeyLabel()}] pour la relancer.`,
       });
       this.syncMissionBeacon();
@@ -1238,6 +1297,11 @@ export class BlackWorldController {
           ? `Attention : vous avez touché un habitant de ${DISTRICTS[this.currentDistrict].short} (−15 réputation).`
           : `Attention : vous avez neutralisé un agent de sécurité de ${DISTRICTS[this.currentDistrict].short} (−10 réputation).`,
       });
+      if (npc.protectEventId && this.director.active?.id === npc.protectEventId) {
+        const aliveProtected = this.director.active.protectedIds.filter((pid) => this.npcs.get(pid)?.actor.alive).length;
+        const protOutcome = this.director.recordProtectedCitizenState(aliveProtected);
+        if (protOutcome) this.onEventOutcome(protOutcome);
+      }
       // Les collègues armés présents ripostent : la mort d'un des leurs est
       // une provocation explicite, pas une fusillade aléatoire.
       for (const other of this.npcs.values()) {
@@ -1309,7 +1373,7 @@ export class BlackWorldController {
     }
     const plan = computeSquadBalance(units, focus, this.city.map.props, this.difficulty.maxCombatants, this.rand);
     for (const order of plan.spawnsNeeded) {
-      if (this.npcs.size >= ACTIVE_NPC_CAP) break;
+      if (this.npcs.size >= this.npcCap) break;
       const role: NpcRole = order.team === 1 ? 'enemy' : 'defender';
       if (role === 'enemy' && enemies.length >= maxEnemies) continue;
       if (role === 'defender' && defenders.length >= maxDefenders) continue;
@@ -1353,6 +1417,35 @@ export class BlackWorldController {
     }
     ev.targetIds = squad.enemies;
     ev.targetCount = squad.enemies.length;
+
+    // Différenciation gameplay des 4 évènements temporaires & rôles PNJ associés
+    if (ev.kind === 'bounty' && squad.enemies.length > 0) {
+      const boss = this.npcs.get(squad.enemies[0]);
+      if (boss) {
+        boss.actor.armor = Math.max(boss.actor.armor ?? 0, 95);
+        boss.actor.hp = Math.max(boss.actor.hp, 155);
+        boss.actor.name = `${boss.actor.name} · CHEF`;
+        ev.bossTargetId = boss.actor.id;
+        ev.bossLabel = boss.actor.name;
+        ev.statusDetail = `Cible : ${boss.actor.name}`;
+      }
+    } else if (ev.kind === 'protect_citizens') {
+      const nearbyCitizens = [...this.npcs.values()]
+        .filter((n) => n.actor.alive && n.role === 'citizen' && distance(n.actor, ev.position) < 42)
+        .sort((a, b) => distance(a.actor, ev.position) - distance(b.actor, ev.position))
+        .slice(0, 2);
+      ev.protectedIds = nearbyCitizens.map((c) => c.actor.id);
+      ev.protectedInitial = nearbyCitizens.length;
+      ev.protectedAlive = nearbyCitizens.length;
+      for (const cit of nearbyCitizens) {
+        cit.protectEventId = ev.id;
+        cit.actor.hp = 100;
+      }
+      ev.statusDetail = ev.protectedInitial > 0 ? `Civils protégés : ${ev.protectedAlive}/${ev.protectedInitial}` : undefined;
+    } else if (ev.kind === 'supply_drop') {
+      ev.statusDetail = `Tenez la caisse (${ev.holdTargetSeconds} s) · 0/${ev.holdTargetSeconds} s`;
+    }
+
     this.game.hooks.event('bw-event-start', {
       title: ev.title,
       description: ev.description,
@@ -1372,8 +1465,10 @@ export class BlackWorldController {
     this.postShootoutRecoveryUntil = now + 20;
     this.alertScore = Math.min(this.alertScore, 0.5);
     const p = this.game.player;
+    let medicHealed = false;
     for (const [id, npc] of [...this.npcs.entries()]) {
       if (!npc.actor.alive) continue;
+      npc.protectEventId = undefined;
       if (npc.role === 'citizen') {
         npc.panicUntil = Math.min(npc.panicUntil, now + 1.5);
         if (npc.posture === 'fleeing' || npc.posture === 'sheltering') {
@@ -1383,6 +1478,12 @@ export class BlackWorldController {
           npc.path = [];
           npc.pathGoal = null;
           npc.nextThink = 0;
+        }
+      } else if (npc.role === 'defender' && outcome.victory && !medicHealed && distance(p, npc.actor) < 28 && p.hp < 100) {
+        if (npc.wardrobe === 'rescue_agent' || npc.wardrobe === 'medic') {
+          medicHealed = true;
+          p.hp = Math.min(100, p.hp + 20);
+          this.game.hooks.event('notice', { text: `${npc.actor.name} : soins d’urgence appliqués (+20 PV) !` });
         }
       } else if (npc.eventReinforcement && !npc.guardBuildingId && !npc.recruited) {
         if (distance(p, npc.actor) > 34 || !outcome.victory) {
@@ -1401,6 +1502,11 @@ export class BlackWorldController {
     this.populateAroundPlayer(false, true);
 
     if (outcome.victory) {
+      if (outcome.event.kind === 'supply_drop') {
+        p.armor = Math.min(100, (p.armor ?? 0) + 40);
+        this.refillReserve(2);
+        this.game.audio.armorPlate();
+      }
       this.lastShootoutWonAt = now;
       this.reputation[outcome.event.district] = clamp(
         this.reputation[outcome.event.district] + 15,
@@ -1428,32 +1534,102 @@ export class BlackWorldController {
   fastTravel(district: DistrictId): boolean {
     if (!this.discoveredDistricts.has(district)) return false;
     const dest = DISTRICTS[district].fastTravel;
+    const safe = this.findTravelPoint(dest.x, dest.z);
+    if (!safe) {
+      this.game.hooks.event('notice', {
+        text: `Voyage rapide impossible vers ${DISTRICTS[district].name} : aucun point praticable à proximité.`,
+      });
+      return false;
+    }
+    this.teleportToTravelPoint(safe, district, `Voyage rapide vers ${DISTRICTS[district].name}.`);
+    return true;
+  }
+
+  /** Voyage immédiat vers la balise GPS posée sur la carte ou le téléphone. */
+  travelToGps(): boolean {
+    const target = this.gpsTarget;
+    if (!target) {
+      this.game.hooks.event('notice', { text: 'Aucun point GPS actif : touchez la carte pour en poser un.' });
+      return false;
+    }
+    const safe = this.findTravelPoint(target.x, target.z);
+    if (!safe) {
+      this.game.hooks.event('notice', {
+        text: 'Point GPS inaccessible : choisissez un point sur la terre ferme, hors bâtiment.',
+      });
+      return false;
+    }
+    const district = districtAt(safe.x, safe.z);
+    this.teleportToTravelPoint(safe, district, 'Voyage GPS effectué.');
+    return true;
+  }
+
+  private findTravelPoint(x: number, z: number): SafeTravelPoint | null {
+    return findSafeTravelPoint(
+      {
+        props: this.city.map.props,
+        buildings: this.city.buildings,
+        halfWidth: this.city.map.width * 0.5,
+        halfDepth: this.city.map.depth * 0.5,
+      },
+      x,
+      z
+    );
+  }
+
+  /** Sort immédiatement de tout véhicule, siège, échelle ou activité de déplacement. */
+  private forceExitAllVehicles(): void {
+    if (this.vehicles.active) this.vehicles.exit(false);
+    if (this.trams.isPlayerInTram) this.trams.forceExit();
+    if (this.metro.isPlayerInMetro) this.metro.forceExit();
+    if (this.buses.isPlayerInBus) this.buses.forceExit();
+    if (this.trucks.isPlayerInTruck) this.trucks.forceExit();
+    if (this.sleds.isRiding) this.sleds.toggleInteract();
+    if (this.watercraft.isRiding) this.watercraft.toggleInteract();
+    if (this.zooAnimals.isRidingTrain) this.zooAnimals.toggleInteract();
+    if (this.seated) this.standUp();
+  }
+
+  private teleportToTravelPoint(safe: SafeTravelPoint, district: DistrictId, message: string): void {
+    this.forceExitAllVehicles();
     this.game.activeLadder = null;
     this.game.climbEntry = null;
     this.game.climbExit = null;
     this.game.slideTime = 0;
-    this.game.player.x = dest.x;
-    this.game.player.z = dest.z;
-    this.game.player.y = supportHeight(dest, terrainHeightAt(dest.x, dest.z), this.city.map.props, terrainHeightAt);
+    const p = this.game.player;
+    p.x = safe.x;
+    p.y = safe.y;
+    p.z = safe.z;
+    p.vx = 0;
+    p.vz = 0;
+    p.pitch = -0.04;
     this.game.velocityY = 0;
     this.game.grounded = true;
+    this.game.isSwimming = false;
+    this.game.moveVx = 0;
+    this.game.moveVz = 0;
     this.currentDistrict = district;
+    this.currentHouseRoom = roomAtHousePosition(p);
     this.activeDialogue = null;
     this.seated = null;
     this.seatReturnPos = null;
-    this.game.world.openWorld?.streamAround(this.game.player, 9);
+    this.lastHomeRouteOrigin = null;
+    this.refreshHomeRoute(p);
+    this.game.world.openWorld?.streamAround(p, 9);
+    this.vehicles.step(0);
     this.populateAroundPlayer(true);
     this.spawnBuildingSecurityGuards();
     this.spawnBuildingVendors();
     this.spawnTramStopEnemies();
     this.spawnBusStopNpcsAndEnemies();
+    this.game.audio.teleportWarp?.();
+    this.game.hooks.event('notice', { text: message });
     this.game.hooks.event('bw-district', {
       district,
       name: DISTRICTS[district].name,
       tagline: DISTRICTS[district].tagline,
       discovered: false,
     });
-    return true;
   }
 
   /** Autorise le joueur à blesser/neutraliser n'importe quel PNJ actif en BlackWorld (avec conséquences). */
@@ -1488,6 +1664,7 @@ export class BlackWorldController {
   /** Déclenche l'interaction contextuelle `E` (tramway, bus, dialogue, boutiques, cliniques, métro, sièges, portes). */
   interact(): boolean {
     if (this.trams.isPlayerInTram) return this.trams.interact(this.game.player);
+    if (this.metro.isPlayerInMetro) return this.metro.interact(this.game.player);
     if (this.buses.isPlayerInBus) return this.buses.interact(this.game.player);
     if (this.trucks.isPlayerInTruck) return this.trucks.interact(this.game.player);
     if (this.sleds.isRiding) return this.sleds.toggleInteract();
@@ -1502,6 +1679,7 @@ export class BlackWorldController {
     const prompt = this.currentPrompt;
     if (!prompt) return false;
     if (prompt.kind === 'tram') return this.trams.interact(this.game.player);
+    if (prompt.kind === 'metro') return this.metro.interact(this.game.player);
     if (prompt.kind === 'bus') return this.buses.interact(this.game.player);
     if (prompt.kind === 'truck') return this.trucks.interact(this.game.player);
     if (prompt.kind === 'sled' || prompt.kind === 'chairlift') return this.sleds.toggleInteract();
@@ -1509,6 +1687,9 @@ export class BlackWorldController {
     if (prompt.kind === 'fish') return this.fish.toggleInteract();
     if (prompt.kind === 'zoo_train' || prompt.kind === 'aviary_gate' || prompt.kind === 'zoo_plaque') {
       return this.zooAnimals.toggleInteract();
+    }
+    if (this.minigames.isPlaying || prompt.kind === 'minigame') {
+      return this.minigames.toggleInteract();
     }
     if (prompt.kind === 'logistics_terminal') {
       this.game.hooks.event('bw-open-phone', { app: 'logistics' });
@@ -1602,7 +1783,9 @@ export class BlackWorldController {
       const npc = this.npcs.get(prompt.npcId);
       if (!npc || !npc.actor.alive) return false;
       const role: 'citizen' | 'defender' = npc.role === 'defender' ? 'defender' : 'citizen';
-      const baseScript = pickDialogueForNpc(npc.district, role, npc.actor.id);
+      const turn = npc.dialogueTurn ?? 0;
+      const baseScript = pickDialogueForNpc(npc.district, role, npc.actor.id, turn);
+      npc.dialogueTurn = turn + 1;
       const script: DialogueScript = {
         ...baseScript,
         speakerTitle: npc.identity.profession.toUpperCase(),
@@ -1793,6 +1976,13 @@ export class BlackWorldController {
     return false;
   }
 
+  /** Cooldown par clé (soins de la villa) : renvoie `true` si l'action est autorisée. */
+  private houseCooldown(key: string, seconds: number): boolean {
+    if (this.game.time < (this.buildingCooldowns.get(key) ?? 0)) return false;
+    this.buildingCooldowns.set(key, this.game.time + seconds);
+    return true;
+  }
+
   private interactHousePoint(pt: HouseInteractionPoint): boolean {
     const g = this.game;
     switch (pt.kind) {
@@ -1864,6 +2054,10 @@ export class BlackWorldController {
         return true;
       }
       case 'kitchen_fridge': {
+        if (!this.houseCooldown('heal_fridge', 90)) {
+          g.hooks.event('notice', { text: 'Cuisine : patientez avant de vous resservir.' });
+          return true;
+        }
         g.player.hp = Math.min(100, g.player.hp + 45);
         g.stamina = 100;
         this.houseStaminaBoostUntil = Math.max(this.houseStaminaBoostUntil, g.time + 600);
@@ -1873,12 +2067,20 @@ export class BlackWorldController {
       }
       case 'kitchen_sink':
       case 'bathroom_sink': {
+        if (!this.houseCooldown('heal_sink', 60)) {
+          g.hooks.event('notice', { text: 'Eau : patientez un instant.' });
+          return true;
+        }
         g.player.hp = Math.min(100, g.player.hp + 25);
         g.audio.tone(540, 0.14, 'sine', 0.08);
         g.hooks.event('notice', { text: 'Eau fraîche · +25 PV restaurés.' });
         return true;
       }
       case 'bathroom_shower': {
+        if (!this.houseCooldown('heal_shower', 120)) {
+          g.hooks.event('notice', { text: 'Douche : patientez avant de vous rafraîchir.' });
+          return true;
+        }
         g.player.hp = 100;
         g.stamina = 100;
         g.audio.tone(480, 0.28, 'sine', 0.1);
@@ -1886,6 +2088,10 @@ export class BlackWorldController {
         return true;
       }
       case 'master_bed': {
+        if (!this.houseCooldown('heal_bed', 180)) {
+          g.hooks.event('notice', { text: 'Lit : patientez avant de vous reposer.' });
+          return true;
+        }
         g.player.hp = 100;
         g.stamina = 100;
         g.player.armor = Math.max(g.player.armor ?? 0, 50);
@@ -1932,6 +2138,9 @@ export class BlackWorldController {
         g.hooks.event('bw-open-phone', { app: 'house' });
         return true;
       }
+      default:
+        // Un kind inconnu ne doit pas être traité silencieusement comme un succès.
+        return false;
     }
   }
 
@@ -2294,9 +2503,17 @@ export class BlackWorldController {
     this.watercraft.update(dt);
     this.fish.update(dt);
     this.zooAnimals.update(dt);
+    this.minigames.update(dt);
     const dayF = this.game.world.openWorld?.dayFactor() ?? 0.8;
     const tramEvening = clamp(1 - (dayF - 0.16) / 0.72, 0, 1);
-    this.trams.step(dt, tramEvening);
+    const tramObstacles = [
+      ...(this.game.world.openWorld?.roadTraffic.getColliders() ?? []),
+      ...this.vehicles.vehicleBoxes(),
+      ...this.buses.getColliders(),
+      ...this.trucks.getColliders(),
+    ];
+    this.trams.step(dt, tramEvening, tramObstacles);
+    this.metro.step(dt);
     tickLogisticsState(this.logistics, dt);
     this.warehouseVisual.sync(this.logistics, this.trucks.isNpcDockBusy(), dt);
     const dynamicVehicleBoxes = [
@@ -2325,6 +2542,7 @@ export class BlackWorldController {
           this.trucks.isPlayerInTruck ||
           this.buses.isPlayerInBus ||
           this.trams.isPlayerInTram ||
+          this.metro.isPlayerInMetro ||
           Boolean(this.vehicles.active),
       },
       getNextPendingParcel(this.logistics),
@@ -2432,11 +2650,29 @@ export class BlackWorldController {
       this.game.audio.ui();
       this.game.hooks.event('notice', { text: 'GPS : Destination atteinte.' });
     }
-    const evOutcome = this.director.step(dt, p);
+    const activeHostilePositions =
+      this.director.active?.targetIds
+        .map((eid) => this.npcs.get(eid))
+        .filter((n): n is OpenWorldNpc => Boolean(n && n.actor.alive))
+        .map((n) => ({ x: n.actor.x, z: n.actor.z })) ?? [];
+    if (this.director.active?.kind === 'protect_citizens') {
+      const aliveProtected = this.director.active.protectedIds.filter((pid) => this.npcs.get(pid)?.actor.alive).length;
+      const protOutcome = this.director.recordProtectedCitizenState(aliveProtected);
+      if (protOutcome) this.onEventOutcome(protOutcome);
+    }
+    const evOutcome = this.director.step(dt, p, activeHostilePositions);
     if (evOutcome) this.onEventOutcome(evOutcome);
+    this.minigames.syncEventDropZone(this.director.active, this.game.time);
 
     // 4b. Progression des missions guidées & contrats actifs
-    const missionOutcome = this.missions.step(dt, p, this.activeBuilding?.id ?? null, this.alertScore);
+    // Étape 0 d'une mission fraîchement acceptée : honore l'embuscade et
+    // l'escorte VIP initiales (auparavant traitées au seul `step_advanced`).
+    const initialStep = this.missions.consumeInitialStep();
+    if (initialStep && this.missions.active) {
+      this.handleMissionOutcome({ kind: 'step_advanced', mission: this.missions.active.def, nextStep: initialStep });
+    }
+    const vipNpc = this.escortVipId !== null ? this.npcs.get(this.escortVipId) : undefined;
+    const missionOutcome = this.missions.step(dt, p, this.activeBuilding?.id ?? null, this.alertScore, vipNpc ? { pos: vipNpc.actor, alive: vipNpc.actor.alive } : undefined);
     if (missionOutcome) this.handleMissionOutcome(missionOutcome);
     if (this.airTargetHud && this.game.time > this.airTargetHud.until) {
       this.airTargetHud = null;
@@ -2620,6 +2856,11 @@ export class BlackWorldController {
       this.currentPrompt = tramP ? { kind: 'tram', label: tramP.label, sublabel: tramP.sublabel } : null;
       return;
     }
+    if (this.metro.isPlayerInMetro) {
+      const metroP = this.metro.promptFor(p);
+      this.currentPrompt = metroP ? { kind: 'metro', label: metroP.label, sublabel: metroP.sublabel } : null;
+      return;
+    }
     if (this.buses.isPlayerInBus) {
       const busP = this.buses.promptFor(p);
       this.currentPrompt = busP ? { kind: 'bus', label: busP.label, sublabel: busP.sublabel } : null;
@@ -2648,6 +2889,11 @@ export class BlackWorldController {
     if (this.fish.isFishing) {
       const fp = this.fish.nearestPrompt(p);
       this.currentPrompt = fp ? { kind: 'fish', label: fp.label, sublabel: 'PÊCHE SUR PONTON' } : null;
+      return;
+    }
+    if (this.minigames.isPlaying) {
+      const snap = this.minigames.hudSnapshot();
+      this.currentPrompt = snap ? { kind: 'minigame', label: snap.actionHint, sublabel: snap.subtitle } : null;
       return;
     }
     if (this.vehicles.active) {
@@ -2756,6 +3002,11 @@ export class BlackWorldController {
       this.currentPrompt = { kind: 'fish', label: nearFish.label, sublabel: 'LAC BORÉAL NORD' };
       return;
     }
+    const nearMinigame = this.minigames.nearestSpot(p);
+    if (nearMinigame) {
+      this.currentPrompt = { kind: 'minigame', label: nearMinigame.label, sublabel: nearMinigame.sublabel };
+      return;
+    }
     const nearCraft = this.watercraft.nearestPrompt(p);
     if (nearCraft) {
       this.currentPrompt = { kind: 'watercraft', label: nearCraft.label, sublabel: 'NAVIGATION LAC NORD' };
@@ -2815,6 +3066,12 @@ export class BlackWorldController {
       return;
     }
 
+    const metroPrompt = this.metro.promptFor(p);
+    if (metroPrompt) {
+      this.currentPrompt = { kind: 'metro', label: metroPrompt.label, sublabel: metroPrompt.sublabel };
+      return;
+    }
+
     const busPrompt = this.buses.promptFor(p);
     if (busPrompt) {
       this.currentPrompt = { kind: 'bus', label: busPrompt.label, sublabel: busPrompt.sublabel };
@@ -2825,7 +3082,7 @@ export class BlackWorldController {
     const heldParcel = findParcelById(this.logistics, this.logistics.heldParcelId);
     if (heldParcel) {
       const dropDist = Math.hypot(p.x - heldParcel.dropAnchor.x, p.z - heldParcel.dropAnchor.z);
-      if (dropDist < 2.65) {
+      if (dropDist < 2.65 && Math.abs(p.y - (heldParcel.dropAnchor.y ?? 0)) < 1.6) {
         this.currentPrompt = {
           kind: 'parcel_deliver',
           label: `DÉPOSER LE COLIS (${heldParcel.label.toUpperCase()})`,
@@ -2853,7 +3110,7 @@ export class BlackWorldController {
           };
           return;
         }
-        if (pkg.status === 'rack' && Math.hypot(p.x - pkg.worldX, p.z - pkg.worldZ) < 2.45) {
+        if (pkg.status === 'rack' && Math.hypot(p.x - pkg.worldX, p.z - pkg.worldZ) < 2.45 && Math.abs(p.y - (pkg.worldY ?? 0)) < 1.6) {
           this.currentPrompt = {
             kind: 'parcel_rack',
             label: `PRENDRE SUR ÉTAGÈRE : ${pkg.label.toUpperCase()}`,
@@ -2938,7 +3195,7 @@ export class BlackWorldController {
       if (present.has(v.buildingId)) continue;
       const b = this.city.buildings.find((item) => item.id === v.buildingId);
       if (!b || !b.enterable) continue;
-      if (this.npcs.size >= ACTIVE_NPC_CAP) break;
+      if (this.npcs.size >= this.npcCap) break;
       // Posté juste derrière son comptoir, à l'intérieur, face à l'entrée (+Z).
       const pos: Vec2 = { x: b.x - b.w * 0.14, z: b.z - b.d * 0.24 + 0.6 };
       const vendor = this.spawnNpc('citizen', b.district, pos, { identity: v, vendorBuildingId: b.id });
@@ -2949,22 +3206,40 @@ export class BlackWorldController {
     }
   }
 
-  /** Poste quelques ennemis de faction aux abords des arrêts de tramway proches (jamais hostiles quand le joueur conduit). */
+  /** Poste des usagers/wattmen nommés et quelques ennemis aux abords des arrêts de tramway proches. */
   private spawnTramStopEnemies(): void {
     const p = this.game.player;
+    const citizensByStop = new Map<string, number>();
     const countsByStop = new Map<string, number>();
     for (const npc of this.npcs.values()) {
       if (npc.tramStopId && npc.actor.alive) {
-        countsByStop.set(npc.tramStopId, (countsByStop.get(npc.tramStopId) ?? 0) + 1);
+        if (npc.role === 'enemy') countsByStop.set(npc.tramStopId, (countsByStop.get(npc.tramStopId) ?? 0) + 1);
+        else citizensByStop.set(npc.tramStopId, (citizensByStop.get(npc.tramStopId) ?? 0) + 1);
       }
     }
+    let tramCitizenIdx = 0;
     for (const st of this.city.tramNetwork.allStops) {
+      if (distance(p, st) > 260) continue;
+
+      // 1. 1 voyageur, wattman ou contrôleur nommé aux abords des stations proches
+      if ((citizensByStop.get(st.id) ?? 0) < 1 && this.npcs.size < this.npcCap) {
+        const pl = st.platforms[0];
+        const cx = clamp(pl.x - pl.faceX * (st.platformWidth * 0.5 + 1.1), -BLACKOWL_HALF + 16, BLACKOWL_HALF - 16);
+        const cz = clamp(pl.z - pl.faceZ * (st.platformWidth * 0.5 + 1.1), -BLACKOWL_HALF + 16, BLACKOWL_HALF - 16);
+        if (!circleBlocked({ x: cx, z: cz }, 0.45, this.city.map.props, 0, 1.63)) {
+          const named = TRAM_NETWORK_NPCS[tramCitizenIdx++ % TRAM_NETWORK_NPCS.length];
+          const identity = this.usedNames.has(named.id) ? undefined : named;
+          const cit = this.spawnNpc('citizen', st.district, { x: cx, z: cz }, identity ? { identity } : undefined);
+          if (cit) cit.tramStopId = st.id;
+        }
+      }
+
       if (st.enemyCount <= 0) continue;
       if (distance(p, st) > 260) continue;
       const desired = Math.min(2, scaleEnemyCount(st.enemyCount, this.game.bwDifficulty));
       let cur = countsByStop.get(st.id) ?? 0;
       for (let i = cur; i < desired; i++) {
-        if (this.npcs.size >= ACTIVE_NPC_CAP) break;
+        if (this.npcs.size >= this.npcCap) break;
         const pl = st.platforms[i % st.platforms.length];
         // Posté sur le trottoir juste derrière le quai (hors rails)
         const sx = clamp(pl.x - pl.faceX * (st.platformWidth * 0.5 + 1.35) + (st.axis === 'x' ? (i === 0 ? -5.5 : 5.5) : 0), -BLACKOWL_HALF + 16, BLACKOWL_HALF - 16);
@@ -2996,7 +3271,7 @@ export class BlackWorldController {
       if (distance(p, st) > 260) continue;
 
       // 1. 1 voyageur ou chauffeur nommé attendant à chaque arrêt / gare routière proche
-      if ((citizensByStop.get(st.id) ?? 0) < 1 && this.npcs.size < ACTIVE_NPC_CAP) {
+      if ((citizensByStop.get(st.id) ?? 0) < 1 && this.npcs.size < this.npcCap) {
         const bulb = st.bulbs[0];
         const spot = bulb.waitPoint;
         if (!circleBlocked(spot, 0.45, this.city.map.props, 0.25, 1.63)) {
@@ -3012,7 +3287,7 @@ export class BlackWorldController {
       const desiredEnemies = Math.min(2, scaleEnemyCount(st.enemyCount, this.game.bwDifficulty));
       let curE = enemiesByStop.get(st.id) ?? 0;
       for (let i = curE; i < desiredEnemies; i++) {
-        if (this.npcs.size >= ACTIVE_NPC_CAP) break;
+        if (this.npcs.size >= this.npcCap) break;
         const bulb = st.bulbs[i % st.bulbs.length];
         const sx = clamp(bulb.x - bulb.faceX * 2.8 + (st.axis === 'x' ? (i === 0 ? -4.5 : 4.5) : 0), -BLACKOWL_HALF + 14, BLACKOWL_HALF - 14);
         const sz = clamp(bulb.z - bulb.faceZ * 2.8 + (st.axis === 'z' ? (i === 0 ? -4.5 : 4.5) : 0), -BLACKOWL_HALF + 14, BLACKOWL_HALF - 14);
@@ -3052,7 +3327,7 @@ export class BlackWorldController {
     const needed: NpcRole[] = [];
     const totalW = ratio.citizens + ratio.defenders + ratio.allies + ratio.enemies;
     const pushNeeded = (role: NpcRole, target: number) => {
-      const cap = Math.min(target, Math.ceil((target / Math.max(1, totalW)) * ACTIVE_NPC_CAP));
+      const cap = Math.min(target, Math.ceil((target / Math.max(1, totalW)) * this.npcCap));
       for (let i = counts[role]; i < cap; i++) needed.push(role);
     };
     pushNeeded('citizen', ratio.citizens);
@@ -3065,7 +3340,7 @@ export class BlackWorldController {
     let spawned = 0;
     const sidewalkNodes = this.city.navNodes.filter((n) => n.tag === 'sidewalk' || n.tag === 'plaza');
     for (const role of needed) {
-      if (this.npcs.size >= ACTIVE_NPC_CAP || spawned >= maxSpawnNow) break;
+      if (this.npcs.size >= this.npcCap || spawned >= maxSpawnNow) break;
       const minR = initial ? (role === 'enemy' ? 80 : 14) : recovering && role === 'citizen' ? 28 : 80;
       const maxR = initial ? 145 : recovering && role === 'citizen' ? 145 : 210;
       let sx = 0;
@@ -3297,6 +3572,10 @@ export class BlackWorldController {
     const diff = this.difficulty;
     const movingBodies = [...this.vehicles.movingBodies(), ...this.trams.movingBodies()];
     const playerTramBoxes = this.trams.getPlayerUnitColliders();
+    // Reconstruit les colliders dynamiques UNE fois par pas, pas une fois par PNJ
+    // (c'était ~68 reconstructions de tableaux par pas, ×12 pas/frame à bas FPS).
+    const baseDynProps = this.game.dynamicCollisionBoxes();
+    const dynProps = playerTramBoxes.length > 0 ? [...baseDynProps, ...playerTramBoxes] : baseDynProps;
 
     const lookX = -Math.sin(p.yaw);
     const lookZ = -Math.cos(p.yaw);
@@ -3365,7 +3644,7 @@ export class BlackWorldController {
         const sightRange = npc.role === 'enemy' ? 58 * diff.sightMult : 58;
         // Règle absolue transports : lorsque le joueur conduit un tramway ou un bus, AUCUN ennemi ne détecte,
         // ne provoque ni n'attaque le véhicule ou le conducteur.
-        const tramDriverProtected = (this.trams.isPlayerDriving || this.buses.isPlayerDriving) && npc.role === 'enemy';
+        const tramDriverProtected = (this.trams.isPlayerDriving || this.metro.isPlayerDriving || this.buses.isPlayerDriving) && npc.role === 'enemy';
         const canSeeP = !tramDriverProtected && dPlayer < sightRange && visible(eyeA, eyeP, this.city.map.props);
         const toNpcX = (a.x - p.x) / Math.max(0.1, dPlayer);
         const toNpcZ = (a.z - p.z) / Math.max(0.1, dPlayer);
@@ -3376,7 +3655,7 @@ export class BlackWorldController {
         let playerThreat = !tramDriverProtected && (!npc.ambientSkirmish || now < npc.provokedUntil);
 
         // La visée doit être tenue 1,5 s à moins de 22 m pour provoquer.
-        tickProvocation(npc.provocation, now, dPlayer);
+        tickProvocation(npc.provocation, now, dPlayer, thinkInterval);
         const aimedTooLong = !tramDriverProtected && noteAim(npc.provocation, now, thinkInterval, dPlayer, playerAimingAtNpc);
         if (damagedByPlayer) noteDamage(npc.provocation, now);
         if (playerFiredRecently && !tramDriverProtected) noteShot(npc.provocation, now, dPlayer, canSeeP);
@@ -3500,16 +3779,43 @@ export class BlackWorldController {
         if (npc.role === 'enemy' && (decision.shouldAttackPlayer || decision.shouldAttackEnemies)) {
           npc.routine = null;
           npc.target = nearestOpponent;
-          const threatAnchor = nearestOpponent ?? (p.alive ? p : null);
-          if (threatAnchor && now >= npc.tacticalGoalUntil) {
-            const picked = pickDistributedCombatGoal(
-              combatUnit,
-              threatAnchor,
-              this.city.map.props,
-              occupiedCombatGoals
-            );
-            npc.goal = picked.goal;
-            npc.tacticalGoalUntil = now + 2.6 + (a.id % 3) * 0.35;
+          const activeEv = this.director.active;
+          const isEventEnemy = Boolean(activeEv?.targetIds.includes(a.id));
+          if (isEventEnemy && activeEv?.kind === 'supply_drop' && now >= npc.tacticalGoalUntil) {
+            // Sur un largage contesté, un hostile s'approche activement du périmètre de caisse
+            const angle = (a.id % 5) * 1.25;
+            npc.goal = {
+              x: clamp(activeEv.position.x + Math.cos(angle) * 4.2, -BLACKOWL_HALF + 14, BLACKOWL_HALF - 14),
+              z: clamp(activeEv.position.z + Math.sin(angle) * 4.2, -BLACKOWL_HALF + 14, BLACKOWL_HALF - 14),
+            };
+            npc.tacticalGoalUntil = now + 2.4;
+          } else if (
+            isEventEnemy &&
+            activeEv?.kind === 'bounty' &&
+            activeEv.bossTargetId &&
+            a.id !== activeEv.bossTargetId &&
+            now >= npc.tacticalGoalUntil
+          ) {
+            const bossNpc = this.npcs.get(activeEv.bossTargetId);
+            if (bossNpc?.actor.alive && distance(a, bossNpc.actor) > 10) {
+              npc.goal = {
+                x: bossNpc.actor.x + ((a.id % 2 === 0 ? 1 : -1) * 4.5),
+                z: bossNpc.actor.z + 3.2,
+              };
+              npc.tacticalGoalUntil = now + 2.2;
+            }
+          } else {
+            const threatAnchor = nearestOpponent ?? (p.alive ? p : null);
+            if (threatAnchor && now >= npc.tacticalGoalUntil) {
+              const picked = pickDistributedCombatGoal(
+                combatUnit,
+                threatAnchor,
+                this.city.map.props,
+                occupiedCombatGoals
+              );
+              npc.goal = picked.goal;
+              npc.tacticalGoalUntil = now + 2.6 + (a.id % 3) * 0.35;
+            }
           }
         } else if (decision.shouldAttackPlayer && p.alive) {
           // Défenseur provoqué par un tir direct du joueur
@@ -3527,7 +3833,21 @@ export class BlackWorldController {
           const vis = this.game.visuals.get(a.id);
           if (vis && npc.role === 'defender') vis.weapon.visible = true;
           npc.target = nearestEnemy;
-          if (nearestEnemy && now >= npc.tacticalGoalUntil) {
+          const activeEv = this.director.active;
+          const isMedic = npc.role === 'defender' && (npc.wardrobe === 'rescue_agent' || npc.wardrobe === 'medic');
+          if (isMedic && activeEv?.kind === 'protect_citizens' && now >= npc.tacticalGoalUntil) {
+            const vip = activeEv.protectedIds
+              .map((pid) => this.npcs.get(pid))
+              .find((c) => c && c.actor.alive && c.actor.hp < 95);
+            if (vip) {
+              if (distance(a, vip.actor) < 4.5) {
+                vip.actor.hp = Math.min(100, vip.actor.hp + 25);
+              }
+              npc.goal = { x: vip.actor.x + 1.5, z: vip.actor.z + 1.5 };
+              npc.tacticalGoalUntil = now + 2.0;
+            }
+          }
+          if ((!isMedic || !npc.goal) && nearestEnemy && now >= npc.tacticalGoalUntil) {
             const picked = pickDistributedCombatGoal(
               combatUnit,
               nearestEnemy,
@@ -3562,22 +3882,32 @@ export class BlackWorldController {
         } else if (decision.shouldShelter || decision.shouldFlee || panicking) {
           npc.routine = null;
           npc.target = null;
-          const shelter = findNearestShelter(a, this.city.buildings, 95, a.id);
-          if (shelter) {
-            npc.goal = shelter;
+          if (npc.protectEventId && this.director.active?.id === npc.protectEventId) {
+            const guard = [...this.npcs.values()].find((d) => d.actor.alive && d.role === 'defender' && distance(d.actor, a) < 34);
+            npc.goal = guard ? { x: guard.actor.x, z: guard.actor.z } : findNearestShelter(a, this.city.buildings, 95, a.id, (x, z) => circleBlocked({ x, z }, 0.4, this.city.map.props, a.y, 1.63));
           } else {
-            const awayX = a.x - p.x;
-            const awayZ = a.z - p.z;
-            const len = Math.max(1, Math.hypot(awayX, awayZ));
-            npc.goal = {
-              x: clamp(a.x + (awayX / len) * 34, -BLACKOWL_HALF + 14, BLACKOWL_HALF - 14),
-              z: clamp(a.z + (awayZ / len) * 34, -BLACKOWL_HALF + 14, BLACKOWL_HALF - 14),
-            };
+            const shelter = findNearestShelter(a, this.city.buildings, 95, a.id, (x, z) => circleBlocked({ x, z }, 0.4, this.city.map.props, a.y, 1.63));
+            if (shelter) {
+              npc.goal = shelter;
+            } else {
+              const awayX = a.x - p.x;
+              const awayZ = a.z - p.z;
+              const len = Math.max(1, Math.hypot(awayX, awayZ));
+              npc.goal = {
+                x: clamp(a.x + (awayX / len) * 34, -BLACKOWL_HALF + 14, BLACKOWL_HALF - 14),
+                z: clamp(a.z + (awayZ / len) * 34, -BLACKOWL_HALF + 14, BLACKOWL_HALF - 14),
+              };
+            }
           }
         } else if (npc.posture === 'celebrating') {
           npc.target = null;
           npc.goal = null;
           a.yaw = Math.atan2(-(p.x - a.x), -(p.z - a.z));
+        } else if (npc.role === 'citizen' && this.minigames.cheeringFocus(now) && distance(a, this.minigames.cheeringFocus(now)!) < 22) {
+          const cf = this.minigames.cheeringFocus(now)!;
+          npc.target = null;
+          npc.goal = null;
+          a.yaw = Math.atan2(-(cf.x - a.x), -(cf.z - a.z));
         } else if (npc.posture === 'following') {
           npc.routine = null;
           npc.target = null;
@@ -3607,7 +3937,7 @@ export class BlackWorldController {
           // ── Vie quotidienne réaliste via `npc-routines.ts` ──
           npc.target = null;
           if (!npc.routine) {
-            npc.routine = pickNextRoutine(npc.role, a.id, a, this.city, this.rand, peers, npc.wardrobe);
+            npc.routine = pickNextRoutine(npc.role, a.id, a, this.city, this.rand, peers, npc.wardrobe, realTimeHours());
             npc.goal = npc.routine.goal;
           } else if (!npc.routine.arrived && distance(a, npc.routine.goal) < 2.2) {
             if (npc.routine.approachGoal) {
@@ -3623,7 +3953,7 @@ export class BlackWorldController {
               npc.pathGoal = null;
             }
           } else if (npc.routine.arrived && now >= npc.routine.pauseUntil) {
-            npc.routine = pickNextRoutine(npc.role, a.id, a, this.city, this.rand, peers, npc.wardrobe);
+            npc.routine = pickNextRoutine(npc.role, a.id, a, this.city, this.rand, peers, npc.wardrobe, realTimeHours());
             npc.goal = npc.routine.goal;
           }
           const vis = this.game.visuals.get(a.id);
@@ -3649,8 +3979,6 @@ export class BlackWorldController {
         npc.pathGoal = { x: npc.goal.x, z: npc.goal.z };
       }
 
-      const baseDynProps = this.game.dynamicCollisionBoxes();
-      const dynProps = playerTramBoxes.length > 0 ? [...baseDynProps, ...playerTramBoxes] : baseDynProps;
       const nearCols = combineCollisionBoxes(this.city.map.props, dynProps, a, 12);
       let mx = 0;
       let mz = 0;
@@ -4020,8 +4348,9 @@ export class BlackWorldController {
       counts,
       npcs,
       vehicle: this.vehicles.hud(),
-      tram: this.trams.hudSnapshot(),
+      tram: this.metro.isPlayerInMetro ? this.metro.hudSnapshot() : this.trams.hudSnapshot(),
       trams: this.trams.mapTrams(),
+      metros: this.metro.mapMetros(),
       bus: this.buses.hudSnapshot(),
       buses: this.buses.mapBuses(),
       truck: this.trucks.hudSnapshot(),
@@ -4078,7 +4407,14 @@ export class BlackWorldController {
                 }
               : this.zooAnimals.isRidingTrain
                 ? { kind: 'zoo_train', label: 'PETIT TRAIN BIO-ZOO', detail: 'VISITE PANORAMIQUE' }
-                : null,
+                : this.minigames.hudSnapshot()
+                  ? {
+                      kind: this.minigames.hudSnapshot()!.kind,
+                      label: this.minigames.hudSnapshot()!.title,
+                      detail: `${this.minigames.hudSnapshot()!.score} PTS · ${this.minigames.hudSnapshot()!.remainingSec} S`,
+                    }
+                  : null,
+      minigame: this.minigames.hudSnapshot(),
       fishCaught: this.fish.totalCaught,
       bestSledTimes: { ...this.sleds.currentBestTimes },
     };
@@ -4094,7 +4430,10 @@ export class BlackWorldController {
     this.fish.dispose();
     this.zooAnimals.root.parent?.remove(this.zooAnimals.root);
     this.zooAnimals.dispose();
+    this.minigames.root.parent?.remove(this.minigames.root);
+    this.minigames.dispose();
     this.trams.dispose();
+    this.metro.dispose();
     this.buses.dispose();
     this.trucks.dispose();
     this.warehouseVisual.root.parent?.remove(this.warehouseVisual.root);

@@ -22,8 +22,10 @@ import {
   type ParcelKind,
 } from './truck-layout.ts';
 import type { TruckPhysicsState } from './truck-physics.ts';
+import { buildDetailedVehicleDriverMesh } from './vehicle-occupant-mesh.ts';
 
-function makeTruckSignTexture(code: string, subtitle: string, primaryHex: string): T.CanvasTexture {
+function makeTruckSignTexture(code: string, subtitle: string, primaryHex: string): T.CanvasTexture | null {
+  if (typeof document === 'undefined') return null;
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 128;
@@ -210,8 +212,12 @@ export function buildTruckVisual(opts: { code: string; isNpc: boolean }): TruckV
 
   // Pancartes latérales BlackFreight
   const sideTex = makeTruckSignTexture(opts.code, opts.isNpc ? 'TOURNÉE VILLE' : 'LIVRAISON PRIORITAIRE', opts.isNpc ? '#f59e0b' : '#22d3ee');
-  texs.push(sideTex);
-  const sideSignMat = mat(new T.MeshStandardMaterial({ map: sideTex, roughness: 0.45 }));
+  if (sideTex) texs.push(sideTex);
+  const sideSignMat = mat(
+    new T.MeshStandardMaterial(
+      sideTex ? { map: sideTex, roughness: 0.45 } : { color: 0x1e293b, roughness: 0.45 }
+    )
+  );
   for (const sx of [-1, 1]) {
     const sign = new T.Mesh(geo(new T.BoxGeometry(0.02, 0.72, 3.2)), sideSignMat);
     sign.position.set(sx * (hw + 0.01), 2.15, cargoMidZ);
@@ -362,17 +368,16 @@ export function buildTruckVisual(opts: { code: string; isNpc: boolean }): TruckV
     bodyGroup.add(bc);
   }
 
-  // 7. Chauffeur PNJ assis (masqué quand le joueur conduit)
-  const npcDriver = new T.Group();
+  // 7. Chauffeur PNJ assis articulé en tenue haute visibilité (masqué quand le joueur conduit)
+  const driverRig = buildDetailedVehicleDriverMesh({
+    role: 'truck',
+    seed: opts.code.charCodeAt(0) + opts.code.charCodeAt(opts.code.length - 1),
+    scale: 0.96,
+    geos,
+    mats,
+  });
+  const npcDriver = driverRig.group;
   npcDriver.position.set(cabX, TRUCK_CAB_FLOOR_Y + 0.5, cabSeatZ);
-  const jacketMat = mat(new T.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.7 }));
-  const vestMat = mat(new T.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5 }));
-  const skinMat = mat(new T.MeshStandardMaterial({ color: 0xd9a788, roughness: 0.7 }));
-  box(npcDriver, 0.36, 0.46, 0.24, 0, 0.36, 0, jacketMat);
-  box(npcDriver, 0.38, 0.26, 0.25, 0, 0.34, 0, vestMat);
-  const head = new T.Mesh(geo(new T.SphereGeometry(0.12, 10, 8)), skinMat);
-  head.position.set(0, 0.7, 0.02);
-  npcDriver.add(head);
   bodyGroup.add(npcDriver);
 
   const cabEyeLocal = { x: cabX, y: TRUCK_CAB_FLOOR_Y + 1.38, z: cabSeatZ + 0.05 };
@@ -427,6 +432,12 @@ export function buildTruckVisual(opts: { code: string; isNpc: boolean }): TruckV
       cargoLampMat.emissiveIntensity = state.cargoDoorPos > 0.08 ? 2.1 : 0.2;
 
       npcDriver.visible = !playerInCab;
+      if (!playerInCab) {
+        const steerPush = Math.max(-0.2, Math.min(0.2, state.steeringWheelAngle * 0.14));
+        driverRig.leftArmPivot.rotation.x = driverRig.baseLeftArmPitch + steerPush;
+        driverRig.rightArmPivot.rotation.x = driverRig.baseRightArmPitch - steerPush;
+        driverRig.headGroup.rotation.y = state.steerAngle * 0.2;
+      }
 
       // Synchronisation visuelle des 6 emplacements de colis en soute
       for (let i = 0; i < cargoSlotGroups.length; i++) {

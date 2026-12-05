@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import * as T from 'three';
 import {
   assignGarageSlot,
   ownedVehicles,
@@ -9,6 +10,7 @@ import {
   SHOP_ITEMS,
   wallet,
 } from '../lib/game/shop-catalog.js';
+import type { BuildingMaterials } from '../src/blackworld/buildings.ts';
 import { BuildingDoorSystem, buildBuildingDoorSpecs } from '../src/blackworld/building-doors.ts';
 import { getBlackowlCity } from '../src/blackworld/city-generator.ts';
 import {
@@ -21,11 +23,16 @@ import {
   RADIO_STATIONS,
 } from '../src/blackworld/player-house-interactions.ts';
 import {
+  buildPlayerHouseColliders,
   crossesPlayerHousePerimeter,
+  getPlayerHouseGlassPanels,
+  getPlayerHouseStairRailingSpec,
+  getPlayerHouseStructureBoxes,
   getPlayerHouseSupportSurfaces,
   HOUSE_FLOOR_HEIGHT,
   HOUSE_GROUND_Y,
   HOUSE_ROOMS,
+  HOUSE_STAIR_SPEC,
   HOUSE_UPPER_Y,
   HOUSE_WALL_SWITCHES,
   isInPlayerDriveway,
@@ -33,9 +40,11 @@ import {
   PLAYER_HOUSE_LOT,
   roomAtHousePosition,
 } from '../src/blackworld/player-house-layout.ts';
-import { PlayerHouseDynamicRig } from '../src/blackworld/player-house-meshes.ts';
+import { PlayerHouseDynamicRig, renderPlayerHouseMeshes } from '../src/blackworld/player-house-meshes.ts';
 import { PlayerHousePhysicsWorld } from '../src/blackworld/player-house-physics.ts';
 import { WorldNavigation } from '../src/blackworld/world-navigation.ts';
+import { traceShot } from '../src/game/targeting.ts';
+import { Batch } from '../src/render/primitives.ts';
 import {
   DEFAULT_PERSONAL_VEHICLE,
   normalizeGarageSlots,
@@ -446,4 +455,247 @@ test('Routage GPS strict vers la villa : aucune coupe à travers clôtures ou mu
       prev = pt;
     }
   }
+});
+
+test('Escalier de la villa : mains courantes inclinées selon rx et posées au-dessus des potelets noirs', () => {
+  const stairBoxes = getPlayerHouseStructureBoxes().filter((b) => b.role === 'stair');
+  assert.equal(stairBoxes.length, HOUSE_STAIR_SPEC.steps);
+
+  const railingSpec = getPlayerHouseStairRailingSpec();
+  assert.equal(railingSpec.length, 2);
+
+  for (const side of railingSpec) {
+    assert.ok(side.rail.rx > 0.45 && side.rail.rx < 0.5, 'La main courante suit la pente de l’escalier autour de X');
+    assert.ok(side.rail.yEnd > side.rail.yStart + 3.0, 'La main courante monte du Sud vers le Nord');
+    assert.equal(side.posts.length, 5);
+    const slope = HOUSE_FLOOR_HEIGHT / (HOUSE_STAIR_SPEC.zStart - HOUSE_STAIR_SPEC.zEnd);
+    const railHalfV = side.rail.h / 2 / Math.cos(side.rail.rx);
+
+    for (const post of side.posts) {
+      assert.ok(post.bottomY < post.stepTopY && post.bottomY >= post.stepTopY - 0.03, 'Chaque potelet noir repose sur sa marche');
+      const railCenterAtPost = side.rail.y + (side.rail.z - post.z) * slope;
+      const railUnderAtPost = railCenterAtPost - railHalfV;
+      const railTopAtPost = railCenterAtPost + railHalfV;
+      assert.ok(post.topY > railUnderAtPost, 'Chaque potelet rejoint la sous-face de la main courante sans vide');
+      assert.ok(post.topY < railCenterAtPost && post.topY < railTopAtPost - 0.03, 'Aucun potelet ne dépasse au-dessus de la barre marron');
+    }
+  }
+
+  // Vérification directe des sommets 3D générés dans Batch par renderPlayerHouseMeshes
+  const city = getBlackowlCity();
+  const villa = city.buildings.find((b) => b.id === PLAYER_HOUSE_ID)!;
+  const dummyStd = new T.MeshStandardMaterial({ color: 0xcccccc });
+  const dummyGlass = new T.MeshPhysicalMaterial({ color: 0x88bbee, transparent: true, opacity: 0.5 });
+  const mats: BuildingMaterials = {
+    getWall: () => dummyStd,
+    getFloor: () => dummyStd,
+    getAccent: () => dummyStd,
+    getAwning: () => dummyStd,
+    glass: dummyGlass,
+    storefrontGlass: dummyGlass,
+    steel: dummyStd,
+    trim: dummyStd,
+    plinth: dummyStd,
+    wood: dummyStd,
+    cinemaScreen: dummyStd,
+    setNightFactor: () => {},
+    setWindowOccupancy: () => {},
+    setWeathering: () => {},
+    dispose: () => {},
+  };
+
+  const lod0 = new Batch();
+  const lod1 = new Batch();
+  renderPlayerHouseMeshes(villa, lod0, lod1, mats);
+
+  const bboxOf = (g: T.BufferGeometry) => {
+    g.computeBoundingBox();
+    return g.boundingBox!;
+  };
+
+  const woodGeos: T.BufferGeometry[] = [];
+  const darkMetalGeos: T.BufferGeometry[] = [];
+  for (const [mat, list] of lod0.entries) {
+    const colorHex = (mat as T.MeshStandardMaterial).color?.getHex?.();
+    if (colorHex === 0x8e6442) woodGeos.push(...list);
+    if (colorHex === 0x252c31) darkMetalGeos.push(...list);
+  }
+
+  for (const side of railingSpec) {
+    const railGeo = woodGeos.find((g) => {
+      const box = bboxOf(g);
+      return (
+        Math.abs((box.min.x + box.max.x) / 2 - side.x) < 0.01 &&
+        box.max.z - box.min.z > 6.0 &&
+        box.min.z >= HOUSE_STAIR_SPEC.zEnd &&
+        box.max.z <= HOUSE_STAIR_SPEC.zStart
+      );
+    });
+    assert.ok(railGeo, `Main courante marron attendue à x=${side.x}`);
+    const railBox = bboxOf(railGeo);
+    assert.ok(railBox.max.x - railBox.min.x < 0.08, `La barre marron ne doit pas partir de travers en X (${(railBox.max.x - railBox.min.x).toFixed(3)}m)`);
+    assert.ok(railBox.max.y - railBox.min.y > 3.4, `La barre marron doit être inclinée sur toute la hauteur de l’escalier (${(railBox.max.y - railBox.min.y).toFixed(2)}m)`);
+
+    // Vérifie le profil réel (Y min / Y max) de la barre marron à chaque Z de potelet noir
+    const pos = railGeo.getAttribute('position') as T.BufferAttribute;
+    const vertices: { y: number; z: number }[] = [];
+    for (let i = 0; i < pos.count; i++) {
+      vertices.push({ y: pos.getY(i), z: pos.getZ(i) });
+    }
+    const southPts = vertices.filter((v) => v.z > 83.2);
+    const northPts = vertices.filter((v) => v.z < 76.6);
+    assert.ok(southPts.length > 0 && northPts.length > 0);
+    const southAvgY = southPts.reduce((s, v) => s + v.y, 0) / southPts.length;
+    const northAvgY = northPts.reduce((s, v) => s + v.y, 0) / northPts.length;
+    assert.ok(southAvgY < 1.2 && northAvgY > 4.4, `Pente attendue bas->haut (sud=${southAvgY.toFixed(2)}, nord=${northAvgY.toFixed(2)})`);
+
+    const sidePosts = darkMetalGeos.filter((g) => {
+      const box = bboxOf(g);
+      return (
+        Math.abs((box.min.x + box.max.x) / 2 - side.x) < 0.01 &&
+        box.max.x - box.min.x < 0.06 &&
+        box.max.z - box.min.z < 0.06 &&
+        box.max.y - box.min.y > 0.7 &&
+        box.max.y - box.min.y < 1.1 &&
+        box.min.z >= HOUSE_STAIR_SPEC.zEnd &&
+        box.max.z <= HOUSE_STAIR_SPEC.zStart
+      );
+    });
+    assert.equal(sidePosts.length, 5, `5 potelets noirs attendus côté x=${side.x}`);
+
+    for (const pg of sidePosts) {
+      const pBox = bboxOf(pg);
+      const pz = (pBox.min.z + pBox.max.z) / 2;
+      const railYAtPz = side.rail.y + (side.rail.z - pz) * (HOUSE_FLOOR_HEIGHT / (HOUSE_STAIR_SPEC.zStart - HOUSE_STAIR_SPEC.zEnd));
+      const railHalfV = side.rail.h / 2 / Math.cos(side.rail.rx);
+      assert.ok(
+        pBox.max.y > railYAtPz - railHalfV && pBox.max.y < railYAtPz + railHalfV - 0.03,
+        `Le potelet à z=${pz.toFixed(2)} (sommet=${pBox.max.y.toFixed(3)}) doit toucher le dessous de la barre marron (${(railYAtPz - railHalfV).toFixed(3)}..${(railYAtPz + railHalfV).toFixed(3)})`
+      );
+    }
+  }
+
+  for (const list of lod0.entries.values()) for (const g of list) g.dispose();
+  for (const list of lod1.entries.values()) for (const g of list) g.dispose();
+  dummyStd.dispose();
+  dummyGlass.dispose();
+});
+
+test('Villa : miroirs opaques hors fenêtres, tableaux hors ouvertures, TV ancrée & rembarde d’escalier infranchissable', () => {
+  const colliders = buildPlayerHouseColliders();
+  const solidColliders = colliders.filter((p) => p.solid !== false);
+
+  // 1. La rembarde des deux côtés de l'escalier bloque personnage, objets et tirs (pas de traversée possible)
+  for (let s = 2; s <= 17; s += 3) {
+    const stepZ = HOUSE_STAIR_SPEC.zStart - (s + 0.5) * ((HOUSE_STAIR_SPEC.zStart - HOUSE_STAIR_SPEC.zEnd) / HOUSE_STAIR_SPEC.steps);
+    const stepY = ((s + 1) * HOUSE_FLOOR_HEIGHT) / HOUSE_STAIR_SPEC.steps;
+    assert.equal(circleBlocked({ x: 86.25, z: stepZ }, 0.36, solidColliders, stepY, 1.63), true, `La rampe gauche doit bloquer à la marche ${s}`);
+    assert.equal(circleBlocked({ x: 88.75, z: stepZ }, 0.36, solidColliders, stepY, 1.63), true, `La rampe droite doit bloquer à la marche ${s}`);
+
+    // Balistique : un tir latéral à hauteur de garde-corps frappe la rampe sans traverser vers l'extérieur de l'escalier
+    const dummyActor = {
+      id: 0,
+      team: 'ally',
+      alive: true,
+      crouch: false,
+      x: 87.5,
+      y: stepY,
+      z: stepZ,
+      yaw: 0,
+      pitch: 0,
+      protectedTime: 0,
+      weapon: { range: 80 },
+    } as unknown as Parameters<typeof traceShot>[2];
+    const hitLeft = traceShot({ x: 87.4, y: stepY + 0.52, z: stepZ }, { x: -1, y: 0, z: 0 }, dummyActor, [], solidColliders, 20);
+    assert.equal(hitLeft.box?.kind, 'railing', `Un tir à travers la rampe gauche marche ${s} doit être bloqué`);
+    assert.ok(hitLeft.nearest < 1.35);
+    const hitRight = traceShot({ x: 87.6, y: stepY + 0.52, z: stepZ }, { x: 1, y: 0, z: 0 }, dummyActor, [], solidColliders, 20);
+    assert.equal(hitRight.box?.kind, 'railing', `Un tir à travers la rampe droite marche ${s} doit être bloqué`);
+    assert.ok(hitRight.nearest < 1.35);
+  }
+
+  // Un objet lancé latéralement depuis l'escalier rebondit contre la rembarde
+  const physics = new PlayerHousePhysicsWorld();
+  const ball = physics.props.find((pr) => pr.id === 'hp-ball-sport')!;
+  ball.x = 86.9;
+  ball.y = 2.05;
+  ball.z = 79.9;
+  ball.vx = -6.0;
+  ball.vy = 0;
+  ball.vz = 0;
+  physics.step(0.08, { x: 87.5, y: 1.8, z: 80.0 }, { vx: 0, vz: 0 }, 0, true);
+  assert.ok(ball.x > 86.25, `L’objet lancé contre la rampe ne doit pas traverser (x=${ball.x.toFixed(2)})`);
+
+  // 2. Écrans, tableaux et miroirs : aucun chevauchement avec baies vitrées ni porte du Bureau, miroirs strictement opaques
+  const city = getBlackowlCity();
+  const villa = city.buildings.find((b) => b.id === PLAYER_HOUSE_ID)!;
+  const dummyStd = new T.MeshStandardMaterial({ color: 0xcccccc });
+  const dummyGlass = new T.MeshPhysicalMaterial({ color: 0x88bbee, transparent: true, opacity: 0.5 });
+  const mats: BuildingMaterials = {
+    getWall: () => dummyStd,
+    getFloor: () => dummyStd,
+    getAccent: () => dummyStd,
+    getAwning: () => dummyStd,
+    glass: dummyGlass,
+    storefrontGlass: dummyGlass,
+    steel: dummyStd,
+    trim: dummyStd,
+    plinth: dummyStd,
+    wood: dummyStd,
+    cinemaScreen: dummyStd,
+    setNightFactor: () => {},
+    setWindowOccupancy: () => {},
+    setWeathering: () => {},
+    dispose: () => {},
+  };
+
+  const lod0 = new Batch();
+  const lod1 = new Batch();
+  renderPlayerHouseMeshes(villa, lod0, lod1, mats);
+
+  const bboxOf = (g: T.BufferGeometry) => {
+    g.computeBoundingBox();
+    return g.boundingBox!;
+  };
+
+  const windows = getPlayerHouseGlassPanels();
+  const artColorGeos: T.BufferGeometry[] = [];
+  const mirrorGeos: T.BufferGeometry[] = [];
+  for (const [mat, list] of lod0.entries) {
+    const std = mat as T.MeshStandardMaterial;
+    const hex = std.color?.getHex?.();
+    if (hex === 0x3b7a8c || hex === 0x52889c || hex === 0xc78952) {
+      artColorGeos.push(...list);
+    }
+    if (hex === 0xd4e2e8) {
+      assert.equal(std.transparent, false, 'Les miroirs de la villa ne doivent jamais être transparents');
+      mirrorGeos.push(...list);
+    }
+  }
+  assert.equal(mirrorGeos.length, 3, 'Les 3 miroirs opaques (Hall, Salle de bain, Dressing) doivent exister');
+
+  for (const g of [...artColorGeos, ...mirrorGeos]) {
+    const b = bboxOf(g);
+    const insideBureauDoor = b.max.x > 86.25 && b.min.x < 88.75 && b.max.z > 86.4 && b.min.z < 87.0 && b.min.y >= HOUSE_UPPER_Y;
+    assert.equal(insideBureauDoor, false, 'Aucun cadre ou miroir ne doit flotter dans l’ouverture de porte du Bureau');
+
+    for (const w of windows) {
+      const overlapsWindow =
+        b.max.x > w.x - w.w / 2 - 0.05 &&
+        b.min.x < w.x + w.w / 2 + 0.05 &&
+        b.max.z > w.z - w.d / 2 - 0.18 &&
+        b.min.z < w.z + w.d / 2 + 0.18 &&
+        b.max.y > w.y &&
+        b.min.y < w.y + w.h;
+      assert.equal(overlapsWindow, false, `Aucun tableau ou miroir ne doit recouvrir la baie vitrée ${w.id}`);
+    }
+  }
+
+  // La TV du salon dispose d'un collider plein derrière elle (impossible à traverser)
+  assert.equal(circleBlocked({ x: 78.3, z: 83.34 }, 0.35, solidColliders, 1.2, 1.5), true);
+
+  for (const list of lod0.entries.values()) for (const g of list) g.dispose();
+  for (const list of lod1.entries.values()) for (const g of list) g.dispose();
+  dummyStd.dispose();
+  dummyGlass.dispose();
 });

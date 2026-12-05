@@ -14,7 +14,10 @@
 
 import type { Prop, Vec3 } from '../types.ts';
 import type { BuildingSpec } from './buildings-data.ts';
+import { BUS_BULB_HEIGHT, type BusNetworkData } from './bus-layout.ts';
 import type { RecreationZone } from './city-layout.ts';
+import type { MetroNetworkData } from './metro-layout.ts';
+import { PLATFORM_HEIGHT, type TramNetworkData } from './tram-layout.ts';
 
 export type SeatKind =
   | 'bench'
@@ -348,6 +351,92 @@ export function buildCitySeats(
   }
 
   return seats;
+}
+
+/**
+ * Ajoute toutes les places assises praticables des réseaux de transport en commun :
+ * bancs d'abribus (B1/B2/B3), bancs de quais tramway (T1/T2/T3) et quais métro (M1/M2/M3).
+ */
+export function addTransitSeats(
+  seats: SeatSpot[],
+  busNetwork: BusNetworkData,
+  tramNetwork: TramNetworkData,
+  metroNetwork: MetroNetworkData
+): void {
+  let seq = seats.length + 1;
+
+  // 1. Bancs d'abribus B1, B2 & B3 (sur les avancées / bus bulbs)
+  for (const stop of busNetwork.stops) {
+    if (stop.isStation) continue;
+    for (const bulb of stop.bulbs) {
+      const fx = bulb.faceX;
+      const fz = bulb.faceZ;
+      const rotY = Math.atan2(fx, fz);
+      const facingYaw = normAngle(rotY + Math.PI);
+      const sx = Math.round((bulb.x - fx * 0.45) * 100) / 100;
+      const sz = Math.round((bulb.z - fz * 0.45) * 100) / 100;
+      seats.push({
+        id: `seat-bus-stop-${stop.id}-${seq++}`,
+        label: `BANC ARRÊT ${stop.lineId} · ${stop.shortName}`,
+        kind: 'bus_stop_bench',
+        x: sx,
+        y: bulb.y + BUS_BULB_HEIGHT,
+        z: sz,
+        facingYaw,
+        seatHeight: 0.46,
+        exitX: Math.round((sx + fx * 0.85) * 100) / 100,
+        exitZ: Math.round((sz + fz * 0.85) * 100) / 100,
+      });
+    }
+  }
+
+  // 2. Bancs de stations Tramway T1, T2 & T3 (2 bancs par quai)
+  for (const st of tramNetwork.allStops) {
+    const isX = st.axis === 'x';
+    for (const pl of st.platforms) {
+      const tanX = pl.tangentX ?? (isX ? 1 : 0);
+      const tanZ = pl.tangentZ ?? (isX ? 0 : 1);
+      const benchShift = -(st.platformWidth / 2 - 0.56);
+      const rotY = Math.atan2(pl.faceX, pl.faceZ);
+      const facingYaw = normAngle(rotY + Math.PI);
+      for (const off of [-3.4, 3.4]) {
+        const sx = Math.round((pl.x + pl.faceX * benchShift + off * tanX) * 100) / 100;
+        const sz = Math.round((pl.z + pl.faceZ * benchShift + off * tanZ) * 100) / 100;
+        seats.push({
+          id: `seat-tram-${st.id}-${seq++}`,
+          label: `BANC TRAM ${st.lineId} · ${st.shortName}`,
+          kind: 'waiting_bench',
+          x: sx,
+          y: (pl.y ?? 0) + PLATFORM_HEIGHT,
+          z: sz,
+          facingYaw,
+          seatHeight: 0.46,
+          exitX: Math.round((sx + pl.faceX * 0.78) * 100) / 100,
+          exitZ: Math.round((sz + pl.faceZ * 0.78) * 100) / 100,
+        });
+      }
+    }
+  }
+
+  // 3. Bancs de quais Métro M1, M2 & M3 (souterrains & aériens)
+  for (const st of metroNetwork.allStations) {
+    for (const bn of st.benches) {
+      const fx = Math.sin(bn.rotY);
+      const fz = Math.cos(bn.rotY);
+      seats.push({
+        id: `seat-metro-${st.id}-${seq++}`,
+        label: bn.label,
+        kind: 'waiting_bench',
+        x: bn.x,
+        y: bn.y,
+        z: bn.z,
+        facingYaw: normAngle(bn.rotY + Math.PI),
+        seatHeight: 0.46,
+        exitX: Math.round((bn.x + fx * 0.85) * 100) / 100,
+        exitZ: Math.round((bn.z + fz * 0.85) * 100) / 100,
+      });
+    }
+  }
 }
 
 /** Retourne la place assise la plus proche du joueur dans le rayon donné. */

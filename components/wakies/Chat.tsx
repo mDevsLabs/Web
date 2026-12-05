@@ -468,7 +468,7 @@ function WakieChat({
     },
     {
       refreshInterval: WAKIES_POLL_MS,
-      revalidateOnFocus: true,
+      revalidateOnFocus: false,
       revalidateOnMount: true,
     }
   );

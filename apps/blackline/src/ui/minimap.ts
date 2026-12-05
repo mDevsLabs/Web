@@ -186,7 +186,7 @@ export function drawMinimap(this:UI,data:HUDData):void{
         ctx.save();
         ctx.translate(tx,tz);
         ctx.rotate(-tr.yaw);
-        ctx.fillStyle=tr.isPlayer?'#46f0d2':tr.isDepotParked?'#9eb4c2':tr.lineId==='T2'?'#fbbf24':'#ff4d5a';
+        ctx.fillStyle=tr.isPlayer?'#46f0d2':tr.isDepotParked?'#9eb4c2':tr.lineId==='T2'?'#fbbf24':tr.lineId==='T3'?'#06b6d4':'#ff4d5a';
         ctx.strokeStyle=tr.isPlayer?'#0b1817':'#ffffff';
         ctx.lineWidth=1.2;
         ctx.fillRect(-2.4,-6.5,4.8,13);
@@ -195,10 +195,10 @@ export function drawMinimap(this:UI,data:HUDData):void{
       }
     }
 
-    // Réseau Bus Lignes B1 (Bleu) & B2 (Vert), 18 arrêts/gares et bus en direct
+    // Réseau Bus Lignes B1 (Bleu), B2 (Vert) & B3 (Violet 4 Biomes), 30 arrêts/gares et bus en direct
     const busNet=city.busNetwork;
     if(busNet){
-      for(const [lineId,color] of [['B1','#1d7afc'],['B2','#1db978']] as const){
+      for(const [lineId,color] of [['B1','#1d7afc'],['B2','#1db978'],['B3','#9333ea']] as const){
         const poly=busNet.mapPolylines[lineId];
         if(!poly||poly.length<2)continue;
         ctx.save();
@@ -221,9 +221,9 @@ export function drawMinimap(this:UI,data:HUDData):void{
       for(const st of busNet.stops){
         const sx=px(st.x),sz=pz(st.z);
         if(sx<-12||sx>w+12||sz<-12||sz>h+12)continue;
-        const col=st.lineId==='B1'?'#1d7afc':'#1db978';
+        const col=st.lineId==='B1'?'#1d7afc':st.lineId==='B2'?'#1db978':'#9333ea';
         if(st.isStation){
-          ctx.fillStyle='#1d7afc';
+          ctx.fillStyle=col;
           ctx.fillRect(sx-4.2,sz-4.2,8.4,8.4);
           ctx.strokeStyle='#ffffff';
           ctx.lineWidth=1.4;
@@ -246,11 +246,63 @@ export function drawMinimap(this:UI,data:HUDData):void{
         ctx.save();
         ctx.translate(bx,bz);
         ctx.rotate(-b.yaw);
-        ctx.fillStyle=b.isPlayer?'#46f0d2':b.isStationParked?'#9eb4c2':b.lineId==='B1'?'#3b8eff':'#26d18a';
+        ctx.fillStyle=b.isPlayer?'#46f0d2':b.isStationParked?'#9eb4c2':b.lineId==='B1'?'#3b8eff':b.lineId==='B2'?'#26d18a':'#a855f7';
         ctx.strokeStyle=b.isPlayer?'#0b1817':'#ffffff';
         ctx.lineWidth=1.1;
         ctx.fillRect(-2.1,-4.8,4.2,9.6);
         ctx.strokeRect(-2.1,-4.8,4.2,9.6);
+        ctx.restore();
+      }
+    }
+
+    // Réseau Métro Lignes M1 (Magenta), M2 (Or) & M3 (Émeraude), stations & rames temps réel
+    const metroNet=city.metroNetwork;
+    if(metroNet){
+      for(const line of Object.values(metroNet.lines)){
+        if(line.mapPolyline.length<2)continue;
+        ctx.save();
+        ctx.lineCap='round';
+        ctx.lineJoin='round';
+        ctx.setLineDash([5,3]);
+        ctx.beginPath();
+        for(let i=0;i<line.mapPolyline.length;i++){
+          const pt=line.mapPolyline[i];
+          if(i===0)ctx.moveTo(px(pt.x),pz(pt.z));
+          else ctx.lineTo(px(pt.x),pz(pt.z));
+        }
+        ctx.strokeStyle='#0a0f14aa';
+        ctx.lineWidth=4.4;
+        ctx.stroke();
+        ctx.strokeStyle=line.meta.colorHex;
+        ctx.lineWidth=2.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+      for(const st of metroNet.allStations){
+        const sx=px(st.portalX),sz=pz(st.portalZ);
+        if(sx<-14||sx>w+14||sz<-14||sz>h+14)continue;
+        const col=metroNet.lines[st.lineId].meta.colorHex;
+        ctx.fillStyle=st.isHub?'#ffffff':col;
+        ctx.beginPath();
+        ctx.arc(sx,sz,st.isHub?4.4:3.2,0,Math.PI*2);
+        ctx.fill();
+        ctx.strokeStyle=st.isHub?'#0b1116':'#ffffff';
+        ctx.lineWidth=1.6;
+        ctx.stroke();
+      }
+    }
+    if(bw.metros?.length){
+      for(const m of bw.metros){
+        const mx=px(m.x),mz=pz(m.z);
+        if(mx<-14||mx>w+14||mz<-14||mz>h+14)continue;
+        ctx.save();
+        ctx.translate(mx,mz);
+        ctx.rotate(-m.yaw);
+        ctx.fillStyle=m.isPlayer?'#46f0d2':m.lineId==='M1'?'#ec4899':m.lineId==='M2'?'#eab308':'#10b981';
+        ctx.strokeStyle='#ffffff';
+        ctx.lineWidth=1.1;
+        ctx.fillRect(-2.5,-7.2,5.0,14.4);
+        ctx.strokeRect(-2.5,-7.2,5.0,14.4);
         ctx.restore();
       }
     }

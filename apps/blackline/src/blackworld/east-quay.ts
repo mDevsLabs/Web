@@ -79,7 +79,7 @@ export function renderEastQuay(near: Batch, middle: Batch, minZ: number, maxZ: n
     near.box(0.004, 0.22 + (index % 3) * 0.07, 0.52, seaFaceX + 0.003, 0.18, z + 0.31, wetConcrete);
 
     if (index % 3 !== 1) continue;
-    const berth = berthNumbers[Math.floor(index / 3)];
+    const berth = berthNumbers[Math.floor(index / 3)] ?? digits.zero;
     // Numéros tournés vers la ville, lisibles depuis le côté accessible.
     paintDigit(near, digits.zero, z - 0.34, paint);
     paintDigit(near, berth, z + 0.06, paint);

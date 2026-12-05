@@ -34,6 +34,7 @@ export type NpcActivity =
   | 'park_rest'
   | 'fountain_admire'
   | 'alley_stroll'
+  | 'recreation_sport'
   | 'patrol_beat';
 
 export interface NpcRoutineState {
@@ -65,12 +66,18 @@ export function pickNextRoutine(
   city: BlackowlCityData,
   rand: () => number,
   peers: readonly RoutinePeer[],
-  wardrobe?: string
+  wardrobe?: string,
+  hourOfDay?: number
 ): NpcRoutineState {
   // ── 1. CITOYEN : déplacements sur toute la ville + vie quotidienne variée ──
   if (role === 'citizen') {
     const roll = rand();
     const isCourier = wardrobe === 'courier' || wardrobe === 'postal_worker';
+    // Routines horaires : la nuit, les commerces sont fermés (moins de visites)
+    // et les habitants se rabattent sur les promenades ; en soirée, les places
+    // et parcs sont plus fréquentés.
+    const night = hourOfDay !== undefined && (hourOfDay < 6 || hourOfDay >= 21);
+    const evening = hourOfDay !== undefined && hourOfDay >= 17 && hourOfDay < 21;
 
     // Tournée de livraison PNJ vers les boutiques, restaurants, cliniques, hôtels et bureaux (< 280 m)
     if ((isCourier && roll < 0.78) || (!isCourier && roll < 0.04)) {
@@ -121,7 +128,7 @@ export function pickNextRoutine(
     }
 
     // Visite d'une boutique, boulangerie, café, cinéma ou resto dans toute la zone (< 280 m)
-    if (roll < 0.3) {
+    if (!night && roll < 0.3) {
       const shops = city.buildings.filter(
         (b) => b.enterable && COMMERCIAL_ARCHETYPES.has(b.archetype) && distance(pos, b) < 280
       );
@@ -158,8 +165,31 @@ export function pickNextRoutine(
       }
     }
 
+    // Loisirs & terrains sportifs : coachs et habitants s'approchent des terrains pour observer / s'échauffer
+    if ((wardrobe === 'coach' && roll < 0.72) || roll < 0.54) {
+      const sportsZones = city.recreationZones.filter(
+        (rz) => rz.kind !== 'courtyard_park' && rz.kind !== 'playground' && distance(pos, rz) < 300
+      );
+      if (sportsZones.length > 0) {
+        const sp = sportsZones[Math.floor(rand() * sportsZones.length)];
+        const sideSign = rand() < 0.5 ? 1 : -1;
+        const gx = clamp(sp.x + (rand() - 0.5) * Math.min(8, sp.w * 0.4), -BLACKOWL_HALF + 14, BLACKOWL_HALF - 14);
+        const gz = clamp(sp.z + sideSign * (sp.d * 0.5 + 1.2), -BLACKOWL_HALF + 14, BLACKOWL_HALF - 14);
+        if (!isInTramCorridor(gx, gz, 0.7) && !circleBlocked({ x: gx, z: gz }, 0.52, city.map.props, 0, 1.63)) {
+          return {
+            activity: 'recreation_sport',
+            goal: { x: gx, z: gz },
+            pauseDuration: 6 + rand() * 7,
+            pauseUntil: 0,
+            arrived: false,
+            lookAt: { x: sp.x, z: sp.z },
+          };
+        }
+      }
+    }
+
     // Pause sur une place, fontaine ou allée végétale (jusqu'à 360 m)
-    if (roll < 0.48) {
+    if (roll < (evening ? 0.6 : 0.48)) {
       const plazas = city.plazas.filter((pl) => distance(pos, pl) < 360);
       if (plazas.length > 0) {
         const pl = plazas[Math.floor(rand() * plazas.length)];
@@ -232,7 +262,8 @@ export function findNearestShelter(
   pos: Vec2,
   buildings: readonly BuildingSpec[],
   maxDist = 90,
-  seed = 0
+  seed = 0,
+  isBlocked?: (x: number, z: number) => boolean
 ): Vec2 | null {
   const candidates: { b: BuildingSpec; d: number }[] = [];
   for (const b of buildings) {
@@ -245,7 +276,15 @@ export function findNearestShelter(
   candidates.sort((a, b) => a.d - b.d);
   const pick = candidates[Math.abs(seed) % Math.min(3, candidates.length)].b;
   const offX = ((Math.abs(seed * 7) % 5) - 2) * 0.65;
-  return { x: pick.x + offX, z: pick.z + pick.d * 0.12 };
+  const point = { x: pick.x + offX, z: pick.z + pick.d * 0.12 };
+  // Un point d'abri dans un mur figerait le PNJ (but inatteignable) : on le
+  // valide et on retombe sur le pas-de-porte, sinon sur aucun abri.
+  if (isBlocked?.(point.x, point.z)) {
+    const frontDoor = { x: pick.x, z: pick.z + pick.d / 2 + 1.2 };
+    if (isBlocked(frontDoor.x, frontDoor.z)) return null;
+    return frontDoor;
+  }
+  return point;
 }
 
 /**

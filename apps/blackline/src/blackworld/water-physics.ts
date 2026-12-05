@@ -18,6 +18,14 @@ export const WATER_SWIM_DEPTH = 1.15;
 export const VEHICLE_MAX_WATER_DEPTH = 0.72;
 /** Décalage sous la surface de flottaison (les yeux restent ~0.45 m au-dessus de l'eau). */
 const SWIM_FLOAT_OFFSET = 1.18;
+/**
+ * Bande verticale (m) autour de la surface dans laquelle la nage est possible.
+ * Un joueur profondément sous terre (p. ex. sur un quai de métro à −14 m sous le
+ * Grand Lac Boréal) n'est jamais classé « nageur » : sans cette bande, `probePlayerWater`
+ * comparait la surface de l'eau (y = −0,35) au terrain de surface (fond du lac) et
+ * déclenchait une fausse nage → remontée vers le fond → redescente en gravité.
+ */
+const SWIM_SURFACE_BAND = 2.0;
 
 export interface WaterProbeResult {
   waterLevel: number | null;
@@ -35,9 +43,12 @@ export interface WaterProbeResult {
 export function probePlayerWater(
   pos: Vec3,
   boxes: Box[],
-  groundHeight: (x: number, z: number) => number = terrainHeightAt
+  groundHeight: (x: number, z: number, feetY?: number) => number = terrainHeightAt
 ): WaterProbeResult {
-  const groundY = groundHeight(pos.x, pos.z);
+  // `pos.y` est transmis comme `feetY` : le plancher souterrain (métro) n'est honoré
+  // que sous terre, ce qui évite d'évaluer l'eau sur le terrain de surface quand le
+  // joueur circule sur un quai souterrain.
+  const groundY = groundHeight(pos.x, pos.z, pos.y);
   const waterLevel = waterLevelAt(pos.x, pos.z);
   if (waterLevel === null) {
     return {
@@ -62,13 +73,16 @@ export function probePlayerWater(
     };
   }
   const waterDepth = Math.max(0, waterLevel - groundY);
+  // La nage/pataugeage n'a de sens qu'à proximité immédiate de la surface : un joueur
+  // à plusieurs mètres sous l'eau (souterrain sous une nappe) est au sec.
+  const nearSurface = Math.abs(pos.y - waterLevel) <= SWIM_SURFACE_BAND;
   return {
     waterLevel,
     groundY,
     waterDepth,
     onWalkableStructure: false,
-    swimming: waterDepth >= WATER_SWIM_DEPTH,
-    wading: waterDepth >= WATER_WADE_DEPTH && waterDepth < WATER_SWIM_DEPTH,
+    swimming: nearSurface && waterDepth >= WATER_SWIM_DEPTH,
+    wading: nearSurface && waterDepth >= WATER_WADE_DEPTH && waterDepth < WATER_SWIM_DEPTH,
   };
 }
 

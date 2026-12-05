@@ -79,20 +79,26 @@ export interface TramControlStepInput {
   isPlayer: boolean;
   /** Commande continue unifiée (Z avancer / S freiner-reculer) pour aligner le tramway sur le bus. */
   driverInput?: { throttle: number; brake: number };
+  /** Demi-longueur de la rame (m) : 11,8 pour un tram, 15,6 pour un métro. */
+  halfLength?: number;
 }
 
 export interface BogiePose {
   s: number;
   x: number;
+  y: number;
   z: number;
   yaw: number;
+  pitch: number;
   curvature: number;
 }
 
 export interface CarBodyPose {
   x: number;
+  y: number;
   z: number;
   yaw: number;
+  pitch: number;
 }
 
 export interface TramArticulation {
@@ -102,10 +108,20 @@ export interface TramArticulation {
   maxCurvature: number;
 }
 
+/** Articulation 4 caisses / 5 bogies utilisée pour les rames de Métro (31,2 m). */
+export interface MetroArticulation {
+  bogies: [BogiePose, BogiePose, BogiePose, BogiePose, BogiePose];
+  cars: [CarBodyPose, CarBodyPose, CarBodyPose, CarBodyPose];
+  joints: [CarBodyPose, CarBodyPose, CarBodyPose];
+  maxCurvature: number;
+}
+
 /** Positions longitudinales des 4 bogies par rapport au centre de la rame (23,6 m). */
 export const BOGIE_OFFSETS: readonly [number, number, number, number] = [8.6, 2.8, -2.8, -8.6];
 /** Limite absolue mécanique d'une rame (60 km/h). */
 export const TRAM_MAX_SPEED_MPS = 60 / 3.6;
+/** Majore uniquement l'effort moteur des trams et métros, joueur comme IA. */
+const RAIL_TRACTION_MULTIPLIER = 1.15;
 
 export function createTramPhysicsState(startS: number, reverser: TramReverser = 1): TramPhysicsState {
   return {
@@ -276,15 +292,17 @@ export function stepTramPhysics(
   }
   state.atpIntervening = (forceBrake || forceEmergency) && !state.emergencyBrake && !playerBraking && state.notch >= 0;
 
-  // 4. Calcul de l'accélération longitudinale (m/s²)
+  // 4. Calcul de l'accélération longitudinale avec gravité en pente 3D & adhérence neige alpine
   const curSample = sampleTrack(input.track, state.s);
+  const railGrip = curSample.x < -515 && curSample.gradeKind !== 'tunnel' ? 0.74 : 1.0;
+  const slopeGravity = Math.abs(curSample.pitch) > 0.01 ? -Math.sin(curSample.pitch) * 4.4 : 0;
   const curveDrag = Math.abs(curSample.curvature) * absSpeed * 0.42;
   const rollingDrag = 0.045 + 0.0012 * absSpeed * absSpeed + curveDrag;
 
   let accel = 0;
   if (forceEmergency) {
     // Frein électromagnétique sur rail : décélération puissante jusqu'à arrêt net
-    const decel = 3.35;
+    const decel = 3.35 * (0.8 + 0.2 * railGrip);
     if (absSpeed <= decel * dt) {
       accel = -state.speed / dt;
       state.speed = 0;
@@ -304,7 +322,7 @@ export function stepTramPhysics(
     }
   } else if (forceBrake || playerBraking || (!useDirectDriver && state.notch < 0)) {
     const brakePower = forceBrake ? 0.85 : playerBraking ? 0.8 : Math.abs(state.notch) / 4;
-    const decel = 0.45 + brakePower * 1.45 + rollingDrag;
+    const decel = (0.45 + brakePower * 1.45) * railGrip + rollingDrag;
     if (absSpeed <= decel * dt) {
       accel = -state.speed / dt;
       state.speed = 0;
@@ -316,19 +334,19 @@ export function stepTramPhysics(
     const isReverse = playerThrustDir !== (state.reverser < 0 ? -1 : 1);
     const throttle = isReverse ? 0.65 : 0.85;
     const speedRatio = clamp(absSpeed / TRAM_MAX_SPEED_MPS, 0, 1);
-    const maxAccel = 1.42 * (1 - 0.35 * speedRatio);
+    const maxAccel = 1.42 * RAIL_TRACTION_MULTIPLIER * railGrip * (1 - 0.35 * speedRatio);
     const thrust = playerThrustDir * throttle * maxAccel;
     const drag = Math.sign(state.speed || playerThrustDir) * rollingDrag;
-    accel = thrust - drag;
+    accel = thrust - drag + slopeGravity;
     state.speed = clamp(state.speed + accel * dt, -TRAM_MAX_SPEED_MPS * 0.6, TRAM_MAX_SPEED_MPS);
   } else if (!useDirectDriver && state.notch > 0 && state.reverser !== 0) {
     const throttle = state.notch / 5;
     // Effort de traction progressif (couple électrique fort au démarrage, décroissant à haute vitesse)
     const speedRatio = clamp(absSpeed / TRAM_MAX_SPEED_MPS, 0, 1);
-    const maxAccel = 1.32 * (1 - 0.35 * speedRatio);
+    const maxAccel = 1.32 * RAIL_TRACTION_MULTIPLIER * railGrip * (1 - 0.35 * speedRatio);
     const thrust = state.reverser * throttle * maxAccel;
     const drag = Math.sign(state.speed || state.reverser) * rollingDrag;
-    accel = thrust - drag;
+    accel = thrust - drag + slopeGravity;
     state.speed = clamp(state.speed + accel * dt, -TRAM_MAX_SPEED_MPS * 0.6, TRAM_MAX_SPEED_MPS);
   } else {
     // Roue libre (cran 0) : ralentissement très doux par frottement acier sur acier
@@ -341,10 +359,18 @@ export function stepTramPhysics(
     }
   }
 
+  // Plafond mécanique INVARIANT : aucune branche (traction, gravité en pente,
+  // roue libre, freinage ATP) ne doit laisser la rame au-delà de sa vitesse
+  // maximale. Sans cette borne de sortie, une rame déjà au-dessus du plafond
+  // (ex. survie d'une descente) n'était ramenée que par décélération douce.
+  state.speed = clamp(state.speed, -TRAM_MAX_SPEED_MPS * 0.6, TRAM_MAX_SPEED_MPS);
+
   // 5. Intégration le long de l'abscisse curviligne `s`
   const prevS = state.s;
   const ds = state.speed * dt;
-  const margin = 12.5; // Demi-longueur de la rame pour ne jamais sortir de la voie
+  // Demi-longueur réelle de la rame : 12,5 m convenait au tram (23,6 m) mais pas au
+  // métro (31,2 m), dont l'avant dépassait le butoir de plus de 3 m.
+  const margin = Math.max(2, input.halfLength ?? 12.5);
   const minS = Math.min(margin, input.track.length * 0.25);
   const maxS = Math.max(minS, input.track.length - margin);
   let nextS = prevS + ds;
@@ -399,32 +425,43 @@ export function computeTramArticulation(track: TramTrack, centerS: number): Tram
   const makeBogie = (smp: ReturnType<typeof sampleTrack>): BogiePose => ({
     s: smp.s,
     x: smp.x,
+    y: smp.y,
     z: smp.z,
     yaw: smp.yaw,
+    pitch: smp.pitch,
     curvature: smp.curvature,
   });
+
+  const pitchBetween = (a: ReturnType<typeof sampleTrack>, b: ReturnType<typeof sampleTrack>) =>
+    Math.atan2(a.y - b.y, Math.max(0.5, Math.hypot(a.x - b.x, a.z - b.z)));
 
   // Caisse avant (entre bogie 0 et avant du soufflet avant)
   const frontMid = sampleTrack(track, centerS + 7.5);
   const frontCar: CarBodyPose = {
     x: frontMid.x,
+    y: frontMid.y,
     z: frontMid.z,
     yaw: Math.atan2(b0.x - b1.x, b0.z - b1.z),
+    pitch: pitchBetween(b0, b1),
   };
 
   // Caisse centrale (entre bogie 1 et bogie 2)
   const centerCar: CarBodyPose = {
     x: (b1.x + b2.x) * 0.5,
+    y: (b1.y + b2.y) * 0.5,
     z: (b1.z + b2.z) * 0.5,
     yaw: Math.atan2(b1.x - b2.x, b1.z - b2.z),
+    pitch: pitchBetween(b1, b2),
   };
 
   // Caisse arrière (entre soufflet arrière et bogie 3)
   const rearMid = sampleTrack(track, centerS - 7.5);
   const rearCar: CarBodyPose = {
     x: rearMid.x,
+    y: rearMid.y,
     z: rearMid.z,
     yaw: Math.atan2(b2.x - b3.x, b2.z - b3.z),
+    pitch: pitchBetween(b2, b3),
   };
 
   // Soufflets d'intercirculation centrés aux articulations (+3,6 m et -3,6 m)
@@ -442,10 +479,47 @@ export function computeTramArticulation(track: TramTrack, centerS: number): Tram
     bogies: [makeBogie(b0), makeBogie(b1), makeBogie(b2), makeBogie(b3)],
     cars: [frontCar, centerCar, rearCar],
     joints: [
-      { x: jFront.x, z: jFront.z, yaw: jFront.yaw },
-      { x: jRear.x, z: jRear.z, yaw: jRear.yaw },
+      { x: jFront.x, y: jFront.y, z: jFront.z, yaw: jFront.yaw, pitch: jFront.pitch },
+      { x: jRear.x, y: jRear.y, z: jRear.z, yaw: jRear.yaw, pitch: jRear.pitch },
     ],
     maxCurvature,
+  };
+}
+
+/** Calcule les poses exactes des 5 bogies et 4 caisses articulées d'une rame de Métro (31,2 m). */
+export function computeMetroArticulation(track: TramTrack, centerS: number): MetroArticulation {
+  const bOffs = [12.4, 6.2, 0.0, -6.2, -12.4] as const;
+  const b = bOffs.map((o) => sampleTrack(track, centerS + o));
+  const makeBogie = (smp: ReturnType<typeof sampleTrack>): BogiePose => ({
+    s: smp.s,
+    x: smp.x,
+    y: smp.y,
+    z: smp.z,
+    yaw: smp.yaw,
+    pitch: smp.pitch,
+    curvature: smp.curvature,
+  });
+  const makeCar = (a: ReturnType<typeof sampleTrack>, c: ReturnType<typeof sampleTrack>, midOff: number): CarBodyPose => {
+    const mid = sampleTrack(track, centerS + midOff);
+    return {
+      x: mid.x,
+      y: mid.y,
+      z: mid.z,
+      yaw: Math.atan2(a.x - c.x, a.z - c.z),
+      pitch: Math.atan2(a.y - c.y, Math.max(0.5, Math.hypot(a.x - c.x, a.z - c.z))),
+    };
+  };
+  const jOffs = [7.8, 0.0, -7.8] as const;
+  const joints = jOffs.map((o) => {
+    const j = sampleTrack(track, centerS + o);
+    return { x: j.x, y: j.y, z: j.z, yaw: j.yaw, pitch: j.pitch };
+  }) as [CarBodyPose, CarBodyPose, CarBodyPose];
+
+  return {
+    bogies: [makeBogie(b[0]), makeBogie(b[1]), makeBogie(b[2]), makeBogie(b[3]), makeBogie(b[4])],
+    cars: [makeCar(b[0], b[1], 11.7), makeCar(b[1], b[2], 3.9), makeCar(b[2], b[3], -3.9), makeCar(b[3], b[4], -11.7)],
+    joints,
+    maxCurvature: Math.max(...b.map((p) => Math.abs(p.curvature))),
   };
 }
 

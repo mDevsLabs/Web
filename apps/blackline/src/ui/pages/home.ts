@@ -55,7 +55,7 @@ export function homeMarkup(ui: UI) {
 
     <div class="bw-session-strip">
       <div class="bw-stat-pill"><small>SECTEUR ACTUEL</small><strong style="color:${currentDistrict.accentHex}">${currentDistrict.name}</strong></div>
-      <div class="bw-stat-pill"><small>QUARTIERS</small><strong>${discovered} / 6</strong></div>
+      <div class="bw-stat-pill"><small>QUARTIERS</small><strong>${discovered} / 10</strong></div>
       <div class="bw-stat-pill"><small>BÂTIMENTS VISITÉS</small><strong>${visited} / ${totalEnterable}</strong></div>
       <div class="bw-stat-pill"><small>FUSILLADES</small><strong>${shootouts}</strong></div>
       <div class="bw-stat-pill"><small>DIALOGUES</small><strong>${dialogues}</strong></div>

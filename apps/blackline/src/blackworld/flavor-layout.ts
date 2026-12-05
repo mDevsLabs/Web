@@ -12,6 +12,7 @@ import { seeded } from '../math.ts';
 import type { DistrictId, Prop } from '../types.ts';
 import { type BuildingSpec, buildingHeight } from './buildings-data.ts';
 import type { PlazaSpec, RecreationZone } from './city-layout.ts';
+import { getMetroPortalCutouts } from './metro-layout.ts';
 
 export type FlavorItem =
   | { type: 'hedge'; x: number; z: number; w: number; d: number; h: number; seed: number }
@@ -76,6 +77,42 @@ function zoneItems(out: FlavorItem[], zone: { x: number; z: number; w: number; d
   out.push({ type: 'flower_bed', x: zone.x - ox, z: zone.z - oz, seed: Math.floor(rand() * 1e6) });
   out.push({ type: 'flower_bed', x: zone.x + ox, z: zone.z + oz, seed: Math.floor(rand() * 1e6) });
   if (withKiosk && zone.w > 22 && zone.d > 22) out.push({ type: 'kiosk', x: zone.x + ox * 0.55, z: zone.z - oz * 0.55 });
+}
+
+function overlapsMetroPortal(it: FlavorItem): boolean {
+  const cutouts = getMetroPortalCutouts();
+  if (!cutouts.length) return false;
+  let x = it.x;
+  let z = it.type === 'scaffolding' ? it.face : it.z;
+  let hw = 0.8;
+  let hd = 0.8;
+  if (it.type === 'hedge') {
+    hw = it.w * 0.5;
+    hd = it.d * 0.5;
+  } else if (it.type === 'kiosk') {
+    hw = 2.0;
+    hd = 2.0;
+  } else if (it.type === 'flower_bed' || it.type === 'terrace') {
+    hw = 1.3;
+    hd = 1.3;
+  } else if (it.type === 'snowdrift') {
+    hw = 1.2 * it.s;
+    hd = 0.75 * it.s;
+  } else if (it.type === 'scaffolding') {
+    hw = it.span * 0.5;
+    hd = 0.6;
+    z = it.face + 0.45;
+  } else if (it.type === 'dock_crates') {
+    x += 0.5;
+    hw = 1.2;
+    hd = 0.7;
+  }
+  for (const c of cutouts) {
+    if (Math.abs(x - c.x) < c.w * 0.5 + hw + 2.4 && Math.abs(z - c.z) < c.d * 0.5 + hd + 2.4) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /** Plan déterministe du décor complémentaire d'un chunk. */
@@ -147,7 +184,7 @@ export function planDistrictFlavor(content: FlavorChunkInput): FlavorItem[] {
         break;
     }
   }
-  return out;
+  return out.filter((it) => !overlapsMetroPortal(it));
 }
 
 /**

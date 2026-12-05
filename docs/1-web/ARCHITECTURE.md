@@ -22,7 +22,7 @@ flowchart TD
     end
 
     subgraph "Planification & Automatisation"
-        GHA["GitHub Actions (cron-master.yml, models-sync.yml)"]
+        GHA["GitHub Actions (build, audits — aucun cron planifié)"]
     end
 
     Client --> Proxy
@@ -53,9 +53,8 @@ L'application Next.js gère :
 ## 2. Décommissionnement de Val Town & Planification GitHub Actions
 
 - **Extinction programmée de Val Town** : Aucune dépendance critique ne repose désormais sur le runtime SQLite ou les vals de Val Town.
-- **GitHub Actions comme ordonnanceur unique** :
-  - `cron-master.yml` : Orchestrateur groupé haute performance déclenchant les ticks en parallèle (`scripts/cron/run-tick.mjs all`) toutes les 10 minutes avec protection contre l'épuisement du quota de minutes GitHub.
-  - Workflows individuels (`cron-agent.yml`, `cron-planning.yml`, `cron-wakies.yml`, `cron-vibe.yml`, `cron-notifications.yml`, `cron-quizzly.yml`) déclenchables manuellement via `workflow_dispatch`.
+- **GitHub Actions (build & audits uniquement)** :
+  - Aucun workflow planifié ne réveille Neon : `cron-master.yml` et les `cron-*.yml` ont été supprimés (offre gratuite Neon : 100 CU-hours/mois). Les ticks `app/api/cron/**` sont déclenchés manuellement via `workflow_dispatch`.
   - `models-sync.yml` : Synchronisation biquotidienne (toutes les 12h) du catalogue de modèles IA.
 
 ---

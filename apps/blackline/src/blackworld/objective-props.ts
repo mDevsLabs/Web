@@ -127,12 +127,11 @@ export class ObjectivePropSystem {
     this.root.visible = this.cacheCount + this.chargeCount > 0;
   }
 
-  /** Animation : voyant des charges et rotation lente des repères. Rien à faire si le système est masqué. */
+  /** Animation : voyant des charges. Rien à faire si le système est masqué. */
   update(dt: number): void {
     if (!this.root.visible) return;
     this.time += dt;
     if (this.chargeCount > 0) this.lightMat.emissiveIntensity = 1.5 * blinkIntensity(this.time);
-    this.root.rotation.y = 0;
   }
 
   get visibleCount(): number {

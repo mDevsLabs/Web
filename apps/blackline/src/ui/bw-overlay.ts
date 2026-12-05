@@ -169,6 +169,7 @@ export function toggleBlackowlMap(ui: UI): void {
           }).join('')}
         </div>
         <div class="bw-map-tools">
+          <button type="button" class="primary-button" id="bw-gps-travel" ${gps ? '' : 'disabled'}>VOYAGER ICI</button>
           <button type="button" class="secondary-button" id="bw-gps-clear" ${gps ? '' : 'disabled'}>EFFACER GPS</button>
         </div>
         <div class="bw-map-legend">
@@ -178,8 +179,13 @@ export function toggleBlackowlMap(ui: UI): void {
           <span><i style="background:#c4944e"></i> Bio-Zoo du Sud, 6 Enclos &amp; Petit Train</span>
           <span><i style="background:#e63946"></i> Tramway Ligne T1 &amp; Gares</span>
           <span><i style="background:#f59e0b"></i> Tramway Ligne T2 Express &amp; Gares</span>
+          <span><i style="background:#06b6d4"></i> Tramway Ligne T3 Tour 4 Biomes</span>
           <span><i style="background:#1d7afc"></i> Bus Ligne B1 (Nord-Sud &amp; Corniche)</span>
           <span><i style="background:#1db978"></i> Bus Ligne B2 (Ceinture &amp; Villa)</span>
+          <span><i style="background:#9333ea"></i> Bus Ligne B3 (Grand Tour 4 Biomes)</span>
+          <span><i style="background:#ec4899"></i> Métro M1 (Montagnes ↔ Forêt)</span>
+          <span><i style="background:#eab308"></i> Métro M2 (Lac Boréal ↔ Bio-Zoo)</span>
+          <span><i style="background:#10b981"></i> Métro M3 (Boucle Urbaine)</span>
           <span><i style="background:#52e6c8"></i> Villa du Joueur &amp; GPS</span>
           <span><i style="background:#0ea5e9"></i> Entrepôt BlackFreight (Port-Aigue)</span>
           <span><i style="background:#f59e0b"></i> Camions &amp; Livraisons GPS</span>
@@ -204,6 +210,7 @@ export function toggleBlackowlMap(ui: UI): void {
   // Rendu 2D interactif (zoom + panoramique tactile + marqueur GPS sans reconstruction DOM)
   const canvas = layer.querySelector<HTMLCanvasElement>('#bw-full-map-canvas');
   const gpsClearBtn = layer.querySelector<HTMLButtonElement>('#bw-gps-clear');
+  const gpsTravelBtn = layer.querySelector<HTMLButtonElement>('#bw-gps-travel');
   let zoom = ui.mobile ? 1.35 : 1;
   let panX = zoom > 1 ? ui.game.player.x : 0;
   let panZ = zoom > 1 ? ui.game.player.z : 0;
@@ -467,7 +474,7 @@ export function toggleBlackowlMap(ui: UI): void {
           ctx.strokeRect(sx - 5.5, sz - 5.5, 11, 11);
           ctx.font = 'bold 8.5px monospace';
           ctx.textAlign = 'center';
-          ctx.fillStyle = st.lineId === 'T2' ? '#ffefc2' : '#ffdfe2';
+          ctx.fillStyle = st.lineId === 'T2' ? '#ffefc2' : st.lineId === 'T3' ? '#cffafe' : '#ffdfe2';
           const tag =
             st.id === 'tram-gare-sylva'
               ? 'GARE T1 SYLVA'
@@ -475,7 +482,9 @@ export function toggleBlackowlMap(ui: UI): void {
                 ? 'GARE T1 PORT-AIGUE'
                 : st.id === 'tram-t2-gare-nord'
                   ? 'GARE T2 GIVREMUR'
-                  : 'GARE T2 RIVIERA';
+                  : st.id === 'tram-t3-gare-cimes'
+                    ? 'GARE T3 VAL CIMES'
+                    : 'GARE T2 RIVIERA';
           ctx.fillText(tag, sx, sz - 10);
           ctx.restore();
         } else {
@@ -488,15 +497,14 @@ export function toggleBlackowlMap(ui: UI): void {
           ctx.stroke();
           if (zoom >= 1.5) {
             const eta = ui.game?.blackworld?.trams.getStopEtaSeconds(st.id);
-            if (eta !== null && eta !== undefined) {
-              const etaTxt = eta <= 3 ? 'QUAI' : eta < 60 ? `${eta}s` : `${Math.ceil(eta / 60)}m`;
-              ctx.save();
-              ctx.font = 'bold 8px monospace';
-              ctx.textAlign = 'center';
-              ctx.fillStyle = '#ffe5e7';
-              ctx.fillText(etaTxt, sx, sz - 6);
-              ctx.restore();
-            }
+            const etaTxt =
+              eta !== null && eta !== undefined ? (eta <= 3 ? 'QUAI' : eta < 60 ? `${eta}s` : `${Math.ceil(eta / 60)}m`) : '';
+            ctx.save();
+            ctx.font = 'bold 7.5px monospace';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#e8f4f8';
+            ctx.fillText(etaTxt ? `${st.shortName} · ${etaTxt}` : st.shortName, sx, sz - 6);
+            ctx.restore();
           }
         }
       }
@@ -508,7 +516,16 @@ export function toggleBlackowlMap(ui: UI): void {
         ctx.save();
         ctx.translate(tx, tz);
         ctx.rotate(-tr.yaw);
-        ctx.fillStyle = tr.isPlayer ? '#46f0d2' : tr.isDepotParked ? '#9db6c4' : tr.lineId === 'T2' ? '#fbbf24' : '#ff5260';
+        ctx.fillStyle =
+          tr.isPlayer
+            ? '#46f0d2'
+            : tr.isDepotParked
+              ? '#9db6c4'
+              : tr.lineId === 'T2'
+                ? '#fbbf24'
+                : tr.lineId === 'T3'
+                  ? '#06b6d4'
+                  : '#ff5260';
         ctx.strokeStyle = tr.isPlayer ? '#0a1615' : '#ffffff';
         ctx.lineWidth = 1.2;
         ctx.fillRect(-2.4, -5.8, 4.8, 11.6);
@@ -525,12 +542,13 @@ export function toggleBlackowlMap(ui: UI): void {
       }
     }
 
-    // Réseau Bus Urbains Ligne B1 (Bleu) & Ligne B2 (Vert), 18 arrêts, 2 Gares Routières & bus temps réel
+    // Réseau Bus Urbains Lignes B1 (Bleu), B2 (Vert) & B3 (Violet 4 Biomes), 30 arrêts, 3 Gares Routières & bus temps réel
     const busNet = city.busNetwork;
     if (busNet) {
       for (const [lineId, color] of [
         ['B1', '#1d7afc'],
         ['B2', '#1db978'],
+        ['B3', '#9333ea'],
       ] as const) {
         const poly = busNet.mapPolylines[lineId];
         if (!poly || poly.length < 2) continue;
@@ -555,18 +573,22 @@ export function toggleBlackowlMap(ui: UI): void {
       for (const st of busNet.stops) {
         const sx = toPx(st.x);
         const sz = toPz(st.z);
-        const col = st.lineId === 'B1' ? '#1d7afc' : '#1db978';
+        const col = st.lineId === 'B1' ? '#1d7afc' : st.lineId === 'B2' ? '#1db978' : '#9333ea';
         if (st.isStation) {
           ctx.save();
-          ctx.fillStyle = '#1d7afc';
+          ctx.fillStyle = st.lineId === 'B3' ? '#9333ea' : '#1d7afc';
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 1.7;
           ctx.fillRect(sx - 5.2, sz - 5.2, 10.4, 10.4);
           ctx.strokeRect(sx - 5.2, sz - 5.2, 10.4, 10.4);
           ctx.font = 'bold 8.5px monospace';
           ctx.textAlign = 'center';
-          ctx.fillStyle = '#cbe6ff';
-          const tag = st.id.includes('nord') ? 'GARE BUS NORD' : 'GARE BUS SUD-EST';
+          ctx.fillStyle = st.lineId === 'B3' ? '#e9d5ff' : '#cbe6ff';
+          const tag = st.id.includes('cimes')
+            ? 'GARE BUS CIMES'
+            : st.id.includes('nord')
+              ? 'GARE BUS NORD'
+              : 'GARE BUS SUD-EST';
           ctx.fillText(tag, sx, sz + (st.z < 0 ? 15 : -10));
           ctx.restore();
         } else {
@@ -584,7 +606,7 @@ export function toggleBlackowlMap(ui: UI): void {
               ctx.save();
               ctx.font = 'bold 8px monospace';
               ctx.textAlign = 'center';
-              ctx.fillStyle = st.lineId === 'B1' ? '#cbe6ff' : '#c6f7e2';
+              ctx.fillStyle = st.lineId === 'B1' ? '#cbe6ff' : st.lineId === 'B2' ? '#c6f7e2' : '#e9d5ff';
               ctx.fillText(etaTxt, sx, sz - 6);
               ctx.restore();
             }
@@ -599,11 +621,126 @@ export function toggleBlackowlMap(ui: UI): void {
         ctx.save();
         ctx.translate(bx, bz);
         ctx.rotate(-b.yaw);
-        ctx.fillStyle = b.isPlayer ? '#46f0d2' : b.isStationParked ? '#9db6c4' : b.lineId === 'B1' ? '#3b8eff' : '#26d18a';
+        ctx.fillStyle = b.isPlayer
+          ? '#46f0d2'
+          : b.isStationParked
+            ? '#9db6c4'
+            : b.lineId === 'B1'
+              ? '#3b8eff'
+              : b.lineId === 'B2'
+                ? '#26d18a'
+                : '#a855f7';
         ctx.strokeStyle = b.isPlayer ? '#0a1615' : '#ffffff';
         ctx.lineWidth = 1.1;
         ctx.fillRect(-2.1, -4.6, 4.2, 9.2);
         ctx.strokeRect(-2.1, -4.6, 4.2, 9.2);
+        ctx.restore();
+      }
+    }
+
+    // Réseau Métro Souterrain & Aérien (M1 Magenta, M2 Or, M3 Émeraude), correspondances & rames temps réel
+    const metroNet = city.metroNetwork;
+    if (metroNet) {
+      for (const [lineId, color] of [
+        ['M1', '#ec4899'],
+        ['M2', '#eab308'],
+        ['M3', '#10b981'],
+      ] as const) {
+        const poly = metroNet.lines[lineId]?.mapPolyline;
+        if (!poly || poly.length < 2) continue;
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        // Trait plein en section aérienne (viaduc) et pointillé en souterrain
+        for (let i = 1; i < poly.length; i++) {
+          const a = poly[i - 1];
+          const b = poly[i];
+          const underground = !a.elevated && !b.elevated;
+          ctx.beginPath();
+          ctx.moveTo(toPx(a.x), toPz(a.z));
+          ctx.lineTo(toPx(b.x), toPz(b.z));
+          ctx.setLineDash(underground ? [5, 4] : []);
+          ctx.strokeStyle = '#070b0ecc';
+          ctx.lineWidth = Math.max(4.4, 4.0 * Math.sqrt(zoom));
+          ctx.stroke();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = Math.max(2.4, 2.2 * Math.sqrt(zoom));
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Stations métro & pôles de correspondance
+      for (const st of metroNet.allStations) {
+        const sx = toPx(st.x);
+        const sz = toPz(st.z);
+        const col = st.lineId === 'M1' ? '#ec4899' : st.lineId === 'M2' ? '#eab308' : '#10b981';
+        ctx.save();
+        if (st.isHub || st.lines.length > 1) {
+          // Double anneau blanc pour les pôles de correspondance
+          ctx.fillStyle = '#0f172a';
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.arc(sx, sz, 5.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(sx, sz, 3.2, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(sx, sz, 3.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        if (zoom >= 1.1 || st.isHub || st.lines.length > 1) {
+          ctx.font = 'bold 8px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillText(`M · ${st.name}`, sx, sz - 8);
+        }
+        // Petits repères carrés pour chacune des 2 à 4 bouches d'accès en surface
+        if (zoom >= 1.25 && st.entrances.length > 0) {
+          ctx.fillStyle = col;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.0;
+          for (const ent of st.entrances) {
+            const ex = toPx(ent.x);
+            const ez = toPz(ent.z);
+            ctx.fillRect(ex - 2.4, ez - 2.4, 4.8, 4.8);
+            ctx.strokeRect(ex - 2.4, ez - 2.4, 4.8, 4.8);
+          }
+        }
+        ctx.restore();
+      }
+
+      // Rames de métro en temps réel
+      const liveMetros = ui.game?.blackworld?.metro.mapMetros() ?? [];
+      for (const m of liveMetros) {
+        const mx = toPx(m.x);
+        const mz = toPz(m.z);
+        ctx.save();
+        ctx.translate(mx, mz);
+        ctx.rotate(-m.yaw);
+        ctx.fillStyle = m.isPlayer
+          ? '#46f0d2'
+          : m.isDepotParked
+            ? '#cbd5e1'
+            : m.lineId === 'M1'
+              ? '#ec4899'
+              : m.lineId === 'M2'
+                ? '#eab308'
+                : '#10b981';
+        ctx.strokeStyle = m.isPlayer ? '#0a1615' : '#ffffff';
+        ctx.lineWidth = 1.2;
+        ctx.fillRect(-2.4, -6.2, 4.8, 12.4);
+        ctx.strokeRect(-2.4, -6.2, 4.8, 12.4);
         ctx.restore();
       }
     }
@@ -827,6 +964,7 @@ export function toggleBlackowlMap(ui: UI): void {
       ctx.stroke();
     }
     if (gpsClearBtn) gpsClearBtn.disabled = !gpsPoint;
+    if (gpsTravelBtn) gpsTravelBtn.disabled = !gpsPoint;
   };
 
   if (canvas) {
@@ -929,6 +1067,9 @@ export function toggleBlackowlMap(ui: UI): void {
     ui.game?.blackworld?.setGpsTarget(null);
     drawMapCanvas();
     ui.notice('Marqueur GPS effacé.');
+  });
+  gpsTravelBtn?.addEventListener('click', () => {
+    if (ui.game?.blackworld?.travelToGps()) closeBwOverlay(ui, true);
   });
   layer.querySelectorAll<HTMLButtonElement>('[data-fast-travel]').forEach((btn) => {
     btn.onclick = () => {

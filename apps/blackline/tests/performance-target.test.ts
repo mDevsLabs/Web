@@ -15,7 +15,7 @@ test('la cible FPS est plafonnée à la fréquence réelle de l’écran', () =>
   assert.equal(targetFPS('playing', DEFAULT_SETTINGS, true, 60), 0);
 });
 
-test('le plancher de résolution reste à 75 % hors mode Performance explicite', () => {
+test('le plancher de résolution suit la règle AGENTS n°7 (75 % desktop / 70 % mobile / 50 % Performance)', () => {
   assert.equal(adaptiveFloor(false, 'ultra'), 0.75);
   assert.equal(adaptiveFloor(false, 'balanced'), 0.75);
   assert.equal(adaptiveFloor(true, 'auto'), 0.7);

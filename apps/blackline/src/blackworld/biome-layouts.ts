@@ -16,8 +16,10 @@
 import { clamp, seeded } from '../math.ts';
 import type { DistrictId, Prop, Vec2, Vec3 } from '../types.ts';
 import type { BuildingSpec } from './buildings-data.ts';
+import { getBusNetwork } from './bus-layout.ts';
 import type { TreeKind, TreePlacement } from './city-layout.ts';
 import { CITY_HALF, districtAt } from './districts.ts';
+import { getMetroNetwork } from './metro-layout.ts';
 import {
   ALPINE_POND_CENTER,
   FOREST_STREAM_WATER_Y,
@@ -29,9 +31,11 @@ import {
   terrainHeightAt,
   terrainNormalAt,
   terrainSurfaceAt,
+  TRANSIT_TERRAIN_PADS,
   waterLevelAt,
   ZOO_WATER_POOLS,
 } from './terrain.ts';
+import { getTramNetwork } from './tram-layout.ts';
 
 export type BiomePropKind =
   | 'wood_bridge'
@@ -249,6 +253,62 @@ export const ZOO_ENCLOSURES: readonly ZooEnclosureSpec[] = [
 ];
 
 let cachedBiomeLayouts: BiomeLayoutData | null = null;
+let cachedTransitNoTreeCircles: { x: number; z: number; rSq: number }[] | null = null;
+
+/**
+ * Retourne `true` si `(x, z)` empiète sur le gabarit dégagé (±14 m) des voies T3,
+ * routes B3, arrêts, gares/dépôts ou bouches de métro (empêche tout arbre/rocher dans les stations).
+ */
+function isInsideTransitClearance(x: number, z: number): boolean {
+  if (!cachedTransitNoTreeCircles) {
+    const list: { x: number; z: number; rSq: number }[] = [];
+    const push = (cx: number, cz: number, r: number) => {
+      list.push({ x: cx, z: cz, rSq: r * r });
+    };
+    const tram = getTramNetwork();
+    for (const track of [tram.lines.T3.outbound, tram.lines.T3.inbound, ...tram.lines.T3.depots.flatMap((dp) => dp.sidings.map((sd) => sd.track))]) {
+      for (const pt of track.points) {
+        if (Math.abs(pt.x) > 495 || Math.abs(pt.z) > 495) push(pt.x, pt.z, 14.5);
+      }
+    }
+    for (const st of tram.lines.T3.stops) push(st.x, st.z, 20);
+    for (const dp of tram.lines.T3.depots) {
+      for (let ox = -dp.w * 0.5; ox <= dp.w * 0.5; ox += 12) {
+        push(dp.x + ox, dp.z, 20);
+      }
+    }
+    const bus = getBusNetwork();
+    for (const route of [bus.routes.B3_outbound, bus.routes.B3_inbound]) {
+      for (const pt of route.points) {
+        if (Math.abs(pt.x) > 495 || Math.abs(pt.z) > 495) push(pt.x, pt.z, 14.5);
+      }
+    }
+    for (const st of bus.stops) {
+      if (st.lineId === 'B3') push(st.x, st.z, 20);
+    }
+    for (const st of bus.stations) {
+      if (Math.abs(st.x) > 495 || Math.abs(st.z) > 495) {
+        for (let oz = -st.d * 0.5; oz <= st.d * 0.5; oz += 12) {
+          push(st.x, st.z + oz, 20);
+        }
+      }
+    }
+    for (const pad of TRANSIT_TERRAIN_PADS) {
+      push(pad.x, pad.z, Math.hypot(pad.hw, pad.hd) + 4);
+    }
+    const metro = getMetroNetwork();
+    for (const c of metro.portalCutouts) {
+      if (Math.abs(c.x) > 480 || Math.abs(c.z) > 480) push(c.x, c.z, 13.5);
+    }
+    cachedTransitNoTreeCircles = list;
+  }
+  for (const c of cachedTransitNoTreeCircles) {
+    const dx = x - c.x;
+    const dz = z - c.z;
+    if (dx * dx + dz * dz < c.rSq) return true;
+  }
+  return false;
+}
 
 function pushBox(
   colliders: Prop[],
@@ -533,6 +593,7 @@ function buildForestFeatures(
     [742, 66],
   ];
   for (const [px, pz] of picnicSpots) {
+    if (isInsideTransitClearance(px, pz)) continue;
     const py = terrainHeightAt(px, pz);
     props.push({
       kind: 'picnic_table',
@@ -552,6 +613,7 @@ function buildForestFeatures(
     const zPos = -410 + i * 36;
     const xPos = i % 2 === 0 ? 526 : 692;
     if (Math.abs(xPos - forestStreamCenterX(zPos)) < 16) continue;
+    if (isInsideTransitClearance(xPos, zPos)) continue;
     const py = terrainHeightAt(xPos, zPos);
     props.push({
       kind: 'park_bench',
@@ -568,6 +630,7 @@ function buildForestFeatures(
   }
 
   for (const [sx, sz] of [[522, 8], [522, -202], [522, 202], [734, 42]]) {
+    if (isInsideTransitClearance(sx, sz)) continue;
     props.push({
       kind: 'trail_sign',
       x: sx,
@@ -588,6 +651,7 @@ function buildForestFeatures(
     if (Math.abs(rx - forestStreamCenterX(rz)) < 9) continue;
     if (Math.abs(rz) < 9 || Math.abs(rz - 210) < 8 || Math.abs(rz + 210) < 8) continue;
     if (buildings.some((b) => Math.abs(rx - b.x) < b.w && Math.abs(rz - b.z) < b.d)) continue;
+    if (isInsideTransitClearance(rx, rz)) continue;
     const ry = terrainHeightAt(rx, rz);
     const isLog = i % 3 === 0;
     const size = 1.2 + rand() * 2.1;
@@ -623,6 +687,7 @@ function buildForestFeatures(
     if ((Math.abs(z - 210) < 5.6 || Math.abs(z + 210) < 5.6) && x < 790) continue;
     if (Math.abs(Math.hypot(x - 665, z) - 165) < 5.2) continue;
     if (buildings.some((b) => Math.abs(x - b.x) < b.w * 0.72 + 4 && Math.abs(z - b.z) < b.d * 0.72 + 4)) continue;
+    if (isInsideTransitClearance(x, z)) continue;
 
     const surf = terrainSurfaceAt(x, z);
     const y = terrainHeightAt(x, z);
@@ -675,7 +740,8 @@ function buildForestFeatures(
   navAnchors.push(
     { x: 540, z: 0, tag: 'sidewalk' },
     { x: 590, z: 0, tag: 'sidewalk' },
-    { x: 675, z: 0, tag: 'sidewalk' },
+    // Berge Est, au-delà de la rampe du pont de l'Émeraude (x = 675 tombait sur son tablier).
+    { x: Math.round(forestStreamCenterX(0)) + 26, z: 0, tag: 'sidewalk' },
     { x: 745, z: 32, tag: 'building_door' },
     { x: 612, z: -210, tag: 'building_door' },
     { x: 640, z: 210, tag: 'sidewalk' }
@@ -848,6 +914,7 @@ function buildMountainFeatures(
     if (y > 41) continue;
     if (Math.abs(z - -8) < 12 && Math.abs(x - -665) < 140) continue; // Couloir libre sous le télésiège
     if (buildings.some((b) => Math.abs(x - b.x) < b.w * 0.75 + 4 && Math.abs(z - b.z) < b.d * 0.75 + 4)) continue;
+    if (isInsideTransitClearance(x, z)) continue;
     const n = terrainNormalAt(x, z);
     if (n.y < 0.76) continue;
     trees.push({
@@ -866,7 +933,7 @@ function buildMountainFeatures(
   for (let i = 0; i < 65; i++) {
     const rx = -835 + rand() * 320;
     const rz = -470 + rand() * 940;
-    if (terrainSurfaceAt(rx, rz) === 'sled_track') continue;
+    if (terrainSurfaceAt(rx, rz) === 'sled_track' || isInsideTransitClearance(rx, rz)) continue;
     const ry = terrainHeightAt(rx, rz);
     const s = 1.4 + rand() * 2.4;
     props.push({ kind: 'boulder', x: rx, y: ry, z: rz, w: s, h: s * 0.75, d: s, rotY: rand() * 6, district: 'montagnes_ouest' });
@@ -971,13 +1038,18 @@ function buildNorthLakeFeatures(
     navAnchors.push({ x: px, z: -512, tag: 'sidewalk' });
   });
 
-  // 2. Promenade littorale : bancs et lanternes le long de z = -508
+  // 2. Promenade littorale : bancs et lanternes le long de z = -509 (hors gabarit T3/Métro)
   for (let x = -440; x <= 440; x += 55) {
     if (PIER_XS.some((px) => Math.abs(x - px) < 12)) continue;
-    const py = terrainHeightAt(x, -509);
-    props.push({ kind: 'lantern_post', x, y: py, z: -509, w: 0.4, h: 3.1, d: 0.4, rotY: 0, district: 'lac_nord' });
-    props.push({ kind: 'park_bench', x: x + 10, y: py, z: -509, w: 2.0, h: 0.9, d: 0.7, rotY: 0, district: 'lac_nord' });
-    pushBox(colliders, 'bench', x + 10, py, -509, 1.8, 0.85, 0.7, 'lac_nord');
+    if (!isInsideTransitClearance(x, -509)) {
+      const py = terrainHeightAt(x, -509);
+      props.push({ kind: 'lantern_post', x, y: py, z: -509, w: 0.4, h: 3.1, d: 0.4, rotY: 0, district: 'lac_nord' });
+    }
+    if (!isInsideTransitClearance(x + 10, -509)) {
+      const pyB = terrainHeightAt(x + 10, -509);
+      props.push({ kind: 'park_bench', x: x + 10, y: pyB, z: -509, w: 2.0, h: 0.9, d: 0.7, rotY: 0, district: 'lac_nord' });
+      pushBox(colliders, 'bench', x + 10, pyB, -509, 1.8, 0.85, 0.7, 'lac_nord');
+    }
   }
 
   // 3. Deux Îles Visitables (Phare Pierre à l'Ouest + Pavillon Kiosque à l'Est)
@@ -1088,6 +1160,7 @@ function buildNorthLakeFeatures(
     if (buildings.some((b) => Math.abs(tx - b.x) < b.w * 0.72 + 3 && Math.abs(tz - b.z) < b.d * 0.72 + 3)) continue;
     if (PIER_XS.some((px) => Math.abs(tx - px) < 7 && tz < -510)) continue;
     if (Math.abs(tx - -214) < 7 && Math.abs(tz - -708) < 7) continue;
+    if (isInsideTransitClearance(tx, tz)) continue;
 
     const nearWater = y <= LAKE_WATER_Y + 0.55;
     const kind: TreeKind = nearWater
@@ -1129,12 +1202,12 @@ function buildSouthZooFeatures(
 } {
   const rand = seeded(9929);
 
-  // 1. Grande Arche d'entrée du Bio-Zoo Sud (x = 0, z = 510)
+  // 1. Grande Arche d'entrée du Bio-Zoo Sud (x = 0, z = 515 : dégagée des rails T3 z=504 et B3 z=528)
   props.push({
     kind: 'zoo_arch',
     x: 0,
     y: 0,
-    z: 510,
+    z: 515,
     w: 18,
     h: 7.4,
     d: 3.4,
@@ -1142,8 +1215,8 @@ function buildSouthZooFeatures(
     district: 'zoo_sud',
     label: 'GRAND BIO-ZOO DE BLACKOWL',
   });
-  pushBox(colliders, 'wall', -7.8, 0, 510, 2.2, 6.8, 2.8, 'zoo_sud');
-  pushBox(colliders, 'wall', 7.8, 0, 510, 2.2, 6.8, 2.8, 'zoo_sud');
+  pushBox(colliders, 'wall', -7.8, 0, 515, 2.2, 6.8, 2.8, 'zoo_sud');
+  pushBox(colliders, 'wall', 7.8, 0, 515, 2.2, 6.8, 2.8, 'zoo_sud');
 
   // 2. Clôtures, parois vitrées blindées & grande volière visitable
   const aviarySpec = ZOO_ENCLOSURES.find((e) => e.id === 'voliere')!;
@@ -1471,11 +1544,13 @@ function buildSouthZooFeatures(
     { x: 0, y: 0, z: 525 },
     { x: 465, y: 0, z: 525 },
     { x: 482, y: 0, z: 545 },
+    { x: 482, y: 0, z: 680 },
     { x: 482, y: 0, z: 816 },
     { x: 465, y: 0, z: 834 },
     { x: 0, y: 0, z: 834 },
     { x: -465, y: 0, z: 834 },
     { x: -482, y: 0, z: 816 },
+    { x: -482, y: 0, z: 680 },
     { x: -482, y: 0, z: 545 },
     { x: -465, y: 0, z: 525 },
   ];
@@ -1499,8 +1574,8 @@ function buildSouthZooFeatures(
   }
   const trainStations: ZooTrainStation[] = [
     { id: 'zoo-gare-centrale', name: 'GARE CENTRALE BIO-ZOO', x: 18, y: 0, z: 525, stopIndex: 0 },
-    { id: 'zoo-gare-savane', name: 'HALTE SAVANE & BANQUISE', x: -482, y: 0, z: 680, stopIndex: 7 },
-    { id: 'zoo-gare-lagon', name: 'GARE LAGON & VOLIÈRE', x: 0, y: 0, z: 834, stopIndex: 5 },
+    { id: 'zoo-gare-savane', name: 'HALTE SAVANE & BANQUISE', x: -482, y: 0, z: 680, stopIndex: 9 },
+    { id: 'zoo-gare-lagon', name: 'GARE LAGON & VOLIÈRE', x: 0, y: 0, z: 834, stopIndex: 6 },
     { id: 'zoo-gare-marais', name: 'HALTE MARAIS TROPICAL', x: 482, y: 0, z: 680, stopIndex: 3 },
   ];
   for (const st of trainStations) {
@@ -1546,6 +1621,7 @@ function buildSouthZooFeatures(
 
   // 6. Végétation thématique par enclos du Bio-Zoo & le long des allées
   const addZooPlant = (x: number, z: number, kind: TreeKind, scale: number) => {
+    if (isInsideTransitClearance(x, z)) return;
     const y = terrainHeightAt(x, z);
     if (waterLevelAt(x, z) !== null && kind !== 'reed') return;
     trees.push({

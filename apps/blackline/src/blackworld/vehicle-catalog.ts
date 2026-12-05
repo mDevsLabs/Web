@@ -303,5 +303,9 @@ export function normalizeGarageSlots(
   const s0 = typeof raw[0] === 'string' && owned.has(raw[0]) ? raw[0] : null;
   const s1 = typeof raw[1] === 'string' && owned.has(raw[1]) ? raw[1] : null;
   if (!s0 && !s1) return [validPersonal, null];
+  // Slot 0 vide mais slot 1 valide : on place le véhicule personnel par défaut
+  // en tête (ou on décale) pour ne pas laisser un emplacement vide alors qu'un
+  // véhicule valide est possédé.
+  if (!s0 && s1) return s1 === validPersonal ? [validPersonal, null] : [validPersonal, s1];
   return [s0, s1];
 }

@@ -89,7 +89,7 @@ export function FriendsScreen({
   } = useSWR<{ amis: Ami[] }>(
     ["wakies-friends", instance],
     () => api("/friends"),
-    { refreshInterval: WAKIES_POLL_MS, revalidateOnFocus: true }
+    { refreshInterval: WAKIES_POLL_MS, revalidateOnFocus: false }
   );
   const {
     data: annuaire,

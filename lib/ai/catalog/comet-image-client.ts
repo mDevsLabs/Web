@@ -23,8 +23,25 @@ import { isDevNoAiEnabled } from "@/lib/dev/preview";
 const COMET_BASE_URL = "https://api.cometapi.com";
 const FLUX_POLL_INTERVAL_MS = 2000;
 const FLUX_POLL_TIMEOUT_MS = 100_000;
-const FLUX_MIN_SIDE = 256;
+// FLUX.2 exige 512 px minimum par côté ; FLUX.1.1 accepte 256 px. On borne donc
+// à 512 pour que la même requête soit valide sur les deux générations.
+const FLUX_MIN_SIDE = 512;
 const FLUX_MAX_SIDE = 1440;
+
+// Ratios acceptés par les modèles FLUX qui refusent `width`/`height` (kontext,
+// fill, ultra…) et par `flux-3-image` (en plus de `resolution`).
+const FLUX_ASPECT_RATIOS = [
+  "1:1",
+  "16:9",
+  "9:16",
+  "4:3",
+  "3:4",
+  "3:2",
+  "2:3",
+] as const;
+
+// Résolutions acceptées par `flux-3-image` (qui n'accepte ni width/height seul) :
+// 768sq, 1k, 1.5k, 2k, 4k.
 
 export type CometImageResult = { b64_json?: string; url?: string };
 
@@ -87,6 +104,40 @@ function clampFluxSide(value: number): number {
   return Math.min(FLUX_MAX_SIDE, Math.max(FLUX_MIN_SIDE, rounded));
 }
 
+/** Ratio FLUX le plus proche du rapport largeur/hauteur demandé. */
+export function nearestFluxAspectRatio(width: number, height: number): string {
+  const target = height > 0 ? width / height : 1;
+  let best: string = FLUX_ASPECT_RATIOS[0];
+  let bestDiff = Number.POSITIVE_INFINITY;
+  for (const ratio of FLUX_ASPECT_RATIOS) {
+    const [w, h] = ratio.split(":").map(Number);
+    const diff = Math.abs(w / h - target);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      best = ratio;
+    }
+  }
+  return best;
+}
+
+/** Résolution FLUX (en mégapixels) la plus proche pour `flux-3-image`. */
+export function nearestFluxResolution(width: number, height: number): string {
+  const megapixels = (width * height) / 1_000_000;
+  if (megapixels < 0.7) {
+    return "768sq";
+  }
+  if (megapixels < 1.25) {
+    return "1k";
+  }
+  if (megapixels < 1.8) {
+    return "1.5k";
+  }
+  if (megapixels < 3) {
+    return "2k";
+  }
+  return "4k";
+}
+
 /** gpt-image n'accepte que trois formats : on prend le plus proche du ratio. */
 export function nearestGptImageSize(width: number, height: number): string {
   if (width > height * 1.2) {
@@ -113,72 +164,125 @@ async function generateFlux(
     Authorization: `Bearer ${params.apiKey}`,
     "Content-Type": "application/json",
   };
-  const body = {
-    height: clampFluxSide(params.height),
-    prompt: params.prompt,
-    width: clampFluxSide(params.width),
-  };
+  const width = clampFluxSide(params.width);
+  const height = clampFluxSide(params.height);
+  // Variantes de corps, de la plus compatible à la plus spécifique. Certains
+  // modèles FLUX refusent `width`/`height` et n'acceptent que `aspect_ratio`
+  // (kontext, fill, ultra) ou `resolution` (`flux-3-image`) : envoyer les
+  // dimensions à ces modèles renvoie un 400 « does not support width/height »
+  // que l'ancien code prenait pour un mauvais nom d'appel — d'où le message
+  // « Le fournisseur d'images a renvoyé une erreur ».
+  const bodyVariants: Record<string, unknown>[] = [
+    { height, prompt: params.prompt, width },
+    {
+      aspect_ratio: nearestFluxAspectRatio(params.width, params.height),
+      prompt: params.prompt,
+    },
+    {
+      aspect_ratio: nearestFluxAspectRatio(params.width, params.height),
+      prompt: params.prompt,
+      resolution: nearestFluxResolution(params.width, params.height),
+    },
+  ];
 
   let lastStatus = 502;
   let lastBody = "";
   for (const name of fluxCallCandidates(params.modelId)) {
-    const submit = await doFetch(`${COMET_BASE_URL}/flux/v1/${name}`, {
-      body: JSON.stringify(body),
-      headers,
-      method: "POST",
-      signal: params.signal,
-    });
-    if (!submit.ok) {
-      lastStatus = submit.status;
-      lastBody = await readError(submit);
-      // Mauvais nom d'appel : on tente le candidat suivant.
-      if ([400, 404, 503].includes(submit.status)) {
+    let taskId: string | undefined;
+    let nameNotFound = false;
+    for (const body of bodyVariants) {
+      const submit = await doFetch(`${COMET_BASE_URL}/flux/v1/${name}`, {
+        body: JSON.stringify(body),
+        headers,
+        method: "POST",
+        signal: params.signal,
+      });
+      if (submit.ok) {
+        const task = (await submit.json().catch(() => null)) as {
+          id?: string;
+        } | null;
+        if (task?.id) {
+          taskId = task.id;
+          break;
+        }
+        lastStatus = 502;
+        lastBody = "Réponse CometAPI sans identifiant de tâche.";
         continue;
       }
-      break;
-    }
-
-    const task = (await submit.json().catch(() => null)) as {
-      id?: string;
-    } | null;
-    if (!task?.id) {
-      throw new CometImageError(
-        "Réponse CometAPI sans identifiant de tâche.",
-        502
-      );
-    }
-
-    const deadline = Date.now() + FLUX_POLL_TIMEOUT_MS;
-    const interval = params.pollIntervalMs ?? FLUX_POLL_INTERVAL_MS;
-    while (Date.now() < deadline) {
-      await new Promise((resolve) => setTimeout(resolve, interval));
-      const poll = await doFetch(
-        `${COMET_BASE_URL}/flux/v1/get_result?id=${encodeURIComponent(task.id)}`,
-        { headers, signal: params.signal }
-      );
-      if (!poll.ok) {
-        throw new CometImageError(await readError(poll), poll.status);
-      }
-      const state = (await poll.json().catch(() => null)) as {
-        result?: { sample?: string };
-        status?: string;
-      } | null;
-      if (state?.status === "Ready") {
-        const url = state.result?.sample;
-        if (!url) {
-          throw new CometImageError("Aucune image retournée.", 502);
-        }
-        return { url };
-      }
+      lastStatus = submit.status;
+      lastBody = await readError(submit);
+      const message = lastBody.toLowerCase();
+      // Corps refusé par ce modèle : on essaie la variante suivante (même nom).
       if (
-        ["Error", "Failed", "Content Moderated", "Request Moderated"].includes(
-          state?.status ?? ""
+        submit.status === 400 &&
+        /aspect_ratio|resolution|does not support width\/height|must be between/.test(
+          message
         )
       ) {
-        throw new CometImageError(`Génération refusée : ${state?.status}`, 422);
+        continue;
       }
+      // Nom d'appel inconnu ou indisponible : on tente le candidat suivant.
+      if (
+        submit.status === 404 ||
+        submit.status === 503 ||
+        (submit.status === 400 &&
+          /invalid url|model_not_found|not found/.test(message))
+      ) {
+        nameNotFound = true;
+        break;
+      }
+      // Toute autre erreur amont est remontée telle quelle.
+      throw new CometImageError(
+        lastBody || "Modèle FLUX indisponible.",
+        submit.status
+      );
     }
-    throw new CometImageError("Délai de génération dépassé.", 504);
+
+    if (taskId) {
+      const deadline = Date.now() + FLUX_POLL_TIMEOUT_MS;
+      const interval = params.pollIntervalMs ?? FLUX_POLL_INTERVAL_MS;
+      while (Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, interval));
+        const poll = await doFetch(
+          `${COMET_BASE_URL}/flux/v1/get_result?id=${encodeURIComponent(taskId)}`,
+          { headers, signal: params.signal }
+        );
+        if (!poll.ok) {
+          throw new CometImageError(await readError(poll), poll.status);
+        }
+        const state = (await poll.json().catch(() => null)) as {
+          result?: { sample?: string };
+          status?: string;
+        } | null;
+        if (state?.status === "Ready") {
+          const url = state.result?.sample;
+          if (!url) {
+            throw new CometImageError("Aucune image retournée.", 502);
+          }
+          return { url };
+        }
+        if (
+          [
+            "Error",
+            "Failed",
+            "Content Moderated",
+            "Request Moderated",
+          ].includes(state?.status ?? "")
+        ) {
+          throw new CometImageError(
+            `Génération refusée : ${state?.status}`,
+            422
+          );
+        }
+      }
+      throw new CometImageError("Délai de génération dépassé.", 504);
+    }
+
+    // Toutes les variantes de corps ont échoué sans que ce soit un problème de
+    // nom : inutile d'essayer les autres candidats.
+    if (!nameNotFound) {
+      break;
+    }
   }
   throw new CometImageError(
     lastBody || "Modèle FLUX indisponible.",

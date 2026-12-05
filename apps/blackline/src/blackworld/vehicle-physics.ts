@@ -339,6 +339,8 @@ function blocksVehicle(b: Box, s: VehicleState, spec: VehicleSpec): boolean {
   if (b.solid === false) return false;
   const bottom = b.y ?? 0;
   const top = bottom + b.h;
+  // Une dalle basse franchissable (topWalkable) ne bloque pas le véhicule.
+  if (b.topWalkable && top <= s.y + STEP_HEIGHT) return false;
   return top > s.y + STEP_HEIGHT && bottom < s.y + spec.height;
 }
 
@@ -382,11 +384,14 @@ export function resolveVehicleCollisions(s: VehicleState, spec: VehicleSpec, box
           nz = dz / dist;
           depth = r - dist;
         }
+        // Levier du point de contact dans le repère du centre AVANT déplacement :
+        // le calculer après `s.x += …` mélangeait position pré/post et pouvait
+        // inverser le couple sur un impact frontal.
+        const ox = px - s.x;
+        const oz = pz - s.z;
         s.x += nx * depth;
         s.z += nz * depth;
         moved = true;
-        const ox = px - s.x + nx * depth;
-        const oz = pz - s.z + nz * depth;
         const vn = s.vx * nx + s.vz * nz;
         if (vn < 0) {
           const j = -(1 + spec.restitution) * vn;

@@ -236,7 +236,10 @@ export function createLakeWaterMaterial(): T.ShaderMaterial {
   return new T.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    side: T.DoubleSide,
+    // `FrontSide` : le plan d'eau (PlaneGeometry rotateX(-π/2), face avant vers +Y)
+    // n'est rendu que vu du dessus. Vu de dessous (cabine de métro sous le Grand Lac
+    // Boréal), il est culled → plus de « nappe d'eau » visible depuis le souterrain.
+    side: T.FrontSide,
     uniforms: {
       uTime: WATER_UNIFORMS.uTime,
       uDayFactor: WATER_UNIFORMS.uDayFactor,

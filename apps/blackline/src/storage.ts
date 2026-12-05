@@ -153,4 +153,18 @@ export function flushProfileSave(){if(timer!==undefined)clearTimeout(timer);time
 export function resetProfileSave(profile:Profile){flushProfileSave();try{clearVault(localStorage,'blackline-profile-v1');}catch{}return saveProfile(profile);}
 export function exportSave(profile:Profile,settings:Settings){return JSON.stringify({game:'BLACKLINE',version:'2.0.0',exportedAt:new Date().toISOString(),profile:normalizeProfile(profile),settings:normalizeSettings(settings)},null,2);}
 export function importSave(text:string,mobile=false){if(text.length>1_000_000)throw new Error('Fichier trop volumineux.');const value=JSON.parse(text);if(value?.game!=='BLACKLINE'||!value.profile||typeof value.profile!=='object'||Array.isArray(value.profile)||(value.settings!==undefined&&(!value.settings||typeof value.settings!=='object'||Array.isArray(value.settings))))throw new Error('Sauvegarde BLACKLINE invalide.');return {profile:normalizeProfile(value.profile),settings:normalizeSettings(value.settings,mobile)};}
-if(typeof window!=='undefined'){window.addEventListener('pagehide',flushProfileSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)flushProfileSave();});}
+let storageListenersInstalled=false;
+/**
+ * Pose (une seule fois) les écouteurs de vidage de la sauvegarde.
+ *
+ * Ils étaient posés au chargement du module et vivaient toute la durée de la
+ * page hôte, déclenchant `flushProfileSave` sur des événements étrangers au
+ * jeu. L'installeur est désormais appelé par le montage (`mountBlackline`) et
+ * reste idempotent : un second montage ne double pas les écouteurs.
+ */
+export function installStorageFlushListeners(){
+  if(storageListenersInstalled||typeof window==='undefined')return;
+  storageListenersInstalled=true;
+  window.addEventListener('pagehide',flushProfileSave);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)flushProfileSave();});
+}

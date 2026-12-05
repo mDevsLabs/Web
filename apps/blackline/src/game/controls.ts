@@ -67,24 +67,24 @@ export function bindInput(this:Game,canvas:HTMLCanvasElement):void{
         if(mapKey&&this.config.mode==='blackworld'){this.hooks.event('bw-toggle-map',{});return;}
         if(missionsKey&&this.config.mode==='blackworld'){this.hooks.event('bw-toggle-missions',{});return;}
         if(ev.code==='KeyT'&&this.config.mode==='blackworld'){this.audio.ui();this.hooks.event('bw-toggle-phone',{});return;}
-        // Commandes dédiées du pupitre conducteur / passager du Tramway T1
-        if(this.blackworld?.trams.isPlayerInTram){
+        // Commandes dédiées du pupitre conducteur / passager du Tramway (T1/T2/T3) et du Métro (M1/M2/M3)
+        if(this.blackworld?.trams.isPlayerInTram||this.blackworld?.metro.isPlayerInMetro){
+          const rail=this.blackworld.metro.isPlayerInMetro?this.blackworld.metro:this.blackworld.trams;
           if(matches(ev.code,'interact',binds)){this.interactContext();return;}
-          if(ev.code==='KeyC'){this.blackworld.trams.handleAction('camera');return;}
-          if(this.blackworld.trams.isPlayerDriving){
-            // Z/S sont lus en continu dans tram-controller.ts (conduite unifiée avec le bus)
+          if(ev.code==='KeyC'){rail.handleAction('camera');return;}
+          if(rail.isPlayerDriving){
             if(matches(ev.code,'forward',binds)||matches(ev.code,'back',binds))return;
-            if(matches(ev.code,'jump',binds)){this.blackworld.trams.handleAction('emergency');return;}
-            if(ev.code==='KeyG'){this.blackworld.trams.handleAction('bell');return;}
-            if(ev.code==='KeyH'){this.blackworld.trams.handleAction('horn');return;}
-            if(ev.code==='KeyO'){this.blackworld.trams.handleAction('doors_auto');return;}
-            if(ev.code==='KeyK'){this.blackworld.trams.handleAction('doors_left');return;}
-            if(ev.code==='KeyL'){this.blackworld.trams.handleAction('doors_right');return;}
-            if(ev.code==='KeyR'){this.blackworld.trams.handleAction('reverser');return;}
-            if(ev.code==='KeyF'){this.blackworld.trams.handleAction('headlights');return;}
-            if(ev.code==='KeyN'){this.blackworld.trams.handleAction('announce');return;}
-            if(ev.code==='KeyB'){this.blackworld.trams.handleAction('wipers');return;}
-            if(ev.code==='KeyX'||ev.code==='KeyQ'){this.blackworld.trams.handleAction('toggle_switch');return;}
+            if(matches(ev.code,'jump',binds)){rail.handleAction('emergency');return;}
+            if(ev.code==='KeyG'){rail.handleAction('bell');return;}
+            if(ev.code==='KeyH'){rail.handleAction('horn');return;}
+            if(ev.code==='KeyO'){rail.handleAction('doors_auto');return;}
+            if(ev.code==='KeyK'){rail.handleAction('doors_left');return;}
+            if(ev.code==='KeyL'){rail.handleAction('doors_right');return;}
+            if(ev.code==='KeyR'){rail.handleAction('reverser');return;}
+            if(ev.code==='KeyF'){rail.handleAction('headlights');return;}
+            if(ev.code==='KeyN'){rail.handleAction('announce');return;}
+            if(ev.code==='KeyB'){rail.handleAction('wipers');return;}
+            if(ev.code==='KeyX'||ev.code==='KeyQ'){rail.handleAction('toggle_switch');return;}
           }
           return;
         }
@@ -137,7 +137,7 @@ export function bindInput(this:Game,canvas:HTMLCanvasElement):void{
             this.crouchToggled=true;this.sprintToggle=false;
           }
         }
-        for(let i=0;i<5;i++)if(matches(ev.code,('weapon'+(i+1)) as 'weapon1',binds))this.selectSlot(i);
+        for(let i=0;i<6;i++)if(matches(ev.code,('weapon'+(i+1)) as 'weapon1',binds))this.selectSlot(i);
         if(matches(ev.code,'heal',binds))this.useMedkit();
         if(matches(ev.code,'fullscreen',binds))this.fullscreen();
       }
@@ -160,13 +160,13 @@ export function bindInput(this:Game,canvas:HTMLCanvasElement):void{
       }
     }) as EventListener);
     this.listen(window,'blur',()=>{if(this.state==='playing'||this.state==='dead')this.pause();});
-    this.listen(document,'visibilitychange',()=>{if(document.hidden){if(this.state==='playing'||this.state==='dead')this.pause();suspendFrame.call(this);}else {this.lastFrame=performance.now();this.fpsTime=0;this.frames=0;this.invalidate();}});
+    this.listen(document,'visibilitychange',()=>{if(document.hidden){if(this.state==='playing'||this.state==='dead')this.pause();this.audio.suspend?.();suspendFrame.call(this);}else {this.lastFrame=performance.now();this.fpsTime=0;this.frames=0;this.invalidate();}});
     this.listen(window,'resize',()=>this.resize());
     if(window.visualViewport)this.listen(window.visualViewport,'resize',()=>this.resize());
     this.listen(window,'orientationchange',()=>{this.touch.reset();this.resize();if(this.state==='playing'||this.state==='dead')this.pause();});
     this.listen(canvas,'webglcontextlost',ev=>{ev.preventDefault();this.pause();this.hooks.event('notice',{text:'Le contexte graphique a été perdu. Rechargez le Site pour reprendre.'});});
   }
-export function lookMouse(this:Game,dx:number,dy:number):void{if(this.blackworld?.trams.isPlayerInTram){this.blackworld.trams.applyLook(dx,dy);return;}if(this.blackworld?.buses.isPlayerInBus){this.blackworld.buses.applyLook(dx,dy);return;}if(this.blackworld?.trucks.isPlayerInTruck){this.blackworld.trucks.applyLook(dx,dy);return;}const scale=aimSensitivity(this.camera.fov,this.settings.fov)*(this.aimDown?(this.settings.adsSensitivity??1):1);this.mouseX=dx;this.mouseY=dy;this.player.yaw-=dx*.002*this.settings.sensitivity*scale;this.player.pitch=clamp(this.player.pitch-dy*.002*this.settings.sensitivity*scale*(this.settings.invertY?-1:1),-1.48,1.48);}
+export function lookMouse(this:Game,dx:number,dy:number):void{if(this.blackworld?.trams.isPlayerInTram){this.blackworld.trams.applyLook(dx,dy);return;}if(this.blackworld?.metro.isPlayerInMetro){this.blackworld.metro.applyLook(dx,dy);return;}if(this.blackworld?.buses.isPlayerInBus){this.blackworld.buses.applyLook(dx,dy);return;}if(this.blackworld?.trucks.isPlayerInTruck){this.blackworld.trucks.applyLook(dx,dy);return;}const scale=aimSensitivity(this.camera.fov,this.settings.fov)*(this.aimDown?(this.settings.adsSensitivity??1):1);this.mouseX=dx;this.mouseY=dy;this.player.yaw-=dx*.002*this.settings.sensitivity*scale;this.player.pitch=clamp(this.player.pitch-dy*.002*this.settings.sensitivity*scale*(this.settings.invertY?-1:1),-1.48,1.48);}
 export function pointerLockChanged(this:Game,locked:boolean):void{
     const wasLocked=this.locked;this.locked=locked;if(this.mobile)return;
     if(locked&&this.state!=='playing'&&this.state!=='dead'){this.locked=false;if(typeof document!=='undefined')document.exitPointerLock?.();return;}
@@ -196,11 +196,11 @@ export function lockMouse(this:Game):void{
     try{const result=this.renderer.domElement.requestPointerLock();if(result&&typeof result.catch==='function')result.catch(()=>this.enableFallback());}
     catch{this.enableFallback();}
   }
-export function pause(this:Game,unlock=true,silent=false):void{if(this.state==='menu'||this.state==='ending')return;this.silentPause=silent;this.keys.clear();this.crouchHoldStart=null;this.sprintToggle=false;this.isSprinting=false;this.mouseDown=false;this.aimDown=false;this.jumpBuffer=0;this.fireBuffer=0;this.fallbackPointer=null;this.setState('paused');if(unlock&&this.locked)document.exitPointerLock();}
+export function pause(this:Game,unlock=true,silent=false):void{if(this.state==='menu'||this.state==='ending')return;this.silentPause=silent;this.keys.clear();this.crouchHoldStart=null;this.sprintToggle=false;this.isSprinting=false;this.mouseDown=false;this.aimDown=false;this.jumpBuffer=0;this.fireBuffer=0;this.fallbackPointer=null;this.audio.suspend?.();this.setState('paused');if(unlock&&this.locked)document.exitPointerLock();}
 export function resume(this:Game):void{if(this.state!=='paused'||landscapeBlocked(this.mobile))return;this.silentPause=false;this.touch.reset();this.lastFrame=performance.now();this.setState(this.player.alive?'playing':'dead');try{this.audio.init();}catch{this.hooks.event('notice',{text:'Audio indisponible : la partie continue sans son.'});}if(!this.mobile)this.lockMouse();}
-export function menu(this:Game):void{this.silentPause=false;this.setState('menu');if(this.locked)document.exitPointerLock();this.clearActors();this.world.setObjectivesVisible(false);this.keys.clear();this.mouseDown=false;this.aimDown=false;this.camera.fov=this.settings.fov;this.camera.updateProjectionMatrix();}
+export function menu(this:Game):void{this.silentPause=false;this.audio.suspend?.();this.setState('menu');if(this.locked)document.exitPointerLock();this.clearActors();this.world.setObjectivesVisible(false);this.keys.clear();this.mouseDown=false;this.aimDown=false;this.camera.fov=this.settings.fov;this.camera.updateProjectionMatrix();}
 export function fullscreen(this:Game):void{if(document.fullscreenElement)void document.exitFullscreen();else if(typeof root().requestFullscreen==='function')void root().requestFullscreen().catch(()=>this.hooks.event('notice',{text:'Le plein écran est indisponible dans cet affichage.'}));else this.hooks.event('notice',{text:'Le plein écran n’est pas disponible dans ce navigateur. Le jeu reste accessible en paysage.'});}
-export function lookTouch(this:Game,dx:number,dy:number):void{if(this.state!=='playing')return;if(this.blackworld?.trams.isPlayerInTram){this.blackworld.trams.applyLook(dx*1.4,dy*1.4);return;}if(this.blackworld?.buses.isPlayerInBus){this.blackworld.buses.applyLook(dx*1.4,dy*1.4);return;}if(this.blackworld?.trucks.isPlayerInTruck){this.blackworld.trucks.applyLook(dx*1.4,dy*1.4);return;}const assist=this.settings.mobileAimAssist!==false&&crosshairEnemy.call(this,.15)? .6:1;const aim=aimSensitivity(this.camera.fov,this.settings.fov)*assist*(this.aimDown?(this.settings.adsSensitivity??1):1),angles=lookAngles(this.player.yaw,this.player.pitch,dx,dy,this.settings.touchSensitivity,this.settings.invertY,aim);this.player.yaw=angles.yaw;this.player.pitch=angles.pitch;this.mouseX=dx;this.mouseY=dy;}
+export function lookTouch(this:Game,dx:number,dy:number):void{if(this.state!=='playing')return;if(this.blackworld?.trams.isPlayerInTram){this.blackworld.trams.applyLook(dx*1.4,dy*1.4);return;}if(this.blackworld?.metro.isPlayerInMetro){this.blackworld.metro.applyLook(dx*1.4,dy*1.4);return;}if(this.blackworld?.buses.isPlayerInBus){this.blackworld.buses.applyLook(dx*1.4,dy*1.4);return;}if(this.blackworld?.trucks.isPlayerInTruck){this.blackworld.trucks.applyLook(dx*1.4,dy*1.4);return;}const assist=this.settings.mobileAimAssist!==false&&crosshairEnemy.call(this,.15)? .6:1;const aim=aimSensitivity(this.camera.fov,this.settings.fov)*assist*(this.aimDown?(this.settings.adsSensitivity??1):1),angles=lookAngles(this.player.yaw,this.player.pitch,dx,dy,this.settings.touchSensitivity,this.settings.invertY,aim);this.player.yaw=angles.yaw;this.player.pitch=angles.pitch;this.mouseX=dx;this.mouseY=dy;}
 export function touchAction(this:Game,action:TouchAction):void{
     if(action==='pause'){this.pause();return;}if(action==='bw-map'&&(this.state==='playing'||this.state==='dead')){if(this.config.mode==='blackworld'){this.touch.reset();this.hooks.event('bw-toggle-map',{});}return;}if(action==='bw-missions'&&(this.state==='playing'||this.state==='dead')){if(this.config.mode==='blackworld'){this.touch.reset();this.hooks.event('bw-toggle-missions',{});}return;}if(action==='bw-phone'&&(this.state==='playing'||this.state==='dead')){if(this.config.mode==='blackworld'){this.touch.reset();this.hooks.event('bw-toggle-phone',{});}return;}if(action==='score'&&(this.state==='playing'||this.state==='dead')){this.touch.scoreboard=!this.touch.scoreboard;return;}if(this.state!=='playing'||!this.player.alive)return;
     if(action==='drive-horn'){if(this.blackworld?.vehicles.active){const v=this.blackworld.vehicles.hud();this.audio.horn?.(2,v?.label==='CAMION'||v?.label==='BUS');}return;}

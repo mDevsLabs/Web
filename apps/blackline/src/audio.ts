@@ -48,6 +48,14 @@ export class GameAudio {
   private birdCooldown=0;
   private truckEngOsc:OscillatorNode|null=null;private truckEngSub:OscillatorNode|null=null;private truckEngFilter:BiquadFilterNode|null=null;private truckEngGain:GainNode|null=null;
   private truckReverseNextBeep=0;
+  /** Timers de séquences différées (bips, scans) : annulés au démontage. */
+  private timers=new Set<ReturnType<typeof setTimeout>>();
+  /** Suspend le contexte audio (pause, menu, arrière-plan) sans le fermer. */
+  suspend(){if(this.context&&this.context.state==='running')void this.context.suspend();}
+  /** Reprend le contexte audio après une suspension. */
+  resume(){if(this.context&&this.context.state==='suspended')void this.context.resume();}
+  /** Programmes un effet différé dont l'identifiant est suivi pour annulation. */
+  private later(fn:()=>void,ms:number){const id=setTimeout(()=>{this.timers.delete(id);fn();},ms);this.timers.add(id);}
   init(){if(!this.context){this.context=new AudioContext();this.master=this.context.createGain();this.master.gain.value=this.volume;this.master.connect(this.context.destination);const n=this.context.createBuffer(1,this.context.sampleRate,this.context.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.noise=n;}if(this.context.state==='suspended')void this.context.resume();}
   setVolume(v:number){this.volume=v;if(this.master)this.master.gain.setTargetAtTime(v,this.context!.currentTime,.05);}
   tone(freq:number,duration=.1,type:OscillatorType='sine',gain=.15){if(!this.context||!this.master)return;const c=this.context,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(this.master);o.start(t);o.stop(t+duration);}
@@ -280,7 +288,7 @@ export class GameAudio {
     this.burst(.28,opening?1350:1050,.055*att);
     if(!opening){
       this.tone(1120,.09,'sine',.055*att);
-      setTimeout(()=>this.tone(1120,.09,'sine',.055*att),130);
+      this.later(()=>this.tone(1120,.09,'sine',.055*att),130);
     }
   }
   /** Souffle pneumatique de la suspension à air lors de l'agenouillement PMR. */
@@ -291,7 +299,7 @@ export class GameAudio {
   /** Timbre caractéristique « Arrêt demandé » à bord du bus. */
   busStopRequest(){
     this.tone(880,.13,'sine',.065);
-    setTimeout(()=>this.tone(660,.18,'sine',.055),140);
+    this.later(()=>this.tone(660,.18,'sine',.055),140);
   }
   /** Tic-tac discret du relais de clignotant en cabine. */
   busIndicatorTick(on:boolean){
@@ -342,7 +350,7 @@ export class GameAudio {
   parcelDeliver(){
     if(!this.context||!this.master)return;
     this.tone(1046.5,.09,'sine',.08);
-    setTimeout(()=>this.tone(1318.5,.14,'sine',.09),95);
+    this.later(()=>this.tone(1318.5,.14,'sine',.09),95);
   }
   /** Moteur diesel porteur 7,5 t et bip de recul intermittent. */
   updateTruck(o:{active:boolean;speed:number;throttle:number;braking:boolean;reverse:boolean;cargoMoving:boolean;interior:boolean}){
@@ -492,6 +500,7 @@ export class GameAudio {
    * pour qu'un `init()` ultérieur le rouvre proprement.
    */
   dispose(){
+    for(const id of this.timers)clearTimeout(id);this.timers.clear();
     try{this.windSrc?.stop();this.waterSrc?.stop();this.sledSrc?.stop();this.engOsc?.stop();this.engSub?.stop();this.skidSrc?.stop();this.smokeSrc?.stop();this.tramInvOsc?.stop();this.tramInvHarm?.stop();this.tramRollSrc?.stop();this.tramSquealOsc?.stop();this.busEngOsc?.stop();this.busEngSub?.stop();this.busRollSrc?.stop();this.truckEngOsc?.stop();this.truckEngSub?.stop();}catch{/* déjà arrêté */}
     this.sledSrc=null;this.sledFilter=null;this.sledGain=null;
     this.tramInvOsc=null;this.tramInvHarm=null;this.tramInvGain=null;this.tramRollSrc=null;this.tramRollFilter=null;this.tramRollGain=null;this.tramSquealOsc=null;this.tramSquealGain=null;

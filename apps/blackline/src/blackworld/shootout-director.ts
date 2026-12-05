@@ -36,6 +36,18 @@ export interface ActiveShootoutEvent {
   targetIds: number[];
   progress: number;
   holdSeconds: number;
+  /** Durée de maintien requise dans la zone (ex. 8 s pour Largage contesté). */
+  holdTargetSeconds: number;
+  /** Vrai si un hostile conteste actuellement le périmètre de capture. */
+  zoneContested?: boolean;
+  /** Cible prioritaire désignée lors d'un évènement `bounty`. */
+  bossTargetId?: number;
+  bossLabel?: string;
+  /** Citoyens désignés à protéger lors d'un évènement `protect_citizens`. */
+  protectedIds: number[];
+  protectedAlive: number;
+  protectedInitial: number;
+  statusDetail?: string;
   rewardBw: number;
   rewardXp: number;
   bonusText: string;
@@ -59,6 +71,7 @@ const EVENT_TEMPLATES: {
   color: number;
   duration: number;
   targetCount: number;
+  holdTargetSeconds: number;
   rewardBw: number;
   rewardXp: number;
   bonusText: string;
@@ -67,50 +80,54 @@ const EVENT_TEMPLATES: {
   {
     kind: 'ambush',
     title: 'EMBUSCADE DE SECTEUR',
-    description: 'Neutralisez les hostiles engagés dans la fusillade.',
+    description: 'Déjouez le contournement tactique des hostiles à couvert.',
     color: 0xff7b42,
     duration: 65,
     targetCount: 3,
+    holdTargetSeconds: 0,
     rewardBw: 145,
     rewardXp: 320,
-    bonusText: 'Bonus +55 BW : 1 tir à la tête pendant l’évènement',
+    bonusText: 'Bonus +55 BW : 1 tir à la tête pendant l’embuscade',
     bonusBw: 55,
   },
   {
     kind: 'protect_citizens',
-    title: 'DÉFENSE DES CITOYENS',
-    description: 'Repoussez les escouades hostiles dispersées dans le quartier.',
+    title: 'ESCORTE & PROTECTION CIVILE',
+    description: 'Protégez les habitants désignés avec les secouristes et repoussez les assaillants.',
     color: 0x6ce8a8,
-    duration: 70,
+    duration: 75,
     targetCount: 3,
-    rewardBw: 165,
-    rewardXp: 360,
-    bonusText: 'Bonus +60 BW : 1 tir à la tête de précision',
-    bonusBw: 60,
+    holdTargetSeconds: 0,
+    rewardBw: 175,
+    rewardXp: 380,
+    bonusText: 'Bonus +75 BW : tous les civils protégés indemnes (ou tir tête)',
+    bonusBw: 75,
   },
   {
     kind: 'bounty',
-    title: 'PRIME SUR CIBLE HOSTILE',
-    description: 'Éliminez le commando de faction dispersé dans l’affrontement.',
+    title: 'PRIME SUR CIBLE PRIORITAIRE',
+    description: 'Éliminez le chef blindé de faction et dispersez sa garde rapprochée.',
     color: 0xf0c954,
-    duration: 60,
+    duration: 65,
     targetCount: 3,
-    rewardBw: 155,
-    rewardXp: 340,
-    bonusText: 'Bonus +60 BW : élimination par tir à la tête',
-    bonusBw: 60,
+    holdTargetSeconds: 0,
+    rewardBw: 180,
+    rewardXp: 390,
+    bonusText: 'Bonus +70 BW : élimination du chef par tir à la tête',
+    bonusBw: 70,
   },
   {
     kind: 'supply_drop',
-    title: 'ACCROCHAGE DE SECTEUR',
-    description: 'Neutralisez les opposants engagés à travers le secteur (3 éliminations).',
+    title: 'LARGAGE TACTIQUE CONTESTÉ',
+    description: 'Maintenez la zone de caisse 8 s sans hostile (ou neutralisez l’escouade).',
     color: 0xc29eff,
-    duration: 70,
+    duration: 75,
     targetCount: 3,
-    rewardBw: 150,
-    rewardXp: 320,
-    bonusText: 'Bonus +50 BW : 1 tir à la tête pendant l’affrontement',
-    bonusBw: 50,
+    holdTargetSeconds: 8,
+    rewardBw: 165,
+    rewardXp: 350,
+    bonusText: 'Bonus +65 BW : sécuriser la caisse sans perte de temps',
+    bonusBw: 65,
   },
 ];
 
@@ -162,6 +179,10 @@ export class ShootoutDirector {
       progress: 0,
       targetIds: [],
       holdSeconds: 0,
+      holdTargetSeconds: tpl.holdTargetSeconds,
+      protectedIds: [],
+      protectedAlive: 0,
+      protectedInitial: 0,
       rewardBw: scaleReward(Math.round((tpl.rewardBw * dangerMult) / 5) * 5, this.difficulty),
       rewardXp: scaleReward(Math.round((tpl.rewardXp * dangerMult) / 10) * 10, this.difficulty, 10),
       bonusText: tpl.bonusText,
@@ -191,20 +212,67 @@ export class ShootoutDirector {
       const distance = Math.hypot(victim.x - ev.position.x, victim.z - ev.position.z);
       if (distance > 24) return null;
     }
-    if (headshot && byPlayer) ev.bonusDone = true;
+    if (headshot && byPlayer) {
+      if (ev.kind !== 'bounty' || !ev.bossTargetId || victim.id === ev.bossTargetId) {
+        ev.bonusDone = true;
+      }
+    }
     ev.progress = Math.min(ev.targetCount, ev.progress + 1);
+    // `protect_citizens` : sans civil désigné (protectedInitial === 0), le
+    // bonus est réputé acquis à la neutralisation de l'escouade.
+    if (ev.kind === 'protect_citizens' && (ev.protectedInitial === 0 || ev.protectedAlive >= ev.protectedInitial)) {
+      if (ev.progress >= ev.targetCount) ev.bonusDone = true;
+    }
     if (ev.progress >= ev.targetCount) {
       return this.resolve(true);
     }
     return null;
   }
 
-  /** Avance le chronomètre de l'évènement à chaque tick physique. */
-  step(dt: number, _playerPos: Vec3): ShootoutOutcome | null {
+  /** Met à jour le nombre de civils protégés encore vivants pendant `protect_citizens`. */
+  recordProtectedCitizenState(aliveCount: number): ShootoutOutcome | null {
+    const ev = this.active;
+    if (!ev || ev.completed || ev.failed || ev.kind !== 'protect_citizens') return null;
+    ev.protectedAlive = Math.max(0, aliveCount);
+    ev.statusDetail = ev.protectedInitial > 0 ? `Civils protégés : ${ev.protectedAlive}/${ev.protectedInitial}` : undefined;
+    if (ev.protectedInitial > 0 && ev.protectedAlive <= 0) {
+      return this.resolve(false);
+    }
+    return null;
+  }
+
+  /** Avance le chronomètre de l'évènement et la capture de caisse (`supply_drop`) à chaque tick. */
+  step(
+    dt: number,
+    playerPos: Vec3,
+    hostilePositions: readonly { x: number; z: number }[] = []
+  ): ShootoutOutcome | null {
     this.shootoutHeat = Math.max(0, this.shootoutHeat - dt * 0.35);
     this.cooldown = Math.max(0, this.cooldown - dt);
     const ev = this.active;
     if (!ev || ev.completed || ev.failed) return null;
+
+    if (ev.kind === 'supply_drop' && ev.holdTargetSeconds > 0) {
+      const dPlayer = Math.hypot(playerPos.x - ev.position.x, playerPos.z - ev.position.z);
+      const contested = hostilePositions.some(
+        (h) => Math.hypot(h.x - ev.position.x, h.z - ev.position.z) <= 7.0
+      );
+      ev.zoneContested = contested;
+      if (dPlayer <= 7.5 && !contested) {
+        ev.holdSeconds = Math.min(ev.holdTargetSeconds, ev.holdSeconds + dt);
+        ev.statusDetail = `Sécurisation : ${ev.holdSeconds.toFixed(1)} / ${ev.holdTargetSeconds.toFixed(0)} s`;
+        if (ev.holdSeconds >= ev.holdTargetSeconds) {
+          ev.bonusDone = true;
+          return this.resolve(true);
+        }
+      } else if (contested && dPlayer <= 9.5) {
+        ev.statusDetail = 'Zone contestée : repoussez l’ennemi près de la caisse !';
+      } else {
+        ev.statusDetail = `Approchez la caisse (${Math.round(dPlayer)} m) · ${ev.holdSeconds.toFixed(1)}/${ev.holdTargetSeconds} s`;
+      }
+    } else if (ev.kind === 'bounty' && ev.bossLabel) {
+      ev.statusDetail = `Cible : ${ev.bossLabel}`;
+    }
 
     ev.remaining = Math.max(0, ev.remaining - dt);
     if (ev.remaining <= 0) {

@@ -5,6 +5,7 @@ import { api } from "@/components/wakies/api";
 import { PageDocument } from "@/components/wakies/PageDocument";
 import { PageOutline } from "@/components/wakies/PageOutline";
 import { mergePageSnapshot } from "@/components/wakies/page-snapshots";
+import { WAKIES_POLL_MS } from "@/components/wakies/polling";
 import { SpaceLibrary } from "@/components/wakies/SpaceLibrary";
 import type { Page } from "@/lib/wakies/pages";
 import type { Space, WorkspaceState } from "@/lib/wakies/shared/types";
@@ -63,7 +64,7 @@ export function SpaceWorkspace({
     const reload = () => {
       if (document.visibilityState === "visible") void load();
     };
-    const timer = setInterval(reload, 120_000);
+    const timer = setInterval(reload, WAKIES_POLL_MS);
     document.addEventListener("visibilitychange", reload);
     return () => {
       active = false;

@@ -266,5 +266,5 @@ export class Effects {
    * racine une seule fois, et on laisse les doublons au `dispose` idempotent
    * de Three.js.
    */
-  dispose(){this.root.traverse((object)=>{const mesh=object as T.Mesh;mesh.geometry?.dispose?.();const material=mesh.material as T.Material|T.Material[]|undefined;if(Array.isArray(material))for(const entry of material)entry.dispose();else material?.dispose?.();});this.root.removeFromParent();this.particles=[];this.smoke=[];this.shells=[];this.tracers=[];this.marks=[];this.muzzles=[];this.waves=[];this.scorches=[];this.villaShards=[];}
+  dispose(){this.root.traverse((object)=>{const mesh=object as T.Mesh;if(mesh instanceof T.InstancedMesh)mesh.dispose();mesh.geometry?.dispose?.();const material=mesh.material as T.Material|T.Material[]|undefined;if(Array.isArray(material))for(const entry of material)entry.dispose();else material?.dispose?.();});this.root.removeFromParent();this.particles=[];this.smoke=[];this.shells=[];this.tracers=[];this.marks=[];this.muzzles=[];this.waves=[];this.scorches=[];this.villaShards=[];}
 }

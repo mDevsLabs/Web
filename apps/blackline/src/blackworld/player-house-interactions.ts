@@ -12,7 +12,17 @@
  */
 
 import type { DistrictId, Vec3 } from '../types.ts';
-import { HOUSE_ROOMS, HOUSE_UPPER_Y, HOUSE_WALL_SWITCHES, PLAYER_HOUSE_LOT, type HouseRoomId } from './player-house-layout.ts';
+import { HOUSE_ROOMS, HOUSE_UPPER_Y, HOUSE_WALL_SWITCHES, PLAYER_HOUSE_LOT, getPlayerHouseStructureBoxes, type HouseRoomId } from './player-house-layout.ts';
+import { rayBox } from '../math.ts';
+
+/** Volumes structurels de la villa (murs/dalles), mis en cache : l'occlusion est testée à chaque interaction. */
+let houseOccluders: ReturnType<typeof getPlayerHouseStructureBoxes> | null = null;
+function houseWallOccluders() {
+  houseOccluders ??= getPlayerHouseStructureBoxes().filter(
+    (b) => b.role === 'ext_wall' || b.role === 'int_wall' || b.role === 'slab'
+  );
+  return houseOccluders;
+}
 
 export type HouseInteractionKind =
   | 'mailbox'
@@ -376,7 +386,7 @@ export const HOUSE_INTERACTION_POINTS: readonly HouseInteractionPoint[] = [
     kind: 'bathroom_sink',
     room: 'salle_de_bain',
     label: 'LAVABO & MIROIR · SE RAFRAÎCHIR (+25 PV)',
-    position: { x: 94.5, y: HOUSE_UPPER_Y + 0.9, z: 75.8 },
+    position: { x: 95.6, y: HOUSE_UPPER_Y + 0.9, z: 81.5 },
     radius: 2.0,
     floor: 1,
   },
@@ -428,6 +438,23 @@ export function nearestHouseInteraction(pos: Vec3): HouseInteractionPoint | null
     if (dy > 2.2) continue;
     const d = Math.hypot(pos.x - pt.position.x, pos.z - pt.position.z);
     if (d <= pt.radius && d < bestDist) {
+      // Test de ligne de vue : n'active pas une interaction à travers un mur
+      // (ex. coffre-fort/actionner un interrupteur depuis la pièce voisine).
+      const eye = { x: pos.x, y: pos.y + 0.9, z: pos.z };
+      const dx = pt.position.x - eye.x;
+      const dy2 = pt.position.y - eye.y;
+      const dz = pt.position.z - eye.z;
+      const len = Math.hypot(dx, dy2, dz) || 1;
+      const dir = { x: dx / len, y: dy2 / len, z: dz / len };
+      let blocked = false;
+      for (const w of houseWallOccluders()) {
+        const t = rayBox(eye, dir, w, len);
+        if (t !== null && t < len - 0.12) {
+          blocked = true;
+          break;
+        }
+      }
+      if (blocked) continue;
       bestDist = d;
       best = pt;
     }

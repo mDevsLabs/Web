@@ -56,7 +56,7 @@ import {
   DISTRICTS,
 } from './districts.ts';
 import { getBiomeLayouts, type BiomeLayoutData, type BiomePropSpec, type GrassTuftPlacement } from './biome-layouts.ts';
-import { terrainHeightAt } from './terrain.ts';
+import { terrainHeightAt, worldGroundHeightAt } from './terrain.ts';
 import {
   buildLandscapeDecor,
   createEmptyChunkLandscape,
@@ -66,7 +66,8 @@ import {
 import type { DistrictId } from '../types.ts';
 import { flavorColliders, planDistrictFlavor } from './flavor-layout.ts';
 import { crossesPlayerHousePerimeter, PLAYER_HOUSE_ID, PLAYER_HOUSE_LOT } from './player-house-layout.ts';
-import { buildCitySeats, type SeatSpot } from './seating.ts';
+import { addTransitSeats, buildCitySeats, type SeatSpot } from './seating.ts';
+import { getMetroNetwork, type MetroNetworkData } from './metro-layout.ts';
 import {
   BUS_BULB_HEIGHT,
   getBusNetwork,
@@ -75,6 +76,7 @@ import {
 import {
   getTramNetwork,
   PLATFORM_HEIGHT,
+  resolveSwitchMastPlacement,
   type TramNetworkData,
 } from './tram-layout.ts';
 import {
@@ -150,6 +152,7 @@ export interface BlackowlCityData {
   seats: SeatSpot[];
   tramNetwork: TramNetworkData;
   busNetwork: BusNetworkData;
+  metroNetwork: MetroNetworkData;
   logisticsNetwork: LogisticsNetworkData;
   biome: BiomeLayoutData;
 }
@@ -184,7 +187,18 @@ export function getBlackowlCity(): BlackowlCityData {
   const landscape = buildLandscapeDecor(blocks, buildings, CITY_PLAZAS, recreationZones, roads, trees);
   const tramNetwork = getTramNetwork();
   const busNetwork = getBusNetwork();
+  const metroNetwork = getMetroNetwork();
   const logisticsNetwork = createLogisticsNetwork(buildings);
+
+  // Dégagement strict autour de chaque bouche d'accès métro (empêche bancs/sculptures/haies/lampadaires de bloquer les escaliers ou escalators)
+  const inMetroEntranceClearance = (x: number, z: number, hw = 0.5, hd = 0.5): boolean => {
+    for (const c of metroNetwork.portalCutouts) {
+      if (Math.abs(x - c.x) < c.w * 0.5 + hw + 2.4 && Math.abs(z - c.z) < c.d * 0.5 + hd + 2.4) {
+        return true;
+      }
+    }
+    return false;
+  };
 
   // Grille complète des 324 chunks (18 × 18 de 100 m couvrant [-900, +900]²)
   const chunks = new Map<string, ChunkContent>();
@@ -237,8 +251,11 @@ export function getBlackowlCity(): BlackowlCityData {
 
   for (const rb of roundabouts) {
     chunks.get(chunkCoords(rb.x, rb.z).key)!.roundabouts.push(rb);
-    // Îlot central solide du rond-point (empêche véhicules et joueurs de traverser la fontaine)
-    const islandBoxSize = Math.round(rb.islandRadius * 1.62 * 100) / 100;
+    // Îlot central solide du rond-point (empêche véhicules et joueurs de traverser la fontaine).
+    // Carré INSCRIT dans le cercle visible (côté = r·√2) : le collider reste
+    // entièrement dans l'île (avant, 1,62·r laissait les coins dépasser et
+    // créait un mur invisible à l'intérieur du bord).
+    const islandBoxSize = Math.round(rb.islandRadius * Math.SQRT2 * 100) / 100;
     allProps.push({
       kind: 'roundabout_island',
       x: rb.x,
@@ -266,10 +283,12 @@ export function getBlackowlCity(): BlackowlCityData {
     chunks.get(chunkCoords(rz.x, rz.z).key)!.recreationZones.push(rz);
   }
   for (const col of buildRecreationColliders(recreationZones)) {
+    if (inMetroEntranceClearance(col.x, col.z, col.w * 0.5, col.d * 0.5)) continue;
     allProps.push(col);
   }
 
   for (const p of urbanProps) {
+    if (inMetroEntranceClearance(p.x, p.z, p.w * 0.5, p.d * 0.5)) continue;
     allProps.push(p);
     chunks.get(chunkCoords(p.x, p.z).key)!.staticProps.push(p);
   }
@@ -278,27 +297,38 @@ export function getBlackowlCity(): BlackowlCityData {
   // + butoirs hydrauliques de fin de voie dans les 4 gares terminus.
   for (const st of tramNetwork.allStops) {
     for (const pl of st.platforms) {
+      const isX = st.axis === 'x';
+      const ry = pl.rotY ?? 0;
+      const tanX = pl.tangentX ?? (isX ? 1 : 0);
+      const tanZ = pl.tangentZ ?? (isX ? 0 : 1);
+      const py = pl.y ?? 0;
+      const obbProps = ry ? { rotY: ry, obb: true } : {};
+
       allProps.push({
         kind: 'platform',
         x: pl.x,
         z: pl.z,
+        y: py,
         w: pl.w,
         d: pl.d,
         h: PLATFORM_HEIGHT,
+        ...obbProps,
         topWalkable: true,
         collisionOnly: true,
         district: st.district,
       });
       // Rampes douces (marche intermédiaire 0,17 m) aux deux extrémités pour monter à pied sans sauter
-      const halfSpan = (st.axis === 'x' ? pl.w : pl.d) / 2 + 0.9;
+      const halfSpan = (isX ? pl.w : pl.d) / 2 + 0.9;
       for (const endSign of [-1, 1] as const) {
         allProps.push({
           kind: 'platform',
-          x: st.axis === 'x' ? pl.x + endSign * halfSpan : pl.x,
-          z: st.axis === 'z' ? pl.z + endSign * halfSpan : pl.z,
-          w: st.axis === 'x' ? 1.8 : pl.w,
-          d: st.axis === 'z' ? 1.8 : pl.d,
+          x: pl.x + endSign * halfSpan * tanX,
+          z: pl.z + endSign * halfSpan * tanZ,
+          y: py,
+          w: isX ? 1.8 : pl.w,
+          d: isX ? pl.d : 1.8,
           h: PLATFORM_HEIGHT * 0.5,
+          ...obbProps,
           topWalkable: true,
           collisionOnly: true,
           district: st.district,
@@ -306,7 +336,6 @@ export function getBlackowlCity(): BlackowlCityData {
       }
       // Colliders physiques solides de l'abri vitré, distributeur et totem sur la bordure arrière du quai
       if (!st.isTerminus) {
-        const isX = st.axis === 'x';
         const backShift = -(st.platformWidth / 2 - 0.22);
         const backX = pl.x + pl.faceX * backShift;
         const backZ = pl.z + pl.faceZ * backShift;
@@ -317,53 +346,103 @@ export function getBlackowlCity(): BlackowlCityData {
           w: isX ? 12.4 : 0.34,
           d: isX ? 0.34 : 12.4,
           h: 2.75,
-          y: PLATFORM_HEIGHT,
+          y: py + PLATFORM_HEIGHT,
+          ...obbProps,
           collisionOnly: true,
           district: st.district,
         });
-        // Distributeur de billets + Totem lumineux aux extrémités arrière du quai
-        const ticketOff = 8.4;
+        // Distributeur de billets (-8,6 m) + Totem lumineux (+8,8 m) alignés 1:1 avec tram-rails.ts
+        const benchOffShift = -(st.platformWidth / 2 - 0.56);
+        const furnBaseX = pl.x + pl.faceX * benchOffShift;
+        const furnBaseZ = pl.z + pl.faceZ * benchOffShift;
         allProps.push({
           kind: 'kiosk',
-          x: backX + (isX ? ticketOff : 0),
-          z: backZ + (isX ? 0 : ticketOff),
+          x: furnBaseX - 8.6 * tanX,
+          z: furnBaseZ - 8.6 * tanZ,
           w: isX ? 0.9 : 0.62,
           d: isX ? 0.62 : 0.9,
           h: 1.95,
-          y: PLATFORM_HEIGHT,
+          y: py + PLATFORM_HEIGHT,
+          ...obbProps,
           collisionOnly: true,
           district: st.district,
         });
         allProps.push({
           kind: 'pole',
-          x: backX + (isX ? -9.5 : 0),
-          z: backZ + (isX ? 0 : -9.5),
+          x: furnBaseX + 8.8 * tanX,
+          z: furnBaseZ + 8.8 * tanZ,
           w: 0.36,
           d: 0.36,
           h: 3.1,
-          y: PLATFORM_HEIGHT,
+          y: py + PLATFORM_HEIGHT,
           collisionOnly: true,
           district: st.district,
         });
       }
     }
   }
-  // Colliders physiques des mâts de feux R24 aux croisements tramway
-  for (const cr of tramNetwork.crossings) {
+  // Colliders physiques des mâts R24 et signaux ferroviaires R17 sur les 32 croisements T1 + T2
+  for (const cr of tramNetwork.allCrossings) {
+    const isX = cr.tramAxis === 'x';
     for (const side of [-1, 1] as const) {
-      const mx = cr.tramAxis === 'x' ? cr.x + side * 6.2 : cr.x + side * 4.1;
-      const mz = cr.tramAxis === 'z' ? cr.z + side * 6.2 : cr.z + side * 4.1;
+      const extra = cr.x === -120 && cr.z === -360 && side === -1 ? 1.5 : 0;
+      const mx = isX ? cr.x + side * (cr.crossRoadHalfW + 1.1 + extra) : cr.x + side * (cr.tramRoadHalfW + 1.4 + extra);
+      const mz = isX ? cr.z + side * (cr.tramRoadHalfW + 1.4 + extra) : cr.z + side * (cr.crossRoadHalfW + 1.1 + extra);
       allProps.push({
         kind: 'pole',
         x: mx,
         z: mz,
-        w: 0.34,
-        d: 0.34,
+        w: 0.32,
+        d: 0.32,
         h: 4.1,
         collisionOnly: true,
         district: cr.district,
       });
     }
+    const r17Positions: readonly [number, number][] = [
+      [isX ? cr.x - cr.crossRoadHalfW - 2.6 : cr.x - 3.15, isX ? cr.z + 3.15 : cr.z - cr.crossRoadHalfW - 2.6],
+      [isX ? cr.x + cr.crossRoadHalfW + 2.6 : cr.x + 3.15, isX ? cr.z - 3.15 : cr.z + cr.crossRoadHalfW + 2.6],
+    ];
+    for (const [rx, rz] of r17Positions) {
+      allProps.push({
+        kind: 'pole',
+        x: rx,
+        z: rz,
+        w: 0.24,
+        d: 0.24,
+        h: 3.6,
+        collisionOnly: true,
+        district: cr.district,
+      });
+    }
+  }
+  // Colliders physiques des mâts de panneaux TIV (50/30/25/20/15) & des mâts d'aiguillages T1/T2/T3
+  for (const sg of tramNetwork.allSpeedSigns) {
+    allProps.push({
+      kind: 'sign',
+      x: sg.x,
+      y: sg.y ?? 0,
+      z: sg.z,
+      w: 0.26,
+      d: 0.26,
+      h: 2.75,
+      collisionOnly: true,
+      district: districtAt(sg.x, sg.z),
+    });
+  }
+  for (const sw of tramNetwork.switches) {
+    const { worldX: mx, worldZ: mz } = resolveSwitchMastPlacement(sw, tramNetwork);
+    allProps.push({
+      kind: 'pole',
+      x: mx,
+      y: sw.y ?? 0,
+      z: mz,
+      w: 0.24,
+      d: 0.24,
+      h: 3.3,
+      collisionOnly: true,
+      district: districtAt(mx, mz),
+    });
   }
   for (const dp of tramNetwork.allDepots) {
     for (const sd of dp.sidings) {
@@ -416,6 +495,7 @@ export function getBlackowlCity(): BlackowlCityData {
   }
   // Colliders physiques des poteaux électriques / lampadaires et feux tricolores
   for (const lamp of lamps) {
+    if (inMetroEntranceClearance(lamp.x, lamp.z, 0.5, 0.5)) continue;
     allProps.push({
       kind: 'pole',
       x: lamp.x,
@@ -502,6 +582,7 @@ export function getBlackowlCity(): BlackowlCityData {
   }
 
   for (const t of trees) {
+    if (inMetroEntranceClearance(t.x, t.z, 1.0, 1.0)) continue;
     chunks.get(chunkCoords(t.x, t.z).key)!.trees.push(t);
     if (t.kind === 'fern' || t.kind === 'reed' || t.solid === false) continue;
     const ty = t.y ?? 0;
@@ -570,6 +651,7 @@ export function getBlackowlCity(): BlackowlCityData {
   }
 
   for (const l of lamps) {
+    if (inMetroEntranceClearance(l.x, l.z, 0.5, 0.5)) continue;
     chunks.get(chunkCoords(l.x, l.z).key)!.lamps.push(l);
     allProps.push({
       kind: 'lamp',
@@ -583,31 +665,61 @@ export function getBlackowlCity(): BlackowlCityData {
     });
   }
 
-  // Répartition de la décoration paysagère dans les chunks correspondants
+  // Répartition de la décoration paysagère dans les chunks correspondants (exclut les bouches de métro)
   for (const pl of landscape.planters) {
+    if (inMetroEntranceClearance(pl.x, pl.z, pl.w * 0.5, pl.d * 0.5)) continue;
     chunks.get(chunkCoords(pl.x, pl.z).key)!.landscape.planters.push(pl);
   }
   for (const cl of landscape.climbing) {
+    const cos = Math.cos(cl.rotY);
+    const sin = Math.sin(cl.rotY);
+    const hw = Math.max(0.5, (Math.abs(cl.w * cos) + 0.5) * 0.5);
+    const hd = Math.max(0.5, (Math.abs(cl.w * sin) + 0.5) * 0.5);
+    if (inMetroEntranceClearance(cl.x, cl.z, hw, hd)) continue;
     chunks.get(chunkCoords(cl.x, cl.z).key)!.landscape.climbing.push(cl);
   }
   for (const wk of landscape.walkways) {
+    const cos = Math.cos(wk.rotY);
+    const sin = Math.sin(wk.rotY);
+    const sampleR = Math.max(0.5, wk.width * 0.5);
+    let hitsPortal = false;
+    for (const t of [-0.5, -0.25, 0, 0.25, 0.5]) {
+      const sx = wk.x + t * wk.length * cos;
+      const sz = wk.z - t * wk.length * sin;
+      if (inMetroEntranceClearance(sx, sz, sampleR, sampleR)) {
+        hitsPortal = true;
+        break;
+      }
+    }
+    if (hitsPortal) continue;
     chunks.get(chunkCoords(wk.x, wk.z).key)!.landscape.walkways.push(wk);
   }
   for (const lt of landscape.lights) {
+    if (inMetroEntranceClearance(lt.x, lt.z, 0.5, 0.5)) continue;
     chunks.get(chunkCoords(lt.x, lt.z).key)!.landscape.lights.push(lt);
   }
   for (const wf of landscape.waterFeatures) {
+    if (inMetroEntranceClearance(wf.x, wf.z, wf.radius, wf.radius)) continue;
     chunks.get(chunkCoords(wf.x, wf.z).key)!.landscape.waterFeatures.push(wf);
   }
   for (const ac of landscape.accessories) {
+    const cos = Math.cos(ac.rotY);
+    const sin = Math.sin(ac.rotY);
+    const hw = Math.max(0.6, (Math.abs(ac.w * cos) + Math.abs(ac.d * sin)) * 0.5);
+    const hd = Math.max(0.6, (Math.abs(ac.w * sin) + Math.abs(ac.d * cos)) * 0.5);
+    if (inMetroEntranceClearance(ac.x, ac.z, hw, hd)) continue;
     chunks.get(chunkCoords(ac.x, ac.z).key)!.landscape.accessories.push(ac);
   }
   for (const col of landscape.colliders) {
+    if (inMetroEntranceClearance(col.x, col.z, col.w * 0.5, col.d * 0.5)) continue;
     allProps.push(col);
   }
   // Mobilier de quartier (haies, massifs, kiosques…) : mêmes positions que le rendu.
   for (const ch of chunks.values()) {
-    for (const col of flavorColliders(planDistrictFlavor(ch), ch.district)) allProps.push(col);
+    for (const col of flavorColliders(planDistrictFlavor(ch), ch.district)) {
+      if (inMetroEntranceClearance(col.x, col.z, col.w * 0.5, col.d * 0.5)) continue;
+      allProps.push(col);
+    }
   }
 
   // Graphe de navigation macro orthogonal (coins de trottoirs dégagés, places, devantures, quais tramway)
@@ -785,6 +897,10 @@ export function getBlackowlCity(): BlackowlCityData {
     if (bestIdx >= 0) connect(id, bestIdx);
   }
 
+  // Colliders marchables des quais, mezzanines, murs et escaliers souterrains du réseau Métro M1/M2/M3
+  // Tableau neuf afin que le cache spatial (`spatial.ts`) indexe 100 % des colliders métro dès la première requête !
+  const finalProps: Prop[] = [...allProps, ...metroNetwork.colliders];
+
   // Points de réapparition sur la place piétonne centrale d'Owl (hors chaussée)
   const owlFt = DISTRICTS.owl.fastTravel;
   const map: MapData = {
@@ -793,8 +909,8 @@ export function getBlackowlCity(): BlackowlCityData {
     subtitle: 'MÉTROPOLE & 4 BIOMES NATURELS · 1 700 × 1 700 M',
     width: BLACKOWL_SIZE,
     depth: BLACKOWL_SIZE,
-    groundHeight: terrainHeightAt,
-    props: allProps,
+    groundHeight: worldGroundHeightAt,
+    props: finalProps,
     spawns: [
       [
         { x: owlFt.x, z: owlFt.z },
@@ -817,6 +933,7 @@ export function getBlackowlCity(): BlackowlCityData {
   };
 
   const seats = buildCitySeats(allProps, buildings, recreationZones);
+  addTransitSeats(seats, busNetwork, tramNetwork, metroNetwork);
 
   cachedCity = {
     map,
@@ -838,6 +955,7 @@ export function getBlackowlCity(): BlackowlCityData {
     seats,
     tramNetwork,
     busNetwork,
+    metroNetwork,
     logisticsNetwork,
     biome,
   };

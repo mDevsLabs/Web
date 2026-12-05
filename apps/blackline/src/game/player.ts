@@ -1,4 +1,4 @@
-import { terrainSurfaceAt } from '../blackworld/terrain.ts';
+import { terrainSurfaceAt, worldGroundHeightAt } from '../blackworld/terrain.ts';
 import { probePlayerWater, stepSwimmingPlayer } from '../blackworld/water-physics.ts';
 import { moveCharacter,resolveActorSeparation } from '../character-physics.ts';
 import { inspectPose,meleeSlashPose,reloadProgress } from '../combat-motion.ts';
@@ -36,6 +36,7 @@ export function updatePlayer(this:Game,dt:number):void{
     if((this.flashBlind??0)>0)this.flashBlind=Math.max(0,this.flashBlind!-dt*.55);
     if(!a.alive){a.respawnTime-=dt;if(a.respawnTime<=0){if(this.config.mode==='survival')this.finish(false);else {this.spawn(a);this.setState('playing');this.respawns++;this.hooks.event('respawn',{});}}return;}
     if(this.blackworld?.trams.isPlayerInTram){this.blackworld.trams.updatePlayerInTram(dt);return;}
+    if(this.blackworld?.metro.isPlayerInMetro){this.blackworld.metro.updatePlayerInMetro(dt);return;}
     if(this.blackworld?.buses.isPlayerInBus){this.blackworld.buses.updatePlayerInBus(dt);return;}
     if(this.blackworld?.trucks.isPlayerInTruck){this.blackworld.trucks.updatePlayerInTruck(dt);return;}
     if(this.blackworld?.vehicles.active){this.blackworld.vehicles.updateDriver(dt);return;}
@@ -93,6 +94,12 @@ export function updatePlayer(this:Game,dt:number):void{
       this.moveVz=damp(this.moveVz??0,targetVz,accel,dt);
       dx=this.moveVx;dz=this.moveVz;
     }
+    // Entraînement physique fluide sur les escalators animés du métro souterrain
+    const escVel=this.blackworld?.metro.escalatorVelocityAt(a)??null;
+    if(escVel&&this.grounded&&!this.activeLadder&&!this.climbExit){
+      dx+=escVel.x;
+      dz+=escVel.z;
+    }
     const ox=a.x,oz=a.z,wasGrounded=this.grounded,preLandVy=this.velocityY;
     const playerH=a.crouch?1.02:1.63;
     if(activeSwim&&waterProbe.waterLevel!==null&&!this.activeLadder&&!this.climbExit){
@@ -121,6 +128,17 @@ export function updatePlayer(this:Game,dt:number):void{
       const sep=resolveActorSeparation(a,this.actors,a,nearCols,this.world.map.width,this.world.map.depth,.36,.38,playerH);
       a.x=sep.x;a.z=sep.z;
       const vertical=verticalStep(a,this.velocityY,this.grounded,dt,nearCols,playerH,groundHeight);a.y=vertical.y;this.velocityY=vertical.velocity;this.grounded=vertical.grounded;
+      // Filet anti-chute limité au voisinage du métro : hors réseau, l'ancien code
+      // téléportait le joueur vers un quai lointain (« remontée magique » dans le métro).
+      if(a.y<-17.5&&this.blackworld){
+        if(this.blackworld.metro.isNearMetro(a)){
+          const safe=this.blackworld.metro.nearestSafePlatformPoint(a);
+          a.x=safe.x;a.y=safe.y;a.z=safe.z;this.velocityY=0;this.grounded=true;
+        }else{
+          const surface=worldGroundHeightAt(a.x,a.z,a.y+2)??terrainSurfaceAt(a.x,a.z);
+          a.y=surface+0.02;this.velocityY=0;this.grounded=true;
+        }
+      }
       if(!wasGrounded&&this.grounded){
         const impactVy=-preLandVy;
         this.viewKick=Math.min(1,(this.viewKick??0)+clamp(impactVy*.04,.18,.65));

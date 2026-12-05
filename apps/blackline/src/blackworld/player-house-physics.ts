@@ -148,9 +148,9 @@ const PROP_SPECS: readonly {
   { id: 'hp-ball-sport', label: 'Ballon de basket', kind: 'ball', room: 'chambre_sport', x: 78.6, y: 3.6, z: 81.0, color: 0xd96b27 },
   { id: 'hp-bottle-sport', label: 'Gourde d’entraînement', kind: 'bottle', room: 'chambre_sport', x: 80.2, y: 3.6 + 0.8, z: 74.95, color: 0x4bc493 },
 
-  // Salle de bain (1er Étage NE)
-  { id: 'hp-bottle-sdb-1', label: 'Flacon savon', kind: 'bottle', room: 'salle_de_bain', x: 93.1, y: 3.6 + 0.9, z: 74.8, color: 0x90d6c8 },
-  { id: 'hp-bottle-sdb-2', label: 'Flacon parfum', kind: 'bottle', room: 'salle_de_bain', x: 95.8, y: 3.6 + 0.9, z: 74.8, color: 0xd4a96a },
+  // Salle de bain (1er Étage NE) : flacons posés sur la double vasque contre cloison Sud
+  { id: 'hp-bottle-sdb-1', label: 'Flacon savon', kind: 'bottle', room: 'salle_de_bain', x: 94.2, y: 3.6 + 0.9, z: 82.25, color: 0x90d6c8 },
+  { id: 'hp-bottle-sdb-2', label: 'Flacon parfum', kind: 'bottle', room: 'salle_de_bain', x: 96.9, y: 3.6 + 0.9, z: 82.25, color: 0xd4a96a },
 
   // Dressing (1er Étage SE)
   { id: 'hp-box-dressing-1', label: 'Boîte à chaussures', kind: 'box', room: 'dressing', x: 95.8, y: 3.6 + 0.94, z: 87.0, color: 0xe6e0d4 },

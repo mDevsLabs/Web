@@ -4,20 +4,30 @@
 
 ### Nouveautés
 
-* **Introducing mAI-2.5** : nous introduisons notre nouvelle génération de modèles : mAI-2.5 Opal, Apex et Omni !
+* **Introducing mAI-2.5** : nous introduisons notre nouvelle génération de modèles : mAI-2.5 Opal, Apex et Omni ! Opal est notre fleuron (raisonnement approfondi, ingénierie logicielle et utilisation autonome de l’ordinateur), Apex l’élite analytique (audit de code et mathématiques) et Omni le modèle agile du quotidien. Omni reste accessible à tous les forfaits ; Opal et Apex sont réservés aux forfaits payants.
 * **Suivi de l’utilisation** : dans les conversations, une jauge exprime la consommation en pourcentage du forfait plutôt qu’en nombre de jetons par message. Elle se remet à zéro chaque lundi à 00:00 UTC. L’API publique mAI n’impose plus de quota de requêtes distinct.
-* **Changement de forfait** : depuis la page des tarifs, vous pouvez activer un forfait avec un code ou revenir au forfait Free sans code.
-* **BlackWorld** : nous ajoutons BlackWorld, un nouveau monde ouvert au sein même de BlackLine. Pour le moment, BlackWorld reste une version bêta mais très complète !
+* **Changement de forfait** : depuis la page des tarifs, vous pouvez activer un forfait (Plus, Pro ou Max) avec un code, ou revenir au forfait Free sans code, après confirmation.
+* **BlackWorld** : nous ajoutons BlackWorld, un nouveau monde ouvert au sein même de BlackLine. Ville générée, quartiers, PNJ animés, missions, véhicules, intérieurs visitables et activités : pour le moment, BlackWorld reste une version bêta mais très complète ! Un BlackWorld Pass mensuel (50 paliers, récompenses et boosts) et une boutique l’accompagnent. Conduisez des véhicules, un bus, tramway et plus encore !
+* **Nouveaux modèles d’images** : de nouveaux fournisseurs rejoignent le catalogue d’images, dont la gamme FLUX, pour varier les rendus.
+* **Nouveaux plugins** : Slack, Stripe, Cloudflare, PostHog, Linear, Airtable, arXiv, Wikipédia et une Boîte à outils Web (URL, regex, JWT, Base64, SHA-256, CSV) rejoignent les plugins de l’Agent.
 
 ### Améliorations
 
-* **Historique des conversations** : les conversations épinglées restent à part ; les autres sont classées selon la date du dernier message. Si la génération du titre échoue, le texte du message sert de titre de secours.
-* **Tâches planifiées** : l’Agent, le planning, Wakies, Vibe, les notifications et Quizzly partagent un mécanisme qui empêche deux déclencheurs de lancer le même traitement pour un même créneau.
-* **Migrations** : mAI gère directement les connexions en base de données, sans passer par Val Town.
+* **Historique des conversations** : les conversations épinglées restent à part ; les autres sont classées selon la date du dernier message. Si la génération du titre échoue, le texte du message sert de titre de secours. Le défilement de l’historique est paginé sans doublon ni saut.
+* **Tâches planifiées** : l’Agent, le planning, Wakies, Vibe, les notifications et Quizzly partagent un mécanisme qui empêche deux déclencheurs de lancer le même traitement pour un même créneau. Les réveils passent par GitHub Actions et le cron quotidien de Vercel, avec des ticks paresseux en secours.
+* **Migrations** : mAI gère directement les connexions en base de données (authentification, codes de connexion, sessions, intégrations IA), sans passer par Val Town, en cours de dépréciation.
+* **Messages du chat** : messages, pièces jointes et approbations d’outils ont été refondus pour un affichage plus robuste.
+* **Vibe** : profils (bandeau, édition, onglets créateur), messagerie (modales, modération) et compositeur de publications ont été enrichis.
+* **Quizzly** : nouvelles statistiques.
+* **Sécurité** : une garde d’origine unique protège les mutations (anti-CSRF) et la lecture des requêtes est bornée en octets (anti-saturation mémoire).
+* **Assistance** : l’état des services est mis en cache et des squelettes de chargement évitent les écrans blancs.
+* **Dépendances** : montées de versions (mermaid 12, Electron 45, SDK AI 7, Biome, Vitest…) validées par les tests.
 
 ### Corrections
 
-* **Corrections diverses** : déploiement de nombreuses corrections majeures
+* **Fournisseur d’images** : correction de l’erreur « Le fournisseur d’images a renvoyé une erreur » pour les modèles FLUX, qui doivent être appelés dans un format dédié.
+* **Formats audio** : la synthèse vocale ne renvoie plus du WAV, FLAC ou Opus encapsulé en `audio/mp3` ; le type MIME suit désormais le format réellement produit.
+* **Corrections diverses** : déploiement de nombreuses corrections majeures.
 
 ## 0.9.4
 

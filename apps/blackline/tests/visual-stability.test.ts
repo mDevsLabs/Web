@@ -12,6 +12,7 @@ test('la résolution exige quatre mesures lentes consécutives et respecte le pl
   assert.deepEqual(sample(.8, -8, 40), { scale: .8, streak: 1 });
   assert.deepEqual(sample(.8, 2, 40), { scale: .8, streak: 3 });
   assert.deepEqual(sample(.8, 3, 40), { scale: .75, streak: 0 });
+  assert.ok(Math.abs(stepAdaptiveResolution(.9, 3, 40, 60, .5).scale - .85) < 1e-9);
   assert.deepEqual(sample(.75, 0, 40), { scale: .75, streak: 0 });
 });
 
@@ -19,6 +20,7 @@ test('la résolution remonte après douze mesures fluides sans dépasser le nati
   assert.deepEqual(stepAdaptiveResolution(.95, 3, 60, 60, .75), { scale: .95, streak: -1 });
   assert.deepEqual(stepAdaptiveResolution(.95, -10, 60, 60, .75), { scale: .95, streak: -11 });
   assert.deepEqual(stepAdaptiveResolution(.95, -11, 60, 60, .75), { scale: 1, streak: 0 });
+  assert.ok(Math.abs(stepAdaptiveResolution(.8, -11, 60, 60, .75).scale - .85) < 1e-9);
 });
 
 test('l’ancre se cale sur les deux axes de la lumière sans changer sa profondeur', () => {

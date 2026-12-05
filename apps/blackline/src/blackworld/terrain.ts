@@ -410,6 +410,48 @@ function zooHeightAt(x: number, z: number): number {
   return h;
 }
 
+/** Plateformes terrassées déclaratives pour les gares, arrêts et routes hors ville (synchronisées 1:1 avec le maillage 3D). */
+export interface TransitTerrainPad {
+  id: string;
+  x: number;
+  z: number;
+  hw: number;
+  hd: number;
+  y: number;
+  fade: number;
+}
+
+export const TRANSIT_TERRAIN_PADS: readonly TransitTerrainPad[] = [
+  // Gare & Dépôt Tramway T3 Val des Cimes (esplanade plane sans colline sous dépôt, remisages & quais !)
+  { id: 'pad-t3-val-cimes', x: -584, z: -360, hw: 52, hd: 18, y: 0.4, fade: 20 },
+  // Gare Routière Ouest Bus B3 Porte des Cimes
+  { id: 'pad-b3-porte-cimes', x: -536, z: -296, hw: 18, hd: 26, y: 0.6, fade: 18 },
+  // Esplanade Alpine Corniche Belvédère (correspondance panoramique B3 / T3 à flanc de massif)
+  { id: 'pad-alpine-corniche', x: -664, z: 42, hw: 20, hd: 28, y: 14.2, fade: 22 },
+  // Halte Alpine Lac Gelé (B3 à -620 / T3 à -648, séparés de 28 m sur esplanade plane)
+  { id: 'pad-alpine-lac-gele', x: -634, z: 248, hw: 24, hd: 26, y: 13.5, fade: 18 },
+  // Clairière Forêt Est (station T3 / arrêt B3)
+  { id: 'pad-foret-clairiere', x: 576, z: 60, hw: 16, hd: 24, y: 0.45, fade: 16 },
+  // Esplanades plates des bouches métro en biomes (M1 Forêt & M1 Cimes)
+  { id: 'pad-metro-m1-foret', x: 588, z: 54, hw: 20, hd: 26, y: 0.45, fade: 16 },
+  { id: 'pad-metro-m1-cimes', x: -564, z: 54, hw: 20, hd: 26, y: 0.85, fade: 16 },
+];
+
+/** Applique les esplanades terrassées planes sur le relief brut des biomes périphériques. */
+function applyTransitTerrainPads(x: number, z: number, h: number): number {
+  let out = h;
+  for (const pad of TRANSIT_TERRAIN_PADS) {
+    const dx = Math.max(0, Math.abs(x - pad.x) - pad.hw);
+    const dz = Math.max(0, Math.abs(z - pad.z) - pad.hd);
+    const d = Math.hypot(dx, dz);
+    if (d < pad.fade) {
+      const blend = 1 - smoothstep(0, pad.fade, d);
+      out = out * (1 - blend) + pad.y * blend;
+    }
+  }
+  return out;
+}
+
 /** Hauteur continue exacte du sol en mètres pour tout point `(x, z)` de BlackWorld. */
 export function terrainHeightAt(x: number, z: number): number {
   const ax = Math.abs(x);
@@ -426,7 +468,7 @@ export function terrainHeightAt(x: number, z: number): number {
 
   // Raccord C1 parfait avec le bitume de la ville sur la couronne 500..516 m
   const cityBlend = smoothstep(CITY_HALF, CITY_HALF + 16, maxC);
-  return rawH * cityBlend;
+  return applyTransitTerrainPads(x, z, rawH * cityBlend);
 }
 
 /** Normale unitaire du terrain calculée par différences finies centrées. */
@@ -613,4 +655,194 @@ export function raycastTerrain(
     if (curT >= maxDist) break;
   }
   return null;
+}
+
+// ============================================================================
+// EXTENSION 3D : LISSAGE DE PENTES, OUVRAGES D'ART & SOL SOUTERRAIN MÉTRO
+// ============================================================================
+
+export type GradeKind = 'surface' | 'bridge' | 'viaduct' | 'tunnel' | 'underground';
+
+export interface ElevationSampleInput {
+  s: number;
+  y: number;
+  /** Si défini, l'altitude est figée exactement (ex. entrée ville y=0). */
+  locked?: boolean;
+  /** Plancher strict (ex. tablier de pont au-dessus d'un cours d'eau). */
+  minY?: number;
+  /** Plafond strict (ex. gabarit de tunnel sous une piste de luge). */
+  maxY?: number;
+}
+
+/**
+ * Lisse un profil en long 1D en garantissant une pente maximale bornée (`maxSlope`, ex. 0,075 rail / 0,105 route)
+ * et des raccordements verticaux C1 progressifs tout en respectant les bornes `minY` (ponts) et `maxY` (tunnels).
+ */
+export function smoothElevationProfile(
+  inputs: readonly ElevationSampleInput[],
+  maxSlope: number,
+  passes = 10
+): number[] {
+  const n = inputs.length;
+  if (n === 0) return [];
+  const ys = inputs.map((p) => p.y);
+  const locked = inputs.map((p) => !!p.locked);
+
+  // 1. Enveloppe Lipschitz faisable [lo, hi] garantissant pente <= maxSlope avec respect des bornes minY/maxY
+  const lo = new Float64Array(n);
+  const hi = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    const p = inputs[i];
+    lo[i] = p.locked ? p.y : (p.minY ?? -1e6);
+    hi[i] = p.locked ? p.y : (p.maxY ?? 1e6);
+  }
+  for (let i = 1; i < n; i++) {
+    if (locked[i]) continue; // un point verrouillé reste une ancre fixe (ex. raccord de boucle)
+    const ds = Math.max(0.05, inputs[i].s - inputs[i - 1].s);
+    const maxDy = ds * maxSlope;
+    hi[i] = Math.min(hi[i], hi[i - 1] + maxDy);
+    lo[i] = Math.max(lo[i], lo[i - 1] - maxDy);
+  }
+  for (let i = n - 2; i >= 0; i--) {
+    if (locked[i]) continue;
+    const ds = Math.max(0.05, inputs[i + 1].s - inputs[i].s);
+    const maxDy = ds * maxSlope;
+    hi[i] = Math.min(hi[i], hi[i + 1] + maxDy);
+    lo[i] = Math.max(lo[i], lo[i + 1] - maxDy);
+  }
+  for (let i = 0; i < n; i++) {
+    if (lo[i] > hi[i]) {
+      const mid = (lo[i] + hi[i]) * 0.5;
+      lo[i] = mid;
+      hi[i] = mid;
+    }
+    ys[i] = clamp(ys[i], lo[i], hi[i]);
+  }
+
+  // 2. Lissage parabolique doux à l'intérieur de l'enveloppe faisable
+  const buf = new Float64Array(n);
+  for (let p = 0; p < passes; p++) {
+    buf[0] = ys[0];
+    buf[n - 1] = ys[n - 1];
+    for (let i = 1; i < n - 1; i++) {
+      const smoothed = locked[i] ? ys[i] : ys[i - 1] * 0.25 + ys[i] * 0.5 + ys[i + 1] * 0.25;
+      buf[i] = clamp(smoothed, lo[i], hi[i]);
+    }
+    for (let i = 0; i < n; i++) ys[i] = buf[i];
+  }
+
+  // 3. Projection bilatérale finale de pente maximale (garantit |dy/ds| <= maxSlope partout)
+  for (let pass = 0; pass < 3; pass++) {
+    for (let i = 1; i < n; i++) {
+      if (locked[i]) continue;
+      const ds = Math.max(0.05, inputs[i].s - inputs[i - 1].s);
+      const maxDy = ds * maxSlope;
+      ys[i] = clamp(ys[i], Math.max(lo[i], ys[i - 1] - maxDy), Math.min(hi[i], ys[i - 1] + maxDy));
+    }
+    for (let i = n - 2; i >= 0; i--) {
+      if (locked[i]) continue;
+      const ds = Math.max(0.05, inputs[i + 1].s - inputs[i].s);
+      const maxDy = ds * maxSlope;
+      ys[i] = clamp(ys[i], Math.max(lo[i], ys[i + 1] - maxDy), Math.min(hi[i], ys[i + 1] + maxDy));
+    }
+  }
+  return ys;
+}
+
+/** Classe la nature d'un tronçon (surface, pont, viaduc, tunnel, souterrain) par rapport au relief local. */
+export function classifyGradeSegment(
+  trackY: number,
+  groundY: number,
+  waterY: number | null
+): GradeKind {
+  if (trackY < -4.2 && groundY >= -0.6) return 'underground';
+  // 0,25 m : une route/voie même légèrement enterrée (0,3 à 1,35 m) restait classée
+  // « surface » et traversait la montagne sans tunnel ni paroi. On la traite comme
+  // un tunnel/une encaisse ; les tronçons peu profonds sont construits en tranchée ouverte.
+  if (trackY < groundY - 0.25) return 'tunnel';
+  if (waterY !== null && trackY >= waterY + 0.35) return 'bridge';
+  if (trackY > groundY + 1.45) return 'viaduct';
+  if (trackY > groundY + 0.55) return 'bridge';
+  return 'surface';
+}
+
+/** Découpe rectangulaire dans le sol/terrain (trémie d'escalier métro ou bouche de tunnel alpin). */
+export interface GroundCutoutSpec {
+  id: string;
+  x: number;
+  z: number;
+  w: number;
+  d: number;
+  /** Optionnel : altitude max/min concernée (utile pour un portail de tunnel à flanc de montagne). */
+  minY?: number;
+  maxY?: number;
+}
+
+const groundCutouts: GroundCutoutSpec[] = [];
+
+export function registerGroundCutout(cutout: GroundCutoutSpec): void {
+  if (!groundCutouts.some((c) => c.id === cutout.id)) {
+    groundCutouts.push(cutout);
+  }
+}
+
+export function getGroundCutouts(): readonly GroundCutoutSpec[] {
+  return groundCutouts;
+}
+
+/** Fournisseurs optionnels de tabliers routiers surélevés (viaducs/ponts B3) et planchers souterrains (métro). */
+type DeckHeightProvider = (x: number, z: number) => number | null;
+type UndergroundFloorProvider = (x: number, z: number, feetY?: number) => number | null;
+type CoveredDeckProvider = (x: number, z: number, feetY?: number) => number | null;
+
+const roadDeckProviders: DeckHeightProvider[] = [];
+const undergroundFloorProviders: UndergroundFloorProvider[] = [];
+const coveredDeckProviders: CoveredDeckProvider[] = [];
+
+export function registerTransitRoadDeck(provider: DeckHeightProvider): void {
+  if (!roadDeckProviders.includes(provider)) roadDeckProviders.push(provider);
+}
+
+export function registerUndergroundFloorProvider(provider: UndergroundFloorProvider): void {
+  if (!undergroundFloorProviders.includes(provider)) undergroundFloorProviders.push(provider);
+}
+
+/** Tablier d'un tunnel routier couvert (B3) : le piéton marche sur la chaussée, pas sur la montagne. */
+export function registerCoveredRoadDeck(provider: CoveredDeckProvider): void {
+  if (!coveredDeckProviders.includes(provider)) coveredDeckProviders.push(provider);
+}
+
+/** Retire le tablier lors de la destruction du monde (évite d'empiler les anciens réseaux). */
+export function unregisterCoveredRoadDeck(provider: CoveredDeckProvider): void {
+  const index = coveredDeckProviders.indexOf(provider);
+  if (index >= 0) coveredDeckProviders.splice(index, 1);
+}
+
+/** Altitude de roulement routier (max entre terrain naturel et tabliers de ponts/viaducs B3). */
+export function transitRoadHeightAt(x: number, z: number): number {
+  let y = terrainHeightAt(x, z);
+  for (const fn of roadDeckProviders) {
+    const dy = fn(x, z);
+    if (dy !== null && dy > y) y = dy;
+  }
+  return y;
+}
+
+/**
+ * Hauteur de sol effective pour la physique piétonne/joueur :
+ * - À l'intérieur d'une trémie d'escalier ou d'une station souterraine de métro, retourne
+ *   le plancher souterrain (négatif) au lieu du sol de surface `y = 0` ;
+ * - Sur un pont/viaduc routier, suit le tablier porteur ;
+ * - Partout ailleurs, identique à `terrainHeightAt(x, z)`.
+ */
+export function worldGroundHeightAt(x: number, z: number, feetY?: number): number {
+  for (const fn of undergroundFloorProviders) {
+    const ug = fn(x, z, feetY);
+    if (ug !== null) return ug;
+  }
+  for (const fn of coveredDeckProviders) {
+    const deck = fn(x, z, feetY);
+    if (deck !== null) return deck;
+  }
+  return transitRoadHeightAt(x, z);
 }
