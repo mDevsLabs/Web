@@ -114,7 +114,7 @@ export function ImageGalleryGrid({
 
               <div
                 className="relative aspect-square cursor-pointer overflow-hidden bg-black/10"
-                                onClick={() => onPreviewImage(formatImageSrc(item.image_url))}
+                onClick={() => onPreviewImage(formatImageSrc(item.image_url))}
               >
                 <img
                   alt={item.prompt}
