@@ -40,11 +40,19 @@ describe("Téléphone OWL-OS : thème clair, icônes noires et intégration @mde
     expect(appSrc).toContain("<SegmentedControl");
     expect(appSrc).toContain("<Switch");
 
-    const manifest = JSON.parse(
-      fs.readFileSync(path.join(ROOT, "public/blackline/manifest.json"), "utf8")
-    ) as { entry: string; chunks: string[] };
-    expect(manifest.entry).toBe("/blackline/assets/blackline.js");
-    expect(manifest.chunks.some((c) => c.includes("bw-phone-app-"))).toBe(true);
+    // Le manifeste est un artefact de build (gitignoré) : absent en CI qui
+    // lance les tests unitaires avant `pnpm build`. On ne le vérifie que s'il existe.
+    const manifestPath = path.join(ROOT, "public/blackline/manifest.json");
+    if (fs.existsSync(manifestPath)) {
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8")) as {
+        entry: string;
+        chunks: string[];
+      };
+      expect(manifest.entry).toBe("/blackline/assets/blackline.js");
+      expect(manifest.chunks.some((c) => c.includes("bw-phone-app-"))).toBe(
+        true
+      );
+    }
   });
 
   it("force le thème clair et des icônes noires (#09090b) dans blackline.css isolé", () => {
