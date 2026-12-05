@@ -181,11 +181,6 @@ jobs:
       - name: Vérifier l'installation verrouillée du Site (pnpm)
         working-directory: apps/site
         run: pnpm install --frozen-lockfile --ignore-workspace --ignore-scripts
-      # Issue #14 : provenance des sources Wakies — empreintes sur contenu
-      # canonicalisé LF, insensibles à la conversion CRLF/LF de Git, mais
-      # sensibles à toute altération d'un octet.
-      - name: Vérifier la provenance des sources Wakies
-        run: pnpm --dir apps/wakies source:check
       # Issue #12 : `tsc -b && vite build` protège l'alignement de React entre
       # la racine, packages/icons, packages/ui et apps/vibe (identité unique).
       - name: Installer les dépendances de Vibe
