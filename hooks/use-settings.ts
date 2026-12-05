@@ -1,8 +1,12 @@
 "use client";
 
-import useSWR, { type SWRConfiguration } from "swr";
+import { useCallback, useEffect } from "react";
+import useSWR, { mutate, type SWRConfiguration } from "swr";
 import { getTierImageDailyLimit, getTierSpeechLimit } from "@/lib/constants";
 import { fetcher } from "@/lib/utils";
+
+export const SETTINGS_SWR_KEY = "/api/settings";
+const SETTINGS_FORCE_URL = "/api/settings?force=true";
 
 export type UserSettings = {
   username: string;
@@ -108,13 +112,14 @@ export function resolveImagesUsage(
   const plan = imagesUsage?.plan || data?.user?.tier || "Free";
   const dailyLimit =
     typeof imagesUsage?.dailyLimit === "number" &&
-    Number.isFinite(imagesUsage.dailyLimit)
+    Number.isFinite(imagesUsage.dailyLimit) &&
+    imagesUsage.dailyLimit > 0
       ? imagesUsage.dailyLimit
       : getTierImageDailyLimit(plan);
   const usedToday =
     typeof imagesUsage?.usedToday === "number" &&
     Number.isFinite(imagesUsage.usedToday)
-      ? imagesUsage.usedToday
+      ? Math.max(0, imagesUsage.usedToday)
       : 0;
 
   return {
@@ -125,28 +130,116 @@ export function resolveImagesUsage(
   };
 }
 
+let inFlightMountRefresh: Promise<SettingsPayload | undefined> | null = null;
+let lastMountRefreshAt = 0;
+const MOUNT_COALESCE_WINDOW_MS = 500;
+
+/**
+ * Revalide `/api/settings` en contournant le cache serveur (`?force=true`)
+ * et le `dedupingInterval` SWR côté client.
+ *
+ * `coalesce: true` déduplique les montages/focus simultanés (ex. lorsque
+ * `CreationWorkspace` monte `ImageWorkspace` et `AudioWorkspace` ensemble),
+ * tandis qu'une mutation explicite (`coalesce: false`) lance toujours un appel
+ * frais pour refléter immédiatement la nouvelle consommation.
+ */
+export function refreshSettingsForce(options?: {
+  coalesce?: boolean;
+  windowMs?: number;
+}): Promise<SettingsPayload | undefined> {
+  const coalesce = options?.coalesce ?? false;
+  const windowMs = options?.windowMs ?? 0;
+  const now = Date.now();
+  if (coalesce) {
+    if (inFlightMountRefresh) {
+      return inFlightMountRefresh;
+    }
+    if (windowMs > 0 && now - lastMountRefreshAt < windowMs) {
+      return Promise.resolve(undefined);
+    }
+  }
+
+  const request = mutate<SettingsPayload>(
+    SETTINGS_SWR_KEY,
+    () => fetcher(SETTINGS_FORCE_URL) as Promise<SettingsPayload>,
+    { revalidate: false }
+  )
+    .then((fresh) => {
+      if (fresh) {
+        lastMountRefreshAt = Date.now();
+      }
+      return fresh;
+    })
+    .catch(() => undefined)
+    .finally(() => {
+      if (inFlightMountRefresh === request) {
+        inFlightMountRefresh = null;
+      }
+    });
+
+  if (coalesce) {
+    inFlightMountRefresh = request;
+  } else {
+    inFlightMountRefresh = null;
+  }
+  return request;
+}
+
 // Hook SWR partagé sur /api/settings : une seule clé de cache pour toutes les
 // vues (page Images, page Paramètres, bandeau de quota du chat).
 export function useSettings(swrConfig?: SWRConfiguration) {
-  return useSWR<SettingsPayload>("/api/settings", fetcher, swrConfig);
+  return useSWR<SettingsPayload>(SETTINGS_SWR_KEY, fetcher, swrConfig);
+}
+
+// Variante utilisée par les écrans de consommation (Paramètres > Consommation
+// et onglet Création) : contourne au montage et au retour de focus le cache
+// serveur et le dedupingInterval SWR afin de refléter l'état exact en base.
+export function useFreshSettings(swrConfig?: SWRConfiguration) {
+  const swr = useSettings({
+    ...swrConfig,
+    revalidateOnFocus: false,
+  });
+
+  useEffect(() => {
+    void refreshSettingsForce({
+      coalesce: true,
+      windowMs: MOUNT_COALESCE_WINDOW_MS,
+    });
+
+    const onFocus = () => {
+      void refreshSettingsForce({ coalesce: true });
+    };
+    window.addEventListener("focus", onFocus);
+    return () => {
+      window.removeEventListener("focus", onFocus);
+    };
+  }, []);
+
+  return swr;
 }
 
 // Variante pratique dédiée au quota d'images.
 export function useImagesUsage() {
-  const { data, error, isLoading, mutate } = useSettings({
+  const { data, error, isLoading } = useFreshSettings({
     dedupingInterval: 60_000,
-    revalidateOnFocus: false,
   });
   const usage = resolveImagesUsage(data);
-  return { error, isLoading, mutate, usage };
+  const refresh = useCallback(
+    () => refreshSettingsForce({ coalesce: false }),
+    []
+  );
+  return { error, isLoading, mutate: refresh, usage };
 }
 
 // Variante pratique dédiée au quota audio/synthèse vocale.
 export function useAudioUsage() {
-  const { data, error, isLoading, mutate } = useSettings({
+  const { data, error, isLoading } = useFreshSettings({
     dedupingInterval: 60_000,
-    revalidateOnFocus: false,
   });
   const usage = resolveSpeechUsage(data);
-  return { error, isLoading, mutate, usage };
+  const refresh = useCallback(
+    () => refreshSettingsForce({ coalesce: false }),
+    []
+  );
+  return { error, isLoading, mutate: refresh, usage };
 }

@@ -28,9 +28,11 @@ import { installLandscapeGuard } from './landscape.ts';
 import { loadingProgress, nextPaint } from './preload.ts';
 import { clearRoot, setRoot, toggleRootClass } from './root.ts';
 import { disposeArsenalViewer } from './ui/weapon-viewer.ts';
-import { loadProfile, loadSettings, flushProfileSave } from './storage.ts';
+import { loadProfile, loadSettings, flushProfileSave, saveSettings, normalizeSettings, installStorageFlushListeners } from './storage.ts';
+import type { Settings } from './types.ts';
 import { preloadMenuPages } from './ui/page-loader.ts';
 import { UI } from './ui.ts';
+import { blackworldLogo } from './ui/brand-logos.ts';
 
 /**
  * Instance montée courante, et sa fonction de libération.
@@ -141,9 +143,9 @@ function preparerConteneur(conteneur: HTMLElement): {
     const boot = document.createElement('div');
     boot.id = 'boot';
     boot.innerHTML =
-      '<div class="boot-emblem">B<span>∕</span></div><p>BLACKLINE</p>' +
+      `<div class="boot-emblem">${blackworldLogo('boot')}</div><p>BLACKWORLD</p>` +
       '<div class="boot-bar" role="progressbar" aria-label="Préchargement du jeu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i style="width:0%"></i></div>' +
-      '<output>0 %</output><span id="boot-status">PRÉPARATION DU THÉÂTRE D’OPÉRATIONS</span>';
+      '<output>0 %</output>';
     conteneur.appendChild(boot);
   }
 
@@ -156,6 +158,25 @@ function preparerConteneur(conteneur: HTMLElement): {
  * La promesse se résout quand le moteur est prêt (ou quand l'échec a été
  * signalé) : l'hôte peut alors masquer son propre écran de chargement.
  */
+const CLES_PROTO_INTERDITES = new Set(['__proto__', 'constructor', 'prototype']);
+
+/** Fusionne un patch hôte sur les réglages sans toucher au prototype. */
+function mergeHoteSettings(base: Settings, patch: unknown): Record<string, unknown> {
+  const cible: Record<string, unknown> = { ...base };
+  if (patch && typeof patch === 'object' && !Array.isArray(patch)) {
+    for (const cle of Object.keys(patch as Record<string, unknown>)) {
+      if (CLES_PROTO_INTERDITES.has(cle)) continue;
+      const valeur = (patch as Record<string, unknown>)[cle];
+      if (valeur === undefined) continue;
+      cible[cle] = valeur;
+    }
+  }
+  // `avatarUrl` re-validée par `normalizeSettings` ; on borne la longueur ici.
+  if (typeof cible.avatarUrl === 'string') cible.avatarUrl = cible.avatarUrl.slice(0, 2048);
+  if (typeof cible.callsign === 'string') cible.callsign = cible.callsign.slice(0, 18);
+  return cible;
+}
+
 export async function mountBlackline(
   options: MountOptions = {}
 ): Promise<UI | null> {
@@ -175,6 +196,9 @@ export async function mountBlackline(
   if (!conteneur) {
     throw new Error("BLACKLINE : aucun conteneur de montage.");
   }
+  // Les écouteurs de vidage de sauvegarde sont posés au montage (et une seule
+  // fois), plus au chargement du module.
+  installStorageFlushListeners();
 
   const { app, canvas } = preparerConteneur(conteneur);
 
@@ -192,14 +216,56 @@ export async function mountBlackline(
   // `localStorage` n'est qu'un cache local. Un réglage absent de la base
   // conserve sa valeur locale.
   if (options.settings) {
-    Object.assign(settings, options.settings);
+    // Fusion sûre des réglages de l'hôte (« la base de données fait foi ») :
+    //  • `Object.assign` est interdit : un `__proto__` dans `options.settings`
+    //    polluerait le prototype. On utilise le spread (own-props uniquement)
+    //    PUIS `normalizeSettings`, qui ne retient que des clés connues.
+    //  • `__proto__` / `constructor` / `prototype` sont rejetés.
+    //  • clés `undefined` ignorées (un réglage absent conserve sa valeur locale).
+    //  • `avatarUrl` est re-validée (`https?:`, `/`, `data:image/` non-SVG, pas
+    //    `javascript:`, bornée). `callsign` est re-tronquée à 18.
+    const fusionnees = normalizeSettings(mergeHoteSettings(settings, options.settings), mobile);
+    // Copie clé par clé vers l'objet mutable du jeu ; clés inconnues/dangereuses rejetées.
+    for (const cle of Object.keys(fusionnees)) {
+      if (CLES_PROTO_INTERDITES.has(cle)) continue;
+      (settings as unknown as Record<string, unknown>)[cle] = (fusionnees as unknown as Record<string, unknown>)[cle];
+    }
   }
   const profile = loadProfile();
   const ui = new UI(app, settings, profile, mobile);
   ui.engineReady = false;
   ui.menu();
 
+  const onProfileUpdated = ((event: CustomEvent<{ avatarUrl?: string | null; callsign?: string }>) => {
+    if (!isCurrent()) return;
+    const detail = event.detail;
+    if (!detail || typeof detail !== 'object') return;
+    if (typeof detail.callsign === 'string' && detail.callsign.trim()) {
+      settings.callsign = detail.callsign.trim().slice(0, 18);
+      if (ui.game) {
+        ui.game.player.name = settings.callsign;
+      }
+    }
+    if (detail.avatarUrl !== undefined) {
+      if (typeof detail.avatarUrl === 'string' && detail.avatarUrl.trim()) {
+        settings.avatarUrl = detail.avatarUrl.trim();
+      } else {
+        delete settings.avatarUrl;
+      }
+    }
+    saveSettings(settings);
+    const prof = app.querySelector<HTMLElement>('.profile');
+    if (prof) {
+      prof.innerHTML = ui.profileMarkup();
+    }
+  }) as EventListener;
+  window.addEventListener('blackline:profile-updated', onProfileUpdated);
+
   const updateOrientation = installLandscapeGuard(mobile, app, () => ui.game);
+  const cleanupListeners = () => {
+    window.removeEventListener('blackline:profile-updated', onProfileUpdated);
+    updateOrientation.dispose();
+  };
   const status = loadingProgress((value, label) => {
     if (!isCurrent()) return;
     // L'écran de chargement est un frère de l'interface, pas un enfant :
@@ -220,7 +286,7 @@ export async function mountBlackline(
     status(5, 'CHARGEMENT DU MOTEUR 3D');
     await nextPaint();
     if (!isCurrent()) {
-      updateOrientation.dispose();
+      cleanupListeners();
       return null;
     }
     const [{ Game }, { preloadAssets }] = await Promise.all([
@@ -228,16 +294,19 @@ export async function mountBlackline(
       import('./asset-preload.ts'),
     ]);
     if (!isCurrent()) {
-      updateOrientation.dispose();
+      cleanupListeners();
       return null;
     }
     status(20, 'PRÉPARATION DES TEXTURES ULTRA');
+    // Appareil peu puissant : palier Performance explicite, ou Auto sur mobile.
+    const lowEnd = settings.quality === 'performance' || (settings.quality === 'auto' && mobile);
     await preloadAssets(profile, (fraction, label) =>
-      status(20 + fraction * 14, label)
+      status(20 + fraction * 14, label),
+      lowEnd
     );
     await nextPaint();
     if (!isCurrent()) {
-      updateOrientation.dispose();
+      cleanupListeners();
       return null;
     }
     const game = new Game(
@@ -261,19 +330,22 @@ export async function mountBlackline(
         // Libération best-effort.
       }
       ui.game = null;
-      updateOrientation.dispose();
+      cleanupListeners();
       return null;
     }
     ui.setGame(game);
     game.applySettings(settings);
     updateOrientation.update();
-    // Le moteur est monté : il devient l'instance libérable par l'hôte.
+    // Le moteur est monté : il devient l'instance libérable par l'hôte. Un
+    // montage sans démontage préalable (remontage direct) doit libérer
+    // l'instance précédente, sinon elle fuit (boucle + contexte WebGL).
+    mounted?.dispose();
     mounted = {
       dispose: () => {
         disposeArsenalViewer();
         game.dispose();
         ui.game = null;
-        updateOrientation.dispose();
+        cleanupListeners();
       },
     };
     status(35, 'PRÉCHARGEMENT DE L’ARSENAL');
@@ -300,7 +372,7 @@ export async function mountBlackline(
     );
     return ui;
   } catch (error) {
-    updateOrientation.dispose();
+    cleanupListeners();
     conteneur.querySelector('#boot')?.remove();
     console.error('BLACKLINE initialization failed', error);
     if (isCurrent()) clearRoot();
@@ -319,25 +391,32 @@ export async function mountBlackline(
  * L'hôte mAI ne s'en sert pas : il gère lui-même la suspension en arrière-plan
  * et la touche « retour ».
  */
-export function bindNativeEvents(ui: UI): void {
-  window.addEventListener(
-    'blackline:storage-error',
-    () =>
-      ui.notice(
-        'Espace de stockage indisponible. Exportez votre sauvegarde depuis Sauvegarde avant de fermer le jeu.'
-      )
-  );
-  window.addEventListener(
-    'blackline:native-notice',
-    ((event: CustomEvent) => ui.notice(String(event.detail))) as EventListener
-  );
-  window.addEventListener('blackline:background', () => {
+export function bindNativeEvents(ui: UI): () => void {
+  const onStorageError = () =>
+    ui.notice(
+      'Espace de stockage indisponible. Exportez votre sauvegarde depuis Sauvegarde avant de fermer le jeu.'
+    );
+  const onNativeNotice = ((event: CustomEvent) =>
+    ui.notice(String(event.detail))) as EventListener;
+  const onBackground = () => {
     ui.game?.pause();
     flushProfileSave();
-  });
-  window.addEventListener('blackline:back', () => {
+  };
+  const onBack = () => {
     if (ui.game?.state === 'playing' || ui.game?.state === 'dead')
       ui.game.pause();
     else if (ui.game?.state === 'paused') ui.game.resume();
-  });
+  };
+  window.addEventListener('blackline:storage-error', onStorageError);
+  window.addEventListener('blackline:native-notice', onNativeNotice);
+  window.addEventListener('blackline:background', onBackground);
+  window.addEventListener('blackline:back', onBack);
+  // Renvoie le désinstalleur : un second appel (ou le démontage) ne doit pas
+  // laisser d'écouteurs orphelins sur le `window` de l'hôte.
+  return () => {
+    window.removeEventListener('blackline:storage-error', onStorageError);
+    window.removeEventListener('blackline:native-notice', onNativeNotice);
+    window.removeEventListener('blackline:background', onBackground);
+    window.removeEventListener('blackline:back', onBack);
+  };
 }

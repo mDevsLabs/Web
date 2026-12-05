@@ -19,11 +19,12 @@
  *    composant client (`BlacklineHost`) gère la confirmation d'âge et le
  *    montage du jeu.
  *
- * LE JEU REMPLIT L'ESPACE DISPONIBLE
+ * LE JEU REMPLIT L'ÉCRAN
  *
- * Blackline vit dans le groupe `(chat)` — il a donc la barre latérale mAI à
- * côté, et le sélecteur d'applications reste accessible. Le jeu occupe la
- * surface restante : ce cadre est `relative` et dimensionné, pour que la
+ * La barre latérale de l'hôte est MASQUÉE sur cette route (`AppSidebar`
+ * renvoie `null` pour `/blackline`) : le jeu occupe toute la surface. Le
+ * sélecteur d'applications reste accessible par le logo du menu du jeu, qui
+ * n'existe qu'hors partie. Ce cadre est `relative` et dimensionné, pour que la
  * racine du jeu (`position:absolute; inset:0`) s'y inscrive exactement.
  *
  * La classe `blackline-root` est portée par la RACINE DU JEU, posée par

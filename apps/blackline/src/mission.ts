@@ -28,7 +28,7 @@ export function collectSupply(a:Actor,s:Supply,time:number){
     a.hp=Math.min(100,a.hp+45);
   }else{
     if(a.reserve>=a.weapon.reserve)return false;
-    a.reserve=Math.min(a.weapon.reserve,a.reserve+a.weapon.mag*3);
+    a.reserve=Math.max(a.reserve,Math.min(a.weapon.reserve,a.reserve+a.weapon.mag*3));
   }
   s.readyAt=time+(s.kind==='medical'?20:25);return true;
 }

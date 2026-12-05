@@ -41,22 +41,25 @@ export type MaiCloudStorageUsage = {
   tier: string;
 };
 
-import { CLOUD_STORAGE_LIMITS } from "./tiers";
+import { SITE_API_ROUTES } from "./api-routes";
+import {
+  CLOUD_STORAGE_LIMITS,
+  // Ces deux tables sont ré-exportées plus bas ET utilisées dans ce module :
+  // un `export … from` ne crée aucune liaison locale, d'où cet import.
+  TIER_SPEECH_LIMITS,
+  TIER_TOKEN_LIMITS,
+} from "./tiers";
 
 // Ré-export depuis la source unique lib/tiers.ts (évite divergence frontend/backend)
 export {
   CLOUD_STORAGE_LIMITS,
   formatStorageBytes,
   getTierDailyImageLimit,
-  getTierImageRequestCost,
-  getTierQuotaLimit,
   getTierSpeechLimit,
   getTierStorageLimit,
   STORAGE_LIMITS_BYTES,
   TIER_DAILY_IMAGE_LIMITS,
-  TIER_IMAGE_REQUEST_COST,
   TIER_LIMITS,
-  TIER_REQUEST_LIMITS,
   TIER_SPEECH_LIMITS,
   TIER_TOKEN_LIMITS,
 } from "./tiers";
@@ -87,17 +90,23 @@ async function parseJsonSafe(res: Response): Promise<Record<string, unknown>> {
 
 function errorMessage(data: Record<string, unknown>, fallback: string): string {
   if (typeof data.error === "string" && data.error.trim()) return data.error;
+  if (typeof data.message === "string" && data.message.trim()) {
+    return data.message;
+  }
   return fallback;
 }
 
-async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+async function requestUrl<T>(
+  url: string,
+  options: RequestInit = {}
+): Promise<T> {
   const { headers: extraHeaders, ...rest } = options;
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     ...(extraHeaders as Record<string, string> | undefined),
   };
 
-  const res = await fetch(`${SITE_BACKEND_BASE}${path}`, {
+  const res = await fetch(url, {
     ...rest,
     credentials: "same-origin",
     headers,
@@ -113,6 +122,10 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   }
 
   return data as T;
+}
+
+async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  return requestUrl<T>(`${SITE_BACKEND_BASE}${path}`, options);
 }
 
 export async function register(params: {
@@ -174,8 +187,63 @@ export async function logout(): Promise<{ success: boolean }> {
   return request<{ success: boolean }>("/logout", { method: "POST" });
 }
 
+/**
+ * Consommation réelle du compte, agrégée par l'hôte sur Neon.
+ *
+ * Elle ne passe plus par le relais legacy `/usage` : depuis le passage de
+ * l'authentification sur Neon, cet appel échouait et la section « Utilisation
+ * de l'IA » restait sur « Impossible de charger le quota ».
+ */
+export type SiteAccountUsage = {
+  ai: {
+    limit: number;
+    resetAt?: string | null;
+    tier?: string;
+    tokensUsed: number;
+  };
+  generatedAt?: string;
+  speech: {
+    limit: number;
+    requestsCount: number;
+    resetAt?: string | null;
+    tier?: string;
+    tokensUsed: number;
+  } | null;
+  user: {
+    avatarUrl?: string | null;
+    email: string;
+    id?: string | number | null;
+    phone?: string | null;
+    tier: string;
+    username: string;
+  };
+  weekStart: string;
+};
+
+export async function fetchAccountUsage(): Promise<SiteAccountUsage> {
+  return requestUrl<SiteAccountUsage>(SITE_API_ROUTES.accountUsage);
+}
+
 export async function getUsage(): Promise<MaiUsage> {
-  return request<MaiUsage>("/usage", { method: "GET" });
+  const data = await fetchAccountUsage();
+  const tier = data.user?.tier || data.ai?.tier || "Free";
+  const rawLimit = Number(data.ai?.limit ?? 0);
+  const limit =
+    Number.isFinite(rawLimit) && rawLimit > 0
+      ? rawLimit
+      : (TIER_TOKEN_LIMITS[tier] ?? TIER_TOKEN_LIMITS.Free);
+
+  return {
+    avatarUrl: data.user?.avatarUrl ?? undefined,
+    email: data.user?.email ?? "",
+    limit,
+    phone: data.user?.phone ?? undefined,
+    resetAt: data.ai?.resetAt ?? "",
+    tier,
+    tokensUsed: Number(data.ai?.tokensUsed ?? 0),
+    username: data.user?.username ?? "",
+    weekStart: data.weekStart ?? "",
+  };
 }
 
 export async function getCloudStorage(): Promise<MaiCloudStorageUsage> {
@@ -204,8 +272,15 @@ export async function getCloudStorage(): Promise<MaiCloudStorageUsage> {
 }
 
 export async function verifyCode(code: string): Promise<MaiVerifyCodeResponse> {
-  return request<MaiVerifyCodeResponse>("/verify-code", {
-    body: JSON.stringify({ code }),
+  return requestUrl<MaiVerifyCodeResponse>(SITE_API_ROUTES.accountPlan, {
+    body: JSON.stringify({ action: "redeem_code", code }),
+    method: "POST",
+  });
+}
+
+export async function downgradeToFree(): Promise<MaiVerifyCodeResponse> {
+  return requestUrl<MaiVerifyCodeResponse>(SITE_API_ROUTES.accountPlan, {
+    body: JSON.stringify({ action: "downgrade_free" }),
     method: "POST",
   });
 }
@@ -266,6 +341,31 @@ export type MaiAudioUsage = {
   weeklyLimit: number;
 };
 
+/**
+ * Usage audio : même source que l'IA (Neon), donc plus de faux « 0 % » quand
+ * l'ancien relais `/v1/audio/usage` ne répond plus.
+ */
 export async function getAudioUsage(): Promise<MaiAudioUsage> {
-  return request<MaiAudioUsage>("/v1/audio/usage", { method: "GET" });
+  const data = await fetchAccountUsage();
+  const speech = data.speech;
+  if (!speech) {
+    throw new MaiApiError("Usage audio indisponible sur cette instance.", 503);
+  }
+
+  const tier = speech.tier || data.user?.tier || "Free";
+  const rawLimit = Number(speech.limit ?? 0);
+  const weeklyLimit =
+    Number.isFinite(rawLimit) && rawLimit > 0
+      ? rawLimit
+      : (TIER_SPEECH_LIMITS[tier] ?? TIER_SPEECH_LIMITS.Free);
+
+  return {
+    plan: tier,
+    requestsCount: Number(speech.requestsCount ?? 0),
+    resetAt: speech.resetAt ?? "",
+    tokensUsed: Number(speech.tokensUsed ?? 0),
+    userId: String(data.user?.id ?? ""),
+    weekStart: data.weekStart ?? "",
+    weeklyLimit,
+  };
 }

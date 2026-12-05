@@ -25,12 +25,17 @@ export async function GET() {
     return Response.json(
       {
         dailyGiftClaimed: resume.dailyGiftClaimed,
+        equippedBadge: resume.equippedBadge,
+        equippedFrame: resume.equippedFrame,
+        equippedTitle: resume.equippedTitle,
         gems: resume.gems,
         giftsReceived: resume.giftsReceived || [],
         hearts: resume.hearts,
         items: listerArticlesBoutique(await listerArticlesPersonnalises()),
         leagueShieldWeek: resume.leagueShieldWeek,
+        ownedBadges: resume.ownedBadges,
         ownedFrames: resume.ownedFrames,
+        ownedTitles: resume.ownedTitles,
         streakFreezes: resume.streakFreezes,
         weekKey: resume.weekKey,
         xpBoostUntil: resume.xpBoostUntil,

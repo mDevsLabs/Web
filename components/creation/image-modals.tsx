@@ -3,11 +3,14 @@
 import {
   CheckIcon,
   DownloadIcon,
+  ImageIcon,
   Loader2Icon,
   PencilIcon,
   Wand2Icon,
   XIcon,
 } from "@mdevs/icons";
+import { useState } from "react";
+import { toDisplayImageSrc } from "@/lib/images/display-src";
 import { downloadImage, formatImageSrc } from "@/lib/utils";
 
 export function ImagePreviewModal({
@@ -19,6 +22,13 @@ export function ImagePreviewModal({
   onClose: () => void;
   onEditAsSource: (imgUrl: string) => void;
 }) {
+  // Une URL de fournisseur expirée ne se recharge pas : on remplace l'image
+  // cassée — et son texte alternatif géant — par un message explicite.
+  // L'échec est mémorisé PAR source : ouvrir une autre image repart proprement,
+  // sans effet de réinitialisation ni dépendance supplémentaire.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = failedSrc === previewImage;
+
   if (!previewImage) return null;
 
   return (
@@ -38,36 +48,50 @@ export function ImagePreviewModal({
           <XIcon className="size-6" />
         </button>
 
-        <img
-          alt="Prévisualisation plein écran"
-          className="max-h-[85vh] max-w-[85vw] object-contain rounded-2xl shadow-2xl border border-white/10"
-          src={formatImageSrc(previewImage)}
-        />
+        {failed ? (
+          <div className="flex w-[min(90vw,420px)] flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-8 text-center">
+            <ImageIcon className="size-8 text-white/60" />
+            <p className="text-sm font-semibold text-white">Image expirée</p>
+            <p className="text-xs leading-relaxed text-white/60">
+              Le lien du fournisseur a expiré et l&apos;image n&apos;a pas été
+              conservée. Régénérez-la depuis le Studio de Création.
+            </p>
+          </div>
+        ) : (
+          <img
+            alt="Prévisualisation plein écran"
+            className="max-h-[85vh] max-w-[85vw] object-contain rounded-2xl shadow-2xl border border-white/10"
+            onError={() => setFailedSrc(previewImage)}
+            src={toDisplayImageSrc(previewImage)}
+          />
+        )}
 
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
-          <button
-            className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white px-4 py-2 text-xs font-semibold backdrop-blur-md transition"
-            onClick={() =>
-              downloadImage(
-                formatImageSrc(previewImage),
-                `mai-image-${Date.now()}.png`
-              )
-            }
-            type="button"
-          >
-            <DownloadIcon className="size-4" /> Télécharger l'original
-          </button>
-          <button
-            className="inline-flex items-center gap-1.5 rounded-xl bg-primary hover:bg-primary/90 text-white px-4 py-2 text-xs font-semibold transition"
-            onClick={() => {
-              onEditAsSource(formatImageSrc(previewImage));
-              onClose();
-            }}
-            type="button"
-          >
-            <Wand2Icon className="size-4" /> Éditer dans Images
-          </button>
-        </div>
+        {!failed && (
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
+            <button
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white px-4 py-2 text-xs font-semibold backdrop-blur-md transition"
+              onClick={() =>
+                downloadImage(
+                  formatImageSrc(previewImage),
+                  `mai-image-${Date.now()}.png`
+                )
+              }
+              type="button"
+            >
+              <DownloadIcon className="size-4" /> Télécharger l'original
+            </button>
+            <button
+              className="inline-flex items-center gap-1.5 rounded-xl bg-primary hover:bg-primary/90 text-white px-4 py-2 text-xs font-semibold transition"
+              onClick={() => {
+                onEditAsSource(formatImageSrc(previewImage));
+                onClose();
+              }}
+              type="button"
+            >
+              <Wand2Icon className="size-4" /> Éditer dans Images
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -9,7 +9,7 @@
 
 import "server-only";
 
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { dbReady, getDb } from "@/lib/db/queries";
 import {
   quizzlyLeagueClosure,
@@ -33,11 +33,18 @@ import {
   semaineSuivante,
   seuilsLigue,
 } from "@/lib/quizzly/leagues";
-import { jourParis, semaineIso } from "@/lib/quizzly/rules";
+import {
+  jourParis,
+  normaliserCosmetiques,
+  semaineIso,
+} from "@/lib/quizzly/rules";
 
 const VERROU = "quizzly-league";
 
 export type LigneClasse = {
+  equippedBadge: string | null;
+  equippedFrame: string | null;
+  equippedTitle: string | null;
   league: LeagueId;
   rank: number;
   totalXp: number;
@@ -219,12 +226,28 @@ export async function assurerSiege(
         )
       );
     let cohortId: string | null = null;
+    // Un seul GROUP BY au lieu d'un `count(*)` par cohorte : N allers-retours
+    // Neon devenus 1.
+    const comptes = cohortes.length
+      ? await tx
+          .select({
+            cohortId: quizzlyLeagueSeat.cohortId,
+            total: sql<number>`count(*)::int`,
+          })
+          .from(quizzlyLeagueSeat)
+          .where(
+            inArray(
+              quizzlyLeagueSeat.cohortId,
+              cohortes.map((cohorte) => cohorte.id)
+            )
+          )
+          .groupBy(quizzlyLeagueSeat.cohortId)
+      : [];
+    const totalParCohorte = new Map(
+      comptes.map((compte) => [compte.cohortId, Number(compte.total ?? 0)])
+    );
     for (const cohorte of cohortes) {
-      const [compte] = await tx
-        .select({ total: sql<number>`count(*)::int` })
-        .from(quizzlyLeagueSeat)
-        .where(eq(quizzlyLeagueSeat.cohortId, cohorte.id));
-      if (Number(compte?.total ?? 0) < COHORT_SIZE) {
+      if ((totalParCohorte.get(cohorte.id) ?? 0) < COHORT_SIZE) {
         cohortId = cohorte.id;
         break;
       }
@@ -279,6 +302,7 @@ export async function lireCohorte(
   const [lignes, profil] = await Promise.all([
     db
       .select({
+        cosmetics: quizzlyProfile.cosmetics,
         totalXp: quizzlyProfile.xp,
         userId: quizzlyLeagueSeat.userId,
         weeklyXp: quizzlyLeagueSeat.weeklyXp,
@@ -296,6 +320,12 @@ export async function lireCohorte(
       .limit(1),
   ]);
   const league = ligueOuBronze(siege.league);
+  const cosmetiquesParId = new Map(
+    lignes.map((ligne) => [
+      ligne.userId,
+      normaliserCosmetiques(ligne.cosmetics),
+    ])
+  );
   const membres: MembreCohorte[] = lignes.map((ligne) => ({
     league,
     shield: ligne.userId === userId && profil[0]?.leagueShieldWeek === weekKey,
@@ -307,13 +337,19 @@ export async function lireCohorte(
   return {
     clotureAt: clotureLigueParis(weekKey),
     league,
-    lignes: tries.map((ligne, index) => ({
-      league,
-      rank: index + 1,
-      totalXp: ligne.totalXp,
-      userId: ligne.userId,
-      weeklyXp: ligne.weeklyXp,
-    })),
+    lignes: tries.map((ligne, index) => {
+      const cos = cosmetiquesParId.get(ligne.userId);
+      return {
+        equippedBadge: cos?.equippedBadge ?? null,
+        equippedFrame: cos?.equippedFrame ?? null,
+        equippedTitle: cos?.equippedTitle ?? null,
+        league,
+        rank: index + 1,
+        totalXp: ligne.totalXp,
+        userId: ligne.userId,
+        weeklyXp: ligne.weeklyXp,
+      };
+    }),
     liguePrecedente: liguePrecedente(league),
     ligueSuivante: ligueSuivante(league),
     moi: seuilsLigue(membres, userId),

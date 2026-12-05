@@ -3,32 +3,102 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { normaliserCosmetiques } from "@/lib/quizzly/rules";
+import {
+  achatImpossible,
+  appliquerAchat,
+  normaliserCosmetiques,
+} from "@/lib/quizzly/rules";
 import {
   articleBoutique,
   classeCadre,
+  estKindBoutique,
+  libelleArticle,
   listerArticlesBoutique,
+  SHOP_ITEMS,
 } from "@/lib/quizzly/shop";
 import { FICHES_SYNTHESE } from "@/lib/quizzly/synthese-data";
 
 describe("Quizzly Boutique Étendue", () => {
-  it("contient les nouveaux cadres diamant et améthyste", () => {
+  it("contient les nouveaux cadres diamant, améthyste, rubis, saphir, émeraude, solaire et nébuleuse", () => {
     const articles = listerArticlesBoutique();
     const diamant = articles.find((a) => a.id === "cadre-diamant");
     const amethyste = articles.find((a) => a.id === "cadre-amethyste");
+    const rubis = articles.find((a) => a.id === "cadre-rubis");
+    const saphir = articles.find((a) => a.id === "cadre-saphir");
+    const emeraude = articles.find((a) => a.id === "cadre-emeraude");
+    const solaire = articles.find((a) => a.id === "cadre-solaire");
+    const nebuleuse = articles.find((a) => a.id === "cadre-nebuleuse");
 
-    expect(diamant).toBeDefined();
     expect(diamant?.price).toBe(600);
     expect(diamant?.kind).toBe("frame");
-    expect(amethyste).toBeDefined();
     expect(amethyste?.price).toBe(500);
     expect(amethyste?.kind).toBe("frame");
+    expect(rubis?.kind).toBe("frame");
+    expect(saphir?.kind).toBe("frame");
+    expect(emeraude?.kind).toBe("frame");
+    expect(solaire?.kind).toBe("frame");
+    expect(nebuleuse?.kind).toBe("frame");
+  });
+
+  it("publie les nouveaux titres, insignes et consommables sans identifiant en double", () => {
+    const ids = new Set(SHOP_ITEMS.map((item) => item.id));
+    expect(ids.size).toBe(SHOP_ITEMS.length);
+    expect(SHOP_ITEMS.length).toBeGreaterThanOrEqual(29);
+    expect(estKindBoutique("title")).toBe(true);
+    expect(estKindBoutique("badge")).toBe(true);
+    expect(estKindBoutique("inconnu")).toBe(false);
+    expect(libelleArticle("titre-legende")).toBe("Légende de Quizzly");
+    expect(libelleArticle("badge-couronne")).toBe("Insigne Couronne royale");
+    expect(libelleArticle(null)).toBeNull();
   });
 
   it("gère les classes CSS des nouveaux cadres", () => {
     expect(classeCadre("cadre-diamant")).toBe("ring-2 ring-cyan-400");
     expect(classeCadre("cadre-amethyste")).toBe("ring-2 ring-purple-500");
     expect(classeCadre("cadre-or")).toBe("ring-2 ring-q-streak");
+    expect(classeCadre("cadre-rubis")).toBe("ring-2 ring-rose-500");
+    expect(classeCadre("cadre-saphir")).toBe("ring-2 ring-blue-500");
+    expect(classeCadre("cadre-emeraude")).toBe("ring-2 ring-emerald-500");
+    expect(classeCadre("cadre-solaire")).toContain("ring-amber-400");
+    expect(classeCadre("cadre-nebuleuse")).toContain("ring-indigo-500");
+  });
+
+  it("gère l'achat de titres, insignes, soin d'un cœur et pack de gels", () => {
+    const coeurUnite = articleBoutique("coeur-unite");
+    const packGels = articleBoutique("double-gel-serie");
+    const titre = articleBoutique("titre-curieux");
+    const badge = articleBoutique("badge-flamme");
+    expect(coeurUnite && packGels && titre && badge).toBeTruthy();
+    if (!coeurUnite || !packGels || !titre || !badge) {
+      return;
+    }
+
+    const base = {
+      gems: 1000,
+      hearts: 3,
+      ownedBadges: [],
+      ownedFrames: [],
+      ownedTitles: [],
+      streakFreezes: 0,
+    };
+
+    const apresSoin = appliquerAchat(coeurUnite, base);
+    expect(apresSoin.hearts).toBe(4);
+    expect(apresSoin.gems).toBe(975);
+
+    const apresPackGels = appliquerAchat(packGels, apresSoin);
+    expect(apresPackGels.streakFreezes).toBe(2);
+    expect(achatImpossible(packGels, { ...base, streakFreezes: 1 })).toMatch(
+      /place|gels/i
+    );
+
+    const apresTitre = appliquerAchat(titre, apresPackGels);
+    expect(apresTitre.ownedTitles).toEqual(["titre-curieux"]);
+    expect(achatImpossible(titre, apresTitre)).toMatch(/déjà/);
+
+    const apresBadge = appliquerAchat(badge, apresTitre);
+    expect(apresBadge.ownedBadges).toEqual(["badge-flamme"]);
+    expect(achatImpossible(badge, apresBadge)).toMatch(/déjà/);
   });
 
   it("fusionne un article persistant avec le catalogue statique", () => {
@@ -83,10 +153,26 @@ describe("Quizzly Cosmétiques et Cadeaux", () => {
   it("gère une structure vide de cosmétiques avec des valeurs par défaut sûres", () => {
     const normalise = normaliserCosmetiques(null);
     expect(normalise.equippedFrame).toBeNull();
+    expect(normalise.equippedTitle).toBeNull();
+    expect(normalise.equippedBadge).toBeNull();
     expect(normalise.ownedFrames).toEqual([]);
+    expect(normalise.ownedTitles).toEqual([]);
+    expect(normalise.ownedBadges).toEqual([]);
     expect(normalise.giftsReceived).toEqual([]);
     expect(normalise.giftsSent).toEqual([]);
     expect(normalise.customItems).toEqual([]);
+  });
+
+  it("refuse un titre ou insigne équipé absent de la collection", () => {
+    const normalise = normaliserCosmetiques({
+      equippedBadge: "badge-couronne",
+      equippedTitle: "titre-curieux",
+      ownedBadges: [],
+      ownedTitles: ["titre-curieux", "titre-curieux"],
+    });
+    expect(normalise.ownedTitles).toEqual(["titre-curieux"]);
+    expect(normalise.equippedTitle).toBe("titre-curieux");
+    expect(normalise.equippedBadge).toBeNull();
   });
 });
 

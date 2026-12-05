@@ -12,6 +12,7 @@ export interface MAIModelDetail {
   };
   /** Modèle servi dans le cloud via l'API mAI (pas de distribution locale). */
   cloud?: boolean;
+  cloudAccess?: "free" | "paid";
   contextWindow: number;
   description: string;
   /** Tag Hugging Face (modèles locaux uniquement). */
@@ -38,6 +39,81 @@ export interface MAIModelDetail {
 
 export const maiModelsList: MAIModelDetail[] = [
   {
+    apiAlias: "mai-2.5-opal",
+    backingModel: "openai/gpt-6.1-sol",
+    capabilities: {
+      coding: true,
+      functionCalling: true,
+      jsonOutput: true,
+      reasoning: true,
+      vision: true,
+    },
+    cloud: true,
+    contextWindow: 1_000_000,
+    description:
+      "Fleuron de la génération mAI-2.5, servi dans le cloud souverain sur la plateforme mAI : raisonnement d'élite, ingénierie logicielle avancée et utilisation autonome de l'ordinateur avec un contexte de 1 million de tokens.",
+    id: "mai-2.5-opal",
+    license: "Propriétaire",
+    maxOutputTokens: 384_000,
+    multimodal: true,
+    name: "mAI-2.5-Opal",
+    releaseDate: "2026-12",
+    status: "active",
+    tagline: "Le fleuron de l'intelligence cognitive et du computer use.",
+    version: "2.5.0",
+    vision: true,
+  },
+  {
+    apiAlias: "mai-2.5-apex",
+    backingModel: "openai/gpt-6.1-terra",
+    capabilities: {
+      coding: true,
+      functionCalling: true,
+      jsonOutput: true,
+      reasoning: true,
+      vision: true,
+    },
+    cloud: true,
+    contextWindow: 1_000_000,
+    description:
+      "Modèle d'élite alliant rigueur analytique absolue et très hautes performances pour l'audit de code, les mathématiques complexes et la sécurité vérifiable dans le cloud.",
+    id: "mai-2.5-apex",
+    license: "Propriétaire",
+    maxOutputTokens: 256_000,
+    multimodal: true,
+    name: "mAI-2.5-Apex",
+    releaseDate: "2026-12",
+    status: "active",
+    tagline: "Rigueur analytique et haute performance pour missions critiques.",
+    version: "2.5.0",
+    vision: true,
+  },
+  {
+    apiAlias: "mai-2.5-omni",
+    backingModel: "openai/gpt-6-luna",
+    capabilities: {
+      coding: true,
+      functionCalling: true,
+      jsonOutput: true,
+      reasoning: true,
+      vision: true,
+    },
+    cloud: true,
+    contextWindow: 1_000_000,
+    description:
+      "Modèle agile, réactif et polyvalent de la génération mAI-2.5, pensé pour les tâches du quotidien, la vitesse et l'automatisation de bureau dans le cloud.",
+    id: "mai-2.5-omni",
+    license: "Propriétaire",
+    maxOutputTokens: 128_000,
+    multimodal: true,
+    name: "mAI-2.5-Omni",
+    releaseDate: "2026-12",
+    status: "active",
+    tagline: "Polyvalence quotidienne, vitesse d'exécution et computer use.",
+    version: "2.5.0",
+    vision: true,
+  },
+  {
     apiAlias: "mai-2",
     backingModel: "deepseek/deepseek-v4.1-flash",
     capabilities: {
@@ -52,7 +128,7 @@ export const maiModelsList: MAIModelDetail[] = [
     description:
       "Modèle phare de la génération mAI-2, servi dans le cloud via l'API mAI : raisonnement, codage, création et vitesse, avec un contexte pouvant atteindre 1 million de tokens et une prise en charge native du texte et des images.",
     id: "mai-2",
-    license: "MIT",
+    license: "Propriétaire",
     maxOutputTokens: 384_000,
     multimodal: true,
     name: "mAI-2",
@@ -64,7 +140,7 @@ export const maiModelsList: MAIModelDetail[] = [
   },
   {
     apiAlias: "mai-2-mini",
-    backingModel: "z-ai/glm-5.3-flash",
+    backingModel: "minimax/minimax-m3",
     capabilities: {
       coding: true,
       functionCalling: true,
@@ -77,7 +153,7 @@ export const maiModelsList: MAIModelDetail[] = [
     description:
       "Modèle équilibré de la génération mAI-2 : une expérience plus légère et accessible qui conserve les fondations essentielles de la génération — raisonnement, codage et multimodalité texte + images — dans le cloud via l'API mAI.",
     id: "mai-2-mini",
-    license: "MIT",
+    license: "Propriétaire",
     maxOutputTokens: 128_000,
     multimodal: true,
     name: "mAI-2-Mini",
@@ -106,6 +182,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1.5-Light",
     ollamaTag: "mDevsLabs/mAI-1.5-Light",
     parameters: "4B",
+    cloudAccess: "free",
     recommendedHardware: {
       minVram: "4GB",
       ram: "8GB",
@@ -137,6 +214,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1.5-Apex",
     ollamaTag: "mDevsLabs/mAI-1.5-Apex",
     parameters: "9B",
+    cloudAccess: "paid",
     recommendedHardware: {
       minVram: "8GB",
       ram: "16GB",
@@ -168,6 +246,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1.5-Opal",
     ollamaTag: "mDevsLabs/mAI-1.5-Opal",
     parameters: "27B",
+    cloudAccess: "paid",
     recommendedHardware: {
       minVram: "16GB",
       ram: "32GB",
@@ -199,6 +278,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1.2-Light",
     ollamaTag: "mDevsLabs/mAI-1.2-Light",
     parameters: "3B",
+    cloudAccess: "free",
     recommendedHardware: {
       minVram: "4GB",
       ram: "8GB",
@@ -230,6 +310,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1.2-Apex",
     ollamaTag: "mDevsLabs/mAI-1.2-Apex",
     parameters: "9B",
+    cloudAccess: "paid",
     recommendedHardware: {
       minVram: "8GB",
       ram: "16GB",
@@ -261,6 +342,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1.2-Opal",
     ollamaTag: "mDevsLabs/mAI-1.2-Opal",
     parameters: "33B",
+    cloudAccess: "paid",
     recommendedHardware: {
       minVram: "16GB",
       ram: "32GB",
@@ -292,6 +374,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1",
     ollamaTag: "mDevsLabs/mAI-1",
     parameters: "12B",
+    cloudAccess: "paid",
     recommendedHardware: {
       minVram: "8GB",
       ram: "16GB",
@@ -323,6 +406,7 @@ export const maiModelsList: MAIModelDetail[] = [
     name: "mAI-1-Light",
     ollamaTag: "mDevsLabs/mAI-1-Light",
     parameters: "3B",
+    cloudAccess: "free",
     recommendedHardware: {
       minVram: "2GB",
       ram: "8GB",

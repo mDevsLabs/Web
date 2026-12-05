@@ -15,13 +15,17 @@ import {
   enregistrerMatieres,
   enregistrerModeleQuizzly,
   equiperCadre,
+  equiperInsigne,
+  equiperTitre,
   resumeQuizzly,
 } from "@/lib/quizzly/queries";
 
 const corpsSchema = z
   .object({
     displayName: z.string().min(1).max(40).optional(),
+    equippedBadge: z.string().min(1).max(40).nullable().optional(),
     equippedFrame: z.string().min(1).max(40).nullable().optional(),
+    equippedTitle: z.string().min(1).max(40).nullable().optional(),
     modelId: z.string().max(120).nullable().optional(),
     schoolYear: z.enum(SCHOOL_YEARS).optional(),
     subjects: z.array(z.string().min(1).max(40)).max(40).optional(),
@@ -30,7 +34,9 @@ const corpsSchema = z
   .refine(
     (valeur) =>
       valeur.displayName !== undefined ||
+      valeur.equippedBadge !== undefined ||
       valeur.equippedFrame !== undefined ||
+      valeur.equippedTitle !== undefined ||
       valeur.modelId !== undefined ||
       valeur.schoolYear !== undefined ||
       valeur.subjects !== undefined,
@@ -112,6 +118,24 @@ export async function PUT(request: Request) {
       const equipe = await equiperCadre(
         session.userId,
         parsed.data.equippedFrame
+      );
+      if (!equipe.ok) {
+        return errorResponse("invalid_request", { message: equipe.message });
+      }
+    }
+    if (parsed.data.equippedTitle !== undefined) {
+      const equipe = await equiperTitre(
+        session.userId,
+        parsed.data.equippedTitle
+      );
+      if (!equipe.ok) {
+        return errorResponse("invalid_request", { message: equipe.message });
+      }
+    }
+    if (parsed.data.equippedBadge !== undefined) {
+      const equipe = await equiperInsigne(
+        session.userId,
+        parsed.data.equippedBadge
       );
       if (!equipe.ok) {
         return errorResponse("invalid_request", { message: equipe.message });

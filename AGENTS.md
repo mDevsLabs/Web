@@ -16,43 +16,26 @@ Interface et documentation **en français**.
 
 ---
 
-## 1. Le point le plus important: deux runtimes dans un seul dépôt
+## 1. Architecture : Transition vers Next.js Full-Stack, Neon & GitHub Actions
 
-Ce dépôt contient **deux applications indépendantes** qui partagent `package.json`
-mais ne se compilent pas ensemble.
+Le projet est en transition finale pour le décommissionnement complet de Val Town (extinction 2026/2027). L'application Next.js 16 prend en charge directement la persistance, l'authentification et l'intégration des modèles d'IA.
 
-| | Application Next.js | Backend Hono (Val Town) |
+| Composant | Rôle & Technologie | Emplacement |
 |---|---|---|
-| Racine | `app/`, `components/`, `lib/`, `hooks/` | 64 modules du graphe `main.ts` **à la racine du dépôt** |
-| Point d'entrée | `app/layout.tsx` | `main.ts` |
-| Build | `next build` | Aucun — déployé sur `https://mai.val.run` |
-| Base | PostgreSQL (Drizzle) | Neon **et** SQLite (`esm.town/v/std/sqlite`) |
-| Auth | `MAI_SESSION_COOKIE` + NextAuth v5 | JWT `jose` + clé API `mai-<tier>-…` |
-| Typecheck | Oui (`tsconfig.json`) | **Non** — exclu du `include` |
+| Application Full-Stack | Next.js 16 (App Router, React 19), Server Actions, Server-only | `app/`, `components/`, `lib/`, `hooks/` |
+| Base de données | PostgreSQL Neon & Drizzle ORM | `lib/db/schema.ts`, `lib/db/queries/` |
+| Authentification | Neon natif (codes OTP `verification_codes`, sessions, blacklist) | `lib/auth/verification.ts`, `lib/auth/server-auth.ts` |
+| Ordonnanceur CRON | **Aucun ordonnanceur automatique** (planificateur `cron-master.yml` supprimé) ; ticks déclenchés manuellement | `scripts/cron/`, `lib/cron/` |
+| Modèles d'IA & LLMs | Fournisseurs directs (OpenRouter GPT, Comet API) | `lib/ai/models.ts`, `models.ts` |
+| Usage & Quotas | Moteur d'usage en % par forfait (Free: 100, Plus: 200, Pro: 400, Max: 1 000) | `lib/plans/usage-engine.ts` |
+| Backend Val Town (legacy) | En décommissionnement — 64 modules racine | Déployé sur `https://mai.val.run` (transition) |
 
 Conséquences pratiques:
 
-- `main.ts`, `config.ts`, `vibe-*.ts`, `models.ts`, `email.ts`, `realtime.ts`…
-  sont **hors du build Next**. Les modifier ne déclenche ni typecheck ni build.
-  Ils sont déployés indépendamment sur Val Town.
-- L'application Next est un **BFF**: ses routes `app/(chat)/api/**/route.ts`
-  appellent le backend via `MAI_API_URL` (`lib/constants.ts`, défaut
-  `https://mai.val.run`) et normalisent les erreurs amont avec
-  `lib/api/error-response.ts`.
-- `cron.ts`, **à la racine hors du graphe de `main.ts`**, est le seul
-  ordonnanceur des quatre ticks `app/api/cron/**` (Agent · planning · Wakies ·
-  Vibe): c'est un val CRON Val Town, cadence 5 min, authentifié par
-  `CRON_SECRET`, qui les appelle **en parallèle** pour tenir dans le plafond
-  d'exécution d'un val. Il remplace le workflow GitHub supprimé: ne
-  réintroduire aucun second ordonnanceur.
-- **`APP_URL` du val pointe vers l'application Next, jamais vers le backend.**
-  Le backend Val Town répond « 404 Not Found» sur **toutes** ses routes: les
-  ticks y sont muets, et le journal ne dit pas pourquoi. Le val refuse de
-  partir vers un hôte `*.val.run` et interroge `/api/app-version` — route
-  présente dans tous les déploiements, sans effet de bord — avant de lancer les
-  ticks. Un 404 sur un tick signifie « cette route n'existe pas sur cette
-  cible» (déploiement trop ancien, ou `APP_URL` erroné), jamais « la route a
-  échoué».
+- **Persistance directe sur Neon** : Toutes les écritures et lectures critiques (utilisateurs, OTP, messages, fils de discussion, projets) s'exécutent directement sur PostgreSQL Neon via Drizzle avec transactions sécurisées.
+- **Modèles mAI-2.5** : Les alias souverains `mai-2.5-opal`, `mai-2.5-apex` et `mai-2.5-omni` sont routés vers les backends OpenRouter GPT (`openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-luna`) avec le prompt d'identité souverain injecté via `mai-identity.ts`.
+- **Ordonnancement des 6 ticks cron** (`/api/cron/agent`, `/api/cron/planning`, `/api/cron/wakies`, `/api/cron/vibe`, `/api/cron/notifications`, `/api/cron/quizzly`) : **aucun ordonnanceur automatique n'est actif**. Le planificateur GitHub Actions `cron-master.yml` (toutes les 15 min) et les workflows `cron-*.yml` ont été **supprimés** (commit `437a1d18`), `vercel.json` de l'hôte ne déclare aucun `crons`, et les ticks paresseux (`maybeRunLazyCronTicks`) sont **coupés par défaut** (`CRON_LAZY_TICKS=on` pour les rétablir) et non branchés. Les ticks ne s'exécutent donc qu'à la demande (script `scripts/cron/run-tick.mjs`, `workflow_dispatch`) ou, pour la cloche, via la réplication à la demande throttlée. Le bail atomique `cron_ticks` (table Neon, registre `lib/cron/ticks.ts`) reste le point d'entrée si un déclencheur est rebranché. **Raison CU** : à 15 min, un réveil réveillait le compute 96×/j ; l'offre gratuite Neon (100 CU-hours/mois, 0,25 CU, auto-suspend 5 min) ne tient pas ce rythme. Le val Val Town `cron.ts` est désactivé.
+- **Remplacement des tokens par un usage en %** : Le comptage brut de tokens par message est remplacé par une jauge en pourcentage par forfait avec réinitialisation le lundi à 00:00 UTC. Le blocage de quota de requêtes publiques mAI est levé.
 - Le détail du backend est documenté dans **`docs/1-web/BACKEND_API.md`** (les 64
   fichiers du graphe d'imports transitif de `main.ts`).
 - Le détail de l'Agent est dans **`docs/1-web/AGENT_ENGINE.md`**.
@@ -345,7 +328,7 @@ par `origin` (`mai` | `vibe` | `wakies`).
 |---|---|
 | `origin` déduit du `type` | `lib/notifications/types.ts` fait autorité; la base, le schéma Drizzle et la liste TypeScript doivent être **alignés** |
 | La réplication est **idempotente** | Index unique partiel `(origin, sourceId)`; un rejeu de tick ne duplique rien |
-| Le tick est le seul réplicateur | `app/api/cron/notifications`, appelé par `cron.ts` — **ne pas créer un second ordonnanceur** |
+| Le tick est le seul réplicateur | `app/api/cron/notifications`, planifié via le bail `cron_ticks` (GitHub Actions, Vercel, ticks paresseux) — **ne pas créer un second réplicateur ni un ordonnanceur hors de ce bail** |
 | Le tick ne lit que les sources | Vibe et Wakies sont lus en lecture seule; l'écriture va dans la table de l'hôte |
 | Le « lu» se **propage** à la source | Marquer lu dans la cloche mAI écrit aussi dans Vibe / Wakies, sinon la page d'origine afficherait encore le point non lu |
 | Le gate `enabled` ne s'applique qu'à `origin = "mai"` | Une notification Vibe a déjà été décidée par sa source; la rejuger la ferait disparaître |
@@ -496,10 +479,7 @@ seulement des fichiers:
   CopilotKit Intelligence. Les messages sont des `UIMessage` stockés dans
   `WakiesMessage`, et un message Wakie consomme le quota hebdomadaire du compte
   — il n'existe pas de quota séparé.
-- **Web**: l'outil `webSearch` de l'hôte, donc `/v1/web/search`.
-- **Tâches planifiées**: plus de `setInterval`; tick par
-  `app/api/cron/wakies`, appelé toutes les 5 min par le val CRON Val Town
-  `cron.ts` (`CRON_SECRET`), bail transactionnel.
+- **Web**: l'outil `webSearch` de l'hôte, donc `/v1/web/search`.- **Tâches planifiées**: plus de `setInterval`; tick par `app/api/cron/wakies`, visé par le bail `cron_ticks` et déclenché manuellement (`scripts/cron/run-tick.mjs` / `workflow_dispatch`) — **aucun ordonnanceur automatique** (le planificateur `cron-master.yml` a été supprimé), `CRON_SECRET`, bail transactionnel. Les ticks paresseux de la cloche sont désactivés par défaut (`CRON_LAZY_TICKS=on` pour les rétablir).
 
 Cinq règles à ne pas contourner:
 
@@ -558,9 +538,11 @@ Cinq règles à ne pas contourner:
   composants étaient sur des sélecteurs nus.
 - **Le jeu ne touche jamais `<html>`**: ses classes et ses variables CSS
   passent par `apps/blackline/src/root.ts`, qui pointe sur la racine du jeu.
-- **L'âge n'est jamais persisté**: la confirmation PEGI 16 est demandée à
-  chaque lancement et vit dans l'état du composant. Ni base, ni
-  `localStorage`, ni cookie.
+- **La confirmation d'âge n'est jamais stockée sur le compte**: la question
+  PEGI 16 est reposée à chaque lancement par défaut. L'opt-out « Ne plus
+  demander » vit dans le `localStorage` de **l'appareil** (clé versionnée
+  `mai.blackline.age-confirmation`), jamais en base ni dans un cookie, et se
+  révoque depuis Paramètres → Applications → Blackline.
 - **La progression reste locale**: seuls les *réglages* sont partagés par
   compte (`BlacklineSettings`, migration 0064). Blackline a volontairement
   retiré la synchronisation en ligne.

@@ -158,10 +158,10 @@ const QUIZZLY_SECTIONS = [
 
 const BLACKLINE_ACTIONS = [
   {
-    description: "Entrer dans l'arène FPS contre des bots d'entraînement",
+    description: "Entrer dans le monde ouvert 3D ou l'arène tactique",
     href: "/blackline",
     id: "bl-play",
-    title: "Lancer une partie de Blackline (3D)",
+    title: "Lancer une partie de BlackWorld (3D)",
   },
   {
     description: "Arène industrielle avec conteneurs tactiques",
@@ -225,11 +225,11 @@ const MAI_SUITE_APPS = [
     title: "Quizzly (Éducation)",
   },
   {
-    description: "FPS 3D tactique solo dans l'hôte mAI",
+    description: "Monde ouvert 3D & arène tactique dans l'hôte mAI",
     href: "/blackline",
     icon: CrosshairIcon,
     id: "app-blackline",
-    title: "Blackline (Jeu 3D)",
+    title: "BlackWorld (Jeu 3D)",
   },
   {
     description: "Espace de développement et programmation assisté par IA",

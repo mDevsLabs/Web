@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useSWRConfig } from "swr";
 import { unstable_serialize } from "swr/infinite";
 import { initialArtifactData, useArtifact } from "@/hooks/use-artifact";
+import { refreshSettingsForce } from "@/hooks/use-settings";
 import { artifactDefinitions } from "./artifact";
 import { useDataStream } from "./data-stream-provider";
 import { getChatHistoryPaginationKey } from "./sidebar-history";
@@ -25,6 +26,13 @@ export function DataStreamHandler() {
     for (const delta of newDeltas) {
       if (delta.type === "data-chat-title") {
         mutate(unstable_serialize(getChatHistoryPaginationKey));
+        continue;
+      }
+      if (
+        delta.type === "data-imageDelta" ||
+        delta.type === "data-audioDelta"
+      ) {
+        void refreshSettingsForce({ coalesce: false });
         continue;
       }
       const artifactDefinition = artifactDefinitions.find(

@@ -1,3 +1,4 @@
+import {getBlackowlCity} from './blackworld/city-generator.ts';
 import {interiorProps} from './interiors.ts';
 import {roofProps} from './traversal.ts';
 import type {MapData,MapId} from './types.ts';
@@ -6,6 +7,7 @@ import {classicProps} from './maps/classic.ts';
 import {expansionProps} from './maps/expansion.ts';
 import {prop} from './maps/props.ts';
 export function createMap(id:MapId):MapData {
+ if(id==='blackowl')return getBlackowlCity().map;
  const classic=id==='harbor'||id==='outpost',props=classic?classicProps(id):expansionProps(id),meta=ARENAS[id];
  if(classic){
   props.push(prop('building',-44,-38,12,12,7,id==='harbor'?0x65716a:0x9c927d,'ANNEXE'),prop('building',44,38,12,12,7,id==='harbor'?0x65716a:0x9c927d,'RELAIS'));

@@ -44,15 +44,16 @@ navigation par `components/site/router.tsx`.
 
 ## Démarrer et commandes
 
-Node.js 20 minimum. `bun.lock` et `package-lock.json` sont tous deux présents ;
-`npm install` est le chemin documenté, mais plusieurs scripts appellent `bun run`.
+Node.js 24 (`.nvmrc` racine) et pnpm uniquement : `pnpm-lock.yaml` est le seul
+lockfile. Installation : `pnpm run setup` (soit `pnpm install --ignore-workspace` ; pas
+`pnpm setup`, qui est une commande interne de pnpm).
 
 | Commande | Action |
 | --- | --- |
-| `npm run dev` / `build` | Next.js indépendant |
-| `npm run lint` | ESLint, via `eslint.config.js` propre — le dépôt racine, lui, est en Biome |
-| `npm run typecheck` | `tsc --noEmit` local |
-| `npm test` | Vitest |
+| `pnpm dev` / `build` | Next.js indépendant |
+| `pnpm lint` | ESLint, via `eslint.config.js` propre — le dépôt racine, lui, est en Biome |
+| `pnpm typecheck` | `tsc --noEmit` local |
+| `pnpm test` | Vitest |
 
 Les scripts `admin`, `reset:*`, `newsletter:send` et `code:create` appellent
 `scripts/admin.ts` et `scripts/newsletter-send.ts`, absents de cet arbre : des

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  NOMBRE_QUETES_PAR_CATALOGUE,
   QUETES_HEBDOMADAIRES,
   QUETES_QUOTIDIENNES,
 } from "@/lib/quizzly/quetes";
@@ -12,12 +13,17 @@ import {
 } from "@/lib/quizzly/rules";
 
 describe("catalogues de quêtes Quizzly", () => {
-  it("publie 100 quêtes quotidiennes à 10 XP", () => {
-    expect(QUETES_QUOTIDIENNES).toHaveLength(100);
+  it("publie 600 quêtes quotidiennes à 10 XP", () => {
+    expect(NOMBRE_QUETES_PAR_CATALOGUE).toBe(600);
+    expect(QUETES_QUOTIDIENNES).toHaveLength(600);
     const ids = new Set(QUETES_QUOTIDIENNES.map((quete) => quete.id));
     const titres = new Set(QUETES_QUOTIDIENNES.map((quete) => quete.titre));
-    expect(ids.size).toBe(100);
-    expect(titres.size).toBe(100);
+    const descriptions = new Set(
+      QUETES_QUOTIDIENNES.map((quete) => quete.description)
+    );
+    expect(ids.size).toBe(600);
+    expect(titres.size).toBe(600);
+    expect(descriptions.size).toBe(600);
     for (const quete of QUETES_QUOTIDIENNES) {
       expect(quete.monnaie).toBe("xp");
       expect(quete.recompense).toBe(XP_QUETE_QUOTIDIENNE);
@@ -28,10 +34,16 @@ describe("catalogues de quêtes Quizzly", () => {
     );
   });
 
-  it("publie 100 quêtes hebdomadaires en gemmes", () => {
-    expect(QUETES_HEBDOMADAIRES).toHaveLength(100);
+  it("publie 600 quêtes hebdomadaires en gemmes", () => {
+    expect(QUETES_HEBDOMADAIRES).toHaveLength(600);
     const ids = new Set(QUETES_HEBDOMADAIRES.map((quete) => quete.id));
-    expect(ids.size).toBe(100);
+    const titres = new Set(QUETES_HEBDOMADAIRES.map((quete) => quete.titre));
+    const descriptions = new Set(
+      QUETES_HEBDOMADAIRES.map((quete) => quete.description)
+    );
+    expect(ids.size).toBe(600);
+    expect(titres.size).toBe(600);
+    expect(descriptions.size).toBe(600);
     for (const quete of QUETES_HEBDOMADAIRES) {
       expect(quete.monnaie).toBe("gemmes");
       expect(GEMMES_QUETE_HEBDOMADAIRE).toContain(quete.recompense);
@@ -75,5 +87,21 @@ describe("catalogues de quêtes Quizzly", () => {
       )[0]?.id;
     });
     expect(new Set(jours).size).toBeGreaterThan(1);
+  });
+
+  it("préserve les 100 premières quêtes historiques et équilibre les nouvelles", () => {
+    expect(QUETES_QUOTIDIENNES[0]?.id).toBe("qd-001");
+    expect(QUETES_QUOTIDIENNES[34]?.id).toBe("qd-035");
+    expect(QUETES_QUOTIDIENNES[34]?.mesure).toBe("sans_faute");
+    expect(QUETES_QUOTIDIENNES[99]?.id).toBe("qd-100");
+    expect(QUETES_QUOTIDIENNES[100]?.id).toBe("qd-101");
+    expect(QUETES_QUOTIDIENNES[599]?.id).toBe("qd-600");
+
+    expect(QUETES_HEBDOMADAIRES[0]?.id).toBe("qh-001");
+    expect(QUETES_HEBDOMADAIRES[69]?.id).toBe("qh-070");
+    expect(QUETES_HEBDOMADAIRES[69]?.mesure).toBe("serie");
+    expect(QUETES_HEBDOMADAIRES[99]?.id).toBe("qh-100");
+    expect(QUETES_HEBDOMADAIRES[100]?.id).toBe("qh-101");
+    expect(QUETES_HEBDOMADAIRES[599]?.id).toBe("qh-600");
   });
 });

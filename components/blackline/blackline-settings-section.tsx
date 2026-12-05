@@ -41,6 +41,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import useSWR from "swr";
 import { useAutosaveSection } from "@/hooks/use-autosave-section";
+import { clearAgeConfirmation } from "@/lib/blackline/age-confirmation";
 import { isValidKeyCode } from "@/lib/blackline/settings";
 import { cn, fetcher } from "@/lib/utils";
 
@@ -61,10 +62,7 @@ const DEFAUTS = {
   autoSprint: true,
   batterySaver: false,
   callsign: "",
-  cameraDistance: 3.5,
-  cameraMode: "first" as const,
   cameraShake: true,
-  cameraShoulder: "right" as const,
   crosshair: "#d0e693",
   fov: 84,
   grenadePower: 1,
@@ -77,7 +75,7 @@ const DEFAUTS = {
   mobileAimAssist: true,
   mobileAutoFire: true,
   motionLevel: "full" as const,
-  quality: "ultra" as const,
+  quality: "auto" as const,
   reduceMotion: false,
   renderResolution: "auto" as const,
   reticleScale: 1,
@@ -89,6 +87,7 @@ const DEFAUTS = {
   touchOpacity: 0.8,
   touchScale: 1,
   touchSensitivity: 1,
+  vibration: true,
   volume: 0.6,
 } as const;
 
@@ -104,12 +103,12 @@ const ACTIONS_TOUCHES: Array<{ cle: string; libelle: string }> = [
   { cle: "reload", libelle: "Recharger" },
   { cle: "grenade", libelle: "Grenade" },
   { cle: "melee", libelle: "Mêlée" },
-  { cle: "interact", libelle: "Échelle" },
+  { cle: "interact", libelle: "Interagir (dialogue, boutique, échelle)" },
   { cle: "score", libelle: "Scores" },
   { cle: "pause", libelle: "Pause" },
   { cle: "fullscreen", libelle: "Plein écran" },
-  { cle: "view", libelle: "Changer de caméra" },
   { cle: "heal", libelle: "Paquet de soins" },
+  { cle: "missions", libelle: "Journal des missions et quêtes" },
   { cle: "weapon1", libelle: "Emplacement 1" },
   { cle: "weapon2", libelle: "Emplacement 2" },
   { cle: "weapon3", libelle: "Emplacement 3" },
@@ -137,6 +136,7 @@ export function BlacklineSettingsSection() {
   const [reglages, setReglages] = useState<BlacklineSettings>({});
   const [chargement, setChargement] = useState(true);
   const [actionEnAttente, setActionEnAttente] = useState<string | null>(null);
+  const [confirmationReactivee, setConfirmationReactivee] = useState(false);
 
   const { data, error, mutate } = useSWR<{
     displayName?: string | null;
@@ -243,18 +243,37 @@ export function BlacklineSettingsSection() {
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Classification — l'âge est demandé à chaque lancement du jeu. */}
+      {/* Classification — l'âge est demandé à chaque lancement, sauf opt-out local. */}
       <div className="surface-muted flex items-start gap-3 p-4">
         <ShieldAlertIcon className="mt-0.5 size-5 shrink-0 text-warning" />
-        <div className="text-xs text-muted-foreground">
-          <p className="mb-1 font-semibold text-foreground">
+        <div className="flex flex-col gap-2 text-xs text-muted-foreground">
+          <p className="font-semibold text-foreground">
             Blackline est classé PEGI 16
           </p>
           <p>
             Ce jeu contient des représentations de violence. Son accès est
-            conditionné à une confirmation d&apos;âge, demandée à chaque
-            lancement et jamais mémorisée.
+            conditionné à une confirmation d&apos;âge, redemandée à chaque
+            lancement. La case « Ne plus demander » de l&apos;écran
+            d&apos;accueil ne vaut que pour cet appareil : elle n&apos;est
+            jamais enregistrée sur votre compte.
           </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-border/70 bg-card px-3 py-1.5 text-[11px] font-semibold text-foreground transition-colors hover:bg-muted/60"
+              onClick={() => {
+                clearAgeConfirmation();
+                setConfirmationReactivee(true);
+              }}
+              type="button"
+            >
+              Redemander la confirmation d&apos;âge
+            </button>
+            {confirmationReactivee ? (
+              <span className="text-[11px] text-success" role="status">
+                La question sera reposée au prochain lancement.
+              </span>
+            ) : null}
+          </div>
         </div>
       </div>
 
@@ -274,6 +293,7 @@ export function BlacklineSettingsSection() {
             label="Détails graphiques"
             onChange={(valeur) => maj("quality", valeur)}
             options={[
+              { label: "Automatique", valeur: "auto" },
               { label: "Performance", valeur: "performance" },
               { label: "Équilibré", valeur: "balanced" },
               { label: "Ultra", valeur: "ultra" },
@@ -281,20 +301,27 @@ export function BlacklineSettingsSection() {
             valeur={lire("quality", DEFAUTS.quality)}
           />
 
-          <Selecteur
-            id="blackline-resolution"
-            label="Résolution de rendu 3D"
-            note="8K exige beaucoup de mémoire vidéo : la cadence réelle dépend du GPU."
-            onChange={(valeur) => maj("renderResolution", valeur)}
-            options={[
-              { label: "Auto · budget de l'appareil", valeur: "auto" },
-              { label: "Écran · pixels natifs", valeur: "native" },
-              { label: "Full HD · 1920 × 1080", valeur: "1080p" },
-              { label: "QHD · 2560 × 1440", valeur: "1440p" },
-              { label: "4K UHD · 3840 × 2160", valeur: "4k" },
-              { label: "8K UHD · 7680 × 4320", valeur: "8k" },
-            ]}
-            valeur={lire("renderResolution", DEFAUTS.renderResolution)}
+          <Curseur
+            label="Résolution de rendu 3D · hauteur (144p–4K)"
+            max={2160}
+            min={144}
+            onChange={(valeur) => {
+              maj("renderHeight", valeur);
+              maj("renderResolution", "custom");
+            }}
+            pas={1}
+            suffixe=" p"
+            valeur={lire("renderHeight", 1080)}
+          />
+          <Bascule
+            description="Ajuste la résolution en continu à l'appareil (recommandé)."
+            libelle="Résolution automatique"
+            onChange={(valeur) =>
+              maj("renderResolution", valeur ? "auto" : "custom")
+            }
+            valeur={
+              lire("renderResolution", DEFAUTS.renderResolution) === "auto"
+            }
           />
         </div>
 
@@ -407,39 +434,6 @@ export function BlacklineSettingsSection() {
           <CrosshairIcon className="size-4 text-primary" />
           <span>Caméra & Visée</span>
         </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Selecteur
-            id="blackline-camera-mode"
-            label="Vue"
-            onChange={(valeur) => maj("cameraMode", valeur)}
-            options={[
-              { label: "Première personne", valeur: "first" },
-              { label: "Troisième personne", valeur: "third" },
-            ]}
-            valeur={lire("cameraMode", DEFAUTS.cameraMode)}
-          />
-
-          <Selecteur
-            id="blackline-camera-shoulder"
-            label="Épaule"
-            onChange={(valeur) => maj("cameraShoulder", valeur)}
-            options={[
-              { label: "Droite", valeur: "right" },
-              { label: "Gauche", valeur: "left" },
-            ]}
-            valeur={lire("cameraShoulder", DEFAUTS.cameraShoulder)}
-          />
-        </div>
-
-        <Curseur
-          label="Distance de caméra"
-          max={5}
-          min={2}
-          onChange={(valeur) => maj("cameraDistance", valeur)}
-          pas={0.1}
-          valeur={lire("cameraDistance", DEFAUTS.cameraDistance)}
-        />
 
         <Curseur
           label="Sensibilité"
@@ -661,6 +655,12 @@ export function BlacklineSettingsSection() {
             libelle="Main gauche"
             onChange={(valeur) => maj("leftHanded", valeur)}
             valeur={lire("leftHanded", DEFAUTS.leftHanded)}
+          />
+          <Bascule
+            description="Vibre lors des chocs et explosions en véhicule."
+            libelle="Vibrations"
+            onChange={(valeur) => maj("vibration", valeur)}
+            valeur={lire("vibration", DEFAUTS.vibration)}
           />
         </div>
 

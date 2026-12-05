@@ -1,16 +1,21 @@
 import { z } from "zod";
+import { estJson, readBoundedBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import {
+  ensureBlacklineSettingsRow,
   getBlacklineSettings,
   saveBlacklineSettings,
 } from "@/lib/blackline/queries";
 import {
+  BLACKLINE_SETTINGS_BODY_MAX_BYTES,
   BLACKLINE_SETTINGS_MAX_BYTES,
   isValidBlacklineSettingsBody,
 } from "@/lib/blackline/settings";
 import { lireNomAffiche } from "@/lib/quizzly/display-name";
 import { superposerIndicatif } from "@/lib/quizzly/name";
+import { checkApiRateLimit } from "@/lib/ratelimit";
+import { origineConfiance } from "@/lib/security/origine-confiance";
 
 /**
  * GET    /api/blackline/settings — les réglages enregistrés du compte.
@@ -42,23 +47,6 @@ const schema = z
   })
   .strict();
 
-/** L'origine de la requête est-elle celle de l'hôte ? */
-function origineConfiance(request: Request): boolean {
-  const site = request.headers.get("sec-fetch-site");
-  if (site === "cross-site") {
-    return false;
-  }
-  const origin = request.headers.get("origin");
-  if (!origin) {
-    return true;
-  }
-  try {
-    return new URL(origin).origin === new URL(request.url).origin;
-  } catch {
-    return false;
-  }
-}
-
 export async function GET() {
   const session = await requireUser();
   if (!session) {
@@ -69,8 +57,12 @@ export async function GET() {
     const nom = await lireNomAffiche(session.user);
     return Response.json(
       {
+        avatarUrl: nom.avatarUrl,
         displayName: nom.displayName,
-        settings: superposerIndicatif(settings, nom.displayName),
+        settings: {
+          ...superposerIndicatif(settings, nom.displayName),
+          ...(nom.avatarUrl ? { avatarUrl: nom.avatarUrl } : {}),
+        },
       },
       { headers: { "Cache-Control": "private, no-store" } }
     );
@@ -92,7 +84,40 @@ export async function PUT(request: Request) {
     return errorResponse("auth_required");
   }
 
-  const body = await request.json().catch(() => null);
+  // Rate-limit des mutations par compte + IP (anti-spam / DoS).
+  const rate = await checkApiRateLimit({
+    action: "blackline_settings",
+    userId: session.userId,
+    ip: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null,
+  });
+  if (!rate.allowed) {
+    return errorResponse("rate_limited", {
+      message: "Trop de requêtes. Réessayez plus tard.",
+      headers: { "Retry-After": String(rate.retryAfterSeconds) },
+    });
+  }
+
+  // `Content-Type` JSON requis ; corps brut borné en OCTETS avant tout parsing.
+  if (!estJson(request)) {
+    return errorResponse("invalid_request", {
+      message: "Content-Type application/json requis.",
+    });
+  }
+  const brut = await readBoundedBody(
+    request,
+    BLACKLINE_SETTINGS_BODY_MAX_BYTES
+  );
+  if (!brut.ok) {
+    return errorResponse("payload_too_large", {
+      message: `Corps de la requête trop volumineux (max ${BLACKLINE_SETTINGS_BODY_MAX_BYTES} octets).`,
+    });
+  }
+  let body: unknown = null;
+  try {
+    body = brut.text ? JSON.parse(brut.text) : null;
+  } catch {
+    body = null;
+  }
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
     return errorResponse("invalid_request", {
@@ -110,14 +135,19 @@ export async function PUT(request: Request) {
 
   try {
     const nom = await lireNomAffiche(session.user);
+    await ensureBlacklineSettingsRow(session.userId);
     const settings = await saveBlacklineSettings(
       session.userId,
       superposerIndicatif(parsed.data.settings, nom.displayName)
     );
     return Response.json(
       {
+        avatarUrl: nom.avatarUrl,
         displayName: nom.displayName,
-        settings: superposerIndicatif(settings, nom.displayName),
+        settings: {
+          ...superposerIndicatif(settings, nom.displayName),
+          ...(nom.avatarUrl ? { avatarUrl: nom.avatarUrl } : {}),
+        },
         success: true,
       },
       { headers: { "Cache-Control": "private, no-store" } }

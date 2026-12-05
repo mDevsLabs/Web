@@ -13,6 +13,8 @@ import {
   Trash2Icon,
   Wand2Icon,
 } from "@mdevs/icons";
+import { useState } from "react";
+import { toDisplayImageSrc } from "@/lib/images/display-src";
 import {
   cn,
   downloadImage,
@@ -42,6 +44,10 @@ export function ImageGalleryGrid({
   onEditAsSource: (src: string, prompt?: string) => void;
   onDelete: (id: string) => void;
 }) {
+  // Une URL de fournisseur expirée ne se recharge pas : la carte affiche alors
+  // un encart explicite, et non le texte alternatif géant du navigateur.
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
   return (
     <div className="mx-auto max-w-7xl flex flex-col gap-6">
       <div className="flex items-center justify-between">
@@ -112,17 +118,40 @@ export function ImageGalleryGrid({
               )}
 
               <div
-                className="relative aspect-square cursor-pointer overflow-hidden bg-black/10"
-                onClick={() => onPreviewImage(formatImageSrc(item.image_url))}
+                className={cn(
+                  "relative aspect-square overflow-hidden bg-black/10",
+                  failedImages[item.id] ? "cursor-default" : "cursor-pointer"
+                )}
+                onClick={() => {
+                  if (failedImages[item.id]) return;
+                  onPreviewImage(formatImageSrc(item.image_url));
+                }}
               >
-                <img
-                  alt={item.prompt}
-                  className="size-full object-cover transition duration-300 group-hover:scale-105"
-                  src={formatImageSrc(item.image_url)}
-                />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                  <EyeIcon className="size-6 text-white" />
-                </div>
+                {failedImages[item.id] ? (
+                  <div className="flex size-full flex-col items-center justify-center gap-2 bg-muted/40 p-4 text-center text-muted-foreground">
+                    <ImageIcon className="size-7" />
+                    <p className="text-[11px] font-medium leading-snug">
+                      Image expirée, régénérez-la
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <img
+                      alt={item.prompt}
+                      className="size-full object-cover transition duration-300 group-hover:scale-105"
+                      onError={() =>
+                        setFailedImages((current) => ({
+                          ...current,
+                          [item.id]: true,
+                        }))
+                      }
+                      src={toDisplayImageSrc(item.image_url)}
+                    />
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                      <EyeIcon className="size-6 text-white" />
+                    </div>
+                  </>
+                )}
               </div>
 
               <div className="p-3.5 flex flex-col gap-2 flex-1 justify-between text-xs">
@@ -192,7 +221,8 @@ export function ImageGalleryGrid({
                     </button>
 
                     <button
-                      className="p-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-muted/40 transition"
+                      className="p-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-muted/40 transition disabled:opacity-40 disabled:pointer-events-none"
+                      disabled={Boolean(failedImages[item.id])}
                       onClick={() =>
                         onEditAsSource(
                           formatImageSrc(item.image_url),
@@ -205,7 +235,8 @@ export function ImageGalleryGrid({
                       <Wand2Icon className="size-3.5" />
                     </button>
                     <button
-                      className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition"
+                      className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition disabled:opacity-40 disabled:pointer-events-none"
+                      disabled={Boolean(failedImages[item.id])}
                       onClick={() =>
                         downloadImage(
                           formatImageSrc(item.image_url),

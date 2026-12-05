@@ -13,7 +13,7 @@ test('les sessions de compte utilisent des jetons aléatoires et un cookie HttpO
 });
 test('les comptes absents restent explicitement désactivés et une session invitée ne donne pas accès à un compte',async()=>{
   const old=process.env.AUTH_ENABLED;process.env.AUTH_ENABLED='false';try{assert.equal(authConfigured(),false);const response=await auth.fetch(new Request('https://g.example/api/auth'));assert.equal(response.status,410);assert.equal((await response.json()).available,false);
-    assert.equal(await resolvePlayer(new Request('https://g.example'),async()=>[{id:'owner'}],'guest-id'),null);assert.equal(await resolvePlayer(new Request('https://g.example'),async()=>[],'guest-id'),'guest-id');
+    const guestId='00000000-0000-4000-8000-000000000001';assert.equal(await resolvePlayer(new Request('https://g.example'),async()=>[{id:'owner'}],guestId),null);assert.equal(await resolvePlayer(new Request('https://g.example'),async()=>[],guestId),guestId);assert.equal(await resolvePlayer(new Request('https://g.example'),async()=>[],'guest-id'),null);
   }finally{if(old===undefined)delete process.env.AUTH_ENABLED;else process.env.AUTH_ENABLED=old;}
 });
 test('la limitation des tentatives refuse les essais dépassant le seuil',async()=>{

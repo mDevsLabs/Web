@@ -21,7 +21,7 @@ export function useProjects() {
     projects: ProjectLite[];
   }>("/api/projects", fetcher, {
     dedupingInterval: 30_000,
-    revalidateOnFocus: true,
+    revalidateOnFocus: false,
   });
   return {
     error,

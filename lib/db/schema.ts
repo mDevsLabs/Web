@@ -413,6 +413,7 @@ export const chat = pgTable(
     customInstructions: text("customInstructions"),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
     isArchived: boolean("isArchived").notNull().default(false),
+    lastMessageAt: timestamp("lastMessageAt").notNull().defaultNow(),
 
     // Conversation classique (chat) ou exécutée par Agent : évite de dupliquer
     // l'historique, la sidebar et les projets pour le mode Agent.
@@ -449,6 +450,11 @@ export const chat = pgTable(
     userPinnedIdx: index("Chat_userId_pinned_idx").on(
       table.userId,
       table.pinned
+    ),
+    userPinnedLastMessageIdx: index("Chat_userId_pinned_lastMessageAt_idx").on(
+      table.userId,
+      table.pinned,
+      table.lastMessageAt
     ),
     userProjectIdx: index("Chat_userId_projectId_idx").on(
       table.userId,
@@ -717,7 +723,6 @@ export type UserTotp = InferSelectModel<typeof userTotp>;
 export const weeklySpeechUsage = pgTable(
   "weekly_speech_usage",
   {
-    id: serial("id").primaryKey().notNull(),
     requestsCount: integer("requests_count").notNull().default(0),
     tokensUsed: bigint("tokens_used", { mode: "number" }).notNull().default(0),
     updatedAt: timestamp("updated_at").notNull().defaultNow(),
@@ -725,6 +730,7 @@ export const weeklySpeechUsage = pgTable(
     weekStart: date("week_start").notNull(),
   },
   (table) => ({
+    pk: primaryKey({ columns: [table.userId, table.weekStart] }),
     userIdIdx: index("weekly_speech_usage_user_id_idx").on(table.userId),
     userWeekUnique: uniqueIndex("weekly_speech_usage_user_week_idx").on(
       table.userId,
@@ -745,15 +751,15 @@ export const mprojectsSpeechGenerations = pgTable(
     audioUrl: text("audio_url"),
     characterCount: integer("character_count").notNull().default(0),
     createdAt: timestamp("created_at").notNull().defaultNow(),
-    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    id: serial("id").primaryKey().notNull(),
     inputText: text("input_text").notNull(),
-    model: text("model").notNull().default("deepgram/flux-tts:free"),
+    model: text("model").notNull().default("heygen/heygen-voice-1-turbo:free"),
     pinned: boolean("pinned").notNull().default(false),
     status: text("status").notNull().default("completed"),
     title: text("title"),
     tokensCount: integer("tokens_count").notNull().default(0),
     userId: text("user_id").notNull(),
-    voice: text("voice").default("flux-alexis-en"),
+    voice: text("voice").default("nadine"),
   },
   (table) => ({
     createdAtIdx: index("mprojects_speech_generations_created_at_idx").on(
@@ -813,7 +819,7 @@ export const mprojectsApiKeys = pgTable(
   {
     apiKey: text("api_key").notNull(),
     createdAt: timestamp("created_at").defaultNow(),
-    id: serial("id").primaryKey(),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
     isActive: boolean("is_active").default(true),
     keyName: text("key_name"),
     lastUsedAt: timestamp("last_used_at"),
@@ -1057,13 +1063,13 @@ export const userPreferences = pgTable("user_preferences", {
   defaultApp: varchar("defaultApp", { length: 20 }).notNull().default("mai"),
   defaultAudioModel: text("defaultAudioModel")
     .notNull()
-    .default("deepgram/flux-tts:free"),
+    .default("heygen/heygen-voice-1-turbo:free"),
   defaultAudioSpeed: doublePrecision("defaultAudioSpeed")
     .notNull()
     .default(1.0),
   defaultAudioVoice: varchar("defaultAudioVoice", { length: 100 })
     .notNull()
-    .default("flux-alexis-en"),
+    .default("nadine"),
   defaultChatModel: text("defaultChatModel"),
   defaultChatVisibility: varchar("defaultChatVisibility", { length: 20 })
     .notNull()
@@ -1079,7 +1085,7 @@ export const userPreferences = pgTable("user_preferences", {
     .default("auto"),
   defaultImageModel: text("defaultImageModel")
     .notNull()
-    .default("black-forest-labs/flux-schnell"),
+    .default("black-forest-labs/flux-1.1-pro"),
   defaultImageSize: varchar("defaultImageSize", { length: 50 })
     .notNull()
     .default("1024x1024"),
@@ -1373,6 +1379,7 @@ export const integrationConnection = pgTable(
     // toute façon rejeté par `getIntegrationProvider`.
     provider: varchar("provider", {
       enum: [
+        "airtable",
         "asana",
         "brave",
         "brevo",
@@ -1392,6 +1399,7 @@ export const integrationConnection = pgTable(
         "posthog",
         "resend",
         "sentry",
+        "slack",
         "sonarcloud",
         "stripe",
         "supabase",
@@ -2979,6 +2987,96 @@ export const blacklineSettings = pgTable("BlacklineSettings", {
 
 export type BlacklineSettings = InferSelectModel<typeof blacklineSettings>;
 
+// Catalogue persistant de la boutique BlackWorld / BlackLine (migration 0095).
+// Centralise tous les articles (catalogue initial + ajouts via `scripts/admin.ts`).
+export const blackworldShopItem = pgTable("BlackworldShopItem", {
+  color: varchar("color", { length: 16 }).notNull().default("#9fb4bd"),
+  createdAt: timestamp("createdAt").notNull().defaultNow(),
+  description: varchar("description", { length: 320 }).notNull(),
+  id: varchar("id", { length: 64 }).primaryKey(),
+  isActive: boolean("isActive").notNull().default(true),
+  kind: varchar("kind", { length: 20 }).notNull(),
+  metadata: jsonb("metadata")
+    .$type<Record<string, unknown>>()
+    .notNull()
+    .default({}),
+  name: varchar("name", { length: 80 }).notNull(),
+  price: integer("price").notNull(),
+  rarity: varchar("rarity", { length: 24 }).notNull().default("STANDARD"),
+  source: varchar("source", { length: 16 }).notNull().default("admin"),
+  subtitle: varchar("subtitle", { length: 120 }).notNull(),
+  target: varchar("target", { length: 64 }).notNull(),
+});
+
+export type BlackworldShopItem = InferSelectModel<typeof blackworldShopItem>;
+
+// Paliers personnalisés ou mensuels du BlackWorld Pass (migration 0095).
+// Clé composite `(monthKey, tier)` pour 50 étapes par mois (150 BW chacune).
+export const blackworldPassTier = pgTable(
+  "BlackworldPassTier",
+  {
+    boostDurationMin: integer("boostDurationMin").notNull().default(30),
+    boostKind: varchar("boostKind", { length: 24 }).notNull(),
+    boostLabel: varchar("boostLabel", { length: 80 }).notNull(),
+    boostValue: integer("boostValue").notNull().default(15),
+    color: varchar("color", { length: 16 }).notNull().default("#52e6c8"),
+    costBw: integer("costBw").notNull().default(150),
+    createdAt: timestamp("createdAt").notNull().defaultNow(),
+    metadata: jsonb("metadata")
+      .$type<Record<string, unknown>>()
+      .notNull()
+      .default({}),
+    monthKey: varchar("monthKey", { length: 7 }).notNull(),
+    rewardDescription: varchar("rewardDescription", { length: 240 }).notNull(),
+    rewardKind: varchar("rewardKind", { length: 24 }).notNull(),
+    rewardName: varchar("rewardName", { length: 80 }).notNull(),
+    rewardTarget: varchar("rewardTarget", { length: 64 }).notNull(),
+    tier: integer("tier").notNull(),
+  },
+  (table) => [
+    primaryKey({
+      columns: [table.monthKey, table.tier],
+      name: "BlackworldPassTier_pkey",
+    }),
+  ]
+);
+
+export type BlackworldPassTier = InferSelectModel<typeof blackworldPassTier>;
+
+export type BlackworldActiveBoostRecord = {
+  expiresAt: string;
+  id: string;
+  kind: string;
+  label: string;
+  value: number;
+};
+
+// Progression mensuelle d'un compte sur le BlackWorld Pass (migration 0095).
+// La clé composite `(userId, monthKey)` assure la réinitialisation chaque mois.
+export const blackworldPassProgress = pgTable(
+  "BlackworldPassProgress",
+  {
+    activeBoosts: jsonb("activeBoosts")
+      .$type<BlackworldActiveBoostRecord[]>()
+      .notNull()
+      .default([]),
+    claimedTiers: jsonb("claimedTiers").$type<number[]>().notNull().default([]),
+    monthKey: varchar("monthKey", { length: 7 }).notNull(),
+    updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+    userId: text("userId").notNull(),
+  },
+  (table) => [
+    primaryKey({
+      columns: [table.userId, table.monthKey],
+      name: "BlackworldPassProgress_pkey",
+    }),
+  ]
+);
+
+export type BlackworldPassProgress = InferSelectModel<
+  typeof blackworldPassProgress
+>;
+
 // ─────────────────────────────────────────────
 // QUIZZLY (migration 0073) : parcours, cœurs, série et quêtes
 // ─────────────────────────────────────────────
@@ -3021,16 +3119,21 @@ export const quizzlyProfile = pgTable("QuizzlyProfile", {
 
 export type QuizzlyProfile = InferSelectModel<typeof quizzlyProfile>;
 
-// Catalogue persistant de la boutique Quizzly (migration 0082). Le catalogue
-// statique de `lib/quizzly/shop.ts` reste la base ; cette table porte les
-// articles et offres ajoutés par `scripts/admin.ts`, sans redéploiement.
+// Catalogue persistant de la boutique Quizzly (migrations 0082 & 0095).
+// Contient désormais le catalogue complet (articles initiaux migrés + ajouts
+// réalisés via `scripts/admin.ts`).
 export const quizzlyShopItem = pgTable("QuizzlyShopItem", {
+  boostMs: integer("boostMs"),
   createdAt: timestamp("createdAt").notNull().defaultNow(),
   description: varchar("description", { length: 300 }).notNull(),
+  freezeAmount: integer("freezeAmount"),
+  heartsAmount: integer("heartsAmount"),
   id: varchar("id", { length: 40 }).primaryKey(),
+  isActive: boolean("isActive").notNull().default(true),
   kind: varchar("kind", { length: 12 }).notNull(),
   label: varchar("label", { length: 60 }).notNull(),
   price: integer("price").notNull().default(0),
+  source: varchar("source", { length: 16 }).notNull().default("admin"),
 });
 
 export type QuizzlyShopItem = InferSelectModel<typeof quizzlyShopItem>;
@@ -3260,6 +3363,18 @@ export type QuizzlyCoachConversation = InferSelectModel<
 export const quizzlyCoachMessage = pgTable(
   "QuizzlyCoachMessage",
   {
+    attachments: jsonb("attachments")
+      .$type<
+        Array<{
+          contentType: string;
+          name: string;
+          pathname?: string;
+          size?: number;
+          url: string;
+        }>
+      >()
+      .notNull()
+      .default([]),
     conversationId: uuid("conversationId").notNull(),
     createdAt: timestamp("createdAt").notNull().defaultNow(),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
@@ -3316,3 +3431,43 @@ export const maintenanceWindow = pgTable(
 );
 
 export type MaintenanceWindow = InferSelectModel<typeof maintenanceWindow>;
+
+// ─────────────────────────────────────────────
+// Codes de vérification OTP (Migration Val Town SQLite -> Neon PostgreSQL)
+// ─────────────────────────────────────────────
+export const verificationCodes = pgTable(
+  "verification_codes",
+  {
+    action: text("action").notNull(),
+    attempts: integer("attempts").notNull().default(0),
+    code: text("code").notNull(),
+    email: text("email").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  },
+  (table) => ({
+    emailIdx: index("verification_codes_email_idx").on(table.email),
+    pk: primaryKey({ columns: [table.email, table.action] }),
+  })
+);
+
+export type VerificationCode = InferSelectModel<typeof verificationCodes>;
+
+// ─────────────────────────────────────────────
+// Ticks CRON « paresseux » (bail atomique, sans ordonnanceur externe)
+// ─────────────────────────────────────────────
+// Une ligne par tick (agent, planning, wakies, vibe, notifications, quizzly).
+// `nextRunAt` = prochaine échéance ; `leaseUntil` = bail posé par l'instance
+// qui exécute le tick (un seul porteur à la fois, repris à l'expiration).
+// Voir lib/cron/lazy.ts.
+export const cronTicks = pgTable("cron_ticks", {
+  lastError: text("last_error"),
+  lastFinishedAt: timestamp("last_finished_at", { withTimezone: true }),
+  lastStartedAt: timestamp("last_started_at", { withTimezone: true }),
+  leaseUntil: timestamp("lease_until", { withTimezone: true }),
+  name: text("name").primaryKey(),
+  nextRunAt: timestamp("next_run_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
+export type CronTickRow = InferSelectModel<typeof cronTicks>;

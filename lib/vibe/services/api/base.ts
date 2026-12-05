@@ -34,34 +34,17 @@ export const API_BASE = apiUrl("/api/vibe");
  * la révocation de session (route inexistante côté backend, conservée par
  * prudence). Le flux temps réel, lui, passe par le relais.
  */
-export const API_DIRECT_BASE =
-  process.env.NEXT_PUBLIC_MAI_API_URL || "https://mai.val.run";
-
 /**
- * Chemins qui restent en accès direct à l'API mAI.
+ * Tous les endpoints relatifs passent par `/api/vibe/**`.
  *
- * L'authentification Vibe est pilotée par les Server Actions de l'hôte, qui
- * posent le cookie `mai_session_token`. La relayer donnerait au navigateur
- * une seconde porte d'entrée, sans gain : le client n'a pas de secret à
- * présenter pour ces routes.
+ * Il n'y a plus d'accès direct : `https://mai.val.run` (Val Town) est arrêté,
+ * l'API est désormais servie dans le processus de l'hôte, et l'authentification
+ * vient du cookie de session mAI. Les anciennes routes d'authentification Vibe
+ * (`/login`, `/register`, `/verify-*`) n'ont plus d'émetteur : l'identité est
+ * celle de mAI.
  */
-const DIRECT_ENDPOINTS = [
-  "/login",
-  "/register",
-  "/resend-code",
-  "/verify-login",
-  "/verify-register",
-];
-
-/** Un endpoint passe-t-il par le relais BFF ? */
 function isRelayed(endpoint: string): boolean {
-  if (endpoint.startsWith("http")) {
-    return false;
-  }
-  if (DIRECT_ENDPOINTS.includes(endpoint)) {
-    return false;
-  }
-  return true;
+  return !endpoint.startsWith("http");
 }
 
 // ─────────────────────────────────────────────
@@ -327,22 +310,11 @@ export class ApiServiceCore {
   }
 
   public static async revokeSession(
-    token: string | null = ApiServiceCore.getToken()
+    _token: string | null = ApiServiceCore.getToken()
   ): Promise<void> {
-    if (!token) return;
-    try {
-      // Le backend n'expose pas de route de déconnexion Vibe : la révocation
-      // réelle passe par la déconnexion de l'hôte (Server Action). Cet appel
-      // est conservé par prudence — et il part en accès DIRECT, avec le jeton,
-      // parce que `/v1/logout` n'est pas une route relayable.
-      await fetch(`${API_DIRECT_BASE}/v1/logout`, {
-        headers: {
-          Accept: "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        method: "POST",
-      });
-    } catch {}
+    // Plus rien à révoquer côté Vibe : il n'y a plus de jeton Vibe, et la
+    // session est le cookie httpOnly de l'hôte, effacé par sa propre Server
+    // Action de déconnexion. `removeToken()` purge le cache et l'état local.
   }
 
   public static resolveTargetLanguage(): string {
@@ -375,11 +347,8 @@ export class ApiServiceCore {
     if (endpoint.startsWith("http")) {
       return endpoint;
     }
-    if (!isRelayed(endpoint)) {
-      return `${API_DIRECT_BASE}${endpoint}`;
-    }
-    // `/v1/xxx` → `/api/vibe/xxx`. Le préfixe `/v1` est retiré : le relais
-    // l'ajoute côté amont, et le garder produirait `/api/vibe/v1/xxx`.
+    // `/v1/xxx` → `/api/vibe/xxx`. Le préfixe `/v1` est retiré : la route
+    // locale le rétablit, et le garder produirait `/api/vibe/v1/xxx`.
     const suffix = endpoint.startsWith("/v1/")
       ? endpoint.slice("/v1".length)
       : endpoint;
@@ -422,36 +391,23 @@ export class ApiServiceCore {
         headers,
       });
     } catch (networkErr: any) {
-      // Repli de développement : l'hôte local peut ne pas exposer la route
-      // BFF (build de démo, basePath, Capacitor). On retente alors en accès
-      // direct, avec le jeton Vibe.
-      const isLocalhost =
-        typeof window !== "undefined" &&
-        (window.location.hostname === "localhost" ||
-          window.location.hostname === "127.0.0.1");
-
-      if (isReadRequest && relayed && isLocalhost) {
-        try {
-          const token = ApiServiceCore.getToken();
-          response = await fetch(`${API_DIRECT_BASE}${endpoint}`, {
-            ...options,
-            headers: token
-              ? { ...headers, Authorization: `Bearer ${token}` }
-              : headers,
-          });
-        } catch {
-          throw networkErr;
-        }
-      } else {
-        throw networkErr;
-      }
+      // Plus d'accès direct de secours : `https://mai.val.run` est arrêté, et
+      // un repli localhost ne pourrait que remplacer une erreur claire par un
+      // échec réseau. Le relais `/api/vibe/**` est le seul chemin.
+      void relayed;
+      throw networkErr;
     }
 
     if (!response.ok) {
       const errJson = (await response.json().catch(() => ({}))) || {};
-      const err = new Error(
-        errJson.error || `Erreur (${response.status})`
-      ) as any;
+      // Le backend Vibe (comme l'hôte) répond `{ code, error }`, tandis que
+      // les erreurs normalisées de l'hôte portent `{ code, message }`.
+      // Lire les deux évite l'écran « Erreur (500) » qui masquait la cause.
+      const message =
+        (typeof errJson.error === "string" && errJson.error) ||
+        (typeof errJson.message === "string" && errJson.message) ||
+        `Erreur (${response.status})`;
+      const err = new Error(message) as any;
       err.status = response.status;
       if (errJson.code) err.code = errJson.code;
       err.body = errJson;

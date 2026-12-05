@@ -36,7 +36,7 @@ export function GoalsScreen({
           spaces.map((space) => api<Page[]>(`/spaces/${space.id}/pages`))
         )
       ).flat(),
-    { revalidateOnFocus: true }
+    { revalidateOnFocus: false }
   );
   const [title, setTitle] = useState("");
   const [steps, setSteps] = useState("");

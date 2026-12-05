@@ -80,13 +80,13 @@ function echouer(message) {
 
 // ── 1. Les dépendances du jeu ──────────────────────────────────────────────
 //
-// Le jeu n'est PAS un membre du workspace pnpm (`pnpm-workspace.yaml` liste
-// `packages: []`) : il a son propre `package-lock.json` et son propre
-// `node_modules`, installés par `npm`. On ne touche pas à ses lockfiles.
+// Le jeu n'est PAS un membre du workspace pnpm (`pnpm-workspace.yaml` ne liste
+// que `packages/*`) : il a son propre `pnpm-lock.yaml` et son propre
+// `node_modules`, installés par pnpm. On ne touche pas à son lockfile.
 if (!existsSync(resolve(JEU, "node_modules/vite"))) {
   echouer(
     "dépendances du jeu absentes.\n" +
-      "    Lancez : npm --prefix apps/blackline ci"
+      "    Lancez : pnpm --dir apps/blackline install --frozen-lockfile --ignore-workspace"
   );
 }
 

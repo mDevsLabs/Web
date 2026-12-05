@@ -3,14 +3,15 @@ import { hardpointAt } from './mission.ts';
 import { chooseCover,choosePeek,escapeGrenade,shotDistance } from './tactics.ts';
 
 
-import type { AIContext,Actor,BotBrain } from './ai.ts';
+import { obscuredBySmoke, type AIContext,type Actor,type BotBrain } from './ai.ts';
 export function perceive(this:BotBrain,ctx:AIContext):void{
     const a=this.actor,eye=this.eye(a);let best:Actor|null=null,score=-Infinity;this.visibleThreats=0;
+    if((a.blindUntil??0)>ctx.time){this.target=null;return;}
     for(const target of ctx.actors){
       if(!target.alive||target.team===a.team||target.protectedTime>0)continue;const d=distance(a,target);if(d>this.sight)continue;
       const yaw=Math.atan2(-(target.x-a.x),-(target.z-a.z));
       if(d>8&&Math.abs(angleDiff(yaw,a.yaw))>1.4&&ctx.time-a.lastDamaged>1.5&&this.target!==target)continue;
-      if(!visible(eye,this.eye(target),ctx.map.props))continue;
+      if(!visible(eye,this.eye(target),ctx.map.props)||obscuredBySmoke(eye,this.eye(target),ctx.smokeClouds,ctx.time))continue;
       this.visibleThreats++;
       const recentAttacker=ctx.time-(a.damageFrom.get(target.id)??-99)<3;
       const s=65-d+(target===this.target?12:0)+(recentAttacker?18:0)+(target.reloadTime>0?4:0);

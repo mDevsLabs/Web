@@ -13,7 +13,6 @@ import {
   DownloadIcon as Download,
   Edit2Icon as Edit2,
   FileJsonIcon as FileJson,
-  ImageIcon,
   Loader2Icon as Loader2,
   MenuIcon as Menu,
   MessagesSquareIcon as MessagesSquare,
@@ -27,7 +26,6 @@ import {
   SquarePenIcon as SquarePen,
   Trash2Icon as Trash2,
   XCircleIcon as XCircle,
-  ZapIcon as Zap,
 } from "@mdevs/icons";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -45,6 +43,7 @@ import { MaiReasoning } from "@/components/vibe/mai/MaiReasoning";
 import { MaiToolChips } from "@/components/vibe/mai/MaiToolChips";
 import { MODEL_CATALOG_REFRESH_INTERVAL } from "@/lib/ai/model-catalog";
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
+import { formatUserFacingAiError } from "@/lib/ai/server-error-message";
 import {
   buildMAIConversationJSON,
   buildMAIConversationMarkdown,
@@ -165,7 +164,7 @@ const DEFAULT_MODELS = [
 ];
 
 export const MAIStudioPage: React.FC = () => {
-  const { user, quotas, refreshQuotas } = useAuth();
+  const { user, refreshQuotas } = useAuth();
   const location = useLocation();
   const isCreatingConvRef = useRef(false);
   const lastHandledNewRef = useRef<string | null>(null);
@@ -284,12 +283,12 @@ export const MAIStudioPage: React.FC = () => {
   /**
    * Rafraîchissement automatique de la liste de repli.
    *
-   * Le `ModelDropdown` recharge déjà `/api/models` toutes les 10 minutes;
+   * Le `ModelDropdown` recharge déjà `/api/models` à la demande ;
    * cette liste-ci n'est que le repli affiché avant que le catalogue du
-   * sélecteur ne réponde. Elle suit la même cadence, pour que les deux
-   * listes ne proposent pas des modèles différents.
+   * sélecteur ne réponde. Désactivé si `MODEL_CATALOG_REFRESH_INTERVAL <= 0`.
    */
   useEffect(() => {
+    if (MODEL_CATALOG_REFRESH_INTERVAL <= 0) return;
     const timer = setInterval(() => {
       void ApiService.getModels()
         .then((res) => {
@@ -751,7 +750,7 @@ export const MAIStudioPage: React.FC = () => {
       refreshQuotas();
     } catch (err: any) {
       const errorMsg: ChatMessage = {
-        content: ` Erreur: ${err.message || "Impossible de joindre mAI."}`,
+        content: formatUserFacingAiError(err),
         id: (Date.now() + 1).toString(),
         sender: "mai",
         time: new Date().toLocaleTimeString("fr-FR", {
@@ -822,9 +821,7 @@ export const MAIStudioPage: React.FC = () => {
       pushMaiMsg(res.reply, res.toolExecuted, res.toolCalls);
       refreshQuotas();
     } catch (err: any) {
-      pushMaiMsg(
-        ` Erreur lors de l'exécution de « ${tool.name}»: ${err.message || "réessayez plus tard."}`
-      );
+      pushMaiMsg(formatUserFacingAiError(err));
     } finally {
       setIsApproving(false);
     }
@@ -880,7 +877,7 @@ export const MAIStudioPage: React.FC = () => {
       haptics.error();
       NotificationService.showInAppToast(
         "Régénération",
-        err?.message || "La régénération de la réponse a échoué.",
+        formatUserFacingAiError(err),
         "error"
       );
     } finally {
@@ -1148,39 +1145,8 @@ export const MAIStudioPage: React.FC = () => {
                   <ShieldCheck className="w-4 h-4" />
                 )}
               </button>
-
-              <button
-                className="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
-                onClick={refreshQuotas}
-                title="Actualiser les quotas"
-              >
-                <RefreshCw className="w-4 h-4" />
-              </button>
             </div>
           </header>
-
-          {/* Quotas Quick Strip */}
-          {quotas && (
-            <div className="px-4 py-2 border-b border-zinc-900 bg-black/40 flex items-center justify-between text-xs text-zinc-400 font-mono">
-              <div className="flex items-center gap-4">
-                <span className="flex items-center gap-1 text-zinc-300">
-                  <Zap className="w-3.5 h-3.5 text-white" />
-                  <span>
-                    Tokens: {quotas.weeklyTokens.used.toLocaleString()} /{" "}
-                    {quotas.weeklyTokens.limit.toLocaleString()}
-                  </span>
-                </span>
-                <span className="flex items-center gap-1 text-zinc-300">
-                  <ImageIcon className="w-3.5 h-3.5 text-white" />
-                  <span>
-                    Images: {quotas.dailyImages.used} /{" "}
-                    {quotas.dailyImages.limit}
-                  </span>
-                </span>
-              </div>
-              <span className="text-zinc-500">Forfait {quotas.tier}</span>
-            </div>
-          )}
 
           {/* Bannière utilisateur (affichée uniquement avant le début de la conversation) */}
           {messages.length === 0 && (

@@ -2,7 +2,7 @@
 
 import { UploadCloudIcon, XIcon } from "@mdevs/icons";
 import type React from "react";
-import { formatImageSrc } from "@/lib/utils";
+import { toDisplayImageSrc } from "@/lib/images/display-src";
 
 export function ImageSourceUploader({
   sourceImage,
@@ -39,7 +39,7 @@ export function ImageSourceUploader({
             <img
               alt="Source"
               className="size-full object-cover"
-              src={formatImageSrc(sourceImage)}
+              src={toDisplayImageSrc(sourceImage)}
             />
           </div>
           <div className="flex-1 min-w-0">

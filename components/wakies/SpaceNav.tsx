@@ -7,6 +7,7 @@ import {
 } from "@mdevs/icons";
 import { useEffect, useState } from "react";
 import { api } from "@/components/wakies/api";
+import { WAKIES_POLL_MS } from "@/components/wakies/polling";
 import {
   type EspaceMenuAction,
   SpaceMenu,
@@ -99,10 +100,16 @@ export function SpaceNav({
       }
     };
     void load();
-    const timer = setInterval(() => void load(), 3000);
+    // Relève lente et seulement onglet visible ; relue au retour sur l'onglet.
+    const reload = () => {
+      if (document.visibilityState === "visible") void load();
+    };
+    const timer = setInterval(reload, WAKIES_POLL_MS);
+    document.addEventListener("visibilitychange", reload);
     return () => {
       current = false;
       clearInterval(timer);
+      document.removeEventListener("visibilitychange", reload);
     };
   }, [expanded, space.id]);
 

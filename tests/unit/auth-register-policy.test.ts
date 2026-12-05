@@ -8,7 +8,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { runInNewContext } from "node:vm";
-import ts from "typescript";
+import { transformSync } from "esbuild";
 import { describe, expect, it, vi } from "vitest";
 import {
   checkPasswordPolicy,
@@ -30,38 +30,37 @@ type RegisterMulti = (
 
 function transpile(file: string): string {
   const text = readFileSync(path.join(ROOT, file), "utf8");
-  const { outputText, diagnostics } = ts.transpileModule(text, {
-    compilerOptions: {
-      esModuleInterop: true,
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2022,
-    },
-    fileName: file,
-    reportDiagnostics: true,
+  const { code, warnings } = transformSync(text, {
+    format: "cjs",
+    loader: "ts",
+    sourcefile: file,
+    target: "es2022",
   });
-  expect(diagnostics).toEqual([]);
-  return outputText;
+  expect(warnings).toEqual([]);
+  return code;
 }
 
 function loadModule(
   file: string,
   stubs: Record<string, unknown>
 ): Record<string, unknown> {
-  const exports: Record<string, unknown> = {};
+  const mod: { exports: Record<string, unknown> } = { exports: {} };
   runInNewContext(transpile(file), {
     console: { error: vi.fn(), warn: vi.fn() },
     Date,
-    exports,
+    exports: mod.exports,
+    module: mod,
     require: (name: string) => {
       if (name === "./auth-password-policy.ts") {
-        const policyExports: Record<string, unknown> = {};
+        const policyMod: { exports: Record<string, unknown> } = { exports: {} };
         runInNewContext(transpile("auth-password-policy.ts"), {
-          exports: policyExports,
+          exports: policyMod.exports,
+          module: policyMod,
           require: () => {
             throw new Error("Aucune dépendance attendue.");
           },
         });
-        return policyExports;
+        return policyMod.exports;
       }
       if (!Object.hasOwn(stubs, name)) {
         throw new Error(`Dépendance non stubée : ${name}`);
@@ -69,7 +68,7 @@ function loadModule(
       return stubs[name];
     },
   });
-  return exports;
+  return mod.exports;
 }
 
 function makeContext(payload: unknown) {

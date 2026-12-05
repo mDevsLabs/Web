@@ -98,10 +98,18 @@ function usePullToRefresh(onRefresh: () => void, enabled: boolean) {
 export const HomePage: React.FC<HomePageProps> = ({
   onOpenThread,
   onOpenProfile,
+  hydration,
 }) => {
   const [feedType, setFeedType] = useState<"for_you" | "stream" | "trending">(
     "for_you"
   );
+  // Graine RSC de l'onglet « Pour vous » (voir lib/vibe/server/api/feed-seed.ts).
+  // `useInfiniteFeed` ne la consomme que si la clé d'écran correspond, donc un
+  // changement d'onglet ou un rafraîchissement repart de l'API.
+  const feedSeed =
+    hydration?.key === "feed" && hydration.data
+      ? (hydration.data as { nextCursor?: string | null; posts?: Post[] })
+      : null;
   const { animationsEnabled } = useMotionPrefs();
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [trends, setTrends] = useState<
@@ -137,6 +145,9 @@ export const HomePage: React.FC<HomePageProps> = ({
     removeItem,
   } = useInfiniteFeed<Post>({
     fetchPage,
+    hydrationKey: feedSeed ? "for_you:null" : null,
+    initialItems: feedSeed?.posts ?? null,
+    initialNextCursor: feedSeed?.nextCursor ?? null,
     resetKey: `${feedType}:${selectedTag}`,
   });
 
@@ -167,7 +178,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         const count = fresh.findIndex((p) => String(p.id) === topId);
         setNewCount(count === -1 ? Math.min(20, fresh.length) : count);
       } catch {}
-    }, 45_000);
+    }, 300_000);
     return () => clearInterval(interval);
   }, [feedType, selectedTag, isLoading]);
 

@@ -116,15 +116,30 @@ const REQUIRED_TABLES = [
   // Migration 0079 : sans ces tables, le Coach n'a pas d'historique.
   "QuizzlyCoachConversation",
   "QuizzlyCoachMessage",
-  // Migration 0082 : catalogue persistant de la boutique. Sans cette table,
-  // les articles ajoutés par `scripts/admin.ts` ne sont jamais lus.
+  // Migration 0082 & 0095 : catalogues boutiques Quizzly / BlackWorld et Pass mensuel.
   "QuizzlyShopItem",
+  "BlackworldShopItem",
+  "BlackworldPassTier",
+  "BlackworldPassProgress",
   // Migration 0085 : fenêtres de maintenance et verrouillage du site.
   "MaintenanceWindow",
+  // Migration 0087 : codes de vérification OTP (migration Val Town SQLite vers Neon).
+  "verification_codes",
+  // Tables d'authentification et de sessions Neon.
+  "users",
+  "connected_devices",
+  "token_blacklist",
 ];
 
 // Colonnes introduites par des migrations récentes : détecte une base partiellement migrée.
 const REQUIRED_COLUMNS = [
+  // Table `users` : garde contre le drift `password` vs `password_hash`.
+  { column: "id", table: "users" },
+  { column: "email", table: "users" },
+  { column: "username", table: "users" },
+  { column: "password_hash", table: "users" },
+  { column: "tier", table: "users" },
+  { column: "is_blocked", table: "users" },
   // Migration 0086 : code d'accès / bypass de maintenance.
   { column: "accessCode", table: "MaintenanceWindow" },
   // Migration 0072 : le verrou de révision et le rattachement projet sont
@@ -153,12 +168,25 @@ const REQUIRED_COLUMNS = [
   { column: "description", table: "QuizzlyShopItem" },
   { column: "kind", table: "QuizzlyShopItem" },
   { column: "price", table: "QuizzlyShopItem" },
+  { column: "source", table: "QuizzlyShopItem" },
+  { column: "isActive", table: "QuizzlyShopItem" },
+  // Migration 0095 : boutique BlackWorld et BlackWorld Pass mensuel.
+  { column: "kind", table: "BlackworldShopItem" },
+  { column: "target", table: "BlackworldShopItem" },
+  { column: "name", table: "BlackworldShopItem" },
+  { column: "price", table: "BlackworldShopItem" },
+  { column: "monthKey", table: "BlackworldPassTier" },
+  { column: "tier", table: "BlackworldPassTier" },
+  { column: "costBw", table: "BlackworldPassTier" },
+  { column: "monthKey", table: "BlackworldPassProgress" },
+  { column: "claimedTiers", table: "BlackworldPassProgress" },
   { column: "periodKey", table: "QuizzlyQuestDraw" },
   // Migration 0079 : l'historique du Coach relit le titre, le texte et le compte.
   { column: "title", table: "QuizzlyCoachConversation" },
   { column: "userId", table: "QuizzlyCoachConversation" },
   { column: "pinned", table: "QuizzlyCoachConversation" },
   { column: "text", table: "QuizzlyCoachMessage" },
+  { column: "attachments", table: "QuizzlyCoachMessage" },
   { column: "conversationId", table: "QuizzlyCoachMessage" },
   { column: "userId", table: "QuizzlyCoachMessage" },
   { column: "role", table: "QuizzlyCoachMessage" },
@@ -382,6 +410,8 @@ const REQUIRED_COLUMNS = [
   // ces colonnes — donc à toute ouverture d'un Espace.
   { column: "pinned", table: "WakiesPage" },
   { column: "settings", table: "WakiesPage" },
+  // Migration 0092 : suivi du dernier message pour le tri de la sidebar.
+  { column: "lastMessageAt", table: "Chat" },
 ];
 
 // `mprojects_api_keys` (et sa colonne `key_name`, migration 0040) est
@@ -417,6 +447,8 @@ const REQUIRED_INDEXES = [
   // Migration 0055 : la bibliothèque liste les pages D'UN espace et les trie par
   // épingle ; sans cet index, chaque ouverture d'Espace relit tout `WakiesPage`.
   "WakiesPage_spaceId_pinned_idx",
+  // Migration 0092 : index de pagination historique par épingles et dernier message.
+  "Chat_userId_pinned_lastMessageAt_idx",
 ];
 
 const envFiles =

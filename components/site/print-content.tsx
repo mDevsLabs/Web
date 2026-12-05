@@ -4,7 +4,6 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 interface PrintContentProps {
-  author: string;
   content: string;
   date: string;
   description?: string;
@@ -14,7 +13,6 @@ interface PrintContentProps {
 export function PrintContent({
   title,
   content,
-  author,
   date,
   description,
 }: PrintContentProps) {
@@ -26,7 +24,6 @@ export function PrintContent({
       <div className="mb-8">
         <h1 className="text-4xl font-bold mb-4">{title}</h1>
         <div className="flex items-center gap-6 text-sm text-slate-600">
-          <span>Par {author}</span>
           <span>{date}</span>
         </div>
         {description && (

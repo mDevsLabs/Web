@@ -12,7 +12,7 @@ export function captureObjective(o:Objective,counts:[number,number],dt:number){
 }
 export function tickObjectives(scores:[number,number],objectives:Objective[]){for(const o of objectives)if(o.owner!==-1&&!o.contested)scores[o.owner]++;}
 export function outcome(scores:[number,number],mode:Mode,time:number,duration:number):'win'|'loss'|'draw'|null {
-  if(mode==='survival')return null;const target=MODES[mode].target;
+  if(mode==='survival'||mode==='blackworld')return null;const target=MODES[mode].target;
   if(scores[0]>=target)return 'win';if(scores[1]>=target)return 'loss';
   if(time>=duration)return scores[0]===scores[1]?'draw':scores[0]>scores[1]?'win':'loss';return null;
 }

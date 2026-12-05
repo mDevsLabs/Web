@@ -16,26 +16,28 @@ import {
 describe("normalisation des réglages Blackline", () => {
   it("accepte les valeurs connues", () => {
     const resultat = normalizeBlacklineSettings({
-      cameraMode: "third",
       fov: 100,
       quality: "balanced",
       volume: 0.4,
+      sensitivity: 1.6,
     });
-    expect(resultat.cameraMode).toBe("third");
     expect(resultat.fov).toBe(100);
     expect(resultat.quality).toBe("balanced");
     expect(resultat.volume).toBe(0.4);
+    expect(resultat.sensitivity).toBe(1.6);
   });
 
-  it("ignore les énumérations illisibles, sans les persister", () => {
+  it("ignore les réglages tiers supprimés (3ème personne) et les énumérations illisibles", () => {
     const resultat = normalizeBlacklineSettings({
-      cameraMode: "deuxième",
+      cameraMode: "third",
+      cameraShoulder: "left",
+      cameraDistance: 3.5,
       quality: "ultra",
     });
-    // La clé illisible est ABSENTE : elle ne sera ni stockée ni rejouée.
-    expect(resultat.cameraMode).toBeUndefined();
+    // Les anciennes clés de vue à la 3ème personne sont ignorées sans bloquer le reste.
     expect("cameraMode" in resultat).toBe(false);
-    // La clé valide, elle, est conservée.
+    expect("cameraShoulder" in resultat).toBe(false);
+    expect("cameraDistance" in resultat).toBe(false);
     expect(resultat.quality).toBe("ultra");
   });
 
@@ -79,6 +81,9 @@ describe("normalisation des réglages Blackline", () => {
     const resultat = normalizeBlacklineSettings({
       bindings: {
         forward: ["KeyW", "ArrowUp"],
+        view: ["KeyB"],
+        jump: ["Space"],
+        crouch: ["KeyC", "ControlLeft"],
         melee: "KeyV",
         reload: ["KeyR", "KeyF", "KeyV", "KeyG"],
         sprint: ["KeyR2"],
@@ -86,6 +91,10 @@ describe("normalisation des réglages Blackline", () => {
     });
     const bindings = resultat.bindings as Record<string, string[]>;
     expect(bindings.forward).toEqual(["KeyW", "ArrowUp"]);
+    expect(bindings.jump).toEqual(["Space"]);
+    expect(bindings.crouch).toEqual(["KeyC", "ControlLeft"]);
+    // L'action supprimée de changement de caméra est ignorée.
+    expect("view" in bindings).toBe(false);
     // Une action dont la valeur n'est pas un tableau est ignorée.
     expect("melee" in bindings).toBe(false);
     // Une touche que le jeu ne sait pas écouter est ignorée.

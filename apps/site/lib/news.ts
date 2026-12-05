@@ -9,12 +9,13 @@ export type NewsArticle = {
   slug: string;
   title: string;
   description: string;
-  author: string;
   date: string;
   label?: string;
   /** Catégorie de l'article (repli sur `label` si absente). */
   category?: string;
   visibility?: NewsVisibility;
+  /** Article épinglé : mis à l'avant (tri `pinned` d'abord, puis date décroissante). */
+  pinned: boolean;
   image?: string;
   /** Force le type de média de couverture (sinon détection par extension). */
   imageType?: 'image' | 'video';
@@ -51,11 +52,12 @@ function readArticle(slug: string): NewsArticle | null {
       slug,
       title: metadata.title || 'Sans titre',
       description: metadata.description || '',
-      author: metadata.author || 'Inconnu',
       date: metadata.date || 'Date inconnue',
       label: metadata.label,
       category: metadata.category || metadata.label,
       visibility: metadata.visibility,
+      // Épinglé : booléen strict. `true` uniquement ; absent/illisible = false.
+      pinned: metadata.pinned === true,
       image: metadata.image || DEFAULT_IMAGE,
       imageType: metadata.imageType === 'video' ? 'video' : undefined,
       content: fs.readFileSync(mdPath, 'utf8'),
@@ -78,8 +80,12 @@ export function getAllNewsArticles(): NewsArticle[] {
     if (article) articles.push(article);
   }
 
-  // Tri par date décroissante (format ISO ou comparaison de chaînes simple).
-  return articles.sort((a, b) => b.date.localeCompare(a.date));
+  // Tri STABLE : articles épinglés d'abord (« mise à l'avant »), puis date
+  // ISO décroissante. L'ordre relatif intra-groupe est préservé.
+  return articles.sort(
+    (a, b) =>
+      Number(b.pinned) - Number(a.pinned) || b.date.localeCompare(a.date),
+  );
 }
 
 /** Articles visibles dans les listes (les articles `hidden` sont exclus). */

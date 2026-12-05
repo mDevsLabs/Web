@@ -14,8 +14,8 @@
  * Un réglage illisible ne doit jamais faire échouer l'enregistrement des
  * AUTRES : c'est le même contrat que le thème, le modèle par défaut ou le
  * mode de création. Un `undefined` illisible vaut « system », pas « une
- * erreur ». Ici, un `quality` illisible vaut `ultra` (la valeur par défaut
- * du jeu), et une clé inconnue est IGNORÉE — pas stockée, pas rejouée.
+ * erreur ». Ici, un `quality` illisible est ignoré et le jeu applique sa
+ * valeur par défaut (`auto` pour un nouveau joueur), et une clé inconnue est IGNORÉE — pas stockée, pas rejouée.
  *
  * LA PROGRESSION N'EST PAS ICI
  *
@@ -29,12 +29,11 @@
 
 /** Valeurs acceptées pour un réglage d'énumération. */
 const ENUMS = {
-  cameraMode: ["first", "third"],
-  cameraShoulder: ["left", "right"],
   hitFeedback: ["both", "visual", "audio", "none"],
   motionLevel: ["full", "reduced", "off"],
-  quality: ["performance", "balanced", "ultra"],
-  renderResolution: ["auto", "native", "1080p", "1440p", "4k", "8k"],
+  phoneTheme: ["light", "dark"],
+  quality: ["auto", "performance", "balanced", "ultra"],
+  renderResolution: ["auto", "native", "custom", "1080p", "1440p", "4k", "8k"],
   reticleStyle: ["dot", "cross", "circle"],
 } as const;
 
@@ -47,9 +46,9 @@ const ENUMS = {
 const NOMBRES = {
   adsSensitivity: [0.3, 1.5, 1],
   adsZoom: [0.8, 1.2, 1],
-  cameraDistance: [2, 5, 3.5],
   fov: [65, 110, 84],
   grenadePower: [0.65, 1.2, 1],
+  renderHeight: [144, 2160, 1080],
   joystickDeadzone: [0.04, 0.25, 0.09],
   reticleScale: [0.65, 1.6, 1],
   sensitivity: [0.2, 3, 1],
@@ -76,7 +75,9 @@ const BOOLEENS = {
   reduceMotion: false,
   screenEffects: true,
   showFPS: true,
+  showHomeRoute: true,
   toggleAim: false,
+  vibration: true,
 } as const;
 
 /** Longueur maximale du texte libre (indicatif, couleur du réticule). */
@@ -98,6 +99,14 @@ export function isValidKeyCode(code: unknown): code is string {
 
 /** Taille maximale de l'objet de réglages sérialisé, en octets. */
 export const BLACKLINE_SETTINGS_MAX_BYTES = 32_000;
+
+/**
+ * Borne sur le corps BRUT de la requête PUT (octets), appliquée AVANT
+ * `JSON.parse`/`zod`, pour éviter une allocation mémoire arbitraire.
+ * Plus large que `BLACKLINE_SETTINGS_MAX_BYTES` (la normalisation resserre
+ * ensuite la taille persistée à 32 000 octets), mais jamais illimitée.
+ */
+export const BLACKLINE_SETTINGS_BODY_MAX_BYTES = 64_000;
 
 /** Nombre maximal de touches par action. */
 const TOUCHES_MAX = 3;
@@ -173,7 +182,7 @@ export function normalizeBlacklineSettings(
     const tables = source.bindings as Record<string, unknown>;
     const resultat: Record<string, string[]> = {};
     for (const [action, codes] of Object.entries(tables)) {
-      if (!Array.isArray(codes)) {
+      if (action === "view" || !Array.isArray(codes)) {
         continue;
       }
       const retenus = codes

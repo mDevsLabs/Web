@@ -30,8 +30,13 @@ sont un **autre runtime**, déployé sur Val Town, hors du `tsconfig.json` : les
 modifier ne déclenche ni typecheck ni build, et un build Next réussi ne valide
  rien sur Val Town.
 
-`cron.ts`, à la racine, est le seul ordonnanceur des quatre ticks
-`app/api/cron/**`. Ne pas introduire de second ordonnanceur.
+Les six ticks `app/api/cron/**` sont gardés par un bail commun (table
+`cron_ticks`, `lib/cron/ticks.ts`). **Aucun ordonnanceur automatique n'est
+actif** : le planificateur GitHub Actions `cron-master.yml` et les workflows
+`cron-*.yml` ont été supprimés, `vercel.json` ne déclare aucun `crons`, et les
+ticks paresseux (`lib/cron/lazy.ts`) sont coupés par défaut. Les ticks ne
+s'exécutent qu'à la demande. `cron.ts`, à la racine, est un déclencheur
+Val Town optionnel à désactiver. Ne pas introduire d'ordonnanceur hors de ce bail.
 
 ## Démarrer
 

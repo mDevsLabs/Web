@@ -854,14 +854,14 @@ const runMigrate = async () => {
         "customInstructionsEnabled" boolean DEFAULT false NOT NULL,
         "defaultAgentId" uuid,
         "defaultApp" varchar(20) DEFAULT 'mai' NOT NULL,
-        "defaultAudioModel" text DEFAULT 'deepgram/flux-tts:free' NOT NULL,
+        "defaultAudioModel" text DEFAULT 'heygen/heygen-voice-1-turbo:free' NOT NULL,
         "defaultAudioSpeed" double precision DEFAULT 1.0 NOT NULL,
-        "defaultAudioVoice" varchar(100) DEFAULT 'flux-alexis-en' NOT NULL,
+        "defaultAudioVoice" varchar(100) DEFAULT 'nadine' NOT NULL,
         "defaultChatModel" text,
         "defaultChatVisibility" varchar(20) DEFAULT 'private' NOT NULL,
         "defaultCreationMode" varchar(20) DEFAULT 'image' NOT NULL,
         "defaultDictationLanguage" varchar(20) DEFAULT 'auto' NOT NULL,
-        "defaultImageModel" text DEFAULT 'black-forest-labs/flux-schnell' NOT NULL,
+        "defaultImageModel" text DEFAULT 'black-forest-labs/flux-1.1-pro' NOT NULL,
         "defaultImageSize" varchar(50) DEFAULT '1024x1024' NOT NULL,
         "defaultTemperature" double precision DEFAULT 0.7 NOT NULL,
         "defaultTopP" double precision DEFAULT 0.9 NOT NULL,
@@ -907,6 +907,20 @@ const runMigrate = async () => {
   }
   try {
     await connection`ALTER TABLE IF EXISTS "openrouter_models" ADD COLUMN IF NOT EXISTS "fournisseur" varchar(50) DEFAULT 'openrouter' NOT NULL`;
+  } catch (error) {
+    noteIgnoredStep(error);
+  }
+  // Migration 0094 : autoriser le fournisseur Instabox ('mai-api') dans openrouter_models.
+  try {
+    await connection`
+      DO $$ BEGIN
+        IF to_regclass('public.openrouter_models') IS NOT NULL THEN
+          ALTER TABLE public.openrouter_models DROP CONSTRAINT IF EXISTS "openrouter_models_fournisseur_check";
+          ALTER TABLE public.openrouter_models ADD CONSTRAINT "openrouter_models_fournisseur_check"
+            CHECK ("fournisseur" IN ('openrouter', 'cometapi', 'mai-api'));
+        END IF;
+      END $$
+    `;
   } catch (error) {
     noteIgnoredStep(error);
   }

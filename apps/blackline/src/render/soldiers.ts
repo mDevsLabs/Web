@@ -1,39 +1,201 @@
 import * as T from 'three';
 import type { SkinId } from '../skin-catalog.ts';
 import { finishMaterial } from '../surfaces.ts';
-import type { Team,WeaponSpec } from '../types.ts';
-import { material,meshBeveledBox,meshBox,meshCylinder,optimizeModel } from './primitives.ts';
+import type { Team, WeaponSpec } from '../types.ts';
+import {
+  buildContouredGarment,
+  buildDetailedHumanHead,
+  buildSculptedArm,
+  buildSculptedLeg,
+  buildSculptedTorso,
+} from './character-anatomy.ts';
+import { material, meshBeveledBox, meshBox, meshCylinder, optimizeModel } from './primitives.ts';
 import { aimSoldierArms } from './soldier-pose.ts';
 import { createWeapon } from './weapons.ts';
-export interface SoldierVisual {root:T.Group;leftLeg:T.Group;rightLeg:T.Group;leftArm:T.Group;rightArm:T.Group;head:T.Group;weapon:T.Group;}
-export function createSoldier(team:Team,weapon:WeaponSpec,outfit='ranger',skinId:SkinId='factory'):SoldierVisual {
-  const palette=outfit==='urban'?[0x586574,0x303e50]:outfit==='desert'?[0xb29b71,0x6d604a]:outfit==='arctic'?[0xb4c5c9,0x596c77]:[team===0?0x566555:0x716558,team===0?0x344340:0x423d36];
-  const root=new T.Group(),uniform=palette[0],armor=palette[1],skin=0xa48670,head=new T.Group();
-  meshBeveledBox(.51,.57,.3,0,1.12,0,uniform,root);
-  meshBeveledBox(.48,.4,.15,0,1.16,-.2,armor,root);meshBeveledBox(.47,.46,.2,0,1.1,.2,armor,root);
-  for(let i=-1;i<=1;i++)meshBox(.125,.18,.08,i*.145,1.05,-.31,0x333c33,root);
-  meshBox(.53,.08,.32,0,.84,0,armor,root);meshBox(.12,.16,.12,.32,.85,.02,armor,root);
-  meshBeveledBox(.38,.31,.16,0,1.25,.34,armor,root);
-  for(const side of [-1,1]){meshBox(.055,.47,.03,side*.16,1.18,-.295,armor,root);meshBox(.056,.07,.032,side*.16,1.34,-.321,armor,root);meshBox(.095,.09,.065,side*.31,.79,-.03,armor,root);}
-  for(let row=0;row<4;row++)meshBox(.38,.018,.025,0,1.3-row*.07,-.286,armor,root);
-  meshBox(.1,.22,.05,-.29,1.27,.15,armor,root);meshCylinder(.008,.008,.26,armor,root,-.29,1.49,.15,6);
-  for(let row=0;row<3;row++)meshBox(.31,.018,.023,0,1.32-row*.065,.437,armor,root);
-  for(const side of [-1,1]){meshBox(.06,.2,.12,side*.29,.94,.11,armor,root);meshBox(.037,.045,.015,side*.17,1.41,-.18,0x8e9b77,root);for(let i=0;i<3;i++)meshBox(.04,.006,.012,side*.17,1.39+i*.025,-.193,armor,root);}
-  const leftLeg=new T.Group(),rightLeg=new T.Group();
-  for(const [leg,x]of [[leftLeg,-.145],[rightLeg,.145]] as const){leg.position.set(x,.8,0);meshCylinder(.105,.11,.58,uniform,leg,0,-.31,0,8);meshBox(.155,.13,.13,0,-.38,-.09,armor,leg);meshCylinder(.085,.1,.21,0x2c3330,leg,0,-.68,0);meshBox(.19,.12,.3,0,-.77,-.05,0x262c2a,leg);root.add(leg);}
-  head.position.y=1.58;meshCylinder(.16,.145,.27,skin,head,0,0,0,12);meshBox(.28,.12,.035,0,.035,-.151,0x182828,head);meshBox(.24,.125,.035,0,-.07,-.155,armor,head);
-  const helmet=new T.Mesh(new T.SphereGeometry(.207,12,8,0,Math.PI*2,0,Math.PI*.62),material(armor));helmet.position.y=.035;helmet.castShadow=true;head.add(helmet);
-  meshBox(.07,.09,.055,0,.11,-.21,0x182828,head);meshBox(.07,.045,.07,.21,.025,0,0x182828,head);root.add(head);
-  for(const side of [-1,1]){meshBox(.025,.05,.16,side*.195,.045,-.025,armor,head);meshBox(.034,.035,.025,side*.192,.02,-.115,armor,head);meshBox(.03,.16,.025,side*.139,-.09,.03,armor,head);}
-  const leftArm=new T.Group(),rightArm=new T.Group();
-  for(const [arm,x]of [[leftArm,-.32],[rightArm,.32]] as const){arm.position.set(x,1.36,0);meshCylinder(.095,.075,.30,uniform,arm,0,-.16,0,10);const forearm=new T.Group();forearm.name='forearm';forearm.position.y=-.32;meshCylinder(.073,.065,.27,uniform,forearm,0,-.15,0,10);meshBox(.13,.12,.13,0,-.31,0,0x29342b,forearm);for(let i=0;i<3;i++)meshBox(.017,.01,.07,-.035+i*.035,-.365,-.02,0x29342b,forearm);arm.add(forearm);root.add(arm);}
-  const gun=createWeapon(weapon,false,skinId);gun.scale.setScalar(.8);gun.position.set(.10,1.16,-.23);root.add(gun);
-  const patch=meshBox(.006,.075,.1,team===0?-.415:.415,1.23,-.01,team===0?0x8bbab4:0x97674a,root);patch.castShadow=false;
-  root.traverse(o=>{if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial){const color=o.material.color.getHex();if(color===uniform)finishMaterial(o.material,'camo');else if(color===armor)finishMaterial(o.material,'fabric');}});
-  root.userData.outfit=outfit;for(const side of [-1,1]){for(let row=0;row<3;row++)meshBox(.075,.018,.035,side*.255,.96+row*.06,.27,armor,root);meshBox(.1,.13,.06,side*.23,.88,.33,armor,root);}meshBox(.18,.045,.012,0,1.39,.31,team===0?0x8bbab4:0x97674a,root);
-  // Stitching, pack padding and helmet vents share existing material batches.
-  for(const side of [-1,1]){for(let row=0;row<4;row++)meshBox(.13,.018,.018,side*.17,.96+row*.10,.32,armor,root);meshBox(.025,.44,.025,side*.22,1.13,.30,uniform,root);for(let i=0;i<5;i++)meshBox(.012,.022,.03,side*.15,.16,-.11+i*.036,0x182828,head);}
-  for(let i=0;i<4;i++)meshBox(.30,.045,.04,0,1.05+i*.066,.445,armor,root);
-  optimizeModel(root);const visual={root,leftLeg,rightLeg,leftArm,rightArm,head,weapon:gun};aimSoldierArms(visual);return visual;
+
+export type SoldierLod = 'full' | 'mid' | 'far' | 'cull';
+
+export interface SoldierVisual {
+  root: T.Group;
+  leftLeg: T.Group;
+  rightLeg: T.Group;
+  leftKnee?: T.Group;
+  rightKnee?: T.Group;
+  leftFoot?: T.Group;
+  rightFoot?: T.Group;
+  leftArm: T.Group;
+  rightArm: T.Group;
+  head: T.Group;
+  weapon: T.Group;
+  /** Corps complet (le seul animé membre par membre). */
+  full?: T.Group;
+  mid?: T.Group;
+  far?: T.Group;
+  lod?: SoldierLod;
+  /** Phase cumulée de marche (rad) pilotée par la vitesse réelle. */
+  walkPhase?: number;
+  /** Transition lissée vers le port d'arme en joue (0 = low-ready, 1 = en joue). */
+  aimBlend?: number;
+  /** Facteur de taille naturel du personnage (0.94..1.06). */
+  heightScale?: number;
+  /** Archétype de garde-robe pour adapter le style de démarche. */
+  gaitArchetype?: string;
+  /** Durée écoulée depuis le décès (pilote la chute articulée et le lâcher d'arme). */
+  deathTime?: number;
+  /** Matériaux clonés localement pour le fondu d'opacité final (jamais partagés). */
+  fadeMaterials?: T.Material[];
+  /** Maillage de colis porté à deux mains devant le torse (livreurs PNJ). */
+  carriedParcel?: T.Group;
+  /** Indique si le personnage porte actuellement un colis devant lui. */
+  carryingParcel?: boolean;
 }
 
+/** Bascule les trois représentations d'un PNJ sans reconstruire son matériel. */
+export function applySoldierLod(visual: SoldierVisual, tier: SoldierLod): void {
+  visual.lod = tier;
+  if (visual.full) visual.full.visible = tier === 'full';
+  if (visual.mid) visual.mid.visible = tier === 'mid';
+  if (visual.far) visual.far.visible = tier === 'far';
+}
+
+const OUTFIT_PALETTES: Record<string, [number, number]> = {
+  urban: [0x586574, 0x303e50],
+  desert: [0xb29b71, 0x6d604a],
+  arctic: [0xb4c5c9, 0x596c77],
+  sylva: [0x426646, 0x283e2b],
+  port: [0x3b6073, 0x1f3542],
+  cryo: [0xa8d4e3, 0x496d7f],
+  braise: [0x4c2d26, 0x8f3f26],
+  owl: [0x252b2c, 0xb89649],
+  cyber: [0x2c3947, 0x27877d],
+};
+
+export function createSoldier(
+  team: Team,
+  weapon: WeaponSpec,
+  outfit = 'ranger',
+  skinId: SkinId = 'factory'
+): SoldierVisual {
+  // Différencie clairement l'Équipe 0 et l'Équipe 1 même avec la tenue par défaut `'ranger'`
+  const rangerPalette: [number, number] =
+    team === 0 ? [0x4a6352, 0x2d3f35] : [0x6e5446, 0x3f332d];
+  const palette = outfit === 'ranger' ? rangerPalette : OUTFIT_PALETTES[outfit] ?? rangerPalette;
+
+  const uniform = palette[0];
+  const armor = palette[1];
+  const root = new T.Group();
+  const head = new T.Group();
+
+  const uniformMat = material(uniform, 0.1, 0.7);
+  const armorMat = material(armor, 0.1, 0.7);
+  const bootMat = material(0x232826, 0.1, 0.7);
+  const soleMat = bootMat;
+  const gloveMat = bootMat;
+  const teamPatch = team === 0 ? 0x67d9b8 : 0xe87d56;
+
+  // Torse anatomique sculpté + porte-plaques profilé épousant le buste + poches tactiques + sac
+  buildSculptedTorso(root, uniformMat, uniformMat, true);
+  const rigMesh = new T.Mesh(buildContouredGarment('soldier-rig', 0.24, -0.22, 0.218, 0.175, 0.188, 1.2, 0.84), armorMat);
+  rigMesh.position.set(0, 1.13, 0);
+  rigMesh.castShadow = true;
+  rigMesh.receiveShadow = true;
+  root.add(rigMesh);
+  for (let i = -1; i <= 1; i++) {
+    meshBeveledBox(0.105, 0.145, 0.055, i * 0.125, 1.04, -0.175, armor, root);
+  }
+  const beltMesh = new T.Mesh(buildContouredGarment('soldier-belt', 0.04, -0.04, 0.185, 0.185, 0.19, 1.22, 0.84), armorMat);
+  beltMesh.position.set(0, 0.85, 0);
+  root.add(beltMesh);
+  meshBeveledBox(0.32, 0.28, 0.13, 0, 1.24, 0.23, armor, root);
+  meshBox(0.08, 0.18, 0.04, -0.26, 1.26, 0.14, armor, root);
+  meshCylinder(0.008, 0.008, 0.22, armor, root, -0.26, 1.44, 0.14, 6);
+  // Col, coutures d'épaule, bande de nom et boucle de ceinture.
+  meshBox(0.18, 0.035, 0.025, 0, 1.39, -0.145, armor, root);
+  for (const side of [-1, 1]) meshBox(0.018, 0.2, 0.018, side * 0.225, 1.21, -0.01, armor, root);
+  meshBox(0.12, 0.025, 0.012, 0, 1.24, -0.185, teamPatch, root);
+  meshBox(0.055, 0.04, 0.018, 0, 0.86, -0.145, teamPatch, root);
+
+  // Jambes sculptées (cuisses, genouillères tactiques, genou & cheville articulés, bottes détaillées)
+  const leftLeg = new T.Group();
+  const rightLeg = new T.Group();
+  let leftKnee: T.Group | undefined;
+  let rightKnee: T.Group | undefined;
+  let leftFoot: T.Group | undefined;
+  let rightFoot: T.Group | undefined;
+  for (const [leg, lx, isLeft] of [
+    [leftLeg, -0.13, true],
+    [rightLeg, 0.13, false],
+  ] as const) {
+    leg.position.set(lx, 0.8, 0);
+    const knee = buildSculptedLeg(leg, uniformMat, bootMat, soleMat);
+    const foot = knee.getObjectByName('foot') as T.Group | undefined;
+    if (isLeft) {
+      leftKnee = knee;
+      leftFoot = foot;
+    } else {
+      rightKnee = knee;
+      rightFoot = foot;
+    }
+    // Holster de cuisse (droite) et poche de rangement (gauche), du côté extérieur de chaque jambe.
+    if (isLeft) meshBox(0.05, 0.14, 0.11, -0.1, -0.1, 0.02, armor, leg);
+    else {
+      meshBox(0.045, 0.19, 0.095, 0.1, -0.12, 0.02, armor, leg);
+      meshBox(0.05, 0.03, 0.1, 0.1, -0.03, 0.02, armor, leg);
+    }
+    meshBox(0.125, 0.11, 0.09, 0, -0.37, -0.075, armor, leg);
+    meshBox(0.13, 0.025, 0.025, 0, -0.29, -0.095, armor, leg);
+    meshBox(0.15, 0.02, 0.02, 0, -0.26, -0.095, 0x232826, knee);
+    root.add(leg);
+  }
+
+  // Visage humain complet sous casque tactique ouvert (yeux, nez, oreilles, bouche visibles !)
+  head.position.set(0, 1.59, 0);
+  buildDetailedHumanHead(head, {
+    skinColor: team === 0 ? 0xc2987c : 0xb3896e,
+    hairColor: 0x26201c,
+    irisColor: team === 0 ? 0x3b6e8c : 0x5c402d,
+    hairStyle: 'buzz',
+    headwear: 'helmet_open',
+    headwearColor: armor,
+    facialHair: team === 0 ? 'none' : 'stubble',
+    browMood: 'stern',
+  });
+  root.add(head);
+
+  // Bras articulés + gants avec pouce & doigts
+  const leftArm = new T.Group();
+  const rightArm = new T.Group();
+  leftArm.position.set(-0.29, 1.36, 0);
+  rightArm.position.set(0.29, 1.36, 0);
+  buildSculptedArm(leftArm, -1, uniformMat, uniformMat, gloveMat);
+  buildSculptedArm(rightArm, 1, uniformMat, uniformMat, gloveMat);
+  for (const arm of [leftArm, rightArm]) {
+    meshBox(0.105, 0.035, 0.125, 0, -0.255, 0, armor, arm);
+    // Épaulière.
+    meshBox(0.13, 0.04, 0.15, 0, 0.045, 0, armor, arm);
+  }
+  root.add(leftArm, rightArm);
+
+  const gun = createWeapon(weapon, false, skinId);
+  gun.scale.setScalar(0.8);
+  gun.position.set(0.1, 1.16, -0.23);
+  root.add(gun);
+
+  const patch = meshBox(0.015, 0.07, 0.095, team === 0 ? -0.365 : 0.365, 1.25, -0.01, teamPatch, root);
+  patch.castShadow = false;
+  meshBox(0.17, 0.045, 0.014, 0, 1.38, 0.29, teamPatch, root);
+
+  root.traverse((o) => {
+    if (o instanceof T.Mesh && o.material instanceof T.MeshStandardMaterial) {
+      const color = o.material.color.getHex();
+      if (color === uniform) finishMaterial(o.material, 'camo');
+      else if (color === armor) finishMaterial(o.material, 'fabric');
+    }
+  });
+  root.userData.outfit = outfit;
+
+  optimizeModel(root);
+  const visual: SoldierVisual = { root, leftLeg, rightLeg, leftKnee, rightKnee, leftFoot, rightFoot, leftArm, rightArm, head, weapon: gun };
+  aimSoldierArms(visual);
+  return visual;
+}

@@ -25,13 +25,20 @@ export function installLandscapeGuard(mobile:boolean,app:HTMLElement,getGame:()=
   let disposed = false;
   const update=()=>{
     if (disposed || !layer.isConnected) return;
-    const blocked=landscapeBlocked(mobile);
-    layer.hidden=!blocked;
-    app.inert=blocked;
+    const game = getGame();
+    // Autorise la consultation des menus, boutiques, quêtes et guide en portrait sur mobile ;
+    // n'impose le verrouillage paysage que pendant une session active ou en reprise.
+    const inActiveSession = Boolean(game && game.state !== 'menu' && game.state !== 'ending');
+    const blocked = inActiveSession && landscapeBlocked(mobile);
+    layer.hidden = !blocked;
+    app.inert = blocked;
     // Après clearRoot(), la racine n'existe plus : ne pas lever depuis une
     // closure d'écouteur qui a survécu au démontage.
-    if (isMounted()) toggleRootClass('portrait-blocked',blocked);
-    if(blocked){const game=getGame();game?.touch.reset();if(game&&(game.state==='playing'||game.state==='dead'))game.pause();}
+    if (isMounted()) toggleRootClass('portrait-blocked', blocked);
+    if (blocked) {
+      game?.touch.reset();
+      if (game && (game.state === 'playing' || game.state === 'dead')) game.pause();
+    }
   };
   const orientation = window.screen?.orientation;
   window.addEventListener('resize',update);

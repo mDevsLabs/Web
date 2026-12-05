@@ -1,6 +1,7 @@
 import "server-only";
 
 import { type CanonicalTier, parseCanonicalTier } from "@/lib/auth/plan";
+import { isDevPreviewEnabled, isDevPreviewUserId } from "@/lib/dev/preview";
 
 // Lecture du forfait persisté : la table users est la SOURCE DE VÉRITÉ de
 // l'abonnement. Aucune décision d'accès (Agent, quotas, limites de durée) ne
@@ -21,7 +22,7 @@ type TierCacheEntry = {
 };
 
 const tierCache = new Map<string, TierCacheEntry>();
-const TIER_CACHE_TTL_MS = 60_000; // 1 minute : équilibre fraîcheur / charge SQL
+const TIER_CACHE_TTL_MS = 180_000; // 3 minutes : équilibre fraîcheur / charge SQL
 const TIER_CACHE_MAX_ENTRIES = 10_000; // garde-fou mémoire par instance
 
 function cacheKey(userId: string): string {
@@ -132,6 +133,12 @@ export async function getPersistedTier(params: {
   const userId = params.userId?.trim();
   if (!userId) {
     return { ok: false, reason: "missing" };
+  }
+
+  // En mode Aperçu Dev local, l'utilisateur synthétique dispose du forfait Max
+  // sans nécessiter de ligne en base Neon.
+  if (isDevPreviewEnabled() && isDevPreviewUserId(userId)) {
+    return { ok: true, tier: "max" };
   }
 
   const key = cacheKey(userId);

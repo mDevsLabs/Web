@@ -2,7 +2,6 @@ import {
   ArrowLeftIcon as ArrowLeft,
   CalendarIcon as Calendar,
   ClockIcon as Clock,
-  UserIcon as User,
 } from "@mdevs/icons";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
@@ -11,6 +10,7 @@ import Link from "@/components/site/router";
 import { ArticleAttachmentButton } from "@/components/site/ui/article-attachment";
 import { NewsMedia } from "@/components/site/ui/media";
 import { getCanonicalUrl } from "@/lib/site/app-url";
+import { headingIdFromChildren } from "@/lib/site/markdown-headings";
 import { getNewsArticle, getNewsArticles } from "@/lib/site/news";
 import { CommentSection, ShareButtons } from "./ArticleClient";
 
@@ -84,10 +84,6 @@ export default async function ArticlePage({
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-500 mb-10 pb-10 border-b border-black/5">
           <span className="flex items-center gap-1.5">
-            <User className="w-4 h-4" />
-            {article.author}
-          </span>
-          <span className="flex items-center gap-1.5">
             <Calendar className="w-4 h-4" />
             {formatDate(article.date)}
           </span>
@@ -149,27 +145,34 @@ export default async function ArticlePage({
                   </code>
                 );
               },
+              // Les `id` sont posés ici : sans eux, TOUS les liens `#…` du
+              // sommaire étaient morts (`react-markdown` n'en génère aucun).
+              // `scroll-mt-24` compense la barre de navigation fixe.
               h1: ({ node: _node, ...props }) => (
                 <h1
-                  className="text-2xl md:text-3xl font-black text-slate-900 mt-8 mb-4 border-b border-black/5 pb-2"
+                  className="text-2xl md:text-3xl font-black text-slate-900 mt-8 mb-4 border-b border-black/5 pb-2 scroll-mt-24"
+                  id={headingIdFromChildren(props.children)}
                   {...props}
                 />
               ),
               h2: ({ node: _node, ...props }) => (
                 <h2
-                  className="text-xl md:text-2xl font-bold text-slate-900 mt-6 mb-3 border-b border-black/5 pb-1"
+                  className="text-xl md:text-2xl font-bold text-slate-900 mt-6 mb-3 border-b border-black/5 pb-1 scroll-mt-24"
+                  id={headingIdFromChildren(props.children)}
                   {...props}
                 />
               ),
               h3: ({ node: _node, ...props }) => (
                 <h3
-                  className="text-lg font-semibold text-slate-900 mt-5 mb-2"
+                  className="text-lg font-semibold text-slate-900 mt-5 mb-2 scroll-mt-24"
+                  id={headingIdFromChildren(props.children)}
                   {...props}
                 />
               ),
               h4: ({ node: _node, ...props }) => (
                 <h4
-                  className="text-base font-semibold text-slate-900 mt-4 mb-2"
+                  className="text-base font-semibold text-slate-900 mt-4 mb-2 scroll-mt-24"
+                  id={headingIdFromChildren(props.children)}
                   {...props}
                 />
               ),

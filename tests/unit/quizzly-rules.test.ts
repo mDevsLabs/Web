@@ -526,6 +526,32 @@ describe("booster, cadeau et record", () => {
     const pose = appliquerAchat(bouclier, portefeuille, contexte);
     expect(pose.leagueShieldWeek).toBe("2026-W44");
     expect(pose.gems).toBe(50);
+
+    const boosterLong = SHOP_ITEMS.find(
+      (article) => article.id === "booster-xp-long"
+    );
+    const megaBooster = SHOP_ITEMS.find(
+      (article) => article.id === "mega-booster-xp"
+    );
+    expect(boosterLong && megaBooster).toBeTruthy();
+    if (boosterLong && megaBooster) {
+      const longActif = appliquerAchat(
+        boosterLong,
+        { ...portefeuille, xpBoostUntil: null },
+        contexte
+      );
+      expect(longActif.xpBoostUntil?.getTime()).toBe(
+        maintenant.getTime() + 20 * 60 * 1000
+      );
+      const megaActif = appliquerAchat(
+        megaBooster,
+        { ...portefeuille, xpBoostUntil: null },
+        contexte
+      );
+      expect(megaActif.xpBoostUntil?.getTime()).toBe(
+        maintenant.getTime() + XP_BOOST_CAP_MS
+      );
+    }
   });
 
   it("ne donne les 5 gemmes qu'une fois par jour de Paris", () => {

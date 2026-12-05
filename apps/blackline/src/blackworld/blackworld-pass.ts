@@ -1,0 +1,387 @@
+/**
+ * ============================================================================
+ * BLACKWORLD PASS MENSUEL — 50 PALIERS · 150 BW / ÉTAPE · RÉINITIALISATION MENSUELLE
+ * ============================================================================
+ *
+ * Exclusivement réservé à BlackWorld (inaccessible en mode BlackLine Classique) :
+ *  - 50 paliers mensuels générés de façon déterministe pour `YYYY-MM` ;
+ *  - En-tête strict « Mois Année » (ex. « Novembre 2026 »), sans numéro de saison ;
+ *  - 150 BW par étape, déblocage séquentiel (1 → 50) ;
+ *  - Chaque étape offre une récompense ET un boost actif ;
+ *  - Synchronisation PostgreSQL Neon via `/api/blackline/pass` avec repli localStorage.
+ */
+
+import {
+  grantCollectionItem,
+  integer,
+  mergeRemoteShopItems,
+  SHOP_ITEMS,
+  wallet,
+} from '../../lib/game/shop-catalog.js';
+import type { BlackWorldSave, Profile } from '../types.ts';
+
+export const PASS_TOTAL_TIERS = 50;
+export const PASS_TIER_COST_BW = 150;
+
+export type PassRewardKind = 'bw' | 'xp' | 'skin' | 'outfit' | 'vehicle' | 'weapon' | 'gear';
+export type PassBoostKind = 'bw_mult' | 'xp_mult' | 'stamina' | 'armor' | 'vehicle_durability';
+
+export interface PassTierDef {
+  monthKey: string;
+  tier: number;
+  costBw: number;
+  rewardKind: PassRewardKind;
+  rewardTarget: string;
+  rewardName: string;
+  rewardDescription: string;
+  boostKind: PassBoostKind;
+  boostLabel: string;
+  boostValue: number;
+  boostDurationMin: number;
+  color: string;
+}
+
+export interface ActivePassBoost {
+  id: string;
+  kind: string;
+  label: string;
+  value: number;
+  expiresAt: number;
+}
+
+const MOIS_FR = [
+  'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+  'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre',
+] as const;
+
+export function currentPassMonthKey(date: Date = new Date()): string {
+  const y = date.getUTCFullYear();
+  const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+  return `${y}-${m}`;
+}
+
+export function isValidPassMonthKey(value: string): boolean {
+  return /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
+}
+
+/** Retourne strictement « Mois Année » en français (jamais de numéro de saison). */
+export function formatPassMonthLabel(monthKey: string): string {
+  if (!isValidPassMonthKey(monthKey)) return formatPassMonthLabel(currentPassMonthKey());
+  const [y, m] = monthKey.split('-');
+  return `${MOIS_FR[Number(m) - 1] ?? 'Janvier'} ${y}`;
+}
+
+function hashMonth(monthKey: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < monthKey.length; i++) {
+    h ^= monthKey.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+const BOOST_ROTATION: readonly {
+  kind: PassBoostKind;
+  value: number;
+  durationMin: number;
+  color: string;
+  label: (v: number) => string;
+}[] = [
+  { kind: 'bw_mult', value: 20, durationMin: 30, color: '#f2c954', label: (v) => `Boost primes BW +${v} % (30 min)` },
+  { kind: 'xp_mult', value: 25, durationMin: 30, color: '#c79cff', label: (v) => `Boost XP +${v} % (30 min)` },
+  { kind: 'stamina', value: 20, durationMin: 35, color: '#52e6c8', label: (v) => `Boost endurance sprint +${v} % (35 min)` },
+  { kind: 'armor', value: 25, durationMin: 30, color: '#75b8ff', label: (v) => `Renfort Kevlar +${v} armure` },
+  { kind: 'vehicle_durability', value: 25, durationMin: 40, color: '#82e89c', label: (v) => `Châssis véhicule +${v} % (40 min)` },
+];
+
+const MILESTONES: Record<number, { kind: PassRewardKind; target: string; name: string; description: string; color: string }> = {
+  5: { kind: 'skin', target: 'brushed_steel', name: 'Skin Acier Brossé', description: 'Finition acier brossé d’atelier débloquée pour votre arsenal.', color: '#9ba8b0' },
+  10: { kind: 'outfit', target: 'leather_urban', name: 'Tenue Veste Cuir Urbaine', description: 'Blouson cuir urbain réaliste pour parcourir Blackowl.', color: '#363230' },
+  15: { kind: 'skin', target: 'classic_walnut', name: 'Skin Noyer Classique', description: 'Crosse en noyer huilé inspirée de l’armurerie classique.', color: '#7a5235' },
+  20: { kind: 'vehicle', target: 'scooter_300', name: 'Scooter Urbain 300', description: 'Scooter urbain 300 livré directement dans votre garage Villa.', color: '#4e6f82' },
+  25: { kind: 'outfit', target: 'diplomat', name: 'Tenue Costume Diplomate', description: 'Costume anthracite sur mesure pour les opérations en ville.', color: '#2f3842' },
+  30: { kind: 'skin', target: 'satin_titanium', name: 'Skin Titane Satiné', description: 'Alliage titane satiné haute précision pour vos armes.', color: '#bcc7ce' },
+  35: { kind: 'vehicle', target: 'touring_v6', name: 'Break Touring V6', description: 'Break Touring V6 statutaire ajouté à votre collection garage.', color: '#566470' },
+  40: { kind: 'outfit', target: 'bodyguard', name: 'Tenue Garde Rapprochée', description: 'Tenue garde rapprochée avec gilet pare-balles discret.', color: '#29323b' },
+  45: { kind: 'vehicle', target: 'moto_caferacer', name: 'Moto Café-Racer 900', description: 'Moto Café-Racer 900 au réservoir galbé livrée dans le garage.', color: '#7c4330' },
+  50: { kind: 'vehicle', target: 'gt8_coupe', name: 'Coupé GT-8 Prestige', description: 'Récompense ultime du mois : Coupé GT-8 Prestige + prime 500 BW.', color: '#2e4766' },
+};
+
+let remotePassMonth: string | null = null;
+let remotePassTiers: PassTierDef[] | null = null;
+
+export function buildLocalMonthlyPassTiers(monthKey: string = currentPassMonthKey()): PassTierDef[] {
+  const safeKey = isValidPassMonthKey(monthKey) ? monthKey : currentPassMonthKey();
+  if (remotePassMonth === safeKey && remotePassTiers && remotePassTiers.length === PASS_TOTAL_TIERS) {
+    return remotePassTiers;
+  }
+  const seed = hashMonth(safeKey);
+  const tiers: PassTierDef[] = [];
+  for (let tier = 1; tier <= PASS_TOTAL_TIERS; tier++) {
+    const boost = BOOST_ROTATION[(tier + (seed % 5)) % BOOST_ROTATION.length];
+    const scaledVal = boost.value + (tier >= 40 ? 15 : tier >= 25 ? 10 : tier >= 10 ? 5 : 0);
+    const scaledDur = boost.durationMin + (tier % 10 === 0 ? 20 : tier % 5 === 0 ? 10 : 0);
+    const ms = MILESTONES[tier];
+    if (ms) {
+      tiers.push({
+        monthKey: safeKey,
+        tier,
+        costBw: PASS_TIER_COST_BW,
+        rewardKind: ms.kind,
+        rewardTarget: ms.target,
+        rewardName: ms.name,
+        rewardDescription: ms.description,
+        boostKind: boost.kind,
+        boostLabel: boost.label(scaledVal),
+        boostValue: scaledVal,
+        boostDurationMin: scaledDur,
+        color: ms.color,
+      });
+    } else if (tier % 3 === 1) {
+      const bwAmount = 90 + Math.floor(tier / 5) * 15;
+      tiers.push({
+        monthKey: safeKey,
+        tier,
+        costBw: PASS_TIER_COST_BW,
+        rewardKind: 'bw',
+        rewardTarget: String(bwAmount),
+        rewardName: `Prime +${bwAmount} BW`,
+        rewardDescription: `Enveloppe de trésorerie Blackowl : +${bwAmount} BW crédités immédiatement.`,
+        boostKind: boost.kind,
+        boostLabel: boost.label(scaledVal),
+        boostValue: scaledVal,
+        boostDurationMin: scaledDur,
+        color: '#f2c954',
+      });
+    } else if (tier % 3 === 2) {
+      const xpAmount = 260 + tier * 12;
+      tiers.push({
+        monthKey: safeKey,
+        tier,
+        costBw: PASS_TIER_COST_BW,
+        rewardKind: 'xp',
+        rewardTarget: String(xpAmount),
+        rewardName: `Dossier +${xpAmount} XP`,
+        rewardDescription: `Dossier tactique validé : +${xpAmount} XP vers votre prochain grade.`,
+        boostKind: boost.kind,
+        boostLabel: boost.label(scaledVal),
+        boostValue: scaledVal,
+        boostDurationMin: scaledDur,
+        color: '#6cf0a8',
+      });
+    } else {
+      const idx = (tier + seed) % 3;
+      tiers.push({
+        monthKey: safeKey,
+        tier,
+        costBw: PASS_TIER_COST_BW,
+        rewardKind: 'gear',
+        rewardTarget: idx === 0 ? 'ammo_armor_pack' : idx === 1 ? 'garage_service_kit' : 'medkit_pro',
+        rewardName: idx === 0 ? 'Pack Munitions & Armure' : idx === 1 ? 'Kit Entretien Garage' : 'Trousse Médicale Pro',
+        rewardDescription: 'Équipement de terrain livré instantanément dans votre inventaire BlackWorld.',
+        boostKind: boost.kind,
+        boostLabel: boost.label(scaledVal),
+        boostValue: scaledVal,
+        boostDurationMin: scaledDur,
+        color: '#75b8ff',
+      });
+    }
+  }
+  return tiers;
+}
+
+/** Retourne les paliers débloqués pour le mois courant (réinitialisation automatique si mois différent). */
+export function claimedTiersForMonth(profile: Profile, monthKey: string = currentPassMonthKey()): number[] {
+  const bw = profile.blackworld;
+  if (!bw || bw.passMonth !== monthKey || !Array.isArray(bw.passClaimedTiers)) return [];
+  return [...new Set(bw.passClaimedTiers.filter((t) => Number.isInteger(t) && t >= 1 && t <= PASS_TOTAL_TIERS))].sort(
+    (a, b) => a - b
+  );
+}
+
+export function nextPassTier(claimed: readonly number[]): number {
+  const set = new Set(claimed);
+  for (let t = 1; t <= PASS_TOTAL_TIERS; t++) {
+    if (!set.has(t)) return t;
+  }
+  return PASS_TOTAL_TIERS + 1;
+}
+
+export function getActiveBoosts(profile: Profile, nowMs = Date.now()): ActivePassBoost[] {
+  const list = profile.blackworld?.activeBoosts ?? [];
+  return list.filter((b) => b.expiresAt > nowMs);
+}
+
+export function activeBoostBonus(profile: Profile | undefined, kind: string, nowMs = Date.now()): number {
+  if (!profile) return 0;
+  let total = 0;
+  for (const b of getActiveBoosts(profile, nowMs)) {
+    if (b.kind === kind) total += b.value;
+  }
+  return total;
+}
+
+export function addTimedBoost(profile: Profile, boost: Omit<ActivePassBoost, 'expiresAt'>, durationMin: number, nowMs = Date.now()): void {
+  const bw = ensureBwSave(profile);
+  const current = getActiveBoosts(profile, nowMs).filter((b) => b.kind !== boost.kind);
+  current.push({ ...boost, expiresAt: nowMs + durationMin * 60_000 });
+  bw.activeBoosts = current;
+}
+
+function ensureBwSave(profile: Profile): BlackWorldSave {
+  profile.blackworld = profile.blackworld ?? {
+    lastDistrict: 'owl',
+    difficulty: 'normal',
+    discoveredDistricts: ['owl'],
+    visitedBuildings: [],
+    dialoguesCompleted: 0,
+    shootoutsWon: 0,
+    eventsWon: 0,
+    reputation: {
+      owl: 20,
+      sylva: 0,
+      givremur: 0,
+      braise: 0,
+      port_aigue: 0,
+      apex_chantier: 0,
+      foret_est: 10,
+      montagnes_ouest: 10,
+      lac_nord: 10,
+      zoo_sud: 10,
+    },
+    playSeconds: 0,
+    completedMissions: [],
+    completedSideMissions: [],
+    missionGrades: {},
+    contractsCompleted: 0,
+    aircraftDowned: 0,
+    npcMemory: {},
+    nightSeconds: 0,
+    safehouseVisits: 0,
+    greenhouseHarvests: 0,
+    arcadeBestMs: 0,
+    viewpoints: [],
+    codexDistricts: [],
+  };
+  return profile.blackworld;
+}
+
+/**
+ * Débloque l'étape demandée du BlackWorld Pass (séquentiel 1 → 50, coût 150 BW).
+ * Applique immédiatement la récompense + le boost actif au profil.
+ */
+export function unlockPassTierLocal(
+  profile: Profile,
+  tierNumber: number,
+  now: Date = new Date()
+): { ok: boolean; message: string; tier?: PassTierDef; armorBonus?: number } {
+  const monthKey = currentPassMonthKey(now);
+  const claimed = claimedTiersForMonth(profile, monthKey);
+  if (claimed.includes(tierNumber)) {
+    return { ok: false, message: 'Ce palier du mois est déjà débloqué.' };
+  }
+  const expected = nextPassTier(claimed);
+  if (tierNumber !== expected) {
+    return { ok: false, message: `Débloquez d’abord l’étape #${expected} avant le palier #${tierNumber}.` };
+  }
+  const tiers = buildLocalMonthlyPassTiers(monthKey);
+  const def = tiers.find((t) => t.tier === tierNumber);
+  if (!def) return { ok: false, message: 'Palier introuvable.' };
+  const cost = def.costBw || PASS_TIER_COST_BW;
+  if (wallet(profile) < cost) {
+    return { ok: false, message: `BW insuffisants (${cost} BW requis pour cette étape).` };
+  }
+
+  const bw = ensureBwSave(profile);
+  if (bw.passMonth !== monthKey) {
+    bw.passMonth = monthKey;
+    bw.passClaimedTiers = [];
+  }
+  bw.passSpent = integer(bw.passSpent) + cost;
+  bw.passClaimedTiers = [...claimed, tierNumber].sort((a, b) => a - b);
+
+  // Appliquer la récompense
+  let armorBonus = 0;
+  if (def.rewardKind === 'bw') {
+    const amount = integer(Number(def.rewardTarget));
+    profile.bwBonus = integer(profile.bwBonus) + amount;
+  } else if (def.rewardKind === 'xp') {
+    profile.xp = integer(profile.xp) + integer(Number(def.rewardTarget));
+  } else if (def.rewardKind === 'skin' || def.rewardKind === 'outfit' || def.rewardKind === 'vehicle' || def.rewardKind === 'weapon') {
+    const matching = SHOP_ITEMS.find((s) => s.kind === def.rewardKind && s.target === def.rewardTarget);
+    if (matching) grantCollectionItem(profile, matching.id);
+    if (tierNumber === PASS_TOTAL_TIERS) {
+      profile.bwBonus = integer(profile.bwBonus) + 500;
+    }
+  } else if (def.rewardKind === 'gear') {
+    armorBonus = 30;
+  }
+
+  // Activer le boost du palier
+  if (def.boostKind === 'armor') {
+    armorBonus = Math.max(armorBonus, def.boostValue);
+  }
+  addTimedBoost(
+    profile,
+    { id: `${monthKey}-t${tierNumber}-${def.boostKind}`, kind: def.boostKind, label: def.boostLabel, value: def.boostValue },
+    def.boostDurationMin,
+    now.getTime()
+  );
+
+  return {
+    ok: true,
+    message: `Étape #${tierNumber} débloquée : ${def.rewardName} + ${def.boostLabel} !`,
+    tier: def,
+    armorBonus,
+  };
+}
+
+/** Synchronise le catalogue boutique + le BlackWorld Pass avec le serveur Neon (silencieux si hors ligne). */
+export async function syncBlackworldShopAndPassFromServer(profile: Profile): Promise<void> {
+  if (typeof fetch !== 'function') return;
+  try {
+    const [shopRes, passRes] = await Promise.all([
+      fetch('/api/blackline/shop', { credentials: 'same-origin' }).catch(() => null),
+      fetch('/api/blackline/pass', { credentials: 'same-origin' }).catch(() => null),
+    ]);
+    if (shopRes?.ok) {
+      const data = await shopRes.json().catch(() => null);
+      if (data && Array.isArray(data.items)) {
+        mergeRemoteShopItems(data.items);
+      }
+    }
+    if (passRes?.ok) {
+      const data = await passRes.json().catch(() => null);
+      if (data && typeof data.monthKey === 'string' && Array.isArray(data.tiers)) {
+        remotePassMonth = data.monthKey;
+        remotePassTiers = data.tiers as PassTierDef[];
+        const bw = ensureBwSave(profile);
+        if (bw.passMonth !== data.monthKey) {
+          bw.passMonth = data.monthKey;
+          bw.passClaimedTiers = [];
+        }
+        const merged = new Set<number>([
+          ...(bw.passClaimedTiers ?? []),
+          ...(Array.isArray(data.claimedTiers) ? data.claimedTiers : []),
+        ]);
+        bw.passClaimedTiers = [...merged].filter((t) => Number.isInteger(t) && t >= 1 && t <= PASS_TOTAL_TIERS).sort((a, b) => a - b);
+      }
+    }
+  } catch {
+    // Repli localStorage transparent hors ligne
+  }
+}
+
+export async function persistPassTierClaimToServer(tier: number): Promise<void> {
+  if (typeof fetch !== 'function') return;
+  try {
+    await fetch('/api/blackline/pass', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tier }),
+    });
+  } catch {
+    // Tolère le mode hors ligne
+  }
+}

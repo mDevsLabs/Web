@@ -8,7 +8,6 @@ export default function PrintArticleClient({ article }: { article: {
   slug: string;
   title: string;
   content: string;
-  author: string;
   date: string;
   description: string;
 } }) {
@@ -49,7 +48,6 @@ export default function PrintArticleClient({ article }: { article: {
         <PrintContent
           title={article.title}
           content={article.content}
-          author={article.author}
           date={article.date}
           description={article.description}
         />

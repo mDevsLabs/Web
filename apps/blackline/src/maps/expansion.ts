@@ -20,8 +20,8 @@ export function expansionProps(id:'forest'|'foundry'):Prop[]{
   prop('barrier',-7,4,3.5,1.1,1.1),prop('barrier',7,-4,3.5,1.1,1.1),
  ];
  for(const side of [-1,1]){
-  if(forest){for(let i=0;i<17;i++){const z=-46+i*5.7,x=side*(57+(i%3)*2);props.push(prop('tree',x,z,.75,.75,7+(i%4)*.8));}for(const [x,z] of [[10,27],[19,31],[9,37],[26,40],[17,43]] as const)props.push(prop('tree',side*x,side*z,.75,.75,7.5));}
-  else for(const z of [-40,0,40])props.push(prop('tree',side*66,z,.65,.65,6));
+  if(forest){for(let i=0;i<17;i++){const z=-46+i*5.7,x=side*(57+(i%3)*2);props.push(prop('tree',x,z,1.02,1.02,7+(i%4)*.8));}for(const [x,z] of [[10,27],[19,31],[9,37],[26,40],[17,43]] as const)props.push(prop('tree',side*x,side*z,1.02,1.02,7.5));}
+  else for(const z of [-40,0,40])props.push(prop('tree',side*66,z,.96,.96,6));
   for(const z of [-43,43])props.push(prop('crate',side*22,z,2.8,2.8,1.8));
  }
  return props;

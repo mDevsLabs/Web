@@ -13,6 +13,7 @@ import { TouchInput } from '../src/input.ts';
 
 test('le rechargement extrait, masque, réinsère le chargeur puis revient exactement au repos',()=>{
   for(const w of WEAPONS){
+    if(w.melee)continue;
     const gun=createWeapon(w,true),mag=gun.getObjectByName('magazine')!,hand=gun.getObjectByName('support-hand')!,bolt=gun.getObjectByName('charging-handle')!;
     const rests=[mag.position.clone(),hand.position.clone(),bolt.position.clone()];
     animateWeaponParts(gun,.35,0);assert.ok(mag.position.y<rests[0].y-.2);assert.ok(hand.position.y<rests[1].y);assert.equal(mag.visible,true);
@@ -45,7 +46,7 @@ test('fumées, douilles, éclairs et marques utilisent des pools bornés et se r
     effects.shot({x:0,y:1.4,z:0},{x:20,y:1.2,z:-10},i%2===0);effects.impact({x:10,y:1,z:0},false,{x:-1,y:0,z:0},i%2===0);effects.eject({x:0,y:1.2,z:0},{x:1,y:0,z:0});effects.update(1/60);
   }
   assert.deepEqual([effects.particles.length,effects.smoke.length,effects.shells.length,effects.marks.length,effects.root.children.length],counts);
-  effects.explosion({x:0,y:.2,z:0});for(let i=0;i<240;i++)effects.update(1/60);
+  effects.explosion({x:0,y:.2,z:0});for(let i=0;i<300;i++)effects.update(1/60);/* 5 s : le plus long panache dure jusqu'à 3,2 s × 1,3 = 4,16 s */
   for(const p of [...effects.particles,...effects.smoke,...effects.shells]){assert.equal(p.life,0);for(const n of [p.x,p.y,p.z])assert.ok(Number.isFinite(n));}
   assert.ok(effects.tracers.every(t=>!t.mesh.visible));assert.ok(effects.muzzles.every(m=>!m.root.visible));
   effects.clear();assert.ok(effects.marks.every(m=>!m.mesh.visible));assert.equal(effects.flash.intensity,0);
@@ -64,8 +65,8 @@ function playerGame(){
 test('les automatiques utilisent une optique claire avec moins de zoom que le sniper, avec arme visible et optique ouverte',()=>{
   for(const w of WEAPONS){const {game,player}=playerGame();game.switchWeapon(w.id);game.aimDown=true;
     for(let i=0;i<40;i++)game.updatePlayer(1/60);
-    assert.equal(game.scoped(),true);assert.equal(game.gun.visible,true);assert.ok(Math.abs(game.camera.fov-game.aimFov())<1);
-    if((w.model??w.id)!=='dmr')assert.ok(w.zoom>WEAPONS[2].zoom*1.8);
+    assert.equal(game.scoped(),!w.melee);assert.equal(game.gun.visible,true);if(!w.melee)assert.ok(Math.abs(game.camera.fov-game.aimFov())<1);
+    if(w.id!=='dmr'&&w.id!=='marksman')assert.ok(w.zoom>WEAPONS[2].zoom*1.8);
     player.reloadTime=.5;game.updatePlayer(1/60);assert.equal(game.scoped(),false);assert.equal(game.gun.visible,true);
     game.aimDown=false;player.reloadTime=0;for(let i=0;i<40;i++)game.updatePlayer(1/60);assert.equal(game.gun.visible,true);assert.ok(game.camera.fov>83);
   }

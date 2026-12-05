@@ -83,7 +83,7 @@ export function ModelPicker({
       if (!response.ok) throw new Error("Catalogue mAI indisponible.");
       return response.json();
     },
-    { dedupingInterval: 60_000, revalidateOnFocus: true }
+    { dedupingInterval: 60_000, revalidateOnFocus: false }
   );
 
   const tous = data?.models ?? [];

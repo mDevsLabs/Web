@@ -408,11 +408,17 @@ racine.walkDecls((decl) => {
   if (decl.prop !== "src" && !decl.value.includes("url(")) {
     return;
   }
-  decl.value = decl.value.replace(
-    /url\((['"]?)(?:\.\.\/|\.\/)?fonts\/blackline\.woff(['"]?)\)/g,
-    (_correspondance, prefixe, suffixe) =>
-      `url(${prefixe}${POLICE_PUBLIQUE}${suffixe})`
-  );
+  decl.value = decl.value
+    .replace(
+      /url\((['"]?)(?:\.\.\/|\.\/)?fonts\/blackline\.woff(['"]?)\)/g,
+      (_correspondance, prefixe, suffixe) =>
+        `url(${prefixe}${POLICE_PUBLIQUE}${suffixe})`
+    )
+    .replace(
+      /url\((['"]?)(?:\.\.\/|\.\/)?(?:assets\/|fonts\/)?(inter-variable[^)'"]+\.woff2)(['"]?)\)/g,
+      (_correspondance, prefixe, nomFichier, suffixe) =>
+        `url(${prefixe}/blackline/assets/${nomFichier}${suffixe})`
+    );
 });
 
 // ── 3. Re-ancrage des sélecteurs ───────────────────────────────────────────
@@ -486,11 +492,17 @@ racine.walkRules((regle) => {
 racine.walkAtRules("font-face", (atRule) => {
   atRule.walkDecls((decl) => {
     if (decl.prop === "src") {
-      decl.value = decl.value.replace(
-        /url\((['"]?)(?:\.\.\/|\.\/)?fonts\/blackline\.woff(['"]?)\)/g,
-        (_correspondance, prefixe, suffixe) =>
-          `url(${prefixe}${POLICE_PUBLIQUE}${suffixe})`
-      );
+      decl.value = decl.value
+        .replace(
+          /url\((['"]?)(?:\.\.\/|\.\/)?fonts\/blackline\.woff(['"]?)\)/g,
+          (_correspondance, prefixe, suffixe) =>
+            `url(${prefixe}${POLICE_PUBLIQUE}${suffixe})`
+        )
+        .replace(
+          /url\((['"]?)(?:\.\.\/|\.\/)?(?:assets\/|fonts\/)?(inter-variable[^)'"]+\.woff2)(['"]?)\)/g,
+          (_correspondance, prefixe, nomFichier, suffixe) =>
+            `url(${prefixe}/blackline/assets/${nomFichier}${suffixe})`
+        );
     }
   });
 });

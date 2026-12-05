@@ -9,6 +9,7 @@ import {
 } from "@mdevs/icons";
 import { motion } from "framer-motion";
 import { SearchSafeImage } from "@/components/search/search-safe-image";
+import { formatRelativeAge } from "@/lib/search/text";
 import type { SearchNewsHit } from "@/lib/search/you-client";
 
 export interface SearchNewsViewProps {
@@ -51,11 +52,16 @@ export function SearchNewsView({
           let domain = item.source || "";
           if (!domain) {
             try {
-              domain = new URL(item.url).hostname;
+              // Google News encapsule les liens : afficher `news.google.com`
+              // comme éditeur serait faux. Le nom utile vient de la balise
+              // `<source>` du flux ; à défaut, on nomme le service.
+              const host = new URL(item.url).hostname;
+              domain = host.includes("news.google.") ? "Google News" : host;
             } catch {
               domain = item.url;
             }
           }
+          const age = formatRelativeAge(item.page_age);
 
           return (
             <motion.article
@@ -78,6 +84,11 @@ export function SearchNewsView({
                   <span className="font-semibold text-[11px] text-foreground/80 truncate">
                     {domain}
                   </span>
+                  {age && (
+                    <span className="shrink-0 text-[11px] text-muted-foreground/80">
+                      · {age}
+                    </span>
+                  )}
                   <span
                     className="chip shrink-0 bg-info/10 px-2 py-0.5 text-[10px] font-medium text-info"
                     data-static="true"
@@ -128,7 +139,7 @@ export function SearchNewsView({
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                <span>{item.title}</span>
+                <span className="line-clamp-2">{item.title}</span>
                 <ExternalLinkIcon className="size-3 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
               </a>
 

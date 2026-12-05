@@ -169,6 +169,11 @@ function findCorruptions(
   return found;
 }
 
+// Commentaires et littéraux retirés : on ne contrôle que le SQL exécuté.
+function stripCommentsAndLiterals(sql: string): string {
+  return sql.replace(/--[^\n]*/g, "").replace(/'([^']|'')*'/g, "''");
+}
+
 const keywords = new Set(SQL_KEYWORDS);
 const migrationFiles = readdirSync(MIGRATIONS_DIR)
   .filter((name) => name.endsWith(".sql"))
@@ -180,9 +185,11 @@ describe("Intégrité syntaxique des migrations", () => {
   });
 
   it.each(migrationFiles)("%s n'a aucun mot-clé SQL corrompu", (name) => {
-    const sql = readFileSync(path.join(MIGRATIONS_DIR, name), "utf8");
+    const code = stripCommentsAndLiterals(
+      readFileSync(path.join(MIGRATIONS_DIR, name), "utf8")
+    );
     const offenses = new Set<string>();
-    for (const match of sql.matchAll(/[A-Za-z_][A-Za-z0-9_]*/g)) {
+    for (const match of code.matchAll(/[A-Za-z_][A-Za-z0-9_]*/g)) {
       const word = match[0];
       // On cible les mots qui se détachent du SQL en majuscules : « COLUiN »
       // se remarque, « customInstructions » non.
@@ -201,9 +208,9 @@ describe("Intégrité syntaxique des migrations", () => {
   it.each(migrationFiles)(
     "%s ne cite que des identifiants connus du schéma",
     (name) => {
-      const sql = readFileSync(path.join(MIGRATIONS_DIR, name), "utf8");
-      // Commentaires et littéraux retirés : on ne contrôle que le SQL exécuté.
-      const code = sql.replace(/--[^\n]*/g, "").replace(/'([^']|'')*'/g, "''");
+      const code = stripCommentsAndLiterals(
+        readFileSync(path.join(MIGRATIONS_DIR, name), "utf8")
+      );
       const offenses = new Set<string>();
       for (const match of code.matchAll(/[A-Za-z_][A-Za-z0-9_]*/g)) {
         const word = match[0];

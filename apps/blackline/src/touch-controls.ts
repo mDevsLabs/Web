@@ -10,7 +10,7 @@ export class TouchControls {
   }
   prevent=(event:Event)=>event.preventDefault();
   bind(el:HTMLElement){
-    const kind=el.dataset.touch!,role=kind==='move'||kind==='look'||kind==='fire'?kind:'action';
+    const kind=el.dataset.touch!,role=kind==='move'||kind==='look'||kind==='fire'?kind:kind==='drive-gas'?'gas':kind==='drive-brake'?'brake':'action';
     const down=(event:PointerEvent)=>{
       if(event.pointerType==='mouse'&&event.button!==0)return;
       const action=kind as TouchAction;if(!this.callbacks.allowed(action))return;
@@ -20,6 +20,7 @@ export class TouchControls {
       if(!this.input.begin(event.pointerId,role,{x:event.clientX,y:event.clientY},center,rect.width*.38))return;
       this.captures.set(event.pointerId,el);try{el.setPointerCapture(event.pointerId);}catch{}
       el.classList.add('pressed');
+      if(event.pointerType==='touch'&&role!=='move'&&role!=='look'&&typeof navigator!=='undefined'&&typeof navigator.vibrate==='function'){try{navigator.vibrate(10);}catch{}}
       if(role==='action'||role==='fire')this.callbacks.action(action);
       this.paintJoystick();
     };

@@ -17,7 +17,7 @@ describe("navbar navigation configuration", () => {
   it("does not expose the removed team page", () => {
     expect(JSON.stringify(navLinks)).not.toContain("/about");
     expect(more.subitems?.map((item) => item.name)).toEqual([
-      "Support",
+      "Assistance",
       "Documentation",
       "Téléchargements",
     ]);
