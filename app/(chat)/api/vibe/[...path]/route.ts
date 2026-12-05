@@ -1,81 +1,65 @@
+/**
+ * ============================================================================
+ * API VIBE — BACKEND LOCAL (app/(chat)/api/vibe/[...path]/route.ts)
+ * ============================================================================
+ *
+ * CE QUI A CHANGÉ
+ *
+ * Cette route relayait `https://mai.val.run` (backend Val Town). Ce backend
+ * est arrêté : chaque requête Vibe partait donc se perdre et revenait en 500
+ * (`/v1/feed`, `/v1/settings`, `/v1/models`, `/v1/mai/tools`,
+ * `/v1/stories/tray`, `/v1/realtime/stream`, `/v1/mai/history/new`…).
+ *
+ * Elle sert désormais l'app Hono locale (`lib/vibe/server/api/local-app.ts`),
+ * dans le même processus : zéro réseau sortant, même base Neon, même code
+ * métier qu'avant (copie fidèle des modules, cf. `backend/`).
+ *
+ * L'IDENTITÉ
+ *
+ * Le navigateur n'a plus de secret Vibe : l'hôte lit son cookie httpOnly,
+ * résout l'utilisateur dans `users`, signe un jeton Vibe de 60 s
+ * (`mintLocalVibeToken`) et l'injecte dans l'en-tête `Authorization`. Le
+ * backend porté vérifie ce jeton exactement comme avant — la falsification
+ * reste impossible, l'autorité est simplement passée côté mAI.
+ *
+ * Les autres en-têtes du client (`Accept`, `x-web-search`, `Content-Type`…)
+ * sont transmis : les handlers en dépendent (négociation JSON/SSE, options).
+ */
 import { type NextRequest, NextResponse } from "next/server";
-import { MAI_SERVER_DIFFICULTIES_MESSAGE } from "@/lib/ai/server-error-message";
-import {
-  errorResponse,
-  logError,
-  normalizeUpstreamError,
-} from "@/lib/api/error-response";
-import { getMaiSessionToken } from "@/lib/auth/session";
-import { MAI_API_URL } from "@/lib/constants";
+import { logError } from "@/lib/api/error-response";
+import { vibeBackend } from "@/lib/vibe/server/api/local-app";
+import { mintLocalVibeToken } from "@/lib/vibe/server/api/local-auth";
 import { decideVibeRelayPath } from "@/lib/vibe/server/relay-policy";
 
-/**
- * Relais BFF de l'API Vibe (`/api/vibe/**`).
- *
- * POURQUOI CE RELAIS EXISTE
- *
- * Vibe appelait l'API mAI directement depuis le navigateur, en posant
- * `Authorization: Bearer <vibe_jwt_token>` — un jeton stocké dans
- * `localStorage`, posé par `VibeSessionBridge`, qui n'existe QUE sous `/vibe`
- * (`app/(chat)/vibe/layout.tsx`).
- *
- * Conséquence : l'onglet « Applications » des paramètres de l'hôte
- * (`/settings?tab=applications`, `components/settings/applications-tab.tsx`)
- * utilise le même client Vibe mais vit HORS de `/vibe`. Aucun jeton à
- * présenter, requête partie sans `Authorization`, et le backend répondait
- * « Service Unavailable. API Key missing. » (401, `api-middleware.ts:301`).
- * Le même défaut touchait toute écriture Vibe faite hors de `/vibe`.
- *
- * CE QUE LE RELAIS CHANGE
- *
- * Le client ne détient plus de secret : la route lit le cookie httpOnly
- * `mai_session_token` et pose `Authorization: Bearer <jeton>` vers l'amont.
- * Une seule identité pour toute l'application, et les écritures fonctionnent
- * partout — dans `/vibe` comme dans `/settings`.
- *
- * CE QUE LE RELAIS NE FAIT PAS
- *
- * Il n'ouvre aucune porte nouvelle : la liste blanche des chemins relays est
- * fermée (`lib/vibe/server/relay-policy.ts`), l'authentification Vibe en est
- * exclue, et la route reste sous la protection du cookie de session de
- * `proxy.ts` comme toute route `/api/**`.
- */
+/** Le backend porté utilise neon/jose et le streaming Node. */
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
-/** Méthodes relayées. Le reste est refusé en amont, jamais en aval. */
+/** Méthodes servies. Les autres n'ont jamais existé côté Vibe. */
 const ALLOWED_METHODS = new Set(["DELETE", "GET", "PATCH", "POST", "PUT"]);
 
 /**
- * Plafond du corps relayé.
+ * Plafond du corps.
  *
- * Le backend plafonne déjà les téléversements (50 Mo en Free, 1 Go en
- * Plus/Pro/Max — `MEDIA_UPLOAD_LIMITS_BYTES` dans `config.ts`). Ce plafond
- * ici n'est pas une politique de forfait : c'est la borne de mémoire d'une
- * fonction serveurless, qui lit le corps en entier avant de le relayer. Elle
- * est au-dessus du plafond métier le plus élevé, donc elle ne change rien au
- * comportement attendu — elle empêche seulement qu'un corps énorme consomme
- * la mémoire de l'instance.
+ * Ce n'est pas une politique de forfait : c'est la borne mémoire d'une
+ * fonction serveurless qui matérialise le corps avant de le confier au
+ * routeur. Elle reste au-dessus du plafond média le plus élevé (1 Go n'est
+ * de toute façon jamais atteignable dans une requête Vercel).
  */
 const MAX_BODY_BYTES = 64 * 1024 * 1024;
 
-/** Délai d'attente de l'amont, pour les requêtes ordinaires. */
-const UPSTREAM_TIMEOUT_MS = 30_000;
+/** En-têtes du client qui ne doivent pas être recopiés vers l'app locale. */
+const DROP_HEADERS = new Set([
+  "authorization",
+  "connection",
+  "content-length",
+  "cookie",
+  "host",
+  "transfer-encoding",
+]);
 
-/**
- * Les en-têtes relayés.
- *
- * `Accept` est transmis tel quel : le flux SSE demande
- * `text/event-stream`, et le relais doit le laisser passer pour que l'amont
- * réponde par un flux — un `Accept: application/json` forcerait une réponse
- * JSON, donc pas de temps réel.
- *
- * `Content-Type` n'est PAS transmis ici : il dépend du corps, et le cas
- * multipart doit être traité à part (le runtime recalcule la frontière).
- */
-function relayHeaders(source: Headers): Headers {
-  const headers = new Headers();
-  const accept = source.get("accept");
-  headers.set("Accept", accept ?? "application/json");
-  return headers;
+function localUrl(path: string, search: string): string {
+  return `http://vibe.local${path}${search}`;
 }
 
 async function handle(
@@ -84,152 +68,148 @@ async function handle(
 ): Promise<Response> {
   const method = request.method.toUpperCase();
   if (!ALLOWED_METHODS.has(method)) {
-    return errorResponse("invalid_request", {
-      message: `Méthode non prise en charge : ${method}.`,
-    });
+    return NextResponse.json(
+      {
+        code: "invalid_request",
+        error: `Méthode non prise en charge : ${method}.`,
+      },
+      { status: 405 }
+    );
   }
 
   const { path } = await context.params;
-  // La décision se prend sur le chemin BRUT, pas sur `params.path` : Next
-  // décode les segments avant de les livrer, donc `%2F` y serait déjà
-  // redevenu `/` — la garde serait franchie avant d'être appliquée.
-  // `params.path` n'est lu que pour le journal.
+  // Décision sur le chemin BRUT : Next décode `params.path`, donc `%2F` y
+  // serait déjà redevenu `/` et la garde serait franchie avant d'être lue.
   const decision = decideVibeRelayPath(
     request.nextUrl.pathname,
     request.nextUrl.basePath
   );
   if (!decision.ok) {
-    // Un chemin hors liste blanche est un `not_found`, pas un `invalid_request` :
-    // la route n'existe pas, et le dire en 404 ne divulgue pas la liste.
     if (decision.reason === "unsafe_segment") {
       logError(
-        "Relais Vibe — segment de chemin refusé",
+        "API Vibe — segment de chemin refusé",
         new Error(path?.join("/") ?? request.nextUrl.pathname)
       );
-      return errorResponse("invalid_request", {
-        message: "Chemin de requête invalide.",
-      });
     }
-    return errorResponse("not_found", {
-      message: "Cette route Vibe n'est pas accessible.",
-    });
+    return NextResponse.json(
+      {
+        code:
+          decision.reason === "unsafe_segment"
+            ? "invalid_request"
+            : "not_found",
+        error:
+          decision.reason === "unsafe_segment"
+            ? "Chemin de requête invalide."
+            : "Cette route Vibe n'est pas accessible.",
+      },
+      { status: decision.reason === "unsafe_segment" ? 400 : 404 }
+    );
   }
 
-  const token = await getMaiSessionToken();
-  if (!token) {
-    return errorResponse("auth_required", {
-      message: "Connectez-vous pour utiliser Vibe.",
-    });
+  const identity = await mintLocalVibeToken();
+  if (!identity) {
+    return NextResponse.json(
+      { code: "auth_required", error: "Connectez-vous pour utiliser Vibe." },
+      { status: 401 }
+    );
   }
 
-  const headers = relayHeaders(request.headers);
-  headers.set("Authorization", `Bearer ${token}`);
+  const headers = new Headers();
+  request.headers.forEach((value, key) => {
+    if (!DROP_HEADERS.has(key.toLowerCase())) {
+      headers.set(key, value);
+    }
+  });
+  headers.set("Authorization", `Bearer ${identity.token}`);
 
   const contentType = request.headers.get("content-type");
   const isMultipart = contentType?.includes("multipart/form-data") ?? false;
 
-  let body: BodyInit | null = null;
+  let body: BodyInit | undefined;
   if (method !== "GET" && method !== "HEAD") {
     if (isMultipart) {
-      // Le `Content-Length` annoncé est contrôlé AVANT la lecture : le
-      // runtime de la requête ne borne pas le corps, et `formData()` lirait
-      // un octet de trop si la déclaration mentait.
+      // `Content-Length` est contrôlé AVANT lecture : `formData()` ne borne
+      // rien et lirait un octet de trop si la déclaration mentait.
       const declared = Number(request.headers.get("content-length") ?? "0");
       if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
-        return errorResponse("payload_too_large", {
-          message: "Le contenu envoyé est trop volumineux.",
-        });
+        return NextResponse.json(
+          {
+            code: "payload_too_large",
+            error: "Le contenu envoyé est trop volumineux.",
+          },
+          { status: 413 }
+        );
       }
       const form = await request.formData();
       body = form;
-      // `FormData` impose de NE PAS fixer `Content-Type` : le runtime ajoute
-      // la frontière multipart avec ses propres paramètres.
-      headers.delete("Content-Type");
+      // FormData impose de NE PAS fixer Content-Type (frontière recalculée).
+      headers.delete("content-type");
     } else {
       const buffer = await request.arrayBuffer();
       if (buffer.byteLength > MAX_BODY_BYTES) {
-        return errorResponse("payload_too_large", {
-          message: "Le contenu envoyé est trop volumineux.",
-        });
+        return NextResponse.json(
+          {
+            code: "payload_too_large",
+            error: "Le contenu envoyé est trop volumineux.",
+          },
+          { status: 413 }
+        );
       }
       if (buffer.byteLength > 0) {
         body = buffer;
-        if (contentType) {
-          headers.set("Content-Type", contentType);
-        } else {
-          headers.set("Content-Type", "application/json");
-        }
+        headers.set("Content-Type", contentType ?? "application/json");
       }
     }
   }
 
-  const query = request.nextUrl.search;
-  const target = `${MAI_API_URL}${decision.path}${query}`;
-
-  // Le flux temps réel est long-lived : lui appliquer un délai d'attente le
-  // tuerait au bout de 30 s, et la messagerie se figerait. On ne met donc pas
-  // de signal d'annulation sur cette route — l'amont la ferme de lui-même
-  // quand le client part, et le relais se termine avec la requête.
-  const isStream = decision.path === "/v1/realtime/stream";
-
-  let upstream: Response;
+  let response: Response;
   try {
-    upstream = await fetch(target, {
-      body,
-      cache: "no-store",
-      headers,
-      method,
-      ...(isStream ? {} : { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) }),
-    });
+    response = await vibeBackend.fetch(
+      new Request(localUrl(decision.path, request.nextUrl.search), {
+        body,
+        headers,
+        method,
+      })
+    );
   } catch (error) {
-    logError(`Relais Vibe ${method} ${decision.path}`, error);
-    return errorResponse("upstream_error", {
-      message: MAI_SERVER_DIFFICULTIES_MESSAGE,
-    });
+    logError(`API Vibe locale ${method} ${decision.path}`, error);
+    return NextResponse.json(
+      {
+        code: "vibe_backend_error",
+        error: "Le service Vibe a rencontré une erreur. Réessayez.",
+      },
+      { status: 500 }
+    );
   }
 
-  // Le SSE (`/v1/realtime/stream`) doit être relayé en flux continu : lire
-  // tout le corps ici casserait la messagerie temps réel.
-  if (upstream.body && isEventStream(upstream)) {
-    return new Response(upstream.body, {
+  // SSE : le corps doit rester un flux, sinon la messagerie instantanée se
+  // figerait jusqu'à la fin de la connexion.
+  const isStream = response.headers
+    .get("content-type")
+    ?.includes("text/event-stream");
+
+  if (isStream && response.body) {
+    return new Response(response.body, {
       headers: {
         "Cache-Control": "no-cache, no-transform",
         Connection: "keep-alive",
         "Content-Type":
-          upstream.headers.get("content-type") ?? "text/event-stream",
+          response.headers.get("content-type") ?? "text/event-stream",
         "X-Accel-Buffering": "no",
       },
-      status: upstream.status,
+      status: response.status,
     });
   }
 
-  const text = await upstream.text();
-  if (!upstream.ok) {
-    let parsed: unknown = null;
-    try {
-      parsed = text ? JSON.parse(text) : null;
-    } catch {
-      parsed = { message: text.slice(0, 500) };
-    }
-    const payload = normalizeUpstreamError(parsed, upstream.status);
-    return NextResponse.json(payload, { status: payload.status });
-  }
-
-  return new Response(text, {
+  return new Response(response.body, {
     headers: {
       "Cache-Control": "no-store",
       "Content-Type":
-        upstream.headers.get("content-type") ??
+        response.headers.get("content-type") ??
         "application/json; charset=utf-8",
     },
-    status: upstream.status,
+    status: response.status,
   });
-}
-
-function isEventStream(response: Response): boolean {
-  return (
-    response.headers.get("content-type")?.includes("text/event-stream") ?? false
-  );
 }
 
 export async function GET(

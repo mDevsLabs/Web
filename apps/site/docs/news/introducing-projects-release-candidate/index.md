@@ -9,11 +9,11 @@
 ## Sommaire
 
 1. [Cinq produits, un même socle](#cinq-produits-un-meme-socle)
-2. [Web — l’IA en ligne, directe et intuitive](#web--l-ia-en-ligne-directe-et-intuitive)
-3. [Vibe — le réseau social où l’IA fait partie de la conversation](#vibe--le-reseau-social-ou-l-ia-fait-partie-de-la-conversation)
+2. [Web — l’IA en ligne, directe et intuitive](#web--lia-en-ligne-directe-et-intuitive)
+3. [Vibe — le réseau social où l’IA fait partie de la conversation](#vibe--le-reseau-social-ou-lia-fait-partie-de-la-conversation)
 4. [Coder — l’IDE IA pensé pour les agents autonomes](#coder--lide-ia-pense-pour-les-agents-autonomes)
 5. [CLI — l’assistant qui vit dans votre terminal](#cli--lassistant-qui-vit-dans-votre-terminal)
-6. [Pulse — l’IA dans les outils du quotidien](#pulse--l-ia-dans-les-outils-du-quotidien)
+6. [Pulse — l’IA dans les outils du quotidien](#pulse--lia-dans-les-outils-du-quotidien)
 7. [Ce que signifie « version candidate »](#ce-que-signifie--version-candidate-)
 8. [Comment obtenir les projets](#comment-obtenir-les-projets)
 9. [Sources officielles](#sources-officielles)

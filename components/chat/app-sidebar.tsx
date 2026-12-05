@@ -494,7 +494,10 @@ export function AppSidebar({
 
   // La navigation du site remplace cette barre, mais tous les hooks doivent
   // rester appelés lors des allers-retours entre le chat et /site.
-  if (pathname?.startsWith("/site")) {
+  // Blackline occupe tout l'écran : le jeu possède sa propre barre et son
+  // logo ouvre le sélecteur d'applications, donc aucune largeur n'est
+  // réservée ici.
+  if (pathname?.startsWith("/site") || pathname?.startsWith("/blackline")) {
     return null;
   }
 

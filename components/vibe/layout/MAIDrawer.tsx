@@ -787,7 +787,7 @@ export const MAIDrawer: React.FC<MAIDrawerProps> = ({
             <span>
               Tokens hebdo:{" "}
               <strong className="text-white font-mono">
-                {quotas?.weeklyTokens.percent || 0}%
+                {(quotas?.weeklyTokens.used || 0).toLocaleString()}
               </strong>
             </span>
           </div>
@@ -796,7 +796,7 @@ export const MAIDrawer: React.FC<MAIDrawerProps> = ({
             <span>
               Images:{" "}
               <strong className="text-white font-mono">
-                {quotas?.dailyImages.used || 0}/{quotas?.dailyImages.limit || 5}
+                {quotas?.dailyImages.used || 0}
               </strong>
             </span>
           </div>

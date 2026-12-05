@@ -13,6 +13,7 @@ import {
   Trash2Icon,
   Wand2Icon,
 } from "@mdevs/icons";
+import { toDisplayImageSrc } from "@/lib/images/display-src";
 import {
   cn,
   downloadImage,
@@ -113,12 +114,12 @@ export function ImageGalleryGrid({
 
               <div
                 className="relative aspect-square cursor-pointer overflow-hidden bg-black/10"
-                onClick={() => onPreviewImage(formatImageSrc(item.image_url))}
+                                onClick={() => onPreviewImage(formatImageSrc(item.image_url))}
               >
                 <img
                   alt={item.prompt}
                   className="size-full object-cover transition duration-300 group-hover:scale-105"
-                  src={formatImageSrc(item.image_url)}
+                  src={toDisplayImageSrc(item.image_url)}
                 />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                   <EyeIcon className="size-6 text-white" />

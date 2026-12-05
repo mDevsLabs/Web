@@ -14,6 +14,7 @@ import {
   normalizeMaiSearchSafetyLevel,
   normalizeMaiSearchSources,
 } from "./sources";
+import { cleanSearchSnippet, cleanSearchText } from "./text";
 import {
   fetchWikipediaImages,
   isWikipediaArticleUrl,
@@ -827,21 +828,6 @@ async function fetchYouImages(
   return resultat ?? [];
 }
 
-function decodeHtmlEntities(input: string): string {
-  return input
-    .replace(/<[^>]+>/g, "")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#x27;|&#39;/g, "'")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&#(\d+);/g, (_, code) =>
-      String.fromCharCode(Number.parseInt(code, 10))
-    )
-    .replace(/&amp;/g, "&")
-    .trim();
-}
-
 function unwrapRedirectParam(rawUrl: string, paramName: string): string {
   try {
     const parsed = new URL(rawUrl, "https://example.invalid");
@@ -872,9 +858,7 @@ function parseRssNewsItems(
     const sourceMatch = block.match(/<source[^>]*>([\s\S]*?)<\/source>/i);
 
     const title = titleMatch
-      ? decodeHtmlEntities(
-          titleMatch[1].replace(/<!\[CDATA\[(.*?)\]\]>/gi, "$1")
-        )
+      ? cleanSearchText(titleMatch[1].replace(/<!\[CDATA\[(.*?)\]\]>/gi, "$1"))
       : "";
     let link = linkMatch
       ? linkMatch[1].replace(/<!\[CDATA\[(.*?)\]\]>/gi, "$1").trim()
@@ -883,11 +867,12 @@ function parseRssNewsItems(
       link = unwrapRedirectParam(link, options.unwrapUrlParam);
     }
     const snippet = descMatch
-      ? decodeHtmlEntities(
-          descMatch[1].replace(/<!\[CDATA\[(.*?)\]\]>/gi, "$1")
+      ? cleanSearchSnippet(
+          descMatch[1].replace(/<!\[CDATA\[(.*?)\]\]>/gi, "$1"),
+          400
         )
       : title;
-    const source = sourceMatch ? decodeHtmlEntities(sourceMatch[1]) : undefined;
+    const source = sourceMatch ? cleanSearchText(sourceMatch[1]) : undefined;
     const page_age = pubDateMatch ? pubDateMatch[1].trim() : undefined;
 
     if (title && link.startsWith("http")) {
@@ -948,7 +933,7 @@ async function fetchDuckDuckGoHtmlWeb(
       if (!url.startsWith("http") || url.includes("duckduckgo.com/y.js")) {
         continue;
       }
-      const title = decodeHtmlEntities(linkMatch[2]);
+      const title = cleanSearchText(linkMatch[2]);
       if (!title) {
         continue;
       }
@@ -956,7 +941,7 @@ async function fetchDuckDuckGoHtmlWeb(
         /class="[^"]*result__snippet[^"]*"[^>]*>([\s\S]*?)<\/(?:a|div|span)>/i
       );
       const snippet = snippetMatch
-        ? decodeHtmlEntities(snippetMatch[1])
+        ? cleanSearchSnippet(snippetMatch[1], 400)
         : title;
 
       hits.push({

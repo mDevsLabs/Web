@@ -60,7 +60,7 @@ import { computeBuildingSignPlacement } from './buildings-data.ts';
 import { chunkCoords, type BlackowlCityData, type ChunkContent } from './city-generator.ts';
 import { BLACKOWL_SIZE, CHUNK_SIZE, CITY_HALF, CITY_SIZE, districtAt, DISTRICTS, OWL_RADIUS, sampleAtmosphere } from './districts.ts';
 import { getMetroPortalCutouts } from './metro-layout.ts';
-import { getGroundCutouts, terrainHeightAt, waterLevelAt } from './terrain.ts';
+import { getGroundCutouts, terrainHeightAt, waterLevelAt, type GroundCutoutSpec } from './terrain.ts';
 import { renderEastQuay } from './east-quay.ts';
 import {
   buildBiomeTerrainChunkGeometry,
@@ -483,9 +483,14 @@ export class BlackowlWorldRenderer {
     // S'assure que le réseau métro est initialisé pour remplir les découpes
     const metroCutouts = getMetroPortalCutouts();
     const extraCutouts = getGroundCutouts();
-    const allCutouts: { x: number; z: number; w: number; d: number }[] = [];
+    type CutoutBox = GroundCutoutSpec & {
+      maxY?: number;
+      minY?: number;
+      rotY?: number;
+    };
+    const allCutouts: CutoutBox[] = [];
     const seen = new Set<string>();
-    for (const c of metroCutouts) {
+    for (const c of metroCutouts as CutoutBox[]) {
       const k = `${c.x.toFixed(1)}:${c.z.toFixed(1)}`;
       if (!seen.has(k)) {
         seen.add(k);
@@ -500,11 +505,31 @@ export class BlackowlWorldRenderer {
       }
     }
     if (!allCutouts.length) return;
+    // Chaque découpe est exprimée dans SON repère : centrée, tournée sur le
+    // lacet du portail, et — quand les bornes existent — limitée en altitude.
+    // L'ancien test ne regardait que x/z : la colonne entière du flanc était
+    // supprimée, ce qui ouvrait une cheminée dans la montagne.
     const checks = allCutouts
-      .map(
-        (c) =>
-          `(abs(vMetroCutPos.x - (${c.x.toFixed(2)})) < ${(c.w * 0.5).toFixed(2)} && abs(vMetroCutPos.z - (${c.z.toFixed(2)})) < ${(c.d * 0.5).toFixed(2)})`
-      )
+      .map((c) => {
+        const hw = (c.w * 0.5).toFixed(2);
+        const hd = (c.d * 0.5).toFixed(2);
+        const rot = (c.rotY ?? 0).toFixed(5);
+        const parts = [
+          `abs(q.x) < ${hw}`,
+          `abs(q.y) < ${hd}`,
+        ];
+        if (c.minY !== undefined) {
+          parts.push(`vMetroCutPos.y > ${c.minY.toFixed(2)}`);
+        }
+        if (c.maxY !== undefined) {
+          parts.push(`vMetroCutPos.y < ${c.maxY.toFixed(2)}`);
+        }
+        return (
+          `((p = vMetroCutPos.xz - vec2(${c.x.toFixed(2)}, ${c.z.toFixed(2)})), ` +
+          `(q = vec2(cos(${rot}) * p.x + sin(${rot}) * p.y, -sin(${rot}) * p.x + cos(${rot}) * p.y)), ` +
+          `(${parts.join(' && ')}))`
+        );
+      })
       .join(' || ');
     const prevCompile = mat.onBeforeCompile;
     mat.onBeforeCompile = (shader, renderer) => {
@@ -517,9 +542,18 @@ export class BlackowlWorldRenderer {
         );
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <common>', '#include <common>\nvarying vec3 vMetroCutPos;')
-        .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\nif (${checks}) discard;`);
+        .replace(
+          '#include <clipping_planes_fragment>',
+          `#include <clipping_planes_fragment>\nvec2 p; vec2 q; if (${checks}) discard;`
+        );
     };
-    mat.customProgramCacheKey = () => `metro-cut-${allCutouts.length}`;
+    // La clé de cache DOIT dépendre des découpes : deux matériaux identiques
+    // partageant un programme alors que les uniformes diffèrent figeaient la
+    // mauvaise géométrie de trou après un changement de niveau de détail.
+    mat.customProgramCacheKey = () =>
+      `metro-cut-${allCutouts
+        .map((c) => `${c.x.toFixed(1)},${c.z.toFixed(1)},${(c.rotY ?? 0).toFixed(3)},${c.minY ?? ''},${c.maxY ?? ''}`)
+        .join('|')}`;
   }
 
   private buildBaseTerrainAndSkyline(): void {

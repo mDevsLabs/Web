@@ -8,6 +8,7 @@ import {
   Wand2Icon,
   XIcon,
 } from "@mdevs/icons";
+import { toDisplayImageSrc } from "@/lib/images/display-src";
 import { downloadImage, formatImageSrc } from "@/lib/utils";
 
 export function ImagePreviewModal({
@@ -41,7 +42,7 @@ export function ImagePreviewModal({
         <img
           alt="Prévisualisation plein écran"
           className="max-h-[85vh] max-w-[85vw] object-contain rounded-2xl shadow-2xl border border-white/10"
-          src={formatImageSrc(previewImage)}
+          src={toDisplayImageSrc(previewImage)}
         />
 
         <div className="mt-3 flex flex-wrap items-center justify-center gap-3">

@@ -773,7 +773,17 @@ export interface GroundCutoutSpec {
   z: number;
   w: number;
   d: number;
-  /** Optionnel : altitude max/min concernée (utile pour un portail de tunnel à flanc de montagne). */
+  /**
+   * Rotation de l'ouverture autour de la verticale (radians, repère X+ → Z+).
+   * Un portail de tunnel suit le lacet de sa voie : sans elle, la découpe
+   * restait un carré aligné sur les axes du monde et mordait le flanc.
+   */
+  rotY?: number;
+  /**
+   * Bornes verticales de la découpe. Indispensables pour un portail de tunnel
+   * à flanc de montagne : sans elles, la colonne ENTIÈRE de terrain au-dessus
+   * du portail disparaît et l'on voit l'intérieur de la montagne.
+   */
   minY?: number;
   maxY?: number;
 }

@@ -1158,12 +1158,18 @@ export function getBusNetwork(): BusNetworkData {
     const prev = cPts[i - 1];
     const cur = cPts[i];
     if ((prev.gradeKind !== 'tunnel' && cur.gradeKind === 'tunnel') || (prev.gradeKind === 'tunnel' && cur.gradeKind !== 'tunnel')) {
+      // Bornes verticales + lacet : la découpe ouvre exactement l'ouverture du
+      // portail (1 m sous le rail, 6,5 m au-dessus) au lieu de supprimer toute
+      // la colonne de terrain qui la surplombe.
       registerGroundCutout({
         id: `b3-tunnel-portal-${b3CutIdx++}`,
         x: cur.x,
         z: cur.z,
         w: 11.5,
         d: 11.5,
+        maxY: cur.y + 6.5,
+        minY: cur.y - 1,
+        rotY: Math.atan2(cur.z - prev.z, cur.x - prev.x),
       });
     }
   }

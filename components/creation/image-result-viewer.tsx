@@ -10,6 +10,7 @@ import {
   Wand2Icon,
 } from "@mdevs/icons";
 import { toast } from "sonner";
+import { toDisplayImageSrc } from "@/lib/images/display-src";
 import { downloadImage, formatImageSrc } from "@/lib/utils";
 import type { GeneratedImage, ImageModel } from "./types";
 
@@ -95,7 +96,7 @@ export function ImageResultViewer({
                 <img
                   alt={currentResult.prompt}
                   className="max-h-[460px] w-auto object-contain rounded-xl transition duration-300 group-hover:scale-[1.01]"
-                  src={formatImageSrc(currentResult.image_url)}
+                  src={toDisplayImageSrc(currentResult.image_url)}
                 />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                   <span className="flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">

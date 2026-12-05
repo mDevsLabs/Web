@@ -446,14 +446,16 @@ export interface ProfileListUser {
 export interface MAIQuotas {
   dailyImages: {
     used: number;
-    limit: number;
+    /** `null` = illimité (quotas Vibe retirés). */
+    limit: number | null;
     percent: number;
   };
   resetAt: string;
   tier: "Free" | "Plus" | "Pro" | "Max";
   weeklyTokens: {
     used: number;
-    limit: number;
+    /** `null` = illimité (quotas Vibe retirés). */
+    limit: number | null;
     percent: number;
   };
 }

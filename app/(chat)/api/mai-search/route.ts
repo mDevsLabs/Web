@@ -15,6 +15,7 @@ import {
   normalizeMaiSearchSources,
   resolveMaiSearchResultCount,
 } from "@/lib/search/sources";
+import { cleanSearchSnippet, cleanSearchText } from "@/lib/search/text";
 import { executeMaiSearch } from "@/lib/search/you-client";
 
 export const maxDuration = 15;
@@ -193,7 +194,15 @@ export async function POST(request: Request) {
       deep: searchResponse.deep ?? false,
       durationMs: dureeMs,
       images: searchResponse.images,
-      news: searchResponse.news || [],
+      // Dernière passe avant le client : quel que soit le fournisseur, ce qui
+      // sort d'ici est du texte plan, décodé et borné. Une source qui
+      // échapperait encore du HTML ne peut plus atteindre l'interface.
+      news: (searchResponse.news || []).map((hit) => ({
+        ...hit,
+        snippet: cleanSearchSnippet(hit.snippet, 400),
+        source: hit.source ? cleanSearchText(hit.source) : hit.source,
+        title: cleanSearchText(hit.title),
+      })),
       provider: searchResponse.provider,
       query: searchResponse.query,
       /**
@@ -205,11 +214,20 @@ export async function POST(request: Request) {
        * de laisser croire à une recherche exhaustive.
        */
       requestedCount: effectiveCount,
-      results: searchResponse.results,
+      results: (searchResponse.results || []).map((hit) => ({
+        ...hit,
+        snippet: hit.snippet
+          ? cleanSearchSnippet(hit.snippet, 400)
+          : hit.snippet,
+        title: cleanSearchText(hit.title),
+      })),
       searchId,
       success: searchResponse.success,
       truncated: searchResponse.truncated ?? false,
-      videos: searchResponse.videos || [],
+      videos: (searchResponse.videos || []).map((hit) => ({
+        ...hit,
+        title: cleanSearchText(hit.title),
+      })),
       wikiFirst: searchResponse.wikiFirst ?? false,
     });
   } catch (error: any) {

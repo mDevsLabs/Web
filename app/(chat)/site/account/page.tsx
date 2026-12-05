@@ -81,8 +81,18 @@ export default function AccountPage() {
 
   const handleRefreshAll = async () => {
     const result = await dashboard.refreshAll();
-    if (result.usageResult) toast.success("Quotas actualisés");
-    else toast.error("Session expirée");
+    if (result.usageResult) {
+      toast.success("Quotas actualisés");
+      return;
+    }
+    // Seul un refus d'authentification est une session expirée — c'est
+    // l'AuthProvider qui la retire. Un simple échec réseau ou serveur ne doit
+    // pas accuser la session de l'utilisateur.
+    toast.error(
+      dashboard.isAuthenticated
+        ? "Impossible d'actualiser les quotas. Réessayez."
+        : "Session expirée"
+    );
   };
 
   const handleRefreshImages = async () => {

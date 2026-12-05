@@ -62,17 +62,11 @@ export function useAccountDashboard() {
         tokensUsed: Number(data.tokensUsed ?? 0),
         weeklyLimit: Number(data.weeklyLimit ?? defaultLimit),
       });
-    } catch {
-      setAudioUsage(
-        (current) =>
-          current || {
-            plan: userTier,
-            requestsCount: 0,
-            resetAt: "",
-            tokensUsed: 0,
-            weeklyLimit: defaultLimit,
-          }
-      );
+    } catch (error) {
+      // Plus de faux « 0 % consommé » : un échec réel doit se voir, sinon
+      // l'utilisateur croit son quota intact et la jauge est fausse.
+      console.error("Erreur lors du chargement de l'usage audio :", error);
+      setAudioUsage(null);
     }
   }, [isAuthenticated, userId, userTier]);
 
@@ -123,8 +117,10 @@ export function useAccountDashboard() {
   }, [isAuthenticated, loadAudioUsage, loadImagesUsage, userId]);
 
   const maiPercent = useMemo(() => {
-    if (!usage?.limit) return 0;
-    return Math.min(100, Math.round((usage.tokensUsed / usage.limit) * 100));
+    const limit = Number(usage?.limit ?? 0);
+    const used = Number(usage?.tokensUsed ?? 0);
+    if (!(limit > 0) || !Number.isFinite(used)) return 0;
+    return Math.min(100, Math.max(0, Math.round((used / limit) * 100)));
   }, [usage]);
 
   return {

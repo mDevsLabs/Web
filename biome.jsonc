@@ -73,6 +73,13 @@
       // Exclus pour ne pas polluer le linting du projet principal mAI Web.
       "!apps",
       "!packages",
+      // Backend Vibe porté depuis Val Town (lib/vibe/server/api/backend) :
+      // copie fidèle des modules Deno, exécutée telle quelle par Next. Ce code
+      // a son propre style (lignes longues, `any`, en-têtes historiques) ; le
+      // formater ici réécrirait 20 000 lignes sans changer un comportement et
+      // rendrait toute comparaison avec la source impossible. Les modules de
+      // liaison (`local-app.ts`, route Next, adaptateurs) restent, eux, lintés.
+      "!lib/vibe/server/api/backend",
       // Logos de marque (graphistes, non des icônes Lucide) : le formatter les
       // déploierait en multiligne. Ils sont servis tels quels et relèvent des
       // assets protégés — la norme du dépôt est de ne pas retoucher les images.

@@ -73,9 +73,20 @@ interface PostCardProps {
   post: Post;
 }
 
-const formatTimeAgo = (dateStr: string): string => {
+/**
+ * Âge d'une publication, calculé contre un `now` FOURNI.
+ *
+ * `Date.now()` pendant le rendu donne une valeur différente au serveur et au
+ * client : à cheval sur une minute, le texte « 3m » devenait « 4m » et React
+ * abandonnait l'hydratation (erreur #418). Le composant calcule donc `now`
+ * après le montage (et le rafraîchit chaque minute) ; tant qu'il est inconnu,
+ * aucun âge n'est affiché — le serveur et le premier rendu client sont
+ * identiques.
+ */
+const formatTimeAgo = (dateStr: string, now: number | null): string => {
+  if (now === null) return "";
   try {
-    const diff = Date.now() - new Date(dateStr).getTime();
+    const diff = now - new Date(dateStr).getTime();
     const mins = Math.floor(diff / 60_000);
     if (mins < 1) return "À l'instant";
     if (mins < 60) return `${mins}m`;
@@ -98,6 +109,14 @@ export const PostCardBase: React.FC<PostCardProps> = ({
 }) => {
   const { user } = useAuth();
   const { playQueue } = useAudioPlayer();
+  // Instant de référence de l'âge affiché : inconnu au premier rendu (serveur
+  // ET client), puis renseigné après montage, et rafraîchi chaque minute.
+  const [nowMs, setNowMs] = useState<number | null>(null);
+  useEffect(() => {
+    setNowMs(Date.now());
+    const timer = setInterval(() => setNowMs(Date.now()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
   const [likesCount, setLikesCount] = useState(post.likes_count || 0);
   const [isLiked, setIsLiked] = useState(post.has_liked || false);
   const [repostsCount, setRepostsCount] = useState(post.reposts_count || 0);
@@ -786,7 +805,7 @@ export const PostCardBase: React.FC<PostCardProps> = ({
                 </span>
               ) : (
                 <span className="text-zinc-500 text-xs font-mono">
-                  {formatTimeAgo(post.published_at)}
+                  {formatTimeAgo(post.published_at, nowMs)}
                 </span>
               )}
 
@@ -1255,7 +1274,7 @@ export const PostCardBase: React.FC<PostCardProps> = ({
                   <>
                     <span className="text-zinc-600 text-xs shrink-0">·</span>
                     <span className="text-xs text-zinc-500 font-mono shrink-0">
-                      {formatTimeAgo(quotedPost.published_at)}
+                      {formatTimeAgo(quotedPost.published_at, nowMs)}
                     </span>
                   </>
                 )}

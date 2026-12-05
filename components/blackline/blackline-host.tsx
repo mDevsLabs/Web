@@ -51,6 +51,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useSWRConfig } from "swr";
 import { BlacklineAgeGate } from "@/components/blackline/age-gate";
+import { AppSwitcherMenu } from "@/components/common/app-switcher";
 import { Button } from "@/components/ui/button";
 import {
   hasStoredAgeConfirmation,
@@ -136,7 +137,26 @@ export function BlacklineHost({
   // applique par-dessus les réglages du compte.
   const [power, setPower] = useState<DevicePowerProfile | null>(null);
   const [derogation, setDerogation] = useState<SessionDerogation | null>(null);
-  const [derogationLue, setDerogationLue] = useState(false);
+
+  // Le logo du jeu ouvre le sélecteur d'applications. Le jeu ne sait pas
+  // qu'il vit dans mAI : on écoute donc en phase de CAPTURE pour couper sa
+  // navigation (`data-nav`) avant qu'elle ne parte, et on actionne le
+  // déclencheur du menu Radix (invisible, ancré en haut à gauche, à
+  // l'aplomb du logo). Le menu n'existe que dans le menu du jeu : pendant une
+  // partie, le bouton n'est pas dans le DOM, donc aucun accès en jeu.
+  const appMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    const handleBrandClick = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      if (!target || typeof target.closest !== "function") return;
+      if (!target.closest(".brand")) return;
+      event.preventDefault();
+      event.stopPropagation();
+      appMenuTriggerRef.current?.click();
+    };
+    document.addEventListener("click", handleBrandClick, true);
+    return () => document.removeEventListener("click", handleBrandClick, true);
+  }, []);
 
   // La mémoire d'appareil est relue AU MONTAGE. Le rendu serveur ne peut pas
   // la connaître : la lire pendant le rendu produirait un mismatch
@@ -658,31 +678,18 @@ export function BlacklineHost({
         </div>
       )}
 
-      {/*
-        Pendant la partie : l'état de veille est VISIBLE, et la dérogation de
-        session est expliquée. Une réduction de qualité silencieuse passerait
-        pour un défaut d'affichage ; ici, elle est datée et refermable.
-      */}
-      {age === "accepted" && chargement === "pret" && (
-        <div className="pointer-events-none absolute bottom-3 left-3 z-20 flex max-w-xs flex-col items-start gap-2">
-          <span className="flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/70 backdrop-blur-md">
-            <span className="size-1.5 rounded-full bg-[#c6dd94]" />
-            Veille mAI active
-          </span>
-          {derogation?.reason && !derogationLue && (
-            <div className="pointer-events-auto rounded-xl border border-white/15 bg-black/65 p-2.5 text-[11px] leading-relaxed text-white/80 backdrop-blur-md">
-              <p>{derogation.reason}</p>
-              <button
-                className="mt-1.5 rounded-lg border border-white/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/70 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
-                onClick={() => setDerogationLue(true)}
-                type="button"
-              >
-                Compris
-              </button>
-            </div>
-          )}
-        </div>
-      )}
+      {/* Sélecteur d'applications, ouvert par le logo du jeu (voir l'écoute
+          en capture plus haut). Le déclencheur est invisible et ne capte
+          aucun clic : il ne sert qu'à ancrer le menu au bon endroit. */}
+      <AppSwitcherMenu align="start" currentAppOverride="blackline">
+        <button
+          aria-hidden
+          className="pointer-events-none fixed left-4 top-4 z-30 size-8 opacity-0"
+          ref={appMenuTriggerRef}
+          tabIndex={-1}
+          type="button"
+        />
+      </AppSwitcherMenu>
 
       {chargement === "chargement" && (
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 text-[#c6dd94]">

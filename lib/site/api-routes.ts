@@ -4,6 +4,8 @@
  */
 
 export const SITE_API_ROUTES = {
+  // Consommation réelle du compte (IA + audio), agrégée sur Neon par l'hôte.
+  accountUsage: "/api/site/v1/usage",
   accountPlan: "/api/site/v1/plan",
   device: (id: string) => `/api/site/v1/devices/${encodeURIComponent(id)}`,
 

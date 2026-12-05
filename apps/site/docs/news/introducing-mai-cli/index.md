@@ -6,13 +6,13 @@
 
 ## Sommaire
 
-1. [Le terminal au centre du flux de développement](#le-terminal-au-centre-du-flux-de-développement)
-2. [Capacités et fonctionnalités](#capacités-et-fonctionnalités)
-3. [Communication intégrée](#communication-intégrée)
-4. [Modèle BYOK (apportez votre propre clé)](#modèle-byok-apportez-votre-propre-clé)
+1. [Le terminal au centre du flux de développement](#le-terminal-au-centre-du-flux-de-developpement)
+2. [Capacités et fonctionnalités](#capacites-et-fonctionnalites)
+3. [Communication intégrée](#communication-integree)
+4. [Modèle BYOK (apportez votre propre clé)](#modele-byok-apportez-votre-propre-cle)
 5. [Guide d'installation](#guide-dinstallation)
 6. [Public cible](#public-cible)
-7. [Accès anticipé et contributions](#accès-anticipé-et-contributions)
+7. [Accès anticipé et contributions](#acces-anticipe-et-contributions)
 8. [Conclusion](#conclusion)
 
 ---

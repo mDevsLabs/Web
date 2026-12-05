@@ -19,6 +19,7 @@
 import "server-only";
 import { cache } from "react";
 import type { VibeSessionHydration } from "@/lib/vibe/types/vibe";
+import { readFeedSeed } from "./api/feed-seed";
 import { vibeSql } from "./db";
 import { resolveVibeIdentity, type VibeIdentity } from "./identity";
 import { readBooks } from "./queries/books";
@@ -115,6 +116,11 @@ readers.settings = async ({ identity }) => {
   }
   return { circle, settings };
 };
+
+// Lot 9 — fil d'accueil : la graine emprunte le handler local (même SQL, même
+// curseur que le navigateur) au lieu d'en recopier une variante. Une erreur
+// rend une graine vide, jamais une exception.
+readers.feed = async () => readFeedSeed("for_you");
 
 // Rail de stories : PAS de graine serveur ici. Le gabarit de page
 // (scripts/build-vibe-routes.mjs) n'admet qu'UNE seule clé d'hydratation par

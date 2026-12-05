@@ -1166,14 +1166,18 @@ export const MAIStudioPage: React.FC = () => {
                   <Zap className="w-3.5 h-3.5 text-white" />
                   <span>
                     Tokens: {quotas.weeklyTokens.used.toLocaleString()} /{" "}
-                    {quotas.weeklyTokens.limit.toLocaleString()}
+                    {quotas.weeklyTokens.limit === null
+                      ? "illimité"
+                      : quotas.weeklyTokens.limit.toLocaleString()}
                   </span>
                 </span>
                 <span className="flex items-center gap-1 text-zinc-300">
                   <ImageIcon className="w-3.5 h-3.5 text-white" />
                   <span>
                     Images: {quotas.dailyImages.used} /{" "}
-                    {quotas.dailyImages.limit}
+                    {quotas.dailyImages.limit === null
+                      ? "illimité"
+                      : quotas.dailyImages.limit}
                   </span>
                 </span>
               </div>

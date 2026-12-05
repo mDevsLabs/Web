@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation';
 import { NewsMedia } from '@/components/ui/media';
 import { ShareButtons, CommentSection } from './ArticleClient';
 import { getCanonicalUrl } from '@/lib/app-url';
+import { headingIdFromChildren } from '@/lib/news-headings';
 
 const formatDate = (dateStr: any) => {
   if (typeof dateStr !== 'string') return String(dateStr || '');
@@ -98,27 +99,33 @@ export default async function ArticlePage({
           <Markdown
             remarkPlugins={[remarkGfm]}
             components={{
+              // Les `id` rendent les liens du sommaire opérants :
+              // react-markdown n'en génère aucun par défaut.
               h1: ({ node: _node, ...props }) => (
                 <h1
-                  className="text-2xl md:text-3xl font-black text-slate-900 mt-8 mb-4 border-b border-black/5 pb-2"
+                  className="text-2xl md:text-3xl font-black text-slate-900 mt-8 mb-4 border-b border-black/5 pb-2 scroll-mt-24"
+                  id={headingIdFromChildren(props.children)}
                   {...props}
                 />
               ),
               h2: ({ node: _node, ...props }) => (
                 <h2
-                  className="text-xl md:text-2xl font-bold text-slate-900 mt-6 mb-3 border-b border-black/5 pb-1"
+                  className="text-xl md:text-2xl font-bold text-slate-900 mt-6 mb-3 border-b border-black/5 pb-1 scroll-mt-24"
+                  id={headingIdFromChildren(props.children)}
                   {...props}
                 />
               ),
               h3: ({ node: _node, ...props }) => (
                 <h3
-                  className="text-lg font-semibold text-slate-900 mt-5 mb-2"
+                  className="text-lg font-semibold text-slate-900 mt-5 mb-2 scroll-mt-24"
+                  id={headingIdFromChildren(props.children)}
                   {...props}
                 />
               ),
               h4: ({ node: _node, ...props }) => (
                 <h4
-                  className="text-base font-semibold text-slate-900 mt-4 mb-2"
+                  className="text-base font-semibold text-slate-900 mt-4 mb-2 scroll-mt-24"
+                  id={headingIdFromChildren(props.children)}
                   {...props}
                 />
               ),

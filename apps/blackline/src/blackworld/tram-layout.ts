@@ -1394,12 +1394,17 @@ export function getTramNetwork(): TramNetworkData {
     const prev = t3Outbound.points[i - 1];
     const cur = t3Outbound.points[i];
     if ((prev.gradeKind !== 'tunnel' && cur.gradeKind === 'tunnel') || (prev.gradeKind === 'tunnel' && cur.gradeKind !== 'tunnel')) {
+      // Voir bus-layout : bornes verticales + lacet, sinon la montagne est
+      // creusée sur toute sa hauteur et son intérieur devient visible.
       registerGroundCutout({
         id: `t3-tunnel-portal-${t3CutIdx++}`,
         x: cur.x,
         z: cur.z,
         w: 9.5,
         d: 9.5,
+        maxY: cur.y + 6.5,
+        minY: cur.y - 1,
+        rotY: Math.atan2(cur.z - prev.z, cur.x - prev.x),
       });
     }
   }
