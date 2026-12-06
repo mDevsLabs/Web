@@ -38,7 +38,7 @@ const SAMPLE_QUESTIONS: SampleQuestion[] = [
   },
   {
     id: "favorite_product",
-    options: ["Chat mAI", "Coder", "Wakies", "Génération d'images", "Vibe"],
+    options: ["Chat mAI", "Coder", "Génération d'images", "Vibe"],
     required: true,
     title: "Quel produit ou outil utilisez-vous le plus fréquemment?",
     type: "single_choice",
@@ -98,7 +98,7 @@ async function insertSampleForm() {
 
   const name = "Enquête de satisfaction Printemps 2026";
   const description =
-    "Partagez votre avis sur mAI, Coder, Wakies et Vibe pour nous aider à améliorer la plateforme. En échange, bénéficiez de la réinitialisation immédiate de l'une de vos limites!";
+    "Partagez votre avis sur mAI, Coder et Vibe pour nous aider à améliorer la plateforme. En échange, bénéficiez de la réinitialisation immédiate de l'une de vos limites!";
   const startDate = new Date().toISOString();
   // Valable 60 jours
   const endDate = new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString();

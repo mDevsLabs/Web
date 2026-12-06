@@ -309,3 +309,17 @@ export function environmentMaps(kind: EnvironmentSurface) {
   }
   return maps;
 }
+
+/**
+ * Libère les textures procédurales d'environnement (color + normal + roughness)
+ * mises en cache et vide le cache. Appelé au démontage du renderer BlackWorld :
+ * sans cela, ~42 textures 512² survivent à la destruction de la scène.
+ */
+export function clearEnvironmentTextureCaches(): void {
+  for (const maps of cache.values()) {
+    maps.color.dispose();
+    maps.normal.dispose();
+    maps.roughness.dispose();
+  }
+  cache.clear();
+}

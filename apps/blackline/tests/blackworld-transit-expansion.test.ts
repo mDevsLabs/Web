@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as T from 'three';
 import { getBiomeLayouts, ZOO_ENCLOSURES } from '../src/blackworld/biome-layouts.ts';
-import { getBusNetwork, sampleBusRoute } from '../src/blackworld/bus-layout.ts';
+import { getBusNetwork, projectPointOnBusRoute, sampleBusRoute } from '../src/blackworld/bus-layout.ts';
 import { buildBusVisual } from '../src/blackworld/bus-mesh.ts';
 import { BusInfrastructure } from '../src/blackworld/bus-stops.ts';
 import { getBlackowlCity } from '../src/blackworld/city-generator.ts';
@@ -26,12 +26,16 @@ import {
   sampleSledTrackField,
   SLED_TRACKS,
   terrainHeightAt,
+  TRANSIT_TERRAIN_PADS,
   transitRoadHeightAt,
+  type GroundCutoutSpec,
   worldGroundHeightAt,
 } from '../src/blackworld/terrain.ts';
 import {
   getTramNetwork,
+  projectPointOnTrack,
   RAIL_TOP_Y,
+  sampleTrack,
   TRAM_WHEEL_RADIUS,
 } from '../src/blackworld/tram-layout.ts';
 import { buildTramVisual } from '../src/blackworld/tram-mesh.ts';
@@ -569,4 +573,129 @@ test('Audit exhaustif 17 stations de métro : descente ET remontée fluides sur 
 
   assert.ok(checkedCount >= 300, `Au moins 300 trajets d’escaliers/escalators attendus (${checkedCount})`);
   assert.deepEqual(failures, [], `Échecs escaliers/escalators :\n${failures.slice(0, 10).join('\n')}`);
+});
+
+/** Emprise horizontale tournée d'une découpe de terrain. */
+function isInsideCutoutXZ(
+  cutout: GroundCutoutSpec,
+  x: number,
+  z: number
+): boolean {
+  const dx = x - cutout.x;
+  const dz = z - cutout.z;
+  const rot = cutout.rotY ?? 0;
+  const cos = Math.cos(rot);
+  const sin = Math.sin(rot);
+  const lx = cos * dx + sin * dz;
+  const lz = -sin * dx + cos * dz;
+  return Math.abs(lx) <= cutout.w * 0.5 && Math.abs(lz) <= cutout.d * 0.5;
+}
+
+/** Test d'appartenance au volume tourné d'une découpe de terrain. */
+function isInsideCutout(
+  cutout: GroundCutoutSpec,
+  x: number,
+  y: number,
+  z: number
+): boolean {
+  if (cutout.minY !== undefined && y <= cutout.minY) return false;
+  if (cutout.maxY !== undefined && y >= cutout.maxY) return false;
+  return isInsideCutoutXZ(cutout, x, z);
+}
+
+test('Portails de tunnels T3/B3 : découpe décalée dans l’ouvrage, esplanade préservée', () => {
+  const tram = getTramNetwork();
+  const bus = getBusNetwork();
+  const tramTrack = tram.lines.T3.outbound;
+  const busRoute = bus.routes.B3_outbound;
+  const portals = getGroundCutouts().filter(
+    (cutout) =>
+      cutout.id.startsWith('t3-tunnel-portal-') ||
+      cutout.id.startsWith('b3-tunnel-portal-')
+  );
+
+  assert.ok(
+    portals.length >= 20,
+    `Les 28 portails T3/B3 attendus doivent être enregistrés (${portals.length} trouvés)`
+  );
+
+  for (const cutout of portals) {
+    const isTram = cutout.id.startsWith('t3-');
+    const nearest = isTram
+      ? projectPointOnTrack(tramTrack, cutout.x, cutout.z)
+      : projectPointOnBusRoute(busRoute, cutout.x, cutout.z);
+    const sample = isTram
+      ? sampleTrack(tramTrack, nearest.s)
+      : sampleBusRoute(busRoute, nearest.s);
+
+    assert.equal(
+      sample.gradeKind,
+      'tunnel',
+      `${cutout.id} doit être centré dans le tunnel, pas sur l’approche (${sample.gradeKind})`
+    );
+    assert.ok(cutout.minY !== undefined, `${cutout.id} doit borner sa base`);
+    // Les deux sens passent dans le même portail : le plancher doit passer
+    // sous les deux voies, et aucune approche de surface ne doit être coupée.
+    const approachPoints = isTram ? tramTrack.points : busRoute.points;
+    const points = isTram
+      ? [...approachPoints, ...tram.lines.T3.inbound.points]
+      : [...approachPoints, ...bus.routes.B3_inbound.points];
+    // Le centre de la boîte est à demi-profondeur dans le tunnel ; comparer
+    // `minY` au rail du centre pénalise à tort une pente régulière. On prend
+    // plutôt le rail le plus bas DANS l'emprise : le plancher de la découpe
+    // doit rester au niveau de ce rail (pas 1 m sous lui comme avant).
+    let minRailInBox = Infinity;
+    for (const point of points) {
+      if (!isInsideCutoutXZ(cutout, point.x, point.z)) continue;
+      minRailInBox = Math.min(minRailInBox, point.y);
+    }
+    assert.ok(
+      Number.isFinite(minRailInBox),
+      `${cutout.id} doit contenir au moins un point de voie`
+    );
+    assert.ok(
+      (cutout.minY ?? 0) <= minRailInBox + 0.05,
+      `${cutout.id} doit garder son plancher sous le rail (${cutout.minY} > ${minRailInBox + 0.05})`
+    );
+    assert.ok(
+      (cutout.minY ?? 0) >= minRailInBox - 0.75,
+      `${cutout.id} creuse un puits sous le rail (${cutout.minY} < ${minRailInBox - 0.75})`
+    );
+    let nearestSurface = Infinity;
+    for (const point of approachPoints) {
+      if (point.gradeKind === 'tunnel') continue;
+      nearestSurface = Math.min(
+        nearestSurface,
+        Math.hypot(point.x - cutout.x, point.z - cutout.z)
+      );
+    }
+
+    // L'ancienne découpe était centrée sur le point de transition : son bord
+    // extérieur tombait à ~2,5 m du dernier point de surface, contre 4,75 m
+    // (T3) ou 5,75 m (B3) attendus après le décalage vers l'intérieur.
+    assert.ok(
+      nearestSurface >= cutout.d * 0.5 - 0.75,
+      `${cutout.id} doit être décalé d’au moins une demi-profondeur dans le tunnel (surface à ${nearestSurface.toFixed(2)} m)`
+    );
+  }
+
+  // Les esplanades plates qui précèdent les portails ne doivent plus être
+  // trouées, même à leur bord intérieur.
+  for (const padId of ['pad-t3-val-cimes', 'pad-b3-porte-cimes'] as const) {
+    const pad = TRANSIT_TERRAIN_PADS.find((item) => item.id === padId);
+    assert.ok(pad, `L’esplanade ${padId} doit exister`);
+    if (!pad) continue;
+    for (let x = pad.x - pad.hw + 1; x <= pad.x + pad.hw - 1; x += 4) {
+      for (let z = pad.z - pad.hd + 1; z <= pad.z + pad.hd - 1; z += 4) {
+        const y = terrainHeightAt(x, z);
+        for (const cutout of portals) {
+          assert.equal(
+            isInsideCutout(cutout, x, y + 0.02, z),
+            false,
+            `${cutout.id} découpe l’esplanade ${padId} en (${x.toFixed(1)}, ${z.toFixed(1)})`
+          );
+        }
+      }
+    }
+  }
 });

@@ -5,7 +5,7 @@ import { isPaidTier } from "@/lib/auth/plan";
  * hébergés sur le serveur Instabox (`fournisseur = "mai-api"`).
  *
  * Module volontairement sans dépendance serveur ni base de données : partagé
- * entre les routes API (Chat, Agent, Wakies, Pages, Quizzly), la construction
+ * entre les routes API (Chat, Agent, Pages, Quizzly), la construction
  * du catalogue serveur et les tests unitaires.
  */
 

@@ -1,12 +1,10 @@
 import "server-only";
 
-import { isPaidTier } from "@/lib/auth/plan";
-import {
-  PAID_ONLY_SOURCES,
-  type SearchHit,
-  type SearchIndexResponse,
-  type SearchSourceKey,
-  type SourceSearchContext,
+import type {
+  SearchHit,
+  SearchIndexResponse,
+  SearchSourceKey,
+  SourceSearchContext,
 } from "@/lib/search/types";
 import { type SearchTerm, toSearchTerms } from "./sources/helpers";
 import { SQL_SOURCES } from "./sources/sql-sources";
@@ -27,7 +25,6 @@ export const SOURCE_ORDER: SearchSourceKey[] = [
   "message",
   "quizzly",
   "blackline",
-  "wakies",
   "project",
   "page",
   "doc",
@@ -139,9 +136,7 @@ export async function searchIndex(
     return cachedResponse;
   }
 
-  const isPaid = isPaidTier(input.user.tier);
   const ctx: SourceSearchContext = {
-    isPaid,
     limit: input.limit,
     offset: input.offset,
     user: {
@@ -157,9 +152,7 @@ export async function searchIndex(
     Array.isArray(input.sources) && input.sources.length > 0;
   const requested = hasSpecificSources ? new Set(input.sources) : null;
   const resolvers = ALL_SOURCES.filter(
-    (resolver) =>
-      (requested === null || requested.has(resolver.key)) &&
-      (!PAID_ONLY_SOURCES.includes(resolver.key) || isPaid)
+    (resolver) => requested === null || requested.has(resolver.key)
   );
 
   const settled = await Promise.allSettled(

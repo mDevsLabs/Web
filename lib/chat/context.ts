@@ -211,7 +211,7 @@ export async function buildChatContext(
 
   // Les Skills et serveurs MCP associés sont ouverts à tous les forfaits.
   // La préparation elle-même est dans `lib/chat/skills.ts` : c'est une
-  // fonction NEUTRE, réutilisée telle quelle par le chat Wakies, qui n'a ni
+  // fonction NEUTRE, réutilisée telle quelle par un autre chat, qui n'a ni
   // table Chat ni table Message à écrire.
   const effectiveSkillId =
     skillId === undefined ? ((chat as any)?.skillId ?? null) : skillId;

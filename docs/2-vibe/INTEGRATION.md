@@ -249,8 +249,14 @@ Contrats à respecter en intervenant sur cette couche :
 - **Pas de prefetch** : le `Link` de `components/vibe/router.tsx` pose
   `prefetch={false}`, sinon chaque survol exécuterait des lectures Postgres.
 - La publication des contenus programmés, effet de bord caché des GET du
-  backend, est déportée dans `app/api/cron/vibe` (tick 5 min par le val CRON
-  Val Town `cron.ts`) ; le backend garde sa publication paresseuse pour mobile.
+  backend, est déportée dans `app/api/cron/vibe` (déclenché à la demande via
+  `scripts/cron/run-tick.mjs` ; le val Val Town `cron.ts` est **désactivé** pour
+  préserver le quota CU Neon) ; le backend garde sa publication paresseuse pour mobile.
+- **Flux temps réel (`lib/vibe/server/api/backend/realtime.ts`)** : backoff progressif
+  de scrutation (1 s → 5 s → 15 s) avec fermeture propre au bout de 5 minutes
+  (`stream_end`), pause/reprise automatique côté client sur `visibilitychange`,
+  purge `DELETE` throttlée à 1×/min max par instance, et indicateurs `dm_typing`
+  diffusés uniquement par Redis pub/sub (jamais écrits dans Postgres).
 
 ## 8. Décisions de lint
 

@@ -7,6 +7,7 @@ import type {
 } from "@/lib/agent/db-schema";
 import { executeScheduledRun } from "@/lib/agent/scheduler/execute";
 import { nextOccurrenceFromRule } from "@/lib/agent/scheduler/occurrence";
+import { planifierReveil } from "@/lib/cron/schedule";
 import {
   claimOccurrence,
   deactivateScheduleAfterRun,
@@ -342,6 +343,12 @@ async function closeScheduleAfterRun(params: {
       id: params.schedule.id,
       lastRunAt: params.now,
       nextDueAt: params.nextDue,
+    });
+    await planifierReveil({
+      deduplicationId: `agent-${params.schedule.id}-${params.nextDue.getTime()}`,
+      echeance: params.nextDue,
+      payload: { scheduleId: params.schedule.id },
+      route: "/api/cron/agent",
     });
     return;
   }

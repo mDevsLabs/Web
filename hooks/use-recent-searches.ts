@@ -18,6 +18,7 @@ export type RecentSearch = {
   id: string;
   pinned: boolean;
   query: string;
+  resultsCount: number;
   title: string | null;
 };
 
@@ -28,6 +29,13 @@ export function useRecentSearches() {
   const [hasMore, setHasMore] = useState(false);
   const [nextOffset, setNextOffset] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  // Suppressions en attente : l'entrée disparaît de l'interface, mais le
+  // DELETE n'est envoyé qu'après le délai d'annulation. L'état vit dans le
+  // hook — pas dans le popover — pour survivre au passage accueil ⇄ résultats.
+  const [pendingIds, setPendingIds] = useState<Set<string>>(() => new Set());
+  const pendingTimersRef = useRef(
+    new Map<string, ReturnType<typeof setTimeout>>()
+  );
   const mountedRef = useRef(true);
 
   useEffect(() => {
@@ -112,6 +120,11 @@ export function useRecentSearches() {
   );
 
   const clear = useCallback(async () => {
+    for (const timer of pendingTimersRef.current.values()) {
+      clearTimeout(timer);
+    }
+    pendingTimersRef.current.clear();
+    setPendingIds(new Set());
     setRecent([]);
     setHasMore(false);
     setNextOffset(null);
@@ -125,6 +138,55 @@ export function useRecentSearches() {
       void refresh();
     }
   }, [refresh]);
+
+  const forgetRef = useRef(forget);
+  forgetRef.current = forget;
+
+  const forgetLater = useCallback(
+    (id: string) => {
+      if (pendingTimersRef.current.has(id)) {
+        return;
+      }
+      setPendingIds((previous) => new Set(previous).add(id));
+      const timer = setTimeout(() => {
+        pendingTimersRef.current.delete(id);
+        setPendingIds((previous) => {
+          const next = new Set(previous);
+          next.delete(id);
+          return next;
+        });
+        void forget(id);
+      }, 5000);
+      pendingTimersRef.current.set(id, timer);
+    },
+    [forget]
+  );
+
+  const undoForget = useCallback((id: string) => {
+    const timer = pendingTimersRef.current.get(id);
+    if (timer) {
+      clearTimeout(timer);
+    }
+    pendingTimersRef.current.delete(id);
+    setPendingIds((previous) => {
+      const next = new Set(previous);
+      next.delete(id);
+      return next;
+    });
+  }, []);
+
+  // Quitter la page Search ne doit pas annuler les suppressions déjà
+  // confirmées : on les exécute avant que le hook ne disparaisse.
+  useEffect(
+    () => () => {
+      for (const [id, timer] of pendingTimersRef.current) {
+        clearTimeout(timer);
+        void forgetRef.current(id);
+      }
+      pendingTimersRef.current.clear();
+    },
+    []
+  );
 
   const patch = useCallback(
     async (id: string, body: { pinned?: boolean; title?: string | null }) => {
@@ -166,12 +228,15 @@ export function useRecentSearches() {
   return {
     clear,
     forget,
+    forgetLater,
     hasMore,
     isLoading,
     loadMore,
+    pendingIds,
     pin,
     recent,
     refresh,
     rename,
+    undoForget,
   };
 }

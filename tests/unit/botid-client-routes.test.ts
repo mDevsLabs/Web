@@ -8,10 +8,6 @@ import { describe, expect, it } from "vitest";
 // que la protection BotID côté client (instrumentation-client.ts) ne couvrait
 // que /api/chat. Sans attestation client, Vercel classe la requête d'un
 // utilisateur légitime comme un bot en production → access_denied.
-// Le même défaut est reproduit par /api/wakies/chat : les 44 autres routes
-// /api/wakies/** utilisent requireWakiesUser(), qui n'appelle jamais
-// checkBotId(), et fonctionnaient — d'où un chat cassé et le reste intact.
-//
 // Ce test lie les deux listes. La liste serveur n'est PLUS écrite à la main :
 // elle est dérivée des fichiers route.ts eux-mêmes. Une liste figée est
 // précisément ce qui a laissé les deux régressions passer — le test était
@@ -49,7 +45,7 @@ function readRouteFiles(dir: string): string[] {
 
 /**
  * Chemin public d'un route.ts. Les groupes entre parenthèses — `(chat)`,
- * `(wakies)` — n'ont aucune valeur dans l'URL et doivent disparaître ; les
+ * `(quizzly)` — n'ont aucune valeur dans l'URL et doivent disparaître ; les
  * segments dynamiques sont conservés tels quels pour rester comparables.
  * On raisonne toujours en `/` : readdirSync rend des chemins natifs.
  */

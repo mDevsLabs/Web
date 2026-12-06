@@ -84,18 +84,21 @@ describe("Contrats App Intents et App Shortcuts mobiles (iOS)", () => {
   });
 
   it("sync-native.mjs régénère AppShortcuts.swift en respectant le plafond de 10 App Shortcuts", () => {
+    const shortcuts = JSON.parse(readFileSync(SHORTCUTS_JSON_PATH, "utf8"));
     // Exécuter sync-native.mjs depuis le dossier apps/mobile
     const output = execFileSync(process.execPath, [SYNC_NATIVE_PATH], {
       cwd: join(ROOT_DIR, "apps/mobile"),
       encoding: "utf8",
     });
 
-    expect(output).toContain("Configuration native des 10 raccourcis mAI");
+    expect(output).toContain(
+      `Configuration native des ${shortcuts.length} raccourcis mAI`
+    );
 
     const swiftCode = readFileSync(APP_SHORTCUTS_SWIFT_PATH, "utf8");
     const matches = swiftCode.match(/AppShortcut\s*\(/g) || [];
     expect(matches.length).toBeLessThanOrEqual(10);
-    expect(matches.length).toBe(10);
+    expect(matches.length).toBe(shortcuts.length);
   });
 
   it("sync-native.mjs empêche formellement tout dépassement de 10 App Shortcuts", () => {

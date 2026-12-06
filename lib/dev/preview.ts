@@ -4,7 +4,7 @@
  *
  * POURQUOI CE MODULE EXISTE
  *
- * En développement local, inspecter toutes les vues (Chat, Agent, Wakies,
+ * En développement local, inspecter toutes les vues (Chat, Agent,
  * Vibe, Images, Audio, Planning, Projets, Skills, MCP, Réglages, Site) exigeait
  * un compte connecté, un forfait payant et déclenchait de vrais appels aux API
  * IA (OpenRouter, CometAPI, DeepL).

@@ -7,7 +7,7 @@ Ce document décrit en détail l'intégration technique de l'application vitrine
 ## 1. Vue d'Ensemble & Objectifs
 
 L'application `apps/site` était initialement une application Next.js autonome.
-Elle a été portée au sein de la racine mAI Web selon les principes établis pour **Vibe** (`docs/2-vibe/`) et **Wakies** (`docs/3-wakies/`):
+Elle a été portée au sein de la racine mAI Web selon les principes établis pour **Vibe** (`docs/2-vibe/`):
 1. **Zéro régression sur l'hôte**: L'accès à la racine `/` reste strictly dédié au chat principal mAI.
 2. **Accessibilité fluide**: Une entrée dédiée « Site officiel» figure dans la barre latérale [`AppSidebar`](file:///C:/Users/maria/Desktop/MATHIAS/Dossiers%20Mathias/mCompany/mAI%20Web/components/chat/app-sidebar.tsx).
 3. **Isolation visuelle**: Styles scopés sous `.site-root` via PostCSS dans [`components/site/site.css`](file:///C:/Users/maria/Desktop/MATHIAS/Dossiers%20Mathias/mCompany/mAI%20Web/components/site/site.css).
@@ -53,7 +53,7 @@ Le script [`scripts/build-site-css.mjs`](file:///C:/Users/maria/Desktop/MATHIAS/
 - Les `@keyframes` sont préservées pour les animations de l'interface.
 - Le script est exécuté avant `next build` dans la commande globale `pnpm build`:
   ```json
-  "build": "node scripts/build-vibe-css.mjs && node scripts/build-wakies-css.mjs && node scripts/build-site-css.mjs && next build"
+  "build": "node scripts/build-vibe-css.mjs && node scripts/build-site-css.mjs && next build"
   ```
 
 ---

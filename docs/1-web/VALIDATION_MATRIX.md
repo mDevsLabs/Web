@@ -120,5 +120,5 @@ commit. Ce qu'il faut retenir à la place :
 liste des règles éteintes est dans le fichier de configuration, pas ici : une liste
 recopiée dans ce document a déja renvoyé vers des règles qui ne s'appellent plus
 comme ça. Les zones concernées (`lib/db/queries.ts`, le backend à la racine, les
-portages Vibe et Wakies) portent de la dette de typage `as any` **sans que ce soit
+portages Vibe) portent de la dette de typage `as any` **sans que ce soit
 une erreur de lint** : cela ne doit pas être présenté comme un voyant rouge.

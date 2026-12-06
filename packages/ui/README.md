@@ -1,11 +1,19 @@
 # @mdevs/ui
 
-Bibliothèque React et TypeScript de composants d'interface. Version **0.9.5** :
-**132 primitives** et **1 080 composants métier** repartis en **108 domaines**,
+Bibliothèque React et TypeScript de composants d'interface Liquid Glass. Version **0.9.6** :
+**132 primitives** et **1 080 composants métier** répartis en **108 domaines**,
 chaque domaine exposant dix familles d'affichage et un modèle typé.
 
+## Installation
+
+```bash
+pnpm add @mdevs/ui
+# ou
+npm install @mdevs/ui
+```
+
 ```tsx
-import {ThemeProvider, Button, GlassCard} from "@mdevs/ui";
+import { ThemeProvider, Button, GlassCard } from "@mdevs/ui";
 import "@mdevs/ui/styles.css";
 
 <ThemeProvider theme="system">
@@ -14,28 +22,6 @@ import "@mdevs/ui/styles.css";
   </GlassCard>
 </ThemeProvider>
 ```
-
-## Dans ce dépôt
-
-Le paquet est **consommé en dépendance `file:packages/ui`**, installé par
-`pnpm install` à la racine. Il n'est pas membre du workspace pnpm
-(`pnpm-workspace.yaml` = `packages: []`).
-
-`dist/`, `src/` et `catalog/` sont des **artefacts versionnés**, produits ailleurs :
-les scripts du générateur (`scripts/generate.py`, `scripts/foundations.py`,
-`scripts/data/domains.txt`) et les commandes `npm run generate`, `npm run verify`
-citées dans [AGENTS.md](AGENTS.md) **n'existent pas dans ce dépôt**. Les fiches
-`catalog/<domaine>/README.md` et `catalog/components/**/*.md` sont des sorties :
-ne pas les réécrire à la main.
-
-Consommation réelle ici : environ 55 sites d'import dans l'hôte — `app/layout.tsx`,
-`app/globals.css`, `components/ui/mdevs-island.tsx`, l'interface de Wakies et le
-Site. Deux particularités :
-
-- `next.config.ts` **n'inclut pas** `@mdevs/ui` dans `optimizePackageImports`,
-  contrairement aux icônes.
-- Wakies régénère `packages/ui/dist/styles.css` dans sa propre feuille
-  (`components/wakies/wakies-ui.css`, `@layer mdevs`).
 
 ## Utiliser
 

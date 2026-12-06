@@ -8,6 +8,7 @@ import { rayPassesThroughBrokenCabin, raycastVehicleParts } from '../blackworld/
 import { surfaceNormal } from '../combat-motion.ts';
 import type { ImpactMaterialKind } from '../effects.ts';
 import { clamp } from '../math.ts';
+import { ballisticDrop, classicImpactMaterial, penetrationModifier, ricochetVector } from './classic-ballistics.ts';
 import { fallDirection } from './death-fall.ts';
 import { upgradedWeapon } from '../progression.ts';
 import { scoreElimination } from '../rules.ts';
@@ -99,6 +100,7 @@ export function shoot(this:Game,a:Actor,dir:Vec3):void{
     let remainingRange=maxRange;
     let totalDist=0;
     let finalEndpoint={x:origin.x+shotDir.x*maxRange,y:origin.y+shotDir.y*maxRange,z:origin.z+shotDir.z*maxRange};
+    let penetrationScale=1;
     let segHitActor:Actor|null=null;
     let segHitBox:ReturnType<typeof traceShot>['box']=null;
     let segHead=false;
@@ -109,6 +111,14 @@ export function shoot(this:Game,a:Actor,dir:Vec3):void{
     for(let hop=0;hop<3;hop++){
       const traced=traceShot(segOrigin,shotDir,a,this.actors,this.world.map.props,remainingRange,0,dynProps,this.world.map.groundHeight);
       segNearest=traced.nearest;segHitActor=traced.target;segHitBox=traced.box;segHead=traced.head;segGround=traced.ground;
+
+      // Mode classique : chute balistique longue portée + pénétration légère des caisses/sacs/épaves
+      if(!this.blackworld&&!ow&&hop===0&&!segHitActor&&!segHitBox&&!segGround&&segNearest>35){
+        const drop=ballisticDrop(segNearest,a.weapon.id);
+        finalEndpoint={x:segOrigin.x+shotDir.x*segNearest,y:Math.max(.05,segOrigin.y+shotDir.y*segNearest-drop),z:segOrigin.z+shotDir.z*segNearest};
+        totalDist+=segNearest;
+        break;
+      }
 
       // Test objets physiques de la Villa (vaisselle, bouteilles, tasses, pots) & micro-accessoires urbains
       const houseHit=this.blackworld?.housePhysics.raycastShot(segOrigin,shotDir,Math.min(segNearest,remainingRange))??null;
@@ -178,6 +188,22 @@ export function shoot(this:Game,a:Actor,dir:Vec3):void{
           }
         }
       }
+
+      // Mode classique : pénétration légère des caisses en bois, sacs de sable et tôles d'épaves
+      if(!this.blackworld&&!airHit&&!segHitActor&&segHitBox&&hop===0){
+        const penMod=penetrationModifier(segHitBox,a.weapon);
+        if(penMod>0){
+          const hitMat=classicImpactMaterial(segHitBox.kind);
+          this.effects.impact(finalEndpoint,false,surfaceNormal(finalEndpoint,segHitBox),hitMat==='metal',hitMat);
+          const skip=Math.min(Math.max(segHitBox.w,segHitBox.d)+.25,2.8);
+          remainingRange=Math.max(0,remainingRange-hitDist-skip);
+          if(remainingRange>1){
+            penetrationScale=penMod;
+            segOrigin={x:finalEndpoint.x+shotDir.x*skip,y:finalEndpoint.y+shotDir.y*skip,z:finalEndpoint.z+shotDir.z*skip};
+            continue;
+          }
+        }
+      }
       break;
     }
 
@@ -215,10 +241,31 @@ export function shoot(this:Game,a:Actor,dir:Vec3):void{
           handledSpecial=true;
         }
       }
+      if(!handledSpecial&&!this.blackworld&&hitBox.kind==='barrel'&&this.classicDestructibles){
+        handledSpecial=this.classicDestructibles.hitBarrel(hitBox,a.weapon.damage,a,{
+          actors:this.actors,props:this.world.map.props,player:this.player,barrelMeshes:this.world.barrelMeshes,
+          onDamage:(t,amt,src)=>this.damage(t,amt,src,false,'grenade'),
+          onShake:(amt)=>{this.blastShake=Math.max(this.blastShake??0,amt*(this.settings?.cameraShake?1:0));},
+          onExplosionVisual:(pos)=>{this.effects.explosion(pos);this.effects.debrisBurst?.(pos,20,0x4a3d34,9.5);},
+          onIgniteSmoke:(pos)=>{this.effects.emit(pos,6,0xff8e36,3.2,2,.04,.35);this.effects.puff(pos,2,.55,.85,0x363432);},
+          onExplosionAudio:(dist)=>this.audio.explosion(dist,this.indoor),
+          onNoise:(pos,radius,team)=>{this.noises.push({x:pos.x,y:pos.y,z:pos.z,team,time:this.time,radius});},
+        });
+        this.effects.impact(endpoint,false,surfaceNormal(endpoint,hitBox),true,'metal');
+        if(a.player&&handledSpecial){this.hitTime=.14;if(this.settings?.hitmarkerSound!==false)this.audio.hit(false);}
+      }
       if(!handledSpecial){
-        const hitMetal=hitBox.kind==='container'||hitBox.kind==='truck'||hitBox.kind==='car'||hitBox.kind==='bus'||hitBox.kind==='motorcycle'||matKind==='metal';
-        const boxMat:ImpactMaterialKind=hitBox.kind==='wood'||hitBox.kind==='crate'?'wood':hitBox.kind==='tree'||hitBox.kind==='bush'?'foliage':hitMetal?'metal':'stone';
-        this.effects.impact(endpoint,false,surfaceNormal(endpoint,hitBox),hitMetal,boxMat);
+        const hitNormal=surfaceNormal(endpoint,hitBox);
+        const boxMat:ImpactMaterialKind=!this.blackworld
+          ?classicImpactMaterial(hitBox.kind)
+          :(hitBox.kind==='wood'||hitBox.kind==='crate'?'wood':hitBox.kind==='tree'||hitBox.kind==='bush'?'foliage':(hitBox.kind==='container'||hitBox.kind==='truck'||hitBox.kind==='car'||hitBox.kind==='bus'||hitBox.kind==='motorcycle'||matKind==='metal')?'metal':'stone');
+        const hitMetal=boxMat==='metal';
+        this.effects.impact(endpoint,false,hitNormal,hitMetal,boxMat);
+        if(!this.blackworld){
+          const ric=ricochetVector(dir,hitNormal,boxMat);
+          if(ric)this.effects.ricochet?.(endpoint,ric);
+          if(hitBox.kind==='wreck_car'||hitBox.kind==='wreck_van')this.effects.puff(endpoint,2,.45,.9,0x323432);
+        }
       }
       if(ow)ow.impulsePropsAt(endpoint,2.2,5.5);
     }else if(!airHit&&(hitActor||ground)){
@@ -229,7 +276,7 @@ export function shoot(this:Game,a:Actor,dir:Vec3):void{
     if(pellet===0)this.noises.push({x:a.x,y:origin.y,z:a.z,team:a.team,time:this.time,direction:{...dir},length:totalDist});if(this.noises.length>70)this.noises.shift();
     if(!a.player&&a.team!==this.player.team&&this.player.alive&&d<36&&Math.abs((endpoint.x-this.player.x))<2.5&&Math.abs((endpoint.z-this.player.z))<2.5){this.damageFlash=Math.max(this.damageFlash,.22);}
     const bwCanDamage=!airHit&&!!hitActor&&this.config?.mode==='blackworld'&&a.player&&this.blackworld?.canDamageNpc(hitActor.id);
-    if(!airHit&&hitActor&&(hitActor.team!==a.team||bwCanDamage)){const falloff=clamp(1-Math.max(0,totalDist-a.weapon.range*.45)/(a.weapon.range*1.4),.55,1),amount=a.weapon.damage*falloff*(head?a.weapon.headMultiplier:1);if(hitActor.protectedTime<=0){this.damage(hitActor,amount,a,head);if(a.player&&hitActor.team!==a.team){if(!registered){this.hits++;this.awardXP(a.weapon.id,10);registered=true;}this.hitTime=.18;this.headshot=head;if(this.settings?.hitmarkerSound!==false)this.audio.hit(head);}}}
+    if(!airHit&&hitActor&&(hitActor.team!==a.team||bwCanDamage)){const falloff=clamp(1-Math.max(0,totalDist-a.weapon.range*.45)/(a.weapon.range*1.4),.55,1),amount=a.weapon.damage*falloff*penetrationScale*(head?a.weapon.headMultiplier:1);if(hitActor.protectedTime<=0){this.damage(hitActor,amount,a,head);if(a.player&&hitActor.team!==a.team){if(!registered){this.hits++;this.awardXP(a.weapon.id,10);registered=true;}this.hitTime=.18;this.headshot=head;if(this.settings?.hitmarkerSound!==false)this.audio.hit(head);}}}
     if(pellet===0&&a.weapon.id!=='revolver'&&(a.player||d<18)){this.effects.eject({x:muzzle.x,y:origin.y-.2,z:muzzle.z},{x:Math.cos(a.yaw),y:0,z:-Math.sin(a.yaw)});if(a.player&&!a.weapon.melee)this.audio.shellClink?.();}dir=direction;
     }
   }

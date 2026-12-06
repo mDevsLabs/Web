@@ -109,7 +109,7 @@ type ModelSelectorCompactProps = {
   modal?: boolean;
   side?: "top" | "bottom";
   /**
-   * Sélection de l'entrée vide. Par défaut le sélecteur émet `""` ; Wakies
+   * Sélection de l'entrée vide. Par défaut le sélecteur émet `""` ; le Site
    * a besoin de `null` (« revenir au modèle du Wakie »), deux intentions
    * distinctes que le composant ne doit pas confondre.
    */

@@ -212,12 +212,46 @@ async function verifyJwtPayload(token: string): Promise<any | null> {
   }
 }
 
+async function checkRevokedInRedis(
+  token: string,
+  payload?: Record<string, unknown> | null
+): Promise<boolean> {
+  if (!process.env.REDIS_URL?.trim()) {
+    return false;
+  }
+  try {
+    const { isTokenRevokedInRedis } = await import("./session-revocation");
+    const rawUserId = payload?.sub || payload?.id || payload?.email;
+    return await isTokenRevokedInRedis(token, {
+      issuedAtSeconds:
+        typeof payload?.iat === "number" ? payload.iat : undefined,
+      userId: rawUserId ? String(rawUserId) : undefined,
+    });
+  } catch {
+    return false;
+  }
+}
+
+async function revokeSessionInRedis(token: string): Promise<void> {
+  if (!process.env.REDIS_URL?.trim()) {
+    return;
+  }
+  try {
+    const { revokeTokenInRedis } = await import("./session-revocation");
+    await revokeTokenInRedis(token);
+  } catch {
+    // Non bloquant : l'expiration du JWT borne la fenêtre résiduelle.
+  }
+}
+
 export async function removeMaiSessionToken() {
   const cookieStore = await cookies();
   const token = cookieStore.get(MAI_SESSION_COOKIE)?.value;
   if (token) {
     userCache.delete(token);
     remoteFallbackNotices.delete(token);
+    markMaiSessionRevoked(token);
+    await revokeSessionInRedis(token);
   }
   cookieStore.delete(MAI_SESSION_COOKIE);
 }
@@ -525,15 +559,16 @@ async function resolveUserFromApi(
  * Résolution complète d'une session mAI, avec la distinction
  * refus définitif / indisponibilité.
  *
- * Ordre :
- * 1. jeton déjà refusé explicitement → refus, sans consulter personne ;
- * 2. cache (positif ou négatif) ;
- * 3. l'API émettrice tranche (elle est l'autorité) ;
- * 4. si elle est injoignable, repli local sur signature vérifiée — court, pour
- *    réessayer vite, mais jamais pour un jeton déjà refusé.
+ * Optimisation CU Neon :
+ * - Par défaut (lectures ordinaires), un jeton HS256 vérifié localement et non
+ *   révoqué (mémoire + Redis) est accepté sans réveiller Neon ni `/usage`.
+ * - En mode strict (`strict: true`, utilisé pour les mutations sensibles), la
+ *   base Neon / API émettrice est toujours consultée pour trancher `token_blacklist`
+ *   et `is_blocked`.
  */
 export async function resolveMaiSession(
-  tokenInput?: string | null
+  tokenInput?: string | null,
+  options?: { strict?: boolean }
 ): Promise<MaiSessionResolution> {
   const token = tokenInput || (await getMaiSessionToken());
   if (isDevPreviewEnabled() && (!token || isDevPreviewToken(token))) {
@@ -543,22 +578,46 @@ export async function resolveMaiSession(
     return { status: "refused" };
   }
 
+  const strict = options?.strict === true;
+
   // Un refus explicite est définitif : ni le cache ni la signature locale ne
   // peuvent le rétablir.
   if (isMaiSessionRevoked(token)) {
     return { status: "refused" };
   }
 
-  const cached = readCachedEntry(token);
-  if (cached) {
-    return cached.user
-      ? { status: "ok", user: cached.user }
-      : { status: "refused" };
+  if (!strict) {
+    const cached = readCachedEntry(token);
+    if (cached) {
+      return cached.user
+        ? { status: "ok", user: cached.user }
+        : { status: "refused" };
+    }
   }
 
   const hasSecret = getJwtSecret() !== null;
   const payload = hasSecret ? await verifyJwtPayload(token) : null;
   const localUser = payload ? userFromVerifiedPayload(payload) : null;
+
+  // Vérification Redis distribuée avant toute décision optimiste ou distante.
+  if (await checkRevokedInRedis(token, payload)) {
+    const ttlMs =
+      payload?.exp && Number.isFinite(payload.exp)
+        ? payload.exp * 1000 - Date.now()
+        : REVOKED_MAX_TTL_MS;
+    markMaiSessionRevoked(token, ttlMs);
+    cacheUser(token, null, Date.now() + CACHE_DENIED_TTL_MS);
+    await clearSessionCookieIfMatches(token);
+    return { status: "refused" };
+  }
+
+  // Fast-path sans Neon pour les lectures ordinaires dès lors que la signature
+  // HS256 et l'expiration du jeton sont valides localement.
+  if (!strict && localUser) {
+    cacheUser(token, localUser, Date.now() + CACHE_TTL_MS);
+    return { status: "ok", user: localUser };
+  }
+
   if (!localUser) {
     // Le chemin rapide n'a pas conclu (secret absent ou signature divergente) :
     // c'est l'API émettrice qui tranche, et le diagnostic le dit.
@@ -584,10 +643,8 @@ export async function resolveMaiSession(
     return { status: "refused" };
   }
 
-  // API injoignable : repli local uniquement sur signature vérifiée, avec un
-  // cache court. Le forfait y est celui du jeton, donc potentiellement en
-  // retard — c'est acceptable le temps d'une panne, et jamais un accès nouveau.
-  if (localUser) {
+  // API injoignable : repli local uniquement sur signature vérifiée en mode non strict.
+  if (!strict && localUser) {
     noteRemoteValidation(token, "unreachable");
     cacheUser(token, localUser, Date.now() + CACHE_LOCAL_FALLBACK_TTL_MS);
     return { status: "ok", user: localUser };
@@ -596,9 +653,26 @@ export async function resolveMaiSession(
   return { status: "unreachable" };
 }
 
+/**
+ * Résolution stricte (base / API obligatoire) pour les actions sensibles
+ * (changement de forfait, profil, mot de passe, e-mail, administration).
+ */
+export async function resolveMaiSessionStrict(
+  tokenInput?: string | null
+): Promise<MaiSessionResolution> {
+  return resolveMaiSession(tokenInput, { strict: true });
+}
+
 export async function getMaiUser(
   tokenInput?: string | null
 ): Promise<MaiUser | null> {
   const resolution = await resolveMaiSession(tokenInput);
+  return resolution.status === "ok" ? resolution.user : null;
+}
+
+export async function getMaiUserStrict(
+  tokenInput?: string | null
+): Promise<MaiUser | null> {
+  const resolution = await resolveMaiSessionStrict(tokenInput);
   return resolution.status === "ok" ? resolution.user : null;
 }

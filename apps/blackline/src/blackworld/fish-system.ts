@@ -126,6 +126,7 @@ export class FishSystem {
   private readonly ownedMats: T.Material[] = [];
 
   private fishing: FishingState | null = null;
+  private fishUpdateAccum = 0.04;
   totalCaught = 0;
 
   constructor(private readonly game: Game) {
@@ -232,6 +233,13 @@ transformed.x += sin(uFishTime * 9.5 + instPhase - position.z * 5.0) * 0.14 * sw
     return this.fishing?.phase ?? null;
   }
 
+  /** Annule immédiatement la session de pêche active (téléportation, sortie forcée, reset). */
+  cancelFishing(): void {
+    if (!this.fishing) return;
+    this.fishing = null;
+    this.fishingGroup.visible = false;
+  }
+
   nearestPrompt(pos: Vec3): FishPrompt | null {
     if (this.fishing) {
       return {
@@ -307,28 +315,38 @@ transformed.x += sin(uFishTime * 9.5 + instPhase - position.z * 5.0) * 0.14 * sw
 
   update(dt: number): void {
     const g = this.game;
+    const p = g.player;
     const t = g.time;
-    FISH_UNIFORMS.uTime.value = t;
 
-    // 1. Animation fluide des poissons
-    for (let i = 0; i < this.fishes.length; i++) {
-      const f = this.fishes[i];
-      const ang = f.phase + t * (f.speed / Math.max(2, f.orbitR * 0.28));
-      const x = f.cx + Math.cos(ang) * f.orbitR;
-      const z = f.cz + Math.sin(ang) * f.orbitR * 0.72;
-      const dx = -Math.sin(ang) * f.speed;
-      const dz = Math.cos(ang) * f.speed * 0.72;
-      const yaw = Math.atan2(dx, dz);
-      const groundY = terrainHeightAt(x, z);
-      const y = Math.max(groundY + 0.2, f.waterY - f.depthOffset + Math.sin(t * 1.4 + f.phase) * 0.12);
+    // 1. Animation fluide des poissons : gating par zone aquatique (lac Nord, ruisseau Est, lagon Zoo Sud)
+    //    et rafraîchissement des matrices d'instance bridé à ~25 Hz (l'ondulation reste à 60 Hz côté shader GPU).
+    const nearWater = p.z < -420 || p.x > 460 || p.z > 500;
+    this.fishMesh.visible = nearWater;
+    if (nearWater) {
+      FISH_UNIFORMS.uTime.value = t;
+      this.fishUpdateAccum += dt;
+      if (this.fishUpdateAccum >= 0.04) {
+        this.fishUpdateAccum = 0;
+        for (let i = 0; i < this.fishes.length; i++) {
+          const f = this.fishes[i];
+          const ang = f.phase + t * (f.speed / Math.max(2, f.orbitR * 0.28));
+          const x = f.cx + Math.cos(ang) * f.orbitR;
+          const z = f.cz + Math.sin(ang) * f.orbitR * 0.72;
+          const dx = -Math.sin(ang) * f.speed;
+          const dz = Math.cos(ang) * f.speed * 0.72;
+          const yaw = Math.atan2(dx, dz);
+          const groundY = terrainHeightAt(x, z);
+          const y = Math.max(groundY + 0.2, f.waterY - f.depthOffset + Math.sin(t * 1.4 + f.phase) * 0.12);
 
-      this.dummy.position.set(x, y, z);
-      this.dummy.rotation.set(0, yaw, 0);
-      this.dummy.scale.setScalar(f.scale);
-      this.dummy.updateMatrix();
-      this.fishMesh.setMatrixAt(i, this.dummy.matrix);
+          this.dummy.position.set(x, y, z);
+          this.dummy.rotation.set(0, yaw, 0);
+          this.dummy.scale.setScalar(f.scale);
+          this.dummy.updateMatrix();
+          this.fishMesh.setMatrixAt(i, this.dummy.matrix);
+        }
+        this.fishMesh.instanceMatrix.needsUpdate = true;
+      }
     }
-    this.fishMesh.instanceMatrix.needsUpdate = true;
 
     // 2. Mini-jeu de pêche au ponton
     if (this.fishing) {

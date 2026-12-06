@@ -10,7 +10,7 @@ import {
   StoreIcon,
   WrenchIcon,
 } from "@mdevs/icons";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import useSWR from "swr";
@@ -54,6 +54,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  DEFAULT_IDLE_DELAY_MS,
+  useIdle,
+  usePageVisible,
+} from "@/hooks/use-idle";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
 import type { McpLogDto, McpServerDto } from "@/lib/mcp/dto";
 import { matchesQuery, sortByRelevance } from "@/lib/tools/search";
@@ -80,14 +85,24 @@ export default function McpClient({
   const [activeTab, setActiveTab] = useState<
     "store" | "servers" | "library" | "tutorial" | "logs" | "settings"
   >("servers");
+  const isVisible = usePageVisible();
+  const isIdle = useIdle(DEFAULT_IDLE_DELAY_MS);
+  const canPollLogs = activeTab === "logs" && isVisible && !isIdle;
   const { data: logs = [], mutate: mutateLogs } = useSWR<McpLogDto[]>(
     "/api/mcp/logs",
     fetcher,
     {
-      refreshInterval: activeTab === "logs" ? 900_000 : 0,
+      refreshInterval: canPollLogs ? 900_000 : 0,
       revalidateOnFocus: false,
     }
   );
+  const wasLogsActiveRef = useRef(canPollLogs);
+  useEffect(() => {
+    if (!wasLogsActiveRef.current && canPollLogs) {
+      void mutateLogs();
+    }
+    wasLogsActiveRef.current = canPollLogs;
+  }, [canPollLogs, mutateLogs]);
   const { data: tplData, mutate: mutateTpl } = useSWR<{
     templates: McpTemplateRow[];
   }>("/api/mcp/templates", fetcher);

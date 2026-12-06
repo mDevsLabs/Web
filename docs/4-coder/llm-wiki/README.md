@@ -18,7 +18,7 @@ corrigée dans le même mouvement.
 ## Périmètre
 
 Ce wiki décrit **mAI Coder uniquement**. Ni l'application Next mAI Web, ni les
-sources autonomes Vibe, Wakies et Site, ni le jeu Blackline.
+sources autonomes Vibe et Site, ni le jeu Blackline.
 
 ## Maintenir les pages
 

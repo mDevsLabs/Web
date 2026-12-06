@@ -30,14 +30,13 @@ function ticksDuRegistre(): Tick[] {
 const TICKS = ticksDuRegistre();
 
 describe("Cron — registre des ticks hôte", () => {
-  it("déclare les six ticks attendus", () => {
+  it("déclare les cinq ticks attendus", () => {
     expect(TICKS.map((tick) => tick.nom).sort()).toEqual([
       "agent",
       "notifications",
       "planning",
       "quizzly",
       "vibe",
-      "wakies",
     ]);
   });
 
@@ -60,11 +59,7 @@ describe("Cron — registre des ticks hôte", () => {
     }
   );
 
-  it("conserve la route /api/cron/daily pour usage manuel sans planification automatique Vercel", () => {
-    const route = lire("app/api/cron/daily/route.ts");
-    expect(route).toMatch(/export\s+async\s+function\s+GET\s*\(/);
-    expect(route).toContain("verifyCronAuth");
-
+  it("vérifie que vercel.json ne déclare aucune planification automatique Vercel", () => {
     const config = JSON.parse(lire("vercel.json")) as {
       crons?: Array<{ path: string; schedule: string }>;
     };

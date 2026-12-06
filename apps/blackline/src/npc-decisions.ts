@@ -1,6 +1,6 @@
 import { angleDiff,clamp,distance,visible } from './math.ts';
 import { hardpointAt } from './mission.ts';
-import { chooseCover,choosePeek,escapeGrenade,shotDistance } from './tactics.ts';
+import { chooseCover,choosePeek,escapeGrenade,idealRangeFor,shotDistance } from './tactics.ts';
 
 
 import { obscuredBySmoke, type AIContext,type Actor,type BotBrain } from './ai.ts';
@@ -14,7 +14,8 @@ export function perceive(this:BotBrain,ctx:AIContext):void{
       if(!visible(eye,this.eye(target),ctx.map.props)||obscuredBySmoke(eye,this.eye(target),ctx.smokeClouds,ctx.time))continue;
       this.visibleThreats++;
       const recentAttacker=ctx.time-(a.damageFrom.get(target.id)??-99)<3;
-      const s=65-d+(target===this.target?12:0)+(recentAttacker?18:0)+(target.reloadTime>0?4:0);
+      const woundedBonus=target.hp<45?10:0;
+      const s=75-d+(target===this.target?12:0)+(recentAttacker?18:0)+(target.reloadTime>0?6:0)+woundedBonus;
       if(s>score){score=s;best=target;}
     }
     if(best){if(this.target!==best){this.reaction=this.delay;this.burstLeft=3;}this.target=best;this.lastKnown={x:best.x,z:best.z};this.memoryUntil=ctx.time+6;ctx.intel?.[a.team].set(best.id,{position:{x:best.x,z:best.z},time:ctx.time});}
@@ -52,7 +53,19 @@ export function chooseGoal(this:BotBrain,ctx:AIContext):void{
       else if(this.role==='flanker'&&d>14&&(ctx.time+a.id)%8<3){
         const side=a.id%2?1:-1,dx=t.x-a.x,dz=t.z-a.z;
         this.state='flank';this.setGoal({x:clamp(t.x+dz/d*side*8,-ctx.map.width/2+1,ctx.map.width/2-1),z:clamp(t.z-dx/d*side*8,-ctx.map.depth/2+1,ctx.map.depth/2-1)});
-      }else {this.state='engage';if(d>22)this.setGoal(t);else this.clearGoal();}return;
+      }else {
+        const [minIdeal,maxIdeal]=idealRangeFor(a.weapon);
+        this.state='engage';
+        if((ctx.mode==='hardpoint'||ctx.mode==='domination')&&order&&order.expires>=ctx.time&&(order.kind==='advance'||order.kind==='rotate')&&distance(a,order.position)>3.2){
+          // En mode objectif, avance vers le point tout en engageant au lieu de s'arrêter à 38 m
+          this.setGoal(order.position);
+        }else if(d>maxIdeal)this.setGoal(t);
+        else if(d<minIdeal*.6&&!a.weapon.melee){
+          // Arme longue portée trop près : recule prudemment vers sa distance idéale
+          const dx=a.x-t.x,dz=a.z-t.z,l=Math.max(.1,Math.hypot(dx,dz));
+          this.setGoal({x:clamp(a.x+dx/l*10,-ctx.map.width/2+1,ctx.map.width/2-1),z:clamp(a.z+dz/l*10,-ctx.map.depth/2+1,ctx.map.depth/2-1)});
+        }else this.clearGoal();
+      }return;
     }
     if(this.lastKnown){
       if(this.cover&&ctx.time<this.coverUntil&&a.reloadTime<=0){const peek=choosePeek(this.cover,this.lastKnown,ctx.map,a.id%2?1:-1);if(peek){this.state='peek';this.setGoal(peek);return;}}

@@ -94,6 +94,16 @@ vi.mock("@/lib/ai/catalog/media-models", () => ({
   }),
 }));
 
+// La persistance est bloquante : sans stockage objet configuré, la route
+// libère la réservation et renvoie 503. On la simule donc disponible pour que
+// le test porte sur la synchronisation du cache, pas sur l'infrastructure.
+vi.mock("@/lib/images/storage", () => ({
+  persistGeneratedImage: vi.fn(async () => ({
+    ok: true as const,
+    url: "https://cdn.test.local/generations/test.png",
+  })),
+}));
+
 vi.mock("@/lib/db/queries", () => ({
   getUserPreferences: vi.fn(async () => ({
     defaultImageModel: "gpt-image-1-mini",

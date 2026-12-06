@@ -7,7 +7,7 @@ import * as npcDecisions from './npc-decisions.ts';
 import { steerCrowd } from './npc-steering.ts';
 import type { SquadOrder,TacticalRole } from './squad.ts';
 import { roleFor } from './squad.ts';
-import { friendlyInLine } from './tactics.ts';
+import { friendlyInLine,shouldThrowSmoke } from './tactics.ts';
 import { verticalStep } from './traversal.ts';
 import type { Box,Difficulty,MapData,Objective,Team,Vec2,Vec3,WeaponSpec } from './types.ts';
 import { obscuredBySmoke,type SmokeCloud } from './game/smoke.ts';
@@ -35,6 +35,7 @@ export interface AIContext {
   supplies?:Supply[];orders?:Map<number,SquadOrder>;playerOrder?:'follow'|'hold'|'assault';
   intel?:[Map<number,{position:Vec2;time:number}>,Map<number,{position:Vec2;time:number}>];
   grenade?:(actor:Actor,target:Vec3)=>void;
+  smoke?:(actor:Actor,target:Vec3)=>void;
 }
 
 export function createActor(id:number,name:string,team:Team,weapon:WeaponSpec,player=false):Actor {
@@ -46,18 +47,18 @@ export class BotBrain {
   role:TacticalRole;coverPoints:Vec2[]=[];lastNoise=-1;stuckTime=0;searchUntil=0;lastStep=0;visibleThreats=0;
   cover:Vec2|null=null;coverUntil=0;suppression=0;burstLeft=3;burstPause=0;heard=new WeakSet<Noise>();
   readonly accuracy:number;readonly delay:number;readonly sight:number;readonly rand:()=>number;
-  grenades=1;nextGrenade=0;private vy=0;private grounded=true;private engageAt:number|null=null;
+  grenades=1;nextGrenade=0;smokes=1;nextSmoke=0;private vy=0;private grounded=true;private engageAt:number|null=null;
   constructor(readonly actor:Actor,readonly difficulty:Difficulty,map:MapData){
     this.role=roleFor(actor.id);this.rand=seeded(0xb1ac+actor.id*179+(difficulty==='veteran'?7:0));
     this.accuracy=difficulty==='recruit'?.095:difficulty==='veteran'?.018:.045;
-    this.delay=difficulty==='recruit'?.7:difficulty==='veteran'?.24:.43;this.sight=difficulty==='recruit'?38:difficulty==='veteran'?65:50;this.nextThink=this.rand()*.2;
-    for(const box of map.props.filter(p=>!p.collisionOnly&&p.y===undefined))for(const side of [-1,1]){
+    this.delay=difficulty==='recruit'?.7:difficulty==='veteran'?.24:.43;this.sight=difficulty==='recruit'?44:difficulty==='veteran'?78:60;this.nextThink=this.rand()*.2;
+    for(const box of map.props.filter(p=>!p.collisionOnly&&p.y===undefined&&p.kind!=='barrel'))for(const side of [-1,1]){
       const points=[{x:box.x+side*(box.w/2+.9),z:box.z},{x:box.x,z:box.z+side*(box.d/2+.9)},
         {x:box.x+side*(box.w/2+.85),z:box.z+box.d/2+.75},{x:box.x+side*(box.w/2+.85),z:box.z-box.d/2-.75}];
       for(const p of points)if(Math.abs(p.x)<map.width/2-.8&&Math.abs(p.z)<map.depth/2-.8&&!circleBlocked(p,.49,map.props))this.coverPoints.push(p);
     }
   }
-  reset(){this.state='patrol';this.path=[];this.goal=null;this.target=null;this.lastKnown=null;this.memoryUntil=0;this.reaction=0;this.stuckTime=0;this.grenades=1;this.nextGrenade=0;this.cover=null;this.coverUntil=0;this.suppression=0;this.burstLeft=3;this.burstPause=0;this.heard=new WeakSet();this.nextThink=0;this.nextPath=0;this.searchUntil=0;this.lastStep=0;this.visibleThreats=0;this.engageAt=null;}
+  reset(){this.state='patrol';this.path=[];this.goal=null;this.target=null;this.lastKnown=null;this.memoryUntil=0;this.reaction=0;this.stuckTime=0;this.grenades=1;this.nextGrenade=0;this.smokes=1;this.nextSmoke=0;this.cover=null;this.coverUntil=0;this.suppression=0;this.burstLeft=3;this.burstPause=0;this.heard=new WeakSet();this.nextThink=0;this.nextPath=0;this.searchUntil=0;this.lastStep=0;this.visibleThreats=0;this.engageAt=null;}
   eye(a:Actor):Vec3{return {x:a.x,y:a.y+(a.crouch?1.1:1.6),z:a.z};}
   perceive(ctx:AIContext):void{return npcDecisions.perceive.call(this,ctx);}
   chooseGoal(ctx:AIContext):void{return npcDecisions.chooseGoal.call(this,ctx);}
@@ -94,6 +95,24 @@ export class BotBrain {
         }
       }
       if(ctx.grenade&&this.state!=='evade'&&this.grenades>0&&ctx.time>this.nextGrenade&&ctx.time-(this.engageAt??ctx.time)>8&&d>14&&d<27&&this.reaction<=0&&a.reloadTime<=0&&canSee){this.nextGrenade=ctx.time+7;if(!ctx.actors.some(ally=>ally.team===a.team&&ally.alive&&distance(ally,t)<7)&&this.rand()<(this.difficulty==='veteran'?.65:this.difficulty==='regular'?.35:.15)){ctx.grenade(a,{x:t.x,y:t.y+.3,z:t.z});this.grenades--;}}
+      // Fumigène tactique : couvre un repli sous feu ou un objectif contesté (régulier/vétéran)
+      if(ctx.smoke&&this.difficulty!=='recruit'&&this.smokes>0&&ctx.time>this.nextSmoke&&a.reloadTime<=0){
+        const smokeTarget=shouldThrowSmoke(a,t,ctx.objectives,this.suppression);
+        if(smokeTarget){this.nextSmoke=ctx.time+14;ctx.smoke(a,smokeTarget);this.smokes--;}
+      }
+    }else if(this.lastKnown&&this.state==='hold'&&this.role==='anchor'&&ctx.time<this.memoryUntil-3.5&&a.reloadTime<=0&&a.fireTime<=0&&a.ammo>a.weapon.mag*.45&&!a.weapon.melee){
+      // Tir de suppression bref sur l'angle où l'ennemi vient de disparaître
+      const dx=this.lastKnown.x-a.x,dz=this.lastKnown.z-a.z,d=Math.hypot(dx,dz);
+      if(d>8&&d<46){
+        const desired=Math.atan2(-dx,-dz);
+        a.yaw+=angleDiff(desired,a.yaw)*Math.min(1,dt*8);
+        if(Math.abs(angleDiff(desired,a.yaw))<.18&&this.burstPause<=0&&visible(this.eye(a),{x:this.lastKnown.x,y:1.35,z:this.lastKnown.z},ctx.map.props,ctx.dynamicProps)){
+          const l=Math.max(.1,d);
+          ctx.shoot(a,{x:dx/l+(this.rand()-.5)*.06,y:(this.rand()-.5)*.03,z:dz/l+(this.rand()-.5)*.06});
+          a.fireTime=a.weapon.fireInterval*1.9;
+          if(--this.burstLeft<=0){this.burstLeft=2;this.burstPause=.65;}
+        }
+      }
     }else if(Math.hypot(mx,mz)>.1){a.yaw+=angleDiff(Math.atan2(-mx,-mz),a.yaw)*Math.min(1,dt*5);a.pitch=0;}
     else if(this.state==='search'||this.state==='hold'){a.yaw+=Math.sin(ctx.time*.9+a.id)*dt*.65;a.pitch=Math.sin(ctx.time*.5+a.id)*.025;}
     a.crouch=this.state==='cover'&&(!this.goal||distance(a,this.goal)<1.7);

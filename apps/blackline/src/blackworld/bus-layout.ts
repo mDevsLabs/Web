@@ -18,6 +18,7 @@
 
 import type { DistrictId, Vec2 } from '../types.ts';
 import { districtAt } from './districts.ts';
+import { tunnelPortalCutout } from './portal-cutout.ts';
 import {
   classifyGradeSegment,
   FOREST_STREAM_WATER_Y,
@@ -1152,24 +1153,28 @@ export function getBusNetwork(): BusNetworkData {
     return null;
   });
 
-  // Découpes de terrain aux entrées/sorties des tunnels routiers alpins B3 (vrais portails ouverts)
+  // Découpes de terrain aux entrées/sorties des tunnels routiers alpins B3.
+  // Même correction que T3 : le bord extérieur de la boîte est le plan du
+  // portail, jamais le milieu de l'approche plate.
   let b3CutIdx = 0;
   for (let i = 1; i < cPts.length - 1; i++) {
     const prev = cPts[i - 1];
     const cur = cPts[i];
-    if ((prev.gradeKind !== 'tunnel' && cur.gradeKind === 'tunnel') || (prev.gradeKind === 'tunnel' && cur.gradeKind !== 'tunnel')) {
-      // Bornes verticales + lacet : la découpe ouvre exactement l'ouverture du
-      // portail (1 m sous le rail, 6,5 m au-dessus) au lieu de supprimer toute
-      // la colonne de terrain qui la surplombe.
+    const entree = prev.gradeKind !== 'tunnel' && cur.gradeKind === 'tunnel';
+    const sortie = prev.gradeKind === 'tunnel' && cur.gradeKind !== 'tunnel';
+    if (!entree && !sortie) continue;
+    const cutout = tunnelPortalCutout({
+      crown: 6.5,
+      depth: 11.5,
+      samples: [...b3Out.points, ...b3In.points],
+      surface: entree ? prev : cur,
+      tunnel: entree ? cur : prev,
+      width: 11.5,
+    });
+    if (cutout) {
       registerGroundCutout({
+        ...cutout,
         id: `b3-tunnel-portal-${b3CutIdx++}`,
-        x: cur.x,
-        z: cur.z,
-        w: 11.5,
-        d: 11.5,
-        maxY: cur.y + 6.5,
-        minY: cur.y - 1,
-        rotY: Math.atan2(cur.z - prev.z, cur.x - prev.x),
       });
     }
   }

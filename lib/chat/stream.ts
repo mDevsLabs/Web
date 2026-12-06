@@ -589,7 +589,7 @@ export function createChatStreamResponse(params: {
         return;
       }
       try {
-        const streamContext = getStreamContext();
+        const streamContext = await getStreamContext();
         if (streamContext) {
           const streamId = generateId();
           await createStreamId({ chatId: params.chatId, streamId });

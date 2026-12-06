@@ -77,7 +77,7 @@ export const SettingsPage: React.FC<{
   const [blurSensitive, setBlurSensitive] = useState(true);
   // Les préférences de NOTIFICATION (e-mail, push) ne sont plus gérées ici:
   // elles appartiennent à l'onglet « Notifications» des paramètres mAI, qui
-  // regroupe mAI, Vibe et Wakies. Les laisser ici créerait deux endroits
+  // regroupe mAI et Vibe. Les laisser ici créerait deux endroits
   // pour la même décision.
   const [hapticsEnabled, setHapticsEnabled] = useState(() =>
     haptics.isEnabled()

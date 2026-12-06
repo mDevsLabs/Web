@@ -18,6 +18,7 @@
 import "server-only";
 import { Hono } from "hono";
 import { registerRealtimeRoutes } from "./backend/realtime";
+import { registerStorageRoutes } from "./backend/storage";
 import { registerVibeRoutes } from "./backend/vibe";
 import { registerVibeAIRoutes } from "./backend/vibe-ai";
 import { registerHostAdapters } from "./host-adapters";
@@ -25,6 +26,7 @@ import { registerHostAdapters } from "./host-adapters";
 function buildApp(): Hono {
   const app = new Hono();
   registerHostAdapters(app);
+  registerStorageRoutes(app);
   registerVibeRoutes(app);
   registerRealtimeRoutes(app);
   registerVibeAIRoutes(app);

@@ -12,6 +12,7 @@ import { readUrl } from "@/lib/ai/tools/read-url";
 import { webSearch } from "@/lib/ai/tools/web-search";
 import { loadMcpContext } from "@/lib/chat/mcp";
 import { guardNativeChatTools } from "@/lib/chat/native-tool-guard";
+import { planifierReveil } from "@/lib/cron/schedule";
 import { getUserApiKey } from "@/lib/db/api-keys";
 import {
   claimScheduledMessage,
@@ -621,6 +622,12 @@ export async function executeScheduledMessage(scheduledId: string) {
         await rescheduleRecurringMessage({
           id: item.id,
           nextScheduledAt: nextDate,
+        });
+        await planifierReveil({
+          deduplicationId: `planning-${item.id}-${nextDate.getTime()}`,
+          echeance: nextDate,
+          payload: { scheduledMessageId: item.id },
+          route: "/api/cron/planning",
         });
       }
     }

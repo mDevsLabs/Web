@@ -1,11 +1,26 @@
 {
   "name": "@mdevs/ui",
-  "version": "0.9.5",
+  "version": "0.9.6",
   "description": "React and TypeScript Liquid Glass components with independent domain APIs",
   "type": "module",
   "license": "MIT",
+  "author": "mDevsLabs <contact@mdevslabs.com>",
+  "homepage": "https://github.com/mDevsLabs/Web/tree/main/packages/ui#readme",
+  "bugs": {
+    "url": "https://github.com/mDevsLabs/Web/issues"
+  },
+  "keywords": [
+    "react",
+    "typescript",
+    "ui",
+    "components",
+    "design-system",
+    "radix-ui",
+    "liquid-glass",
+    "mdevslabs"
+  ],
   "scripts": {
-    "build:css": "node ../../scripts/build-ui-css.mjs"
+    "build:css": "node -e \"import('node:fs').then((fs)=>{const s=fs.readFileSync('src/styles.css','utf8');const e=fs.readFileSync('src/extensions.css','utf8');fs.writeFileSync('dist/styles.css','/* @mdevs/ui — Liquid Glass Design System */\\n'+s+'\\n\\n/* Extensions */\\n'+e+'\\n');})\""
   },
   "sideEffects": [
     "**/*.css"

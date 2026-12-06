@@ -13,6 +13,7 @@ import type { Vec3 } from '../types.ts';
 import { getBiomeLayouts } from './biome-layouts.ts';
 import { BLACKOWL_HALF } from './districts.ts';
 import { LAKE_WATER_Y, terrainHeightAt, waterLevelAt } from './terrain.ts';
+import { dampAngle } from './vehicle-controller.ts';
 
 export type CraftKind = 'rowboat' | 'kayak';
 
@@ -416,7 +417,7 @@ export class WatercraftController {
       p.vz = c.vz;
       p.yaw = c.yaw + Math.PI;
 
-      this.camYaw = damp(this.camYaw, c.yaw, 5.2, dt);
+      this.camYaw = dampAngle(this.camYaw, c.yaw, 5.2, dt);
       const dist = 5.4 + clamp(Math.hypot(c.vx, c.vz) * 0.08, 0, 1.5);
       const cx = c.x - Math.sin(this.camYaw) * dist;
       const cz = c.z - Math.cos(this.camYaw) * dist;

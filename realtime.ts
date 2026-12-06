@@ -2,12 +2,7 @@
  * ============================================================================
  * VIBE SOCIAL PLATFORM — REALTIME (realtime.ts)
  * Server-Sent Events : notifications, messages, indicateur de frappe et stats
- * de posts poussés en direct (remplace le polling 15 s côté client).
- *
- * Architecture : une table d'événements transitoires `realtime_events`
- * (fiable même multi-isolates, contrairement à un bus mémoire) lue par la
- * boucle SSE ; les notifications et messages sont quant à eux détectés par
- * lecture directe de leurs tables (aucun site d'insertion à modifier).
+ * de posts poussés en direct.
  * ============================================================================
  */
 
@@ -16,38 +11,18 @@ import type { Hono } from "npm:hono@4";
 import { extractToken, getDb, verifyToken } from "./config.ts";
 import { createRegisterMulti } from "./vibe-common.ts";
 
-// ─────────────────────────────────────────────
-// Table d'événements transitoires (typing, post_stats, dm_message)
-// ─────────────────────────────────────────────
-let realtimeTablesReady = false;
+const PURGE_INTERVAL_MS = 60_000;
+let lastPurgeAt = 0;
 
-export async function ensureRealtimeTables() {
-  if (realtimeTablesReady) return;
-  try {
-    const sql = getDb();
-    await sql`
-      CREATE TABLE IF NOT EXISTS realtime_events (
-        id BIGSERIAL PRIMARY KEY,
-        user_id INTEGER NOT NULL,
-        type TEXT NOT NULL,
-        payload JSONB,
-        created_at TIMESTAMPTZ DEFAULT NOW()
-      )
-    `;
-    await sql`CREATE INDEX IF NOT EXISTS idx_realtime_user ON realtime_events(user_id, id)`;
-    realtimeTablesReady = true;
-  } catch (err) {
-    console.warn(
-      "[realtime] ensureRealtimeTables skipped:",
-      (err as any)?.message
-    );
-  }
+function computePollDelayMs(idleDurationMs: number): number {
+  if (idleDurationMs < 30_000) return 1000;
+  if (idleDurationMs < 120_000) return 5000;
+  return 15_000;
 }
 
 /**
  * Pousse un événement temps réel vers un utilisateur (consommé par son flux SSE).
- * Jamais bloquant pour l'appelant : un échec de push ne doit pas faire échouer
- * l'action métier (like, message...).
+ * Les événements `dm_typing` ne sont plus persistés en base Postgres.
  */
 export async function pushRealtimeEvent(
   userId: number | string | null | undefined,
@@ -56,17 +31,21 @@ export async function pushRealtimeEvent(
 ) {
   const target = Number(userId);
   if (!target || Number.isNaN(target)) return;
+  if (type === "dm_typing") return;
+
   try {
-    await ensureRealtimeTables();
     const sql = getDb();
     await sql`
       INSERT INTO realtime_events (user_id, type, payload)
       VALUES (${target}, ${type}, ${JSON.stringify(payload || {})}::jsonb)
     `;
-    // Purge opportuniste : les clients connectés lisent ces événements en <2 s
-    await sql`DELETE FROM realtime_events WHERE created_at < NOW() - INTERVAL '2 minutes'`.catch(
-      () => {}
-    );
+    const now = Date.now();
+    if (now - lastPurgeAt >= PURGE_INTERVAL_MS) {
+      lastPurgeAt = now;
+      await sql`DELETE FROM realtime_events WHERE created_at < NOW() - INTERVAL '2 minutes'`.catch(
+        () => {}
+      );
+    }
   } catch (err) {
     console.warn("[realtime] pushRealtimeEvent failed:", (err as any)?.message);
   }
@@ -78,15 +57,14 @@ export async function pushRealtimeEvent(
 const openConnections = new Map<string, number>();
 
 const MAX_CONNECTIONS_PER_USER = 2;
-const TICK_MS = 1000;
-const HEARTBEAT_TICKS = 15;
-const UNREAD_TICKS = 30;
-const NOTIF_POLL_TICKS = 2;
+const MAX_STREAM_DURATION_MS = 300_000;
+const HEARTBEAT_INTERVAL_MS = 15_000;
+const UNREAD_INTERVAL_MS = 30_000;
+const NOTIF_MIN_INTERVAL_MS = 2000;
 
 export function registerRealtimeRoutes(app: Hono) {
   const registerMulti = createRegisterMulti(app);
   const handleStream = async (c: any) => {
-    // EventSource ne peut pas définir d'en-têtes : JWT accepté en ?token=
     const token = extractToken(c.req.raw) || c.req.query("token") || "";
     if (!token) return c.json({ error: "Non authentifié." }, 401);
 
@@ -98,8 +76,6 @@ export function registerRealtimeRoutes(app: Hono) {
     } catch {
       return c.json({ error: "Token invalide." }, 401);
     }
-
-    await ensureRealtimeTables();
 
     const key = String(userId);
     const current = openConnections.get(key) || 0;
@@ -113,47 +89,48 @@ export function registerRealtimeRoutes(app: Hono) {
 
     const sql = getDb();
 
-    // Chevauchement initial de 3 s : rattrape ce qui a été émis juste avant la
-    // connexion (le client déduplique par id côté UI).
     const seenNotificationIds = new Set<string>();
-    const _seenMessageIds = new Set<string>();
     let notifCursor = new Date(Date.now() - 3000).toISOString();
-    const _dmCursor = new Date(Date.now() - 3000).toISOString();
     let lastEventId = 0;
-    let tick = 0;
 
-    try {
-      return streamSSE(c, async (sse: any) => {
-        let aborted = false;
-        sse.onAbort(() => {
-          aborted = true;
-        });
+    return streamSSE(c, async (sse: any) => {
+      let aborted = false;
+      const streamStartedAt = Date.now();
+      let lastEventAt = streamStartedAt;
+      let lastNotifPollAt = 0;
+      let lastUnreadPollAt = streamStartedAt;
+      let lastHeartbeatAt = streamStartedAt;
 
-        const pushUnreadCounts = async () => {
-          try {
-            const counts = await sql`
-              SELECT
-                (SELECT COUNT(*) FROM notifications WHERE recipient_id = ${userId} AND is_read = FALSE) AS unread_notifications,
-                (
-                  (SELECT COUNT(*) FROM direct_messages WHERE recipient_id = ${userId} AND is_read = FALSE) +
-                  (SELECT COUNT(*) FROM direct_messages m
-                    JOIN dm_group_members gm ON gm.conversation_id = m.conversation_id AND gm.user_id = ${userId}
-                    WHERE m.sender_id <> ${userId}
-                      AND NOT COALESCE((m.read_by ? ${userId}::text), FALSE))
-                ) AS unread_messages
-            `;
-            await sse.writeSSE({
-              data: JSON.stringify({
-                unread_messages: Number(counts[0]?.unread_messages || 0),
-                unread_notifications: Number(
-                  counts[0]?.unread_notifications || 0
-                ),
-              }),
-              event: "unread_counts",
-            });
-          } catch {}
-        };
+      sse.onAbort(() => {
+        aborted = true;
+      });
 
+      const pushUnreadCounts = async () => {
+        try {
+          const counts = await sql`
+            SELECT
+              (SELECT COUNT(*) FROM notifications WHERE recipient_id = ${userId} AND is_read = FALSE) AS unread_notifications,
+              (
+                (SELECT COUNT(*) FROM direct_messages WHERE recipient_id = ${userId} AND is_read = FALSE) +
+                (SELECT COUNT(*) FROM direct_messages m
+                  JOIN dm_group_members gm ON gm.conversation_id = m.conversation_id AND gm.user_id = ${userId}
+                  WHERE m.sender_id <> ${userId}
+                    AND NOT COALESCE((m.read_by ? ${userId}::text), FALSE))
+              ) AS unread_messages
+          `;
+          await sse.writeSSE({
+            data: JSON.stringify({
+              unread_messages: Number(counts[0]?.unread_messages || 0),
+              unread_notifications: Number(
+                counts[0]?.unread_notifications || 0
+              ),
+            }),
+            event: "unread_counts",
+          });
+        } catch {}
+      };
+
+      try {
         try {
           await sse.writeSSE({
             data: JSON.stringify({
@@ -168,12 +145,34 @@ export function registerRealtimeRoutes(app: Hono) {
         }
 
         while (!aborted) {
-          await sse.sleep(TICK_MS);
+          const elapsedMs = Date.now() - streamStartedAt;
+          if (elapsedMs >= MAX_STREAM_DURATION_MS) {
+            await sse
+              .writeSSE({
+                data: JSON.stringify({ reason: "max_duration" }),
+                event: "stream_end",
+              })
+              .catch(() => {});
+            break;
+          }
+
+          const delayMs = computePollDelayMs(Date.now() - lastEventAt);
+          const remainingMs = MAX_STREAM_DURATION_MS - elapsedMs;
+          await sse.sleep(Math.min(delayMs, Math.max(250, remainingMs)));
           if (aborted) break;
-          tick += 1;
+
+          const now = Date.now();
+          if (now - streamStartedAt >= MAX_STREAM_DURATION_MS) {
+            await sse
+              .writeSSE({
+                data: JSON.stringify({ reason: "max_duration" }),
+                event: "stream_end",
+              })
+              .catch(() => {});
+            break;
+          }
 
           try {
-            // 1. Événements transitoires poussés (dm_message, dm_typing, post_stats)
             const events = await sql`
               SELECT id, type, payload FROM realtime_events
               WHERE user_id = ${userId} AND id > ${lastEventId}
@@ -181,6 +180,7 @@ export function registerRealtimeRoutes(app: Hono) {
             `;
             for (const ev of events) {
               lastEventId = Number(ev.id);
+              lastEventAt = Date.now();
               await sse.writeSSE({
                 data: JSON.stringify(ev.payload ?? {}),
                 event: ev.type,
@@ -193,8 +193,8 @@ export function registerRealtimeRoutes(app: Hono) {
             );
           }
 
-          // 2. Nouvelles notifications (toutes types : like, repost, mention, follow, dm...)
-          if (tick % NOTIF_POLL_TICKS === 0) {
+          if (now - lastNotifPollAt >= NOTIF_MIN_INTERVAL_MS) {
+            lastNotifPollAt = now;
             try {
               const notifs = await sql`
                 SELECT n.id, n.type, n.post_id, n.comment_id, n.message, n.is_read, n.created_at,
@@ -212,6 +212,7 @@ export function registerRealtimeRoutes(app: Hono) {
                 if (!maxNotifAt || String(n.created_at) > maxNotifAt) {
                   maxNotifAt = String(n.created_at);
                 }
+                lastEventAt = Date.now();
                 await sse.writeSSE({
                   data: JSON.stringify(n),
                   event: "notification",
@@ -226,13 +227,13 @@ export function registerRealtimeRoutes(app: Hono) {
             }
           }
 
-          // 3. Rattrapage périodique des badges (filet si un événement a été manqué)
-          if (tick % UNREAD_TICKS === 0) {
+          if (now - lastUnreadPollAt >= UNREAD_INTERVAL_MS) {
+            lastUnreadPollAt = now;
             await pushUnreadCounts();
           }
 
-          // 4. Heartbeat (keep-alive proxies)
-          if (tick % HEARTBEAT_TICKS === 0) {
+          if (now - lastHeartbeatAt >= HEARTBEAT_INTERVAL_MS) {
+            lastHeartbeatAt = now;
             try {
               await sse.writeSSE({ data: String(Date.now()), event: "ping" });
             } catch {
@@ -240,13 +241,13 @@ export function registerRealtimeRoutes(app: Hono) {
             }
           }
         }
-      });
-    } finally {
-      openConnections.set(
-        key,
-        Math.max(0, (openConnections.get(key) || 1) - 1)
-      );
-    }
+      } finally {
+        openConnections.set(
+          key,
+          Math.max(0, (openConnections.get(key) || 1) - 1)
+        );
+      }
+    });
   };
 
   registerMulti(
@@ -260,7 +261,7 @@ export function registerRealtimeRoutes(app: Hono) {
     handleStream
   );
 
-  // Indicateur de frappe : le client l'émet (throttlé) pendant la saisie d'un DM
+  // Indicateur de frappe : ignoré sans écriture Postgres côté Val Town legacy.
   const handleTyping = async (c: any) => {
     try {
       const token = extractToken(c.req.raw);
@@ -270,28 +271,9 @@ export function registerRealtimeRoutes(app: Hono) {
 
       const body = await c.req.json().catch(() => ({}) as any);
       const partnerId = Number(body?.partner_id);
-      const typing = body?.typing !== false;
       if (!partnerId || Number.isNaN(partnerId) || partnerId === userId) {
         return c.json({ error: "Partenaire requis." }, 400);
       }
-
-      const sql = getDb();
-      let actor: any = {};
-      try {
-        const rows = await sql`
-          SELECT u.username, p.display_name
-          FROM users u LEFT JOIN profiles p ON p.user_id = u.id
-          WHERE u.id = ${userId} LIMIT 1
-        `;
-        actor = rows[0] || {};
-      } catch {}
-
-      await pushRealtimeEvent(partnerId, "dm_typing", {
-        display_name: actor.display_name || null,
-        typing,
-        user_id: userId,
-        username: actor.username || null,
-      });
 
       return c.json({ success: true });
     } catch (err: any) {

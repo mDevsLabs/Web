@@ -13,6 +13,8 @@ export interface ImageModel {
   features?: string[];
   id: string;
   name: string;
+  owned_by?: string;
+  provider?: string;
 }
 
 export interface GeneratedImage {

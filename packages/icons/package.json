@@ -1,9 +1,24 @@
 {
   "name": "@mdevs/icons",
-  "version": "0.9.5",
+  "version": "0.9.6",
   "description": "Minimal responsive 24px React SVG icons with Lucide attribution",
   "type": "module",
   "license": "MIT",
+  "author": "mDevsLabs <contact@mdevslabs.com>",
+  "homepage": "https://github.com/mDevsLabs/Web/tree/main/packages/icons#readme",
+  "bugs": {
+    "url": "https://github.com/mDevsLabs/Web/issues"
+  },
+  "keywords": [
+    "react",
+    "typescript",
+    "icons",
+    "svg",
+    "lucide",
+    "tabler",
+    "ui",
+    "mdevslabs"
+  ],
   "sideEffects": false,
   "engines": {
     "node": ">=18"
@@ -62,6 +77,16 @@
       "types": "./dist/icons/arrows/*.d.ts",
       "import": "./dist/icons/arrows/*.js",
       "require": "./dist/icons/arrows/*.cjs"
+    },
+    "./brands": {
+      "types": "./dist/icons/brands/index.d.ts",
+      "import": "./dist/icons/brands/index.js",
+      "require": "./dist/icons/brands/index.cjs"
+    },
+    "./brands/*": {
+      "types": "./dist/icons/brands/*.d.ts",
+      "import": "./dist/icons/brands/*.js",
+      "require": "./dist/icons/brands/*.cjs"
     },
     "./buildings": {
       "types": "./dist/icons/buildings/index.d.ts",

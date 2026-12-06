@@ -210,6 +210,16 @@ export function registerDMDirectRoutes(
       const partnerId = Number(isGroupKey ? rawKey.slice(6) : rawKey);
       const groupId = isGroupKey ? rawKey.slice(6) : null;
 
+      // Pagination historique : `before` (ISO) charge les messages plus anciens
+      // qu'un curseur, `limit` borne la page (1–100, défaut 50). Sans `before`,
+      // on renvoie la DERNIÈRE page (les plus récents) — le client défile vers le
+      // haut pour charger l'historique antérieur.
+      const beforeParam = c.req.query("before") || null;
+      const limitRaw = Number(c.req.query("limit"));
+      const limit = Number.isFinite(limitRaw)
+        ? Math.min(Math.max(Math.floor(limitRaw), 1), 100)
+        : 50;
+
       const sql = getDb();
       await ensureDMTables().catch(() => {});
       await publishScheduledDMs().catch(() => {});
@@ -241,10 +251,13 @@ export function registerDMDirectRoutes(
           LEFT JOIN users ru ON ru.id = r.sender_id
           WHERE m.conversation_id = ${groupId}::uuid
             AND NOT EXISTS (SELECT 1 FROM dm_hidden_messages h WHERE h.message_id = m.id AND h.user_id = ${userId})
-          ORDER BY m.created_at ASC
-          LIMIT 200
+            AND (${beforeParam}::timestamptz IS NULL OR m.created_at < ${beforeParam}::timestamptz)
+          ORDER BY m.created_at DESC
+          LIMIT ${limit}
         `;
         // Un nouveau membre récupère tout l'historique: aucune restriction de date.
+        // Ordre décroissant pour la pagination, puis ré-trié croissant pour l'affichage.
+        messages.reverse();
 
         try {
           const msgIds = messages.map((m: any) => m.id);
@@ -327,9 +340,12 @@ export function registerDMDirectRoutes(
         WHERE ((m.sender_id = ${userId} AND m.recipient_id = ${partnerId})
            OR (m.sender_id = ${partnerId} AND m.recipient_id = ${userId}))
           AND NOT EXISTS (SELECT 1 FROM dm_hidden_messages h WHERE h.message_id = m.id AND h.user_id = ${userId})
-        ORDER BY m.created_at ASC
-        LIMIT 100
+          AND (${beforeParam}::timestamptz IS NULL OR m.created_at < ${beforeParam}::timestamptz)
+        ORDER BY m.created_at DESC
+        LIMIT ${limit}
       `;
+      // Ordre décroissant pour la pagination, puis ré-trié croissant pour l'affichage.
+      messages.reverse();
 
       // Réactions emoji (table dm_reactions — ignorée silencieusement si absente)
       try {

@@ -8,7 +8,7 @@
  *
  * L'ordre d'affichage et la liste des modèles recommandés sont donc décidés
  * ici, en un seul endroit, et partagés par le sélecteur de l'hôte (chat,
- * agent, Wakies, création, réglages) et celui du Site officiel : deux listes
+ * agent, création, réglages) et celui du Site officiel : deux listes
  * qui divergeraient afficheraient des badges ou un ordre incohérents.
  *
  * Logique pure : aucun import serveur, aucun état.

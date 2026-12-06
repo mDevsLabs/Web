@@ -17,9 +17,18 @@ export class ApiMessagesService extends ApiUsersService {
   }
 
   public static async getMessages(
-    partnerId: string | number
+    partnerId: string | number,
+    before?: string | null
   ): Promise<{ messages: DirectMessage[]; pinned_messages?: DirectMessage[] }> {
-    return ApiServiceCore.cachedRequest(`/v1/dms/messages/${partnerId}`, 5000);
+    // `before` (ISO) = page d'historique plus ancienne. Sans curseur, on renvoie
+    // la dernière page (messages les plus récents).
+    const query = before
+      ? `?before=${encodeURIComponent(before)}&limit=50`
+      : "?limit=50";
+    return ApiServiceCore.cachedRequest(
+      `/v1/dms/messages/${partnerId}${query}`,
+      5000
+    );
   }
 
   public static async sendMessage(
@@ -316,9 +325,14 @@ export class ApiMessagesService extends ApiUsersService {
 
   public static async sendTyping(
     partnerId: string | number,
-    typing = true
+    typing = true,
+    conversationId?: string
   ): Promise<void> {
-    const payload = JSON.stringify({ partner_id: partnerId, typing });
+    const payload = JSON.stringify({
+      conversation_id: conversationId,
+      partner_id: partnerId,
+      typing,
+    });
     await ApiServiceCore.request("/v1/dms/typing", {
       body: payload,
       method: "POST",

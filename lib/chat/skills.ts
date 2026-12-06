@@ -59,7 +59,7 @@ import { getSkillById, trackSkillUsage } from "@/lib/db/queries";
  *     puis dans l'ordre de la sélection ; le premier qui dépasserait le
  *     budget est exclu (raison « budget épuisé »), et tous les suivants avec
  *     lui. Rien n'estۜ injecté en silence : chaque exclusion remonte à
- *     l'appelant pour être affichée (issues du tour Wakies).
+ *     l'appelant pour être affichée (issues d'un autre tour).
  */
 export const SKILL_CONTEXT_BUDGET = 64_000;
 export const SKILL_MAX_INSTRUCTIONS = 8000;

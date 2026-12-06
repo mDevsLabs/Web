@@ -87,8 +87,8 @@ export const NotificationsHapticsSection: React.FC<
           <span className="text-white font-semibold">
             Paramètres mAI → Notifications
           </span>
-          , avec celles de mAI et de Wakies. Le retour haptique et les
-          animations restent ici: ce sont des réglages de cet appareil.
+          , avec celles de mAI . Le retour haptique et les animations restent
+          ici: ce sont des réglages de cet appareil.
         </p>
 
         <DevicePermissionHint />

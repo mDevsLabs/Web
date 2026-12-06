@@ -24,7 +24,7 @@ import { blacklineSettings } from "@/lib/db/schema";
  *
  * Une ligne absente n'est pas une erreur : elle signifie « le compte n'a
  * encore rien enregistré », et le jeu utilisera ses réglages locaux. La
- * ligne est donc créée à la lecture, comme pour Wakies — un compte qui
+ * ligne est donc créée à la lecture, comme pour les autres réglages — un compte qui
  * arrive sur /blackline a une ligne même s'il n'a jamais touché aux
  * réglages.
  */

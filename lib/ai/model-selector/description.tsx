@@ -9,7 +9,7 @@
  * ce qui est illisible et masque le lien.
  *
  * On réutilise `streamdown`, le moteur déjà en place dans l'hôte (chat,
- * recherche, Wakies) : un seul moteur Markdown dans l'application, donc une
+ * recherche) : un seul moteur Markdown dans l'application, donc une
  * seule grammaire, un seul traitement des liens.
  *
  * Deux modes :

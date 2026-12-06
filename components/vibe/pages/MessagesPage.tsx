@@ -26,12 +26,18 @@ import {
 } from "@/components/vibe/messages/MessagesModals";
 import { useMessagesGroupAndModeration } from "@/components/vibe/messages/useMessagesGroupAndModeration";
 import { useMessagesItemActions } from "@/components/vibe/messages/useMessagesItemActions";
+import {
+  DEFAULT_IDLE_DELAY_MS,
+  useIdle,
+  usePageVisible,
+} from "@/hooks/use-idle";
 import { useAuth } from "@/lib/vibe/context/AuthContext";
 import {
   CHAT_BACKGROUND_THEMES,
   useTheme,
 } from "@/lib/vibe/context/ThemeContext";
 import { useMotionPrefs } from "@/lib/vibe/hooks/useMotionPrefs";
+import { useRealtimeConnected } from "@/lib/vibe/hooks/useRealtimeConnected";
 import { useSpeechRecognition } from "@/lib/vibe/hooks/useSpeechRecognition";
 import { ApiService, browserToDeepLCode } from "@/lib/vibe/services/api";
 import { haptics } from "@/lib/vibe/services/haptics";
@@ -77,6 +83,10 @@ export const MessagesPage: React.FC<{
     avatar_url?: string;
   } | null>(null);
   const [messages, setMessages] = useState<DirectMessage[]>([]);
+  // Scroll infini : chargement de l'historique plus ancien vers le haut.
+  const [isLoadingOlder, setIsLoadingOlder] = useState(false);
+  const [hasMoreMessages, setHasMoreMessages] = useState(true);
+  const loadingOlderRef = useRef(false);
   const [messageInput, setMessageInput] = useState("");
   // Texte brut du composeur riche (cap 3 000, mentions, envoi).
   const [messagePlain, setMessagePlain] = useState("");
@@ -402,6 +412,8 @@ export const MessagesPage: React.FC<{
         if (String(lastFetchPartnerRef.current) !== String(partnerId)) return;
         const msgs = res.messages || [];
         setMessages(msgs);
+        // Une page pleine (50) laisse supposer qu'il reste de l'historique.
+        setHasMoreMessages(msgs.length >= 50);
         setPinnedMessages(res.pinned_messages || []);
         // Restaure les traductions mémorisées côté serveur (dernière langue par message)
         const restored: Record<string, string> = {};
@@ -462,17 +474,82 @@ export const MessagesPage: React.FC<{
     [user]
   );
 
+  // Charge la page d'historique précédente (plus ancienne) et conserve la
+  // position de défilement pour éviter tout saut visuel.
+  const loadOlderMessages = useCallback(async () => {
+    if (!activePartnerId || loadingOlderRef.current || !hasMoreMessages) return;
+    const thread = threadRef.current;
+    const oldest = messages[0];
+    if (!thread || !oldest) {
+      setHasMoreMessages(false);
+      return;
+    }
+    loadingOlderRef.current = true;
+    setIsLoadingOlder(true);
+    const prevHeight = thread.scrollHeight;
+    const prevTop = thread.scrollTop;
+    try {
+      const res = await ApiService.getMessages(
+        activePartnerId,
+        String(oldest.created_at)
+      );
+      const older = res.messages || [];
+      if (older.length === 0) {
+        setHasMoreMessages(false);
+        return;
+      }
+      setMessages((prev) => [...older, ...prev]);
+      // Préfixage : on rétablit la position après l'ajout du DOM.
+      requestAnimationFrame(() => {
+        const el = threadRef.current;
+        if (el) el.scrollTop = prevTop + (el.scrollHeight - prevHeight);
+      });
+      if (older.length < 50) setHasMoreMessages(false);
+    } catch {
+      // Erreur silencieuse : l'utilisateur peut réessayer en remontant.
+    } finally {
+      loadingOlderRef.current = false;
+      setIsLoadingOlder(false);
+    }
+  }, [activePartnerId, hasMoreMessages, messages]);
+
+  const handleThreadScroll = useCallback(() => {
+    const el = threadRef.current;
+    if (!el) return;
+    // Déclenche le chargement quand on approche du haut du fil.
+    if (el.scrollTop < 120) loadOlderMessages();
+  }, [loadOlderMessages]);
+
+  const isVisible = usePageVisible();
+  const isIdle = useIdle(DEFAULT_IDLE_DELAY_MS);
+  const isRealtimeConnected = useRealtimeConnected();
+  const canPoll = isVisible && !isIdle && !isRealtimeConnected;
+  const wasActiveRef = useRef(isVisible && !isIdle);
+
   useEffect(() => {
     fetchConversations();
-    // Filet de sécurité : rafraîchissement léger toutes les 5 min.
-    // L'instantanéité est assurée par le flux SSE (RealtimeService).
+  }, [fetchConversations]);
+
+  useEffect(() => {
+    const active = isVisible && !isIdle;
+    if (!wasActiveRef.current && active) {
+      if (activePartnerId) fetchMessages(activePartnerId);
+      fetchConversations();
+    }
+    wasActiveRef.current = active;
+  }, [isVisible, isIdle, activePartnerId, fetchConversations, fetchMessages]);
+
+  useEffect(() => {
+    // Filet de sécurité coupé dès que RealtimeService (SSE) est connecté,
+    // que l'onglet est masqué ou que l'utilisateur est inactif (> 10 min).
+    if (!canPoll) return;
     const timer = setInterval(() => {
       if (document.hidden) return;
       if (activePartnerId) fetchMessages(activePartnerId);
       fetchConversations();
     }, 300_000);
     return () => clearInterval(timer);
-  }, [activePartnerId, fetchConversations, fetchMessages]);
+  }, [canPoll, activePartnerId, fetchConversations, fetchMessages]);
 
   // ── Temps réel (SSE) : nouveaux messages + indicateur de frappe ──
   useEffect(() => {
@@ -493,7 +570,7 @@ export const MessagesPage: React.FC<{
           setMessages((prev) => {
             if (prev.some((m) => String(m.id) === String(payload.id)))
               return prev;
-            return [...prev, payload as DirectMessage];
+            return [...prev, payload as unknown as DirectMessage];
           });
           // Marque lu côté serveur + purge les caches DM (rattrapage silencieux)
           ApiService.invalidateCache(`/dms/messages/${activePartnerId}`);
@@ -504,9 +581,11 @@ export const MessagesPage: React.FC<{
           // Les clés serveur sont en minuscules : comparer sans tenir compte de la casse
           const autoTranslateKey = (autoTranslateLang || "").toLowerCase();
           const hasStoredTranslation = autoTranslateKey
-            ? Object.keys((payload as any).translations || {}).some(
-                (k) => k.toLowerCase() === autoTranslateKey
-              )
+            ? Object.keys(
+                payload.translations && typeof payload.translations === "object"
+                  ? (payload.translations as Record<string, unknown>)
+                  : {}
+              ).some((k) => k.toLowerCase() === autoTranslateKey)
             : false;
           if (autoTranslateLang && !hasStoredTranslation) {
             const plain = htmlToPlainText(String(payload.content || ""));
@@ -516,7 +595,7 @@ export const MessagesPage: React.FC<{
                   if (tr?.translation) {
                     setTranslations((prev) => ({
                       ...prev,
-                      [payload.id]: tr.translation,
+                      [String(payload.id)]: tr.translation,
                     }));
                     ApiService.saveMessageTranslation(
                       String(payload.id),
@@ -543,8 +622,14 @@ export const MessagesPage: React.FC<{
             String(m.id) === String(payload.id)
               ? {
                   ...m,
-                  content: payload.content,
-                  edited_at: payload.edited_at || new Date().toISOString(),
+                  content:
+                    typeof payload.content === "string"
+                      ? payload.content
+                      : m.content,
+                  edited_at:
+                    typeof payload.edited_at === "string"
+                      ? payload.edited_at
+                      : new Date().toISOString(),
                   is_edited: true,
                 }
               : m
@@ -579,7 +664,10 @@ export const MessagesPage: React.FC<{
       } else if (type === "dm_typing" && payload) {
         const fromActivePartner =
           activePartnerId !== null &&
-          String(payload.user_id) === String(activePartnerId);
+          (String(payload.user_id) === String(activePartnerId) ||
+            (isGroupConv &&
+              payload.conversation_id &&
+              String(payload.conversation_id) === String(activePartnerId)));
         if (!fromActivePartner) return;
         if (typingHideTimeoutRef.current)
           clearTimeout(typingHideTimeoutRef.current);
@@ -1027,12 +1115,15 @@ export const MessagesPage: React.FC<{
   /** Heartbeat « en train d'écrire » : throttlé à 2,5 s pendant la saisie. */
   const notifyTyping = () => {
     if (!activePartnerId || activePartnerBlocked) return;
-    // L'indicateur de frappe n'existe qu'en 1-à-1 (partner_id numérique)
-    if (isGroupConv) return;
     const now = Date.now();
     if (now - lastTypingSentRef.current > 2500) {
       lastTypingSentRef.current = now;
-      ApiService.sendTyping(activePartnerId, true).catch(() => {});
+      // Groupe : on diffuse via conversation_id "group:<uuid>".
+      ApiService.sendTyping(
+        activePartnerId,
+        true,
+        isGroupConv ? String(activePartnerId) : undefined
+      ).catch(() => {});
     }
   };
 
@@ -1151,7 +1242,11 @@ export const MessagesPage: React.FC<{
 
     // Cesse l'indicateur de frappe dès l'envoi
     lastTypingSentRef.current = 0;
-    ApiService.sendTyping(activePartnerId, false).catch(() => {});
+    ApiService.sendTyping(
+      activePartnerId,
+      false,
+      isGroupConv ? String(activePartnerId) : undefined
+    ).catch(() => {});
 
     if (isListening) {
       stopListening();
@@ -1457,6 +1552,7 @@ export const MessagesPage: React.FC<{
             {/* Fil de messages */}
             <div
               className="vibe-chat-thread relative flex-1 p-4 space-y-3 overflow-y-auto"
+              onScroll={handleThreadScroll}
               ref={threadRef}
               style={{
                 background:
@@ -1525,6 +1621,12 @@ export const MessagesPage: React.FC<{
                   </div>
                 );
               })()}
+
+              {isLoadingOlder && (
+                <p className="text-center text-[11px] text-zinc-500 py-2">
+                  Chargement de l&apos;historique…
+                </p>
+              )}
 
               {messages.map((m) => (
                 <MessageItem

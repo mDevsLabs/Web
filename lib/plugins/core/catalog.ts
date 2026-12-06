@@ -50,7 +50,7 @@ export function getPluginToolIdsByEffect(
 
 /**
  * Outils de LECTURE des plugins donnés : la seule liste qu'un canal non-Agent
- * (Chat, Wakies, planification) a le droit d'annoncer au modèle.
+ * (Chat, planification) a le droit d'annoncer au modèle.
  */
 export function getReadToolIdsForPluginIds(pluginIds: string[]): string[] {
   const allowed = new Set(pluginIds);

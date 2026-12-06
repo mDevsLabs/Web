@@ -13,11 +13,12 @@ import {
 import { isMaintenanceBypassValid } from "./lib/maintenance/maintenance-bypass";
 import {
   estExempteDeMaintenance,
+  estExempteLectureMaintenance,
+  estPageMaintenance,
   MESSAGE_MAINTENANCE_API,
 } from "./lib/maintenance/maintenance-policy";
-import { getActiveMaintenance } from "./lib/maintenance/maintenance-service";
+import { getMaintenanceState } from "./lib/maintenance/maintenance-service";
 import { estRouteApiAutonome } from "./lib/security/proxy-policy";
-import { estPagePartageWakie } from "./lib/wakies/shared/sharing";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -27,37 +28,36 @@ export async function proxy(request: NextRequest) {
     return new Response("pong", { status: 200 });
   }
 
-  // BotID (Vercel) : le script de vérification du SDK client est servi sous ce
-  // préfixe fixe via les rewrites `beforeFiles` de withBotId. Le middleware
-  // s'exécutant AVANT les rewrites, toute interception ici (redirect /login)
-  // casse le chargement du script et fait rejeter les Server Actions protégées
-  // (POST /login, /register) avant même l'appel à l'API.
-  // Vérifié AVANT la lecture de maintenance pour ne pas réveiller Neon.
-  const BOTID_PREFIX = "/149e9513-01fa-4fb0-aad4-566afd725d1b/";
-  if (
-    pathname.startsWith(BOTID_PREFIX) ||
-    pathname.startsWith(`${base}${BOTID_PREFIX}`)
-  ) {
+  // Exemptions avant toute lecture de maintenance (NEON) :
+  // /ping, script client BotID, routes CRON, /api/app-version, /api/health
+  // et assets statiques visuels. Ainsi un appel anonyme ou un cron refusé
+  // ne réveille jamais Postgres avant que la route ne vérifie son secret.
+  if (estExempteLectureMaintenance(pathname, base)) {
     return NextResponse.next();
   }
 
-  // Fichiers statiques visuels déjà exemptés de maintenance : inutile de lire Neon.
+  // Robot déjà classifié par BotID en bordure Vercel : refus immédiat sans
+  // consulter la maintenance ni réveiller Neon.
   if (
-    !pathname.startsWith("/api/") &&
-    !pathname.startsWith(`${base}/api/`) &&
-    /\.(?:png|jpg|jpeg|gif|webp|svg|ico|woff2?|ttf|eot)$/i.test(pathname)
+    process.env.VERCEL === "1" &&
+    request.headers.get("x-is-human") === "false"
   ) {
-    return NextResponse.next();
+    return NextResponse.json(
+      {
+        code: "access_denied",
+        message: DEFAULT_MESSAGES_FR.access_denied,
+        status: API_ERROR_STATUS.access_denied,
+      },
+      { status: API_ERROR_STATUS.access_denied }
+    );
   }
 
   // ─────────────────────────────────────────────
   // 🔒 VÉRIFICATION DE LA PÉRIODE DE MAINTENANCE
   // ─────────────────────────────────────────────
-  const isMaintenancePage =
-    pathname === "/maintenance" ||
-    (base !== "" && pathname === `${base}/maintenance`);
+  const isMaintenancePage = estPageMaintenance(pathname, base);
 
-  const activeMaintenance = await getActiveMaintenance();
+  const activeMaintenance = await getMaintenanceState();
 
   if (activeMaintenance) {
     const bypassToken = request.cookies.get(
@@ -108,12 +108,16 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(`${base}/`, request.url));
   }
 
-  if (pathname === "/changelog") {
+  // La page de maintenance est exemptée du blocage ci-dessus : une fois atteinte
+  // pendant une maintenance active, elle doit être rendue SANS traverser la garde
+  // d'authentification. Sinon un visiteur non connecté est redirigé vers
+  // /site?connexion=1 (non exempté), qui le renvoie aussitôt vers /maintenance —
+  // une boucle de redirections (« vous a redirigé à de trop nombreuses reprises »).
+  if (isMaintenancePage) {
     return NextResponse.next();
   }
 
-  // Seule la fiche publiée est publique ; l’espace de travail et ses API gardent leur garde.
-  if (estPagePartageWakie(pathname, process.env.NEXT_PUBLIC_BASE_PATH ?? "")) {
+  if (pathname === "/changelog") {
     return NextResponse.next();
   }
 

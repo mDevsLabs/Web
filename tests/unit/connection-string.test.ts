@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   resolveDatabaseUrl,
   sanitizeConnectionString,
+  withPooler,
 } from "@/lib/db/connection-string";
 
 describe("sanitizeConnectionString", () => {
@@ -71,5 +72,26 @@ describe("resolveDatabaseUrl", () => {
     expect(resolveDatabaseUrl({})).toBeNull();
     expect(resolveDatabaseUrl({ DATABASE_URL: '""' })).toBeNull();
     expect(resolveDatabaseUrl({ DATABASE_URL: "   " })).toBeNull();
+  });
+});
+
+describe("withPooler", () => {
+  it("ajoute -pooler sur une URL Neon directe avec région", () => {
+    expect(
+      withPooler(
+        "postgresql://user:pass@ep-old-fog.eu-central-1.aws.neon.tech/neondb?sslmode=require"
+      )
+    ).toBe(
+      "postgresql://user:pass@ep-old-fog-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require"
+    );
+  });
+
+  it("ne duplique pas -pooler si déjà présent et laisse les URL non-Neon intactes", () => {
+    const pooled =
+      "postgresql://user:pass@ep-old-fog-pooler.aws.neon.tech/neondb?sslmode=require";
+    expect(withPooler(pooled)).toBe(pooled);
+    expect(withPooler("postgresql://user:pass@localhost:5432/db")).toBe(
+      "postgresql://user:pass@localhost:5432/db"
+    );
   });
 });

@@ -6,7 +6,7 @@ import { SWRConfig } from "swr";
  * Configuration SWR globale de l'application.
  *
  * `revalidateOnFocus: false` — un simple retour d'onglet déclenchait une rafale
- * de requêtes Neon (Wakies = 8 SELECT, projets = N+1, quizzly, flags…). La
+ * de requêtes Neon (projets = N+1, quizzly, flags…). La
  * fraîcheur est portée par les relèves lentes (> 5 min, au-delà de l'auto-suspend
  * Neon) et par les mutations explicites, pas par le focus.
  *

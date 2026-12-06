@@ -6,6 +6,7 @@ import {
   MODELS_DEV_IDS,
   resolveLogoSource,
 } from "@/lib/ai/model-selector/logo-map";
+import { resolveProviderKey } from "@/lib/ai/model-selector/provider";
 
 const DOSSIER = join(process.cwd(), "public/models");
 
@@ -93,6 +94,27 @@ describe("catalogue des logos de modèles", () => {
     expect(MODELS_DEV_IDS.qwen).toBe("alibaba");
     expect(MODELS_DEV_IDS["meta-llama"]).toBe("meta");
     expect(MODELS_DEV_IDS.bytedance).toBe("volcengine");
+  });
+
+  it("associe le logo Black Forest Labs aux modèles d'images Flux dans Création", () => {
+    const fluxModels = [
+      { id: "black-forest-labs/flux-1.1-pro", name: "Flux 1.1 Pro" },
+      {
+        id: "custom/flux-2-pro",
+        name: "Flux 2 Pro",
+        provider: "custom",
+      },
+      {
+        id: "flux-dev",
+        name: "Flux Dev",
+        owned_by: "cometapi",
+      },
+    ];
+    for (const model of fluxModels) {
+      const key = resolveProviderKey(model);
+      expect(key).toBe("black-forest-labs");
+      expect(resolveLogoSource(key).src).toBe("/models/black-forest-labs.svg");
+    }
   });
 });
 

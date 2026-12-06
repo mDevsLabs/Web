@@ -3,6 +3,7 @@ import { z } from "zod";
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
+import { planifierReveil } from "@/lib/cron/schedule";
 import {
   createScheduledMessage,
   getScheduledMessagesByUserId,
@@ -147,6 +148,13 @@ export async function POST(request: Request) {
       title: parsed.title,
       toolMode: parsed.toolMode,
       userId,
+    });
+
+    await planifierReveil({
+      deduplicationId: `planning-${created.id}-${scheduledDate.getTime()}`,
+      echeance: scheduledDate,
+      payload: { scheduledMessageId: created.id },
+      route: "/api/cron/planning",
     });
 
     return NextResponse.json(created, { status: 201 });

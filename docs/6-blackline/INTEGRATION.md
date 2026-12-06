@@ -111,7 +111,7 @@ est le point d'accès unique. L'application autonome monte le jeu sur `<html>`
 `components/blackline/blackline.css` est produite par
 `scripts/build-blackline-css.mjs`, qui lit le CSS du build Vite et le
 **re-ancre** sous `.blackline-root` — la même mécanique que
-`scripts/build-vibe-css.mjs` et `scripts/build-wakies-css.mjs`.
+`scripts/build-vibe-css.mjs`.
 
 Deux transformations vont au-delà du ré-ancrage :
 

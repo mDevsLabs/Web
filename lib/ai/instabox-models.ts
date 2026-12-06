@@ -13,7 +13,7 @@ import {
 } from "@/lib/ai/instabox-client";
 import type { ChatModel } from "@/lib/ai/models";
 import { maiModelsList } from "@/lib/site/mai-models";
-import type { SqlClient, StoredModel } from "@/openrouter-models";
+import type { StoredModel } from "@/openrouter-models";
 import { effectiveModel, isPublicChatModel } from "@/openrouter-models";
 
 /**
@@ -44,7 +44,6 @@ type CachedList = {
 
 let cachedList: CachedList | null = null;
 let inFlightList: Promise<InstaboxRawModel[] | null> | null = null;
-let lastDbSyncSignature: string | null = null;
 
 // Index insensible à la casse -> identifiant exact exposé par Instabox.
 const registeredInstaboxIds = new Map<string, string>();
@@ -83,7 +82,6 @@ export function resolveRegisteredInstaboxModelId(
 export function resetInstaboxCatalogCache(): void {
   cachedList = null;
   inFlightList = null;
-  lastDbSyncSignature = null;
   registeredInstaboxIds.clear();
 }
 
@@ -133,7 +131,6 @@ export async function fetchLiveInstaboxModels(options?: {
         });
       }
 
-      registerInstaboxModelIds(models.map((m) => m.id));
       cachedList = {
         expiresAt: Date.now() + INSTABOX_CATALOG_TTL_MS,
         models,
@@ -269,116 +266,38 @@ export function buildInstaboxChatModel(params: {
 
 /**
  * Construit le catalogue Instabox à partir de la réponse live `/v1/models`,
- * enrichi avec les lignes Neon et `maiModelsList`.
+ * filtré strictement aux modèles actifs et publics enregistrés en base
+ * (`openrouter_models`). Les modèles Ollama X exposés par le serveur mais
+ * absents de la base sont ignorés et ne sont jamais injectés ni insérés.
  * Retourne `null` si le serveur Instabox n'a pas pu être interrogé.
  */
 export async function resolveLiveInstaboxChatModels(params?: {
   byId?: Map<string, StoredModel>;
   client?: OpenAI;
-  sql?: SqlClient;
 }): Promise<ChatModel[] | null> {
   const live = await fetchLiveInstaboxModels({ client: params?.client });
   if (!live) {
     return null;
   }
 
-  const byId = params?.byId ?? new Map<string, StoredModel>();
+  const byId = params?.byId;
+  if (!byId || byId.size === 0) {
+    return [];
+  }
+
   const models: ChatModel[] = [];
 
   for (const raw of live) {
     const stored = findStoredModelCaseInsensitive(byId, raw.id);
-    if (stored && !stored.isActive) {
-      continue;
-    }
-    if (
-      stored &&
-      stored.fournisseur === "openrouter" &&
-      !isPublicChatModel(stored)
-    ) {
+    if (!stored?.isActive || !isPublicChatModel(stored)) {
       continue;
     }
     models.push(buildInstaboxChatModel({ raw, stored }));
   }
 
-  if (params?.sql) {
-    void syncLiveInstaboxRowsToDb(params.sql, models, live).catch(
-      () => undefined
-    );
+  if (models.length > 0) {
+    registerInstaboxModelIds(models.map((m) => m.id));
   }
 
   return models;
-}
-
-async function syncLiveInstaboxRowsToDb(
-  sql: SqlClient,
-  models: ChatModel[],
-  rawList: InstaboxRawModel[]
-): Promise<void> {
-  const signature = models
-    .map((m) => m.id)
-    .sort()
-    .join("|");
-  if (signature === lastDbSyncSignature) {
-    return;
-  }
-  lastDbSyncSignature = signature;
-
-  const rawById = new Map(rawList.map((r) => [r.id, r]));
-  const activeIds = new Set(rawList.map((r) => r.id));
-
-  for (const model of models) {
-    const raw = rawById.get(model.id);
-    const created =
-      raw?.created && raw.created > 0
-        ? raw.created
-        : Math.floor(Date.now() / 1000);
-    await sql`
-      INSERT INTO public.openrouter_models (
-        id, provider, name, description, created, context_length, max_output_tokens,
-        architecture, pricing, supported_parameters, upstream, overrides,
-        "isActive", is_available, last_seen_at, updated_at, type, fournisseur
-      )
-      VALUES (
-        ${model.id},
-        ${model.provider || "mdevslabs"},
-        ${model.name},
-        ${model.description},
-        ${created},
-        ${model.maxContext ?? 128_000},
-        ${model.maxOutput ?? 16_384},
-        ${JSON.stringify(model.architecture ?? {})}::jsonb,
-        '{}'::jsonb,
-        ${JSON.stringify(model.supported_parameters ?? [])}::jsonb,
-        ${JSON.stringify({
-          id: model.id,
-          object: "model",
-          owned_by: raw?.owned_by ?? "mDevsLabs",
-          ...(model.reasoning ? { reasoning: model.reasoning } : {}),
-        })}::jsonb,
-        '{}'::jsonb,
-        TRUE,
-        TRUE,
-        now(),
-        now(),
-        'chat',
-        ${INSTABOX_FOURNISSEUR}
-      )
-      ON CONFLICT (id) DO UPDATE SET
-        is_available = TRUE,
-        last_seen_at = now(),
-        updated_at = now(),
-        fournisseur = ${INSTABOX_FOURNISSEUR}
-    `;
-  }
-
-  if (activeIds.size > 0) {
-    const idArray = Array.from(activeIds);
-    await sql`
-      UPDATE public.openrouter_models
-      SET is_available = FALSE, updated_at = now()
-      WHERE fournisseur = ${INSTABOX_FOURNISSEUR}
-        AND is_available = TRUE
-        AND NOT (id = ANY(${idArray}::text[]))
-    `;
-  }
 }

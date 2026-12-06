@@ -178,7 +178,7 @@ export const SUPPORT_GUIDES = [
   {
     category: "apps",
     description:
-      "Découvrir les projets de l'écosystème mAI (Web, Pulse, CLI, Coder, Wakies).",
+      "Découvrir les projets de l'écosystème mAI (Web, Pulse, CLI, Coder, Vibe).",
     href: "/projects",
     id: "apps-ecosystem",
     keywords: ["web", "pulse", "coder", "écosystème"],

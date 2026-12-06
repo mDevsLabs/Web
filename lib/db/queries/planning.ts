@@ -10,7 +10,7 @@ import {
   type ScheduledMessage,
   scheduledMessage,
 } from "../schema";
-import { getDb } from "./connection";
+import { getDb, getHttpDb } from "./connection";
 
 // ============================================================================
 // Planification (ScheduledMessage)
@@ -77,7 +77,8 @@ export async function getScheduledMessagesByUserId(params: {
   userId: string;
   status?: string;
 }): Promise<ScheduledMessage[]> {
-  const database = await getDb();
+  // Lecture HTTP sans connexion TCP persistante (route serverless isolée).
+  const database = getHttpDb();
   const conditions = [eq(scheduledMessage.userId, params.userId)];
   if (params.status && params.status !== "all") {
     conditions.push(eq(scheduledMessage.status, params.status as any));
@@ -93,7 +94,8 @@ export async function getScheduledMessageById(params: {
   id: string;
   userId?: string;
 }): Promise<ScheduledMessage | null> {
-  const database = await getDb();
+  // Lecture HTTP sans connexion TCP persistante (route serverless isolée).
+  const database = getHttpDb();
   const conditions = [eq(scheduledMessage.id, params.id)];
   if (params.userId) {
     conditions.push(eq(scheduledMessage.userId, params.userId));

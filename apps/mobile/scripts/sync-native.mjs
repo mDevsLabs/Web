@@ -119,7 +119,6 @@ public class QuizzlyWidgetProvider extends AppWidgetProvider {
       view.setTextViewText(R.id.widget_xp, score.optInt("xp", 0) + " XP · " + score.optInt("weeklyXp", 0) + " cette semaine");
       view.setTextViewText(R.id.widget_streak, "Série " + score.optInt("streakCount", 0) + " jours");
       setRoute(context, view, R.id.widget_root, "/quizzly");
-      setRoute(context, view, R.id.widget_wakies, "/wakies");
       setRoute(context, view, R.id.widget_vibe, "/vibe");
       setRoute(context, view, R.id.widget_quizzly, "/quizzly");
       manager.updateAppWidget(id, view);
@@ -143,7 +142,6 @@ public class QuizzlyWidgetProvider extends AppWidgetProvider {
   <TextView android:id="@+id/widget_xp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 XP · 0 cette semaine" android:textColor="#dddddd" android:textSize="13sp" />
   <TextView android:id="@+id/widget_streak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="Série 0 jours" android:textColor="#dddddd" android:textSize="13sp" />
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-    <TextView android:id="@+id/widget_wakies" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:gravity="center" android:text="Wakies" android:textColor="#ffffff" android:background="#303030" />
     <TextView android:id="@+id/widget_vibe" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginStart="6dp" android:layout_weight="1" android:gravity="center" android:text="Vibe" android:textColor="#ffffff" android:background="#303030" />
     <TextView android:id="@+id/widget_quizzly" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginStart="6dp" android:layout_weight="1" android:gravity="center" android:text="Quizzly" android:textColor="#ffffff" android:background="#303030" />
   </LinearLayout>
@@ -232,7 +230,6 @@ enum DestinationMAI: String, AppEnum {
     case vibe = "/vibe"
     case vibeMessages = "/vibe/messages"
     case vibeProfile = "/vibe/profile"
-    case wakies = "/wakies"
     case quizzly = "/quizzly"
     case quizzlyApprentissage = "/quizzly/apprentissage"
     case quizzlyLigues = "/quizzly/ligues"
@@ -252,7 +249,6 @@ enum DestinationMAI: String, AppEnum {
         .vibe: "Fil Vibe",
         .vibeMessages: "Messages Vibe",
         .vibeProfile: "Profil Vibe",
-        .wakies: "Accueil Wakies",
         .quizzly: "Scores Quizzly",
         .quizzlyApprentissage: "Apprendre Quizzly",
         .quizzlyLigues: "Ligues Quizzly",
@@ -393,4 +389,6 @@ import WebKit`
   }
 }
 
-console.log("Configuration native des 10 raccourcis mAI (App Intents iOS, Shortcuts Android, widget Quizzly) terminée.");
+console.log(
+  `Configuration native des ${raccourcis.length} raccourcis mAI (App Intents iOS, Shortcuts Android, widget Quizzly) terminée.`
+);

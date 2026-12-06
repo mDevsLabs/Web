@@ -16,18 +16,10 @@
  */
 import "server-only";
 import { type NeonQueryFunction, neon } from "@neondatabase/serverless";
-import { resolveDatabaseUrl } from "@/lib/db/connection-string";
+import { resolveDatabaseUrl, withPooler } from "@/lib/db/connection-string";
 
 let cached: NeonQueryFunction<false, false> | null = null;
 let lastUrl: string | null = null;
-
-/** Bascule sur le pooler Neon (-pooler), exactement comme le backend. */
-function withPooler(rawUrl: string): string {
-  if (rawUrl.includes(".neon.tech") && !rawUrl.includes("-pooler")) {
-    return rawUrl.replace(/@([^:]+)(\.neon\.tech)/, "@$1-pooler$2");
-  }
-  return rawUrl;
-}
 
 /**
  * Client HTTP Neon, ou `null` si aucune URL de connexion n'est configurée.

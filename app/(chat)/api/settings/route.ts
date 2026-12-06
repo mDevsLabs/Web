@@ -13,7 +13,7 @@ import {
   logError,
   normalizeUpstreamError,
 } from "@/lib/api/error-response";
-import { requireUser } from "@/lib/auth/require-user";
+import { requireSensitiveUser } from "@/lib/auth/require-user";
 import {
   getMaiSessionToken,
   getMaiUser,
@@ -325,7 +325,7 @@ export async function POST(req: NextRequest) {
         });
       }
 
-      const auth = await requireUser(token);
+      const auth = await requireSensitiveUser(token);
       if (!auth) {
         return errorResponse("auth_required", { message: "Non authentifié." });
       }
@@ -362,7 +362,7 @@ export async function POST(req: NextRequest) {
   // Cas 1 : Téléversement d'avatar (Multipart)
   if (contentType.includes("multipart/form-data")) {
     try {
-      const auth = await requireUser(token);
+      const auth = await requireSensitiveUser(token);
       if (!auth) {
         return errorResponse("auth_required", { message: "Non authentifié." });
       }
@@ -443,7 +443,7 @@ export async function POST(req: NextRequest) {
     // Confirmation du changement d'e-mail : session vérifiée d'abord, puis code
     // OTP consommé et adresse appliquée au compte de la session uniquement.
     if (body.action === "verify_new_email") {
-      const emailAuth = await requireUser(token);
+      const emailAuth = await requireSensitiveUser(token);
       if (!emailAuth) {
         return errorResponse("auth_required", { message: "Non authentifié." });
       }
@@ -462,7 +462,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ email: confirmation.email, success: true });
     }
 
-    const auth = await requireUser(token);
+    const auth = await requireSensitiveUser(token);
     if (!auth) {
       return errorResponse("auth_required", { message: "Non authentifié." });
     }

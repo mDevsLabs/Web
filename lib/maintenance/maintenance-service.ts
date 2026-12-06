@@ -1,4 +1,6 @@
 import { type NeonQueryFunction, neon } from "@neondatabase/serverless";
+import { getRedisClient } from "@/lib/cache/redis-client";
+import { resolveDatabaseUrl, withPooler } from "@/lib/db/connection-string";
 import { generateMaintenanceAccessCode } from "./maintenance-bypass";
 import type {
   CreateMaintenanceInput,
@@ -7,28 +9,37 @@ import type {
   MaintenanceStatusResponse,
 } from "./types";
 
+const EDGE_CONFIG_MAINTENANCE_KEY = "maintenance";
+const REDIS_MAINTENANCE_KEY = "maintenance";
+
 let cachedMaintenance: {
   value: MaintenanceRecord | null;
   expiresAt: number;
 } | null = null;
 /**
  * Le cache était de 5 s : le proxy interrogeait Neon en quasi-permanence dès
- * qu'il y avait du trafic, ce qui empêchait le compute de s'endormir. Une
- * minute réduit ce bruit d'un facteur 12 sans rendre une maintenance
- * d'urgence invisible plus longtemps qu'une minute sur les instances qui ne
- * l'ont pas créée (celle qui la crée vide son cache immédiatement).
+ * qu'il y avait du trafic, ce qui empêchait le compute de s'endormir. Cinq
+ * minutes (300 000 ms) réduisent ce bruit d'un facteur 60 sans rendre une
+ * maintenance d'urgence invisible plus longtemps sur les instances qui ne
+ * l'ont pas créée (celle qui la crée vide son cache immédiatement et écrit dans
+ * Edge Config).
  */
 const CACHE_TTL_MS = 300_000;
 
 let cachedClient: NeonQueryFunction<false, false> | null = null;
+let cachedClientUrl: string | null = null;
 
 function getDbClient() {
-  const dbUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
-  if (!dbUrl) {
+  const rawUrl = resolveDatabaseUrl();
+  if (!rawUrl) {
     return null;
   }
+  const pooledUrl = withPooler(rawUrl);
   // Un client par requête créait un pool éphémère à chaque appel du proxy.
-  cachedClient ??= neon<false, false>(dbUrl);
+  if (!cachedClient || cachedClientUrl !== pooledUrl) {
+    cachedClient = neon<false, false>(pooledUrl);
+    cachedClientUrl = pooledUrl;
+  }
   return cachedClient;
 }
 
@@ -37,6 +48,95 @@ function getDbClient() {
  */
 export function clearMaintenanceCache(): void {
   cachedMaintenance = null;
+}
+
+type MaintenanceDbRow = {
+  accessCode?: unknown;
+  createdAt?: unknown;
+  description?: unknown;
+  endAt?: unknown;
+  id?: unknown;
+  isActive?: unknown;
+  name?: unknown;
+  startAt?: unknown;
+  updatedAt?: unknown;
+};
+
+function toMaintenanceRecord(raw: unknown): MaintenanceRecord | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return null;
+  }
+  const row = raw as MaintenanceDbRow;
+  if (
+    typeof row.id !== "string" ||
+    typeof row.name !== "string" ||
+    !row.startAt ||
+    !row.endAt
+  ) {
+    return null;
+  }
+  const startDate = new Date(String(row.startAt));
+  const endDate = new Date(String(row.endAt));
+  if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) {
+    return null;
+  }
+  return {
+    accessCode: String(row.accessCode ?? ""),
+    createdAt: row.createdAt
+      ? new Date(String(row.createdAt)).toISOString()
+      : startDate.toISOString(),
+    description: String(row.description ?? ""),
+    endAt: endDate.toISOString(),
+    id: String(row.id),
+    isActive: Boolean(row.isActive),
+    name: String(row.name),
+    startAt: startDate.toISOString(),
+    updatedAt: row.updatedAt
+      ? new Date(String(row.updatedAt)).toISOString()
+      : startDate.toISOString(),
+  };
+}
+
+function cacheMaintenanceDecision(
+  record: MaintenanceRecord | null,
+  nowMs: number
+): MaintenanceRecord | null {
+  if (!record) {
+    cachedMaintenance = {
+      expiresAt: nowMs + CACHE_TTL_MS,
+      value: null,
+    };
+    return null;
+  }
+
+  const phase = resolveMaintenancePhase(record, new Date(nowMs));
+  if (phase === "in_progress") {
+    cachedMaintenance = {
+      expiresAt: Math.min(
+        nowMs + CACHE_TTL_MS,
+        new Date(record.endAt).getTime()
+      ),
+      value: record,
+    };
+    return record;
+  }
+
+  if (phase === "scheduled") {
+    cachedMaintenance = {
+      expiresAt: Math.min(
+        nowMs + CACHE_TTL_MS,
+        new Date(record.startAt).getTime()
+      ),
+      value: null,
+    };
+    return null;
+  }
+
+  cachedMaintenance = {
+    expiresAt: nowMs + CACHE_TTL_MS,
+    value: null,
+  };
+  return null;
 }
 
 /**
@@ -66,28 +166,42 @@ export function resolveMaintenancePhase(
   return "completed";
 }
 
-/**
- * Récupère la maintenance active en cours (isActive=true et startAt <= NOW() < endAt).
- * Utilise un cache mémoire d'une minute pour ne pas réveiller Neon à chaque requête.
- */
-export async function getActiveMaintenance(
-  forceRefresh = false
-): Promise<MaintenanceRecord | null> {
-  if (
-    process.env.MAINTENANCE_ENABLED === "false" ||
-    process.env.MAINTENANCE_ENABLED === "0"
-  ) {
+async function readMaintenanceFromEdgeConfig(): Promise<MaintenanceRecord | null> {
+  try {
+    const { get } = await import("@vercel/edge-config");
+    const raw = await get<unknown>(EDGE_CONFIG_MAINTENANCE_KEY);
+    return toMaintenanceRecord(raw);
+  } catch (error) {
+    console.warn(
+      "[maintenance] Lecture Edge Config impossible :",
+      error instanceof Error ? error.message : String(error)
+    );
     return null;
   }
-  const nowMs = Date.now();
-  if (
-    !forceRefresh &&
-    cachedMaintenance &&
-    nowMs < cachedMaintenance.expiresAt
-  ) {
-    return cachedMaintenance.value;
-  }
+}
 
+async function readMaintenanceFromRedis(): Promise<MaintenanceRecord | null> {
+  try {
+    const client = await getRedisClient();
+    if (!client) {
+      return null;
+    }
+    const raw = await client.get(REDIS_MAINTENANCE_KEY);
+    if (!raw) {
+      return null;
+    }
+    const parsed: unknown = JSON.parse(raw);
+    return toMaintenanceRecord(parsed);
+  } catch (error) {
+    console.warn(
+      "[maintenance] Lecture Redis impossible :",
+      error instanceof Error ? error.message : String(error)
+    );
+    return null;
+  }
+}
+
+async function readMaintenanceFromDb(): Promise<MaintenanceRecord | null> {
   const sql = getDbClient();
   if (!sql) {
     return null;
@@ -95,7 +209,7 @@ export async function getActiveMaintenance(
 
   try {
     const rows = (await sql`
-      SELECT 
+      SELECT
         "id",
         "name",
         "description",
@@ -111,34 +225,13 @@ export async function getActiveMaintenance(
         AND "endAt" > NOW()
       ORDER BY "endAt" DESC
       LIMIT 1;
-    `) as unknown as any[];
+    `) as unknown as MaintenanceDbRow[];
 
     if (!rows || rows.length === 0) {
-      cachedMaintenance = {
-        expiresAt: nowMs + CACHE_TTL_MS,
-        value: null,
-      };
       return null;
     }
 
-    const row = rows[0];
-    const record: MaintenanceRecord = {
-      accessCode: String(row.accessCode || ""),
-      createdAt: new Date(row.createdAt).toISOString(),
-      description: String(row.description || ""),
-      endAt: new Date(row.endAt).toISOString(),
-      id: String(row.id),
-      isActive: Boolean(row.isActive),
-      name: String(row.name),
-      startAt: new Date(row.startAt).toISOString(),
-      updatedAt: new Date(row.updatedAt).toISOString(),
-    };
-
-    cachedMaintenance = {
-      expiresAt: Math.min(nowMs + CACHE_TTL_MS, new Date(row.endAt).getTime()),
-      value: record,
-    };
-    return record;
+    return toMaintenanceRecord(rows[0]);
   } catch {
     // Si la table n'existe pas encore ou erreur transitoire Neon, on ne bloque pas le site
     return null;
@@ -146,10 +239,148 @@ export async function getActiveMaintenance(
 }
 
 /**
+ * Récupère l'état de maintenance active sans réveiller Postgres lorsque Edge Config
+ * ou Redis est configuré.
+ *
+ * Ordre de lecture :
+ *   1. Vercel Edge Config (`@vercel/edge-config`, clé `maintenance`) ;
+ *   2. Redis (`REDIS_URL`, clé `maintenance`) ;
+ *   3. Base PostgreSQL uniquement si aucun des deux n'est configuré.
+ */
+export async function getMaintenanceState(
+  forceRefresh = false
+): Promise<MaintenanceRecord | null> {
+  if (
+    process.env.MAINTENANCE_ENABLED === "false" ||
+    process.env.MAINTENANCE_ENABLED === "0"
+  ) {
+    return null;
+  }
+
+  const nowMs = Date.now();
+  if (
+    !forceRefresh &&
+    cachedMaintenance &&
+    nowMs < cachedMaintenance.expiresAt
+  ) {
+    if (!cachedMaintenance.value) {
+      return null;
+    }
+    if (
+      resolveMaintenancePhase(cachedMaintenance.value, new Date(nowMs)) ===
+      "in_progress"
+    ) {
+      return cachedMaintenance.value;
+    }
+    cachedMaintenance = null;
+  }
+
+  const hasEdgeConfig = Boolean(process.env.EDGE_CONFIG?.trim());
+  if (hasEdgeConfig) {
+    const record = await readMaintenanceFromEdgeConfig();
+    return cacheMaintenanceDecision(record, nowMs);
+  }
+
+  const hasRedis = Boolean(process.env.REDIS_URL?.trim());
+  if (hasRedis) {
+    const record = await readMaintenanceFromRedis();
+    return cacheMaintenanceDecision(record, nowMs);
+  }
+
+  const record = await readMaintenanceFromDb();
+  return cacheMaintenanceDecision(record, nowMs);
+}
+
+/**
+ * Récupère la maintenance active en cours (isActive=true et startAt <= NOW() < endAt).
+ * Utilise un cache mémoire de 5 minutes et Edge Config / Redis en priorité pour ne pas
+ * réveiller Neon à chaque requête.
+ */
+export async function getActiveMaintenance(
+  forceRefresh = false
+): Promise<MaintenanceRecord | null> {
+  return getMaintenanceState(forceRefresh);
+}
+
+function extractEdgeConfigId(rawConnection?: string): string | null {
+  const value = rawConnection?.trim();
+  if (!value) {
+    return null;
+  }
+  try {
+    const parsed = new URL(value);
+    const segments = parsed.pathname.split("/").filter(Boolean);
+    const first = segments[0];
+    return first || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Synchronise l'état de maintenance dans Vercel Edge Config (clé `maintenance`).
+ * Non bloquant si les variables d'API Vercel ne sont pas renseignées localement.
+ */
+export async function syncMaintenanceToEdgeConfig(
+  record: MaintenanceRecord | null
+): Promise<boolean> {
+  const edgeConfigId =
+    process.env.EDGE_CONFIG_ID?.trim() ||
+    extractEdgeConfigId(process.env.EDGE_CONFIG);
+  const apiToken = (
+    process.env.VERCEL_EDGE_CONFIG_TOKEN ||
+    process.env.VERCEL_API_TOKEN ||
+    ""
+  ).trim();
+
+  if (!edgeConfigId || !apiToken) {
+    return false;
+  }
+
+  const teamId = process.env.VERCEL_TEAM_ID?.trim();
+  const query = teamId ? `?teamId=${encodeURIComponent(teamId)}` : "";
+  const url = `https://api.vercel.com/v1/edge-config/${encodeURIComponent(edgeConfigId)}/items${query}`;
+
+  try {
+    const response = await fetch(url, {
+      body: JSON.stringify({
+        items: [
+          {
+            key: EDGE_CONFIG_MAINTENANCE_KEY,
+            operation: "upsert",
+            value: record,
+          },
+        ],
+      }),
+      headers: {
+        Authorization: `Bearer ${apiToken}`,
+        "Content-Type": "application/json",
+      },
+      method: "PATCH",
+    });
+
+    if (!response.ok) {
+      const details = (await response.text().catch(() => "")).slice(0, 200);
+      console.warn(
+        `[maintenance] Échec synchronisation Edge Config (HTTP ${response.status}) : ${details}`
+      );
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.warn(
+      "[maintenance] Erreur réseau synchronisation Edge Config :",
+      error instanceof Error ? error.message : String(error)
+    );
+    return false;
+  }
+}
+
+/**
  * Récupère le statut complet pour l'API /api/maintenance/status.
  */
 export async function getMaintenanceStatus(): Promise<MaintenanceStatusResponse> {
-  const active = await getActiveMaintenance();
+  const active = await getMaintenanceState();
   const now = new Date();
 
   if (!active) {
@@ -196,7 +427,7 @@ export async function createMaintenanceWindow(
     INSERT INTO "MaintenanceWindow" ("name", "description", "startAt", "endAt", "isActive", "accessCode")
     VALUES (${input.name}, ${description}, ${startAt.toISOString()}, ${endAt.toISOString()}, true, ${accessCode})
     RETURNING "id", "name", "description", "startAt", "endAt", "isActive", "accessCode", "createdAt", "updatedAt";
-  `) as unknown as any[];
+  `) as unknown as MaintenanceDbRow[];
 
   clearMaintenanceCache();
 
@@ -204,18 +435,11 @@ export async function createMaintenanceWindow(
     return null;
   }
 
-  const row = rows[0];
-  return {
-    accessCode: String(row.accessCode || ""),
-    createdAt: new Date(row.createdAt).toISOString(),
-    description: String(row.description || ""),
-    endAt: new Date(row.endAt).toISOString(),
-    id: String(row.id),
-    isActive: Boolean(row.isActive),
-    name: String(row.name),
-    startAt: new Date(row.startAt).toISOString(),
-    updatedAt: new Date(row.updatedAt).toISOString(),
-  };
+  const record = toMaintenanceRecord(rows[0]);
+  if (record) {
+    await syncMaintenanceToEdgeConfig(record);
+  }
+  return record;
 }
 
 /**
@@ -232,9 +456,10 @@ export async function stopCurrentMaintenance(): Promise<number> {
     SET "isActive" = false, "updatedAt" = NOW()
     WHERE "isActive" = true AND "endAt" > NOW()
     RETURNING "id";
-  `) as unknown as any[];
+  `) as unknown as MaintenanceDbRow[];
 
   clearMaintenanceCache();
+  await syncMaintenanceToEdgeConfig(null);
   return res.length;
 }
 
@@ -249,7 +474,8 @@ export async function extendCurrentMaintenance(
     throw new Error("DATABASE_URL est manquant.");
   }
 
-  const active = await getActiveMaintenance(true);
+  const active =
+    (await readMaintenanceFromDb()) ?? (await getMaintenanceState(true));
   if (!active) {
     return null;
   }
@@ -263,7 +489,7 @@ export async function extendCurrentMaintenance(
     SET "endAt" = ${newEnd.toISOString()}, "updatedAt" = NOW()
     WHERE "id" = ${active.id}
     RETURNING "id", "name", "description", "startAt", "endAt", "isActive", "accessCode", "createdAt", "updatedAt";
-  `) as unknown as any[];
+  `) as unknown as MaintenanceDbRow[];
 
   clearMaintenanceCache();
 
@@ -271,16 +497,11 @@ export async function extendCurrentMaintenance(
     return null;
   }
 
-  const row = rows[0];
-  return {
-    accessCode: String(row.accessCode || ""),
-    createdAt: new Date(row.createdAt).toISOString(),
-    description: String(row.description || ""),
-    endAt: new Date(row.endAt).toISOString(),
-    id: String(row.id),
-    isActive: Boolean(row.isActive),
-    name: String(row.name),
-    startAt: new Date(row.startAt).toISOString(),
-    updatedAt: new Date(row.updatedAt).toISOString(),
-  };
+  const record = toMaintenanceRecord(rows[0]);
+  if (record) {
+    await syncMaintenanceToEdgeConfig(record);
+  }
+  return record;
 }
+
+export { toMaintenanceRecord as parseMaintenanceRecord };

@@ -79,25 +79,38 @@ export function getStorageNodes(): StorageNode[] {
   const basePublicUrl =
     Deno.env.get("S3_PUBLIC_URL") || Deno.env.get("Z1_PUBLIC_URL");
 
-  // 1. Détection des configurations individuelles S3_BUCKET_1 à S3_BUCKET_10 (ou Z1_BUCKET_1 à 10)
+  // 1. Détection des configurations individuelles S3_BUCKET_1..10 / S3_ACCESS_KEY_ID_1..10 (ou Z1_*)
   for (let i = 1; i <= TOTAL_STORAGE_NODES_COUNT; i++) {
-    const bucket =
+    const explicitBucket =
       Deno.env.get(`S3_BUCKET_${i}`) ||
       Deno.env.get(`S3_BUCKET${i}`) ||
       Deno.env.get(`Z1_BUCKET_${i}`) ||
-      Deno.env.get(`Z1_BUCKET${i}`);
-    const accessKeyId =
+      Deno.env.get(`Z1_BUCKET${i}`) ||
+      (i === 1 ? Deno.env.get("S3_BUCKET") || Deno.env.get("Z1_BUCKET") : "");
+    const explicitAccessKey =
       Deno.env.get(`S3_ACCESS_KEY_ID_${i}`) ||
       Deno.env.get(`S3_ACCESS_KEY_ID${i}`) ||
       Deno.env.get(`Z1_ACCESS_KEY_ID_${i}`) ||
-      Deno.env.get(`Z1_ACCESS_KEY_ID${i}`) ||
-      baseAccessKey;
-    const secretAccessKey =
+      Deno.env.get(`Z1_ACCESS_KEY_ID${i}`);
+    const explicitSecretKey =
       Deno.env.get(`S3_SECRET_ACCESS_KEY_${i}`) ||
       Deno.env.get(`S3_SECRET_ACCESS_KEY${i}`) ||
       Deno.env.get(`Z1_SECRET_ACCESS_KEY_${i}`) ||
-      Deno.env.get(`Z1_SECRET_ACCESS_KEY${i}`) ||
-      baseSecretKey;
+      Deno.env.get(`Z1_SECRET_ACCESS_KEY${i}`);
+
+    const hasExplicitNodeConfig = Boolean(
+      explicitBucket || (explicitAccessKey && explicitSecretKey)
+    );
+    if (!hasExplicitNodeConfig) {
+      continue;
+    }
+
+    const bucket =
+      explicitBucket ||
+      DEFAULT_Z1_FALLBACK_BUCKETS[i - 1] ||
+      `mai-storage-${i}`;
+    const accessKeyId = explicitAccessKey || baseAccessKey;
+    const secretAccessKey = explicitSecretKey || baseSecretKey;
     const rawEndpoint =
       Deno.env.get(`S3_ENDPOINT_${i}`) ||
       Deno.env.get(`S3_ENDPOINT${i}`) ||
@@ -143,7 +156,7 @@ export function getStorageNodes(): StorageNode[] {
   if (nodes.length === 0) {
     const bucketsList =
       Deno.env.get("S3_BUCKETS") || Deno.env.get("Z1_BUCKETS");
-    if (bucketsList) {
+    if (bucketsList && baseAccessKey && baseSecretKey) {
       const bucketNames = bucketsList
         .split(",")
         .map((b) => b.trim())
@@ -171,94 +184,85 @@ export function getStorageNodes(): StorageNode[] {
     }
   }
 
-  // 3. Fallback automatique : 10 buckets Z1 Storage (mai-storage-1 à mai-storage-10)
-  // Si moins de 10 nœuds sont configurés, on complète avec les 10 buckets Z1 Storage en fallback
-  if (nodes.length < TOTAL_STORAGE_NODES_COUNT) {
-    const fallbackEnvList = (
-      Deno.env.get("Z1_FALLBACK_BUCKETS") ||
-      Deno.env.get("S3_FALLBACK_BUCKETS") ||
-      ""
-    )
-      .split(",")
-      .map((b) => b.trim())
-      .filter(Boolean);
+  // 3. Repli explicite (Z1_FALLBACK_BUCKETS / S3_FALLBACK_BUCKETS) ou nœud 1
+  // unique si seules les clés globales sont présentes.
+  const fallbackEnvList = (
+    Deno.env.get("Z1_FALLBACK_BUCKETS") ||
+    Deno.env.get("S3_FALLBACK_BUCKETS") ||
+    ""
+  )
+    .split(",")
+    .map((b) => b.trim())
+    .filter(Boolean);
 
-    for (let i = 1; i <= TOTAL_STORAGE_NODES_COUNT; i++) {
-      const exists = nodes.some((n) => n.id === i);
-      if (!exists) {
-        let fallbackBucketName = "";
-        if (fallbackEnvList[i - 1]) {
-          fallbackBucketName = fallbackEnvList[i - 1];
-        } else if (i === 1 && baseBucket) {
-          fallbackBucketName = baseBucket;
-        } else if (DEFAULT_Z1_FALLBACK_BUCKETS[i - 1]) {
-          fallbackBucketName = DEFAULT_Z1_FALLBACK_BUCKETS[i - 1];
-        } else {
-          fallbackBucketName = `mai-storage-${i}`;
-        }
-
-        const bucket =
-          Deno.env.get(`S3_BUCKET_${i}`) ||
-          Deno.env.get(`S3_BUCKET${i}`) ||
-          Deno.env.get(`Z1_BUCKET_${i}`) ||
-          Deno.env.get(`Z1_BUCKET${i}`) ||
-          fallbackBucketName;
-
-        const accessKeyId =
-          Deno.env.get(`S3_ACCESS_KEY_ID_${i}`) ||
-          Deno.env.get(`S3_ACCESS_KEY_ID${i}`) ||
-          Deno.env.get(`Z1_ACCESS_KEY_ID_${i}`) ||
-          Deno.env.get(`Z1_ACCESS_KEY_ID${i}`) ||
-          baseAccessKey;
-
-        const secretAccessKey =
-          Deno.env.get(`S3_SECRET_ACCESS_KEY_${i}`) ||
-          Deno.env.get(`S3_SECRET_ACCESS_KEY${i}`) ||
-          Deno.env.get(`Z1_SECRET_ACCESS_KEY_${i}`) ||
-          Deno.env.get(`Z1_SECRET_ACCESS_KEY${i}`) ||
-          baseSecretKey;
-
-        const rawEndpoint =
-          Deno.env.get(`S3_ENDPOINT_${i}`) ||
+  if (fallbackEnvList.length > 0) {
+    for (let i = 1; i <= fallbackEnvList.length; i++) {
+      if (nodes.some((n) => n.id === i)) {
+        continue;
+      }
+      const bucket = fallbackEnvList[i - 1];
+      const accessKeyId =
+        Deno.env.get(`S3_ACCESS_KEY_ID_${i}`) ||
+        Deno.env.get(`S3_ACCESS_KEY_ID${i}`) ||
+        Deno.env.get(`Z1_ACCESS_KEY_ID_${i}`) ||
+        Deno.env.get(`Z1_ACCESS_KEY_ID${i}`) ||
+        baseAccessKey;
+      const secretAccessKey =
+        Deno.env.get(`S3_SECRET_ACCESS_KEY_${i}`) ||
+        Deno.env.get(`S3_SECRET_ACCESS_KEY${i}`) ||
+        Deno.env.get(`Z1_SECRET_ACCESS_KEY_${i}`) ||
+        Deno.env.get(`Z1_SECRET_ACCESS_KEY${i}`) ||
+        baseSecretKey;
+      if (!bucket || !accessKeyId || !secretAccessKey) {
+        continue;
+      }
+      const endpoint = cleanUrl(
+        Deno.env.get(`S3_ENDPOINT_${i}`) ||
           Deno.env.get(`S3_ENDPOINT${i}`) ||
           Deno.env.get(`Z1_ENDPOINT_${i}`) ||
           Deno.env.get(`Z1_ENDPOINT${i}`) ||
-          baseEndpoint;
-        const endpoint = cleanUrl(rawEndpoint);
+          baseEndpoint
+      );
+      const region =
+        Deno.env.get(`S3_REGION_${i}`) ||
+        Deno.env.get(`S3_REGION${i}`) ||
+        Deno.env.get(`Z1_REGION_${i}`) ||
+        Deno.env.get(`Z1_REGION${i}`) ||
+        baseRegion;
+      const rawPublicUrl =
+        Deno.env.get(`S3_PUBLIC_URL_${i}`) ||
+        Deno.env.get(`S3_PUBLIC_URL${i}`) ||
+        Deno.env.get(`Z1_PUBLIC_URL_${i}`) ||
+        Deno.env.get(`Z1_PUBLIC_URL${i}`);
+      const publicUrl = rawPublicUrl
+        ? cleanUrl(rawPublicUrl)
+        : basePublicUrl
+          ? `${cleanUrl(basePublicUrl)}/${bucket}`
+          : `${endpoint}/${bucket}`;
 
-        const region =
-          Deno.env.get(`S3_REGION_${i}`) ||
-          Deno.env.get(`S3_REGION${i}`) ||
-          Deno.env.get(`Z1_REGION_${i}`) ||
-          Deno.env.get(`Z1_REGION${i}`) ||
-          baseRegion;
-
-        const rawPublicUrl =
-          Deno.env.get(`S3_PUBLIC_URL_${i}`) ||
-          Deno.env.get(`S3_PUBLIC_URL${i}`) ||
-          Deno.env.get(`Z1_PUBLIC_URL_${i}`) ||
-          Deno.env.get(`Z1_PUBLIC_URL${i}`);
-
-        let publicUrl = "";
-        if (rawPublicUrl) {
-          publicUrl = cleanUrl(rawPublicUrl);
-        } else if (basePublicUrl) {
-          publicUrl = `${cleanUrl(basePublicUrl)}/${bucket}`;
-        } else {
-          publicUrl = `${endpoint}/${bucket}`;
-        }
-
-        nodes.push({
-          accessKeyId,
-          bucket,
-          endpoint,
-          id: i,
-          publicUrl,
-          region,
-          secretAccessKey,
-        });
-      }
+      nodes.push({
+        accessKeyId,
+        bucket,
+        endpoint,
+        id: i,
+        publicUrl,
+        region,
+        secretAccessKey,
+      });
     }
+  } else if (nodes.length === 0 && baseAccessKey && baseSecretKey) {
+    const publicUrl = basePublicUrl
+      ? `${cleanUrl(basePublicUrl)}/${baseBucket}`
+      : `${baseEndpoint}/${baseBucket}`;
+    nodes.push({
+      accessKeyId: baseAccessKey,
+      bucket: baseBucket,
+      endpoint: baseEndpoint,
+      id: 1,
+      publicUrl,
+      region: baseRegion,
+      secretAccessKey: baseSecretKey,
+    });
   }
 
   // Tri par ID croissant pour ordre déterministe
@@ -275,6 +279,25 @@ export function getFallbackNodes(primaryNode?: StorageNode): StorageNode[] {
   if (!primaryNode) return allNodes;
   const others = allNodes.filter((n) => n.id !== primaryNode.id);
   return [primaryNode, ...others];
+}
+
+async function normalizePutBody(body: unknown): Promise<Uint8Array> {
+  if (body instanceof Uint8Array) {
+    return body;
+  }
+  if (body instanceof ArrayBuffer) {
+    return new Uint8Array(body);
+  }
+  if (ArrayBuffer.isView(body)) {
+    return new Uint8Array(body.buffer, body.byteOffset, body.byteLength);
+  }
+  if (typeof body === "string") {
+    return new TextEncoder().encode(body);
+  }
+  if (typeof Blob !== "undefined" && body instanceof Blob) {
+    return new Uint8Array(await body.arrayBuffer());
+  }
+  return new Uint8Array(0);
 }
 
 /**
@@ -296,7 +319,16 @@ export async function uploadWithFallback(
   publicUrl: string;
   error?: string;
 }> {
-  const candidateNodes = getFallbackNodes(primaryNode);
+  const candidateNodes = getFallbackNodes(primaryNode).filter(Boolean);
+  if (candidateNodes.length === 0) {
+    return {
+      activeNode: primaryNode,
+      error: "Aucun nœud S3/Z1 configuré.",
+      publicUrl: primaryNode ? `${primaryNode.publicUrl}/${filePath}` : "",
+      success: false,
+    };
+  }
+  const payload = await normalizePutBody(body);
   let lastError = "";
 
   for (const node of candidateNodes) {
@@ -304,15 +336,21 @@ export async function uploadWithFallback(
       const s3Client = await buildS3Client(node);
       const uploadUrl = `${node.endpoint}/${node.bucket}/${filePath}`;
       const headers: Record<string, string> = {
+        "Content-Length": String(payload.byteLength),
         "Content-Type": options.contentType || "application/octet-stream",
         "x-amz-acl": options.acl || "public-read",
       };
       if (options.contentDisposition) {
         headers["Content-Disposition"] = options.contentDisposition;
       }
-      const res = await s3Client.fetch(uploadUrl, {
-        body,
+      const signed = await s3Client.sign(uploadUrl, {
+        body: payload,
         headers,
+        method: "PUT",
+      });
+      const res = await fetch(signed.url, {
+        body: payload,
+        headers: signed.headers,
         method: "PUT",
       });
 
@@ -339,7 +377,7 @@ export async function uploadWithFallback(
   return {
     activeNode: primaryNode,
     error: lastError,
-    publicUrl: `${primaryNode.publicUrl}/${filePath}`,
+    publicUrl: primaryNode ? `${primaryNode.publicUrl}/${filePath}` : "",
     success: false,
   };
 }

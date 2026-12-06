@@ -578,3 +578,33 @@ export function getBushPrototype(district:DistrictId):TreePrototype{
   prototypeCache.set(key,proto);
   return proto;
 }
+
+/**
+ * Libère les caches de prototypes végétaux (géométries + matériaux) et vide les
+ * maps. Appelé au démontage du renderer BlackWorld : sans cela, la mémoire GPU
+ * des arbres, essences, buissons et touffes d'herbe survit à la destruction de
+ * la scène (fuite de VRAM résiduelle d'une session à l'autre).
+ *
+ * Les matériaux d'écorce/feuillage proviennent du cache `palettes` et sont
+ * partagés par plusieurs prototypes : `dispose()` est idempotent dans three.js,
+ * un double appel est donc sans effet.
+ */
+export function disposeVegetationCaches(): void {
+  for (const proto of prototypeCache.values()) {
+    proto.barkGeometry.dispose();
+    proto.leavesGeometry.dispose();
+    proto.barkMaterial.dispose();
+    proto.leavesMaterial.dispose();
+  }
+  prototypeCache.clear();
+  for (const p of palettes.values()) {
+    p.bark.dispose();
+    p.leaves.dispose();
+  }
+  palettes.clear();
+  if (cachedGrassProto) {
+    cachedGrassProto.geometry.dispose();
+    cachedGrassProto.material.dispose();
+    cachedGrassProto = null;
+  }
+}

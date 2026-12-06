@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.6 — 2026-12-06
+
+- Publication publique npm (`@mdevs/ui`) avec métadonnées complètes (`author`, `homepage`, `bugs`, `keywords`) et script `build:css` autonome.
+- Alignement des éléments de menu `.md-menu-item` passé en `justify-content: flex-start` pour éviter l'écartement forcé entre icônes et libellés.
+
 ## Échelle des actions — 2026-10-11
 
 - Boutons et actions compactes par défaut : `.md-button` 44 → 32 px (28 px en `sm`, 34 px en `lg`), `.md-icon-button` 44 → 32 × 32 px, `padding` et `gap` réduits d'autant. Le dimensionnement reprend les boutons de barre latérale de l'hôte (32 px, 10 px de côté, 13 px de texte).

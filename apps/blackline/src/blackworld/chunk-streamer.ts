@@ -17,7 +17,7 @@
 
 import * as T from 'three';
 import { clamp, damp } from '../math.ts';
-import { environmentMaps } from '../render/environment-surfaces.ts';
+import { environmentMaps, clearEnvironmentTextureCaches } from '../render/environment-surfaces.ts';
 import { skyMaterial, SUN_POSITION } from '../render/lighting.ts';
 import { Batch, geometries, material } from '../render/primitives.ts';
 import { snapShadowAnchor } from './shadow-snap.ts';
@@ -32,9 +32,11 @@ import {
   getGrassTuftPrototype,
   getPinePrototype,
   getTreePrototype,
+  disposeVegetationCaches,
   type TreeEssence,
   updateWindUniforms,
 } from '../render/vegetation.ts';
+import { clearNoiseTextureCaches } from '../render/textures.ts';
 import { waterFragment, waterVertex } from '../scenery.ts';
 import type { Box, DistrictId, Prop, Quality, Vec3 } from '../types.ts';
 import { AmbientDynamicsSystem } from './ambient-dynamics.ts';
@@ -483,18 +485,20 @@ export class BlackowlWorldRenderer {
     // S'assure que le réseau métro est initialisé pour remplir les découpes
     const metroCutouts = getMetroPortalCutouts();
     const extraCutouts = getGroundCutouts();
-    type CutoutBox = GroundCutoutSpec & {
+    type CutoutBox = Omit<GroundCutoutSpec, "id"> & {
+      id?: string;
       maxY?: number;
       minY?: number;
       rotY?: number;
     };
     const allCutouts: CutoutBox[] = [];
     const seen = new Set<string>();
-    for (const c of metroCutouts as CutoutBox[]) {
-      const k = `${c.x.toFixed(1)}:${c.z.toFixed(1)}`;
+    for (const c of metroCutouts) {
+      const cutout = c as CutoutBox;
+      const k = `${cutout.x.toFixed(1)}:${cutout.z.toFixed(1)}`;
       if (!seen.has(k)) {
         seen.add(k);
-        allCutouts.push(c);
+        allCutouts.push(cutout);
       }
     }
     for (const c of extraCutouts) {
@@ -1825,5 +1829,10 @@ export class BlackowlWorldRenderer {
     this.biomeMats.dispose();
     disposeDistrictFlavorMaterials();
     disposeSimplifiedMaterials();
+    // Caches de prototypes/textures partagés : libérés en dernier pour ne pas
+    // invalider des matériaux encore référencés par les chunks ci-dessus.
+    disposeVegetationCaches();
+    clearEnvironmentTextureCaches();
+    clearNoiseTextureCaches();
   }
 }

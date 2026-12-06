@@ -307,7 +307,7 @@ const runMigrate = async () => {
   } catch (error) {
     noteIgnoredStep(error);
   }
-  // Migration 0063 : notifications unifiées (mAI + Vibe + Wakies).
+  // Migration 0063 : notifications unifiées (mAI + Vibe).
   // `origin` identifie l'application productrice, `sourceId` l'événement dans
   // sa source, `sourceMeta` la charge utile propre à cette source. L'index
   // unique PARTIEL rend la réplication idempotente : il porte `sourceId IS
@@ -451,11 +451,6 @@ const runMigrate = async () => {
   }
   try {
     await connection`ALTER TABLE "Notification" DROP CONSTRAINT IF EXISTS "Notification_type_check"`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`ALTER TABLE "Notification" ADD CONSTRAINT "Notification_type_check" CHECK ("type" IN ('ai_response','project_created','mcp_created','mcp_access_request','news','planning_task_completed','quota_warning','agent_run_finished','agent_run_failed','agent_approval_required','agent_user_input_required','project_member_joined','vibe_like','vibe_repost','vibe_reply','vibe_mention','vibe_quote','vibe_follow','vibe_dm','vibe_ai_digest','vibe_system','wakies_reply','quizzly_reminder','quizzly_league','quizzly_gift','quizzly_streak'))`;
   } catch (error) {
     noteIgnoredStep(error);
   }
@@ -650,195 +645,6 @@ const runMigrate = async () => {
     noteIgnoredStep(error);
   }
 
-  // Migration 0044 : vie sociale Wakies (profils, amis, groupes, épingles,
-  // réactions). Répété ici pour les environnements au journal incomplet :
-  // sans ces colonnes, la recherche globale, les groupes et la bande
-  // « Épinglés » répondent 500.
-  try {
-    await connection`ALTER TABLE "WakiesWakie" ADD COLUMN IF NOT EXISTS "isPublic" boolean DEFAULT false NOT NULL`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`ALTER TABLE "WakiesWakie" ADD COLUMN IF NOT EXISTS "handle" varchar(30)`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`
-      CREATE TABLE IF NOT EXISTS "WakiesWakieProfile" (
-        "wakieId" UUID PRIMARY KEY NOT NULL REFERENCES "WakiesWakie" ("id") ON DELETE CASCADE,
-        "bio" TEXT DEFAULT '' NOT NULL,
-        "avatarPath" TEXT,
-        "bannerPath" TEXT,
-        "links" JSONB DEFAULT '[]'::jsonb NOT NULL,
-        "updatedAt" TIMESTAMP DEFAULT now() NOT NULL
-      )
-    `;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`
-      CREATE TABLE IF NOT EXISTS "WakiesWakieImage" (
-        "id" UUID PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
-        "wakieId" UUID NOT NULL REFERENCES "WakiesWakie" ("id") ON DELETE CASCADE,
-        "blobPathname" TEXT NOT NULL,
-        "alt" TEXT DEFAULT '' NOT NULL,
-        "position" INTEGER DEFAULT 0 NOT NULL,
-        "createdAt" TIMESTAMP DEFAULT now() NOT NULL
-      )
-    `;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`CREATE INDEX IF NOT EXISTS "WakiesWakieImage_wakieId_position_idx" ON "WakiesWakieImage" ("wakieId", "position")`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`
-      CREATE TABLE IF NOT EXISTS "WakiesFriend" (
-        "subscriberUserId" TEXT NOT NULL,
-        "wakieId" UUID NOT NULL REFERENCES "WakiesWakie" ("id") ON DELETE CASCADE,
-        "ownerUserId" TEXT NOT NULL,
-        "createdAt" TIMESTAMP DEFAULT now() NOT NULL,
-        PRIMARY KEY ("subscriberUserId", "wakieId")
-      )
-    `;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`CREATE UNIQUE INDEX IF NOT EXISTS "WakiesWakie_handle_key" ON "WakiesWakie" ("handle") WHERE "handle" IS NOT NULL`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`CREATE INDEX IF NOT EXISTS "WakiesWakie_isPublic_idx" ON "WakiesWakie" ("isPublic") WHERE "isPublic" = true`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`CREATE INDEX IF NOT EXISTS "WakiesFriend_subscriber_idx" ON "WakiesFriend" ("subscriberUserId")`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`CREATE INDEX IF NOT EXISTS "WakiesFriend_wakie_idx" ON "WakiesFriend" ("wakieId")`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`ALTER TABLE "WakiesConversation" ADD COLUMN IF NOT EXISTS "isGroup" boolean DEFAULT false NOT NULL`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`
-      CREATE TABLE IF NOT EXISTS "WakiesConversationMember" (
-        "conversationId" UUID NOT NULL REFERENCES "WakiesConversation" ("id") ON DELETE CASCADE,
-        "wakieId" UUID NOT NULL REFERENCES "WakiesWakie" ("id") ON DELETE CASCADE,
-        "isOrganizer" BOOLEAN DEFAULT false NOT NULL,
-        "joinedAt" TIMESTAMP DEFAULT now() NOT NULL,
-        PRIMARY KEY ("conversationId", "wakieId")
-      )
-    `;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`CREATE INDEX IF NOT EXISTS "WakiesConversationMember_wakieId_idx" ON "WakiesConversationMember" ("wakieId")`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`ALTER TABLE "WakiesMessage" ADD COLUMN IF NOT EXISTS "pinned" boolean DEFAULT false NOT NULL`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`ALTER TABLE "WakiesMessage" ADD COLUMN IF NOT EXISTS "pinnedAt" timestamp`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`CREATE INDEX IF NOT EXISTS "WakiesMessage_conversationId_pinned_idx" ON "WakiesMessage" ("conversationId", "pinned")`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`
-      CREATE TABLE IF NOT EXISTS "WakiesMessageReaction" (
-        "messageId" TEXT NOT NULL REFERENCES "WakiesMessage" ("id") ON DELETE CASCADE,
-        "emoji" VARCHAR(16) NOT NULL,
-        "byWakieId" uuid REFERENCES "WakiesWakie" ("id") ON DELETE CASCADE,
-        "createdAt" TIMESTAMP DEFAULT now() NOT NULL,
-        PRIMARY KEY ("messageId", "emoji", "byWakieId")
-      )
-    `;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`CREATE INDEX IF NOT EXISTS "WakiesMessageReaction_messageId_idx" ON "WakiesMessageReaction" ("messageId")`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-
-  // Migration 0047 : persona PUBLIÉE d'un Wakie et provenance d'un clone.
-  // Répété ici pour les environnements au journal incomplet : sans
-  // `publicPersona`, la requête de lecture la plus large de l'annuaire
-  // sélectionne une colonne absente et répond 500 — la recherche globale, les
-  // fiches publiques et le clonage tombent d'un coup.
-  try {
-    await connection`ALTER TABLE "WakiesWakie" ADD COLUMN IF NOT EXISTS "publicPersona" text DEFAULT '' NOT NULL`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`ALTER TABLE "WakiesWakie" ADD COLUMN IF NOT EXISTS "clonedFromWakieId" uuid REFERENCES "WakiesWakie" ("id") ON DELETE SET NULL`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-
-  // Migration 0048 : curseur de lecture des conversations (non-lus). Répété
-  // ici pour les environnements au journal incomplet : `listConversations`
-  // sélectionne toute la ligne, donc une colonne absente fait répondre 500 au
-  // premier chargement de /wakies — l'application entière, pas seulement le
-  // compteur de non-lus.
-  try {
-    await connection`ALTER TABLE "WakiesConversation" ADD COLUMN IF NOT EXISTS "lastReadSeq" integer DEFAULT 0 NOT NULL`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`CREATE INDEX IF NOT EXISTS "WakiesConversation_userId_lastRead_idx" ON "WakiesConversation" ("userId", "lastReadSeq")`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-
-  // Migration 0052 : fencing des tâches planifiées Wakies. Répété ici pour les
-  // environnements au journal incomplet : sans `attempt` ni `claimedBy`, le claim
-  // échoue en 42703 et plus aucune tâche récurrente ne démarre — l'échec est
-  // silencieux côté utilisateur, le tick ne répond qu'un compteur à zéro.
-  try {
-    await connection`ALTER TABLE IF EXISTS "WakiesTask" ADD COLUMN IF NOT EXISTS "attempt" integer DEFAULT 0 NOT NULL`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`ALTER TABLE IF EXISTS "WakiesTask" ADD COLUMN IF NOT EXISTS "claimedBy" varchar(128)`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`CREATE INDEX IF NOT EXISTS "WakiesTask_status_leaseUntil_idx" ON "WakiesTask" ("status", "leaseUntil")`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-
   // La table `user_preferences` porte les préférences de compte (modèle par
   // défaut, thème, langue de recherche). Elle est créée par la migration
   // 0026, mais une base dont le journal est incomplet — ou dont la table a
@@ -969,12 +775,6 @@ const runMigrate = async () => {
           CHECK ("searchResultCount" BETWEEN 1 AND 200);
       END IF;
     END $$`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  // Migration 0065 : le réglage qui décide si une alerte Wakies est produite.
-  try {
-    await connection`ALTER TABLE IF EXISTS "WakiesSettings" ADD COLUMN IF NOT EXISTS "replyAlertsEnabled" boolean DEFAULT true NOT NULL`;
   } catch (error) {
     noteIgnoredStep(error);
   }

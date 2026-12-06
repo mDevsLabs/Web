@@ -149,9 +149,9 @@ jobs:
   # ─────────────────────────────────────────────────────────────────────────────
   # JOB — Qualité (un seul job qualité : pas de workflows concurrents)
   # Lint Biome, typecheck et tests unitaires de l'application Next, plus les
-  # contrôles de ce lot : installation verrouillée du Site (#11), provenance des
-  # sources Wakies (#14) et build Vibe (#12). Le job échoue dès qu'une étape
-  # échoue, et n'est pas contournable par l'absence de Husky côté local.
+  # contrôles de ce lot : installation verrouillée du Site (#11) et build Vibe
+  # (#12). Le job échoue dès qu'une étape échoue, et n'est pas contournable par
+  # l'absence de Husky côté local.
   # ─────────────────────────────────────────────────────────────────────────────
   quality:
     name: Qualité — lint, typecheck et tests unitaires
@@ -1134,7 +1134,19 @@ jobs:
 
   # ─────────────────────────────────────────────────────────────────────────────
   # JOB — Publication NPM des packages @mdevs/ (icons et ui)
-  # Exécuté uniquement lors d'un push sur la branche main après validation qualité.
+  # Déclenché sur un push sur main après validation qualité.
+  #
+  # Deux garde-fous :
+  #  1. Publication de CONFIANCE (OIDC / Trusted Publishing) : aucun jeton, aucun
+  #     OTP. Le job échouait en `EOTP` parce que le jeton classique était soumis
+  #     à la 2FA, impossible à fournir en CI. `id-token: write` + `--provenance`
+  #     suffisent ; le registre npmjs est le registre par défaut (pas de
+  #     `registry-url` qui injecterait un `_authToken` vide et masquerait l'OIDC).
+  #     Prérequis (hors code) : déclarer mDevsLabs/Web + build.yml comme
+  #     « Trusted Publisher » de chaque paquet sur npmjs.com.
+  #  2. Version-only : un paquet n'est publié que si son champ `version` a changé
+  #     par rapport au commit de base. Sans cela, chaque push sur main retentait
+  #     une publication déjà existante (`EPUBLISHCONFLICT`).
   # ─────────────────────────────────────────────────────────────────────────────
   publish-npm:
     name: Publier les packages @mdevs sur NPM
@@ -1150,28 +1162,62 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+          # Historique complet requis pour comparer la version au commit de base.
+          fetch-depth: 0
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
           run_install: false
-      - name: Setup Node.js avec registre NPM
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           registry-url: 'https://registry.npmjs.org'
           cache: pnpm
+      - name: Détecter les paquets dont la version a changé
+        id: versions
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |-
+          node -e '
+            const { execSync } = require("node:child_process");
+            const fs = require("node:fs");
+            const before = process.env.BEFORE_SHA;
+            const baseOk = Boolean(before)
+              && before !== "0000000000000000000000000000000000000000"
+              && (() => { try { execSync("git cat-file -e " + before + "^{commit}", { stdio: "ignore" }); return true; } catch { return false; } })();
+            const versionAt = (ref, file) => {
+              try { return JSON.parse(execSync("git show " + ref + ":" + file, { encoding: "utf8" })).version; }
+              catch { return null; }
+            };
+            const current = (file) => JSON.parse(fs.readFileSync(file, "utf8")).version;
+            // Sans base exploitable (premier push, force-push), on publie.
+            const changed = (file) => !baseOk || versionAt(before, file) !== current(file);
+            const append = (k, v) => fs.appendFileSync(process.env.GITHUB_OUTPUT, k + "=" + v + "\n");
+            append("icons", changed("packages/icons/package.json"));
+            append("ui", changed("packages/ui/package.json"));
+          '
       - name: Installer les dépendances
         run: pnpm install --frozen-lockfile
+      - name: Compiler le CSS de @mdevs/ui
+        if: steps.versions.outputs.ui == 'true'
+        run: pnpm --filter @mdevs/ui run build:css
+      - name: Vérifier l'empaquetage @mdevs/icons
+        if: steps.versions.outputs.icons == 'true'
+        working-directory: packages/icons
+        run: pnpm pack --dry-run
       - name: Publier @mdevs/icons sur NPM
+        if: steps.versions.outputs.icons == 'true'
         working-directory: packages/icons
         run: pnpm publish --access public --provenance --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN || secrets.NODE_AUTH_TOKEN }}
+      - name: Vérifier l'empaquetage @mdevs/ui
+        if: steps.versions.outputs.ui == 'true'
+        working-directory: packages/ui
+        run: pnpm pack --dry-run
       - name: Publier @mdevs/ui sur NPM
+        if: steps.versions.outputs.ui == 'true'
         working-directory: packages/ui
         run: pnpm publish --access public --provenance --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN || secrets.NODE_AUTH_TOKEN }}
 
 
 

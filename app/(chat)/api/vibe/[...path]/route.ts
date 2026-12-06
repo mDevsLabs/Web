@@ -31,6 +31,8 @@ import { vibeBackend } from "@/lib/vibe/server/api/local-app";
 import { mintLocalVibeToken } from "@/lib/vibe/server/api/local-auth";
 import { decideVibeRelayPath } from "@/lib/vibe/server/relay-policy";
 
+export const maxDuration = 300;
+
 /**
  * Pas de `runtime` ni de `dynamic` ici : ces configs de segment sont refusées
  * avec `cacheComponents`. Le runtime Node.js est celui par défaut (neon/jose et

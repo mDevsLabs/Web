@@ -56,7 +56,7 @@ Le type `IntegrationDescriptor` porte ce qu'il faut pour un fournisseur à jeton
 | `authMode` | `"token"` pour tous les connecteurs intégrés |
 | `token` | configuration de saisie, validation (`validationUrl`, `accountField`) et en-têtes d'appel |
 | `hosts` / `hostSuffixes` | liste blanche des hôtes d'API de CE fournisseur |
-| `mentionToken` | jeton `@` sans espace — la grammaire de Wakies est `@([a-zA-Z0-9_.-]{3,30})` |
+| `mentionToken` | jeton `@` sans espace — grammaire `@([a-zA-Z0-9_.-]{3,30})` |
 | `monochrome` | nature du logo : repère noir unique, ou marque multicolore |
 
 ---
@@ -68,7 +68,6 @@ POST /api/integration/<provider>/token       session exigée → valide et chiff
 POST /api/integration/<provider>/disconnect  session exigée → marque la ligne révoquée
 GET  /api/integration                        liste sûre (aucun jeton)
 GET  /api/integration/<provider>/status      état d'un connecteur
-GET  /api/wakies/integrations                même projection pour le menu `@` de Wakies
 ```
 
 - **Le jeton est validé avant chiffrement.** `/api/integration/[provider]/token`
@@ -114,7 +113,6 @@ fois).
 | Canal | Lecture | Écriture |
 | --- | --- | --- |
 | Chat | oui | non |
-| Wakies | oui (mention `@` acceptée) | non |
 | Planification | oui | non |
 | **Agent** | oui | **oui, après approbation** |
 
@@ -140,18 +138,12 @@ switch.
   `@GoogleMaps` et `@YouTube` fonctionnent comme pour tout plugin. Le composer
   ne pousse que les ids de **lecture** (`readToolIds`), pour ne rien demander
   que le serveur n'instancie pas.
-- Wakies : `parseMentions` n'accepte pas les espaces, d'où `mentionToken`
-  (`@GitHub`, `@GoogleMaps`, `@YouTube`) affiché à côté du nom complet.
-  `applyIntegrationMentions` (`lib/wakies/capabilities.ts`) applique la
-  **même** revalidation que la configuration du Wakie et exige une connexion
-  réelle.
 - Logo : `PluginToolLogo` (message principal), la timeline d'Agent et
-  `ToolResultCard` (Wakies) resolve le connecteur depuis l'identifiant d'outil.
+  `ToolResultCard` resolve le connecteur depuis l'identifiant d'outil.
   Le nom affiché vient du manifeste du plugin.
 - Rendu : le catalogue (`PluginIcon`) et les marques monochromes passent par un
   **masque CSS + `currentColor`** (`.integration-logo`, `app/globals.css`), donc
-  elles suivent le thème sans variante `dark:` — et restent utilisables telles
-  quelles dans Wakies, qui n'a qu'un seul thème. Discord, seule marque encore
+  elles suivent le thème sans variante `dark:`. Discord, seule marque encore
   déclarée en couleurs, reste un `<img>` nu.
 
 ---

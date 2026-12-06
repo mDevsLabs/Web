@@ -28,7 +28,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useConfirmDialog } from "@/components/vibe/common/ConfirmDialog";
 import { ProfileAvatar } from "@/components/vibe/common/ProfileAvatar";
 import { VerifiedBadge } from "@/components/vibe/common/VerifiedBadge";
+import {
+  DEFAULT_IDLE_DELAY_MS,
+  useIdle,
+  usePageVisible,
+} from "@/hooks/use-idle";
 import { useAuth } from "@/lib/vibe/context/AuthContext";
+import { useRealtimeConnected } from "@/lib/vibe/hooks/useRealtimeConnected";
 import { ApiService } from "@/lib/vibe/services/api";
 import { haptics } from "@/lib/vibe/services/haptics";
 import { NotificationService } from "@/lib/vibe/services/notificationService";
@@ -200,25 +206,52 @@ export const NotificationsPage: React.FC<{
     }
   }, [notificationsSeed]);
 
+  const isVisible = usePageVisible();
+  const isIdle = useIdle(DEFAULT_IDLE_DELAY_MS);
+  const isRealtimeConnected = useRealtimeConnected();
+  const canPoll = isVisible && !isIdle && !isRealtimeConnected;
+  const wasActiveRef = useRef(isVisible && !isIdle);
+
   useEffect(() => {
     fetchNotifications();
+  }, [fetchNotifications]);
 
+  useEffect(() => {
+    const active = isVisible && !isIdle;
+    if (!wasActiveRef.current && active) {
+      fetchNotifications();
+    }
+    wasActiveRef.current = active;
+  }, [isVisible, isIdle, fetchNotifications]);
+
+  useEffect(() => {
     // Temps réel via SSE : chaque notification est poussée par le serveur et
     // rediffusée en 'vibe:notification_received' (realtimeService).
-    // L'intervalle ne sert que de filet de sécurité léger.
-    const interval = setInterval(fetchNotifications, 300_000);
-    const handleNotif = () => fetchNotifications();
+    // Le filet de sécurité est coupé si SSE est connecté, onglet masqué ou inactif.
+    const handleNotif = () => {
+      if (!document.hidden) {
+        fetchNotifications();
+      }
+    };
     window.addEventListener("vibe:notification_received", handleNotif);
     window.addEventListener("vibe:feed_refresh", handleNotif);
-    window.addEventListener("focus", handleNotif);
+
+    const interval = canPoll
+      ? setInterval(() => {
+          if (!document.hidden) {
+            fetchNotifications();
+          }
+        }, 300_000)
+      : undefined;
 
     return () => {
-      clearInterval(interval);
+      if (interval !== undefined) {
+        clearInterval(interval);
+      }
       window.removeEventListener("vibe:notification_received", handleNotif);
       window.removeEventListener("vibe:feed_refresh", handleNotif);
-      window.removeEventListener("focus", handleNotif);
     };
-  }, [fetchNotifications]);
+  }, [canPoll, fetchNotifications]);
 
   const handleEnableNotifications = async () => {
     setIsRequestingPermission(true);
@@ -427,8 +460,8 @@ export const NotificationsPage: React.FC<{
           </p>
           <p className="text-[11px] text-zinc-600 mt-1">
             Cette page montre l'activité Vibe. La cloche mAI regroupe aussi les
-            alertes de mAI et de Wakies : marquer lu ici ou là produit le même
-            état des deux côtés.
+            alertes de mAI : marquer lu ici ou là produit le même état des deux
+            côtés.
           </p>
         </div>
 

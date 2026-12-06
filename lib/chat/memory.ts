@@ -13,7 +13,7 @@ export type MemoryContext = {
   memoryAllowAdd: boolean;
   userMemoryBlock: string;
   /** Lignes brutes du bloc utilisateur, déjà bornées. Sert aux surfaces
-   * qui ont leur propre enveloppe (Wakies) et ne doivent pas répéter
+   * qui ont leur propre enveloppe et ne doivent pas répéter
    * l'en-tête « MÉMOIRE ». */
   userMemoryLines: string[];
   projectMemoryBlock: string;

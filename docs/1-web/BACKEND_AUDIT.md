@@ -9,9 +9,8 @@ L’inventaire [API_INVENTORY.json](API_INVENTORY.json) est produit par `node sc
 | Backend public Hono | `main.ts`, imports `npm:`/`esm.town`, Neon et SQLite | Déploiement Val Town séparé ; hors du typecheck Next |
 | Application Next | `app/`, React, Drizzle/PostgreSQL | `pnpm typecheck`, tests et build |
 | Routes BFF Next | Modules sous `app/**/api` qui appellent `MAI_API_URL` | Session mAI, adaptation des erreurs amont |
-| Domaine Wakies | `/api/wakies/**`, `lib/wakies`, tables privées PostgreSQL | Session mAI, propriété des ressources, origine des mutations et quotas |
 | Outils CLI et autres apps | Points d’entrée dédiés sous `scripts/` et `apps/` | Commandes propres à chaque runtime, pas nécessairement couvertes par Next |
-| Ticks planifiés de l’hôte | `cron.ts`, val CRON Val Town, variables `APP_URL` et `CRON_SECRET` | Quatre routes `app/api/cron/**` appelées en parallèle ; cadence 5 min, plan Pro requis |
+| Ticks planifiés de l’hôte | `cron.ts`, val CRON Val Town, variables `APP_URL` et `CRON_SECRET` | Cinq routes `app/api/cron/**` appelées en parallèle ; cadence 5 min, plan Pro requis |
 
 Un fichier absent du build Next n’est pas nécessairement inutilisé. Les miroirs CLI du backend sous `scripts/` restent conservés : leurs imports et points d’entrée ne relèvent pas du graphe `main.ts` seul. Il en va de même des vals à déclencheur propre, absents de l’inventaire parce qu’ils ne sont importés par personne : `cron.ts` appelle les quatre routes `app/api/cron/**` de l’application Next (tick de 5 min) et `updateModels.ts` synchronise le catalogue de modèles (12 h).
 
@@ -38,12 +37,7 @@ Le backend extrait les credentials depuis les en-têtes et les paramètres qu’
 
 Le BFF ne doit pas prendre un cookie présent pour une identité validée. `getMaiUser` vérifie localement la signature lorsque possible, puis laisse l’API émettrice trancher lorsqu’une validation locale ne suffit pas. Un secret divergent ne doit pas créer de session fantôme ou empêcher la reconnexion.
 
-Les erreurs Hono et celles du BFF ont des formes différentes. Les proxys Next normalisent l’amont via `lib/api/error-response.ts`. Les routes locales Wakies utilisent `lib/wakies/http.ts` et ne doivent pas exposer les erreurs SQL ni des secrets.
-
-## Évolution Wakies
-
-Les amitiés restent des abonnements à des agents publics. Un clone appartient au compte destinataire et utilise ses quotas. La messagerie enrichie ajoute deux préférences persistées et un journal d’événements de réponses terminées ; les routes et scénarios sont détaillés dans [MESSAGING.md](../3-wakies/MESSAGING.md).
-
+Les erreurs Hono et celles du BFF ont des formes différentes. Les proxys Next normalisent l’amont via `lib/api/error-response.ts`. 
 Les runtimes autonomes OpenMuse retirés ne sont plus une procédure de production. Leur provenance et les retraits sont conservés dans [CLEANUP_INVENTORY.json](../CLEANUP_INVENTORY.json), avec le rapport [CLEANUP.md](../CLEANUP.md).
 
 ## Limites de validation

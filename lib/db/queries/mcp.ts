@@ -13,14 +13,15 @@ import {
   toolExecution,
   userMcpPrefs,
 } from "../schema";
-import { dbReady, getDb } from "./connection";
+import { dbReady, getDb, getHttpDb } from "./connection";
 
 // ==========================================
 // MCP SERVER & LOG QUERIES
 // ==========================================
 
 export async function getMcpServersByUserId({ userId }: { userId: string }) {
-  const database = await getDb();
+  // Lecture HTTP isolée sans pool TCP persistant.
+  const database = getHttpDb();
   return database
     .select()
     .from(mcpServer)
@@ -35,7 +36,8 @@ export async function getMcpServerById({
   id: string;
   userId?: string;
 }) {
-  const database = await getDb();
+  // Lecture HTTP isolée sans pool TCP persistant.
+  const database = getHttpDb();
   const conditions = [eq(mcpServer.id, id)];
   if (userId) {
     conditions.push(eq(mcpServer.userId, userId));
@@ -56,7 +58,8 @@ export async function getMcpServerByTemplateId({
   userId: string;
   templateId: string;
 }) {
-  const database = await getDb();
+  // Lecture HTTP isolée sans pool TCP persistant.
+  const database = getHttpDb();
   const [result] = await database
     .select()
     .from(mcpServer)

@@ -41,6 +41,7 @@ export function updatePlayer(this:Game,dt:number):void{
     if(this.blackworld?.trucks.isPlayerInTruck){this.blackworld.trucks.updatePlayerInTruck(dt);return;}
     if(this.blackworld?.vehicles.active){this.blackworld.vehicles.updateDriver(dt);return;}
     if(this.blackworld?.seated){this.blackworld.updateSeatedPlayer(dt);return;}
+    if(this.blackworld?.isRidingActivity?.()){this.gun.visible=false;this.velocityY=0;this.moveVx=0;this.moveVz=0;return;}
     if((this.burstQueue??0)>0){
       this.burstTimer=(this.burstTimer??0)-dt;
       if(this.burstTimer<=0&&a.reloadTime<=0&&!this.activeLadder&&!this.climbExit){

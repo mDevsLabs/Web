@@ -219,6 +219,19 @@ export function sniffImageMime(bytes: Uint8Array): string | null {
   ) {
     return "image/webp";
   }
+  // AVIF : ....ftypavif / ....ftypavis
+  if (
+    bytes[4] === 0x66 &&
+    bytes[5] === 0x74 &&
+    bytes[6] === 0x79 &&
+    bytes[7] === 0x70 &&
+    bytes[8] === 0x61 &&
+    bytes[9] === 0x76 &&
+    bytes[10] === 0x69 &&
+    (bytes[11] === 0x66 || bytes[11] === 0x73)
+  ) {
+    return "image/avif";
+  }
   return null;
 }
 

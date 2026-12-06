@@ -261,7 +261,7 @@ const PureChatItem = ({
               setIsEditing(true);
             }}
           >
-            <Edit2Icon className="size-4 mr-2" />
+            <Edit2Icon className="size-4" />
             <span>Renommer</span>
           </DropdownMenuItem>
 
@@ -314,10 +314,10 @@ const PureChatItem = ({
                 : "Disponible uniquement pour les conversations publiques"
             }
           >
-            <span className="mr-2 inline-flex">
+            <span className="inline-flex shrink-0">
               <LockIcon size={16} />
             </span>
-            <span>
+            <span className="whitespace-nowrap">
               {chat.isSecure
                 ? "Modifier le code PIN"
                 : "Sécuriser la conversation"}
@@ -326,7 +326,7 @@ const PureChatItem = ({
 
           <DropdownMenuSub>
             <DropdownMenuSubTrigger className="cursor-pointer">
-              <FolderIcon className="size-4 mr-2 shrink-0" />
+              <FolderIcon className="size-4 shrink-0" />
               <span>Dossier</span>
             </DropdownMenuSubTrigger>
             <DropdownMenuPortal>
@@ -358,9 +358,9 @@ const PureChatItem = ({
             onClick={handleTogglePin}
           >
             {(chat as any).pinned ? (
-              <PinOffIcon className="size-4 mr-2" />
+              <PinOffIcon className="size-4" />
             ) : (
-              <PinIcon className="size-4 mr-2" />
+              <PinIcon className="size-4" />
             )}
             <span>{(chat as any).pinned ? "Désépingler" : "Épingler"}</span>
           </DropdownMenuItem>
@@ -370,9 +370,9 @@ const PureChatItem = ({
             onClick={handleToggleArchive}
           >
             {(chat as any).isArchived ? (
-              <ArchiveRestoreIcon className="size-4 mr-2" />
+              <ArchiveRestoreIcon className="size-4" />
             ) : (
-              <ArchiveIcon className="size-4 mr-2" />
+              <ArchiveIcon className="size-4" />
             )}
             <span>{(chat as any).isArchived ? "Désarchiver" : "Archiver"}</span>
           </DropdownMenuItem>

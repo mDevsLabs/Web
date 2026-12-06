@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
+import { getRedisClient } from "@/lib/cache/redis-client";
 import {
   broadcastNewsNotification,
   createNotification,
@@ -10,10 +11,7 @@ import {
   markAllNotificationsRead,
 } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
-import {
-  replicateVibeNotifications,
-  replicateWakiesNotifications,
-} from "@/lib/notifications/replication";
+import { replicateVibeNotifications } from "@/lib/notifications/replication";
 import {
   isNotificationOrigin,
   NOTIFICATION_TYPES,
@@ -34,23 +32,44 @@ async function maybeReplicateForUser(
   email?: string | null
 ): Promise<void> {
   const now = Date.now();
-  const lastAt = lastReplicationByUser.get(userId);
-  if (lastAt !== undefined && now - lastAt < REPLICATION_THROTTLE_MS) {
-    return;
-  }
-  if (lastReplicationByUser.size >= REPLICATION_CACHE_MAX_ENTRIES) {
-    const oldest = lastReplicationByUser.keys().next().value as
-      | string
-      | undefined;
-    if (oldest) {
-      lastReplicationByUser.delete(oldest);
+  const throttleSeconds = Math.ceil(REPLICATION_THROTTLE_MS / 1000);
+  const redis = await getRedisClient();
+
+  if (redis) {
+    try {
+      const acquired = await redis.set(`notif:rep:${userId}`, String(now), {
+        EX: throttleSeconds,
+        NX: true,
+      });
+      if (acquired !== "OK") {
+        return;
+      }
+    } catch {
+      // En cas d'erreur Redis, repli transparent sur le throttle local.
+      const lastAt = lastReplicationByUser.get(userId);
+      if (lastAt !== undefined && now - lastAt < REPLICATION_THROTTLE_MS) {
+        return;
+      }
+      lastReplicationByUser.set(userId, now);
     }
+  } else {
+    const lastAt = lastReplicationByUser.get(userId);
+    if (lastAt !== undefined && now - lastAt < REPLICATION_THROTTLE_MS) {
+      return;
+    }
+    if (lastReplicationByUser.size >= REPLICATION_CACHE_MAX_ENTRIES) {
+      const oldest = lastReplicationByUser.keys().next().value as
+        | string
+        | undefined;
+      if (oldest) {
+        lastReplicationByUser.delete(oldest);
+      }
+    }
+    lastReplicationByUser.set(userId, now);
   }
-  lastReplicationByUser.set(userId, now);
 
   try {
     await Promise.allSettled([
-      replicateWakiesNotifications(userId),
       email ? replicateVibeNotifications(email) : Promise.resolve(0),
     ]);
   } catch (err) {
@@ -183,11 +202,8 @@ export async function PATCH(request: Request) {
   const body = await request.json().catch(() => ({}));
   if (body.action === "markAllRead") {
     await markAllNotificationsRead(session.userId);
-    // Ce marquage porte sur la table unifiée. Les SOURCES ont leur propre
-    // granularité : Vibe est propagé par le CLIENT (seul détenteur du JWT
-    // Vibe), et la lecture d'une conversation Wakies reste portée par la
-    // page du fil — une conversation n'est pas « lue » parce qu'une
-    // notification l'a été.
+    // Ce marquage porte sur la table unifiée. Vibe a sa propre granularité :
+    // il est propagé par le CLIENT, seul détenteur du JWT Vibe.
     return NextResponse.json({ success: true });
   }
   return errorResponse("invalid_request", {

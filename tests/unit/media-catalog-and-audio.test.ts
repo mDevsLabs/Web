@@ -70,11 +70,21 @@ describe("Catalogue images CometAPI (ordre alphabétique & isolation fournisseur
         name: "dall-e-3",
         provider: "cometapi",
       }),
+      makeStoredModel("custom/flux-2-pro", {
+        name: "Flux 2 Pro",
+        provider: "custom",
+      }),
+      makeStoredModel("black-forest-labs/flux-kontext-pro", {
+        name: "Flux Kontext Pro",
+        provider: "replicate",
+      }),
     ]);
     expect(catalog.map((m) => m.id)).toEqual([
       "dall-e-3",
       "black-forest-labs/flux-1.1-pro",
+      "custom/flux-2-pro",
       "black-forest-labs/flux-dev",
+      "black-forest-labs/flux-kontext-pro",
       "black-forest-labs/flux-pro",
     ]);
 
@@ -84,6 +94,16 @@ describe("Catalogue images CometAPI (ordre alphabétique & isolation fournisseur
     expect(flux11?.isFree).toBe(false);
     expect(flux11?.name).toBe("Flux 1.1 Pro");
     expect(flux11?.provider).toBe("black-forest-labs");
+
+    const customFlux = catalog.find((m) => m.id === "custom/flux-2-pro");
+    expect(customFlux?.provider).toBe("black-forest-labs");
+    expect(customFlux?.owned_by).toBe("black-forest-labs");
+
+    const replicateFlux = catalog.find(
+      (m) => m.id === "black-forest-labs/flux-kontext-pro"
+    );
+    expect(replicateFlux?.provider).toBe("black-forest-labs");
+    expect(replicateFlux?.owned_by).toBe("black-forest-labs");
 
     const dalle = catalog.find((m) => m.id === "dall-e-3");
     expect(dalle?.isFree).toBe(false);

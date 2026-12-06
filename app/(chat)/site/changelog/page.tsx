@@ -1,4 +1,4 @@
-import { getChangelogs } from "@/lib/site/changelog";
+import { getCachedChangelogs } from "@/lib/site/changelog";
 import ChangelogView from "./changelog-view";
 
 export const metadata = {
@@ -7,7 +7,7 @@ export const metadata = {
 };
 
 export default async function ChangelogPage() {
-  const changelogs = getChangelogs();
+  const changelogs = await getCachedChangelogs();
 
   return <ChangelogView changelogs={changelogs} />;
 }

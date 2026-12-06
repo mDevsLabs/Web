@@ -110,7 +110,7 @@ function ModelsHubVisual() {
     },
     {
       col: "from-slate-900 to-indigo-900",
-      desc: "Web, CLI, Coder & Wakies",
+      desc: "Web, CLI, Coder & Vibe",
       href: "/downloads",
       name: "Applications mAI",
     },

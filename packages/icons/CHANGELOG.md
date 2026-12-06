@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.6 — 2026-12-06
+
+- Publication publique npm (`@mdevs/icons`) avec métadonnées complètes (`author`, `homepage`, `bugs`, `keywords`).
+- Ajout des exports manquants `./brands` et `./brands/*` dans `package.json`.
+
 ## Corrections locales — 2026-10-09
 
 - Les SVG héritent à nouveau du texte parent : contraste des boutons, thèmes et états préservé. Props `color`, `style`, ARIA et épaisseur inchangées.

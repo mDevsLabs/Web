@@ -6,6 +6,7 @@ import {
 } from "@/lib/maintenance/maintenance-bypass";
 import {
   estExempteDeMaintenance,
+  estPageMaintenance,
   MESSAGE_MAINTENANCE_API,
   PREFIXES_EXEMPTES_MAINTENANCE,
 } from "@/lib/maintenance/maintenance-policy";
@@ -48,7 +49,6 @@ describe("Politique de maintenance — exemptions strictes", () => {
     expect(estExempteDeMaintenance("/login")).toBe(false);
     expect(estExempteDeMaintenance("/register")).toBe(false);
     expect(estExempteDeMaintenance("/vibe")).toBe(false);
-    expect(estExempteDeMaintenance("/wakies")).toBe(false);
     expect(estExempteDeMaintenance("/quizzly")).toBe(false);
     expect(estExempteDeMaintenance("/site")).toBe(false);
   });
@@ -59,7 +59,7 @@ describe("Politique de maintenance — exemptions strictes", () => {
     expect(estExempteDeMaintenance("/api/site/v1/chat/completions")).toBe(
       false
     );
-    expect(estExempteDeMaintenance("/api/cron/wakies")).toBe(false);
+    expect(estExempteDeMaintenance("/api/cron/agent")).toBe(false);
     expect(estExempteDeMaintenance("/api/vibe/posts")).toBe(false);
   });
 
@@ -72,6 +72,83 @@ describe("Politique de maintenance — exemptions strictes", () => {
   it("définit le message d'erreur 503 exact demandé par l'utilisateur", () => {
     expect(MESSAGE_MAINTENANCE_API).toBe(
       "Une maintenance de nos serveurs est en cours. Nous faisons tout notre possible pour rétablir les services au plus vite."
+    );
+  });
+});
+
+describe("Garde de maintenance — la page /maintenance est terminale (pas de boucle)", () => {
+  // Rejoue la garde de maintenance du proxy pour une NAVIGATION (hors API),
+  // avec les helpers réels. `active` = maintenance en cours, `bypassed` = jeton
+  // de contournement valide.
+  type Decision = "render" | "redirect" | "continue";
+  function garde(
+    pathname: string,
+    { active, bypassed }: { active: boolean; bypassed: boolean }
+  ): Decision {
+    if (!active) {
+      // Pas de maintenance : /maintenance renvoie à l'accueil.
+      return estPageMaintenance(pathname) ? "redirect" : "continue";
+    }
+    if (bypassed) {
+      return "continue";
+    }
+    if (estExempteDeMaintenance(pathname)) {
+      // Page de maintenance exemptée : rendue, jamais redirigée.
+      return estPageMaintenance(pathname) ? "render" : "continue";
+    }
+    return "redirect";
+  }
+
+  it("reconnaît la page de maintenance avec et sans basePath", () => {
+    expect(estPageMaintenance("/maintenance")).toBe(true);
+    expect(estPageMaintenance("/demo/maintenance", "/demo")).toBe(true);
+    expect(estPageMaintenance("/maintenance/extra")).toBe(false);
+    expect(estPageMaintenance("/site")).toBe(false);
+  });
+
+  it("rend /maintenance au lieu de le rediriger vers l'accueil quand la maintenance est active", () => {
+    expect(garde("/maintenance", { active: true, bypassed: false })).toBe(
+      "render"
+    );
+  });
+
+  it("redirige /site vers /maintenance, sans que /maintenance renvoie vers /site", () => {
+    // La paire exacte qui produisait « vous a redirigé à de trop nombreuses reprises ».
+    expect(garde("/site", { active: true, bypassed: false })).toBe("redirect");
+    expect(garde("/maintenance", { active: true, bypassed: false })).toBe(
+      "render"
+    );
+  });
+
+  it("termine en un nombre borné d'étapes pour un visiteur non connecté partant de /", () => {
+    // Simule la chaîne de redirections du proxy (côté page) : chaque « redirect »
+    // suit la cible, « render »/« continue » termine.
+    const etapes: string[] = [];
+    let courant = "/";
+    for (let i = 0; i < 10; i += 1) {
+      if (etapes.includes(courant)) {
+        throw new Error(
+          `Boucle détectée sur ${courant} : ${etapes.join(" → ")}`
+        );
+      }
+      etapes.push(courant);
+      const decision = garde(courant, { active: true, bypassed: false });
+      if (decision === "render") {
+        break;
+      }
+      if (decision === "redirect") {
+        courant = "/maintenance";
+        continue;
+      }
+      break;
+    }
+    expect(etapes.at(-1)).toBe("/maintenance");
+    expect(new Set(etapes).size).toBe(etapes.length);
+  });
+
+  it("sans maintenance, /maintenance renvoie bien à l'accueil", () => {
+    expect(garde("/maintenance", { active: false, bypassed: false })).toBe(
+      "redirect"
     );
   });
 });

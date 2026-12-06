@@ -10,8 +10,8 @@
  * pas : il le MONTE, dans une page qui charge le bundle du jeu comme un
  * artefact statique. Ce script produit cet artefact.
  *
- * Il est donc l'équivalent, pour Blackline, de `build-vibe-css.mjs` et
- * `build-wakies-css.mjs` : une étape de build qui garantit que ce que l'hôte
+ * Il est donc l'équivalent, pour Blackline, de `build-vibe-css.mjs` : une
+ * étape de build qui garantit que ce que l'hôte
  * sert correspond bien au code du jeu.
  *
  * CE QUE LE SCRIPT FAIT

@@ -1282,11 +1282,11 @@ export const MAIStudioPage: React.FC = () => {
 
                     {/* Interactive Message Actions (Copy / Edit / Share) */}
                     <div
-                      className={`flex items-center gap-2 pt-2.5 mt-2 border-t text-[11px] font-mono ${isMe ? "border-zinc-200 text-zinc-600 justify-end" : "border-zinc-900 text-zinc-400 justify-between"}`}
+                      className={`flex flex-wrap items-center gap-x-2 gap-y-1.5 pt-2.5 mt-2 border-t text-[11px] font-mono ${isMe ? "border-zinc-200 text-zinc-600 justify-end" : "border-zinc-900 text-zinc-400 justify-between"}`}
                     >
                       <div className="flex items-center gap-2">
                         <button
-                          className="flex items-center gap-1 hover:text-white transition-colors p-1 rounded-md"
+                          className={`flex items-center gap-1 transition-colors p-1 rounded-md ${isMe ? "hover:text-black" : "hover:text-white"}`}
                           onClick={() => handleCopyText(m.id, m.content)}
                           title="Copier le texte"
                           type="button"
@@ -1300,7 +1300,7 @@ export const MAIStudioPage: React.FC = () => {
                         </button>
 
                         <button
-                          className="flex items-center gap-1 hover:text-white transition-colors p-1 rounded-md"
+                          className={`flex items-center gap-1 transition-colors p-1 rounded-md ${isMe ? "hover:text-black" : "hover:text-white"}`}
                           onClick={() => setShareMessageText(m.content)}
                           title="Partager par message Vibe"
                           type="button"

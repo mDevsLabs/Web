@@ -409,7 +409,7 @@ export class ZooAndWildlifeSystem {
       this.game.audio.tone(660, 0.1, 'sine', 0.08);
       const text = `${pq.title} (${pq.species}) · ${pq.habitat} — ${pq.description}`;
       if (first) {
-        this.game.blackworld?.grantReward(25, `FICHE BIO-ZOO : ${pq.title} (+25 BW) · ${pq.description}`);
+        this.game.blackworld?.grantReward(25, `FICHE BIO-ZOO : ${pq.title} · ${pq.description}`);
       } else {
         this.game.hooks.event('notice', { text });
       }

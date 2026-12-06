@@ -25,6 +25,20 @@ export function sanitizeConnectionString(raw: string): string {
   return value.trim();
 }
 
+/**
+ * Bascule une URL Neon directe sur le pooler (`-pooler`).
+ * Laisse intactes les URL déjà poolées ou non-Neon.
+ */
+export function withPooler(rawUrl: string): string {
+  if (rawUrl.includes(".neon.tech") && !rawUrl.includes("-pooler")) {
+    return rawUrl.replace(
+      /@([^./:?]+)((?:\.[^/?:]+)*\.neon\.tech)/,
+      "@$1-pooler$2"
+    );
+  }
+  return rawUrl;
+}
+
 type DatabaseUrlEnv = {
   DATABASE_URL?: string;
   POSTGRES_URL?: string;

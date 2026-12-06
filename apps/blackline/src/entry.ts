@@ -345,6 +345,7 @@ export async function mountBlackline(
         disposeArsenalViewer();
         game.dispose();
         ui.game = null;
+        ui.dispose();
         cleanupListeners();
       },
     };

@@ -141,10 +141,10 @@ Deux vals de la racine ne sont **pas** dans le graphe d’imports de `main.ts`: 
 
 | Val | Déclencheur | Rôle |
 |---|---|---|
-| `updateModels.ts` | CRON Val Town (`0 */12 * * *`) | Synchronise le catalogue OpenRouter; importé par `models-cron.ts` pour `Deno.cron` |
-| `cron.ts` | CRON Val Town (`*/5 * * * *`) | Appelle les quatre routes cron de l’application Next (`/api/cron/agent`, `/planning`, `/wakies`, `/vibe`) avec `CRON_SECRET` |
+| `updateModels.ts` | CRON Val Town (`0 */12 * * *`) | Synchronise le catalogue OpenRouter et appelle `/api/admin/cache/revalidate` (`models`) |
+| `cron.ts` | **DÉSACTIVÉ** (ne pas activer en production) | Référence historique du contrat HTTP des ticks (`/api/cron/agent`, `/planning`, `/vibe`, `/notifications`, `/quizzly`). Remplacé par l'ordonnancement événementiel QStash (`lib/cron/schedule.ts`, `CRON_EVENT_DRIVEN=on`) et `scripts/cron/run-tick.mjs` |
 
-`cron.ts` est le seul planificateur de ces quatre ticks: les quatre appels partent en parallèle pour tenir dans le plafond d’exécution d’un val, et l’échec d’un tick fait échouer la run sans jamais masquer les trois autres. Il remplace `.github/workflows/cron-tasks.yml`, supprimé. Une cadence de 5 minutes suppose le plan Pro de Val Town (intervalle minimal d’une minute).
+> `cron.ts` ne doit **jamais** être planifié de manière périodique en production : un appel toutes les 5–10 minutes empêche l'auto-suspend de 5 minutes sur Neon (`ep-old-fog`) et consomme ~95 CU-hours/mois même sans utilisateurs actifs.
 
 ---
 

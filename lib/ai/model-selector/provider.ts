@@ -6,7 +6,7 @@
  * préfixe. Une seule fonction de résolution pour que groupe, titre et logo
  * restent d'accord entre eux. Gère aussi le préfixe ~ (modèles Latest).
  *
- * Logique pure : partagée par le sélecteur de l'hôte (chat, agent, Wakies,
+ * Logique pure : partagée par le sélecteur de l'hôte (chat, agent,
  * création, réglages) et par celui du Site officiel.
  */
 
@@ -206,7 +206,9 @@ export function normalizeProviderKey(rawProvider: string): string {
   if (p === "fireworks" || p === "fireworks-ai") return "fireworks-ai";
   if (
     p === "bfl" ||
+    p === "black-forest" ||
     p === "black-forest-labs" ||
+    p === "blackforest" ||
     p === "blackforestlabs" ||
     p === "flux"
   )
@@ -227,14 +229,30 @@ export function normalizeProviderKey(rawProvider: string): string {
   return p || MAI_PROVIDER_KEY;
 }
 
+const GENERIC_RAW_PROVIDERS = new Set([
+  "cometapi",
+  "custom",
+  "default",
+  "inconnu",
+  "openrouter",
+  "system",
+  "unknown",
+]);
+
 export function resolveProviderKey(model: SharedModel): string {
   // Un identifiant SANS préfixe (`mai-2`, `mai-2-mini`) est par construction
   // un modèle mAI : `id.split("/")[0]` renverrait sinon l'identifiant
   // entier, qui deviendrait un groupe à lui seul.
   const prefixe = model.id.includes("/") ? model.id.split("/")[0] : "";
-  return normalizeProviderKey(
-    model.provider || model.owned_by || prefixe || MAI_PROVIDER_KEY
-  );
+  const raw = (model.provider || model.owned_by || prefixe || "").trim();
+  const normalizedRaw = raw.toLowerCase();
+  if (
+    (!normalizedRaw || GENERIC_RAW_PROVIDERS.has(normalizedRaw)) &&
+    model.id.toLowerCase().includes("flux")
+  ) {
+    return "black-forest-labs";
+  }
+  return normalizeProviderKey(raw || MAI_PROVIDER_KEY);
 }
 
 /** Libellé lisible d'un fournisseur, avec repli sur l'identifiant brut. */

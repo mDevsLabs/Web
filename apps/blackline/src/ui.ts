@@ -41,5 +41,18 @@ export class UI {
   notice(...args:Parameters<typeof feedback.notice>):ReturnType<typeof feedback.notice>{return feedback.notice.apply(this,args);}
   end(...args:Parameters<typeof feedback.end>):ReturnType<typeof feedback.end>{return feedback.end.apply(this,args);}
   performance(...args:Parameters<typeof feedback.performance>):ReturnType<typeof feedback.performance>{return feedback.performance.apply(this,args);}
+  /**
+   * Nettoie les minuteries différées de l'interface (bannières, notices, toasts,
+   * indicateur de dégâts) et abandonne toute capture de touche en cours. Appelé
+   * au démontage : sans cela, un timer résiduel (jusqu'à 6,5 s) peut se
+   * déclencher sur un DOM détaché.
+   */
+  dispose():void{
+    window.clearTimeout(this.toastTimer);this.toastTimer=0;
+    window.clearTimeout(this.noticeTimer);this.noticeTimer=0;
+    window.clearTimeout(this.bannerTimer);this.bannerTimer=0;
+    window.clearTimeout(this.damageTimer);this.damageTimer=0;
+    this.bindingCapture?.abort();this.bindingCapture=null;
+  }
 }
 function visibleForRadar(a:{x:number;y?:number;z:number},player:{x:number;y?:number;z:number},data:HUDData){return visible({x:player.x,y:(player.y??0)+1.6,z:player.z},{x:a.x,y:(a.y??0)+1.6,z:a.z},data.map.props);}

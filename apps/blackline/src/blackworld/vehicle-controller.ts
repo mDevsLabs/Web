@@ -58,6 +58,7 @@ import {
   type VehicleSpec,
   type VehicleState,
 } from './vehicle-physics.ts';
+import { activeBoostBonus } from './blackworld-pass.ts';
 import { PLAYER_HOUSE_LOT } from './player-house-layout.ts';
 import { personalVehicleById, type PersonalVehicleModelId } from './vehicle-catalog.ts';
 import {
@@ -1152,7 +1153,12 @@ export class VehicleController {
   private damage(v: ManagedVehicle, amount: number, byPlayer: boolean): void {
     if (!(amount > 0) || v.health.condition === 'destroyed') return;
     if (byPlayer) v.lastHitByPlayer = true;
-    const ignited = damageVehicle(v.health, amount);
+    let finalAmount = amount;
+    if (v === this.driving || v.origin.kind === 'garage') {
+      const bonus = activeBoostBonus(this.game.profileRef, 'vehicle_durability');
+      if (bonus > 0) finalAmount = amount / (1 + bonus / 100);
+    }
+    const ignited = damageVehicle(v.health, finalAmount);
     if (ignited && v === this.driving) {
       const key = (this.game.settings.bindings?.interact?.[0] ?? 'KeyE').replace(/^Key/, '');
       this.game.hooks.event('notice', {

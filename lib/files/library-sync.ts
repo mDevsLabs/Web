@@ -10,13 +10,12 @@ import "server-only";
  */
 
 import { logError } from "@/lib/api/error-response";
-import { upstreamForm } from "@/lib/api/upstream";
-import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
-import { getUserCloudStorage } from "@/lib/db/queries/storage";
+import { requireUser } from "@/lib/auth/require-user";
+import { getMaiSessionToken } from "@/lib/auth/session";
+import { uploadUserCloudFile } from "@/lib/db/queries/storage";
 
-// Plafond imposé par `storage.ts` (`/cloud/upload`).
+// Plafond aligné sur le stockage Bibliothèque.
 const LIBRARY_MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024;
-const LIBRARY_SYNC_TIMEOUT_MS = 30_000;
 
 export type LibraryImageSyncResult =
   | {
@@ -52,36 +51,18 @@ export async function syncUploadedImageToLibrary(params: {
     if (!token) {
       return { reason: "unauthenticated", saved: false };
     }
-    const user = await getMaiUser(token);
-    if (!user?.id) {
+    const auth = await requireUser(token);
+    if (!auth) {
       return { reason: "unauthenticated", saved: false };
     }
 
-    const storage = await getUserCloudStorage(user.id, user.tier);
-    if (
-      storage.bytes_limit > 0 &&
-      storage.bytes_used + params.size > storage.bytes_limit
-    ) {
-      return { reason: "quota_exceeded", saved: false };
-    }
-
-    const bytes = new Uint8Array(params.buffer.slice(0));
-    const form = new FormData();
-    form.append(
-      "file",
-      new Blob([bytes.buffer], { type: params.contentType }),
-      params.filename || "image"
-    );
-
-    const upload = await upstreamForm<{
-      file?: { id?: string; url?: string };
-      id?: string;
-      url?: string;
-    }>({
-      form,
-      path: "/cloud/upload",
-      timeoutMs: LIBRARY_SYNC_TIMEOUT_MS,
-      token,
+    const upload = await uploadUserCloudFile({
+      bytes: new Uint8Array(params.buffer),
+      declaredType: params.contentType,
+      filename: params.filename || "image",
+      maxFileBytes: LIBRARY_MAX_FILE_SIZE_BYTES,
+      userId: auth.userId,
+      userTier: auth.user.tier,
     });
 
     if (!upload.ok) {
@@ -96,9 +77,9 @@ export async function syncUploadedImageToLibrary(params: {
     }
 
     return {
-      fileId: upload.data?.file?.id ?? upload.data?.id ?? null,
+      fileId: upload.data.file.id ?? null,
       saved: true,
-      url: upload.data?.file?.url ?? upload.data?.url ?? null,
+      url: upload.data.file.url ?? null,
     };
   } catch (error) {
     logError("Erreur sync image vers la Bibliothèque", error);

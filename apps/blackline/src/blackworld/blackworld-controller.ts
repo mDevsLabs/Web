@@ -64,7 +64,7 @@ import {
   normalizeGarageSlots,
   type PersonalVehicleModelId,
 } from './vehicle-catalog.ts';
-import { ownedVehicles, ownsVehicle } from '../../lib/game/shop-catalog.js';
+import { ownedVehicles, ownsVehicle, wallet } from '../../lib/game/shop-catalog.js';
 import { VehicleController, type VehicleHud } from './vehicle-controller.ts';
 import {
   TramSystem,
@@ -477,7 +477,6 @@ export class BlackWorldController {
   private cachedHomeRoute: Vec2[] = [];
   private lastHomeRouteOrigin: Vec2 | null = null;
   private houseStaminaBoostUntil = 0;
-  private houseVehicleBoostUntil = 0;
 
   /** Facteur d'endurance actif (boosts du BlackWorld Pass + cuisine/sport de la Villa). */
   staminaBoostFactor(): number {
@@ -534,6 +533,7 @@ export class BlackWorldController {
       target.bwBonus = (target.bwBonus ?? 0) + bwGain;
       this.recordBankEntry('Coffre-fort Villa · Rente quotidienne', bwGain, target);
       if (target.blackworld) target.blackworld.lastSafeClaimDay = today;
+      this.game.bwBalance = wallet(target);
     }
     this.game.audio.tone(660, 0.22, 'triangle', 0.12);
     return { ok: true, bw: bwGain, message: `Coffre-fort Villa : +${bwGain} BW sécurisés !` };
@@ -541,10 +541,10 @@ export class BlackWorldController {
 
   /** Entretien & réparation à l'atelier du garage (+15 % résistance véhicule pendant 15 min). */
   serviceGarageVehicles(profile?: Profile): void {
-    this.houseVehicleBoostUntil = Math.max(this.houseVehicleBoostUntil, this.game.time + 900);
-    if (profile) {
+    const target = profile ?? this.game.profileRef;
+    if (target) {
       addTimedBoost(
-        profile,
+        target,
         { id: 'villa-garage-service', kind: 'vehicle_durability', label: 'Entretien Garage +15 %', value: 15 },
         15
       );
@@ -609,9 +609,10 @@ export class BlackWorldController {
   recordBankEntry(label: string, delta: number, profile?: Profile): void {
     const entry: BankTransactionEntry = { label, delta: Math.round(delta), at: Date.now() };
     this.bankHistory = [entry, ...this.bankHistory].slice(0, 30);
-    if (profile) {
-      profile.blackworld = profile.blackworld ?? ({ lastDistrict: this.currentDistrict, difficulty: this.game.bwDifficulty, discoveredDistricts: [...this.discoveredDistricts], visitedBuildings: [...this.visitedBuildings], dialoguesCompleted: 0, shootoutsWon: 0, eventsWon: 0, reputation: { ...this.reputation }, playSeconds: 0, completedMissions: [], completedSideMissions: [], missionGrades: {}, contractsCompleted: 0, aircraftDowned: 0, npcMemory: {}, nightSeconds: 0, safehouseVisits: 0, greenhouseHarvests: 0, arcadeBestMs: 0, viewpoints: [], codexDistricts: [] });
-      profile.blackworld.bankHistory = [...this.bankHistory];
+    const target = profile ?? this.game.profileRef;
+    if (target) {
+      target.blackworld = target.blackworld ?? ({ lastDistrict: this.currentDistrict, difficulty: this.game.bwDifficulty, discoveredDistricts: [...this.discoveredDistricts], visitedBuildings: [...this.visitedBuildings], dialoguesCompleted: 0, shootoutsWon: 0, eventsWon: 0, reputation: { ...this.reputation }, playSeconds: 0, completedMissions: [], completedSideMissions: [], missionGrades: {}, contractsCompleted: 0, aircraftDowned: 0, npcMemory: {}, nightSeconds: 0, safehouseVisits: 0, greenhouseHarvests: 0, arcadeBestMs: 0, viewpoints: [], codexDistricts: [] });
+      target.blackworld.bankHistory = [...this.bankHistory];
     }
   }
 
@@ -685,7 +686,7 @@ export class BlackWorldController {
     this.game.audio.ui();
   }
 
-  /** Vrai lorsque l'arme du joueur doit être masquée (conduite, assis, mini-jeu ou port d'un colis à deux mains). */
+  /** Vrai lorsque l'arme du joueur doit être masquée (conduite, assis, activité biome, pêche, mini-jeu ou port d'un colis à deux mains). */
   shouldHideWeapon(): boolean {
     return Boolean(
       this.logistics.heldParcelId ||
@@ -695,6 +696,8 @@ export class BlackWorldController {
         this.metro.isPlayerInMetro ||
         this.vehicles.active ||
         this.seated ||
+        this.isRidingActivity() ||
+        this.fish.isFishing ||
         this.minigames.shouldHideWeapon
     );
   }
@@ -779,14 +782,11 @@ export class BlackWorldController {
   /** Téléporte le joueur directement dans le Hall ou le Garage de sa Villa d'Owl. */
   teleportHome(destination: HomeTeleportTarget = 'entree'): boolean {
     const dest = destination === 'garage' ? PLAYER_HOUSE_LOT.garageSpawn : PLAYER_HOUSE_LOT.homeSpawn;
+    this.forceExitAllVehicles();
     this.game.activeLadder = null;
     this.game.climbEntry = null;
     this.game.climbExit = null;
     this.game.slideTime = 0;
-    if (this.vehicles.active) this.vehicles.exit(false);
-    if (this.trams.isPlayerInTram) this.trams.forceExit();
-    if (this.metro.isPlayerInMetro) this.metro.forceExit();
-    if (this.buses.isPlayerInBus) this.buses.forceExit();
     this.game.player.x = dest.x;
     this.game.player.z = dest.z;
     this.game.player.y = dest.y;
@@ -796,6 +796,9 @@ export class BlackWorldController {
     this.game.player.pitch = -0.04;
     this.game.velocityY = 0;
     this.game.grounded = true;
+    this.game.isSwimming = false;
+    this.game.moveVx = 0;
+    this.game.moveVz = 0;
     this.currentDistrict = 'owl';
     this.activeDialogue = null;
     this.lastHomeRouteOrigin = null;
@@ -1065,6 +1068,7 @@ export class BlackWorldController {
         this.game.visuals.delete(npc.actor.id);
       }
     }
+    this.forceExitAllVehicles();
     this.vehicles.reset();
     this.minigames.reset();
     this.trams.forceExit();
@@ -1075,6 +1079,9 @@ export class BlackWorldController {
     this.activeDialogue = null;
     this.currentPrompt = null;
     this.activeBuilding = null;
+    this.pendingTeleport = null;
+    this.escortVipId = null;
+    this.arcade = null;
     this.alertScore = 0;
     this.gpsTarget = null;
     this.buildingCooldowns.clear();
@@ -1090,7 +1097,14 @@ export class BlackWorldController {
   /** Synchronise la balise 3D dorée de mission avec l'étape ou le prochain point d'indice courant. */
   syncMissionBeacon(): void {
     const pos = this.missions.activeTargetPos();
-    this.game.world.openWorld?.setMissionBeacon?.(pos ? { x: pos.x, y: 0, z: pos.z } : null);
+    if (pos) {
+      const ground = transitRoadHeightAt(pos.x, pos.z);
+      const water = waterLevelAt(pos.x, pos.z);
+      const y = (water !== null ? Math.max(ground, water) : ground) + 0.55;
+      this.game.world.openWorld?.setMissionBeacon?.({ x: pos.x, y, z: pos.z });
+    } else {
+      this.game.world.openWorld?.setMissionBeacon?.(null);
+    }
     const props = this.missions.activeObjectiveProps();
     this.game.world.openWorld?.setObjectiveProps?.(
       props?.kind ?? null,
@@ -1577,7 +1591,7 @@ export class BlackWorldController {
     );
   }
 
-  /** Sort immédiatement de tout véhicule, siège, échelle ou activité de déplacement. */
+  /** Sort immédiatement de tout véhicule, siège, échelle, pêche, mini-jeu ou activité de déplacement. */
   private forceExitAllVehicles(): void {
     if (this.vehicles.active) this.vehicles.exit(false);
     if (this.trams.isPlayerInTram) this.trams.forceExit();
@@ -1587,7 +1601,11 @@ export class BlackWorldController {
     if (this.sleds.isRiding) this.sleds.toggleInteract();
     if (this.watercraft.isRiding) this.watercraft.toggleInteract();
     if (this.zooAnimals.isRidingTrain) this.zooAnimals.toggleInteract();
+    if (this.fish.isFishing) this.fish.cancelFishing();
+    if (this.minigames.isPlaying) this.minigames.reset();
     if (this.seated) this.standUp();
+    this.seated = null;
+    this.seatReturnPos = null;
   }
 
   private teleportToTravelPoint(safe: SafeTravelPoint, district: DistrictId, message: string): void {
@@ -2034,7 +2052,7 @@ export class BlackWorldController {
       case 'home_safe': {
         const res = this.claimDailyHouseSafe(g.profileRef);
         if (res.ok) {
-          g.hooks.event('bw-save-tick', { deltaSeconds: 0 });
+          this.emitSaveTick(0);
         }
         g.hooks.event('notice', { text: res.message });
         return true;
@@ -2479,7 +2497,6 @@ export class BlackWorldController {
       }
     }
 
-    this.game.audio.updateRadio?.(this.radioState);
     this.playSecondsAccum += dt;
     if (this.playSecondsAccum >= 10) {
       this.playSecondsAccum -= 10;
@@ -3607,6 +3624,8 @@ export class BlackWorldController {
       }
     }
 
+    const cheerFocus = this.minigames.cheeringFocus(now);
+
     for (const npc of this.npcs.values()) {
       const a = npc.actor;
       if (!a.alive) {
@@ -3903,11 +3922,10 @@ export class BlackWorldController {
           npc.target = null;
           npc.goal = null;
           a.yaw = Math.atan2(-(p.x - a.x), -(p.z - a.z));
-        } else if (npc.role === 'citizen' && this.minigames.cheeringFocus(now) && distance(a, this.minigames.cheeringFocus(now)!) < 22) {
-          const cf = this.minigames.cheeringFocus(now)!;
+        } else if (npc.role === 'citizen' && cheerFocus && distance(a, cheerFocus) < 22) {
           npc.target = null;
           npc.goal = null;
-          a.yaw = Math.atan2(-(cf.x - a.x), -(cf.z - a.z));
+          a.yaw = Math.atan2(-(cheerFocus.x - a.x), -(cheerFocus.z - a.z));
         } else if (npc.posture === 'following') {
           npc.routine = null;
           npc.target = null;
@@ -4252,7 +4270,7 @@ export class BlackWorldController {
             this.city.map.width,
             this.city.map.depth,
             actorH,
-            (x, z) => isInHarborWater(x, z, 0.8)
+            (x, z) => isInHarborWater(x, z, 0.8) || waterLevelAt(x, z) !== null
           );
           a.x = freed.x;
           a.z = freed.z;
@@ -4291,6 +4309,7 @@ export class BlackWorldController {
 
   snapshot(): BlackWorldSnapshot {
     const dSpec = DISTRICTS[this.currentDistrict];
+    const minigameSnap = this.minigames.hudSnapshot();
     const counts = { citizens: 0, defenders: 0, allies: 0, enemies: 0 };
     const npcs: BlackWorldSnapshot['npcs'] = [];
     for (const npc of this.npcs.values()) {
@@ -4407,14 +4426,14 @@ export class BlackWorldController {
                 }
               : this.zooAnimals.isRidingTrain
                 ? { kind: 'zoo_train', label: 'PETIT TRAIN BIO-ZOO', detail: 'VISITE PANORAMIQUE' }
-                : this.minigames.hudSnapshot()
+                : minigameSnap
                   ? {
-                      kind: this.minigames.hudSnapshot()!.kind,
-                      label: this.minigames.hudSnapshot()!.title,
-                      detail: `${this.minigames.hudSnapshot()!.score} PTS · ${this.minigames.hudSnapshot()!.remainingSec} S`,
+                      kind: minigameSnap.kind,
+                      label: minigameSnap.title,
+                      detail: `${minigameSnap.score} PTS · ${minigameSnap.remainingSec} S`,
                     }
                   : null,
-      minigame: this.minigames.hudSnapshot(),
+      minigame: minigameSnap,
       fishCaught: this.fish.totalCaught,
       bestSledTimes: { ...this.sleds.currentBestTimes },
     };
@@ -4422,6 +4441,7 @@ export class BlackWorldController {
 
   dispose(): void {
     this.clear();
+    this.vehicles.dispose();
     this.sleds.root.parent?.remove(this.sleds.root);
     this.sleds.dispose();
     this.watercraft.root.parent?.remove(this.watercraft.root);

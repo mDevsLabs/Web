@@ -405,7 +405,7 @@ describe("Intégration API Instabox (mAI-1 / mAI-1.2 / mAI-1.5 & découverte dyn
     ).rejects.toMatchObject({ status: 401 });
   });
 
-  it("découvre dynamiquement de nouveaux modèles depuis GET /v1/models sans modification du code", async () => {
+  it("n'expose depuis GET /v1/models que les modèles actifs enregistrés en base (ignore les modèles Ollama non enregistrés)", async () => {
     const fakeClient = {
       models: {
         list: vi.fn(async () => ({
@@ -424,13 +424,19 @@ describe("Intégration API Instabox (mAI-1 / mAI-1.2 / mAI-1.5 & découverte dyn
             },
             {
               created: 1_790_000_000,
-              id: "mAI-2.0-Light",
+              id: "ollama-x-1",
               object: "model",
               owned_by: "mDevsLabs",
             },
             {
               created: 1_790_000_100,
-              id: "qwen3-custom-32b",
+              id: "ollama-x-2",
+              object: "model",
+              owned_by: "mDevsLabs",
+            },
+            {
+              created: 1_790_000_200,
+              id: "ollama-x-3",
               object: "model",
               owned_by: "mDevsLabs",
             },
@@ -439,32 +445,53 @@ describe("Intégration API Instabox (mAI-1 / mAI-1.2 / mAI-1.5 & découverte dyn
       },
     } as unknown as OpenAI;
 
+    const storedModel = (id: string, isActive = true) =>
+      ({
+        architecture: {
+          input_modalities: ["text"],
+          output_modalities: ["text"],
+        },
+        context_length: 128_000,
+        created: 0,
+        description: "",
+        fournisseur: "mai-api",
+        id,
+        is_available: true,
+        isActive,
+        max_output_tokens: 16_384,
+        name: id,
+        overrides: {},
+        pricing: {},
+        provider: "mdevslabs",
+        supported_parameters: [],
+        type: "chat",
+        upstream: {},
+      }) as any;
+
+    const byId = new Map([
+      ["mAI-1-Light", storedModel("mAI-1-Light", true)],
+      ["mAI-1.5-Apex", storedModel("mAI-1.5-Apex", false)],
+    ]);
+
     const resolved = await resolveLiveInstaboxChatModels({
+      byId,
       client: fakeClient,
     });
 
     expect(resolved).not.toBeNull();
-    expect(resolved?.map((m) => m.id)).toEqual([
-      "mAI-1-Light",
-      "mAI-1.5-Apex",
-      "mAI-2.0-Light",
-      "qwen3-custom-32b",
-    ]);
+    expect(resolved?.map((m) => m.id)).toEqual(["mAI-1-Light"]);
+    expect(resolved?.[0]?.isFree).toBe(true);
+    expect(resolved?.[0]?.fournisseur).toBe("mai-api");
 
-    const newFreeLight = resolved?.find((m) => m.id === "mAI-2.0-Light");
-    const newPaidCustom = resolved?.find((m) => m.id === "qwen3-custom-32b");
-    expect(newFreeLight?.isFree).toBe(true);
-    expect(newFreeLight?.fournisseur).toBe("mai-api");
-    expect(newPaidCustom?.isFree).toBe(false);
-    expect(newPaidCustom?.fournisseur).toBe("mai-api");
+    // Les modèles Ollama non enregistrés ne sont ni exposés ni enregistrés en mémoire
+    expect(resolveRegisteredInstaboxModelId("ollama-x-1")).toBeNull();
+    expect(resolveRegisteredInstaboxModelId("mai-1-light")).toBe("mAI-1-Light");
 
-    // Le registre mémoire connaît le nouveau modèle pour le routage insensible à la casse
-    expect(resolveRegisteredInstaboxModelId("qwen3-custom-32b")).toBe(
-      "qwen3-custom-32b"
-    );
-    expect(resolveRegisteredInstaboxModelId("mai-2.0-light")).toBe(
-      "mAI-2.0-Light"
-    );
+    // Sans table en base, aucun modèle live non vérifié n'est injecté
+    const withoutDb = await resolveLiveInstaboxChatModels({
+      client: fakeClient,
+    });
+    expect(withoutDb).toEqual([]);
   });
 
   it("synchronise les modèles Instabox dans updateModels sans exiger '/' dans l'identifiant", async () => {

@@ -10,27 +10,59 @@ export interface DropdownMenuItem {
     disabled?: boolean;
     danger?: boolean;
     separatorBefore?: boolean;
+    /**
+     * Quand `false`, le menu reste ouvert après la sélection (mode commande).
+     * Défaut : `true` (fermeture au clic, comportement historique).
+     */
+    closeOnSelect?: boolean;
 }
 export interface DropdownMenuProps {
     trigger: ReactNode;
     items: readonly DropdownMenuItem[];
     label: string;
+    /** Ouverture courante (contrôlé). `undefined` = état géré par Radix. */
+    open?: boolean;
+    /** Ouverture initiale (non contrôlé). */
+    defaultOpen?: boolean;
+    /** Appelé à chaque changement d'ouverture, contrôlé ou non. */
+    onOpenChange?: (open: boolean) => void;
+    /** Côté de placement préféré. Défaut : `bottom`. */
+    side?: 'top' | 'right' | 'bottom' | 'left';
+    /** Alignement sur l'axe perpendiculaire. Défaut : `center`. */
+    align?: 'start' | 'center' | 'end';
+    /** Décalage du contenu par rapport au déclencheur, en pixels. Défaut : `8`. */
+    sideOffset?: number;
     container?: HTMLElement | null;
 }
-export function DropdownMenu({ trigger, items, label, container }: DropdownMenuProps) {
+export function DropdownMenu({ trigger, items, label, open, defaultOpen, onOpenChange, side = 'bottom', align = 'center', sideOffset = 8, container }: DropdownMenuProps) {
+    // `open` défini => contrôlé ; sinon Radix gère l'état interne (éventuellement
+    // initialisé par `defaultOpen`). On transmet les trois props telles quelles.
+    const rootProps = { open, defaultOpen, onOpenChange };
     return (
-        <RDropdown.Root>
+        <RDropdown.Root {...rootProps}>
             <RDropdown.Trigger asChild>{trigger}</RDropdown.Trigger>
             <RDropdown.Portal container={container}>
                 <PortalScope>
-                    <RDropdown.Content className="md-glass md-menu" sideOffset={8} aria-label={label}>
+                    <RDropdown.Content className="md-glass md-menu" side={side} align={align} sideOffset={sideOffset} aria-label={label}>
                         {items.map(item => (
-                            <span key={item.id}>
+                            <ReactFragment key={item.id}>
                                 {item.separatorBefore && <RDropdown.Separator className="md-separator"/>}
-                                <RDropdown.Item className="md-menu-item" disabled={item.disabled} data-danger={item.danger || undefined} onSelect={item.onSelect}>
+                                <RDropdown.Item
+                                    className="md-menu-item"
+                                    disabled={item.disabled}
+                                    data-danger={item.danger || undefined}
+                                    onSelect={(event) => {
+                                        // `closeOnSelect === false` conserve l'ouverture :
+                                        // on empêche la fermeture automatique de Radix.
+                                        if (item.closeOnSelect === false) {
+                                            event.preventDefault();
+                                        }
+                                        item.onSelect?.();
+                                    }}
+                                >
                                     {item.label}
                                 </RDropdown.Item>
-                            </span>
+                            </ReactFragment>
                         ))}
                     </RDropdown.Content>
                 </PortalScope>

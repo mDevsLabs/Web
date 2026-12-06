@@ -3,15 +3,17 @@ import {
   fetchDocumentBuffer,
 } from "@/lib/agent/tools/internal/extract";
 import { errorResponse, logError } from "@/lib/api/error-response";
-import { upstreamForm, upstreamJson } from "@/lib/api/upstream";
 import { requireUser } from "@/lib/auth/require-user";
-import { getMaiSessionToken } from "@/lib/auth/session";
 import {
   createProjectFile,
   deleteProjectFile,
   getProjectFileById,
   getProjectFiles,
 } from "@/lib/db/queries";
+import {
+  deleteUserCloudFile,
+  uploadUserCloudFile,
+} from "@/lib/db/queries/storage";
 import { ChatbotError } from "@/lib/errors";
 import { getProjectAccess } from "@/lib/projects/access";
 import {
@@ -108,11 +110,6 @@ export async function POST(
     ).toResponse();
   }
 
-  const token = await getMaiSessionToken();
-  if (!token) {
-    return errorResponse("auth_required", { message: "Non authentifié." });
-  }
-
   try {
     const formData = await request.formData();
     const file = formData.get("file");
@@ -136,19 +133,16 @@ export async function POST(
       });
     }
 
-    // Upload proxifié vers le stockage cloud mAI (compte du membre).
-    const uploadFormData = new FormData();
-    uploadFormData.append("file", file);
-    const upload = await upstreamForm<Record<string, unknown>>({
-      form: uploadFormData,
-      path: "/cloud/upload",
-      timeoutMs: 120_000,
-      token,
+    // Upload direct vers le stockage cloud mAI (Z1/S3 + Neon, compte du membre).
+    const upload = await uploadUserCloudFile({
+      bytes: new Uint8Array(await file.arrayBuffer()),
+      declaredType: file.type,
+      filename: file.name,
+      maxFileBytes: MAX_FILE_SIZE,
+      userId,
+      userTier: user.tier,
     });
     if (!upload.ok) {
-      // Un échec amont gardait son statut : une quote de stockage était rendue
-      // comme une erreur interne, ce qui poussait l'utilisateur à réessayer au
-      // lieu de prendre une formule supérieure.
       return Response.json(upload.payload, {
         status: upload.payload.status,
       });
@@ -214,11 +208,7 @@ export async function POST(
       // L'objet est déjà stocké : si la persistance locale échoue, on tente de
       // le supprimer pour ne pas laisser un objet orphelin facturé au compte.
       try {
-        await upstreamJson({
-          method: "DELETE",
-          path: `/cloud/files/${encodeURIComponent(fileRef)}`,
-          token,
-        });
+        await deleteUserCloudFile(fileRef, userId);
       } catch (cleanupError) {
         logError("Project file upload cleanup error", cleanupError);
       }
@@ -294,20 +284,12 @@ export async function DELETE(
   try {
     // Suppression du stockage cloud (best effort) : le fichier appartient au
     // compte du membre qui l'a téléversé.
-    const token = await getMaiSessionToken();
-    if (file.fileRef && !token) {
-      throw new Error("Session requise pour supprimer le fichier cloud.");
-    }
     if (file.fileRef) {
-      // 404 = déjà supprimé en amont : c'est l'état voulu, pas une erreur.
-      const remoteDelete = await upstreamJson({
-        method: "DELETE",
-        path: `/cloud/files/${file.fileRef}`,
-        token,
-      });
-      if (!remoteDelete.ok && remoteDelete.payload.status !== 404) {
+      // 404 / introuvable = déjà supprimé : c'est l'état voulu, pas une erreur.
+      const remoteDelete = await deleteUserCloudFile(file.fileRef, userId);
+      if (!remoteDelete.success && !remoteDelete.notFound) {
         throw new Error(
-          `Suppression cloud refusée : ${remoteDelete.payload.message}`
+          `Suppression cloud refusée : ${remoteDelete.error ?? "erreur inconnue"}`
         );
       }
     }

@@ -23,7 +23,19 @@ const BOUNCE_SOUND_SPEED=2.5;
 
 function triggerExplosiveBlast(this:Game,p:Vec3,owner:Actor,radius:number,maxDmg:number,kind:'grenade'|'shot'){
   this.effects.explosion({x:p.x,y:p.y+.3,z:p.z});
+  this.effects.debrisBurst?.({x:p.x,y:p.y+.25,z:p.z},18,0x49443c,9);
   this.effects.emit({x:p.x,y:p.y+.25,z:p.z},22,0x3b3f39,24,14,.028,.9);
+  if(!this.blackworld&&this.classicDestructibles){
+    this.classicDestructibles.applyBlastAt(p,radius,owner,{
+      actors:this.actors,props:this.world.map.props,player:this.player,barrelMeshes:this.world.barrelMeshes,
+      onDamage:(t,amt,src)=>this.damage(t,amt,src,false,'grenade'),
+      onShake:(amt)=>{this.blastShake=Math.max(this.blastShake??0,amt*(this.settings?.cameraShake?1:0));},
+      onExplosionVisual:(pos)=>{this.effects.explosion(pos);this.effects.debrisBurst?.(pos,20,0x4a3d34,9.5);},
+      onIgniteSmoke:(pos)=>{this.effects.emit(pos,6,0xff8e36,3.2,2,.04,.35);this.effects.puff(pos,2,.55,.85,0x363432);},
+      onExplosionAudio:(dist)=>this.audio.explosion(dist,this.indoor),
+      onNoise:(pos,r,team)=>{this.noises.push({x:pos.x,y:pos.y,z:pos.z,team,time:this.time,radius:r});},
+    });
+  }
   this.world.openWorld?.impulsePropsAt(p,radius+4,12);
   this.blackworld?.vehicles.blast(p,radius+2,owner.player);
   this.blackworld?.onExplosion(p,radius,owner.player);
@@ -122,11 +134,11 @@ export function releaseGrenade(this:Game,kind:'frag'|'smoke'|'flash'):void{
   });
   this.audio.grenadeThrow();this.recoil=.1;this.viewKick=Math.min(1,(this.viewKick??0)+.2);
 }
-export function throwBotGrenade(this:Game,a:Actor,target:Vec3):void{
-  const p=this.eye(a),from={x:p.x,y:p.y+.15,z:p.z},mesh=createGrenade();
+export function throwBotGrenade(this:Game,a:Actor,target:Vec3,kind:'frag'|'smoke'='frag'):void{
+  const p=this.eye(a),from={x:p.x,y:p.y+.15,z:p.z},mesh=createGrenade(kind);
   mesh.position.set(from.x,from.y,from.z);this.scene.add(mesh);
   // Même gravité que la simulation : le bot vise une trajectoire que la physique reproduit.
-  this.grenades.push({mesh,body:createGrenadeBody(from,ballisticVelocity(from,target,1.35)),owner:a,kind:'frag'});
+  this.grenades.push({mesh,body:createGrenadeBody(from,ballisticVelocity(from,target,1.35)),owner:a,kind});
   this.hooks.event('grenade',{x:p.x,z:p.z});
 }
 export function melee(this:Game):void{

@@ -15,7 +15,7 @@ Android (la limite visible est fixée par Android, et Apple limite à 10 App Sho
 par application). Les phrases Siri alternatives sont regroupées sous chaque raccourci,
 et un App Intent paramétrable (`OuvrirSectionMAI` / `DestinationMAI`) permet d'accéder
 à l'ensemble des 17 sections de l'application dans l'app Raccourcis Apple. `scripts/sync-native.mjs` ajoute aussi un widget Android Quizzly avec
-les XP, le niveau, la série, et des accès à Wakies/Vibe/Quizzly. Le widget est
+les XP, le niveau, la série, et des accès à Vibe/Quizzly. Le widget est
 actualisé depuis le résumé Quizzly reçu par la WebView ; les scores ne sont pas
 stockés sur un serveur tiers. Les projets natifs restent générés et non versionnés,
 mais le script est relancé lors de chaque génération/build/synchronisation.

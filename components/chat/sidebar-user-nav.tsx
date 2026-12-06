@@ -52,7 +52,7 @@ export function SidebarUserNav({ user }: { user?: MaiUser | null }) {
     const next = resolvedTheme === "dark" ? "light" : "dark";
     setTheme(next);
     // Le thème est partagé par la suite : l'enregistrer permet à Vibe, au Site
-    // et à Wakies de suivre la même décision au prochain chargement.
+    //  de suivre la même décision au prochain chargement.
     saveThemePreference(next);
   }, [resolvedTheme, setTheme]);
 

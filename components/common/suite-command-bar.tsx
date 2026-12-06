@@ -2,7 +2,6 @@
 
 import {
   BookOpenIcon,
-  BotIcon,
   Code2Icon,
   CompassIcon,
   CrosshairIcon,
@@ -244,13 +243,6 @@ const MAI_SUITE_APPS = [
     icon: UsersIcon,
     id: "app-vibe",
     title: "Vibe",
-  },
-  {
-    description: "Messagerie instantanée et assistants dédiés",
-    href: "/wakies",
-    icon: BotIcon,
-    id: "app-wakies",
-    title: "Wakies",
   },
   {
     description: "Vos espaces de travail, fichiers et contextes",

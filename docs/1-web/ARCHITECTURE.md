@@ -8,7 +8,7 @@ flowchart TD
 
     subgraph "Application Next.js 16 (Full-Stack sur Vercel)"
         Proxy["proxy.ts (Interception & Auth Liveness)"]
-        AppRouter["App Router (app/(chat)/*, app/(wakies)/*)"]
+        AppRouter["App Router (app/(chat)/*)"]
         ServerActions["Server Actions & Server-Only Modules"]
         UsageEngine["Moteur d'Usage en % (lib/plans/usage-engine.ts)"]
         Drizzle["Drizzle ORM"]
@@ -44,7 +44,7 @@ flowchart TD
 L'application Next.js gère :
 - **Le rendu de l'interface utilisateur** (React 19, streaming React Server Components).
 - **L'authentification et sessions sécurisées sur Neon** : Codes OTP de vérification par email (`verification_codes`), révocation de jetons (`token_blacklist`), session utilisateur vérifiée directement en base de données.
-- **La persistance des données utilisateur** : Conversations, messages, artefacts, configurations d'agents, espaces et pages Wakies, préférences via PostgreSQL Neon et Drizzle ORM.
+- **La persistance des données utilisateur** : Conversations, messages, artefacts, configurations d'agents, préférences via PostgreSQL Neon et Drizzle ORM.
 - **Le moteur d'usage en pourcentage** (`lib/plans/usage-engine.ts`) : Calcul normalisé par forfait (Free: 100, Plus: 200, Pro: 400, Max: 1 000 unités), réinitialisé le lundi à 00:00 UTC, remplaçant l'affichage brut des tokens par message.
 - **L'intégration directe des modèles IA** : Les requêtes s'adressent directement aux fournisseurs IA (OpenRouter pour LLM et GPT-6, Comet API pour les images). Les alias souverains mAI (mAI-2.5 Opal, Apex, Omni) sont résolus vers leurs backends respectifs (`openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-luna`) avec injection du prompt d'identité souverain.
 

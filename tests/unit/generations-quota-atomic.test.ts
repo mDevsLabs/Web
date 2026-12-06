@@ -1,8 +1,10 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { PersistGeneratedImageResult } from "@/lib/images/storage";
 
 const {
   confirmImageMock,
+  persistImageMock,
   recordSpeechMock,
   releaseImageMock,
   releaseSpeechMock,
@@ -10,6 +12,12 @@ const {
   reserveSpeechMock,
 } = vi.hoisted(() => ({
   confirmImageMock: vi.fn(async () => undefined),
+  persistImageMock: vi.fn(
+    async (): Promise<PersistGeneratedImageResult> => ({
+      ok: true,
+      url: "https://s3.test/generations/user-1/image.png",
+    })
+  ),
   recordSpeechMock: vi.fn(async () => ({ id: 1 })),
   releaseImageMock: vi.fn(async () => undefined),
   releaseSpeechMock: vi.fn(async () => undefined),
@@ -85,6 +93,10 @@ vi.mock("@/lib/db/queries/generations", () => ({
   reserveWeeklySpeechQuota: reserveSpeechMock,
 }));
 
+vi.mock("@/lib/images/storage", () => ({
+  persistGeneratedImage: persistImageMock,
+}));
+
 import { POST as postAudio } from "@/app/(chat)/api/audio/generations/route";
 import { POST as postImage } from "@/app/(chat)/api/images/generations/route";
 
@@ -95,6 +107,11 @@ describe("Quotas atomiques et MIME audio (BUG-001, BUG-002, BUG-003)", () => {
     process.env.OPENROUTER_API_KEY = "test-openrouter-key";
     process.env.COMET_API_KEY = "test-comet-key";
     confirmImageMock.mockClear();
+    persistImageMock.mockClear();
+    persistImageMock.mockResolvedValue({
+      ok: true as const,
+      url: "https://s3.test/generations/user-1/image.png",
+    });
     recordSpeechMock.mockClear();
     releaseImageMock.mockClear();
     releaseSpeechMock.mockClear();
@@ -189,10 +206,14 @@ describe("Quotas atomiques et MIME audio (BUG-001, BUG-002, BUG-003)", () => {
         used: 1,
       };
     });
+    // Réponse en base64 : la persistance passe par le stockage objet (mocké) sans
+    // téléchargement réseau supplémentaire.
     globalThis.fetch = vi.fn(async () => {
       callOrder.push("fetch");
       return new Response(
-        JSON.stringify({ data: [{ url: "https://cdn.test/img.png" }] }),
+        JSON.stringify({
+          data: [{ b64_json: Buffer.from("image-octets").toString("base64") }],
+        }),
         { headers: { "content-type": "application/json" }, status: 200 }
       );
     }) as typeof fetch;
@@ -205,6 +226,7 @@ describe("Quotas atomiques et MIME audio (BUG-001, BUG-002, BUG-003)", () => {
     const okRes = await postImage(okReq);
     expect(okRes.status).toBe(200);
     expect(callOrder).toEqual(["reserve", "fetch"]);
+    expect(persistImageMock).toHaveBeenCalledTimes(1);
     expect(confirmImageMock).toHaveBeenCalledWith(
       expect.objectContaining({ reservationId: "res-img-42", userId: "user-1" })
     );
@@ -225,6 +247,44 @@ describe("Quotas atomiques et MIME audio (BUG-001, BUG-002, BUG-003)", () => {
     expect(failRes.status).toBe(502);
     expect(releaseImageMock).toHaveBeenCalledWith({
       reservationId: "res-img-1",
+      userId: "user-1",
+    });
+  });
+
+  it("bloque la génération et libère le quota si le stockage de l'image échoue", async () => {
+    reserveImageMock.mockImplementationOnce(async () => ({
+      limit: 5,
+      ok: true as const,
+      reservationId: "res-img-ko",
+      used: 1,
+    }));
+    persistImageMock.mockResolvedValueOnce({
+      ok: false as const,
+      reason: "upload_failed" as const,
+    });
+    globalThis.fetch = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({
+            data: [
+              { b64_json: Buffer.from("image-octets").toString("base64") },
+            ],
+          }),
+          { headers: { "content-type": "application/json" }, status: 200 }
+        )
+    ) as typeof fetch;
+
+    const req = new NextRequest("https://test.local/api/images/generations", {
+      body: JSON.stringify({ prompt: "Un chat vert" }),
+      headers: { "content-type": "application/json" },
+      method: "POST",
+    });
+    const res = await postImage(req);
+    // Persistance bloquante : on ne confirme jamais une image non durable.
+    expect(res.status).toBe(503);
+    expect(confirmImageMock).not.toHaveBeenCalled();
+    expect(releaseImageMock).toHaveBeenCalledWith({
+      reservationId: "res-img-ko",
       userId: "user-1",
     });
   });

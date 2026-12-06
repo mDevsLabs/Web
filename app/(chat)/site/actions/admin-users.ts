@@ -4,7 +4,7 @@ import { neon } from "@neondatabase/serverless";
 import crypto from "crypto";
 import { isAdminUser } from "@/app/(chat)/site/actions/support-utils";
 import { sendHtmlEmail } from "@/lib/site/email";
-import { getSessionIdentity } from "@/lib/site/session-auth";
+import { getSessionIdentityStrict } from "@/lib/site/session-auth";
 
 export type UserTier = "Free" | "Plus" | "Pro" | "Max";
 
@@ -226,8 +226,8 @@ export async function updateUserByAdmin(
 
   const sql = neon(dbUrl);
 
-  // Garde d'accès: réservé à l'administrateur (identité dérivée de la session signée)
-  const identity = await getSessionIdentity();
+  // Garde d'accès: réservé à l'administrateur (vérification stricte Postgres)
+  const identity = await getSessionIdentityStrict();
   if (!identity) {
     return { changes: [], error: "Authentification requise.", success: false };
   }

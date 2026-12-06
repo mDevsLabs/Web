@@ -59,7 +59,8 @@ export async function verifyMaiSessionToken(
  * injoignable (panne réseau), jamais pour contredire un refus connu.
  */
 export async function resolveSessionIdentity(
-  token: string | null | undefined
+  token: string | null | undefined,
+  options?: { strict?: boolean }
 ): Promise<SessionIdentity | null> {
   const cleanToken = token?.trim();
   if (isDevPreviewEnabled() && (!cleanToken || isDevPreviewToken(cleanToken))) {
@@ -75,7 +76,7 @@ export async function resolveSessionIdentity(
     return null;
   }
 
-  const resolution = await resolveMaiSession(cleanToken);
+  const resolution = await resolveMaiSession(cleanToken, options);
   if (resolution.status === "ok") {
     const user = resolution.user;
     if (user.id || user.email) {
@@ -90,9 +91,18 @@ export async function resolveSessionIdentity(
     return null;
   }
 
-  // API injoignable : repli local explicite, sur signature vérifiée uniquement.
+  // API injoignable : repli local explicite en mode non strict uniquement.
+  if (options?.strict) {
+    return null;
+  }
   const localIdentity = await verifyMaiSessionToken(cleanToken);
   return localIdentity;
+}
+
+export async function resolveSessionIdentityStrict(
+  token: string | null | undefined
+): Promise<SessionIdentity | null> {
+  return resolveSessionIdentity(token, { strict: true });
 }
 
 function extractToken(req: NextRequest): string {
@@ -132,4 +142,11 @@ export async function getSessionIdentity(): Promise<SessionIdentity | null> {
   const store = await cookies();
   const token = store.get(MAI_SESSION_COOKIE)?.value || "";
   return resolveSessionIdentity(token);
+}
+
+/** Variante stricte (Neon / API obligatoire) pour les actions d'administration et de support. */
+export async function getSessionIdentityStrict(): Promise<SessionIdentity | null> {
+  const store = await cookies();
+  const token = store.get(MAI_SESSION_COOKIE)?.value || "";
+  return resolveSessionIdentityStrict(token);
 }

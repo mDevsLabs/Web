@@ -22,8 +22,14 @@ import { PostCard } from "@/components/vibe/feed/PostCard";
 import { PostComposer } from "@/components/vibe/feed/PostComposer";
 import { VibeLogo } from "@/components/vibe/layout/VibeLogo";
 import { StoriesTray } from "@/components/vibe/stories/StoriesTray";
+import {
+  DEFAULT_IDLE_DELAY_MS,
+  useIdle,
+  usePageVisible,
+} from "@/hooks/use-idle";
 import { useInfiniteFeed } from "@/lib/vibe/hooks/useInfiniteFeed";
 import { useMotionPrefs } from "@/lib/vibe/hooks/useMotionPrefs";
+import { useRealtimeConnected } from "@/lib/vibe/hooks/useRealtimeConnected";
 import { ApiService } from "@/lib/vibe/services/api";
 import { haptics } from "@/lib/vibe/services/haptics";
 import type { Post } from "@/lib/vibe/types/vibe";
@@ -159,28 +165,44 @@ export const HomePage: React.FC<HomePageProps> = ({
   // Bouton « N nouvelles vibes » : détection discrète de nouveaux posts
   const [newCount, setNewCount] = useState(0);
   const lastTopIdRef = useRef<string | null>(null);
+  const isVisible = usePageVisible();
+  const isIdle = useIdle(DEFAULT_IDLE_DELAY_MS);
+  const isRealtimeConnected = useRealtimeConnected();
+  const canPoll = isVisible && !isIdle && !isRealtimeConnected;
+
   useEffect(() => {
     if (posts.length > 0 && !lastTopIdRef.current)
       lastTopIdRef.current = String(posts[0].id);
   }, [posts]);
 
+  const checkNewPosts = useCallback(async () => {
+    if (document.hidden || isLoading) return;
+    try {
+      const data = await ApiService.getFeed(feedType, selectedTag || undefined);
+      const fresh = data.posts || [];
+      const topId = lastTopIdRef.current;
+      if (!topId) return;
+      const count = fresh.findIndex((p) => String(p.id) === topId);
+      setNewCount(count === -1 ? Math.min(20, fresh.length) : count);
+    } catch {}
+  }, [feedType, selectedTag, isLoading]);
+
+  const wasActiveRef = useRef(isVisible && !isIdle);
   useEffect(() => {
-    const interval = setInterval(async () => {
-      if (document.hidden || isLoading) return;
-      try {
-        const data = await ApiService.getFeed(
-          feedType,
-          selectedTag || undefined
-        );
-        const fresh = data.posts || [];
-        const topId = lastTopIdRef.current;
-        if (!topId) return;
-        const count = fresh.findIndex((p) => String(p.id) === topId);
-        setNewCount(count === -1 ? Math.min(20, fresh.length) : count);
-      } catch {}
+    const active = isVisible && !isIdle;
+    if (!wasActiveRef.current && active) {
+      void checkNewPosts();
+    }
+    wasActiveRef.current = active;
+  }, [isVisible, isIdle, checkNewPosts]);
+
+  useEffect(() => {
+    if (!canPoll) return;
+    const interval = setInterval(() => {
+      void checkNewPosts();
     }, 300_000);
     return () => clearInterval(interval);
-  }, [feedType, selectedTag, isLoading]);
+  }, [canPoll, checkNewPosts]);
 
   // Événements « feed_refresh » (composer, mAI) : prepend du nouveau post si fourni,
   // sinon rafraîchissement complet

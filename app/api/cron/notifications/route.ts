@@ -6,10 +6,10 @@
  * POURQUOI UN TICK
  *
  * La table `Notification` de l'hôte est l'unique source de vérité de l'état
- * lu/non lu (migration 0063). Les notifications Vibe et Wakies y sont
- * RÉPLIQUÉES — mais pas par le navigateur : une page ouverte ne garantit
- * rien, et un événement reçu pendant que l'application était fermée doit
- * exister au réveil.
+ * lu/non lu (migration 0063). Les notifications Vibe y sont RÉPLIQUÉES —
+ * mais pas par le navigateur : une page ouverte ne garantit rien, et un
+ * événement reçu pendant que l'application était fermée doit exister au
+ * réveil.
  *
  * Le tick est idempotent : la réplication passe par un `ON CONFLICT DO
  * NOTHING` sur `(origin, sourceId)`, donc un rejeu ne duplique rien. Le
@@ -18,10 +18,10 @@
  *
  * CE QUE LE TICK NE FAIT PAS
  *
- * Il n'écrit JAMAIS dans les tables de Vibe ni de Wakies. Vibe appartient au
- * backend Val Town (qui fait du DDL à la volée) et Wakies a ses propres
- * tables : la politique de l'hôte est « lecture seule sur les tables
- * d'autrui ». Ce tick LIT les sources et ÉCRIT dans la table de l'hôte.
+ * Il n'écrit JAMAIS dans les tables de Vibe. Vibe appartient au backend Val
+ * Town (qui fait du DDL à la volée) : la politique de l'hôte est « lecture
+ * seule sur les tables d'autrui ». Ce tick LIT la source et ÉCRIT dans la
+ * table de l'hôte.
  *
  * L'IDENTITÉ
  *
@@ -36,10 +36,8 @@ import { errorResponse } from "@/lib/api/error-response";
 import {
   listVibeRecipients,
   replicateVibeNotifications,
-  replicateWakiesNotifications,
 } from "@/lib/notifications/replication";
 import { verifyCronAuth } from "@/lib/security/timing";
-import { listUsersWithPendingWakiesNotifications } from "@/lib/wakies/queries";
 
 export const maxDuration = 120;
 
@@ -74,7 +72,6 @@ export async function POST(request: Request) {
   }
 
   let vibe = 0;
-  let wakies = 0;
   const echecs: string[] = [];
 
   // ── Vibe ──────────────────────────────────────────────────────────────
@@ -100,28 +97,6 @@ export async function POST(request: Request) {
     echecs.push(`vibe:globaux:${causeEchec(error)}`);
   }
 
-  // ── Wakies ────────────────────────────────────────────────────────────
-  try {
-    // Découverte ciblée (une requête) : seuls les comptes ayant des alertes
-    // non répliquées sont traités, pas toute la base Wakies.
-    const comptes = await listUsersWithPendingWakiesNotifications();
-    for (let i = 0; i < comptes.length; i += CHUNK_SIZE) {
-      const chunk = comptes.slice(i, i + CHUNK_SIZE);
-      await Promise.all(
-        chunk.map(async (userId) => {
-          try {
-            const count = await replicateWakiesNotifications(userId);
-            wakies += count;
-          } catch (error) {
-            echecs.push(`wakies:${causeEchec(error)}`);
-          }
-        })
-      );
-    }
-  } catch (error) {
-    echecs.push(`wakies:globaux:${causeEchec(error)}`);
-  }
-
   // Un échec partiel ne doit pas faire échouer le tick : la réplication
   // est idempotente, donc le tick suivant reprendra ce qui manque. Mais il
   // doit être VISIBLE — c'est le journal et le compteur.
@@ -131,9 +106,8 @@ export async function POST(request: Request) {
 
   return Response.json({
     echecs: echecs.length,
-    repliquees: vibe + wakies,
+    repliquees: vibe,
     success: true,
     vibe,
-    wakies,
   });
 }

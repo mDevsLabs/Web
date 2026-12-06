@@ -53,7 +53,7 @@ function withDisplayTier(user: MaiUser, tier: CanonicalTier): MaiUser {
 
 /**
  * Garde « payant à partir de `minimum` ». À réserver aux fonctionnalités qui sont
- * réellement une contrepartie de l'abonnement (mode Agent, Wakies).
+ * réellement une contrepartie de l'abonnement (mode Agent).
  *
  * Pour une fonction ouverte à tous les forfaits, avec un simple quota chiffré par
  * tier, utiliser `requireAuthenticatedTier()` : `tierAtLeast` est typé `PaidTier`

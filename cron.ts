@@ -7,17 +7,13 @@ import { fileURLToPath } from "node:url";
  * cron.ts — les ticks planifiés de l'hôte Next, déclenchés par Val Town
  * ============================================================================
  *
- * STATUT : DÉCLENCHEUR OPTIONNEL — À DÉSACTIVER CÔTÉ VAL TOWN
+ * STATUT : DÉSACTIVÉ — NE PAS ACTIVER EN PRODUCTION
  *
- * L'ordonnancement de production repose désormais sur trois sources qui
- * partagent le même bail atomique (table Neon `cron_ticks`) :
- *   - GitHub Actions `cron-master.yml` (toutes les 30 minutes, simple `curl`) ;
- *   - Vercel Cron `/api/cron/daily` (1 passage/jour, plan Hobby) ;
- *   - les ticks paresseux, déclenchés par la cloche de notifications.
- * Laisser ce val tourner en parallèle ne casse rien (les routes réservent
- * leurs occurrences de façon atomique) mais paie deux fois les mêmes ticks :
- * désactive son déclencheur CRON dans Val Town. Le fichier est conservé comme
- * référence du contrat HTTP (verbes, budgets) et comme secours manuel.
+ * Ce val Val Town ne doit plus tourner périodiquement : des appels réguliers
+ * réveillent Neon même en l'absence d'utilisateurs actifs. L'ordonnancement
+ * de production est événementiel via QStash (`lib/cron/schedule.ts`,
+ * activé par `CRON_EVENT_DRIVEN=on`) ou exécuté manuellement (`scripts/cron/run-tick.mjs`).
+ * Le fichier est conservé uniquement comme référence du contrat HTTP et secours manuel.
  *
  * POURQUOI UN VAL PLUTÔT QUE LE WORKFLOW GITHUB
  *
@@ -38,19 +34,18 @@ import { fileURLToPath } from "node:url";
  *      montrent la réponse JSON de chaque route, tick par tick, au lieu d'un
  *      `::error::` dans un run de workflow.
  *
- * LES SIX TICKS (identiques à ceux de `cron-master.yml`)
+ * LES CINQ TICKS (identiques à ceux de `cron-master.yml`)
  *
  *   • /api/cron/agent    — scheduler Agent       POST  maxDuration 300 s
  *   • /api/cron/planning — messages planifiés    POST  maxDuration 300 s
- *   • /api/cron/wakies   — tâches planifiées     POST  maxDuration 300 s
  *   • /api/cron/vibe     — publication Vibe & DM  GET   maxDuration  60 s
  *   • /api/cron/notifications — réplication des    POST  maxDuration 120 s
- *     notifications Vibe & Wakies
+ *     notifications Vibe
  *   • /api/cron/quizzly      — clôture des ligues POST  maxDuration  60 s
  *
  * Le cinquième tick est arrivé APRÈS les quatre autres : il réplique dans
- * la table `Notification` de l'hôte les événements produits par Vibe et
- * Wakies, pour que la cloche mAI soit l'unique point d'entrée. Il est
+ * la table `Notification` de l'hôte les événements produits par Vibe, pour
+ * que la cloche mAI soit l'unique point d'entrée. Il est
  * idempotent — un rejeu ne duplique rien — donc son retard de cinq minutes
  * est le seul coût.
  *
@@ -66,9 +61,9 @@ import { fileURLToPath } from "node:url";
  *
  * Le parallélisme ne perd rien du contrat du workflow, qui le disait déjà dans
  * son en-tête : les quatre routes reserving leurs lignes de façon atomique
- * (bail transactionnel côté Agent et Wakies, `FOR UPDATE SKIP LOCKED` côté
- * Vibe), deux ticks concurrents se neutralisent sur l'occurrence au lieu de
- * lancer une seconde exécution. L'ordre n'était donc pas un contrat, il n'était
+ * (bail transactionnel côté Agent, `FOR UPDATE SKIP LOCKED` côté Vibe),
+ * deux ticks concurrents se neutralisent sur l'occurrence au lieu de lancer
+ * une seconde exécution. L'ordre n'était donc pas un contrat, il n'était
  * qu'un enchaînement de commandes shell. Le cinquième tick, de réplication des
  * notifications, est idempotent par construction : un rejeu ne duplique rien.
  *
@@ -124,7 +119,6 @@ interface CronTick {
 const TICKS: CronTick[] = [
   { budgetMs: 285_000, method: "POST", path: "/api/cron/agent" },
   { budgetMs: 290_000, method: "POST", path: "/api/cron/planning" },
-  { budgetMs: 290_000, method: "POST", path: "/api/cron/wakies" },
   { budgetMs: 60_000, method: "GET", path: "/api/cron/vibe" },
   { budgetMs: 120_000, method: "POST", path: "/api/cron/notifications" },
   { budgetMs: 60_000, method: "POST", path: "/api/cron/quizzly" },

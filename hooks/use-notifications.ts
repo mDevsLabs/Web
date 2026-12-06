@@ -1,6 +1,12 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import useSWR from "swr";
+import {
+  DEFAULT_IDLE_DELAY_MS,
+  useIdle,
+  usePageVisible,
+} from "@/hooks/use-idle";
 import {
   NOTIFICATION_ORIGIN_LABELS,
   NOTIFICATION_ORIGINS,
@@ -31,18 +37,8 @@ export type NotificationItem = {
   link: string | null;
   isRead: boolean;
   createdAt: string;
-  /**
-   * L'application qui a produit l'événement.
-   *
-   * `mai` par défaut : une notification sans origine est une notification
-   * mAI, comme avant l'unification. Vibe et Wakies sont RÉPLIQUÉES — leur
-   * source reste propriétaire de l'événement, la table de l'hôte de l'état
-   * lu.
-   */
   origin: NotificationOrigin;
-  /** Identifiant de l'événement dans sa source. */
   sourceId: string | null;
-  /** Charge utile propre à la source (acteur, url, conversation…). */
   sourceMeta: Record<string, unknown> | null;
 };
 
@@ -70,40 +66,67 @@ export type NotificationsResponse = {
   unreadCount: number;
 };
 
+function useRefreshOnUserReturn(
+  isActive: boolean,
+  onReturn: () => unknown
+): void {
+  const wasActiveRef = useRef(isActive);
+  useEffect(() => {
+    if (!wasActiveRef.current && isActive) {
+      void onReturn();
+    }
+    wasActiveRef.current = isActive;
+  }, [isActive, onReturn]);
+}
+
 export function useNotifications(limit = 20) {
-  // VEILLE ou onglet masqué : pendant qu'une activité lourde tourne ou que
-  // l'onglet est caché, le rafraîchissement périodique s'arrête.
+  // VEILLE, onglet masqué ou inactivité > 10 min : le rafraîchissement s'arrête,
+  // puis reprend immédiatement au retour de l'utilisateur.
   const { isTabHidden, isVeille } = useEconomy();
-  return useSWR<NotificationsResponse>(
+  const isVisible = usePageVisible();
+  const isIdle = useIdle(DEFAULT_IDLE_DELAY_MS);
+  const isActive = !isVeille && !isTabHidden && isVisible && !isIdle;
+
+  const swr = useSWR<NotificationsResponse>(
     `/api/notifications?limit=${limit}`,
     fetcher,
     {
       dedupingInterval: 60_000,
-      refreshInterval: isVeille || isTabHidden ? 0 : 900_000,
+      refreshInterval: isActive ? 900_000 : 0,
       revalidateOnFocus: false,
     }
   );
+
+  useRefreshOnUserReturn(isActive, swr.mutate);
+  return swr;
 }
 
 /**
  * Notifications d'une seule origine.
- *
- * La cloche mAI affiche les trois applications. Ce hook sert au FILTRE par
- * application : il n'est pas une seconde requête mais la même, restreinte —
- * sinon le compteur affiché ne correspondrait pas à la liste.
  */
 export function useNotificationsByOrigin(
   origin: NotificationOrigin | "all",
   limit = 20
 ) {
   const { isTabHidden, isVeille } = useEconomy();
+  const isVisible = usePageVisible();
+  const isIdle = useIdle(DEFAULT_IDLE_DELAY_MS);
+  const isActive = !isVeille && !isTabHidden && isVisible && !isIdle;
+
   const query =
     origin === "all" ? `?limit=${limit}` : `?limit=${limit}&origins=${origin}`;
-  return useSWR<NotificationsResponse>(`/api/notifications${query}`, fetcher, {
-    dedupingInterval: 60_000,
-    refreshInterval: isVeille || isTabHidden ? 0 : 900_000,
-    revalidateOnFocus: false,
-  });
+  const swr = useSWR<NotificationsResponse>(
+    `/api/notifications${query}`,
+    fetcher,
+    {
+      dedupingInterval: 60_000,
+      refreshInterval: isActive ? 900_000 : 0,
+      revalidateOnFocus: false,
+    }
+  );
+
+  useRefreshOnUserReturn(isActive, swr.mutate);
+  return swr;
 }
 
 export function useNotificationPrefs() {

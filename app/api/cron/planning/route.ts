@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { errorResponse } from "@/lib/api/error-response";
-import { getMaiUser } from "@/lib/auth/session";
 import { getDueScheduledMessages } from "@/lib/db/queries";
 import { executeScheduledMessage } from "@/lib/planning/executor";
 import { verifyCronAuth } from "@/lib/security/timing";
@@ -9,7 +8,7 @@ export const maxDuration = 300;
 
 async function isAuthorized(request: Request): Promise<boolean> {
   // Secret uniquement via header (jamais en query : logs/proxy/history).
-  // En prod, CRON_SECRET obligatoire (fail-closed).
+  // Vérification synchrone avant tout accès base ou session.
   if (process.env.CRON_SECRET) {
     return verifyCronAuth(request);
   }
@@ -19,14 +18,6 @@ async function isAuthorized(request: Request): Promise<boolean> {
       "[cron/planning] CRON_SECRET manquant en production — refusé"
     );
     return false;
-  }
-
-  // 2. Dev uniquement : tolérer l'appel d'un utilisateur connecté
-  try {
-    const user = await getMaiUser();
-    if (user) return true;
-  } catch {
-    // ignore
   }
 
   console.warn(

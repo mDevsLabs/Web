@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SqlClient } from "../../scripts/openrouter-models";
@@ -21,6 +21,11 @@ interface UpdateModelsModule {
 // `tsconfig.json` car il reste compatible Deno/Val Town (`Deno.env`, `npm:`).
 async function loadUpdateModels(): Promise<UpdateModelsModule> {
   const modulePath = ["..", "..", "scripts", "updateModels"].join("/");
+  return (await import(modulePath)) as UpdateModelsModule;
+}
+
+async function loadRootUpdateModels(): Promise<UpdateModelsModule> {
+  const modulePath = ["..", "..", "updateModels"].join("/");
   return (await import(modulePath)) as UpdateModelsModule;
 }
 
@@ -116,5 +121,52 @@ describe("Garde-fous de synchronisation des modèles (updateModels)", () => {
     expect(
       existsSync(join(process.cwd(), ".github", "workflows", "models-sync.yml"))
     ).toBe(false);
+  });
+
+  it("expose updateModels.ts à la racine sans top-level await et via package.json", async () => {
+    const pkg = JSON.parse(
+      readFileSync(join(process.cwd(), "package.json"), "utf8")
+    ) as { scripts?: Record<string, string> };
+    expect(pkg.scripts?.["models:update"]).toBe("tsx updateModels.ts");
+
+    const rootMod = await loadRootUpdateModels();
+    expect(typeof rootMod.updateModels).toBe("function");
+    expect(typeof rootMod.fetchCometImageModels).toBe("function");
+  });
+
+  it("attribue le fournisseur black-forest-labs aux modèles d'images Flux même via canaux tiers", async () => {
+    const { fetchCometImageModels } = await loadRootUpdateModels();
+    const fetcher = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({
+            data: [
+              { id: "flux-1.1-pro", owned_by: "custom" },
+              { id: "black-forest-labs/flux-pro", owned_by: "replicate" },
+              { id: "flux-dev" },
+              { id: "dall-e-3", owned_by: "openai" },
+            ],
+          }),
+          { headers: { "Content-Type": "application/json" }, status: 200 }
+        )
+    ) as unknown as typeof fetch;
+
+    const models = (await fetchCometImageModels(
+      "sk-comet-test",
+      fetcher
+    )) as Array<{ id: string; provider: string }>;
+
+    expect(models.find((m) => m.id === "custom/flux-1.1-pro")?.provider).toBe(
+      "black-forest-labs"
+    );
+    expect(
+      models.find((m) => m.id === "black-forest-labs/flux-pro")?.provider
+    ).toBe("black-forest-labs");
+    expect(models.find((m) => m.id === "cometapi/flux-dev")?.provider).toBe(
+      "black-forest-labs"
+    );
+    expect(models.find((m) => m.id === "openai/dall-e-3")?.provider).toBe(
+      "openai"
+    );
   });
 });

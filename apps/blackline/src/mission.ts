@@ -16,7 +16,12 @@ export function pointControl(point:Vec2,actors:Actor[]){
 }
 export interface Supply extends Vec2 {id:number;kind:'ammo'|'medical';readyAt:number;}
 export function createSupplies(map:MapData,nav:Navigation):Supply[]{
-  return [{x:-25,z:25},{x:25,z:-25},{x:-17,z:27},{x:17,z:-27},{x:-20,z:-20},{x:20,z:20}].map((p,id)=>{
+  const sx=Math.min(46,Math.round(map.width*.22)),sz=Math.min(40,Math.round(map.depth*.24));
+  return [
+    {x:-sx,z:sz},{x:sx,z:-sz},
+    {x:-Math.round(sx*.65),z:Math.round(sz*1.08)},{x:Math.round(sx*.65),z:-Math.round(sz*1.08)},
+    {x:-Math.round(sx*.8),z:-Math.round(sz*.8)},{x:Math.round(sx*.8),z:Math.round(sz*.8)},
+  ].map((p,id)=>{
     const cell=nav.nearest(p),position=cell>=0?nav.point(cell):map.spawns[id%2][0];
     return {...position,id,kind:id%3===2?'medical':'ammo',readyAt:0};
   });

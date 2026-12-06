@@ -1,16 +1,15 @@
 /**
  * ============================================================================
- * VIBE — PROFIL DE L'UTILISATEUR, LU POUR WAKIES (lib/vibe/server/profil.ts)
+ * VIBE — PROFIL DE L'UTILISATEUR (lib/vibe/server/profil.ts)
  * ============================================================================
  *
  * Deux consommateurs, une seule lecture :
  *
- *   1. `GET /api/wakies/me/profile` — la carte « Mon profil » de Wakies ;
  *   2. le prompt d'un tour de conversation : le Wakie connaît la personne à qui
  *      il parle (nom public, bio, ville, site) sans qu'on lui raconte une
  *      histoire.
  *
- * VIBE FAIT FOI, WAKIES LIT. Aucune écriture ici : la politique DDL du module
+ * VIBE FAIT FOI, L'APPLICATION LIT. Aucune écriture ici : la politique DDL du module
  * `db.ts` s'applique telle quelle (lecture seule, aucune réparation de schéma),
  * et une table absente donne `null` — jamais une exception qui remonterait
  * dans une route ou dans un stream.
@@ -123,7 +122,7 @@ export async function lireProfilVibeBref(): Promise<ProfilVibeUtilisateur | null
  * `null` quand il n'y a RIEN à dire : un bloc de prompt qui ne contient que le
  * pseudo n'apprend rien au modèle et consomme du contexte. Le texte est borné
  * ici, pas chez l'appelant, et il est présenté comme une DONNÉE (le contrat
- * anti-injection de `lib/wakies/prompt.ts` s'applique au-dessus).
+ * anti-injection du prompt s'applique au-dessus).
  */
 export function resumeProfilPourPrompt(
   profil: ProfilVibeUtilisateur | null,
