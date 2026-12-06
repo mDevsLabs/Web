@@ -35,6 +35,11 @@ const GENERATED_IMAGE_TYPES = [
   "image/gif",
   "image/avif",
 ];
+const UPSTREAM_FETCH_TYPES = [
+  ...GENERATED_IMAGE_TYPES,
+  "application/octet-stream",
+  "binary/octet-stream",
+];
 
 /**
  * Télécharge (ou décode) l'image produite, puis la dépose sur notre stockage.
@@ -57,7 +62,7 @@ async function persistImageBytes(params: {
     contentType = sniffImageMime(bytes) ?? contentType;
   } else if (params.url) {
     const fetched = await safeFetchBuffer(params.url, {
-      allowedContentTypes: GENERATED_IMAGE_TYPES,
+      allowedContentTypes: UPSTREAM_FETCH_TYPES,
       maxBytes: GENERATED_IMAGE_MAX_BYTES,
       timeoutMs: GENERATED_IMAGE_TIMEOUT_MS,
     });
@@ -70,9 +75,18 @@ async function persistImageBytes(params: {
       return null;
     }
     bytes = new Uint8Array(fetched.buffer);
-    contentType =
-      sniffImageMime(bytes) ??
-      (fetched.contentType.split(";")[0]?.trim() || "image/png");
+    const headerType = fetched.contentType.split(";")[0]?.trim().toLowerCase();
+    const sniffed = sniffImageMime(bytes);
+    if (sniffed) {
+      contentType = sniffed;
+    } else if (headerType && GENERATED_IMAGE_TYPES.includes(headerType)) {
+      contentType = headerType;
+    } else {
+      logError("Image générée : octets amont non reconnus comme image", {
+        contentType: headerType || "inconnu",
+      });
+      return null;
+    }
   }
 
   if (!bytes) {

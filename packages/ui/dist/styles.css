@@ -296,7 +296,7 @@
   .md-tooltip .md-tooltip-arrow {fill: var(--md-text);}
   .md-menu {min-width: 13rem; padding: .3rem; z-index: 1002; max-height: var(--radix-dropdown-menu-content-available-height, 20rem); overflow-y: auto; background: var(--md-solid); border: 1px solid var(--md-border); border-radius: 10px; box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.06);}
   .md-root[data-md-theme="dark"] .md-menu {box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.45);}
-  .md-menu-item {display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .42rem .65rem; min-height: 32px; border-radius: 6px; cursor: pointer; font-size: .84rem; font-weight: 450; color: var(--md-text); outline: none; transition: background var(--md-motion), color var(--md-motion);}
+  .md-menu-item {display: flex; align-items: center; justify-content: flex-start; gap: .5rem; padding: .42rem .65rem; min-height: 32px; border-radius: 6px; cursor: pointer; font-size: .84rem; font-weight: 450; color: var(--md-text); outline: none; transition: background var(--md-motion), color var(--md-motion);}
   .md-menu-item[data-highlighted] {background: color-mix(in srgb, var(--md-text) 6%, transparent); color: var(--md-text);}
   .md-menu-item[data-disabled] {opacity: .4; cursor: not-allowed;} .md-menu-item[data-danger] {color: var(--md-danger);}
   .md-menu-item[data-danger][data-highlighted] {background: color-mix(in srgb, var(--md-danger) 10%, transparent);}

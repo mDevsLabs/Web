@@ -203,7 +203,7 @@ export function SearchHistoryPopover({
 
             <div className="flex flex-col gap-2 border-b border-border/50 px-2.5 py-2.5">
               <div className="relative">
-                <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 z-10 size-3.5 -translate-y-1/2 text-muted-foreground" />
                 <input
                   aria-label="Filtrer l'historique"
                   className="field-input w-full py-1.5 pr-8 pl-8 text-xs"
@@ -240,7 +240,7 @@ export function SearchHistoryPopover({
                 </div>
                 <select
                   aria-label="Trier l'historique"
-                  className="field-input h-7 w-auto shrink-0 px-1.5 text-[11px]"
+                  className="field-input h-7 w-auto shrink-0 px-2 py-0 text-[11px] leading-none"
                   onChange={(event) =>
                     setSort(event.target.value as SearchHistorySort)
                   }

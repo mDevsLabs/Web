@@ -151,7 +151,11 @@ export function SearchDrawerConversation({
                   Modèle :
                 </span>
                 <span className="chip text-[11px] py-0.5 px-2 bg-primary/10 text-primary font-medium truncate">
-                  {formatModelName(MAI_SEARCH_SUMMARY_MODEL_ID).name}
+                  {
+                    formatModelName(
+                      targetConversation.modelId || MAI_SEARCH_SUMMARY_MODEL_ID
+                    ).name
+                  }
                 </span>
               </div>
 

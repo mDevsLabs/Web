@@ -84,6 +84,14 @@ export function useTargetConversation({
           throw new Error("Erreur lors de la génération du résumé.");
         }
 
+        const resolvedModelId = response.headers.get("X-Model-Id")?.trim();
+        if (resolvedModelId) {
+          setTargetConversation((prev) => ({
+            ...prev,
+            modelId: resolvedModelId,
+          }));
+        }
+
         let accumulated = "";
         let reasoningAccumulator = "";
         let streamError: string | null = null;
@@ -205,6 +213,14 @@ export function useTargetConversation({
 
         if (!response.ok) {
           throw new Error("Erreur lors de la réponse de l'assistant.");
+        }
+
+        const resolvedModelId = response.headers.get("X-Model-Id")?.trim();
+        if (resolvedModelId) {
+          setTargetConversation((prev) => ({
+            ...prev,
+            modelId: resolvedModelId,
+          }));
         }
 
         let accumulated = "";

@@ -4,11 +4,15 @@
 
 ### Nouveautés
 
-* **Gestionnaire de versions** : la console d’administration propose une option « Versions » pour consulter les versions de tous les paquets du monorepo, les aligner en une seule opération ou n’en modifier qu’un seul. Une forme non interactive (`--set-version`) permet d’automatiser l’alignement.
+* **Introducing mAI-3-OSS in Preview** : découvrez la famille mAI-3-OSS (3-OSS, 3-Omni-OSS et 3-Coder-OSS) en preview dans Ollama.
 
 ### Améliorations
 
-* **Paquets alignés** : tous les `package.json` du monorepo passent en version 0.9.6.
+* **BlackLine/BlackWorld** : améliorations de BlackLine et corrections de bugs dans BlackWorld.
+
+### Corrections
+
+* **Corrections** : corrections de bugs dans mAI et Création
 
 ## 0.9.5
 

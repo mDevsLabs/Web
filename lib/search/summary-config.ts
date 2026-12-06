@@ -23,20 +23,41 @@ export function extractSummarySearchResults(body: unknown): unknown[] {
 }
 
 /**
- * Résout le modèle imposé pour les synthèses mAI Search (`mai-2.5-omni`),
- * tout en gardant un repli sûr vers `DEFAULT_CHAT_MODEL` s'il venait à être
- * indisponible dans le catalogue ou restreint pour le forfait.
+ * Résout le modèle utilisé pour les synthèses mAI Search :
+ * - priorité au modèle choisi dans les préférences utilisateur s'il est
+ *   disponible dans le catalogue et autorisé pour le forfait ;
+ * - repli sur `MAI_SEARCH_SUMMARY_MODEL_ID` (`mai-2.5-omni`) ;
+ * - repli ultime sur `DEFAULT_CHAT_MODEL`.
  */
 export function resolveSummaryModelId(params: {
-  catalogue: ReadonlyArray<{ id: string }>;
+  catalogue: ReadonlyArray<{
+    id: string;
+    fournisseur?: string | null;
+    isFree?: boolean;
+  }>;
+  preferredModelId?: string | null;
   tier?: string | null;
 }): string {
-  const existe =
-    params.catalogue.length === 0 ||
-    params.catalogue.some((model) => model.id === MAI_SEARCH_SUMMARY_MODEL_ID);
-  const autorise = isModelAllowedForTier(
-    MAI_SEARCH_SUMMARY_MODEL_ID,
-    params.tier ?? "free"
-  );
-  return existe && autorise ? MAI_SEARCH_SUMMARY_MODEL_ID : DEFAULT_CHAT_MODEL;
+  const tier = params.tier ?? "free";
+  const isUsable = (id: string) => {
+    const matched = params.catalogue.find((model) => model.id === id);
+    if (params.catalogue.length > 0 && !matched) {
+      return false;
+    }
+    return isModelAllowedForTier(id, tier, {
+      fournisseur: matched?.fournisseur,
+      isFree: matched?.isFree,
+    });
+  };
+
+  const preferred = params.preferredModelId?.trim();
+  if (preferred && isUsable(preferred)) {
+    return preferred;
+  }
+
+  if (isUsable(MAI_SEARCH_SUMMARY_MODEL_ID)) {
+    return MAI_SEARCH_SUMMARY_MODEL_ID;
+  }
+
+  return DEFAULT_CHAT_MODEL;
 }

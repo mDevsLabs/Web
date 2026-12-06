@@ -42,6 +42,36 @@ describe("configuration de la synthèse mAI Search", () => {
     ).toBe(DEFAULT_CHAT_MODEL);
   });
 
+  it("applique le modèle préféré de l'utilisateur s'il est disponible et autorisé", () => {
+    expect(
+      resolveSummaryModelId({
+        catalogue: FALLBACK_MODELS,
+        preferredModelId: DEFAULT_CHAT_MODEL,
+        tier: "free",
+      })
+    ).toBe(DEFAULT_CHAT_MODEL);
+  });
+
+  it("retombe sur mai-2.5-omni si le modèle préféré est absent du catalogue ou interdit au forfait", () => {
+    expect(
+      resolveSummaryModelId({
+        catalogue: FALLBACK_MODELS,
+        preferredModelId: "modele-inexistant",
+        tier: "pro",
+      })
+    ).toBe(MAI_SEARCH_SUMMARY_MODEL_ID);
+    expect(
+      resolveSummaryModelId({
+        catalogue: [
+          ...FALLBACK_MODELS,
+          { fournisseur: "mai-api", id: "mAI-1.5-Apex", isFree: false },
+        ],
+        preferredModelId: "mAI-1.5-Apex",
+        tier: "free",
+      })
+    ).toBe(MAI_SEARCH_SUMMARY_MODEL_ID);
+  });
+
   it("recadre la préférence de réflexion par défaut sur les niveaux supportés par mAI-2.5 Omni", () => {
     const capabilities = getModelCapabilitiesFor(
       MAI_SEARCH_SUMMARY_MODEL_ID,

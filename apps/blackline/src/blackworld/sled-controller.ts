@@ -12,6 +12,7 @@ import type { Vec3 } from '../types.ts';
 import { CHAIRLIFT_END, CHAIRLIFT_START } from './biome-layouts.ts';
 import { createSledBody, stepSledBody, type SledBody, type SledInput } from './sled-physics.ts';
 import { SLED_TRACKS, terrainHeightAt } from './terrain.ts';
+import { dampAngle } from './vehicle-controller.ts';
 
 interface ManagedSled {
   body: SledBody;
@@ -522,7 +523,7 @@ export class SledController {
       p.vz = b.vz;
       p.yaw = b.yaw + Math.PI;
 
-      this.camYaw = damp(this.camYaw, b.yaw, 6.5, dt);
+      this.camYaw = dampAngle(this.camYaw, b.yaw, 6.5, dt);
       const dist = 4.2 + clamp(b.speed * 0.06, 0, 1.8);
       const lift = 1.65 + clamp(b.speed * 0.02, 0, 0.5);
       const cx = b.x - Math.sin(this.camYaw) * dist;

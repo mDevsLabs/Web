@@ -29,21 +29,21 @@ export function MaiReasoning({
   }
   const html = sanitizeRichHtml(renderRichMarkdown(value));
   return (
-    <div className="mt-2.5 overflow-hidden rounded-xl border border-zinc-200 bg-black/5 vibe-dark:border-zinc-700/80 vibe-dark:bg-zinc-900/40">
-      <div className="flex items-center gap-2 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wide text-zinc-500">
+    <div className="mb-3 overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-900/60">
+      <div className="flex items-center justify-between gap-2 px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-zinc-400">
         <button
-          className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-left hover:text-zinc-700 vibe-dark:hover:text-zinc-300"
+          className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 text-left hover:text-zinc-200 transition-colors"
           onClick={() => setOpen((current) => !current)}
           type="button"
         >
-          <Brain className="h-3 w-3 shrink-0" />
-          Réflexion
+          <Brain className="h-3.5 w-3.5 shrink-0" />
+          <span>Réflexion</span>
           <ChevronDown
-            className={`ml-auto h-3 w-3 transition-transform ${open ? "rotate-180" : ""}`}
+            className={`h-3.5 w-3.5 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
           />
         </button>
         <button
-          className="shrink-0 text-[10px] font-semibold normal-case tracking-normal text-zinc-500 hover:text-zinc-800 vibe-dark:hover:text-zinc-200"
+          className="shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 transition-colors"
           onClick={() => {
             navigator.clipboard
               .writeText(value)
@@ -60,7 +60,7 @@ export function MaiReasoning({
       </div>
       {open ? (
         <div
-          className="border-t border-zinc-200 px-2.5 py-2 text-[11px] leading-relaxed text-zinc-600 vibe-dark:border-zinc-800 vibe-dark:text-zinc-300"
+          className="border-t border-zinc-800/80 px-3 py-2.5 text-[11px] leading-relaxed text-zinc-300"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: HTML produit par renderRichMarkdown puis sanitizeRichHtml.
           dangerouslySetInnerHTML={{ __html: html }}
         />

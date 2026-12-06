@@ -91,6 +91,7 @@ const buildSchema = (tier?: string | null) =>
     // sources » : on la refuse donc, pour que l'interface comprenne
     // l'erreur au lieu de croire avoir enregistré un choix.
     searchSources: z.array(z.enum(MAI_SEARCH_SOURCE_KEYS)).min(1).optional(),
+    searchSummaryModel: z.string().max(200).nullable().optional(),
     showAgentChatIcons: z.boolean().optional(),
     temperature: z.number().min(0).max(2).optional(),
     // Thème partagé par la suite (mAI, Site, Vibe). Une valeur
@@ -141,6 +142,7 @@ export async function GET() {
       searchResultCount: 10,
       searchSafetyLevel: "medium",
       searchSources: [...MAI_SEARCH_SOURCE_KEYS],
+      searchSummaryModel: null,
       showAgentChatIcons: true,
       temperature: 0.7,
       // Valeur par défaut sûre : aucune préférence partagée connue.

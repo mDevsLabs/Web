@@ -256,6 +256,10 @@ export function getStorageNodes(): StorageNode[] {
           publicUrl = `${endpoint}/${bucket}`;
         }
 
+        if (!bucket || !accessKeyId || !secretAccessKey) {
+          continue;
+        }
+
         nodes.push({
           accessKeyId,
           bucket,

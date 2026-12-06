@@ -1172,6 +1172,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+          registry-url: 'https://registry.npmjs.org'
           cache: pnpm
       - name: Détecter les paquets dont la version a changé
         id: versions
@@ -1198,10 +1199,21 @@ jobs:
           '
       - name: Installer les dépendances
         run: pnpm install --frozen-lockfile
+      - name: Compiler le CSS de @mdevs/ui
+        if: steps.versions.outputs.ui == 'true'
+        run: pnpm --filter @mdevs/ui run build:css
+      - name: Vérifier l'empaquetage @mdevs/icons
+        if: steps.versions.outputs.icons == 'true'
+        working-directory: packages/icons
+        run: pnpm pack --dry-run
       - name: Publier @mdevs/icons sur NPM
         if: steps.versions.outputs.icons == 'true'
         working-directory: packages/icons
         run: pnpm publish --access public --provenance --no-git-checks
+      - name: Vérifier l'empaquetage @mdevs/ui
+        if: steps.versions.outputs.ui == 'true'
+        working-directory: packages/ui
+        run: pnpm pack --dry-run
       - name: Publier @mdevs/ui sur NPM
         if: steps.versions.outputs.ui == 'true'
         working-directory: packages/ui

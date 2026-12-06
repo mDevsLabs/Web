@@ -19,6 +19,7 @@ import "server-only";
  */
 
 import { randomUUID } from "node:crypto";
+import { put } from "@vercel/blob";
 import {
   getStorageNodes,
   selectStorageNode,
@@ -48,12 +49,50 @@ function pause(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function hasVercelBlobToken(): boolean {
+  return Boolean(
+    process.env.BLOB_READ_WRITE_TOKEN?.trim() ||
+      process.env.VERCEL_OIDC_TOKEN?.trim()
+  );
+}
+
+async function uploadToVercelBlob(params: {
+  buffer: Uint8Array;
+  contentType: string;
+  key: string;
+}): Promise<string | null> {
+  if (!hasVercelBlobToken()) {
+    return null;
+  }
+  for (let attempt = 1; attempt <= UPLOAD_ATTEMPTS; attempt += 1) {
+    try {
+      const blob = await put(params.key, Buffer.from(params.buffer), {
+        access: "public",
+        addRandomSuffix: false,
+        contentType: params.contentType,
+      });
+      if (blob?.url) {
+        return blob.url;
+      }
+    } catch (error) {
+      console.warn(
+        `[ImageStorage] Échec Vercel Blob (tentative ${attempt}/${UPLOAD_ATTEMPTS}):`,
+        error instanceof Error ? error.message : String(error)
+      );
+    }
+    if (attempt < UPLOAD_ATTEMPTS) {
+      await pause(UPLOAD_RETRY_DELAY_MS * attempt);
+    }
+  }
+  return null;
+}
+
 /**
  * Dépose les octets d'une image générée et renvoie son URL publique.
  *
- * Ne lève jamais : l'appelant doit pouvoir servir la génération même si le
- * stockage est momentanément indisponible (il retombe alors sur l'URL
- * d'origine, voire sur un data URI pour un `b64_json`).
+ * Utilise le pool S3/Z1 s'il est configuré avec des identifiants valides,
+ * puis bascule sur Vercel Blob (`@vercel/blob`) en priorité/repli lorsque
+ * le jeton Blob est disponible (comme `/api/files/upload`).
  */
 export async function persistGeneratedImage(params: {
   buffer: Uint8Array;
@@ -64,30 +103,43 @@ export async function persistGeneratedImage(params: {
     return { ok: false, reason: "empty" };
   }
 
-  // Aucune credential de stockage sur cette instance : inutile d'appeler S3
-  // pour récolter une erreur réseau opaque.
-  if (getStorageNodes().length === 0) {
+  const s3Nodes = getStorageNodes();
+  const blobAvailable = hasVercelBlobToken();
+
+  // Aucune credential de stockage (ni S3/Z1, ni Vercel Blob) sur cette instance.
+  if (s3Nodes.length === 0 && !blobAvailable) {
     return { ok: false, reason: "no_storage" };
   }
 
   const contentType = params.contentType.toLowerCase().trim() || "image/png";
   const extension = EXTENSIONS[contentType] ?? "png";
-  const node = selectStorageNode(params.userId);
   const key = `generations/${params.userId}/${randomUUID()}.${extension}`;
 
-  // Reprise bornée : un échec transitoire ne doit pas faire perdre une image
-  // déjà payée. Chaque tentative réutilise la même clé (idempotente).
-  for (let attempt = 1; attempt <= UPLOAD_ATTEMPTS; attempt += 1) {
-    const result = await uploadWithFallback(node, key, params.buffer, {
-      acl: "public-read",
-      contentDisposition: "inline",
-      contentType,
-    });
-    if (result.success) {
-      return { ok: true, url: result.publicUrl };
+  if (s3Nodes.length > 0) {
+    const node = selectStorageNode(params.userId);
+    for (let attempt = 1; attempt <= UPLOAD_ATTEMPTS; attempt += 1) {
+      const result = await uploadWithFallback(node, key, params.buffer, {
+        acl: "public-read",
+        contentDisposition: "inline",
+        contentType,
+      });
+      if (result.success) {
+        return { ok: true, url: result.publicUrl };
+      }
+      if (attempt < UPLOAD_ATTEMPTS) {
+        await pause(UPLOAD_RETRY_DELAY_MS * attempt);
+      }
     }
-    if (attempt < UPLOAD_ATTEMPTS) {
-      await pause(UPLOAD_RETRY_DELAY_MS * attempt);
+  }
+
+  if (blobAvailable) {
+    const blobUrl = await uploadToVercelBlob({
+      buffer: params.buffer,
+      contentType,
+      key,
+    });
+    if (blobUrl) {
+      return { ok: true, url: blobUrl };
     }
   }
 

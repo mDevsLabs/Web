@@ -2,6 +2,7 @@
 
 import { SearchIcon } from "@mdevs/icons";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
 import { SourceIcon } from "@/components/search/source-icon";
 import { useAutosaveSection } from "@/hooks/use-autosave-section";
 import {
@@ -27,6 +28,7 @@ type SearchSettingsSectionProps = {
     searchResultCount?: number;
     searchSafetyLevel?: MaiSearchSafetyLevel;
     searchSources?: MaiSearchSourceKey[];
+    searchSummaryModel?: string | null;
   } | null;
   mutateUserPref: () => Promise<unknown>;
   searchResultsMax: number;
@@ -46,6 +48,9 @@ export function SearchSettingsSection({
   const [searchSources, setSearchSources] = useState<MaiSearchSourceKey[]>([
     ...MAI_SEARCH_SOURCE_KEYS,
   ]);
+  const [searchSummaryModel, setSearchSummaryModel] = useState<string | null>(
+    null
+  );
 
   useEffect(() => {
     if (!userPrefData) return;
@@ -63,6 +68,7 @@ export function SearchSettingsSection({
     if (Array.isArray(userPrefData.searchSources)) {
       setSearchSources(userPrefData.searchSources);
     }
+    setSearchSummaryModel(userPrefData.searchSummaryModel?.trim() || null);
   }, [searchResultsMax, userPrefData]);
 
   const instantaneRecherche = useMemo(
@@ -71,6 +77,7 @@ export function SearchSettingsSection({
       searchResultCount: Math.min(searchResultCount, searchResultsMax),
       searchSafetyLevel,
       searchSources,
+      searchSummaryModel,
     }),
     [
       searchLanguage,
@@ -78,6 +85,7 @@ export function SearchSettingsSection({
       searchResultsMax,
       searchSafetyLevel,
       searchSources,
+      searchSummaryModel,
     ]
   );
 
@@ -86,6 +94,7 @@ export function SearchSettingsSection({
     setSearchResultCount(etat.searchResultCount);
     setSearchSafetyLevel(etat.searchSafetyLevel);
     setSearchSources(etat.searchSources);
+    setSearchSummaryModel(etat.searchSummaryModel);
   }, []);
 
   useAutosaveSection({
@@ -101,6 +110,7 @@ export function SearchSettingsSection({
           searchResultCount: etat.searchResultCount,
           searchSafetyLevel: etat.searchSafetyLevel,
           searchSources: etat.searchSources,
+          searchSummaryModel: etat.searchSummaryModel,
         }),
         headers: { "Content-Type": "application/json" },
         method: "POST",
@@ -135,8 +145,8 @@ export function SearchSettingsSection({
               Recherche &amp; mAI Search
             </h3>
             <p className="text-xs text-muted-foreground">
-              Langue, volume de résultats, sources interrogées et filtre de
-              sécurité
+              Langue, modèle de synthèse, volume de résultats, sources
+              interrogées et filtre de sécurité
             </p>
           </div>
         </div>
@@ -266,6 +276,25 @@ export function SearchSettingsSection({
               Retire les résultats manifestement sensibles.
             </span>
           </div>
+        </div>
+
+        <div className="flex flex-col gap-1.5 pt-3 border-t border-border/40">
+          <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+            Modèle de synthèse par défaut
+          </span>
+          <ModelSelectorCompact
+            allowEmpty
+            emptyLabel="Par défaut (mAI-2.5 Omni)"
+            fallbackToFirst={false}
+            onEmptySelect={() => setSearchSummaryModel(null)}
+            onModelChange={setSearchSummaryModel}
+            selectedModelId={searchSummaryModel ?? ""}
+            source="chat"
+          />
+          <span className="text-[10px] text-muted-foreground">
+            Utilisé pour générer les synthèses et les suivis dans mAI Search,
+            dans la limite des modèles autorisés par votre forfait.
+          </span>
         </div>
 
         <div className="flex flex-col gap-2 pt-3 border-t border-border/40">

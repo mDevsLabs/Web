@@ -186,11 +186,11 @@ export function event(this:UI,type:string,data:Record<string,unknown>):void{
   }
   if(type==='bw-save-tick'){
     const bw=this.profile.blackworld=normalizeBlackWorldSave(this.profile.blackworld,this.profile.collection);
-    bw.lastPosition=data.position as Vec3;
-    bw.lastDistrict=data.district as DistrictId;
-    bw.discoveredDistricts=data.discoveredDistricts as DistrictId[];
-    bw.visitedBuildings=data.visitedBuildings as string[];
-    bw.reputation=data.reputation as Record<DistrictId,number>;
+    if(data.position&&typeof data.position==='object'&&Number.isFinite((data.position as Vec3).x)&&Number.isFinite((data.position as Vec3).z))bw.lastPosition=data.position as Vec3;
+    if(typeof data.district==='string'&&data.district)bw.lastDistrict=data.district as DistrictId;
+    if(Array.isArray(data.discoveredDistricts))bw.discoveredDistricts=data.discoveredDistricts as DistrictId[];
+    if(Array.isArray(data.visitedBuildings))bw.visitedBuildings=data.visitedBuildings as string[];
+    if(data.reputation&&typeof data.reputation==='object')bw.reputation=data.reputation as Record<DistrictId,number>;
     if(Array.isArray(data.completedMissions))bw.completedMissions=data.completedMissions as string[];
     if(Array.isArray(data.completedSideMissions))bw.completedSideMissions=data.completedSideMissions as string[];
     if(data.missionGrades&&typeof data.missionGrades==='object')bw.missionGrades=data.missionGrades as Record<string,'bronze'|'silver'|'gold'>;

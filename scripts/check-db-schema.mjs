@@ -264,6 +264,8 @@ const REQUIRED_COLUMNS = [
   { column: "searchResultCount", table: "user_preferences" },
   { column: "searchSafetyLevel", table: "user_preferences" },
   { column: "searchSources", table: "user_preferences" },
+  // Migration 0098 : modèle de résumé par défaut de mAI Search.
+  { column: "searchSummaryModel", table: "user_preferences" },
   // Migration 0076 : défauts des nouvelles Pages. Une colonne absente fait
   // échouer la lecture des préférences en 42703, donc toute la page
   // Paramètres.

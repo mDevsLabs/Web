@@ -104,8 +104,11 @@ export async function POST(request: Request) {
       fetchUserModels().catch(() => []),
     ]);
 
+    const requestedSummaryModelId =
+      preferences?.searchSummaryModel?.trim() || MAI_SEARCH_SUMMARY_MODEL_ID;
     const modelId = resolveSummaryModelId({
       catalogue,
+      preferredModelId: preferences?.searchSummaryModel ?? null,
       tier: session?.user.tier ?? "free",
     });
     const capabilities = getModelCapabilitiesFor(
@@ -408,7 +411,7 @@ N'utilise aucune connaissance extérieure aux extraits.`;
         "Content-Type": "text/event-stream; charset=utf-8",
         "X-Model-Id": modelId,
         "X-Model-Name": formatModelName(modelId).name,
-        ...(modelId === MAI_SEARCH_SUMMARY_MODEL_ID
+        ...(modelId === requestedSummaryModelId
           ? {}
           : { "X-Model-Substituted": "1" }),
       },

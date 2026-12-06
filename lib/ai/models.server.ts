@@ -159,10 +159,7 @@ async function loadPublicChatCatalogFromNeon(): Promise<ChatModel[] | null> {
 
   try {
     const sql = getHttpSql() as unknown as SqlClient;
-    const [catalog, liveInstabox] = await Promise.all([
-      getModelCatalog(sql),
-      resolveLiveInstaboxChatModels().catch(() => null),
-    ]);
+    const catalog = await getModelCatalog(sql);
 
     const storedInstaboxIds = catalog.models
       .filter((model) => model.fournisseur === INSTABOX_FOURNISSEUR)
@@ -171,12 +168,9 @@ async function loadPublicChatCatalogFromNeon(): Promise<ChatModel[] | null> {
       registerInstaboxModelIds(storedInstaboxIds);
     }
 
-    const enrichedLiveInstabox = liveInstabox
-      ? await resolveLiveInstaboxChatModels({
-          byId: catalog.byId,
-          sql,
-        }).catch(() => liveInstabox)
-      : null;
+    const enrichedLiveInstabox = await resolveLiveInstaboxChatModels({
+      byId: catalog.byId,
+    }).catch(() => null);
 
     const dbChatModels = catalog.models
       .filter((model) => {
@@ -276,25 +270,11 @@ export async function fetchUserModels(
       return filterChatModelsByAccess(neonCatalog, isPaidTier(user?.tier));
     }
 
-    const liveInstabox = await resolveLiveInstaboxChatModels().catch(
-      () => null
-    );
-    const baseModels = liveInstabox
-      ? [
-          ...FALLBACK_MODELS.filter(
-            (m) =>
-              m.fournisseur !== INSTABOX_FOURNISSEUR &&
-              !isInstaboxFamilyModelId(m.id)
-          ),
-          ...liveInstabox,
-        ]
-      : FALLBACK_MODELS;
-
     if (user) {
-      return filterChatModelsByAccess(baseModels, isPaidTier(user.tier));
+      return filterChatModelsByAccess(FALLBACK_MODELS, isPaidTier(user.tier));
     }
 
-    return baseModels;
+    return FALLBACK_MODELS;
   } catch (err) {
     console.error("Erreur fetchUserModels:", err);
     return FALLBACK_MODELS;

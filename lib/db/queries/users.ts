@@ -77,6 +77,7 @@ export async function getUserPreferences(userId: string) {
         searchResultCount: normalizeMaiSearchResultCount(row.searchResultCount),
         searchSafetyLevel: normalizeMaiSearchSafetyLevel(row.searchSafetyLevel),
         searchSources: normalizeMaiSearchSources(row.searchSources),
+        searchSummaryModel: row.searchSummaryModel?.trim() || null,
         showAgentChatIcons: row.showAgentChatIcons ?? true,
         temperature: row.defaultTemperature ?? 0.7,
         // Thème partagé par la suite : une valeur illisible retombe sur
@@ -117,6 +118,7 @@ export async function getUserPreferences(userId: string) {
     searchResultCount: 10,
     searchSafetyLevel: "medium" as const,
     searchSources: normalizeMaiSearchSources(undefined),
+    searchSummaryModel: null,
     showAgentChatIcons: true,
     temperature: legacy.defaultTemperature ?? 0.7,
     // Table user_preferences absente (environnement non migré) : le thème
@@ -158,6 +160,8 @@ type UserPreferencesPatch = Partial<{
   searchResultCount: number;
   searchSafetyLevel: MaiSearchSafetyLevel;
   searchSources: MaiSearchSourceKey[];
+  /** Modèle de résumé par défaut dans mAI Search (migration 0098). */
+  searchSummaryModel: string | null;
 }>;
 
 function isMissingUserPreferencesTable(error: unknown): boolean {
@@ -311,6 +315,7 @@ export async function upsertUserPreferences(
             data.searchSafetyLevel
           ),
           searchSources: normalizeMaiSearchSources(data.searchSources),
+          searchSummaryModel: data.searchSummaryModel?.trim() || null,
           showAgentChatIcons: data.showAgentChatIcons ?? true,
           // Une valeur illisible retombe sur « system », comme un tier
           // illisible vaut free.
@@ -395,6 +400,10 @@ export async function upsertUserPreferences(
       updatePayload.searchSources = normalizeMaiSearchSources(
         data.searchSources
       );
+    if (data.searchSummaryModel !== undefined) {
+      updatePayload.searchSummaryModel =
+        data.searchSummaryModel?.trim() || null;
+    }
 
     const [updated] = await db
       .update(userPreferences)

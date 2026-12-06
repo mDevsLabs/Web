@@ -1133,6 +1133,9 @@ export const userPreferences = pgTable("user_preferences", {
       "videos",
       "wikipedia",
     ] as MaiSearchSourceKey[]),
+  // Modèle de synthèse par défaut dans mAI Search (migration 0098).
+  // Null signifie « modèle souverain par défaut (mAI-2.5 Omni) ».
+  searchSummaryModel: text("searchSummaryModel"),
   showAgentChatIcons: boolean("showAgentChatIcons").notNull().default(true),
   theme: varchar("theme", { length: 10 }).notNull().default("system"),
   updatedAt: timestamp("updatedAt").notNull().defaultNow(),
