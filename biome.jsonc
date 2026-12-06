@@ -49,15 +49,6 @@
       // n'est pas écrite à la main — la corriger ici serait perdu à la
       // prochaine génération.
       "!components/vibe/vibe.css",
-      // Feuilles de style Wakies : sorties de scripts/build-wakies-css.mjs
-      // (sources : apps/wakies/integration/web/style.css et editor.css). Générées,
-      // donc jamais écrites à la main — même règle que pour vibe.css.
-      "!components/wakies/wakies.css",
-      "!components/wakies/wakies-editor.css",
-      "!components/wakies/wakies-ui.css",
-      // Même génération, omise de la liste lors de son ajout : `ultracite fix`
-      // reformaterait une sortie de script à chaque pre-commit.
-      "!components/wakies/wakies-host.css",
       // Feuille de style Site : sortie de scripts/build-site-css.mjs (source :
       // apps/site/app/globals.css). Générée, donc jamais écrite à la main.
       "!components/site/site.css",
@@ -122,26 +113,6 @@
         "actions": {
           "source": {
             "useSortedKeys": "off"
-          }
-        }
-      }
-    },
-    // Wakies (porté de l'app Vite) : mêmes déclencheurs volontaires que Vibe —
-    // `[thread.id]` recharge un fil, `[selectedThread]` suit la conversation
-    // ouverte, `[messages]` colle le fil en bas, `[hash]` reprend la navigation
-    // par fragment. Le signalement « dépendance inutile » est donc coupé sur le
-    // code porté ; celui des dépendances MANQUANTES reste actif.
-    {
-      "includes": ["components/wakies/**", "lib/wakies/**"],
-      "linter": {
-        "rules": {
-          "correctness": {
-            "useExhaustiveDependencies": {
-              "level": "error",
-              "options": {
-                "reportUnnecessaryDependencies": false
-              }
-            }
           }
         }
       }

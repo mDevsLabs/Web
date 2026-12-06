@@ -74,7 +74,7 @@ function segmente(nom: string): string {
 
 /**
  * Verbes réellement exportés — une route qui existe mais pas au bon verbe est le
- * même 405 que le tick cron Wakies, sous une autre forme.
+ * même 405 que les autres ticks cron, sous une autre forme.
  */
 function methodesDeLecture(fichier: string): string[] {
   const source = readFileSync(fichier, "utf8");

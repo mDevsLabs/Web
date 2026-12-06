@@ -29,13 +29,11 @@ citées dans [AGENTS.md](AGENTS.md) **n'existent pas dans ce dépôt**. Les fich
 ne pas les réécrire à la main.
 
 Consommation réelle ici : environ 55 sites d'import dans l'hôte — `app/layout.tsx`,
-`app/globals.css`, `components/ui/mdevs-island.tsx`, l'interface de Wakies et le
-Site. Deux particularités :
+`app/globals.css`, `components/ui/mdevs-island.tsx` et l'interface du Site.
+Une particularité :
 
 - `next.config.ts` **n'inclut pas** `@mdevs/ui` dans `optimizePackageImports`,
   contrairement aux icônes.
-- Wakies régénère `packages/ui/dist/styles.css` dans sa propre feuille
-  (`components/wakies/wakies-ui.css`, `@layer mdevs`).
 
 ## Utiliser
 

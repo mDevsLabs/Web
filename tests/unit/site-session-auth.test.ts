@@ -5,6 +5,7 @@ import { MAI_SESSION_COOKIE } from "@/lib/constants";
 import {
   authenticateSession,
   resolveSessionIdentity,
+  resolveSessionIdentityStrict,
   verifyMaiSessionToken,
 } from "@/lib/site/session-auth";
 
@@ -48,7 +49,7 @@ describe("Authentification Site — resolveSessionIdentity et authenticateSessio
     return fetchMock;
   }
 
-  it("authentifie un token validé par l'API émettrice", async () => {
+  it("authentifie un token JWT HS256 valide localement sans réveiller /usage ni Neon", async () => {
     const token = await makeToken("user_local_456", "Pro");
     const fetchMock = stubUsageResponse({
       id: "user_local_456",
@@ -62,6 +63,10 @@ describe("Authentification Site — resolveSessionIdentity et authenticateSessio
     expect(identity).not.toBeNull();
     expect(identity?.userId).toBe("user_local_456");
     expect(identity?.tier).toBe("Pro");
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    const strictIdentity = await resolveSessionIdentityStrict(token);
+    expect(strictIdentity?.userId).toBe("user_local_456");
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
     const req = new NextRequest("https://localhost/api/site/test", {
@@ -82,18 +87,18 @@ describe("Authentification Site — resolveSessionIdentity et authenticateSessio
     const fetchMock = vi.fn(async () => new Response("{}", { status: 401 }));
     vi.stubGlobal("fetch", fetchMock);
 
-    const identity = await resolveSessionIdentity(token);
+    const identity = await resolveSessionIdentityStrict(token);
     expect(identity).toBeNull();
 
-    // L'entrée négative/refus est mémorisée : une nouvelle résolution ne
-    // redemande pas l'API et ne réhabilite pas la signature locale.
+    // L'entrée négative/refus est mémorisée : même une résolution standard ne
+    // réhabilite pas la signature locale ni ne réinterroge l'API.
     fetchMock.mockClear();
     const again = await resolveSessionIdentity(token);
     expect(again).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("refuse un compte bloqué (403) comme un refus définitif", async () => {
+  it("refuse un compte bloqué (403) en mode strict comme un refus définitif", async () => {
     const token = await makeToken("user_blocked_1");
 
     const fetchMock = vi.fn(
@@ -101,6 +106,8 @@ describe("Authentification Site — resolveSessionIdentity et authenticateSessio
         new Response(JSON.stringify({ blocked: true }), { status: 403 })
     );
     vi.stubGlobal("fetch", fetchMock);
+
+    expect(await resolveSessionIdentityStrict(token)).toBeNull();
 
     const req = new NextRequest("https://localhost/api/site/test", {
       headers: { Authorization: `Bearer ${token}` },
@@ -126,13 +133,12 @@ describe("Authentification Site — resolveSessionIdentity et authenticateSessio
     expect(identity?.tier).toBe("Plus");
   });
 
-  it("accepte la signature locale si l'API répond 503 (indisponibilité sans jeton rejeté)", async () => {
+  it("accepte la signature locale si un secret différent force le passage par /usage en 503 puis revient sur le token local", async () => {
     const token = await makeToken("user_503_1", "Plus");
 
     const fetchMock = vi.fn(async () => new Response("{}", { status: 503 }));
     vi.stubGlobal("fetch", fetchMock);
 
-    // 503 = panne : la signature locale reste un repli acceptable.
     const identity = await resolveSessionIdentity(token);
     expect(identity).not.toBeNull();
     expect(identity?.userId).toBe("user_503_1");
@@ -179,7 +185,7 @@ describe("Authentification Site — resolveSessionIdentity et authenticateSessio
     }
   });
 
-  it("lit le cookie mai_session sans promouvoir un en-tête", async () => {
+  it("lit le cookie mai_session signé localement sans promouvoir un en-tête ni appeler /usage", async () => {
     const token = await makeToken("user_cookie_1", "Max");
     const fetchMock = stubUsageResponse({
       id: "user_cookie_1",
@@ -197,6 +203,6 @@ describe("Authentification Site — resolveSessionIdentity et authenticateSessio
     if (authResult.ok) {
       expect(authResult.identity.userId).toBe("user_cookie_1");
     }
-    expect(fetchMock).toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

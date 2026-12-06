@@ -8,7 +8,7 @@ import { getSkillById } from "@/lib/db/queries";
  *
  * Pourquoi une route dédiée : la liste `/api/skills` renvoie les instructions
  * COMPLÈTES de chaque Skill, ce qui est voulu côté bibliothèque mais coûteux
- * à recharger pour un simple aperçu dans Wakies, et son appel direct depuis
+ * à recharger pour un simple aperçu, et son appel direct depuis
  * un picker oblige le client à décider seul de ce qu'il affiche. Ici :
  *
  *   - le Skill est relu CÔTÉ SERVEUR, filtré par `userId` : un identifiant
@@ -59,7 +59,7 @@ export async function GET(
       color: skill.color,
       description: skill.description,
       icon: skill.icon,
-      /** Champs de traçabilité : ce qui s'affiche dans le panneau Wakies. */
+      /** Champs de traçabilité : ce qui s'affiche dans le panneau. */
       installed: true,
       /** Aperçu : un écran, et le total pour savoir s'il manque quelque chose. */
       instructionsPreview: skill.instructions.slice(0, APERCU_INSTRUCTIONS),

@@ -93,7 +93,7 @@ const buildSchema = (tier?: string | null) =>
     searchSources: z.array(z.enum(MAI_SEARCH_SOURCE_KEYS)).min(1).optional(),
     showAgentChatIcons: z.boolean().optional(),
     temperature: z.number().min(0).max(2).optional(),
-    // Thème partagé par la suite (mAI, Site, Vibe, Wakies). Une valeur
+    // Thème partagé par la suite (mAI, Site, Vibe). Une valeur
     // illisible retombe sur « system » : enregistrer les autres réglages ne
     // doit pas échouer à cause du thème.
     theme: z.string().transform(normalizeThemePreference).optional(),

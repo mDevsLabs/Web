@@ -5,9 +5,11 @@ import "dotenv/config";
 // Index de garantie d'unicité pour les modèles d'agents :
 // CREATE UNIQUE INDEX IF NOT EXISTS "AgentTemplate_name_key"
 
+import { neon } from "@neondatabase/serverless";
+import { drizzle as drizzleHttp } from "drizzle-orm/neon-http";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
-import { resolveDatabaseUrl } from "@/lib/db/connection-string";
+import { resolveDatabaseUrl, withPooler } from "@/lib/db/connection-string";
 import {
   ensureChatAndProjectTables,
   ensureCoreAndAuthTables,
@@ -52,6 +54,10 @@ const REQUIRED_COLUMN_DEFAULTS: Array<{
 async function ensureColumnDefaults(
   client: ReturnType<typeof postgres>
 ): Promise<void> {
+  // Sécurité : aucune réparation DDL ne doit tourner au runtime sans activation explicite.
+  if (process.env.DB_RUNTIME_DDL_REPAIR !== "true") {
+    return;
+  }
   // Une seule interrogation : seules les colonnes SANS défaut sont réparées.
   // La base saine ne subit donc qu'un SELECT (coût négligeable au démarrage,
   // y compris pour les workers de tests qui initialisent chacun leur client).
@@ -129,13 +135,16 @@ let _migrationPromise: Promise<void> | null = null;
 export let _rawClient: postgres.Sql | null = null;
 
 function initDb() {
-  const connectionString = resolveDatabaseUrl();
+  const rawUrl = resolveDatabaseUrl();
 
-  if (!connectionString) {
+  if (!rawUrl) {
     throw new Error(
       "La variable DATABASE_URL ou POSTGRES_URL est absente. Vérifiez la configuration de l'environnement."
     );
   }
+
+  // Toujours passer par le pooler Neon pour éviter d'épuiser les connexions directes.
+  const connectionString = withPooler(rawUrl);
 
   const maxConns = process.env.DB_MAX_CONNECTIONS
     ? Number.parseInt(process.env.DB_MAX_CONNECTIONS, 10)
@@ -143,9 +152,12 @@ function initDb() {
       ? 3
       : 5;
 
+  // En production serverless, libérer rapidement les connexions inactives (5 s) pour laisser Neon suspendre.
+  const idleTimeout = process.env.NODE_ENV === "production" ? 5 : 20;
+
   const client = postgres(connectionString, {
     connect_timeout: 10,
-    idle_timeout: 20,
+    idle_timeout: idleTimeout,
     max: Number.isFinite(maxConns) && maxConns > 0 ? maxConns : 3,
     max_lifetime: 60 * 30,
     prepare: false,
@@ -153,6 +165,45 @@ function initDb() {
   _rawClient = client;
   _db = drizzle(client);
   _migrationPromise = ensureTableTypes(client);
+}
+
+let _httpSql: ReturnType<typeof neon> | undefined;
+let _httpDb: ReturnType<typeof drizzleHttp> | undefined;
+
+/**
+ * Retourne un client HTTP serverless Neon (sans connexion TCP persistante).
+ * À réserver aux lectures isolées sans transaction dans les routes serverless.
+ */
+export function getHttpSql() {
+  if (!_httpSql) {
+    const rawUrl = resolveDatabaseUrl();
+    if (!rawUrl) {
+      throw new Error(
+        "La variable DATABASE_URL ou POSTGRES_URL est absente. Vérifiez la configuration de l'environnement."
+      );
+    }
+    _httpSql = neon(withPooler(rawUrl));
+  }
+  return _httpSql;
+}
+
+/**
+ * Retourne une instance Drizzle sur le driver HTTP Neon pour les lectures isolées.
+ * N'ouvre aucune connexion TCP et n'exécute jamais de DDL au démarrage.
+ */
+export function getHttpDb() {
+  if (!_httpDb) {
+    _httpDb = drizzleHttp(getHttpSql());
+  }
+  return _httpDb;
+}
+
+export function resetDbClientsForTests() {
+  _rawClient = undefined as unknown as ReturnType<typeof postgres>;
+  _db = undefined as unknown as ReturnType<typeof drizzle>;
+  _httpSql = undefined;
+  _httpDb = undefined;
+  _migrationPromise = null;
 }
 
 export function getDb() {

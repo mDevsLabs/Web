@@ -1,8 +1,9 @@
 import "server-only";
 
+import { cacheLife, cacheTag } from "next/cache";
 import type { AudioResponseFormat } from "@/lib/audio/format";
 import { isPaidTier } from "@/lib/auth/plan";
-import { dbReady, getRawClient } from "@/lib/db/queries/connection";
+import { getHttpSql } from "@/lib/db/queries/connection";
 import {
   getModelCatalog,
   type SqlClient,
@@ -31,12 +32,16 @@ let speechCapsInFlight: Promise<Map<string, OpenRouterSpeechParamSpec>> | null =
   null;
 
 async function readStoredModelCatalog(): Promise<StoredModel[]> {
-  await dbReady();
-  const raw = getRawClient();
-  if (!raw) {
-    throw new Error("Client PostgreSQL indisponible.");
+  "use cache";
+  if (!process.env.VITEST) {
+    cacheLife("hours");
+    cacheTag("models");
   }
-  const catalog = await getModelCatalog(raw as unknown as SqlClient);
+  if (!(process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim())) {
+    return [];
+  }
+  const sql = getHttpSql() as unknown as SqlClient;
+  const catalog = await getModelCatalog(sql);
   return catalog.models;
 }
 

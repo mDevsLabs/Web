@@ -60,7 +60,9 @@ export function useNativeAppUpdate() {
       }
     };
     const resume = () => void check();
-    const timer = window.setInterval(resume, 60_000);
+    // Vérification toutes les 15 minutes (uniquement si l'onglet est visible)
+    // et immédiatement au retour au premier plan.
+    const timer = window.setInterval(resume, 900_000);
     document.addEventListener("visibilitychange", resume);
     window.addEventListener("online", resume);
     window.addEventListener("focus", resume);

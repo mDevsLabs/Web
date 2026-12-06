@@ -16,7 +16,7 @@ Le dépôt abrite deux mondes qui partagent le `package.json` mais ont des runti
   - Hors du build Next et hors du `tsconfig.json`.
 
 > [!IMPORTANT]
-> Les routes proxys sous `app/(chat)/api/**/route.ts` forment le **BFF**: elles appellent le backend distant via `MAI_API_URL` (défaut: `https://mai.val.run`) et normalisent les erreurs amont avec `lib/api/error-response.ts`. Certaines routes sont locales, notamment Wakies, et lisent PostgreSQL directement.
+> Les routes proxys sous `app/(chat)/api/**/route.ts` forment le **BFF**: elles appellent le backend distant via `MAI_API_URL` (défaut: `https://mai.val.run`) et normalisent les erreurs amont avec `lib/api/error-response.ts`. Certaines routes sont locales et lisent PostgreSQL directement.
 
 ---
 
@@ -60,7 +60,7 @@ spécifique au domaine `1-web`:
 - Un tier inconnu retombe toujours par sécurité sur `free`. Le mapper est `normalizeTierKey`, qui vit dans **`lib/plans/tier-limits.ts`** et non dans `plan.ts`.
 - Les quotas sont décidés par le serveur (`lib/plans/tier-limits.ts`, et `config.ts` côté Val Town). L'interface ne fait que refléter les limites renvoyées par l'API.
 - **Deux régimes distincts, à ne pas confondre**:
-  - **Paywall** (interdiction au Free): mode Agent du chat (`lib/agent/gate.ts`), Wakies (`isWakiesEligible`), commandes personnalisées (`app/(chat)/api/commands/**`).
+  - **Paywall** (interdiction au Free): mode Agent du chat (`lib/agent/gate.ts`), commandes personnalisées (`app/(chat)/api/commands/**`).
   - **Quota** (ouvert à tous, borné par forfait): **bots** `/agents` — 8 en Free, 15 Plus, 25 Pro, illimité Max.
 - « Espace Agent» est une expression ambiguë: elle désignait à la fois le mode Agent du chat et la page des bots. Écrire le nom de la route ou du module, jamais l'expression.
 - Pour une fonction ouverte à tous les forfaits mais bornée par quota, la garde est `requireAuthenticatedTier()` (`lib/auth/plan-guard.ts`): `tierAtLeast` est typé `PaidTier` et ne peut pas exprimer un seuil « free».

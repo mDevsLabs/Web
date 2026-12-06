@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  BotIcon,
   CrosshairIcon,
   FileTextIcon,
   LayersIcon,
@@ -14,7 +13,6 @@ import { BlacklineSettingsSection } from "@/components/blackline/blackline-setti
 import { PagesSettingsSection } from "@/components/settings/applications/pages-section";
 import { SearchSettingsSection } from "@/components/settings/applications/search-section";
 import { VibeSettingsSection } from "@/components/settings/applications/vibe-section";
-import { WakiesSettingsSection } from "@/components/settings/applications/wakies-section";
 import { useTier } from "@/hooks/use-tier";
 import { DEFAULT_AUDIO_VOICE } from "@/lib/ai/catalog/media-defaults";
 import { getTierSearchResultsMax } from "@/lib/plans/tier-limits";
@@ -66,7 +64,7 @@ export function ApplicationsTab() {
           Applications intégrées
         </div>
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-          Paramètres de Vibe, Recherche, Wakies, Blackline et Pages
+          Paramètres de Vibe, Recherche, Blackline et Pages
         </h2>
         <p className="text-xs sm:text-sm text-muted-foreground">
           Centralisez la configuration de vos applications satellites mAI. Les
@@ -89,13 +87,6 @@ export function ApplicationsTab() {
           >
             <SearchIcon className="size-3.5 text-primary" />
             Recherche
-          </a>
-          <a
-            className="chip flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
-            href="#wakies"
-          >
-            <BotIcon className="size-3.5 text-primary" />
-            Wakies
           </a>
           <a
             className="chip flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
@@ -131,9 +122,6 @@ export function ApplicationsTab() {
         searchResultsMax={searchResultsMax}
         userPrefData={userPrefData}
       />
-
-      {/* SECTION WAKIES */}
-      <WakiesSettingsSection />
 
       {/* SECTION BLACKLINE */}
       <section

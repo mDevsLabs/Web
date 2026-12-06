@@ -7,7 +7,6 @@ import { ApiService } from "@/lib/vibe/services/api";
 /** Clés SWR partagées par l'onglet Applications et son préchargement. */
 export const VIBE_SETTINGS_KEY = "applications:vibe-settings";
 export const VIBE_CIRCLE_KEY = "applications:vibe-circle";
-export const WAKIES_SETTINGS_KEY = "/api/wakies/settings";
 
 /**
  * Amorce les réglages des applications dès l'ouverture des paramètres, avant
@@ -20,5 +19,4 @@ export function preloadApplicationSettings() {
   preload("/api/quizzly/resume", fetcher);
   preload(VIBE_SETTINGS_KEY, () => ApiService.getSettings());
   preload(VIBE_CIRCLE_KEY, () => ApiService.getCircle());
-  preload(WAKIES_SETTINGS_KEY, fetcher);
 }

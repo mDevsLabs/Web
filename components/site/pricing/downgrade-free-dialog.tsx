@@ -63,8 +63,8 @@ export function DowngradeFreeDialog({
             forfait Free.
           </p>
           <p>
-            • Les fonctionnalités réservées aux forfaits payants (mode Agent,
-            Wakies) sont désactivées.
+            • Les fonctionnalités réservées aux forfaits payants (mode Agent)
+            sont désactivées.
           </p>
           <p>
             • Vos données existantes restent conservées et vous pourrez

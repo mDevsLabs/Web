@@ -207,10 +207,10 @@ function PureMultimodalInput({
     () => asArray<Skill>(userSkillsData),
     [userSkillsData]
   );
-  // Plugins installés et activés (payants) — proposés uniquement dans la
-  // mention @ (le menu « + » ne liste plus les plugins).
+  // Plugins installés et activés — ouverts à tous les forfaits, donc proposés
+  // aussi dans la mention @ d'un compte Free.
   const { data: pluginsData } = useSWR<{ plugins: PluginCatalogEntry[] }>(
-    isFree ? null : "/api/plugins",
+    "/api/plugins",
     (url: string) => jsonObject<{ plugins: PluginCatalogEntry[] }>(url),
     { dedupingInterval: 30_000, revalidateOnFocus: false }
   );
@@ -222,7 +222,7 @@ function PureMultimodalInput({
     [pluginsData]
   );
   const { data: mcpData } = useSWR<{ servers: McpServer[] }>(
-    isFree ? null : "/api/mcp",
+    "/api/mcp",
     (url: string) => jsonObject<{ servers: McpServer[] }>(url),
     { dedupingInterval: 30_000, revalidateOnFocus: false }
   );

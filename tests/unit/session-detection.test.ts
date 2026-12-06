@@ -135,14 +135,25 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
     process.env = { ...savedEnv };
   });
 
-  it("l'API émettrice est l'autorité : son forfait prime sur les claims signés", async () => {
+  it("valide localement un JWT HS256 signé avec le secret local sans appeler /usage ni Neon", async () => {
     const { getMaiUser } = await loadSession(BASE_ENV);
     cookieValue.current = signJwt(claims({ tier: "Plus" }), LOCAL_SECRET);
 
     const user = await getMaiUser();
 
     expect(user?.email).toBe("user@example.com");
-    // Le jeton prétend « Plus », l'API répond « Free » : la base/API tranche.
+    expect(user?.tier).toBe("Plus");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("en mode strict (getMaiUserStrict), l'API émettrice reste l'autorité et son forfait prime sur les claims signés", async () => {
+    const { getMaiUserStrict } = await loadSession(BASE_ENV);
+    cookieValue.current = signJwt(claims({ tier: "Plus" }), LOCAL_SECRET);
+
+    const user = await getMaiUserStrict();
+
+    expect(user?.email).toBe("user@example.com");
+    // Le jeton prétend « Plus », l'API répond « Free » : la base/API tranche en mode strict.
     expect(user?.tier).toBe("Free");
     expect(
       fetchMock.mock.calls.filter(([url]) => String(url).endsWith("/usage"))

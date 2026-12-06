@@ -38,7 +38,12 @@ import {
   resetImageUsage,
   resetMaiUsage,
 } from "./admin-quotas.ts";
-import { c, isBackOrCancel, sql, waitEnter } from "./admin-shared.ts";
+import { c, isBackOrCancel, isYes, sql, waitEnter } from "./admin-shared.ts";
+import {
+  applyVersionToAll,
+  isValidVersion,
+  runVersionManager,
+} from "./admin-versions.ts";
 import { updateModels } from "./updateModels.ts";
 
 export {
@@ -67,10 +72,11 @@ async function runModelScheduleNow(rl?: readline.Interface) {
       ` ${c.dim}ℹ️  Mode automatique : les conflits conserveront la version de la base de données.${c.reset}`
     );
   }
-  const result = await updateModels(
-    sql,
-    rl ? { resolveConflict: createConflictResolver(rl) } : {}
-  );
+  const result = rl
+    ? await updateModels(sql, { resolveConflict: createConflictResolver(rl) })
+    : await withActivity("Synchronisation des modèles…", () =>
+        updateModels(sql, {})
+      );
   if (result.skipped) {
     console.log(
       ` ${c.brightYellow}ℹ️  Une synchronisation plus récente a été conservée ; aucun changement appliqué.${c.reset}`
@@ -106,9 +112,70 @@ async function runModelScheduleNow(rl?: readline.Interface) {
 // ─────────────────────────────────────────────
 // 10. MENU PRINCIPAL & DISPATCHER CLI
 // ─────────────────────────────────────────────
+const shortcuts = new Map<string, string>([
+  ["modeles sync", "--update-models"],
+  ["modeles liste", "--models"],
+  ["clients", "--customers"],
+  ["boutiques", "--shops"],
+  ["maintenance", "--maintenance"],
+  ["versions", "--versions"],
+  ["aide", "--help"],
+]);
+
+const terminalEffects = () =>
+  Boolean(
+    output.isTTY &&
+      process.env.TERM !== "dumb" &&
+      process.env.NO_COLOR === undefined
+  );
+
+async function withActivity<T>(
+  label: string,
+  work: () => Promise<T>
+): Promise<T> {
+  if (!terminalEffects() || process.env.MAI_NO_ANIMATION === "1") return work();
+  const frames = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
+  let frame = 0;
+  const draw = () =>
+    output.write(
+      `\r${c.cyan}${frames[frame++ % frames.length]}${c.reset} ${label}`
+    );
+  draw();
+  const timer = setInterval(draw, 100);
+  try {
+    return await work();
+  } finally {
+    clearInterval(timer);
+    output.write("\r\x1b[2K");
+  }
+}
+
 export async function runAdminCli() {
-  // Support des flags en ligne de commande pour exécution non interactive / crons
   const args = process.argv.slice(2);
+  const shortcut = shortcuts.get(
+    args.join(" ").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
+  );
+  if (shortcut) args.splice(0, args.length, shortcut);
+  if (args.length === 1 && args[0] === "menu") args.pop();
+  if (["--help", "-h"].includes(args[0] ?? "")) {
+    console.log(
+      [
+        "🛠  Administration mAI · sans argument : ouvrir le menu interactif",
+        `Raccourcis : menu · ${[...shortcuts.keys()].join(" · ")}`,
+        "Animation : MAI_NO_ANIMATION=1 pour la désactiver.",
+        "",
+        "Quotas (sans confirmation CLI) : --reset-api, --reset-mai, --reset-images, --reset-audio, --reset-all",
+        "Accès : --codes, --customers",
+        "Communication : --newsletter, --notifications, --forms",
+        '  --notify-news "Titre" ["Message"] ["Lien"]',
+        "Modèles : --models, --update-models (alias : --models-cron)",
+        "Boutiques : --shops (--boutiques), --quizzly-shop, --blackworld-shop (--bw-shop)",
+        "  --quizzly-credit <pseudo|email|id> <gemmes> <xp>",
+        "Infrastructure : --maintenance (--maint), --versions, --set-version <x.y.z>",
+      ].join("\n")
+    );
+    return;
+  }
   if (args.includes("--update-models") || args.includes("--models-cron")) {
     await runModelScheduleNow();
     return;
@@ -237,16 +304,84 @@ export async function runAdminCli() {
     process.exit(0);
   }
 
+  if (args.includes("--versions")) {
+    const rl = readline.createInterface({ input, output });
+    try {
+      await runVersionManager(rl);
+    } finally {
+      rl.close();
+    }
+    return;
+  }
+  if (args.includes("--set-version")) {
+    const idx = args.indexOf("--set-version");
+    const version = args[idx + 1] ?? "";
+    if (!isValidVersion(version)) {
+      console.error("❌ Usage : --set-version <x.y.z>");
+      process.exit(1);
+    }
+    const result = await applyVersionToAll(version);
+    console.log(
+      `🏷️  Version ${version} appliquée à ${result.updated.length} paquet(s), ${result.unchanged.length} inchangé(s), ${result.errors.length} erreur(s).`
+    );
+    for (const error of result.errors) console.error(`   ${error}`);
+    process.exit(result.errors.length ? 1 : 0);
+  }
+
   // ─────────────────────────────────────────────
   // Console interactive principale
   // ─────────────────────────────────────────────
-  const rl = readline.createInterface({ input, output });
+  if (args.length)
+    throw new Error(
+      "Commande inconnue. Utilisez --help pour voir les commandes."
+    );
+  const completions = [
+    ...new Set([
+      ...renderMenu()
+        .split("\n")
+        .flatMap((line) => {
+          const alias = /^\s*\d+\s+.+ · (\S+)$/.exec(line)?.[1];
+          return alias ? [alias] : [];
+        }),
+      "html",
+      "aide",
+      "quitter",
+    ]),
+  ];
+  const rl = readline.createInterface({
+    input,
+    output,
+    completer: (line: string) => [
+      completions.filter((word) => word.startsWith(line.toLowerCase())),
+      line,
+    ],
+  });
   let filter = "";
   let running = true;
 
   while (running) {
-    console.log(renderMenu(filter));
+    const icons: Record<string, string> = {
+      Quotas: "📊",
+      Accès: "🔑",
+      Communication: "✉️",
+      Modèles: "🧠",
+      Boutiques: "🛍️",
+      Quizzly: "💎",
+      Infrastructure: "⚙️",
+    };
+    console.log(
+      renderMenu(filter)
+        .split("\n")
+        .map((line) =>
+          Object.hasOwn(icons, line)
+            ? `${icons[line]}  ${terminalEffects() ? c.bold + line + c.reset : line}`
+            : line
+        )
+        .join("\n")
+    );
+    if (filter) console.log(`🔎 Filtre : ${filter} · / pour tout afficher`);
     const raw = (await rl.question("\nmAI admin › ")).trim().toLowerCase();
+    if (raw === "quitter") break;
     if (raw === "html" || raw === "16") {
       await openAdminHtml();
       continue;
@@ -260,6 +395,23 @@ export async function runAdminCli() {
       continue;
     }
     const choice = resolveCommand(raw) ?? raw;
+    const quota = new Map([
+      ["1", "API"],
+      ["2", "mAI"],
+      ["3", "images"],
+      ["4", "audio"],
+    ]).get(choice);
+    if (
+      quota &&
+      !isYes(
+        await rl.question(
+          `Réinitialiser les quotas ${quota} pour tous les utilisateurs ? (o/N) : `
+        )
+      )
+    ) {
+      console.log("Réinitialisation annulée.");
+      continue;
+    }
 
     if (choice === "1") {
       await resetApiUsage(true);
@@ -331,6 +483,16 @@ export async function runAdminCli() {
       } catch (error) {
         console.error(
           "❌ Erreur boutique BlackWorld :",
+          error instanceof Error ? error.message : error
+        );
+      }
+      await waitEnter(rl);
+    } else if (choice === "18") {
+      try {
+        await runVersionManager(rl);
+      } catch (error) {
+        console.error(
+          "❌ Erreur gestionnaire de versions :",
           error instanceof Error ? error.message : error
         );
       }

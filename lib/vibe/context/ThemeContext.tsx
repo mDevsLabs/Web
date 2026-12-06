@@ -476,7 +476,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   }, [accentColor, fontSize]);
 
   // Synchronisation avec les réglages Val Town ET la préférence de thème
-  // PARTAGÉE par la suite (user_preferences.theme, canal mAI/Site/Wakies).
+  // PARTAGÉE par la suite (user_preferences.theme, canal mAI/Site).
   // Les deux réponses arrivent ensemble : deux effets concurrents se
   // marcheraient dessus (l'un adopterait un ancien user_settings, l'autre le
   // prendrait pour un choix local récent).
@@ -572,7 +572,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
       localStorage.setItem(STORAGE_KEY, newTheme);
     }
     ApiService.updateSettings({ theme_preference: newTheme }).catch(() => {});
-    // Canal partagé par la suite (mAI, Site, Wakies) : un choix explicite dans
+    // Canal partagé par la suite (mAI, Site) : un choix explicite dans
     // Vibe doit s'y refléter. La bascule automatique programmée, elle, reste
     // locale à Vibe : elle ne doit pas retourner mAI au milieu de la journée.
     saveThemePreference(newTheme);

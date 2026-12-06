@@ -15,6 +15,7 @@ import { type BlackWorldDifficulty,difficultyProfile,normalizeBlackWorldDifficul
 import { GameAudio } from './audio.ts';
 import { Effects } from './effects.ts';
 import { SupplyVisuals,disposeEquipment } from './equipment.ts';
+import { ClassicDestructibles } from './game/classic-destructibles.ts';
 import * as combat from './game/combat.ts';
 import type { GameHooks,GameState } from './game/contracts.ts';
 import * as controls from './game/controls.ts';
@@ -62,7 +63,7 @@ export class Game {
   composer:EffectComposer;bloom:UnrealBloomPass;fxaa:ShaderPass;film:ShaderPass;aoPass:GTAOPass|null=null;
   gunScene=new T.Scene();gunCamera=new T.PerspectiveCamera(64,1,.02,8);gun:T.Group;
   world:World;nav:Navigation;effects:Effects;audio=new GameAudio();state:GameState='menu';settings:Settings;
-  blackworld:BlackWorldController|null=null;bwBalance=400;bwDifficulty:BlackWorldDifficulty='normal';
+  blackworld:BlackWorldController|null=null;classicDestructibles:ClassicDestructibles|null=null;bwBalance=400;bwDifficulty:BlackWorldDifficulty='normal';
   config:MatchConfig={mode:'blackworld',map:'blackowl',difficulty:'regular',bots:7,weapon:'ar',duration:0};
   actors:Actor[]=[];brains:BotBrain[]=[];visuals=new Map<number,SoldierVisual>();enemyMarkers:T.InstancedMesh|null=null;player:Actor;
   objectives:Objective[]=[];noises:Noise[]=[];score:[number,number]=[0,0];grenades:Grenade[]=[];grenadeCount=2;

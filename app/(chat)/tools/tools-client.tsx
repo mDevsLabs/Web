@@ -10,13 +10,7 @@ import { TOOLS_ACTIONS_ID, type ToolsTab } from "@/lib/tools/tabs";
 import PluginsPanel from "./plugins-panel";
 import SkillsPanel from "./skills-panel";
 
-export default function ToolsClient({
-  initialTab,
-  isPaid,
-}: {
-  initialTab: ToolsTab;
-  isPaid: boolean;
-}) {
+export default function ToolsClient({ initialTab }: { initialTab: ToolsTab }) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<ToolsTab>(initialTab);
   const [searchQuery, setSearchQuery] = useState("");
@@ -55,7 +49,6 @@ export default function ToolsClient({
         <ToolsSwitcher
           activeTab={activeTab}
           className="w-full max-w-md self-center [&>button]:min-h-11 [&>button]:flex-1 sm:w-auto sm:[&>button]:min-h-0 sm:[&>button]:flex-none"
-          isPaid={isPaid}
           onChange={handleTabChange}
         />
         <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center">

@@ -20,6 +20,7 @@
 
 import type { DistrictId, Vec2 } from '../types.ts';
 import { districtAt } from './districts.ts';
+import { tunnelPortalCutout } from './portal-cutout.ts';
 import {
   classifyGradeSegment,
   FOREST_STREAM_WATER_Y,
@@ -1388,23 +1389,29 @@ export function getTramNetwork(): TramNetworkData {
     for (const pt of sd.points) pt.y = t3DepotY;
   }
 
-  // Enregistre les découpes de terrain aux entrées/sorties des tunnels alpins T3 (vrais « trous noirs » ouverts)
+  // Découpes de terrain aux entrées/sorties des tunnels alpins T3.
+  // Le portail est posé sur le vrai seuil terrain/rail puis prolongé vers
+  // l'intérieur : centrer la boîte sur le point de transition perçait
+  // l'esplanade plate de la gare Val des Cimes.
   let t3CutIdx = 0;
   for (let i = 1; i < t3Outbound.points.length - 1; i++) {
     const prev = t3Outbound.points[i - 1];
     const cur = t3Outbound.points[i];
-    if ((prev.gradeKind !== 'tunnel' && cur.gradeKind === 'tunnel') || (prev.gradeKind === 'tunnel' && cur.gradeKind !== 'tunnel')) {
-      // Voir bus-layout : bornes verticales + lacet, sinon la montagne est
-      // creusée sur toute sa hauteur et son intérieur devient visible.
+    const entree = prev.gradeKind !== 'tunnel' && cur.gradeKind === 'tunnel';
+    const sortie = prev.gradeKind === 'tunnel' && cur.gradeKind !== 'tunnel';
+    if (!entree && !sortie) continue;
+    const cutout = tunnelPortalCutout({
+      crown: 6.5,
+      depth: 9.5,
+      samples: [...t3Outbound.points, ...t3Inbound.points],
+      surface: entree ? prev : cur,
+      tunnel: entree ? cur : prev,
+      width: 9.5,
+    });
+    if (cutout) {
       registerGroundCutout({
+        ...cutout,
         id: `t3-tunnel-portal-${t3CutIdx++}`,
-        x: cur.x,
-        z: cur.z,
-        w: 9.5,
-        d: 9.5,
-        maxY: cur.y + 6.5,
-        minY: cur.y - 1,
-        rotY: Math.atan2(cur.z - prev.z, cur.x - prev.x),
       });
     }
   }

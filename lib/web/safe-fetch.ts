@@ -192,7 +192,7 @@ type SingleResponse = {
  * Renvoyer une chaîne dans ce mode — ce que faisait la version précédente —
  * fait échouer la connexion avec « Invalid IP address: undefined », avant
  * même le premier octet. C'était le cas de TOUS les appels `safeFetch*` :
- * proxy d'images, lecture d'URL, documents, imports Wakies, MCP distant.
+ * proxy d'images, lecture d'URL, documents, imports, MCP distant.
  */
 export function pinnedLookup(addresses: string[]) {
   // La résolution est déjà faite et validée : on épingle l'adresse pour que

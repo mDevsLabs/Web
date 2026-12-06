@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -34,7 +34,7 @@ Conséquences pratiques:
 
 - **Persistance directe sur Neon** : Toutes les écritures et lectures critiques (utilisateurs, OTP, messages, fils de discussion, projets) s'exécutent directement sur PostgreSQL Neon via Drizzle avec transactions sécurisées.
 - **Modèles mAI-2.5** : Les alias souverains `mai-2.5-opal`, `mai-2.5-apex` et `mai-2.5-omni` sont routés vers les backends OpenRouter GPT (`openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-luna`) avec le prompt d'identité souverain injecté via `mai-identity.ts`.
-- **Ordonnancement des 6 ticks cron** (`/api/cron/agent`, `/api/cron/planning`, `/api/cron/wakies`, `/api/cron/vibe`, `/api/cron/notifications`, `/api/cron/quizzly`) : **aucun ordonnanceur automatique n'est actif**. Le planificateur GitHub Actions `cron-master.yml` (toutes les 15 min) et les workflows `cron-*.yml` ont été **supprimés** (commit `437a1d18`), `vercel.json` de l'hôte ne déclare aucun `crons`, et les ticks paresseux (`maybeRunLazyCronTicks`) sont **coupés par défaut** (`CRON_LAZY_TICKS=on` pour les rétablir) et non branchés. Les ticks ne s'exécutent donc qu'à la demande (script `scripts/cron/run-tick.mjs`, `workflow_dispatch`) ou, pour la cloche, via la réplication à la demande throttlée. Le bail atomique `cron_ticks` (table Neon, registre `lib/cron/ticks.ts`) reste le point d'entrée si un déclencheur est rebranché. **Raison CU** : à 15 min, un réveil réveillait le compute 96×/j ; l'offre gratuite Neon (100 CU-hours/mois, 0,25 CU, auto-suspend 5 min) ne tient pas ce rythme. Le val Val Town `cron.ts` est désactivé.
+- **Ordonnancement des 5 ticks cron** (`/api/cron/agent`, `/api/cron/planning`, `/api/cron/vibe`, `/api/cron/notifications`, `/api/cron/quizzly`) : **aucun ordonnanceur automatique périodique n'est actif**. Le planificateur GitHub Actions `cron-master.yml`, `vercel.json` `crons` et les ticks paresseux (`lib/cron/lazy.ts`, `/api/cron/daily`) ont été supprimés. L'ordonnancement de production est **événementiel via Upstash QStash** (`lib/cron/schedule.ts`, activé par `CRON_EVENT_DRIVEN=on`) lors de la création ou du réordonnancement de tâches `/api/planning` et `/api/agent/schedules`, ou déclenché à la demande via `scripts/cron/run-tick.mjs`. **Raison CU** : à 10–15 min, un ping périodique réveillait le compute 96–144×/j ; l'offre gratuite Neon (100 CU-hours/mois, 0,25 CU, auto-suspend 5 min) ne tient pas ce rythme. Le val Val Town `cron.ts` doit être **désactivé**.
 - **Remplacement des tokens par un usage en %** : Le comptage brut de tokens par message est remplacé par une jauge en pourcentage par forfait avec réinitialisation le lundi à 00:00 UTC. Le blocage de quota de requêtes publiques mAI est levé.
 - Le détail du backend est documenté dans **`docs/1-web/BACKEND_API.md`** (les 64
   fichiers du graphe d'imports transitif de `main.ts`).
@@ -44,7 +44,7 @@ Conséquences pratiques:
   **`docs/1-web/INTEGRATIONS.md`**.
 - L'API publique pour agents externes est dans **`docs/1-web/AI_AGENTS_API.md`**.
 - Les règles spécifiques par domaine sont réparties dans **`docs/1-web/AGENTS.md`**,
-  **`docs/2-vibe/AGENTS.md`**, **`docs/3-wakies/AGENTS.md`**, **`docs/4-coder/AGENTS.md`**
+  **`docs/2-vibe/AGENTS.md`**, **`docs/4-coder/AGENTS.md`**
   et **`docs/5-site/AGENTS.md`**.
 
 
@@ -91,14 +91,12 @@ lib/
 ├── agent/ ai/ auth/ chat/ commands/ db/ editor/ integrations/ mcp/ plans/ plugins/
 ├── projects/ prompts/ security/ skill-templates/ notifications/
 ├── vibe/ services, hooks et contextes de Vibe (api, theme)
-├── wakies/ données, quotas et utilitaires de /wakies
 └── constants.ts errors.ts ratelimit.ts types.ts utils.ts
 hooks/ dont use-tier, use-notifications
 tests/ unit/ e2e/ pages/ prompts/
-docs/ README.md, 1-web/, 2-vibe/, 3-wakies/, 4-coder/
+docs/ README.md, 1-web/, 2-vibe/, 4-coder/, 5-site/, 6-blackline/
 apps/vibe/ source Vite d'origine (référence, hors build Next)
 
-apps/wakies/ source OpenMuse (Expo/Hono), référence hors build Next
 ```
 
 Alias: `@/*` → racine du dépôt (d'où `app/…`, `lib/…`).
@@ -172,7 +170,6 @@ Deux régimes différents, à ne pas confondre: une **interdiction** (paywall) o
 |---|---|---|
 | **Bots** (`/agents`, `app/(chat)/api/agents/**`) | 8 bots | quota — ouvert à tous les forfaits |
 | **Mode Agent** du chat (`lib/agent/gate.ts`) | refusé | paywall |
-| **Wakies** (`isWakiesEligible`) | refusé | paywall |
 | **Commandes personnalisées** (`app/(chat)/api/commands/**`) | refusé | paywall |
 | **Stories Vibe** (`vibe-stories.ts`) | 1 par jour | quota |
 | **Résultats de mAI Search, par source** | 50 | quota — 50 / 100 / 150 / 200 selon le forfait |
@@ -318,27 +315,27 @@ chargement, sur sa base SQLite. Ne pas confondre les deux politiques.
 - `pnpm check` avant de dire « fini». `pnpm typecheck`, `pnpm test:unit`
   également.
 
-### 7.1 Notifications: une table, trois applications
+### 7.1 Notifications: une table, deux applications
 
 La table `Notification` (Postgres hôte) est l'**unique source de vérité** de
-l'état lu/non lu. Les notifications de mAI, de Vibe et de Wakies y vivent ensemble, distinguées
-par `origin` (`mai` | `vibe` | `wakies`).
+l'état lu/non lu. Les notifications de mAI et de Vibe y vivent ensemble, distinguées
+par `origin` (`mai` | `vibe`).
 
 | Règle | Conséquence |
 |---|---|
 | `origin` déduit du `type` | `lib/notifications/types.ts` fait autorité; la base, le schéma Drizzle et la liste TypeScript doivent être **alignés** |
 | La réplication est **idempotente** | Index unique partiel `(origin, sourceId)`; un rejeu de tick ne duplique rien |
 | Le tick est le seul réplicateur | `app/api/cron/notifications`, planifié via le bail `cron_ticks` (GitHub Actions, Vercel, ticks paresseux) — **ne pas créer un second réplicateur ni un ordonnanceur hors de ce bail** |
-| Le tick ne lit que les sources | Vibe et Wakies sont lus en lecture seule; l'écriture va dans la table de l'hôte |
-| Le « lu» se **propage** à la source | Marquer lu dans la cloche mAI écrit aussi dans Vibe / Wakies, sinon la page d'origine afficherait encore le point non lu |
+| Le tick ne lit que la source | Vibe est lu en lecture seule; l'écriture va dans la table de l'hôte |
+| Le « lu» se **propage** à la source | Marquer lu dans la cloche mAI prévient Vibe, sinon la page d'origine afficherait encore le point non lu |
 | Le gate `enabled` ne s'applique qu'à `origin = "mai"` | Une notification Vibe a déjà été décidée par sa source; la rejuger la ferait disparaître |
 | Le pont d'identité Vibe est l'**email** | L'hôte identifie par une chaîne, Vibe par un entier: aucun identifiant commun |
 
 Les préférences de notification sont **un seul écran** (onglet Notifications des
 paramètres), groupé par application. Chaque groupe reste le seul endroit où sa
 décision est prise: mAI → `user_notification_prefs`, Vibe → `user_settings`
-(backend), Wakies → `WakiesSettings`. Les trois enregistrements sont
-indépendants: un échec Vibe ne bloque pas mAI.
+(backend). Les deux enregistrements sont indépendants: un échec Vibe ne
+bloque pas mAI.
 
 Le haptique et les animations Vibe **restent** dans les paramètres Vibe: ce sont
 des réglages d'**appareil**, pas de compte.
@@ -422,7 +419,6 @@ pnpm db:studio # drizzle-kit studio
 
 node scripts/build-vibe-css.mjs # régénère components/vibe/vibe.css
 node scripts/build-vibe-routes.mjs # régénère les 15 pages app/(chat)/vibe/**
-node scripts/build-wakies-css.mjs # régénère les 2 feuilles de Wakies
 node scripts/build-blackline.mjs # compile le jeu vers public/blackline/
 node scripts/build-blackline-css.mjs # régénère components/blackline/blackline.css
 ```
@@ -458,48 +454,6 @@ Quatre règles à ne pas contourner:
 
 `components/vibe/vibe.css` et `apps/vibe/**` sont exclus de Biome; le code
 porté contient deux overrides documentés dans `biome.jsonc`.
-
-## 8.2 Intégration Wakies (`/wakies`)
-
-Wakies, l'espace de travail personnel, est **porté** depuis `apps/wakies/` (source OpenMuse conservée en référence) sous `/wakies`. Guide complet:
-`docs/3-wakies/INTEGRATION.md`; règles du port: `components/wakies/README.md`.
-Règles dédiées pour agents: `docs/3-wakies/AGENTS.md`.
-
-Contrairement à Vibe, ce port remplace des **services** par l'hôte, pas
-seulement des fichiers:
-
-- **Comptes**: plus d'`OWNER_TOKEN`. Le client (`components/wakies/api.ts`)
-  n'envoie rien; c'est le cookie de session mAI, et `proxy.ts` protège
-  `/wakies` comme `/api/wakies/**`.
-- **Données**: les deux SQLite du gabarit deviennent les tables
-  `Wakies*` (migration `0037_wakies.sql`, puis migrations des fonctions sociales). Toute ligne porte `userId`, et
-  `lib/wakies/queries.ts` l'exige en premier paramètre: une fonction sans
-  `userId` n'a pas d'existence.
-- **IA**: le chat passe par `/api/wakies/chat` (pipeline de l'hôte), plus par
-  CopilotKit Intelligence. Les messages sont des `UIMessage` stockés dans
-  `WakiesMessage`, et un message Wakie consomme le quota hebdomadaire du compte
-  — il n'existe pas de quota séparé.
-- **Web**: l'outil `webSearch` de l'hôte, donc `/v1/web/search`.- **Tâches planifiées**: plus de `setInterval`; tick par `app/api/cron/wakies`, visé par le bail `cron_ticks` et déclenché manuellement (`scripts/cron/run-tick.mjs` / `workflow_dispatch`) — **aucun ordonnanceur automatique** (le planificateur `cron-master.yml` a été supprimé), `CRON_SECRET`, bail transactionnel. Les ticks paresseux de la cloche sont désactivés par défaut (`CRON_LAZY_TICKS=on` pour les rétablir).
-
-Cinq règles à ne pas contourner:
-
-- **Tout Wakies vit sous `.wakies-root`**, et `/wakies` vit dans son PROPRE
-  groupe de routes (`app/(wakies)/wakies`): son rail est en `position: fixed`,
-  et le layout `(chat)` lui superposerait une seconde navigation.
-- **`components/wakies/wakies.css` et `wakies-editor.css` sont générés**
-  (`scripts/build-wakies-css.mjs`). Corriger la source dans
-  `apps/wakies/integration/web/`, jamais la sortie.
-- **Pas de variante `dark:` Tailwind (pas de Tailwind ici)**: Wakies a son propre design system clair natif. Le mode sombre suit l'hôte via `components/wakies/ThemeProvider.tsx` (`resolvedTheme` de next-themes) et la couche `html.dark.wakies-root …` de `wakies-host.css`; les feuilles générées restent claires natives. Ne jamais introduire d'état de thème parallèle.
-- **Pas de CopilotKit, pas de `react-markdown`**: `useChat` (AI SDK) et
-  `components/wakies/markdown.tsx` (Streamdown, le moteur de l'hôte).
-- **Le vocabulaire est « conversation», pas « thread»**: `conversationId`.
-  Et l'agent s'appelle un **Wakie**, l'application **Wakies** — plus aucun
-  `Dot`/`OpenDots`, sauf cinq classes CSS qui décrivent un point graphique.
-
-Voix temps réel, ordinateurs persistants (OpenBot), Slack et la carte
-« Approuver et enregistrer» ne sont pas encore branchées: leur code est
-porté, `lib/wakies/setup.ts` déclare honnêtement l'absence, et `docs/3-wakies/INTEGRATION.md`
-§ 6 liste ce qu'il reste.
 
 ## 8.3 Intégration Site Officiel (`/site`)
 
@@ -627,46 +581,34 @@ Des pièges déjà payés, à ne pas réintroduire:
 - `Notification.permission` ne peut être demandée que depuis un geste
   utilisateur — d'où la modale au chargement avec un bouton explicite.
 
-## 10. Messagerie Wakies et inventaires
+## 10. Ne pas réveiller Neon — règles d'économie CU-hours
 
-Les règles locales sont aussi dans `components/wakies/AGENTS.md`, `lib/wakies/AGENTS.md` et `app/(chat)/api/wakies/AGENTS.md`. Le dossier `.agents` est absent de cette version du dépôt.
+Neon `ep-old-fog` fonctionne à **0,25 CU** avec auto-suspend après **5 minutes**
+d'inactivité (quota gratuit : 100 CU-hours/mois). Chaque requête SQL isolée
+prolonge la fenêtre d'activité d'au moins 5 minutes :
 
-- Les amis sont des agents publics suivis; un clone privé est nécessaire pour discuter. Aucun échange entre utilisateurs humains n’est ajouté.
-- Favoris et sourdine sont persistés en base (migration 0049). Les alertes de réponses terminées et la clé des réactions humaines demandent la migration 0050.
-- SWR relève la messagerie à cinq secondes; aucune synchronisation ne remplace un streaming actif ou un brouillon. Les notifications navigateur ne fonctionnent que lorsque l’application reste ouverte.
-- Le catalogue MCP GitHub et son modèle de skill dédié sont retirés. Le plugin `github-public` (lecture de dépôts publics avec une clé globale) est retiré à son tour et remplacé par le connecteur OAuth `github`, qui lit les dépôts du compte connecté et peut y écrire avec approbation. Les serveurs MCP déjà enregistrés et les usages Git de Coder restent disponibles.
-- `node scripts/audit-backend.mjs` régénère l’inventaire des 64 modules backend et des routes Next; ces dernières ne sont pas toutes des proxys.
-- Le nettoyage des services autonomes OpenMuse est tracé dans `docs/CLEANUP_INVENTORY.json`. Les images, la licence, les sources CSS et les références mobiles localement adaptées restent protégées; le contrôle de provenance distingue les sources conservées des retraits.
-
-### 10.1 La recherche Wakies est côté serveur
-
-La recherche du rail est **une requête**, pas une reconstruction côté navigateur.
-
-- `GET /api/wakies/search?q=` renvoie la recherche **unifiée**: conversations,
-  messages, pages, Espaces, Wakies, mémoires et tâches. Elle est implémentée
-  dans `lib/wakies/queries/search.ts` et lue en **parallèle**: le délai est
-  celui de la source la plus lente, pas leur somme.
-- `GET /api/wakies/search?q=&messages=1` renvoie l’**historique seul**, au
-  format historique `{ conversations, messages }`. Ce contrat a ses appelants:
-  il est conservé, mais son filtre des messages passe désormais **en base**.
-- `?q=&messages=1` **sans le paramètre** ne renvoie PAS l’historique: les
-  deux contrats sont distincts et ne doivent pas se recouvrir.
-
-Trois erreurs à ne pas réintroduire:
-
-- **Le filtre des messages se fait en SQL**, sur `parts::text`. Il se faisait
-  en JavaScript, sur un aperçu tronqué: « I love» ne trouvait pas
-  « I love this», et l’historique au-delà des cent derniers messages d’un
-  fil était invisible alors qu’il existait.
-- **La borne porte sur les RÉSULTATS**, pas sur les lignes candidates. C’est
-  la différence entre une recherche qui balaie un historique et une recherche
-  qui le parcourt.
-- **Le rail n’a plus de requête par Espace.** Le rail affichait les pages en
-  appelant `/spaces/<id>/pages` pour chaque Espace, à chaque frappe: huit
-  Espaces, huit requêtes pour un mot tapé. Le coût ne dépend plus du nombre
-  d’Espaces du compte.
-
-Les fils de groupe sont exclus de la recherche: ils sont retirés du produit,
-et les chercher afficherait des conversations fantômes, absentes du rail.
-
-
+1. **Middleware sans Postgres** : `proxy.ts` exempte `/ping`, BotID (`x-is-human: false`),
+   `/api/cron/*`, `/api/app-version` et `/api/health`, et lit la maintenance via
+   `getMaintenanceState()` (Edge Config → Redis → Postgres en dernier recours).
+2. **Pooler & driver HTTP** : toutes les connexions (`lib/db/queries/connection.ts`,
+   `lib/maintenance/maintenance-service.ts`, `lib/vibe/server/db.ts`) passent par
+   `withPooler(sanitizeConnectionString(url))` ; en production `idle_timeout: 5`,
+   `max: 3`, et les lectures serverless sans transaction utilisent `getHttpDb()` /
+   `getHttpSql()` (`@neondatabase/serverless`). `DB_RUNTIME_DDL_REPAIR` reste
+   absent en production (jamais de DDL au runtime).
+3. **Temps réel & polling** : le flux SSE Vibe applique un backoff progressif
+   (1 s → 5 s → 15 s) et se ferme au bout de 5 min (`stream_end`) ; `dm_typing`
+   passe par Redis pub/sub (jamais écrit en base) ; les compteurs de connexions
+   et la purge `DELETE` sont throttlés/déportés. Côté client, tout polling utilise
+   `usePageVisible()` + `useIdle(600_000)` (aucun appel quand onglet masqué ou
+   utilisateur inactif >= 10 min ; pause complète si `RealtimeService.isConnected`).
+4. **CRON événementiels** : aucun CRON périodique (ni Val Town `cron.ts`, ni lazy ticks).
+   Les tâches planifiées réveillent l'app uniquement à leur échéance exacte via
+   QStash (`lib/cron/schedule.ts`, `CRON_EVENT_DRIVEN=on`).
+5. **Sessions JWT + Redis & caches publics** : `getMaiUser()` / `resolveSessionIdentity()`
+   valident les JWT HS256 localement avec liste de révocation Redis (`auth:revoked:*`),
+   sans interroger Neon sur les lectures ordinaires ; `getMaiUserStrict()` /
+   `requireSensitiveUser()` restent stricts pour les mutations sensibles et la
+   génération IA. Les catalogues publics (`models`, `changelog`, `plugins`)
+   utilisent `"use cache"` (`cacheLife("hours")`, `cacheTag`) avec invalidation via
+   `POST /api/admin/cache/revalidate`.

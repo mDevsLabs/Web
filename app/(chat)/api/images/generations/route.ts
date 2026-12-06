@@ -20,7 +20,6 @@ import { isDevNoAiEnabled } from "@/lib/dev/preview";
 import { persistGeneratedImage } from "@/lib/images/storage";
 import { sniffImageMime } from "@/lib/net/fetch-image";
 import { getTierImageDailyLimit } from "@/lib/plans/tier-limits";
-import { formatImageSrc } from "@/lib/utils";
 import { safeFetchBuffer } from "@/lib/web/safe-fetch";
 
 const IMAGE_DIMENSION_DEFAULT = 1024;
@@ -42,7 +41,8 @@ const GENERATED_IMAGE_TYPES = [
  *
  * L'URL du fournisseur est signée et expire : la conserver reviendrait à
  * enregistrer une image qui ne s'affiche qu'une fois. Renvoie `null` si les
- * octets sont indisponibles — l'appelant retombe alors sur `formatImageSrc`.
+ * octets sont indisponibles — l'appelant libère alors la réservation de quota
+ * et renvoie une erreur (persistance bloquante).
  */
 async function persistImageBytes(params: {
   base64?: string;
@@ -255,6 +255,11 @@ export async function POST(req: NextRequest) {
     // Labs) : on télécharge l'octet MAINTENANT, puis on le re-sert depuis notre
     // stockage. Une image dont seule l'URL serait conservée ne s'afficherait
     // qu'une fois, et serait de toute façon refusée par la CSP `img-src`.
+    //
+    // La persistance est BLOQUANTE : si les octets ne peuvent pas être déposés
+    // sur le stockage objet, on libère la réservation de quota et on renvoie une
+    // erreur. On ne confirme JAMAIS une ligne avec une URL signée de repli —
+    // ainsi toute image présente dans l'historique est durable et liée au compte.
     let storedImageUrl: string | null = null;
     try {
       storedImageUrl = await persistImageBytes({
@@ -265,7 +270,14 @@ export async function POST(req: NextRequest) {
     } catch (persistErr) {
       logError("Image générée : persistance impossible", persistErr);
     }
-    const imageUrl = storedImageUrl ?? formatImageSrc(rawImage);
+    if (!storedImageUrl) {
+      await releaseReservation();
+      return errorResponse("service_unavailable", {
+        message:
+          "Le stockage de l'image est momentanément indisponible. Réessayez dans un instant.",
+      });
+    }
+    const imageUrl = storedImageUrl;
 
     // Confirmation de la réservation existante : même si cette mise à jour
     // échoue, la ligne `pending` reste comptabilisée (aucun contournement).

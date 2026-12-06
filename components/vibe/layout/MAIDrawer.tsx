@@ -292,7 +292,7 @@ export const MAIDrawer: React.FC<MAIDrawerProps> = ({
       } catch {}
     };
     // La préférence de l'hôte (`defaultChatModel`) prime: elle est commune à
-    // Chat, Agent et Wakies. `mai_default_model` reste lu pour les comptes qui
+    // Chat et Agent. `mai_default_model` reste lu pour les comptes qui
     // avaient choisi un modèle dans Vibe avant l'unification.
     Promise.allSettled([
       fetch(

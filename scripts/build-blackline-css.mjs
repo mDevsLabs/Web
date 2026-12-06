@@ -12,7 +12,7 @@
  * celui du CHAT : les règles s'appliqueraient à l'application ENTIÈRE, et le
  * jeu repeindrait la barre latérale, les réglages et le composeur.
  *
- * L'APPROCHE — LA MÊME QUE VIBE ET WAKIES
+ * L'APPROCHE — LA MÊME QUE VIBE
  *
  * On ne change pas le design du jeu : on change la PORTÉE de chaque règle. Le
  * fichier est lu en AST (PostCSS — même chaîne que Turbopack, donc aucun
@@ -39,7 +39,7 @@
  * 2. `@keyframes` → préfixe `blackline-`.
  *    Les noms (`feed-in`, `loading`, `pulse`…) sont globaux. Le même nom dans
  *    l'hôte ferait osciller l'interface mAI. Le préfixe rend l'collision
- *    impossible — et le test d'isolation l'exige, comme pour Wakies.
+ *    impossible — et le test d'isolation l'exige, comme pour Vibe.
  *
  * 3. `@font-face` : l'URL de la police est ABSOLUE (`/fonts/blackline.woff`).
  *    Elle doit pointer vers l'emplacement public du jeu (`/blackline/fonts/…`),

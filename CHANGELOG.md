@@ -1,6 +1,20 @@
 # Notes de version
 
+## 0.9.6
+
+### Nouveautés
+
+* **Gestionnaire de versions** : la console d’administration propose une option « Versions » pour consulter les versions de tous les paquets du monorepo, les aligner en une seule opération ou n’en modifier qu’un seul. Une forme non interactive (`--set-version`) permet d’automatiser l’alignement.
+
+### Améliorations
+
+* **Paquets alignés** : tous les `package.json` du monorepo passent en version 0.9.6.
+
 ## 0.9.5
+
+### Retraits
+
+* **Wakies** : l'application Wakies et son espace `/wakies` sont retirés. Les données déjà persistées restent dans la base et les migrations appliquées sont conservées ; aucune DDL destructive n'est exécutée.
 
 ### Nouveautés
 
@@ -14,7 +28,7 @@
 ### Améliorations
 
 * **Historique des conversations** : les conversations épinglées restent à part ; les autres sont classées selon la date du dernier message. Si la génération du titre échoue, le texte du message sert de titre de secours. Le défilement de l’historique est paginé sans doublon ni saut.
-* **Tâches planifiées** : l’Agent, le planning, Wakies, Vibe, les notifications et Quizzly partagent un mécanisme qui empêche deux déclencheurs de lancer le même traitement pour un même créneau. Les réveils passent par GitHub Actions et le cron quotidien de Vercel, avec des ticks paresseux en secours.
+* **Tâches planifiées** : l’Agent, le planning, Vibe, les notifications et Quizzly partagent un mécanisme qui empêche deux déclencheurs de lancer le même traitement pour un même créneau. Les réveils passent par GitHub Actions et le cron quotidien de Vercel, avec des ticks paresseux en secours.
 * **Migrations** : mAI gère directement les connexions en base de données (authentification, codes de connexion, sessions, intégrations IA), sans passer par Val Town, en cours de dépréciation.
 * **Messages du chat** : messages, pièces jointes et approbations d’outils ont été refondus pour un affichage plus robuste.
 * **Vibe** : profils (bandeau, édition, onglets créateur), messagerie (modales, modération) et compositeur de publications ont été enrichis.

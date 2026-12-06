@@ -64,11 +64,8 @@ rendu dynamique complet : le marketing indexé coûte donc le prix fort.
 
 | Poste | Preuve dans le code | Pourquoi c'est cher |
 |---|---|---|
-| **Ticks CRON paresseux sur Vercel** | `after(() => maybeRunLazyCronTicks())` dans `GET /api/notifications` ; `maxDuration = 300` | Un tick Agent/Wakies peut consommer plusieurs minutes de CPU dans une seule invocation. Même rare, c'est le pire cas possible sur un quota de 4 h |
 | **Rendu dynamique de toutes les pages `(chat)`** | `app/(chat)/layout.tsx` : `await getMaiUser()` gate `{children}` | Chaque visite de `/site`, `/changelog`, `/settings`, `/agents`… re-rend le contenu et la coquille côté serveur |
 | **Layout `/site`** | `app/(chat)/site/layout.tsx` : `getMaiUser` + `getChangelogs()` + `getNewsArticles()` synchrones | Double porte dynamique + lecture/parse du système de fichiers **à chaque requête** |
-| **Polling client** | Wakies `20 s` (`components/wakies/polling.ts`), notifications `180 s`, Vibe `60 s`, captures Wakies `30 s` | Chaque relève est une invocation de fonction + sérialisation JSON. Un onglet Wakies ouvert = 180 invocations/heure |
-| **Streaming IA** | `app/(chat)/api/chat`, `agent`, `wakies/chat`, `quizzly/coach` | Encodage SSE token par token, parsing des outils, télémetrie AI SDK |
 | **Parsing du catalogue de modèles** | `lib/ai/models.server.ts` | Le cache est indexé par **jeton** alors que la requête OpenRouter n'utilise pas ce jeton : chaque compte/instance re-parse ~1 Mo de JSON |
 | **Génération de titre** | `lib/chat/stream.ts` appelle un second LLM après le premier message | Un appel IA supplémentaire par nouvelle conversation |
 | **Exports et médias** | PDF/DOCX (`chats/[id]/export`), uploads, images | CPU pur (compression, mise en page, parsing) |
@@ -81,7 +78,6 @@ rendu dynamique complet : le marketing indexé coûte donc le prix fort.
 un utilisateur qui discute avec l'IA, une réponse de 1 500 tokens peut déjà
 coûter 0,3 à 1,5 s de CPU serveur. Le quota Hobby est donc dimensionné pour un
 **projet personnel à faible trafic**, pas pour une application multi-utilisateurs
-avec Agent, Vibe et Wakies.
 
 Trois trajectoires sont possibles :
 
@@ -124,7 +120,6 @@ console Neon** : taille min/max et autoscaling.
 |---|---|---|
 | **CRON GitHub `cron-master`** | toutes les 5 min, 24 h/24 | À lui seul, il empêche tout sommeil : 720 h éveillées = **180 CU-h** théoriques |
 | **Cloche de notifications** | toutes les 3 min par onglet ouvert | Aucune fenêtre de 5 min : ~10 h/jour éveillées = **75 CU-h** |
-| **Wakies** | 20 s (données), 30 s (captures) | Identique : un onglet ouvert garde la base éveillée en continu |
 | **Vibe** | 60 s | Même effet pendant la navigation |
 | **Middleware maintenance** | cache de **5 s** | Une requête Neon quasi permanente dès qu'il y a du trafic |
 | **Résolution de session** | 3 requêtes séquentielles, cache 2 min par instance | Chaque instance froide refait 3 allers-retours (blacklist + users + weekly_usage) |
@@ -166,7 +161,6 @@ recouvrements.
 |---|---|---|---|---|---|
 | **N1** | Fixer le compute à **0,25 CU** (min = max), désactiver l'autoscaling au-delà | Console Neon → Computes | **0 à −60 CU-h** selon la taille actuelle | 5 min | Requêtes lourdes plus lentes |
 | **N2** | Cloche : 180 s → **600 s** ; pause après 5 min sans interaction ; relève au focus | `hooks/use-notifications.ts` | −15 à −25 CU-h | 0,5 j | Notifications jusqu'à 10 min de retard |
-| **N3** | Wakies : 20 s → **120 s** visible / 300 s masqué ; arrêt après inactivité | `components/wakies/polling.ts`, `workspace-app.tsx`, `Chat.tsx`, `FriendsScreen.tsx` | −15 à −30 CU-h | 0,5 j | Fraîcheur perçue |
 | **N4** | Vibe : 60 s → **300 s**, et pas de relève si l'onglet est inactif | `components/vibe/vibe-app.tsx`, pages Vibe | −5 à −10 CU-h | 0,5 j | Compteurs moins frais |
 | **N5** | CRON master : 5 min → **30 min** (ou 15 min le jour, 1×/h la nuit) | `.github/workflows/cron-master.yml` | −25 à −50 CU-h (plafonné par N2–N4) | 0,5 j | Tâches Agent jusqu'à 30 min de retard |
 | **N6** | Maintenance : TTL 5 s → **300 s** ; ne pas interroger si le drapeau `MAINTENANCE_ENABLED` est absent | `lib/maintenance/maintenance-service.ts` | −1 à −3 CU-h | 2 h | Maintenance visible avec 5 min de retard |
@@ -307,7 +301,6 @@ des pics qui faussent une mesure courte.
 - **Ne pas ajouter de ping de keep-alive** (ni cron, ni `setInterval` serveur).
 - **Ne pas remettre les ticks CRON sur Vercel** : le runner GitHub direct est la
   bonne architecture pour le CPU Fluid.
-- **Ne pas remettre le polling Wakies à 5–20 s** : c'est le premier poste
   d'invocations et il empêche le sommeil Neon.
 - **Ne pas faire dépendre les pages publiques d'un cookie** : une page marketing
   qui lit la session est une page dynamique, même si elle est « statique » dans
@@ -315,7 +308,15 @@ des pics qui faussent une mesure courte.
 - **Ne pas activer la télémétrie IA en production sans budget** : elle
   sérialise les prompts et les réponses pour chaque appel.
 - **Ne pas ajouter une colonne ou un index sans migration** : le runtime ne
-  répare plus le schéma (`DB_RUNTIME_DDL_REPAIR` désactivé par défaut).
+  répare plus le schéma (`DB_RUNTIME_DDL_REPAIR` doit rester **absent** en production).
+- **Ne pas contourner `withPooler()` ni le middleware de maintenance Edge/Redis** :
+  `proxy.ts` doit rester exempté sur `/api/cron/*`, `/api/app-version`, `/api/health`
+  et BotID, et lire `getMaintenanceState()` (Edge Config → Redis → Postgres).
+- **Ne pas appeler `cron.ts` ni de CRON périodique** : utiliser l'ordonnancement
+  événementiel QStash (`CRON_EVENT_DRIVEN=on`, `lib/cron/schedule.ts`).
+- **Utiliser `getHttpDb()` / `getHttpSql()`** pour les lectures serverless isolées
+  sans transaction, et le cache Next `"use cache"` (`models`, `changelog`, `plugins`)
+  plutôt que des lectures Postgres/disque répétées.
 
 ---
 
@@ -351,7 +352,6 @@ Appliqué dans le dépôt :
 | **V6** | Catalogue de modèles : **un cache global**, plus de lecture de session | `lib/ai/models.server.ts` |
 | **N6** | Cache maintenance **60 s** (au lieu de 5 s) + client Neon réutilisé | `lib/maintenance/maintenance-service.ts` |
 | **N2** | Cloche : **300 s** | `hooks/use-notifications.ts` |
-| **N3** | Wakies : **120 s** visible / **300 s** masqué ; captures, pages et historique à **120 s** | `components/wakies/*` |
 | **N4** | Vibe : **300 s** (compteurs), notifications **300 s**, Livres **120 s** | `components/vibe/*` |
 | **V7** | Planning : **120 s** / **300 s** ; journaux MCP : **30 s** | `app/(chat)/planning`, `app/(chat)/mcp` |
 | **N5** | CRON GitHub : **toutes les 15 min** | `.github/workflows/cron-master.yml` |

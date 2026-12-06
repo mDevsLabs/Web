@@ -1,4 +1,5 @@
 import fs from "fs";
+import { cacheLife, cacheTag } from "next/cache";
 import path from "path";
 
 export type ChangelogEntry = {
@@ -58,6 +59,16 @@ export function getChangelogs(): ChangelogsByProject {
     mSearchRaw,
   };
   return cachedChangelogs;
+}
+
+/** Variante mise en cache Next `"use cache"` (profil `hours`, tag `changelog`). */
+export async function getCachedChangelogs(): Promise<ChangelogsByProject> {
+  "use cache";
+  if (!process.env.VITEST) {
+    cacheLife("hours");
+    cacheTag("changelog");
+  }
+  return getChangelogs();
 }
 
 function parseChangelog(

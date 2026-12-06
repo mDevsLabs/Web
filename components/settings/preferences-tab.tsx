@@ -609,8 +609,8 @@ export function PreferencesTab() {
           )}
           <span className="text-[11px] text-muted-foreground">
             Niveau appliqué par défaut à toutes les surfaces IA compatibles
-            (Chat, Agent, Wakies, Vibe). Un modèle qui n'accepte pas ce niveau
-            reçoit le plus proche niveau inférieur, ou aucun s'il n'en expose.
+            (Chat, Agent, Vibe). Un modèle qui n'accepte pas ce niveau reçoit le
+            plus proche niveau inférieur, ou aucun s'il n'en expose.
           </span>
         </div>
 

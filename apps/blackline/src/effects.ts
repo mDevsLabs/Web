@@ -224,6 +224,22 @@ export class Effects {
       this.emit(pos,4,0xffd066,5,2,.09,.45);
     }
   }
+  /** Débris physiques 3D projetés par une explosion ou un impact lourd (avec gravité et rebonds au sol). */
+  debrisBurst(pos:Vec3,count=18,color=0x524c44,force=8.5){
+    this.emit(pos,count,color,force,16,.075,1.25);
+    this.emit(pos,Math.ceil(count*.5),0xff9438,force*.7,9,.045,.55);
+    this.puff(pos,5,1.35,1.6,0x3a3733);
+  }
+  /** Traceur et gerbe d'étincelles d'un ricochet métallique à angle rasant. */
+  ricochet(from:Vec3,dir:Vec3){
+    const to={x:from.x+dir.x*11,y:Math.max(.05,from.y+dir.y*11),z:from.z+dir.z*11};
+    const tracer=this.tracers[this.tracerCursor++%this.tracers.length];
+    tracer.from={...from};tracer.to=to;tracer.age=0;tracer.fresh=true;tracer.mesh.visible=true;
+    (tracer.mesh.material as T.MeshBasicMaterial).color.setHex(0xffdf8c);
+    this.placeTracer(tracer,from,to);
+    tracer.width=.7;tracer.mesh.scale.x=tracer.mesh.scale.z=.7;
+    this.emit(from,10,0xffd77a,6.5,11,.024,.35);
+  }
   /** Gerbe de feuilles tourbillonnantes projetées lorsqu'un véhicule percute la végétation. */
   leafBurst(pos:Vec3,color=0x4f8c46){
     this.emit(pos,22,color,5.6,1.8,.065,1.65);

@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, desc, eq, ilike, inArray, or, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, or, sql } from "drizzle-orm";
 import { getDb } from "@/lib/db/queries";
 import {
   agent,
@@ -19,10 +19,8 @@ import {
   skill,
   usageEvent,
   userMemory,
-  wakiesConversation,
 } from "@/lib/db/schema";
 import { getAccessibleProjectIds } from "@/lib/projects/access";
-import type { SearchHit } from "@/lib/search/types";
 import {
   EMPTY,
   excerpt,
@@ -799,53 +797,6 @@ const audioSource: SourceResolver = {
   },
 };
 
-/**
- * Wakies : discussions, espaces et agents Wakies.
- */
-const wakiesSource: SourceResolver = {
-  key: "wakies",
-  search: async (ctx, terms) => {
-    const db = getDb();
-    const [cFirst, ...cRest] = terms.map((term) =>
-      ilike(wakiesConversation.title, term.like)
-    );
-    const cWhere = and(
-      inArray(wakiesConversation.userId, ctx.userIds),
-      cFirst,
-      ...cRest
-    );
-
-    const rows = await db
-      .select({
-        id: wakiesConversation.id,
-        title: wakiesConversation.title,
-        total: sql<number>`count(*) over ()`,
-        updatedAt: wakiesConversation.updatedAt,
-      })
-      .from(wakiesConversation)
-      .where(cWhere)
-      .orderBy(desc(wakiesConversation.updatedAt))
-      .limit(ctx.limit)
-      .offset(ctx.offset);
-
-    const total = rows[0]?.total ? Number(rows[0].total) : 0;
-    const hits: SearchHit[] = rows.map((r) => ({
-      external: false,
-      href: `/wakies/c/${r.id}`,
-      id: r.id,
-      meta: "Conversation Wakies",
-      source: "wakies" as const,
-      title: r.title,
-    }));
-
-    return {
-      capped: total > ctx.offset + ctx.limit,
-      hits,
-      total,
-    };
-  },
-};
-
 /** Sources interrogées en base : une requête chacune, total compris. */
 export const SQL_SOURCES: SourceResolver[] = [
   chatSource,
@@ -863,5 +814,4 @@ export const SQL_SOURCES: SourceResolver[] = [
   statsSource,
   imageSource,
   audioSource,
-  wakiesSource,
 ];

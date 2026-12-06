@@ -88,6 +88,7 @@ export async function GET(request: Request) {
         id: query.id,
         pinned: query.pinned,
         query: query.query,
+        resultsCount: query.resultsCount,
         title: query.title,
       })),
     });

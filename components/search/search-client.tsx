@@ -18,10 +18,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import { SearchDrawerConversation } from "@/components/search/search-drawer-conversation";
-import {
-  SearchHistorySidebar,
-  shareSearchQuery,
-} from "@/components/search/search-history-sidebar";
+import { SearchHistoryPopover } from "@/components/search/search-history-popover";
 import { SearchHomeLanding } from "@/components/search/search-home-landing";
 import { SearchImagesView } from "@/components/search/search-images-view";
 import { SearchNewsView } from "@/components/search/search-news-view";
@@ -84,7 +81,6 @@ export function SearchClient() {
   const [summarySources, setSummarySources] = useState<SummarySource[]>([]);
   const [summaryModel, setSummaryModel] = useState<string | null>(null);
   const [summarySubstituted, setSummarySubstituted] = useState(false);
-  const [historyOpen, setHistoryOpen] = useState(false);
   const [summaryLength, setSummaryLength] = useState<
     "normal" | "short" | "long"
   >("normal");
@@ -94,11 +90,6 @@ export function SearchClient() {
 
   const [portalReady, setPortalReady] = useState(false);
   useEffect(() => setPortalReady(true), []);
-  useEffect(() => {
-    if (window.matchMedia("(min-width: 768px)").matches) {
-      setHistoryOpen(true);
-    }
-  }, []);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const searchAbortRef = useRef<AbortController | null>(null);
@@ -111,14 +102,16 @@ export function SearchClient() {
 
   const {
     clear: clearRecent,
-    forget: forgetRecent,
+    forgetLater: forgetRecentLater,
     hasMore: historyHasMore,
     isLoading: historyLoading,
     loadMore: loadMoreHistory,
+    pendingIds: historyPendingIds,
     pin: pinRecent,
     recent,
     refresh: refreshRecent,
     rename: renameRecent,
+    undoForget: undoRecentForget,
   } = useRecentSearches();
 
   const {
@@ -562,28 +555,35 @@ Peux-tu m'aider à analyser ou approfondir cela ?`;
   }, [sort, videos]);
 
   const hasSearched = Boolean(submittedQuery);
+  const historyProps = {
+    hasMore: historyHasMore,
+    isLoading: historyLoading,
+    onClear: () => void clearRecent(),
+    onForgetLater: (id: string) => forgetRecentLater(id),
+    onLoadMore: () => void loadMoreHistory(),
+    onOpen: (id: string) => void openHistoryEntry(id),
+    onPin: (id: string, pinned: boolean) => void pinRecent(id, pinned),
+    onRename: (id: string, title: string) => void renameRecent(id, title),
+    onUndoForget: (id: string) => undoRecentForget(id),
+    pendingIds: historyPendingIds,
+    onRerun: (value: string) => {
+      setQuery(value);
+      void runSearch(value);
+    },
+    recent,
+  };
 
   return (
-    <div className="flex min-h-dvh bg-background text-foreground">
-      <SearchHistorySidebar
-        hasMore={historyHasMore}
-        isLoading={historyLoading}
-        onClear={() => void clearRecent()}
-        onForget={(id) => void forgetRecent(id)}
-        onLoadMore={() => void loadMoreHistory()}
-        onOpen={(id) => void openHistoryEntry(id)}
-        onOpenChange={setHistoryOpen}
-        onPin={(id, pinned) => void pinRecent(id, pinned)}
-        onRename={(id, title) => void renameRecent(id, title)}
-        onShare={(texte) => void shareSearchQuery(texte)}
-        open={historyOpen}
-        recent={recent}
-      />
+    <div className="relative flex min-h-dvh bg-background text-foreground">
       <div className="relative flex min-h-dvh min-w-0 flex-1 flex-col">
         {hasSearched ? (
           <div className="flex flex-col w-full">
             <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-md border-b border-border/40 px-4 py-3 sm:px-6">
               <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-3 w-full">
+                <SearchHistoryPopover
+                  {...historyProps}
+                  className="self-start md:self-auto"
+                />
                 <div
                   className="flex items-center gap-2 mr-2 cursor-pointer select-none shrink-0"
                   onClick={() => {
@@ -825,14 +825,19 @@ Peux-tu m'aider à analyser ou approfondir cela ?`;
             </main>
           </div>
         ) : (
-          <SearchHomeLanding
-            inputRef={inputRef}
-            isLoading={isLoading}
-            onKeyDown={handleKeyDown}
-            onRunSearch={runSearch}
-            query={query}
-            setQuery={setQuery}
-          />
+          <>
+            <div className="absolute top-3 left-3 z-30 sm:top-4 sm:left-4">
+              <SearchHistoryPopover {...historyProps} />
+            </div>
+            <SearchHomeLanding
+              inputRef={inputRef}
+              isLoading={isLoading}
+              onKeyDown={handleKeyDown}
+              onRunSearch={runSearch}
+              query={query}
+              setQuery={setQuery}
+            />
+          </>
         )}
 
         {portalReady

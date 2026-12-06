@@ -52,7 +52,6 @@ const TEMPLATES: Record<
           "Chat & Modèles mAI",
           "Mode Agent autonome",
           "Coder (Studio de dev)",
-          "Wakies (Assistant & Espaces)",
           "Génération d'images",
           "Vibe (Réseau social IA)",
         ],
@@ -131,7 +130,7 @@ const TEMPLATES: Record<
       },
       {
         id: "zones_sensibles",
-        options: ["Chat", "Paramètres", "Recherche", "Coder", "Wakies", "Vibe"],
+        options: ["Chat", "Paramètres", "Recherche", "Coder", "Vibe"],
         required: false,
         title: "Dans quelle section avez-vous noté des anomalies?",
         type: "multi_choice",

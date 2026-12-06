@@ -31,3 +31,13 @@ export function noiseTexture(kind:'concrete'|'metal'|'sand',seed:number):T.Canva
   }
   const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;texture.wrapS=texture.wrapT=T.RepeatWrapping;texture.anisotropy=8;cache.set(key,texture);return texture.clone();
 }
+
+/**
+ * Libère les textures de bruit procédural mises en cache et vide le cache.
+ * Appelé au démontage du renderer BlackWorld (les clones rendus aux appelants
+ * restent la propriété de ceux qui les détiennent).
+ */
+export function clearNoiseTextureCaches(): void {
+  for (const texture of cache.values()) texture.dispose();
+  cache.clear();
+}

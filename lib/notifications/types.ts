@@ -9,18 +9,18 @@
 // symptômes apparaissent : une route refuse un type que la base accepte, ou
 // une notification est créée sans jamais consulter sa préférence.
 //
-// ── Les trois origines ─────────────────────────────────────────────────────
+// ── Les deux origines ──────────────────────────────────────────────────────
 //
-// Une notification vient de l'une de trois applications. L'ORIGINE est ce
-// qui permet de les traiter différemment : une notification produite par mAI
-// est créée et supprimée ici ; une notification Vibe ou Wakies est
-// RÉPLIQUÉE depuis sa source, qui reste propriétaire de son état.
+// Une notification vient de mAI ou de Vibe. L'ORIGINE est ce qui permet de
+// les traiter différemment : une notification produite par mAI est créée et
+// supprimée ici ; une notification Vibe est RÉPLIQUÉE depuis sa source, qui
+// reste propriétaire de son état.
 //
 // `mai` est l'origine par défaut : une notification créée sans origine
 // explicite est une notification mAI, comme avant l'unification.
 
 /** Origine d'une notification : l'application qui l'a produite. */
-export const NOTIFICATION_ORIGINS = ["mai", "vibe", "wakies"] as const;
+export const NOTIFICATION_ORIGINS = ["mai", "vibe"] as const;
 
 export type NotificationOrigin = (typeof NOTIFICATION_ORIGINS)[number];
 
@@ -39,7 +39,6 @@ export function isNotificationOrigin(
 export const NOTIFICATION_ORIGIN_LABELS: Record<NotificationOrigin, string> = {
   mai: "mAI",
   vibe: "Vibe",
-  wakies: "Wakies",
 };
 
 /**
@@ -59,9 +58,6 @@ export const VIBE_NOTIFICATION_TYPES = [
   "vibe_ai_digest",
   "vibe_system",
 ] as const;
-
-/** Types produits par Wakies. */
-export const WAKIES_NOTIFICATION_TYPES = ["wakies_reply"] as const;
 
 /** Types produits par Quizzly. */
 export const QUIZZLY_NOTIFICATION_TYPES = [
@@ -90,7 +86,6 @@ export const MAI_NOTIFICATION_TYPES = [
 export const NOTIFICATION_TYPES = [
   ...MAI_NOTIFICATION_TYPES,
   ...VIBE_NOTIFICATION_TYPES,
-  ...WAKIES_NOTIFICATION_TYPES,
   ...QUIZZLY_NOTIFICATION_TYPES,
 ] as const;
 
@@ -99,11 +94,10 @@ export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 /**
  * Index de la préférence qui régit chaque type, quand elle existe.
  *
- * Les clés `vibe*` et `wakies*` sont des préférences LOGIQUES de l'écran
- * groupé des paramètres : elles ne sont pas des colonnes de
- * `user_notification_prefs`, parce que la décision pour Vibe et Wakies est
- * prise à la SOURCE (les réglages Vibe vivent dans `user_settings`, ceux de
- * Wakies dans `WakiesSettings`). Le tableau sert donc à documenter le
+ * Les clés `vibe*` sont des préférences LOGIQUES de l'écran groupé des
+ * paramètres : elles ne sont pas des colonnes de `user_notification_prefs`,
+ * parce que la décision pour Vibe est prise à la SOURCE (les réglages Vibe
+ * vivent dans `user_settings`). Le tableau sert donc à documenter le
  * câblage, pas à interroger une colonne.
  */
 export const NOTIFICATION_TYPE_TO_PREF_KEY: Record<NotificationType, string> = {
@@ -139,8 +133,6 @@ export const NOTIFICATION_TYPE_TO_PREF_KEY: Record<NotificationType, string> = {
   vibe_reply: "vibeReply",
   vibe_repost: "vibeRepost",
   vibe_system: "vibeSystem",
-  // Wakies — une seule case : les alertes de réponses terminées.
-  wakies_reply: "wakiesReply",
 };
 
 /**
@@ -153,9 +145,6 @@ export const NOTIFICATION_TYPE_TO_PREF_KEY: Record<NotificationType, string> = {
 export function originForNotificationType(type: string): NotificationOrigin {
   if ((VIBE_NOTIFICATION_TYPES as readonly string[]).includes(type)) {
     return "vibe";
-  }
-  if ((WAKIES_NOTIFICATION_TYPES as readonly string[]).includes(type)) {
-    return "wakies";
   }
   return "mai";
 }

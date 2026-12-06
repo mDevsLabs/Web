@@ -95,6 +95,12 @@ const commands = [
     group: "Infrastructure",
     aliases: ["maint", "maintenance", "lock"],
   },
+  {
+    id: "18",
+    label: "Versions des paquets",
+    group: "Infrastructure",
+    aliases: ["version", "versions", "set-version"],
+  },
 ];
 
 function normalize(value: string) {

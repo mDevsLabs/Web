@@ -17,7 +17,9 @@ export type UpgradeDialogProps = {
   // Aucun libellé « agents » ici : les bots sont ouverts à tous les forfaits et
   // bornés par quota (`getTierAgentLimit`), ils ne relèvent donc plus d'un
   // plan requis. Conserver ce texte aurait fait revivre une promesse fausse.
-  feature?: "skills" | "mcp" | "plugins" | "wakies" | "generic";
+  // MCP et les plugins n'ont plus de garde payante : les retirer évite de
+  // proposer un passage de forfait qui n'ouvrirait rien de plus.
+  feature?: "skills" | "generic";
   open: boolean;
   onOpenChange: (open: boolean) => void;
 };
@@ -31,25 +33,10 @@ const FEATURE_COPY: Record<
       "Cette fonctionnalité avancée est réservée aux forfaits payants. Passez à un forfait supérieur pour continuer.",
     title: "Fonctionnalité Premium",
   },
-  mcp: {
-    description:
-      "Connectez vos bases de données, API et outils locaux directement à l'IA grâce au protocole MCP. Réservé aux forfaits Plus, Pro et Max.",
-    title: "Model Context Protocol — Plan requis",
-  },
-  plugins: {
-    description:
-      "Installez des plugins qui étendent l'IA (météo, quiz, et bien plus) et mentionnez-les directement dans le chat. Réservé aux forfaits Plus, Pro et Max.",
-    title: "Plugins — Plan requis",
-  },
   skills: {
     description:
       "Créez des compétences IA personnalisées avec paramètres dynamiques, marketplace de templates et statistiques d'usage. Réservé aux forfaits Plus, Pro et Max.",
     title: "Skills & Outils IA — Plan requis",
-  },
-  wakies: {
-    description:
-      "Accédez à l'espace de travail Wakies avec vos agents coworkers persistants, vos espaces de documents et l'automatisation de tâches autonomes. Réservé aux forfaits Plus, Pro et Max.",
-    title: "Wakies — Plan requis",
   },
 };
 

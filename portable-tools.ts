@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────
 // Outils portables communs aux surfaces mAI.
 //
-// Chat, Agent et Wakies utilisent déjà les implémentations Next
+// Chat et Agent utilisent déjà les implémentations Next
 // (`lib/ai/tools/*`) ; ce module est le miroir exécutable du backend Val Town,
 // pour que Vibe propose LES MÊMES outils de base : calcul, date/heure et
 // lecture d'URL. Il ne dépend ni de Deno, ni de Hono, ni de la base : il est

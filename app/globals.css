@@ -1,4 +1,4 @@
-@layer theme, base, wakies-base, mdevs, components, utilities;
+@layer theme, base, mdevs, components, utilities;
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
 
@@ -894,9 +894,8 @@ html[data-economy="true"] *::after {
  * La marque n'existe qu'en noir : posée telle quelle sur un fond sombre, elle
  * devient invisible, et le `dark:invert` d'un logo monochrome détruirait un logo
  * multicolore. Le motif est donc utilisé comme **masque** et la couleur vient
- * de `currentColor` : le glyphe suit le thème du conteneur — hôte achromatique
- * comme `.wakies-root`, qui n'a pas de variante sombre — sans seconde copie du
- * fichier ni classe conditionnelle.
+ * de `currentColor` : le glyphe suit le thème du conteneur, sans seconde copie
+ * du fichier ni classe conditionnelle.
  */
 .integration-logo {
   display: inline-block;

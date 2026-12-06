@@ -3,7 +3,7 @@
 Plateforme d'IA multi-fonction en français : chat, Agent autonome, bots, Skills,
 serveurs MCP, mémoire, projets, recherche, génération d'images et de voix, tâches
 planifiées — plus quatre applications portées sous son propre domaine
-(`/vibe`, `/wakies`, `/site`, `/blackline`) et une application de révision
+(`/vibe`, `/site`, `/blackline`) et une application de révision
 (`/quizzly`).
 
 Version : **0.9.5**.
@@ -17,7 +17,7 @@ Version : **0.9.5**.
 | Ordonnanceur | **Aucun ordonnanceur automatique** (planificateur `cron-master.yml` supprimé) ; ticks `app/api/cron/**` déclenchés manuellement avec un bail commun (`cron_ticks`, aucun doublon) |
 | Fournisseurs IA | OpenRouter, Comet API | Appels directs, modèles mAI-2.5 (Opal, Apex, Omni) |
 | API mAI (historique) | Backend Hono (Val Town) | En cours de décommissionnement complet (extinction 2026/2027) |
-| Vibe · Wakies · Site · Blackline | Sources autonomes portées dans l'hôte | `apps/vibe/`, `apps/wakies/`, `apps/site/`, `apps/blackline/` |
+| Vibe · Site · Blackline | Sources autonomes portées dans l'hôte | `apps/vibe/`, `apps/site/`, `apps/blackline/` |
 | Quizzly | Application de révision | `app/(quizzly)/`, `lib/quizzly/` — dans le build Next |
 | mAI Coder | Agent de développement Electron | `apps/coder/` (pnpm, install propre) |
 | Desktop · Mobile | Conteneurs ouvrant le site | `apps/desktop/` (Electron), `apps/mobile/` (Capacitor) |
@@ -65,7 +65,7 @@ fait foi pour la liste complète.
 - [AGENTS.md](AGENTS.md) — règles transversales, pièges payés, conventions
 - [docs/README.md](docs/README.md) — index de toute la documentation
 - [docs/1-web/](docs/1-web/README.md) — architecture, Agent, backend, base, sécurité
-- [docs/2-vibe/](docs/2-vibe/README.md) · [docs/3-wakies/](docs/3-wakies/README.md) ·
+- [docs/2-vibe/](docs/2-vibe/README.md) ·
   [docs/5-site/](docs/5-site/README.md) · [docs/6-blackline/](docs/6-blackline/README.md)
 - [docs/4-coder/](docs/4-coder/README.md) — mAI Coder
 - Intégration continue : [`.github/workflows/build.yml`](.github/workflows/build.yml)

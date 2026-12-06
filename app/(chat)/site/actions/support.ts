@@ -16,14 +16,14 @@ import {
   type SupportTicketsListResult,
 } from "@/app/(chat)/site/actions/support-utils";
 import type { SupportStatsResult } from "@/components/site/support/stats/stats-types";
-import { getMaiUser } from "@/lib/auth/session";
+import { getMaiUserStrict } from "@/lib/auth/session";
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
 import {
   type SupportTicketEmailPayload,
   sendSupportTicketCreatedEmail,
   sendSupportTicketUpdateEmail,
 } from "@/lib/site/email";
-import { getSessionIdentity } from "@/lib/site/session-auth";
+import { getSessionIdentityStrict } from "@/lib/site/session-auth";
 
 type SupportSql = (
   strings: TemplateStringsArray,
@@ -162,7 +162,7 @@ const AUTH_REQUIRED = {
  * avec repli sécurisé sur `users` uniquement si le profil complet n'est pas en cache.
  */
 async function resolveSupportUserFast(): Promise<SupportSessionUser | null> {
-  const maiUser = await getMaiUser();
+  const maiUser = await getMaiUserStrict();
   if (maiUser?.id && maiUser.email) {
     const email = maiUser.email.trim().toLowerCase();
     return {
@@ -173,7 +173,7 @@ async function resolveSupportUserFast(): Promise<SupportSessionUser | null> {
       tier: String(maiUser.tier || "Free"),
     };
   }
-  const identity = await getSessionIdentity();
+  const identity = await getSessionIdentityStrict();
   if (!identity) return null;
   const sql = await getSql();
   const rows = await sql`

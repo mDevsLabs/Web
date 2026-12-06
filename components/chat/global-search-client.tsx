@@ -32,7 +32,6 @@ import { PageBackButton } from "@/components/chat/page-back-button";
 import { apiEndpoints, pagePath } from "@/lib/client/api-endpoints";
 import { MAI_PENDING_ATTACHMENT_KEY } from "@/lib/constants";
 import {
-  PAID_ONLY_SOURCES,
   SEARCH_SOURCE_LABELS,
   type SearchHit,
   type SearchIndexResponse,
@@ -80,7 +79,6 @@ const SOURCES: Array<{
   { href: pagePath("/"), icon: MessageSquareIcon, key: "message" },
   { href: pagePath("/quizzly"), icon: GraduationCapIcon, key: "quizzly" },
   { href: pagePath("/blackline"), icon: CrosshairIcon, key: "blackline" },
-  { href: pagePath("/wakies"), icon: BotGlyph, key: "wakies" },
   { href: pagePath("/projects"), icon: FolderKanbanIcon, key: "project" },
   { href: pagePath("/coder"), icon: CodeIcon, key: "coder" },
   { href: pagePath("/projects"), icon: FileIcon, key: "doc" },
@@ -295,7 +293,6 @@ const QUICK_FILTERS: Array<{
     sources: [
       "quizzly",
       "blackline",
-      "wakies",
       "coder",
       "vibe",
       "site",
@@ -314,7 +311,7 @@ const QUICK_FILTERS: Array<{
   },
 ];
 
-export function GlobalSearchClient({ isPaid }: { isPaid: boolean }) {
+export function GlobalSearchClient() {
   const [rawQuery, setRawQuery] = useState("");
   const [scope, setScope] = useState<QuickFilterId>("all");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -359,10 +356,8 @@ export function GlobalSearchClient({ isPaid }: { isPaid: boolean }) {
     if (!found) {
       return [];
     }
-    return found.sources.filter(
-      (key) => isPaid || !PAID_ONLY_SOURCES.includes(key)
-    );
-  }, [isPaid, scope]);
+    return found.sources;
+  }, [scope]);
 
   const getKey = (pageIndex: number, previous: SearchIndexResponse | null) => {
     if (!searchable) {

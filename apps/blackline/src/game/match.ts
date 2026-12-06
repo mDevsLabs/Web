@@ -10,6 +10,7 @@ import type { Actor } from '../ai.ts';
 import { BotBrain,createActor } from '../ai.ts';
 import { reloadProgress } from '../combat-motion.ts';
 import { SupplyVisuals,disposeEquipment } from '../equipment.ts';
+import { ClassicDestructibles } from './classic-destructibles.ts';
 import { landscapeBlocked } from '../landscape.ts';
 import { createMap } from '../maps.ts';
 import { clamp,damp,distance,visible } from '../math.ts';
@@ -17,7 +18,9 @@ import { collectSupply,createSupplies,hardpointAt,pointControl } from '../missio
 import { Navigation } from '../navigation.ts';
 import { advanceWalkPhase, computeGaitPose, resolveGaitStyle } from '../render/character-gait.ts';
 import { applySoldierLod, type SoldierVisual } from '../render/soldiers.ts';
+import { soldierProfileFor } from '../render/soldier-profiles.ts';
 import { aimSoldierArms, relaxDeadArms } from '../render/soldier-pose.ts';
+import { roleFor } from '../squad.ts';
 import { captureObjective,outcome,tickObjectives } from '../rules.ts';
 import { COYOTE_TIME } from '../traversal.ts';
 import type { BlackWorldSave,MatchConfig,MatchResult,Team } from '../types.ts';
@@ -81,7 +84,7 @@ export function applyCorpseOpacity(v:SoldierVisual,opacity:number):void {
 }
 
 export function clearActors(this:Game):void{
-  this.blackworld?.clear();this.blackworld=null;
+  this.blackworld?.clear();this.blackworld=null;this.classicDestructibles=null;
   if(this.enemyMarkers){
     this.scene?.remove?.(this.enemyMarkers);
     this.enemyMarkers.geometry.dispose();
@@ -105,6 +108,8 @@ export function start(this:Game,config:MatchConfig,bwSaved?:BlackWorldSave):void
       return;
     }
     this.objectives=this.world.map.objectives.map((p,i)=>({...p,id:String.fromCharCode(65+i),owner:-1,progress:0,contested:false}));this.pointIndex=-1;this.holdTime=0;this.nextSquad=0;this.orders=new Map();this.world.setObjectivesVisible(config.mode==='domination'||config.mode==='hardpoint',config.mode==='hardpoint'?hardpointAt(0).index:undefined);
+    for(const p of this.world.map.props){if(p.kind==='barrel'){p.solid=true;const m=this.world.barrelMeshes?.get(p.barrelId??'');if(m)m.visible=true;}}
+    this.classicDestructibles=new ClassicDestructibles(this.world.map.props);
     this.supplies=createSupplies(this.world.map,this.nav);this.supplyVisuals=new SupplyVisuals(this.scene,this.supplies);
     const counts=teamCounts(config);for(let i=1;i<=counts.allies;i++)this.addBot(i,0);if(config.mode==='survival')this.spawnWave();else for(let i=1;i<=counts.enemies;i++)this.addBot(counts.allies+i,1);
     this.setState('playing');this.hooks.event('start',{mode:MODES[config.mode].name,map:this.world.map.name});if(!this.mobile)this.lockMouse();
@@ -118,7 +123,8 @@ export function addBot(this:Game,id:number,team:Team):void{
     a.hp=100+Math.min(60,(this.wave-1)*6);
     if(this.wave%5===0)a.armor=50;
   }
-  const v=createSoldier(team,w,this.career.appearance[team===0?'ally':'enemy']);this.visuals.set(id,v);this.scene.add(v.root);this.actors.push(a);this.brains.push(new BotBrain(a,this.config.difficulty,this.world.map));
+  const profile=soldierProfileFor(id,team,roleFor(id));
+  const v=createSoldier(team,w,this.career.appearance[team===0?'ally':'enemy'],'factory',profile);this.visuals.set(id,v);this.scene.add(v.root);this.actors.push(a);this.brains.push(new BotBrain(a,this.config.difficulty,this.world.map));
 }
 export function spawn(this:Game,a:Actor):void{
     const spots=this.world.map.spawns[a.team];
@@ -251,7 +257,8 @@ export function updateVisuals(this:Game,dt:number):void{
         const collapseT=clamp(v.deathTime/0.54,0,1);
         const fallEase=1-(1-collapseT)*(1-collapseT);
         const sideSign=a.id%2===0?1:-1;
-        v.root.position.y=bwNpc?a.y+.24*fallEase:a.y+.28;
+        const settle=v.deathTime>.42&&v.deathTime<.68?Math.sin((v.deathTime-.42)/.26*Math.PI)*.045:0;
+        v.root.position.y=(bwNpc?a.y+.24*fallEase:a.y+.26*fallEase)+settle;
         v.root.scale.setScalar(baseScale);
         v.leftLeg.rotation.x=damp(v.leftLeg.rotation.x,sideSign>0?.14:-.22,9,dt);
         v.rightLeg.rotation.x=damp(v.rightLeg.rotation.x,sideSign>0?-.24:.12,9,dt);
@@ -280,8 +287,9 @@ export function updateVisuals(this:Game,dt:number):void{
             damp(v.weapon.rotation.z,Math.PI*.48*sideSign,10,dt)
           );
         }
-        if(bwNpc){
-          const fadeLin=clamp(a.respawnTime/1.8,0,1);
+        const fadeWindow=bwNpc?1.8:1.5;
+        if(a.respawnTime<fadeWindow+1){
+          const fadeLin=clamp((a.respawnTime-(bwNpc?0:1))/fadeWindow,0,1);
           applyCorpseOpacity(v,fadeLin*fadeLin*(3-2*fadeLin));
         }
         continue;

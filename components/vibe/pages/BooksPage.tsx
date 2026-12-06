@@ -47,7 +47,13 @@ import { useConfirmDialog } from "@/components/vibe/common/ConfirmDialog";
 import { ProfileAvatar } from "@/components/vibe/common/ProfileAvatar";
 import { htmlToPlainText } from "@/components/vibe/common/RichContent";
 import { PostCard } from "@/components/vibe/feed/PostCard";
+import {
+  DEFAULT_IDLE_DELAY_MS,
+  useIdle,
+  usePageVisible,
+} from "@/hooks/use-idle";
 import { useAuth } from "@/lib/vibe/context/AuthContext";
+import { useRealtimeConnected } from "@/lib/vibe/hooks/useRealtimeConnected";
 import { ApiService } from "@/lib/vibe/services/api";
 import { haptics } from "@/lib/vibe/services/haptics";
 import { NotificationService } from "@/lib/vibe/services/notificationService";
@@ -216,20 +222,35 @@ export const BooksPage: React.FC<{
     fetchBookDetail();
   }, [bookId, fetchBookDetail]);
 
-  // Synchronisation collaborative: refresh silencieux 30 s + au retour de focus
+  const isVisible = usePageVisible();
+  const isIdle = useIdle(DEFAULT_IDLE_DELAY_MS);
+  const isRealtimeConnected = useRealtimeConnected();
+  const canPoll = isVisible && !isIdle && !isRealtimeConnected;
+  const wasActiveRef = useRef(isVisible && !isIdle);
+
+  const refreshBooks = useCallback(() => {
+    if (document.hidden) return;
+    if (bookId) fetchBookDetail(true);
+    else fetchBooks(true);
+  }, [bookId, fetchBooks, fetchBookDetail]);
+
   useEffect(() => {
-    const refresh = () => {
-      if (document.hidden) return;
-      if (bookId) fetchBookDetail(true);
-      else fetchBooks(true);
-    };
-    const timer = setInterval(refresh, 120_000);
-    window.addEventListener("focus", refresh);
+    const active = isVisible && !isIdle;
+    if (!wasActiveRef.current && active) {
+      refreshBooks();
+    }
+    wasActiveRef.current = active;
+  }, [isVisible, isIdle, refreshBooks]);
+
+  // Synchronisation collaborative: refresh silencieux 120 s (coupé si SSE
+  // connecté, onglet masqué ou utilisateur inactif > 10 min) + au retour.
+  useEffect(() => {
+    if (!canPoll) return;
+    const timer = setInterval(refreshBooks, 120_000);
     return () => {
       clearInterval(timer);
-      window.removeEventListener("focus", refresh);
     };
-  }, [bookId, fetchBooks, fetchBookDetail]);
+  }, [canPoll, refreshBooks]);
 
   const closeMenu = () => {
     setMenuOpen(false);

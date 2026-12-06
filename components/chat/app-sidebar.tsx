@@ -8,7 +8,6 @@ import {
   FileTextIcon,
   FolderKanbanIcon,
   LibraryIcon,
-  LockIcon,
   MoreHorizontalIcon,
   PanelLeftIcon,
   PenSquareIcon,
@@ -20,7 +19,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { createElement, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { BotGlyph } from "@/components/agents/bot-avatar";
 import { ProjectIcon } from "@/components/chat/project-icon";
@@ -28,7 +27,6 @@ import { SearchDialog } from "@/components/chat/search-dialog";
 import { SidebarHistory } from "@/components/chat/sidebar-history";
 import { SidebarUserNav } from "@/components/chat/sidebar-user-nav";
 import { AppMenuItems } from "@/components/common/app-menu-items";
-import { UpgradeDialog } from "@/components/common/upgrade-dialog";
 import { Button } from "@/components/ui/button";
 import {
   Collapsible,
@@ -61,7 +59,6 @@ import {
 import { useActiveChat } from "@/hooks/use-active-chat";
 import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
 import { useProjects } from "@/hooks/use-projects";
-import { useTier } from "@/hooks/use-tier";
 import { appKeyFromPath } from "@/lib/apps/catalog";
 import type { MaiUser } from "@/lib/auth/session";
 import { pagePath } from "@/lib/client/api-endpoints";
@@ -164,87 +161,6 @@ function SidebarProjects() {
   );
 }
 
-function LockedSidebarNavItem({
-  badge,
-  closeMobile,
-  href,
-  icon,
-  label,
-  onLockedClick,
-  tooltip,
-}: {
-  badge?: string;
-  closeMobile: () => void;
-  href: string;
-  /**
-   * Un composant d'icône Lucide, ou n'importe quel nœud : certaines entrées
-   * portent une marque en image plutôt qu'un glyphe.
-   */
-  icon: React.ComponentType<{ className?: string }> | React.ReactNode;
-  label: string;
-  onLockedClick: () => void;
-  tooltip: string;
-}) {
-  const pathname = usePathname();
-  const { isPaid } = useTier();
-  const isActive = pathname?.startsWith(href);
-  const locked = !isPaid;
-
-  const handleClick = useCallback(
-    (e: React.MouseEvent) => {
-      if (locked) {
-        e.preventDefault();
-        e.stopPropagation();
-        closeMobile();
-        onLockedClick();
-        toast.info(
-          `« ${label} » est réservé aux forfaits Plus, Pro et Max. Mettez à niveau votre compte pour y accéder.`,
-          {
-            description:
-              "Bouton d'upgrade disponible dans la fenêtre qui s'ouvre.",
-            duration: 5000,
-          }
-        );
-      } else {
-        closeMobile();
-      }
-    },
-    [closeMobile, label, locked, onLockedClick]
-  );
-
-  return (
-    <SidebarMenuButton
-      asChild
-      className={cn(
-        "h-8 rounded-lg text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
-        isActive && "bg-sidebar-accent font-semibold text-sidebar-foreground",
-        locked && "opacity-55 cursor-not-allowed"
-      )}
-      tooltip={tooltip}
-    >
-      <Link
-        aria-disabled={locked}
-        href={locked ? "#" : href}
-        onClick={handleClick}
-        tabIndex={locked ? -1 : 0}
-      >
-        {typeof icon === "function"
-          ? createElement(icon as React.ComponentType<{ className?: string }>, {
-              className: cn("size-4", isActive && "text-primary"),
-            })
-          : icon}
-        <span>{label}</span>
-        {badge && (
-          <span className="rounded bg-info/10 px-1.5 py-0.5 text-[10px] font-medium text-info group-data-[collapsible=icon]:hidden">
-            {badge}
-          </span>
-        )}
-        {locked && <LockIcon className="ml-auto size-3 text-warning" />}
-      </Link>
-    </SidebarMenuButton>
-  );
-}
-
 function SidebarNavCollapsible({
   children,
   dropdownItems,
@@ -342,9 +258,6 @@ export function AppSidebar({
   const router = useRouter();
   const pathname = usePathname();
   const { setOpenMobile, toggleSidebar } = useSidebar();
-  const [upgradeFeature, setUpgradeFeature] = useState<
-    "skills" | "mcp" | "wakies" | null
-  >(null);
 
   const { isDesktop, openCoder } = useIsDesktopApp();
   type NavMenuKey = "plus";
@@ -668,30 +581,7 @@ export function AppSidebar({
                   </SidebarMenuButton>
                 </SidebarMenuItem>
 
-                {/* 2. Wakies : l'espace Wakies (agents coworkers persistants,
-                    espaces de pages, tâches planifiées). Réservé aux forfaits
-                    payants (Plus, Pro, Max), bloqué avec cadenas pour Free. */}
-                <SidebarMenuItem>
-                  <LockedSidebarNavItem
-                    closeMobile={handleNavClick}
-                    href="/wakies"
-                    icon={
-                      <Image
-                        alt=""
-                        className="size-4 rounded-sm object-contain dark:invert"
-                        height={16}
-                        src="/wakies/logo.png"
-                        unoptimized
-                        width={16}
-                      />
-                    }
-                    label="Wakies"
-                    onLockedClick={() => setUpgradeFeature("wakies")}
-                    tooltip="Wakies"
-                  />
-                </SidebarMenuItem>
-
-                {/* 3. Bibliothèque : le stockage central des fichiers et
+                {/* 2. Bibliothèque : le stockage central des fichiers et
                     contenus générés (ex « Stockage »). */}
                 <SidebarMenuItem>
                   <SidebarMenuButton
@@ -875,12 +765,6 @@ export function AppSidebar({
       {/* Le panneau mobile fermé démonte ses enfants : la recherche doit
           rester disponible au clavier et depuis le compositeur. */}
       <SearchDialog />
-
-      <UpgradeDialog
-        feature={upgradeFeature ?? "generic"}
-        onOpenChange={(open) => !open && setUpgradeFeature(null)}
-        open={Boolean(upgradeFeature)}
-      />
     </>
   );
 }

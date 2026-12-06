@@ -395,7 +395,7 @@ export function AgentComposer({
           const next = resolvedTheme === "dark" ? "light" : "dark";
           setTheme(next);
           // Le thème est partagé par la suite : l'enregistrer permet à Vibe,
-          // au Site et à Wakies de suivre la même décision au prochain
+          // au Site  de suivre la même décision au prochain
           // chargement.
           saveThemePreference(next);
           return;

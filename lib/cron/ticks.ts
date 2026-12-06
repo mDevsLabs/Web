@@ -1,15 +1,13 @@
 import "server-only";
 
 /**
- * Registre des ticks CRON de l'hôte, partagé par :
- *   - le runner « paresseux » (lib/cron/lazy.ts, bail atomique dans Neon) ;
- *   - la route quotidienne Vercel (app/api/cron/daily).
+ * Registre des ticks CRON de l'hôte, exécutés sur demande :
+ *   - réveil événementiel QStash (`lib/cron/schedule.ts`, `CRON_EVENT_DRIVEN=on`) ;
+ *   - scripts manuels (`scripts/cron/run-tick.mjs`) ou `workflow_dispatch`.
  *
  * Les ticks sont exécutés EN INTERNE en appelant le handler de la route
  * correspondante : la logique reste dans `app/api/cron/<tick>/route.ts`
- * (un seul endroit, contrat HTTP inchangé pour GitHub Actions / Val Town).
- * L'import est dynamique pour ne charger un tick (AI SDK, Vibe…) que s'il
- * est réellement dû.
+ * (import dynamique pour ne charger AI SDK / Vibe que si le tick est dû).
  */
 
 export type CronTickName =
@@ -17,8 +15,7 @@ export type CronTickName =
   | "notifications"
   | "planning"
   | "quizzly"
-  | "vibe"
-  | "wakies";
+  | "vibe";
 
 type CronHandler = (request: Request) => Promise<Response>;
 
@@ -48,13 +45,6 @@ export const CRON_TICKS: readonly CronTickDefinition[] = [
     load: async () => (await import("@/app/api/cron/planning/route")).POST,
     method: "POST",
     name: "planning",
-  },
-  {
-    budgetMs: 290_000,
-    intervalMs: 5 * MINUTE,
-    load: async () => (await import("@/app/api/cron/wakies/route")).POST,
-    method: "POST",
-    name: "wakies",
   },
   {
     budgetMs: 60_000,

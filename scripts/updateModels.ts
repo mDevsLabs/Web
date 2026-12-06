@@ -416,6 +416,9 @@ export async function fetchCometImageModels(
   }
 
   try {
+    console.log(
+      "[CometAPI] Récupération de https://api.cometapi.com/v1/models..."
+    );
     const res = await fetcher("https://api.cometapi.com/v1/models", {
       headers: {
         Accept: "application/json",
@@ -432,6 +435,9 @@ export async function fetchCometImageModels(
     const json = await res.json();
     const rawList: any[] = json?.data || json?.models || [];
     if (!Array.isArray(rawList) || !rawList.length) {
+      console.warn(
+        "[CometAPI] Liste vide renvoyée par l'API, utilisation des modèles de repli."
+      );
       return FALLBACK_COMET_IMAGE_MODELS;
     }
 
@@ -455,6 +461,9 @@ export async function fetchCometImageModels(
     });
 
     if (!imageModels.length) {
+      console.warn(
+        `[CometAPI] Aucun modèle d'image détecté parmi ${rawList.length} entrée(s), utilisation des modèles de repli.`
+      );
       return FALLBACK_COMET_IMAGE_MODELS;
     }
 
@@ -470,7 +479,12 @@ export async function fetchCometImageModels(
       if (seenIds.has(rawId)) continue;
       seenIds.add(rawId);
 
-      const labo = rawId.split("/")[0] || "cometapi";
+      const rawLabo = rawId.split("/")[0] || "cometapi";
+      // Les modèles Flux proviennent de Black Forest Labs même si CometAPI les
+      // expose sous `owned_by: "custom"` ou un canal tiers.
+      const labo = rawId.toLowerCase().includes("flux")
+        ? "black-forest-labs"
+        : rawLabo;
       const name =
         typeof m.name === "string" && m.name
           ? m.name
@@ -504,6 +518,9 @@ export async function fetchCometImageModels(
       });
     }
 
+    console.log(
+      `[CometAPI] ${rawList.length} modèle(s) reçu(s), ${imageModels.length} modèle(s) d'image filtré(s), ${normalized.length} normalisé(s).`
+    );
     return normalized.length ? normalized : FALLBACK_COMET_IMAGE_MODELS;
   } catch (err: any) {
     console.warn("[CometAPI] Échec fetch modèles :", err?.message || err);
@@ -760,8 +777,16 @@ function env(name: string): string | undefined {
 }
 
 export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
-  const databaseUrl = sql ? undefined : env("DATABASE_URL");
-  if (!sql && !databaseUrl) throw new Error("DATABASE_URL est requis.");
+  const startedMs = Date.now();
+  const databaseUrl = sql
+    ? undefined
+    : env("DATABASE_URL") || env("POSTGRES_URL");
+  if (!sql && !databaseUrl) {
+    throw new Error("DATABASE_URL (ou POSTGRES_URL) est requis.");
+  }
+  if (!sql) {
+    console.log("[updateModels] Connexion à la base de données PostgreSQL...");
+  }
   const db: SqlClient = sql ?? (await connectDatabase(databaseUrl!));
   const startedAt = new Date().toISOString();
   const apiKey = options.apiKey ?? env("OPENROUTER_API_KEY");
@@ -772,6 +797,9 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
     : AbortSignal.timeout(30_000);
 
   // 1. Récupération & normalisation OpenRouter (Chat & API Speech pour l'audio)
+  console.log(
+    "[updateModels] 1/4 Récupération du catalogue OpenRouter (chat & speech)..."
+  );
   const [chatResponse, speechResponse] = await Promise.all([
     (options.fetcher ?? fetch)("https://openrouter.ai/api/v1/models", {
       headers,
@@ -809,8 +837,14 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
   const openrouterModels = normalizeOpenRouterModels(
     Array.from(rawMap.values())
   );
+  console.log(
+    `[updateModels] OpenRouter : ${chatList.length} chat brut(s), ${speechList.length} speech brut(s) -> ${openrouterModels.length} modèle(s) normalisé(s).`
+  );
 
   // 2. Récupération & normalisation CometAPI (Images)
+  console.log(
+    "[updateModels] 2/4 Récupération du catalogue images CometAPI..."
+  );
   const cometModels = await fetchCometImageModels(
     options.cometApiKey,
     options.fetcher ?? fetch,
@@ -821,6 +855,15 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
   const shouldFetchInstabox =
     Boolean(options.maiApiKey?.trim()) ||
     (!env("VITEST") && Boolean(env("MAI_API_KEY")?.trim()));
+  if (shouldFetchInstabox) {
+    console.log(
+      "[updateModels] 3/4 Récupération des modèles Instabox (mAI cloud)..."
+    );
+  } else {
+    console.log(
+      "[updateModels] 3/4 Instabox ignoré (MAI_API_KEY absente ou environnement de test)."
+    );
+  }
   const instaboxModels = shouldFetchInstabox
     ? await fetchInstaboxSyncModels(
         options.maiApiKey,
@@ -829,6 +872,11 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
         options.instaboxBaseUrl
       )
     : [];
+  if (shouldFetchInstabox) {
+    console.log(
+      `[updateModels] Instabox : ${instaboxModels.length} modèle(s) normalisé(s).`
+    );
+  }
 
   // 4. Fusion des catalogues (Chat, Audio, Image)
   const combinedModels = [
@@ -836,9 +884,17 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
     ...cometModels,
     ...instaboxModels,
   ];
+  console.log(
+    `[updateModels] 4/4 Fusion de ${combinedModels.length} modèle(s) et vérification des conflits en base...`
+  );
 
   const stored = combinedModels.length ? await loadStoredSyncModels(db) : [];
   const conflicts = findModelConflicts(combinedModels, stored);
+  if (conflicts.length) {
+    console.log(
+      `[updateModels] ${conflicts.length} conflit(s) détecté(s) avec la base (${stored.length} modèle(s) existant(s)), arbitrage en cours...`
+    );
+  }
   const resolutions = await resolveModelConflicts(
     conflicts,
     options.resolveConflict
@@ -852,6 +908,9 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
     ? combinedModels.filter((m) => !deletedIds.has(m.id))
     : combinedModels;
 
+  console.log(
+    `[updateModels] Persistance de ${modelsToPersist.length} modèle(s) via sync_openrouter_models...`
+  );
   const result = modelsToPersist.length
     ? await persistModels(db, modelsToPersist, startedAt)
     : { retired: 0, skipped: true, upserted: 0 };
@@ -862,11 +921,18 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
     );
   }
 
-  if (!result.skipped) {
+  if (result.skipped) {
+    console.log(
+      "[updateModels] Synchronisation ignorée par la base (une exécution plus récente existe déjà)."
+    );
+  } else {
     await applyModelConflictWrites(db, resolutions);
   }
 
   if (deletedIds.size) {
+    console.log(
+      `[updateModels] Suppression de ${deletedIds.size} modèle(s) arbitré(s) en suppression...`
+    );
     for (const id of deletedIds) {
       await db`DELETE FROM openrouter_models WHERE id = ${id}`;
     }
@@ -874,6 +940,7 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
 
   await db`DELETE FROM openrouter_models WHERE POSITION(':batch' IN LOWER(id)) > 0`;
   invalidateModelCatalog(db);
+  console.log("[updateModels] Cache du catalogue invalidé.");
 
   const chatCount = combinedModels.filter((m) => m.type === "chat").length;
   const audioCount = combinedModels.filter((m) => m.type === "audio").length;
@@ -889,7 +956,7 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
   ).length;
 
   console.log(
-    `[updateModels] ${result.upserted} modèle(s) synchronisé(s) (Chat: ${chatCount}, Audio: ${audioCount}, Image: ${imageCount}). Fournisseurs : OpenRouter (${orCount}), CometAPI (${cometCount}), Instabox (${instaboxCount}).`
+    `[updateModels] ${result.upserted} modèle(s) synchronisé(s), ${result.retired} archivé(s) (Chat: ${chatCount}, Audio: ${audioCount}, Image: ${imageCount}). Fournisseurs : OpenRouter (${orCount}), CometAPI (${cometCount}), Instabox (${instaboxCount}). Durée : ${Date.now() - startedMs} ms.`
   );
   if (conflicts.length) {
     const kept = resolutions.filter((r) => r.choice === "database").length;
@@ -903,6 +970,35 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
     console.log(
       `[updateModels] ${conflicts.length} conflit(s) base de données/amont : ${details.join(", ")}.`
     );
+  }
+
+  const targetAppUrl = (env("APP_URL") || env("NEXT_PUBLIC_APP_URL") || "")
+    .trim()
+    .replace(/\/+$/, "");
+  const cronSecret = env("CRON_SECRET")?.trim();
+  if (targetAppUrl && cronSecret) {
+    try {
+      const revalidateRes = await (options.fetcher ?? fetch)(
+        `${targetAppUrl}/api/admin/cache/revalidate`,
+        {
+          body: JSON.stringify({ tags: ["models"] }),
+          headers: {
+            Authorization: `Bearer ${cronSecret}`,
+            "Content-Type": "application/json",
+          },
+          method: "POST",
+          signal: AbortSignal.timeout(5000),
+        }
+      );
+      console.log(
+        `[updateModels] Revalidation Next.js (/api/admin/cache/revalidate) : HTTP ${revalidateRes.status}.`
+      );
+    } catch (err) {
+      console.warn(
+        "[updateModels] Invalidation du cache /api/admin/cache/revalidate ignorée :",
+        err instanceof Error ? err.message : err
+      );
+    }
   }
 
   return {
@@ -956,19 +1052,28 @@ export default async function runModelSync() {
 }
 
 async function runFromCli() {
+  console.log(
+    "[updateModels] Chargement des variables d'environnement locales (.env / .env.local)..."
+  );
   const { loadLocalEnv } = await import("./cli-env.ts");
   loadLocalEnv();
+  console.log("[updateModels] Lancement de la synchronisation locale...");
   await runModelSync();
+  console.log("[updateModels] Synchronisation locale terminée.");
 }
 
 const invokedFile = process.argv[1];
 if (
+  typeof import.meta.url === "string" &&
   import.meta.url.startsWith("file:") &&
   invokedFile &&
   path.resolve(invokedFile) === fileURLToPath(import.meta.url)
 ) {
   runFromCli().catch((error) => {
-    console.error("[updateModels] Échec :", error.message);
+    console.error(
+      "[updateModels] Échec :",
+      error instanceof Error ? error.message : error
+    );
     process.exitCode = 1;
   });
 }

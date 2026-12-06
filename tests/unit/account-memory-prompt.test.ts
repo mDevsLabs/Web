@@ -7,7 +7,6 @@ import {
   promptSyntheseAvecCompte,
   SEARCH_FACT_GUARD,
 } from "@/lib/search/summary-personal";
-import { inviteSysteme, memoiresCompteSansDoublon } from "@/lib/wakies/prompt";
 
 describe("Quizzy", () => {
   it("ne demande le GIF que lorsqu'il est animé", () => {
@@ -22,30 +21,6 @@ describe("Quizzy", () => {
 });
 
 describe("mémoire partagée", () => {
-  it("retire un souvenir déjà présent dans les mémoires Wakies", () => {
-    expect(
-      memoiresCompteSansDoublon(["  Prague  ", "Rust", "prague"], ["Prague"])
-    ).toEqual(["Rust"]);
-  });
-
-  it("place les instructions et la mémoire mAI avant les compétences", () => {
-    const prompt = inviteSysteme({
-      instructions: "Aide aux révisions.",
-      instructionsCompte: "Vouvoie.",
-      memoiresCompte: ["Prague", "Rust"],
-      memories: ["Prague"],
-      nom: "Ada",
-      outils: [],
-      page: null,
-      skills: ["Résume."],
-    });
-    expect(prompt.split("Prague").length - 1).toBe(1);
-    expect(prompt).toContain("Rust");
-    expect(prompt).toContain("Instructions du compte mAI");
-    expect(prompt.indexOf("Vouvoie")).toBeLessThan(prompt.indexOf("Résume"));
-    expect(prompt.indexOf("Rust")).toBeLessThan(prompt.indexOf("Résume"));
-  });
-
   it("garde les faits de la synthèse au-dessus de la personnalisation", () => {
     const personal = blocsCompteSynthese({
       instructions: "Vouvoie.",

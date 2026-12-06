@@ -10,6 +10,7 @@ import {
   buildSculptedTorso,
 } from './character-anatomy.ts';
 import { material, meshBeveledBox, meshBox, meshCylinder, optimizeModel } from './primitives.ts';
+import type { SoldierProfile } from './soldier-profiles.ts';
 import { aimSoldierArms } from './soldier-pose.ts';
 import { createWeapon } from './weapons.ts';
 
@@ -74,7 +75,8 @@ export function createSoldier(
   team: Team,
   weapon: WeaponSpec,
   outfit = 'ranger',
-  skinId: SkinId = 'factory'
+  skinId: SkinId = 'factory',
+  profile?: SoldierProfile
 ): SoldierVisual {
   // Différencie clairement l'Équipe 0 et l'Équipe 1 même avec la tenue par défaut `'ranger'`
   const rangerPalette: [number, number] =
@@ -92,28 +94,67 @@ export function createSoldier(
   const soleMat = bootMat;
   const gloveMat = bootMat;
   const teamPatch = team === 0 ? 0x67d9b8 : 0xe87d56;
+  const build = profile?.build ?? 'standard';
+  const widthFactor = build === 'broad' ? 1.1 : build === 'slim' ? 0.92 : 1.0;
 
-  // Torse anatomique sculpté + porte-plaques profilé épousant le buste + poches tactiques + sac
-  buildSculptedTorso(root, uniformMat, uniformMat, true);
-  const rigMesh = new T.Mesh(buildContouredGarment('soldier-rig', 0.24, -0.22, 0.218, 0.175, 0.188, 1.2, 0.84), armorMat);
+  // Torse anatomique sculpté + porte-plaques profilé épousant le buste + équipement distinctif par rôle
+  buildSculptedTorso(root, uniformMat, uniformMat, true, build);
+  const rigKey = profile?.heavyArmor ? 'soldier-rig-heavy' : profile?.lightRig ? 'soldier-rig-light' : 'soldier-rig';
+  const rigMesh = new T.Mesh(
+    buildContouredGarment(
+      rigKey,
+      profile?.heavyArmor ? 0.26 : 0.24,
+      profile?.lightRig ? -0.18 : -0.22,
+      (profile?.heavyArmor ? 0.236 : profile?.lightRig ? 0.205 : 0.218) * widthFactor,
+      (profile?.heavyArmor ? 0.195 : profile?.lightRig ? 0.165 : 0.175) * widthFactor,
+      (profile?.heavyArmor ? 0.206 : profile?.lightRig ? 0.176 : 0.188) * widthFactor,
+      1.2,
+      profile?.heavyArmor ? 0.9 : 0.84
+    ),
+    armorMat
+  );
   rigMesh.position.set(0, 1.13, 0);
   rigMesh.castShadow = true;
   rigMesh.receiveShadow = true;
   root.add(rigMesh);
-  for (let i = -1; i <= 1; i++) {
-    meshBeveledBox(0.105, 0.145, 0.055, i * 0.125, 1.04, -0.175, armor, root);
+
+  // Poches chargeurs (lourdes, standards ou bandoulière légère pour flanker)
+  const pouchCount = profile?.lightRig ? 2 : 3;
+  for (let i = 0; i < pouchCount; i++) {
+    const offset = pouchCount === 2 ? (i === 0 ? -0.095 : 0.095) : (i - 1) * 0.125;
+    meshBeveledBox(0.105, profile?.heavyArmor ? 0.165 : 0.145, profile?.heavyArmor ? 0.068 : 0.055, offset, 1.04, -0.175 * widthFactor, armor, root);
   }
-  const beltMesh = new T.Mesh(buildContouredGarment('soldier-belt', 0.04, -0.04, 0.185, 0.185, 0.19, 1.22, 0.84), armorMat);
+  if (profile?.lightRig) {
+    // Bandoulière diagonale tactique sur le torse (réutilise le matériau `armor` pour le batching)
+    const strap = meshBox(0.055, 0.5, 0.025, 0, 1.18, -0.165, armor, root);
+    strap.rotation.z = 0.62;
+  }
+  if (profile?.heavyArmor) {
+    // Collier balistique renforcé autour de la nuque
+    meshBeveledBox(0.26, 0.085, 0.22, 0, 1.41, 0.01, armor, root);
+  }
+
+  const beltMesh = new T.Mesh(buildContouredGarment('soldier-belt', 0.04, -0.04, 0.185 * widthFactor, 0.185 * widthFactor, 0.19 * widthFactor, 1.22, 0.84), armorMat);
   beltMesh.position.set(0, 0.85, 0);
   root.add(beltMesh);
-  meshBeveledBox(0.32, 0.28, 0.13, 0, 1.24, 0.23, armor, root);
-  meshBox(0.08, 0.18, 0.04, -0.26, 1.26, 0.14, armor, root);
-  meshCylinder(0.008, 0.008, 0.22, armor, root, -0.26, 1.44, 0.14, 6);
+
+  // Sac dorsal adapté au rôle (grand sac radio pour anchor, compact pour flanker, standard pour assault)
+  const packW = profile?.heavyArmor ? 0.36 : profile?.lightRig ? 0.25 : 0.32;
+  const packH = profile?.heavyArmor ? 0.36 : profile?.lightRig ? 0.24 : 0.28;
+  const packD = profile?.heavyArmor ? 0.17 : profile?.lightRig ? 0.1 : 0.13;
+  meshBeveledBox(packW, packH, packD, 0, 1.24, 0.23, armor, root);
+  // Radio latérale + antenne fouet
+  meshBox(0.08, 0.18, 0.04, -0.26 * widthFactor, 1.26, 0.14, armor, root);
+  if (profile?.radioAntenna !== false) {
+    const antLen = profile?.heavyArmor ? 0.42 : 0.24;
+    meshCylinder(0.008, 0.008, antLen, armor, root, -0.26 * widthFactor, 1.35 + antLen * 0.5, 0.14, 6);
+  }
+
   // Col, coutures d'épaule, bande de nom et boucle de ceinture.
   meshBox(0.18, 0.035, 0.025, 0, 1.39, -0.145, armor, root);
-  for (const side of [-1, 1]) meshBox(0.018, 0.2, 0.018, side * 0.225, 1.21, -0.01, armor, root);
-  meshBox(0.12, 0.025, 0.012, 0, 1.24, -0.185, teamPatch, root);
-  meshBox(0.055, 0.04, 0.018, 0, 0.86, -0.145, teamPatch, root);
+  for (const side of [-1, 1]) meshBox(0.018, 0.2, 0.018, side * 0.225 * widthFactor, 1.21, -0.01, armor, root);
+  meshBox(0.12, 0.025, 0.012, 0, 1.24, -0.185 * widthFactor, teamPatch, root);
+  meshBox(0.055, 0.04, 0.018, 0, 0.86, -0.145 * widthFactor, teamPatch, root);
 
   // Jambes sculptées (cuisses, genouillères tactiques, genou & cheville articulés, bottes détaillées)
   const leftLeg = new T.Group();
@@ -123,8 +164,8 @@ export function createSoldier(
   let leftFoot: T.Group | undefined;
   let rightFoot: T.Group | undefined;
   for (const [leg, lx, isLeft] of [
-    [leftLeg, -0.13, true],
-    [rightLeg, 0.13, false],
+    [leftLeg, -0.13 * widthFactor, true],
+    [rightLeg, 0.13 * widthFactor, false],
   ] as const) {
     leg.position.set(lx, 0.8, 0);
     const knee = buildSculptedLeg(leg, uniformMat, bootMat, soleMat);
@@ -142,37 +183,52 @@ export function createSoldier(
       meshBox(0.045, 0.19, 0.095, 0.1, -0.12, 0.02, armor, leg);
       meshBox(0.05, 0.03, 0.1, 0.1, -0.03, 0.02, armor, leg);
     }
-    meshBox(0.125, 0.11, 0.09, 0, -0.37, -0.075, armor, leg);
+    meshBox(0.125, profile?.heavyArmor ? 0.135 : 0.11, 0.09, 0, -0.37, -0.075, armor, leg);
     meshBox(0.13, 0.025, 0.025, 0, -0.29, -0.095, armor, leg);
     meshBox(0.15, 0.02, 0.02, 0, -0.26, -0.095, 0x232826, knee);
     root.add(leg);
   }
 
-  // Visage humain complet sous casque tactique ouvert (yeux, nez, oreilles, bouche visibles !)
+  // Visage humain complet sous couvre-chef tactique varié (casque ouvert, casquette ou bonnet)
   head.position.set(0, 1.59, 0);
+  const face = profile?.face;
   buildDetailedHumanHead(head, {
-    skinColor: team === 0 ? 0xc2987c : 0xb3896e,
-    hairColor: 0x26201c,
-    irisColor: team === 0 ? 0x3b6e8c : 0x5c402d,
-    hairStyle: 'buzz',
-    headwear: 'helmet_open',
+    skinColor: face?.skinColor ?? (team === 0 ? 0xc2987c : 0xb3896e),
+    hairColor: face?.hairColor ?? 0x26201c,
+    irisColor: face?.irisColor ?? (team === 0 ? 0x3b6e8c : 0x5c402d),
+    hairStyle: face?.hairStyle ?? 'buzz',
+    headwear: face?.headwear ?? 'helmet_open',
     headwearColor: armor,
-    facialHair: team === 0 ? 'none' : 'stubble',
-    browMood: 'stern',
+    facialHair: face?.facialHair ?? (team === 0 ? 'none' : 'stubble'),
+    glasses: face?.glasses ?? false,
+    browMood: face?.browMood ?? 'stern',
   });
+  // Visière tactique relevée sur le front du casque pour `anchor` et certains `assault`
+  if (profile?.tacticalVisor && (face?.headwear ?? 'helmet_open') === 'helmet_open') {
+    meshBox(0.18, 0.045, 0.05, 0, 0.095, -0.115, armor, head);
+  }
   root.add(head);
 
-  // Bras articulés + gants avec pouce & doigts
+  // Bras articulés + gants avec pouce & doigts + épaulières proportionnées au rôle
   const leftArm = new T.Group();
   const rightArm = new T.Group();
-  leftArm.position.set(-0.29, 1.36, 0);
-  rightArm.position.set(0.29, 1.36, 0);
+  leftArm.position.set(-0.29 * widthFactor, 1.36, 0);
+  rightArm.position.set(0.29 * widthFactor, 1.36, 0);
   buildSculptedArm(leftArm, -1, uniformMat, uniformMat, gloveMat);
   buildSculptedArm(rightArm, 1, uniformMat, uniformMat, gloveMat);
   for (const arm of [leftArm, rightArm]) {
     meshBox(0.105, 0.035, 0.125, 0, -0.255, 0, armor, arm);
-    // Épaulière.
-    meshBox(0.13, 0.04, 0.15, 0, 0.045, 0, armor, arm);
+    // Épaulière renforcée pour `anchor`, profilée pour `flanker`
+    meshBox(
+      profile?.heavyArmor ? 0.16 : 0.13,
+      profile?.heavyArmor ? 0.075 : 0.04,
+      profile?.heavyArmor ? 0.175 : 0.15,
+      0,
+      0.045,
+      0,
+      armor,
+      arm
+    );
   }
   root.add(leftArm, rightArm);
 
@@ -181,7 +237,7 @@ export function createSoldier(
   gun.position.set(0.1, 1.16, -0.23);
   root.add(gun);
 
-  const patch = meshBox(0.015, 0.07, 0.095, team === 0 ? -0.365 : 0.365, 1.25, -0.01, teamPatch, root);
+  const patch = meshBox(0.015, 0.07, 0.095, (team === 0 ? -0.365 : 0.365) * widthFactor, 1.25, -0.01, teamPatch, root);
   patch.castShadow = false;
   meshBox(0.17, 0.045, 0.014, 0, 1.38, 0.29, teamPatch, root);
 
@@ -193,9 +249,12 @@ export function createSoldier(
     }
   });
   root.userData.outfit = outfit;
+  if (profile?.role) root.userData.role = profile.role;
 
   optimizeModel(root);
-  const visual: SoldierVisual = { root, leftLeg, rightLeg, leftKnee, rightKnee, leftFoot, rightFoot, leftArm, rightArm, head, weapon: gun };
+  const heightScale = profile?.heightScale ?? 1;
+  if (heightScale !== 1) root.scale.setScalar(heightScale);
+  const visual: SoldierVisual = { root, leftLeg, rightLeg, leftKnee, rightKnee, leftFoot, rightFoot, leftArm, rightArm, head, weapon: gun, heightScale };
   aimSoldierArms(visual);
   return visual;
 }

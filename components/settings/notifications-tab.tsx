@@ -27,21 +27,20 @@ import { ApiService } from "@/lib/vibe/services/api";
  * PARAMÈTRES DE NOTIFICATIONS (components/settings/notifications-tab.tsx)
  * ============================================================================
  *
- * UN SEUL ÉCRAN, TROIS APPLICATIONS
+ * UN SEUL ÉCRAN, DEUX APPLICATIONS
  *
- * mAI, Vibe et Wakies avaient chacune leurs réglages de notification, dans
- * trois endroits différents. L'utilisateur devait savoir que Vibe avait les
- * siens, ailleurs, sur une autre page — et c'est une knowledge qu'on ne peut
- * pas supposer.
+ * mAI et Vibe avaient chacun leurs réglages de notification, dans deux
+ * endroits différents. L'utilisateur devait savoir que Vibe avait les siens,
+ * ailleurs, sur une autre page — et c'est une knowledge qu'on ne peut pas
+ * supposer.
  *
  * L'écran est donc groupé par application, mais chaque groupe reste le SEUL
  * endroit où sa décision est prise :
  *
  *   - mAI     → `user_notification_prefs` (table de l'hôte) ;
- *   - Vibe    → `user_settings` (table du backend Vibe) ;
- *   - Wakies  → `WakiesSettings` (table de l'hôte).
+ *   - Vibe    → `user_settings` (table du backend Vibe).
  *
- * Les trois enregistrements sont INDÉPENDANTS : un échec Vibe ne doit pas
+ * Les deux enregistrements sont INDÉPENDANTS : un échec Vibe ne doit pas
  * empêcher les préférences mAI d'être enregistrées, sinon une panne du
  * backend social verrouillerait les notifications de l'IA.
  *
@@ -110,9 +109,6 @@ export function NotificationsTab() {
     VIBE_NOTIFICATION_DEFAULTS
   );
 
-  // ── Préférences Wakies ──────────────────────────────────────────────────
-  const [wakiesReplyAlerts, setWakiesReplyAlerts] = useState(true);
-
   const { data: notifPrefsData, mutate: mutateNotifPrefs } = useSWR(
     "/api/notifications/preferences",
     fetcher,
@@ -130,12 +126,6 @@ export function NotificationsTab() {
     },
     { dedupingInterval: 30_000, shouldRetryOnError: false }
   );
-
-  // Les réglages Wakies sont servis par la route de l'hôte.
-  const { data: wakiesSettingsData } = useSWR("/api/wakies/settings", fetcher, {
-    dedupingInterval: 30_000,
-    shouldRetryOnError: false,
-  });
 
   useEffect(() => {
     if (!notifPrefsData) {
@@ -171,13 +161,6 @@ export function NotificationsTab() {
       setVibePrefs(readVibeNotificationPreferences(vibeSettingsData));
     }
   }, [vibeSettingsData]);
-
-  useEffect(() => {
-    const settings = wakiesSettingsData?.settings;
-    if (settings && typeof settings.replyAlertsEnabled === "boolean") {
-      setWakiesReplyAlerts(settings.replyAlertsEnabled);
-    }
-  }, [wakiesSettingsData]);
 
   useEffect(() => {
     if (typeof window !== "undefined" && "Notification" in window) {
@@ -271,11 +254,6 @@ export function NotificationsTab() {
     },
   });
 
-  const enregistrerWakies = useAutosavePreference({
-    endpoint: "/api/wakies/settings",
-    method: "PATCH",
-  });
-
   /** Bascule une préférence mAI. */
   const basculerMai = useCallback(
     (cle: keyof typeof maiPrefs, valeur: boolean) => {
@@ -303,22 +281,6 @@ export function NotificationsTab() {
     [enregistrerVibe, vibePrefs]
   );
 
-  /** Bascule les alertes de réponses terminées de Wakies. */
-  const basculerWakies = useCallback(
-    (valeur: boolean) => {
-      const precedente = wakiesReplyAlerts;
-      setWakiesReplyAlerts(valeur);
-      void enregistrerWakies.save({ replyAlertsEnabled: valeur }, () => {
-        setWakiesReplyAlerts(precedente);
-        void enregistrerWakies.save(
-          { replyAlertsEnabled: precedente },
-          () => {}
-        );
-      });
-    },
-    [enregistrerWakies, wakiesReplyAlerts]
-  );
-
   return (
     <div className="py-6 flex flex-col gap-6 max-w-4xl">
       <div
@@ -335,7 +297,7 @@ export function NotificationsTab() {
             </h3>
             <p className="text-xs text-muted-foreground">
               Gérez l'envoi et la personnalisation de vos notifications, pour
-              mAI, Vibe et Wakies.
+              mAI et Vibe.
             </p>
           </div>
           <div className="flex w-full flex-wrap items-center gap-2 sm:ml-auto sm:w-auto">
@@ -424,7 +386,7 @@ export function NotificationsTab() {
             <span className="text-xs text-muted-foreground">
               Ce réglage active ou coupe les notifications de mAI. Les
               actualités mAI sont activées par défaut. Les notifications de Vibe
-              et de Wakies se règlent plus bas.
+              se règlent plus bas.
             </span>
           </div>
           <input
@@ -610,41 +572,6 @@ export function NotificationsTab() {
               paramètres Vibe
             </a>{" "}
             : ce sont des réglages d'appareil, pas de compte.
-          </p>
-        </div>
-
-        {/* ══════════════════════════════════════════════════════════════ */}
-        {/* GROUPE WAKIES */}
-        {/* ══════════════════════════════════════════════════════════════ */}
-        <div
-          className="flex flex-col gap-3 pt-3 border-t border-border/40 scroll-mt-6"
-          id="notif-wakies"
-        >
-          <div className="flex items-center gap-2">
-            <BotIcon className="size-3.5 text-primary" />
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Wakies
-            </p>
-          </div>
-          <label className="flex items-center justify-between p-2.5 rounded-xl bg-muted/20 border border-border/30 cursor-pointer">
-            <div className="flex flex-col pr-3">
-              <span className="text-sm font-medium text-foreground">
-                Alertes de réponses terminées
-              </span>
-              <span className="text-xs text-muted-foreground">
-                Lorsqu'un de vos Wakies termine une réponse
-              </span>
-            </div>
-            <input
-              checked={wakiesReplyAlerts}
-              className="size-4 shrink-0 accent-primary"
-              onChange={(e) => basculerWakies(e.target.checked)}
-              type="checkbox"
-            />
-          </label>
-          <p className="text-[11px] text-muted-foreground">
-            La sourdine se règle fil par fil, dans l'en-tête de la conversation
-            : c'est une préférence du fil, pas du compte.
           </p>
         </div>
 

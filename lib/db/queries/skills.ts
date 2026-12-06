@@ -1,14 +1,15 @@
 import "server-only";
 import { and, desc, eq } from "drizzle-orm";
 import { type Skill, skill, skillUsage, skillVersion } from "../schema";
-import { getDb } from "./connection";
+import { getDb, getHttpDb } from "./connection";
 
 // ==========================================
 // SKILLS QUERIES
 // ==========================================
 
 export async function getSkillsByUserId({ userId }: { userId: string }) {
-  const database = await getDb();
+  // Lecture HTTP isolée sans pool TCP persistant.
+  const database = getHttpDb();
   return database
     .select()
     .from(skill)
@@ -25,7 +26,8 @@ export async function getSkillByTemplateId({
   userId: string;
   templateId: string;
 }) {
-  const database = await getDb();
+  // Lecture HTTP isolée sans pool TCP persistant.
+  const database = getHttpDb();
   const [result] = await database
     .select()
     .from(skill)
@@ -41,7 +43,8 @@ export async function getSkillById({
   id: string;
   userId?: string;
 }) {
-  const database = await getDb();
+  // Lecture HTTP isolée sans pool TCP persistant.
+  const database = getHttpDb();
   const conditions = [eq(skill.id, id)];
   if (userId) {
     conditions.push(eq(skill.userId, userId));
@@ -58,7 +61,8 @@ export async function getPublicSkillByShareId({
 }: {
   shareId: string;
 }) {
-  const database = await getDb();
+  // Lecture HTTP isolée sans pool TCP persistant.
+  const database = getHttpDb();
   const [result] = await database
     .select()
     .from(skill)

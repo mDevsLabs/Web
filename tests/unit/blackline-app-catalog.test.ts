@@ -12,7 +12,7 @@ import {
 
 /**
  * Le catalogue des applications est la source unique du menu du logo, du
- * sélecteur d'applications du Site et de Wakies, du réglage « Menu favori » et
+ * sélecteur d'applications du Site, du réglage « Menu favori » et
  * de la redirection post-login. L'ajout de Blackline le touche donc partout :
  * une clé oubliée ici produirait une entrée de menu qui mène nulle part, ou un
  * favori persisté que l'interface ne sait pas lire.

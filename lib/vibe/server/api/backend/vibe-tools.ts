@@ -438,7 +438,7 @@ export const MAI_TOOLS_CATALOG: MAICatalogTool[] = [
     sensitive: false,
     slash_command: "/hashtags",
   },
-  // Outils PORTABLES, communs à Chat, Agent et Wakies. Leur exécution vient
+  // Outils PORTABLES, communs à Chat et Agent. Leur exécution vient
   // de `portable-tools.ts` : une seule implémentation par outil, pour que les
   // quatre surfaces répondent pareil au même appel.
   {

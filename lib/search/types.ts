@@ -60,7 +60,6 @@ export const SEARCH_SOURCE_KEYS = [
   "skill",
   "stats",
   "vibe",
-  "wakies",
 ] as const;
 
 export type SearchSourceKey = (typeof SEARCH_SOURCE_KEYS)[number];
@@ -95,20 +94,7 @@ export const SEARCH_SOURCE_LABELS: Record<SearchSourceKey, string> = {
   skill: "Skills",
   stats: "Modèles utilisés",
   vibe: "Vibe (Réseau social)",
-  wakies: "Wakies (Espaces & Agents)",
 };
-
-/**
- * Sources réservées aux forfaits payants.
- *
- * `/api/mcp` et `/api/plugins` répondent `plan_required` à un compte Free. Les
- * interroger quand même coûterait deux 403 pour afficher un vide : la page les
- * retire simplement de ses filtres, sur le même modèle que la barre latérale.
- *
- * `bot` n'en fait plus partie : les bots sont ouverts à tous les forfaits et
- * bornés par quota (`getTierAgentLimit`, 8 en Free), `/api/agents` répond donc 200.
- */
-export const PAID_ONLY_SOURCES: SearchSourceKey[] = ["mcp", "plugin"];
 
 /** Un résultat, quelle que soit sa source. */
 export type SearchHit = {
@@ -175,7 +161,6 @@ export type SourceResult = {
  * d'avance laquelle l'intéresse.
  */
 export type SourceSearchContext = {
-  isPaid: boolean;
   limit: number;
   offset: number;
   /** Identité résolue, pour les sources dont l'accès passe par un projet. */

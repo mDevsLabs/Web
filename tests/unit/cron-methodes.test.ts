@@ -5,21 +5,13 @@ import { describe, expect, it } from "vitest";
 /**
  * Le verbe HTTP du planificateur contre les exportations de la route.
  *
- * Régression : le planificateur appelait `/api/cron/wakies` en `POST`, alors que
- * la route n'exportait que `GET`. Next répond 405, et le planificateur masquait
- * l'échec (`continue-on-error` sur l'étape du workflow, isolation par tick dans
- * le val) : le job restait vert, le tick ne s'exécutait jamais, et les tâches
- * récurrentes ne se déclenchaient plus depuis des centaines de runs sans un seul
- * signal. Le symptôme observable (« la répétition ne marche pas ») avait été
- * attribué à la persistance de l'intervalle, qui était de fait déjà correct.
- *
- * Le planificateur est passé de `.github/workflows/cron-tasks.yml` au val CRON
- * Val Town `cron.ts` : la moitié « accord entre le planificateur et les routes »
- * du test ne change pas, seul l'artefact lu change.
+ * Le planificateur est le val CRON `cron.ts` : il doit appeler chaque route
+ * avec le verbe qu'elle exporte. Un GET sur une route POST reçoit un 405 ;
+ * l'isolation par tick masque l'échec et le tick ne s'exécute jamais.
  *
  * Le test relie les deux artefacts, comme `botid-client-routes.test.ts` relie le
  * client d'instrumentation à ses routes : ni l'un ni l'autre n'est faux seul,
- * c'est leur accord qui porte la vérité — et rien dans le dépôt ne le vérifiait.
+ * c'est leur accord qui porte la vérité.
  */
 
 const ROOT = resolve(import.meta.dirname, "..", "..");
@@ -59,7 +51,6 @@ describe("Cron — le val appelle bien des routes qui l'écoutent", () => {
         "/api/cron/planning",
         "/api/cron/quizzly",
         "/api/cron/vibe",
-        "/api/cron/wakies",
       ])
     );
   });
@@ -108,47 +99,6 @@ describe("Cron — le val appelle bien des routes qui l'écoutent", () => {
     const source = readFileSync(VAL, "utf8");
     expect(source).toMatch(/export\s+async\s+function\s+cronValHandler\s*\(/);
     expect(source).toMatch(/export\s+default\s+async\s+function/);
-  });
-});
-
-describe("Cron — l'identité du tick Wakies est celle du porteur du bail", () => {
-  it("réclame la tâche avec le workerId de l'invocation en cours", () => {
-    const source = readFileSync(
-      resolve(ROOT, "app/api/cron/wakies/route.ts"),
-      "utf8"
-    );
-    // Un workerId fabriqué à la réponse et jamais passé au claim ne fence rien :
-    // c'est exactement ce qui laissait une invocation tuée bloquer la tâche.
-    expect(source).toMatch(/const workerId = `cron-\$\{randomUUID\(\)/);
-    expect(source).toMatch(/claimDueTask\(\s*userId,\s*workerId\s*\)/);
-    expect(source).toMatch(/finishTask\([^)]*workerId/s);
-    expect(source).toMatch(/failTask\([^)]*workerId/s);
-  });
-
-  it("ne laisse pas une finalisation refusée passer inaperçue", () => {
-    const source = readFileSync(
-      resolve(ROOT, "app/api/cron/wakies/route.ts"),
-      "utf8"
-    );
-    expect(source).toContain("perdus");
-    expect(source).toMatch(/const finalise = await finishTask/);
-  });
-});
-
-describe("Cron — le bail survit à la durée maximale de l'invocation", () => {
-  it("est plus long que maxDuration de la route", async () => {
-    const { TACHE_BAIL_MS } = await import("@/lib/wakies/task-lease");
-    const source = readFileSync(
-      resolve(ROOT, "app/api/cron/wakies/route.ts"),
-      "utf8"
-    );
-    const maxDuration = Number(
-      /export const maxDuration = (\d+)/.exec(source)?.[1]
-    );
-    expect(Number.isFinite(maxDuration)).toBe(true);
-    // Un bail plus court que l'exécution autorise la reprise PENDANT qu'elle
-    // tourne : deux appels de modèle pour une même occurrence.
-    expect(TACHE_BAIL_MS).toBeGreaterThan(maxDuration * 1000);
   });
 });
 

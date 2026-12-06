@@ -12,7 +12,7 @@ import { listActiveConnections } from "./repository";
 
 /**
  * Projection sûre des connexions, destinée à l'interface (onglet Plugins, menu
- * `@`, Wakies). Elle ne renvoie jamais un jeton, chiffré ou non.
+ * `@`). Elle ne renvoie jamais un jeton, chiffré ou non.
  */
 
 export type IntegrationStatus = {

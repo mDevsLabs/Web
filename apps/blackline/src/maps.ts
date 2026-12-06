@@ -6,17 +6,59 @@ import {ARENAS} from './maps/catalog.ts';
 import {classicProps} from './maps/classic.ts';
 import {expansionProps} from './maps/expansion.ts';
 import {prop} from './maps/props.ts';
+
 export function createMap(id:MapId):MapData {
- if(id==='blackowl')return getBlackowlCity().map;
- const classic=id==='harbor'||id==='outpost',props=classic?classicProps(id):expansionProps(id),meta=ARENAS[id];
- if(classic){
-  props.push(prop('building',-44,-38,12,12,7,id==='harbor'?0x65716a:0x9c927d,'ANNEXE'),prop('building',44,38,12,12,7,id==='harbor'?0x65716a:0x9c927d,'RELAIS'));
-  for(const side of [-1,1]){for(const z of [-34,-17,0,17,34])props.push(prop('tree',side*53,z,.65,.65,7));for(const z of [-39,39]){props.push(prop('barrier',side*23,z,6,1.2,1.1));props.push(prop('crate',side*8,z,2.5,2.5,1.6));}props.push(prop('container',side*45,-side*15,3.6,11,3.4,0x56665c,'SECTEUR'));}
- }
- for(const b of props.filter(p=>p.kind==='building').slice(0,2)){b.enterable=true;b.solid=false;props.push(...interiorProps(b));}
- props.push(...props.filter(p=>p.kind==='building').flatMap(roofProps));
- const spawnX=classic?34:49,spawnZ=classic?28:37;
- return {id,name:meta.name,subtitle:meta.subtitle,width:meta.width,depth:meta.depth,props,
-  spawns:[[{x:-spawnX,z:spawnZ},{x:-spawnX-4,z:spawnZ-4},{x:-spawnX+3,z:spawnZ+4},{x:-spawnX-3,z:spawnZ+3}],[{x:spawnX,z:-spawnZ},{x:spawnX+4,z:-spawnZ+4},{x:spawnX-3,z:-spawnZ-4},{x:spawnX+3,z:-spawnZ-3}]],
-  objectives:classic?[{x:-21,z:3},{x:0,z:0},{x:21,z:-3}]:id==='forest'?[{x:-24,z:8},{x:0,z:0},{x:24,z:-8}]:[{x:-25,z:3},{x:0,z:0},{x:25,z:-3}]};
+  if(id==='blackowl')return getBlackowlCity().map;
+  const classic=id==='harbor'||id==='outpost';
+  const props=classic?classicProps(id):expansionProps(id);
+  const meta=ARENAS[id];
+
+  if(classic){
+    for(const side of [-1,1]){
+      for(const z of [-60,-40,-20,0,20,40,60])props.push(prop('tree',side*82,z,.78,.78,7.2+(Math.abs(z)%3)*.6));
+      for(const x of [-44,0,44])props.push(prop('tree',x,side*67,.78,.78,6.8));
+      for(const z of [-58,58]){
+        props.push(prop('barrier',side*34,z,6.5,1.2,1.15));
+        props.push(prop('crate',side*12,z,2.6,2.6,1.65));
+      }
+    }
+  }
+
+  // Assigne un identifiant déterministe à chaque bidon explosif pour ClassicDestructibles.
+  let barrelIndex=0;
+  for(const p of props){
+    if(p.kind==='barrel')p.barrelId=`${id}-barrel-${barrelIndex++}`;
+  }
+
+  // Les 4 premiers bâtiments de chaque arène classique sont visitables sur 2 étages.
+  for(const b of props.filter(p=>p.kind==='building').slice(0,4)){
+    b.enterable=true;
+    b.solid=false;
+    props.push(...interiorProps(b));
+  }
+  props.push(...props.filter(p=>p.kind==='building').flatMap(roofProps));
+
+  // 8 points d'apparition par équipe bien espacés pour supporter jusqu'à 20v20 sans chevauchement.
+  const spawnX=classic?50:id==='forest'?56:60;
+  const spawnZ=classic?34:id==='forest'?38:40;
+  const team0=[
+    {x:-spawnX,z:spawnZ},{x:-spawnX-4,z:spawnZ-4},{x:-spawnX+4,z:spawnZ+4},{x:-spawnX-4,z:spawnZ+4},
+    {x:-spawnX+5,z:spawnZ-4},{x:-spawnX-8,z:spawnZ},{x:-spawnX,z:spawnZ+8},{x:-spawnX+8,z:spawnZ},
+  ];
+  const team1=[
+    {x:spawnX,z:-spawnZ},{x:spawnX+4,z:-spawnZ+4},{x:spawnX-4,z:-spawnZ-4},{x:spawnX+4,z:-spawnZ-4},
+    {x:spawnX-5,z:-spawnZ+4},{x:spawnX+8,z:-spawnZ},{x:spawnX,z:-spawnZ-8},{x:spawnX-8,z:-spawnZ},
+  ];
+
+  const objectives=classic
+    ?[{x:-34,z:5},{x:0,z:0},{x:34,z:-5}]
+    :id==='forest'
+      ?[{x:-38,z:11},{x:0,z:0},{x:38,z:-11}]
+      :[{x:-40,z:5},{x:0,z:0},{x:40,z:-5}];
+
+  return {
+    id,name:meta.name,subtitle:meta.subtitle,width:meta.width,depth:meta.depth,props,
+    spawns:[team0,team1],
+    objectives,
+  };
 }

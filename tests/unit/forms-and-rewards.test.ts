@@ -23,18 +23,16 @@ describe("Forms and Rewards — Intégrité des types et récompenses", () => {
   });
 });
 
-describe("Recherche multi-source — Extension aux 5 univers", () => {
-  it("contient les 5 nouvelles sources requises (site, wakies, coder, cli, vibe)", () => {
+describe("Recherche multi-source — Extension aux 4 univers", () => {
+  it("contient les 4 nouvelles sources requises (site, coder, cli, vibe)", () => {
     expect(SEARCH_SOURCE_KEYS).toContain("site");
-    expect(SEARCH_SOURCE_KEYS).toContain("wakies");
     expect(SEARCH_SOURCE_KEYS).toContain("coder");
     expect(SEARCH_SOURCE_KEYS).toContain("cli");
     expect(SEARCH_SOURCE_KEYS).toContain("vibe");
   });
 
-  it("associe un label explicite à chacune des 5 nouvelles sources", () => {
+  it("associe un label explicite à chacune des 4 nouvelles sources", () => {
     expect(SEARCH_SOURCE_LABELS.site).toContain("Site");
-    expect(SEARCH_SOURCE_LABELS.wakies).toContain("Wakies");
     expect(SEARCH_SOURCE_LABELS.coder).toContain("Coder");
     expect(SEARCH_SOURCE_LABELS.cli).toContain("CLI");
     expect(SEARCH_SOURCE_LABELS.vibe).toContain("Vibe");

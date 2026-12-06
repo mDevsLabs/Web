@@ -22,7 +22,7 @@ import {
  *    noir, invisible sur un fond sombre. Il est rendu par **CSS mask +
  *    `currentColor`** (`.integration-logo`, `app/globals.css`), donc il suit le
  *    thème sans variante `dark:` et sans seconde copie du fichier — ce qui le
- *    rend aussi utilisable tel quel dans Wakies, qui n'a pas de thème sombre.
+ *    rend aussi utilisable tel quel dans un conteneur sans thème sombre.
  *
  * Aucun logo n'est inventé : si l'asset manque, on retombe sur l'icône générique
  * d'outil, jamais sur le logo d'un autre service.

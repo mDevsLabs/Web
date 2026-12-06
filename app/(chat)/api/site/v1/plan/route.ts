@@ -13,7 +13,7 @@ import {
 import {
   getMaiSessionToken,
   invalidateMaiUserCache,
-  resolveMaiSession,
+  resolveMaiSessionStrict,
   setMaiSessionToken,
 } from "@/lib/auth/session";
 import { getClientIp } from "@/lib/net/client-ip";
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest): Promise<Response> {
     });
   }
 
-  const session = await resolveMaiSession(token);
+  const session = await resolveMaiSessionStrict(token);
   if (session.status !== "ok") {
     return errorResponse("auth_required", {
       message:

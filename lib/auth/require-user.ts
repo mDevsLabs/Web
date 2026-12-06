@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { MaiUser } from "@/lib/auth/session";
-import { getMaiUser } from "@/lib/auth/session";
+import { getMaiUser, getMaiUserStrict } from "@/lib/auth/session";
 import { ChatbotError } from "@/lib/errors";
 
 // Garde d'authentification seule, sans contrainte de forfait : utilisée par
@@ -11,6 +11,19 @@ export async function requireUser(token?: string): Promise<{
   user: MaiUser;
 } | null> {
   const user = await getMaiUser(token);
+  if (!user) {
+    return null;
+  }
+  return { user, userId: user.id || user.email };
+}
+
+// Garde stricte (vérification Neon / API obligatoire) pour les actions
+// sensibles (profil, mot de passe, changement d'e-mail, forfait).
+export async function requireSensitiveUser(token?: string): Promise<{
+  userId: string;
+  user: MaiUser;
+} | null> {
+  const user = await getMaiUserStrict(token);
   if (!user) {
     return null;
   }

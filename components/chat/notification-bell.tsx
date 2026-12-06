@@ -113,9 +113,6 @@ function NotificationIcon({ type }: { type: string }) {
       return <MessageSquare className="size-4" />;
     case "vibe_follow":
       return <UserPlus className="size-4" />;
-    // Type Wakies : une réponse d'assistant.
-    case "wakies_reply":
-      return <Bot className="size-4" />;
     // Types Quizzly : rappels scolaires, ligues et séries.
     case "quizzly_reminder":
     case "quizzly_league":
@@ -171,9 +168,8 @@ export function NotificationBell() {
    * Notifications groupées par origine, dans un ORDRE FIXE.
    *
    * L'ordre ne dépend pas de l'arrivée des événements : mAI d'abord, puis
-   * Vibe, puis Wakies. Un ordre dépendant des dates ferait bouger les
-   * en-têtes à chaque rafraîchissement — le lecteur ne retrouverait plus
-   * sa section.
+   * Vibe. Un ordre dépendant des dates ferait bouger les en-têtes à chaque
+   * rafraîchissement — le lecteur ne retrouverait plus sa section.
    */
   const groupes = useMemo(() => {
     const parOrigine = new Map<NotificationOrigin, typeof notifications>();
@@ -183,7 +179,7 @@ export function NotificationBell() {
       liste.push(notification);
       parOrigine.set(source, liste);
     }
-    return (["mai", "vibe", "wakies"] as const)
+    return (["mai", "vibe"] as const)
       .filter((source) => origine === "all" || source === origine)
       .map((source) => ({
         notifications: parOrigine.get(source) ?? [],
@@ -469,7 +465,7 @@ export function NotificationBell() {
           </div>
         </div>
 
-        {/* Filtre par application : les trois sources partagent une seule
+        {/* Filtre par application : les deux sources partagent une seule
             cloche, mais l'utilisateur peut n'en vouloir qu'une. */}
         {notifications.length > 0 && (
           <div className="flex items-center gap-1 border-b border-border/40 bg-muted/10 px-2 py-1.5">
@@ -478,11 +474,10 @@ export function NotificationBell() {
                 { id: "all" as const, label: "Tout" },
                 { id: "mai" as const, label: "mAI" },
                 { id: "vibe" as const, label: "Vibe" },
-                { id: "wakies" as const, label: "Wakies" },
               ] as const
             ).map((option) => {
               // « Tout » n'est pas une origine : son compteur est le total
-              // des trois, pas une entrée de la table.
+              // des deux, pas une entrée de la table.
               const nonLues =
                 option.id === "all"
                   ? notifications.filter((n) => !n.isRead).length

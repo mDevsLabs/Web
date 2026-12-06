@@ -58,7 +58,7 @@ export const APP_MENU_ICONS: Record<
 export type AppMenuItemsProps = {
   /**
    * Application courante. `null` = aucune : toutes les entrées restent
-   * cliquables (cas de /wakies, qui n'appartient pas au catalogue).
+   * cliquables (cas d'une route hors catalogue).
    */
   currentApp: AppKey | null;
   /** L'application de bureau est-elle disponible ? */

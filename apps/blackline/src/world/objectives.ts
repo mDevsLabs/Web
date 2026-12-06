@@ -2,6 +2,7 @@ import * as T from 'three';
 import { environmentMaps } from '../render/environment-surfaces.ts';
 import { meshCylinder } from '../render/primitives.ts';
 import { applyTextureAnisotropy } from '../render/texture-filtering.ts';
+import { updateWindUniforms } from '../render/vegetation.ts';
 import { surfaceMaps } from '../surfaces.ts';
 import type { Quality } from '../types.ts';
 import type { World } from '../world.ts';
@@ -13,7 +14,16 @@ export function objective(this:World,x:number,z:number,id:string){
     const beamMat=new T.MeshBasicMaterial({color:0x9cb8ae,transparent:true,opacity:.027,side:T.DoubleSide,depthWrite:false}),beam=new T.Mesh(new T.CylinderGeometry(.6,.6,18,16,1,true),beamMat);beam.position.y=9;root.add(beam);this.owned.push(beamMat);
     this.objectives.push({root,ring,flag,beam});this.root.add(root);const label=this.sign(id,.55,.55,0,3.7,.01,0,0xc9dfbb,0x253c36);root.add(label);
   }
-export function update(this:World,dt:number){this.time+=dt;if(this.water)this.water.uniforms.time.value=this.time;if(this.sky)this.sky.uniforms.time.value=this.time;if(this.dust)this.dust.rotation.y=this.time*.002;for(const flag of [...this.objectives.map(o=>o.flag),...this.sceneryFlags]){const p=flag.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*5+this.time*2.8)*.07*(p.getX(i)+.55));p.needsUpdate=true;}for(const o of this.objectives){o.beam.scale.x=o.beam.scale.z=1+Math.sin(this.time*2)*.06;}}
+export function update(this:World,dt:number){
+  this.time+=dt;
+  const windStrength=this.map.id==='harbor'?.72:this.map.id==='forest'?.58:this.map.id==='outpost'?.65:.45;
+  updateWindUniforms(this.time,Math.cos(this.time*.08)*.82,.57,windStrength);
+  if(this.water)this.water.uniforms.time.value=this.time;
+  if(this.sky)this.sky.uniforms.time.value=this.time;
+  if(this.dust){this.dust.rotation.y=this.time*(this.map.id==='foundry'?.0045:.0025);}
+  for(const flag of [...this.objectives.map(o=>o.flag),...this.sceneryFlags]){const p=flag.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*5+this.time*2.8)*.07*(p.getX(i)+.55));p.needsUpdate=true;}
+  for(const o of this.objectives){o.beam.scale.x=o.beam.scale.z=1+Math.sin(this.time*2)*.06;}
+}
 export function setObjectivesVisible(this:World,v:boolean,active?:number){for(let i=0;i<this.objectives.length;i++)this.objectives[i].root.visible=v&&(active===undefined||active===i);}
 export function setQuality(this:World,quality:Quality){this.details.visible=quality!=='performance';const shared=(['metal','polymer','fabric','camo'] as const).flatMap(k=>Object.values(surfaceMaps(k))).concat(...(['masonry','asphalt','bark','sand'] as const).map(k=>Object.values(environmentMaps(k))));applyTextureAnisotropy([...this.textures,...shared],quality);if(this.dust)(this.dust.material as T.PointsMaterial).opacity=quality==='performance'?.16:.27;}
 export function setObjective(this:World,index:number,owner:number,contested:boolean){const color=contested?0xe6c171:owner===0?0xaacb79:owner===1?0xe68c67:0x9bb4b2;const o=this.objectives[index];for(const m of [o.ring,o.flag,o.beam]){(m.material as T.MeshBasicMaterial).color.setHex(color);}o.ring.rotation.z=this.time*.05;}

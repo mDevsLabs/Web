@@ -26,7 +26,7 @@ interface AppSwitcherProps {
   className?: string;
   /**
    * Application considérée comme courante. `null` = aucune : le menu sert de
-   * portail vers les autres espaces (cas de /wakies, qui n'appartient pas au
+   * portail vers les autres espaces (cas d'une route hors catalogue, qui n'appartient pas au
    * catalogue) et TOUTES les entrées restent cliquables, y compris mAI.
    */
   currentAppOverride?: AppKey | null;

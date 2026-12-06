@@ -35,7 +35,7 @@ describe("Proxy — préfixes autonomes réellement déclarés", () => {
 describe("Proxy — un client sans cookie atteint son endpoint public/autonome", () => {
   it.each([
     "/api/site/v1/status",
-    "/api/cron/wakies",
+    "/api/cron/agent",
     "/api/skills/share/abc123",
     "/api/site/github/stats?repo=mDevsLabs/CLI",
     "/api/site/search/query?q=mai",
@@ -58,7 +58,6 @@ describe("Proxy — l'exemption ne déborde pas sur le privé ni sur v1beta supp
     "/api/SITE/v1/status",
     "/api/site/support/upload",
     "/api/site/ollama/chat",
-    "/api/wakies/tasks",
     "/api/chats",
   ])("%s n'est pas exempté", (pathname) => {
     expect(estPrefixeApiAutonome(pathname)).toBe(false);
@@ -74,8 +73,8 @@ describe("Proxy — basePath du mode démo", () => {
   it("ne retire le basePath que quand il est réellement présent", () => {
     expect(cheminSansBasePath("/demoapi/site", "/demo")).toBe("/demoapi/site");
     expect(cheminSansBasePath("/demo", "/demo")).toBe("/");
-    expect(cheminSansBasePath("/demo/api/cron/wakies", "/demo")).toBe(
-      "/api/cron/wakies"
+    expect(cheminSansBasePath("/demo/api/cron/agent", "/demo")).toBe(
+      "/api/cron/agent"
     );
     expect(cheminSansBasePath("/api/site/v1/status", "")).toBe(
       "/api/site/v1/status"

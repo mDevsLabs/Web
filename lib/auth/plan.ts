@@ -84,10 +84,6 @@ export function isSkillMcpEligible(_tier?: string | null): boolean {
   return true;
 }
 
-export function isWakiesEligible(tier?: string | null): boolean {
-  return isPaidTier(tier);
-}
-
 export function memoryLimitForTier(tier?: string | null): number {
   return getTierMemoryEntries(tier);
 }

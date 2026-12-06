@@ -24,14 +24,14 @@ import { origineConfiance } from "@/lib/security/origine-confiance";
  * LE JEU EST OUVERT À TOUS LES FORFAITS
  *
  * Blackline ne consomme aucun token IA et ne fait appel à aucun service
- * payant : il n'y a donc pas de paywall, contrairement à Wakies ou au mode
+ * payant : il n'y a donc pas de paywall, contrairement au mode
  * Agent. Un compte Free accède à ses réglages comme aux autres.
  *
  * LA MUTATION EST PROTÉGÉE PAR L'ORIGINE
  *
  * L'écriture utilise le cookie de session : une requête cross-site pourrait
  * y écrire des réglages sans que l'utilisateur l'ait demandé. La règle est
- * la même que celle de Wakies (`sec-fetch-site` puis comparaison d'origine).
+ * la même que celle de Vibe (`sec-fetch-site` puis comparaison d'origine).
  *
  * LE SERVEUR FAIT FOI
  *

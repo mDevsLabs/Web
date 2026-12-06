@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import MarkdownIt, { type Token } from "markdown-it";
 import type { Metadata } from "next";
+import { cacheLife, cacheTag } from "next/cache";
 import Link from "next/link";
 import ChangelogView, { type ChangelogVersion } from "./changelog-view";
 
@@ -90,6 +91,10 @@ function parserVersions(markdown: string): ChangelogVersion[] {
 
 export default async function ChangelogPage() {
   "use cache";
+  if (!process.env.VITEST) {
+    cacheLife("hours");
+    cacheTag("changelog");
+  }
   const markdown = await readFile(
     path.join(process.cwd(), "CHANGELOG.md"),
     "utf8"

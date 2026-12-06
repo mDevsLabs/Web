@@ -249,7 +249,7 @@ export function createAgentStream(params: AgentStreamParams) {
       // l'appel suivant.
       let injectedReorientations = 0;
       // La réflexion est réinjectée dans le flux UI, au même titre que Chat et
-      // Wakies. Le collecteur est branché sur le provider par la route.
+      // Le collecteur est branché sur le provider par la route.
       const reasoningWriter = params.reasoningSink
         ? createReasoningChunkWriter(writer, `reasoning-${generateId()}`, {
             onBeforeFirstPush: () => writer.write({ type: "start" }),

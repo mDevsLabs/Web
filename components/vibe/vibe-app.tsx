@@ -59,11 +59,17 @@ import { MobileTabBar } from "@/components/vibe/layout/MobileTabBar";
 import { Sidebar } from "@/components/vibe/layout/Sidebar";
 import { AuthModal } from "@/components/vibe/pages/AuthModal";
 import { useLocation, useNavigate } from "@/components/vibe/router";
+import {
+  DEFAULT_IDLE_DELAY_MS,
+  useIdle,
+  usePageVisible,
+} from "@/hooks/use-idle";
 import { useEconomy } from "@/lib/resources/economy";
 import { AudioPlayerProvider } from "@/lib/vibe/context/AudioPlayerContext";
 import { AuthProvider, useAuth } from "@/lib/vibe/context/AuthContext";
 import { ThemeProvider } from "@/lib/vibe/context/ThemeContext";
 import { VibeSessionBridge } from "@/lib/vibe/context/VibeSession";
+import { useRealtimeConnected } from "@/lib/vibe/hooks/useRealtimeConnected";
 import { useVisualViewport } from "@/lib/vibe/hooks/useVisualViewport";
 import { applyAnimationsAttribute } from "@/lib/vibe/services/animationPrefs";
 import { ApiService } from "@/lib/vibe/services/api";
@@ -231,7 +237,11 @@ function VibeShell({
   // lit les badges d'une page de jeu, et deux boucles concurrentes font
   // saccader le rendu 3D.
   const { isTabHidden, isVeille } = useEconomy();
-  const doitSuspendre = isTabHidden || isVeille;
+  const isVisible = usePageVisible();
+  const isIdle = useIdle(DEFAULT_IDLE_DELAY_MS);
+  const isRealtimeConnected = useRealtimeConnected();
+  const doitSuspendre = isTabHidden || isVeille || !isVisible || isIdle;
+  const wasActiveRef = useRef(!doitSuspendre);
   useEffect(() => {
     if (!isAuthenticated) {
       return;
@@ -239,13 +249,16 @@ function VibeShell({
     if (unreadSeeded.current) {
       // Le layout a déjà posé les compteurs : premier appel API inutile.
       unreadSeeded.current = false;
-    } else {
+    } else if (!wasActiveRef.current && !doitSuspendre) {
+      refreshUnreadCounts();
+    } else if (!doitSuspendre) {
       refreshUnreadCounts();
     }
+    wasActiveRef.current = !doitSuspendre;
 
     const token = ApiService.getToken();
-    // Un onglet caché n'a besoin du flux temps réel de personne : la
-    // connexion est coupée, et rouverte au retour.
+    // Un onglet caché ou inactif n'a besoin du flux temps réel de personne :
+    // la connexion est coupée, et rouverte au retour.
     if (token && !doitSuspendre) {
       RealtimeService.start(token);
     }
@@ -273,10 +286,12 @@ function VibeShell({
     window.addEventListener("vibe:realtime_unread", handleRealtimeUnread);
     window.addEventListener("vibe:realtime", handleRealtime);
     window.addEventListener("vibe:unread_updated", handleUnread);
-    // Le filet de sécurité ne tourne que sur un onglet visible.
-    const interval = doitSuspendre
-      ? undefined
-      : setInterval(refreshUnreadCounts, 300_000);
+    // Filet de sécurité coupé si le flux SSE est connecté, si l'onglet est
+    // masqué ou si l'utilisateur est inactif depuis > 10 min.
+    const interval =
+      doitSuspendre || isRealtimeConnected
+        ? undefined
+        : setInterval(refreshUnreadCounts, 300_000);
     return () => {
       if (interval !== undefined) {
         clearInterval(interval);
@@ -285,7 +300,13 @@ function VibeShell({
       window.removeEventListener("vibe:realtime", handleRealtime);
       window.removeEventListener("vibe:unread_updated", handleUnread);
     };
-  }, [isAuthenticated, doitSuspendre, location.pathname, refreshUnreadCounts]);
+  }, [
+    isAuthenticated,
+    doitSuspendre,
+    isRealtimeConnected,
+    location.pathname,
+    refreshUnreadCounts,
+  ]);
 
   // Déconnexion : coupe le flux temps réel.
   useEffect(() => {

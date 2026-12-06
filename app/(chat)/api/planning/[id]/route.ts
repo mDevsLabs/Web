@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
+import { planifierReveil } from "@/lib/cron/schedule";
 import {
   deleteScheduledMessage,
   getScheduledMessageById,
@@ -165,6 +166,16 @@ export async function PATCH(
     if (!updated) {
       return errorResponse("not_found", {
         message: "Message planifié introuvable ou échec de la mise à jour.",
+      });
+    }
+
+    if (updated.status === "pending" && updated.scheduledAt) {
+      const nextDate = new Date(updated.scheduledAt);
+      await planifierReveil({
+        deduplicationId: `planning-${updated.id}-${nextDate.getTime()}`,
+        echeance: nextDate,
+        payload: { scheduledMessageId: updated.id },
+        route: "/api/cron/planning",
       });
     }
 

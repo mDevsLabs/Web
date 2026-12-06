@@ -19,7 +19,7 @@ import {
   XCircleIcon,
 } from "@mdevs/icons";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { BotGlyph } from "@/components/agents/bot-avatar";
@@ -39,6 +39,11 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  DEFAULT_IDLE_DELAY_MS,
+  useIdle,
+  usePageVisible,
+} from "@/hooks/use-idle";
 import { normalizeModelDisplayName } from "@/lib/ai/models";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
 import type { Agent, ScheduledMessage } from "@/lib/db/schema";
@@ -67,6 +72,9 @@ export function PlanningClient({
   const [executingId, setExecutingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [isTriggeringDue, setIsTriggeringDue] = useState(false);
+  const isVisible = usePageVisible();
+  const isIdle = useIdle(DEFAULT_IDLE_DELAY_MS);
+  const canPoll = isVisible && !isIdle;
 
   const {
     data: schedules,
@@ -80,24 +88,30 @@ export function PlanningClient({
         filterStatus === "all"
           ? initialSchedules
           : initialSchedules.filter((item) => item.status === filterStatus),
-      refreshInterval: 900_000,
+      refreshInterval: canPoll ? 900_000 : 0,
+      revalidateOnFocus: false,
     }
   );
 
   // Liste dédiée des exécutions EN ATTENTE : les alertes « avant exécution »
   // et le compte à rebours ne doivent pas dépendre du filtre d'affichage de
   // la page. Clé distincte, donc pas de collision avec la liste filtrée.
-  const { data: pendingSchedules } = useSWR<ScheduledMessage[]>(
-    "/api/planning?status=pending",
-    fetcher,
-    {
-      fallbackData: initialSchedules.filter(
-        (item) => item.status === "pending"
-      ),
-      refreshInterval: 900_000,
-      revalidateOnFocus: false,
+  const { data: pendingSchedules, mutate: mutatePending } = useSWR<
+    ScheduledMessage[]
+  >("/api/planning?status=pending", fetcher, {
+    fallbackData: initialSchedules.filter((item) => item.status === "pending"),
+    refreshInterval: canPoll ? 900_000 : 0,
+    revalidateOnFocus: false,
+  });
+
+  const wasActiveRef = useRef(canPoll);
+  useEffect(() => {
+    if (!wasActiveRef.current && canPoll) {
+      void mutate();
+      void mutatePending();
     }
-  );
+    wasActiveRef.current = canPoll;
+  }, [canPoll, mutate, mutatePending]);
 
   const dueItems = (schedules || []).filter(
     (item) =>

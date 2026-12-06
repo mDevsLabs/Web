@@ -37,6 +37,17 @@ export type PersistGeneratedImageResult =
   | { ok: true; url: string }
   | { ok: false; reason: "empty" | "no_storage" | "upload_failed" };
 
+// Nombre de tentatives d'envoi vers le stockage objet avant abandon.
+// Une image générée est payante (quota) : on retente brièvement un échec
+// transitoire (bucket indisponible, réseau) plutôt que de basculer sur une
+// URL signée qui expirerait.
+const UPLOAD_ATTEMPTS = 3;
+const UPLOAD_RETRY_DELAY_MS = 250;
+
+function pause(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 /**
  * Dépose les octets d'une image générée et renvoie son URL publique.
  *
@@ -64,15 +75,21 @@ export async function persistGeneratedImage(params: {
   const node = selectStorageNode(params.userId);
   const key = `generations/${params.userId}/${randomUUID()}.${extension}`;
 
-  const result = await uploadWithFallback(node, key, params.buffer, {
-    acl: "public-read",
-    contentDisposition: "inline",
-    contentType,
-  });
-
-  if (!result.success) {
-    return { ok: false, reason: "upload_failed" };
+  // Reprise bornée : un échec transitoire ne doit pas faire perdre une image
+  // déjà payée. Chaque tentative réutilise la même clé (idempotente).
+  for (let attempt = 1; attempt <= UPLOAD_ATTEMPTS; attempt += 1) {
+    const result = await uploadWithFallback(node, key, params.buffer, {
+      acl: "public-read",
+      contentDisposition: "inline",
+      contentType,
+    });
+    if (result.success) {
+      return { ok: true, url: result.publicUrl };
+    }
+    if (attempt < UPLOAD_ATTEMPTS) {
+      await pause(UPLOAD_RETRY_DELAY_MS * attempt);
+    }
   }
 
-  return { ok: true, url: result.publicUrl };
+  return { ok: false, reason: "upload_failed" };
 }

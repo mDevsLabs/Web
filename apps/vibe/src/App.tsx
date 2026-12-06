@@ -161,9 +161,63 @@ function VibeApp() {
     window.addEventListener('vibe:realtime_unread', handleRealtimeUnread);
     window.addEventListener('vibe:realtime', handleRealtime);
     window.addEventListener('vibe:unread_updated', handleUnread);
-    const interval = setInterval(refreshUnreadCounts, 60000);
+
+    const IDLE_LIMIT_MS = 600_000;
+    let lastActivityAt = Date.now();
+    let lastThrottleAt = 0;
+    let wasPaused = document.hidden;
+
+    const onActivity = () => {
+      const now = Date.now();
+      if (now - lastThrottleAt < 1000) return;
+      lastThrottleAt = now;
+      const idleBefore = now - lastActivityAt >= IDLE_LIMIT_MS;
+      lastActivityAt = now;
+      if (idleBefore && !document.hidden) {
+        refreshUnreadCounts();
+      }
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        wasPaused = true;
+        return;
+      }
+      if (wasPaused) {
+        wasPaused = false;
+        refreshUnreadCounts();
+      }
+    };
+
+    const activityEvents: Array<keyof WindowEventMap> = [
+      'mousemove',
+      'keydown',
+      'scroll',
+      'touchstart',
+    ];
+    for (const ev of activityEvents) {
+      window.addEventListener(ev, onActivity, { passive: true });
+    }
+    document.addEventListener('visibilitychange', onVisibility);
+
+    // Filet de sécurité coupé quand l'onglet est masqué, l'utilisateur inactif
+    // (> 10 min) ou que RealtimeService est déjà connecté.
+    const interval = setInterval(() => {
+      if (
+        document.hidden ||
+        Date.now() - lastActivityAt >= IDLE_LIMIT_MS ||
+        RealtimeService.isConnected
+      ) {
+        return;
+      }
+      refreshUnreadCounts();
+    }, 60_000);
     return () => {
       clearInterval(interval);
+      for (const ev of activityEvents) {
+        window.removeEventListener(ev, onActivity);
+      }
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('vibe:realtime_unread', handleRealtimeUnread);
       window.removeEventListener('vibe:realtime', handleRealtime);
       window.removeEventListener('vibe:unread_updated', handleUnread);

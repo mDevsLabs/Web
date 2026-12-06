@@ -4,7 +4,6 @@ import {
   getMemoizedCapabilities,
   resetCapabilitiesCache,
 } from "@/lib/ai/registry/capabilities";
-import { resolveWakieCatalogModel } from "@/lib/wakies/model";
 import { MAI_MODEL_TRAITS, resolveMaiModelTraits } from "@/mai-identity";
 
 describe("traits des alias mAI-2", () => {
@@ -53,29 +52,5 @@ describe("traits des alias mAI-2", () => {
     expect(capabilities.vision).toBe(true);
     expect(capabilities.image).toBe(true);
     expect(capabilities.file).toBe(true);
-  });
-});
-
-describe("modèle par défaut d'un Wakie", () => {
-  const models = [
-    { id: "gemini/gemini-3.8-flash" },
-    { id: "mai-2" },
-    { id: "mai-2-mini" },
-  ];
-
-  it("suit la préférence de l'hôte quand aucun choix explicite n'existe", () => {
-    expect(resolveWakieCatalogModel(models, null, null, "mai-2")).toBe("mai-2");
-  });
-
-  it("un choix de conversation prime sur la préférence", () => {
-    expect(resolveWakieCatalogModel(models, "mai-2-mini", null, "mai-2")).toBe(
-      "mai-2-mini"
-    );
-  });
-
-  it("ignore une préférence absente du catalogue", () => {
-    expect(resolveWakieCatalogModel(models, null, null, "modele/retire")).toBe(
-      "mai-2-mini"
-    );
   });
 });

@@ -2,7 +2,7 @@
  * Formatage unifié des erreurs techniques et fournisseurs IA côté client et serveur.
  *
  * Ce module est volontairement universel (aucun import `server-only`) afin d'être
- * partagé entre les flux serveur (Chat, Agent, Vibe, Wakies, Coach Quizzly) et
+ * partagé entre les flux serveur (Chat, Agent, Vibe, Coach Quizzly) et
  * les composants clients qui affichent les erreurs à l'utilisateur.
  *
  * Règle produit :
@@ -191,7 +191,7 @@ export function formatStreamProviderError(error?: unknown): string {
 
 /**
  * Formate toute erreur reçue par une route ou une interface IA (Chat, Agent,
- * mAI dans Vibe, Wakies, Coach dans Quizzly) :
+ * mAI dans Vibe, Coach dans Quizzly) :
  * - préserve les messages métier actionnables ;
  * - unifie toutes les pannes techniques/serveur/fournisseur sur
  *   « Nos serveurs rencontrent des difficultés ».

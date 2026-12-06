@@ -60,10 +60,18 @@ export type BuildingArchetype =
   | 'lake_boathouse'
   | 'zoo_pavilion'
   | 'observation_tower';
+export type ClassicBuildingStyle =
+  | 'warehouse'
+  | 'tower'
+  | 'bunker'
+  | 'hangar'
+  | 'cabin'
+  | 'forge'
+  | 'depot';
 export type Vec2 = { x: number; z: number };
 export type Vec3 = Vec2 & { y: number };
-export type Box = { x: number; z: number; w: number; d: number; h: number; y?: number; kind?: string; solid?:boolean; rotY?: number; obb?: boolean; passBullets?: boolean; topWalkable?: boolean; noVault?: boolean; dynamic?: boolean; glassId?: string };
-export type Prop = Box & { kind: string; color?: number; label?: string; enterable?:boolean; collisionOnly?:boolean; district?: DistrictId; archetype?: BuildingArchetype; buildingId?: string };
+export type Box = { x: number; z: number; w: number; d: number; h: number; y?: number; kind?: string; solid?:boolean; rotY?: number; obb?: boolean; passBullets?: boolean; topWalkable?: boolean; noVault?: boolean; dynamic?: boolean; glassId?: string; barrelId?: string };
+export type Prop = Box & { kind: string; color?: number; label?: string; enterable?:boolean; collisionOnly?:boolean; district?: DistrictId; archetype?: BuildingArchetype; buildingId?: string; style?: ClassicBuildingStyle; destructible?: boolean; hp?: number };
 export type Objective = Vec2 & { id: string; owner: Team | -1; progress: number; contested: boolean };
 export interface MapData {
   id: MapId; name: string; subtitle: string; width: number; depth: number;

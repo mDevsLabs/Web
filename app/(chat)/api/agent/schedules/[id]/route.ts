@@ -5,6 +5,7 @@ import { resolveOnceDueAt } from "@/lib/agent/scheduler/once";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
 import { enforceChatRateLimit } from "@/lib/chat/auth";
+import { planifierReveil } from "@/lib/cron/schedule";
 import {
   getAgentScheduleById,
   listOccurrencesByScheduleId,
@@ -123,5 +124,14 @@ export async function PATCH(
   }
 
   const updated = await getAgentScheduleById({ id, userId });
+  if (updated && updated.status === "active" && updated.nextDueAt) {
+    const dueDate = new Date(updated.nextDueAt);
+    await planifierReveil({
+      deduplicationId: `agent-${updated.id}-${dueDate.getTime()}`,
+      echeance: dueDate,
+      payload: { scheduleId: updated.id },
+      route: "/api/cron/agent",
+    });
+  }
   return Response.json({ schedule: updated });
 }

@@ -29,7 +29,7 @@ describe("Page Tarifs (/site/pricing) et espace Mon compte (/site/account)", () 
     expect(pricingSource).toContain("Stockage Cloud");
     expect(pricingSource).toContain("Quota Images");
     expect(pricingSource).toContain("Quota Audio (TTS)");
-    expect(pricingSource).toContain("Plugins & MCP");
+    expect(pricingSource).toContain("Plugins &amp; MCP");
     expect(pricingSource).toContain("Agents");
     expect(pricingSource).toContain("Vibe");
     expect(pricingSource).toContain(
@@ -42,6 +42,31 @@ describe("Page Tarifs (/site/pricing) et espace Mon compte (/site/account)", () 
     expect(pricingSource).toContain("DowngradeFreeDialog");
     expect(pricingSource).toContain("UpgradeCelebration");
     expect(pricingSource).not.toContain("#upgrade-code");
+  });
+
+  it("présente Plugins & MCP comme inclus dans tous les forfaits", () => {
+    expect(pricingSource).toContain(
+      'pluginsMCP: "Inclus pour tous les forfaits"'
+    );
+    const plansBlock = pricingSource.slice(
+      pricingSource.indexOf("const PLANS"),
+      pricingSource.indexOf("function PricingContent")
+    );
+    const paidSection = plansBlock.slice(plansBlock.indexOf('id: "plus"'));
+    expect(paidSection).not.toContain("pluginsMCP");
+
+    const publicPricingSource = readRepoFile("apps/site/app/pricing/page.tsx");
+    expect(publicPricingSource).toContain(
+      'pluginsMCP: "Inclus pour tous les forfaits"'
+    );
+    const publicPlansBlock = publicPricingSource.slice(
+      publicPricingSource.indexOf("const PLANS"),
+      publicPricingSource.indexOf("function PricingContent")
+    );
+    const publicPaidSection = publicPlansBlock.slice(
+      publicPlansBlock.indexOf('id: "plus"')
+    );
+    expect(publicPaidSection).not.toContain("pluginsMCP");
   });
 
   it("supprime les sections Code d'Upgrade et Réinitialisations de /site/account et de sa navigation", () => {

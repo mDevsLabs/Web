@@ -127,7 +127,7 @@ export async function createNotification(data: {
   try {
     const prefs = await getUserNotificationPrefs(data.userId);
     // Le gate `enabled` ne s'applique PAS aux notifications RÉPLIQUÉES.
-    // Une notification Vibe ou Wakies a déjà été décidée par sa source :
+    // Une notification Vibe a déjà été décidée par sa source :
     // la rejuger par le réglage global de mAI la ferait disparaître alors
     // que l'utilisateur l'a demandée dans l'application d'origine. Seules
     // les notifications natives de mAI obéissent à `prefs.enabled`.
@@ -157,7 +157,7 @@ export async function createNotification(data: {
       project_member_joined: prefs.projectCreated,
       quota_warning: (prefs as any).quotaWarning ?? true,
     };
-    // Les types répliqués (Vibe, Wakies) ne sont pas dans la table : leur
+    // Les types répliqués (Vibe) ne sont pas dans la table : leur
     // décision a été prise à la source. `undefined` ne doit donc pas être
     // lu comme « à vérifier ».
     const decision = gate[data.type];
@@ -406,41 +406,6 @@ export async function getNotificationBySource({
     )
     .limit(1);
   return row ?? null;
-}
-
-/**
- * Dernier `seq` Wakies déjà répliqué pour un compte.
- *
- * C'est la borne du tick : sans elle, chaque tick relirait tout
- * l'historique des alertes. Le `seq` est un entier, donc la borne se lit
- * comme un nombre — jamais comme une date, qui n'est pas monotone.
- */
-export async function getMaxReplicatedWakiesSeq(
-  userId: string
-): Promise<number> {
-  const db = await dbReady();
-  const { notification } = await import("../schema");
-  // `sourceId` est un TEXTE, donc `max()` comparerait lexicographiquement :
-  // "9" serait greater que "10", et la borne du tick serait fausse.
-  //
-  // Le cast ne s'applique qu'aux chaînes ENTIÈRES : un `sourceId` qui ne
-  // l'est pas (une notification native de mAI, par exemple) est simplement
-  // ignoré, sans faire échouer la requête entière.
-  const [row] = await db
-    .select({
-      maxSeq: sql<string | null>`max(
-        case when ${notification.sourceId} ~ '^[0-9]+$'
-          then ${notification.sourceId}::bigint
-          else null
-        end
-      )`,
-    })
-    .from(notification)
-    .where(
-      and(eq(notification.userId, userId), eq(notification.origin, "wakies"))
-    );
-  const valeur = Number(row?.maxSeq ?? 0);
-  return Number.isFinite(valeur) ? valeur : 0;
 }
 
 export async function deleteAllNotifications(userId: string) {

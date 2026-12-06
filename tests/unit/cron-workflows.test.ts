@@ -10,7 +10,6 @@ describe("CRON & Workflows GitHub Actions", () => {
     "cron-master.yml",
     "cron-agent.yml",
     "cron-planning.yml",
-    "cron-wakies.yml",
     "cron-vibe.yml",
     "cron-notifications.yml",
     "cron-quizzly.yml",
@@ -30,14 +29,7 @@ describe("CRON & Workflows GitHub Actions", () => {
     const scriptPath = join(root, "scripts", "cron", "run-tick.mjs");
     expect(existsSync(scriptPath)).toBe(true);
     const content = readFileSync(scriptPath, "utf8");
-    const ticks = [
-      "agent",
-      "planning",
-      "wakies",
-      "vibe",
-      "notifications",
-      "quizzly",
-    ];
+    const ticks = ["agent", "planning", "vibe", "notifications", "quizzly"];
     for (const tick of ticks) {
       expect(content).toContain(tick);
       expect(content).toContain(`/api/cron/${tick}`);

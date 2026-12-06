@@ -97,6 +97,7 @@ export type SearchHistoryListItem = {
   id: string;
   pinned: boolean;
   query: string;
+  resultsCount: number;
   title: string | null;
 };
 
@@ -126,6 +127,7 @@ export async function getSearchHistoryPage(params: {
         id: maiSearchQuery.id,
         pinned: maiSearchQuery.pinned,
         query: maiSearchQuery.query,
+        resultsCount: maiSearchQuery.resultsCount,
         title: maiSearchQuery.title,
       })
       .from(maiSearchQuery)

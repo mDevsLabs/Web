@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cacheLife, cacheTag } from "next/cache";
 import {
   INSTABOX_FOURNISSEUR,
   isInstaboxFamilyModelId,
@@ -12,7 +13,7 @@ import {
 } from "@/lib/ai/instabox-models";
 import { isPaidTier } from "@/lib/auth/plan";
 import { getMaiUser } from "@/lib/auth/session";
-import { dbReady, getRawClient } from "@/lib/db/queries/connection";
+import { getHttpSql } from "@/lib/db/queries/connection";
 import {
   effectiveModel,
   getModelCatalog,
@@ -151,21 +152,13 @@ function filterChatModelsByAccess(
       );
 }
 
-async function readNeonChatCatalog(): Promise<{
-  models: ChatModel[];
-  sql: SqlClient;
-} | null> {
-  if (!process.env.DATABASE_URL?.trim()) {
+async function loadPublicChatCatalogFromNeon(): Promise<ChatModel[] | null> {
+  if (!(process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim())) {
     return null;
   }
 
   try {
-    await dbReady();
-    const raw = getRawClient();
-    if (!raw) {
-      return null;
-    }
-    const sql = raw as unknown as SqlClient;
+    const sql = getHttpSql() as unknown as SqlClient;
     const [catalog, liveInstabox] = await Promise.all([
       getModelCatalog(sql),
       resolveLiveInstaboxChatModels().catch(() => null),
@@ -221,10 +214,24 @@ async function readNeonChatCatalog(): Promise<{
       combined.push(model);
     }
 
-    return combined.length > 0 ? { models: combined, sql } : null;
+    return combined.length > 0 ? combined : null;
   } catch {
     return null;
   }
+}
+
+/**
+ * Catalogue public des modèles chat mis en cache multi-instances via Next
+ * `"use cache"` (profil `hours`, étiquette `models`). Le filtrage par forfait
+ * utilisateur est appliqué séparément hors du cache.
+ */
+export async function getCachedChatCatalog(): Promise<ChatModel[] | null> {
+  "use cache";
+  if (!process.env.VITEST) {
+    cacheLife("hours");
+    cacheTag("models");
+  }
+  return loadPublicChatCatalogFromNeon();
 }
 
 export async function buildCatalogModelsFromStored(
@@ -259,17 +266,14 @@ export async function fetchUserModels(
 ): Promise<ChatModel[]> {
   try {
     const [neonCatalog, user] = await Promise.all([
-      readNeonChatCatalog(),
+      getCachedChatCatalog(),
       userOverride === undefined
         ? getMaiUser().catch(() => null)
         : Promise.resolve(userOverride),
     ]);
 
     if (neonCatalog) {
-      return filterChatModelsByAccess(
-        neonCatalog.models,
-        isPaidTier(user?.tier)
-      );
+      return filterChatModelsByAccess(neonCatalog, isPaidTier(user?.tier));
     }
 
     const liveInstabox = await resolveLiveInstaboxChatModels().catch(
@@ -306,21 +310,22 @@ export async function fetchModelsForUser(params: {
   userId: string;
 }): Promise<ChatModel[]> {
   try {
-    const neonCatalog = await readNeonChatCatalog();
+    const neonCatalog = await getCachedChatCatalog();
     if (!neonCatalog) {
       return FALLBACK_MODELS;
     }
 
     let tier: string | null = null;
     if (params.userId?.trim()) {
+      const sql = getHttpSql() as unknown as SqlClient;
       const rows =
-        await neonCatalog.sql`SELECT tier FROM users WHERE id::text = ${params.userId}::text OR email = ${params.userId}::text OR username = ${params.userId}::text LIMIT 1`.catch(
+        await sql`SELECT tier FROM users WHERE id::text = ${params.userId}::text OR email = ${params.userId}::text OR username = ${params.userId}::text LIMIT 1`.catch(
           () => []
         );
       tier = typeof rows[0]?.tier === "string" ? rows[0].tier : null;
     }
 
-    return filterChatModelsByAccess(neonCatalog.models, isPaidTier(tier));
+    return filterChatModelsByAccess(neonCatalog, isPaidTier(tier));
   } catch (err) {
     console.error("Erreur fetchModelsForUser:", err);
     return FALLBACK_MODELS;

@@ -7,7 +7,7 @@
  * Pendant la session, le choix local reste maître (aucun re-render ne doit
  * ramener un thème serveur périmé au milieu d'un réglage) ; au chargement,
  * c'est le compte qui tranche : un utilisateur qui a choisi « sombre » sur un
- * autre appareil le retrouve ici. Site et Wakies suivent ensuite sans code
+ * autre appareil le retrouve ici. Site  suivent ensuite sans code
  * supplémentaire, puisqu'ils lisent la classe `dark` posée par next-themes sur
  * `<html>`.
  */

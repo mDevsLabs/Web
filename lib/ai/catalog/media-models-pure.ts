@@ -109,53 +109,73 @@ function readStringArray(value: unknown): string[] {
   return out;
 }
 
+const GENERIC_IMAGE_PROVIDERS = new Set([
+  "cometapi",
+  "custom",
+  "default",
+  "inconnu",
+  "openrouter",
+  "system",
+  "unknown",
+]);
+
 export function inferImageModelProvider(
   modelId: string,
   rawProvider: string
 ): string {
+  const lowerId = modelId.trim().toLowerCase();
+  const shortId = lowerId.includes("/")
+    ? lowerId.split("/").slice(1).join("/")
+    : lowerId;
+
+  // Tous les modèles d'images Flux (même exposés via des canaux `custom`,
+  // `cometapi` ou `replicate`) proviennent de Black Forest Labs.
+  if (
+    lowerId.startsWith("black-forest-labs/") ||
+    lowerId.includes("flux") ||
+    shortId.startsWith("flux")
+  ) {
+    return "black-forest-labs";
+  }
+
   const cleanedProvider = rawProvider.trim().toLowerCase();
   if (
     cleanedProvider &&
-    cleanedProvider !== "cometapi" &&
-    cleanedProvider !== "openrouter" &&
-    cleanedProvider !== "inconnu" &&
-    cleanedProvider !== "unknown" &&
-    cleanedProvider !== modelId.toLowerCase()
+    !GENERIC_IMAGE_PROVIDERS.has(cleanedProvider) &&
+    cleanedProvider !== lowerId
   ) {
     return rawProvider.trim();
   }
 
-  const lowerId = modelId.trim().toLowerCase();
   if (lowerId.includes("/")) {
     const prefix = lowerId.split("/")[0];
-    if (prefix && prefix !== "cometapi" && prefix !== "openrouter") {
+    if (prefix && !GENERIC_IMAGE_PROVIDERS.has(prefix)) {
       return prefix;
     }
   }
 
-  if (lowerId.includes("flux")) return "black-forest-labs";
-  if (lowerId.startsWith("dall-e") || lowerId.startsWith("gpt-image"))
+  if (shortId.startsWith("dall-e") || shortId.startsWith("gpt-image"))
     return "openai";
   if (
-    lowerId.includes("stable-diffusion") ||
-    lowerId.startsWith("sdxl") ||
-    lowerId.startsWith("sd3") ||
-    lowerId.startsWith("sd-")
+    shortId.includes("stable-diffusion") ||
+    shortId.startsWith("sdxl") ||
+    shortId.startsWith("sd3") ||
+    shortId.startsWith("sd-")
   ) {
     return "stability-ai";
   }
-  if (lowerId.includes("midjourney") || lowerId.startsWith("mj-"))
+  if (shortId.includes("midjourney") || shortId.startsWith("mj-"))
     return "midjourney";
-  if (lowerId.includes("recraft")) return "recraft-ai";
-  if (lowerId.includes("ideogram")) return "ideogram-ai";
-  if (lowerId.includes("imagen") || lowerId.includes("gemini")) return "google";
-  if (lowerId.includes("photon") || lowerId.includes("luma")) return "luma";
-  if (lowerId.includes("seedream") || lowerId.includes("doubao"))
+  if (shortId.includes("recraft")) return "recraft-ai";
+  if (shortId.includes("ideogram")) return "ideogram-ai";
+  if (shortId.includes("imagen") || shortId.includes("gemini")) return "google";
+  if (shortId.includes("photon") || shortId.includes("luma")) return "luma";
+  if (shortId.includes("seedream") || shortId.includes("doubao"))
     return "bytedance";
-  if (lowerId.includes("kling") || lowerId.includes("kolors"))
+  if (shortId.includes("kling") || shortId.includes("kolors"))
     return "kwaipilot";
-  if (lowerId.includes("hunyuan")) return "tencent";
-  if (lowerId.includes("qwen") || lowerId.includes("wan")) return "qwen";
+  if (shortId.includes("hunyuan")) return "tencent";
+  if (shortId.includes("qwen") || shortId.includes("wan")) return "qwen";
 
   return rawProvider.trim() || "mai";
 }

@@ -9,6 +9,7 @@ import { resolveOnceDueAt } from "@/lib/agent/scheduler/once";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
 import { authenticateChatRequest, enforceChatRateLimit } from "@/lib/chat/auth";
+import { planifierReveil } from "@/lib/cron/schedule";
 import {
   createAgentSchedule,
   listAgentSchedules,
@@ -131,6 +132,16 @@ export async function POST(request: Request) {
   // PAS un run. run_started est émis par le runtime quand un vrai run
   // démarre — un événement avec runId = schedule.id fabriquait des
   // notifications mensongères (lien vers un run qui n'existe pas).
+
+  if (schedule.status === "active" && schedule.nextDueAt) {
+    const dueDate = new Date(schedule.nextDueAt);
+    await planifierReveil({
+      deduplicationId: `agent-${schedule.id}-${dueDate.getTime()}`,
+      echeance: dueDate,
+      payload: { scheduleId: schedule.id },
+      route: "/api/cron/agent",
+    });
+  }
 
   return Response.json({ schedule }, { status: 201 });
 }

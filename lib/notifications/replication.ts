@@ -8,7 +8,7 @@ import "server-only";
  * POURQUOI UN TICK
  *
  * La table `Notification` de l'hôte est l'unique source de vérité de l'état
- * lu/non lu (migration 0063). Les notifications Vibe et Wakies y sont donc
+ * lu/non lu (migration 0063). Les notifications Vibe y sont donc
  * RÉPLIQUÉES — mais pas par la Cloche, qui ne fait QUE lire.
  *
  * La réplication est faite par un TICK, pas par le navigateur : une page
@@ -19,11 +19,10 @@ import "server-only";
  *
  * ── Ce que ce module NE FAIT PAS ──────────────────────────────────────────
  *
- * Il n'écrit JAMAIS dans les tables de Vibe ni de Wakies. Vibe appartient au
- * backend Val Town (qui fait du DDL à la volée) et Wakies a ses propres
- * tables : la politique de l'hôte est « lecture seule sur les tables
- * d'autrui ». Ce module LIT les sources et ÉCRIT dans la table de l'hôte,
- * rien d'autre.
+ * Il n'écrit JAMAIS dans les tables de Vibe. Vibe appartient au backend Val
+ * Town (qui fait du DDL à la volée) : la politique de l'hôte est « lecture
+ * seule sur les tables d'autrui ». Ce module LIT la source et ÉCRIT dans la
+ * table de l'hôte, rien d'autre.
  *
  * ── Le problème d'identité ────────────────────────────────────────────────
  *
@@ -38,7 +37,6 @@ import "server-only";
  */
 
 import {
-  getMaxReplicatedWakiesSeq,
   type replicateNotification,
   replicateNotificationsBatch,
 } from "@/lib/db/queries/notifications";
@@ -46,7 +44,6 @@ import { resolveUserIdByEmail } from "@/lib/db/users";
 import type { NotificationType } from "@/lib/notifications/types";
 import { vibeSql } from "@/lib/vibe/server/db";
 import { isoDeep } from "@/lib/vibe/server/shape";
-import { listWakieNotifications } from "@/lib/wakies/queries";
 
 // ─────────────────────────────────────────────
 // Vibe
@@ -240,48 +237,4 @@ export async function listVibeRecipients(): Promise<string[]> {
   } catch {
     return [];
   }
-}
-
-// ─────────────────────────────────────────────
-// Wakies
-// ─────────────────────────────────────────────
-
-/**
- * Réplique les alertes Wakies d'un compte.
- *
- * Les alertes Wakies sont écrites dans `WakiesNotification` à la fin d'un
- * tour terminé. Le `seq` est le curseur monotone : il sert d'identifiant
- * source, et il permet de ne traiter que ce qui suit le dernier `seq`
- * déjà répliqué — un tick ne relit donc jamais l'historique.
- */
-export async function replicateWakiesNotifications(
-  userId: string
-): Promise<number> {
-  const dernierSeq = await getMaxReplicatedWakiesSeq(userId).catch(() => 0);
-  const evenements = await listWakieNotifications(userId, dernierSeq).catch(
-    () => []
-  );
-  if (!Array.isArray(evenements) || evenements.length === 0) {
-    return 0;
-  }
-
-  const items = evenements.map((evenement) => ({
-    body: evenement.preview ?? null,
-    link: "/wakies",
-    origin: "wakies" as const,
-    sourceId: String(evenement.seq),
-    sourceMeta: {
-      conversationId: evenement.conversationId,
-      preview: evenement.preview ?? null,
-      seq: evenement.seq,
-      title: evenement.title ?? null,
-    },
-    title: evenement.title
-      ? `Réponse de ${evenement.title}`
-      : "Nouvelle réponse dans vos conversations",
-    type: "wakies_reply" as const,
-    userId,
-  }));
-
-  return replicateNotificationsBatch(items);
 }

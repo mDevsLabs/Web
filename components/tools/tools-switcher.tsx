@@ -10,12 +10,10 @@ import { TOOLS_TAB_LABELS, TOOLS_TABS, type ToolsTab } from "@/lib/tools/tabs";
 export function ToolsSwitcher({
   activeTab,
   className,
-  isPaid: _isPaid,
   onChange,
 }: {
   activeTab: ToolsTab;
   className?: string;
-  isPaid?: boolean;
   onChange: (tab: ToolsTab) => void;
 }) {
   return (

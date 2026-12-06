@@ -47,8 +47,8 @@ test('les sols surélevés et plafonds bloquent la verticale, et une chute de to
   p.x=8;for(let i=0;i<180;i++){const s=verticalStep(p,vy,grounded,1/60,[slab]);p.y=s.y;vy=s.velocity;grounded=s.grounded;}assert.equal(p.y,0);
   const ceiling=verticalStep({x:0,y:1,z:0},7,false,.04,[{x:0,z:0,w:3,d:3,y:2.7,h:.2}]);assert.ok(ceiling.y+1.63<=2.7+.00001);assert.equal(ceiling.velocity,0);
 });
-for(const id of ['harbor','outpost','forest','foundry'] as const)test(`${id} : les six échelles se rejoignent depuis le sol et permettent montée, saut et descente`,()=>{
-  const map=createMap(id),nav=new Navigation(map.width,map.depth,map.props),buildings=map.props.filter(p=>p.kind==='building');assert.equal(buildings.length,6);
+for(const id of ['harbor','outpost','forest','foundry'] as const)test(`${id} : les huit échelles se rejoignent depuis le sol et permettent montée, saut et descente`,()=>{
+  const map=createMap(id),nav=new Navigation(map.width,map.depth,map.props),buildings=map.props.filter(p=>p.kind==='building');assert.equal(buildings.length,8);
   for(const b of buildings){
     const l=buildingLadder(b),base={x:l.x,z:l.z+.5};assert.equal(circleBlocked(base,.36,map.props),false);assert.ok(nav.path(map.spawns[0][0],base).length>0);assert.ok(ladderExitClear(l,map.props));
     const g=harness();g.world.map=map;Object.assign(g.player,base);g.interactLadder();assert.ok(g.activeLadder);g.keys.add('KeyZ');step(g,4);

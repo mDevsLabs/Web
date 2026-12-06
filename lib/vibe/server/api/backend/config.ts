@@ -482,6 +482,14 @@ export async function blacklistToken(token: string) {
     const sql = getDb();
     await sql`INSERT INTO token_blacklist (token, revoked_at, expires_at) VALUES (${token}, NOW(), ${expiresAt}::timestamp) ON CONFLICT (token) DO NOTHING`;
   } catch {}
+  if (typeof Deno === "undefined" && process.env.REDIS_URL?.trim()) {
+    try {
+      const { revokeTokenInRedis } = await import(
+        "@/lib/auth/session-revocation"
+      );
+      await revokeTokenInRedis(token);
+    } catch {}
+  }
   // Nettoyage opportuniste des vieux tokens
   try {
     const sql = getDb();

@@ -12,7 +12,6 @@
  *   node scripts/cron/run-tick.mjs all            # Tous les ticks en parallèle
  *   node scripts/cron/run-tick.mjs agent          # Tick Agent uniquement
  *   node scripts/cron/run-tick.mjs planning       # Tick Planning uniquement
- *   node scripts/cron/run-tick.mjs wakies         # Tick Wakies uniquement
  *   node scripts/cron/run-tick.mjs vibe           # Tick Vibe uniquement
  *   node scripts/cron/run-tick.mjs notifications  # Tick Notifications uniquement
  *   node scripts/cron/run-tick.mjs quizzly        # Tick Quizzly uniquement
@@ -34,7 +33,6 @@ const TICKS = {
   planning: { budgetMs: 290_000, method: "POST", path: "/api/cron/planning" },
   quizzly: { budgetMs: 60_000, method: "POST", path: "/api/cron/quizzly" },
   vibe: { budgetMs: 60_000, method: "GET", path: "/api/cron/vibe" },
-  wakies: { budgetMs: 290_000, method: "POST", path: "/api/cron/wakies" },
 };
 
 function getConfig() {

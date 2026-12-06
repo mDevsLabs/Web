@@ -14,6 +14,7 @@ import {
   buildCatalogEntries,
   getPluginManifest,
 } from "@/lib/plugins/core/catalog";
+import { getCachedPluginManifests } from "@/lib/plugins/core/catalog-cache";
 
 const installPluginSchema = z.object({
   pluginId: z.string().min(1).max(64),
@@ -27,14 +28,21 @@ export async function GET() {
   const userId = user.id || user.email;
 
   try {
-    const installations = await getPluginInstallationsByUserId({ userId });
-    const plugins = buildCatalogEntries(
-      installations.map((i) => ({
-        isEnabled: i.isEnabled,
-        pluginId: i.pluginId,
-        version: i.version,
-      }))
-    );
+    const [installations, manifests] = await Promise.all([
+      getPluginInstallationsByUserId({ userId }),
+      getCachedPluginManifests(),
+    ]);
+    const byId = new Map(installations.map((i) => [i.pluginId, i]));
+    const plugins = manifests.map((manifest) => {
+      const installation = byId.get(manifest.id);
+      return {
+        ...manifest,
+        enabled: installation?.isEnabled ?? false,
+        installed: Boolean(installation),
+        installedVersion: installation ? manifest.version : null,
+        updateAvailable: false,
+      };
+    });
     return Response.json(
       { plugins },
       {

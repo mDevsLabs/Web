@@ -40,7 +40,7 @@ export type ReasoningDetailsSink = {
   /**
    * Texte de raisonnement au fil de l'eau. Le provider ne le transmet pas au
    * SDK : c'est le seul chemin qui permet de l'afficher dans Chat, Agent et
-   * Wakies. Le callback est facultatif et ne doit jamais interrompre le flux.
+   * Le callback est facultatif et ne doit jamais interrompre le flux.
    */
   onDelta: ((text: string) => void) | undefined;
   /** Vide la collecte entre deux tours d'un même run. */

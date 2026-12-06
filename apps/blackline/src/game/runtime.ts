@@ -71,9 +71,18 @@ export function renderFrame(this:Game,now:number):void{
         if(this.config.mode==='blackworld'&&this.blackworld){
           this.blackworld.step(dt);
         }else{
-          const ctx:AIContext={time:this.time,map:this.world.map,nav:this.nav,actors:this.actors,objectives:this.objectives,mode:this.config.mode,dynamicProps:this.world.dynamicCollisionBoxes?.()??[],noises:this.noises,intel:this.intel,supplies:this.supplies,orders:this.orders,playerOrder:this.playerOrder,smokeClouds:this.smokeClouds,hazards:this.grenades.map(g=>({position:{x:g.mesh.position.x,y:g.mesh.position.y,z:g.mesh.position.z},remaining:FUSE_BY_KIND[g.kind??'frag']-g.body.age,team:g.owner.team})),grenade:(a,target)=>this.throwBotGrenade(a,target),shoot:(a,d)=>this.shoot(a,d)};
+          const ctx:AIContext={time:this.time,map:this.world.map,nav:this.nav,actors:this.actors,objectives:this.objectives,mode:this.config.mode,dynamicProps:this.world.dynamicCollisionBoxes?.()??[],noises:this.noises,intel:this.intel,supplies:this.supplies,orders:this.orders,playerOrder:this.playerOrder,smokeClouds:this.smokeClouds,hazards:this.grenades.map(g=>({position:{x:g.mesh.position.x,y:g.mesh.position.y,z:g.mesh.position.z},remaining:FUSE_BY_KIND[g.kind??'frag']-g.body.age,team:g.owner.team})),grenade:(a,target)=>this.throwBotGrenade(a,target,'frag'),smoke:(a,target)=>this.throwBotGrenade(a,target,'smoke'),shoot:(a,d)=>this.shoot(a,d)};
           if(this.time>=this.nextSquad){for(const reports of this.intel)for(const [id,r]of reports)if(this.time-r.time>6)reports.delete(id);this.orders=squadOrders(ctx);ctx.orders=this.orders;this.nextSquad=this.time+.65;}
           for(const b of this.brains){if(!b.actor.alive&&(this.config.mode!=='survival'||b.actor.team===0)){b.actor.respawnTime-=dt;if(b.actor.respawnTime<=0){this.spawn(b.actor);b.reset();}}else if(!b.actor.alive)b.actor.respawnTime-=dt;b.step(dt,ctx);}
+          this.classicDestructibles?.update(dt,{
+            actors:this.actors,props:this.world.map.props,player:this.player,barrelMeshes:this.world.barrelMeshes,
+            onDamage:(t,amt,src)=>this.damage(t,amt,src,false,'grenade'),
+            onShake:(amt)=>{this.blastShake=Math.max(this.blastShake??0,amt*(this.settings?.cameraShake?1:0));},
+            onExplosionVisual:(pos)=>{this.effects.explosion(pos);this.effects.debrisBurst?.(pos,20,0x4a3d34,9.5);},
+            onIgniteSmoke:(pos)=>{this.effects.emit(pos,6,0xff8e36,3.2,2,.04,.35);this.effects.puff(pos,2,.55,.85,0x363432);},
+            onExplosionAudio:(dist)=>this.audio.explosion(dist,this.indoor),
+            onNoise:(pos,r,team)=>{this.noises.push({x:pos.x,y:pos.y,z:pos.z,team,time:this.time,radius:r});},
+          });
           this.updateSupplies();this.updateModes(dt);
         }
         this.noises=this.noises.filter(n=>this.time-n.time<3);this.updateGrenades(dt);this.hitTime=Math.max(0,this.hitTime-dt);this.damageFlash=damp(this.damageFlash,0,4,dt);

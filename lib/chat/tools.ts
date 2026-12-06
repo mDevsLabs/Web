@@ -59,7 +59,7 @@ export type ChatToolDeps = {
   /**
    * Capacités du modèle (`capabilities.tools` du catalogue). Faux : l'objet
    * renvoyé est vide, plugins et MCP compris. Absent : traité comme vrai, pour
-   * les appelants qui filtrent déjà leur plateau (Wakies).
+   * les appelants qui filtrent déjà leur plateau.
    */
   toolsSupported?: boolean;
 };

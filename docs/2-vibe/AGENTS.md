@@ -108,7 +108,7 @@ Guide complet: [STORIES.md](./STORIES.md). Ce qui engage une modification:
 
 Les préférences de notification Vibe (e-mail, push, j'aime, partages, réponses,
 messages privés) sont réglées dans **l'onglet « Notifications» des paramètres
-mAI**, qui regroupe mAI, Vibe et Wakies. Elles ne sont PLUS dans les paramètres
+mAI**, qui regroupe mAI et Vibe. Elles ne sont PLUS dans les paramètres
 Vibe: deux endroits pour la même décision feraient que le dernier enregistré
 gagnerait, et la case affichée ne serait pas celle qui compte.
 

@@ -1,7 +1,7 @@
 // Préférence de thème partagée par toute la suite mAI.
 //
 // Pourquoi ce module : mAI (next-themes), Vibe (son propre contexte), le Site et
-// Wakies doivent lire la MÊME décision. La valeur vit dans
+// toutes les applications doivent lire la MÊME décision. La valeur vit dans
 // `user_preferences.theme` ; chaque surface l'applique localement, et toute
 // écriture passe par `saveThemePreference`. Une valeur illisible vaut
 // « system », comme un tier illisible vaut free : jamais de thème fantôme

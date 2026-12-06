@@ -12,13 +12,13 @@ export function arenaDressing(map:MapData,b:Batch,detail:Batch){
    for(let z=-40;z<45;z+=16)detail.box(1.1,.02,.18,side*7.5,.047,z,material(0xb49c59));
   }
  }else if(map.id==='forest'){
-  const bark=material(0x5e5943,0,1),leaves=material(0x667958,0,1);
-  for(let i=0;i<32;i++){const angle=i*Math.PI*2/32,x=Math.cos(angle)*(map.width/2+16),z=Math.sin(angle)*(map.depth/2+17),h=10+(i%4)*2;b.cylinder(.28,h,x,h/2,z,bark);const crown=new T.IcosahedronGeometry(3.8,1);crown.scale(1,1.4,1);crown.translate(x,h,z);b.add(crown,leaves);}
-  for(const side of [-1,1])for(let z=-42;z<45;z+=9){detail.box(.14,.55,.14,side*6,.275,z,bark);detail.box(.15,.05,.15,side*6,.48,z,concrete);}
+  const bark=material(0x5e5943,0,1);
+  // Bornes de sentier forestier (la ceinture d'arbres est désormais instanciée avec vent GPU).
+  for(const side of [-1,1])for(let z=-60;z<65;z+=11){detail.box(.14,.55,.14,side*6,.275,z,bark);detail.box(.15,.05,.15,side*6,.48,z,concrete);}
  }else if(map.id==='outpost'){
   // Dry service paths contrast with harbor paint and loading zones.
-  for(const side of [-1,1])for(let z=-40;z<45;z+=10){detail.box(.6,.02,.5,side*11,.043,z,concrete);detail.box(.6,.02,.5,side*12,.043,z+1,concrete);}
+  for(const side of [-1,1])for(let z=-56;z<60;z+=11){detail.box(.6,.02,.5,side*11,.043,z,concrete);detail.box(.6,.02,.5,side*12,.043,z+1,concrete);}
  }else{
-  for(const side of [-1,1])for(let z=-35;z<=35;z+=7){detail.box(.18,.025,1.7,side*7,.04,z,material(0xb49c59));detail.box(.18,.025,1.7,side*8,.04,z,material(0xb49c59));}
+  for(const side of [-1,1])for(let z=-55;z<=55;z+=8){detail.box(.18,.025,1.7,side*7,.04,z,material(0xb49c59));detail.box(.18,.025,1.7,side*8,.04,z,material(0xb49c59));}
  }
 }
