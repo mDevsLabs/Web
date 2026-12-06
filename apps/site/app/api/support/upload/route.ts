@@ -61,23 +61,30 @@ function getStorageNodes(): StorageNode[] {
   const basePublicUrl = process.env.S3_PUBLIC_URL || process.env.Z1_PUBLIC_URL;
 
   for (let i = 1; i <= 10; i++) {
-    const bucket =
+    const explicitBucket =
       process.env[`S3_BUCKET_${i}`] ||
       process.env[`S3_BUCKET${i}`] ||
       process.env[`Z1_BUCKET_${i}`] ||
-      process.env[`Z1_BUCKET${i}`];
-    const accessKeyId =
+      process.env[`Z1_BUCKET${i}`] ||
+      (i === 1 ? process.env.S3_BUCKET || process.env.Z1_BUCKET : "");
+    const explicitAccessKey =
       process.env[`S3_ACCESS_KEY_ID_${i}`] ||
       process.env[`S3_ACCESS_KEY_ID${i}`] ||
       process.env[`Z1_ACCESS_KEY_ID_${i}`] ||
-      process.env[`Z1_ACCESS_KEY_ID${i}`] ||
-      baseAccessKey;
-    const secretAccessKey =
+      process.env[`Z1_ACCESS_KEY_ID${i}`];
+    const explicitSecretKey =
       process.env[`S3_SECRET_ACCESS_KEY_${i}`] ||
       process.env[`S3_SECRET_ACCESS_KEY${i}`] ||
       process.env[`Z1_SECRET_ACCESS_KEY_${i}`] ||
-      process.env[`Z1_SECRET_ACCESS_KEY${i}`] ||
-      baseSecretKey;
+      process.env[`Z1_SECRET_ACCESS_KEY${i}`];
+
+    if (!explicitBucket && !(explicitAccessKey && explicitSecretKey)) {
+      continue;
+    }
+
+    const bucket = explicitBucket || DEFAULT_FALLBACK[i - 1] || `mai-storage-${i}`;
+    const accessKeyId = explicitAccessKey || baseAccessKey;
+    const secretAccessKey = explicitSecretKey || baseSecretKey;
     const rawEndpoint =
       process.env[`S3_ENDPOINT_${i}`] ||
       process.env[`S3_ENDPOINT${i}`] ||
@@ -115,26 +122,15 @@ function getStorageNodes(): StorageNode[] {
     }
   }
 
-  if (nodes.length < 10) {
-    const fallbackEnvList = (process.env.Z1_FALLBACK_BUCKETS || process.env.S3_FALLBACK_BUCKETS || "")
-      .split(",")
-      .map((b) => b.trim())
-      .filter(Boolean);
-    for (let i = 1; i <= 10; i++) {
+  const fallbackEnvList = (process.env.Z1_FALLBACK_BUCKETS || process.env.S3_FALLBACK_BUCKETS || "")
+    .split(",")
+    .map((b) => b.trim())
+    .filter(Boolean);
+
+  if (fallbackEnvList.length > 0) {
+    for (let i = 1; i <= fallbackEnvList.length; i++) {
       if (nodes.some((n) => n.id === i)) continue;
-      let fallbackBucketName = "";
-      if (fallbackEnvList[i - 1]) fallbackBucketName = fallbackEnvList[i - 1];
-      else if (i === 1 && baseBucket) fallbackBucketName = baseBucket;
-      else if (DEFAULT_FALLBACK[i - 1]) fallbackBucketName = DEFAULT_FALLBACK[i - 1];
-      else fallbackBucketName = `mai-storage-${i}`;
-
-      const bucket =
-        process.env[`S3_BUCKET_${i}`] ||
-        process.env[`S3_BUCKET${i}`] ||
-        process.env[`Z1_BUCKET_${i}`] ||
-        process.env[`Z1_BUCKET${i}`] ||
-        fallbackBucketName;
-
+      const bucket = fallbackEnvList[i - 1];
       const accessKeyId =
         process.env[`S3_ACCESS_KEY_ID_${i}`] ||
         process.env[`S3_ACCESS_KEY_ID${i}`] ||
@@ -147,14 +143,14 @@ function getStorageNodes(): StorageNode[] {
         process.env[`Z1_SECRET_ACCESS_KEY_${i}`] ||
         process.env[`Z1_SECRET_ACCESS_KEY${i}`] ||
         baseSecretKey;
-
-      const rawEndpoint =
+      if (!bucket || !accessKeyId || !secretAccessKey) continue;
+      const endpoint = cleanUrl(
         process.env[`S3_ENDPOINT_${i}`] ||
-        process.env[`S3_ENDPOINT${i}`] ||
-        process.env[`Z1_ENDPOINT_${i}`] ||
-        process.env[`Z1_ENDPOINT${i}`] ||
-        baseEndpoint;
-      const endpoint = cleanUrl(rawEndpoint);
+          process.env[`S3_ENDPOINT${i}`] ||
+          process.env[`Z1_ENDPOINT_${i}`] ||
+          process.env[`Z1_ENDPOINT${i}`] ||
+          baseEndpoint
+      );
       const region =
         process.env[`S3_REGION_${i}`] ||
         process.env[`S3_REGION${i}`] ||
@@ -166,10 +162,11 @@ function getStorageNodes(): StorageNode[] {
         process.env[`S3_PUBLIC_URL${i}`] ||
         process.env[`Z1_PUBLIC_URL_${i}`] ||
         process.env[`Z1_PUBLIC_URL${i}`];
-      let publicUrl = "";
-      if (rawPublicUrl) publicUrl = cleanUrl(rawPublicUrl);
-      else if (basePublicUrl) publicUrl = `${cleanUrl(basePublicUrl)}/${bucket}`;
-      else publicUrl = `${endpoint}/${bucket}`;
+      const publicUrl = rawPublicUrl
+        ? cleanUrl(rawPublicUrl)
+        : basePublicUrl
+          ? `${cleanUrl(basePublicUrl)}/${bucket}`
+          : `${endpoint}/${bucket}`;
 
       nodes.push({
         id: i,
@@ -181,6 +178,19 @@ function getStorageNodes(): StorageNode[] {
         publicUrl,
       });
     }
+  } else if (nodes.length === 0 && baseAccessKey && baseSecretKey) {
+    const publicUrl = basePublicUrl
+      ? `${cleanUrl(basePublicUrl)}/${baseBucket}`
+      : `${baseEndpoint}/${baseBucket}`;
+    nodes.push({
+      id: 1,
+      endpoint: baseEndpoint,
+      region: baseRegion,
+      accessKeyId: baseAccessKey,
+      secretAccessKey: baseSecretKey,
+      bucket: baseBucket,
+      publicUrl,
+    });
   }
 
   nodes.sort((a, b) => a.id - b.id);
@@ -212,14 +222,22 @@ async function uploadWithFallback(primaryNode: StorageNode, filePath: string, bo
         region: node.region,
         service: "s3",
       });
+      const payload = new Uint8Array(body);
       const url = `${node.endpoint}/${node.bucket}/${filePath}`;
-      const res = await client.fetch(url, {
+      const signed = await client.sign(url, {
         method: "PUT",
-        body,
+        body: payload,
         headers: {
+          "Content-Length": String(payload.byteLength),
           "Content-Type": contentType || "application/octet-stream",
           "x-amz-acl": "public-read",
         },
+      });
+      const res = await fetch(signed.url, {
+        method: "PUT",
+        body: payload,
+        headers: signed.headers,
+        cache: "no-store",
       });
       if (res.ok) {
         return { success: true as const, node, publicUrl: `${node.publicUrl}/${filePath}` };

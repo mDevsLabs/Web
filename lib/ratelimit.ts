@@ -1,31 +1,11 @@
 import { createHash } from "node:crypto";
 
-import { createClient } from "redis";
-
+import { getRedisClient } from "@/lib/cache/redis-client";
 import { isProductionEnvironment } from "@/lib/constants";
 import { ChatbotError } from "@/lib/errors";
 
 const _MAX_MESSAGES = 10;
 const TTL_SECONDS = 60 * 60;
-
-let client: ReturnType<typeof createClient> | null = null;
-
-function getClient() {
-  if (!client && process.env.REDIS_URL) {
-    client = createClient({ url: process.env.REDIS_URL });
-    client.on("error", (error) =>
-      console.warn("[ratelimit] Erreur Redis:", error?.message ?? error)
-    );
-    client.connect().catch((error) => {
-      console.warn(
-        "[ratelimit] Connexion Redis impossible, repli mémoire:",
-        error?.message ?? error
-      );
-      client = null;
-    });
-  }
-  return client;
-}
 
 const MAX_MESSAGES_PER_USER = 50;
 const MAX_MESSAGES_PER_IP = 20;
@@ -69,7 +49,7 @@ export async function checkIpRateLimit(
     return;
   }
 
-  const redis = getClient();
+  const redis = await getRedisClient();
   const hasRedis = !!redis?.isReady;
 
   if (!hasRedis) {
@@ -259,7 +239,7 @@ async function checkRedisBucket(
   key: string,
   policy: BucketPolicy
 ): Promise<AuthRateLimitResult | null> {
-  const redis = getClient();
+  const redis = await getRedisClient();
   if (!redis?.isReady) {
     return null;
   }
@@ -372,7 +352,7 @@ export async function resetChatPinAttempt({
 }): Promise<void> {
   const key = chatPinAttemptKey(chatId, userId);
   memoryBuckets.delete(key);
-  const redis = getClient();
+  const redis = await getRedisClient();
   if (redis?.isReady) {
     try {
       await redis.del(key);

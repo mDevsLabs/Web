@@ -997,7 +997,7 @@ export function createAgentStreamResponse(params: {
         return;
       }
       try {
-        const streamContext = getStreamContext();
+        const streamContext = await getStreamContext();
         if (streamContext) {
           const streamId = generateId();
           const { createStreamId } = await import("@/lib/db/queries");

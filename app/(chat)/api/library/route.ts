@@ -1,12 +1,13 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { errorResponse, logError } from "@/lib/api/error-response";
-import { upstreamForm } from "@/lib/api/upstream";
-import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
+import { requireUser } from "@/lib/auth/require-user";
+import { getMaiSessionToken } from "@/lib/auth/session";
 import {
   deleteUserCloudFile,
   getUserCloudFiles,
   getUserCloudStorage,
   renameUserCloudFile,
+  uploadUserCloudFile,
 } from "@/lib/db/queries/storage";
 
 // Aligné sur `app/(chat)/api/files/upload/route.ts`.
@@ -19,13 +20,14 @@ export async function GET() {
   }
 
   try {
-    const user = await getMaiUser(token);
-    if (!user?.id) {
+    const auth = await requireUser(token);
+    if (!auth) {
       return errorResponse("auth_required", { message: "Non authentifié." });
     }
+    const { user, userId } = auth;
     const [storage, files] = await Promise.all([
-      getUserCloudStorage(user.id, user.tier),
-      getUserCloudFiles(user.id),
+      getUserCloudStorage(userId, user.tier),
+      getUserCloudFiles(userId),
     ]);
 
     return NextResponse.json({
@@ -65,29 +67,20 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    const user = await getMaiUser(token);
-    if (!user?.id) {
+    const auth = await requireUser(token);
+    if (!auth) {
       return errorResponse("auth_required", { message: "Non authentifié." });
     }
-    const storageData = await getUserCloudStorage(user.id, user.tier);
-    const bytesLimit = storageData.bytes_limit;
-    const bytesUsed = storageData.bytes_used;
-    if (bytesLimit > 0 && bytesUsed + file.size > bytesLimit) {
-      return errorResponse("quota_exceeded", {
-        message: "Le quota de la Bibliothèque est atteint.",
-        status: 409,
-      });
-    }
+    const { user, userId } = auth;
 
-    const uploadFormData = new FormData();
-    uploadFormData.append("file", file);
-
-    const upload = await upstreamForm({
-      form: uploadFormData,
-      // Un envoi de fichier dépasse le délai JSON par défaut.
-      path: "/cloud/upload",
-      timeoutMs: 120_000,
-      token,
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const upload = await uploadUserCloudFile({
+      bytes,
+      declaredType: file.type,
+      filename: file.name,
+      maxFileBytes: MAX_LIBRARY_FILE_SIZE,
+      userId,
+      userTier: user.tier,
     });
     if (!upload.ok) {
       return NextResponse.json(upload.payload, {
@@ -119,13 +112,18 @@ export async function DELETE(req: NextRequest) {
   }
 
   try {
-    const user = await getMaiUser(token);
-    if (!user?.id) {
+    const auth = await requireUser(token);
+    if (!auth) {
       return errorResponse("auth_required", { message: "Non authentifié." });
     }
-    const result = await deleteUserCloudFile(fileId, user.id);
+    const result = await deleteUserCloudFile(fileId, auth.userId);
     if (!result.success) {
-      return errorResponse(result.notFound ? "not_found" : "internal_error", {
+      const code = result.notFound
+        ? "not_found"
+        : result.retryable
+          ? "upstream_error"
+          : "internal_error";
+      return errorResponse(code, {
         message: result.error || "Erreur lors de la suppression.",
       });
     }
@@ -155,11 +153,11 @@ export async function PATCH(req: NextRequest) {
       });
     }
 
-    const user = await getMaiUser(token);
-    if (!user?.id) {
+    const auth = await requireUser(token);
+    if (!auth) {
       return errorResponse("auth_required", { message: "Non authentifié." });
     }
-    const ok = await renameUserCloudFile(id, user.id, name);
+    const ok = await renameUserCloudFile(id, auth.userId, name);
     if (!ok) {
       // Aucune ligne modifiée : le fichier n'existe pas pour ce compte.
       return errorResponse("not_found", {
