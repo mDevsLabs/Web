@@ -18,16 +18,14 @@ import {
   setSessionCookie,
 } from "@/lib/session-cookie";
 
-const initialNodeEnv = process.env.NODE_ENV;
-
 afterEach(() => {
   cookieStore.set.mockClear();
-  process.env.NODE_ENV = initialNodeEnv;
+  vi.unstubAllEnvs();
 });
 
 describe("cookie de session httpOnly (BUG-M08)", () => {
   it("pose le jeton avec HttpOnly, SameSite=Lax, Path=/ et Secure en production", async () => {
-    process.env.NODE_ENV = "production";
+    vi.stubEnv("NODE_ENV", "production");
 
     await setSessionCookie("jwt-signé");
 
@@ -45,7 +43,7 @@ describe("cookie de session httpOnly (BUG-M08)", () => {
   });
 
   it("n'ajoute pas Secure en développement (HTTP local)", async () => {
-    process.env.NODE_ENV = "development";
+    vi.stubEnv("NODE_ENV", "development");
 
     await setSessionCookie("jwt-dev");
 

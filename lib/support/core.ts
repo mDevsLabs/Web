@@ -11,7 +11,7 @@
 // adaptateurs (e-mail, URL de pièce jointe). Les fichiers `"use server"` ne
 // font plus que résoudre la session locale puis déléguer ici.
 
-import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
+import { legacyIdentityMatchEnabled } from "../auth/legacy-identity";
 import {
   getAllowedStatusTransitions,
   SUPPORT_ATTACHMENT_LIMITS,

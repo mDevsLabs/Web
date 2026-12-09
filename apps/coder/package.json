@@ -64,9 +64,11 @@
     "win": {
       "icon": "resources/icons/icon.ico",
       "verifyUpdateCodeSignature": true,
-      "publisherName": [
-        "mDevsLabs"
-      ],
+      "signtoolOptions": {
+        "publisherName": [
+          "mDevsLabs"
+        ]
+      },
       "target": [
         {
           "target": "nsis",

@@ -247,7 +247,9 @@ describe("AutoUpdate Settings Configuration", () => {
         readFileSync(new URL("../package.json", import.meta.url), "utf8")
       );
       expect(real.build.win.verifyUpdateCodeSignature).toBe(true);
-      expect(real.build.win.publisherName).toEqual(["mDevsLabs"]);
+      expect(real.build.win.signtoolOptions.publisherName).toEqual([
+        "mDevsLabs",
+      ]);
     });
 
     it("should have differential package enabled for NSIS", () => {

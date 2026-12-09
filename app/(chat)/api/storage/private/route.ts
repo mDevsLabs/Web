@@ -33,8 +33,6 @@ import {
  * le document après révocation d'accès.
  */
 
-export const dynamic = "force-dynamic";
-
 type CloudFileRow = {
   id: string;
   mime_type: string | null;
