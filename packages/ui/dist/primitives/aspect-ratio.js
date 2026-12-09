@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx } from "react/jsx-runtime";
 import { cx } from "../internal/utils.js";
 function AspectRatio({ ratio = 16 / 9, style, className, ...props }) {

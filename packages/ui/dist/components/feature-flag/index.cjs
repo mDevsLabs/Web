@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(feature_flag_exports, require("./feature-flag-timeline.cjs"), module.
 __reExport(feature_flag_exports, require("./feature-flag-stats.cjs"), module.exports);
 __reExport(feature_flag_exports, require("./feature-flag-empty-state.cjs"), module.exports);
 __reExport(feature_flag_exports, require("./feature-flag-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./feature-flag-overview.cjs"),
-  ...require("./feature-flag-card.cjs"),
-  ...require("./feature-flag-list.cjs"),
-  ...require("./feature-flag-table.cjs"),
-  ...require("./feature-flag-form.cjs"),
-  ...require("./feature-flag-filters.cjs"),
-  ...require("./feature-flag-timeline.cjs"),
-  ...require("./feature-flag-stats.cjs"),
-  ...require("./feature-flag-empty-state.cjs"),
-  ...require("./feature-flag-settings.cjs")
-});

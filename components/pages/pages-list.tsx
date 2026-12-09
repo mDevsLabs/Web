@@ -1,6 +1,12 @@
 "use client";
 
-import { FileTextIcon, PlusIcon, SearchIcon, Trash2Icon } from "@mdevs/icons";
+import {
+  ClockIcon,
+  FileTextIcon,
+  PlusIcon,
+  SearchIcon,
+  Trash2Icon,
+} from "@mdevs/icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -190,6 +196,12 @@ export function PagesList() {
                   {item.excerpt || "Page vide"}
                 </p>
               </Link>
+              <p className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                <ClockIcon className="size-3" />
+                {item.wordCount > 0
+                  ? `${item.wordCount.toLocaleString("fr-FR")} mots · ${Math.max(1, Math.ceil(item.wordCount / 200))} min de lecture`
+                  : "Page vide"}
+              </p>
               <div className="mt-auto flex items-center justify-between gap-2 text-xs text-muted-foreground">
                 <span>
                   {item.projectName ?? "Sans projet"} ·{" "}

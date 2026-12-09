@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -29,7 +28,3 @@ var import_config = require("./config.cjs");
 function ShipmentForm({ onSubmit, ...props }) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_domain.DomainForm, { config: import_config.config, ...props, onSubmit: (values) => onSubmit(values) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ShipmentForm
-});

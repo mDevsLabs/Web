@@ -30,6 +30,13 @@ describe("Proxy — préfixes autonomes réellement déclarés", () => {
       expect(prefixe.endsWith("/")).toBe(true);
     }
   });
+
+  it("exclut le relais d'appareils, qui ne sert que la session du porteur", () => {
+    expect(estPrefixeApiAutonome("/api/site/v1/devices")).toBe(false);
+    expect(estPrefixeApiAutonome("/api/site/v1/devices/dev_1")).toBe(false);
+    // La comparaison reste stricte : un chemin voisin n'hérite de rien.
+    expect(estPrefixeApiAutonome("/api/site/v1/devicesevil")).toBe(true);
+  });
 });
 
 describe("Proxy — un client sans cookie atteint son endpoint public/autonome", () => {

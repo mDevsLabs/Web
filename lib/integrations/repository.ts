@@ -6,7 +6,11 @@ import {
   type IntegrationConnection,
   integrationConnection,
 } from "@/lib/db/schema";
-import { decrypt, encrypt } from "@/lib/mcp/encryption";
+import {
+  decryptWithLegacyContext,
+  encrypt,
+  integrationSecretContext,
+} from "@/lib/mcp/encryption";
 import type { IntegrationProviderId } from "./providers";
 
 /**
@@ -39,10 +43,16 @@ export async function storeConnection(
 ): Promise<IntegrationConnection | undefined> {
   const database = await getDb();
   const now = new Date();
+  // L'AAD lie le jeton à SON fournisseur ET à SON compte : un ciphertext
+  // déplacé vers une autre ligne échoue à l'authentification GCM.
+  const context = integrationSecretContext({
+    provider: params.provider,
+    userId: params.userId,
+  });
   const [row] = await database
     .insert(integrationConnection)
     .values({
-      accessToken: encrypt(params.accessToken),
+      accessToken: encrypt(params.accessToken, context),
       accountEmail: params.accountEmail,
       accountLabel: params.accountLabel,
       createdAt: now,
@@ -51,7 +61,9 @@ export async function storeConnection(
       lastRefreshedAt: null,
       provider: params.provider,
       providerAccountId: params.providerAccountId,
-      refreshToken: params.refreshToken ? encrypt(params.refreshToken) : null,
+      refreshToken: params.refreshToken
+        ? encrypt(params.refreshToken, context)
+        : null,
       // Reconnecter un compte précédemment déconnecté le réactive : l'histoire
       // de la ligne reste, son drapeau de révocation repart.
       revokedAt: null,
@@ -66,7 +78,9 @@ export async function storeConnection(
         accountLabel: params.accountLabel,
         expiresAt: params.expiresAt,
         isPrimary: true,
-        refreshToken: params.refreshToken ? encrypt(params.refreshToken) : null,
+        refreshToken: params.refreshToken
+        ? encrypt(params.refreshToken, context)
+        : null,
         revokedAt: null,
         scopes: params.scopes,
         updatedAt: now,
@@ -159,7 +173,9 @@ export async function persistRefreshedTokens(params: {
       accessToken: encrypt(params.accessToken),
       expiresAt: params.expiresAt,
       lastRefreshedAt: now,
-      refreshToken: params.refreshToken ? encrypt(params.refreshToken) : null,
+      refreshToken: params.refreshToken
+        ? encrypt(params.refreshToken, context)
+        : null,
       scopes: params.scopes,
       updatedAt: now,
     })

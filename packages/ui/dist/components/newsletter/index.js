@@ -1,4 +1,3 @@
-"use client";
 export * from "./types.js";
 export * from "./newsletter-overview.js";
 export * from "./newsletter-card.js";

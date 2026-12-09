@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(budget_exports, require("./budget-timeline.cjs"), module.exports);
 __reExport(budget_exports, require("./budget-stats.cjs"), module.exports);
 __reExport(budget_exports, require("./budget-empty-state.cjs"), module.exports);
 __reExport(budget_exports, require("./budget-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./budget-overview.cjs"),
-  ...require("./budget-card.cjs"),
-  ...require("./budget-list.cjs"),
-  ...require("./budget-table.cjs"),
-  ...require("./budget-form.cjs"),
-  ...require("./budget-filters.cjs"),
-  ...require("./budget-timeline.cjs"),
-  ...require("./budget-stats.cjs"),
-  ...require("./budget-empty-state.cjs"),
-  ...require("./budget-settings.cjs")
-});

@@ -8,6 +8,7 @@
 // propriétés — jamais un appel à `type.toLowerCase()`.
 
 import { z } from "zod";
+import { checkRegexPatternSafety } from "@/lib/security/regex-guard";
 import { redactMcpText } from "./redaction";
 import type { McpJsonSchema } from "./types";
 
@@ -18,6 +19,8 @@ const DESCRIPTION_MAX = 500;
 const PROPERTY_NAME = /^[A-Za-z_][A-Za-z0-9_-]{0,127}$/;
 const FORMAT_NAME = /^[A-Za-z0-9_+.-]{1,64}$/;
 const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+// Plafond de la chaîne testée par une regex issue d'un schéma distant.
+const REGEX_INPUT_MAX_CHARS = 64_000;
 
 // Formes de jetons réels. Le mot « token » seul n'en est pas un : un enum
 // légitime ne doit pas être réécrit ni retiré.
@@ -224,23 +227,29 @@ function constSchema(value: unknown): z.ZodTypeAny {
 }
 
 function convertString(node: McpJsonSchema): z.ZodTypeAny {
-  let schema = z.string();
   const minLength = finiteNumber(node.minLength);
   const maxLength = finiteNumber(node.maxLength);
+  // Borne par défaut : un serveur peut rétrécir avec `maxLength`, mais ne doit
+  // jamais faire tester une regex sur une chaîne de taille arbitraire.
+  let schema = z.string().max(
+    maxLength !== null && maxLength >= 0
+      ? Math.min(maxLength, REGEX_INPUT_MAX_CHARS)
+      : REGEX_INPUT_MAX_CHARS
+  );
   if (minLength !== null && minLength > 0) {
     schema = schema.min(minLength);
   }
-  if (maxLength !== null && maxLength >= 0) {
-    schema = schema.max(maxLength);
-  }
+  const pattern =
+    typeof node.pattern === "string" && node.pattern.length > 0
+      ? node.pattern
+      : null;
   if (
-    typeof node.pattern === "string" &&
-    node.pattern.length > 0 &&
-    node.pattern.length <= 300 &&
-    !hasLookaround(node.pattern)
+    pattern &&
+    !hasLookaround(pattern) &&
+    checkRegexPatternSafety(pattern).ok
   ) {
     try {
-      schema = schema.regex(new RegExp(node.pattern));
+      schema = schema.regex(new RegExp(pattern));
     } catch {
       // Motif illisible : le serveur MCP reste juge.
     }

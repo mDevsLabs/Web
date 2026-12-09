@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -41,7 +40,3 @@ function Sparkline({ label, values, width = 160, height = 48, className, ...prop
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "md-sr-only", children: valid.length ? `Valeurs : ${valid.join(", ")}` : "Aucune valeur." })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Sparkline
-});

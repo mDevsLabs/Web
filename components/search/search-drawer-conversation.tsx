@@ -25,6 +25,7 @@ import {
 } from "@/components/search/search-summary-card";
 import { formatModelName } from "@/lib/ai/models";
 import {
+  collectCitedSourceIndices,
   formatSummarySourceCitations,
   MAI_SEARCH_SUMMARY_MODEL_ID,
   type SummarySource,
@@ -35,7 +36,7 @@ export type SummaryTarget = {
   title: string;
   snippet?: string;
   source?: string;
-  type: "web" | "news" | "image" | "video";
+  type: "web" | "news" | "image" | "video" | "github" | "arxiv";
 };
 
 export type DrawerMessage = {
@@ -248,7 +249,12 @@ export function SearchDrawerConversation({
                               )}
                             </Streamdown>
                             {msg.sources ? (
-                              <SummarySources sources={msg.sources} />
+                              <SummarySources
+                                citedIndices={collectCitedSourceIndices(
+                                  msg.content
+                                )}
+                                sources={msg.sources}
+                              />
                             ) : null}
                           </div>
                         ) : (

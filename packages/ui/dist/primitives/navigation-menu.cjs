@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -28,7 +27,3 @@ var import_utils = require("../internal/utils.cjs");
 function NavigationMenu({ items, label, className, ...props }) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { ...props, "aria-label": label, className: (0, import_utils.cx)("md-navigation", className), children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: item.href, "aria-current": item.active ? "page" : void 0, children: item.label }) }, item.href)) }) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  NavigationMenu
-});

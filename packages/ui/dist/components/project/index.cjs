@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(project_exports, require("./project-timeline.cjs"), module.exports);
 __reExport(project_exports, require("./project-stats.cjs"), module.exports);
 __reExport(project_exports, require("./project-empty-state.cjs"), module.exports);
 __reExport(project_exports, require("./project-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./project-overview.cjs"),
-  ...require("./project-card.cjs"),
-  ...require("./project-list.cjs"),
-  ...require("./project-table.cjs"),
-  ...require("./project-form.cjs"),
-  ...require("./project-filters.cjs"),
-  ...require("./project-timeline.cjs"),
-  ...require("./project-stats.cjs"),
-  ...require("./project-empty-state.cjs"),
-  ...require("./project-settings.cjs")
-});

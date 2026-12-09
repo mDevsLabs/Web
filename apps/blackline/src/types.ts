@@ -100,6 +100,8 @@ export interface BlackWorldSave {
   discoveredDistricts: DistrictId[]; visitedBuildings: string[]; dialoguesCompleted: number; shootoutsWon: number; eventsWon: number;
   reputation: Record<DistrictId, number>; playSeconds: number; completedMissions: string[]; completedSideMissions: string[];
   missionGrades: Record<string, 'bronze' | 'silver' | 'gold'>; contractsCompleted: number; aircraftDowned: number; npcMemory: Record<string, number>;
+  /** Chapitres dont la prime a déjà été versée (une seule fois par chapitre). */
+  claimedChapters?: string[];
   nightSeconds: number; safehouseVisits: number; greenhouseHarvests: number; arcadeBestMs: number; viewpoints: string[]; codexDistricts: DistrictId[];
   houseLights?: Record<string, boolean>;
   garageDoorOpen?: boolean;

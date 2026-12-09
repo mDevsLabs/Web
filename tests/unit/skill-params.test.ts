@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  extractSkillTemplateVars,
+  findSingleBraceSkillVars,
   substituteSkillParams,
   validateSkillParams,
   withSkillDefaults,
@@ -41,5 +43,23 @@ describe("Paramètres de Skill", () => {
     expect(substituteSkillParams("{{query}} / {{limit}}", effective)).toBe(
       "test / 10"
     );
+  });
+
+  it("extrait les variables {{param}} dans l'ordre sans doublons", () => {
+    expect(
+      extractSkillTemplateVars(
+        "Analyse {{sujet}} en {{langue}}, puis résume {{ sujet }} pour {{audience-cible}}."
+      )
+    ).toEqual(["sujet", "langue", "audience-cible"]);
+    expect(extractSkillTemplateVars("")).toEqual([]);
+  });
+
+  it("détecte les accolades simples {param} sans confondre avec {{param}}", () => {
+    expect(
+      findSingleBraceSkillVars(
+        "Sujet : {sujet}, Langue : {{langue}}, Ton : {ton} ({sujet})."
+      )
+    ).toEqual(["sujet", "ton"]);
+    expect(findSingleBraceSkillVars("Uniquement {{valide}}.")).toEqual([]);
   });
 });

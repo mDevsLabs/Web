@@ -21,25 +21,25 @@
       "id": "searchPublications",
       "label": "Rechercher des publications",
       "description": "Recherche bibliographique Crossref.",
-      "systemHint": "searchPublications (recherche des publications par sujet ou citation)"
+      "systemHint": "searchPublications (recherche des publications par sujet ou citation ; à utiliser pour trouver un DOI ou une référence bibliographique, pas pour le texte intégral. Paginer avec page si hasMore. Citer auteurs, année, titre et DOI)"
     },
     {
       "id": "getPublicationByDoi",
       "label": "Chercher un DOI",
       "description": "Métadonnées d'une publication par DOI.",
-      "systemHint": "getPublicationByDoi (recherche la fiche d'une publication par DOI)"
+      "systemHint": "getPublicationByDoi (lit les métadonnées d'un DOI déjà connu ; ne pas l'appeler pour une recherche par mots-clés. Citer le DOI et la revue)"
     },
     {
       "id": "searchAuthorPublications",
       "label": "Publications d'un auteur",
       "description": "Publications Crossref associées à un auteur.",
-      "systemHint": "searchAuthorPublications (recherche les publications d'un auteur)"
+      "systemHint": "searchAuthorPublications (liste les travaux d'un auteur ; le nom seul peut confondre homonymes, vérifier l'affiliation ou l'ORCID avant d'attribuer une publication. Paginer avec page)"
     },
     {
       "id": "searchJournals",
       "label": "Rechercher des revues",
       "description": "Recherche des journaux et revues académiques.",
-      "systemHint": "searchJournals (recherche des revues et leurs ISSN)"
+      "systemHint": "searchJournals (trouve une revue et son ISSN ; ne prouve ni l'existence d'un article ni sa qualité. Citer l'ISSN et l'éditeur)"
     }
   ]
 }

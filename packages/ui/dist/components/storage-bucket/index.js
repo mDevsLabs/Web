@@ -1,4 +1,3 @@
-"use client";
 export * from "./types.js";
 export * from "./storage-bucket-overview.js";
 export * from "./storage-bucket-card.js";

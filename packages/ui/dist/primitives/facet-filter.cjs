@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -35,7 +34,3 @@ function FacetFilter({ label, options, value, onValueChange, className, ...props
     ] }, option.value))
   ] }) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  FacetFilter
-});

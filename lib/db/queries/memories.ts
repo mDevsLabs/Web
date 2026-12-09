@@ -95,15 +95,7 @@ export async function countMemories({
   projectId?: string | null;
 }) {
   const database = await getDb();
-  const conditions = [eq(userMemory.userId, userId)];
-  if (agentId) {
-    conditions.push(eq(userMemory.agentId, agentId));
-  } else if (projectId) {
-    conditions.push(eq(userMemory.projectId, projectId));
-  } else {
-    conditions.push(isNull(userMemory.agentId));
-    conditions.push(isNull(userMemory.projectId));
-  }
+  const conditions = memoryScopeConditions({ agentId, projectId, userId });
   const [result] = await database
     .select({ value: count() })
     .from(userMemory)
@@ -148,6 +140,123 @@ export async function getGhostMemoryEnabled(userId: string): Promise<boolean> {
     console.error("getGhostMemoryEnabled error", e);
     return false;
   }
+}
+
+/**
+ * Conditions de portée partagées par le comptage et la création atomique.
+ *
+ * Une portée est exclusive : `agentId` prime, sinon `projectId`, sinon la
+ * mémoire globale. Dupliquer cette règle dans deux requêtes la ferait
+ * diverger silencieusement (le compteur ne verrait plus le même ensemble que
+ * l'insertion).
+ */
+function memoryScopeConditions({
+  userId,
+  agentId,
+  projectId,
+}: {
+  userId: string;
+  agentId?: string | null;
+  projectId?: string | null;
+}) {
+  const conditions = [eq(userMemory.userId, userId)];
+  if (agentId) {
+    conditions.push(eq(userMemory.agentId, agentId));
+  } else if (projectId) {
+    conditions.push(eq(userMemory.projectId, projectId));
+  } else {
+    conditions.push(isNull(userMemory.agentId));
+    conditions.push(isNull(userMemory.projectId));
+  }
+  return conditions;
+}
+
+function memoryScopeLockKey({
+  userId,
+  agentId,
+  projectId,
+}: {
+  userId: string;
+  agentId?: string | null;
+  projectId?: string | null;
+}): string {
+  if (agentId) {
+    return `memory:${userId}:agent:${agentId}`;
+  }
+  if (projectId) {
+    return `memory:${userId}:project:${projectId}`;
+  }
+  return `memory:${userId}:global`;
+}
+
+export type CreateMemoryWithinLimitOutcome =
+  | { memory: typeof userMemory.$inferSelect; status: "created" }
+  | { status: "limit_reached" }
+  | { status: "empty_content" };
+
+/**
+ * Crée une mémoire SI le plafond de sa portée n'est pas atteint, en une seule
+ * transaction.
+ *
+ * Lire le compte puis insérer dans deux requêtes séparées laissait une fenêtre
+ * de course : deux appels simultanés lisaient le même compteur et dépassaient
+ * le plafond (CWE-362). Le verrou consultatif transactionnel sérialise les
+ * créations d'une même portée ; il est libéré automatiquement au commit ou au
+ * rollback, donc un échec ne bloque jamais la portée.
+ */
+export async function createMemoryWithinLimit({
+  userId,
+  content,
+  agentId = null,
+  projectId = null,
+  tags = [],
+  isImportant = false,
+  isEnabled = true,
+  limit,
+}: {
+  userId: string;
+  content: string;
+  agentId?: string | null;
+  projectId?: string | null;
+  tags?: string[];
+  isImportant?: boolean;
+  isEnabled?: boolean;
+  limit: number;
+}): Promise<CreateMemoryWithinLimitOutcome> {
+  const safe = sanitizeMemoryContent(content);
+  if (!safe) {
+    return { status: "empty_content" };
+  }
+  const database = await getDb();
+  const scopeKey = memoryScopeLockKey({ agentId, projectId, userId });
+  return database.transaction(async (tx) => {
+    await tx.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtext(${scopeKey})::bigint)`
+    );
+    const [current] = await tx
+      .select({ value: count() })
+      .from(userMemory)
+      .where(and(...memoryScopeConditions({ agentId, projectId, userId })));
+    if ((current?.value ?? 0) >= limit) {
+      return { status: "limit_reached" as const };
+    }
+    const [created] = await tx
+      .insert(userMemory)
+      .values({
+        agentId: agentId ?? null,
+        content: safe,
+        isEnabled: isEnabled ?? true,
+        isImportant: isImportant ?? false,
+        projectId: projectId ?? null,
+        tags: tags ?? [],
+        userId,
+      })
+      .returning();
+    if (!created) {
+      return { status: "limit_reached" as const };
+    }
+    return { memory: created, status: "created" as const };
+  });
 }
 
 export async function createMemory({

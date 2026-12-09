@@ -41,7 +41,7 @@ export const apiEndpoints = {
   audioModels: () => apiUrl("/api/models/audio"),
 
   chatById: (chatId: string) => apiUrl(`/api/chats/${chatId}`),
-  chatExport: (chatId: string, format: "html" | "md" = "md") =>
+  chatExport: (chatId: string, format: "html" | "md" | "pdf" = "md") =>
     apiUrl(`/api/chats/${chatId}/export?format=${format}`),
   /** Navigation SPA vers une conversation (history.pushState). */
   chatPath: (chatId: string) => pagePath(`/chat/${chatId}`),

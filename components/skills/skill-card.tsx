@@ -10,10 +10,10 @@ import {
   PinIcon,
   PinOffIcon,
   Share2Icon,
-  SparklesIcon,
   Trash2Icon,
   WrenchIcon,
 } from "@mdevs/icons";
+import { AgentIcon } from "@/components/agents/agent-icon";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -22,6 +22,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { TOOLS_META } from "@/lib/ai/tools/config";
 import type { Skill } from "@/lib/db/schema";
 import { cn } from "@/lib/utils";
 
@@ -52,7 +53,7 @@ export function SkillCard({
       className={cn(
         "flex flex-col rounded-2xl border bg-card p-4 transition-all duration-200 hover:shadow-md relative group",
         skill.pinned
-          ? "border-amber-500/30 bg-amber-500/[0.02]"
+          ? "border-warning/40 bg-warning/[0.03]"
           : "border-border/60 hover:border-border"
       )}
     >
@@ -63,7 +64,7 @@ export function SkillCard({
             className="size-10 rounded-xl flex items-center justify-center text-white shadow-xs shrink-0"
             style={{ backgroundColor: skill.color || "#6366f1" }}
           >
-            <SparklesIcon className="size-5" />
+            <AgentIcon icon={skill.icon} size={20} variant="plain" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
@@ -71,7 +72,7 @@ export function SkillCard({
                 {skill.name}
               </h3>
               {skill.pinned && (
-                <PinIcon className="size-3 text-amber-500 shrink-0 fill-amber-500" />
+                <PinIcon className="size-3 text-warning shrink-0 fill-warning" />
               )}
             </div>
             <p className="text-[12px] text-muted-foreground line-clamp-2">
@@ -102,7 +103,7 @@ export function SkillCard({
                 </>
               ) : (
                 <>
-                  <PinIcon className="size-3.5 text-amber-500" />
+                  <PinIcon className="size-3.5 text-warning" />
                   <span>Épingler en haut</span>
                 </>
               )}
@@ -166,15 +167,19 @@ export function SkillCard({
         <div className="flex items-center justify-between text-[11px] text-muted-foreground">
           <div className="flex items-center gap-1.5 flex-wrap">
             {skillTools.length > 0 ? (
-              skillTools.map((t) => (
-                <span
-                  className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-muted text-[10.5px] font-medium text-foreground"
-                  key={t}
-                >
-                  <WrenchIcon className="size-2.5 text-primary" />
-                  {t}
-                </span>
-              ))
+              skillTools.map((t) => {
+                const label =
+                  t === "mcp" ? "Outils MCP" : (TOOLS_META[t]?.label ?? t);
+                return (
+                  <span
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-muted text-[10.5px] font-medium text-foreground"
+                    key={t}
+                  >
+                    <WrenchIcon className="size-2.5 text-foreground/70" />
+                    {label}
+                  </span>
+                );
+              })
             ) : (
               <span className="text-muted-foreground/60 italic">
                 Aucun outil spécifique
@@ -183,7 +188,7 @@ export function SkillCard({
             {skillTools.includes("mcp") &&
               Array.isArray((skill as any).mcpServerIds) &&
               (skill as any).mcpServerIds.length > 0 && (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-purple-500/10 text-purple-600 text-[10.5px] font-medium">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-muted text-foreground border border-border/50 text-[10.5px] font-medium">
                   <CpuIcon className="size-2.5" />
                   {(skill as any).mcpServerIds.length} MCP
                 </span>
@@ -196,7 +201,7 @@ export function SkillCard({
               </span>
             )}
             {(skill as any).mcpServerIds?.length > 0 && (
-              <span className="text-[10px] text-purple-600">
+              <span className="text-[10px] text-muted-foreground">
                 {Object.keys((skill as any).mcpToolFilter || {}).length} filtres
               </span>
             )}

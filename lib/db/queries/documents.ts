@@ -138,12 +138,22 @@ export async function getDocumentsByProject({
   }
 }
 
+/**
+ * Supprime les versions d'un document postérieures à `timestamp`.
+ *
+ * `userId` est OBLIGATOIRE : la condition de propriété est répétée dans le
+ * `WHERE` (défense en profondeur). Le contrôle de la route ne suffit pas — une
+ * erreur d'ordre des conditions, ou un futur appelant, laisserait supprimer le
+ * document d'un autre compte.
+ */
 export async function deleteDocumentsByIdAfterTimestamp({
   id,
   timestamp,
+  userId,
 }: {
   id: string;
   timestamp: Date;
+  userId: string;
 }) {
   try {
     const db = await dbReady();
@@ -158,7 +168,13 @@ export async function deleteDocumentsByIdAfterTimestamp({
 
     return await db
       .delete(document)
-      .where(and(eq(document.id, id), gt(document.createdAt, timestamp)))
+      .where(
+        and(
+          eq(document.id, id),
+          gt(document.createdAt, timestamp),
+          eq(document.userId, userId)
+        )
+      )
       .returning();
   } catch (error) {
     throw new ChatbotError("bad_request:database", { cause: error });

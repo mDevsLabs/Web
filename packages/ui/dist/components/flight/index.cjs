@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(flight_exports, require("./flight-timeline.cjs"), module.exports);
 __reExport(flight_exports, require("./flight-stats.cjs"), module.exports);
 __reExport(flight_exports, require("./flight-empty-state.cjs"), module.exports);
 __reExport(flight_exports, require("./flight-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./flight-overview.cjs"),
-  ...require("./flight-card.cjs"),
-  ...require("./flight-list.cjs"),
-  ...require("./flight-table.cjs"),
-  ...require("./flight-form.cjs"),
-  ...require("./flight-filters.cjs"),
-  ...require("./flight-timeline.cjs"),
-  ...require("./flight-stats.cjs"),
-  ...require("./flight-empty-state.cjs"),
-  ...require("./flight-settings.cjs")
-});

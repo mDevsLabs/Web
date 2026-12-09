@@ -693,6 +693,31 @@ export function RichTextEditor({
     [disabled, maxChars, saveSelection]
   );
 
+  // M-49 : un dépôt HTML arrive en `text/html`, jamais par `onPaste`. Sans
+  // interception, un fragment déposé (`<img src=x onerror=…>`) entrait brut
+  // dans l'éditeur contentEditable. On ne lit que `text/plain` et on l'insère
+  // comme du TEXTE : aucun nœud du document source ne survit au dépôt.
+  const handleDrop = useCallback(
+    (e: React.DragEvent) => {
+      e.preventDefault();
+      if (disabled) return;
+      const dropped = (e.dataTransfer?.getData("text/plain") || "").trim();
+      if (!dropped) return;
+      const remaining =
+        maxChars && Number.isFinite(maxChars)
+          ? Math.max(
+              0,
+              maxChars - (editorRef.current?.textContent || "").length
+            )
+          : dropped.length;
+      const clipped = dropped.slice(0, remaining);
+      if (!clipped) return;
+      document.execCommand("insertText", false, clipped);
+      emitChange();
+    },
+    [disabled, emitChange, maxChars]
+  );
+
   const insertLinkHTML = useCallback(
     (url: string, text: string) => {
       restoreSelection();
@@ -1026,6 +1051,8 @@ export function RichTextEditor({
           saveSelection();
           closeMention();
         }}
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={handleDrop}
         onInput={handleInput}
         onKeyDown={handleMentionKeyDown}
         onKeyUp={handleSelectionUpdate}

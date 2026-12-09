@@ -8,8 +8,13 @@ export interface CommandItem {
 export interface CommandPaletteProps {
     items: readonly CommandItem[];
     open?: boolean;
+    defaultOpen?: boolean;
     onOpenChange?: (open: boolean) => void;
     trigger?: ReactNode;
     title?: string;
+    placeholder?: string;
+    emptyMessage?: string;
+    container?: HTMLElement | null;
+    className?: string;
 }
-export declare function CommandPalette({ items, open, onOpenChange, trigger, title }: CommandPaletteProps): import("react").JSX.Element;
+export declare function CommandPalette({ items, open, defaultOpen, onOpenChange, trigger, title, placeholder, emptyMessage, container, className }: CommandPaletteProps): import("react").JSX.Element;

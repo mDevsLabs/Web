@@ -1,4 +1,3 @@
-"use client";
 export * from "./types.js";
 export * from "./payroll-overview.js";
 export * from "./payroll-card.js";

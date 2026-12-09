@@ -103,12 +103,30 @@ export async function loginAction(formData: FormData): Promise<AuthResponse> {
   }
 
   try {
-    const result = await loginUser({ identifier, password });
+    const headerStore = await headers();
+    const result = await loginUser({
+      identifier,
+      ip: await getClientIp(),
+      password,
+      userAgent: headerStore.get("user-agent") || "",
+    });
     if (!result.success) {
       return {
         code: (result.code as ApiErrorCode) || "invalid_credentials",
         error: result.error || "Identifiants invalides.",
         success: false,
+      };
+    }
+
+    // Réglage administrateur `require_login_verification = false` : un jeton a
+    // été émis sans OTP, il doit être posé en session immédiatement (sinon le
+    // formulaire attendrait un code qui ne viendra jamais).
+    if (result.token) {
+      await setMaiSessionToken(result.token);
+      return {
+        success: true,
+        status: "authenticated",
+        tier: result.tier,
       };
     }
 
@@ -315,6 +333,15 @@ export async function verifyRegisterAction(
     }
     return { success: true, tier: result.tier };
   } catch (err) {
+    // `23505` : la contrainte d'unicité a tranché entre le contrôle préalable
+    // et l'insertion. C'est un refus métier explicite, jamais un 500 opaque.
+    if ((err as { code?: string })?.code === "23505") {
+      return {
+        code: "conflict",
+        error: "Impossible de créer le compte avec ces informations.",
+        success: false,
+      };
+    }
     console.error("Erreur verifyRegisterAction:", err);
     return {
       code: "service_unavailable",

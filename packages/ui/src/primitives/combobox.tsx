@@ -15,8 +15,11 @@ export interface ComboboxProps extends HTMLAttributes<HTMLDivElement> {
     disabled?: boolean;
     placeholder?: string;
     emptyMessage?: string;
+    invalid?: boolean;
+    error?: string;
+    clearable?: boolean;
 }
-export function Combobox({ label, options, value, onValueChange, disabled, placeholder = 'Rechercher…', emptyMessage = 'Aucun choix disponible.', className, ...props }: ComboboxProps) {
+export function Combobox({ label, options, value, onValueChange, disabled, placeholder = 'Rechercher…', emptyMessage = 'Aucun choix disponible.', invalid, error, clearable = false, className, ...props }: ComboboxProps) {
     const id = useId();
     const input = useRef<HTMLInputElement>(null);
     const [open, setOpen] = useState(false);
@@ -39,6 +42,12 @@ export function Combobox({ label, options, value, onValueChange, disabled, place
         }
     }, [disabled]);
 
+    useEffect(() => {
+        if (open && active >= 0 && typeof document !== 'undefined') {
+            document.getElementById(`${id}-option-${active}`)?.scrollIntoView({ block: 'nearest' });
+        }
+    }, [open, active, id]);
+
     const choose = (next: string) => {
         if (disabled) return;
         onValueChange(next);
@@ -49,28 +58,35 @@ export function Combobox({ label, options, value, onValueChange, disabled, place
         input.current?.focus();
     };
 
+    const showError = Boolean(error || invalid);
+    const errorId = error ? `${id}-error` : undefined;
+
     return (
         <div {...props} className={cx('md-field md-combobox', className)}>
             <label htmlFor={id}>{label}</label>
-            <input
-                ref={input}
-                id={id}
-                className="md-input"
-                role="combobox"
-                autoComplete="off"
-                aria-autocomplete="list"
-                aria-expanded={open}
-                aria-controls={open ? `${id}-list` : undefined}
-                aria-activedescendant={open && highlighted ? `${id}-option-${active}` : undefined}
-                disabled={disabled}
-                value={isSearching ? query : (selected?.label ?? '')}
-                placeholder={placeholder}
+            <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                <input
+                    ref={input}
+                    id={id}
+                    className="md-input"
+                    style={clearable && value && !disabled ? { paddingRight: '2.25rem' } : undefined}
+                    role="combobox"
+                    autoComplete="off"
+                    aria-autocomplete="list"
+                    aria-expanded={open}
+                    aria-controls={open ? `${id}-list` : undefined}
+                    aria-activedescendant={open && highlighted ? `${id}-option-${active}` : undefined}
+                    aria-invalid={showError || undefined}
+                    aria-describedby={errorId}
+                    disabled={disabled}
+                    value={isSearching ? query : (selected?.label ?? '')}
+                    placeholder={placeholder}
                 onFocus={() => {
                     setOpen(true);
                     setActive(-1);
                 }}
                 onBlur={event => {
-                    if (!event.currentTarget.parentElement?.contains(event.relatedTarget as Node | null)) {
+                    if (!event.currentTarget.closest('.md-combobox')?.contains(event.relatedTarget as Node | null)) {
                         setOpen(false);
                         setQuery('');
                         setIsSearching(false);
@@ -108,8 +124,26 @@ export function Combobox({ label, options, value, onValueChange, disabled, place
                     }
                 }}
             />
+                {clearable && value && !disabled && (
+                    <button
+                        type="button"
+                        aria-label="Effacer la sélection"
+                        onMouseDown={event => event.preventDefault()}
+                        onClick={() => {
+                            onValueChange('');
+                            setQuery('');
+                            setIsSearching(false);
+                            setActive(-1);
+                            input.current?.focus();
+                        }}
+                        style={{ position: 'absolute', right: '0.5rem', background: 'transparent', border: 0, cursor: 'pointer', color: 'inherit', padding: '0.25rem' }}
+                    >
+                        ×
+                    </button>
+                )}
+            </div>
             {open && (
-                <div className="md-combobox-popup md-glass">
+                <div className="md-combobox-popup md-glass" onMouseDown={event => event.preventDefault()}>
                     <ul role="listbox" id={`${id}-list`} aria-label={label}>
                         {available.map((option, index) => (
                             <li
@@ -131,6 +165,7 @@ export function Combobox({ label, options, value, onValueChange, disabled, place
                     {!available.length && <p role="status">{emptyMessage}</p>}
                 </div>
             )}
+            {error && <p id={errorId} className="md-error" role="alert">{error}</p>}
         </div>
     );
 }

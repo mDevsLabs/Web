@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(restaurant_menu_exports, require("./restaurant-menu-timeline.cjs"), m
 __reExport(restaurant_menu_exports, require("./restaurant-menu-stats.cjs"), module.exports);
 __reExport(restaurant_menu_exports, require("./restaurant-menu-empty-state.cjs"), module.exports);
 __reExport(restaurant_menu_exports, require("./restaurant-menu-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./restaurant-menu-overview.cjs"),
-  ...require("./restaurant-menu-card.cjs"),
-  ...require("./restaurant-menu-list.cjs"),
-  ...require("./restaurant-menu-table.cjs"),
-  ...require("./restaurant-menu-form.cjs"),
-  ...require("./restaurant-menu-filters.cjs"),
-  ...require("./restaurant-menu-timeline.cjs"),
-  ...require("./restaurant-menu-stats.cjs"),
-  ...require("./restaurant-menu-empty-state.cjs"),
-  ...require("./restaurant-menu-settings.cjs")
-});

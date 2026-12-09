@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -37,8 +36,3 @@ function useControllable(value, fallback, onChange) {
   };
   return [current, update];
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  cx,
-  useControllable
-});

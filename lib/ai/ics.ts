@@ -27,6 +27,26 @@ function foldLine(line: string): string {
   return parts.join("\r\n");
 }
 
+// F-29 : `ATTENDEE` est une ligne du fichier ICS, pas un champ libre. Une
+// adresse contenant `\r\n` fermait la propriété et en injectait une autre
+// (`a@b.com\r\nSUMMARY:Hacked`). On n'accepte donc qu'une forme d'adresse
+// simple — un `@`, un domaine pointé, aucun caractère de contrôle ni
+// séparateur de propriété — et on rejette silencieusement le reste (un
+// participant invalide ne doit pas faire échouer tout l'événement).
+const ATTENDEE_EMAIL_RE = /^[^\s@<>,;:"\\[\]]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
+const CONTROL_CHARS_RE = /[\u0000-\u001F\u007F]/;
+
+function sanitizeAttendeeEmail(raw: unknown): string | null {
+  if (typeof raw !== "string") {
+    return null;
+  }
+  const value = raw.trim();
+  if (!value || value.length > 254 || CONTROL_CHARS_RE.test(value)) {
+    return null;
+  }
+  return ATTENDEE_EMAIL_RE.test(value) ? value : null;
+}
+
 function toIcsDate(date: Date): string {
   const pad = (n: number) => String(n).padStart(2, "0");
   return (
@@ -92,7 +112,13 @@ export function buildIcs(event: IcsEvent): string {
     lines.push(`LOCATION:${escapeIcsText(event.location)}`);
   }
   for (const attendee of event.attendees ?? []) {
-    lines.push(`ATTENDEE;CN=${escapeIcsText(attendee)}:mailto:${attendee}`);
+    const email = sanitizeAttendeeEmail(attendee);
+    if (!email) {
+      continue;
+    }
+    lines.push(
+      `ATTENDEE;CN=${escapeIcsText(email)}:mailto:${encodeURI(email)}`
+    );
   }
 
   lines.push("END:VEVENT", "END:VCALENDAR");

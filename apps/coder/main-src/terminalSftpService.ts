@@ -9,7 +9,7 @@ import {
 } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { shell } from "electron";
+import { shell, type WebContents } from "electron";
 import SftpClient from "ssh2-sftp-client";
 import { getTerminalProfilePassword } from "./terminalProfileSecrets.js";
 
@@ -82,6 +82,8 @@ export type TerminalSftpListEntry = {
 
 type TerminalSftpConnection = {
   id: string;
+  ownerWebContentsId: number;
+  workspaceRoot: string | null;
   client: SftpClient;
   profile: TerminalSftpProfileSnapshot;
   editSessionIds: Set<string>;
@@ -99,6 +101,95 @@ type TerminalSftpEditSession = {
 
 const connections = new Map<string, TerminalSftpConnection>();
 const editSessions = new Map<string, TerminalSftpEditSession>();
+const destroyedSftpHandlersByContents = new WeakMap<WebContents, () => void>();
+
+function normalizeWorkspaceRoot(
+  workspaceRoot?: string | null
+): string | null {
+  if (typeof workspaceRoot !== "string" || !workspaceRoot.trim()) {
+    return null;
+  }
+  return path.resolve(workspaceRoot);
+}
+
+function getOwnedConnection(
+  connectionId: string,
+  ownerWebContentsId: number,
+  currentWorkspaceRoot?: string | null
+): TerminalSftpConnection {
+  if (
+    typeof connectionId !== "string" ||
+    !connectionId ||
+    typeof ownerWebContentsId !== "number" ||
+    !Number.isInteger(ownerWebContentsId)
+  ) {
+    throw new Error("Accès refusé à cette connexion SFTP.");
+  }
+  const connection = connections.get(connectionId);
+  if (!connection) {
+    throw new Error("SFTP 连接已断开，请重新打开面板。");
+  }
+  if (connection.ownerWebContentsId !== ownerWebContentsId) {
+    throw new Error("Accès refusé à cette connexion SFTP.");
+  }
+  if (currentWorkspaceRoot !== undefined) {
+    const normalizedCurrent = normalizeWorkspaceRoot(currentWorkspaceRoot);
+    if (connection.workspaceRoot !== normalizedCurrent) {
+      throw new Error(
+        "Cette connexion SFTP n’appartient plus à l’espace de travail actif."
+      );
+    }
+  }
+  return connection;
+}
+
+export function assertSftpOwnership(
+  connectionId: string,
+  ownerWebContentsId: number,
+  currentWorkspaceRoot?: string | null
+): void {
+  getOwnedConnection(connectionId, ownerWebContentsId, currentWorkspaceRoot);
+}
+
+async function closeConnectionInstance(
+  connection: TerminalSftpConnection
+): Promise<void> {
+  for (const editSessionId of connection.editSessionIds) {
+    closeEditSession(editSessionId);
+  }
+  connections.delete(connection.id);
+  await safeEnd(connection.client);
+}
+
+export async function revokeTerminalSftpConnectionsForWebContents(
+  ownerWebContentsId: number
+): Promise<number> {
+  if (
+    typeof ownerWebContentsId !== "number" ||
+    !Number.isInteger(ownerWebContentsId)
+  ) {
+    return 0;
+  }
+  const owned = [...connections.values()].filter(
+    (connection) => connection.ownerWebContentsId === ownerWebContentsId
+  );
+  await Promise.all(owned.map((connection) => closeConnectionInstance(connection)));
+  return owned.length;
+}
+
+function registerSftpOwnerCleanup(contents: WebContents): void {
+  if (destroyedSftpHandlersByContents.has(contents)) {
+    return;
+  }
+  const cleanup = () => {
+    void revokeTerminalSftpConnectionsForWebContents(contents.id);
+    destroyedSftpHandlersByContents.delete(contents);
+  };
+  destroyedSftpHandlersByContents.set(contents, cleanup);
+  if (typeof contents.once === "function") {
+    contents.once("destroyed", cleanup);
+  }
+}
 /**
  * Table des algorithmes acceptés, ou `null` si `ssh2` ne peut pas être lu.
  * Un ensemble vide signifierait « aucun algorithme autorisé» : c'est
@@ -122,7 +213,12 @@ const SUPPORTED_SFTP_ALGORITHMS: {
 
 export async function openTerminalSftpConnection(
   profile: TerminalSftpProfileSnapshot,
-  options?: { passwordOverride?: string | null }
+  options?: {
+    passwordOverride?: string | null;
+    ownerWebContentsId?: number;
+    ownerWebContents?: WebContents;
+    workspaceRoot?: string | null;
+  }
 ): Promise<
   | { ok: true; connectionId: string; initialPath: string }
   | {
@@ -131,6 +227,24 @@ export async function openTerminalSftpConnection(
       authRequired?: { kind: "password" | "passphrase"; prompt: string };
     }
 > {
+  const ownerWebContentsId =
+    typeof options?.ownerWebContentsId === "number" &&
+    Number.isInteger(options.ownerWebContentsId)
+      ? options.ownerWebContentsId
+      : options?.ownerWebContents &&
+          typeof options.ownerWebContents.id === "number" &&
+          Number.isInteger(options.ownerWebContents.id)
+        ? options.ownerWebContents.id
+        : null;
+  if (ownerWebContentsId === null) {
+    return {
+      error: "Identifiant de fenêtre propriétaire requis pour SFTP.",
+      ok: false,
+    };
+  }
+  if (options?.ownerWebContents?.isDestroyed?.()) {
+    return { error: "La fenêtre propriétaire est fermée.", ok: false };
+  }
   if (!profile || profile.kind !== "ssh") {
     return { error: "SFTP 仅支持 SSH 连接。", ok: false };
   }
@@ -180,15 +294,24 @@ export async function openTerminalSftpConnection(
     await client.connect(
       buildConnectionConfig(profile, identityFile, password, agent)
     );
+    if (options?.ownerWebContents?.isDestroyed?.()) {
+      await safeEnd(client);
+      return { error: "La fenêtre propriétaire est fermée.", ok: false };
+    }
     const initialPath = normalizeRemotePath(
       (await client.cwd().catch(() => "/")) || "/"
     );
+    if (options?.ownerWebContents) {
+      registerSftpOwnerCleanup(options.ownerWebContents);
+    }
     const connectionId = randomUUID();
     connections.set(connectionId, {
       client,
       editSessionIds: new Set(),
       id: connectionId,
+      ownerWebContentsId,
       profile,
+      workspaceRoot: normalizeWorkspaceRoot(options?.workspaceRoot),
     });
     return { connectionId, initialPath, ok: true };
   } catch (error) {
@@ -214,25 +337,30 @@ export async function openTerminalSftpConnection(
 }
 
 export async function closeTerminalSftpConnection(
-  connectionId: string
+  connectionId: string,
+  ownerWebContentsId: number,
+  workspaceRoot?: string | null
 ): Promise<boolean> {
-  const connection = connections.get(connectionId);
-  if (!connection) {
-    return false;
-  }
-  for (const editSessionId of connection.editSessionIds) {
-    closeEditSession(editSessionId);
-  }
-  connections.delete(connectionId);
-  await safeEnd(connection.client);
+  const connection = getOwnedConnection(
+    connectionId,
+    ownerWebContentsId,
+    workspaceRoot
+  );
+  await closeConnectionInstance(connection);
   return true;
 }
 
 export async function listTerminalSftpDirectory(
   connectionId: string,
-  remotePath: string
+  remotePath: string,
+  ownerWebContentsId: number,
+  workspaceRoot?: string | null
 ): Promise<TerminalSftpListEntry[]> {
-  const connection = requireConnection(connectionId);
+  const connection = getOwnedConnection(
+    connectionId,
+    ownerWebContentsId,
+    workspaceRoot
+  );
   const targetPath = normalizeRemotePath(remotePath);
   const entries = (await connection.client.list(
     targetPath
@@ -242,9 +370,15 @@ export async function listTerminalSftpDirectory(
 
 export async function statTerminalSftpPath(
   connectionId: string,
-  remotePath: string
+  remotePath: string,
+  ownerWebContentsId: number,
+  workspaceRoot?: string | null
 ): Promise<TerminalSftpListEntry> {
-  const connection = requireConnection(connectionId);
+  const connection = getOwnedConnection(
+    connectionId,
+    ownerWebContentsId,
+    workspaceRoot
+  );
   const targetPath = normalizeRemotePath(remotePath);
   const stats = (await connection.client.stat(targetPath)) as unknown as Record<
     string,
@@ -263,9 +397,15 @@ export async function statTerminalSftpPath(
 
 export async function resolveTerminalSftpRealPath(
   connectionId: string,
-  remotePath: string
+  remotePath: string,
+  ownerWebContentsId: number,
+  workspaceRoot?: string | null
 ): Promise<string> {
-  const connection = requireConnection(connectionId);
+  const connection = getOwnedConnection(
+    connectionId,
+    ownerWebContentsId,
+    workspaceRoot
+  );
   const targetPath = normalizeRemotePath(remotePath);
   const resolved = await connection.client.realPath(targetPath);
   return normalizeRemotePath(resolved || targetPath);
@@ -273,18 +413,30 @@ export async function resolveTerminalSftpRealPath(
 
 export async function createTerminalSftpDirectory(
   connectionId: string,
-  remotePath: string
+  remotePath: string,
+  ownerWebContentsId: number,
+  workspaceRoot?: string | null
 ): Promise<void> {
-  const connection = requireConnection(connectionId);
+  const connection = getOwnedConnection(
+    connectionId,
+    ownerWebContentsId,
+    workspaceRoot
+  );
   await connection.client.mkdir(normalizeRemotePath(remotePath), false);
 }
 
 export async function deleteTerminalSftpPath(
   connectionId: string,
   remotePath: string,
-  recursive = false
+  recursive = false,
+  ownerWebContentsId?: number,
+  workspaceRoot?: string | null
 ): Promise<void> {
-  const connection = requireConnection(connectionId);
+  const connection = getOwnedConnection(
+    connectionId,
+    ownerWebContentsId as number,
+    workspaceRoot
+  );
   const targetPath = normalizeRemotePath(remotePath);
   const sftp = connection.client as SftpClient & {
     lstat?: (remotePath: string) => Promise<unknown>;
@@ -304,9 +456,15 @@ export async function deleteTerminalSftpPath(
 export async function renameTerminalSftpPath(
   connectionId: string,
   fromPath: string,
-  toPath: string
+  toPath: string,
+  ownerWebContentsId: number,
+  workspaceRoot?: string | null
 ): Promise<void> {
-  const connection = requireConnection(connectionId);
+  const connection = getOwnedConnection(
+    connectionId,
+    ownerWebContentsId,
+    workspaceRoot
+  );
   await connection.client.posixRename(
     normalizeRemotePath(fromPath),
     normalizeRemotePath(toPath)
@@ -316,9 +474,15 @@ export async function renameTerminalSftpPath(
 export async function uploadTerminalSftpFile(
   connectionId: string,
   localPath: string,
-  remotePath: string
+  remotePath: string,
+  ownerWebContentsId: number,
+  workspaceRoot?: string | null
 ): Promise<void> {
-  const connection = requireConnection(connectionId);
+  const connection = getOwnedConnection(
+    connectionId,
+    ownerWebContentsId,
+    workspaceRoot
+  );
   await ensureLocalFile(localPath);
   await connection.client.put(localPath, normalizeRemotePath(remotePath));
 }
@@ -326,9 +490,15 @@ export async function uploadTerminalSftpFile(
 export async function uploadTerminalSftpDirectory(
   connectionId: string,
   localPath: string,
-  remotePath: string
+  remotePath: string,
+  ownerWebContentsId: number,
+  workspaceRoot?: string | null
 ): Promise<void> {
-  const connection = requireConnection(connectionId);
+  const connection = getOwnedConnection(
+    connectionId,
+    ownerWebContentsId,
+    workspaceRoot
+  );
   await ensureLocalDirectory(localPath);
   await connection.client.uploadDir(localPath, normalizeRemotePath(remotePath));
 }
@@ -336,9 +506,15 @@ export async function uploadTerminalSftpDirectory(
 export async function downloadTerminalSftpFile(
   connectionId: string,
   remotePath: string,
-  localPath: string
+  localPath: string,
+  ownerWebContentsId: number,
+  workspaceRoot?: string | null
 ): Promise<void> {
-  const connection = requireConnection(connectionId);
+  const connection = getOwnedConnection(
+    connectionId,
+    ownerWebContentsId,
+    workspaceRoot
+  );
   mkdirSync(path.dirname(localPath), { recursive: true });
   await connection.client.get(normalizeRemotePath(remotePath), localPath);
 }
@@ -346,9 +522,15 @@ export async function downloadTerminalSftpFile(
 export async function downloadTerminalSftpDirectory(
   connectionId: string,
   remotePath: string,
-  localPath: string
+  localPath: string,
+  ownerWebContentsId: number,
+  workspaceRoot?: string | null
 ): Promise<void> {
-  const connection = requireConnection(connectionId);
+  const connection = getOwnedConnection(
+    connectionId,
+    ownerWebContentsId,
+    workspaceRoot
+  );
   mkdirSync(localPath, { recursive: true });
   await connection.client.downloadDir(
     normalizeRemotePath(remotePath),
@@ -359,12 +541,20 @@ export async function downloadTerminalSftpDirectory(
 export async function startTerminalSftpEditSession(
   connectionId: string,
   remotePath: string,
-  mode?: number | null
+  mode: number | null | undefined,
+  ownerWebContentsId: number,
+  workspaceRoot?: string | null
 ): Promise<{ localPath: string }> {
-  const connection = requireConnection(connectionId);
+  getOwnedConnection(connectionId, ownerWebContentsId, workspaceRoot);
   const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "async-sftp-edit-"));
   const localPath = path.join(tempRoot, basenameRemote(remotePath));
-  await downloadTerminalSftpFile(connectionId, remotePath, localPath);
+  await downloadTerminalSftpFile(
+    connectionId,
+    remotePath,
+    localPath,
+    ownerWebContentsId,
+    workspaceRoot
+  );
   await shell.openPath(localPath);
 
   const editSessionId = randomUUID();
@@ -380,6 +570,11 @@ export async function startTerminalSftpEditSession(
     }),
   };
   editSessions.set(editSessionId, editSession);
+  const connection = getOwnedConnection(
+    connectionId,
+    ownerWebContentsId,
+    workspaceRoot
+  );
   connection.editSessionIds.add(editSessionId);
   return { localPath };
 }
@@ -397,15 +592,20 @@ function scheduleEditSessionUpload(editSessionId: string): void {
     if (!latest) {
       return;
     }
+    const connection = connections.get(latest.connectionId);
+    if (!connection) {
+      return;
+    }
     try {
       await uploadTerminalSftpFile(
         latest.connectionId,
         latest.localPath,
-        latest.remotePath
+        latest.remotePath,
+        connection.ownerWebContentsId,
+        connection.workspaceRoot
       );
       if (latest.mode != null) {
-        const connection = connections.get(latest.connectionId);
-        await connection?.client.chmod(latest.remotePath, latest.mode);
+        await connection.client.chmod(latest.remotePath, latest.mode);
       }
     } catch {
       /* ignore background sync failures */
@@ -429,14 +629,6 @@ function closeEditSession(editSessionId: string): void {
   editSessions.delete(editSessionId);
   const connection = connections.get(editSession.connectionId);
   connection?.editSessionIds.delete(editSessionId);
-}
-
-function requireConnection(connectionId: string): TerminalSftpConnection {
-  const connection = connections.get(connectionId);
-  if (!connection) {
-    throw new Error("SFTP 连接已断开，请重新打开面板。");
-  }
-  return connection;
 }
 
 function resolveIdentityFile(

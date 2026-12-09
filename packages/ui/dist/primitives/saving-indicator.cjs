@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -32,7 +31,3 @@ function SavingIndicator({ state, labels, className, ...props }) {
     labels?.[state] ?? text[state]
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  SavingIndicator
-});

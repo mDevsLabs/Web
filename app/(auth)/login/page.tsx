@@ -94,6 +94,21 @@ export default function LoginPage() {
       return;
     }
 
+    // Réglage administrateur `require_login_verification = false` : l'action
+    // serveur a déjà posé le jeton de session. Aucun code ne sera envoyé, donc
+    // on ouvre la session tout de suite comme après un OTP validé.
+    if (res.status === "authenticated") {
+      toast.success("Connexion réussie ! Bienvenue sur mAI Web");
+      if (hasExplicitReturnTo) {
+        router.push(returnTo);
+      } else {
+        const favorite = await resolveFavoriteAppAfterLogin();
+        router.push(favoriteAppToPath(favorite));
+      }
+      router.refresh();
+      return;
+    }
+
     setTargetEmail(res.email || identifier);
     setStep("otp");
     setCountdown(60);

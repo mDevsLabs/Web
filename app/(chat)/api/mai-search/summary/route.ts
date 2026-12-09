@@ -28,6 +28,9 @@ import {
   createThinkSplitter,
   encodeSummaryEvent,
   MAI_SEARCH_SUMMARY_MODEL_ID,
+  mergeSummarySources,
+  type SummarySource,
+  selectSummarySources,
   stripThinkTags,
 } from "@/lib/search/summary-stream";
 
@@ -36,22 +39,24 @@ export const maxDuration = 300;
 const EMPTY_SUMMARY =
   "Les résultats ne contiennent aucune source à synthétiser.";
 
-function sourcesForSummary(results: unknown[]): Record<string, unknown>[] {
-  return results
-    .filter((item): item is Record<string, unknown> => {
-      if (!item || typeof item !== "object") {
-        return false;
-      }
-      return (item as { isDisambiguation?: unknown }).isDisambiguation !== true;
-    })
-    .slice(0, 8);
+function sourceNature(source: SummarySource): string {
+  if (source.origin === "wikipedia") {
+    return "Article d'encyclopédie (Wikipédia)";
+  }
+  if (source.origin === "github") {
+    return "Résultat GitHub (dépôt, issue ou pull request) — source primaire du code";
+  }
+  if (source.origin === "arxiv") {
+    return "Prépublication arXiv (Sciences) — source scientifique, non relue par les pairs";
+  }
+  return "Page web";
 }
 
 export interface SummaryTarget {
   snippet?: string;
   source?: string;
   title: string;
-  type: "web" | "news" | "image" | "video";
+  type: "web" | "news" | "image" | "video" | "github" | "arxiv";
   url: string;
 }
 
@@ -124,7 +129,12 @@ export async function POST(request: Request) {
       : undefined;
 
     const followUp = Boolean(target) || incomingMessages.length > 0;
-    const summarySources = sourcesForSummary(searchResults);
+    // Les sources sont collectées puis SÉLECTIONNÉES par diversité : un moteur
+    // web remplit sinon les huit places et évince Wikipédia, GitHub ou arXiv.
+    const initialSources = selectSummarySources(
+      collectSummarySources({ initial: searchResults, target })
+    );
+    const summarySources = initialSources;
     if (!followUp && summarySources.length === 0) {
       const encoder = new TextEncoder();
       const stream = new ReadableStream<Uint8Array>({
@@ -179,7 +189,11 @@ export async function POST(request: Request) {
             ? "l'image et son contexte"
             : target.type === "news"
               ? "l'article d'actualité"
-              : "le site web";
+              : target.type === "github"
+                ? "le résultat GitHub"
+                : target.type === "arxiv"
+                  ? "la prépublication arXiv"
+                  : "le site web";
 
       systemPrompt = `Tu es mAI Search Assistant, l'intelligence artificielle conversationnelle d'exploration et d'analyse documentaire.
 Tu accompagnes l'utilisateur au sujet de ${typeLabel} suivant :
@@ -220,15 +234,12 @@ Rédige un résumé complet, fluide et bien structuré de cette source en franç
       // il obtient une liste plus longue.
       const formattedResults = summarySources
         .map((r, idx) => {
-          // L'origine est annoncée au modèle : un article d'encyclopédie est
-          // une source de référence, pas une page qui en parle. Sans cette
-          // distinction, la synthèse dit « d'après fr.wikipedia.org » comme
-          // elle dirait « d'après un blog ».
-          const nature =
-            r.origin === "wikipedia"
-              ? "Article d'encyclopédie (Wikipédia)"
-              : "Page web";
-          return `[Source ${idx + 1}] ${r.title}\nType : ${nature}\nURL: ${r.url}\nExtrait: ${r.snippet}`;
+          // L'origine et les métadonnées sont annoncées au modèle : une
+          // prépublication arXiv n'est pas une page web, et un dépôt GitHub
+          // n'est pas un article d'actualité. Sans cette distinction, la
+          // synthèse cite une source primaire comme elle citerait un blog.
+          const details = r.meta ? `\nMétadonnées : ${r.meta}` : "";
+          return `[Source ${idx + 1}] ${r.title}\nType : ${sourceNature(r)}${details}\nURL: ${r.url}\nExtrait: ${r.snippet ?? ""}`;
         })
         .join("\n\n");
 
@@ -237,7 +248,7 @@ Ton rôle est de fournir un résumé clair, objectif et sourcé à partir des ex
 Langue : Français.
 ${lengthInstruction}
 Chaque affirmation doit s'appuyer sur un extrait numéroté, cité comme [Source n]. Si les extraits ne permettent pas de l'affirmer, dis-le au lieu d'inventer.
-Chaque source est précédée de sa nature (page web ou article d'encyclopédie) : cite-la en conséquence, et signale explicitement quand une affirmation vient de Wikipédia.
+Chaque source est précédée de sa nature : article d'encyclopédie, page web, résultat GitHub (dépôt, issue, pull request) ou prépublication arXiv (Sciences). Cite-la en conséquence : un article Wikipédia est une synthèse encyclopédique, un dépôt GitHub est une source primaire de code, un préprint arXiv n'est pas relu par les pairs.
 N'utilise aucune connaissance extérieure aux extraits.`;
 
       userPrompt = `Recherche : "${query}"\n\nInformations trouvées :\n${formattedResults}\n\nRédige la synthèse de ces informations en français.`;
@@ -250,11 +261,9 @@ N'utilise aucune connaissance extérieure aux extraits.`;
     });
     systemPrompt = promptSyntheseAvecCompte(systemPrompt, personal);
 
-    // Préparation des messages pour streamText
-    const initialSources = collectSummarySources({
-      initial: searchResults,
-      target,
-    });
+    // `initialSources` est DÉJÀ la sélection envoyée au modèle : la liste
+    // affichée et les numéros `[Source n]` désignent exactement les mêmes
+    // lignes.
     const streamOptions: any = {
       maxOutputTokens: resolveModelMaxOutput(modelId),
       model,
@@ -373,20 +382,27 @@ N'utilise aucune connaissance extérieure aux extraits.`;
           }
           emitPieces(splitter.flush());
           const answer = stripThinkTags(answerText);
+          const steps = await Promise.resolve(result.steps).catch(() => []);
+          // Les résultats des outils `webSearch` du tour s'AJOUTENT à la
+          // sélection initiale : la renuméroter casserait les citations déjà
+          // écrites dans la réponse.
+          const discovered = collectSummarySources({
+            initial: [],
+            target: null,
+            toolResults: steps.flatMap((step: any) => step.toolResults ?? []),
+          });
+          const finalSources = mergeSummarySources(initialSources, discovered);
+          // Les sources sont écrites AVEC le texte : une synthèse historique
+          // doit pouvoir résoudre ses [Source n].
           if (!target && searchId && answer && session?.userId) {
             await updateSearchQuerySummary(
               searchId,
               session.userId,
               answer,
-              reasoningText
+              reasoningText,
+              finalSources
             );
           }
-          const steps = await Promise.resolve(result.steps).catch(() => []);
-          const finalSources = collectSummarySources({
-            initial: searchResults,
-            target,
-            toolResults: steps.flatMap((step: any) => step.toolResults ?? []),
-          });
           send({ sources: finalSources, type: "sources" });
           send({ type: "done" });
         } catch (streamError) {

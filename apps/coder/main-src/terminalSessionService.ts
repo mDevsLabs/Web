@@ -1,10 +1,9 @@
 /**
- * 全能终端：跨窗口共享的 pty 会话池。
+ * 全能终端：按创建者 WebContents 隔离的 pty 会话池。
  *
- * 与 `terminalPty.ts` 的区别：
- * - 会话不绑定创建者 sender；任何窗口 / agent tool 都可读写/订阅
- * - 维护每会话的环形输出缓冲（供窗口晚开、agent `read` 使用）
- * - 广播 `term:data` / `term:exit` / `term:listChanged` 到所有已订阅的 webContents
+ * - IPC 创建的会话绑定 `ownerWebContentsId`，所有读写/订阅/调整/关闭/列举均校验归属
+ * - 所属 `WebContents` 销毁时自动终止并清理名下会话与订阅
+ * - Main 进程内部 agent tool 创建的会话 `ownerWebContentsId` 为 `null`，不允许渲染进程访问
  */
 
 import { execFileSync } from "node:child_process";
@@ -33,6 +32,8 @@ export type TerminalSessionCreateOpts = {
   rows?: number;
   title?: string;
   passwordAutofill?: string;
+  ownerWebContentsId?: number | null;
+  ownerWebContents?: WebContents;
 };
 
 export type TerminalSessionInfo = {
@@ -55,6 +56,7 @@ export type TerminalSessionAuthPrompt = {
 
 type Session = {
   id: string;
+  ownerWebContentsId: number | null;
   pty: pty.IPty;
   title: string;
   cwd: string;
@@ -106,11 +108,83 @@ function broadcastToSubscribers(
   }
 }
 
-function broadcastListChanged(): void {
+function broadcastListChanged(ownerWebContentsId?: number | null): void {
+  if (ownerWebContentsId == null) {
+    return;
+  }
   for (const win of BrowserWindow.getAllWindows()) {
-    if (!win.isDestroyed()) {
+    if (!win.isDestroyed() && win.webContents.id === ownerWebContentsId) {
       safeSend(win.webContents, "term:listChanged");
     }
+  }
+}
+
+function getOwnedSession(id: string, ownerWebContentsId: number): Session {
+  if (
+    typeof id !== "string" ||
+    !id ||
+    typeof ownerWebContentsId !== "number" ||
+    !Number.isInteger(ownerWebContentsId)
+  ) {
+    throw new Error("Session terminal introuvable ou accès refusé.");
+  }
+  const s = sessions.get(id);
+  if (!s || s.ownerWebContentsId === null || s.ownerWebContentsId !== ownerWebContentsId) {
+    throw new Error("Session terminal introuvable ou accès refusé.");
+  }
+  return s;
+}
+
+export function assertSessionOwnership(
+  id: string,
+  ownerWebContentsId: number
+): void {
+  getOwnedSession(id, ownerWebContentsId);
+}
+
+export function revokeTerminalSessionsForWebContents(
+  ownerWebContentsId: number
+): number {
+  if (
+    typeof ownerWebContentsId !== "number" ||
+    !Number.isInteger(ownerWebContentsId)
+  ) {
+    return 0;
+  }
+  let revoked = 0;
+  for (const s of [...sessions.values()]) {
+    if (s.ownerWebContentsId !== ownerWebContentsId) {
+      continue;
+    }
+    try {
+      s.pty.kill();
+    } catch {
+      /* ignore */
+    }
+    s.subscribers.clear();
+    sessions.delete(s.id);
+    revoked += 1;
+  }
+  if (revoked > 0) {
+    broadcastListChanged(ownerWebContentsId);
+  }
+  return revoked;
+}
+
+function registerOwnerCleanup(contents: WebContents): void {
+  if (destroyedHandlersByContents.has(contents)) {
+    return;
+  }
+  const cleanup = () => {
+    for (const session of sessions.values()) {
+      session.subscribers.delete(contents);
+    }
+    revokeTerminalSessionsForWebContents(contents.id);
+    destroyedHandlersByContents.delete(contents);
+  };
+  destroyedHandlersByContents.set(contents, cleanup);
+  if (typeof contents.once === "function") {
+    contents.once("destroyed", cleanup);
   }
 }
 
@@ -322,6 +396,18 @@ export function createTerminalSession(
     name: "xterm-256color",
     rows,
   });
+  const ownerWebContentsId =
+    typeof opts.ownerWebContentsId === "number" &&
+    Number.isInteger(opts.ownerWebContentsId)
+      ? opts.ownerWebContentsId
+      : opts.ownerWebContents &&
+          typeof opts.ownerWebContents.id === "number" &&
+          Number.isInteger(opts.ownerWebContents.id)
+        ? opts.ownerWebContents.id
+        : null;
+  if (opts.ownerWebContents) {
+    registerOwnerCleanup(opts.ownerWebContents);
+  }
   const session: Session = {
     alive: true,
     broadcastScheduled: false,
@@ -331,6 +417,7 @@ export function createTerminalSession(
     cwd,
     exitCode: null,
     id,
+    ownerWebContentsId,
     passwordAutofill: opts.passwordAutofill || null,
     passwordAutofillCount: 0,
     pendingAuthPrompt: null,
@@ -360,14 +447,21 @@ export function createTerminalSession(
     session.pendingAuthPrompt = null;
     flushPendingBroadcast(session);
     broadcastToSubscribers(session, "term:exit", id, session.exitCode);
-    broadcastListChanged();
+    broadcastListChanged(session.ownerWebContentsId);
   });
-  broadcastListChanged();
+  broadcastListChanged(session.ownerWebContentsId);
   return toInfo(session);
 }
 
-export function writeTerminalSession(id: string, data: string): boolean {
-  const s = sessions.get(id);
+export function writeTerminalSession(
+  id: string,
+  data: string,
+  ownerWebContentsId?: number
+): boolean {
+  const s =
+    ownerWebContentsId !== undefined
+      ? getOwnedSession(id, ownerWebContentsId)
+      : sessions.get(id);
   if (!s || !s.alive) {
     return false;
   }
@@ -382,9 +476,13 @@ export function writeTerminalSession(id: string, data: string): boolean {
 
 export function respondToTerminalSessionAuthPrompt(
   id: string,
-  data: string
+  data: string,
+  ownerWebContentsId?: number
 ): boolean {
-  const s = sessions.get(id);
+  const s =
+    ownerWebContentsId !== undefined
+      ? getOwnedSession(id, ownerWebContentsId)
+      : sessions.get(id);
   if (!s || !s.alive || !s.pendingAuthPrompt) {
     return false;
   }
@@ -397,8 +495,14 @@ export function respondToTerminalSessionAuthPrompt(
   }
 }
 
-export function clearTerminalSessionAuthPrompt(id: string): boolean {
-  const s = sessions.get(id);
+export function clearTerminalSessionAuthPrompt(
+  id: string,
+  ownerWebContentsId?: number
+): boolean {
+  const s =
+    ownerWebContentsId !== undefined
+      ? getOwnedSession(id, ownerWebContentsId)
+      : sessions.get(id);
   if (!s) {
     return false;
   }
@@ -409,9 +513,13 @@ export function clearTerminalSessionAuthPrompt(id: string): boolean {
 export function resizeTerminalSession(
   id: string,
   cols: number,
-  rows: number
+  rows: number,
+  ownerWebContentsId?: number
 ): boolean {
-  const s = sessions.get(id);
+  const s =
+    ownerWebContentsId !== undefined
+      ? getOwnedSession(id, ownerWebContentsId)
+      : sessions.get(id);
   if (!s || !s.alive) {
     return false;
   }
@@ -427,8 +535,14 @@ export function resizeTerminalSession(
   }
 }
 
-export function killTerminalSession(id: string): boolean {
-  const s = sessions.get(id);
+export function killTerminalSession(
+  id: string,
+  ownerWebContentsId?: number
+): boolean {
+  const s =
+    ownerWebContentsId !== undefined
+      ? getOwnedSession(id, ownerWebContentsId)
+      : sessions.get(id);
   if (!s) {
     return false;
   }
@@ -438,16 +552,29 @@ export function killTerminalSession(id: string): boolean {
     /* ignore */
   }
   sessions.delete(id);
-  broadcastListChanged();
+  broadcastListChanged(s.ownerWebContentsId);
   return true;
 }
 
-export function listTerminalSessions(): TerminalSessionInfo[] {
+export function listTerminalSessions(
+  ownerWebContentsId?: number
+): TerminalSessionInfo[] {
+  if (ownerWebContentsId !== undefined) {
+    return [...sessions.values()]
+      .filter((s) => s.ownerWebContentsId === ownerWebContentsId)
+      .map(toInfo);
+  }
   return [...sessions.values()].map(toInfo);
 }
 
-export function getTerminalSession(id: string): TerminalSessionInfo | null {
-  const s = sessions.get(id);
+export function getTerminalSession(
+  id: string,
+  ownerWebContentsId?: number
+): TerminalSessionInfo | null {
+  const s =
+    ownerWebContentsId !== undefined
+      ? getOwnedSession(id, ownerWebContentsId)
+      : sessions.get(id);
   return s ? toInfo(s) : null;
 }
 
@@ -482,9 +609,13 @@ export type TerminalWaitForExitResult = {
 
 export function getTerminalBuffer(
   id: string,
-  maxBytes?: number
+  maxBytes?: number,
+  ownerWebContentsId?: number
 ): TerminalBufferSlice | null {
-  const s = sessions.get(id);
+  const s =
+    ownerWebContentsId !== undefined
+      ? getOwnedSession(id, ownerWebContentsId)
+      : sessions.get(id);
   if (!s) {
     return null;
   }
@@ -511,21 +642,9 @@ export function subscribeToSession(
   id: string,
   contents: WebContents
 ): TerminalBufferSlice | null {
-  const s = sessions.get(id);
-  if (!s) {
-    return null;
-  }
+  const s = getOwnedSession(id, contents.id);
   s.subscribers.add(contents);
-  if (!destroyedHandlersByContents.has(contents)) {
-    const cleanup = () => {
-      for (const session of sessions.values()) {
-        session.subscribers.delete(contents);
-      }
-      destroyedHandlersByContents.delete(contents);
-    };
-    destroyedHandlersByContents.set(contents, cleanup);
-    contents.once("destroyed", cleanup);
-  }
+  registerOwnerCleanup(contents);
   return {
     alive: s.alive,
     authPrompt: s.pendingAuthPrompt,
@@ -541,15 +660,19 @@ export function unsubscribeFromSession(
   id: string,
   contents: WebContents
 ): void {
-  const s = sessions.get(id);
-  if (!s) {
-    return;
-  }
+  const s = getOwnedSession(id, contents.id);
   s.subscribers.delete(contents);
 }
 
-export function renameTerminalSession(id: string, title: string): boolean {
-  const s = sessions.get(id);
+export function renameTerminalSession(
+  id: string,
+  title: string,
+  ownerWebContentsId?: number
+): boolean {
+  const s =
+    ownerWebContentsId !== undefined
+      ? getOwnedSession(id, ownerWebContentsId)
+      : sessions.get(id);
   if (!s) {
     return false;
   }
@@ -558,7 +681,7 @@ export function renameTerminalSession(id: string, title: string): boolean {
     return false;
   }
   s.title = next;
-  broadcastListChanged();
+  broadcastListChanged(s.ownerWebContentsId);
   return true;
 }
 

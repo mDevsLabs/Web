@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(reservation_exports, require("./reservation-timeline.cjs"), module.ex
 __reExport(reservation_exports, require("./reservation-stats.cjs"), module.exports);
 __reExport(reservation_exports, require("./reservation-empty-state.cjs"), module.exports);
 __reExport(reservation_exports, require("./reservation-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./reservation-overview.cjs"),
-  ...require("./reservation-card.cjs"),
-  ...require("./reservation-list.cjs"),
-  ...require("./reservation-table.cjs"),
-  ...require("./reservation-form.cjs"),
-  ...require("./reservation-filters.cjs"),
-  ...require("./reservation-timeline.cjs"),
-  ...require("./reservation-stats.cjs"),
-  ...require("./reservation-empty-state.cjs"),
-  ...require("./reservation-settings.cjs")
-});

@@ -2,6 +2,7 @@ import { readEnv } from "@/lib/utils/env";
 import "server-only";
 
 import { randomBytes } from "node:crypto";
+import { getRedisClient } from "@/lib/cache/redis-client";
 import { decrypt, encrypt, isEncryptionConfigured } from "@/lib/mcp/encryption";
 
 /**
@@ -27,6 +28,55 @@ export function stateCookiePath(basePath = ""): string {
 
 export function newNonce(): string {
   return randomBytes(16).toString("base64url");
+}
+
+/**
+ * Un état signé n'est valable QU'UNE fois.
+ *
+ * Le cookie nonce assure la double soumission, mais une personne qui aurait
+ * capturé l'état ET le cookie peut rejouer le callback dans les 5 minutes :
+ * le code d'autorisation serait rééchangé et le jeton remplacé. Le nonce est
+ * donc aussi enregistré côté serveur à l'émission, puis CONSOMMÉ atomiquement
+ * (`DEL`) au callback. Sans Redis partagé, on refuse : un compteur local par
+ * instance laisserait le rejeu passer sur une autre instance.
+ */
+function nonceKey(nonce: string): string {
+  return `oauth:state:${nonce}`;
+}
+
+export async function issueOauthNonce(nonce: string): Promise<boolean> {
+  if (!nonce || nonce.length > 128) {
+    return false;
+  }
+  try {
+    const redis = await getRedisClient();
+    if (!redis?.isReady) {
+      return false;
+    }
+    await redis.set(nonceKey(nonce), "1", {
+      EX: Math.floor(STATE_TTL_MS / 1000),
+      NX: true,
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** `true` uniquement si ce nonce existait et vient d'être supprimé. */
+export async function consumeOauthNonce(nonce: string): Promise<boolean> {
+  if (!nonce || nonce.length > 128) {
+    return false;
+  }
+  try {
+    const redis = await getRedisClient();
+    if (!redis?.isReady) {
+      return false;
+    }
+    return (await redis.del(nonceKey(nonce))) === 1;
+  } catch {
+    return false;
+  }
 }
 
 export type OAuthStatePayload = {
@@ -107,6 +157,84 @@ export function openState(
   return sanitizeReturnTo(payload.r) ? (payload as OAuthStatePayload) : null;
 }
 
+/**
+ * Erreur de CONFIGURATION (et non d'appel) : l'URI de retour OAuth ne peut pas
+ * être déterminée de façon sûre. Les routes la traduisent en 503 explicite au
+ * lieu de laisser le fournisseur échouer silencieusement.
+ */
+export class OAuthRedirectConfigError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "OAuthRedirectConfigError";
+  }
+}
+
+/** Origines explicitement déclarées par l'instance, seules jugées fiables. */
+const TRUSTED_ORIGIN_ENV = [
+  "MAI_OAUTH_REDIRECT_BASE_URL",
+  "APP_URL",
+  "NEXTAUTH_URL",
+  "NEXT_PUBLIC_APP_URL",
+] as const;
+
+function trustedOrigins(): Set<string> {
+  const origins = new Set<string>();
+  for (const key of TRUSTED_ORIGIN_ENV) {
+    const raw = readEnv(key);
+    if (!raw) {
+      continue;
+    }
+    try {
+      origins.add(new URL(raw).origin);
+    } catch {
+      // Valeur illisible : ignorée, jamais interprétée comme un joker.
+    }
+  }
+  return origins;
+}
+
+function isLoopbackHostname(hostname: string): boolean {
+  return (
+    hostname === "localhost" ||
+    hostname === "127.0.0.1" ||
+    hostname === "[::1]" ||
+    hostname === "::1"
+  );
+}
+
+/**
+ * Schéma du DERNIER maillon de `x-forwarded-proto` — celui posé par le proxy de
+ * confiance (`lib/net/client-ip.ts` lit la dernière entrée de
+ * `x-forwarded-for` pour la même raison : la première est écrite par le
+ * client). Seuls `https:` et `http:` sont acceptés.
+ */
+function forwardedScheme(protocol: string | null | undefined): string | null {
+  const hops = String(protocol ?? "")
+    .split(",")
+    .map((hop) => hop.trim().toLowerCase())
+    .filter(Boolean);
+  const last = hops.at(-1);
+  if (!last) {
+    return null;
+  }
+  const scheme = last.endsWith(":") ? last : `${last}:`;
+  return scheme === "https:" || scheme === "http:" ? scheme : null;
+}
+
+/**
+ * URI de retour OAuth transmise au fournisseur.
+ *
+ * L'en-tête `Host` (et le premier maillon de `x-forwarded-proto`) est contrôlé
+ * par le client : il ne peut donc pas décider de la `redirect_uri`. Deux
+ * chemins seulement, tous deux fail-closed :
+ *
+ *  1. `MAI_OAUTH_REDIRECT_BASE_URL` est configurée : son origine fait
+ *     autorité, l'hôte de la requête est totalement ignoré (et doit être
+ *     `https:` en production).
+ *  2. Sinon, l'origine de la requête doit figurer dans les origines déclarées
+ *     par l'instance (`APP_URL`, `NEXTAUTH_URL`, `NEXT_PUBLIC_APP_URL`) ; tout
+ *     autre hôte lève `OAuthRedirectConfigError`.
+ */
 export function callbackUriFor(params: {
   protocol?: string | null;
   requestUrl: string;
@@ -124,19 +252,40 @@ export function callbackUriFor(params: {
     /\/(connect|callback)\/?$/,
     "/callback"
   );
+  const isProduction = process.env.NODE_ENV === "production";
+
   const override = readEnv("MAI_OAUTH_REDIRECT_BASE_URL");
   if (override) {
+    let base: URL;
     try {
-      return `${new URL(override).origin}${pathname}`;
+      base = new URL(override);
     } catch {
-      return null;
+      throw new OAuthRedirectConfigError(
+        "MAI_OAUTH_REDIRECT_BASE_URL n'est pas une URL absolue valide."
+      );
     }
+    if (isProduction && base.protocol !== "https:") {
+      throw new OAuthRedirectConfigError(
+        "MAI_OAUTH_REDIRECT_BASE_URL doit utiliser https en production."
+      );
+    }
+    return `${base.origin}${pathname}`;
   }
-  const forwarded = params.protocol?.split(",")[0]?.trim();
-  const scheme = forwarded
-    ? forwarded.endsWith(":")
-      ? forwarded
-      : `${forwarded}:`
-    : url.protocol;
+
+  if (!trustedOrigins().has(url.origin)) {
+    throw new OAuthRedirectConfigError(
+      "Hôte de retour OAuth non autorisé : configurez MAI_OAUTH_REDIRECT_BASE_URL " +
+        "(ou APP_URL / NEXTAUTH_URL) avec l'origine publique de l'application."
+    );
+  }
+
+  const scheme = forwardedScheme(params.protocol) ?? url.protocol;
+  const loopbackDev = !isProduction && isLoopbackHostname(url.hostname);
+  if (scheme !== "https:" && !(scheme === "http:" && loopbackDev)) {
+    throw new OAuthRedirectConfigError(
+      "Protocole de retour OAuth refusé : https est requis (http toléré uniquement sur la boucle locale en développement)."
+    );
+  }
+
   return `${scheme}//${url.host}${pathname}`;
 }

@@ -191,12 +191,13 @@ export const getGitlabProjectSummary = tool({
 export const listGitlabIssues = tool({
   description:
     "Liste les issues publiques récentes d’un projet GitLab, sans pull requests ni issues confidentielles.",
-  execute: async ({ limit = 10, project, state = "opened" }) => {
+  execute: async ({ limit = 10, page = 1, project, state = "opened" }) => {
     const publicProject = await getPublicProject(project);
     if (!publicProject.ok) return { error: publicProject.error };
     const url = new URL(projectApiUrl(project, "/issues"));
     url.searchParams.set("state", state);
     url.searchParams.set("per_page", String(limit));
+    url.searchParams.set("page", String(page));
     url.searchParams.set("order_by", "updated_at");
     url.searchParams.set("sort", "desc");
 
@@ -230,10 +231,17 @@ export const listGitlabIssues = tool({
           )
         ),
       }));
-    return { issues, source: sourceRef(url.href, "GitLab — issues publiques") };
+    return {
+      hasMore: issues.length >= limit,
+      issues,
+      nextPage: page + 1,
+      page,
+      source: sourceRef(url.href, "GitLab — issues publiques"),
+    };
   },
   inputSchema: z.object({
     limit: z.number().int().min(1).max(20).default(10),
+    page: z.number().int().min(1).max(1000).default(1),
     project: projectSchema.describe(
       "Chemin namespace/projet ou identifiant GitLab"
     ),
@@ -244,11 +252,12 @@ export const listGitlabIssues = tool({
 export const listGitlabReleases = tool({
   description:
     "Liste les dernières releases publiques d’un projet GitLab avec version, date et notes abrégées.",
-  execute: async ({ limit = 5, project }) => {
+  execute: async ({ limit = 5, page = 1, project }) => {
     const publicProject = await getPublicProject(project);
     if (!publicProject.ok) return { error: publicProject.error };
     const url = new URL(projectApiUrl(project, "/releases"));
     url.searchParams.set("per_page", String(limit));
+    url.searchParams.set("page", String(page));
 
     const result = await fetchPublicJson<unknown>(url.href, headers);
     if (!result.ok) return { error: result.error };
@@ -257,25 +266,30 @@ export const listGitlabReleases = tool({
       return { error: "Réponse de releases GitLab invalide." };
     }
 
+    const releases = parsed.data.slice(0, limit).map((release) => ({
+      description: truncateText(release.description, 2500),
+      name: truncateText(release.name, 200),
+      publishedAt: release.released_at ?? null,
+      tag: truncateText(release.tag_name, 200) ?? "",
+      url: safeGitlabUrl(
+        release._links?.self,
+        projectApiUrl(
+          project,
+          `/releases/${encodeURIComponent(release.tag_name)}`
+        )
+      ),
+    }));
     return {
-      releases: parsed.data.slice(0, limit).map((release) => ({
-        description: truncateText(release.description, 2500),
-        name: truncateText(release.name, 200),
-        publishedAt: release.released_at ?? null,
-        tag: truncateText(release.tag_name, 200) ?? "",
-        url: safeGitlabUrl(
-          release._links?.self,
-          projectApiUrl(
-            project,
-            `/releases/${encodeURIComponent(release.tag_name)}`
-          )
-        ),
-      })),
+      hasMore: releases.length >= limit,
+      nextPage: page + 1,
+      page,
+      releases,
       source: sourceRef(url.href, "GitLab — releases publiques"),
     };
   },
   inputSchema: z.object({
     limit: z.number().int().min(1).max(15).default(5),
+    page: z.number().int().min(1).max(1000).default(1),
     project: projectSchema.describe(
       "Chemin namespace/projet ou identifiant GitLab"
     ),

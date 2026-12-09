@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cx } from "../internal/utils.js";
 function RetryPanel({ message, onRetry, pending = false, retryLabel = "R\xE9essayer", className, ...props }) {

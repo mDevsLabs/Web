@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -42,7 +41,3 @@ function SplitPane({ primary, secondary, value, onValueChange, min = 20, max = 8
     ] })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  SplitPane
-});

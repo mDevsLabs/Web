@@ -34,8 +34,17 @@ jobs:
       - name: Installer les dépendances
         run: pnpm install --frozen-lockfile
 
-      - name: Audit de sécurité des paquets
+      - name: Audit de sécurité — application hôte
         run: pnpm audit --audit-level=high
+
+      # Les sous-applications ont leur propre `pnpm-lock.yaml` : l'audit racine
+      # ne les voyait pas. La liste est découverte par le script, donc une
+      # nouvelle sous-application est couverte automatiquement.
+      - name: Sous-applications couvertes
+        run: node scripts/audit-sub-apps.mjs --dry-run
+
+      - name: Audit de sécurité — sous-applications
+        run: node scripts/audit-sub-apps.mjs
 
       - name: Rapport d'obsolescence des dépendances
         run: pnpm outdated || true

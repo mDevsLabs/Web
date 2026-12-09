@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(roadmap_exports, require("./roadmap-timeline.cjs"), module.exports);
 __reExport(roadmap_exports, require("./roadmap-stats.cjs"), module.exports);
 __reExport(roadmap_exports, require("./roadmap-empty-state.cjs"), module.exports);
 __reExport(roadmap_exports, require("./roadmap-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./roadmap-overview.cjs"),
-  ...require("./roadmap-card.cjs"),
-  ...require("./roadmap-list.cjs"),
-  ...require("./roadmap-table.cjs"),
-  ...require("./roadmap-form.cjs"),
-  ...require("./roadmap-filters.cjs"),
-  ...require("./roadmap-timeline.cjs"),
-  ...require("./roadmap-stats.cjs"),
-  ...require("./roadmap-empty-state.cjs"),
-  ...require("./roadmap-settings.cjs")
-});

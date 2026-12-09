@@ -1,4 +1,3 @@
-"use client";
 export * from "./types.js";
 export * from "./feature-flag-overview.js";
 export * from "./feature-flag-card.js";

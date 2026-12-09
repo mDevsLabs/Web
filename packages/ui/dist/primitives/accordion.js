@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Accordion as RAccordion } from "radix-ui";
 function Accordion({ items, ...props }) {

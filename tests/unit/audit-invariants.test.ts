@@ -24,6 +24,43 @@ describe("Invariants d'audit — chemins serveur", () => {
     expect(source).toContain("user_blocked");
   });
 
+  it("la gestion des clés API exige une session et ne renvoie jamais le secret", () => {
+    const auth = read("auth.ts");
+    const route = auth.slice(auth.indexOf('app.get("/api-keys"'));
+    expect(route).not.toContain("api_key: k.api_key");
+    expect(route).not.toMatch(/WHERE k\.api_key = \$\{token\}/);
+    expect(route).toContain("exige une session utilisateur");
+    expect(route).toContain("key_hint");
+
+    const manager = read("apps/site/lib/api-key-manager.ts");
+    // La clé créée est stockée sous forme d'empreinte, avec sa référence
+    // publique — jamais le secret.
+    expect(manager).toMatch(
+      /VALUES \(\$\{userId\}, \$\{hash\}, \$\{prefix\}, \$\{last4\}/
+    );
+    expect(manager).not.toMatch(/OR k\.api_key = \$\{cleanedKey\}/);
+  });
+
+  it("le contournement de maintenance est fail-closed et comparé à temps constant", () => {
+    const bypass = read("lib/maintenance/maintenance-bypass.ts");
+    expect(bypass).not.toContain("mai-maintenance-internal-hmac-key");
+    // Le fichier DOCUMENTE le retrait du repli `MCP_ENCRYPTION_KEY` ; la garde
+    // doit porter sur le code, pas sur le commentaire qui l'explique.
+    const bypassCode = bypass
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\/\/.*$/gm, "");
+    expect(bypassCode).not.toContain("MCP_ENCRYPTION_KEY");
+    expect(bypass).toContain("timingSafeCompare");
+    expect(bypass).toContain("randomBytes(16)");
+  });
+
+  it("aucun credential n'est lu dans la query string des routes API", () => {
+    const middleware = read("api-middleware.ts");
+    expect(middleware).not.toContain('c.req.query("api_key")');
+    expect(middleware).not.toContain('c.req.query("key")');
+    expect(middleware).not.toContain('c.req.query("token")');
+  });
+
   it("la révocation backend distingue révoqué, actif et inconnu", () => {
     const source = read("config.ts");
     expect(source).toContain("evaluateRevocationProbes");

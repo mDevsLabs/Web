@@ -19,6 +19,11 @@ import {
   redactMcpValue,
 } from "./redaction";
 
+import {
+  isForbiddenStdioEnvKey,
+  isGenericInterpreter,
+} from "./policy";
+
 export { checkAllowStdio, checkGlobalKillSwitch } from "./policy";
 
 import type {
@@ -442,6 +447,9 @@ async function sendHttpJsonRpc<T = unknown>(
       name.toLowerCase() !== "accept" && name.toLowerCase() !== "content-type"
   );
   const response = await safeFetchText(url, {
+    // Le transport MCP exige HTTPS : une redirection vers `http:` est refusée
+    // par le client sûr à CHAQUE saut, pas seulement sur l'URL initiale.
+    allowedProtocols: ["https:"],
     body: JSON.stringify(request),
     headers,
     maxBytes: 1_000_000,
@@ -509,11 +517,37 @@ async function callStdioProcess<T = Record<string, unknown>>(
       .filter(Boolean)
   );
   const commandName = command.split(/[\\/]/).pop() ?? command;
+  // Défense en profondeur : la garde publique (`checkAllowStdio`) refuse déjà
+  // ces interpréteurs, mais `callStdioProcess` ne doit jamais en dépendre.
+  if (isGenericInterpreter(command)) {
+    throw new Error(
+      "Commande stdio générique interdite. Utilisez un wrapper MCP vérifié."
+    );
+  }
   if (
     !allowedCommands.has(normalize(command)) &&
     !allowedCommands.has(normalize(commandName))
   ) {
     throw new Error("Commande stdio absente de l'allowlist serveur.");
+  }
+
+  const rawAllowedArgs = process.env.MCP_STDIO_ALLOWED_ARGS?.trim();
+  if (rawAllowedArgs) {
+    let allowedArgs: unknown;
+    try {
+      allowedArgs = JSON.parse(rawAllowedArgs);
+    } catch {
+      throw new Error("Allowlist d'arguments stdio invalide.");
+    }
+    const same =
+      Array.isArray(allowedArgs) &&
+      allowedArgs.length === args.length &&
+      allowedArgs.every((value, index) => value === args[index]);
+    if (!same) {
+      throw new Error(
+        "Arguments stdio absents de l'allowlist exacte du serveur."
+      );
+    }
   }
 
   const normalizeEnvKey = (value: string) =>
@@ -525,7 +559,11 @@ async function callStdioProcess<T = Record<string, unknown>>(
       .filter(Boolean)
   );
   if (
-    Object.keys(env).some((key) => !allowedEnvKeys.has(normalizeEnvKey(key)))
+    Object.keys(env).some(
+      (key) =>
+        !allowedEnvKeys.has(normalizeEnvKey(key)) ||
+        isForbiddenStdioEnvKey(key)
+    )
   ) {
     throw new Error("Variable d'environnement stdio non autorisée.");
   }

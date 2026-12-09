@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(organization_exports, require("./organization-timeline.cjs"), module.
 __reExport(organization_exports, require("./organization-stats.cjs"), module.exports);
 __reExport(organization_exports, require("./organization-empty-state.cjs"), module.exports);
 __reExport(organization_exports, require("./organization-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./organization-overview.cjs"),
-  ...require("./organization-card.cjs"),
-  ...require("./organization-list.cjs"),
-  ...require("./organization-table.cjs"),
-  ...require("./organization-form.cjs"),
-  ...require("./organization-filters.cjs"),
-  ...require("./organization-timeline.cjs"),
-  ...require("./organization-stats.cjs"),
-  ...require("./organization-empty-state.cjs"),
-  ...require("./organization-settings.cjs")
-});

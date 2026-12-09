@@ -54,8 +54,20 @@ export function SandboxPreview({ content }: { content: string }) {
   const [committedContent, setCommittedContent] = useState(content);
   const [logs, setLogs] = useState<ConsoleLog[]>([]);
   const [consoleOpen, setConsoleOpen] = useState(false);
+  // Nonce CSP de la requête. Next.js l'appose sur ses propres scripts : on le
+  // relit depuis le DOM (plutôt qu'en le faisant transiter par une prop à
+  // travers toute l'arborescence du chat) pour l'ajouter aux scripts de
+  // l'aperçu, qui hérite de la CSP de la page hôte.
+  const [nonce, setNonce] = useState<string | undefined>(undefined);
   const logIdRef = useRef(0);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
+
+  useEffect(() => {
+    const tagged = document.querySelector<HTMLScriptElement>("script[nonce]");
+    if (tagged?.nonce) {
+      setNonce(tagged.nonce);
+    }
+  }, []);
 
   // Refresh auto débouncé pendant le streaming (800 ms)
   useEffect(() => {
@@ -114,10 +126,11 @@ export function SandboxPreview({ content }: { content: string }) {
     () =>
       buildSandboxDocument({
         content: committedContent,
+        nonce,
         reactMode,
         tailwindEnabled,
       }),
-    [committedContent, reactMode, tailwindEnabled]
+    [committedContent, nonce, reactMode, tailwindEnabled]
   );
 
   const reload = () => {

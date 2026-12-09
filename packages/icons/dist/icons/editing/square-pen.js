@@ -1,4 +1,3 @@
-"use client";
 import { createIcon } from "../../create-icon.js";
 const SquarePenIcon = /* @__PURE__ */ createIcon("SquarePenIcon", [
   ["path", { d: "M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" }],

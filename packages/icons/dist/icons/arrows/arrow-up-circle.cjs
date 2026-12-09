@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -22,9 +21,5 @@ __export(arrow_up_circle_exports, {
   ArrowUpCircleIcon: () => ArrowUpCircleIcon
 });
 module.exports = __toCommonJS(arrow_up_circle_exports);
-var import_create_icon = require("../../create-icon.js");
+var import_create_icon = require("../../create-icon.cjs");
 const ArrowUpCircleIcon = /* @__PURE__ */ (0, import_create_icon.createIcon)("ArrowUpCircleIcon", [["circle", { "cx": "12", "cy": "12", "r": "10" }], ["path", { "d": "m16 12-4-4-4 4" }], ["path", { "d": "M12 16V8" }]]);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ArrowUpCircleIcon
-});

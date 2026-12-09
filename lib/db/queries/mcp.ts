@@ -2,6 +2,10 @@ import "server-only";
 import { and, count, desc, eq, lt } from "drizzle-orm";
 import type { ToolCategory } from "@/lib/agent/types";
 import {
+  MCP_LOG_EXPORT_LIMIT_DEFAULT,
+  normalizeMcpLogExportLimit,
+} from "@/lib/mcp/log-export-limit";
+import {
   redactMcpError,
   redactMcpText,
   redactMcpValue,
@@ -253,8 +257,14 @@ export async function logMcpExecution(data: {
         chatId: data.chatId ?? null,
         durationMs: data.durationMs ?? 0,
         error: data.error ? redactMcpText(data.error, 1000) : null,
-        inputPayload: redactMcpValue(data.inputPayload),
-        outputPayload: redactMcpValue(data.outputPayload),
+        // F-24 : les payloads complets ne sont PLUS persistés. `redactMcpValue`
+        // est heuristique : une PII ou un jeton qu'aucune expression ne
+        // reconnaît restait en clair, et un journal n'est pas un coffre. Seules
+        // les métadonnées (outil, serveur, statut, latence, type d'action)
+        // sont conservées. Les lignes historiques gardent leur payload, mais
+        // aucune nouvelle ligne n'en contient.
+        inputPayload: null,
+        outputPayload: null,
         serverId: data.serverId ?? null,
         serverName: redactMcpText(data.serverName, 160),
         toolName: redactMcpText(data.toolName, 160),
@@ -653,7 +663,7 @@ export async function getFilteredMcpLogs({
   serverId,
   toolName,
   actionType,
-  limit = 50,
+  limit = MCP_LOG_EXPORT_LIMIT_DEFAULT,
 }: {
   userId: string;
   serverId?: string;
@@ -672,12 +682,14 @@ export async function getFilteredMcpLogs({
   if (actionType) {
     conditions.push(eq(mcpLog.actionType, actionType as any));
   }
+  // Défense en profondeur : un appelant qui oublierait la validation de la
+  // route ne doit jamais envoyer `NaN`, `0` ou un négatif à Drizzle.
   return db
     .select()
     .from(mcpLog)
     .where(and(...conditions))
     .orderBy(desc(mcpLog.createdAt))
-    .limit(Math.min(limit, 200));
+    .limit(normalizeMcpLogExportLimit(limit));
 }
 
 export async function purgeMcpLogs({

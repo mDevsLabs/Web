@@ -119,6 +119,51 @@ export const ZOO_WATER_POOLS: readonly ZooPoolSpec[] = [
   { id: 'pool-aquatic', x: -290, z: 785, rx: 34, rz: 20, depth: 2.45 },
 ];
 
+export interface LakeIslandSpec {
+  id: 'west_lighthouse' | 'east_gazebo' | 'center_mini';
+  name: string;
+  x: number;
+  z: number;
+  innerR: number;
+  outerR: number;
+  peakY: number;
+  pierZ: number;
+}
+
+/** Source unique de vérité pour les 3 îles émergées du Lac Boréal (terrain + décors + pontons). */
+export const LAKE_ISLANDS: readonly LakeIslandSpec[] = [
+  {
+    id: 'west_lighthouse',
+    name: 'Île du Phare',
+    x: -214,
+    z: -708,
+    innerR: 18,
+    outerR: 38,
+    peakY: 2.35,
+    pierZ: -666,
+  },
+  {
+    id: 'east_gazebo',
+    name: 'Île Orientale du Kiosque',
+    x: 218,
+    z: -692,
+    innerR: 16,
+    outerR: 36,
+    peakY: 2.15,
+    pierZ: -652,
+  },
+  {
+    id: 'center_mini',
+    name: 'Mini-Île aux Pins',
+    x: 10,
+    z: -685,
+    innerR: 10,
+    outerR: 22,
+    peakY: 1.75,
+    pierZ: -659,
+  },
+];
+
 export interface ZooEnclosureSculpt {
   x: number;
   z: number;
@@ -358,14 +403,16 @@ function lakeHeightAt(x: number, z: number): number {
   const bedRipple = fbm(x * 0.014, z * 0.014, 2) * 0.95;
   let h = 0.16 * smoothstep(2, 16, dz) - shoreMask * 1.9 - rimT * 3.5 + shoreMask * bedRipple;
 
-  // 2 îles panoramiques émergeant au-dessus de LAKE_WATER_Y (-0.35 m)
-  const dIsland1 = Math.hypot(x - 0, z + 655);
-  const isl1 = 1 - smoothstep(14, 34, dIsland1);
-  h = h * (1 - isl1) + (2.1 + fbm(x * 0.08, z * 0.08, 2) * 0.35) * isl1;
-
-  const dIsland2 = Math.hypot(x + 260, z + 735);
-  const isl2 = 1 - smoothstep(12, 30, dIsland2);
-  h = h * (1 - isl2) + (2.35 + fbm(x * 0.08 + 5, z * 0.08, 2) * 0.35) * isl2;
+  // 3 îles panoramiques (Île du Phare, Île du Kiosque & Mini-Île aux Pins) émergeant au-dessus de LAKE_WATER_Y (-0.35 m)
+  for (let i = 0; i < LAKE_ISLANDS.length; i++) {
+    const isl = LAKE_ISLANDS[i];
+    const dist = Math.hypot(x - isl.x, z - isl.z);
+    const mask = 1 - smoothstep(isl.innerR, isl.outerR, dist);
+    if (mask > 0.001) {
+      const targetH = isl.peakY + fbm(x * 0.08 + i * 3.7, z * 0.08, 2) * 0.28;
+      h = h * (1 - mask) + targetH * mask;
+    }
+  }
 
   // Remontée douce vers les berges lointaines Nord (hors limite jouable z < -848)
   if (z < -842) {

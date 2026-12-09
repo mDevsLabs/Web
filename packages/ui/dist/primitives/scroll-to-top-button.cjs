@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -40,7 +39,3 @@ function ScrollToTopButton({ threshold = 300, children = "Retour en haut", class
       window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, children });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ScrollToTopButton
-});

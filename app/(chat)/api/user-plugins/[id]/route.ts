@@ -8,6 +8,7 @@ import { userPluginUpdateSchema } from "@/lib/plugins/core/user-plugin-input";
 import {
   deleteUserPlugin,
   getUserPlugin,
+  OAuthConnectionRequiredError,
   UserPluginError,
   updateUserPlugin,
 } from "@/lib/plugins/core/user-plugin-store";
@@ -55,6 +56,11 @@ export async function PATCH(
     }
     return Response.json({ plugin });
   } catch (error) {
+    if (error instanceof OAuthConnectionRequiredError) {
+      return errorResponse("OAUTH_CONNECTION_REQUIRED", {
+        message: error.message,
+      });
+    }
     if (error instanceof UserPluginError) {
       return errorResponse("invalid_request", { message: error.message });
     }

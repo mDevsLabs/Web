@@ -9,6 +9,7 @@ import { pluginInstallation } from "@/lib/db/schema";
 import { PLUGIN_MANIFEST_LIST } from "@/lib/plugins/core/catalog";
 import type { SearchHit } from "@/lib/search/types";
 import { getSearchIndex } from "@/lib/site/search-index";
+import { buildPrivateFileDownloadUrl } from "@/lib/storage/private-urls";
 import { vibeSql } from "@/lib/vibe/server/db";
 import { EMPTY, type SourceResolver } from "./helpers";
 import {
@@ -158,7 +159,8 @@ const cloudFileSource: SourceResolver = {
       })
       .map((file) => ({
         external: true,
-        href: file.url,
+        // L'objet est privé : le résultat pointe vers le proxy authentifié.
+        href: buildPrivateFileDownloadUrl(String(file.id)),
         id: file.id,
         meta: file.mime_type,
         source: "file" as const,

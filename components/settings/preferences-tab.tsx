@@ -26,6 +26,7 @@ import {
   VoiceOptionSelector,
 } from "@/components/settings/option-selectors";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { useAutosavePreference } from "@/hooks/use-autosave-preference";
 import { useFavoriteApp } from "@/hooks/use-favorite-app";
 import { useSettings } from "@/hooks/use-settings";
@@ -680,15 +681,19 @@ export function PreferencesTab() {
               arrière-plan.
             </p>
           </div>
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input
+          <div className="flex items-center gap-2 shrink-0">
+            <Switch
               checked={economyRequested}
-              className="size-4 rounded border-border accent-primary"
-              onChange={(e) => setEconomyRequested(e.target.checked)}
-              type="checkbox"
+              id="prefs-economy-switch"
+              onCheckedChange={setEconomyRequested}
             />
-            <span className="text-xs font-medium">Activé</span>
-          </label>
+            <Label
+              className="text-xs font-medium cursor-pointer"
+              htmlFor="prefs-economy-switch"
+            >
+              Activé
+            </Label>
+          </div>
         </div>
         <p className="text-[10px] text-muted-foreground">
           Réglage d&apos;APPAREIL : il décrit la machine sur laquelle vous
@@ -716,15 +721,19 @@ export function PreferencesTab() {
               métier.
             </p>
           </div>
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input
+          <div className="flex items-center gap-2 shrink-0">
+            <Switch
               checked={customEnabled}
-              className="size-4 rounded border-border accent-primary"
-              onChange={(e) => handleCustomEnabledChange(e.target.checked)}
-              type="checkbox"
+              id="prefs-custom-instructions-switch"
+              onCheckedChange={handleCustomEnabledChange}
             />
-            <span className="text-xs font-medium">Activé</span>
-          </label>
+            <Label
+              className="text-xs font-medium cursor-pointer"
+              htmlFor="prefs-custom-instructions-switch"
+            >
+              Activé
+            </Label>
+          </div>
         </div>
         <div className="flex flex-col gap-2">
           <Label
@@ -978,7 +987,7 @@ export function PreferencesTab() {
         id="prefs-regenerate"
       >
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-500 ring-1 ring-indigo-500/20">
+          <div className="p-2 rounded-xl bg-muted text-foreground ring-1 ring-border/60">
             <SettingsIcon className="size-5" />
           </div>
           <div>

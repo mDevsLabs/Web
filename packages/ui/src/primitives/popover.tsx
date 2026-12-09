@@ -11,14 +11,15 @@ export interface PopoverProps {
     onOpenChange?: (open: boolean) => void;
     side?: 'top' | 'right' | 'bottom' | 'left';
     container?: HTMLElement | null;
+    className?: string;
 }
-export function Popover({ trigger, children, label, side = 'bottom', container, ...props }: PopoverProps) {
+export function Popover({ trigger, children, label, side = 'bottom', container, className, ...props }: PopoverProps) {
     return (
         <RPopover.Root {...props}>
             <RPopover.Trigger asChild>{trigger}</RPopover.Trigger>
             <RPopover.Portal container={container}>
                 <PortalScope>
-                    <RPopover.Content side={side} sideOffset={8} className="md-glass md-popover" aria-label={label}>
+                    <RPopover.Content side={side} sideOffset={8} className={cx('md-glass md-popover', className)} aria-label={label}>
                         {children}
                         <RPopover.Arrow className="md-popover-arrow"/>
                     </RPopover.Content>

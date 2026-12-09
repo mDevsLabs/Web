@@ -1,4 +1,3 @@
-"use client";
 import { AlarmCheckIcon } from "./alarm-check.js";
 import { AlarmClockIcon } from "./alarm-clock.js";
 import { AlarmClockMinusIcon } from "./alarm-clock-minus.js";

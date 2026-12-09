@@ -137,10 +137,15 @@ export function createMcpChatTools({
     const toolId = binding.providerToolId;
     const actionType = classifyToolAction(
       definition.name,
-      definition.description
+      definition.description,
+      definition.annotations
     );
     const policy = resolveRequireApproval(config, definition.name);
-    const requireUserApproval = needsApproval(policy, actionType);
+    const requireUserApproval = needsApproval(
+      policy,
+      actionType,
+      definition.annotations
+    );
     const approved = Boolean(
       approvedToolIds?.has(toolId) || approvedToolIds?.has(`tool-${toolId}`)
     );

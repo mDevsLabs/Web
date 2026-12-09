@@ -8,6 +8,8 @@
 // aux composants de formulaire de résoudre un périmètre d'identité sans tirer
 // un module `server-only` dans leur graphe.
 
+import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
+
 /** Convertit un agrégat renvoyé par Postgres en nombre, sans jamais throw. */
 export function toNumber(value: unknown): number {
   const parsed = typeof value === "number" ? value : Number(value ?? 0);
@@ -34,7 +36,13 @@ export function resolveUserIdScope(user: {
   email?: string | null;
   id?: string | null;
 }): string[] {
-  const candidates = [user.id, user.email]
+  // L'e-mail n'est qu'une forme HÉRITÉE : l'inclure par défaut faisait lire
+  // les lignes d'un ancien titulaire à qui l'adresse avait été réattribuée.
+  // La forme e-mail n'est retenue que sous `CHAT_OWNER_LEGACY_MATCH`.
+  const values = legacyIdentityMatchEnabled()
+    ? [user.id, user.email]
+    : [user.id];
+  const candidates = values
     .map((value) => (typeof value === "string" ? value.trim() : ""))
     .filter((value) => value.length > 0);
   return [...new Set(candidates)];

@@ -1,6 +1,17 @@
 import "server-only";
 
-import { and, desc, eq, inArray, ne, or, type SQL, sql } from "drizzle-orm";
+import { randomBytes } from "node:crypto";
+import {
+  and,
+  desc,
+  eq,
+  inArray,
+  isNull,
+  ne,
+  or,
+  type SQL,
+  sql,
+} from "drizzle-orm";
 import { hashContent } from "@/lib/artifacts/hash";
 import type { DocumentPatch } from "@/lib/artifacts/patch";
 import {
@@ -11,13 +22,16 @@ import {
   pageContentTooLong,
 } from "@/lib/pages/limits";
 import { decideRevision } from "@/lib/pages/revision";
+import { countWords } from "@/lib/pages/text";
 import {
   page,
   pageMessage,
   pageProposal,
   pageRevision,
+  pageShare,
   project,
 } from "../schema";
+import { acquireUserScopeLock } from "./advisory-lock";
 import { dbReady } from "./connection";
 
 export class PageRevisionConflict extends Error {
@@ -117,6 +131,7 @@ export async function listPages(params: {
       title: page.title,
       updatedAt: page.updatedAt,
       userId: page.userId,
+      wordCount: page.wordCount,
     })
     .from(page)
     .leftJoin(project, eq(page.projectId, project.id))
@@ -131,18 +146,21 @@ export async function getPageById(id: string) {
   return row ?? null;
 }
 
-export async function createPage(params: {
+export type CreatePageInput = {
   content?: string;
   customPrompt?: string | null;
   modelId?: string | null;
   projectId?: string | null;
   title?: string;
   userId: string;
-}) {
+};
+
+type PageWriter = Pick<Awaited<ReturnType<typeof dbReady>>, "insert">;
+
+async function insertPage(database: PageWriter, params: CreatePageInput) {
   const content = params.content ?? "";
   assertContent(content);
-  const db = await dbReady();
-  const [created] = await db
+  const [created] = await database
     .insert(page)
     .values({
       content,
@@ -151,9 +169,53 @@ export async function createPage(params: {
       projectId: params.projectId ?? null,
       title: params.title?.trim() || "Sans titre",
       userId: params.userId,
+      wordCount: countWords(content),
     })
     .returning();
   return created;
+}
+
+export async function createPage(params: CreatePageInput) {
+  return insertPage(await dbReady(), params);
+}
+
+export type CreatePageWithinLimitOutcome =
+  | { page: typeof page.$inferSelect; status: "created" }
+  | { status: "limit_reached" };
+
+/**
+ * Crée une page SI le plafond du compte n'est pas atteint, en une transaction.
+ * `limit === null` (Max) saute le comptage. Le verrou porte sur la portée
+ * `pages:<userId>` : deux créations concurrentes du même compte ne peuvent
+ * plus lire le même `COUNT(*)` et dépasser le quota.
+ */
+export async function createPageWithinLimit(
+  params: CreatePageInput & { limit: number | null; ownerIds: string[] }
+): Promise<CreatePageWithinLimitOutcome> {
+  const database = await dbReady();
+  if (params.limit === null) {
+    const created = await insertPage(database, params);
+    return created
+      ? { page: created, status: "created" as const }
+      : { status: "limit_reached" as const };
+  }
+  const limit = params.limit;
+  const ownerIds =
+    params.ownerIds.length > 0 ? params.ownerIds : [params.userId];
+  return database.transaction(async (tx) => {
+    await acquireUserScopeLock(tx, "pages", params.userId);
+    const [row] = await tx
+      .select({ value: sql<number>`count(*)::int` })
+      .from(page)
+      .where(inArray(page.userId, ownerIds));
+    if (Number(row?.value ?? 0) >= limit) {
+      return { status: "limit_reached" as const };
+    }
+    const created = await insertPage(tx, params);
+    return created
+      ? { page: created, status: "created" as const }
+      : { status: "limit_reached" as const };
+  });
 }
 
 export async function deletePage(params: { id: string; userId: string }) {
@@ -250,6 +312,7 @@ export async function updatePageContent(params: {
         revision: decision.next,
         title: nextTitle,
         updatedAt: new Date(),
+        wordCount: countWords(nextContent),
       })
       .where(
         and(
@@ -439,4 +502,85 @@ export async function resolvePageProposal(params: {
     .update(pageProposal)
     .set({ resolvedAt: new Date(), status: params.status })
     .where(eq(pageProposal.id, params.id));
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Partage public
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Un seul lien par page : la lecture ne crée jamais de ligne. */
+export async function getPageShareByPage(pageId: string) {
+  const db = await dbReady();
+  const [row] = await db
+    .select()
+    .from(pageShare)
+    .where(eq(pageShare.pageId, pageId))
+    .limit(1);
+  return row ?? null;
+}
+
+/**
+ * Active le lien existant ou en crée un. `rotate` remplace toujours le jeton,
+ * ce qui invalide immédiatement l'ancienne URL partagée.
+ */
+export async function activerPageShare(params: {
+  pageId: string;
+  rotate: boolean;
+}) {
+  const db = await dbReady();
+  const existing = await getPageShareByPage(params.pageId);
+  if (!existing) {
+    const [created] = await db
+      .insert(pageShare)
+      .values({
+        pageId: params.pageId,
+        token: randomBytes(24).toString("base64url"),
+      })
+      .returning();
+    return created;
+  }
+  const token = params.rotate
+    ? randomBytes(24).toString("base64url")
+    : existing.token;
+  const [updated] = await db
+    .update(pageShare)
+    .set({ enabled: true, revokedAt: null, token })
+    .where(eq(pageShare.pageId, params.pageId))
+    .returning();
+  return updated;
+}
+
+export async function revoquerPageShare(pageId: string) {
+  const db = await dbReady();
+  const [updated] = await db
+    .update(pageShare)
+    .set({ enabled: false, revokedAt: new Date() })
+    .where(eq(pageShare.pageId, pageId))
+    .returning();
+  return updated ?? null;
+}
+
+/**
+ * Lecture publique : ni email, ni messages, ni consignes de projet. Le jeton
+ * révoqué ou désactivé ne rend aucune ligne, donc la page répond 404.
+ */
+export async function getPagePublieeParToken(token: string) {
+  const db = await dbReady();
+  const [row] = await db
+    .select({
+      content: page.content,
+      title: page.title,
+      updatedAt: page.updatedAt,
+    })
+    .from(pageShare)
+    .innerJoin(page, eq(pageShare.pageId, page.id))
+    .where(
+      and(
+        eq(pageShare.token, token),
+        eq(pageShare.enabled, true),
+        isNull(pageShare.revokedAt)
+      )
+    )
+    .limit(1);
+  return row ?? null;
 }

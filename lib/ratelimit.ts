@@ -10,6 +10,66 @@ const TTL_SECONDS = 60 * 60;
 const MAX_MESSAGES_PER_USER = 50;
 const MAX_MESSAGES_PER_IP = 20;
 
+// ─── Indisponibilité de l'infrastructure de limitation ───────────────────────
+//
+// En production, les seaux mémoire sont locaux à chaque instance serverless :
+// avec N instances, les limites effectives sont multipliées par N (CWE-770).
+// Ils ne sont donc PLUS un repli silencieux : Redis est obligatoire, et son
+// absence fait échouer les routes qui dépensent (chat IA, génération d'images,
+// contournement de maintenance). Les autres routes gardent un repli borné,
+// explicitement journalisé et resserré, pour ne pas rendre tout le produit
+// indisponible à cause d'un compteur.
+
+const RATE_LIMIT_UNAVAILABLE_MESSAGE =
+  "Le service de limitation de débit est momentanément indisponible. " +
+  "Réessayez dans quelques minutes.";
+
+export class RateLimitUnavailableError extends Error {
+  readonly code = "rate_limit_unavailable";
+
+  constructor(message = RATE_LIMIT_UNAVAILABLE_MESSAGE) {
+    super(message);
+    this.name = "RateLimitUnavailableError";
+  }
+}
+
+// Plafond de secours volontairement bas : il ne doit jamais élargir le budget
+// d'une route non critique, seulement le réduire pendant l'incident.
+const PRODUCTION_FALLBACK_MAX_ATTEMPTS = 5;
+const INCIDENT_LOG_INTERVAL_MS = 60_000;
+let lastIncidentLogAt = 0;
+
+function logRateLimitIncident(scope: string): void {
+  const now = Date.now();
+  if (now - lastIncidentLogAt < INCIDENT_LOG_INTERVAL_MS) {
+    return;
+  }
+  lastIncidentLogAt = now;
+  console.error(
+    `[ratelimit] INCIDENT INFRASTRUCTURE (${scope}) : Redis indisponible en production. ` +
+      "Les routes critiques échouent en fail-closed ; les autres appliquent un plafond de secours conservateur."
+  );
+}
+
+function productionFallbackPolicy(policy: BucketPolicy): BucketPolicy {
+  return {
+    limit: Math.max(
+      1,
+      Math.min(policy.limit, PRODUCTION_FALLBACK_MAX_ATTEMPTS)
+    ),
+    windowSeconds: policy.windowSeconds,
+  };
+}
+
+if (isProductionEnvironment && !process.env.REDIS_URL) {
+  console.error(
+    "[ratelimit] CRITIQUE : REDIS_URL est absent en production. Sans Redis, " +
+      "les limites par instance sont contournables par distribution (CWE-770) : " +
+      "le chat IA, la génération d'images et le contournement de maintenance " +
+      "répondront 503 au lieu de servir un quota élargi."
+  );
+}
+
 // Repli en mémoire borné (évite d'interroger Neon à chaque message lorsque
 // Redis est absent, en cours d'initialisation ou en erreur).
 function enforceMemoryChatRateLimit(
@@ -53,6 +113,10 @@ export async function checkIpRateLimit(
   const hasRedis = !!redis?.isReady;
 
   if (!hasRedis) {
+    if (isProductionEnvironment) {
+      logRateLimitIncident("chat");
+      throw new RateLimitUnavailableError();
+    }
     enforceMemoryChatRateLimit(ip, userId);
     return;
   }
@@ -138,6 +202,13 @@ export async function checkIpRateLimit(
   } catch (error) {
     if (error instanceof ChatbotError) {
       throw error;
+    }
+    if (error instanceof RateLimitUnavailableError) {
+      throw error;
+    }
+    if (isProductionEnvironment) {
+      logRateLimitIncident("chat");
+      throw new RateLimitUnavailableError();
     }
     console.warn(
       "[ratelimit] Échec Redis pour le rate limit chat, repli mémoire:",
@@ -271,13 +342,44 @@ async function checkRedisBucket(
 
 async function checkBucket(
   key: string,
-  policy: BucketPolicy
+  policy: BucketPolicy,
+  options?: { critical?: boolean; scope?: string }
 ): Promise<AuthRateLimitResult> {
   const redisResult = await checkRedisBucket(key, policy);
   if (redisResult) {
     return redisResult;
   }
+  if (isProductionEnvironment) {
+    logRateLimitIncident(options?.scope ?? "bucket");
+    if (options?.critical) {
+      throw new RateLimitUnavailableError();
+    }
+    return checkMemoryBucket(key, productionFallbackPolicy(policy), Date.now());
+  }
   return checkMemoryBucket(key, policy, Date.now());
+}
+
+/**
+ * Seau nommé pour un appelant hors des familles auth/API — aujourd'hui le
+ * backend Vibe (connexion, inscription, vérification de code, messages mAI,
+ * indicateur de frappe).
+ *
+ * Passe par le MÊME moteur que le reste du produit : Redis partagé, et un
+ * repli mémoire borné (5 essais en production) qui est journalisé. Le repli
+ * n'est jamais « autorisé sans limite » : c'est précisément ce que le stub
+ * SQLite de Vibe faisait, en laissant passer chaque requête.
+ */
+export async function checkKeyedRateLimit(params: {
+  key: string;
+  limit: number;
+  scope?: string;
+  windowSeconds: number;
+}): Promise<AuthRateLimitResult> {
+  return await checkBucket(
+    params.key,
+    { limit: params.limit, windowSeconds: params.windowSeconds },
+    { scope: params.scope ?? "vibe" }
+  );
 }
 
 export async function checkAuthRateLimit(params: {
@@ -388,20 +490,33 @@ export async function checkChatPinResetSend({
 export type ApiRateLimitAction =
   | "blackline_settings"
   | "image_generation"
+  | "image_proxy"
   | "audio_generation"
+  | "integration_token"
   | "memory_import"
   | "memory_summary"
   | "message_execute"
+  | "mcp_create"
   | "mcp_test"
   | "file_upload"
   | "chat_bulk"
   | "web_search"
+  | "quizzly_report"
   | "plan_upgrade_code"
-  | "plan_downgrade";
+  | "plan_downgrade"
+  | "profile_credentials"
+  | "site_devices";
 
 type ApiRateLimitResult =
   | { allowed: true }
   | { allowed: false; retryAfterSeconds: number };
+
+// Actions qui dépensent réellement (appel modèle payant, image) : pendant un
+// incident Redis, elles refusent plutôt que de servir un budget élargi par le
+// nombre d'instances. Les autres restent disponibles avec un plafond réduit.
+const CRITICAL_API_ACTIONS: ReadonlySet<ApiRateLimitAction> = new Set([
+  "image_generation",
+]);
 
 // Les seuils par utilisateur sont plus stricts que les seuils par IP : un IP
 // partagée (entreprise, box) ne doit pas être pénalisée par l'usage d'une
@@ -433,9 +548,26 @@ const API_RATE_LIMITS: Record<
     ip: { limit: 60, windowSeconds: 3600 },
     user: { limit: 20, windowSeconds: 3600 },
   },
+  // Proxy d'images : chaque appel télécharge jusqu'à 5 Mo chez un tiers.
+  // Sans seau, la route était un relais ouvert (cookie forgé + cache 1 jour).
+  image_proxy: {
+    ip: { limit: 180, windowSeconds: 3600 },
+    user: { limit: 120, windowSeconds: 3600 },
+  },
+  // Échange du code OAuth d'un connecteur : requête sortante + écriture de jeton.
+  integration_token: {
+    ip: { limit: 30, windowSeconds: 3600 },
+    user: { limit: 10, windowSeconds: 3600 },
+  },
   // `/api/mcp/test` déclenche une requête sortante vers une URL fournie : la
   // route la plus exposée à l'amplification.
   mcp_test: {
+    ip: { limit: 30, windowSeconds: 3600 },
+    user: { limit: 10, windowSeconds: 3600 },
+  },
+  // Création d'un serveur MCP : la découverte automatique (`fetchMcpTools`)
+  // émet elle aussi une requête réseau sortante.
+  mcp_create: {
     ip: { limit: 30, windowSeconds: 3600 },
     user: { limit: 10, windowSeconds: 3600 },
   },
@@ -454,6 +586,13 @@ const API_RATE_LIMITS: Record<
     ip: { limit: 60, windowSeconds: 3600 },
     user: { limit: 20, windowSeconds: 3600 },
   },
+  // Vérification du mot de passe actuel (profil, e-mail) : chaque essai
+  // exécute un bcrypt complet. Sans seau, la route était un oracle de force
+  // brute et un amplificateur CPU pour un compte connecté.
+  profile_credentials: {
+    ip: { limit: 60, windowSeconds: 900 },
+    user: { limit: 15, windowSeconds: 900 },
+  },
   // Retour au forfait Free : protection anti-spam.
   plan_downgrade: {
     ip: { limit: 30, windowSeconds: 900 },
@@ -463,6 +602,19 @@ const API_RATE_LIMITS: Record<
   plan_upgrade_code: {
     ip: { limit: 30, windowSeconds: 900 },
     user: { limit: 10, windowSeconds: 900 },
+  },
+  // Relais des appareils connectés : chaque appel sollicite le backend
+  // historique. Sans seau, la route devenait un amplificateur illimité — une
+  // fois la session exigée, le relais reste un coût par requête.
+  site_devices: {
+    ip: { limit: 120, windowSeconds: 3600 },
+    user: { limit: 120, windowSeconds: 3600 },
+  },
+  // Signalement Quizzly : écrit une ligne que l'équipe doit modérer. Une
+  // rafale pollue la file même sans dépense IA ; déduplication côté requête.
+  quizzly_report: {
+    ip: { limit: 20, windowSeconds: 3600 },
+    user: { limit: 5, windowSeconds: 600 },
   },
   // Recherche Web publique : chaque appel engage les clés You.com de la
   // plateforme et plusieurs requêtes sortantes de repli.
@@ -479,11 +631,16 @@ export async function checkApiRateLimit(params: {
 }): Promise<ApiRateLimitResult> {
   const policies = API_RATE_LIMITS[params.action];
   const { userId, ip } = params;
+  const options = {
+    critical: CRITICAL_API_ACTIONS.has(params.action),
+    scope: params.action,
+  };
 
   if (userId?.trim()) {
     const result = await checkBucket(
       `api:${params.action}:user:${hashIdentifier(userId)}`,
-      policies.user
+      policies.user,
+      options
     );
     if (!result.allowed) {
       return result;
@@ -495,7 +652,8 @@ export async function checkApiRateLimit(params: {
   if (ip && ip !== "unknown") {
     const result = await checkBucket(
       `api:${params.action}:ip:${ip}`,
-      policies.ip
+      policies.ip,
+      options
     );
     if (!result.allowed) {
       return result;
@@ -503,4 +661,114 @@ export async function checkApiRateLimit(params: {
   }
 
   return { allowed: true };
+}
+
+// ─── Contournement de maintenance ────────────────────────────────────────────
+//
+// Le code d'accès déverrouille TOUT le site pendant une maintenance : c'est le
+// secret le plus rentable à deviner. Deux seaux suffisent : un par IP (5
+// essais / 15 min) et un global (20 / 15 min), qui borne une attaque répartie
+// sur plusieurs adresses. Le compteur d'essais est aussi renvoyé : la route
+// invalide le code au-delà du seuil, de sorte qu'une attaque prolongée ne
+// laisse pas un secret devinable indéfiniment.
+const MAINTENANCE_BYPASS_IP_POLICY: BucketPolicy = {
+  limit: 5,
+  windowSeconds: 15 * 60,
+};
+const MAINTENANCE_BYPASS_GLOBAL_POLICY: BucketPolicy = {
+  limit: 20,
+  windowSeconds: 15 * 60,
+};
+
+async function incrementBucket(
+  key: string,
+  policy: BucketPolicy
+): Promise<{ count: number; retryAfterSeconds: number }> {
+  const redis = await getRedisClient();
+  if (!redis?.isReady && isProductionEnvironment) {
+    // Le code de contournement déverrouille TOUT le site : sans compteur
+    // partagé, une attaque distribuée multiplierait son budget par le nombre
+    // d'instances. Fail-closed, jamais de repli mémoire.
+    logRateLimitIncident("maintenance_bypass");
+    throw new RateLimitUnavailableError();
+  }
+  if (redis?.isReady) {
+    try {
+      const multi = redis.multi();
+      multi.incr(key);
+      multi.expire(key, policy.windowSeconds, "NX" as any);
+      multi.ttl(key);
+      const results = (await multi.exec()) as unknown as unknown[];
+      const numbers = (results ?? [])
+        .map((entry) =>
+          Array.isArray(entry) && entry.length >= 2 ? entry[1] : entry
+        )
+        .filter((value): value is number => typeof value === "number");
+      return {
+        count: numbers[0] ?? 1,
+        retryAfterSeconds: Math.max(1, numbers[1] ?? policy.windowSeconds),
+      };
+    } catch (error) {
+      if (isProductionEnvironment) {
+        logRateLimitIncident("maintenance_bypass");
+        throw new RateLimitUnavailableError();
+      }
+      console.warn(
+        "[ratelimit] Échec Redis pour le bypass de maintenance, repli mémoire:",
+        error instanceof Error ? error.message : error
+      );
+    }
+  }
+
+  const now = Date.now();
+  const entry = memoryBuckets.get(key);
+  if (!entry || now >= entry.resetAt) {
+    memoryBuckets.set(key, {
+      count: 1,
+      resetAt: now + policy.windowSeconds * 1000,
+    });
+    return { count: 1, retryAfterSeconds: policy.windowSeconds };
+  }
+  entry.count += 1;
+  return {
+    count: entry.count,
+    retryAfterSeconds: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)),
+  };
+}
+
+export type MaintenanceBypassAttempt = {
+  allowed: boolean;
+  globalAttempts: number;
+  ipAttempts: number;
+  retryAfterSeconds: number;
+};
+
+/**
+ * Compte une tentative de contournement et indique si elle est autorisée.
+ * L'IP est hachée : une adresse n'est pas un identifiant de compte et les
+ * clés conservent une longueur bornée.
+ */
+export async function checkMaintenanceBypassAttempt(
+  ip: string | null | undefined
+): Promise<MaintenanceBypassAttempt> {
+  const globalBucket = await incrementBucket(
+    "maintenance:bypass:global",
+    MAINTENANCE_BYPASS_GLOBAL_POLICY
+  );
+  const ipBucket = await incrementBucket(
+    `maintenance:bypass:ip:${hashIdentifier(ip?.trim() || "unknown")}`,
+    MAINTENANCE_BYPASS_IP_POLICY
+  );
+
+  return {
+    allowed:
+      globalBucket.count <= MAINTENANCE_BYPASS_GLOBAL_POLICY.limit &&
+      ipBucket.count <= MAINTENANCE_BYPASS_IP_POLICY.limit,
+    globalAttempts: globalBucket.count,
+    ipAttempts: ipBucket.count,
+    retryAfterSeconds: Math.max(
+      globalBucket.retryAfterSeconds,
+      ipBucket.retryAfterSeconds
+    ),
+  };
 }

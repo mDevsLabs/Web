@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -23,7 +22,3 @@ __export(config_exports, {
 });
 module.exports = __toCommonJS(config_exports);
 const config = { "name": "GiftCard", "label": "Cartes cadeaux", "description": "G\xE9rez vos cartes cadeaux depuis une interface claire.", "fields": [{ "key": "code", "label": "Code", "kind": "text", "required": true }, { "key": "recipient", "label": "B\xE9n\xE9ficiaire", "kind": "text", "required": true }, { "key": "balance", "label": "Solde", "kind": "number", "required": true }, { "key": "expiresOn", "label": "Expiration", "kind": "date", "required": true }, { "key": "status", "label": "Statut", "kind": "status", "required": true, "options": ["active", "redeemed", "expired"] }], "titleKey": "code", "settings": [{ "key": "notifyGiftCard", "label": "Notifications : cartes cadeaux", "description": "Recevoir un signal lors des changements." }, { "key": "archiveGiftCard", "label": "Archivage automatique", "description": "Archiver les \xE9l\xE9ments termin\xE9s de la section cartes cadeaux." }, { "key": "approveGiftCard", "label": "Validation requise", "description": "Demander une validation avant publication ou activation." }] };
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  config
-});

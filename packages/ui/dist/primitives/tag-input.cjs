@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -25,30 +24,53 @@ __export(tag_input_exports, {
 module.exports = __toCommonJS(tag_input_exports);
 var import_jsx_runtime = require("react/jsx-runtime");
 var import_react = require("react");
-function TagInput({ value, onValueChange, label, placeholder = "Ajouter une \xE9tiquette" }) {
+var import_utils = require("../internal/utils.cjs");
+function TagInput({ value, onValueChange, label, placeholder = "Ajouter une \xE9tiquette", disabled, maxTags, className }) {
   const [input, setInput] = (0, import_react.useState)("");
   const id = (0, import_react.useId)();
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "md-field", children: [
+  const atLimit = maxTags !== void 0 && value.length >= maxTags;
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: (0, import_utils.cx)("md-field", className), children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", { htmlFor: id, children: label }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "md-tags", children: [
       value.map((tag) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "md-badge", children: [
         tag,
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", "aria-label": `Supprimer ${tag}`, onClick: () => onValueChange(value.filter((t) => t !== tag)), children: "\xD7" })
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+          "button",
+          {
+            type: "button",
+            disabled,
+            "aria-label": `Supprimer ${tag}`,
+            onClick: () => onValueChange(value.filter((t) => t !== tag)),
+            children: "\xD7"
+          }
+        )
       ] }, tag)),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { id, className: "md-input", value: input, placeholder, onChange: (e) => setInput(e.target.value), onKeyDown: (e) => {
-        if (e.key === "Enter" && !e.nativeEvent.isComposing) {
-          e.preventDefault();
-          const tag = input.trim();
-          if (tag && !value.includes(tag))
-            onValueChange([...value, tag]);
-          setInput("");
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        "input",
+        {
+          id,
+          className: "md-input",
+          disabled: disabled || atLimit,
+          value: input,
+          placeholder,
+          onChange: (e) => setInput(e.target.value),
+          onKeyDown: (e) => {
+            if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              if (disabled || atLimit) return;
+              const tag = input.trim();
+              if (tag && !value.includes(tag)) {
+                onValueChange([...value, tag]);
+              }
+              setInput("");
+            } else if (e.key === "Backspace" && input === "" && value.length > 0 && !disabled) {
+              e.preventDefault();
+              onValueChange(value.slice(0, -1));
+            }
+          }
         }
-      } })
+      )
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "md-muted", children: "Appuyez sur Entr\xE9e pour ajouter." })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  TagInput
-});

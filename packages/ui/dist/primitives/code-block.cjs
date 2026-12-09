@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -47,7 +46,3 @@ function CodeBlock({ code, language = "text", label = "Exemple de code", copyLab
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { role: "status", className: "md-muted", children: message })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  CodeBlock
-});

@@ -16,12 +16,22 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // dev. La session doit alors être résolue par le backend, jamais par les
 // claims d'un jeton dont la signature n'a pas été vérifiée.
 
-const LOCAL_SECRET = "local-secret-for-tests";
-const BACKEND_SECRET = "backend-secret-for-tests";
+// 32 octets minimum : le secret est désormais refusé en deçà (M-07).
+const LOCAL_SECRET = "local-secret-for-tests-at-least-32-bytes";
+const BACKEND_SECRET = "backend-secret-for-tests-at-least-32-bytes";
 const TOKEN = "header.payload.signature";
 
 const cookieValue = { current: TOKEN as string | undefined };
 const fetchMock = vi.fn();
+
+// L'état du compte est une autorité DISTINCTE (Neon), testée séparément. En
+// VITEST hermétique elle est indisponible, et le fail-closed (M-05) rendrait
+// toute session « unreachable » avant même d'exercer la détection.
+vi.mock("@/lib/auth/account-state", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("@/lib/auth/account-state")>();
+  return { ...actual, evaluateSessionAuthority: async () => "ok" };
+});
 
 vi.mock("next/headers", () => ({
   cookies: vi.fn(async () => ({
@@ -50,11 +60,16 @@ function signJwt(claims: Record<string, unknown>, secret: string) {
 
 function claims(overrides: Record<string, unknown> = {}) {
   return {
+    aud: ["mai-web"],
     email: "user@example.com",
     exp: Math.floor(Date.now() / 1000) + 3600,
     id: "u-1",
+    iss: "mai",
+    jti: "jti-session-detection",
     tier: "Free",
+    typ: "JWT",
     username: "user",
+    ver: 0,
     ...overrides,
   };
 }

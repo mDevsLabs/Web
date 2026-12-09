@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx } from "react/jsx-runtime";
 import { cx } from "../internal/utils.js";
 function AnchorNavigation({ label, items, activeId, className, ...props }) {

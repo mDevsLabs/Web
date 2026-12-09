@@ -13,6 +13,21 @@
 export const PASS_TOTAL_TIERS = 50;
 export const PASS_TIER_COST_BW = 150;
 
+/** Prime BW du dernier palier, en plus de son véhicule. */
+export const PASS_FINAL_TIER_BONUS_BW = 500;
+
+/**
+ * Plafond du DELTA de BW qu'un claim peut créditer (M-51).
+ *
+ * Le jeu gagne ses BW localement (progression solo par décision produit) ;
+ * le claim est le seul point de rencontre avec le serveur. Le client ne
+ * transmet plus un solde ABSOLU (un `walletBw: 1_000_000` créditait le compte
+ * entier), mais un delta de BW gagné, que le serveur plafonne. Le solde
+ * `BlackworldWallet` reste modifié exclusivement par le serveur, dans la
+ * transaction de claim : crédit borné, débit atomique, récompense.
+ */
+export const PASS_WALLET_MAX_DELTA_BW = 2_000;
+
 export type BlackworldPassRewardKind =
   | "bw"
   | "xp"
@@ -355,6 +370,19 @@ export function buildMonthlyPassTiers(
   }
 
   return tiers;
+}
+
+/**
+ * Montant BW crédité par un palier (0 si la récompense n'est pas en BW).
+ * Le dernier palier ajoute sa prime forfaitaire.
+ */
+export function passRewardBw(tier: BlackworldPassTierDef): number {
+  const prime = tier.tier === PASS_TOTAL_TIERS ? PASS_FINAL_TIER_BONUS_BW : 0;
+  if (tier.rewardKind !== "bw") {
+    return prime;
+  }
+  const montant = Number.parseInt(tier.rewardTarget, 10);
+  return (Number.isFinite(montant) && montant > 0 ? montant : 0) + prime;
 }
 
 /** Vérifie le déblocage séquentiel strict (palier 1 → 2 → … → 50). */

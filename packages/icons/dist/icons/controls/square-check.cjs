@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -22,12 +21,8 @@ __export(square_check_exports, {
   SquareCheckIcon: () => SquareCheckIcon
 });
 module.exports = __toCommonJS(square_check_exports);
-var import_create_icon = require("../../create-icon.js");
+var import_create_icon = require("../../create-icon.cjs");
 const SquareCheckIcon = /* @__PURE__ */ (0, import_create_icon.createIcon)("SquareCheckIcon", [
   ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2" }],
   ["path", { d: "m9 12 2 2 4-4" }]
 ]);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  SquareCheckIcon
-});

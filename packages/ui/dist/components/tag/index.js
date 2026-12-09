@@ -1,4 +1,3 @@
-"use client";
 export * from "./types.js";
 export * from "./tag-overview.js";
 export * from "./tag-card.js";

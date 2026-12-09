@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -33,7 +32,3 @@ function TreeView({ nodes, onSelect, label }) {
   }
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { "aria-label": label, children: branch(nodes) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  TreeView
-});

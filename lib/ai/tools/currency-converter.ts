@@ -1,6 +1,14 @@
 import { tool } from "ai";
 import { z } from "zod";
 
+/**
+ * Convertisseur de devises — aucune interpolation de saisie dans une URL.
+ *
+ * Les codes sont validés contre le seul forme autorisée (ISO 4217 à trois
+ * lettres, ou crypto explicitement connue) puis encodés via `URLSearchParams` :
+ * une entrée comme `USD/../admin` doit être refusée AVANT tout appel réseau.
+ */
+
 // Principaux symboles de monnaies
 const CURRENCY_SYMBOLS: Record<string, string> = {
   AUD: "A$",
@@ -15,15 +23,51 @@ const CURRENCY_SYMBOLS: Record<string, string> = {
   USD: "$",
 };
 
+/** Seuls des codes ISO 4217 à trois lettres (ou BTC/ETH/SOL) sont acceptés. */
+const CODE_ISO_4217 = /^[A-Z]{3}$/;
+const CRYPTO_IDS: Record<string, string> = {
+  BTC: "bitcoin",
+  ETH: "ethereum",
+  SOL: "solana",
+};
+
+/** Normalise et valide un code : `null` signale une entrée hostile. */
+function normalizeCurrencyCode(raw: string): string | null {
+  const code = raw.trim().toUpperCase();
+  return CODE_ISO_4217.test(code) ? code : null;
+}
+
+/** Construit une URL sans jamais interpoler la saisie dans le chemin. */
+function buildApiUrl(
+  base: string,
+  params: Record<string, string>
+): string | null {
+  try {
+    const url = new URL(base);
+    for (const [name, value] of Object.entries(params)) {
+      url.searchParams.set(name, value);
+    }
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
 export const currencyConverter = tool({
   description:
     "Convertir des devises fiduciaires (EUR, USD, GBP, JPY, CAD, CHF, etc.) et cryptomonnaies courantes (BTC, ETH, SOL) en temps réel avec taux de change actualisés. Permet également de lister les taux de conversion d'une devise de base vers plusieurs devises cibles.",
   execute: async (input) => {
-    const from = input.from.toUpperCase().trim();
-    const to = input.to.toUpperCase().trim();
+    const from = normalizeCurrencyCode(input.from);
+    const to = normalizeCurrencyCode(input.to);
     const amount = input.amount ?? 1;
 
-    if (amount <= 0) {
+    if (!from || !to) {
+      return {
+        error: "Code devise invalide : seuls les codes ISO 4217 à trois lettres (ex : EUR, USD) et BTC/ETH/SOL sont acceptés.",
+      };
+    }
+
+    if (!Number.isFinite(amount) || amount <= 0) {
       return { error: "Le montant doit être un nombre strictement positif." };
     }
 
@@ -40,18 +84,18 @@ export const currencyConverter = tool({
     }
 
     // Gestion de la crypto courante (BTC, ETH, SOL) via CoinGecko public API
-    const cryptoIds: Record<string, string> = {
-      BTC: "bitcoin",
-      ETH: "ethereum",
-      SOL: "solana",
-    };
-
-    if (cryptoIds[from] || cryptoIds[to]) {
+    if (CRYPTO_IDS[from] || CRYPTO_IDS[to]) {
       try {
-        const cryptoKey = cryptoIds[from] ? cryptoIds[from] : cryptoIds[to];
-        const fiatKey = cryptoIds[from] ? to.toLowerCase() : from.toLowerCase();
+        const cryptoKey = CRYPTO_IDS[from] ? CRYPTO_IDS[from] : CRYPTO_IDS[to];
+        const fiatKey = CRYPTO_IDS[from] ? to.toLowerCase() : from.toLowerCase();
 
-        const url = `https://api.coingecko.com/api/v3/simple/price?ids=${cryptoKey}&vs_currencies=${fiatKey}`;
+        const url = buildApiUrl(
+          "https://api.coingecko.com/api/v3/simple/price",
+          { ids: cryptoKey, vs_currencies: fiatKey }
+        );
+        if (!url) {
+          return { error: "URL de conversion invalide." };
+        }
         const resp = await fetch(url, {
           headers: { Accept: "application/json" },
         });
@@ -63,7 +107,7 @@ export const currencyConverter = tool({
             let result: number;
             let rate: number;
 
-            if (cryptoIds[from]) {
+            if (CRYPTO_IDS[from]) {
               // Crypto -> Fiat
               rate = cryptoPriceInFiat;
               result = amount * rate;
@@ -91,7 +135,14 @@ export const currencyConverter = tool({
 
     // Devises fiduciaires via Frankfurter (BCE European Central Bank)
     try {
-      const url = `https://api.frankfurter.app/latest?amount=${amount}&from=${from}&to=${to}`;
+      const url = buildApiUrl("https://api.frankfurter.app/latest", {
+        amount: String(amount),
+        from,
+        to,
+      });
+      if (!url) {
+        return { error: "URL de conversion invalide." };
+      }
       const response = await fetch(url, {
         headers: { Accept: "application/json" },
       });
@@ -134,15 +185,13 @@ export const currencyConverter = tool({
       .describe("Montant à convertir (défaut: 1)"),
     from: z
       .string()
-      .min(3)
-      .max(5)
+      .regex(/^[A-Za-z]{3}$/)
       .describe(
         "Code devise source ISO 4217 (ex: EUR, USD, GBP, JPY, CHF, CAD) ou crypto (BTC, ETH, SOL)"
       ),
     to: z
       .string()
-      .min(3)
-      .max(5)
+      .regex(/^[A-Za-z]{3}$/)
       .describe(
         "Code devise cible ISO 4217 (ex: USD, EUR, GBP, JPY) ou crypto (BTC, ETH, SOL)"
       ),

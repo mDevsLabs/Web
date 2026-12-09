@@ -1,4 +1,3 @@
-"use client";
 import { createIcon } from "../../create-icon.js";
 const MessageCircleQuestionIcon = /* @__PURE__ */ createIcon("MessageCircleQuestionIcon", [
   ["path", { d: "M7.9 20A9 9 0 1 0 4 16.1L2 22Z" }],

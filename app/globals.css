@@ -350,21 +350,6 @@
   }
 }
 
-@keyframes q-shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  20%,
-  60% {
-    transform: translateX(-5px);
-  }
-  40%,
-  80% {
-    transform: translateX(5px);
-  }
-}
-
 @keyframes q-pop {
   0% {
     transform: scale(0.95);
@@ -379,22 +364,8 @@
   }
 }
 
-@keyframes q-pulse-blue {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(37, 99, 235, 0);
-  }
-}
-
 @utility q-float {
   animation: q-float 2.4s ease-in-out infinite;
-}
-
-@utility q-shake {
-  animation: q-shake 0.35s ease-in-out;
 }
 
 @utility q-pop {
@@ -435,18 +406,6 @@
   }
 }
 
-@keyframes q-correct-pop {
-  0% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(1.04);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
 /* `animate-wiggle` était utilisé sans keyframe : il ne faisait rien. */
 @utility animate-wiggle {
   transform-origin: 70% 70%;
@@ -455,14 +414,6 @@
 
 @utility q-heart-lost {
   animation: q-heart-lost 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@utility q-correct-pop {
-  animation: q-correct-pop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@utility q-pulse-blue {
-  animation: q-pulse-blue 2s infinite;
 }
 
 @utility surface-quizzly-card {
@@ -482,11 +433,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .quizzly-root .q-float,
-  .quizzly-root .q-shake,
   .quizzly-root .q-pop,
-  .quizzly-root .q-pulse-blue,
   .quizzly-root .q-heart-lost,
-  .quizzly-root .q-correct-pop,
   .quizzly-root .animate-wiggle {
     animation: none;
   }

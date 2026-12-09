@@ -1,4 +1,3 @@
-"use client";
 export * from "./types.js";
 export * from "./webhook-overview.js";
 export * from "./webhook-card.js";

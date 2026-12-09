@@ -43,10 +43,6 @@ export const API_BASE = apiUrl("/api/vibe");
  * (`/login`, `/register`, `/verify-*`) n'ont plus d'émetteur : l'identité est
  * celle de mAI.
  */
-function isRelayed(endpoint: string): boolean {
-  return !endpoint.startsWith("http");
-}
-
 // ─────────────────────────────────────────────
 // TRADUCTION (DeepL) — langues cibles & types
 // ─────────────────────────────────────────────
@@ -286,21 +282,14 @@ export class ApiServiceCore {
     ApiServiceCore.cachedRequest(endpoint, 60_000).catch(() => {});
   }
 
-  public static getToken(): string | null {
-    return AppStorage.getItem("vibe_jwt_token");
-  }
-
-  public static setToken(token: string): void {
-    const previousToken = ApiServiceCore.getToken();
-    if (previousToken && previousToken !== token) {
-      ApiServiceCore.sessionGeneration += 1;
-      ApiServiceCore.clearCache();
-      ApiServiceCore.clearOfflineData();
-      AppStorage.removeItem("vibe_user_data");
-    }
-    AppStorage.setItem("vibe_jwt_token", token);
-  }
-
+  /**
+   * Purge l'état de session côté client.
+   *
+   * Il n'y a PLUS de jeton dans `AppStorage` : le cookie httpOnly de l'hôte
+   * est la seule identité, et le relais BFF le pose en `Authorization`. Toute
+   * valeur `vibe_jwt_token` héritée est retirée par
+   * `purgeLegacyAuthStorage()` au montage.
+   */
   public static removeToken(): void {
     ApiServiceCore.sessionGeneration += 1;
     ApiServiceCore.clearCache();
@@ -309,12 +298,10 @@ export class ApiServiceCore {
     ApiServiceCore.clearOfflineData();
   }
 
-  public static async revokeSession(
-    _token: string | null = ApiServiceCore.getToken()
-  ): Promise<void> {
-    // Plus rien à révoquer côté Vibe : il n'y a plus de jeton Vibe, et la
-    // session est le cookie httpOnly de l'hôte, effacé par sa propre Server
-    // Action de déconnexion. `removeToken()` purge le cache et l'état local.
+  public static async revokeSession(): Promise<void> {
+    // Plus rien à révoquer côté Vibe : la session est le cookie httpOnly de
+    // l'hôte, effacé par sa propre Server Action de déconnexion. `removeToken()`
+    // purge le cache et l'état local.
   }
 
   public static resolveTargetLanguage(): string {
@@ -365,19 +352,11 @@ export class ApiServiceCore {
       ...((options.headers as Record<string, string>) || {}),
     };
 
-    const relayed = isRelayed(endpoint);
-    if (relayed) {
-      // Relais BFF : le cookie de session de l'hôte fait foi. Poser un
-      // `Authorization` ici écraserait l'identité du relais par celle d'un
-      // jeton de session Vibe, qui n'est pas forcément le même compte.
-      delete headers.Authorization;
-    } else {
-      // Accès direct : l'authentification Vibe porte son propre jeton.
-      const token = ApiServiceCore.getToken();
-      if (token) {
-        headers.Authorization = `Bearer ${token}`;
-      }
-    }
+    // Tous les appels relatifs passent par le relais BFF : le cookie de
+    // session de l'hôte fait foi et le relais pose lui-même `Authorization`.
+    // Le navigateur n'a plus aucun jeton à présenter — poser un en-tête ici
+    // écraserait l'identité du relais par un ancien jeton de session.
+    delete headers.Authorization;
 
     const url = ApiServiceCore.resolveUrl(endpoint);
     const method = (options.method || "GET").toUpperCase();
@@ -394,7 +373,6 @@ export class ApiServiceCore {
       // Plus d'accès direct de secours : `https://mai.val.run` est arrêté, et
       // un repli localhost ne pourrait que remplacer une erreur claire par un
       // échec réseau. Le relais `/api/vibe/**` est le seul chemin.
-      void relayed;
       throw networkErr;
     }
 
@@ -485,10 +463,6 @@ export class ApiServiceCore {
       const formData = new FormData();
       formData.append(field, file);
       const headers: Record<string, string> = { Accept: "application/json" };
-      if (!isRelayed(endpoint)) {
-        const token = ApiServiceCore.getToken();
-        if (token) headers.Authorization = `Bearer ${token}`;
-      }
       return fetch(ApiServiceCore.resolveUrl(endpoint), {
         body: formData,
         credentials: "same-origin",

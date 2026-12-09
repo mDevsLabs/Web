@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(form_submission_exports, require("./form-submission-timeline.cjs"), m
 __reExport(form_submission_exports, require("./form-submission-stats.cjs"), module.exports);
 __reExport(form_submission_exports, require("./form-submission-empty-state.cjs"), module.exports);
 __reExport(form_submission_exports, require("./form-submission-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./form-submission-overview.cjs"),
-  ...require("./form-submission-card.cjs"),
-  ...require("./form-submission-list.cjs"),
-  ...require("./form-submission-table.cjs"),
-  ...require("./form-submission-form.cjs"),
-  ...require("./form-submission-filters.cjs"),
-  ...require("./form-submission-timeline.cjs"),
-  ...require("./form-submission-stats.cjs"),
-  ...require("./form-submission-empty-state.cjs"),
-  ...require("./form-submission-settings.cjs")
-});

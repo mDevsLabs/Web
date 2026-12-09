@@ -1,11 +1,13 @@
 import { neon } from "@neondatabase/serverless";
 import { type NextRequest, NextResponse } from "next/server";
 import {
+  inspectSupportFile,
   isAdminUser,
-  isAllowedSupportMime,
   SUPPORT_ATTACHMENT_LIMITS,
 } from "@/app/(chat)/site/actions/support-utils";
 import { authenticateSession } from "@/lib/site/session-auth";
+import { deleteStorageObject } from "@/lib/storage/private-files";
+import { buildSupportAttachmentDownloadUrl } from "@/lib/storage/private-urls";
 import {
   getStorageNodes,
   selectStorageNode,
@@ -14,6 +16,17 @@ import {
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Extension canonique dérivée du type RÉELLEMENT détecté, pas du nom fourni.
+const EXTENSION_BY_CONTENT_TYPE: Record<string, string> = {
+  "application/pdf": "pdf",
+  "image/gif": "gif",
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "text/markdown": "md",
+  "text/plain": "txt",
+};
 
 function getSql() {
   const url = process.env.DATABASE_URL;
@@ -75,15 +88,19 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Validation MIME / extension (allowlist stricte, SVG/HTML refusés)
-    const mime = file.type || "";
-    if (!isAllowedSupportMime(mime, file.name)) {
+    // Le `type` du navigateur n'est qu'une déclaration : les octets tranchent.
+    // HTML/SVG/JS déguisés en image ou en PDF sont refusés ici, avant tout
+    // dépôt sur le stockage.
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const inspection = inspectSupportFile({
+      bytes,
+      declaredType: file.type,
+      fileName: file.name,
+    });
+    if (!inspection.ok) {
       return NextResponse.json(
-        {
-          error: `Type de fichier non autorisé (${mime || "inconnu"}). Autorisés : images, .txt, .md uniquement.`,
-          success: false,
-        },
-        { status: 400 }
+        { error: inspection.error, success: false },
+        { status: 415 }
       );
     }
 
@@ -147,22 +164,52 @@ export async function POST(req: NextRequest) {
           throw e;
         }
       }
+    } else {
+      // Upload sans ticket : quota cumulé par utilisateur sur la fenêtre de
+      // purge. C'est ce plafond — et non plus le nombre par ticket — qui
+      // empêche de remplir le stockage avec des objets jamais rattachés.
+      try {
+        const pendingRows = await sql`
+          SELECT COUNT(*)::int AS cnt, COALESCE(SUM(file_size), 0)::bigint AS bytes
+          FROM support_ticket_attachments
+          WHERE ticket_id IS NULL
+            AND uploader_id = ${uploaderId}
+            AND created_at > NOW() - INTERVAL '24 hours'
+        `;
+        const pendingCount = Number(pendingRows[0]?.cnt || 0);
+        const pendingBytes = Number(pendingRows[0]?.bytes || 0);
+        if (
+          pendingCount >=
+            SUPPORT_ATTACHMENT_LIMITS.MAX_PENDING_FILES_PER_USER ||
+          pendingBytes + file.size >
+            SUPPORT_ATTACHMENT_LIMITS.MAX_PENDING_BYTES_PER_USER
+        ) {
+          return NextResponse.json(
+            {
+              error:
+                "Trop de fichiers en attente de rattachement. Rattachez-les à une conversation ou réessayez plus tard.",
+              success: false,
+            },
+            { status: 429 }
+          );
+        }
+      } catch (e: any) {
+        if (!String(e?.message || "").includes("does not exist")) {
+          console.error("pending quota error", e);
+          throw e;
+        }
+      }
     }
 
     // Nom fichier nettoyage + clé Z1
     const cleanOriginal =
       file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 120) || "fichier";
-    const ext =
-      (cleanOriginal.split(".").pop() || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, "") || "bin";
+    const safeExt = EXTENSION_BY_CONTENT_TYPE[inspection.contentType] || "bin";
     const uuid = crypto.randomUUID();
-    const safeExt = ext.slice(0, 10);
     const keyFolder = ticketId
       ? `support/${ticketId}/${uploaderRole}`
       : `support/pending/${uploaderRole}`;
     const fileKey = `${keyFolder}/${uuid}.${safeExt}`;
-    const arrayBuffer = await file.arrayBuffer();
     if (getStorageNodes().length === 0) {
       return NextResponse.json(
         {
@@ -177,15 +224,12 @@ export async function POST(req: NextRequest) {
       `${uploaderId}-${file.name}-${Date.now()}`
     );
 
-    const uploadRes = await uploadWithFallback(
-      primaryNode,
-      fileKey,
-      arrayBuffer,
-      {
-        acl: "public-read",
-        contentType: mime || "application/octet-stream",
-      }
-    );
+    // Aucune ACL publique : ces pièces jointes sont privées et ne sortent que
+    // par le proxy authentifié (propriétaire du ticket ou admin).
+    const uploadRes = await uploadWithFallback(primaryNode, fileKey, bytes, {
+      contentDisposition: inspection.disposition,
+      contentType: inspection.contentType,
+    });
     if (!uploadRes.success) {
       console.error("Z1 upload failed", uploadRes.error);
       return NextResponse.json(
@@ -198,7 +242,7 @@ export async function POST(req: NextRequest) {
     }
 
     const storedKey = `node-${uploadRes.activeNode.id}:${uploadRes.activeNode.bucket}:${fileKey}`;
-    const publicUrl = uploadRes.publicUrl;
+    const objectUrl = uploadRes.publicUrl;
 
     // Insertion DB (support_ticket_attachments)
     try {
@@ -206,34 +250,41 @@ export async function POST(req: NextRequest) {
       if (ticketId) {
         inserted = await sql`
           INSERT INTO support_ticket_attachments (ticket_id, uploader_id, uploader_email, uploader_role, file_url, file_key, file_name, file_size, mime_type)
-          VALUES (${ticketId}::uuid, ${uploaderId}, ${uploaderEmail}, ${uploaderRole}, ${publicUrl}, ${storedKey}, ${cleanOriginal}, ${file.size}, ${mime || "application/octet-stream"})
+          VALUES (${ticketId}::uuid, ${uploaderId}, ${uploaderEmail}, ${uploaderRole}, ${objectUrl}, ${storedKey}, ${cleanOriginal}, ${file.size}, ${inspection.contentType})
           RETURNING id, ticket_id, file_url, file_key, file_name, file_size, mime_type, created_at
         `;
       } else {
         inserted = await sql`
           INSERT INTO support_ticket_attachments (ticket_id, uploader_id, uploader_email, uploader_role, file_url, file_key, file_name, file_size, mime_type)
-          VALUES (NULL, ${uploaderId}, ${uploaderEmail}, ${uploaderRole}, ${publicUrl}, ${storedKey}, ${cleanOriginal}, ${file.size}, ${mime || "application/octet-stream"})
+          VALUES (NULL, ${uploaderId}, ${uploaderEmail}, ${uploaderRole}, ${objectUrl}, ${storedKey}, ${cleanOriginal}, ${file.size}, ${inspection.contentType})
           RETURNING id, ticket_id, file_url, file_key, file_name, file_size, mime_type, created_at
         `;
       }
       const row = inserted[0];
+      // L'objet est privé : le client reçoit un lien proxy, jamais l'URL S3.
+      const downloadUrl = buildSupportAttachmentDownloadUrl(String(row.id));
       return NextResponse.json({
         attachment: {
           file_key: row.file_key,
           file_name: row.file_name,
           file_size: row.file_size,
-          file_url: row.file_url,
+          file_url: downloadUrl,
           id: row.id,
           mime_type: row.mime_type,
           ticket_id: row.ticket_id,
         },
         fileKey: storedKey,
         success: true,
-        url: publicUrl,
+        url: downloadUrl,
       });
     } catch (dbErr: any) {
-      // Rattachage impossible : le fichier ne doit pas rester orphelin en prétendant un succès
+      // Rattachement impossible : l'objet déjà écrit doit disparaître, sinon
+      // il resterait un orphelin privé, invisible et facturé.
       console.error("DB insert attachment failed", dbErr);
+      await deleteStorageObject({ r2Key: storedKey, url: objectUrl }).catch(
+        (cleanupError) =>
+          console.error("support upload cleanup failed", cleanupError)
+      );
       return NextResponse.json(
         {
           error:

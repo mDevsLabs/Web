@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
 import {
@@ -112,6 +113,17 @@ export async function POST(request: Request) {
     return errorResponse("auth_required");
   }
   const userId = user.id || user.email;
+
+  // La création déclenche une découverte automatique (`fetchMcpTools`) : même
+  // politique que `/api/mcp/test`, appliquée AVANT tout appel sortant.
+  const limited = await enforceApiRateLimit({
+    action: "mcp_create",
+    request,
+    userId,
+  });
+  if (limited) {
+    return limited;
+  }
 
   try {
     const json = await request.json();

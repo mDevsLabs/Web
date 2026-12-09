@@ -9,6 +9,7 @@ import {
 } from "../../textEncoding.js";
 import { isPathInsideRoot, resolveWorkspacePath } from "../../workspace.js";
 import { senderWorkspaceRoot } from "../agentRuntime.js";
+import { describeFsWriteFailure } from "../fsWriteFailure.js";
 
 const DEFAULT_TEXT_PREVIEW_MAX_BYTES = 1_500_000;
 const TEXT_PREVIEW_SAMPLE_BYTES = 8192;
@@ -307,18 +308,25 @@ export function registerFsHandlers(): void {
     }
   );
 
+  // Le contrat est `{ ok: false, error, code }` : une écriture refusée
+  // (EACCES) ou un disque plein (ENOSPC) ne doit jamais rejeter la promesse
+  // IPC, sinon le renderer reste sans message et croit le fichier enregistré.
   ipcMain.handle("fs:writeFile", (event, relPath: string, content: string) => {
-    const root = senderWorkspaceRoot(event);
-    if (!root) {
-      return { error: "no-workspace" as const, ok: false as const };
+    try {
+      const root = senderWorkspaceRoot(event);
+      if (!root) {
+        return { error: "no-workspace" as const, ok: false as const };
+      }
+      const full = resolveWorkspacePath(relPath, root);
+      let encoding: TextEncoding = "utf8";
+      if (fs.existsSync(full)) {
+        encoding = readTextFileSyncWithMetadata(full).encoding;
+      }
+      writeTextFileAtomicSync(full, content, encoding);
+      return { ok: true as const };
+    } catch (e) {
+      return { ...describeFsWriteFailure(e), ok: false as const };
     }
-    const full = resolveWorkspacePath(relPath, root);
-    let encoding: TextEncoding = "utf8";
-    if (fs.existsSync(full)) {
-      encoding = readTextFileSyncWithMetadata(full).encoding;
-    }
-    writeTextFileAtomicSync(full, content, encoding);
-    return { ok: true as const };
   });
 
   ipcMain.handle("fs:listDir", (event, relPath: string) => {

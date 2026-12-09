@@ -1,4 +1,3 @@
-"use client";
 import { ArchiveIcon } from "./archive.js";
 import { ArchiveOffIcon } from "./archive-off.js";
 import { ArchiveRestoreIcon } from "./archive-restore.js";

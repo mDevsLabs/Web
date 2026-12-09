@@ -59,9 +59,11 @@ function crossrefUrl(endpoint: string, query: Record<string, string>) {
 export const searchPublications = tool({
   description:
     "Recherche des publications scientifiques et DOI à partir d'un sujet ou d'une citation.",
-  execute: async ({ limit, query }) => {
+  execute: async ({ limit, page, query }) => {
+    const offset = (page - 1) * limit;
     const url = crossrefUrl("/works", {
       "query.bibliographic": query,
+      offset: String(offset),
       rows: String(limit),
       select:
         "DOI,title,type,published,container-title,author,URL,is-referenced-by-count",
@@ -72,14 +74,23 @@ export const searchPublications = tool({
     );
     if (!result.ok) return { error: result.error };
     const message = result.data.message;
+    const publications = (message?.items ?? []).slice(0, limit).map(workView);
+    const total = message?.["total-results"] ?? null;
     return {
-      publications: (message?.items ?? []).slice(0, limit).map(workView),
+      hasMore:
+        total === null
+          ? publications.length >= limit
+          : offset + publications.length < total,
+      nextPage: page + 1,
+      page,
+      publications,
       source: sourceRef(url.href, "Crossref"),
-      totalMatches: message?.["total-results"] ?? null,
+      totalMatches: total,
     };
   },
   inputSchema: z.object({
     limit: z.number().int().min(1).max(15).default(10),
+    page: z.number().int().min(1).max(100).default(1),
     query: z.string().min(2).max(200),
   }),
 });
@@ -110,9 +121,11 @@ export const getPublicationByDoi = tool({
 
 export const searchAuthorPublications = tool({
   description: "Recherche des publications Crossref associées à un auteur.",
-  execute: async ({ author, limit }) => {
+  execute: async ({ author, limit, page }) => {
+    const offset = (page - 1) * limit;
     const url = crossrefUrl("/works", {
       "query.author": author,
+      offset: String(offset),
       rows: String(limit),
       select:
         "DOI,title,type,published,container-title,author,URL,is-referenced-by-count",
@@ -123,24 +136,35 @@ export const searchAuthorPublications = tool({
     );
     if (!result.ok) return { error: result.error };
     const message = result.data.message;
+    const publications = (message?.items ?? []).slice(0, limit).map(workView);
+    const total = message?.["total-results"] ?? null;
     return {
       author,
-      publications: (message?.items ?? []).slice(0, limit).map(workView),
+      hasMore:
+        total === null
+          ? publications.length >= limit
+          : offset + publications.length < total,
+      nextPage: page + 1,
+      page,
+      publications,
       source: sourceRef(url.href, "Crossref — auteur"),
-      totalMatches: message?.["total-results"] ?? null,
+      totalMatches: total,
     };
   },
   inputSchema: z.object({
     author: z.string().min(2).max(120),
     limit: z.number().int().min(1).max(15).default(10),
+    page: z.number().int().min(1).max(100).default(1),
   }),
 });
 
 export const searchJournals = tool({
   description: "Recherche des revues académiques dans le registre Crossref.",
-  execute: async ({ limit, query }) => {
+  execute: async ({ limit, page, query }) => {
+    const offset = (page - 1) * limit;
     const url = crossrefUrl("/journals", {
       query,
+      offset: String(offset),
       rows: String(limit),
       select: "ISSN,title,publisher,subjects,counts",
     });
@@ -161,14 +185,22 @@ export const searchJournals = tool({
           "total-dois"
         ] ?? null,
     }));
+    const total = message?.["total-results"] ?? null;
     return {
+      hasMore:
+        total === null
+          ? journals.length >= limit
+          : offset + journals.length < total,
       journals,
+      nextPage: page + 1,
+      page,
       source: sourceRef(url.href, "Crossref — revues"),
-      totalMatches: message?.["total-results"] ?? null,
+      totalMatches: total,
     };
   },
   inputSchema: z.object({
     limit: z.number().int().min(1).max(15).default(10),
+    page: z.number().int().min(1).max(100).default(1),
     query: z.string().min(2).max(120),
   }),
 });

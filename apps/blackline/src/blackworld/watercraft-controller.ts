@@ -47,9 +47,30 @@ export interface CraftPrompt {
   z: number;
 }
 
+interface OffshoreBoat {
+  id: string;
+  kind: 'sailboat' | 'cruiser' | 'fishing';
+  anchored: boolean;
+  centerX: number;
+  centerZ: number;
+  radiusX: number;
+  radiusZ: number;
+  angle: number;
+  angularSpeed: number;
+  baseYaw: number;
+  x: number;
+  z: number;
+  yaw: number;
+  collisionRadius: number;
+  phase: number;
+  root: T.Group;
+  wakeTimer: number;
+}
+
 export class WatercraftController {
   readonly root = new T.Group();
   private readonly crafts: ManagedCraft[] = [];
+  private readonly offshoreBoats: OffshoreBoat[] = [];
   private readonly ownedGeos: T.BufferGeometry[] = [];
   private readonly ownedMats: T.Material[] = [];
   private activeCraft: ManagedCraft | null = null;
@@ -58,6 +79,7 @@ export class WatercraftController {
   constructor(private readonly game: Game) {
     this.root.name = 'lake-watercrafts';
     this.buildCrafts();
+    this.buildOffshoreBoats();
   }
 
   get isRiding(): boolean {
@@ -220,6 +242,161 @@ export class WatercraftController {
     }
   }
 
+  /** Construit les voiliers, vedettes et barques de pêche au large (navigation douce + mouillages près des îles). */
+  private buildOffshoreBoats(): void {
+    const hullWhite = this.regMat(new T.MeshStandardMaterial({ color: 0xf0f4f7, roughness: 0.34, metalness: 0.1 }));
+    const hullNavy = this.regMat(new T.MeshStandardMaterial({ color: 0x1e3c5e, roughness: 0.38, metalness: 0.14 }));
+    const hullRed = this.regMat(new T.MeshStandardMaterial({ color: 0xb8372c, roughness: 0.42, metalness: 0.1 }));
+    const deckTeak = this.regMat(new T.MeshStandardMaterial({ color: 0xa87a46, roughness: 0.72 }));
+    const sailWhite = this.regMat(
+      new T.MeshStandardMaterial({ color: 0xfaf7ef, roughness: 0.85, side: T.DoubleSide })
+    );
+    const mastAlu = this.regMat(new T.MeshStandardMaterial({ color: 0xcbd5e0, metalness: 0.8, roughness: 0.25 }));
+    const cabinGlass = this.regMat(
+      new T.MeshPhysicalMaterial({ color: 0x8cc9e0, roughness: 0.1, metalness: 0.15, transparent: true, opacity: 0.55 })
+    );
+    const portLight = this.regMat(new T.MeshStandardMaterial({ color: 0xff3b30, emissive: 0xff2b20, emissiveIntensity: 1.8 }));
+    const stbdLight = this.regMat(new T.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 1.8 }));
+
+    const buildBoatGroup = (kind: OffshoreBoat['kind'], accentIdx: number): T.Group => {
+      const g = new T.Group();
+      const hullMat = kind === 'fishing' ? hullRed : accentIdx % 2 === 0 ? hullWhite : hullNavy;
+
+      if (kind === 'sailboat') {
+        // Coque voilier 7.2 m + étrave + cockpit teck + mât + grand-voile & foc
+        const hull = new T.Mesh(this.regGeo(new T.BoxGeometry(2.35, 0.92, 6.2)), hullMat);
+        hull.position.set(0, 0.36, 0);
+        hull.castShadow = true;
+        g.add(hull);
+        const bow = new T.Mesh(this.regGeo(new T.ConeGeometry(1.22, 1.85, 4)), hullMat);
+        bow.rotation.x = Math.PI / 2;
+        bow.rotation.y = Math.PI / 4;
+        bow.scale.set(1, 1, 0.48);
+        bow.position.set(0, 0.42, 3.92);
+        g.add(bow);
+        const deck = new T.Mesh(this.regGeo(new T.BoxGeometry(2.12, 0.12, 5.6)), deckTeak);
+        deck.position.set(0, 0.84, -0.1);
+        g.add(deck);
+        const cabin = new T.Mesh(this.regGeo(new T.BoxGeometry(1.55, 0.56, 2.35)), hullWhite);
+        cabin.position.set(0, 1.15, 0.35);
+        g.add(cabin);
+        // Mât + bôme + grand-voile + foc triangulaire
+        const mast = new T.Mesh(this.regGeo(new T.CylinderGeometry(0.06, 0.085, 7.6, 8)), mastAlu);
+        mast.position.set(0, 4.6, 0.55);
+        g.add(mast);
+        const boom = new T.Mesh(this.regGeo(new T.CylinderGeometry(0.04, 0.04, 3.2, 6)), mastAlu);
+        boom.rotation.x = Math.PI / 2;
+        boom.position.set(0, 1.9, -1.05);
+        g.add(boom);
+        const mainSail = new T.Mesh(this.regGeo(new T.ConeGeometry(1.7, 6.2, 3)), sailWhite);
+        mainSail.scale.set(0.06, 1, 1);
+        mainSail.position.set(0.05, 5.05, -0.78);
+        g.add(mainSail);
+        const jib = new T.Mesh(this.regGeo(new T.ConeGeometry(1.1, 4.9, 3)), sailWhite);
+        jib.scale.set(0.05, 1, 1);
+        jib.position.set(-0.04, 4.35, 1.9);
+        g.add(jib);
+      } else if (kind === 'cruiser') {
+        // Vedette de plaisance 6.8 m avec timonerie vitrée et feux de navigation
+        const hull = new T.Mesh(this.regGeo(new T.BoxGeometry(2.5, 0.98, 5.8)), hullWhite);
+        hull.position.set(0, 0.4, 0);
+        hull.castShadow = true;
+        g.add(hull);
+        const stripe = new T.Mesh(this.regGeo(new T.BoxGeometry(2.54, 0.2, 5.6)), hullNavy);
+        stripe.position.set(0, 0.62, 0);
+        g.add(stripe);
+        const bow = new T.Mesh(this.regGeo(new T.ConeGeometry(1.28, 1.7, 4)), hullWhite);
+        bow.rotation.x = Math.PI / 2;
+        bow.rotation.y = Math.PI / 4;
+        bow.scale.set(1, 1, 0.5);
+        bow.position.set(0, 0.44, 3.65);
+        g.add(bow);
+        const cabin = new T.Mesh(this.regGeo(new T.BoxGeometry(1.95, 1.05, 2.55)), hullWhite);
+        cabin.position.set(0, 1.38, 0.25);
+        g.add(cabin);
+        const wind = new T.Mesh(this.regGeo(new T.BoxGeometry(1.82, 0.62, 0.1)), cabinGlass);
+        wind.rotation.x = -0.32;
+        wind.position.set(0, 1.48, 1.56);
+        g.add(wind);
+        const portL = new T.Mesh(this.regGeo(new T.SphereGeometry(0.09, 6, 6)), portLight);
+        portL.position.set(-0.98, 1.88, 1.2);
+        const stbdL = new T.Mesh(this.regGeo(new T.SphereGeometry(0.09, 6, 6)), stbdLight);
+        stbdL.position.set(0.98, 1.88, 1.2);
+        g.add(portL, stbdL);
+      } else {
+        // Petit chalutier / barque de pêche à cabine
+        const hull = new T.Mesh(this.regGeo(new T.BoxGeometry(2.25, 0.88, 5.2)), hullMat);
+        hull.position.set(0, 0.36, 0);
+        hull.castShadow = true;
+        g.add(hull);
+        const deck = new T.Mesh(this.regGeo(new T.BoxGeometry(2.05, 0.1, 4.8)), deckTeak);
+        deck.position.set(0, 0.82, 0);
+        g.add(deck);
+        const wheelhouse = new T.Mesh(this.regGeo(new T.BoxGeometry(1.45, 1.35, 1.65)), hullWhite);
+        wheelhouse.position.set(0, 1.48, 0.6);
+        g.add(wheelhouse);
+        const glass = new T.Mesh(this.regGeo(new T.BoxGeometry(1.36, 0.58, 1.7)), cabinGlass);
+        glass.position.set(0, 1.72, 0.6);
+        g.add(glass);
+      }
+      return g;
+    };
+
+    const specs: readonly {
+      id: string;
+      kind: OffshoreBoat['kind'];
+      anchored: boolean;
+      cx: number;
+      cz: number;
+      rx: number;
+      rz: number;
+      speed: number;
+      yaw: number;
+    }[] = [
+      // Bateaux en croisière lente au large (hors îles & pontons)
+      { id: 'offshore-sail-west', kind: 'sailboat', anchored: false, cx: -345, cz: -735, rx: 68, rz: 48, speed: 0.055, yaw: 0 },
+      { id: 'offshore-sail-north', kind: 'sailboat', anchored: false, cx: 10, cz: -790, rx: 135, rz: 28, speed: -0.042, yaw: 0 },
+      { id: 'offshore-cruiser-east', kind: 'cruiser', anchored: false, cx: 340, cz: -735, rx: 66, rz: 52, speed: 0.072, yaw: 0 },
+      { id: 'offshore-cruiser-mid', kind: 'cruiser', anchored: false, cx: -102, cz: -625, rx: 46, rz: 24, speed: 0.068, yaw: 0 },
+      { id: 'offshore-sail-mid-e', kind: 'sailboat', anchored: false, cx: 112, cz: -622, rx: 48, rz: 22, speed: -0.05, yaw: 0 },
+      // Bateaux ancrés au mouillage près des 3 îles
+      { id: 'anchored-sail-phare', kind: 'sailboat', anchored: true, cx: -168, cz: -702, rx: 0, rz: 0, speed: 0, yaw: 0.7 },
+      { id: 'anchored-fish-mini', kind: 'fishing', anchored: true, cx: 42, cz: -678, rx: 0, rz: 0, speed: 0, yaw: -1.1 },
+      { id: 'anchored-sail-kiosque', kind: 'sailboat', anchored: true, cx: 170, cz: -684, rx: 0, rz: 0, speed: 0, yaw: 2.2 },
+      { id: 'anchored-fish-west', kind: 'fishing', anchored: true, cx: -268, cz: -672, rx: 0, rz: 0, speed: 0, yaw: 0.4 },
+    ];
+
+    specs.forEach((sp, i) => {
+      const group = buildBoatGroup(sp.kind, i);
+      const initAngle = i * 1.15;
+      const x = sp.anchored ? sp.cx : sp.cx + Math.cos(initAngle) * sp.rx;
+      const z = sp.anchored ? sp.cz : sp.cz + Math.sin(initAngle) * sp.rz;
+      group.position.set(x, LAKE_WATER_Y + 0.05, z);
+      group.rotation.order = 'YXZ';
+      group.rotation.y = sp.yaw;
+      this.root.add(group);
+      this.offshoreBoats.push({
+        id: sp.id,
+        kind: sp.kind,
+        anchored: sp.anchored,
+        centerX: sp.cx,
+        centerZ: sp.cz,
+        radiusX: sp.rx,
+        radiusZ: sp.rz,
+        angle: initAngle,
+        angularSpeed: sp.speed,
+        baseYaw: sp.yaw,
+        x,
+        z,
+        yaw: sp.yaw,
+        collisionRadius: sp.kind === 'fishing' ? 3.2 : 3.8,
+        phase: i * 1.37,
+        root: group,
+        wakeTimer: 0,
+      });
+    });
+  }
+
   nearestPrompt(pos: Vec3): CraftPrompt | null {
     if (this.activeCraft) {
       return {
@@ -355,10 +532,19 @@ export class WatercraftController {
         const groundY = terrainHeightAt(nextX, nextZ);
         const depth = wl !== null ? wl - groundY : 0;
 
-        // Garde-fou doux : l'embarcation échoue doucement si elle touche les hauts-fonds ou piliers
-        if (wl !== null && depth >= 0.42) {
+        // Garde-fou doux : l'embarcation échoue doucement si elle touche les hauts-fonds, piliers ou bateaux au large
+        const hitOffshore = this.offshoreBoats.find(
+          (b) => Math.hypot(nextX - b.x, nextZ - b.z) < b.collisionRadius + 1.45
+        );
+        if (wl !== null && depth >= 0.42 && !hitOffshore) {
           c.x = nextX;
           c.z = nextZ;
+        } else if (hitOffshore) {
+          const dx = c.x - hitOffshore.x;
+          const dz = c.z - hitOffshore.z;
+          const d = Math.max(0.1, Math.hypot(dx, dz));
+          c.vx = (dx / d) * 1.8;
+          c.vz = (dz / d) * 1.8;
         } else {
           c.vx *= -0.35;
           c.vz *= -0.35;
@@ -405,6 +591,43 @@ export class WatercraftController {
       c.root.position.set(c.x, c.y, c.z);
       c.root.rotation.set(c.pitch, c.yaw, c.roll);
       c.root.visible = Math.hypot(c.x - g.player.x, c.z - g.player.z) < 380;
+    }
+
+    // Mise à jour des bateaux au large (croisière douce sur boucles + tangage/roulis réaliste + sillage)
+    for (const b of this.offshoreBoats) {
+      if (!b.anchored) {
+        b.angle += b.angularSpeed * dt;
+        const nx = b.centerX + Math.cos(b.angle) * b.radiusX;
+        const nz = b.centerZ + Math.sin(b.angle) * b.radiusZ;
+        const vx = -Math.sin(b.angle) * b.radiusX * b.angularSpeed;
+        const vz = Math.cos(b.angle) * b.radiusZ * b.angularSpeed;
+        b.x = nx;
+        b.z = nz;
+        b.yaw = Math.atan2(vx, vz);
+      } else {
+        b.yaw = b.baseYaw + Math.sin(g.time * 0.45 + b.phase) * 0.08;
+      }
+      const distPlayer = Math.hypot(b.x - g.player.x, b.z - g.player.z);
+      b.root.visible = distPlayer < 520;
+      if (!b.root.visible) continue;
+      const bob = Math.sin(g.time * 1.55 + b.phase) * 0.08;
+      const pitch = Math.cos(g.time * 1.25 + b.phase) * 0.032;
+      const roll = Math.sin(g.time * 1.8 + b.phase) * (b.kind === 'sailboat' ? 0.065 : 0.038);
+      b.root.position.set(b.x, LAKE_WATER_Y + 0.05 + bob, b.z);
+      b.root.rotation.set(pitch, b.yaw, roll);
+      if (!b.anchored && distPlayer < 260) {
+        b.wakeTimer -= dt;
+        if (b.wakeTimer <= 0) {
+          b.wakeTimer = 0.28;
+          g.effects.puff(
+            { x: b.x - Math.sin(b.yaw) * 3.4, y: LAKE_WATER_Y + 0.08, z: b.z - Math.cos(b.yaw) * 3.4 },
+            1,
+            0.55,
+            1.1,
+            0xdff5ff
+          );
+        }
+      }
     }
 
     if (this.activeCraft) {

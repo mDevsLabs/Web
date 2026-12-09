@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(inventory_exports, require("./inventory-timeline.cjs"), module.export
 __reExport(inventory_exports, require("./inventory-stats.cjs"), module.exports);
 __reExport(inventory_exports, require("./inventory-empty-state.cjs"), module.exports);
 __reExport(inventory_exports, require("./inventory-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./inventory-overview.cjs"),
-  ...require("./inventory-card.cjs"),
-  ...require("./inventory-list.cjs"),
-  ...require("./inventory-table.cjs"),
-  ...require("./inventory-form.cjs"),
-  ...require("./inventory-filters.cjs"),
-  ...require("./inventory-timeline.cjs"),
-  ...require("./inventory-stats.cjs"),
-  ...require("./inventory-empty-state.cjs"),
-  ...require("./inventory-settings.cjs")
-});

@@ -1,4 +1,3 @@
-"use client";
 export * from "./types.js";
 export * from "./sprint-overview.js";
 export * from "./sprint-card.js";

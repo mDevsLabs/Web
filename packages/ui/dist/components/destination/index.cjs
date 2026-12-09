@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(destination_exports, require("./destination-timeline.cjs"), module.ex
 __reExport(destination_exports, require("./destination-stats.cjs"), module.exports);
 __reExport(destination_exports, require("./destination-empty-state.cjs"), module.exports);
 __reExport(destination_exports, require("./destination-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./destination-overview.cjs"),
-  ...require("./destination-card.cjs"),
-  ...require("./destination-list.cjs"),
-  ...require("./destination-table.cjs"),
-  ...require("./destination-form.cjs"),
-  ...require("./destination-filters.cjs"),
-  ...require("./destination-timeline.cjs"),
-  ...require("./destination-stats.cjs"),
-  ...require("./destination-empty-state.cjs"),
-  ...require("./destination-settings.cjs")
-});

@@ -86,12 +86,33 @@ function slugify(value: string) {
 
 // Purifie le SVG (mermaid/kroki) : supprime scripts, event-handlers,
 // foreignObject — indispensable avant dangerouslySetInnerHTML.
+//
+// M-45 : `<style>` et l'attribut `style` sont interdits explicitement. Un SVG
+// injecté inline n'est pas un document isolé : sa feuille de style et ses
+// styles inline s'appliquent à TOUTE la page (un `<style>body{display:none}`
+// suffisait à la masquer). Les diagrammes n'ont pas besoin de styles propres :
+// mermaid et Kroki posent leurs attributs de présentation sur les éléments.
 export function sanitizeSvg(svg: string): string {
   if (!svg) return "";
   return DOMPurify.sanitize(svg, {
     ADD_TAGS: ["foreignObject"],
-    FORBID_ATTR: ["onerror", "onload", "onclick", "onmouseover", "onfocus"],
-    FORBID_TAGS: ["script", "iframe", "object", "embed", "form", "a"],
+    FORBID_ATTR: [
+      "style",
+      "onerror",
+      "onload",
+      "onclick",
+      "onmouseover",
+      "onfocus",
+    ],
+    FORBID_TAGS: [
+      "style",
+      "script",
+      "iframe",
+      "object",
+      "embed",
+      "form",
+      "a",
+    ],
     USE_PROFILES: { svg: true },
   });
 }

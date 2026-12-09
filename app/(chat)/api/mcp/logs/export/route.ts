@@ -1,7 +1,9 @@
+import { errorResponse } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
 import { getFilteredMcpLogs } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
 import { type ExportFormat, formatExport } from "@/lib/export/formatters";
+import { parseMcpLogExportLimit } from "@/lib/mcp/log-export-limit";
 import { redactMcpText } from "@/lib/mcp/redaction";
 
 export async function GET(request: Request) {
@@ -15,11 +17,17 @@ export async function GET(request: Request) {
   const serverId = searchParams.get("serverId") ?? undefined;
   const toolName = searchParams.get("toolName") ?? undefined;
   const actionType = searchParams.get("actionType") ?? undefined;
-  const limit = Math.min(Number(searchParams.get("limit") ?? 200), 500);
+  // `Number("abc")` vaut `NaN` et `Number("-1")` un négatif : les deux
+  // finiraient dans la clause `limit` de Drizzle. La validation est stricte et
+  // la borne est celle de `lib/mcp/log-export-limit.ts`.
+  const parsedLimit = parseMcpLogExportLimit(searchParams.get("limit"));
+  if (!parsedLimit.ok) {
+    return errorResponse("invalid_request", { message: parsedLimit.reason });
+  }
 
   const logs = await getFilteredMcpLogs({
     actionType,
-    limit,
+    limit: parsedLimit.limit,
     serverId,
     toolName,
     userId,

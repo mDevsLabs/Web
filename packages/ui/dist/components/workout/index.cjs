@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(workout_exports, require("./workout-timeline.cjs"), module.exports);
 __reExport(workout_exports, require("./workout-stats.cjs"), module.exports);
 __reExport(workout_exports, require("./workout-empty-state.cjs"), module.exports);
 __reExport(workout_exports, require("./workout-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./workout-overview.cjs"),
-  ...require("./workout-card.cjs"),
-  ...require("./workout-list.cjs"),
-  ...require("./workout-table.cjs"),
-  ...require("./workout-form.cjs"),
-  ...require("./workout-filters.cjs"),
-  ...require("./workout-timeline.cjs"),
-  ...require("./workout-stats.cjs"),
-  ...require("./workout-empty-state.cjs"),
-  ...require("./workout-settings.cjs")
-});

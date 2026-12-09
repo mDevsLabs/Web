@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -41,7 +40,3 @@ function ClearableInput({ label, value, onValueChange, clearLabel = "Effacer", i
     ] })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ClearableInput
-});

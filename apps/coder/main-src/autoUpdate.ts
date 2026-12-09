@@ -82,6 +82,20 @@ function syncDifferentialDownloadSetting(): void {
   autoUpdater.disableDifferentialDownload = !isDifferentialAllowed();
 }
 
+function isSignatureVerificationError(err: unknown): boolean {
+  const code =
+    err && typeof err === "object" && "code" in err
+      ? String((err as { code?: unknown }).code ?? "")
+      : "";
+  if (code === "ERR_UPDATER_INVALID_SIGNATURE") {
+    return true;
+  }
+  const message = err instanceof Error ? err.message : String(err ?? "");
+  return /not signed by the application owner|invalid signature|authenticode|code signature/i.test(
+    message
+  );
+}
+
 /** 配置 autoUpdater */
 function configureUpdater(): void {
   if (isConfigured) {
@@ -128,6 +142,9 @@ function configureUpdater(): void {
 
   autoUpdater.on("error", (err: Error) => {
     console.error("[AutoUpdate] Error:", err.message);
+    // Fail-closed : empêcher toute installation automatique au redémarrage après une erreur
+    // (notamment une signature Authenticode invalide ou absente).
+    autoUpdater.autoInstallOnAppQuit = false;
     currentStatus = { message: err.message, state: "error" };
     sendStatusToRenderer();
   });
@@ -306,10 +323,15 @@ export async function checkForUpdates(): Promise<AutoUpdateStatus> {
   syncDifferentialDownloadSetting();
 
   updateCheckPromise = (async () => {
+    let signatureError = false;
     try {
       await autoUpdater.checkForUpdates();
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
+      signatureError = isSignatureVerificationError(err);
+      if (signatureError) {
+        autoUpdater.autoInstallOnAppQuit = false;
+      }
       console.error("[AutoUpdate] Check failed:", message);
       currentStatus = { message, state: "error" };
       sendStatusToRenderer();
@@ -317,9 +339,11 @@ export async function checkForUpdates(): Promise<AutoUpdateStatus> {
       updateCheckPromise = null;
     }
     // Repli build-par-build quand la version sémantique n'a pas changé.
+    // Jamais utilisé si la vérification de signature a échoué (fail-closed).
     if (
-      currentStatus.state === "not-available" ||
-      currentStatus.state === "error"
+      !signatureError &&
+      (currentStatus.state === "not-available" ||
+        currentStatus.state === "error")
     ) {
       await checkBuildShaUpdate();
     }
@@ -348,7 +372,15 @@ export async function downloadUpdate(): Promise<void> {
 
   // 如果禁用差异化更新，强制全量下载；每次下载前同步，避免设置切回后沿用旧状态。
   syncDifferentialDownloadSetting();
-  await autoUpdater.downloadUpdate();
+  try {
+    await autoUpdater.downloadUpdate();
+  } catch (err) {
+    autoUpdater.autoInstallOnAppQuit = false;
+    const message = err instanceof Error ? err.message : String(err);
+    currentStatus = { message, state: "error" };
+    sendStatusToRenderer();
+    throw err;
+  }
 }
 
 /** 检测应用是否被代码签名 */

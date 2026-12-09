@@ -2,7 +2,7 @@
 
 import { ThemeProvider } from "@mdevs/ui/primitives/theme-provider";
 import { useTheme } from "next-themes";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 
 /**
  * Porte la variante achromatique du paquet (`chatgpt`, sans verre) sans
@@ -27,6 +27,15 @@ export function MdevsIsland({ children }: { children: ReactNode }) {
 
 export function useMdevsTheme(): "light" | "dark" {
   const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return "light";
+  }
   return resolvedTheme === "dark" ? "dark" : "light";
 }
 

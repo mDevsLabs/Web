@@ -13,6 +13,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { PASSWORD_MIN_LENGTH } from "@/auth-password-policy";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -23,6 +24,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { requestOnboardingReplay } from "@/hooks/use-onboarding";
@@ -153,9 +155,9 @@ export function ProfileTab() {
       };
 
       if (newPassword?.trim()) {
-        if (newPassword.length < 6) {
+        if (newPassword.length < PASSWORD_MIN_LENGTH) {
           toast.error(
-            "Le nouveau mot de passe doit comporter au moins 6 caractères."
+            `Le nouveau mot de passe doit comporter au moins ${PASSWORD_MIN_LENGTH} caractères.`
           );
           setIsSaving(false);
           return;
@@ -259,7 +261,7 @@ export function ProfileTab() {
                 width={80}
               />
             ) : (
-              <div className="size-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-2xl font-bold text-white">
+              <div className="size-full bg-foreground flex items-center justify-center text-2xl font-bold text-background">
                 {username.charAt(0).toUpperCase()}
               </div>
             )}
@@ -473,28 +475,34 @@ export function ProfileTab() {
 
         {/* Préférences */}
         <div className="pt-4 border-t border-border/50 flex flex-col gap-3">
-          <label className="flex items-center gap-3 text-xs text-foreground cursor-pointer">
-            <input
+          <div className="flex items-center gap-3">
+            <Checkbox
               checked={newsletter}
-              className="rounded border-border size-4 accent-primary"
-              onChange={(e) => setNewsletter(e.target.checked)}
-              type="checkbox"
+              id="profile-newsletter"
+              onCheckedChange={(checked) => setNewsletter(checked === true)}
             />
-            <span>Recevoir les actualités et annonces mAI par e-mail</span>
-          </label>
+            <Label
+              className="text-xs font-normal text-foreground cursor-pointer"
+              htmlFor="profile-newsletter"
+            >
+              Recevoir les actualités et annonces mAI par e-mail
+            </Label>
+          </div>
 
-          <label className="flex items-center gap-3 text-xs text-foreground cursor-pointer">
-            <input
+          <div className="flex items-center gap-3">
+            <Checkbox
               checked={notifyLimits}
-              className="rounded border-border size-4 accent-primary"
-              onChange={(e) => setNotifyLimits(e.target.checked)}
-              type="checkbox"
+              id="profile-notify-limits"
+              onCheckedChange={(checked) => setNotifyLimits(checked === true)}
             />
-            <span>
-              M'alerter par e-mail lorsque j'atteins 90% de mes limites de
-              tokens ou stockage
-            </span>
-          </label>
+            <Label
+              className="text-xs font-normal text-foreground cursor-pointer"
+              htmlFor="profile-notify-limits"
+            >
+              M&apos;alerter par e-mail lorsque j&apos;atteins 90% de mes
+              limites de consommation ou stockage
+            </Label>
+          </div>
         </div>
 
         <div className="pt-4">

@@ -18,6 +18,10 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+// Node exécute ce module TypeScript par suppression de types (Node >= 22.18) :
+// la vérification des permissions `.env` n'a qu'une implémentation, testée par
+// `tests/unit/env-permissions.test.ts`.
+import { warnOnInsecureEnvFiles } from "../lib/security/env-permissions.ts";
 
 /**
  * Traduit les arguments CLI pour remplacer `--host` par `--hostname`.
@@ -90,5 +94,8 @@ const executedFilePath = process.argv[1]
   : "";
 
 if (currentFilePath === executedFilePath) {
+  // Avertissement seulement : un `.env` en 644 est lisible par tous les
+  // comptes du poste (DATABASE_URL, MCP_ENCRYPTION_KEY, CRON_SECRET).
+  warnOnInsecureEnvFiles(process.cwd());
   runDevServer(process.argv.slice(2));
 }

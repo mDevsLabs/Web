@@ -8,16 +8,22 @@ import {
 } from "@/lib/account/settings-cache";
 import { fetchUsageBundle } from "@/lib/account/usage";
 import {
+  readBoundedBody,
+  readBoundedMultipart,
+} from "@/lib/api/bounded-body";
+import {
   errorResponse,
   extractUpstreamMessage,
   logError,
   normalizeUpstreamError,
 } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireSensitiveUser } from "@/lib/auth/require-user";
 import {
   getMaiSessionToken,
   getMaiUser,
   invalidateMaiUserCache,
+  setMaiSessionToken,
 } from "@/lib/auth/session";
 import {
   fetchRemoteImage,
@@ -25,7 +31,13 @@ import {
   REMOTE_IMAGE_MAX_BYTES,
   sniffImageMime,
 } from "@/lib/net/fetch-image";
+import { deleteStorageObject } from "@/lib/storage/private-files";
 import { safeFetchBuffer } from "@/lib/web/safe-fetch";
+
+// Un profil ne porte que quelques champs courts ; un JSON plus volumineux est
+// refusé avant tout parsing. Le multipart ajoute une marge pour les frontières.
+const SETTINGS_JSON_BODY_MAX_BYTES = 16 * 1024;
+const MULTIPART_OVERHEAD_BYTES = 1024 * 1024;
 
 // Champs acceptés par `/update-profile` côté backend (cf. auth.ts). `.strict()`
 // rejette toute clé inconnue : c'est lui qui empêche le relais d'un champ que le
@@ -33,7 +45,9 @@ import { safeFetchBuffer } from "@/lib/web/safe-fetch";
 const updateProfileSchema = z
   .object({
     action: z.literal("verify_new_email").optional(),
-    auto_logout_minutes: z.number().int().min(0).max(10_080).optional(),
+    // Bornes strictes, alignées sur `updateUserProfile` : 0 n'a pas de sens
+    // (déconnexion immédiate) et une valeur non entière n'est pas une durée.
+    auto_logout_minutes: z.number().int().min(1).max(10_080).optional(),
     code: z.string().min(1).max(16).optional(),
     currentPassword: z.string().min(1).max(200).optional(),
     email: z.string().email().max(320).optional(),
@@ -183,7 +197,12 @@ async function uploadAvatarToMai(params: {
       avatarUrl = `data:${params.contentType};base64,${Buffer.from(params.bytes).toString("base64")}`;
     }
 
-    const { setUserAvatar } = await import("@/lib/auth/server-auth");
+    const { getUserAvatarUrl, setUserAvatar } = await import(
+      "@/lib/auth/server-auth"
+    );
+    // L'ancienne URL est lue avant l'écriture : une fois remplacée, il n'est
+    // plus possible de retrouver l'objet à purger.
+    const previousUrl = await getUserAvatarUrl(params.userId);
     const saved = await setUserAvatar(params.userId, avatarUrl);
     if (!saved) {
       return {
@@ -191,6 +210,9 @@ async function uploadAvatarToMai(params: {
         ok: false,
         status: 500,
       };
+    }
+    if (previousUrl && previousUrl !== avatarUrl) {
+      await deleteStorageObject({ url: previousUrl }).catch(() => undefined);
     }
     return { ok: true, payload: { avatarUrl, success: true } };
   } catch (err) {
@@ -249,6 +271,13 @@ export async function POST(req: NextRequest) {
   // Invalider le cache lors d'une mutation
   invalidateSettingsCache(token);
 
+  // L'identité est vérifiée AVANT toute lecture du corps : un cookie présent
+  // mais invalide ne doit pas faire matérialiser un upload.
+  const sessionAuth = await requireSensitiveUser(token);
+  if (!sessionAuth) {
+    return errorResponse("auth_required", { message: "Non authentifié." });
+  }
+
   const contentType = req.headers.get("content-type") || "";
 
   // Le corps JSON n'est lu QU'UNE fois. Il était lu une première fois pour
@@ -260,7 +289,21 @@ export async function POST(req: NextRequest) {
 
   // Cas 0 : changement d'avatar par le tool natif (JSON, action set_avatar).
   if (contentType.includes("application/json")) {
-    jsonBody = await req.json().catch(() => null);
+    // Une seule lecture, bornée en octets avant JSON.parse.
+    const lecture = await readBoundedBody(req, SETTINGS_JSON_BODY_MAX_BYTES);
+    if (!lecture.ok) {
+      return errorResponse(
+        lecture.reason === "too_large" ? "payload_too_large" : "invalid_request",
+        { message: "Corps JSON invalide ou trop volumineux." }
+      );
+    }
+    try {
+      jsonBody = JSON.parse(lecture.text) as unknown;
+    } catch {
+      return errorResponse("invalid_request", {
+        message: "Corps JSON invalide.",
+      });
+    }
     if (
       jsonBody &&
       typeof jsonBody === "object" &&
@@ -368,8 +411,22 @@ export async function POST(req: NextRequest) {
       }
       const { userId } = auth;
 
-      const formData = await req.formData();
-      const avatarFile = formData.get("avatar");
+      const lecture = await readBoundedMultipart(
+        req,
+        REMOTE_IMAGE_MAX_BYTES + MULTIPART_OVERHEAD_BYTES
+      );
+      if (!lecture.ok) {
+        return errorResponse(
+          lecture.reason === "too_large" ? "payload_too_large" : "invalid_request",
+          {
+            message:
+              lecture.reason === "too_large"
+                ? "Image trop volumineuse (max 10 Mo)."
+                : "Corps multipart invalide.",
+          }
+        );
+      }
+      const avatarFile = lecture.formData.get("avatar");
       if (!avatarFile || !(avatarFile instanceof File)) {
         return errorResponse("invalid_request", {
           message: "Fichier d'avatar manquant.",
@@ -393,6 +450,10 @@ export async function POST(req: NextRequest) {
         });
       }
       const ext = sniffed.split("/")[1] || "jpg";
+      const { getUserAvatarUrl, setUserAvatar } = await import(
+        "@/lib/auth/server-auth"
+      );
+      const previousAvatarUrl = await getUserAvatarUrl(userId);
       let avatarUrl = "";
       try {
         const { put } = await import("@vercel/blob");
@@ -407,12 +468,18 @@ export async function POST(req: NextRequest) {
         avatarUrl = `data:${sniffed};base64,${buffer.toString("base64")}`;
       }
 
-      const { setUserAvatar } = await import("@/lib/auth/server-auth");
       const saved = await setUserAvatar(userId, avatarUrl);
       if (!saved) {
         return errorResponse("internal_error", {
           message: "Impossible d'enregistrer l'avatar.",
         });
+      }
+      // Purge de l'ancien objet : sans cela, chaque remplacement laissait un
+      // avatar public adressable dans le stockage.
+      if (previousAvatarUrl && previousAvatarUrl !== avatarUrl) {
+        await deleteStorageObject({ url: previousAvatarUrl }).catch(
+          () => undefined
+        );
       }
       invalidateMaiUserCache(token);
 
@@ -447,6 +514,16 @@ export async function POST(req: NextRequest) {
       if (!emailAuth) {
         return errorResponse("auth_required", { message: "Non authentifié." });
       }
+      // Chaque tentative d'OTP déclenche aussi une vérification coûteuse :
+      // seau par COMPTE et par IP, pas seulement le compteur de tentatives.
+      const emailLimited = await enforceApiRateLimit({
+        action: "profile_credentials",
+        request: req,
+        userId: emailAuth.userId,
+      });
+      if (emailLimited) {
+        return emailLimited;
+      }
       const { confirmUserEmailChange } = await import("@/lib/auth/server-auth");
       const confirmation = await confirmUserEmailChange({
         code: body.code || "",
@@ -458,6 +535,12 @@ export async function POST(req: NextRequest) {
           message: confirmation.error,
         });
       }
+      // La confirmation a incrémenté `token_version` : le jeton du navigateur
+      // vient d'être périmé. Le jeton neuf rendu par le serveur le remplace,
+      // sinon l'utilisateur serait déconnecté juste après avoir confirmé.
+      if (confirmation.token) {
+        await setMaiSessionToken(confirmation.token);
+      }
       invalidateMaiUserCache(token);
       return NextResponse.json({ email: confirmation.email, success: true });
     }
@@ -467,6 +550,18 @@ export async function POST(req: NextRequest) {
       return errorResponse("auth_required", { message: "Non authentifié." });
     }
     const { userId } = auth;
+
+    // Toute modification de profil passe par une comparaison bcrypt du mot de
+    // passe actuel : le seau par compte ET par IP borne la force brute et le
+    // coût CPU d'un compte authentifié.
+    const credentialsLimited = await enforceApiRateLimit({
+      action: "profile_credentials",
+      request: req,
+      userId,
+    });
+    if (credentialsLimited) {
+      return credentialsLimited;
+    }
 
     const { updateUserProfile } = await import("@/lib/auth/server-auth");
     const updateResult = await updateUserProfile({
@@ -479,7 +574,15 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    // Changement de mot de passe : toutes les autres sessions du compte sont
+    // révoquées et le serveur renvoie un jeton neuf pour celle-ci. Sans cette
+    // réécriture, la réponse porterait un jeton dont la version vient d'être
+    // périmée : l'utilisateur serait déconnecté de son propre navigateur.
+    if (updateResult.token) {
+      await setMaiSessionToken(updateResult.token);
+    }
     invalidateMaiUserCache(token);
+    invalidateSettingsCache(token);
     // Changement d'e-mail : rien n'est appliqué avant la saisie du code envoyé
     // à la nouvelle adresse — l'interface attend ce statut pour l'afficher.
     return NextResponse.json({

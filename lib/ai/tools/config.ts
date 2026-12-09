@@ -1,4 +1,5 @@
 import {
+  AtomIcon,
   BarChart3Icon,
   BookOpenIcon,
   BrainIcon,
@@ -11,6 +12,7 @@ import {
   FileSearchIcon,
   FileTextIcon,
   GaugeIcon,
+  GithubIcon,
   GlobeIcon,
   HelpCircleIcon,
   ImageIcon,
@@ -214,6 +216,20 @@ export const TOOLS_META: Record<ToolId, ToolMeta> = {
     icon: BookOpenIcon as any,
     id: "readUrl",
     label: "Lire page Web / Doc",
+  },
+  searchArxiv: {
+    description:
+      "Recherche des prépublications scientifiques sur arXiv : IA, informatique, mathématiques, physique et biologie quantitative, avec auteurs, catégories et PDF. À activer pour une question de recherche primaire, en rappelant qu'un préprint n'est pas relu par les pairs.",
+    icon: AtomIcon as any,
+    id: "searchArxiv",
+    label: "Recherche arXiv",
+  },
+  searchGithub: {
+    description:
+      "Recherche des dépôts, issues et pull requests publics sur GitHub, sans jeton : trouvez une bibliothèque, un projet open source ou un bug connu. Aucun accès aux dépôts privés, qui relèvent du plugin GitHub.",
+    icon: GithubIcon as any,
+    id: "searchGithub",
+    label: "Recherche GitHub",
   },
   requestSuggestions: {
     description:

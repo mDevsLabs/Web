@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(board_exports, require("./board-timeline.cjs"), module.exports);
 __reExport(board_exports, require("./board-stats.cjs"), module.exports);
 __reExport(board_exports, require("./board-empty-state.cjs"), module.exports);
 __reExport(board_exports, require("./board-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./board-overview.cjs"),
-  ...require("./board-card.cjs"),
-  ...require("./board-list.cjs"),
-  ...require("./board-table.cjs"),
-  ...require("./board-form.cjs"),
-  ...require("./board-filters.cjs"),
-  ...require("./board-timeline.cjs"),
-  ...require("./board-stats.cjs"),
-  ...require("./board-empty-state.cjs"),
-  ...require("./board-settings.cjs")
-});

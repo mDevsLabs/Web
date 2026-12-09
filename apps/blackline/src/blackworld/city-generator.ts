@@ -599,7 +599,7 @@ export function getBlackowlCity(): BlackowlCityData {
         collisionOnly: true,
         district: t.district,
       });
-    } else if (t.kind === 'pine' || t.kind === 'snow_pine') {
+    } else if (t.kind === 'pine' || t.kind === 'snow_pine' || t.kind === 'giant_spruce') {
       // Tronc plein solide + couronne basse bloquante pour le corps tout en gardant les tirs hauts libres
       allProps.push({
         kind: 'tree',

@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -22,9 +21,5 @@ __export(arrow_down_wide_narrow_exports, {
   ArrowDownWideNarrowIcon: () => ArrowDownWideNarrowIcon
 });
 module.exports = __toCommonJS(arrow_down_wide_narrow_exports);
-var import_create_icon = require("../../create-icon.js");
+var import_create_icon = require("../../create-icon.cjs");
 const ArrowDownWideNarrowIcon = /* @__PURE__ */ (0, import_create_icon.createIcon)("ArrowDownWideNarrowIcon", [["path", { "d": "m3 16 4 4 4-4" }], ["path", { "d": "M7 20V4" }], ["path", { "d": "M11 4h10" }], ["path", { "d": "M11 8h7" }], ["path", { "d": "M11 12h4" }]]);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ArrowDownWideNarrowIcon
-});

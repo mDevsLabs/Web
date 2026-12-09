@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(job_posting_exports, require("./job-posting-timeline.cjs"), module.ex
 __reExport(job_posting_exports, require("./job-posting-stats.cjs"), module.exports);
 __reExport(job_posting_exports, require("./job-posting-empty-state.cjs"), module.exports);
 __reExport(job_posting_exports, require("./job-posting-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./job-posting-overview.cjs"),
-  ...require("./job-posting-card.cjs"),
-  ...require("./job-posting-list.cjs"),
-  ...require("./job-posting-table.cjs"),
-  ...require("./job-posting-form.cjs"),
-  ...require("./job-posting-filters.cjs"),
-  ...require("./job-posting-timeline.cjs"),
-  ...require("./job-posting-stats.cjs"),
-  ...require("./job-posting-empty-state.cjs"),
-  ...require("./job-posting-settings.cjs")
-});

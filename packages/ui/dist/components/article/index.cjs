@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(article_exports, require("./article-timeline.cjs"), module.exports);
 __reExport(article_exports, require("./article-stats.cjs"), module.exports);
 __reExport(article_exports, require("./article-empty-state.cjs"), module.exports);
 __reExport(article_exports, require("./article-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./article-overview.cjs"),
-  ...require("./article-card.cjs"),
-  ...require("./article-list.cjs"),
-  ...require("./article-table.cjs"),
-  ...require("./article-form.cjs"),
-  ...require("./article-filters.cjs"),
-  ...require("./article-timeline.cjs"),
-  ...require("./article-stats.cjs"),
-  ...require("./article-empty-state.cjs"),
-  ...require("./article-settings.cjs")
-});

@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -28,7 +27,3 @@ var import_utils = require("../internal/utils.cjs");
 function Skeleton({ width = "100%", height = "1rem", style, className, ...props }) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { ...props, "aria-hidden": "true", className: (0, import_utils.cx)("md-skeleton", className), style: { width, height, ...style } });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Skeleton
-});

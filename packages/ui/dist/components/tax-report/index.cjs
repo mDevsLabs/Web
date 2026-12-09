@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(tax_report_exports, require("./tax-report-timeline.cjs"), module.expo
 __reExport(tax_report_exports, require("./tax-report-stats.cjs"), module.exports);
 __reExport(tax_report_exports, require("./tax-report-empty-state.cjs"), module.exports);
 __reExport(tax_report_exports, require("./tax-report-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./tax-report-overview.cjs"),
-  ...require("./tax-report-card.cjs"),
-  ...require("./tax-report-list.cjs"),
-  ...require("./tax-report-table.cjs"),
-  ...require("./tax-report-form.cjs"),
-  ...require("./tax-report-filters.cjs"),
-  ...require("./tax-report-timeline.cjs"),
-  ...require("./tax-report-stats.cjs"),
-  ...require("./tax-report-empty-state.cjs"),
-  ...require("./tax-report-settings.cjs")
-});

@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -37,7 +36,3 @@ function NextPreviousNavigation({ previous, next, label = "Documents voisins", c
     ] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {})
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  NextPreviousNavigation
-});

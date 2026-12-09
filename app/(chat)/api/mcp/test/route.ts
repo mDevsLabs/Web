@@ -65,13 +65,13 @@ export async function POST(request: Request) {
     const parsed = testMcpSchema.parse(json);
     const userId = user.id || user.email;
 
-    let effectiveAuthConfig = parsed.authConfig;
-    let effectiveEnv = parsed.env;
-    let effectiveHeaders = parsed.headers;
+    const raw = json as Record<string, unknown>;
+    let candidateConfig: McpServerConfig;
 
-    // En édition/test d'un serveur existant, fusionner les secrets chiffrés
-    // déjà persistés avec les éventuels champs non vides saisis à l'écran.
     if (parsed.serverId) {
+      // Un serveur enregistré porte des secrets : toute la configuration de
+      // connexion vient de la base. Sinon, l'appelant pourrait faire envoyer
+      // ces secrets vers une URL ou un en-tête de son choix.
       const existingServer = await getMcpServerById({
         id: parsed.serverId,
         userId,
@@ -87,48 +87,92 @@ export async function POST(request: Request) {
           { status: 404 }
         );
       }
+      if (typeof raw.url === "string" && raw.url !== existingServer.url) {
+        return Response.json(
+          {
+            message:
+              "L'URL d'un serveur enregistré ne peut pas être remplacée lors d'un test.",
+            success: false,
+            tools: [],
+            toolsCount: 0,
+          },
+          { status: 400 }
+        );
+      }
+      if (
+        (raw.transport !== undefined &&
+          raw.transport !== existingServer.transport) ||
+        raw.command !== undefined ||
+        raw.args !== undefined
+      ) {
+        return Response.json(
+          {
+            message:
+              "Le transport et la commande d'un serveur enregistré sont imposés par la configuration en base.",
+            success: false,
+            tools: [],
+            toolsCount: 0,
+          },
+          { status: 400 }
+        );
+      }
       const descriptors = await loadMcpSecretDescriptors({
         serverId: parsed.serverId,
         userId,
       });
-      const nonEmptyAuth = Object.fromEntries(
-        Object.entries(parsed.authConfig ?? {}).filter(
-          ([, v]) => typeof v === "string" && v.trim().length > 0
-        )
-      );
-      const nonEmptyEnv = Object.fromEntries(
-        Object.entries(parsed.env ?? {}).filter(
-          ([, v]) => typeof v === "string" && v.trim().length > 0
-        )
-      );
-      const nonEmptyHeaders = Object.fromEntries(
-        Object.entries(parsed.headers ?? {}).filter(
-          ([, v]) => typeof v === "string" && v.trim().length > 0
-        )
-      );
-      const baseSecrets = mergeMcpSecrets({
+      const secrets = mergeMcpSecrets({
         authConfig: existingServer.authConfig,
-        authType: parsed.authType,
+        authType: existingServer.authType,
         env: existingServer.env,
         headers: existingServer.headers,
         secrets: descriptors,
       });
-      effectiveAuthConfig = { ...baseSecrets.authConfig, ...nonEmptyAuth };
-      effectiveEnv = { ...baseSecrets.env, ...nonEmptyEnv };
-      effectiveHeaders = { ...baseSecrets.headers, ...nonEmptyHeaders };
+      candidateConfig = {
+        args: existingServer.args as string[] | undefined,
+        authConfig: secrets.authConfig as McpServerConfig["authConfig"],
+        authType: existingServer.authType as McpServerConfig["authType"],
+        command: existingServer.command,
+        env: secrets.env,
+        headers: secrets.headers,
+        name: existingServer.name,
+        transport: existingServer.transport as McpServerConfig["transport"],
+        url: existingServer.url,
+      } as McpServerConfig;
+    } else {
+      // Sans serveur enregistré, aucun secret du coffre n'est chargé : les
+      // identifiants doivent être saisis explicitement dans la requête.
+      const explicitValues = [
+        ...Object.values(parsed.authConfig ?? {}),
+        ...Object.values(parsed.headers ?? {}),
+        ...Object.values(parsed.env ?? {}),
+      ];
+      if (
+        parsed.authType !== "none" &&
+        !explicitValues.some((value) => typeof value === "string" && value.trim())
+      ) {
+        return Response.json(
+          {
+            message:
+              "Aucun secret du coffre n'est utilisable sans serveur enregistré : saisissez explicitement les identifiants à tester.",
+            success: false,
+            tools: [],
+            toolsCount: 0,
+          },
+          { status: 400 }
+        );
+      }
+      candidateConfig = {
+        args: parsed.args,
+        authConfig: parsed.authConfig,
+        authType: parsed.authType,
+        command: parsed.command,
+        env: parsed.env,
+        headers: parsed.headers,
+        name: parsed.name,
+        transport: parsed.transport,
+        url: parsed.url,
+      } as McpServerConfig;
     }
-
-    const candidateConfig = {
-      args: parsed.args,
-      authConfig: effectiveAuthConfig,
-      authType: parsed.authType,
-      command: parsed.command,
-      env: effectiveEnv,
-      headers: effectiveHeaders,
-      name: parsed.name,
-      transport: parsed.transport,
-      url: parsed.url,
-    };
 
     // Même validation que le chemin de création : schéma de transport,
     // HTTPS obligatoire, contrôles d'hôte. Sans elle, la route de test
@@ -136,7 +180,7 @@ export async function POST(request: Request) {
     validateMcpConfig(candidateConfig as McpServerConfig);
     const prefs = toMcpRuntimePreferences(await getUserMcpPrefs(userId));
     checkGlobalKillSwitch(prefs);
-    if (parsed.transport === "stdio") {
+    if (candidateConfig.transport === "stdio") {
       return Response.json(
         {
           message:

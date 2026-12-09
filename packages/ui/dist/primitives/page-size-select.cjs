@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -34,7 +33,3 @@ function PageSizeSelect({ value, onValueChange, options = [10, 25, 50, 100], lab
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", { id, className: "md-select", value, disabled, onChange: (event) => onValueChange(Number(event.target.value)), children: sizes.map((size) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", { value: size, children: size }, size)) })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  PageSizeSelect
-});

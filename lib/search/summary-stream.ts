@@ -11,6 +11,8 @@
  * Aucun import `server-only` : le parseur est utilisé dans le navigateur.
  */
 
+import { sanitizeExternalHttpUrl } from "@/lib/search/url-safety";
+
 /**
  * Modèle souverain imposé pour toutes les synthèses mAI Search (synthèse globale
  * et tiroir conversationnel par source), afin de garantir un résultat homogène
@@ -18,7 +20,14 @@
  */
 export const MAI_SEARCH_SUMMARY_MODEL_ID = "mai-2.5-omni";
 
-export type SummarySourceType = "web" | "news" | "image" | "video" | "target";
+export type SummarySourceType =
+  | "web"
+  | "news"
+  | "image"
+  | "video"
+  | "target"
+  | "github"
+  | "arxiv";
 
 /**
  * Origine d'une source : un article d'encyclopédie n'est pas une page web.
@@ -27,12 +36,24 @@ export type SummarySourceType = "web" | "news" | "image" | "video" | "target";
  * à côté d'une source, et au prompt de dire « article d'encyclopédie » plutôt
  * que « page web ». Il ne change rien à la collecte.
  */
-export type SummarySourceOrigin = "wikipedia" | "web";
+export type SummarySourceOrigin = "wikipedia" | "web" | "github" | "arxiv";
+
+/** Libellés affichés à côté d'une source dans la synthèse. */
+export const SUMMARY_ORIGIN_LABELS: Record<SummarySourceOrigin, string> = {
+  arxiv: "Sciences",
+  github: "GitHub",
+  web: "Web",
+  wikipedia: "Wikipédia",
+};
 
 export type SummarySource = {
   domain: string;
   id: string;
+  /** Métadonnées utiles à la lecture : auteurs, catégorie, étoiles, date. */
+  meta?: string;
   origin?: SummarySourceOrigin;
+  /** Extrait envoyé au modèle ; absent des sources reconstruites côté client. */
+  snippet?: string;
   title: string;
   type: SummarySourceType;
   url: string;
@@ -163,6 +184,7 @@ export function mergeStreamText(current: string, delta: string): string {
 }
 
 type SourceInput = {
+  meta?: unknown;
   origin?: unknown;
   title?: unknown;
   url?: unknown;
@@ -172,6 +194,26 @@ type SourceInput = {
 };
 
 const MAX_SOURCES = 12;
+
+/** Nombre de sources réellement rédigées par la synthèse. */
+export const MAX_SUMMARY_SOURCES = 8;
+
+const SUMMARY_TYPES = new Set<SummarySourceType>([
+  "arxiv",
+  "github",
+  "image",
+  "news",
+  "target",
+  "video",
+  "web",
+]);
+
+const SUMMARY_ORIGINS = new Set<SummarySourceOrigin>([
+  "arxiv",
+  "github",
+  "web",
+  "wikipedia",
+]);
 
 function normalizeDomain(url: string, fallback?: unknown): string {
   try {
@@ -192,16 +234,39 @@ export function toSummarySource(
   const domain = normalizeDomain(url, input.source);
   const title =
     (typeof input.title === "string" && input.title.trim()) || domain || url;
+  // Le type porté par le résultat lui-même (GitHub, arXiv) prime sur le type
+  // par défaut : c'est lui qui distingue une prépublication d'une page web
+  // dans la liste et dans le prompt.
+  const effectiveType: SummarySourceType =
+    typeof input.type === "string" &&
+    SUMMARY_TYPES.has(input.type as SummarySourceType)
+      ? (input.type as SummarySourceType)
+      : type;
   // Une origine inconnue vaut « web » : c'est le cas par défaut historique,
   // et inventer une origine serait pire que de ne pas en donner.
   const origin: SummarySourceOrigin =
-    input.origin === "wikipedia" ? "wikipedia" : "web";
+    typeof input.origin === "string" &&
+    SUMMARY_ORIGINS.has(input.origin as SummarySourceOrigin)
+      ? (input.origin as SummarySourceOrigin)
+      : effectiveType === "github" || effectiveType === "arxiv"
+        ? effectiveType
+        : "web";
+  const meta =
+    typeof input.meta === "string" && input.meta.trim()
+      ? input.meta.trim().slice(0, 200)
+      : undefined;
+  const snippet =
+    typeof input.snippet === "string" && input.snippet.trim()
+      ? input.snippet.trim().slice(0, 600)
+      : undefined;
   return {
     domain,
     id: url,
+    ...(meta ? { meta } : {}),
     origin,
+    ...(snippet ? { snippet } : {}),
     title: title.slice(0, 240),
-    type,
+    type: effectiveType,
     url,
   };
 }
@@ -231,6 +296,8 @@ function pushUnique(
  */
 export function collectSummarySources(params: {
   // Corps client non fiable : chaque élément est vérifié avant lecture.
+  arxiv?: readonly unknown[];
+  github?: readonly unknown[];
   initial?: readonly unknown[];
   target?: SourceInput | null;
   toolResults?: unknown[];
@@ -242,6 +309,16 @@ export function collectSummarySources(params: {
   for (const item of params.initial ?? []) {
     if (item && typeof item === "object") {
       pushUnique(sources, toSummarySource(item as SourceInput, "web"));
+    }
+  }
+  for (const item of params.github ?? []) {
+    if (item && typeof item === "object") {
+      pushUnique(sources, toSummarySource(item as SourceInput, "github"));
+    }
+  }
+  for (const item of params.arxiv ?? []) {
+    if (item && typeof item === "object") {
+      pushUnique(sources, toSummarySource(item as SourceInput, "arxiv"));
     }
   }
   for (const raw of params.toolResults ?? []) {
@@ -259,11 +336,78 @@ export function collectSummarySources(params: {
   return sources;
 }
 
+/**
+ * Choisit les sources réellement rédigées par la synthèse.
+ *
+ * Les huit premières sources ne sont pas nécessairement les plus utiles : un
+ * moteur web remplit la liste à lui seul et évince Wikipédia, GitHub ou une
+ * prépublication. La sélection fait donc tourner les origines présentes — web,
+ * encyclopédie, GitHub, Sciences — au lieu de prendre un préfixe. L'ordre de
+ * la liste rendue est aussi celui des numéros `[Source n]` du prompt.
+ */
+export function selectSummarySources(
+  sources: readonly SummarySource[],
+  max = MAX_SUMMARY_SOURCES
+): SummarySource[] {
+  if (max <= 0 || sources.length === 0) {
+    return [];
+  }
+  const order: SummarySourceOrigin[] = ["web", "wikipedia", "github", "arxiv"];
+  const groups = new Map<SummarySourceOrigin, SummarySource[]>();
+  for (const origin of order) {
+    groups.set(origin, []);
+  }
+  for (const source of sources) {
+    const origin = source.origin ?? "web";
+    const group = groups.get(origin) ?? groups.get("web");
+    group?.push(source);
+  }
+
+  const selected: SummarySource[] = [];
+  let progress = true;
+  while (selected.length < max && progress) {
+    progress = false;
+    for (const origin of order) {
+      const next = groups.get(origin)?.shift();
+      if (!next) {
+        continue;
+      }
+      selected.push(next);
+      progress = true;
+      if (selected.length >= max) {
+        break;
+      }
+    }
+  }
+  return selected;
+}
+
 export function encodeSummaryEvent(event: SummaryStreamEvent): string {
   return `data: ${JSON.stringify(event)}\n\n`;
 }
 
-function expandCitationIndices(rawInner: string): number[] {
+/**
+ * Ajoute des sources découvertes en cours de route SANS renuméroter celles
+ * déjà envoyées au modèle. La sélection initiale fixe les numéros `[Source n]`
+ * du texte : la recomposer après coup ferait pointer les citations vers
+ * d'autres lignes.
+ */
+export function mergeSummarySources(
+  initial: SummarySource[],
+  extra: SummarySource[]
+): SummarySource[] {
+  const seen = new Set(initial.map((source) => source.url));
+  const merged = [...initial];
+  for (const source of extra) {
+    if (merged.length >= MAX_SUMMARY_SOURCES) break;
+    if (!source.url || seen.has(source.url)) continue;
+    seen.add(source.url);
+    merged.push(source);
+  }
+  return merged;
+}
+
+export function expandCitationIndices(rawInner: string): number[] {
   const indices: number[] = [];
   const seen = new Set<number>();
   const push = (n: number) => {
@@ -295,6 +439,28 @@ function expandCitationIndices(rawInner: string): number[] {
   return indices;
 }
 
+/**
+ * Indices (1-based) réellement cités par une synthèse.
+ *
+ * La liste des sources consultées et celle des sources citées ne sont pas la
+ * même chose : l'interface peut ainsi distinguer ce qui a servi de preuve de
+ * ce qui a seulement été lu. À appeler sur le texte AVANT
+ * `formatSummarySourceCitations`, qui remplace les marqueurs.
+ */
+export function collectCitedSourceIndices(text: string): Set<number> {
+  const cited = new Set<number>();
+  if (!text) {
+    return cited;
+  }
+  const pattern = /\[\s*Sources?\s+([^\]]+?)\s*\](?!\()/gi;
+  for (const match of text.matchAll(pattern)) {
+    for (const index of expandCitationIndices(match[1] ?? "")) {
+      cited.add(index);
+    }
+  }
+  return cited;
+}
+
 function sanitizeLinkTitle(rawTitle: string, fallback: string): string {
   const cleaned = rawTitle
     .replace(/[[\]\r\n]+/g, " ")
@@ -304,9 +470,9 @@ function sanitizeLinkTitle(rawTitle: string, fallback: string): string {
 }
 
 /**
- * Transforme les citations de sources `[Source 1]`, `[Sources 1 et 2]`,
- * `[Sources 4, 6 et 5]`, `[Sources 1 à 6]` en titres entre parenthèses avec
- * hyperliens Markdown cliquables : `([Titre de la source](https://...))`.
+ * Transforme les citations `[Source 1]`, `[Sources 1 et 2]` en liens Markdown
+ * numérotés : `([1 · Titre](https://...))`. Le numéro est celui de la liste
+ * des sources, ce qui rend la citation vérifiable d'un coup d'œil.
  */
 export function formatSummarySourceCitations(
   text: string,
@@ -332,7 +498,18 @@ export function formatSummarySourceCitations(
           source.title || source.domain,
           `Source ${index}`
         );
-        links.push(`[${title}](${source.url})`);
+        // F-31 : l'URL entrait telle quelle dans `[titre](url)`. Une parenthèse
+        // fermante terminait le lien (`https://x/a)b`) et le reste du texte
+        // devenait du Markdown interprété, contrôlé par la source.
+        // On normalise en URL HTTP(S) et on encode les parenthèses.
+        const safeUrl = sanitizeExternalHttpUrl(source.url);
+        if (!safeUrl) {
+          continue;
+        }
+        const markdownUrl = safeUrl
+          .replace(/\(/g, "%28")
+          .replace(/\)/g, "%29");
+        links.push(`[${index} · ${title}](${markdownUrl})`);
       }
       if (links.length === 0) {
         return fullMatch;

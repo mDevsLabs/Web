@@ -179,22 +179,28 @@ export class ZooAndWildlifeSystem {
     spawnBatch('giraffe', 'Girafe', 4, -455, -262, 568, 685, [0.95, 1.15], 1.6);
     spawnBatch('zebra', 'Zèbre', 6, -460, -262, 566, 686, [0.9, 1.05], 2.2);
     spawnBatch('elephant', 'Éléphant', 3, -452, -268, 572, 682, [0.95, 1.15], 1.3);
+    spawnBatch('rhino', 'Rhinocéros Blanc', 3, -456, -266, 568, 684, [0.95, 1.12], 1.5);
+    spawnBatch('hippo', 'Hippopotame', 3, -448, -274, 572, 682, [0.92, 1.1], 1.2);
 
     // Enclos 2 : Banquise Polaire (-222..-18, 558..696)
     spawnBatch('polar_bear', 'Ours Polaire', 4, -214, -26, 566, 686, [0.92, 1.08], 1.7);
     spawnBatch('penguin', 'Manchot', 9, -212, -28, 566, 688, [0.85, 1.12], 1.1);
     spawnBatch('seal', 'Phoque', 5, -210, -30, 568, 686, [0.85, 1.05], 1.2);
+    spawnBatch('arctic_fox', 'Renard Arctique', 4, -214, -26, 566, 686, [0.9, 1.1], 2.4);
 
     // Enclos 3 : Canyon & Monts (18..222, 558..696)
     spawnBatch('brown_bear', 'Ours Brun', 3, 28, 212, 566, 686, [0.95, 1.12], 1.6);
     spawnBatch('wolf', 'Loup Gris', 5, 28, 212, 566, 686, [0.92, 1.08], 2.5);
     spawnBatch('deer', 'Cerf', 5, 28, 212, 566, 686, [0.92, 1.1], 2.3);
     spawnBatch('ibex', 'Bouquetin', 4, 28, 212, 566, 686, [0.9, 1.05], 2.1);
+    spawnBatch('giant_panda', 'Panda Géant', 3, 30, 210, 568, 684, [0.94, 1.1], 1.35);
+    spawnBatch('kangaroo', 'Kangourou Roux', 4, 30, 210, 568, 684, [0.92, 1.08], 2.6);
 
     // Enclos 4 : Marais Tropical (252..468, 558..696)
     spawnBatch('tiger', 'Tigre du Bengale', 3, 260, 458, 566, 686, [0.95, 1.1], 1.9);
     spawnBatch('crocodile', 'Crocodile', 5, 262, 456, 568, 684, [0.92, 1.15], 1.0);
     spawnBatch('tortoise', 'Tortue Géante', 5, 264, 456, 568, 684, [0.9, 1.18], 0.55);
+    spawnBatch('gorilla', 'Gorille Dos Argenté', 3, 262, 456, 568, 684, [0.95, 1.12], 1.65);
 
     // Enclos 5 : Grande Volière Dôme (-456..-22, 728..814)
     spawnBatch('parrot', 'Ara Rouge', 8, -445, -34, 736, 804, [0.95, 1.15], 4.8, { flyAlt: 8.5 });
@@ -206,6 +212,8 @@ export class ZooAndWildlifeSystem {
     const lagon = ZOO_WATER_POOLS[3];
     spawnBatch('dolphin', 'Grand Dauphin', 5, lagon.x - 110, lagon.x + 110, lagon.z - 24, lagon.z + 24, [0.95, 1.12], 4.6, { swimY: ZOO_POOL_WATER_Y - 0.85 });
     spawnBatch('manta_ray', 'Raie Manta', 5, lagon.x - 120, lagon.x + 120, lagon.z - 24, lagon.z + 24, [0.95, 1.15], 3.2, { swimY: ZOO_POOL_WATER_Y - 1.55 });
+    spawnBatch('hammerhead_shark', 'Requin-Marteau', 3, lagon.x - 115, lagon.x + 115, lagon.z - 22, lagon.z + 22, [0.95, 1.12], 4.1, { swimY: ZOO_POOL_WATER_Y - 1.25 });
+    spawnBatch('sea_turtle', 'Tortue Marine', 4, lagon.x - 110, lagon.x + 110, lagon.z - 24, lagon.z + 24, [0.9, 1.15], 2.2, { swimY: ZOO_POOL_WATER_Y - 0.95 });
 
     // ── Faune Sauvage Pacifique hors Bio-Zoo ──
     // Forêt Est (Cerfs, Loups pacifiques, Écureuils, Canards sur le ruisseau)

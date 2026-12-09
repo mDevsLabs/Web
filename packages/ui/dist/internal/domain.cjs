@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -66,11 +65,18 @@ function DomainList({ config, items, onSelect, emptyMessage = "Aucun \xE9l\xE9me
 }
 function DomainTable({ config, items, emptyMessage = "Aucun \xE9l\xE9ment.", ...props }) {
   const [sort, setSort] = (0, import_react.useState)(null);
-  const ordered = (0, import_react.useMemo)(() => sort ? [...items].sort((a, b) => {
-    const x = a[sort.key], y = b[sort.key];
-    const n = typeof x === "number" && typeof y === "number" ? x - y : format(x).localeCompare(format(y), void 0, { numeric: true });
-    return sort.ascending ? n : -n;
-  }) : items, [items, sort]);
+  const ordered = (0, import_react.useMemo)(() => {
+    if (!sort) return items;
+    return [...items].sort((a, b) => {
+      const x = a[sort.key];
+      const y = b[sort.key];
+      if ((x === void 0 || x === null || x === "") && (y === void 0 || y === null || y === "")) return 0;
+      if (x === void 0 || x === null || x === "") return 1;
+      if (y === void 0 || y === null || y === "") return -1;
+      const n = typeof x === "number" && typeof y === "number" && Number.isFinite(x) && Number.isFinite(y) ? x - y : format(x).localeCompare(format(y), void 0, { numeric: true });
+      return sort.ascending ? n : -n;
+    });
+  }, [items, sort]);
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Frame, { config, ...props, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "md-table-scroll", role: "region", "aria-label": `Tableau : ${props.title ?? config.label}`, tabIndex: 0, children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", { className: "md-table", children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("caption", { className: "md-sr-only", children: props.title ?? config.label }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", { children: config.fields.map((f) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", { scope: "col", "aria-sort": sort?.key === f.key ? sort.ascending ? "ascending" : "descending" : "none", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", className: "md-sort", onClick: () => setSort({ key: f.key, ascending: sort?.key === f.key ? !sort.ascending : true }), children: [
@@ -88,7 +94,16 @@ function DomainForm({ config, initialValues, onSubmit, submitLabel = "Enregistre
     const values = {};
     for (const field of config.fields) {
       const raw = String(data.get(field.key) ?? "").trim();
-      values[field.key] = field.kind === "number" ? raw === "" ? void 0 : Number(raw) : raw;
+      if (field.kind === "number") {
+        if (raw === "") {
+          values[field.key] = void 0;
+        } else {
+          const parsed = Number(raw);
+          values[field.key] = Number.isFinite(parsed) ? parsed : void 0;
+        }
+      } else {
+        values[field.key] = raw;
+      }
     }
     onSubmit(values);
   }
@@ -174,16 +189,3 @@ function DomainOverview({ config, items, metrics, ...props }) {
     items.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "md-muted", children: "Aucun \xE9l\xE9ment." })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  DomainCard,
-  DomainEmptyState,
-  DomainFilters,
-  DomainForm,
-  DomainList,
-  DomainOverview,
-  DomainSettings,
-  DomainStats,
-  DomainTable,
-  DomainTimeline
-});

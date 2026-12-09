@@ -25,7 +25,9 @@
  */
 export const PREFIXES_API_AUTONOMES = [
   "/api/cron/",
-  // Statut public Instatus et routes `/api/site/v1/` (contrôle de session géré dans chaque handler)
+  // Statut public Instatus et routes `/api/site/v1/` (contrôle de session géré
+  // dans chaque handler). Le relais d'appareils en est EXCEPTÉ plus bas : il
+  // ne sert aucune donnée publique, seulement la session du porteur.
   "/api/site/v1/",
   // Proxys de lecture des widgets du site vitrine (statistiques, versions et
   // activité GitHub). Publiques par conception : elles ne renvoient aucune donnée
@@ -37,6 +39,33 @@ export const PREFIXES_API_AUTONOMES = [
   "/api/site/search/",
   "/api/skills/share/",
 ] as const;
+
+/**
+ * Chemins exacts exemptés (pas de préfixe : un chemin voisin ne doit pas
+ * hériter de l'exemption).
+ *
+ * `/api/maintenance/bypass` : un visiteur non connecté doit pouvoir saisir le
+ * code de contournement PENDANT une maintenance. Sans cette exemption, le proxy
+ * lui répondait 401 avant que le handler n'ait lu le code (le handler est déjà
+ * exempté du blocage de maintenance, et rate-limité).
+ */
+export const CHEMINS_API_AUTONOMES = ["/api/maintenance/bypass"] as const;
+
+/**
+ * Sous-chemins de `/api/site/v1/` qui n'ont rien d'autonome.
+ *
+ * Le relais des appareils ne rend que la session du porteur : il exige le
+ * cookie côté handler (`requireUser()`), et le middleware doit donc l'exiger
+ * aussi. Sans cette exception, un appel anonyme atteignait le relais alors
+ * qu'aucune donnée publique n'y est servie — une couche de moins devant un
+ * chemin sensible. La comparaison est exacte ou suivie d'un `/`, jamais un
+ * `startsWith` nu (`devicesevil` ne doit pas hériter de l'exclusion).
+ */
+export const PREFIXES_EXCLUS_API_SITE_V1 = ["/api/site/v1/devices"] as const;
+
+function estSousCheminDe(pathname: string, prefixe: string): boolean {
+  return pathname === prefixe || pathname.startsWith(`${prefixe}/`);
+}
 
 /**
  * Le chemin porte-t-il l'un des préfixes autonomes ?
@@ -51,7 +80,63 @@ export function estPrefixeApiAutonome(pathname: string): boolean {
   if (pathname.includes("..") || pathname.includes("%")) {
     return false;
   }
+  if (
+    PREFIXES_EXCLUS_API_SITE_V1.some((prefixe) =>
+      estSousCheminDe(pathname, prefixe)
+    )
+  ) {
+    return false;
+  }
+  if (CHEMINS_API_AUTONOMES.some((chemin) => pathname === chemin)) {
+    return true;
+  }
   return PREFIXES_API_AUTONOMES.some((prefixe) => pathname.startsWith(prefixe));
+}
+
+/**
+ * Préfixes de fichiers statiques réellement publics.
+ *
+ * L'exemption précédente reposait sur l'EXTENSION du chemin (`.png`, `.mp4`…)
+ * et s'appliquait hors `/api/` : `/chat/mon-id.png` — route dynamique sans
+ * fichier correspondant — traversait le proxy sans session. Un asset ne se
+ * reconnaît pas à son suffixe mais à son répertoire de publication.
+ */
+export const PREFIXES_STATIQUES_PUBLICS = [
+  "/_next/",
+  "/images/",
+  "/icons/",
+  "/demo-assets/",
+  // Catalogue de modèles téléchargés par le client (exclu du matcher avant
+  // cette refonte : le retirer casserait leur chargement hors session).
+  "/models/",
+  "/blackline/assets/",
+  "/blackline/fonts/",
+  "/api/auth/",
+] as const;
+
+export const CHEMINS_STATIQUES_PUBLICS = [
+  "/api/auth",
+  "/favicon.ico",
+  "/favicon.png",
+  "/logo.png",
+  "/sitemap.xml",
+  "/robots.txt",
+] as const;
+
+/**
+ * Le chemin désigne-t-il un asset statique servi par l'application ?
+ * Aucune exemption par extension : seuls les répertoires dédiés comptent.
+ */
+export function estCheminStatiquePublic(pathname: string): boolean {
+  if (pathname.includes("..") || pathname.includes("%")) {
+    return false;
+  }
+  if (CHEMINS_STATIQUES_PUBLICS.some((chemin) => pathname === chemin)) {
+    return true;
+  }
+  return PREFIXES_STATIQUES_PUBLICS.some((prefixe) =>
+    pathname.startsWith(prefixe)
+  );
 }
 
 /**

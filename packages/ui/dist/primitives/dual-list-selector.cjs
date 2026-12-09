@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -53,7 +52,3 @@ function DualListSelector({ label, options, value, onValueChange, disabled, clas
     ] })
   ] }) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  DualListSelector
-});

@@ -453,15 +453,15 @@ export async function DELETE(request: Request) {
       return Response.json({ id, success: true }, { status: 200 });
     }
 
-    const isOwner =
-      chatOwnerMatches({
-        chatUserId: chat.userId,
-        email: user.email,
-        userId,
-        username: (user as { username?: string | null }).username ?? null,
-      }) ||
-      (user.email && chat.userId === user.email) ||
-      (user.id && chat.userId === user.id);
+    // Le verrou `CHAT_OWNER_LEGACY_MATCH` doit faire autorité jusqu'au bout :
+    // toute clause ajoutée ici rouvrirait la suppression d'une conversation
+    // héritée par collision ou réutilisation d'e-mail.
+    const isOwner = chatOwnerMatches({
+      chatUserId: chat.userId,
+      email: user.email,
+      userId,
+      username: (user as { username?: string | null }).username ?? null,
+    });
 
     if (!isOwner) {
       console.warn(

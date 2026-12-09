@@ -1,3 +1,4 @@
+import { readIdentityCandidates } from "@/lib/auth/identity-scope";
 import { getMaiUser } from "@/lib/auth/session";
 import { getSuggestionsByDocumentId } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
@@ -30,7 +31,13 @@ export async function GET(request: Request) {
   }
 
   const userId = maiUser.id || maiUser.email;
-  if (suggestion.userId !== userId && suggestion.userId !== maiUser.email) {
+  // Variante e-mail limitée au drapeau legacy : elle faisait fuiter les
+  // suggestions d'un ancien titulaire à qui récupérait son adresse.
+  if (
+    !readIdentityCandidates({ email: maiUser.email, userId }).includes(
+      suggestion.userId
+    )
+  ) {
     return new ChatbotError("forbidden:api").toResponse();
   }
 

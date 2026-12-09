@@ -1,7 +1,25 @@
 import { NextResponse } from "next/server";
+import { internalServerErrorResponse } from "@/api-errors";
 import { MAI_MAINTENANCE_BYPASS_COOKIE } from "@/lib/constants";
-import { createMaintenanceBypassToken } from "@/lib/maintenance/maintenance-bypass";
+import {
+  createMaintenanceBypassToken,
+  MaintenanceBypassNotConfiguredError,
+  normalizeMaintenanceAccessCode,
+} from "@/lib/maintenance/maintenance-bypass";
 import { getActiveMaintenance } from "@/lib/maintenance/maintenance-service";
+import { getClientIp } from "@/lib/net/client-ip";
+import {
+  checkMaintenanceBypassAttempt,
+  RateLimitUnavailableError,
+} from "@/lib/ratelimit";
+import { timingSafeCompare } from "@/lib/security/timing";
+
+/**
+ * Le code n'est PLUS invalidé automatiquement après N échecs : n'importe qui
+ * pouvait forcer l'invalidation et verrouiller l'accès des administrateurs
+ * pendant tout l'incident (DoS). Seul le rate-limit PAR IP (et global) borne
+ * les essais ; la révocation du code reste une action manuelle d'administrateur.
+ */
 
 export async function POST(request: Request) {
   try {
@@ -15,6 +33,42 @@ export async function POST(request: Request) {
       );
     }
 
+    // Le rate limit passe AVANT toute lecture de maintenance : une salve
+    // d'essais ne doit ni réveiller Neon ni consommer le quota.
+    let attempt: Awaited<ReturnType<typeof checkMaintenanceBypassAttempt>>;
+    try {
+      attempt = await checkMaintenanceBypassAttempt(
+        getClientIp(request.headers)
+      );
+    } catch (error) {
+      // Sans compteur partagé, l'attaque distribuée gagnerait un budget par
+      // instance : le contournement refuse plutôt que de rester devinable.
+      if (error instanceof RateLimitUnavailableError) {
+        return NextResponse.json(
+          {
+            error:
+              "Le service de vérification est momentanément indisponible. Réessayez plus tard.",
+          },
+          { headers: { "Retry-After": "60" }, status: 503 }
+        );
+      }
+      throw error;
+    }
+    if (!attempt.allowed) {
+      return NextResponse.json(
+        {
+          error:
+            "Trop de tentatives. Réessayez plus tard ou contactez un administrateur.",
+        },
+        {
+          headers: {
+            "Retry-After": String(attempt.retryAfterSeconds),
+          },
+          status: 429,
+        }
+      );
+    }
+
     const activeMaintenance = await getActiveMaintenance(true);
     if (!activeMaintenance) {
       return NextResponse.json(
@@ -23,22 +77,36 @@ export async function POST(request: Request) {
       );
     }
 
-    const activeCode = (activeMaintenance.accessCode || "")
-      .trim()
-      .toUpperCase();
-    const candidateCode = rawCode.toUpperCase();
+    const activeCode = normalizeMaintenanceAccessCode(
+      activeMaintenance.accessCode || ""
+    );
+    const candidateCode = normalizeMaintenanceAccessCode(rawCode);
 
-    if (!activeCode || candidateCode !== activeCode) {
+    if (!activeCode || !timingSafeCompare(candidateCode, activeCode)) {
       return NextResponse.json(
         { error: "Code d'accès invalide pour cette maintenance." },
         { status: 401 }
       );
     }
 
-    const token = createMaintenanceBypassToken(
-      activeMaintenance.id,
-      activeMaintenance.accessCode
-    );
+    let token: string;
+    try {
+      token = createMaintenanceBypassToken(
+        activeMaintenance.id,
+        activeMaintenance.accessCode
+      );
+    } catch (error) {
+      if (error instanceof MaintenanceBypassNotConfiguredError) {
+        console.error(
+          "[maintenance] Contournement indisponible : aucun secret de signature configuré."
+        );
+        return NextResponse.json(
+          { error: "Contournement de maintenance indisponible." },
+          { status: 503 }
+        );
+      }
+      throw error;
+    }
 
     const endMs = new Date(activeMaintenance.endAt).getTime();
     const nowMs = Date.now();
@@ -66,14 +134,9 @@ export async function POST(request: Request) {
 
     return response;
   } catch (error) {
-    return NextResponse.json(
-      {
-        error:
-          error instanceof Error
-            ? error.message
-            : "Une erreur est survenue lors de la vérification du code.",
-      },
-      { status: 500 }
-    );
+    // Jamais `error.message` dans la réponse : un échec interne peut contenir
+    // une chaîne de connexion ou un nom d'hôte. Le `requestId` renvoyé est le
+    // seul lien entre le rapport de l'utilisateur et la trace serveur.
+    return internalServerErrorResponse("maintenance-bypass", error);
   }
 }

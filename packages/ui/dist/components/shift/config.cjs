@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -23,7 +22,3 @@ __export(config_exports, {
 });
 module.exports = __toCommonJS(config_exports);
 const config = { "name": "Shift", "label": "Plannings", "description": "G\xE9rez vos plannings depuis une interface claire.", "fields": [{ "key": "name", "label": "Cr\xE9neau", "kind": "text", "required": true }, { "key": "employee", "label": "Collaborateur", "kind": "text", "required": true }, { "key": "scheduledOn", "label": "Date", "kind": "date", "required": true }, { "key": "hours", "label": "Heures", "kind": "number", "required": true }, { "key": "status", "label": "Statut", "kind": "status", "required": true, "options": ["planned", "confirmed", "completed"] }], "titleKey": "name", "settings": [{ "key": "notifyShift", "label": "Notifications : plannings", "description": "Recevoir un signal lors des changements." }, { "key": "archiveShift", "label": "Archivage automatique", "description": "Archiver les \xE9l\xE9ments termin\xE9s de la section plannings." }, { "key": "approveShift", "label": "Validation requise", "description": "Demander une validation avant publication ou activation." }] };
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  config
-});

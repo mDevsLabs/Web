@@ -1,3 +1,4 @@
+import { webcrypto } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
 import path from "node:path";
@@ -58,18 +59,30 @@ function loadIsolated(file: string, stubs: Record<string, unknown> = {}) {
           node.type === "ExportNamedDeclaration" ? node.declaration : node;
         if (!decl) return false;
         if (decl.type === "FunctionDeclaration") {
-          return ["rateLimit", "clientIp", "normalizeIp"].includes(
-            decl.id?.name ?? ""
-          );
+          return [
+            "rateLimit",
+            "rateLimitBucketCount",
+            "resetRateLimitBucketsForTests",
+            "purgeExpiredRateBuckets",
+            "randomIntInclusive",
+            "generateNumericCode",
+            "clientIp",
+            "normalizeIp",
+          ].includes(decl.id?.name ?? "");
         }
         return (
           decl.type === "VariableDeclaration" &&
           decl.declarations.some(
             (declaration) =>
               declaration.id.type === "Identifier" &&
-              ["rateBuckets", "IPV4_RE", "IPV6_RE"].includes(
-                declaration.id.name
-              )
+              [
+                "rateBuckets",
+                "MAX_RATE_LIMIT_BUCKETS",
+                "RATE_LIMIT_SWEEP_INTERVAL_MS",
+                "lastRateLimitSweepAt",
+                "IPV4_RE",
+                "IPV6_RE",
+              ].includes(declaration.id.name)
           )
         );
       })
@@ -86,6 +99,7 @@ function loadIsolated(file: string, stubs: Record<string, unknown> = {}) {
   const mod: { exports: Record<string, any> } = { exports: {} };
   runInNewContext(code, {
     console: { error: vi.fn(), warn: vi.fn() },
+    crypto: webcrypto,
     Date,
     // Les fichiers racine tournent sur Val Town (Deno). `Deno.env` est un
     // ambiant de la plateforme : sans ce stub, tout handler qui le lit explose
@@ -107,8 +121,9 @@ function loadIsolated(file: string, stubs: Record<string, unknown> = {}) {
 const D = (expr: string) => `\${${expr}}`;
 const T = (label: string, expr: string) => `\`${label}:${D(expr)}\``;
 
+// `auth.ts` n'utilise plus le limiteur SYNCHRONE : `/verify-code` a rejoint les
+// compteurs partagés entre isolates (voir le test dédié plus bas).
 const CALLS = [
-  ["auth.ts", [`${T("verify-code", "userId")}, 10, 15 * 60_000`]],
   ["vibe-posts-crud.ts", [`${T("post", "userId")}, 10, 5 * 60_000`]],
   ["vibe-posts-engage.ts", [`${T("mai-cmd", "userId")}, 5, 60_000`]],
   ["vibe-mai-execute.ts", [`${T("mai-execute", "userId")}, 30, 60_000`]],
@@ -122,12 +137,16 @@ const CALLS = [
   ["vibe-users.ts", [`${T("pv", "viewerId}:${targetId")}, 1, 60_000`]],
 ] as const;
 
-function context(pathname: string, headers: Record<string, string> = {}) {
+function context(
+  pathname: string,
+  headers: Record<string, string> = {},
+  method = "POST"
+) {
   return {
     json: (body: unknown, status = 200) => ({ body, status }),
     req: {
       header: (name: string) => headers[name.toLowerCase()],
-      method: "POST",
+      method,
       path: pathname,
       query: () => undefined,
     },
@@ -191,6 +210,54 @@ describe("bounded root backend audit", () => {
     }
   );
 
+  it("borne le nombre de seaux et purge les fenêtres expirées", async () => {
+    const clock = vi.spyOn(Date, "now").mockReturnValue(1000);
+    try {
+      const {
+        MAX_RATE_LIMIT_BUCKETS,
+        rateLimit,
+        rateLimitBucketCount,
+        resetRateLimitBucketsForTests,
+      } = loadIsolated("config.ts");
+      resetRateLimitBucketsForTests();
+
+      // Un flot de clés distinctes (IP, comptes) ne doit pas faire croître la
+      // Map sans borne.
+      for (let i = 0; i < MAX_RATE_LIMIT_BUCKETS + 250; i++) {
+        rateLimit(`flood:${i}`, 5, 60_000);
+      }
+      expect(rateLimitBucketCount()).toBeLessThanOrEqual(
+        MAX_RATE_LIMIT_BUCKETS
+      );
+
+      // 61 s plus tard, le balayage périodique libère toutes les fenêtres
+      // expirées ; seule la nouvelle clé reste.
+      clock.mockReturnValue(1000 + 61_000);
+      expect(rateLimit("fresh", 5, 60_000)).toBe(true);
+      expect(rateLimitBucketCount()).toBe(1);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it("génère des codes OTP de longueur exacte, sans borne dépassée", async () => {
+    const { generateNumericCode } = loadIsolated("config.ts");
+    // Les deux parcours (émission et réémission) passent par ce générateur.
+    expect(
+      source("config.ts").match(/generateNumericCode\(length\)/g)
+    ).toHaveLength(2);
+    for (const length of [6, 8]) {
+      const min = 10 ** (length - 1);
+      const max = 10 ** length - 1;
+      for (let i = 0; i < 500; i++) {
+        const code = generateNumericCode(length);
+        expect(code).toMatch(new RegExp(`^\\d{${length}}$`));
+        expect(Number(code)).toBeGreaterThanOrEqual(min);
+        expect(Number(code)).toBeLessThanOrEqual(max);
+      }
+    }
+  });
+
   it("separates IPs and viewer-target pairs", async () => {
     const { clientIp, rateLimit } = loadIsolated("config.ts");
     const ip = clientIp(
@@ -219,18 +286,24 @@ describe("bounded root backend audit", () => {
     // vérification de code et renvoi de code.
     const clefs = [
       /register:\$\{clientIp\(c\)\}/,
-      /login:\$\{clientIp\(c\)\}/,
+      // Connexion bornée par IP ET par compte : un pool d'IP ne contourne pas
+      // la seconde borne.
+      /login:ip:\$\{clientIp\(c\)\}/,
+      /login:account:\$\{cleanUser\}/,
       /verify-login:ip:/,
       /verify-login:account:/,
       /resend-code:ip:/,
       /resend-code:account:/,
+      /verify-code:\$\{userId\}/,
+      // Brute-force du mot de passe actuel depuis un JWT volé.
+      /update-profile:pwd:\$\{userId\}/,
     ];
     for (const clef of clefs) {
       expect(auth, String(clef)).toMatch(clef);
     }
     expect(
       (auth.match(/rateLimitShared\(/g) ?? []).length
-    ).toBeGreaterThanOrEqual(4);
+    ).toBeGreaterThanOrEqual(7);
   });
 
   it("registers every alias for all five supported methods", () => {
@@ -347,6 +420,7 @@ describe("bounded root backend audit", () => {
         },
         "./auth-revocation.ts": {
           AccountBlockedError: class AccountBlockedError extends Error {},
+          AccountNotFoundError: class AccountNotFoundError extends Error {},
           AuthAuthorityUnavailableError: class AuthAuthorityUnavailableError extends Error {},
         },
         "./config.ts": {
@@ -385,6 +459,7 @@ describe("bounded root backend audit", () => {
       },
       "./auth-revocation.ts": {
         AccountBlockedError: class AccountBlockedError extends Error {},
+        AccountNotFoundError: class AccountNotFoundError extends Error {},
         AuthAuthorityUnavailableError: class AuthAuthorityUnavailableError extends Error {},
       },
       "./config.ts": {
@@ -414,7 +489,9 @@ describe("bounded root backend audit", () => {
       ).status
     ).toBe(403);
     expect(next).not.toHaveBeenCalled();
-    await middleware(context("/v1/models"), next);
+    // Une route publique ne l'est qu'en LECTURE : `GET /v1/models` passe sans
+    // identité, un `POST` sur le même chemin reste privé.
+    await middleware(context("/v1/models", {}, "GET"), next);
     expect(next).toHaveBeenCalledTimes(1);
   });
 });

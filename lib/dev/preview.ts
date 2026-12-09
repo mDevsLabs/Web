@@ -15,9 +15,15 @@
  *  - `NODE_ENV` doit être exactement `"development"` ;
  *  - `VERCEL`, `CI`, `VITEST`, `PLAYWRIGHT`, `PLAYWRIGHT_TEST_BASE_URL` et
  *    `CI_PLAYWRIGHT` doivent tous être absents ;
+ *  - `DATABASE_URL`, si elle est définie, doit pointer vers une base locale ;
+ *  - l'hôte de la REQUÊTE doit être une boucle locale (vérifié à chaque
+ *    résolution de session, pas seulement par `proxy.ts`) ;
  *  - désactivable à tout moment via `MAI_DEV_PREVIEW=false` ;
  *  - les appels IA réels peuvent être réactivés séparément via
  *    `MAI_DEV_AI_LIVE=true` si nécessaire.
+ *
+ * `MAI_DEV_PREVIEW=true` ne lève JAMAIS le contrôle d'hôte : `pnpm dev --host`
+ * sur un réseau partagé ne doit pas exposer une instance déverrouillée.
  */
 
 export const DEV_PREVIEW_SESSION_TOKEN = "mai_dev_preview_session_token";
@@ -26,13 +32,9 @@ export const DEV_PREVIEW_EMAIL = "dev@localhost.mai";
 export const DEV_PREVIEW_USERNAME = "Dev Local";
 export const DEV_PREVIEW_TIER = "Max" as const;
 
-const LOCAL_DEV_HOSTS = new Set([
-  "localhost",
-  "127.0.0.1",
-  "::1",
-  "[::1]",
-  "0.0.0.0",
-]);
+const LOCAL_LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
+
+let remoteDatabaseWarningEmitted = false;
 
 function isFalsyEnv(value: string | undefined): boolean {
   if (!value) {
@@ -51,8 +53,49 @@ function isTruthyEnv(value: string | undefined): boolean {
 }
 
 /**
+ * Normalise un hôte HTTP : minuscules, sans port et sans crochets IPv6.
+ * `"[::1]:3000"` → `"::1"`, `"localhost:3000"` → `"localhost"`.
+ */
+export function normalizeHostname(value: string | null | undefined): string {
+  const raw = String(value ?? "")
+    .trim()
+    .toLowerCase();
+  if (!raw) return "";
+  if (raw.startsWith("[")) {
+    const closing = raw.indexOf("]");
+    return closing > 0 ? raw.slice(1, closing) : raw;
+  }
+  const firstColon = raw.indexOf(":");
+  const lastColon = raw.lastIndexOf(":");
+  // Un seul « : » = port ; plusieurs = adresse IPv6 littérale (à conserver).
+  if (firstColon > -1 && firstColon === lastColon) {
+    return raw.slice(0, firstColon);
+  }
+  return raw;
+}
+
+/**
+ * Une base est « locale » si son hôte est une boucle locale. Sans
+ * `DATABASE_URL`, rien n'est exposé : on considère la configuration locale.
+ */
+export function isLocalDatabaseUrl(
+  rawUrl: string | null | undefined = process.env.DATABASE_URL
+): boolean {
+  const url = String(rawUrl ?? "").trim();
+  if (!url) return true;
+  try {
+    const host = normalizeHostname(new URL(url).hostname);
+    return LOCAL_LOOPBACK_HOSTS.has(host) || host.endsWith(".localhost");
+  } catch {
+    // URL illisible : ne pas présumer qu'elle est locale.
+    return false;
+  }
+}
+
+/**
  * Retourne `true` uniquement en développement local interactif (`pnpm dev`),
- * jamais en production, sur Vercel, en CI ou dans les suites de tests.
+ * jamais en production, sur Vercel, en CI, dans les suites de tests, ni avec
+ * une base distante (Neon de production, par exemple).
  */
 export function isDevPreviewEnabled(): boolean {
   if (process.env.NODE_ENV !== "development") {
@@ -66,6 +109,15 @@ export function isDevPreviewEnabled(): boolean {
     process.env.PLAYWRIGHT_TEST_BASE_URL ||
     process.env.CI_PLAYWRIGHT
   ) {
+    return false;
+  }
+  if (!isLocalDatabaseUrl(process.env.DATABASE_URL)) {
+    if (!remoteDatabaseWarningEmitted) {
+      remoteDatabaseWarningEmitted = true;
+      console.warn(
+        "[dev-preview] Mode aperçu refusé : DATABASE_URL ne pointe pas vers une base locale."
+      );
+    }
     return false;
   }
   if (isFalsyEnv(process.env.MAI_DEV_PREVIEW)) {
@@ -86,16 +138,12 @@ export function isDevNoAiEnabled(): boolean {
 }
 
 /**
- * Vérifie que l'hôte de la requête correspond bien à une boucle locale
- * (`localhost`, `127.0.0.1`, `::1`, `0.0.0.0`), sauf forçage explicite
- * (`MAI_DEV_PREVIEW=true`, ex. test mobile sur réseau local via `--host`).
+ * Vérifie que l'hôte de la requête est bien une boucle locale. Aucun drapeau
+ * d'environnement ne lève cette vérification : `MAI_DEV_PREVIEW=true` autorise
+ * le mode, jamais un hôte distant.
  */
 export function isAllowedDevPreviewHost(hostname: string): boolean {
-  if (isTruthyEnv(process.env.MAI_DEV_PREVIEW)) {
-    return true;
-  }
-  const normalized = hostname.trim().toLowerCase();
-  return LOCAL_DEV_HOSTS.has(normalized);
+  return LOCAL_LOOPBACK_HOSTS.has(normalizeHostname(hostname));
 }
 
 export function isDevPreviewToken(token: string | null | undefined): boolean {

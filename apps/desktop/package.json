@@ -1,6 +1,6 @@
 {
   "name": "@mdevs/desktop",
-  "version": "0.9.6",
+  "version": "0.9.7",
   "description": "mAI Desktop – Application Electron pour https://mai-officiel.vercel.app",
   "author": "mAI",
   "private": true,
@@ -13,7 +13,7 @@
   },
   "scripts": {
     "dev": "pnpm run prepare:coder && pnpm run build && electron .",
-    "build": "node scripts/check-version.mjs && tsc && node scripts/build-terminal.mjs",
+    "build": "node scripts/check-version.mjs && tsc && node scripts/build-terminal.mjs && node scripts/build-offline.mjs",
     "start": "pnpm run build && electron .",
     "typecheck": "tsc --noEmit",
     "pack": "pnpm run prepare:coder && pnpm run build && electron-builder --dir",
@@ -27,6 +27,14 @@
   },
   "build": {
     "appId": "app.mai.officiel.desktop",
+    "protocols": [
+      {
+        "name": "mAI",
+        "schemes": [
+          "mai"
+        ]
+      }
+    ],
     "productName": "mAI",
     "executableName": "mai",
     "copyright": "Copyright © 2026 mAI",
@@ -168,9 +176,18 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "electron": "^45.5.0",
+    "electron": "^45.6.1",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "typescript": "~7.0.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "@electron/asar": "^4.3.4",
+      "cross-spawn": "^7.1.1",
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.10",
+      "tar": "^8.1.4"
+    }
   }
 }

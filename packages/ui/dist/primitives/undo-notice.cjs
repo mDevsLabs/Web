@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -34,7 +33,3 @@ function UndoNotice({ message, onUndo, onDismiss, pending = false, className, ..
     ] })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  UndoNotice
-});

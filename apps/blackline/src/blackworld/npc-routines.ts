@@ -73,11 +73,32 @@ export function pickNextRoutine(
   if (role === 'citizen') {
     const roll = rand();
     const isCourier = wardrobe === 'courier' || wardrobe === 'postal_worker';
+    const isVendor = wardrobe === 'street_vendor' || wardrobe === 'market_seller';
     // Routines horaires : la nuit, les commerces sont fermés (moins de visites)
     // et les habitants se rabattent sur les promenades ; en soirée, les places
     // et parcs sont plus fréquentés.
     const night = hourOfDay !== undefined && (hourOfDay < 6 || hourOfDay >= 21);
     const evening = hourOfDay !== undefined && hourOfDay >= 17 && hourOfDay < 21;
+
+    // Vendeurs de rue / marchands : stationnent volontiers près des places, kiosques et devantures animées
+    if (isVendor && !night && roll < 0.65 && city.plazas.length > 0) {
+      const nearPlazas = city.plazas.filter((pl) => distance(pos, pl) < 260);
+      const pl = (nearPlazas.length ? nearPlazas : city.plazas)[Math.floor(rand() * (nearPlazas.length || city.plazas.length))];
+      const ang = rand() * Math.PI * 2;
+      const r = 4.5 + rand() * Math.max(3, Math.min(11, pl.w * 0.28));
+      const gx = clamp(pl.x + Math.cos(ang) * r, -BLACKOWL_HALF + 14, BLACKOWL_HALF - 14);
+      const gz = clamp(pl.z + Math.sin(ang) * r, -BLACKOWL_HALF + 14, BLACKOWL_HALF - 14);
+      if (!isInTramCorridor(gx, gz, 0.7) && !circleBlocked({ x: gx, z: gz }, 0.52, city.map.props, 0, 1.63)) {
+        return {
+          activity: 'window_shop',
+          goal: { x: gx, z: gz },
+          pauseDuration: 8 + rand() * 7,
+          pauseUntil: 0,
+          arrived: false,
+          lookAt: { x: pl.x, z: pl.z },
+        };
+      }
+    }
 
     // Tournée de livraison PNJ vers les boutiques, restaurants, cliniques, hôtels et bureaux (< 280 m)
     if ((isCourier && roll < 0.78) || (!isCourier && roll < 0.04)) {

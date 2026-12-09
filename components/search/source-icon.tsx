@@ -10,7 +10,9 @@
  */
 
 import {
+  AtomIcon,
   BookIcon,
+  GithubIcon,
   GlobeIcon,
   ImageIcon,
   NewspaperIcon,
@@ -19,6 +21,8 @@ import {
 import type { MaiSearchSourceKey } from "@/lib/search/sources";
 
 const SOURCE_ICONS: Record<MaiSearchSourceKey, typeof GlobeIcon> = {
+  arxiv: AtomIcon,
+  github: GithubIcon,
   images: ImageIcon,
   news: NewspaperIcon,
   videos: VideoIcon,

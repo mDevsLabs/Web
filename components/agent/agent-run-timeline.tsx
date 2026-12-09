@@ -51,6 +51,7 @@ import { chatModels, FALLBACK_MODELS } from "@/lib/ai/models";
 import { REASONING_LEVEL_LABELS } from "@/lib/ai/registry/reasoning";
 import { apiEndpoints } from "@/lib/client/api-endpoints";
 import { IntegrationLogo, integrationForToolId } from "@/lib/integrations/logo";
+import { sanitizeExternalHttpUrl } from "@/lib/search/url-safety";
 import { cn } from "@/lib/utils";
 
 // Timeline d'exécution : uniquement des actions observables — outils, fichiers,
@@ -666,8 +667,8 @@ export function AgentRunTimeline({
                 {source.url ? (
                   <a
                     className="min-w-0 truncate underline decoration-border underline-offset-2 hover:text-foreground"
-                    href={source.url}
-                    rel="noreferrer"
+                    href={sanitizeExternalHttpUrl(source.url) ?? undefined}
+                    rel="noopener noreferrer"
                     target="_blank"
                   >
                     {source.title}

@@ -7,9 +7,9 @@ import { isDevPreviewEnabled, isDevPreviewUserId } from "@/lib/dev/preview";
 // l'abonnement. Aucune décision d'accès (Agent, quotas, limites de durée) ne
 // doit reposer sur un tier déduit du JWT, d'un cookie ou d'une valeur client.
 //
-// users.id est l'identifiant canonique (uuid). Les colonnes username/email ne
-// servent qu'aux jetons legacy dont le `sub` n'est pas un uuid : un users.id
-// correspondant reste prioritaire et n'est jamais confondu avec un email.
+// users.id est l'identifiant canonique (uuid). Le forfait se résout
+// EXCLUSIVEMENT par `id::text` : accepter un e-mail ou un pseudonyme permettait
+// à qui recevait une adresse libérée d'hériter du forfait de l'ancien titulaire.
 
 export type PersistedTierResult =
   | { ok: true; tier: CanonicalTier }
@@ -40,21 +40,14 @@ export function clearPersistedTierCache(): void {
 
 type TierRow = { id: string | null; tier: string | null };
 
-// Une seule lecture SQL, ordonnée par priorité d'identité (id d'abord). Les
-// alias email/username ne sont consultés que si aucun users.id ne correspond.
-// La comparaison email/username est insensible à la casse : le backend mAI
-// normalise les siennes en minuscules, mais les jetons legacy peuvent porter
-// l'identité avec une casse différente.
+// Une seule lecture SQL, par ID CANONIQUE uniquement. Le forfait ne doit
+// jamais se résoudre par e-mail ou pseudonyme : une adresse réattribuée
+// accordait le forfait (et donc les quotas) de l'ancien titulaire. Les jetons
+// dont le `sub` n'est pas un `users.id` sont refusés — fail-closed.
 const TIER_LOOKUP_SQL = `
   SELECT id::text AS id, tier
   FROM users
   WHERE id::text = $1::text
-     OR (email IS NOT NULL AND LOWER(email) = LOWER($1::text))
-     OR (username IS NOT NULL AND LOWER(username) = LOWER($1::text))
-  ORDER BY
-    (id::text = $1::text) DESC,
-    (email IS NOT NULL AND LOWER(email) = LOWER($1::text)) DESC,
-    (username IS NOT NULL AND LOWER(username) = LOWER($1::text)) DESC
   LIMIT 1
 `;
 

@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(shift_exports, require("./shift-timeline.cjs"), module.exports);
 __reExport(shift_exports, require("./shift-stats.cjs"), module.exports);
 __reExport(shift_exports, require("./shift-empty-state.cjs"), module.exports);
 __reExport(shift_exports, require("./shift-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./shift-overview.cjs"),
-  ...require("./shift-card.cjs"),
-  ...require("./shift-list.cjs"),
-  ...require("./shift-table.cjs"),
-  ...require("./shift-form.cjs"),
-  ...require("./shift-filters.cjs"),
-  ...require("./shift-timeline.cjs"),
-  ...require("./shift-stats.cjs"),
-  ...require("./shift-empty-state.cjs"),
-  ...require("./shift-settings.cjs")
-});

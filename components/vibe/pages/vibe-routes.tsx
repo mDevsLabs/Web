@@ -20,6 +20,8 @@
 
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { BooksJoinPage } from "@/components/vibe/pages/BooksJoinPage";
 import { BooksPage } from "@/components/vibe/pages/BooksPage";
@@ -116,24 +118,34 @@ export function VibeMaiRoute() {
   return <MAIStudioPage />;
 }
 
+/**
+ * Destination des réglages Vibe, hors de l'espace `/vibe`.
+ *
+ * Le chemin reste RELATIF à la racine de l'application : `next/link` et
+ * `useRouter()` (App Router) y ajoutent automatiquement le `basePath`. Un
+ * Une assignation directe (`location.href = "/settings…"`) ou une ancre
+ * native écrite à la main sortait du préfixe et renvoyait une 404 sous `/demo`.
+ */
+export const VIBE_SETTINGS_PATH = "/settings?tab=applications#vibe";
+
 export function VibeSettingsRoute({ hydration: _hydration }: VibeRouteProps) {
+  const router = useRouter();
+
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      window.location.href = "/settings?tab=applications#vibe";
-    }
-  }, []);
+    router.replace(VIBE_SETTINGS_PATH);
+  }, [router]);
 
   return (
     <div className="flex flex-col items-center justify-center p-12 text-center gap-4 min-h-[50vh]">
       <p className="text-sm text-zinc-400">
         Les réglages de Vibe ont été déplacés dans les paramètres globaux mAI.
       </p>
-      <a
+      <Link
         className="px-4 py-2 rounded-xl bg-white text-black font-semibold text-xs transition-opacity hover:opacity-90"
-        href="/settings?tab=applications#vibe"
+        href={VIBE_SETTINGS_PATH}
       >
         Ouvrir les paramètres mAI
-      </a>
+      </Link>
     </div>
   );
 }

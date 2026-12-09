@@ -211,8 +211,15 @@ export function registerDMNotificationRoutes(
       `;
       const [dmRow] = await sql`
         SELECT (
-          (SELECT COUNT(*) FROM direct_messages
-            WHERE recipient_id = ${userId} AND is_read = FALSE) +
+          (SELECT COUNT(*) FROM direct_messages m
+            WHERE m.recipient_id = ${userId} AND m.is_read = FALSE
+              AND NOT EXISTS (
+                SELECT 1 FROM dm_conv_meta meta
+                WHERE meta.user_id = ${userId}
+                  AND meta.partner_id = m.sender_id
+                  AND meta.deleted_before IS NOT NULL
+                  AND m.created_at <= meta.deleted_before
+              )) +
           (SELECT COUNT(*) FROM direct_messages m
             JOIN dm_group_members gm ON gm.conversation_id = m.conversation_id AND gm.user_id = ${userId}
             WHERE m.sender_id <> ${userId}

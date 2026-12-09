@@ -10,12 +10,15 @@ import type { ApiKeyMetadata, CreatedApiKeyResult } from './api-key-types';
 export type { ApiKeyMetadata, CreatedApiKeyResult } from './api-key-types';
 
 // Memory fallback store (au cas où la DB locale/distant n'est pas encore connectée)
+// Repli mémoire quand la base n'est pas joignable. Aucun secret n'y est
+// conservé : uniquement l'empreinte (comparaison) et la référence publique
+// (affichage). Un secret en clair en mémoire serait une fuite de plus, sans
+// utilité puisque la clé n'est jamais réaffichée après sa création.
 const memoryKeysStore: Map<string, {
   id: string;
   userId: string;
   name: string;
   prefix: string;
-  secretKey: string;
   hash: string;
   createdAt: string;
   lastUsedAt: string | null;
@@ -73,9 +76,45 @@ function readKeyName(row: { key_name?: unknown; plan?: unknown }): string {
   return 'Clé API';
 }
 
-// Calcule le hash SHA-256 d'un secret en clair
+// Calcule le hash SHA-256 d'un secret en clair. C'est la SEULE forme stockée.
 export function hashSecretKey(secretKey: string): string {
   return crypto.createHash('sha256').update(secretKey).digest('hex');
+}
+
+/** Une empreinte est 64 hexadécimaux : elle ne ressemble jamais à un secret. */
+function isHashedKey(value: unknown): boolean {
+  return typeof value === 'string' && /^[a-f0-9]{64}$/i.test(value);
+}
+
+/**
+ * Comparaison à temps constant de deux secrets. On compare les empreintes pour
+ * que la longueur des entrées n'influence pas la durée (et pour ne pas dépendre
+ * de `timingSafeEqual`, qui exige des buffers de même taille).
+ */
+function secretsEqual(a: string, b: string): boolean {
+  const left = crypto.createHash('sha256').update(a).digest();
+  const right = crypto.createHash('sha256').update(b).digest();
+  return crypto.timingSafeEqual(left, right);
+}
+
+/**
+ * Colonnes publiques de la clé (référence + quatre derniers caractères).
+ * Ajoutées paresseusement, comme `key_name`, pour les bases non migrées.
+ */
+let keyColumnsChecked = false;
+
+async function ensureKeyColumns(db: ReturnType<typeof getDb>): Promise<boolean> {
+  if (!db || keyColumnsChecked) return keyColumnsChecked;
+  try {
+    await db`ALTER TABLE mprojects_api_keys ADD COLUMN IF NOT EXISTS key_prefix TEXT`;
+    await db`ALTER TABLE mprojects_api_keys ADD COLUMN IF NOT EXISTS key_last4 TEXT`;
+    await db`CREATE INDEX IF NOT EXISTS mprojects_api_keys_key_prefix_idx ON mprojects_api_keys (key_prefix)`;
+    keyColumnsChecked = true;
+  } catch (err) {
+    console.warn('Colonnes key_prefix/key_last4 indisponibles:', err);
+    keyColumnsChecked = false;
+  }
+  return keyColumnsChecked;
 }
 
 /**
@@ -93,10 +132,6 @@ export function isValidApiKeyRef(keyRef: string | null | undefined): keyRef is s
   if (/^mp-[A-Za-z0-9_-]{8}$/.test(keyRef)) return true;
   if (/^sk_mp_[A-Za-z0-9_-]{5}$/.test(keyRef)) return true;
   return false;
-}
-
-function escapeLikePrefix(value: string): string {
-  return value.replace(/[\\%_]/g, (character) => `\\${character}`);
 }
 
 /**
@@ -118,6 +153,85 @@ async function getUserIdentifiers(db: any, userId: string): Promise<string[]> {
     }
   } catch {}
   return [...new Set(ids)];
+}
+
+/**
+ * Réservation atomique d'une unité de quota global.
+ *
+ * POURQUOI : lire la somme des `request_count`, la comparer au plafond, puis
+ * incrémenter dans une seconde requête laisse passer toutes les requêtes
+ * simultanées au seuil — chacune lit la même somme et toutes incrémentent.
+ *
+ * ICI : le verrou consultatif de transaction sérialise les réservations du
+ * même compte, puis l'incrément est conditionné à la somme relue DANS LA
+ * MÊME instruction. Le nombre de lignes retournées tranche : zéro ligne =
+ * quota refusé, jamais un succès implicite.
+ */
+async function reserveGlobalRequestSlot(
+  db: any,
+  identifiers: readonly string[],
+  tierLimit: number,
+  preferredKeyHash?: string | null,
+): Promise<{
+  keyHash: string | null;
+  reason?: 'quota' | 'no_key';
+  reserved: boolean;
+  total: number;
+}> {
+  const lockKey = `mprojects_api_keys:${[...identifiers].sort().join('|')}`;
+  const preferred = preferredKeyHash ?? null;
+
+  const results = await db.transaction([
+    // Le verrou est tenu jusqu'à la fin de la transaction : la seconde
+    // réservation concurrente attend, puis son UPDATE voit la somme à jour.
+    db`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`,
+    db`
+      WITH candidate AS (
+        SELECT api_key
+        FROM mprojects_api_keys
+        WHERE user_id = ANY(${identifiers})
+          AND is_active IS NOT FALSE
+          AND (${preferred}::text IS NULL OR api_key = ${preferred}::text)
+          AND (max_limit IS NULL OR request_count < max_limit)
+        ORDER BY created_at DESC
+        LIMIT 1
+      ), totals AS (
+        SELECT COALESCE(SUM(request_count), 0)::bigint AS total
+        FROM mprojects_api_keys
+        WHERE user_id = ANY(${identifiers})
+      )
+      UPDATE mprojects_api_keys AS k
+      SET request_count = k.request_count + 1, last_used_at = NOW()
+      FROM candidate AS c, totals AS t
+      WHERE k.api_key = c.api_key
+        AND t.total < ${tierLimit}::bigint
+      RETURNING k.api_key, (t.total + 1)::bigint AS total
+    `,
+  ]);
+
+  const rows = (results?.[1] ?? []) as Array<{ api_key: string; total: string | number }>;
+  if (rows.length === 1) {
+    return {
+      keyHash: rows[0].api_key,
+      reserved: true,
+      total: Number(rows[0].total || 0),
+    };
+  }
+
+  // Aucune réservation : distinguer le quota global d'un aucune-clé-active
+  // pour que le message affiché soit exact.
+  const [totals] = (await db`
+    SELECT COALESCE(SUM(request_count), 0)::bigint AS total
+    FROM mprojects_api_keys
+    WHERE user_id = ANY(${identifiers})
+  `) as Array<{ total: string | number }>;
+  const total = Number(totals?.total || 0);
+  return {
+    keyHash: null,
+    reason: total >= tierLimit ? 'quota' : 'no_key',
+    reserved: false,
+    total,
+  };
 }
 
 function normalizeValidatedPlan(plan: unknown): string {
@@ -186,25 +300,29 @@ export async function createApiKey(userId: string, name: string, maxLimit: numbe
 
   const keyId = `key_${crypto.randomBytes(8).toString('hex')}`;
   const { secretKey, prefix } = generateSecretKey(userTier || 'free');
+  // `api_key` ne reçoit QUE l'empreinte : le secret complet n'existe que dans
+  // la réponse de création, une seule fois.
   const hash = hashSecretKey(secretKey);
+  const last4 = secretKey.slice(-4);
   const now = new Date().toISOString();
   const plan = normalizeValidatedPlan(userTier);
   let storedInDb = false;
 
   if (db) {
     try {
+      await ensureKeyColumns(db);
       const hasKeyNameColumn = await ensureKeyNameColumn(db);
       // Le nom va dans `key_name`, le forfait dans `plan`. Sur une base non migrée on
       // conserve l'écriture historique dans `plan` pour ne pas perdre le nom.
       if (hasKeyNameColumn) {
         await db`
-          INSERT INTO mprojects_api_keys (user_id, api_key, key_name, plan, request_count, created_at, max_limit, is_active)
-          VALUES (${userId}, ${secretKey}, ${name}, ${plan}, 0, ${now}, ${maxLimit}, true)
+          INSERT INTO mprojects_api_keys (user_id, api_key, key_prefix, key_last4, key_name, plan, request_count, created_at, max_limit, is_active)
+          VALUES (${userId}, ${hash}, ${prefix}, ${last4}, ${name}, ${plan}, 0, ${now}, ${maxLimit}, true)
         `;
       } else {
         await db`
-          INSERT INTO mprojects_api_keys (user_id, api_key, plan, request_count, created_at, max_limit, is_active)
-          VALUES (${userId}, ${secretKey}, ${name}, 0, ${now}, ${maxLimit}, true)
+          INSERT INTO mprojects_api_keys (user_id, api_key, key_prefix, key_last4, plan, request_count, created_at, max_limit, is_active)
+          VALUES (${userId}, ${hash}, ${prefix}, ${last4}, ${name}, 0, ${now}, ${maxLimit}, true)
         `;
       }
       storedInDb = true;
@@ -220,7 +338,6 @@ export async function createApiKey(userId: string, name: string, maxLimit: numbe
       userId,
       name,
       prefix,
-      secretKey,
       hash,
       createdAt: now,
       lastUsedAt: null,
@@ -253,10 +370,14 @@ export async function listApiKeys(userId: string): Promise<ApiKeyMetadata[]> {
   if (db) {
     try {
       await ensureKeyNameColumn(db);
+      await ensureKeyColumns(db);
       const identifiers = await getUserIdentifiers(db, userId);
+      // Plus aucune projection de `api_key` : la liste ne lit que la partie
+      // publique. Une ligne historique sans `key_prefix` est simplement omise
+      // plutôt que dévoilée via son secret.
       const rows = await db`
-        SELECT k.api_key, k.key_name, k.plan, k.request_count, k.created_at, k.last_used_at,
-               k.max_limit, k.is_active, u.tier as user_tier
+        SELECT k.key_prefix, k.key_last4, k.key_name, k.plan, k.request_count, k.created_at,
+               k.last_used_at, k.max_limit, k.is_active, u.tier as user_tier
         FROM mprojects_api_keys k
         LEFT JOIN users u
           ON k.user_id = u.id::text OR k.user_id = u.username OR k.user_id = u.email
@@ -265,10 +386,10 @@ export async function listApiKeys(userId: string): Promise<ApiKeyMetadata[]> {
       `;
 
       for (const row of rows) {
-        const keyRef = getApiKeyRef(row.api_key);
+        const keyRef = typeof row.key_prefix === 'string' ? row.key_prefix.trim() : '';
         // Une entrée ne peut être affichée/utilisée sans référence publique
-        // non ambiguë. Aucun hash n'est exposé à ce niveau.
-        if (!keyRef || seenRefs.has(keyRef)) continue;
+        // non ambiguë. Aucun hash et aucun secret ne sont exposés ici.
+        if (!keyRef || !isValidApiKeyRef(keyRef) || seenRefs.has(keyRef)) continue;
         seenRefs.add(keyRef);
         results.push({
           id: keyRef,
@@ -327,58 +448,48 @@ export async function resolveUserApiKeyByRef(
 ): Promise<ResolvedUserApiKey | null> {
   if (!isValidApiKeyRef(keyRef)) return null;
 
+  // Le repli mémoire ne peut plus fournir de secret : il n'en stocke plus.
+  // Une clé créée hors base reste donc inutilisable pour un usage qui exige le
+  // secret complet — c'est le prix de l'absence de stockage en clair.
   const matchingMemory = [...memoryKeysStore.values()].filter(
     (record) => record.userId === userId && record.prefix === keyRef && record.isActive,
   );
   if (matchingMemory.length > 1) return null;
-  const resolveFromMemory = () => {
-    if (matchingMemory.length !== 1) return null;
-    const record = matchingMemory[0];
-    if (record.maxLimit !== null && record.usageCount >= record.maxLimit) return null;
-    return {
-      secretKey: record.secretKey,
-      keyRef: record.prefix,
-      metadata: {
-        id: record.prefix,
-        keyRef: record.prefix,
-        name: record.name,
-        prefix: record.prefix,
-        createdAt: record.createdAt,
-        lastUsedAt: record.lastUsedAt,
-        usageCount: record.usageCount,
-        maxLimit: record.maxLimit,
-        isActive: true,
-        plan: record.plan,
-      },
-      plan: record.plan,
-    } satisfies ResolvedUserApiKey;
-  };
+  const resolveFromMemory = () => null;
 
   const db = getDb();
   if (!db) return resolveFromMemory();
 
   try {
+    await ensureKeyColumns(db);
     const identifiers = await getUserIdentifiers(db, userId);
     const rows = await db`
-      SELECT k.user_id, k.api_key, k.key_name, k.plan, k.request_count, k.created_at,
+      SELECT k.user_id, k.api_key, k.key_prefix, k.key_name, k.plan, k.request_count, k.created_at,
              k.last_used_at, k.max_limit, k.is_active, u.tier as user_tier
       FROM mprojects_api_keys k
       LEFT JOIN users u
         ON k.user_id = u.id::text OR k.user_id = u.username OR k.user_id = u.email
       WHERE k.user_id = ANY(${identifiers})
         AND k.is_active IS DISTINCT FROM FALSE
-        AND k.api_key LIKE ${escapeLikePrefix(keyRef) + '%'} ESCAPE E'\\\\'
+        AND k.key_prefix = ${keyRef}
       ORDER BY k.created_at DESC
       LIMIT 2
     `;
 
-    const exactRows = rows.filter((row: any) => getApiKeyRef(row.api_key) === keyRef);
+    const exactRows = rows;
     if (exactRows.length > 1) return null;
     if (exactRows.length === 0) return resolveFromMemory();
     // La même référence en mémoire et en base est une collision : ne jamais
     // choisir arbitrairement un secret, même pour le même propriétaire.
     if (matchingMemory.length === 1) return null;
     const row = exactRows[0];
+
+    // Seules les lignes historiques conservent le secret en clair. Pour une
+    // clé créée après la migration, il n'existe plus : la référence ne peut
+    // pas servir de credential sortant.
+    if (isHashedKey(row.api_key)) {
+      return null;
+    }
     if (row.max_limit !== null && row.max_limit !== undefined && Number(row.request_count || 0) >= Number(row.max_limit)) {
       return null;
     }
@@ -431,13 +542,13 @@ export async function revokeApiKey(userId: string, keyId: string): Promise<boole
     try {
       const identifiers = await getUserIdentifiers(db, userId);
       const candidates = await db`
-        SELECT api_key
+        SELECT api_key, key_prefix
         FROM mprojects_api_keys
         WHERE user_id = ANY(${identifiers})
-          AND api_key LIKE ${escapeLikePrefix(keyRef) + '%'} ESCAPE E'\\\\'
+          AND key_prefix = ${keyRef}
         LIMIT 2
       `;
-      const exact = candidates.filter((row: any) => getApiKeyRef(row.api_key) === keyRef);
+      const exact = candidates.filter((row: any) => row.key_prefix === keyRef);
       if (exact.length === 1) {
         const deleted = await db`
           DELETE FROM mprojects_api_keys
@@ -475,13 +586,13 @@ export async function updateApiKey(userId: string, keyId: string, updates: { nam
     try {
       const identifiers = await getUserIdentifiers(db, userId);
       const candidates = await db`
-        SELECT api_key
+        SELECT api_key, key_prefix
         FROM mprojects_api_keys
         WHERE user_id = ANY(${identifiers})
-          AND api_key LIKE ${escapeLikePrefix(keyRef) + '%'} ESCAPE E'\\\\'
+          AND key_prefix = ${keyRef}
         LIMIT 2
       `;
-      const exact = candidates.filter((row: any) => getApiKeyRef(row.api_key) === keyRef);
+      const exact = candidates.filter((row: any) => row.key_prefix === keyRef);
       if (exact.length === 1) {
         const hasKeyNameColumn = await ensureKeyNameColumn(db);
         // Le renommage ne doit plus écraser le forfait stocké dans `plan`.
@@ -522,7 +633,11 @@ export async function recordApiLog(params: {
   const db = getDb();
   if (!db) return;
   try {
-    const cleanKey = params.apiKey ? params.apiKey.trim() : 'anonymous';
+    // Les journaux n'enregistrent que l'empreinte : un dump des logs ne rend
+    // aucune clé utilisable.
+    const cleanKey = params.apiKey
+      ? hashSecretKey(params.apiKey.trim())
+      : 'anonymous';
     const method = params.method || 'POST';
     const statusCode = params.statusCode || 200;
     const latencyMs = params.latencyMs || 0;
@@ -577,48 +692,46 @@ export async function checkAndTrackUserUsage(params: {
     `;
 
     if (keys.length === 0) {
-      const { secretKey } = generateSecretKey();
+      const { secretKey, prefix } = generateSecretKey();
       const now = new Date().toISOString();
+      await ensureKeyColumns(db);
       await db`
-        INSERT INTO mprojects_api_keys (user_id, api_key, plan, request_count, created_at, is_active)
-        VALUES (${userId}::text, ${secretKey}, 'Clé Principale', 0, ${now}, true)
+        INSERT INTO mprojects_api_keys (user_id, api_key, key_prefix, key_last4, plan, request_count, created_at, is_active)
+        VALUES (${userId}::text, ${hashSecretKey(secretKey)}, ${prefix}, ${secretKey.slice(-4)}, 'Clé Principale', 0, ${now}, true)
       `;
-      keys = [{ api_key: secretKey, plan: 'Clé Principale', request_count: 0, max_limit: null, is_active: true }];
+      keys = [{ api_key: hashSecretKey(secretKey), plan: 'Clé Principale', request_count: 0, max_limit: null, is_active: true }];
     }
 
-    // 3. Calculer la consommation totale
-    const totalRequests = keys.reduce((acc: number, k: any) => acc + (parseInt(k.request_count, 10) || 0), 0);
-
-    if (totalRequests >= tierLimit) {
+    // 3. Réserver atomiquement une unité du quota global du compte.
+    // Le plafond est vérifié et l'incrément écrit dans la même instruction,
+    // sous verrou de transaction : deux requêtes simultanées au seuil ne
+    // peuvent pas toutes deux lire « il reste de la place ».
+    const identifiers = await getUserIdentifiers(
+      db,
+      String(userRows[0]?.id || userId),
+    );
+    const reservation = await reserveGlobalRequestSlot(db, identifiers, tierLimit);
+    if (!reservation.reserved) {
       return {
         allowed: false,
-        error: `Limite globale de requêtes API atteinte pour votre forfait (${userTier} : ${tierLimit} requêtes max/mois). Veuillez mettre à niveau votre forfait.`,
+        error: reservation.reason === 'quota'
+          ? `Limite globale de requêtes API atteinte pour votre forfait (${userTier} : ${tierLimit} requêtes max/mois). Veuillez mettre à niveau votre forfait.`
+          : 'Aucune clé API active ne peut recevoir cette requête (limite de la clé atteinte).',
       };
     }
 
-    // 4. Trouver une clé active
-    const activeKey = keys.find((k: any) => k.is_active !== false && (k.max_limit === null || k.request_count < k.max_limit)) || keys[0];
-
-    // 5. Incrémenter le compteur de requêtes
-    await db`
-      UPDATE mprojects_api_keys
-      SET request_count = request_count + 1, last_used_at = NOW()
-      WHERE api_key = ${activeKey.api_key}
-    `;
-
-    // 6. Enregistrer dans les logs API
+    // 4. Enregistrer dans les logs API la clé qui a réellement consommé.
     await recordApiLog({
-      apiKey: activeKey.api_key,
+      apiKey: reservation.keyHash || '',
       endpoint,
       method,
       statusCode,
       latencyMs,
     });
 
-    return {
-      allowed: true,
-      apiKey: activeKey.api_key,
-    };
+    // Aucun secret n'est renvoyé : il n'est plus stocké, et un appelant
+    // interne n'a pas à le manipuler.
+    return { allowed: true };
   } catch (err) {
     console.error('Erreur checkAndTrackUserUsage:', err);
     // Fail-closed : une erreur de vérification ne doit pas ouvrir le quota
@@ -697,21 +810,52 @@ export async function validateApiKey(secretKey: string): Promise<{ valid: boolea
     };
   }
 
-  // 2. Vérification DB : secret exact ou hash exact, jamais de correspondance floue.
+  // 2. Vérification DB : par EMPREINTE uniquement. Aucune comparaison au
+  // secret en clair dans la requête (elle apparaîtrait en clair dans les logs
+  // du pooler et exposerait toutes les clés à un dump).
   const db = getDb();
   if (db) {
     try {
       await ensureKeyNameColumn(db);
-      const rows = await db`
-        SELECT k.user_id, k.api_key, k.key_name, k.plan, k.request_count, k.created_at,
+      await ensureKeyColumns(db);
+      let rows = await db`
+        SELECT k.id, k.user_id, k.api_key, k.key_prefix, k.key_name, k.plan, k.request_count, k.created_at,
                k.last_used_at, k.max_limit, k.is_active, u.tier as user_tier
         FROM mprojects_api_keys k
         LEFT JOIN users u
           ON k.user_id = u.id::text OR k.user_id = u.username OR k.user_id = u.email
         WHERE k.api_key = ${hash}
-           OR k.api_key = ${cleanedKey}
         LIMIT 1
       `;
+
+      // Migration à l'usage : une ligne historique stocke encore le secret en
+      // clair. On la retrouve par sa référence publique, on compare à temps
+      // constant, puis on la convertit en empreinte — le secret cesse alors
+      // d'exister en base.
+      if (rows.length === 0) {
+        const keyRef = getApiKeyRef(cleanedKey);
+        if (keyRef) {
+          const legacyRows = await db`
+            SELECT k.id, k.user_id, k.api_key, k.key_prefix, k.key_name, k.plan, k.request_count, k.created_at,
+                   k.last_used_at, k.max_limit, k.is_active, u.tier as user_tier
+            FROM mprojects_api_keys k
+            LEFT JOIN users u
+              ON k.user_id = u.id::text OR k.user_id = u.username OR k.user_id = u.email
+            WHERE k.key_prefix = ${keyRef}
+              AND k.api_key !~ '^[a-f0-9]{64}$'
+            LIMIT 1
+          `;
+          const legacy = legacyRows[0];
+          if (legacy && secretsEqual(String(legacy.api_key), cleanedKey)) {
+            await db`
+              UPDATE mprojects_api_keys
+              SET api_key = ${hash}, key_prefix = ${keyRef}, key_last4 = ${cleanedKey.slice(-4)}
+              WHERE id = ${legacy.id}
+            `;
+            rows = [{ ...legacy, api_key: hash, key_prefix: keyRef }];
+          }
+        }
+      }
 
       if (rows.length > 0) {
         const row = rows[0];
@@ -731,25 +875,25 @@ export async function validateApiKey(secretKey: string): Promise<{ valid: boolea
         const apiBoost = await getUserQuotaBoost(db, row.user_id, 'api');
         const tierLimit = getTierQuotaLimit(validatedPlan) + apiBoost;
         const ownerIdentifiers = await getUserIdentifiers(db, String(row.user_id));
-        const countRows = await db`
-          SELECT SUM(request_count) as total_requests
-          FROM mprojects_api_keys
-          WHERE user_id = ANY(${ownerIdentifiers})
-        `;
-        const globalRequestCount = Number(countRows[0]?.total_requests || 0);
 
-        if (globalRequestCount >= tierLimit) {
+        // Réservation atomique : la vérification du plafond global et
+        // l'incrément sont une seule instruction sérialisée. Une lecture
+        // préalable suivie d'un UPDATE séparé laissait passer N requêtes
+        // simultanées au seuil.
+        const reservation = await reserveGlobalRequestSlot(
+          db,
+          ownerIdentifiers,
+          tierLimit,
+          row.api_key,
+        );
+        if (!reservation.reserved) {
           return {
             valid: false,
-            error: `Limite globale de requêtes API atteinte pour votre compte (${validatedPlan} : ${tierLimit} requêtes max/mois). Veuillez mettre à niveau votre forfait.`,
+            error: reservation.reason === 'quota'
+              ? `Limite globale de requêtes API atteinte pour votre compte (${validatedPlan} : ${tierLimit} requêtes max/mois). Veuillez mettre à niveau votre forfait.`
+              : 'Limite de la clé API atteinte.',
           };
         }
-
-        await db`
-          UPDATE mprojects_api_keys
-          SET request_count = request_count + 1, last_used_at = NOW()
-          WHERE api_key = ${row.api_key}
-        `;
 
         const keyRef = getApiKeyRef(cleanedKey);
         if (!keyRef) {
@@ -766,7 +910,7 @@ export async function validateApiKey(secretKey: string): Promise<{ valid: boolea
             ownerId: row.user_id ? String(row.user_id) : undefined,
             createdAt: toIsoDate(row.created_at, now),
             lastUsedAt: now,
-            usageCount: Number(row.request_count || 0) + 1,
+            usageCount: reservation.total,
             maxLimit: row.max_limit !== undefined && row.max_limit !== null ? Number(row.max_limit) : null,
             isActive: true,
             plan: validatedPlan,

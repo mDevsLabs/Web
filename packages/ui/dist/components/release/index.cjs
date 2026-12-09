@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(release_exports, require("./release-timeline.cjs"), module.exports);
 __reExport(release_exports, require("./release-stats.cjs"), module.exports);
 __reExport(release_exports, require("./release-empty-state.cjs"), module.exports);
 __reExport(release_exports, require("./release-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./release-overview.cjs"),
-  ...require("./release-card.cjs"),
-  ...require("./release-list.cjs"),
-  ...require("./release-table.cjs"),
-  ...require("./release-form.cjs"),
-  ...require("./release-filters.cjs"),
-  ...require("./release-timeline.cjs"),
-  ...require("./release-stats.cjs"),
-  ...require("./release-empty-state.cjs"),
-  ...require("./release-settings.cjs")
-});

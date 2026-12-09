@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(pull_request_exports, require("./pull-request-timeline.cjs"), module.
 __reExport(pull_request_exports, require("./pull-request-stats.cjs"), module.exports);
 __reExport(pull_request_exports, require("./pull-request-empty-state.cjs"), module.exports);
 __reExport(pull_request_exports, require("./pull-request-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./pull-request-overview.cjs"),
-  ...require("./pull-request-card.cjs"),
-  ...require("./pull-request-list.cjs"),
-  ...require("./pull-request-table.cjs"),
-  ...require("./pull-request-form.cjs"),
-  ...require("./pull-request-filters.cjs"),
-  ...require("./pull-request-timeline.cjs"),
-  ...require("./pull-request-stats.cjs"),
-  ...require("./pull-request-empty-state.cjs"),
-  ...require("./pull-request-settings.cjs")
-});

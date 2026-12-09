@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(nutrition_exports, require("./nutrition-timeline.cjs"), module.export
 __reExport(nutrition_exports, require("./nutrition-stats.cjs"), module.exports);
 __reExport(nutrition_exports, require("./nutrition-empty-state.cjs"), module.exports);
 __reExport(nutrition_exports, require("./nutrition-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./nutrition-overview.cjs"),
-  ...require("./nutrition-card.cjs"),
-  ...require("./nutrition-list.cjs"),
-  ...require("./nutrition-table.cjs"),
-  ...require("./nutrition-form.cjs"),
-  ...require("./nutrition-filters.cjs"),
-  ...require("./nutrition-timeline.cjs"),
-  ...require("./nutrition-stats.cjs"),
-  ...require("./nutrition-empty-state.cjs"),
-  ...require("./nutrition-settings.cjs")
-});

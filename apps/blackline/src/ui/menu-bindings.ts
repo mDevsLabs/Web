@@ -108,7 +108,7 @@ export function bindMenu(this:UI){
         this.config.weapon=this.profile.weapon;
         const itemObj=SHOP_ITEMS.find(s=>s.id===itemId);
         if(itemObj){
-          this.profile.blackworld=this.profile.blackworld??{lastDistrict:'owl',difficulty:'normal',discoveredDistricts:['owl'],visitedBuildings:[],dialoguesCompleted:0,shootoutsWon:0,eventsWon:0,reputation:{owl:20,sylva:0,givremur:0,braise:0,port_aigue:0,apex_chantier:0,foret_est:10,montagnes_ouest:10,lac_nord:10,zoo_sud:10},playSeconds:0,completedMissions:[],completedSideMissions:[],missionGrades:{},contractsCompleted:0,aircraftDowned:0,npcMemory:{},nightSeconds:0,safehouseVisits:0,greenhouseHarvests:0,arcadeBestMs:0,viewpoints:[],codexDistricts:[]};
+          this.profile.blackworld=this.profile.blackworld??{lastDistrict:'owl',difficulty:'normal',discoveredDistricts:['owl'],visitedBuildings:[],dialoguesCompleted:0,shootoutsWon:0,eventsWon:0,reputation:{owl:20,sylva:0,givremur:0,braise:0,port_aigue:0,apex_chantier:0,foret_est:10,montagnes_ouest:10,lac_nord:10,zoo_sud:10},playSeconds:0,completedMissions:[],completedSideMissions:[],missionGrades:{},claimedChapters:[],contractsCompleted:0,aircraftDowned:0,npcMemory:{},nightSeconds:0,safehouseVisits:0,greenhouseHarvests:0,arcadeBestMs:0,viewpoints:[],codexDistricts:[]};
           const prev=this.profile.blackworld.bankHistory??[];
           this.profile.blackworld.bankHistory=[{label:`Achat · ${itemObj.name}`,delta:-(price??itemObj.price),at:Date.now()},...prev].slice(0,30);
         }
@@ -143,7 +143,7 @@ export function bindMenu(this:UI){
       const [id,colStr]=btn.dataset.vehPaint!.split(':');
       const col=Number(colStr);
       if(id&&Number.isFinite(col)){
-        this.profile.blackworld=this.profile.blackworld??{lastDistrict:'owl',difficulty:'normal',discoveredDistricts:['owl'],visitedBuildings:[],dialoguesCompleted:0,shootoutsWon:0,eventsWon:0,reputation:{owl:20,sylva:0,givremur:0,braise:0,port_aigue:0,apex_chantier:0,foret_est:10,montagnes_ouest:10,lac_nord:10,zoo_sud:10},playSeconds:0,completedMissions:[],completedSideMissions:[],missionGrades:{},contractsCompleted:0,aircraftDowned:0,npcMemory:{},nightSeconds:0,safehouseVisits:0,greenhouseHarvests:0,arcadeBestMs:0,viewpoints:[],codexDistricts:[]};
+        this.profile.blackworld=this.profile.blackworld??{lastDistrict:'owl',difficulty:'normal',discoveredDistricts:['owl'],visitedBuildings:[],dialoguesCompleted:0,shootoutsWon:0,eventsWon:0,reputation:{owl:20,sylva:0,givremur:0,braise:0,port_aigue:0,apex_chantier:0,foret_est:10,montagnes_ouest:10,lac_nord:10,zoo_sud:10},playSeconds:0,completedMissions:[],completedSideMissions:[],missionGrades:{},claimedChapters:[],contractsCompleted:0,aircraftDowned:0,npcMemory:{},nightSeconds:0,safehouseVisits:0,greenhouseHarvests:0,arcadeBestMs:0,viewpoints:[],codexDistricts:[]};
         this.profile.blackworld.vehicleColors={...(this.profile.blackworld.vehicleColors??{}),[id]:col};
         saveProfile(this.profile);
         this.menu(true);

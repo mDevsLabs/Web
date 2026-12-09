@@ -82,6 +82,17 @@ export interface TruckPromptOption {
   unitId: string;
 }
 
+export interface TruckQuickContractSummary {
+  id: string;
+  title: string;
+  tierLabel: string;
+  parcelCount: number;
+  rewardBw: number;
+  rewardXp: number;
+  timeLimitSec: number | null;
+  firstDestination: string;
+}
+
 export interface TruckHudSnapshot {
   unitId: string;
   unitCode: string;
@@ -110,6 +121,8 @@ export interface TruckHudSnapshot {
   contractTimeLeftSec: number | null;
   alignedAtDrop: string | null;
   alignedAtDock: boolean;
+  activeContractTitle: string | null;
+  quickContracts: TruckQuickContractSummary[];
 }
 
 export interface TruckMapMarker {
@@ -1251,8 +1264,21 @@ export class TruckSystem {
       Math.hypot(WAREHOUSE_HUB.docks[1].parkPose.x - st.x, WAREHOUSE_HUB.docks[1].parkPose.z - st.z) < 6.5;
 
     const c = this.logistics.activeContract;
+    const hasRunningContract = Boolean(c && !c.completed);
     const contractTimeLeftSec =
       c && !c.completed && c.timeLimitSec !== null ? Math.max(0, Math.round(c.timeLimitSec - c.elapsedSec)) : null;
+    const quickContracts: TruckQuickContractSummary[] = hasRunningContract
+      ? []
+      : this.logistics.availableContracts.map((item) => ({
+          id: item.id,
+          title: item.title,
+          tierLabel: item.tierLabel,
+          parcelCount: item.parcels.length,
+          rewardBw: item.rewardBw,
+          rewardXp: item.rewardXp,
+          timeLimitSec: item.timeLimitSec,
+          firstDestination: item.parcels[0]?.destinationName ?? 'Blackowl',
+        }));
 
     return {
       unitId: u.id,
@@ -1282,6 +1308,8 @@ export class TruckSystem {
       contractTimeLeftSec,
       alignedAtDrop,
       alignedAtDock,
+      activeContractTitle: hasRunningContract && c ? c.title : null,
+      quickContracts,
     };
   }
 

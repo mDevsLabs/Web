@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(event_exports, require("./event-timeline.cjs"), module.exports);
 __reExport(event_exports, require("./event-stats.cjs"), module.exports);
 __reExport(event_exports, require("./event-empty-state.cjs"), module.exports);
 __reExport(event_exports, require("./event-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./event-overview.cjs"),
-  ...require("./event-card.cjs"),
-  ...require("./event-list.cjs"),
-  ...require("./event-table.cjs"),
-  ...require("./event-form.cjs"),
-  ...require("./event-filters.cjs"),
-  ...require("./event-timeline.cjs"),
-  ...require("./event-stats.cjs"),
-  ...require("./event-empty-state.cjs"),
-  ...require("./event-settings.cjs")
-});

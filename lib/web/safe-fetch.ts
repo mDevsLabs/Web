@@ -49,6 +49,12 @@ export type SafeFetchBufferSuccess = {
 };
 
 export type SafeFetchOptions = {
+  /**
+   * Protocoles autorisés, comparés à l'URL de CHAQUE saut. Par défaut http et
+   * https ; un appelant qui exige HTTPS (`["https:"]`) refuse donc aussi une
+   * redirection vers `http:`.
+   */
+  allowedProtocols?: readonly string[];
   /** Délai maximal, connexion et lecture du corps incluses. */
   allowedContentTypes?: Array<string | RegExp>;
   headers?: Record<string, string>;
@@ -298,6 +304,7 @@ async function fetchCapped(
   };
 
   let currentUrl = target;
+  let originInitial: string | null = null;
   for (let hop = 0; hop <= maxRedirects; hop += 1) {
     const resolved = await validateAndResolveUrl(currentUrl, {
       resolver: options.resolver,
@@ -306,6 +313,38 @@ async function fetchCapped(
       return { failure: { error: resolved.error, ok: false } };
     }
     const { addresses, url } = resolved.host;
+
+    // La résolution DNS de `validateAndResolveUrl` autorise http et https ;
+    // un appelant peut resserrer ce périmètre (photo de profil : HTTPS seul).
+    if (
+      options.allowedProtocols !== undefined &&
+      !options.allowedProtocols.includes(url.protocol)
+    ) {
+      return {
+        failure: {
+          error: `Protocole non autorisé (${url.protocol}).`,
+          ok: false,
+        },
+      };
+    }
+
+    // Un corps POST ne suit JAMAIS une redirection vers une autre origine :
+    // rejouer la requête transmettrait le contenu (jetons MCP inclus) au
+    // serveur de destination choisi par un `Location:` tiers. Les en-têtes
+    // sensibles sont, eux, déjà retirés par `headersForHop`.
+    if (hop > 0 && options.method === "POST" && options.body !== undefined) {
+      if (originInitial !== null && originInitial !== url.origin) {
+        return {
+          failure: {
+            error:
+              "Redirection interorigine avec un corps POST refusée.",
+            ok: false,
+            status: 302,
+          },
+        };
+      }
+    }
+    originInitial ??= url.origin;
 
     let response: SingleResponse;
     try {

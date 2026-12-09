@@ -6,4 +6,4 @@ import { ThemeContext, PortalScope } from '../internal/theme.js';
 export interface SwitchProps extends ComponentPropsWithoutRef<typeof RSwitch.Root> {
     label: string;
 }
-export function Switch({ label, id, className, ...props }: SwitchProps) { const generated = useId(); const inputId = id ?? generated; return <div className="md-check-row"><RSwitch.Root {...props} id={inputId} className={cx('md-switch', className)}><RSwitch.Thumb className="md-switch-thumb"/></RSwitch.Root><label htmlFor={inputId}>{label}</label></div>; }
+export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch({ label, id, className, ...props }, ref) { const generated = useId(); const inputId = id ?? generated; return <div className="md-check-row"><RSwitch.Root {...props} ref={ref} id={inputId} className={cx('md-switch', className)}><RSwitch.Thumb className="md-switch-thumb"/></RSwitch.Root><label htmlFor={inputId}>{label}</label></div>; });

@@ -33,6 +33,7 @@ import {
 } from "./terminalProfileSecrets.js";
 import { syncTerminalSettings } from "./terminalProfileStore.js";
 import {
+  assertSessionOwnership,
   clearTerminalSessionAuthPrompt,
   createTerminalSession,
   getTerminalBuffer,
@@ -48,6 +49,7 @@ import {
   writeTerminalSession,
 } from "./terminalSessionService.js";
 import {
+  assertSftpOwnership,
   closeTerminalSftpConnection,
   createTerminalSftpDirectory,
   deleteTerminalSftpPath,
@@ -154,33 +156,60 @@ function checkLocalPort(
   });
 }
 
+type ResolvedCwd =
+  | { cwd: string | undefined; ok: true }
+  | { error: string; ok: false };
+
+/**
+ * Résout le répertoire de travail d'une session terminal.
+ *
+ * Le workspace est la frontière : un `cwd` absolu n'y échappe pas. Le chemin
+ * passe donc par `resolveWorkspacePath`, qui applique `isPathInsideRoot` puis
+ * `fs.realpathSync` — un lien symbolique pointant hors de la racine est
+ * refusé comme le serait son chemin réel.
+ */
 function resolveCwdForSender(
   sender: WebContents,
   cwdRaw?: unknown
-): string | undefined {
-  if (typeof cwdRaw !== "string" || !cwdRaw.trim()) {
-    const root = getWorkspaceRootForWebContents(sender);
-    return root && existsSync(root) ? root : undefined;
-  }
+): ResolvedCwd {
   const root = getWorkspaceRootForWebContents(sender);
-  const raw = cwdRaw.trim();
-  try {
-    if (path.isAbsolute(raw)) {
-      if (existsSync(raw)) {
-        const st = statSync(raw);
-        return st.isDirectory() ? raw : path.dirname(raw);
-      }
-    } else if (root) {
-      const full = resolveWorkspacePath(raw, root);
-      if (existsSync(full)) {
-        const st = statSync(full);
-        return st.isDirectory() ? full : path.dirname(full);
-      }
-    }
-  } catch {
-    /* fall through */
+  if (typeof cwdRaw !== "string" || !cwdRaw.trim()) {
+    return { cwd: root && existsSync(root) ? root : undefined, ok: true };
   }
-  return root && existsSync(root) ? root : undefined;
+  const raw = cwdRaw.trim();
+  if (!root) {
+    // Aucun workspace ouvert : il n'y a pas de frontière à franchir, le
+    // terminal autonome conserve donc son répertoire demandé.
+    try {
+      if (!path.isAbsolute(raw) || !existsSync(raw)) {
+        return { cwd: undefined, ok: true };
+      }
+      const st = statSync(raw);
+      return { cwd: st.isDirectory() ? raw : path.dirname(raw), ok: true };
+    } catch {
+      return { cwd: undefined, ok: true };
+    }
+  }
+  let full: string;
+  try {
+    full = resolveWorkspacePath(raw, root);
+  } catch (error) {
+    const escapes =
+      error instanceof Error &&
+      /escapes workspace|symlink/i.test(error.message);
+    return {
+      error: escapes
+        ? "Le répertoire de travail doit rester dans l'espace de travail ouvert."
+        : "Répertoire de travail invalide.",
+      ok: false,
+    };
+  }
+  if (!existsSync(full)) {
+    // Dossier encore inexistant : repli sur la racine, comme avant.
+    return { cwd: root, ok: true };
+  }
+  const st = statSync(full);
+  return { cwd: st.isDirectory() ? full : path.dirname(full), ok: true };
 }
 
 async function ensureTerminalWindowForHostId(
@@ -334,11 +363,17 @@ export function registerTerminalSessionIpc(): void {
         : undefined;
     const title =
       typeof opts.title === "string" ? opts.title.slice(0, 128) : undefined;
+    const resolvedCwd = resolveCwdForSender(event.sender, opts.cwd);
+    if (!resolvedCwd.ok) {
+      return { error: resolvedCwd.error, ok: false as const };
+    }
     const createOpts: TerminalSessionCreateOpts = {
       args,
       cols,
-      cwd: resolveCwdForSender(event.sender, opts.cwd),
+      cwd: resolvedCwd.cwd,
       env,
+      ownerWebContents: event.sender,
+      ownerWebContentsId: event.sender.id,
       passwordAutofill:
         typeof opts.profileId === "string" &&
         (typeof opts.sshAuthMode !== "string" ||
@@ -364,33 +399,59 @@ export function registerTerminalSessionIpc(): void {
     }
   });
 
-  ipcMain.handle("term:sessionWrite", (_event, id: unknown, data: unknown) => {
+  ipcMain.handle("term:sessionWrite", (event, id: unknown, data: unknown) => {
     if (typeof id !== "string" || typeof data !== "string") {
       return { ok: false as const };
     }
-    return { ok: writeTerminalSession(id, data) };
+    try {
+      assertSessionOwnership(id, event.sender.id);
+      return { ok: writeTerminalSession(id, data, event.sender.id) };
+    } catch (e) {
+      return {
+        error: e instanceof Error ? e.message : String(e),
+        ok: false as const,
+      };
+    }
   });
 
   ipcMain.handle(
     "term:sessionRespondToPrompt",
-    (_event, id: unknown, data: unknown) => {
+    (event, id: unknown, data: unknown) => {
       if (typeof id !== "string" || typeof data !== "string") {
         return { ok: false as const };
       }
-      return { ok: respondToTerminalSessionAuthPrompt(id, data) };
+      try {
+        assertSessionOwnership(id, event.sender.id);
+        return {
+          ok: respondToTerminalSessionAuthPrompt(id, data, event.sender.id),
+        };
+      } catch (e) {
+        return {
+          error: e instanceof Error ? e.message : String(e),
+          ok: false as const,
+        };
+      }
     }
   );
 
-  ipcMain.handle("term:sessionClearPrompt", (_event, id: unknown) => {
+  ipcMain.handle("term:sessionClearPrompt", (event, id: unknown) => {
     if (typeof id !== "string") {
       return { ok: false as const };
     }
-    return { ok: clearTerminalSessionAuthPrompt(id) };
+    try {
+      assertSessionOwnership(id, event.sender.id);
+      return { ok: clearTerminalSessionAuthPrompt(id, event.sender.id) };
+    } catch (e) {
+      return {
+        error: e instanceof Error ? e.message : String(e),
+        ok: false as const,
+      };
+    }
   });
 
   ipcMain.handle(
     "term:sessionResize",
-    (_event, id: unknown, cols: unknown, rows: unknown) => {
+    (event, id: unknown, cols: unknown, rows: unknown) => {
       if (
         typeof id !== "string" ||
         typeof cols !== "number" ||
@@ -398,30 +459,54 @@ export function registerTerminalSessionIpc(): void {
       ) {
         return { ok: false as const };
       }
-      return { ok: resizeTerminalSession(id, cols, rows) };
+      try {
+        assertSessionOwnership(id, event.sender.id);
+        return { ok: resizeTerminalSession(id, cols, rows, event.sender.id) };
+      } catch (e) {
+        return {
+          error: e instanceof Error ? e.message : String(e),
+          ok: false as const,
+        };
+      }
     }
   );
 
-  ipcMain.handle("term:sessionKill", (_event, id: unknown) => {
+  ipcMain.handle("term:sessionKill", (event, id: unknown) => {
     if (typeof id !== "string") {
       return { ok: false as const };
     }
-    return { ok: killTerminalSession(id) };
+    try {
+      assertSessionOwnership(id, event.sender.id);
+      return { ok: killTerminalSession(id, event.sender.id) };
+    } catch (e) {
+      return {
+        error: e instanceof Error ? e.message : String(e),
+        ok: false as const,
+      };
+    }
   });
 
   ipcMain.handle(
     "term:sessionRename",
-    (_event, id: unknown, title: unknown) => {
+    (event, id: unknown, title: unknown) => {
       if (typeof id !== "string" || typeof title !== "string") {
         return { ok: false as const };
       }
-      return { ok: renameTerminalSession(id, title) };
+      try {
+        assertSessionOwnership(id, event.sender.id);
+        return { ok: renameTerminalSession(id, title, event.sender.id) };
+      } catch (e) {
+        return {
+          error: e instanceof Error ? e.message : String(e),
+          ok: false as const,
+        };
+      }
     }
   );
 
-  ipcMain.handle("term:sessionList", () => ({
+  ipcMain.handle("term:sessionList", (event) => ({
     ok: true as const,
-    sessions: listTerminalSessions(),
+    sessions: listTerminalSessions(event.sender.id),
   }));
 
   ipcMain.handle("term:settingsSync", (_event, rawSettings: unknown) => {
@@ -644,7 +729,7 @@ export function registerTerminalSessionIpc(): void {
 
   ipcMain.handle(
     "term:sftpConnect",
-    async (_event, rawProfile: unknown, rawOptions: unknown) => {
+    async (event, rawProfile: unknown, rawOptions: unknown) => {
       const profile =
         rawProfile && typeof rawProfile === "object"
           ? (rawProfile as Parameters<typeof openTerminalSftpConnection>[0])
@@ -652,41 +737,63 @@ export function registerTerminalSessionIpc(): void {
       if (!profile) {
         return { error: "invalid-profile", ok: false as const };
       }
-      const options =
-        rawOptions && typeof rawOptions === "object"
-          ? {
-              passwordOverride:
-                typeof (rawOptions as Record<string, unknown>)
-                  .passwordOverride === "string"
-                  ? String(
-                      (rawOptions as Record<string, unknown>).passwordOverride
-                    )
-                  : null,
-            }
-          : undefined;
-      return await openTerminalSftpConnection(profile, options);
+      const passwordOverride =
+        rawOptions &&
+        typeof rawOptions === "object" &&
+        typeof (rawOptions as Record<string, unknown>).passwordOverride ===
+          "string"
+          ? String((rawOptions as Record<string, unknown>).passwordOverride)
+          : null;
+      return await openTerminalSftpConnection(profile, {
+        ownerWebContents: event.sender,
+        ownerWebContentsId: event.sender.id,
+        passwordOverride,
+        workspaceRoot: getWorkspaceRootForWebContents(event.sender),
+      });
     }
   );
 
   ipcMain.handle(
     "term:sftpDisconnect",
-    async (_event, connectionId: unknown) => {
+    async (event, connectionId: unknown) => {
       if (typeof connectionId !== "string") {
         return { ok: false as const };
       }
-      return { ok: await closeTerminalSftpConnection(connectionId) };
+      const workspaceRoot = getWorkspaceRootForWebContents(event.sender);
+      try {
+        assertSftpOwnership(connectionId, event.sender.id, workspaceRoot);
+        return {
+          ok: await closeTerminalSftpConnection(
+            connectionId,
+            event.sender.id,
+            workspaceRoot
+          ),
+        };
+      } catch (error) {
+        return {
+          error: error instanceof Error ? error.message : String(error),
+          ok: false as const,
+        };
+      }
     }
   );
 
   ipcMain.handle(
     "term:sftpList",
-    async (_event, connectionId: unknown, remotePath: unknown) => {
+    async (event, connectionId: unknown, remotePath: unknown) => {
       if (typeof connectionId !== "string" || typeof remotePath !== "string") {
         return { error: "invalid-args", ok: false as const };
       }
+      const workspaceRoot = getWorkspaceRootForWebContents(event.sender);
       try {
+        assertSftpOwnership(connectionId, event.sender.id, workspaceRoot);
         return {
-          entries: await listTerminalSftpDirectory(connectionId, remotePath),
+          entries: await listTerminalSftpDirectory(
+            connectionId,
+            remotePath,
+            event.sender.id,
+            workspaceRoot
+          ),
           ok: true as const,
         };
       } catch (error) {
@@ -700,13 +807,20 @@ export function registerTerminalSessionIpc(): void {
 
   ipcMain.handle(
     "term:sftpStat",
-    async (_event, connectionId: unknown, remotePath: unknown) => {
+    async (event, connectionId: unknown, remotePath: unknown) => {
       if (typeof connectionId !== "string" || typeof remotePath !== "string") {
         return { error: "invalid-args", ok: false as const };
       }
+      const workspaceRoot = getWorkspaceRootForWebContents(event.sender);
       try {
+        assertSftpOwnership(connectionId, event.sender.id, workspaceRoot);
         return {
-          entry: await statTerminalSftpPath(connectionId, remotePath),
+          entry: await statTerminalSftpPath(
+            connectionId,
+            remotePath,
+            event.sender.id,
+            workspaceRoot
+          ),
           ok: true as const,
         };
       } catch (error) {
@@ -720,14 +834,21 @@ export function registerTerminalSessionIpc(): void {
 
   ipcMain.handle(
     "term:sftpRealPath",
-    async (_event, connectionId: unknown, remotePath: unknown) => {
+    async (event, connectionId: unknown, remotePath: unknown) => {
       if (typeof connectionId !== "string" || typeof remotePath !== "string") {
         return { error: "invalid-args", ok: false as const };
       }
+      const workspaceRoot = getWorkspaceRootForWebContents(event.sender);
       try {
+        assertSftpOwnership(connectionId, event.sender.id, workspaceRoot);
         return {
           ok: true as const,
-          path: await resolveTerminalSftpRealPath(connectionId, remotePath),
+          path: await resolveTerminalSftpRealPath(
+            connectionId,
+            remotePath,
+            event.sender.id,
+            workspaceRoot
+          ),
         };
       } catch (error) {
         return {
@@ -740,12 +861,19 @@ export function registerTerminalSessionIpc(): void {
 
   ipcMain.handle(
     "term:sftpMkdir",
-    async (_event, connectionId: unknown, remotePath: unknown) => {
+    async (event, connectionId: unknown, remotePath: unknown) => {
       if (typeof connectionId !== "string" || typeof remotePath !== "string") {
         return { error: "invalid-args", ok: false as const };
       }
+      const workspaceRoot = getWorkspaceRootForWebContents(event.sender);
       try {
-        await createTerminalSftpDirectory(connectionId, remotePath);
+        assertSftpOwnership(connectionId, event.sender.id, workspaceRoot);
+        await createTerminalSftpDirectory(
+          connectionId,
+          remotePath,
+          event.sender.id,
+          workspaceRoot
+        );
         return { ok: true as const };
       } catch (error) {
         return {
@@ -759,7 +887,7 @@ export function registerTerminalSessionIpc(): void {
   ipcMain.handle(
     "term:sftpDelete",
     async (
-      _event,
+      event,
       connectionId: unknown,
       remotePath: unknown,
       recursive: unknown
@@ -767,11 +895,15 @@ export function registerTerminalSessionIpc(): void {
       if (typeof connectionId !== "string" || typeof remotePath !== "string") {
         return { error: "invalid-args", ok: false as const };
       }
+      const workspaceRoot = getWorkspaceRootForWebContents(event.sender);
       try {
+        assertSftpOwnership(connectionId, event.sender.id, workspaceRoot);
         await deleteTerminalSftpPath(
           connectionId,
           remotePath,
-          recursive === true
+          recursive === true,
+          event.sender.id,
+          workspaceRoot
         );
         return { ok: true as const };
       } catch (error) {
@@ -786,7 +918,7 @@ export function registerTerminalSessionIpc(): void {
   ipcMain.handle(
     "term:sftpRename",
     async (
-      _event,
+      event,
       connectionId: unknown,
       fromPath: unknown,
       toPath: unknown
@@ -798,8 +930,16 @@ export function registerTerminalSessionIpc(): void {
       ) {
         return { error: "invalid-args", ok: false as const };
       }
+      const workspaceRoot = getWorkspaceRootForWebContents(event.sender);
       try {
-        await renameTerminalSftpPath(connectionId, fromPath, toPath);
+        assertSftpOwnership(connectionId, event.sender.id, workspaceRoot);
+        await renameTerminalSftpPath(
+          connectionId,
+          fromPath,
+          toPath,
+          event.sender.id,
+          workspaceRoot
+        );
         return { ok: true as const };
       } catch (error) {
         return {
@@ -813,7 +953,7 @@ export function registerTerminalSessionIpc(): void {
   ipcMain.handle(
     "term:sftpUploadFile",
     async (
-      _event,
+      event,
       connectionId: unknown,
       localPath: unknown,
       remotePath: unknown
@@ -825,8 +965,16 @@ export function registerTerminalSessionIpc(): void {
       ) {
         return { error: "invalid-args", ok: false as const };
       }
+      const workspaceRoot = getWorkspaceRootForWebContents(event.sender);
       try {
-        await uploadTerminalSftpFile(connectionId, localPath, remotePath);
+        assertSftpOwnership(connectionId, event.sender.id, workspaceRoot);
+        await uploadTerminalSftpFile(
+          connectionId,
+          localPath,
+          remotePath,
+          event.sender.id,
+          workspaceRoot
+        );
         return { ok: true as const };
       } catch (error) {
         return {
@@ -840,7 +988,7 @@ export function registerTerminalSessionIpc(): void {
   ipcMain.handle(
     "term:sftpUploadDirectory",
     async (
-      _event,
+      event,
       connectionId: unknown,
       localPath: unknown,
       remotePath: unknown
@@ -852,8 +1000,16 @@ export function registerTerminalSessionIpc(): void {
       ) {
         return { error: "invalid-args", ok: false as const };
       }
+      const workspaceRoot = getWorkspaceRootForWebContents(event.sender);
       try {
-        await uploadTerminalSftpDirectory(connectionId, localPath, remotePath);
+        assertSftpOwnership(connectionId, event.sender.id, workspaceRoot);
+        await uploadTerminalSftpDirectory(
+          connectionId,
+          localPath,
+          remotePath,
+          event.sender.id,
+          workspaceRoot
+        );
         return { ok: true as const };
       } catch (error) {
         return {
@@ -867,7 +1023,7 @@ export function registerTerminalSessionIpc(): void {
   ipcMain.handle(
     "term:sftpDownloadFile",
     async (
-      _event,
+      event,
       connectionId: unknown,
       remotePath: unknown,
       localPath: unknown
@@ -879,8 +1035,16 @@ export function registerTerminalSessionIpc(): void {
       ) {
         return { error: "invalid-args", ok: false as const };
       }
+      const workspaceRoot = getWorkspaceRootForWebContents(event.sender);
       try {
-        await downloadTerminalSftpFile(connectionId, remotePath, localPath);
+        assertSftpOwnership(connectionId, event.sender.id, workspaceRoot);
+        await downloadTerminalSftpFile(
+          connectionId,
+          remotePath,
+          localPath,
+          event.sender.id,
+          workspaceRoot
+        );
         return { ok: true as const };
       } catch (error) {
         return {
@@ -894,7 +1058,7 @@ export function registerTerminalSessionIpc(): void {
   ipcMain.handle(
     "term:sftpDownloadDirectory",
     async (
-      _event,
+      event,
       connectionId: unknown,
       remotePath: unknown,
       localPath: unknown
@@ -906,11 +1070,15 @@ export function registerTerminalSessionIpc(): void {
       ) {
         return { error: "invalid-args", ok: false as const };
       }
+      const workspaceRoot = getWorkspaceRootForWebContents(event.sender);
       try {
+        assertSftpOwnership(connectionId, event.sender.id, workspaceRoot);
         await downloadTerminalSftpDirectory(
           connectionId,
           remotePath,
-          localPath
+          localPath,
+          event.sender.id,
+          workspaceRoot
         );
         return { ok: true as const };
       } catch (error) {
@@ -925,7 +1093,7 @@ export function registerTerminalSessionIpc(): void {
   ipcMain.handle(
     "term:sftpEditLocal",
     async (
-      _event,
+      event,
       connectionId: unknown,
       remotePath: unknown,
       mode: unknown
@@ -933,11 +1101,15 @@ export function registerTerminalSessionIpc(): void {
       if (typeof connectionId !== "string" || typeof remotePath !== "string") {
         return { error: "invalid-args", ok: false as const };
       }
+      const workspaceRoot = getWorkspaceRootForWebContents(event.sender);
       try {
+        assertSftpOwnership(connectionId, event.sender.id, workspaceRoot);
         const result = await startTerminalSftpEditSession(
           connectionId,
           remotePath,
-          typeof mode === "number" ? mode : null
+          typeof mode === "number" ? mode : null,
+          event.sender.id,
+          workspaceRoot
         );
         return { ok: true as const, ...result };
       } catch (error) {
@@ -949,25 +1121,42 @@ export function registerTerminalSessionIpc(): void {
     }
   );
 
-  ipcMain.handle("term:sessionInfo", (_event, id: unknown) => {
+  ipcMain.handle("term:sessionInfo", (event, id: unknown) => {
     if (typeof id !== "string") {
       return { ok: false as const };
     }
-    const info = getTerminalSession(id);
-    return info ? { ok: true as const, session: info } : { ok: false as const };
+    try {
+      assertSessionOwnership(id, event.sender.id);
+      const info = getTerminalSession(id, event.sender.id);
+      return info ? { ok: true as const, session: info } : { ok: false as const };
+    } catch (e) {
+      return {
+        error: e instanceof Error ? e.message : String(e),
+        ok: false as const,
+      };
+    }
   });
 
   ipcMain.handle(
     "term:sessionBuffer",
-    (_event, id: unknown, maxBytes?: unknown) => {
+    (event, id: unknown, maxBytes?: unknown) => {
       if (typeof id !== "string") {
         return { ok: false as const };
       }
-      const slice = getTerminalBuffer(
-        id,
-        typeof maxBytes === "number" ? maxBytes : undefined
-      );
-      return slice ? { ok: true as const, slice } : { ok: false as const };
+      try {
+        assertSessionOwnership(id, event.sender.id);
+        const slice = getTerminalBuffer(
+          id,
+          typeof maxBytes === "number" ? maxBytes : undefined,
+          event.sender.id
+        );
+        return slice ? { ok: true as const, slice } : { ok: false as const };
+      } catch (e) {
+        return {
+          error: e instanceof Error ? e.message : String(e),
+          ok: false as const,
+        };
+      }
     }
   );
 
@@ -975,15 +1164,31 @@ export function registerTerminalSessionIpc(): void {
     if (typeof id !== "string") {
       return { ok: false as const };
     }
-    const slice = subscribeToSession(id, event.sender);
-    return slice ? { ok: true as const, slice } : { ok: false as const };
+    try {
+      assertSessionOwnership(id, event.sender.id);
+      const slice = subscribeToSession(id, event.sender);
+      return slice ? { ok: true as const, slice } : { ok: false as const };
+    } catch (e) {
+      return {
+        error: e instanceof Error ? e.message : String(e),
+        ok: false as const,
+      };
+    }
   });
 
   ipcMain.handle("term:sessionUnsubscribe", (event, id: unknown) => {
     if (typeof id !== "string") {
       return { ok: false as const };
     }
-    unsubscribeFromSession(id, event.sender);
-    return { ok: true as const };
+    try {
+      assertSessionOwnership(id, event.sender.id);
+      unsubscribeFromSession(id, event.sender);
+      return { ok: true as const };
+    } catch (e) {
+      return {
+        error: e instanceof Error ? e.message : String(e),
+        ok: false as const,
+      };
+    }
   });
 }

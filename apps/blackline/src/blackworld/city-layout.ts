@@ -52,7 +52,12 @@ export type TreeKind =
   | 'birch'
   | 'cypress'
   | 'fern'
-  | 'reed';
+  | 'reed'
+  | 'maple'
+  | 'giant_spruce'
+  | 'berry_bush'
+  | 'flowering_bush'
+  | 'mossy_stump';
 
 export interface TreePlacement {
   x: number;

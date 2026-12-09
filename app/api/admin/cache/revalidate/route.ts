@@ -1,6 +1,7 @@
 import { revalidateTag } from "next/cache";
 import { z } from "zod";
 import { errorResponse } from "@/lib/api/error-response";
+import { isAdminUser } from "@/lib/auth/admin-policy";
 import { getMaiUserStrict } from "@/lib/auth/session";
 import { verifyCronAuth } from "@/lib/security/timing";
 
@@ -19,25 +20,19 @@ const revalidateBodySchema = z.object({
   tags: z.array(z.enum(ALLOWED_CACHE_TAGS)).min(1).max(10).optional(),
 });
 
-function isAdminEmail(email?: string | null): boolean {
-  if (!email) return false;
-  const raw = process.env.MAI_ADMIN_EMAILS || process.env.ADMIN_EMAILS || "";
-  const admins = raw
-    .split(",")
-    .map((entry) => entry.trim().toLowerCase())
-    .filter(Boolean);
-  return admins.includes(email.trim().toLowerCase());
-}
-
 async function isAuthorized(request: Request): Promise<boolean> {
   // 1. Secret CRON / automatisation vérifié sans réveiller Postgres.
   if (process.env.CRON_SECRET && verifyCronAuth(request)) {
     return true;
   }
 
-  // 2. Fallback admin humain authentifié en mode strict.
+  // 2. Fallback admin humain authentifié en mode strict. Décision unique
+  // (rôle `admin` en base ou allowlist fail-closed), comme le support.
   const user = await getMaiUserStrict();
-  return Boolean(user && isAdminEmail(user.email));
+  if (!user) return false;
+  // Même identité canonique que `requireUser` : l'ID, à défaut l'adresse.
+  const userId = user.id || user.email;
+  return isAdminUser({ email: user.email, userId });
 }
 
 export async function POST(request: Request) {

@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -27,15 +26,11 @@ var import_jsx_runtime = require("react/jsx-runtime");
 var import_react = require("react");
 var import_radix_ui = require("radix-ui");
 var import_utils = require("../internal/utils.cjs");
-function Switch({ label, id, className, ...props }) {
+const Switch = (0, import_react.forwardRef)(function Switch2({ label, id, className, ...props }, ref) {
   const generated = (0, import_react.useId)();
   const inputId = id ?? generated;
   return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "md-check-row", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Switch.Root, { ...props, id: inputId, className: (0, import_utils.cx)("md-switch", className), children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Switch.Thumb, { className: "md-switch-thumb" }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Switch.Root, { ...props, ref, id: inputId, className: (0, import_utils.cx)("md-switch", className), children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Switch.Thumb, { className: "md-switch-thumb" }) }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", { htmlFor: inputId, children: label })
   ] });
-}
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Switch
 });

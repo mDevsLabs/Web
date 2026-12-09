@@ -62,18 +62,21 @@ class RealtimeClient {
   /**
    * Ouvre (ou réutilise) la connexion SSE. Idempotent.
    */
-  start(token: string) {
+  start(sessionKey = "cookie-session") {
+    // `sessionKey` n'est PAS un secret : il ne sert qu'à identifier la session
+    // locale pour éviter de rouvrir un flux déjà connecté. L'identité réelle
+    // voyage dans le cookie httpOnly (`withCredentials`).
     if (
-      !token ||
+      !sessionKey ||
       typeof window === "undefined" ||
       typeof EventSource === "undefined"
     )
       return;
-    if (this.es && this.currentToken === token) return;
+    if (this.es && this.currentToken === sessionKey) return;
     if (this.es || this.reconnectTimer) {
       this.pause();
     }
-    this.currentToken = token;
+    this.currentToken = sessionKey;
     this.manuallyStopped = false;
     this.reconnectDelay = 1000;
     this.attachVisibilityListener();

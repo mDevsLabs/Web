@@ -11,6 +11,10 @@ import {
   formatUserFacingAiError,
   MAI_SERVER_DIFFICULTIES_MESSAGE,
 } from "@/lib/ai/server-error-message";
+import {
+  buildMessageToolAnchorId,
+  isToolMessagePart,
+} from "@/lib/ai/tools/display";
 import { mcpHashedToolLabel } from "@/lib/mcp/provider-tool-label";
 import type {
   ChatMessage,
@@ -81,7 +85,27 @@ type MessagePartItemProps = {
   submitUserInputAnswer?: AgentUserInputSubmit;
 };
 
-export function MessagePartItem({
+export function MessagePartItem(props: MessagePartItemProps) {
+  const rendered = renderMessagePart(props);
+  if (!rendered) {
+    return null;
+  }
+  if (!isToolMessagePart(props.part)) {
+    return rendered;
+  }
+  const anchorId = buildMessageToolAnchorId(props.message.id, props.index);
+  return (
+    <div
+      className="w-full scroll-mt-6 rounded-2xl transition-shadow"
+      data-tool-anchor={anchorId}
+      id={anchorId}
+    >
+      {rendered}
+    </div>
+  );
+}
+
+function renderMessagePart({
   chatId,
   part,
   index,
@@ -107,7 +131,7 @@ export function MessagePartItem({
       const hasStartedGeneratingAnswer = messageParts.some(
         (p) =>
           (p.type === "text" && p.text?.trim().length > 0) ||
-          (typeof p.type === "string" && p.type.startsWith("tool-"))
+          isToolMessagePart(p)
       );
       const isReasoningStreaming = Boolean(
         isLoading &&
@@ -274,7 +298,7 @@ export function MessagePartItem({
     if (part.output && "error" in part.output) {
       return (
         <div
-          className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-500 dark:bg-red-950/50"
+          className="rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive"
           key={toolCallId}
         >
           Erreur lors de la création du document: {String(part.output.error)}
@@ -297,7 +321,7 @@ export function MessagePartItem({
     if (part.output && "error" in part.output) {
       return (
         <div
-          className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-500 dark:bg-red-950/50"
+          className="rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive"
           key={toolCallId}
         >
           Erreur lors de la mise à jour du document: {String(part.output.error)}
@@ -322,7 +346,7 @@ export function MessagePartItem({
     if (state === "output-available" && part.output && "error" in part.output) {
       return (
         <div
-          className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-500 dark:bg-red-950/50"
+          className="rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive"
           key={toolCallId}
         >
           Erreur lors de la modification du document:{" "}
@@ -427,10 +451,10 @@ export function MessagePartItem({
 
   if ((type as string) === "tool-generate_image") {
     const toolPart = part as unknown as GenericToolPart;
-    const { toolCallId } = toolPart;
+    const { toolCallId, state } = toolPart;
     const output = sortieDe(unwrapAgentToolOutput(toolPart.output));
     if (
-      toolPart.state === "output-available" &&
+      state === "output-available" &&
       output &&
       !output.error &&
       output.image_url
@@ -443,31 +467,50 @@ export function MessagePartItem({
         />
       );
     }
-    if (toolPart.state === "output-available" && output?.error) {
-      return (
-        <div
-          className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-400"
-          key={toolCallId ?? key}
-        >
-          Erreur génération image: {String(output.error)}
-        </div>
-      );
-    }
-    return null;
+    const isError = state === "output-error" || Boolean(output?.error);
+    const headerState = isError ? "output-error" : state;
+    return (
+      <Tool
+        className="w-[min(100%,450px)]"
+        defaultOpen={true}
+        key={toolCallId ?? key}
+      >
+        <ToolHeader state={headerState} type={type as never} />
+        <ToolContent>
+          {(headerState === "input-available" ||
+            headerState === "input-streaming" ||
+            headerState === "approval-requested") && (
+            <ToolInput input={toolPart.input} />
+          )}
+          {isError && (
+            <ToolOutput
+              errorText={
+                toolPart.errorText ||
+                (output?.error
+                  ? String(output.error)
+                  : "Erreur lors de la génération d'image.")
+              }
+              output={undefined}
+            />
+          )}
+        </ToolContent>
+      </Tool>
+    );
   }
 
   if ((type as string) === "tool-generate_audio") {
     const toolPart = part as unknown as GenericToolPart;
+    const { toolCallId, state } = toolPart;
     const output = sortieDe(unwrapAgentToolOutput(toolPart.output));
     if (
-      toolPart.state === "output-available" &&
+      state === "output-available" &&
       output &&
       !output.error &&
       output.audio_url
     ) {
       return (
         <AgentAudioToolResult
-          key={toolPart.toolCallId ?? key}
+          key={toolCallId ?? key}
           output={
             output as {
               audio_url?: string;
@@ -480,17 +523,35 @@ export function MessagePartItem({
         />
       );
     }
-    if (toolPart.state === "output-available" && output?.error) {
-      return (
-        <div
-          className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-400"
-          key={toolPart.toolCallId ?? key}
-        >
-          Erreur synthèse vocale: {String(output.error)}
-        </div>
-      );
-    }
-    return null;
+    const isError = state === "output-error" || Boolean(output?.error);
+    const headerState = isError ? "output-error" : state;
+    return (
+      <Tool
+        className="w-[min(100%,450px)]"
+        defaultOpen={true}
+        key={toolCallId ?? key}
+      >
+        <ToolHeader state={headerState} type={type as never} />
+        <ToolContent>
+          {(headerState === "input-available" ||
+            headerState === "input-streaming" ||
+            headerState === "approval-requested") && (
+            <ToolInput input={toolPart.input} />
+          )}
+          {isError && (
+            <ToolOutput
+              errorText={
+                toolPart.errorText ||
+                (output?.error
+                  ? String(output.error)
+                  : "Erreur lors de la synthèse vocale.")
+              }
+              output={undefined}
+            />
+          )}
+        </ToolContent>
+      </Tool>
+    );
   }
 
   if (type === "tool-imageGenerate") {
@@ -499,7 +560,7 @@ export function MessagePartItem({
       if ("error" in part.output) {
         return (
           <div
-            className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600"
+            className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive"
             key={toolCallId}
           >
             Erreur génération image: {String(part.output.error)}
@@ -538,7 +599,7 @@ export function MessagePartItem({
       if ("error" in part.output) {
         return (
           <div
-            className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600"
+            className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive"
             key={toolCallId}
           >
             Erreur synthèse vocale: {String(part.output.error)}
@@ -554,7 +615,7 @@ export function MessagePartItem({
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="flex size-7 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                <span className="flex size-7 items-center justify-center rounded-lg bg-muted text-foreground ring-1 ring-border/60">
                   <MicIcon className="size-4" />
                 </span>
                 <span className="font-semibold text-[13px] text-foreground">
@@ -624,7 +685,7 @@ export function MessagePartItem({
     if (state === "output-available" && part.output && "error" in part.output) {
       return (
         <div
-          className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600"
+          className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive"
           key={toolCallId}
         >
           Erreur code: {String(sortieDe(part.output).error)}
@@ -655,7 +716,7 @@ export function MessagePartItem({
       if (typeof output === "object" && output !== null && "error" in output) {
         return (
           <div
-            className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm text-red-600 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-400"
+            className="rounded-xl border border-destructive/30 bg-destructive/10 p-3.5 text-sm text-destructive"
             key={toolCallId}
           >
             Recherche Web: {String((output as { error: unknown }).error)}
@@ -702,12 +763,12 @@ export function MessagePartItem({
 
     return (
       <div
-        className="w-[min(100%,480px)] overflow-hidden rounded-2xl border border-sky-500/30 bg-card shadow-xs backdrop-blur-xs transition"
+        className="w-[min(100%,480px)] overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs backdrop-blur-xs transition"
         key={toolCallId || key}
       >
-        <div className="flex items-center justify-between gap-2 border-b border-sky-500/20 bg-sky-500/10 px-3.5 py-2.5">
+        <div className="flex items-center justify-between gap-2 border-b border-border/50 bg-muted/35 px-3.5 py-2.5">
           <div className="flex items-center gap-2">
-            <span className="flex size-7 items-center justify-center rounded-lg bg-sky-500/20 text-sky-600 dark:text-sky-400">
+            <span className="flex size-7 items-center justify-center rounded-lg bg-muted text-foreground ring-1 ring-border/60">
               <BrainIcon className="size-4" />
             </span>
             <span className="font-semibold text-[13px] text-foreground">
@@ -722,10 +783,10 @@ export function MessagePartItem({
             className={cn(
               "rounded-full px-2 py-0.5 text-[10.5px] font-semibold",
               isError
-                ? "bg-red-500/15 text-red-600 dark:text-red-400"
+                ? "bg-destructive/15 text-destructive"
                 : isAvailable
-                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-                  : "bg-sky-500/20 text-sky-600 dark:text-sky-400 animate-pulse"
+                  ? "bg-success/15 text-success"
+                  : "bg-info/15 text-info animate-pulse"
             )}
           >
             {isError ? "Erreur" : isAvailable ? "Enregistré" : "En cours..."}
@@ -779,7 +840,7 @@ export function MessagePartItem({
             </div>
           )}
           {isError && (
-            <div className="text-red-500 text-xs mt-1">
+            <div className="text-destructive text-xs mt-1">
               {String(
                 output?.error ||
                   "Une erreur est survenue lors de l'opération de mémoire."
@@ -820,16 +881,16 @@ export function MessagePartItem({
 
     return (
       <div
-        className="w-[min(100%,480px)] overflow-hidden rounded-2xl border border-purple-500/30 bg-card shadow-xs backdrop-blur-xs transition"
+        className="w-[min(100%,480px)] overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs backdrop-blur-xs transition"
         key={toolCallId || key}
       >
-        <div className="flex items-center justify-between gap-2 border-b border-purple-500/20 bg-purple-500/10 px-3.5 py-2.5">
+        <div className="flex items-center justify-between gap-2 border-b border-border/50 bg-muted/35 px-3.5 py-2.5">
           <div className="flex items-center gap-2">
-            <span className="flex size-7 items-center justify-center rounded-lg bg-purple-500/20 text-purple-600 dark:text-purple-400">
+            <span className="flex size-7 items-center justify-center rounded-lg bg-muted text-foreground ring-1 ring-border/60">
               <CpuIcon className="size-4" />
             </span>
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-[10.5px] bg-purple-500/15 text-purple-700 dark:text-purple-300 px-1.5 py-0.5 rounded uppercase tracking-wider">
+              <span className="font-bold text-[10.5px] bg-muted text-foreground border border-border/50 px-1.5 py-0.5 rounded uppercase tracking-wider">
                 {serverName}
               </span>
               <span className="font-semibold text-[13px] text-foreground">
@@ -841,10 +902,10 @@ export function MessagePartItem({
             className={cn(
               "rounded-full px-2 py-0.5 text-[10.5px] font-semibold",
               isError
-                ? "bg-red-500/15 text-red-600"
+                ? "bg-destructive/15 text-destructive"
                 : isAvailable
-                  ? "bg-emerald-500/15 text-emerald-600"
-                  : "bg-purple-500/20 text-purple-600 animate-pulse"
+                  ? "bg-success/15 text-success"
+                  : "bg-info/15 text-info animate-pulse"
             )}
           >
             {isError ? "Erreur" : isAvailable ? "Terminé" : "Exécution..."}
@@ -874,7 +935,7 @@ export function MessagePartItem({
             </div>
           )}
           {isError && (
-            <div className="rounded-lg bg-red-500/10 border border-red-500/20 p-2 text-red-600 text-xs">
+            <div className="rounded-lg bg-destructive/10 border border-destructive/25 p-2 text-destructive text-xs">
               {String(
                 output?.error ?? "Erreur lors de l'exécution de l'outil MCP."
               )}

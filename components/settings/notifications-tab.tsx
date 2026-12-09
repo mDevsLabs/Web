@@ -13,6 +13,8 @@ import { toast } from "sonner";
 import useSWR from "swr";
 import { reopenNotificationPrompt } from "@/components/chat/notification-permission-gate";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { useAutosavePreference } from "@/hooks/use-autosave-preference";
 import {
   readVibeNotificationPreferences,
@@ -378,8 +380,11 @@ export function NotificationsTab() {
         )}
 
         {/* Toggle global — ne concerne QUE mAI */}
-        <label className="flex items-center justify-between gap-3 p-3 rounded-xl border border-border/50 bg-muted/20 cursor-pointer">
-          <div className="flex flex-col">
+        <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-border/50 bg-muted/20">
+          <Label
+            className="flex flex-col flex-1 items-start cursor-pointer font-normal"
+            htmlFor="notif-global-switch"
+          >
             <span className="text-sm font-semibold text-foreground">
               Activer les notifications mAI
             </span>
@@ -388,12 +393,11 @@ export function NotificationsTab() {
               actualités mAI sont activées par défaut. Les notifications de Vibe
               se règlent plus bas.
             </span>
-          </div>
-          <input
+          </Label>
+          <Switch
             checked={notifEnabled}
-            className="size-5 shrink-0 accent-primary"
-            onChange={(e) => {
-              const v = e.target.checked;
+            id="notif-global-switch"
+            onCheckedChange={(v) => {
               const precedente = notifEnabled;
               setNotifEnabled(v);
               if (v) {
@@ -412,9 +416,8 @@ export function NotificationsTab() {
                 handleRequestNotificationPermission();
               }
             }}
-            type="checkbox"
           />
-        </label>
+        </div>
 
         {/* ══════════════════════════════════════════════════════════════ */}
         {/* GROUPE mAI */}
@@ -488,26 +491,28 @@ export function NotificationsTab() {
               label: "Alerte de quota",
             },
           ].map((item) => (
-            <label
-              className="flex items-center justify-between p-2.5 rounded-xl bg-muted/20 border border-border/30 cursor-pointer"
+            <div
+              className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-muted/20 border border-border/30"
               key={item.key}
             >
-              <div className="flex flex-col pr-3">
+              <Label
+                className="flex flex-col flex-1 pr-3 items-start cursor-pointer font-normal"
+                htmlFor={`notif-mai-${item.key}`}
+              >
                 <span className="text-sm font-medium text-foreground">
                   {item.label}
                 </span>
                 <span className="text-xs text-muted-foreground">
                   {item.desc}
                 </span>
-              </div>
-              <input
+              </Label>
+              <Switch
                 checked={maiPrefs[item.key]}
-                className="size-4 shrink-0 accent-primary"
                 disabled={!notifEnabled}
-                onChange={(e) => basculerMai(item.key, e.target.checked)}
-                type="checkbox"
+                id={`notif-mai-${item.key}`}
+                onCheckedChange={(checked) => basculerMai(item.key, checked)}
               />
-            </label>
+            </div>
           ))}
         </div>
 
@@ -546,25 +551,27 @@ export function NotificationsTab() {
               label: "Messages privés",
             },
           ].map((item) => (
-            <label
-              className="flex items-center justify-between p-2.5 rounded-xl bg-muted/20 border border-border/30 cursor-pointer"
+            <div
+              className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-muted/20 border border-border/30"
               key={item.key}
             >
-              <div className="flex flex-col pr-3">
+              <Label
+                className="flex flex-col flex-1 pr-3 items-start cursor-pointer font-normal"
+                htmlFor={`notif-vibe-${item.key}`}
+              >
                 <span className="text-sm font-medium text-foreground">
                   {item.label}
                 </span>
                 <span className="text-xs text-muted-foreground">
                   {item.desc}
                 </span>
-              </div>
-              <input
+              </Label>
+              <Switch
                 checked={vibePrefs[item.key]}
-                className="size-4 shrink-0 accent-primary"
-                onChange={(e) => basculerVibe(item.key, e.target.checked)}
-                type="checkbox"
+                id={`notif-vibe-${item.key}`}
+                onCheckedChange={(checked) => basculerVibe(item.key, checked)}
               />
-            </label>
+            </div>
           ))}
           <p className="text-[11px] text-muted-foreground">
             Le retour haptique et les animations Vibe restent dans les{" "}

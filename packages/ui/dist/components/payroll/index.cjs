@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(payroll_exports, require("./payroll-timeline.cjs"), module.exports);
 __reExport(payroll_exports, require("./payroll-stats.cjs"), module.exports);
 __reExport(payroll_exports, require("./payroll-empty-state.cjs"), module.exports);
 __reExport(payroll_exports, require("./payroll-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./payroll-overview.cjs"),
-  ...require("./payroll-card.cjs"),
-  ...require("./payroll-list.cjs"),
-  ...require("./payroll-table.cjs"),
-  ...require("./payroll-form.cjs"),
-  ...require("./payroll-filters.cjs"),
-  ...require("./payroll-timeline.cjs"),
-  ...require("./payroll-stats.cjs"),
-  ...require("./payroll-empty-state.cjs"),
-  ...require("./payroll-settings.cjs")
-});

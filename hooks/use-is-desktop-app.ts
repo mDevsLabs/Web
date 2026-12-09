@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 export interface MaiDesktopBridge {
+  applyWebUpdate?: () => Promise<{ error?: string; success: boolean }>;
   getCoderStatus?: () => Promise<{
     installed?: boolean;
     running?: boolean;
@@ -11,13 +12,26 @@ export interface MaiDesktopBridge {
     /** Renseigné quand le payload embarqué est incomplet ou incohérent. */
     error?: string;
   }>;
+  getUpdateState?: () => Promise<{
+    appUpdate?: { version?: string } | null;
+    webPending?: boolean;
+  }>;
   hasCoder?: boolean;
   isElectron?: boolean;
+  onUpdateAvailable?: (
+    callback: (payload?: { version?: string } | null) => void
+  ) => () => void;
+  onWebUpdate?: (
+    callback: (payload?: { pending?: boolean }) => void
+  ) => () => void;
+  openAbout?: () => Promise<void>;
   openCli?: () => Promise<{ success: boolean; error?: string }>;
   openCoder?: (opts?: {
     workspacePath?: string;
   }) => Promise<{ success: boolean; error?: string }>;
   platform?: string;
+  quit?: () => void;
+  retryConnection?: () => Promise<{ success: boolean }>;
   version?: string;
 }
 

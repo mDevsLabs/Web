@@ -1,4 +1,3 @@
-"use client";
 export * from "./types.js";
 export * from "./hotel-room-overview.js";
 export * from "./hotel-room-card.js";

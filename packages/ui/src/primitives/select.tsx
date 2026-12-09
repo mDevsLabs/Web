@@ -10,5 +10,6 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
         disabled?: boolean;
     }[];
     placeholder?: string;
+    invalid?: boolean;
 }
-export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select({ options, placeholder, className, ...props }, ref) { return <select {...props} ref={ref} className={cx('md-input md-select', className)}>{placeholder && <option value="">{placeholder}</option>}{options.map(o => <option key={o.value} value={o.value} disabled={o.disabled}>{o.label}</option>)}</select>; });
+export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select({ options, placeholder, invalid, className, ...props }, ref) { return <select {...props} ref={ref} aria-invalid={props['aria-invalid'] ?? (invalid || undefined)} className={cx('md-input md-select', className)}>{placeholder && <option value="">{placeholder}</option>}{options.map(o => <option key={o.value} value={o.value} disabled={o.disabled}>{o.label}</option>)}</select>; });

@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(storage_bucket_exports, require("./storage-bucket-timeline.cjs"), mod
 __reExport(storage_bucket_exports, require("./storage-bucket-stats.cjs"), module.exports);
 __reExport(storage_bucket_exports, require("./storage-bucket-empty-state.cjs"), module.exports);
 __reExport(storage_bucket_exports, require("./storage-bucket-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./storage-bucket-overview.cjs"),
-  ...require("./storage-bucket-card.cjs"),
-  ...require("./storage-bucket-list.cjs"),
-  ...require("./storage-bucket-table.cjs"),
-  ...require("./storage-bucket-form.cjs"),
-  ...require("./storage-bucket-filters.cjs"),
-  ...require("./storage-bucket-timeline.cjs"),
-  ...require("./storage-bucket-stats.cjs"),
-  ...require("./storage-bucket-empty-state.cjs"),
-  ...require("./storage-bucket-settings.cjs")
-});

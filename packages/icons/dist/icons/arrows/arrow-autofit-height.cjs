@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -22,9 +21,5 @@ __export(arrow_autofit_height_exports, {
   ArrowAutofitHeightIcon: () => ArrowAutofitHeightIcon
 });
 module.exports = __toCommonJS(arrow_autofit_height_exports);
-var import_create_icon = require("../../create-icon.js");
+var import_create_icon = require("../../create-icon.cjs");
 const ArrowAutofitHeightIcon = /* @__PURE__ */ (0, import_create_icon.createIcon)("ArrowAutofitHeightIcon", [["path", { "d": "M12 20h-6a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h6" }], ["path", { "d": "M18 14v7" }], ["path", { "d": "M18 3v7" }], ["path", { "d": "M15 18l3 3l3 -3" }], ["path", { "d": "M15 6l3 -3l3 3" }]]);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ArrowAutofitHeightIcon
-});

@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
+  collectCitedSourceIndices,
   collectSummarySources,
   createThinkSplitter,
   formatSummarySourceCitations,
   mergeStreamText,
+  mergeSummarySources,
   readSummaryStream,
   type SummarySource,
   type SummaryStreamEvent,
+  selectSummarySources,
   stripThinkTags,
 } from "@/lib/search/summary-stream";
 
@@ -57,6 +60,81 @@ describe("sources de la synthèse mAI Search", () => {
       true
     );
     expect(sources.every((source) => source.url.startsWith("http"))).toBe(true);
+  });
+
+  it("réserve des places à chaque origine au lieu des huit premiers résultats", () => {
+    const web: SummarySource[] = Array.from({ length: 6 }, (_, index) => ({
+      domain: `web${index}.fr`,
+      id: `w${index}`,
+      origin: "web",
+      title: `Web ${index}`,
+      type: "web",
+      url: `https://web${index}.fr/article`,
+    }));
+    const wikipedia: SummarySource = {
+      domain: "fr.wikipedia.org",
+      id: "wiki",
+      origin: "wikipedia",
+      title: "Wikipédia",
+      type: "web",
+      url: "https://fr.wikipedia.org/wiki/Sujet",
+    };
+    const github: SummarySource = {
+      domain: "github.com",
+      id: "gh",
+      origin: "github",
+      title: "Dépôt",
+      type: "github",
+      url: "https://github.com/owner/repo",
+    };
+    const arxiv: SummarySource = {
+      domain: "arxiv.org",
+      id: "arxiv",
+      origin: "arxiv",
+      title: "Préprint",
+      type: "arxiv",
+      url: "https://arxiv.org/abs/2401.12345",
+    };
+
+    const selected = selectSummarySources([...web, wikipedia, github, arxiv]);
+    expect(selected).toHaveLength(8);
+    expect(new Set(selected.map((source) => source.origin))).toEqual(
+      new Set(["web", "wikipedia", "github", "arxiv"])
+    );
+    expect(selected).toContainEqual(wikipedia);
+    expect(selected).toContainEqual(github);
+    expect(selected).toContainEqual(arxiv);
+  });
+
+  it("ajoute des sources sans renuméroter la sélection initiale", () => {
+    const initial = Array.from({ length: 3 }, (_, index) => ({
+      domain: `initial${index}.fr`,
+      id: `i${index}`,
+      title: `Initial ${index}`,
+      type: "web" as const,
+      url: `https://initial${index}.fr/a`,
+    }));
+    const extra = [
+      ...initial,
+      {
+        domain: "outil.fr",
+        id: "outil",
+        title: "Outil",
+        type: "web" as const,
+        url: "https://outil.fr/x",
+      },
+    ];
+    const merged = mergeSummarySources(initial, extra);
+    expect(merged.slice(0, initial.length)).toEqual(initial);
+    expect(merged).toHaveLength(4);
+    expect(merged.at(-1)?.url).toBe("https://outil.fr/x");
+  });
+
+  it("détecte les indices cités dans le texte, singuliers et pluriels", () => {
+    const cited = collectCitedSourceIndices(
+      "Comme le montre [Source 2], et [Sources 1 à 3], puis [Source 4, Source 5]."
+    );
+    expect([...cited].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5]);
   });
 
   it("lit un flux SSE fragmenté et ignore une ligne illisible", async () => {
@@ -143,7 +221,7 @@ describe("séparation réflexion / réponse", () => {
         sources
       )
     ).toBe(
-      "Le scrutin approche ([Élection présidentielle française de 2027](https://fr.wikipedia.org/wiki/Presidentielle_2027)) et les dates sont connues ([Élection présidentielle française de 2027](https://fr.wikipedia.org/wiki/Presidentielle_2027), [Calendrier électoral](https://www.vie-publique.fr/calendrier)). Synthèse globale ([Élection présidentielle française de 2027](https://fr.wikipedia.org/wiki/Presidentielle_2027), [Calendrier électoral](https://www.vie-publique.fr/calendrier), [Analyse politique](https://www.lemonde.fr/analyse))."
+      "Le scrutin approche ([1 · Élection présidentielle française de 2027](https://fr.wikipedia.org/wiki/Presidentielle_2027)) et les dates sont connues ([1 · Élection présidentielle française de 2027](https://fr.wikipedia.org/wiki/Presidentielle_2027), [2 · Calendrier électoral](https://www.vie-publique.fr/calendrier)). Synthèse globale ([1 · Élection présidentielle française de 2027](https://fr.wikipedia.org/wiki/Presidentielle_2027), [2 · Calendrier électoral](https://www.vie-publique.fr/calendrier), [3 · Analyse politique](https://www.lemonde.fr/analyse))."
     );
   });
 });

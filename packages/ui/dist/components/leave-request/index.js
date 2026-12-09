@@ -1,4 +1,3 @@
-"use client";
 export * from "./types.js";
 export * from "./leave-request-overview.js";
 export * from "./leave-request-card.js";

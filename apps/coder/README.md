@@ -47,6 +47,15 @@ avec `pnpm --dir apps/coder`.
 Types, tests et bundles sont vérifiés par le job `coder-check` de
 [`.github/workflows/build.yml`](../../.github/workflows/build.yml).
 
+## Signature des mises à jour Windows (Authenticode)
+
+`package.json` active `"verifyUpdateCodeSignature": true` et déclare
+`"publisherName": ["mDevsLabs"]` sous `build.win` pour que `electron-updater`
+refuse en mode *fail-closed* tout installateur Windows non signé ou signé par un
+éditeur tiers. En CI, le certificat Authenticode est injecté hors dépôt via les
+secrets d'environnement (`WIN_CSC_LINK` / `CSC_LINK` et `WIN_CSC_KEY_PASSWORD` /
+`CSC_KEY_PASSWORD`) sans jamais commettre de clé privée dans le dépôt.
+
 ## Relation avec la plateforme mAI
 
 Coder joint le même backend Hono que l'hôte : `main-src/maiApiBase.ts` résout

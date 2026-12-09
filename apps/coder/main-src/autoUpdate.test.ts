@@ -1,5 +1,6 @@
+import { EventEmitter } from "node:events";
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 describe("AutoUpdate Settings Configuration", () => {
   describe("ShellSettings type structure", () => {
@@ -241,6 +242,14 @@ describe("AutoUpdate Settings Configuration", () => {
       expect(real.build.publish.repo).toBe("Web");
     });
 
+    it("active la vérification de signature Authenticode Windows et déclare publisherName", () => {
+      const real = JSON.parse(
+        readFileSync(new URL("../package.json", import.meta.url), "utf8")
+      );
+      expect(real.build.win.verifyUpdateCodeSignature).toBe(true);
+      expect(real.build.win.publisherName).toEqual(["mDevsLabs"]);
+    });
+
     it("should have differential package enabled for NSIS", () => {
       const packageConfig = {
         build: {
@@ -251,6 +260,74 @@ describe("AutoUpdate Settings Configuration", () => {
       };
 
       expect(packageConfig.build.nsis.differentialPackage).toBe(true);
+    });
+  });
+
+  describe("Fail-closed signature verification", () => {
+    it("passe en erreur, désactive autoInstallOnAppQuit et refuse quitAndInstall si la signature échoue", async () => {
+      vi.resetModules();
+
+      const fakeUpdater = Object.assign(new EventEmitter(), {
+        allowPrerelease: false,
+        autoDownload: false,
+        autoInstallOnAppQuit: true,
+        checkForUpdates: vi.fn(async () => {
+          fakeUpdater.emit("update-available", { version: "1.0.0" });
+        }),
+        disableDifferentialDownload: false,
+        downloadUpdate: vi.fn(async () => {
+          const err = Object.assign(
+            new Error(
+              "New version 1.0.0 is not signed by the application owner"
+            ),
+            { code: "ERR_UPDATER_INVALID_SIGNATURE" }
+          );
+          fakeUpdater.emit("error", err);
+          throw err;
+        }),
+        quitAndInstall: vi.fn(),
+        setFeedURL: vi.fn(),
+      });
+
+      vi.doMock("electron", () => ({
+        app: {
+          getPath: () => "/tmp",
+        },
+        shell: {
+          openExternal: vi.fn(),
+          openPath: vi.fn(),
+          showItemInFolder: vi.fn(),
+        },
+      }));
+      vi.doMock("electron-updater", () => ({
+        autoUpdater: fakeUpdater,
+      }));
+      vi.doMock("./buildInfo.js", () => ({
+        MAI_BUILD_SHA: "",
+        MAI_BUILD_TIME: 0,
+        MAI_RELEASES_API: "https://api.github.com/repos/mDevsLabs/Web/releases",
+        MAI_RELEASES_URL: "https://github.com/mDevsLabs/Web/releases",
+      }));
+      vi.doMock("./settingsStore.js", () => ({
+        getSettings: () => ({
+          autoUpdate: { allowDifferential: true, enabled: true },
+        }),
+      }));
+
+      const mod = await import("./autoUpdate.js");
+      await mod.checkForUpdates();
+      expect(mod.getStatus().state).toBe("available");
+
+      await expect(mod.downloadUpdate()).rejects.toThrow(
+        "not signed by the application owner"
+      );
+      expect(fakeUpdater.autoInstallOnAppQuit).toBe(false);
+      expect(mod.getStatus()).toEqual({
+        message: "New version 1.0.0 is not signed by the application owner",
+        state: "error",
+      });
+      expect(() => mod.quitAndInstall()).toThrow("Update not downloaded yet");
+      expect(fakeUpdater.quitAndInstall).not.toHaveBeenCalled();
     });
   });
 });

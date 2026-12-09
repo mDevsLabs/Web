@@ -1,5 +1,9 @@
 import { tool } from "ai";
 import { z } from "zod";
+import {
+  parseArxivAtom,
+  parseArxivTotalResults,
+} from "@/lib/search/arxiv-parse";
 import type { PluginDefinition, PluginManifest } from "../../../core/types";
 import {
   contactHeaders,
@@ -12,103 +16,65 @@ import manifest from "./index.json";
 const ARXIV_API = "https://export.arxiv.org/api/query";
 const headers = contactHeaders("mAI-Web");
 
-function decodeXmlEntities(text: string): string {
-  return text
-    .replaceAll("&amp;", "&")
-    .replaceAll("&lt;", "<")
-    .replaceAll("&gt;", ">")
-    .replaceAll("&quot;", '"')
-    .replaceAll("&#39;", "'")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function matchTag(block: string, tag: string): string {
-  const match = new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, "i").exec(
-    block
-  );
-  return match?.[1] ? decodeXmlEntities(match[1]) : "";
+/** arXiv attend `YYYYMMDDHHMM`; on couvre la journée entière. */
+function arxivDay(date: string, endOfDay: boolean): string {
+  return `${date.replaceAll("-", "")}${endOfDay ? "2359" : "0000"}`;
 }
 
 function parseEntries(xml: string) {
-  const entries: Array<{
-    authors: string[];
-    categories: string[];
-    id: string;
-    pdfUrl: string;
-    published: string;
-    summary: string;
-    title: string;
-    updated: string;
-    url: string;
-  }> = [];
-  const entryRegex = /<entry>([\s\S]*?)<\/entry>/gi;
-  let match: RegExpExecArray | null;
-  while ((match = entryRegex.exec(xml)) !== null) {
-    const block = match[1] ?? "";
-    const rawId = matchTag(block, "id");
-    const shortId = rawId
-      .replace(/^https?:\/\/arxiv\.org\/abs\//i, "")
-      .replace(/v\d+$/, "");
-    const title = matchTag(block, "title");
-    if (!shortId || !title) continue;
-
-    const authors = [...block.matchAll(/<author>\s*<name>([\s\S]*?)<\/name>/gi)]
-      .slice(0, 12)
-      .map((item) => decodeXmlEntities(item[1] ?? ""))
-      .filter(Boolean);
-
-    const categories = [...block.matchAll(/<category[^>]*term="([^"]+)"/gi)]
-      .slice(0, 8)
-      .map((item) => item[1] ?? "")
-      .filter(Boolean);
-
-    entries.push({
-      authors,
-      categories,
-      id: shortId,
-      pdfUrl: `https://arxiv.org/pdf/${shortId}`,
-      published: matchTag(block, "published"),
-      summary: truncateText(matchTag(block, "summary"), 2500) ?? "",
-      title: truncateText(title, 300) ?? title,
-      updated: matchTag(block, "updated"),
-      url: `https://arxiv.org/abs/${shortId}`,
-    });
-  }
-  return entries;
+  return parseArxivAtom(xml).map((entry) => ({
+    ...entry,
+    summary: truncateText(entry.summary, 2500) ?? "",
+    title: truncateText(entry.title, 300) ?? entry.title,
+  }));
 }
 
 export const arxivSearchPapers = tool({
   description:
     "Recherche des articles scientifiques sur arXiv par mots-clés, auteur ou catégorie (ex. cs.AI).",
-  execute: async ({ category, limit, query, sortBy }) => {
+  execute: async ({ category, from, limit, query, sortBy, start, to }) => {
     const terms = [`all:${query.trim()}`];
     if (category?.trim()) {
       terms.push(`cat:${category.trim()}`);
     }
+    if (from || to) {
+      const lower = from ? arxivDay(from, false) : "197001010000";
+      const upper = to ? arxivDay(to, true) : "999912312359";
+      terms.push(`submittedDate:[${lower} TO ${upper}]`);
+    }
     const url = new URL(ARXIV_API);
     url.searchParams.set("search_query", terms.join(" AND "));
-    url.searchParams.set("start", "0");
+    url.searchParams.set("start", String(start));
     url.searchParams.set("max_results", String(limit));
     url.searchParams.set("sortBy", sortBy);
     url.searchParams.set("sortOrder", "descending");
 
     const result = await fetchPublicText(url.href, headers);
     if (!result.ok) return { error: result.error };
-    const papers = parseEntries(result.data).slice(0, limit);
+    const papers = parseEntries(result.data);
+    const announced = parseArxivTotalResults(result.data);
+    const total = announced ?? start + papers.length;
     return {
+      hasMore: start + papers.length < total,
+      nextStart: start + papers.length,
       papers,
       source: sourceRef(url.href, "Recherche arXiv"),
-      total: papers.length,
+      total,
     };
   },
   inputSchema: z.object({
     category: z.string().trim().max(40).optional(),
+    from: z.iso
+      .date()
+      .optional()
+      .describe("Date de dépôt minimale (YYYY-MM-DD)"),
     limit: z.number().int().min(1).max(20).default(8),
     query: z.string().trim().min(1).max(200),
     sortBy: z
       .enum(["relevance", "submittedDate", "lastUpdatedDate"])
       .default("relevance"),
+    start: z.number().int().min(0).max(2000).default(0),
+    to: z.iso.date().optional().describe("Date de dépôt maximale (YYYY-MM-DD)"),
   }),
 });
 

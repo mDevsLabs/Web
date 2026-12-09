@@ -1,8 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   createMaintenanceBypassToken,
   generateMaintenanceAccessCode,
   isMaintenanceBypassValid,
+  MaintenanceBypassNotConfiguredError,
+  resetMaintenanceBypassSecretForTests,
 } from "@/lib/maintenance/maintenance-bypass";
 import {
   estExempteDeMaintenance,
@@ -11,6 +13,7 @@ import {
   PREFIXES_EXEMPTES_MAINTENANCE,
 } from "@/lib/maintenance/maintenance-policy";
 import { resolveMaintenancePhase } from "@/lib/maintenance/maintenance-service";
+import { checkMaintenanceBypassAttempt } from "@/lib/ratelimit";
 
 describe("Politique de maintenance — exemptions strictes", () => {
   it("contient les préfixes critiques indispensables à la page de maintenance", () => {
@@ -38,7 +41,11 @@ describe("Politique de maintenance — exemptions strictes", () => {
     expect(
       estExempteDeMaintenance("/_next/image?url=%2Flogo.png&w=128&q=75")
     ).toBe(true);
-    expect(estExempteDeMaintenance("/fonts/font.woff2")).toBe(true);
+    // Les polices de l'application vivent sous un répertoire d'assets déclaré ;
+    // il n'existe pas de `/fonts` racine servi par Next.
+    expect(estExempteDeMaintenance("/blackline/fonts/blackline.woff")).toBe(
+      true
+    );
   });
 
   it("bloque strictement toutes les pages de l'application", () => {
@@ -206,9 +213,58 @@ describe("Service de maintenance — calcul des phases", () => {
 });
 
 describe("Contournement de maintenance (Bypass) — Un code = Une maintenance", () => {
-  it("génère des codes d'accès conformes au format MAI-MAINT-XXXX", () => {
+  const previousSecret = process.env.MAINTENANCE_BYPASS_SECRET;
+  const previousAuthSecret = process.env.AUTH_SECRET;
+  const previousNextAuthSecret = process.env.NEXTAUTH_SECRET;
+
+  beforeAll(() => {
+    process.env.MAINTENANCE_BYPASS_SECRET = "test-maintenance-bypass-secret";
+    resetMaintenanceBypassSecretForTests();
+  });
+
+  afterAll(() => {
+    if (previousSecret === undefined) {
+      delete process.env.MAINTENANCE_BYPASS_SECRET;
+    } else {
+      process.env.MAINTENANCE_BYPASS_SECRET = previousSecret;
+    }
+    if (previousAuthSecret === undefined) {
+      delete process.env.AUTH_SECRET;
+    } else {
+      process.env.AUTH_SECRET = previousAuthSecret;
+    }
+    if (previousNextAuthSecret === undefined) {
+      delete process.env.NEXTAUTH_SECRET;
+    } else {
+      process.env.NEXTAUTH_SECRET = previousNextAuthSecret;
+    }
+    resetMaintenanceBypassSecretForTests();
+  });
+
+  it("génère des codes de 128 bits sans préfixe prévisible", () => {
     const code = generateMaintenanceAccessCode();
-    expect(code).toMatch(/^MAI-MAINT-[A-F0-9]{8}$/);
+    // 16 octets en base64url = 22 caractères, sans préfixe MAI-MAINT-
+    expect(code).toMatch(/^[A-Za-z0-9_-]{22}$/);
+    expect(code.startsWith("MAI-MAINT-")).toBe(false);
+    expect(generateMaintenanceAccessCode()).not.toBe(code);
+  });
+
+  it("est fail-closed sans aucun secret de signature", () => {
+    delete process.env.MAINTENANCE_BYPASS_SECRET;
+    delete process.env.AUTH_SECRET;
+    delete process.env.NEXTAUTH_SECRET;
+    resetMaintenanceBypassSecretForTests();
+
+    expect(
+      isMaintenanceBypassValid("maint-1.deadbeef", "maint-1", "code")
+    ).toBe(false);
+    expect(() => createMaintenanceBypassToken("maint-1", "code")).toThrow(
+      MaintenanceBypassNotConfiguredError
+    );
+
+    // Restaure le secret pour les tests suivants.
+    process.env.MAINTENANCE_BYPASS_SECRET = "test-maintenance-bypass-secret";
+    resetMaintenanceBypassSecretForTests();
   });
 
   it("valide un jeton valide pour une maintenance et son code exact", () => {
@@ -255,5 +311,17 @@ describe("Contournement de maintenance (Bypass) — Un code = Une maintenance", 
     expect(isMaintenanceBypassValid(`${maintId}.tampered`, maintId, code)).toBe(
       false
     );
+  });
+
+  it("bloque une IP au-delà du seuil de tentatives", async () => {
+    const ip = "198.51.100.77";
+    const results: Awaited<ReturnType<typeof checkMaintenanceBypassAttempt>>[] =
+      [];
+    for (let attempt = 0; attempt < 6; attempt += 1) {
+      results.push(await checkMaintenanceBypassAttempt(ip));
+    }
+    expect(results.slice(0, 5).every((result) => result.allowed)).toBe(true);
+    expect(results[5]?.allowed).toBe(false);
+    expect(results[5]?.retryAfterSeconds).toBeGreaterThan(0);
   });
 });

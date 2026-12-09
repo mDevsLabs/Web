@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -30,7 +29,3 @@ function Progress({ value, max = 100, label, className, ...props }) {
   const current = value === void 0 ? void 0 : Math.max(0, Math.min(bound, value));
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { ...props, role: "progressbar", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": bound, "aria-valuenow": current, className: (0, import_utils.cx)("md-progress", className), "data-indeterminate": current === void 0 || void 0, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { width: current === void 0 ? "40%" : `${current / bound * 100}%` } }) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Progress
-});

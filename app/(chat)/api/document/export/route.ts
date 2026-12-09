@@ -1,3 +1,4 @@
+import { readIdentityCandidates } from "@/lib/auth/identity-scope";
 import { requireUser } from "@/lib/auth/require-user";
 import { getDocumentById } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
@@ -53,7 +54,13 @@ export async function GET(request: Request) {
     return new ChatbotError("not_found:document").toResponse();
   }
 
-  if (doc.userId !== userId && doc.userId !== maiUser.email) {
+  // Seul `users.id` est une identité de propriété ; l'e-mail n'est toléré que
+  // sous `CHAT_OWNER_LEGACY_MATCH` (voir `lib/auth/identity-scope.ts`).
+  if (
+    !readIdentityCandidates({ email: maiUser.email, userId }).includes(
+      doc.userId
+    )
+  ) {
     return new ChatbotError("forbidden:document").toResponse();
   }
 

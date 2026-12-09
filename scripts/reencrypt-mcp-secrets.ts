@@ -5,8 +5,9 @@
  *   pnpm exec tsx scripts/reencrypt-mcp-secrets.ts --apply    # écriture
  *
  * Contexte : le format stocké est passé de « base64 nu, clé dérivée de
- * DATABASE_URL ou constante de dev » à `mai1.<keyId>.<base64>`. Ce script
- * ré-chiffre les valeurs héritées avec la clé courante.
+ * DATABASE_URL ou constante de dev » à `mai1.<keyId>.<base64>`, puis à
+ * `v2.<keyId>.<base64>` (HKDF par serveur + compte, AAD). Ce script ré-chiffre
+ * les valeurs héritées avec la clé courante ET le contexte de leur ligne.
  *
  * Prérequis :
  *  • `MCP_ENCRYPTION_KEY` (+ `MCP_ENCRYPTION_KEY_ID`) : clé courante, dédiée ;
@@ -18,7 +19,7 @@
  * identifiants de ligne.
  */
 import postgres from "postgres";
-import { reencrypt } from "../lib/mcp/encryption";
+import { mcpSecretContext, reencrypt } from "../lib/mcp/encryption";
 
 const APPLY = process.argv.includes("--apply");
 
@@ -38,14 +39,27 @@ async function main() {
   const sql = postgres(url, { max: 1 });
   try {
     const rows = await sql<
-      Array<{ id: string; encryptedValue: string; key: string; kind: string }>
-    >`SELECT "id", "encryptedValue", "key", "kind" FROM "mcp_server_secret"`;
+      Array<{
+        encryptedValue: string;
+        id: string;
+        key: string;
+        kind: string;
+        serverId: string;
+        userId: string;
+      }>
+    >`SELECT "id", "encryptedValue", "key", "kind", "serverId", "userId" FROM "mcp_server_secret"`;
 
     const counts = { already_current: 0, reencrypted: 0, undecryptable: 0 };
     const migrated: Array<{ id: string; value: string }> = [];
 
     for (const row of rows) {
-      const result = reencrypt(row.encryptedValue);
+      // Chaque secret n'est déchiffrable que dans le contexte de SA ligne :
+      // un ciphertext déplacé d'un serveur ou d'un compte à l'autre échoue.
+      const context = mcpSecretContext({
+        serverId: row.serverId,
+        userId: row.userId,
+      });
+      const result = reencrypt(row.encryptedValue, context);
       counts[result.status] += 1;
       if (result.status === "reencrypted") {
         migrated.push({ id: row.id, value: result.value });

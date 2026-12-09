@@ -86,7 +86,9 @@ const updateMcpSchema = z.object({
       "Nom d'outil MCP invalide"
     )
     .optional(),
-  toolsCache: z.array(z.any()).optional(),
+  // `toolsCache` est alimenté uniquement par la découverte serveur
+  // (`fetchMcpTools`) : un client ne doit pas pouvoir y injecter une fausse
+  // annotation `readOnlyHint` et faire auto-exécuter un outil d'écriture.
   transport: z.enum(["sse", "http", "stdio", "websocket"]).optional(),
   url: z.string().max(4096).nullable().optional(),
 });
@@ -376,7 +378,11 @@ export async function PATCH(
     // l'appel. Le secret est chiffré ici (AES-256-GCM) et JAMAIS renvoyé,
     // journalisé ni stocké en clair dans la ligne McpServer.
     if (json.encryptedSecrets) {
-      const { encrypt } = await import("@/lib/mcp/encryption");
+      const { encrypt, mcpSecretContext } = await import(
+        "@/lib/mcp/encryption"
+      );
+      // Le contexte lie le ciphertext à CE serveur et à CE compte (AAD).
+      const secretContext = mcpSecretContext({ serverId: id, userId });
       const { getMcpTemplate } = await import("@/lib/mcp-templates/catalog");
       const current = await getMcpServerById({ id, userId });
       if (!current) {
@@ -420,7 +426,7 @@ export async function PATCH(
           });
         }
         await upsertMcpServerSecret({
-          encryptedValue: encrypt(value),
+          encryptedValue: encrypt(value, secretContext),
           key,
           kind: declared?.kind ?? "env",
           serverId: id,
@@ -471,6 +477,16 @@ export async function PATCH(
     if (!current) {
       return errorResponse("not_found", {
         message: "Serveur MCP introuvable.",
+      });
+    }
+    if (
+      json &&
+      typeof json === "object" &&
+      Object.prototype.hasOwnProperty.call(json, "toolsCache")
+    ) {
+      return errorResponse("invalid_request", {
+        message:
+          "Le cache d'outils est découvert côté serveur et ne peut pas être modifié par le client.",
       });
     }
     const parsed = updateMcpSchema.parse(json);

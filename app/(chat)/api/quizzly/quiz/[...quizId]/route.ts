@@ -18,12 +18,15 @@ import {
 import { answerSchema, versQuizPublic } from "@/lib/quizzly/schema";
 import { matiereSuivie } from "@/lib/quizzly/subjects";
 
+// Aucune option `preview` : la correction ne se dévoile qu'après
+// `traiterReponseQuestion`, qui enregistre la tentative et débite un cœur en
+// cas d'erreur. Un booléen fourni par le client ne doit jamais ouvrir un
+// chemin de révélation gratuit (`expectedIndexes` compris).
 const corpsSchema = z.discriminatedUnion("phase", [
   z
     .object({
       answers: z.array(answerSchema).max(10).optional(),
       phase: z.literal("reveal"),
-      preview: z.boolean().optional(),
       questionId: z.string().regex(/^q(?:[1-9]|10)$/),
       selectedIndexes: z.array(z.number().int().nonnegative().max(5)).max(4),
     })
@@ -143,18 +146,10 @@ export async function POST(request: Request, contexte: Contexte) {
           message: "Cette question n'existe pas.",
         });
       }
+      // La correction est calculée côté serveur, mais elle n'est renvoyée
+      // qu'après le traitement de la réponse : le débit de cœur et la
+      // tentative font partie du contrat, pas d'une option du client.
       const correction = corrigerQuestion(question, corps.selectedIndexes);
-      if (corps.preview) {
-        return Response.json(
-          {
-            ...correction,
-            gameOver: false,
-          },
-          {
-            headers: { "Cache-Control": "private, no-store" },
-          }
-        );
-      }
       const reponse = await traiterReponseQuestion({
         answers: corps.answers ?? [
           {

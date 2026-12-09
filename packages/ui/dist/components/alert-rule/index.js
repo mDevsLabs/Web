@@ -1,4 +1,3 @@
-"use client";
 export * from "./types.js";
 export * from "./alert-rule-overview.js";
 export * from "./alert-rule-card.js";

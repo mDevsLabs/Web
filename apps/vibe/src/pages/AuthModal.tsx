@@ -85,7 +85,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         if (!email.trim() || !username.trim() || !password.trim()) {
           throw new Error('Tous les champs sont requis.');
         }
-        if (!/^[a-z0-9_]{2,30}$/.test(username.trim())) {
+        if (!/^(?=.*[a-z_])[a-z0-9_]{2,30}$/.test(username.trim())) {
           throw new Error("Le nom d'utilisateur doit comporter entre 2 et 30 caractères (lettres minuscules, chiffres, _).");
         }
         if (!acceptedCGU) {

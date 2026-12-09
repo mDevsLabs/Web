@@ -1,12 +1,21 @@
 import "server-only";
 
+import { searchArxiv } from "./arxiv";
+import { readCapped } from "./bounded-http";
+import {
+  type DedicatedSearchResult,
+  type SearchDedicatedHit,
+  sourcesForAllTab,
+} from "./dedicated-sources";
 import {
   buildFaviconUrl,
   buildFaviconUrlForDomain,
   WIKIPEDIA_FAVICON_URL,
 } from "./favicon";
+import { searchGithubRepositories } from "./github";
 import {
   MAI_SEARCH_RESULT_COUNT_MAX,
+  MAI_SEARCH_SOURCE_KEYS,
   type MaiSearchLanguage,
   type MaiSearchSafetyLevel,
   type MaiSearchSourceKey,
@@ -25,6 +34,45 @@ import {
 // également consommé par l'interface (client), qui doit produire exactement la
 // même URL que le moteur.
 export { buildFaviconUrl, WIKIPEDIA_FAVICON_URL };
+
+/**
+ * Toutes les réponses amont sont lues avec un plafond : `response.json()` et
+ * `response.text()` allouent la totalité du flux avant tout contrôle. Une
+ * réponse tronquée est refusée (pas partiellement interprétée).
+ */
+const UPSTREAM_JSON_MAX_BYTES = 1_500_000;
+const UPSTREAM_HTML_MAX_BYTES = 1_500_000;
+
+async function readUpstreamJson<T = unknown>(
+  response: Response
+): Promise<T | null> {
+  const text = await readCapped(response, UPSTREAM_JSON_MAX_BYTES);
+  if (text === null) {
+    return null;
+  }
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    return null;
+  }
+}
+
+async function readUpstreamText(response: Response): Promise<string | null> {
+  return readCapped(response, UPSTREAM_HTML_MAX_BYTES);
+}
+
+/** Valide un protocole RÉEL, pas un préfixe (`httpjavascript:` est refusé). */
+function isHttpUrl(raw: string): boolean {
+  if (!/^https?:\/\//i.test(raw)) {
+    return false;
+  }
+  try {
+    const u = new URL(raw);
+    return u.protocol === "http:" || u.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
 
 export interface SearchWebHit {
   favicon_url?: string;
@@ -88,9 +136,20 @@ export interface SearchVideoHit {
 }
 
 export interface SearchResponse {
+  /** Prépublications arXiv de la catégorie Sciences. */
+  arxiv: SearchDedicatedHit[];
   cached?: boolean;
   /** La recherche a-t-elle été menée en mode approfondi ? */
   deep?: boolean;
+  /**
+   * Erreurs par source dédiée (limite GitHub, arXiv indisponible).
+   *
+   * Une source muette ne fait pas échouer la recherche : l'interface peut
+   * afficher la raison au lieu d'un onglet vide inexpliqué.
+   */
+  errors?: { arxiv?: string; github?: string };
+  /** Dépôts, issues et pull requests GitHub de la catégorie GitHub. */
+  github: SearchDedicatedHit[];
   images: SearchImageHit[];
   news: SearchNewsHit[];
   /**
@@ -523,7 +582,10 @@ async function fetchYouWebOnce(
       }
       return null;
     }
-    const data: any = await res.json().catch(() => null);
+    const data = await readUpstreamJson<any>(res);
+    if (data === null) {
+      return null;
+    }
     return parseYouWebPayload(data, query);
   } catch {
     // Erreur ou timeout : un autre tour (ou une autre clé) prendra le
@@ -698,7 +760,10 @@ async function fetchGdeltNews(
     if (!res.ok) {
       return [];
     }
-    const data: unknown = await res.json().catch(() => null);
+    const data = await readUpstreamJson<unknown>(res);
+    if (data === null) {
+      return [];
+    }
     const record =
       data && typeof data === "object" ? (data as { articles?: unknown }) : {};
     const articles = Array.isArray(record.articles)
@@ -805,7 +870,10 @@ async function fetchYouImages(
         if (!res.ok) {
           return null;
         }
-        const data: any = await res.json().catch(() => null);
+        const data = await readUpstreamJson<any>(res);
+        if (data === null) {
+          return null;
+        }
         const results = data?.images?.results || data?.results || [];
         if (!Array.isArray(results) || results.length === 0) {
           return null;
@@ -832,7 +900,7 @@ function unwrapRedirectParam(rawUrl: string, paramName: string): string {
   try {
     const parsed = new URL(rawUrl, "https://example.invalid");
     const target = parsed.searchParams.get(paramName);
-    if (target?.startsWith("http")) {
+    if (target && isHttpUrl(target)) {
       return target;
     }
   } catch {}
@@ -875,7 +943,7 @@ function parseRssNewsItems(
     const source = sourceMatch ? cleanSearchText(sourceMatch[1]) : undefined;
     const page_age = pubDateMatch ? pubDateMatch[1].trim() : undefined;
 
-    if (title && link.startsWith("http")) {
+    if (title && isHttpUrl(link)) {
       newsHits.push({
         favicon_url: buildFaviconUrl(link),
         page_age,
@@ -912,7 +980,10 @@ async function fetchDuckDuckGoHtmlWeb(
     if (!res.ok) {
       return [];
     }
-    const html = await res.text();
+    const html = await readUpstreamText(res);
+    if (html === null) {
+      return [];
+    }
     const blocks = html.split(/class="[^"]*result\b[^"]*"/i).slice(1);
     const hits: SearchWebHit[] = [];
 
@@ -930,7 +1001,7 @@ async function fetchDuckDuckGoHtmlWeb(
       if (url.startsWith("//")) {
         url = `https:${url}`;
       }
-      if (!url.startsWith("http") || url.includes("duckduckgo.com/y.js")) {
+      if (!isHttpUrl(url) || url.includes("duckduckgo.com/y.js")) {
         continue;
       }
       const title = cleanSearchText(linkMatch[2]);
@@ -977,7 +1048,10 @@ async function fetchBingNewsWeb(
     if (!res.ok) {
       return [];
     }
-    const xml = await res.text();
+    const xml = await readUpstreamText(res);
+    if (xml === null) {
+      return [];
+    }
     return parseRssNewsItems(xml, limit, { unwrapUrlParam: "url" }).map(
       (item) => ({
         favicon_url: item.favicon_url,
@@ -1050,7 +1124,10 @@ async function fetchGoogleNews(
       signal: AbortSignal.timeout(3500),
     });
     if (!res.ok) return [];
-    const xml = await res.text();
+    const xml = await readUpstreamText(res);
+    if (xml === null) {
+      return [];
+    }
     return parseRssNewsItems(xml, limit);
   } catch {
     return [];
@@ -1141,7 +1218,10 @@ async function fetchYouTubeVideos(
       }
     );
     if (!res.ok) return [];
-    const html = await res.text();
+    const html = await readUpstreamText(res);
+    if (html === null) {
+      return [];
+    }
     const videos: SearchVideoHit[] = [];
     const seen = new Set<string>();
 
@@ -1277,6 +1357,8 @@ export async function executeMaiSearch(params: {
   const trimmed = params.query.trim();
   if (!trimmed) {
     return {
+      arxiv: [],
+      github: [],
       images: [],
       news: [],
       provider: "you.com",
@@ -1302,7 +1384,11 @@ export async function executeMaiSearch(params: {
               ? ["videos"]
               : params.type === "web"
                 ? ["web"]
-                : undefined
+                : // Sans demande explicite, les sources dédiées ne partent pas :
+                  // les appelants historiques (outils, tests) n'ont pas à
+                  // consommer le quota GitHub anonyme. L'API, elle, transmet
+                  // toujours ses sources résolues.
+                  sourcesForAllTab(MAI_SEARCH_SOURCE_KEYS)
       );
 
   const wantWeb = sources.includes("web");
@@ -1310,6 +1396,8 @@ export async function executeMaiSearch(params: {
   const wantNews = sources.includes("news");
   const wantVideos = sources.includes("videos");
   const wantWikipedia = sources.includes("wikipedia");
+  const wantGithub = sources.includes("github");
+  const wantArxiv = sources.includes("arxiv");
 
   const count = Math.max(
     1,
@@ -1354,6 +1442,8 @@ export async function executeMaiSearch(params: {
     youtubeResult,
     gdeltResult,
     deepResult,
+    githubResult,
+    arxivResult,
   ] = await Promise.allSettled([
     wantWeb
       ? fetchYouWeb(trimmed, count)
@@ -1398,6 +1488,17 @@ export async function executeMaiSearch(params: {
           images: [] as SearchImageHit[],
           news: [] as SearchNewsHit[],
         }),
+    // Catégories dédiées : elles ont leur propre quota et leur propre cache.
+    // Le volume est plafonné plus bas que le web, car GitHub refuse au-delà
+    // de dix recherches par minute sans jeton et arXiv demande un appel lent.
+    wantGithub
+      ? searchGithubRepositories(trimmed, {
+          limit: Math.min(count, 30),
+        })
+      : Promise.resolve({ hits: [], truncated: false }),
+    wantArxiv
+      ? searchArxiv(trimmed, { limit: Math.min(count, 30) })
+      : Promise.resolve({ hits: [], truncated: false }),
   ]);
 
   const webData =
@@ -1421,6 +1522,14 @@ export async function executeMaiSearch(params: {
     wikiImagesResult.status === "fulfilled" ? wikiImagesResult.value : [];
   const youtubeVideos =
     youtubeResult.status === "fulfilled" ? youtubeResult.value : [];
+  const githubResultat: DedicatedSearchResult =
+    githubResult.status === "fulfilled"
+      ? githubResult.value
+      : { hits: [], truncated: false };
+  const arxivResultat: DedicatedSearchResult =
+    arxivResult.status === "fulfilled"
+      ? arxivResult.value
+      : { hits: [], truncated: false };
 
   const deepData =
     deepResult.status === "fulfilled"
@@ -1539,6 +1648,8 @@ export async function executeMaiSearch(params: {
   const newsLimited = newsHits.slice(0, count);
   const imagesLimited = allImages.slice(0, count);
   const videosLimited = videos.slice(0, count);
+  const githubHits = wantGithub ? githubResultat.hits.slice(0, count) : [];
+  const arxivHits = wantArxiv ? arxivResultat.hits.slice(0, count) : [];
 
   /**
    * La demande n'a-t-elle pas été satisfaite ?
@@ -1552,7 +1663,9 @@ export async function executeMaiSearch(params: {
     (wantWeb && webResults.length < count) ||
     (wantNews && newsLimited.length < count) ||
     (wantImages && imagesLimited.length < count) ||
-    (wantVideos && videosLimited.length < count);
+    (wantVideos && videosLimited.length < count) ||
+    (wantGithub && githubResultat.truncated) ||
+    (wantArxiv && arxivResultat.truncated);
 
   const provider: SearchResponse["provider"] =
     providers.size > 1
@@ -1562,7 +1675,17 @@ export async function executeMaiSearch(params: {
         : "you.com";
 
   const response: SearchResponse = {
+    arxiv: arxivHits,
     deep,
+    ...(githubResultat.error || arxivResultat.error
+      ? {
+          errors: {
+            ...(arxivResultat.error ? { arxiv: arxivResultat.error } : {}),
+            ...(githubResultat.error ? { github: githubResultat.error } : {}),
+          },
+        }
+      : {}),
+    github: githubHits,
     images: imagesLimited,
     news: newsLimited,
     provider,
@@ -1572,7 +1695,9 @@ export async function executeMaiSearch(params: {
       webResults.length > 0 ||
       imagesLimited.length > 0 ||
       newsLimited.length > 0 ||
-      videosLimited.length > 0,
+      videosLimited.length > 0 ||
+      githubHits.length > 0 ||
+      arxivHits.length > 0,
     truncated,
     videos: videosLimited,
     wikiFirst,

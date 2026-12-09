@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -34,7 +33,3 @@ function FormSection({ legend, hint, children, className, ...props }) {
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "md-stack", children })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  FormSection
-});

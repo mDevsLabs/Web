@@ -46,9 +46,6 @@ export class ApiUsersService extends ApiStoriesService {
       body: JSON.stringify({ code, email, password, username }),
       method: "POST",
     });
-    if (res.token) {
-      ApiServiceCore.setToken(res.token);
-    }
     return res;
   }
 
@@ -72,9 +69,6 @@ export class ApiUsersService extends ApiStoriesService {
       body: JSON.stringify({ code, email }),
       method: "POST",
     });
-    if (res.token) {
-      ApiServiceCore.setToken(res.token);
-    }
     return res;
   }
 

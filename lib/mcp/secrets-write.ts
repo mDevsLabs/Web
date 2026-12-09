@@ -1,7 +1,11 @@
 import "server-only";
 
 import { setMcpServerSecrets, upsertMcpServerSecret } from "@/lib/db/queries";
-import { encrypt, isEncryptionConfigured } from "./encryption";
+import {
+  encrypt,
+  isEncryptionConfigured,
+  mcpSecretContext,
+} from "./encryption";
 
 // Écriture des secrets MCP.
 //
@@ -124,6 +128,13 @@ export async function persistInlineMcpSecrets(params: {
     const { McpEncryptionConfigError } = await import("./encryption");
     throw new McpEncryptionConfigError();
   }
+  // Chaque valeur est chiffrée avec le contexte de SON serveur et de SON
+  // compte : le ciphertext est authentifié contre cette paire (AAD), donc
+  // impossible à rejouer sur une autre ligne.
+  const context = mcpSecretContext({
+    serverId: params.serverId,
+    userId: params.userId,
+  });
   if (params.preserveExisting) {
     // Upsert champ par champ : une édition partielle ne doit pas supprimer les
     // autres secrets du serveur (le formulaire autorise explicitement un champ
@@ -131,7 +142,7 @@ export async function persistInlineMcpSecrets(params: {
     // chiffrées sont stockées dans mcp_server_secret.
     for (const entry of payload.values) {
       await upsertMcpServerSecret({
-        encryptedValue: encrypt(entry.value),
+        encryptedValue: encrypt(entry.value, context),
         key: entry.key,
         kind: entry.kind,
         serverId: params.serverId,
@@ -143,7 +154,7 @@ export async function persistInlineMcpSecrets(params: {
     // historique de l'appelant.
     await setMcpServerSecrets({
       secrets: payload.values.map((entry) => ({
-        encryptedValue: encrypt(entry.value),
+        encryptedValue: encrypt(entry.value, context),
         key: entry.key,
         kind: entry.kind,
       })),

@@ -13,6 +13,7 @@ import {
   sql,
 } from "drizzle-orm";
 import { resolveBillableTotal } from "@/lib/agent/usage";
+import { legacyIdentityMatchEnabled } from "@/lib/auth/identity-scope";
 import type { VisibilityType } from "@/lib/chat/visibility";
 import { ChatbotError } from "@/lib/errors";
 import {
@@ -313,8 +314,10 @@ export async function getChatsByUserId({
       }
     }
 
+    // L'e-mail n'est une variante de LECTURE que sous CHAT_OWNER_LEGACY_MATCH.
+    // Sans le drapeau, seule l'identité canonique ouvre l'historique.
     const scope =
-      userEmail && userEmail !== id
+      userEmail && userEmail !== id && legacyIdentityMatchEnabled()
         ? sql`(${chat.userId}::text = ${id}::text OR ${chat.userId}::text = ${userEmail}::text)`
         : sql`${chat.userId}::text = ${id}::text`;
 
@@ -378,9 +381,11 @@ export async function getChatById({ id }: { id: string }) {
 // Chat extended: pin / archive / tags / project / bulk
 // ─────────────────────────────────────────────
 // chat.userId peut contenir indifféremment user.id, user.email ou username
-// selon la création : le filtre doit couvrir les variantes (fallback email).
+// sur les lignes HISTORIQUES. La tolérance est en lecture uniquement et doit
+// être activée explicitement (`CHAT_OWNER_LEGACY_MATCH=true`) : le défaut est
+// l'ID canonique, seul identifiant immuable et non recyclable.
 function chatUserFilter(userId: string, email?: string | null) {
-  if (email && email !== userId) {
+  if (email && email !== userId && legacyIdentityMatchEnabled()) {
     return sql`(${chat.userId}::text = ${userId}::text OR ${chat.userId}::text = ${email}::text)`;
   }
   return sql`${chat.userId}::text = ${userId}::text`;
@@ -544,30 +549,45 @@ export async function bulkUpdateChats({
   const where = and(inArray(chat.id, chatIds), chatUserFilter(userId, email));
   if (action === "delete") {
     return await db.transaction(async (tx) => {
+      // Les tables enfants n'ont pas de propriétaire : un UUID fourni par le
+      // client ne prouve rien. On établit d'abord, DANS la transaction, la
+      // liste des conversations réellement possédées par l'appelant, puis on
+      // n'utilise QUE cette liste. Sans ce filtre, glisser l'UUID d'un chat
+      // tiers dans `chatIds` vidait ses messages, votes, streams et runs avant
+      // que la suppression parente (déjà filtrée) ne les ignore.
+      const owned = await tx.select({ id: chat.id }).from(chat).where(where);
+      const ownedChatIds = owned.map((row) => row.id);
+      if (ownedChatIds.length === 0) {
+        return { updated: 0 };
+      }
+
       await tx
         .delete(chatSecurity)
-        .where(inArray(chatSecurity.chatId, chatIds));
-      await tx.delete(vote).where(inArray(vote.chatId, chatIds));
-      await tx.delete(message).where(inArray(message.chatId, chatIds));
-      await tx.delete(stream).where(inArray(stream.chatId, chatIds));
+        .where(inArray(chatSecurity.chatId, ownedChatIds));
+      await tx.delete(vote).where(inArray(vote.chatId, ownedChatIds));
+      await tx.delete(message).where(inArray(message.chatId, ownedChatIds));
+      await tx.delete(stream).where(inArray(stream.chatId, ownedChatIds));
       await tx
         .delete(agentUserInputRequest)
-        .where(inArray(agentUserInputRequest.chatId, chatIds));
-      await tx.delete(agentRun).where(inArray(agentRun.chatId, chatIds));
+        .where(inArray(agentUserInputRequest.chatId, ownedChatIds));
+      await tx.delete(agentRun).where(inArray(agentRun.chatId, ownedChatIds));
       await tx
         .update(scheduledMessage)
         .set({ chatId: null })
-        .where(inArray(scheduledMessage.chatId, chatIds));
+        .where(inArray(scheduledMessage.chatId, ownedChatIds));
       await tx
         .update(scheduledMessage)
         .set({ resultChatId: null })
-        .where(inArray(scheduledMessage.resultChatId, chatIds));
+        .where(inArray(scheduledMessage.resultChatId, ownedChatIds));
       await tx
         .update(documentProposal)
         .set({ chatId: null })
-        .where(inArray(documentProposal.chatId, chatIds));
+        .where(inArray(documentProposal.chatId, ownedChatIds));
 
-      const deleted = await tx.delete(chat).where(where).returning();
+      const deleted = await tx
+        .delete(chat)
+        .where(inArray(chat.id, ownedChatIds))
+        .returning();
       return { updated: deleted.length };
     });
   }
@@ -677,14 +697,43 @@ export async function saveMessages({ messages }: { messages: DBMessage[] }) {
 
 export async function updateMessage({
   id,
+  chatId,
+  userId,
   parts,
 }: {
   id: string;
+  /** Conversation attendue : un identifiant de message seul n'est pas une
+   *  autorisation. Une écriture qui ne matche pas la conversation modifie
+   *  0 ligne au lieu d'écrire dans le fil d'un autre. */
+  chatId: string;
   parts: DBMessage["parts"];
+  /** Défense en profondeur : si fourni, la conversation doit appartenir au
+   *  compte. Les appelants qui la tiennent d'une session le fournissent. */
+  userId?: string;
 }) {
   try {
     const db = await dbReady();
-    return await db.update(message).set({ parts }).where(eq(message.id, id));
+    const conditions = [eq(message.id, id), eq(message.chatId, chatId)];
+    if (userId) {
+      conditions.push(
+        inArray(
+          message.chatId,
+          db
+            .select({ id: chat.id })
+            .from(chat)
+            .where(
+              and(
+                eq(chat.id, chatId),
+                sql`${chat.userId}::text = ${userId}::text`
+              )
+            )
+        )
+      );
+    }
+    return await db
+      .update(message)
+      .set({ parts })
+      .where(and(...conditions));
   } catch (error) {
     throw new ChatbotError("bad_request:database", { cause: error });
   }

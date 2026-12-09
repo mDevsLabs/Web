@@ -1,4 +1,3 @@
-"use client";
 export * from "./types.js";
 export * from "./roadmap-overview.js";
 export * from "./roadmap-card.js";

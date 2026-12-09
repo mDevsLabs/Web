@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(bank_account_exports, require("./bank-account-timeline.cjs"), module.
 __reExport(bank_account_exports, require("./bank-account-stats.cjs"), module.exports);
 __reExport(bank_account_exports, require("./bank-account-empty-state.cjs"), module.exports);
 __reExport(bank_account_exports, require("./bank-account-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./bank-account-overview.cjs"),
-  ...require("./bank-account-card.cjs"),
-  ...require("./bank-account-list.cjs"),
-  ...require("./bank-account-table.cjs"),
-  ...require("./bank-account-form.cjs"),
-  ...require("./bank-account-filters.cjs"),
-  ...require("./bank-account-timeline.cjs"),
-  ...require("./bank-account-stats.cjs"),
-  ...require("./bank-account-empty-state.cjs"),
-  ...require("./bank-account-settings.cjs")
-});

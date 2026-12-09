@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -33,7 +32,3 @@ function BentoGrid({ items, className, ...props }) {
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: item.content })
   ] }, item.id)) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  BentoGrid
-});

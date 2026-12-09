@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(expense_exports, require("./expense-timeline.cjs"), module.exports);
 __reExport(expense_exports, require("./expense-stats.cjs"), module.exports);
 __reExport(expense_exports, require("./expense-empty-state.cjs"), module.exports);
 __reExport(expense_exports, require("./expense-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./expense-overview.cjs"),
-  ...require("./expense-card.cjs"),
-  ...require("./expense-list.cjs"),
-  ...require("./expense-table.cjs"),
-  ...require("./expense-form.cjs"),
-  ...require("./expense-filters.cjs"),
-  ...require("./expense-timeline.cjs"),
-  ...require("./expense-stats.cjs"),
-  ...require("./expense-empty-state.cjs"),
-  ...require("./expense-settings.cjs")
-});

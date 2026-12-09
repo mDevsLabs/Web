@@ -1,4 +1,3 @@
-"use client";
 export * from "./types.js";
 export * from "./quote-overview.js";
 export * from "./quote-card.js";

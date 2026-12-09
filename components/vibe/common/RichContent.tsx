@@ -16,7 +16,7 @@ import {
   htmlToPlainText,
   isRichHtml,
 } from "@/components/vibe/common/richTextUtils";
-import { toVibeHref, useNavigate } from "../router";
+import { isSafeVibeInternalPath, toVibeHref, useNavigate } from "../router";
 
 export { htmlToPlainText, isRichHtml };
 
@@ -204,7 +204,7 @@ export const RichContent: React.FC<RichContentProps> = ({
       const href = anchor.getAttribute("href") || "";
       if (href.startsWith("http")) {
         window.open(href, "_blank", "noopener,noreferrer");
-      } else if (href) {
+      } else if (isSafeVibeInternalPath(href)) {
         navigate(href);
       }
     }

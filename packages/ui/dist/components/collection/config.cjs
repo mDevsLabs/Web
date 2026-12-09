@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -23,7 +22,3 @@ __export(config_exports, {
 });
 module.exports = __toCommonJS(config_exports);
 const config = { "name": "Collection", "label": "Collections", "description": "G\xE9rez vos collections depuis une interface claire.", "fields": [{ "key": "name", "label": "Nom", "kind": "text", "required": true }, { "key": "curator", "label": "Responsable", "kind": "text", "required": true }, { "key": "itemCount", "label": "\xC9l\xE9ments", "kind": "number", "required": true }, { "key": "updatedOn", "label": "Modification", "kind": "date", "required": true }, { "key": "status", "label": "Statut", "kind": "status", "required": true, "options": ["draft", "public", "private"] }], "titleKey": "name", "settings": [{ "key": "notifyCollection", "label": "Notifications : collections", "description": "Recevoir un signal lors des changements." }, { "key": "archiveCollection", "label": "Archivage automatique", "description": "Archiver les \xE9l\xE9ments termin\xE9s de la section collections." }, { "key": "approveCollection", "label": "Validation requise", "description": "Demander une validation avant publication ou activation." }] };
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  config
-});

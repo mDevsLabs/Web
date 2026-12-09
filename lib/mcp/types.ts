@@ -52,7 +52,17 @@ export type McpToolParameterProperty = McpJsonSchema;
 
 export type McpToolInputSchema = McpJsonSchema;
 
+/** Annotations MCP (MCP 2025-06-18) : seule `readOnlyHint: true` prouve la lecture seule. */
+export type McpToolAnnotations = {
+  destructiveHint?: boolean;
+  idempotentHint?: boolean;
+  openWorldHint?: boolean;
+  readOnlyHint?: boolean;
+  title?: string;
+};
+
 export type McpToolDefinition = {
+  annotations?: McpToolAnnotations;
   name: string;
   description?: string;
   inputSchema?: McpToolInputSchema;

@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { useId, useRef } from "react";
 function SearchField({ label, value, onValueChange, onSearch, pending = false, placeholder = "Rechercher\u2026", className, ...props }) {

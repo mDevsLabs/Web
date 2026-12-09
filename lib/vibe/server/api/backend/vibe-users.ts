@@ -23,7 +23,9 @@ import {
   rateLimit,
   verifyToken,
 } from "./config";
+import { isAllowedVibeMediaUrlServer } from "@/lib/vibe/server/media-url";
 import { selectStorageNode, uploadWithFallback } from "./storage";
+import { decidePublicUpload, extensionForMimeType } from "./upload-policy";
 import { ensureCircleTable } from "./vibe-circle";
 import type { RegisterMultiFn } from "./vibe-common";
 import {
@@ -473,6 +475,23 @@ export function registerVibeUsersRoutes(
       }
 
       const row = userRows[0];
+
+      // Un blocage, dans les deux sens, rend le profil inaccessible : le
+      // consulter révélerait les publications et les compteurs d'un compte que
+      // l'un des deux a explicitement retiré de sa vue.
+      const targetUserId = Number(row.id);
+      if (currentUserId && currentUserId !== targetUserId) {
+        const blockRows = await sql`
+          SELECT 1 FROM blocked_users
+          WHERE (user_id = ${currentUserId} AND blocked_user_id = ${targetUserId})
+             OR (user_id = ${targetUserId} AND blocked_user_id = ${currentUserId})
+          LIMIT 1
+        `;
+        if (blockRows.length > 0) {
+          return c.json({ error: "Profil indisponible." }, 403);
+        }
+      }
+
       let isFollowing = false;
       let blockedByMe = false;
       let blockedMe = false;
@@ -613,7 +632,7 @@ export function registerVibeUsersRoutes(
             p.media_assets = mediaByPost.get(String(p.id)) || [];
           }
         }
-        await attachQuotedPosts(posts);
+        await attachQuotedPosts(posts, currentUserId);
         await attachBookRefs(posts, currentUserId).catch(() => {});
         await attachPollsAndCollabs(posts, currentUserId).catch(() => {});
       } catch (postErr: any) {
@@ -734,7 +753,7 @@ export function registerVibeUsersRoutes(
           p.media_assets = mediaByPost.get(String(p.id)) || [];
         }
       }
-      await attachQuotedPosts(posts);
+      await attachQuotedPosts(posts, currentUserId);
       await attachBookRefs(posts, currentUserId).catch(() => {});
       await attachPollsAndCollabs(posts, currentUserId).catch(() => {});
 
@@ -782,7 +801,7 @@ export function registerVibeUsersRoutes(
         const rawUser = String(username).trim();
         if (rawUser) {
           const cleanUser = rawUser.toLowerCase().replace(/^@/, "").trim();
-          if (!/^[a-z0-9_]{2,30}$/.test(cleanUser)) {
+          if (!/^(?=.*[a-z_])[a-z0-9_]{2,30}$/.test(cleanUser)) {
             return c.json(
               {
                 error:
@@ -997,19 +1016,47 @@ export function registerVibeUsersRoutes(
 
       let avatarUrl = "";
 
+      // Plafond strict, indépendant du forfait : un avatar n'a aucune raison
+      // de peser plus que la photo d'un profil. Il est vérifié AVANT lecture.
+      const MAX_PROFILE_AVATAR_BYTES = 10 * 1024 * 1024;
+
       try {
         const body = await c.req.parseBody();
         const file = body.avatar || body.file;
         if (file instanceof File && file.size > 0) {
-          const cleanFilename = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-          const filename = `avatars/${userId}-${Date.now()}-${cleanFilename}`;
-          const primaryNode = selectStorageNode(`avatar-${userId}`);
+          if (file.size > MAX_PROFILE_AVATAR_BYTES) {
+            return c.json({ error: "Image trop volumineuse (max 10 MB)." }, 413);
+          }
           const arrayBuffer = await file.arrayBuffer();
+          // Le type déclaré ne suffit pas : signature binaire vérifiée, et
+          // SVG/HTML refusés. L'extension vient du type VALIDÉ, jamais du nom.
+          const decision = decidePublicUpload({
+            bytes: new Uint8Array(arrayBuffer),
+            declaredType: file.type,
+            mode: "image",
+          });
+          if (!decision.ok) {
+            return c.json(
+              {
+                error:
+                  "Format d'image non supporté (JPEG, PNG, WebP ou GIF requis).",
+              },
+              400
+            );
+          }
+          const filename = `avatars/${userId}-${Date.now()}.${extensionForMimeType(
+            decision.contentType
+          )}`;
+          const primaryNode = selectStorageNode(`avatar-${userId}`);
           const uploadResult = await uploadWithFallback(
             primaryNode,
             filename,
             arrayBuffer,
-            { acl: "public-read", contentType: file.type || "image/jpeg" }
+            {
+              acl: "public-read",
+              contentDisposition: decision.disposition,
+              contentType: decision.contentType,
+            }
           );
           if (uploadResult.success) {
             avatarUrl = uploadResult.publicUrl;
@@ -1022,6 +1069,18 @@ export function registerVibeUsersRoutes(
           const json = await c.req.json();
           avatarUrl = json.avatarUrl || json.avatar_url || "";
         } catch {}
+        // Une URL fournie par le client est une revendication, pas une preuve :
+        // elle doit venir du pool média autorisé, sinon le profil sert de relais
+        // à un contenu externe (fuite d'IP du visiteur incluse).
+        if (avatarUrl && !isAllowedVibeMediaUrlServer(avatarUrl)) {
+          return c.json(
+            {
+              error:
+                "URL d'avatar refusée : seuls les fichiers du stockage Vibe sont autorisés.",
+            },
+            400
+          );
+        }
       }
 
       if (!avatarUrl) {

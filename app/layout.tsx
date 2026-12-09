@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { Suspense } from "react";
+import { headers } from "next/headers";
+import { type CSSProperties, Suspense } from "react";
 import { AppDialogHost } from "@/components/common/app-dialog-host";
 import { PlatformBridge } from "@/components/common/platform-bridge";
 import { SuiteCommandBarHost } from "@/components/common/suite-command-bar-host";
@@ -8,6 +9,7 @@ import { SWRProvider } from "@/components/common/swr-provider";
 import { ThemePreferenceSync } from "@/components/common/theme-preference-sync";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { resolveCanonicalOrigin } from "@/lib/seo/canonical-origin";
 
 import "./globals.css";
 import "@mdevs/ui/styles.css";
@@ -21,7 +23,8 @@ export const metadata: Metadata = {
     icon: [{ type: "image/png", url: "/logo.png" }],
     shortcut: { type: "image/png", url: "/logo.png" },
   },
-  metadataBase: new URL("https://mai.val.run"),
+  // Plus jamais l'ancien backend Val Town : voir `lib/seo/canonical-origin.ts`.
+  metadataBase: new URL(resolveCanonicalOrigin()),
   openGraph: {
     description:
       "mAI Web — Votre assistant d'intelligence artificielle tout-en-un.",
@@ -92,15 +95,23 @@ const THEME_COLOR_SCRIPT = `\
   updateThemeColor();
 })();`;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Le nonce est posé par `proxy.ts` à chaque requête. Il est indispensable au
+  // script de thème ci-dessous : la CSP n'autorise plus `'unsafe-inline'`, donc
+  // un script inline sans nonce serait bloqué (FOUC et theme-color figée).
+  // Le lire ici rend le rendu dépendant de la requête, ce qui est de toute
+  // façon la condition d'un nonce valide.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <html
       className={`${fontSans.variable} ${fontMono.variable} font-sans`}
       lang="fr"
+      style={{ "--font-inter": fontSans.style.fontFamily } as CSSProperties}
       suppressHydrationWarning
     >
       <head>
@@ -109,6 +120,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: THEME_COLOR_SCRIPT,
           }}
+          nonce={nonce}
         />
       </head>
       <body className="antialiased md-root">

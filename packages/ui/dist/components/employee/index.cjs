@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(employee_exports, require("./employee-timeline.cjs"), module.exports)
 __reExport(employee_exports, require("./employee-stats.cjs"), module.exports);
 __reExport(employee_exports, require("./employee-empty-state.cjs"), module.exports);
 __reExport(employee_exports, require("./employee-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./employee-overview.cjs"),
-  ...require("./employee-card.cjs"),
-  ...require("./employee-list.cjs"),
-  ...require("./employee-table.cjs"),
-  ...require("./employee-form.cjs"),
-  ...require("./employee-filters.cjs"),
-  ...require("./employee-timeline.cjs"),
-  ...require("./employee-stats.cjs"),
-  ...require("./employee-empty-state.cjs"),
-  ...require("./employee-settings.cjs")
-});

@@ -337,11 +337,17 @@ export function resolveOpenRouterApiKey(options?: {
     ? options.apiKey.trim()
     : "";
 
-  if (envOpenRouterKey) {
-    return envOpenRouterKey;
-  }
+  // INVARIANT (I-04) : la clé de l'UTILISATEUR (BYOK) prime toujours sur la clé
+  // d'instance. L'ordre inverse facturait le compte de l'opérateur à la place
+  // du compte qui a fourni sa propre clé, et transformait la clé d'instance en
+  // repli silencieux pour un compte sans droit au modèle. L'accès au MODÈLE,
+  // lui, reste tranché par le forfait en amont (validation du modelId dans les
+  // routes) : fournir une clé ne doit jamais élargir le catalogue accessible.
   if (userOpenRouterKey) {
     return userOpenRouterKey;
+  }
+  if (envOpenRouterKey) {
+    return envOpenRouterKey;
   }
 
   const baseUrl =

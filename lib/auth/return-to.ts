@@ -46,7 +46,23 @@ export function getSafeReturnTo(
     if (parsed.origin !== "https://mai.invalid") {
       return fallback;
     }
-    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    // La validation d'ENTRÉE ne suffit pas : `URL` normalise les segments.
+    // `/..//evil.com`, `/%2e%2e//evil.com` et `/a/..//evil.com` sortent tous en
+    // `//evil.com`, que `router.push` traite comme une URL externe. On revalide
+    // donc la SORTIE, sur le chemin normalisé.
+    const path = parsed.pathname;
+    if (
+      !path.startsWith("/") ||
+      path.startsWith("//") ||
+      path.split("/").includes("..")
+    ) {
+      return fallback;
+    }
+    const safe = `${path}${parsed.search}${parsed.hash}`;
+    if (!safe.startsWith("/") || safe.startsWith("//")) {
+      return fallback;
+    }
+    return safe;
   } catch {
     return fallback;
   }

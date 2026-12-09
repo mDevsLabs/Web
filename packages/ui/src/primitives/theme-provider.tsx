@@ -10,6 +10,26 @@ export interface ThemeProviderProps extends HTMLAttributes<HTMLDivElement> {
     radius?: string;
     glass?: boolean;
 }
-export function ThemeProvider({ theme = 'system', variant = 'liquid-glass', accent, radius, glass = true, className, style, ...props }: ThemeProviderProps) {
-    return <ThemeContext.Provider value={{ theme, variant, accent, radius, glass, variables: Object.fromEntries(Object.entries(style ?? {}).filter(([key]) => key.startsWith('--'))) }}><div {...props} className={cx('md-root', className)} data-md-theme={theme} data-md-glass={glass ? 'on' : 'off'} data-md-variant={variant} style={{ ...style, ...(accent ? { '--md-accent': accent } : {}), ...(radius ? { '--md-radius': radius } : {}) } as CSSProperties}/></ThemeContext.Provider>;
-}
+export const ThemeProvider = forwardRef<HTMLDivElement, ThemeProviderProps>(function ThemeProvider({ theme = 'system', variant = 'liquid-glass', accent, radius, glass = true, className, style, ...props }, ref) {
+    const variables = useMemo(
+        () => Object.fromEntries(Object.entries(style ?? {}).filter(([key]) => key.startsWith('--'))),
+        [style]
+    );
+    const value = useMemo(
+        () => ({ theme, variant, accent, radius, glass, variables }),
+        [theme, variant, accent, radius, glass, variables]
+    );
+    return (
+        <ThemeContext.Provider value={value}>
+            <div
+                {...props}
+                ref={ref}
+                className={cx('md-root', className)}
+                data-md-theme={theme}
+                data-md-glass={glass ? 'on' : 'off'}
+                data-md-variant={variant}
+                style={{ ...style, ...(accent ? { '--md-accent': accent } : {}), ...(radius ? { '--md-radius': radius } : {}) } as CSSProperties}
+            />
+        </ThemeContext.Provider>
+    );
+});

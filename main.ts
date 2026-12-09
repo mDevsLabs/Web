@@ -89,11 +89,15 @@ app.use(
       "apikey",
       "x-client-version",
       "x-app-version",
-      "X-Stripe-Signature",
+      // `X-Stripe-Signature` n'est PAS autorisé : les webhooks Stripe sont des
+      // appels serveur-à-serveur signés, jamais initiés par un navigateur. Le
+      // laisser dans `allowHeaders` ouvrait le préflight à n'importe quelle
+      // origine pour un en-tête de confiance.
     ],
     exposeHeaders: [
       "Content-Type",
-      "Authorization",
+      // `Authorization` n'est pas exposé : un en-tête de REQUÊTE n'a aucune
+      // raison d'être lisible par le JavaScript d'une autre origine.
       "x-user-id",
       "x-audio-id",
       "x-speech-limit",

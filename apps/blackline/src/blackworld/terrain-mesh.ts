@@ -712,6 +712,147 @@ export function renderBiomePropsChunk(
         lod1.cone(w * 0.58, 2.0, x, y + 4.15, z, mats.woodWarm, 6);
         break;
       }
+
+      case 'snowman': {
+        const snowMat = sharedMat(0xf2f7fb, 0.02, 0.9);
+        const coalMat = sharedMat(0x1b1e22, 0.1, 0.85);
+        const carrotMat = sharedMat(0xeb6e1f, 0.05, 0.65);
+        const scarfMat = sharedMat(p.accent ?? 0xd93b32, 0.04, 0.82);
+        const cos = Math.cos(rotY);
+        const sin = Math.sin(rotY);
+        // 3 boules de neige empilées (corps + torse + tête)
+        lod0.dome(0.56, x, y + 0.48, z, snowMat, 10, 1.0);
+        lod0.dome(0.42, x, y + 1.12, z, snowMat, 10, 1.0);
+        lod0.dome(0.28, x, y + 1.62, z, snowMat, 9, 1.0);
+        lod1.cylinder(0.45, 1.6, x, y + 0.8, z, snowMat, 0, 0, 8);
+        // Écharpe colorée + pan pendant
+        lod0.cylinder(0.26, 0.11, x, y + 1.4, z, scarfMat, 0, 0, 10);
+        lod0.box(0.14, 0.36, 0.08, x + sin * 0.25 + cos * 0.12, y + 1.24, z + cos * 0.25 - sin * 0.12, scarfMat, rotY);
+        // Chapeau haut-de-forme noir
+        lod0.cylinder(0.32, 0.06, x, y + 1.86, z, coalMat, 0, 0, 10);
+        lod0.cylinder(0.2, 0.28, x, y + 2.02, z, coalMat, 0, 0, 10);
+        lod0.cylinder(0.21, 0.05, x, y + 1.92, z, scarfMat, 0, 0, 10);
+        // Nez carotte, yeux et boutons charbon
+        lod0.box(0.06, 0.06, 0.28, x + sin * 0.34, y + 1.63, z + cos * 0.34, carrotMat, rotY);
+        for (const ex of [-0.09, 0.09]) {
+          lod0.box(0.055, 0.055, 0.055, x + sin * 0.26 + cos * ex, y + 1.7, z + cos * 0.26 - sin * ex, coalMat, rotY);
+        }
+        for (const byOff of [0.98, 1.15, 1.3]) {
+          lod0.box(0.06, 0.06, 0.06, x + sin * 0.4, y + byOff, z + cos * 0.4, coalMat, rotY);
+        }
+        // Bras en branches
+        for (const side of [-1, 1]) {
+          lod0.box(0.62, 0.055, 0.055, x + cos * side * 0.58, y + 1.2, z - sin * side * 0.58, mats.woodDark, rotY, side * 0.32);
+        }
+        break;
+      }
+
+      case 'snow_groomer': {
+        // Dameuse alpine statique (non conduisible) : double chenille large, cabine vitrée, lame chasse-neige & gyrophare
+        const bodyRed = sharedMat(p.accent ?? 0xd93b2b, 0.22, 0.42);
+        const trackMat = sharedMat(0x1f2429, 0.25, 0.85);
+        const bladeMat = sharedMat(0xf0b829, 0.4, 0.42);
+        const cos = Math.cos(rotY);
+        const sin = Math.sin(rotY);
+        const place = (lx: number, ly: number, lz: number, bw: number, bh: number, bd: number, m: T.Material, tiltX = 0) => {
+          lod0.box(bw, bh, bd, x + lx * cos + lz * sin, y + ly, z - lx * sin + lz * cos, m, rotY, 0, false, tiltX);
+        };
+        // Double chenilles crantées larges
+        for (const sx of [-1.25, 1.25]) {
+          place(sx, 0.45, 0, 0.88, 0.82, 4.4, trackMat);
+        }
+        // Châssis & plateau technique arrière
+        place(0, 0.92, -0.25, 2.25, 0.55, 4.1, trackMat);
+        place(0, 1.35, -1.25, 2.15, 0.65, 1.85, bodyRed);
+        // Cabine panoramique avant
+        place(0, 1.72, 0.85, 2.15, 1.25, 1.85, bodyRed);
+        place(0, 1.86, 1.76, 1.92, 0.82, 0.1, mats.zooGlass, -0.18);
+        place(-1.08, 1.86, 0.88, 0.08, 0.78, 1.45, mats.zooGlass);
+        place(1.08, 1.86, 0.88, 0.08, 0.78, 1.45, mats.zooGlass);
+        // Gyrophare ambre & phares de travail sur le toit
+        place(0, 2.48, 0.95, 0.28, 0.22, 0.28, mats.lanternGlow);
+        place(-0.68, 2.38, 1.68, 0.22, 0.14, 0.12, mats.lanternGlow);
+        place(0.68, 2.38, 1.68, 0.22, 0.14, 0.12, mats.lanternGlow);
+        // Lame chasse-neige avant inclinée + bras hydrauliques
+        place(0, 0.62, 2.75, 3.6, 0.92, 0.22, bladeMat, 0.28);
+        for (const sx of [-0.65, 0.65]) {
+          place(sx, 0.55, 2.15, 0.18, 0.18, 1.1, mats.steel);
+        }
+        // Fraise arrière de damage
+        place(0, 0.36, -2.55, 3.2, 0.42, 0.55, mats.steel);
+        lod1.box(3.3, 2.2, 5.0, x, y + 1.1, z, bodyRed, rotY);
+        break;
+      }
+
+      case 'parked_snowmobile': {
+        // Motoneige garée statique : double ski avant, carénage profilé, pare-brise, selle et chenille
+        const cowlMat = sharedMat(p.accent ?? 0x2a78c9, 0.28, 0.35);
+        const darkMat = sharedMat(0x1d2228, 0.2, 0.78);
+        const cos = Math.cos(rotY);
+        const sin = Math.sin(rotY);
+        const place = (lx: number, ly: number, lz: number, bw: number, bh: number, bd: number, m: T.Material, tiltX = 0) => {
+          lod0.box(bw, bh, bd, x + lx * cos + lz * sin, y + ly, z - lx * sin + lz * cos, m, rotY, 0, false, tiltX);
+        };
+        // Skis avant jumeaux + jambes de suspension
+        for (const sx of [-0.46, 0.46]) {
+          place(sx, 0.06, 0.92, 0.18, 0.08, 1.25, darkMat);
+          place(sx, 0.32, 0.78, 0.1, 0.48, 0.12, mats.steel, 0.22);
+        }
+        // Chenille arrière & tunnel
+        place(0, 0.26, -0.55, 0.56, 0.42, 1.55, darkMat);
+        // Carénage avant + capot + pare-brise fumé + phare
+        place(0, 0.58, 0.52, 0.82, 0.46, 1.12, cowlMat, 0.12);
+        place(0, 0.95, 0.32, 0.56, 0.38, 0.08, mats.zooGlass, -0.42);
+        place(0, 0.62, 1.08, 0.34, 0.14, 0.08, mats.lanternGlow);
+        // Selle & guidon
+        place(0, 0.72, -0.45, 0.46, 0.24, 0.98, darkMat);
+        place(0, 0.96, 0.12, 0.76, 0.07, 0.07, mats.steel);
+        lod1.box(1.05, 0.95, 2.4, x, y + 0.48, z, cowlMat, rotY);
+        break;
+      }
+
+      case 'parked_alpine_4x4': {
+        // Véhicule 4×4 de secours en montagne statique (non conduisible) : carrosserie blanche/rouge, galerie skis, gyrophare
+        const paintMat = sharedMat(p.accent ?? 0xe8edf2, 0.26, 0.36);
+        const rescueRed = sharedMat(0xd9382c, 0.22, 0.42);
+        const darkMat = sharedMat(0x1f252b, 0.2, 0.8);
+        const cos = Math.cos(rotY);
+        const sin = Math.sin(rotY);
+        const place = (lx: number, ly: number, lz: number, bw: number, bh: number, bd: number, m: T.Material, tiltX = 0) => {
+          lod0.box(bw, bh, bd, x + lx * cos + lz * sin, y + ly, z - lx * sin + lz * cos, m, rotY, 0, false, tiltX);
+        };
+        // Châssis & carrosserie 4×4 haute
+        place(0, 0.74, 0, 2.02, 0.72, 4.5, paintMat);
+        place(0, 0.78, 0, 2.05, 0.18, 4.46, rescueRed);
+        place(0, 1.44, -0.22, 1.84, 0.74, 2.55, paintMat);
+        // Vitres pare-brise & latérales
+        place(0, 1.42, 1.06, 1.72, 0.62, 0.09, mats.zooGlass, -0.35);
+        place(0, 1.42, -1.5, 1.7, 0.58, 0.09, mats.zooGlass, 0.18);
+        place(-0.93, 1.44, -0.22, 0.06, 0.56, 2.25, mats.zooGlass);
+        place(0.93, 1.44, -0.22, 0.06, 0.56, 2.25, mats.zooGlass);
+        // Pare-chocs renforcés & phares
+        place(0, 0.46, 2.28, 2.06, 0.28, 0.24, darkMat);
+        place(0, 0.46, -2.28, 2.06, 0.28, 0.24, darkMat);
+        place(-0.68, 0.82, 2.26, 0.34, 0.16, 0.08, mats.lanternGlow);
+        place(0.68, 0.82, 2.26, 0.34, 0.16, 0.08, mats.lanternGlow);
+        // Galerie de toit + skis arrimés + rampe gyrophare secours
+        for (const sx of [-0.72, 0.72]) {
+          place(sx, 1.88, -0.25, 0.08, 0.08, 2.15, mats.steel);
+        }
+        place(-0.24, 1.94, -0.25, 0.16, 0.06, 2.35, rescueRed);
+        place(0.24, 1.94, -0.25, 0.16, 0.06, 2.35, sharedMat(0x2b7ec9, 0.2, 0.4));
+        place(0, 1.92, 0.72, 1.12, 0.14, 0.22, mats.lanternGlow);
+        // 4 grosses roues neige
+        for (const wx of [-0.98, 0.98]) {
+          for (const wz of [-1.42, 1.42]) {
+            const rx = x + wx * cos + wz * sin;
+            const rz = z - wx * sin + wz * cos;
+            lod0.box(0.32, 0.76, 0.76, rx, y + 0.38, rz, darkMat, rotY);
+          }
+        }
+        lod1.box(2.05, 1.85, 4.5, x, y + 0.95, z, paintMat, rotY);
+        break;
+      }
     }
   }
 }

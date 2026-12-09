@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -41,7 +40,3 @@ function ImageGallery({ label, images, value, onValueChange, className, ...props
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "md-gallery-thumbnails", children: images.map((image) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", "aria-label": `Afficher : ${image.alt}`, "aria-pressed": image.id === current.id, onClick: () => onValueChange(image.id), children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: image.src, alt: "", loading: "lazy" }) }, image.id)) })
   ] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Aucune image." }) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ImageGallery
-});

@@ -1,4 +1,5 @@
-"use client";
-// Geometry: lucide. See LICENSE-LUCIDE and LICENSE-TABLER.
-import { createIcon } from '../../create-icon.js';
-export const ChevronDownCircleIcon = /* @__PURE__ */ createIcon('ChevronDownCircleIcon', [["circle", { "cx": "12", "cy": "12", "r": "10" }], ["path", { "d": "m16 10-4 4-4-4" }]]);
+import { createIcon } from "../../create-icon.js";
+const ChevronDownCircleIcon = /* @__PURE__ */ createIcon("ChevronDownCircleIcon", [["circle", { "cx": "12", "cy": "12", "r": "10" }], ["path", { "d": "m16 10-4 4-4-4" }]]);
+export {
+  ChevronDownCircleIcon
+};

@@ -1,4 +1,3 @@
-"use client";
 export * from "./types.js";
 export * from "./support-ticket-overview.js";
 export * from "./support-ticket-card.js";

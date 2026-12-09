@@ -1,16 +1,24 @@
 /**
- * Détermination de l'adresse cliente derrière le proxy de bord.
+ * Détermination de l'adresse cliente derrière les proxys.
  *
- * Sur Vercel, `x-forwarded-for` est renseigné par la plateforme : la DERNIÈRE
- * entrée est l'adresse observée par le dernir proxy de confiance. Lire la
- * première revenait à lire une valeur entièrement contrôlée par le client :
- * un attaquant changeait d'en-tête à chaque requête et contournait les seaux.
+ * `x-forwarded-for` est une liste construite de gauche à droite : chaque proxy
+ * de confiance AJOUTE l'adresse qu'il observe. La seule entrée que l'on peut
+ * tenir pour vraie est donc la k-ième en partant de la FIN, où `k` est le
+ * nombre de proxys de confiance de la topologie de déploiement.
+ *
+ * Lire la dernière entrée n'est correct que derrière UN proxy (Vercel). Derrière
+ * Nginx, Cloudflare ou deux load balancers, la dernière entrée est l'adresse du
+ * proxy amont : tous les clients partagent le même seau, ou l'adresse est
+ * falsifiable. `TRUSTED_PROXY_COUNT` rend cette topologie explicite.
  *
  * Module pur (aucun import serveur) pour être partagé et testé.
  */
 
 const IPV4_RE = /^(?:\d{1,3}\.){3}\d{1,3}$/;
 const IPV6_RE = /^[0-9a-f:]+$/i;
+
+/** Nombre de proxys de confiance par défaut : un seul (Vercel). */
+export const DEFAULT_TRUSTED_PROXY_COUNT = 1;
 
 export function normalizeIp(value: string | null | undefined): string | null {
   const raw = String(value ?? "").trim();
@@ -42,20 +50,51 @@ export function normalizeIp(value: string | null | undefined): string | null {
   return null;
 }
 
+/**
+ * Lit `TRUSTED_PROXY_COUNT`. Toute valeur absente, non entière ou < 1 retombe
+ * sur 1 : une topologie illisible ne doit jamais élargir la confiance accordée
+ * à l'en-tête.
+ */
+export function resolveTrustedProxyCount(
+  raw: string | null | undefined = process.env.TRUSTED_PROXY_COUNT
+): number {
+  const parsed = Number.parseInt(String(raw ?? "").trim(), 10);
+  if (!Number.isSafeInteger(parsed) || parsed < 1) {
+    return DEFAULT_TRUSTED_PROXY_COUNT;
+  }
+  return parsed;
+}
+
 type HeaderSource = {
   get: (name: string) => string | null;
 };
 
-export function getClientIp(headers: HeaderSource): string {
+/**
+ * Sélectionne l'adresse cliente dans `x-forwarded-for`.
+ *
+ * Le en-tête entier est rejeté dès qu'une entrée n'est pas une adresse IP
+ * valide : une entrée malformée décale les indices, et un attaquant pourrait
+ * s'en servir pour faire désigner une valeur qu'il contrôle. Dans ce cas, on
+ * ne devine pas — on retombe sur `x-real-ip`, puis « unknown » (tous ces
+ * appelants partagent alors le même seau, ce qui ne permet aucune évasion).
+ */
+export function getClientIp(
+  headers: HeaderSource,
+  trustedProxyCount: number = resolveTrustedProxyCount()
+): string {
+  const depth =
+    Number.isSafeInteger(trustedProxyCount) && trustedProxyCount >= 1
+      ? trustedProxyCount
+      : DEFAULT_TRUSTED_PROXY_COUNT;
   const forwarded = headers.get("x-forwarded-for");
   if (forwarded) {
-    const parts = forwarded
-      .split(",")
-      .map((part) => normalizeIp(part))
-      .filter((value): value is string => Boolean(value));
-    const last = parts.at(-1);
-    if (last) {
-      return last;
+    const parts = forwarded.split(",").map((part) => part.trim());
+    if (parts.length >= depth) {
+      const normalized = parts.map((part) => normalizeIp(part));
+      if (normalized.every((value): value is string => Boolean(value))) {
+        const candidate = normalized.at(-depth);
+        if (candidate !== undefined) return candidate;
+      }
     }
   }
   return normalizeIp(headers.get("x-real-ip")) || "unknown";

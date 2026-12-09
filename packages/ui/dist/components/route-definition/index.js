@@ -1,4 +1,3 @@
-"use client";
 export * from "./types.js";
 export * from "./route-definition-overview.js";
 export * from "./route-definition-card.js";

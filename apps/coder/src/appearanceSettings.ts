@@ -383,7 +383,7 @@ export function defaultAppearanceSettingsForScheme(
     foregroundColor: seed.foregroundColor,
     themePresetId: "mai",
     translucentSidebar: seed.translucentSidebar,
-    uiFontPreset: "apple",
+    uiFontPreset: "inter",
     uiFontSize: 13,
     usePointerCursors: false,
   };
@@ -421,7 +421,7 @@ export function normalizeUiFontPreset(raw: unknown): UiFontPresetId {
   if (raw === "apple" || raw === "inter" || raw === "segoe") {
     return raw;
   }
-  return "apple";
+  return "inter";
 }
 
 export function normalizeCodeFontPreset(raw: unknown): CodeFontPresetId {

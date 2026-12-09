@@ -37,8 +37,7 @@ import {
   listVibeRecipients,
   replicateVibeNotifications,
 } from "@/lib/notifications/replication";
-import { verifyCronAuth } from "@/lib/security/timing";
-
+import { authorizeCronRequest } from "@/lib/security/cron-auth";
 export const maxDuration = 120;
 
 /**
@@ -54,13 +53,15 @@ function causeEchec(error: unknown): string {
 }
 
 async function isAuthorized(request: Request): Promise<boolean> {
-  if (process.env.CRON_SECRET) {
-    return verifyCronAuth(request);
-  }
-  if (process.env.NODE_ENV === "production") {
-    console.error(
-      "[cron/notifications] CRON_SECRET manquant en production — refusé"
-    );
+  // Fail-closed dans tout environnement déployé (voir
+  // `lib/security/cron-auth.ts`), preview et staging compris.
+  const decision = authorizeCronRequest(request);
+  if (!decision.ok) {
+    if (decision.reason === "missing_secret") {
+      console.error(
+        "[cron/notifications] CRON_SECRET manquant dans un environnement déployé — refusé"
+      );
+    }
     return false;
   }
   return true;

@@ -17,7 +17,62 @@ export interface DataTableProps<T> {
     emptyMessage?: string;
     className?: string;
 }
-export function DataTable<T>({ columns, rows, getRowKey, caption, emptyMessage = 'Aucun résultat.', className }: DataTableProps<T>) { const [sort, setSort] = useState<{
-    key: keyof T & string;
-    asc: boolean;
-} | null>(null); const ordered = useMemo(() => sort ? [...rows].sort((a, b) => { const x = a[sort.key], y = b[sort.key]; const n = typeof x === 'number' && typeof y === 'number' ? x - y : String(x ?? '').localeCompare(String(y ?? ''), undefined, { numeric: true }); return sort.asc ? n : -n; }) : rows, [rows, sort]); return <div className={cx('md-table-scroll', className)} role="region" aria-label={caption} tabIndex={0}><table className="md-table"><caption>{caption}</caption><thead><tr>{columns.map(c => <th key={c.key} scope="col" aria-sort={sort?.key === c.key ? sort.asc ? 'ascending' : 'descending' : undefined}>{c.sortable ? <button type="button" className="md-sort" onClick={() => setSort({ key: c.key, asc: sort?.key === c.key ? !sort.asc : true })}>{c.label}<span aria-hidden="true"> ↕</span></button> : c.label}</th>)}</tr></thead><tbody>{ordered.length ? ordered.map(row => <tr key={getRowKey(row)}>{columns.map(c => <td key={c.key}>{c.render ? c.render(row[c.key], row) : String(row[c.key] ?? '—')}</td>)}</tr>) : <tr><td colSpan={columns.length}>{emptyMessage}</td></tr>}</tbody></table></div>; }
+export function DataTable<T>({ columns, rows, getRowKey, caption, emptyMessage = 'Aucun résultat.', className }: DataTableProps<T>) {
+    const [sort, setSort] = useState<{
+        key: keyof T & string;
+        asc: boolean;
+    } | null>(null);
+    const ordered = useMemo(() => {
+        if (!sort) return rows;
+        return [...rows].sort((a, b) => {
+            const x = a[sort.key];
+            const y = b[sort.key];
+            if (x == null && y == null) return 0;
+            if (x == null) return 1;
+            if (y == null) return -1;
+            let cmp: number;
+            if (typeof x === 'number' && typeof y === 'number' && Number.isFinite(x) && Number.isFinite(y)) {
+                cmp = x - y;
+            } else if (x instanceof Date && y instanceof Date) {
+                cmp = x.getTime() - y.getTime();
+            } else {
+                cmp = String(x).localeCompare(String(y), undefined, { numeric: true });
+            }
+            return sort.asc ? cmp : -cmp;
+        });
+    }, [rows, sort]);
+    return (
+        <div className={cx('md-table-scroll', className)} role="region" aria-label={caption} tabIndex={0}>
+            <table className="md-table">
+                <caption>{caption}</caption>
+                <thead>
+                    <tr>
+                        {columns.map(c => {
+                            const isSorted = sort?.key === c.key;
+                            const indicator = isSorted ? (sort.asc ? ' ↑' : ' ↓') : ' ↕';
+                            return (
+                                <th key={c.key} scope="col" aria-sort={isSorted ? (sort.asc ? 'ascending' : 'descending') : c.sortable ? 'none' : undefined}>
+                                    {c.sortable ? (
+                                        <button type="button" className="md-sort" onClick={() => setSort({ key: c.key, asc: isSorted ? !sort.asc : true })}>
+                                            {c.label}
+                                            <span aria-hidden="true">{indicator}</span>
+                                        </button>
+                                    ) : c.label}
+                                </th>
+                            );
+                        })}
+                    </tr>
+                </thead>
+                <tbody>
+                    {ordered.length ? ordered.map(row => (
+                        <tr key={getRowKey(row)}>
+                            {columns.map(c => <td key={c.key}>{c.render ? c.render(row[c.key], row) : String(row[c.key] ?? '—')}</td>)}
+                        </tr>
+                    )) : (
+                        <tr><td colSpan={columns.length}>{emptyMessage}</td></tr>
+                    )}
+                </tbody>
+            </table>
+        </div>
+    );
+}

@@ -1,0 +1,157 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+const WORKFLOW_PATH = path.resolve(
+  import.meta.dirname,
+  "../../.github/workflows/build.yml"
+);
+
+const REQUIRED_PUBLISH_NEEDS = [
+  "version",
+  "quality",
+  "deploy-vercel",
+  "desktop",
+  "mobile-android",
+  "mobile-ios",
+  "build-android",
+  "build-ios",
+  "coder-check",
+  "coder-windows",
+  "coder-macos",
+  "coder-linux",
+] as const;
+
+type JobResult = "success" | "failure" | "cancelled" | "skipped";
+
+type SimulatedPublishContext = {
+  eventName: "push" | "pull_request" | "workflow_dispatch";
+  ref: string;
+  publishReleaseInput?: boolean;
+  needs: Record<(typeof REQUIRED_PUBLISH_NEEDS)[number], JobResult>;
+};
+
+function evaluatePublishCondition(ctx: SimulatedPublishContext): boolean {
+  const refApproved =
+    ctx.ref === "refs/heads/main" || ctx.ref.startsWith("refs/tags/v");
+  const triggerApproved =
+    (ctx.eventName === "push" && refApproved) ||
+    (ctx.eventName === "workflow_dispatch" &&
+      ctx.publishReleaseInput === true &&
+      refApproved);
+  if (!triggerApproved) {
+    return false;
+  }
+  return REQUIRED_PUBLISH_NEEDS.every((job) => ctx.needs[job] === "success");
+}
+
+function allSuccessNeeds(): Record<
+  (typeof REQUIRED_PUBLISH_NEEDS)[number],
+  JobResult
+> {
+  return Object.fromEntries(
+    REQUIRED_PUBLISH_NEEDS.map((job) => [job, "success"])
+  ) as Record<(typeof REQUIRED_PUBLISH_NEEDS)[number], JobResult>;
+}
+
+describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
+  const yaml = readFileSync(WORKFLOW_PATH, "utf8");
+
+  it("restreint le déclenchement push aux branches protégées et tags v*", () => {
+    // Le filtre `paths` du job `changes` contient légitimement `- "**"` : il
+    // décrit des chemins, pas des branches. Seul le bloc de déclenchement doit
+    // être inspecté.
+    const trigger = yaml.slice(yaml.indexOf("on:"), yaml.indexOf("permissions:"));
+    expect(trigger).not.toMatch(/branches:\s*\n\s*-\s*["']?\*\*/);
+    expect(trigger).toMatch(/branches:\s*\n\s*-\s*main\s*\n\s*-\s*canary/);
+    expect(trigger).toMatch(/tags:\s*\n\s*-\s*["']?v\*["']?/);
+  });
+
+  it("limite les permissions globales à contents: read et réserve contents: write au job publish", () => {
+    const topPermissionsMatch = yaml.match(
+      /^permissions:\s*\n(?:\s{2}[^\n]+\n)+/m
+    );
+    expect(topPermissionsMatch?.[0]).toContain("contents: read");
+    expect(topPermissionsMatch?.[0]).not.toContain("contents: write");
+
+    const writeMatches = yaml.match(/contents:\s*write/g) ?? [];
+    expect(writeMatches).toHaveLength(1);
+  });
+
+  it("protège le job publish sans always() avec environnement et résultat success explicite", () => {
+    const publishBlock = yaml.slice(yaml.indexOf("  publish:"));
+    const nextJobIdx = publishBlock.indexOf("\n  publish-npm:");
+    const section =
+      nextJobIdx === -1 ? publishBlock : publishBlock.slice(0, nextJobIdx);
+
+    expect(section).not.toContain("always()");
+    expect(section).toMatch(/environment:\s*release/);
+
+    for (const job of REQUIRED_PUBLISH_NEEDS) {
+      expect(section).toContain(`needs.${job}.result == 'success'`);
+    }
+  });
+
+  it("refuse toute exécution de publish sur branche ordinaire, PR ou dépendance skipped", () => {
+    expect(
+      evaluatePublishCondition({
+        eventName: "push",
+        needs: allSuccessNeeds(),
+        ref: "refs/heads/feature/evil",
+      })
+    ).toBe(false);
+
+    expect(
+      evaluatePublishCondition({
+        eventName: "push",
+        needs: allSuccessNeeds(),
+        ref: "refs/heads/canary",
+      })
+    ).toBe(false);
+
+    expect(
+      evaluatePublishCondition({
+        eventName: "pull_request",
+        needs: allSuccessNeeds(),
+        ref: "refs/heads/main",
+      })
+    ).toBe(false);
+
+    expect(
+      evaluatePublishCondition({
+        eventName: "workflow_dispatch",
+        needs: allSuccessNeeds(),
+        publishReleaseInput: false,
+        ref: "refs/heads/main",
+      })
+    ).toBe(false);
+
+    for (const skippedJob of REQUIRED_PUBLISH_NEEDS) {
+      const needs = allSuccessNeeds();
+      needs[skippedJob] = "skipped";
+      expect(
+        evaluatePublishCondition({
+          eventName: "push",
+          needs,
+          ref: "refs/tags/v1.0.0",
+        })
+      ).toBe(false);
+    }
+
+    expect(
+      evaluatePublishCondition({
+        eventName: "push",
+        needs: allSuccessNeeds(),
+        ref: "refs/tags/v1.0.0",
+      })
+    ).toBe(true);
+
+    expect(
+      evaluatePublishCondition({
+        eventName: "push",
+        needs: allSuccessNeeds(),
+        ref: "refs/heads/main",
+      })
+    ).toBe(true);
+  });
+});

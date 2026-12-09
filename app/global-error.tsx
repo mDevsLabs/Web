@@ -17,7 +17,8 @@ export default function GlobalError({
           background: "#0a0a0a",
           color: "#fafafa",
           display: "flex",
-          fontFamily: "system-ui, sans-serif",
+          fontFamily:
+            "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
           height: "100dvh",
           justifyContent: "center",
           margin: 0,

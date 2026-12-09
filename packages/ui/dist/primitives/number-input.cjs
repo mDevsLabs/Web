@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -26,10 +25,45 @@ module.exports = __toCommonJS(number_input_exports);
 var import_jsx_runtime = require("react/jsx-runtime");
 var import_react = require("react");
 var import_utils = require("../internal/utils.cjs");
-const NumberInput = (0, import_react.forwardRef)(function NumberInput2({ onValueChange, className, ...props }, ref) {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { ...props, ref, type: "number", className: (0, import_utils.cx)("md-input", className), onChange: (e) => onValueChange?.(e.target.value === "" ? void 0 : e.target.valueAsNumber) });
-});
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  NumberInput
+const NumberInput = (0, import_react.forwardRef)(function NumberInput2({ onValueChange, onBlur, min, max, className, ...props }, ref) {
+  const toNumericBound = (v) => {
+    if (v === void 0 || v === "") return void 0;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : void 0;
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+    "input",
+    {
+      ...props,
+      ref,
+      type: "number",
+      min,
+      max,
+      className: (0, import_utils.cx)("md-input", className),
+      onChange: (e) => {
+        if (e.target.value === "") {
+          onValueChange?.(void 0);
+          return;
+        }
+        const parsed = e.target.valueAsNumber;
+        if (Number.isFinite(parsed)) {
+          onValueChange?.(parsed);
+        }
+      },
+      onBlur: (e) => {
+        onBlur?.(e);
+        if (e.target.value === "") return;
+        const parsed = e.target.valueAsNumber;
+        if (!Number.isFinite(parsed)) return;
+        const minNum = toNumericBound(min);
+        const maxNum = toNumericBound(max);
+        let clamped = parsed;
+        if (minNum !== void 0 && clamped < minNum) clamped = minNum;
+        if (maxNum !== void 0 && clamped > maxNum) clamped = maxNum;
+        if (clamped !== parsed) {
+          onValueChange?.(clamped);
+        }
+      }
+    }
+  );
 });

@@ -261,10 +261,17 @@ export function registerDMMessageActionRoutes(
       const partnerId = Number(rawKey);
       if (!partnerId) return c.json({ error: "Conversation invalide." }, 400);
       const last = await sql`
-        SELECT id FROM direct_messages
-        WHERE recipient_id = ${userId} AND sender_id = ${partnerId}
-          AND (status IS NULL OR status = 'sent')
-        ORDER BY created_at DESC
+        SELECT m.id FROM direct_messages m
+        WHERE m.recipient_id = ${userId} AND m.sender_id = ${partnerId}
+          AND (m.status IS NULL OR m.status = 'sent')
+          AND NOT EXISTS (
+            SELECT 1 FROM dm_conv_meta meta
+            WHERE meta.user_id = ${userId}
+              AND meta.partner_id = ${partnerId}
+              AND meta.deleted_before IS NOT NULL
+              AND m.created_at <= meta.deleted_before
+          )
+        ORDER BY m.created_at DESC
         LIMIT 1
       `;
       if (last.length > 0) {
@@ -274,9 +281,16 @@ export function registerDMMessageActionRoutes(
       } else {
         // Aucun message reçu : marquer le dernier envoyé pour rouvrir le fil côté client
         const own = await sql`
-          SELECT id FROM direct_messages
-          WHERE sender_id = ${userId} AND recipient_id = ${partnerId}
-          ORDER BY created_at DESC LIMIT 1
+          SELECT m.id FROM direct_messages m
+          WHERE m.sender_id = ${userId} AND m.recipient_id = ${partnerId}
+            AND NOT EXISTS (
+              SELECT 1 FROM dm_conv_meta meta
+              WHERE meta.user_id = ${userId}
+                AND meta.partner_id = ${partnerId}
+                AND meta.deleted_before IS NOT NULL
+                AND m.created_at <= meta.deleted_before
+            )
+          ORDER BY m.created_at DESC LIMIT 1
         `;
         if (own.length === 0) {
           return c.json({ error: "Conversation introuvable." }, 404);

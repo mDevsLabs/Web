@@ -226,6 +226,20 @@ Conséquence d'une rotation: les jetons déjà chiffrés deviennent **illisibles
 Les lignes `IntegrationConnection` survivent (l'interface affiche encore
 « Connecté»), mais le porteur est muet — l'utilisateur doit reconnecter.
 
+### 5.4 Priorité des clés IA : BYOK puis instance
+
+`resolveOpenRouterApiKey` (`lib/ai/providers.ts`) applique un ordre unique :
+
+1. la clé OpenRouter de l'**utilisateur** (`sk-or-…`, BYOK) ;
+2. `OPENROUTER_API_KEY` de l'**instance**, uniquement en l'absence de BYOK.
+
+L'ordre inverse facturait le compte de l'opérateur à la place de l'utilisateur
+qui avait fourni sa clé, et faisait de la clé d'instance un repli silencieux.
+Fournir une clé ne donne **aucun** droit de modèle supplémentaire : le `modelId`
+reste validé contre le catalogue et le forfait du compte en amont. Un compte
+sans droit au modèle est refusé, jamais basculé en silence sur la clé d'instance
+payante.
+
 ## 6. Base de données
 
 - Schéma: `lib/db/schema.ts` (un seul fichier, lu par `drizzle-kit`)
@@ -298,6 +312,40 @@ migration a déjà laissé `UserMemory` inutilisable sur une base neuve.
 Le backend Val Town fait exception: il utilise `ensureDMTables()`,
 `ensureMAIAccount()`, `ensureMAIConversations()` et `ensurePostColumns()` au
 chargement, sur sa base SQLite. Ne pas confondre les deux politiques.
+
+### 6.3 Invariant d'identité canonique
+
+Les colonnes `user_id`/`"userId"` historiques contiennent tantôt `users.id`,
+tantôt l'e-mail, tantôt le pseudonyme. **L'écriture n'accepte que `users.id`** ;
+la tolérance e-mail/pseudonyme en lecture est transitoire et n'est active que
+si `CHAT_OWNER_LEGACY_MATCH=true`.
+
+Trois invariants à ne pas rouvrir :
+
+- **`UNIQUE (lower(email))` et `UNIQUE (lower(username))`** sur `users`. Sans
+  eux, une adresse libérée puis réattribuée rouvre conversations, projets,
+  fichiers et quotas de l'ancien titulaire. Le schéma `users` n'étant pas
+  versionné dans Drizzle, la contrainte s'écrit dans une migration manuelle.
+- **Aucun pseudonyme purement numérique** : `^(?=.*[a-z_])[a-z0-9_]{2,30}$`.
+  `"42"` se confondrait avec l'ID 42 dans les colonnes polymorphes.
+- **Aucune sous-requête `IN (SELECT username|email …)`** pour résoudre un
+  propriétaire : elle transforme un pseudonyme en identité.
+
+Le module de frontière est `lib/auth/identity-scope.ts`
+(`readIdentityCandidates`, `resolveCanonicalIdentity`,
+`resolveReadIdentityVariants`). Le backend Deno applique la même règle dans
+`config.ts` (`getUserQuotaBoost`, `verifyToken`).
+
+Audit et migration :
+
+```bash
+# Audit (aucune écriture) : pseudonymes numériques, doublons, valeurs héritées
+pnpm exec tsx scripts/migrate-chat-owner-canonical.ts
+# Réécriture des propriétaires hérités vers users.id
+pnpm exec tsx scripts/migrate-chat-owner-canonical.ts --apply
+# Comptes à pseudonyme numérique
+psql "$DATABASE_URL" -c "SELECT id, username FROM users WHERE username ~ '^[0-9]+$'"
+```
 
 ## 7. Conventions de code
 
@@ -612,3 +660,87 @@ prolonge la fenêtre d'activité d'au moins 5 minutes :
    génération IA. Les catalogues publics (`models`, `changelog`, `plugins`)
    utilisent `"use cache"` (`cacheLife("hours")`, `cacheTag`) avec invalidation via
    `POST /api/admin/cache/revalidate`.
+
+## 11. Invariants d'infrastructure
+
+Trois hypothèses sont portées par le code mais décidées au déploiement. Les
+casser ne produit aucune erreur visible : les limites de sécurité se relâchent
+ou les sessions cessent d'être révocables.
+
+### 11.1 Topologie proxy : `TRUSTED_PROXY_COUNT`
+
+`getClientIp` (`lib/net/client-ip.ts`) ne lit **jamais** la première entrée de
+`x-forwarded-for` : elle est entièrement contrôlée par le client. Il lit la
+k-ième en partant de la fin, `k = TRUSTED_PROXY_COUNT` (**entier ≥ 1, défaut
+`1`** — Vercel ajoute une seule entrée).
+
+- Un proxy de confiance de plus ⇒ `TRUSTED_PROXY_COUNT` +1. Derrière Nginx seul,
+  garder `1`. Derrière Cloudflare **puis** Nginx, `2`.
+- Le décalage est **fail-closed** : en-tête dont une entrée n'est pas une IP
+  valide, ou liste plus courte que `k` ⇒ repli sur `x-real-ip`, puis
+  `unknown` (un seau commun, jamais une adresse contrôlée par le client).
+- Vérifier après tout changement d'hébergement : un compteur trop petit fait
+  partager un seau à tous les clients (ou lit l'IP d'un proxy) ; un compteur
+  trop grand lit une entrée forgée.
+
+### 11.2 Unicité des identités
+
+`users` porte **`UNIQUE (lower(email))`** et **`UNIQUE (lower(username))`**.
+Elles ne sont pas dans `lib/db/schema.ts` (table non versionnée par Drizzle) :
+elles vivent dans une migration manuelle. Sans elles, une adresse libérée puis
+réattribuée rouvre conversations, projets, fichiers et quotas de l'ancien
+titulaire. Toute inscription doit en outre traiter `23505` (violation d'unicité)
+comme un refus métier, jamais comme un 500 : le contrôle préalable n'est qu'un
+confort, la contrainte est l'arbitre.
+
+### 11.3 `REDIS_URL` est obligatoire en production
+
+La révocation de session distribuée (`auth:revoked:*`) et le rate-limit partagé
+passent par Redis. Sans `REDIS_URL` en production :
+
+- le chemin rapide HS256 de `resolveMaiSession` ne consulte aucune liste de
+  révocation distribuée — un jeton révoqué reste accepté sur les autres
+  instances jusqu'à son expiration ;
+- les compteurs de sécurité se replient sur la mémoire de chaque isolate, donc
+  la limite réelle est multipliée par le nombre d'instances.
+
+`REDIS_URL` absent est un **défaut de déploiement**, pas un mode dégradé
+acceptable. Le vérifier dans le même environnement que l'application Next.
+
+### 11.4 Fichiers `.env` et bypass cron local
+
+Les fichiers `.env` / `.env.local` portent `DATABASE_URL`,
+`MCP_ENCRYPTION_KEY`, `CRON_SECRET` et les clés des fournisseurs d'IA. Ils
+doivent être en **`600`** :
+
+```bash
+chmod 600 .env .env.local
+```
+
+`pnpm dev` avertit si un `.env*` du dépôt est lisible par le groupe ou les
+autres utilisateurs (`lib/security/env-permissions.ts`, testé). Sur un poste
+partagé, considérer les secrets comme exposés et les **faire tourner**.
+
+Les routes `app/api/cron/**` sont **fail-closed** (`lib/security/cron-auth.ts`) :
+un `CRON_SECRET` configuré est la seule autorité ; sans lui, tout environnement
+déployé (`NODE_ENV=production`, `VERCEL*`, `CI`, `STAGING`) refuse. Le bypass
+local exige **deux** conditions : `ALLOW_LOCAL_CRON_BYPASS=true` et un hôte
+loopback (`localhost`, `127.0.0.1`, `::1`). Jamais en production.
+
+### 11.5 Dépendances bêta, doublons et overrides
+
+État constaté (`pnpm audit --audit-level=high` : aucune vulnérabilité connue) :
+
+| Dépendance | État | Décision |
+|---|---|---|
+| `next-auth` `5.0.0-beta.32` | uniquement des imports de **type** (`Session`) | bêta assumée ; aucun flux d'exécution ne dépend de son runtime. Une montée en stable se fera avec les types locaux, pas par un override |
+| `react-data-grid` `7.0.0-beta.64` | utilisé par `projects`, `sheet-editor` | bêta assumée : le remplacer est un chantier UI, pas une mise à jour de version |
+| `mermaid` `11.17.2` + `12.4.1` | doublon **voulu** : 11 vient de `@streamdown/mermaid`, 12 est la dépendance directe | ne pas unifier par override — le rendu amont est épinglé sur son moteur |
+| `dompurify` `3.5.1`, `shiki` `4.6.1` | une seule version chacun | rien à dédupliquer |
+
+Les `pnpm.overrides` restants corrigent des versions **transitives** (sécurité
+ou déduplication) : `@auth/core`, `undici`, `ws`, `nodemailer`, `kysely`, les
+`prosemirror-*`. Les retirer sans vérifier réinstalle la version transitive
+fautive. Avant toute suppression : `pnpm why <paquet>`, puis `pnpm typecheck`
+et `pnpm test:unit`. Ne jamais monter une dépendance directe bêta « pour
+nettoyer » : le build casse sans que l'audit y voie un rapport.

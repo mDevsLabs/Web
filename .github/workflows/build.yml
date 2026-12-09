@@ -2,9 +2,10 @@ name: Build et déploiements
 on:
   push:
     branches:
-      - "**"
+      - main
+      - canary
     tags:
-      - v*
+      - "v*"
   pull_request:
     types:
       - opened
@@ -16,26 +17,23 @@ on:
         description: Build iOS (IPA) aussi - nécessite un runner macOS
         type: boolean
         default: true
+      publish_release:
+        description: Publier une release GitHub (protégé par l'environnement release)
+        type: boolean
+        default: false
 permissions:
   contents: read
-  pull-requests: read
-# Les exécutions se déclenchent sur toutes les branches: sans garde, les jobs
-# macOS s'accumulent dans la file des runners hosted et la page du run ne
-# parvient plus à être rendue. Une seule exécution en cours par référence.
+# Une seule exécution en cours par référence pour éviter l'accumulation de jobs macOS.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 env:
   CSC_IDENTITY_AUTO_DISCOVERY: "false"
 jobs:
-  # Une PR ouverte depuis une branche DE CE DÉPÔT déclenche deux exécutions sur
-  # le même commit : `push` (branches "**") et `pull_request`. Le run `push`
-  # porte déjà tous les jobs (qualité, applications, release par SHA) : le run
-  # `pull_request` est sauté, et tous les jobs qui en dépendent avec lui. Les
-  # PR venues d'un fork n'ont pas de run `push` ici : elles restent couvertes.
+  # Les événements `push` étant restreints aux branches protégées (`main`, `canary`)
+  # et aux tags `v*`, les pull requests (internes et forks) s'exécutent via `pull_request`.
   version:
     name: Vérifier la version à publier
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     steps:
       - name: Checkout du code
@@ -155,8 +153,6 @@ jobs:
   # ─────────────────────────────────────────────────────────────────────────────
   quality:
     name: Qualité — lint, typecheck et tests unitaires
-    # Même garde que `version` : pas de second passage pour une PR interne.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -206,16 +202,16 @@ jobs:
     # `!cancelled()` + résultats explicites : un échec du job `changes` (filtre
     # des applications) ne doit pas bloquer le déploiement web. Seul un
     # « false » explicite du filtre web l'évite.
-    if: ${{ !cancelled() && needs.version.result == 'success' && needs.quality.result == 'success' && needs.changes.outputs.web != 'false' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/canary'))) }}
+    if: ${{ !cancelled() && needs.version.result == 'success' && needs.quality.result == 'success' && needs.changes.outputs.web != 'false' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/canary' || startsWith(github.ref, 'refs/tags/v')))) }}
     environment:
-      name: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
+      name: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || 'preview' }}
     runs-on: ubuntu-latest
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_CLI_VERSION: 64.5.0
-      DEPLOY_TARGET: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
+      DEPLOY_TARGET: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || 'preview' }}
     steps:
       - name: Checkout du code
         uses: actions/checkout@v4
@@ -252,8 +248,11 @@ jobs:
       - name: Récupérer l'environnement Vercel
         run: vercel pull --yes --environment="$DEPLOY_TARGET" --token="$VERCEL_TOKEN"
       # N'exécuter les migrations que si au moins un nouveau fichier `.sql` a été
-      # créé dans `lib/db/migrations/`. En cas d'erreur pendant la migration ou
-      # la garde de schéma, le workflow tolère l'échec et poursuit le déploiement.
+      # créé dans `lib/db/migrations/`. Un échec de migration ou de garde de schéma
+      # BLOQUE le build et le déploiement : livrer une application incompatible
+      # avec le schéma de production produirait des 500 et des corruptions. La
+      # seule tolérance admise est celle de la base preview partagée des PR, et
+      # elle est explicitement bornée à `pull_request`.
       - name: Détecter les nouvelles migrations
         id: migrations
         env:
@@ -283,20 +282,20 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - name: Migrer la base de données
         if: steps.migrations.outputs.has_new == 'true'
-        continue-on-error: true
         run: |-
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            echo "::warning::Migration appliquee depuis une pull_request sur la base Preview partagee."
+            echo "::warning::Migration appliquee depuis une pull_request sur la base Preview partagee (MIGRATIONS_STRICT=false, tolerance limitee a ce cas)."
           fi
           pnpm exec tsx lib/db/migrate.ts
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           POSTGRES_URL: ${{ secrets.DATABASE_URL }}
-          MIGRATIONS_STRICT: "false"
+          # Strict PARTOUT sauf la preview partagee des PR, ou une migration
+          # abandonnee d'une branche ne doit pas bloquer les autres.
+          MIGRATIONS_STRICT: ${{ github.event_name == 'pull_request' && 'false' || 'true' }}
       - name: Garde de schéma après migration
         id: guard
         if: steps.migrations.outputs.has_new == 'true'
-        continue-on-error: true
         run: node scripts/check-db-schema.mjs
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -749,13 +748,28 @@ jobs:
     steps:
       - name: Checkout du code
         uses: actions/checkout@v4
-      - name: Checkout du dépôt builtin team
+      # Source épinglée sur un commit immuable (CWE-829) : les Markdown
+      # deviennent les `systemPrompt` des agents Coder. Une branche qui bouge
+      # injecterait des instructions non revues dans les installateurs. Le
+      # script de synchronisation revérifie le commit ET les empreintes
+      # SHA-256 (`apps/coder/scripts/builtin-team-integrity.json`) et refuse
+      # le build en cas d'écart.
+      - name: Checkout du dépôt builtin team (commit épinglé)
         uses: actions/checkout@v4
-        continue-on-error: true
         with:
           repository: msitarzewski/agency-agents
+          ref: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
           path: agency-agents
           fetch-depth: 1
+      - name: Vérifier le commit épinglé du dépôt builtin team
+        shell: bash
+        run: |
+          EXPECTED="dca2ec4dfad654e7e0b355786aa79566ecdeb7d1"
+          ACTUAL=$(git -C agency-agents rev-parse HEAD)
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "::error::Commit builtin team inattendu : $ACTUAL (attendu $EXPECTED)."
+            exit 1
+          fi
       - name: Configuration de Python
         uses: actions/setup-python@v5
         with:
@@ -805,13 +819,28 @@ jobs:
     steps:
       - name: Checkout du code
         uses: actions/checkout@v4
-      - name: Checkout du dépôt builtin team
+      # Source épinglée sur un commit immuable (CWE-829) : les Markdown
+      # deviennent les `systemPrompt` des agents Coder. Une branche qui bouge
+      # injecterait des instructions non revues dans les installateurs. Le
+      # script de synchronisation revérifie le commit ET les empreintes
+      # SHA-256 (`apps/coder/scripts/builtin-team-integrity.json`) et refuse
+      # le build en cas d'écart.
+      - name: Checkout du dépôt builtin team (commit épinglé)
         uses: actions/checkout@v4
-        continue-on-error: true
         with:
           repository: msitarzewski/agency-agents
+          ref: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
           path: agency-agents
           fetch-depth: 1
+      - name: Vérifier le commit épinglé du dépôt builtin team
+        shell: bash
+        run: |
+          EXPECTED="dca2ec4dfad654e7e0b355786aa79566ecdeb7d1"
+          ACTUAL=$(git -C agency-agents rev-parse HEAD)
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "::error::Commit builtin team inattendu : $ACTUAL (attendu $EXPECTED)."
+            exit 1
+          fi
       - name: Configuration de pnpm
         uses: pnpm/action-setup@v4
         with:
@@ -850,13 +879,28 @@ jobs:
     steps:
       - name: Checkout du code
         uses: actions/checkout@v4
-      - name: Checkout du dépôt builtin team
+      # Source épinglée sur un commit immuable (CWE-829) : les Markdown
+      # deviennent les `systemPrompt` des agents Coder. Une branche qui bouge
+      # injecterait des instructions non revues dans les installateurs. Le
+      # script de synchronisation revérifie le commit ET les empreintes
+      # SHA-256 (`apps/coder/scripts/builtin-team-integrity.json`) et refuse
+      # le build en cas d'écart.
+      - name: Checkout du dépôt builtin team (commit épinglé)
         uses: actions/checkout@v4
-        continue-on-error: true
         with:
           repository: msitarzewski/agency-agents
+          ref: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
           path: agency-agents
           fetch-depth: 1
+      - name: Vérifier le commit épinglé du dépôt builtin team
+        shell: bash
+        run: |
+          EXPECTED="dca2ec4dfad654e7e0b355786aa79566ecdeb7d1"
+          ACTUAL=$(git -C agency-agents rev-parse HEAD)
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "::error::Commit builtin team inattendu : $ACTUAL (attendu $EXPECTED)."
+            exit 1
+          fi
       - name: Installer les outils système de build
         run: |
           sudo apt-get update
@@ -895,6 +939,7 @@ jobs:
     name: Publication de la release
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    environment: release
     needs:
       - version
       - quality
@@ -908,11 +953,23 @@ jobs:
       - coder-windows
       - coder-macos
       - coder-linux
-    if: |
-      always() &&
-      github.event_name != 'pull_request' &&
-      !contains(needs.*.result, 'failure') &&
-      !contains(needs.*.result, 'cancelled')
+    if: >-
+      (
+        (github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))) ||
+        (github.event_name == 'workflow_dispatch' && inputs.publish_release == true && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')))
+      ) &&
+      needs.version.result == 'success' &&
+      needs.quality.result == 'success' &&
+      needs.deploy-vercel.result == 'success' &&
+      needs.desktop.result == 'success' &&
+      needs.mobile-android.result == 'success' &&
+      needs.mobile-ios.result == 'success' &&
+      needs.build-android.result == 'success' &&
+      needs.build-ios.result == 'success' &&
+      needs.coder-check.result == 'success' &&
+      needs.coder-windows.result == 'success' &&
+      needs.coder-macos.result == 'success' &&
+      needs.coder-linux.result == 'success'
     permissions:
       contents: write
       actions: read
@@ -938,12 +995,19 @@ jobs:
             const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
             const version = validateReleaseVersion(pkg.version);
 
-            const isPr = context.eventName === 'pull_request';
-            const headSha = isPr? context.payload.pull_request.head.sha: context.sha;
-            const branch = isPr
-              ? (context.payload.pull_request.head.ref || '')
-              : context.ref.replace(/^refs\/heads\//, '').replace(/^refs\/tags\//, '');
-            const channel = releaseChannel(context.eventName, branch);
+            if (context.eventName === 'pull_request') {
+              throw new Error('Publication interdite depuis une pull_request.');
+            }
+            const isApprovedTag = context.ref.startsWith('refs/tags/v');
+            const isApprovedMain = context.ref === 'refs/heads/main';
+            if (!isApprovedTag && !isApprovedMain) {
+              throw new Error(`Ref non autorisée pour la publication : ${context.ref}`);
+            }
+            const headSha = context.sha;
+            const branch = context.ref.replace(/^refs\/heads\//, '').replace(/^refs\/tags\//, '');
+            const channel = isApprovedTag
+              ? (branch.includes('-') ? 'beta' : 'stable')
+              : releaseChannel(context.eventName, branch);
 
             const marker = '<!-- mai-build:' + context.runId + ':' + context.runAttempt + ' -->';
             const releases = await github.paginate(github.rest.repos.listReleases, {...context.repo, per_page: 100 });

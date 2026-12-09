@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { useId } from "react";
 function SegmentedControl({ value, onValueChange, options, label }) {

@@ -1,4 +1,5 @@
 import type { Hono } from "npm:hono@4";
+import { internalServerErrorJson } from "./api-errors.ts";
 import {
   extractToken,
   getDb,
@@ -6,7 +7,19 @@ import {
   getTierStorageLimitBytes,
   verifyToken,
 } from "./config.ts";
-import { decidePublicUpload } from "./upload-policy.ts";
+import { decidePublicUpload, extensionForMimeType } from "./upload-policy.ts";
+
+/**
+ * Le paramètre `:id` est envoyé à un cast PostgreSQL `::uuid`. Un identifiant
+ * malformé y levait `22P02` hors de tout garde : la route répondait 500 au
+ * lieu de 400. La forme est donc validée avant d'atteindre la base.
+ */
+const CLOUD_FILE_ID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function isCloudFileId(value: unknown): value is string {
+  return typeof value === "string" && CLOUD_FILE_ID_RE.test(value);
+}
 
 export interface StorageNode {
   accessKeyId: string;
@@ -473,6 +486,156 @@ export function formatQuotaBytes(bytes: number): string {
   return `${Math.round(bytes / (1024 * 1024))} Mo`;
 }
 
+/**
+ * Efface tout le stockage cloud d'un compte supprimé.
+ *
+ * La suppression de compte ne touchait ni `cloud_files`, ni
+ * `cloud_storage_usage`, ni les objets S3 : les fichiers restaient accessibles
+ * par leur URL publique après la disparition du compte. L'effacement des objets
+ * est tenté avant celui des lignes, comme pour la suppression unitaire ; un
+ * objet déjà absent (404) est un succès idempotent.
+ */
+export async function purgeUserCloudStorage(userId: string): Promise<void> {
+  if (!userId) return;
+  const sql = getDb();
+
+  let files: { r2_key: string | null; url: string | null }[] = [];
+  try {
+    files = await sql`
+      SELECT r2_key, url FROM cloud_files WHERE user_id = ${userId}::text
+    `;
+  } catch (err) {
+    console.error(
+      "[storage] lecture cloud_files impossible pour la purge:",
+      err instanceof Error ? err.message : err
+    );
+    return;
+  }
+
+  for (const file of files) {
+    try {
+      const { node, rawKey } = findStorageNodeForRecord(file.r2_key, file.url);
+      const candidates = [node];
+      if (!file.r2_key?.startsWith("node-")) {
+        for (const fallbackNode of getFallbackNodes(node).slice(1)) {
+          candidates.push(fallbackNode);
+        }
+      }
+      for (const candidate of candidates) {
+        try {
+          const s3Client = await buildS3Client(candidate);
+          const res = await s3Client.fetch(
+            `${candidate.endpoint}/${candidate.bucket}/${rawKey}`,
+            { method: "DELETE" }
+          );
+          if (res.ok || res.status === 404) break;
+        } catch {}
+      }
+    } catch {}
+  }
+
+  try {
+    await sql`DELETE FROM cloud_files WHERE user_id = ${userId}::text`;
+    await sql`DELETE FROM cloud_storage_usage WHERE user_id = ${userId}::text`;
+  } catch (err) {
+    console.error(
+      "[storage] purge des lignes cloud impossible:",
+      err instanceof Error ? err.message : err
+    );
+  }
+}
+
+/** Marge multipart (frontières, en-têtes) au-dessus de la taille du fichier. */
+const MULTIPART_OVERHEAD_BYTES = 1024 * 1024;
+
+/**
+ * Empreinte d'un jeton présenté comme clé API. La table ne contient plus le
+ * secret : l'identité se résout par empreinte, jamais par comparaison au clair.
+ */
+async function hashApiKeyForLookup(token: string): Promise<string> {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(token)
+  );
+  return Array.from(new Uint8Array(digest))
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+/**
+ * Lit le corps de la requête en FLUX, avec un plafond strict.
+ *
+ * `c.req.parseBody()` matérialisait tout le multipart avant que `file.size` ne
+ * soit comparé : un client pouvait envoyer plusieurs gigaoctets et faire
+ * allouer la mémoire avant le refus. Ici, le `Content-Length` est vérifié
+ * d'abord (refus immédiat), puis la lecture s'arrête et annule le flux dès le
+ * dépassement — il n'existe jamais de buffer au-delà de la limite.
+ *
+ * Renvoie `null` si le corps est absent, illisible ou trop gros.
+ */
+async function readRequestBodyWithCap(
+  request: Request,
+  maxBytes: number
+): Promise<Uint8Array | null> {
+  const declared = Number(request.headers.get("content-length") || "");
+  if (Number.isFinite(declared) && declared > maxBytes) {
+    return null;
+  }
+  const body = request.body;
+  if (!body) {
+    return null;
+  }
+
+  const reader = body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => {});
+        return null;
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return null;
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return bytes;
+}
+
+/**
+ * Analyse un multipart déjà borné en mémoire. `Response.formData()` est
+ * utilisé à la place de `c.req.parseBody()` pour que la limite de lecture
+ * s'applique AVANT le parsing.
+ */
+async function parseBoundedMultipart(
+  request: Request,
+  bytes: Uint8Array
+): Promise<FormData | null> {
+  const contentType = request.headers.get("content-type") || "";
+  if (!contentType.toLowerCase().includes("multipart/form-data")) {
+    return null;
+  }
+  try {
+    return await new Response(bytes, {
+      headers: { "content-type": contentType },
+    }).formData();
+  } catch {
+    return null;
+  }
+}
+
 export function registerStorageRoutes(app: Hono) {
   // POST /upload-avatar & /v1/upload-avatar
   const handleUploadAvatar = async (c: any) => {
@@ -515,11 +678,9 @@ export function registerStorageRoutes(app: Hono) {
       }
 
       const primaryNode = selectStorageNode(`avatar-${userId}`);
-      const ext =
-        file.name
-          .split(".")
-          .pop()
-          ?.replace(/[^a-zA-Z0-9]/g, "") || "jpg";
+      // Extension dérivée du type VALIDÉ, jamais du nom fourni : un avatar
+      // nommé `.html` ne doit pas produire une URL `.html`.
+      const ext = extensionForMimeType(decision.contentType);
       const filename = `avatars/${userId}-${Date.now()}.${ext}`;
 
       const uploadResult = await uploadWithFallback(
@@ -534,16 +695,13 @@ export function registerStorageRoutes(app: Hono) {
       );
 
       if (!uploadResult.success) {
-        console.error(
-          "Erreur Z1 Storage S3 (avatar, fallback épuisé):",
-          uploadResult.error
-        );
-        return c.json(
-          {
-            details: uploadResult.error?.slice(0, 300),
-            error:
-              "L'upload a échoué sur tous les buckets de stockage. Vérifiez la configuration Z1 Storage (credentials S3) ou réessayez plus tard.",
-          },
+        // Ni `details` ni le corps S3 : le message amont nomme le bucket,
+        // l'hôte et parfois la signature attendue. Le client reçoit un
+        // `requestId`, la trace complète reste dans les journaux.
+        return internalServerErrorJson(
+          c,
+          "upload-avatar (S3)",
+          uploadResult.error,
           503
         );
       }
@@ -561,6 +719,7 @@ export function registerStorageRoutes(app: Hono) {
         `;
       } catch {}
 
+      c.header("X-Content-Type-Options", "nosniff");
       return c.json({ avatarUrl: publicUrl, success: true });
     } catch (err: any) {
       console.error("Upload Avatar Error:", err);
@@ -600,8 +759,6 @@ export function registerStorageRoutes(app: Hono) {
         const userRows = await uploadSql`
           SELECT tier, is_blocked FROM users
           WHERE id::text = ${userId}::text
-             OR username = ${userId}::text
-             OR email = ${userId}::text
           LIMIT 1
         `;
         if (userRows.length === 0) {
@@ -617,17 +774,27 @@ export function registerStorageRoutes(app: Hono) {
       }
       const maxFileBytes = getTierMediaUploadLimitBytes(tier);
 
-      const body = await c.req.parseBody();
-      const file = body.file;
-
+      // Refus AVANT tout buffering : `Content-Length` d'abord, puis lecture
+      // bornée du flux. Rien ne s'accumule au-delà de la limite.
+      const rawBytes = await readRequestBodyWithCap(
+        c.req.raw,
+        maxFileBytes + MULTIPART_OVERHEAD_BYTES
+      );
+      if (!rawBytes) {
+        return c.json(
+          {
+            error: `Fichier trop volumineux (max ${formatQuotaBytes(
+              maxFileBytes
+            )} avec votre forfait).`,
+          },
+          413
+        );
+      }
+      const form = await parseBoundedMultipart(c.req.raw, rawBytes);
+      const file = form?.get("file");
       if (!(file instanceof File)) {
         return c.json({ error: "Fichier invalide ou non fourni." }, 400);
       }
-
-      // Comparaison sur `file.size` : la taille est connue sans lire le corps.
-      // Rien ne doit être matérialisé en mémoire avant ce refus, un gros fichier
-      // d'un forfait qui n'y a pas droit ne doit jamais coûter autre chose qu'une
-      // requête.
       if (file.size > maxFileBytes) {
         return c.json(
           {
@@ -641,13 +808,38 @@ export function registerStorageRoutes(app: Hono) {
       if (file.size === 0) {
         return c.json({ error: "Fichier vide." }, 400);
       }
-      // Type décidé par signature pour les images, allowlist stricte sinon :
-      // text/html, SVG actif, scripts et formats inconnus sont refusés. Un
-      // MIME absent n'est accepté que si le contenu est une image raster
-      // reconnue. Les documents sont servis en pièce jointe.
-      const arrayBuffer = await file.arrayBuffer();
+
+      // Quota de stockage vérifié AVANT l'upload : sans cela, un compte Free
+      // pouvait empiler des fichiers publics hors quota, impossibles à
+      // rattacher au compte (donc impossibles à supprimer pour le RGPD).
+      const quotaSql = getDb();
+      const usageRows = await quotaSql`
+        SELECT bytes_used FROM cloud_storage_usage
+        WHERE user_id = ${userId}::text LIMIT 1
+      `.catch(() => []);
+      const bytesUsed = Number(usageRows[0]?.bytes_used || 0);
+      const bytesLimit = getTierStorageLimitBytes(tier);
+      if (bytesUsed + file.size > bytesLimit) {
+        return c.json(
+          {
+            bytes_limit: bytesLimit,
+            bytes_used: bytesUsed,
+            error: `Quota de stockage dépassé (${formatQuotaBytes(
+              bytesUsed
+            )} sur ${formatQuotaBytes(bytesLimit)} avec votre forfait).`,
+            over_limit: true,
+          },
+          413
+        );
+      }
+
+      // Type décidé par signature binaire, pour TOUS les formats : les images
+      // comme les conteneurs audio/vidéo. text/html, SVG actif, scripts et
+      // formats inconnus sont refusés. Les octets du FICHIER (et non le
+      // multipart brut, qui commence par la frontière) sont l'arbitre.
+      const fileBytes = new Uint8Array(await file.arrayBuffer());
       const decision = decidePublicUpload({
-        bytes: new Uint8Array(arrayBuffer),
+        bytes: fileBytes,
         declaredType: file.type,
         mode: "any",
       });
@@ -655,10 +847,17 @@ export function registerStorageRoutes(app: Hono) {
         return c.json({ error: decision.error }, 400);
       }
 
-      const cleanFilename = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const filename = `uploads/${Date.now()}-${cleanFilename}`;
+      // Clé opaque et non énumérable : ni horodatage, ni nom fourni par le
+      // client. L'extension vient du type VALIDÉ, jamais du nom de fichier.
+      const uniqueId = crypto.randomUUID();
+      const extension = extensionForMimeType(decision.contentType);
+      const filename = `uploads/${userId}/${uniqueId}.${extension}`;
+      const arrayBuffer = fileBytes.buffer.slice(
+        fileBytes.byteOffset,
+        fileBytes.byteOffset + fileBytes.byteLength
+      ) as ArrayBuffer;
 
-      const primaryNode = selectStorageNode(cleanFilename);
+      const primaryNode = selectStorageNode(`${userId}-${uniqueId}`);
 
       const uploadResult = await uploadWithFallback(
         primaryNode,
@@ -672,22 +871,48 @@ export function registerStorageRoutes(app: Hono) {
       );
 
       if (!uploadResult.success) {
-        console.error(
-          "Erreur Z1 Storage S3 (file, fallback épuisé):",
-          uploadResult.error
-        );
-        return c.json(
-          {
-            details: uploadResult.error?.slice(0, 300),
-            error:
-              "L'upload a échoué sur tous les buckets de stockage. Vérifiez la configuration Z1 Storage (credentials S3) ou réessayez plus tard.",
-          },
+        return internalServerErrorJson(
+          c,
+          "upload-file (S3)",
+          uploadResult.error,
           503
         );
       }
 
       const publicUrl = uploadResult.publicUrl;
+      const activeNode = uploadResult.activeNode;
+      const storedKey = `node-${activeNode.id}:${activeNode.bucket}:${filename}`;
+      const originalName = file.name
+        .replace(/[^a-zA-Z0-9._-]/g, "_")
+        .slice(0, 200);
 
+      // Rattachement au compte + décompte atomique : le fichier n'est plus un
+      // orphelin public, il est supprimable et son volume est imputé.
+      try {
+        await quotaSql`
+          INSERT INTO cloud_files (user_id, filename, original_name, r2_key, url, size_bytes, mime_type)
+          VALUES (${userId}::text, ${`${uniqueId}.${extension}`}, ${originalName}, ${storedKey}, ${publicUrl}, ${file.size}, ${decision.contentType})
+        `;
+        await quotaSql`
+          INSERT INTO cloud_storage_usage (user_id, bytes_used, files_count, updated_at)
+          VALUES (${userId}::text, ${file.size}, 1, NOW())
+          ON CONFLICT (user_id)
+          DO UPDATE SET
+            bytes_used  = cloud_storage_usage.bytes_used + ${file.size},
+            files_count = cloud_storage_usage.files_count + 1,
+            updated_at  = NOW()
+        `;
+      } catch (error) {
+        // L'objet est déjà écrit : ne pas le présenter comme un succès sans
+        // traçabilité. Le client peut réessayer, l'objet restant adressable.
+        console.error("[upload] Enregistrement du fichier impossible:", error);
+        return c.json(
+          { error: "Fichier enregistré partiellement. Réessayez." },
+          503
+        );
+      }
+
+      c.header("X-Content-Type-Options", "nosniff");
       return c.json({
         contentType: decision.contentType,
         pathname: filename,
@@ -726,15 +951,16 @@ export function registerStorageRoutes(app: Hono) {
       // Résolution du user_id réel via mprojects_api_keys si clé API transmise
       if (token) {
         try {
+          const apiKeyHash = await hashApiKeyForLookup(token);
           const keyRows = await sql`
-            SELECT k.user_id, u.tier, u.email, u.username
+            SELECT u.id::text AS canonical_id, u.tier
             FROM mprojects_api_keys k
-            LEFT JOIN users u ON k.user_id = u.id::text OR k.user_id = u.username OR k.user_id = u.email
-            WHERE k.api_key = ${token}::text
+            JOIN users u ON k.user_id = u.id::text
+            WHERE k.api_key = ${apiKeyHash}::text
             LIMIT 1
           `;
-          if (keyRows.length > 0) {
-            userId = keyRows[0].user_id;
+          if (keyRows.length > 0 && keyRows[0].canonical_id) {
+            userId = keyRows[0].canonical_id;
             userPlan = keyRows[0].tier || userPlan;
           }
         } catch {}
@@ -745,16 +971,12 @@ export function registerStorageRoutes(app: Hono) {
       }
 
       const [userRes, usageRes] = await Promise.all([
-        sql`SELECT tier FROM users WHERE id::text = ${userId}::text OR username = ${userId}::text OR email = ${userId}::text LIMIT 1`,
+        sql`SELECT tier FROM users WHERE id::text = ${userId}::text LIMIT 1`,
         sql`
           SELECT COALESCE(SUM(bytes_used::numeric), 0) as bytes_used, COALESCE(SUM(files_count::numeric), 0) as files_count
           FROM cloud_storage_usage
-          WHERE (
-            user_id = ${userId}::text
-            OR user_id IN (SELECT id::text FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-            OR user_id IN (SELECT email FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-            OR user_id IN (SELECT username FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-          ) LIMIT 1
+          WHERE user_id = ${userId}::text
+          LIMIT 1
         `.catch(() => []),
       ]);
 
@@ -806,15 +1028,16 @@ export function registerStorageRoutes(app: Hono) {
       // Résolution du user_id réel via mprojects_api_keys si clé API transmise
       if (token) {
         try {
+          const apiKeyHash = await hashApiKeyForLookup(token);
           const keyRows = await sql`
-            SELECT k.user_id, u.tier, u.email, u.username
+            SELECT u.id::text AS canonical_id
             FROM mprojects_api_keys k
-            LEFT JOIN users u ON k.user_id = u.id::text OR k.user_id = u.username OR k.user_id = u.email
-            WHERE k.api_key = ${token}::text
+            JOIN users u ON k.user_id = u.id::text
+            WHERE k.api_key = ${apiKeyHash}::text
             LIMIT 1
           `;
-          if (keyRows.length > 0) {
-            userId = keyRows[0].user_id;
+          if (keyRows.length > 0 && keyRows[0].canonical_id) {
+            userId = keyRows[0].canonical_id;
           }
         } catch {}
       }
@@ -826,12 +1049,7 @@ export function registerStorageRoutes(app: Hono) {
       const files = await sql`
         SELECT id, filename, original_name, url, size_bytes, mime_type, uploaded_at
         FROM cloud_files
-        WHERE (
-          user_id = ${userId}::text
-          OR user_id IN (SELECT id::text FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-          OR user_id IN (SELECT email FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-          OR user_id IN (SELECT username FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-        )
+        WHERE user_id = ${userId}::text
         ORDER BY uploaded_at DESC
         LIMIT 200
       `.catch(() => []);
@@ -980,6 +1198,7 @@ export function registerStorageRoutes(app: Hono) {
       const percentUsed =
         Math.round((newBytesUsed / bytesLimit) * 10_000) / 100;
 
+      c.header("X-Content-Type-Options", "nosniff");
       return c.json({
         file: inserted[0],
         percent_used: percentUsed,
@@ -1014,6 +1233,9 @@ export function registerStorageRoutes(app: Hono) {
       const payload = await verifyToken(token);
       const userId = payload.sub as string;
       const fileId = c.req.param("id");
+      if (!isCloudFileId(fileId)) {
+        return c.json({ error: "Identifiant de fichier invalide." }, 400);
+      }
       const sql = getDb();
 
       // Récupérer le fichier (vérification propriété)

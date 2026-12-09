@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -28,7 +27,3 @@ var import_utils = require("../internal/utils.cjs");
 function AspectRatio({ ratio = 16 / 9, style, className, ...props }) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { ...props, className: (0, import_utils.cx)("md-aspect", className), style: { aspectRatio: Math.max(0.01, ratio), ...style } });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  AspectRatio
-});

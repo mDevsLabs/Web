@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import {
   clearSearchQueries,
   deleteSearchQuery,
@@ -10,18 +11,6 @@ import {
   patchSearchQuery,
   SEARCH_HISTORY_PAGE_SIZE,
 } from "@/lib/db/queries/search-history";
-
-function refuseOrigineEtrangere(request: Request): Response | null {
-  const origin = request.headers.get("origin");
-  const host = request.headers.get("host");
-  if (origin && host && new URL(origin).host !== host) {
-    return errorResponse("access_denied", {
-      message: "Origine de la requête non autorisée.",
-      status: 403,
-    });
-  }
-  return null;
-}
 
 /**
  * GET /api/mai-search/recent — historique du compte connecté.
@@ -61,6 +50,7 @@ export async function GET(request: Request) {
           query: row.query,
           reasoning: row.reasoning,
           summary: row.summary,
+          summarySources: row.summarySources,
           title: row.title,
           vote: row.vote === "good" || row.vote === "bad" ? row.vote : null,
         },
@@ -112,7 +102,7 @@ const patchSchema = z
  * PATCH /api/mai-search/recent — renomme ou épingle une recherche du compte.
  */
 export async function PATCH(request: Request) {
-  const refused = refuseOrigineEtrangere(request);
+  const refused = refuserMutationCrossOrigin(request);
   if (refused) {
     return refused;
   }
@@ -164,12 +154,11 @@ const bodySchema = z.union([
 ]);
 
 export async function DELETE(request: Request) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   try {
-    const refused = refuseOrigineEtrangere(request);
-    if (refused) {
-      return refused;
-    }
-
     const session = await requireUser();
     if (!session) {
       return errorResponse("auth_required", {

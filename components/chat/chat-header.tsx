@@ -135,12 +135,13 @@ function PureChatHeader({
   );
 
   const handleExport = useCallback(
-    async (format: "md" | "json" | "txt" | "html") => {
+    async (format: "md" | "json" | "txt" | "html" | "pdf") => {
       try {
         if (format === "html") {
           window.open(
             `/api/chats/${chatId}/export?format=html&inline=true`,
-            "_blank"
+            "_blank",
+            "noopener,noreferrer"
           );
           toast.success("Aperçu d'impression / PDF ouvert");
           return;
@@ -432,8 +433,11 @@ function PureChatHeader({
                 <span>Exporter</span>
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
+                <DropdownMenuItem onClick={() => handleExport("pdf")}>
+                  PDF (.pdf)
+                </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => handleExport("html")}>
-                  Imprimer / PDF (.html)
+                  Aperçu imprimable (.html)
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => handleExport("md")}>
                   Markdown (.md)

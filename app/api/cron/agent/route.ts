@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { ensureAgentNotificationsInstalled } from "@/lib/agent/notifications/install";
 import { runSchedulerTick } from "@/lib/agent/scheduler/engine";
 import { errorResponse } from "@/lib/api/error-response";
-import { verifyCronAuth } from "@/lib/security/timing";
+import { authorizeCronRequest } from "@/lib/security/cron-auth";
 
 export const maxDuration = 300;
 
@@ -13,18 +13,18 @@ export const maxDuration = 300;
 // Idempotent : deux ticks concurrents ne créent jamais deux runs pour la
 // même occurrence (réservation atomique par lease).
 async function isAuthorized(request: Request): Promise<boolean> {
-  if (process.env.CRON_SECRET) {
-    return verifyCronAuth(request);
-  }
-
-  if (process.env.NODE_ENV === "production") {
-    console.error("[cron/agent] CRON_SECRET manquant en production — refusé");
+  // Fail-closed par défaut (voir `lib/security/cron-auth.ts`) : preview,
+  // staging et CI refusent aussi. Le bypass n'existe que sur loopback avec
+  // `ALLOW_LOCAL_CRON_BYPASS=true`.
+  const decision = authorizeCronRequest(request);
+  if (!decision.ok) {
+    if (decision.reason === "missing_secret") {
+      console.error(
+        "[cron/agent] CRON_SECRET manquant dans un environnement déployé — refusé"
+      );
+    }
     return false;
   }
-
-  console.warn(
-    "[cron/agent] CRON_SECRET manquant — endpoint non protégé (dev uniquement)"
-  );
   return true;
 }
 

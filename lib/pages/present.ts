@@ -6,6 +6,7 @@ import type {
   PageMessageView,
   PageProposalView,
   PageRevisionView,
+  PageShareView,
   PageSummary,
 } from "@/lib/pages/types";
 
@@ -25,6 +26,7 @@ export function presentSummary(
     title: string;
     updatedAt: Date | string;
     userId: string;
+    wordCount?: number;
   },
   viewer: { email?: string | null; userId: string },
   extras?: { canDetach?: boolean; projectName?: string | null }
@@ -39,6 +41,22 @@ export function presentSummary(
     revision: row.revision,
     title: row.title,
     updatedAt: iso(row.updatedAt),
+    wordCount: row.wordCount ?? countWords(row.contentPreview ?? ""),
+  };
+}
+
+export function presentPageShare(row: {
+  createdAt: Date | string;
+  enabled: boolean;
+  revokedAt: Date | string | null;
+  token: string;
+}): PageShareView {
+  return {
+    createdAt: iso(row.createdAt),
+    enabled: row.enabled,
+    path: `/p/${row.token}`,
+    revokedAt: row.revokedAt ? iso(row.revokedAt) : null,
+    token: row.token,
   };
 }
 
@@ -114,6 +132,7 @@ export function presentDetail(params: {
   updatedAt: Date | string;
   userId: string;
   viewer: { email?: string | null; userId: string };
+  wordCount?: number;
 }): PageDetail {
   const author = params.role === "author";
   const summary = presentSummary(
@@ -126,6 +145,7 @@ export function presentDetail(params: {
       title: params.title,
       updatedAt: params.updatedAt,
       userId: params.userId,
+      wordCount: params.wordCount,
     },
     params.viewer,
     { canDetach: params.canDetach, projectName: params.projectName }
@@ -138,6 +158,6 @@ export function presentDetail(params: {
     messages: author ? presentMessages(params.messages) : [],
     modelId: author ? params.modelId : null,
     pendingProposals: author ? presentProposals(params.pending) : [],
-    wordCount: countWords(params.content),
+    wordCount: params.wordCount ?? countWords(params.content),
   };
 }

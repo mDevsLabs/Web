@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(campaign_exports, require("./campaign-timeline.cjs"), module.exports)
 __reExport(campaign_exports, require("./campaign-stats.cjs"), module.exports);
 __reExport(campaign_exports, require("./campaign-empty-state.cjs"), module.exports);
 __reExport(campaign_exports, require("./campaign-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./campaign-overview.cjs"),
-  ...require("./campaign-card.cjs"),
-  ...require("./campaign-list.cjs"),
-  ...require("./campaign-table.cjs"),
-  ...require("./campaign-form.cjs"),
-  ...require("./campaign-filters.cjs"),
-  ...require("./campaign-timeline.cjs"),
-  ...require("./campaign-stats.cjs"),
-  ...require("./campaign-empty-state.cjs"),
-  ...require("./campaign-settings.cjs")
-});

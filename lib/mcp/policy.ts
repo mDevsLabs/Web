@@ -77,6 +77,29 @@ const GENERIC_COMMANDS = new Set([
   "zsh",
 ]);
 
+/**
+ * Variables qui changent le comportement du processus enfant ou injectent du
+ * code avant même son `main` : `LD_PRELOAD`, `DYLD_INSERT_LIBRARIES`,
+ * `NODE_OPTIONS`, `PYTHONPATH`, `BASH_ENV`, `PATH`…
+ */
+const FORBIDDEN_ENV_PREFIXES = ["LD_", "DYLD_", "PYTHON"] as const;
+const FORBIDDEN_ENV_KEYS = new Set([
+  "BASH_ENV",
+  "ENV",
+  "IFS",
+  "NODE_OPTIONS",
+  "NODE_PATH",
+  "PATH",
+]);
+
+export function isForbiddenStdioEnvKey(key: string): boolean {
+  const normalized = key.trim().toUpperCase();
+  return (
+    FORBIDDEN_ENV_KEYS.has(normalized) ||
+    FORBIDDEN_ENV_PREFIXES.some((prefix) => normalized.startsWith(prefix))
+  );
+}
+
 const MAX_COMMAND_LENGTH = 256;
 const MAX_ARGUMENTS = 64;
 const MAX_ARGUMENT_LENGTH = 2000;
@@ -103,6 +126,26 @@ function normalizeCommand(value: string): string {
 
 function commandName(command: string): string {
   return command.replace(/\\/g, "/").split("/").pop() ?? command;
+}
+
+/**
+ * Basename normalisé : `C:\\Python\\python.exe`, `python3.11` et `node18`
+ * désignent le même interpréteur que `python` / `node`. Sans cette
+ * normalisation, la liste noire était contournable par suffixe.
+ */
+function normalizedInterpreter(command: string): string {
+  const base = commandName(command)
+    .trim()
+    .toLowerCase()
+    .replace(/\.(exe|cmd|bat|ps1|sh)$/g, "");
+  return base.replace(/[0-9._-]+$/, "");
+}
+
+export function isGenericInterpreter(command: string): boolean {
+  const base = normalizedInterpreter(command);
+  return [...GENERIC_COMMANDS].some(
+    (generic) => base === generic || base.startsWith(generic)
+  );
 }
 
 function parseAllowedArguments(command: string): string[] | null {
@@ -241,10 +284,9 @@ export function checkAllowStdio(
     throw new Error("Commande stdio non autorisée.");
   }
 
-  const name = commandName(command).toLowerCase();
-  if (GENERIC_COMMANDS.has(name)) {
+  if (isGenericInterpreter(command)) {
     throw new Error(
-      `Commande stdio générique interdite : ${name}. Utilisez un wrapper MCP vérifié.`
+      `Commande stdio générique interdite : ${normalizedInterpreter(command)}. Utilisez un wrapper MCP vérifié.`
     );
   }
 
@@ -291,7 +333,11 @@ export function checkAllowStdio(
       .map((value) => value.trim())
       .filter(Boolean)
   );
-  if (envKeys.some((key) => !allowedEnvKeys.has(key))) {
+  if (
+    envKeys.some(
+      (key) => !allowedEnvKeys.has(key) || isForbiddenStdioEnvKey(key)
+    )
+  ) {
     throw new Error("Variable d'environnement stdio non autorisée.");
   }
 }

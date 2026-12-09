@@ -1,14 +1,13 @@
 import "server-only";
 
 import { randomUUID } from "node:crypto";
-import { del, put } from "@vercel/blob";
+import { put } from "@vercel/blob";
 import type { ApiErrorPayload } from "@/lib/api/error-schema";
+import { resolveReadIdentityVariants } from "@/lib/auth/identity-scope";
 import { getTierStorageBytes } from "@/lib/plans/tier-limits";
 import { decideCloudUpload } from "@/lib/storage/cloud-upload-policy";
+import { deleteStorageObject } from "@/lib/storage/private-files";
 import {
-  buildS3Client,
-  findStorageNodeForRecord,
-  getFallbackNodes,
   getStorageNodes,
   selectStorageNode,
   uploadWithFallback,
@@ -16,82 +15,12 @@ import {
 import { dbReady, getRawClient } from "./connection";
 
 const DEFAULT_CLOUD_UPLOAD_MAX_BYTES = 50 * 1024 * 1024;
-const REMOTE_DELETE_TIMEOUT_MS = 15_000;
 
 function hasVercelBlobToken(): boolean {
   return Boolean(
     process.env.BLOB_READ_WRITE_TOKEN?.trim() ||
       process.env.VERCEL_OIDC_TOKEN?.trim()
   );
-}
-
-function isVercelBlobUrl(url: string | null | undefined): boolean {
-  if (!url) return false;
-  try {
-    return new URL(url).hostname.endsWith(".blob.vercel-storage.com");
-  } catch {
-    return false;
-  }
-}
-
-async function deleteRemoteCloudObject(params: {
-  r2Key?: string | null;
-  url?: string | null;
-}): Promise<{ error?: string; ok: boolean }> {
-  const { r2Key, url } = params;
-  const isBlob =
-    Boolean(r2Key?.startsWith("blob:")) ||
-    (isVercelBlobUrl(url) && !r2Key?.startsWith("node-"));
-
-  if (isBlob) {
-    if (!url || !hasVercelBlobToken()) {
-      return { ok: true };
-    }
-    try {
-      await del(url);
-      return { ok: true };
-    } catch (error) {
-      const msg = error instanceof Error ? error.message : String(error);
-      if (msg.toLowerCase().includes("not found") || msg.includes("404")) {
-        return { ok: true };
-      }
-      return { error: msg, ok: false };
-    }
-  }
-
-  const nodes = getStorageNodes();
-  if (!r2Key || nodes.length === 0) {
-    return { ok: true };
-  }
-
-  const { node, rawKey } = findStorageNodeForRecord(r2Key, url ?? undefined);
-  const candidates = [node];
-  if (!r2Key.startsWith("node-")) {
-    for (const fallbackNode of getFallbackNodes(node).slice(1)) {
-      candidates.push(fallbackNode);
-    }
-  }
-
-  let lastFailure = "inconnue";
-  for (const candidate of candidates) {
-    if (!candidate) continue;
-    try {
-      const s3Client = await buildS3Client(candidate);
-      const deleteUrl = `${candidate.endpoint}/${candidate.bucket}/${rawKey}`;
-      const delRes = await s3Client.fetch(deleteUrl, {
-        method: "DELETE",
-        signal: AbortSignal.timeout(REMOTE_DELETE_TIMEOUT_MS),
-      });
-      if (delRes.ok || delRes.status === 404) {
-        return { ok: true };
-      }
-      lastFailure = `HTTP ${delRes.status}`;
-    } catch (error) {
-      lastFailure = error instanceof Error ? error.message : "erreur réseau";
-    }
-  }
-
-  return { error: lastFailure, ok: false };
 }
 
 export interface CloudFileInfo {
@@ -139,20 +68,13 @@ export async function getUserCloudStorage(
       sql<{ tier: string | null }[]>`
         SELECT tier FROM users
         WHERE id::text = ${userId}::text
-           OR username = ${userId}::text
-           OR email = ${userId}::text
         LIMIT 1
       `.catch(() => []),
       sql<{ bytes_used: number | string; files_count: number | string }[]>`
         SELECT COALESCE(SUM(bytes_used::numeric), 0) AS bytes_used,
                COALESCE(SUM(files_count::numeric), 0) AS files_count
         FROM cloud_storage_usage
-        WHERE (
-          user_id = ${userId}::text
-          OR user_id IN (SELECT id::text FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-          OR user_id IN (SELECT email FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-          OR user_id IN (SELECT username FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-        )
+        WHERE user_id = ${userId}::text
         LIMIT 1
       `.catch(() => []),
     ]);
@@ -202,12 +124,7 @@ export async function getUserCloudFiles(
     const rows = await sql<CloudFileInfo[]>`
       SELECT id::text, filename, original_name, url, size_bytes::int, mime_type, uploaded_at::text
       FROM cloud_files
-      WHERE (
-        user_id = ${userId}::text
-        OR user_id IN (SELECT id::text FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-        OR user_id IN (SELECT email FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-        OR user_id IN (SELECT username FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-      )
+      WHERE user_id = ${userId}::text
       ORDER BY uploaded_at DESC
       LIMIT ${limit}
     `.catch(() => []);
@@ -216,6 +133,50 @@ export async function getUserCloudFiles(
   } catch (error) {
     console.error("[Storage] Erreur récupération cloud_files:", error);
     return [];
+  }
+}
+
+export type CloudFileObject = {
+  filename: string;
+  mime_type: string | null;
+  original_name: string | null;
+  r2_key: string | null;
+  url: string | null;
+};
+
+/**
+ * Résout un fichier de la Bibliothèque pour un usage strictement SERVEUR
+ * (outils Agent, extraction de documents). La clé canonique permet de lire
+ * l'objet privé sans jamais exposer d'URL : ces octets ne sortent d'ici que
+ * sous forme de texte extrait.
+ */
+export async function getUserCloudFileObject(
+  userId: string,
+  fileId: string
+): Promise<CloudFileObject | null> {
+  await dbReady().catch(() => null);
+  const sql = getRawClient();
+  if (!sql) return null;
+
+  try {
+    // Périmètre d'identité résolu par la FRONTIÈRE unique : `users.id` seul,
+    // sauf si l'exploitant a explicitement activé la tolérance héritée. La
+    // sous-requête polymorphe transformait un pseudonyme en identité.
+    const variants = await resolveReadIdentityVariants({ userId });
+    if (variants.length === 0) {
+      return null;
+    }
+    const rows = await sql<CloudFileObject[]>`
+      SELECT filename, original_name, r2_key, url, mime_type
+      FROM cloud_files
+      WHERE (id::text = ${fileId}::text OR filename = ${fileId})
+        AND user_id = ANY(${variants})
+      LIMIT 1
+    `;
+    return rows[0] ?? null;
+  } catch (error) {
+    console.error("[Storage] Erreur résolution cloud_files:", error);
+    return null;
   }
 }
 
@@ -236,12 +197,7 @@ export async function renameUserCloudFile(
       UPDATE cloud_files
       SET original_name = ${newName}
       WHERE (id::text = ${fileId}::text OR filename = ${fileId})
-        AND (
-          user_id = ${userId}::text
-          OR user_id IN (SELECT id::text FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-          OR user_id IN (SELECT email FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-          OR user_id IN (SELECT username FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-        )
+        AND user_id = ${userId}::text
       RETURNING id
     `;
     return result.length > 0;
@@ -369,20 +325,68 @@ export async function uploadUserCloudFile(params: {
     canonicalUserId,
     effectiveTier
   );
-  if (
-    currentStorage.bytes_limit > 0 &&
-    currentStorage.bytes_used + fileSize > currentStorage.bytes_limit
-  ) {
+
+  // Réservation ATOMIQUE du quota AVANT l'upload distant. Lire l'usage puis
+  // l'incrémenter après l'écriture laissait deux uploads concurrents franchir
+  // chacun le même contrôle initial. La condition de borne vit désormais dans
+  // l'UPDATE lui-même : une seule des deux réservations peut passer.
+  const quotaLimit =
+    currentStorage.bytes_limit > 0
+      ? currentStorage.bytes_limit
+      : Number.MAX_SAFE_INTEGER;
+
+  const releaseReservation = async (): Promise<void> => {
+    try {
+      await sql`
+        UPDATE cloud_storage_usage
+        SET bytes_used = GREATEST(0, bytes_used - ${fileSize}::numeric),
+            files_count = GREATEST(0, files_count - 1),
+            updated_at = NOW()
+        WHERE user_id = ${canonicalUserId}::text
+      `;
+    } catch (releaseError) {
+      console.error(
+        "[Storage] Erreur libération réservation quota:",
+        releaseError
+      );
+    }
+  };
+
+  try {
+    const reserved = await sql<{ bytes_used: number | string }[]>`
+      INSERT INTO cloud_storage_usage (user_id, bytes_used, files_count, updated_at)
+      SELECT ${canonicalUserId}::text, ${fileSize}::numeric, 1, NOW()
+      WHERE ${fileSize}::numeric <= ${quotaLimit}::numeric
+      ON CONFLICT (user_id)
+      DO UPDATE SET
+        bytes_used = cloud_storage_usage.bytes_used + ${fileSize}::numeric,
+        files_count = cloud_storage_usage.files_count + 1,
+        updated_at = NOW()
+      WHERE cloud_storage_usage.bytes_used + ${fileSize}::numeric <= ${quotaLimit}::numeric
+      RETURNING bytes_used
+    `;
+    if (reserved.length === 0) {
+      return {
+        ok: false,
+        payload: {
+          code: "quota_exceeded",
+          details: {
+            bytes_limit: currentStorage.bytes_limit,
+            bytes_used: currentStorage.bytes_used,
+          },
+          message: "Le quota de la Bibliothèque est atteint.",
+          status: 413,
+        },
+      };
+    }
+  } catch (reservationError) {
+    console.error("[Storage] Erreur réservation quota:", reservationError);
     return {
       ok: false,
       payload: {
-        code: "quota_exceeded",
-        details: {
-          bytes_limit: currentStorage.bytes_limit,
-          bytes_used: currentStorage.bytes_used,
-        },
-        message: "Le quota de la Bibliothèque est atteint.",
-        status: 409,
+        code: "database_error",
+        message: "Erreur lors de la réservation du quota de stockage.",
+        status: 500,
       },
     };
   }
@@ -398,8 +402,11 @@ export async function uploadUserCloudFile(params: {
   const fileKey = `cloud/${canonicalUserId}/${cleanFilename}`;
 
   let storedKey = "";
-  let publicUrl = "";
+  let objectUrl = "";
 
+  // Aucune ACL publique : ces objets sont des documents privés. L'absence de
+  // `acl` laisse l'ACL par défaut du bucket (privée) ; la lecture passe par la
+  // route proxy qui vérifie la propriété.
   if (s3Nodes.length > 0) {
     const primaryNode = selectStorageNode(`${canonicalUserId}-${uniqueId}`);
     const uploadResult = await uploadWithFallback(
@@ -407,27 +414,26 @@ export async function uploadUserCloudFile(params: {
       fileKey,
       params.bytes,
       {
-        acl: "public-read",
         contentDisposition: decision.disposition,
         contentType: decision.contentType,
       }
     );
     if (uploadResult.success) {
       storedKey = `node-${uploadResult.activeNode.id}:${uploadResult.activeNode.bucket}:${fileKey}`;
-      publicUrl = uploadResult.publicUrl;
+      objectUrl = uploadResult.publicUrl;
     }
   }
 
-  if (!publicUrl && blobAvailable) {
+  if (!objectUrl && blobAvailable) {
     try {
       const blob = await put(fileKey, Buffer.from(params.bytes), {
-        access: "public",
+        access: "private",
         addRandomSuffix: false,
         contentType: decision.contentType,
       });
       if (blob?.url) {
         storedKey = `blob:${blob.pathname}`;
-        publicUrl = blob.url;
+        objectUrl = blob.url;
       }
     } catch (error) {
       console.warn(
@@ -437,7 +443,8 @@ export async function uploadUserCloudFile(params: {
     }
   }
 
-  if (!publicUrl) {
+  if (!objectUrl) {
+    await releaseReservation();
     return {
       ok: false,
       payload: {
@@ -450,24 +457,14 @@ export async function uploadUserCloudFile(params: {
   }
 
   try {
-    const inserted = await sql.begin(async (txRaw) => {
-      const tx = txRaw as unknown as typeof sql;
-      const rows = await tx<CloudFileInfo[]>`
-        INSERT INTO cloud_files (user_id, filename, original_name, r2_key, url, size_bytes, mime_type)
-        VALUES (${canonicalUserId}::text, ${cleanFilename}, ${safeOriginal}, ${storedKey}, ${publicUrl}, ${fileSize}, ${decision.contentType})
-        RETURNING id::text, filename, original_name, url, size_bytes::int, mime_type, uploaded_at::text
-      `;
-      await tx`
-        INSERT INTO cloud_storage_usage (user_id, bytes_used, files_count, updated_at)
-        VALUES (${canonicalUserId}::text, ${fileSize}, 1, NOW())
-        ON CONFLICT (user_id)
-        DO UPDATE SET
-          bytes_used = cloud_storage_usage.bytes_used + ${fileSize},
-          files_count = cloud_storage_usage.files_count + 1,
-          updated_at = NOW()
-      `;
-      return rows;
-    });
+    // Les octets ont DÉJÀ été réservés dans `cloud_storage_usage` : la
+    // transaction ne fait que persister la métadonnée du fichier, sans
+    // réincrémenter le quota (ce serait compter deux fois).
+    const inserted = await sql<CloudFileInfo[]>`
+      INSERT INTO cloud_files (user_id, filename, original_name, r2_key, url, size_bytes, mime_type)
+      VALUES (${canonicalUserId}::text, ${cleanFilename}, ${safeOriginal}, ${storedKey}, ${objectUrl}, ${fileSize}, ${decision.contentType})
+      RETURNING id::text, filename, original_name, url, size_bytes::int, mime_type, uploaded_at::text
+    `;
 
     const fileRow = inserted[0];
     if (!fileRow) {
@@ -490,10 +487,13 @@ export async function uploadUserCloudFile(params: {
       status: 200,
     };
   } catch (error) {
-    // Nettoie l'objet déjà déposé pour ne pas laisser d'orphelin non comptabilisé.
-    await deleteRemoteCloudObject({ r2Key: storedKey, url: publicUrl }).catch(
+    // Nettoie l'objet déjà déposé et LIBÈRE la réservation : sans cela un échec
+    // de persistance consommerait définitivement le quota pour un fichier
+    // invisible de l'utilisateur.
+    await deleteStorageObject({ r2Key: storedKey, url: objectUrl }).catch(
       () => undefined
     );
+    await releaseReservation();
     console.error("[Storage] Erreur persistance cloud_files:", error);
     return {
       ok: false,
@@ -504,6 +504,130 @@ export async function uploadUserCloudFile(params: {
       },
     };
   }
+}
+
+export type StorageQuotaReservationResult =
+  | {
+      ok: true;
+      bytesLimit: number;
+      /** Libère les octets réservés (échec d'upload ou annulation). */
+      release: () => Promise<void>;
+      /** Persiste la métadonnée du fichier sans réincrémenter le quota. */
+      commit: (file: {
+        filename: string;
+        mimeType: string;
+        originalName: string;
+        r2Key: string;
+        sizeBytes: number;
+        url: string;
+      }) => Promise<boolean>;
+    }
+  | {
+      ok: false;
+      payload: { code: string; message: string; status: number };
+    };
+
+/**
+ * Réservation atomique pour un upload qui n'utilise PAS `uploadUserCloudFile`
+ * (pièces jointes Vercel Blob). La borne vit dans l'`UPDATE`, pas dans un
+ * `SELECT` préalable : deux uploads concurrents ne peuvent pas la franchir.
+ */
+export async function reserveCloudUploadQuota(params: {
+  bytes: number;
+  userId: string;
+  userTier?: string;
+}): Promise<StorageQuotaReservationResult> {
+  const storage = await getUserCloudStorage(params.userId, params.userTier);
+  const limit =
+    storage.bytes_limit > 0
+      ? storage.bytes_limit
+      : Number.MAX_SAFE_INTEGER;
+  const bytes = Math.max(0, Math.trunc(params.bytes));
+
+  await dbReady().catch(() => null);
+  const sql = getRawClient();
+  if (!sql) {
+    return {
+      ok: false,
+      payload: {
+        code: "service_unavailable",
+        message: "Le quota de stockage n'est pas disponible.",
+        status: 503,
+      },
+    };
+  }
+
+  const release = async (): Promise<void> => {
+    try {
+      await sql`
+        UPDATE cloud_storage_usage
+        SET bytes_used = GREATEST(0, bytes_used - ${bytes}::numeric),
+            files_count = GREATEST(0, files_count - 1),
+            updated_at = NOW()
+        WHERE user_id = ${params.userId}::text
+      `;
+    } catch (error) {
+      console.error("[Storage] Erreur libération réservation quota:", error);
+    }
+  };
+
+  try {
+    const reserved = await sql<{ bytes_used: number | string }[]>`
+      INSERT INTO cloud_storage_usage (user_id, bytes_used, files_count, updated_at)
+      SELECT ${params.userId}::text, ${bytes}::numeric, 1, NOW()
+      WHERE ${bytes}::numeric <= ${limit}::numeric
+      ON CONFLICT (user_id)
+      DO UPDATE SET
+        bytes_used = cloud_storage_usage.bytes_used + ${bytes}::numeric,
+        files_count = cloud_storage_usage.files_count + 1,
+        updated_at = NOW()
+      WHERE cloud_storage_usage.bytes_used + ${bytes}::numeric <= ${limit}::numeric
+      RETURNING bytes_used
+    `;
+    if (reserved.length === 0) {
+      return {
+        ok: false,
+        payload: {
+          code: "quota_exceeded",
+          message: "Le quota de la Bibliothèque est atteint.",
+          status: 413,
+        },
+      };
+    }
+  } catch (error) {
+    console.error("[Storage] Erreur réservation quota:", error);
+    return {
+      ok: false,
+      payload: {
+        code: "database_error",
+        message: "Erreur lors de la réservation du quota de stockage.",
+        status: 500,
+      },
+    };
+  }
+
+  return {
+    ok: true,
+    bytesLimit: limit,
+    release,
+    commit: async (file) => {
+      try {
+        await sql`
+          INSERT INTO cloud_files (
+            user_id, filename, original_name, r2_key, url, size_bytes, mime_type
+          )
+          VALUES (
+            ${params.userId}::text, ${file.filename}, ${file.originalName},
+            ${file.r2Key}, ${file.url}, ${file.sizeBytes}, ${file.mimeType}
+          )
+        `;
+        return true;
+      } catch (error) {
+        console.error("[Storage] Erreur enregistrement pièce jointe:", error);
+        return false;
+      }
+    },
+  };
 }
 
 /**
@@ -537,12 +661,7 @@ export async function deleteUserCloudFile(
       SELECT id::text, r2_key, url, size_bytes, user_id
       FROM cloud_files
       WHERE (id::text = ${fileId}::text OR filename = ${fileId})
-        AND (
-          user_id = ${userId}::text
-          OR user_id IN (SELECT id::text FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-          OR user_id IN (SELECT email FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-          OR user_id IN (SELECT username FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-        )
+        AND user_id = ${userId}::text
       LIMIT 1
     `;
 
@@ -553,7 +672,7 @@ export async function deleteUserCloudFile(
     const fileSize = Number(existing[0].size_bytes || 0);
     const fileOwner = existing[0].user_id;
 
-    const remote = await deleteRemoteCloudObject({
+    const remote = await deleteStorageObject({
       r2Key: existing[0].r2_key,
       url: existing[0].url,
     });
@@ -584,14 +703,8 @@ export async function deleteUserCloudFile(
         WHERE EXISTS (SELECT 1 FROM removed)
           AND user_id = (
             SELECT user_id FROM cloud_storage_usage
-            WHERE (
-              user_id = ${userId}::text
-              OR user_id IN (SELECT id::text FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-              OR user_id IN (SELECT email FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-              OR user_id IN (SELECT username FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-            )
-              OR user_id = ${fileOwner}::text
-            ORDER BY (user_id = ${fileOwner}::text) DESC, bytes_used DESC
+            WHERE user_id = ${fileOwner}::text
+            ORDER BY bytes_used DESC
             LIMIT 1
           )
       `;

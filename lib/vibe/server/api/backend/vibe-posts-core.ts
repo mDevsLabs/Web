@@ -96,11 +96,71 @@ export async function publishDuePosts(): Promise<void> {
 }
 
 /**
+ * Vérifie si un visiteur (connecté ou anonyme) est autorisé à consulter un post :
+ * UUID valide, non brouillon/supprimé, publié (un post planifié n'est visible
+ * que de son auteur), audience respectée et aucun blocage bidirectionnel.
+ */
+export async function canViewPost(
+  viewerId: number | null,
+  postId: string
+): Promise<boolean> {
+  if (!isUuid(postId)) return false;
+  const sql = getDb();
+  const rows = await sql`
+    SELECT p.id FROM posts p
+    WHERE p.id = ${postId}::uuid
+      AND COALESCE(p.status, 'published') NOT IN ('draft', 'deleted')
+      AND (
+        (
+          COALESCE(p.status, 'published') = 'published'
+          AND (p.scheduled_at IS NULL OR p.scheduled_at <= NOW())
+        )
+        OR (
+          ${viewerId}::bigint IS NOT NULL
+          AND p.author_id = ${viewerId}
+          AND p.status = 'scheduled'
+        )
+      )
+      ${visibilityFilter(viewerId)}
+    LIMIT 1
+  `;
+  return rows.length > 0;
+}
+
+/**
+ * Vérifie si un visiteur peut interagir avec un post (like, vote sondage,
+ * feedback, signet, repost, commentaire, vue) : le post doit être publié
+ * (ni planifié, ni brouillon, ni supprimé) et satisfaire le filtre
+ * d'audience ainsi que les blocages bidirectionnels.
+ */
+export async function canInteractWithPost(
+  viewerId: number | null,
+  postId: string
+): Promise<boolean> {
+  if (!isUuid(postId)) return false;
+  const sql = getDb();
+  const rows = await sql`
+    SELECT p.id FROM posts p
+    WHERE p.id = ${postId}::uuid
+      AND COALESCE(p.status, 'published') = 'published'
+      AND (p.scheduled_at IS NULL OR p.scheduled_at <= NOW())
+      ${visibilityFilter(viewerId)}
+    LIMIT 1
+  `;
+  return rows.length > 0;
+}
+
+/**
  * Attache les publications citées (quote-posts) en une requête : champ
  * `quoted_post` {username, display_name, avatar_url, content, media_assets…}.
- * Exporté pour réutilisation (posts de profil dans vibe-users.ts).
+ * Réapplique systématiquement la visibilité courante, le statut publié et les
+ * blocages bidirectionnels pour le `viewerId` (ou `null` si anonyme) : un post
+ * devenu privé/cercle/planifié ou dont l'auteur est bloqué renvoie `null`.
  */
-export async function attachQuotedPosts(posts: any[]) {
+export async function attachQuotedPosts(
+  posts: any[],
+  viewerId: number | null = null
+) {
   if (!posts || posts.length === 0) return;
   for (const p of posts) p.quoted_post = null;
   const quoteIds = Array.from(
@@ -110,17 +170,24 @@ export async function attachQuotedPosts(posts: any[]) {
   try {
     const sql = getDb();
     const rows = await sql`
-      SELECT q.id, q.author_id, q.content, q.format, q.likes_count, q.replies_count, q.published_at, q.created_via, q.ai_generated,
+      SELECT p.id, p.author_id, p.content, p.format, p.likes_count, p.replies_count, p.published_at, p.created_via, p.ai_generated,
              u.username, pr.display_name, pr.avatar_url,
              (COALESCE(u.is_verified, FALSE) OR LOWER(COALESCE(u.tier, '')) IN ('plus', 'pro', 'max')) as is_verified
-      FROM posts q
-      JOIN users u ON u.id = q.author_id
+      FROM posts p
+      JOIN users u ON u.id = p.author_id
       LEFT JOIN profiles pr ON pr.user_id = u.id
-      WHERE q.id = ANY(${quoteIds}::uuid[])
+      WHERE p.id = ANY(${quoteIds}::uuid[])
+        AND COALESCE(p.status, 'published') = 'published'
+        AND (p.scheduled_at IS NULL OR p.scheduled_at <= NOW())
+        ${visibilityFilter(viewerId)}
     `;
-    const mediaRows = await sql`
-      SELECT post_id, url, media_type, alt_text FROM media_assets WHERE post_id = ANY(${quoteIds}::uuid[])
-    `;
+    const visibleIds = rows.map((r: any) => String(r.id));
+    const mediaRows =
+      visibleIds.length > 0
+        ? await sql`
+            SELECT post_id, url, media_type, alt_text FROM media_assets WHERE post_id = ANY(${visibleIds}::uuid[])
+          `
+        : [];
     const mediaByPost: Record<string, any[]> = {};
     for (const m of mediaRows) {
       (mediaByPost[String(m.post_id)] ||= []).push({

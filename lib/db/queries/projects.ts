@@ -10,8 +10,10 @@ import {
   type SQL,
   sql,
 } from "drizzle-orm";
+import { legacyIdentityMatchEnabled } from "@/lib/auth/identity-scope";
 import { ChatbotError } from "@/lib/errors";
 import { checkInviteUsability } from "@/lib/projects/permissions";
+import { buildPrivateFileDownloadUrl } from "@/lib/storage/private-urls";
 import {
   agent,
   chat,
@@ -82,7 +84,7 @@ export async function getProjectsByUserId({
   try {
     const db = await dbReady();
     const userCondition =
-      userEmail && userEmail !== userId
+      userEmail && userEmail !== userId && legacyIdentityMatchEnabled()
         ? sql`(${project.userId}::text = ${userId}::text OR ${project.userId}::text = ${userEmail}::text)`
         : sql`${project.userId}::text = ${userId}::text`;
     const conditions: SQL<unknown>[] = [userCondition];
@@ -170,7 +172,7 @@ export async function getProjectById({
   try {
     const db = await dbReady();
     const userCondition =
-      userEmail && userEmail !== userId
+      userEmail && userEmail !== userId && legacyIdentityMatchEnabled()
         ? sql`(${project.userId}::text = ${userId}::text OR ${project.userId}::text = ${userEmail}::text)`
         : sql`${project.userId}::text = ${userId}::text`;
     const [p] = await db
@@ -226,7 +228,7 @@ export async function updateProject({
       updateData.isArchived = fields.isArchived;
     }
     const userCondition =
-      userEmail && userEmail !== userId
+      userEmail && userEmail !== userId && legacyIdentityMatchEnabled()
         ? sql`(${project.userId}::text = ${userId}::text OR ${project.userId}::text = ${userEmail}::text)`
         : sql`${project.userId}::text = ${userId}::text`;
     const [updated] = await db
@@ -254,37 +256,60 @@ export async function deleteProject({
   try {
     const db = await dbReady();
     const userCondition =
-      userEmail && userEmail !== userId
+      userEmail && userEmail !== userId && legacyIdentityMatchEnabled()
         ? sql`(${chat.userId}::text = ${userId}::text OR ${chat.userId}::text = ${userEmail}::text)`
         : sql`${chat.userId}::text = ${userId}::text`;
     const projectUserCondition =
-      userEmail && userEmail !== userId
+      userEmail && userEmail !== userId && legacyIdentityMatchEnabled()
         ? sql`(${project.userId}::text = ${userId}::text OR ${project.userId}::text = ${userEmail}::text)`
         : sql`${project.userId}::text = ${userId}::text`;
 
-    if (deleteChats) {
-      const chatsToDelete = await db
-        .select({ id: chat.id })
-        .from(chat)
-        .where(and(eq(chat.projectId, id), userCondition));
-      const ids = chatsToDelete.map((c) => c.id);
-      if (ids.length > 0) {
-        await db.delete(vote).where(inArray(vote.chatId, ids));
-        await db.delete(message).where(inArray(message.chatId, ids));
-        await db.delete(stream).where(inArray(stream.chatId, ids));
-        await db.delete(chat).where(inArray(chat.id, ids));
+    // Toute la suppression est UNE transaction : un échec au milieu laissait
+    // auparavant un projet à moitié vidé (pièces jointes supprimées, projet
+    // toujours là) et des conversations pointant vers un projet détruit.
+    return await db.transaction(async (tx) => {
+      // L'appartenance est vérifiée AVANT la moindre écriture : sans ce
+      // contrôle, un non-propriétaire pouvait détacher les conversations des
+      // membres avant que la suppression du projet ne soit refusée.
+      const [owned] = await tx
+        .select({ id: project.id })
+        .from(project)
+        .where(and(eq(project.id, id), projectUserCondition))
+        .limit(1);
+      if (!owned) {
+        return undefined;
       }
-    } else {
-      await db
+
+      const ids = deleteChats
+        ? (
+            await tx
+              .select({ id: chat.id })
+              .from(chat)
+              .where(and(eq(chat.projectId, id), userCondition))
+          ).map((row) => row.id)
+        : [];
+
+      // Les conversations des AUTRES membres ne sont jamais supprimées par ce
+      // compte : elles sont détachées (le projet disparaît, pas leur travail).
+      // Le détachement précède la suppression des conversations du demandeur.
+      await tx
         .update(chat)
         .set({ projectId: null })
-        .where(and(eq(chat.projectId, id), userCondition));
-    }
-    const [deleted] = await db
-      .delete(project)
-      .where(and(eq(project.id, id), projectUserCondition))
-      .returning();
-    return deleted;
+        .where(eq(chat.projectId, id));
+
+      if (ids.length > 0) {
+        await tx.delete(vote).where(inArray(vote.chatId, ids));
+        await tx.delete(message).where(inArray(message.chatId, ids));
+        await tx.delete(stream).where(inArray(stream.chatId, ids));
+        await tx.delete(chat).where(inArray(chat.id, ids));
+      }
+
+      const [deleted] = await tx
+        .delete(project)
+        .where(and(eq(project.id, id), projectUserCondition))
+        .returning();
+      return deleted;
+    });
   } catch (error) {
     throw new ChatbotError("bad_request:database", { cause: error });
   }
@@ -302,7 +327,7 @@ export async function getProjectChatCounts({
   try {
     const db = await dbReady();
     const userCondition =
-      userEmail && userEmail !== userId
+      userEmail && userEmail !== userId && legacyIdentityMatchEnabled()
         ? sql`(${chat.userId}::text = ${userId}::text OR ${chat.userId}::text = ${userEmail}::text)`
         : sql`${chat.userId}::text = ${userId}::text`;
     const where = includeArchived
@@ -677,10 +702,12 @@ export async function joinProjectWithInvite({
 }
 
 // Fichiers d'un projet (l'appelant a vérifié l'accès).
+// L'URL de stockage brute n'est jamais renvoyée : les objets sont privés et
+// se lisent via la route proxy qui revérifie l'appartenance au projet.
 export async function getProjectFiles({ projectId }: { projectId: string }) {
   try {
     const db = await dbReady();
-    return await db
+    const rows = await db
       .select({
         contentType: projectFile.contentType,
         createdAt: projectFile.createdAt,
@@ -689,6 +716,7 @@ export async function getProjectFiles({ projectId }: { projectId: string }) {
         >`LEFT(${projectFile.extractedText}, 1)`,
         extractionStatus: projectFile.extractionStatus,
         fileName: projectFile.fileName,
+        fileRef: projectFile.fileRef,
         fileSize: projectFile.fileSize,
         id: projectFile.id,
         storageUrl: projectFile.storageUrl,
@@ -697,6 +725,12 @@ export async function getProjectFiles({ projectId }: { projectId: string }) {
       .from(projectFile)
       .where(eq(projectFile.projectId, projectId))
       .orderBy(desc(projectFile.createdAt));
+    return rows.map((row) => ({
+      ...row,
+      storageUrl: row.fileRef
+        ? buildPrivateFileDownloadUrl(row.fileRef)
+        : row.storageUrl,
+    }));
   } catch (error) {
     throw new ChatbotError("bad_request:database", { cause: error });
   }

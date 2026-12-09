@@ -894,6 +894,8 @@ export const messagesFr: Record<string, string> = {
   "app.pushFailed": "Échec du push (le distant peut ne pas être configuré)",
   "app.quickTerminal": "Terminal",
   "app.readFileFailed": "// Échec de la lecture : {{detail}}",
+  "app.saveFileFailed": "// Échec de l’enregistrement : {{detail}}",
+  "app.saveFileFailedNoDetail": "l’application n’a pas confirmé l’écriture",
   "app.recentProjects": "Projets récents",
   "app.reloadFileAria": "Recharger le fichier",
   "app.resetAgentModeAria": "Réinitialiser en mode Agent",

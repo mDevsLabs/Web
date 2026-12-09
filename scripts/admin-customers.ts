@@ -328,6 +328,14 @@ async function handleToggleBlockCustomer(rl: readline.Interface) {
     `;
 
     if (newStatus) {
+      // Le blocage doit invalider les JWT DÉJÀ émis, pas seulement empêcher
+      // une prochaine connexion : `token_version` est la version portée par
+      // chaque jeton (`ver`), et un ancien jeton ne la reconnaît plus.
+      await sql`
+        UPDATE users
+        SET token_version = COALESCE(token_version, 0) + 1
+        WHERE id = ${current.id};
+      `.catch(() => {});
       await sql`
         DELETE FROM connected_devices
         WHERE user_id = ${current.id}::text;

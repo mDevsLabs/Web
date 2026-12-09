@@ -1,7 +1,9 @@
 "use client";
 
 import {
+  AtomIcon,
   BookIcon,
+  GithubIcon,
   GlobeIcon,
   ImageIcon,
   Loader2Icon,
@@ -17,6 +19,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
+import { SearchDedicatedFilters } from "@/components/search/search-dedicated-filters";
+import { SearchDedicatedResults } from "@/components/search/search-dedicated-results";
 import { SearchDrawerConversation } from "@/components/search/search-drawer-conversation";
 import { SearchHistoryPopover } from "@/components/search/search-history-popover";
 import { SearchHomeLanding } from "@/components/search/search-home-landing";
@@ -30,12 +34,22 @@ import { SearchVideosView } from "@/components/search/search-videos-view";
 import { SearchWebResults } from "@/components/search/search-web-results";
 import { useTargetConversation } from "@/components/search/use-target-conversation";
 import { useRecentSearches } from "@/hooks/use-recent-searches";
+import {
+  type ArxivSearchFilters,
+  DEDICATED_SEARCH_TABS,
+  DEFAULT_ARXIV_FILTERS,
+  DEFAULT_GITHUB_FILTERS,
+  type DedicatedSearchSourceKey,
+  type GithubSearchFilters,
+  type SearchDedicatedHit,
+} from "@/lib/search/dedicated-sources";
 import { isSearchableQuery } from "@/lib/search/query";
 import {
   orderResults,
   type ResultPeriod,
   type ResultSort,
 } from "@/lib/search/result-order";
+import type { MaiSearchSourceKey } from "@/lib/search/sources";
 import {
   MAI_SEARCH_SUMMARY_MODEL_ID,
   mergeStreamText,
@@ -50,7 +64,45 @@ import type {
   SearchWebHit,
 } from "@/lib/search/you-client";
 
-type SearchTab = "web" | "news" | "images" | "videos" | "wikipedia";
+type SearchTab =
+  | "web"
+  | "news"
+  | "images"
+  | "videos"
+  | "wikipedia"
+  | "github"
+  | "arxiv";
+
+type SummaryScope = "all" | DedicatedSearchSourceKey;
+
+/** Une synthèse appartient à UNE portée : « Tout » ou une catégorie. */
+type SummaryBlock = {
+  isLoading: boolean;
+  length: "normal" | "short" | "long";
+  model: string | null;
+  reasoning: string;
+  sources: SummarySource[];
+  substituted: boolean;
+  summary: string;
+};
+
+const EMPTY_SUMMARY_BLOCK: SummaryBlock = {
+  isLoading: false,
+  length: "normal",
+  model: null,
+  reasoning: "",
+  sources: [],
+  substituted: false,
+  summary: "",
+};
+
+function emptySummaries(): Record<SummaryScope, SummaryBlock> {
+  return {
+    all: { ...EMPTY_SUMMARY_BLOCK },
+    arxiv: { ...EMPTY_SUMMARY_BLOCK },
+    github: { ...EMPTY_SUMMARY_BLOCK },
+  };
+}
 
 function isWikipediaHit(hit: { origin?: string; url: string }): boolean {
   return hit.origin === "wikipedia" || isWikipediaArticleUrl(hit.url);
@@ -62,11 +114,10 @@ export function SearchClient() {
   const [query, setQuery] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
   const [activeTab, setActiveTab] = useState<SearchTab>("web");
-  const [sort, _setSort] = useState<ResultSort>("relevance");
-  const [period, _setPeriod] = useState<ResultPeriod>("all");
+  const [sort, setSort] = useState<ResultSort>("relevance");
+  const [period, setPeriod] = useState<ResultPeriod>("all");
 
   const [isLoading, setIsLoading] = useState(false);
-  const [isSummaryLoading, setIsSummaryLoading] = useState(false);
   const [results, setResults] = useState<SearchWebHit[]>([]);
   const [images, setImages] = useState<SearchImageHit[]>([]);
   const [news, setNews] = useState<SearchNewsHit[]>([]);
@@ -75,15 +126,13 @@ export function SearchClient() {
   const [durationMs, setDurationMs] = useState<number | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
 
-  // Synthèse globale
-  const [summary, setSummary] = useState("");
-  const [summaryReasoning, setSummaryReasoning] = useState("");
-  const [summarySources, setSummarySources] = useState<SummarySource[]>([]);
-  const [summaryModel, setSummaryModel] = useState<string | null>(null);
-  const [summarySubstituted, setSummarySubstituted] = useState(false);
-  const [summaryLength, setSummaryLength] = useState<
-    "normal" | "short" | "long"
-  >("normal");
+  // Une synthèse PAR PORTÉE : générer celle de GitHub ne détruit pas celle de
+  // « Tout », et chaque carte garde ses sources, son modèle et sa longueur.
+  const [summaries, setSummaries] =
+    useState<Record<SummaryScope, SummaryBlock>>(emptySummaries);
+  const summaryScope: SummaryScope =
+    activeTab === "github" ? "github" : activeTab === "arxiv" ? "arxiv" : "all";
+  const activeSummary = summaries[summaryScope];
   const [vote, setVote] = useState<"good" | "bad" | null>(null);
   const [hasCopiedSummary, setHasCopiedSummary] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
@@ -93,12 +142,65 @@ export function SearchClient() {
 
   const inputRef = useRef<HTMLInputElement>(null);
   const searchAbortRef = useRef<AbortController | null>(null);
-  const abortControllerRef = useRef<AbortController | null>(null);
+  // Un flux de synthèse par portée : changer d'onglet n'interrompt pas la
+  // synthèse de l'autre portée et ne laisse pas de carte en chargement.
+  const summaryControllersRef = useRef<
+    Partial<Record<SummaryScope, AbortController>>
+  >({});
+  const abortAllSummaries = useCallback(() => {
+    for (const controller of Object.values(summaryControllersRef.current)) {
+      controller?.abort();
+    }
+    summaryControllersRef.current = {};
+  }, []);
 
   const [requestedCount, setRequestedCount] = useState<number | null>(null);
   const [truncated, setTruncated] = useState(false);
   const [wikiFirst, setWikiFirst] = useState(false);
   const [domainFilter, setDomainFilter] = useState<string | null>(null);
+
+  // Catégories dédiées : elles ont leurs propres résultats, filtres et états.
+  // Les tableaux initiaux viennent de la recherche générale ; un changement de
+  // filtre ne recharge QUE la catégorie concernée via la route dédiée.
+  const [githubResults, setGithubResults] = useState<SearchDedicatedHit[]>([]);
+  const [arxivResults, setArxivResults] = useState<SearchDedicatedHit[]>([]);
+  // Sources autorisées par les préférences, renvoyées par le serveur : une
+  // source désactivée ne doit pas garder un onglet vide et trompeur.
+  const [enabledSources, setEnabledSources] = useState<
+    MaiSearchSourceKey[] | null
+  >(null);
+  const [githubFilters, setGithubFilters] = useState<GithubSearchFilters>(
+    DEFAULT_GITHUB_FILTERS
+  );
+  const [arxivFilters, setArxivFilters] = useState<ArxivSearchFilters>(
+    DEFAULT_ARXIV_FILTERS
+  );
+  const [dedicatedLoading, setDedicatedLoading] =
+    useState<DedicatedSearchSourceKey | null>(null);
+  const [dedicatedErrors, setDedicatedErrors] = useState<{
+    arxiv?: string;
+    github?: string;
+  }>({});
+  const [dedicatedMeta, setDedicatedMeta] = useState<
+    Partial<
+      Record<
+        DedicatedSearchSourceKey,
+        { requestedCount: number | null; truncated: boolean }
+      >
+    >
+  >({});
+  const dedicatedAbortRef = useRef<AbortController | null>(null);
+  const dedicatedLoadedRef = useRef(new Set<DedicatedSearchSourceKey>());
+  const dedicatedCacheRef = useRef(
+    new Map<
+      string,
+      {
+        hits: SearchDedicatedHit[];
+        requestedCount: number | null;
+        truncated: boolean;
+      }
+    >()
+  );
 
   const {
     clear: clearRecent,
@@ -129,26 +231,37 @@ export function SearchClient() {
     submittedQuery,
   });
 
+  const patchSummary = useCallback(
+    (scope: SummaryScope, patch: Partial<SummaryBlock>) => {
+      setSummaries((previous) => ({
+        ...previous,
+        [scope]: { ...previous[scope], ...patch },
+      }));
+    },
+    []
+  );
+
   const fetchSummary = useCallback(
     async (
       q: string,
       currentSearchId: string | null,
-      hits: SearchWebHit[],
-      length: "normal" | "short" | "long" = "normal"
+      hits: Array<SearchWebHit | SearchDedicatedHit>,
+      length: "normal" | "short" | "long" = "normal",
+      scope: SummaryScope = "all"
     ) => {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
+      summaryControllersRef.current[scope]?.abort();
       const controller = new AbortController();
-      abortControllerRef.current = controller;
+      summaryControllersRef.current[scope] = controller;
 
-      setIsSummaryLoading(true);
-      setSummary("");
-      setSummaryReasoning("");
-      setSummarySources([]);
-      setSummaryLength(length);
-      setSummaryModel(null);
-      setSummarySubstituted(false);
+      patchSummary(scope, {
+        isLoading: true,
+        length,
+        model: null,
+        reasoning: "",
+        sources: [],
+        substituted: false,
+        summary: "",
+      });
 
       try {
         const response = await fetch("/api/mai-search/summary", {
@@ -156,7 +269,9 @@ export function SearchClient() {
             length,
             modelId: MAI_SEARCH_SUMMARY_MODEL_ID,
             query: q,
-            searchId: currentSearchId,
+            // Une synthèse de catégorie ne doit pas écraser la synthèse
+            // globale enregistrée dans l'historique.
+            searchId: scope === "all" ? currentSearchId : null,
             searchResults: hits,
           }),
           headers: { "Content-Type": "application/json" },
@@ -170,11 +285,11 @@ export function SearchClient() {
 
         const modelLabel = modelLabelFromResponse(response);
         if (modelLabel) {
-          setSummaryModel(modelLabel);
+          patchSummary(scope, { model: modelLabel });
         }
-        setSummarySubstituted(
-          response.headers.get("X-Model-Substituted") === "1"
-        );
+        patchSummary(scope, {
+          substituted: response.headers.get("X-Model-Substituted") === "1",
+        });
 
         let accumulated = "";
         let reasoningAccumulator = "";
@@ -185,12 +300,12 @@ export function SearchClient() {
               reasoningAccumulator,
               event.delta
             );
-            setSummaryReasoning(reasoningAccumulator);
+            patchSummary(scope, { reasoning: reasoningAccumulator });
           } else if (event.type === "text-delta") {
             accumulated = mergeStreamText(accumulated, event.delta);
-            setSummary(accumulated);
+            patchSummary(scope, { summary: accumulated });
           } else if (event.type === "sources") {
-            setSummarySources(event.sources);
+            patchSummary(scope, { sources: event.sources });
           } else if (event.type === "error") {
             streamError = event.message;
           }
@@ -206,14 +321,20 @@ export function SearchClient() {
           err instanceof Error
             ? err.message
             : "Impossible de synthétiser la recherche.";
-        setSummary(`Erreur lors de la génération de la synthèse : ${message}`);
+        patchSummary(scope, {
+          summary: `Erreur lors de la génération de la synthèse : ${message}`,
+        });
       } finally {
-        if (!controller.signal.aborted) {
-          setIsSummaryLoading(false);
+        // Seul le flux encore propriétaire de cette portée peut éteindre le
+        // chargement : un ancien flux annulé ne masque pas l'indicateur du
+        // nouveau.
+        if (summaryControllersRef.current[scope] === controller) {
+          delete summaryControllersRef.current[scope];
+          patchSummary(scope, { isLoading: false });
         }
       }
     },
-    []
+    [patchSummary]
   );
 
   const runSearch = useCallback(
@@ -248,18 +369,19 @@ export function SearchClient() {
       setRequestedCount(null);
       setTruncated(false);
       setWikiFirst(false);
-      setSummarySources([]);
-      setSummaryModel(null);
-      setSummarySubstituted(false);
+      setGithubResults([]);
+      setArxivResults([]);
+      setDedicatedErrors({});
+      setDedicatedMeta({});
+      dedicatedCacheRef.current.clear();
+      dedicatedLoadedRef.current.clear();
       setVote(options?.vote ?? null);
 
       if (!options?.keepSummary) {
-        if (abortControllerRef.current) {
-          abortControllerRef.current.abort();
-        }
-        setIsSummaryLoading(false);
-        setSummary("");
-        setSummaryReasoning("");
+        // Une nouvelle requête invalide TOUTES les synthèses : garder celles
+        // d'une catégorie afficherait les sources d'une autre recherche.
+        abortAllSummaries();
+        setSummaries(emptySummaries());
       }
 
       if (typeof window !== "undefined") {
@@ -290,13 +412,17 @@ export function SearchClient() {
         }
 
         const data = (await res.json()) as {
+          arxiv?: SearchDedicatedHit[];
           durationMs?: number;
           error?: string;
+          errors?: { arxiv?: string; github?: string };
+          github?: SearchDedicatedHit[];
           images?: SearchImageHit[];
           news?: SearchNewsHit[];
           requestedCount?: number;
           results?: SearchWebHit[];
           searchId?: string;
+          sources?: MaiSearchSourceKey[];
           truncated?: boolean;
           videos?: SearchVideoHit[];
           wikiFirst?: boolean;
@@ -307,7 +433,23 @@ export function SearchClient() {
         }
 
         const searchResults = Array.isArray(data.results) ? data.results : [];
+        const githubHits = Array.isArray(data.github) ? data.github : [];
+        const arxivHits = Array.isArray(data.arxiv) ? data.arxiv : [];
         setResults(searchResults);
+        setGithubResults(githubHits);
+        setArxivResults(arxivHits);
+        const authorized = Array.isArray(data.sources) ? data.sources : null;
+        setEnabledSources(authorized);
+        if (
+          authorized &&
+          (activeTab === "github" || activeTab === "arxiv") &&
+          !authorized.includes(activeTab)
+        ) {
+          setActiveTab("web");
+        }
+        dedicatedLoadedRef.current.add("github");
+        dedicatedLoadedRef.current.add("arxiv");
+        setDedicatedErrors(data.errors ?? {});
         setImages(Array.isArray(data.images) ? data.images : []);
         setNews(Array.isArray(data.news) ? data.news : []);
         setVideos(Array.isArray(data.videos) ? data.videos : []);
@@ -323,14 +465,26 @@ export function SearchClient() {
 
         void refreshRecent();
 
-        const usable = searchResults.filter((hit) => !hit.isDisambiguation);
+        const usable = [
+          ...searchResults.filter((hit) => !hit.isDisambiguation),
+          ...githubHits,
+          ...arxivHits,
+        ];
         if (!options?.keepSummary && usable.length === 0) {
-          setSummary(
-            "Les résultats ne contiennent aucune source à synthétiser."
-          );
-          setSummarySubstituted(false);
+          patchSummary("all", {
+            isLoading: false,
+            summary:
+              "Les résultats ne contiennent aucune source à synthétiser.",
+            substituted: false,
+          });
         } else if (!options?.keepSummary) {
-          void fetchSummary(q, data.searchId || null, searchResults, "normal");
+          void fetchSummary(
+            q,
+            data.searchId || null,
+            [...searchResults, ...githubHits, ...arxivHits],
+            "normal",
+            "all"
+          );
         } else if (data.searchId) {
           setSearchId(data.searchId);
         }
@@ -350,8 +504,172 @@ export function SearchClient() {
         }
       }
     },
-    [fetchSummary, query, refreshRecent]
+    [
+      abortAllSummaries,
+      activeTab,
+      fetchSummary,
+      patchSummary,
+      query,
+      refreshRecent,
+    ]
   );
+
+  /**
+   * Rafraîchit UNE catégorie dédiée après un changement de filtre.
+   *
+   * Les résultats par défaut arrivent avec la recherche générale : cette
+   * fonction ne sert qu'aux filtres, et son cache évite de redemander deux
+   * fois la même combinaison (GitHub n'autorise que dix recherches par minute
+   * sans jeton).
+   */
+  const runDedicatedSearch = useCallback(
+    async (
+      source: DedicatedSearchSourceKey,
+      filters: GithubSearchFilters | ArxivSearchFilters
+    ) => {
+      const q = submittedQuery.trim();
+      if (!q) {
+        return;
+      }
+      const key = `${source}:${JSON.stringify(filters)}:${q.toLowerCase()}`;
+      const cached = dedicatedCacheRef.current.get(key);
+      if (cached) {
+        if (source === "github") {
+          setGithubResults(cached.hits);
+        } else {
+          setArxivResults(cached.hits);
+        }
+        setDedicatedMeta((previous) => ({
+          ...previous,
+          [source]: {
+            requestedCount: cached.requestedCount,
+            truncated: cached.truncated,
+          },
+        }));
+        setDedicatedErrors((previous) => ({
+          ...previous,
+          [source]: undefined,
+        }));
+        dedicatedLoadedRef.current.add(source);
+        return;
+      }
+
+      dedicatedAbortRef.current?.abort();
+      const controller = new AbortController();
+      dedicatedAbortRef.current = controller;
+      setDedicatedLoading(source);
+      setDedicatedErrors((previous) => ({ ...previous, [source]: undefined }));
+
+      try {
+        const response = await fetch("/api/mai-search/dedicated", {
+          body: JSON.stringify({
+            filters: { filters, source },
+            query: q,
+            source,
+          }),
+          headers: { "Content-Type": "application/json" },
+          method: "POST",
+          signal: controller.signal,
+        });
+        const data = (await response.json().catch(() => ({}))) as {
+          error?: string;
+          requestedCount?: number;
+          results?: SearchDedicatedHit[];
+          truncated?: boolean;
+        };
+        if (!response.ok) {
+          throw new Error(
+            data.error || "Impossible d'appliquer ces filtres pour le moment."
+          );
+        }
+        if (controller.signal.aborted) {
+          return;
+        }
+        const hits = Array.isArray(data.results) ? data.results : [];
+        const requestedCount =
+          typeof data.requestedCount === "number" ? data.requestedCount : null;
+        const truncated = data.truncated === true;
+        if (source === "github") {
+          setGithubResults(hits);
+        } else {
+          setArxivResults(hits);
+        }
+        setDedicatedMeta((previous) => ({
+          ...previous,
+          [source]: { requestedCount, truncated },
+        }));
+        dedicatedLoadedRef.current.add(source);
+        dedicatedCacheRef.current.set(key, {
+          hits,
+          requestedCount,
+          truncated,
+        });
+        if (data.error) {
+          setDedicatedErrors((previous) => ({
+            ...previous,
+            [source]: String(data.error),
+          }));
+        }
+      } catch (error: unknown) {
+        if (error instanceof Error && error.name === "AbortError") {
+          return;
+        }
+        setDedicatedErrors((previous) => ({
+          ...previous,
+          [source]:
+            error instanceof Error
+              ? error.message
+              : "Impossible d'appliquer ces filtres pour le moment.",
+        }));
+      } finally {
+        if (!controller.signal.aborted) {
+          setDedicatedLoading(null);
+        }
+      }
+    },
+    [submittedQuery]
+  );
+
+  const handleTabChange = (tab: SearchTab) => {
+    setActiveTab(tab);
+    if (tab !== "github" && tab !== "arxiv") {
+      return;
+    }
+    if (dedicatedLoadedRef.current.has(tab)) {
+      return;
+    }
+    void runDedicatedSearch(
+      tab,
+      tab === "github" ? githubFilters : arxivFilters
+    );
+  };
+
+  const handleDedicatedFilterChange = (
+    change:
+      | { filters: ArxivSearchFilters; source: "arxiv" }
+      | { filters: GithubSearchFilters; source: "github" }
+  ) => {
+    if (change.source === "github") {
+      setGithubFilters(change.filters);
+    } else {
+      setArxivFilters(change.filters);
+    }
+    void runDedicatedSearch(change.source, change.filters);
+  };
+
+  const handleSummarizeDedicated = () => {
+    const scope = activeTab === "github" ? "github" : "arxiv";
+    const hits = scope === "github" ? githubResults : arxivResults;
+    if (submittedQuery && hits.length > 0) {
+      void fetchSummary(
+        submittedQuery,
+        null,
+        hits,
+        summaries[scope].length,
+        scope
+      );
+    }
+  };
 
   const openHistoryEntry = useCallback(
     async (id: string) => {
@@ -368,6 +686,7 @@ export function SearchClient() {
             query: string;
             reasoning?: string | null;
             summary?: string | null;
+            summarySources?: SummarySource[] | null;
             vote?: "good" | "bad" | null;
           };
         };
@@ -376,9 +695,27 @@ export function SearchClient() {
           return;
         }
         setQuery(row.query);
+        setActiveTab("web");
+        // Les sources enregistrées avec la synthèse sont restaurées ; les
+        // autres portées repartent d'un bloc propre pour ne pas mélanger
+        // deux recherches.
+        abortAllSummaries();
+        setSummaries({
+          ...emptySummaries(),
+          all: {
+            ...EMPTY_SUMMARY_BLOCK,
+            ...(row.summary
+              ? {
+                  reasoning: row.reasoning ?? "",
+                  sources: Array.isArray(row.summarySources)
+                    ? row.summarySources
+                    : [],
+                  summary: row.summary,
+                }
+              : {}),
+          },
+        });
         if (row.summary) {
-          setSummary(row.summary);
-          setSummaryReasoning(row.reasoning ?? "");
           setSearchId(row.id);
           void runSearch(row.query, {
             historyId: row.id,
@@ -392,7 +729,7 @@ export function SearchClient() {
         toast.error("Impossible d'ouvrir cette recherche.");
       }
     },
-    [runSearch]
+    [abortAllSummaries, runSearch]
   );
 
   const initialQueryRef = useRef<string | null>(null);
@@ -415,10 +752,10 @@ export function SearchClient() {
   useEffect(
     () => () => {
       searchAbortRef.current?.abort();
-      abortControllerRef.current?.abort();
+      abortAllSummaries();
       drawerAbortControllerRef.current?.abort();
     },
-    [drawerAbortControllerRef]
+    [abortAllSummaries, drawerAbortControllerRef]
   );
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -437,7 +774,9 @@ export function SearchClient() {
         : "Merci, retour pris en compte pour améliorer les synthèses."
     );
 
-    if (searchId) {
+    // Une synthèse de catégorie n'a pas de ligne d'historique : voter ne doit
+    // pas modifier le vote de la synthèse globale.
+    if (searchId && summaryScope === "all") {
       try {
         await fetch("/api/mai-search/vote", {
           body: JSON.stringify({ searchId, vote: newVote }),
@@ -476,6 +815,7 @@ export function SearchClient() {
   };
 
   const handleCopySummary = () => {
+    const summary = activeSummary.summary;
     if (!summary) return;
     navigator.clipboard
       .writeText(summary)
@@ -491,14 +831,20 @@ export function SearchClient() {
 
   const handleRefineSummary = (length: "short" | "normal" | "long") => {
     if (!submittedQuery) return;
-    void fetchSummary(submittedQuery, searchId, results, length);
+    const hits =
+      summaryScope === "github"
+        ? githubResults
+        : summaryScope === "arxiv"
+          ? arxivResults
+          : results;
+    void fetchSummary(submittedQuery, searchId, hits, length, summaryScope);
   };
 
   const handleSendToChat = () => {
-    if (!submittedQuery || !summary) return;
+    if (!submittedQuery || !activeSummary.summary) return;
     const prefilled = `Bonjour mAI, voici ce que j'ai trouvé sur mAI Search pour ma recherche "${submittedQuery}" :
 
-${summary}
+${activeSummary.summary}
 
 Peux-tu m'aider à analyser ou approfondir cela ?`;
 
@@ -588,20 +934,15 @@ Peux-tu m'aider à analyser ou approfondir cela ?`;
                   className="flex items-center gap-2 mr-2 cursor-pointer select-none shrink-0"
                   onClick={() => {
                     searchAbortRef.current?.abort();
-                    abortControllerRef.current?.abort();
+                    abortAllSummaries();
                     setIsLoading(false);
-                    setIsSummaryLoading(false);
+                    setSummaries(emptySummaries());
                     setSubmittedQuery("");
                     setQuery("");
                     setResults([]);
                     setImages([]);
                     setNews([]);
                     setVideos([]);
-                    setSummary("");
-                    setSummaryReasoning("");
-                    setSummarySources([]);
-                    setSummaryModel(null);
-                    setSummarySubstituted(false);
                     setSearchError(null);
                   }}
                 >
@@ -713,6 +1054,36 @@ Peux-tu m'aider à analyser ou approfondir cela ?`;
                   <BookIcon className="size-3.5" />
                   <span>Wikipédia ({wikipediaCount})</span>
                 </button>
+
+                {enabledSources?.includes("github") ? (
+                  <button
+                    className="chip text-xs inline-flex items-center gap-1.5 py-1.5 px-3 cursor-pointer shrink-0"
+                    data-active={activeTab === "github" ? "true" : undefined}
+                    onClick={() => handleTabChange("github")}
+                    type="button"
+                  >
+                    <GithubIcon className="size-3.5" />
+                    <span>
+                      {DEDICATED_SEARCH_TABS.github.label} (
+                      {githubResults.length})
+                    </span>
+                  </button>
+                ) : null}
+
+                {enabledSources?.includes("arxiv") ? (
+                  <button
+                    className="chip text-xs inline-flex items-center gap-1.5 py-1.5 px-3 cursor-pointer shrink-0"
+                    data-active={activeTab === "arxiv" ? "true" : undefined}
+                    onClick={() => handleTabChange("arxiv")}
+                    type="button"
+                  >
+                    <AtomIcon className="size-3.5" />
+                    <span>
+                      {DEDICATED_SEARCH_TABS.arxiv.label} ({arxivResults.length}
+                      )
+                    </span>
+                  </button>
+                ) : null}
               </div>
             </header>
 
@@ -757,41 +1128,148 @@ Peux-tu m'aider à analyser ou approfondir cela ?`;
                 </div>
               ) : null}
 
-              {(activeTab === "web" || activeTab === "wikipedia") &&
+              {(activeTab === "web" || activeTab === "news") && !isLoading ? (
+                <div className="flex flex-wrap items-center gap-2 px-1 text-[11px] text-muted-foreground">
+                  <label className="flex items-center gap-1.5">
+                    Tri
+                    <select
+                      className="field-input rounded-lg border border-border/70 bg-card px-2 py-1 text-[11px] text-foreground"
+                      onChange={(event) =>
+                        setSort(event.target.value as ResultSort)
+                      }
+                      value={sort}
+                    >
+                      <option value="relevance">Pertinence</option>
+                      <option value="date">Date</option>
+                      <option value="title">Titre</option>
+                    </select>
+                  </label>
+                  <label className="flex items-center gap-1.5">
+                    Période
+                    <select
+                      className="field-input rounded-lg border border-border/70 bg-card px-2 py-1 text-[11px] text-foreground"
+                      onChange={(event) =>
+                        setPeriod(event.target.value as ResultPeriod)
+                      }
+                      value={period}
+                    >
+                      <option value="all">Tout</option>
+                      <option value="day">24 heures</option>
+                      <option value="week">7 jours</option>
+                      <option value="month">30 jours</option>
+                      <option value="year">1 an</option>
+                    </select>
+                  </label>
+                  {domainFilter ? (
+                    <button
+                      className="chip inline-flex items-center gap-1 px-2 py-1 text-[11px] text-foreground cursor-pointer"
+                      onClick={() => setDomainFilter(null)}
+                      type="button"
+                    >
+                      Domaine : {domainFilter} ✕
+                    </button>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {(activeTab === "web" ||
+                activeTab === "wikipedia" ||
+                activeTab === "github" ||
+                activeTab === "arxiv") &&
               !isLoading ? (
                 <div className="flex flex-col gap-6">
-                  {activeTab === "web" ? (
+                  {activeTab === "web" ||
+                  activeTab === "wikipedia" ||
+                  activeSummary.summary ||
+                  activeSummary.isLoading ||
+                  activeSummary.sources.length > 0 ? (
                     <SearchSummaryCard
                       hasCopiedSummary={hasCopiedSummary}
-                      isSummaryLoading={isSummaryLoading}
+                      isSummaryLoading={activeSummary.isLoading}
                       onCopySummary={handleCopySummary}
                       onRefineSummary={handleRefineSummary}
                       onSendToChat={handleSendToChat}
                       onVote={handleVote}
-                      summary={summary}
-                      summaryLength={summaryLength}
-                      summaryModel={summaryModel}
-                      summaryReasoning={summaryReasoning}
-                      summarySources={summarySources}
-                      summarySubstituted={summarySubstituted}
+                      summary={activeSummary.summary}
+                      summaryLength={activeSummary.length}
+                      summaryModel={activeSummary.model}
+                      summaryReasoning={activeSummary.reasoning}
+                      summarySources={activeSummary.sources}
+                      summarySubstituted={activeSummary.substituted}
                       vote={vote}
                     />
                   ) : null}
 
-                  <SearchWebResults
-                    activeTab={activeTab}
-                    copiedUrl={copiedUrl}
-                    domainFilter={domainFilter}
-                    durationMs={durationMs}
-                    filteredResults={filteredResults}
-                    onCopyLink={handleCopyLink}
-                    onRequestTargetSummary={handleRequestTargetSummary}
-                    requestedCount={requestedCount}
-                    setDomainFilter={setDomainFilter}
-                    submittedQuery={submittedQuery}
-                    truncated={truncated}
-                    wikiFirst={wikiFirst}
-                  />
+                  {activeTab === "web" || activeTab === "wikipedia" ? (
+                    <SearchWebResults
+                      activeTab={activeTab}
+                      copiedUrl={copiedUrl}
+                      domainFilter={domainFilter}
+                      durationMs={durationMs}
+                      filteredResults={filteredResults}
+                      onCopyLink={handleCopyLink}
+                      onRequestTargetSummary={handleRequestTargetSummary}
+                      requestedCount={requestedCount}
+                      setDomainFilter={setDomainFilter}
+                      submittedQuery={submittedQuery}
+                      truncated={truncated}
+                      wikiFirst={wikiFirst}
+                    />
+                  ) : null}
+
+                  {activeTab === "github" ? (
+                    <>
+                      <SearchDedicatedFilters
+                        arxiv={arxivFilters}
+                        disabled={dedicatedLoading !== null}
+                        github={githubFilters}
+                        onChange={handleDedicatedFilterChange}
+                        source="github"
+                      />
+                      <SearchDedicatedResults
+                        copiedUrl={copiedUrl}
+                        error={dedicatedErrors.github ?? null}
+                        hits={githubResults}
+                        loading={dedicatedLoading === "github"}
+                        onCopyLink={handleCopyLink}
+                        onRequestTargetSummary={handleRequestTargetSummary}
+                        onSummarize={handleSummarizeDedicated}
+                        requestedCount={
+                          dedicatedMeta.github?.requestedCount ?? null
+                        }
+                        source="github"
+                        submittedQuery={submittedQuery}
+                        truncated={dedicatedMeta.github?.truncated ?? false}
+                      />
+                    </>
+                  ) : null}
+
+                  {activeTab === "arxiv" ? (
+                    <>
+                      <SearchDedicatedFilters
+                        arxiv={arxivFilters}
+                        disabled={dedicatedLoading !== null}
+                        github={githubFilters}
+                        onChange={handleDedicatedFilterChange}
+                        source="arxiv"
+                      />
+                      <SearchDedicatedResults
+                        copiedUrl={copiedUrl}
+                        error={dedicatedErrors.arxiv ?? null}
+                        hits={arxivResults}
+                        loading={dedicatedLoading === "arxiv"}
+                        onCopyLink={handleCopyLink}
+                        onRequestTargetSummary={handleRequestTargetSummary}
+                        onSummarize={handleSummarizeDedicated}
+                        requestedCount={
+                          dedicatedMeta.arxiv?.requestedCount ?? null
+                        }
+                        source="arxiv"
+                        submittedQuery={submittedQuery}
+                        truncated={dedicatedMeta.arxiv?.truncated ?? false}
+                      />
+                    </>
+                  ) : null}
                 </div>
               ) : null}
 
@@ -835,6 +1313,7 @@ Peux-tu m'aider à analyser ou approfondir cela ?`;
               onKeyDown={handleKeyDown}
               onRunSearch={runSearch}
               query={query}
+              recentSearches={recent}
               setQuery={setQuery}
             />
           </>

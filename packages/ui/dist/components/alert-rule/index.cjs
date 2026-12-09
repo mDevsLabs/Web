@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(alert_rule_exports, require("./alert-rule-timeline.cjs"), module.expo
 __reExport(alert_rule_exports, require("./alert-rule-stats.cjs"), module.exports);
 __reExport(alert_rule_exports, require("./alert-rule-empty-state.cjs"), module.exports);
 __reExport(alert_rule_exports, require("./alert-rule-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./alert-rule-overview.cjs"),
-  ...require("./alert-rule-card.cjs"),
-  ...require("./alert-rule-list.cjs"),
-  ...require("./alert-rule-table.cjs"),
-  ...require("./alert-rule-form.cjs"),
-  ...require("./alert-rule-filters.cjs"),
-  ...require("./alert-rule-timeline.cjs"),
-  ...require("./alert-rule-stats.cjs"),
-  ...require("./alert-rule-empty-state.cjs"),
-  ...require("./alert-rule-settings.cjs")
-});

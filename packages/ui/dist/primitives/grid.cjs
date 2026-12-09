@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -28,7 +27,3 @@ var import_utils = require("../internal/utils.cjs");
 function Grid({ minColumnWidth = "16rem", gap = "1rem", style, className, ...props }) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { ...props, className: (0, import_utils.cx)("md-grid", className), style: { gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${typeof minColumnWidth === "number" ? minColumnWidth + "px" : minColumnWidth}), 1fr))`, gap, ...style } });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Grid
-});

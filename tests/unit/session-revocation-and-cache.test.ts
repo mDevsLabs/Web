@@ -39,6 +39,14 @@ vi.mock("@/lib/cache/redis-client", () => ({
   getRedisClient: vi.fn(async () => mockRedis),
 }));
 
+// L'état du compte est une AUTRE autorité (Neon) : ici on teste Redis. En
+// VITEST hermétique il est indisponible, et le fail-closed (M-05) refuserait
+// la session avant même de consulter la révocation.
+vi.mock("@/lib/auth/account-state", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/auth/account-state")>();
+  return { ...actual, evaluateSessionAuthority: async () => "ok" };
+});
+
 vi.mock("next/headers", () => ({
   cookies: vi.fn(async () => ({
     delete: vi.fn(),
@@ -52,7 +60,14 @@ function signJwt(claims: Record<string, unknown>) {
   const encode = (obj: Record<string, unknown>) =>
     Buffer.from(JSON.stringify(obj)).toString("base64url");
   const head = encode({ alg: "HS256", typ: "JWT" });
-  const body = encode(claims);
+  const body = encode({
+    aud: ["mai-web"],
+    iss: "mai",
+    jti: `jti-${String(claims.id || claims.sub || "test")}`,
+    typ: "JWT",
+    ver: 0,
+    ...claims,
+  });
   const sig = createHmac("sha256", SECRET)
     .update(`${head}.${body}`)
     .digest("base64url");

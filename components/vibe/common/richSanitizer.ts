@@ -180,11 +180,52 @@ const ALLOWED_STYLE_PROPS = new Set([
 const STYLE_VALUE_RE = /^[#%(),.\w\s+-]*$/;
 const STYLE_HEX_RE = /^#[0-9a-f]{3,8}$/i;
 
-let hooksInstalled = false;
-function ensureHooks() {
-  if (hooksInstalled) return;
-  hooksInstalled = true;
-  DOMPurify.addHook("uponSanitizeAttribute", (_node, data) => {
+// M-46 : ces propriétés ne sont légitimes que pour la mise en page interne de
+// KaTeX, qui positionne ses boîtes en absolu. Sur un élément libre d'un
+// message, `position:absolute` + `top/left` sort le contenu du flux et
+// recouvre la navigation (UI redressing). On décide donc par ASCENDANCE du
+// nœud, pas par la seule valeur : le hook recevait `_node` et ne pouvait rien
+// voir de ce contexte.
+const KATEX_ONLY_STYLE_PROPS = new Set([
+  "position",
+  "top",
+  "bottom",
+  "left",
+  "right",
+  "width",
+  "height",
+]);
+
+/** Vrai si le nœud est `.katex` ou l'un de ses descendants. */
+function isInsideKatex(node: Node): boolean {
+  if (typeof Element === "undefined") {
+    return false;
+  }
+  let current: Element | null =
+    node instanceof Element ? node : (node.parentElement ?? null);
+  while (current) {
+    if (current.classList?.contains("katex")) {
+      return true;
+    }
+    current = current.parentElement;
+  }
+  return false;
+}
+
+// Instance LOCALEMENT créée : `DOMPurify.addHook` sur l'export par défaut
+// installe le hook sur le singleton du module, donc sur TOUS les appels
+// DOMPurify de la page — y compris `sanitizeSvg` (diagram-card) et l'éditeur,
+// qui héritaient alors d'un filtrage de `style` et de `class` pensé pour le
+// seul HTML riche. Ici, aucun hook ne peut fuir vers un autre sanitizer.
+type VibePurifier = ReturnType<typeof DOMPurify>;
+let vibePurifier: VibePurifier | null = null;
+
+function getPurifier(): VibePurifier {
+  if (vibePurifier) return vibePurifier;
+  const purifier = DOMPurify(
+    typeof window === "undefined" ? undefined : window
+  );
+  purifier.addHook("uponSanitizeAttribute", (node, data) => {
     if (data.attrName === "style") {
       const declarations = String(data.attrValue)
         .split(";")
@@ -193,6 +234,7 @@ function ensureHooks() {
         data.keepAttr = false;
         return;
       }
+      const katexNode = isInsideKatex(node);
       const keep = declarations.every((declaration) => {
         const sep = declaration.indexOf(":");
         if (sep < 0) return false;
@@ -200,6 +242,10 @@ function ensureHooks() {
         const value = declaration.slice(sep + 1).trim();
         if (!ALLOWED_STYLE_PROPS.has(prop) || !value || value.length > 60)
           return false;
+        // Hors KaTeX, aucune propriété de positionnement/dimension n'est
+        // retenue : c'est la seule voie par laquelle un message pouvait
+        // peindre par-dessus le reste de l'interface.
+        if (KATEX_ONLY_STYLE_PROPS.has(prop) && !katexNode) return false;
         if (prop === "position" && !/^(relative|absolute)$/.test(value))
           return false;
         if (
@@ -219,13 +265,14 @@ function ensureHooks() {
       else data.attrValue = kept.join(" ");
     }
   });
+  vibePurifier = purifier;
+  return purifier;
 }
 
 /** Assainit du HTML riche déjà rendu (sortie markdown-it/KaTeX/hljs ou éditeur). */
 export function sanitizeRichHtml(html: string): string {
   if (!html) return "";
-  ensureHooks();
-  return DOMPurify.sanitize(html, {
+  return getPurifier().sanitize(html, {
     ALLOW_DATA_ATTR: false,
     ALLOWED_ATTR,
     ALLOWED_TAGS,

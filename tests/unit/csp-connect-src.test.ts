@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { describe, expect, it } from "vitest";
+import { buildContentSecurityPolicy } from "@/lib/security/csp";
 
 /**
  * La directive `connect-src` couvre-t-elle les origines que le navigateur appelle
@@ -29,40 +30,29 @@ const DOSSIERS_CLIENT = ["app", "components", "hooks", "lib"] as const;
 
 /** Origines déclarées par la politique de PRODUCTION (branche `isDev` exclue). */
 function originesAutorisees(): Set<string> {
-  const config = readFileSync(resolve(ROOT, "next.config.ts"), "utf8");
-  const debut = config.indexOf('"connect-src"');
+  // La politique est LUE EN L'EXÉCUTANT, pas en relisant son source : une
+  // variable (`apiOrigin`) et une liste partagée (`imageCspSources`) ne sont
+  // pas visibles dans le texte, et un test qui parse le fichier passe quand la
+  // politique change de forme sans changer de sens.
+  const policy = buildContentSecurityPolicy({
+    isDev: false,
+    nonce: "nonce-test",
+  });
+  const directive = policy
+    .split("; ")
+    .find((partie) => partie.startsWith("connect-src "));
   expect(
-    debut,
-    "directive connect-src introuvable dans next.config.ts"
-  ).toBeGreaterThan(-1);
-
-  const corps =
-    config
-      .slice(debut)
-      .slice(config.slice(debut).indexOf("[") + 1)
-      // La branche de développement (`...(isDev ? ["ws:", "wss:", …] : [])`) n'est
-      // pas ce que voit un visiteur en production : l'inclure validerait des origines
-      // que personne n'a hors du `next dev`.
-      .split("...(isDev")[0] ?? "";
-  const borne = corps.indexOf("]");
-  const texte = borne >= 0 ? corps.slice(0, borne) : corps;
+    directive,
+    "directive connect-src absente de la politique"
+  ).toBeTruthy();
 
   const origines = new Set<string>();
-  for (const correspondance of texte.matchAll(/"(https?:\/\/[^"]+)"/g)) {
-    const valeur = correspondance[1];
-    if (valeur) {
-      origines.add(valeur.replace(/\/+$/, ""));
+  for (const source of (directive ?? "")
+    .slice("connect-src ".length)
+    .split(" ")) {
+    if (source.startsWith("https://") || source.startsWith("http://")) {
+      origines.add(source.replace(/\/+$/, ""));
     }
-  }
-  // `apiOrigin` est une variable, pas un littéral : la politique la construit
-  // depuis NEXT_PUBLIC_MAI_API_URL avec le même défaut que `lib/constants.ts`.
-  // Reproduire l'expression vaut mieux que codenter l'attendu en dur.
-  const apiOrigin =
-    process.env.NEXT_PUBLIC_MAI_API_URL || "https://mai.val.run";
-  try {
-    origines.add(new URL(apiOrigin).origin);
-  } catch {
-    origines.add("https://mai.val.run");
   }
   return origines;
 }

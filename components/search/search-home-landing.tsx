@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import type React from "react";
 import { HomeTrends } from "@/components/search/search-home-trends";
 import { isSearchableQuery, looksLikeUrl } from "@/lib/search/query";
+import type { RecentTrendSignal } from "@/lib/search/trends";
 
 export interface SearchHomeLandingProps {
   inputRef: React.RefObject<HTMLInputElement | null>;
@@ -12,6 +13,7 @@ export interface SearchHomeLandingProps {
   onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   onRunSearch: (override?: string) => Promise<void> | void;
   query: string;
+  recentSearches?: readonly RecentTrendSignal[];
   setQuery: (query: string) => void;
 }
 
@@ -22,6 +24,7 @@ export function SearchHomeLanding({
   onKeyDown,
   inputRef,
   onRunSearch,
+  recentSearches,
 }: SearchHomeLandingProps) {
   return (
     <div className="flex-1 flex flex-col items-center justify-center px-4 py-16 max-w-4xl mx-auto w-full">
@@ -92,6 +95,7 @@ export function SearchHomeLanding({
           setQuery(suggestion);
           void onRunSearch(suggestion);
         }}
+        recentSearches={recentSearches}
       />
 
       {/* ─── Raccourci d'adresse ─── */}

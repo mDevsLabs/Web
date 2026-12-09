@@ -70,11 +70,15 @@ const REQUIRED_TABLES = [
   "PageRevision",
   "PageMessage",
   "PageProposal",
+  // Migration 0103 : le lien public est relu à chaque visite de /p/[token].
+  "PageShare",
   // Migration 0073 : progression Quizzly. Sans ces tables, /quizzly
   // ne peut ni lire les cœurs ni enregistrer un quiz.
   "QuizzlyProfile",
   "QuizzlyQuizProgress",
   "QuizzlyQuest",
+  // Migration 0101 : succès datés et idempotents.
+  "QuizzlyAchievement",
   // Migration 0081 : sans ce tirage, le jour et la semaine recalculeraient
   // leurs quêtes à chaque déploiement du catalogue.
   "QuizzlyQuestDraw",
@@ -96,6 +100,9 @@ const REQUIRED_TABLES = [
   "BlackworldShopItem",
   "BlackworldPassTier",
   "BlackworldPassProgress",
+  // Migration 0110 : sans ce portefeuille, aucun palier du Pass ne peut être
+  // débloqué (le débit est refusé faute de solde lisible).
+  "BlackworldWallet",
   // Migration 0085 : fenêtres de maintenance et verrouillage du site.
   "MaintenanceWindow",
   // Migration 0087 : codes de vérification OTP (migration Val Town SQLite vers Neon).
@@ -117,8 +124,16 @@ const REQUIRED_COLUMNS = [
   { column: "password_hash", table: "users" },
   { column: "tier", table: "users" },
   { column: "is_blocked", table: "users" },
+  // Migration 0104 : version de session, incrémentée à chaque révocation globale.
+  { column: "token_version", table: "users" },
+  { column: "token_hash", table: "connected_devices" },
+  { column: "token_jti", table: "connected_devices" },
   // Migration 0086 : code d'accès / bypass de maintenance.
   { column: "accessCode", table: "MaintenanceWindow" },
+  // Migration 0106 : identification publique des clés API (le secret n'est
+  // plus projeté ni stocké en clair).
+  { column: "key_prefix", table: "mprojects_api_keys" },
+  { column: "key_last4", table: "mprojects_api_keys" },
   // Migration 0072 : le verrou de révision et le rattachement projet sont
   // relus à chaque enregistrement.
   { column: "projectId", table: "Page" },
@@ -127,6 +142,10 @@ const REQUIRED_COLUMNS = [
   { column: "modelId", table: "Page" },
   { column: "content", table: "Page" },
   { column: "source", table: "PageRevision" },
+  { column: "wordCount", table: "Page" },
+  { column: "token", table: "PageShare" },
+  { column: "enabled", table: "PageShare" },
+  { column: "revokedAt", table: "PageShare" },
   { column: "parts", table: "PageMessage" },
   { column: "status", table: "PageProposal" },
   { column: "baseHash", table: "PageProposal" },
@@ -138,6 +157,8 @@ const REQUIRED_COLUMNS = [
   { column: "gems", table: "QuizzlyProfile" },
   { column: "hearts", table: "QuizzlyProfile" },
   { column: "quizId", table: "QuizzlyQuizProgress" },
+  { column: "achievementId", table: "QuizzlyAchievement" },
+  { column: "unlockedAt", table: "QuizzlyAchievement" },
   { column: "passed", table: "QuizzlyQuizProgress" },
   { column: "questKey", table: "QuizzlyQuest" },
   { column: "questIds", table: "QuizzlyQuestDraw" },
@@ -192,6 +213,7 @@ const REQUIRED_COLUMNS = [
   // ni renommer, ni rouvrir la réflexion d'une recherche.
   { column: "pinned", table: "MaiSearchQuery" },
   { column: "reasoning", table: "MaiSearchQuery" },
+  { column: "summarySources", table: "MaiSearchQuery" },
   { column: "title", table: "MaiSearchQuery" },
   // Migration 0069 : le PIN et sa version sont relus à chaque ouverture ; les
   // colonnes reset* portent la réinitialisation par e-mail. Une base
@@ -204,6 +226,9 @@ const REQUIRED_COLUMNS = [
   { column: "createdAt", table: "ChatSecurity" },
   { column: "pinHash", table: "ChatSecurity" },
   { column: "pinUpdatedAt", table: "ChatSecurity" },
+  // Migration 0108 : la version monotone du PIN remplace la comparaison
+  // d'horodatage dans les jetons de déverrouillage.
+  { column: "pinVersion", table: "ChatSecurity" },
   { column: "resetCodeHash", table: "ChatSecurity" },
   { column: "resetCodeExpiresAt", table: "ChatSecurity" },
   { column: "resetAttempts", table: "ChatSecurity" },
@@ -365,6 +390,15 @@ const REQUIRED_INDEXES = [
   // Migration 0055 : la bibliothèque liste les pages D'UN espace et les trie par
   // Migration 0092 : index de pagination historique par épingles et dernier message.
   "Chat_userId_pinned_lastMessageAt_idx",
+  // Migration 0109 : un `shareId` de Skill désigne UN Skill. Index unique
+  // partiel : sans lui, deux liens publics pouvaient se confondre.
+  "Skill_shareId_key",
+  // Migration 0113 : l'unicité insensible à la casse des identités. Sans ces
+  // index, une adresse ou un pseudonyme libéré puis réattribué rouvre les
+  // données de l'ancien titulaire, et deux inscriptions concurrentes peuvent
+  // créer deux comptes avec la même identité.
+  "uq_users_email_lower",
+  "uq_users_username_lower",
 ];
 
 const envFiles =

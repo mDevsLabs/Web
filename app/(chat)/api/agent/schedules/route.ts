@@ -14,6 +14,8 @@ import {
   createAgentSchedule,
   listAgentSchedules,
 } from "@/lib/db/agent-foundation-queries";
+import { getAgentById } from "@/lib/db/queries";
+import { getProjectAccess } from "@/lib/projects/access";
 
 // CRUD des tâches planifiées Agent. Le serveur fait autorité : l'intention
 // (issue du modèle ou du client) est validée par le contrat ScheduleIntent,
@@ -79,6 +81,29 @@ export async function POST(request: Request) {
   const access = checkAgentAccess(auth);
   if (!access.allowed) {
     return access.response;
+  }
+
+  // Les références sont validées DÈS la création, pas à la première exécution :
+  // un `agentId` ou un `projectId` d'un tiers était accepté puis échouait à
+  // l'exécution, hors du contrôle du compte (fail-closed attendu).
+  if (intent.agentId) {
+    const ownedAgent = await getAgentById({
+      id: intent.agentId,
+      userId: auth.userId,
+    });
+    if (!ownedAgent) {
+      return errorResponse("not_found", { message: "Bot introuvable." });
+    }
+  }
+  if (intent.projectId) {
+    const projectAccess = await getProjectAccess({
+      projectId: intent.projectId,
+      userEmail: auth.maiUser.email,
+      userId: auth.userId,
+    });
+    if (!projectAccess) {
+      return errorResponse("not_found", { message: "Projet introuvable." });
+    }
   }
 
   if (!isValidIanaTimezone(intent.timezone)) {

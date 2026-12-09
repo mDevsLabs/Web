@@ -1,4 +1,3 @@
-"use client";
 import { createIcon } from "../../create-icon.js";
 const InstagramIcon = /* @__PURE__ */ createIcon("InstagramIcon", [
   ["rect", { width: "20", height: "20", x: "2", y: "2", rx: "5", ry: "5" }],

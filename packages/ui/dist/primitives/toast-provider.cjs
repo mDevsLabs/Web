@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -38,23 +37,26 @@ function ToastProvider({ children }) {
   const timers = (0, import_react.useRef)(/* @__PURE__ */ new Map());
   const sequence = (0, import_react.useRef)(0);
   const prefix = (0, import_react.useId)();
-  function dismiss(id) {
-    clearTimeout(timers.current.get(id));
+  const dismiss = (0, import_react.useCallback)((id) => {
+    const timer = timers.current.get(id);
+    if (timer !== void 0) clearTimeout(timer);
     timers.current.delete(id);
     setMessages((previous) => previous.filter((m) => m.id !== id));
-  }
+  }, []);
   (0, import_react.useEffect)(() => () => {
     timers.current.forEach(clearTimeout);
     timers.current.clear();
   }, []);
-  function notify(input) {
+  const notify = (0, import_react.useCallback)((input) => {
     const id = `${prefix}-${++sequence.current}`;
     setMessages((previous) => [...previous.slice(-2), { ...input, id }]);
-    if ((input.duration ?? 5e3) > 0)
+    if ((input.duration ?? 5e3) > 0) {
       timers.current.set(id, setTimeout(() => dismiss(id), input.duration ?? 5e3));
+    }
     return id;
-  }
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ToastContext.Provider, { value: { notify, dismiss }, children: [
+  }, [dismiss, prefix]);
+  const contextValue = (0, import_react.useMemo)(() => ({ notify, dismiss }), [notify, dismiss]);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ToastContext.Provider, { value: contextValue, children: [
     children,
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "md-toasts", "aria-live": "polite", "aria-atomic": "false", "aria-relevant": "additions", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", { children: messages.map((message) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { className: "md-glass md-toast", "data-tone": message.tone, children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
@@ -65,8 +67,3 @@ function ToastProvider({ children }) {
     ] }, message.id)) }) })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ToastProvider,
-  useToast
-});

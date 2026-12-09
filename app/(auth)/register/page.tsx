@@ -11,6 +11,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+// Politique PARTAGÉE avec le serveur : le message affiché ne peut pas annoncer
+// un minimum plus faible que celui réellement appliqué.
+import { PASSWORD_MIN_LENGTH } from "@/auth-password-policy";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -70,8 +73,10 @@ export default function RegisterPage() {
       return;
     }
 
-    if (password.length < 6) {
-      toast.error("Le mot de passe doit comporter au moins 6 caractères.");
+    if (password.length < PASSWORD_MIN_LENGTH) {
+      toast.error(
+        `Le mot de passe doit comporter au moins ${PASSWORD_MIN_LENGTH} caractères.`
+      );
       return;
     }
 
@@ -223,7 +228,7 @@ export default function RegisterPage() {
                 className="text-xs font-medium text-muted-foreground"
                 htmlFor="password"
               >
-                Mot de passe (6 caractères min.)
+                Mot de passe ({PASSWORD_MIN_LENGTH} caractères min.)
               </Label>
               <div className="relative">
                 <Input

@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -28,7 +27,3 @@ var import_utils = require("../internal/utils.cjs");
 function Announcer({ message, priority = "polite", visible = false, className, ...props }) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { ...props, role: priority === "assertive" ? "alert" : "status", "aria-live": priority, "aria-atomic": "true", className: (0, import_utils.cx)(!visible && "md-sr-only", className), children: message });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Announcer
-});

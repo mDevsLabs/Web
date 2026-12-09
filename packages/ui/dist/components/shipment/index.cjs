@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(shipment_exports, require("./shipment-timeline.cjs"), module.exports)
 __reExport(shipment_exports, require("./shipment-stats.cjs"), module.exports);
 __reExport(shipment_exports, require("./shipment-empty-state.cjs"), module.exports);
 __reExport(shipment_exports, require("./shipment-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./shipment-overview.cjs"),
-  ...require("./shipment-card.cjs"),
-  ...require("./shipment-list.cjs"),
-  ...require("./shipment-table.cjs"),
-  ...require("./shipment-form.cjs"),
-  ...require("./shipment-filters.cjs"),
-  ...require("./shipment-timeline.cjs"),
-  ...require("./shipment-stats.cjs"),
-  ...require("./shipment-empty-state.cjs"),
-  ...require("./shipment-settings.cjs")
-});

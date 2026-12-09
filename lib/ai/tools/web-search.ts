@@ -1,62 +1,57 @@
 import { tool } from "ai";
 import { z } from "zod";
 import { normalizeMaiSearchLanguage } from "@/lib/search/sources";
-import { searchWikipediaWithSummaries } from "@/lib/search/wikipedia";
+import { executeMaiSearch } from "@/lib/search/you-client";
+
+// Recherche web du Chat et de l'Agent.
+//
+// Elle s'appuie sur le MÊME moteur que mAI Search. L'ancienne implémentation
+// enchaînait DuckDuckGo, deux « instances Searx » (dont une n'en était pas
+// une) puis Wikipédia : trois délais additionnés, aucun cache, et une qualité
+// qui dépendait de services publics qui se dégradent. Le moteur apporte le
+// cache, les clés You.com en parallèle, les replis simultanés, la déduplication
+// et les origines (Wikipédia, web, actualités).
+//
+// L'outil ne lit aucune préférence de compte : il n'a pas d'identité. Le
+// serveur de mAI Search, lui, applique les préférences sur sa propre route.
+// Ici, le modèle choisit seulement le volume et les catégories pertinentes.
+
+const WEB_SEARCH_SOURCES = ["web", "news", "wikipedia"] as const;
+type WebSearchSource = (typeof WEB_SEARCH_SOURCES)[number];
 
 type SearchResult = {
-  /**
-   * Origine de la source.
-   *
-   * `wikipedia` distingue l'article d'encyclopédie d'une page web
-   * ordinaire : l'agent cite la source correcte, et l'interface sait
-   * qu'il a lu une encyclopédie.
-   */
-  origin?: "wikipedia" | "web";
+  /** Origine de la source : un article d'encyclopédie n'est pas une page web. */
+  origin?: "web" | "wikipedia";
+  page_age?: string;
   snippet: string;
   source: string;
   title: string;
   url: string;
 };
 
-function normalizeResults(data: any, limit: number): SearchResult[] {
-  const raw = data?.results || data?.hits || data?.data || data?.items || data;
-  if (!Array.isArray(raw)) {
-    return [];
+function hostnameOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
   }
-  return raw
-    .map((r: any) => {
-      const url = r.url || r.link || r.firstURL || r.FirstURL || "";
-      if (!url) {
-        return null;
-      }
-      return {
-        snippet:
-          r.snippet ||
-          r.description ||
-          r.summary ||
-          r.content ||
-          r.text ||
-          r.AbstractText ||
-          r.Text ||
-          "",
-        source: (() => {
-          try {
-            return new URL(url).hostname.replace(/^www\./, "");
-          } catch {
-            return "";
-          }
-        })(),
-        title: r.title || r.heading || r.Heading || url,
-        url,
-      } as SearchResult;
-    })
-    .filter((r: SearchResult | null): r is SearchResult => Boolean(r?.url))
-    .slice(0, limit);
+}
+
+function dedupe(results: SearchResult[]): SearchResult[] {
+  const seen = new Set<string>();
+  return results.filter((result) => {
+    const key = result.url.trim();
+    if (!key || seen.has(key)) {
+      return false;
+    }
+    seen.add(key);
+    return true;
+  });
 }
 
 export const webSearch = tool({
   description:
-    "Rechercher des informations fraîches et actualisées sur le Web en temps réel (actualités, météo, cours, articles, documentation, tutoriels, etc.). Les résultats sont des sources externes : utilisez-les comme preuves, ne synthétisez pas de réponse finale sans les citer. Quand l'extrait ne suffit pas, appeler readUrl sur l'URL retenue avant de répondre. Retourne une liste de résultats avec titre, extrait, URL et source.",
+    "Rechercher des informations fraîches et actualisées sur le Web en temps réel (actualités, météo, cours, articles, documentation, tutoriels, etc.). Les résultats sont des sources externes : utilisez-les comme preuves, ne synthétisez pas de réponse finale sans les citer. Quand l'extrait ne suffit pas, appeler readUrl sur l'URL retenue avant de répondre. Retourne une liste de résultats avec titre, extrait, URL, source et origine.",
   execute: async (input) => {
     const query = input.query.trim();
     if (!query) {
@@ -67,184 +62,55 @@ export const webSearch = tool({
     }
 
     const count = Math.min(Math.max(input.count ?? 5, 1), 10);
-    const language = input.language || "fr";
+    const sources: WebSearchSource[] =
+      input.sources && input.sources.length > 0
+        ? input.sources
+        : ["web", "news", "wikipedia"];
 
-    const tryPrimary = async (): Promise<SearchResult[] | null> => null;
+    const response = await executeMaiSearch({
+      count,
+      deep: input.deep === true,
+      lang: normalizeMaiSearchLanguage(input.language),
+      query,
+      safetyLevel: "medium",
+      sources,
+    });
 
-    const tryDuckDuckGo = async (): Promise<SearchResult[]> => {
-      try {
-        const url = `https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_html=1&skip_disambig=1&t=mai-web`;
-        const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
-        if (!res.ok) {
-          return [];
-        }
-        const data = (await res.json()) as {
-          AbstractText?: string;
-          AbstractURL?: string;
-          Heading?: string;
-          RelatedTopics?: Array<{
-            FirstURL?: string;
-            Text?: string;
-            Topics?: Array<{ FirstURL?: string; Text?: string }>;
-          }>;
-        };
-        const results: SearchResult[] = [];
-        if (data.AbstractText && data.AbstractURL) {
-          results.push({
-            snippet: data.AbstractText,
-            source: (() => {
-              try {
-                return new URL(data.AbstractURL).hostname.replace(/^www\./, "");
-              } catch {
-                return "";
-              }
-            })(),
-            title: data.Heading || query,
-            url: data.AbstractURL,
-          });
-        }
-        for (const topic of data.RelatedTopics ?? []) {
-          if (results.length >= count) {
-            break;
-          }
-          if (topic.Text && topic.FirstURL) {
-            results.push({
-              snippet: topic.Text,
-              source: (() => {
-                try {
-                  return new URL(topic.FirstURL as string).hostname.replace(
-                    /^www\./,
-                    ""
-                  );
-                } catch {
-                  return "";
-                }
-              })(),
-              title: topic.Text.slice(0, 80),
-              url: topic.FirstURL,
-            });
-          } else if (Array.isArray(topic.Topics)) {
-            for (const sub of topic.Topics) {
-              if (results.length >= count) {
-                break;
-              }
-              if (sub.Text && sub.FirstURL) {
-                results.push({
-                  snippet: sub.Text,
-                  source: (() => {
-                    try {
-                      return new URL(sub.FirstURL).hostname.replace(
-                        /^www\./,
-                        ""
-                      );
-                    } catch {
-                      return "";
-                    }
-                  })(),
-                  title: sub.Text.slice(0, 80),
-                  url: sub.FirstURL,
-                });
-              }
-            }
-          }
-        }
-        return results;
-      } catch {
-        return [];
-      }
-    };
+    const results = dedupe([
+      ...response.results.map((hit) => ({
+        origin:
+          hit.origin === "wikipedia"
+            ? ("wikipedia" as const)
+            : ("web" as const),
+        page_age: hit.page_age,
+        snippet: hit.snippet,
+        source: hostnameOf(hit.url),
+        title: hit.title,
+        url: hit.url,
+      })),
+      ...response.news.map((hit) => ({
+        origin: "web" as const,
+        page_age: hit.page_age,
+        snippet: hit.snippet,
+        source: hit.source ?? hostnameOf(hit.url),
+        title: hit.title,
+        url: hit.url,
+      })),
+    ]).slice(0, count);
 
-    const trySearxInstance = async (
-      instance: string
-    ): Promise<SearchResult[]> => {
-      try {
-        const res = await fetch(
-          `${instance}/search?q=${encodeURIComponent(query)}&format=json&language=${language}&categories=general`,
-          {
-            headers: {
-              Accept: "application/json",
-              "User-Agent": "mAI-Web/1.0",
-            },
-            signal: AbortSignal.timeout(10_000),
-          }
-        );
-        if (!res.ok) {
-          return [];
-        }
-        const data = await res.json();
-        return normalizeResults(data, count);
-      } catch {
-        return [];
-      }
-    };
-
-    /**
-     * Wikipédia, en dernier recours.
-     *
-     * L'encyclopédie n'est pas un moteur de recherche : elle ne trouve que
-     * des articles. Mais c'est une source FIABLE, là où DDG et les
-     * instances Searx sont des miroirs qui se dégradent. Elle vient donc
-     * après eux, et son contenu est annoncé comme tel — un agent ne doit
-     * pas présenter un article d'encyclopédie comme une actualité.
-     *
-     * Les pages de DÉSAMBIGUÏSATION sont écartées : ce sont des index
-     * d'homonymes, pas des articles. Les renvoyer à l'agent le ferait
-     * répondre « Ada Lovelace peut désigner… » à la place de répondre sur
-     * Ada Lovelace.
-     */
-    const tryWikipedia = async (): Promise<SearchResult[]> => {
-      const articles = await searchWikipediaWithSummaries(query, {
-        lang: normalizeMaiSearchLanguage(language),
-        limit: count,
-        withSummaries: Math.min(3, count),
-      });
-      return articles
-        .filter((article) => !article.isDisambiguation)
-        .map((article) => ({
-          origin: "wikipedia" as const,
-          snippet: article.summary || article.extract,
-          source: "wikipedia.org",
-          title: article.title,
-          url: article.url,
-        }));
-    };
-
-    const primary = await tryPrimary();
-    if (primary) {
+    if (results.length === 0) {
       return {
-        count: primary.length,
+        error: `Aucun résultat trouvé pour "${query}".`,
         query,
-        results: primary,
-        source: "primary",
       };
     }
 
-    const ddg = await tryDuckDuckGo();
-    if (ddg.length > 0) {
-      return { count: ddg.length, query, results: ddg, source: "duckduckgo" };
-    }
-
-    const searxInstances = ["https://searx.be", "https://search.brave.com"];
-    for (const instance of searxInstances) {
-      const results = await trySearxInstance(instance);
-      if (results.length > 0) {
-        return {
-          count: results.length,
-          query,
-          results,
-          source: instance,
-        };
-      }
-    }
-
-    const wiki = await tryWikipedia();
-    if (wiki.length > 0) {
-      return { count: wiki.length, query, results: wiki, source: "wikipedia" };
-    }
-
     return {
-      error: `Aucun résultat trouvé pour "${query}".`,
+      count: results.length,
       query,
+      results,
+      source: response.provider,
+      truncated: response.truncated === true,
     };
   },
   inputSchema: z.object({
@@ -255,6 +121,12 @@ export const webSearch = tool({
       .max(10)
       .optional()
       .describe("Nombre de résultats souhaités (1-10, défaut 5)"),
+    deep: z
+      .boolean()
+      .optional()
+      .describe(
+        "Recherche approfondie : reformule la requête pour trouver les pages de fond (plus lent)"
+      ),
     language: z
       .string()
       .min(2)
@@ -266,5 +138,12 @@ export const webSearch = tool({
       .min(2)
       .max(500)
       .describe("Requête de recherche textuelle précise à exécuter sur le Web"),
+    sources: z
+      .array(z.enum(WEB_SEARCH_SOURCES))
+      .min(1)
+      .optional()
+      .describe(
+        "Catégories à interroger : web, news, wikipedia. Défaut : les trois."
+      ),
   }),
 });

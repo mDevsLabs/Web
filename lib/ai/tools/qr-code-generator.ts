@@ -1,9 +1,28 @@
+import QRCode from "qrcode";
 import { tool } from "ai";
 import { z } from "zod";
 
+/**
+ * Génération de QR code — ENTIÈREMENT LOCALE, aucun service tiers.
+ *
+ * La version précédente envoyait le texte (liens signés, vCard, configurations
+ * Wi-Fi) à `api.qrserver.com` et renvoyait une URL que le navigateur allait
+ * recharger plus tard : les données utilisateur quittaient l'instance sans que
+ * ce transfert soit documenté. La bibliothèque `qrcode` déjà dépendance du
+ * projet suffit ; aucun paramètre n'est interpolé dans une URL distante.
+ */
+
+const MAX_QR_BYTES = 1200;
+const HEX_COLOR = /^[0-9a-f]{6}$/i;
+
+function normalizeColor(raw: string | undefined, fallback: string): string {
+  const cleaned = (raw ?? fallback).replace("#", "").trim();
+  return HEX_COLOR.test(cleaned) ? cleaned.toLowerCase() : fallback;
+}
+
 export const qrCodeGenerator = tool({
   description:
-    "Générer un QR Code vectoriel haute définition (SVG ou URL d'image) pour un lien Web, un texte, une configuration de réseau Wi-Fi ou des coordonnées vCard. Prêt à être scanné avec un smartphone.",
+    "Générer un QR Code vectoriel haute définition (SVG ou PNG) pour un lien Web, un texte, une configuration de réseau Wi-Fi ou des coordonnées vCard. Le rendu est local : aucune donnée n'est envoyée à un service externe.",
   execute: async (input) => {
     const {
       data,
@@ -11,52 +30,50 @@ export const qrCodeGenerator = tool({
       margin = 2,
       errorCorrection = "M",
       format = "svg",
-      color = "000000",
-      bgColor = "ffffff",
     } = input;
-
     const trimmed = data.trim();
     if (!trimmed) {
       return { error: "Contenu du QR code manquant ou vide." };
     }
+    if (Buffer.byteLength(trimmed, "utf8") > MAX_QR_BYTES) {
+      return {
+        error: `Contenu du QR code trop volumineux (max ${MAX_QR_BYTES} octets).`,
+      };
+    }
 
-    const cleanColor = color.replace("#", "");
-    const cleanBgColor = bgColor.replace("#", "");
-
-    // Utilisation de l'API de rendu open-source QRServer fiable et rapide
-    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(
-      trimmed
-    )}&margin=${margin}&ecc=${errorCorrection}&format=${format}&color=${cleanColor}&bgcolor=${cleanBgColor}`;
+    const dark = `#${normalizeColor(input.color, "000000")}`;
+    const light = `#${normalizeColor(input.bgColor, "ffffff")}`;
+    const options = {
+      color: { dark, light },
+      errorCorrectionLevel: errorCorrection,
+      margin,
+      width: size,
+    };
 
     try {
       if (format === "svg") {
-        const response = await fetch(qrUrl);
-        if (response.ok) {
-          const svgContent = await response.text();
-          return {
-            bgColor: `#${cleanBgColor}`,
-            color: `#${cleanColor}`,
-            data: trimmed,
-            format: "svg",
-            imageUrl: qrUrl,
-            size,
-            svg: svgContent,
-          };
-        }
+        const svg = await QRCode.toString(trimmed, { ...options, type: "svg" });
+        return {
+          color: dark,
+          data: trimmed,
+          format: "svg",
+          imageUrl: `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`,
+          size,
+          svg,
+        };
       }
 
+      const imageUrl = await QRCode.toDataURL(trimmed, options);
       return {
-        bgColor: `#${cleanBgColor}`,
-        color: `#${cleanColor}`,
+        color: dark,
         data: trimmed,
-        format,
-        imageUrl: qrUrl,
+        format: "png",
+        imageUrl,
         size,
       };
     } catch (err: any) {
       return {
-        error: `Erreur lors de la génération du QR code : ${err.message || "inconnue"}`,
-        imageUrl: qrUrl,
+        error: `Erreur lors de la génération du QR code : ${err?.message || "inconnue"}`,
       };
     }
   },
@@ -88,7 +105,7 @@ export const qrCodeGenerator = tool({
       .enum(["svg", "png"])
       .optional()
       .describe(
-        "Format de sortie souhaité : 'svg' (recommandé, vectoriel) ou 'png' (défaut: svg)"
+        "Format de sortie souhaité : 'svg' (recommandé, vectoriel) ou 'png'"
       ),
     margin: z
       .number()

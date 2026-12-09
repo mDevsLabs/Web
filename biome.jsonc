@@ -226,8 +226,12 @@
         "useWhile": "off",
         "useArraySome": "off"
       },
+      // F-46 : la règle avait été coupée pour l'iframe PDF de la bibliothèque
+      // (M-47). L'iframe porte désormais `sandbox=""`, et toutes les autres
+      // iframes du dépôt déclarent leur sandbox : la règle est réactivée pour
+      // qu'une nouvelle iframe non confinée ne puisse plus passer.
       "security": {
-        "useIframeSandbox": "off"
+        "useIframeSandbox": "error"
       },
       "a11y": {
         "noSvgWithoutTitle": "off",

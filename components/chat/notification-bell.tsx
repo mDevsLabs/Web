@@ -38,6 +38,7 @@ import {
   type NotificationOrigin,
   useNotifications,
 } from "@/hooks/use-notifications";
+import { sanitizeNotificationLink } from "@/lib/notifications/link";
 import { confirmInApp } from "@/lib/ui/app-dialog";
 import { cn } from "@/lib/utils";
 import { ApiService } from "@/lib/vibe/services/api";
@@ -141,16 +142,20 @@ function notificationHref(notification: {
   origin: string;
   type?: string;
 }): string {
-  if (!notification.link) {
+  // F-12 : le lien vient de la base, pas d'une constante. Une ligne historique
+  // peut porter `javascript:` ou `//evil.com` : on ne rend que des chemins
+  // internes, et le repli reste une route de l'application.
+  const internal = sanitizeNotificationLink(notification.link);
+  if (!internal) {
     if (notification.type?.startsWith("quizzly_")) {
       return "/quizzly";
     }
     return "/";
   }
   if (notification.origin === "vibe") {
-    return toVibePath(notification.link);
+    return toVibePath(internal);
   }
-  return notification.link;
+  return internal;
 }
 
 export function NotificationBell() {
@@ -222,11 +227,22 @@ export function NotificationBell() {
         });
         n.onclick = () => {
           window.focus();
-          const targetUrl =
-            latest.link ||
-            (latest.type?.startsWith("quizzly_") ? "/quizzly" : null);
-          if (targetUrl) {
-            window.location.href = targetUrl;
+          // F-41 : `window.location.href` accepte un chemin comme une URL
+          // absolue. On résout contre l'origine courante et on exige la même
+          // origine ET un protocole http(s) avant toute navigation : une
+          // notification ne doit jamais faire sortir du site.
+          const targetUrl = notificationHref(latest);
+          try {
+            const resolved = new URL(targetUrl, window.location.origin);
+            if (
+              resolved.origin === window.location.origin &&
+              (resolved.protocol === "http:" ||
+                resolved.protocol === "https:")
+            ) {
+              window.location.href = `${resolved.pathname}${resolved.search}${resolved.hash}`;
+            }
+          } catch {
+            // Cible illisible : on ne navigue pas.
           }
           n.close();
         };

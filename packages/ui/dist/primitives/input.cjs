@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -28,8 +27,4 @@ var import_react = require("react");
 var import_utils = require("../internal/utils.cjs");
 const Input = (0, import_react.forwardRef)(function Input2({ className, ...props }, ref) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { ...props, ref, className: (0, import_utils.cx)("md-input", className) });
-});
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Input
 });

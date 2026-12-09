@@ -57,6 +57,8 @@ export type UseFileOperationsParams = {
   >;
   setSaveToastKey: Dispatch<SetStateAction<number>>;
   setSaveToastVisible: (visible: boolean) => void;
+  /** Bandeau transitoire : `false` signale un échec à l'utilisateur. */
+  showTransientToast: (ok: boolean, text: string, durationMs?: number) => void;
   editorLoadRequestRef: MutableRefObject<number>;
   pendingEditorHighlightRangeRef: MutableRefObject<{
     start: number;
@@ -97,6 +99,7 @@ export function useFileOperations(p: UseFileOperationsParams) {
     setEditorInlineDiffByPath,
     setSaveToastKey,
     setSaveToastVisible,
+    showTransientToast,
     editorLoadRequestRef,
     pendingEditorHighlightRangeRef,
     editorTerminalCreateLockRef,
@@ -336,7 +339,31 @@ export function useFileOperations(p: UseFileOperationsParams) {
     if (!shell || !filePath.trim()) {
       return;
     }
-    await shell.invoke("fs:writeFile", filePath.trim(), editorValue);
+    const target = filePath.trim();
+    // `fs:writeFile` répond `{ ok, error, code }` : sans ce contrôle, un
+    // EACCES/ENOSPC passerait pour une sauvegarde réussie et l'onglet
+    // perdrait son état « modifié » alors que rien n'a été écrit.
+    let failure: string | null = null;
+    try {
+      const result = (await shell.invoke(
+        "fs:writeFile",
+        target,
+        editorValue
+      )) as { ok?: boolean; error?: string } | null;
+      if (!result || result.ok !== true) {
+        failure = result?.error?.trim() || t("app.saveFileFailedNoDetail");
+      }
+    } catch (error) {
+      failure = error instanceof Error ? error.message : String(error);
+    }
+    if (failure !== null) {
+      showTransientToast(
+        false,
+        t("app.saveFileFailed", { detail: failure }),
+        5000
+      );
+      return;
+    }
     setOpenTabs((prev) =>
       prev.map((tab) =>
         tab.filePath === filePath.trim() ? { ...tab, dirty: false } : tab
@@ -358,6 +385,7 @@ export function useFileOperations(p: UseFileOperationsParams) {
     setOpenTabs,
     setSaveToastKey,
     setSaveToastVisible,
+    showTransientToast,
     refreshGit,
     resolveEditorInlineDiff,
     setEditorInlineDiffState,
@@ -647,7 +675,28 @@ export function useFileOperations(p: UseFileOperationsParams) {
       return;
     }
     const savedRel = r.relPath;
-    await shell.invoke("fs:writeFile", savedRel, editorValue);
+    // Même contrat que `onSaveFile` : un échec d'écriture laisse l'onglet
+    // intact et « modifié », il ne devient pas un nouvel onglet propre.
+    let failure: string | null = null;
+    try {
+      const write = (await shell.invoke("fs:writeFile", savedRel, editorValue)) as {
+        ok?: boolean;
+        error?: string;
+      } | null;
+      if (!write || write.ok !== true) {
+        failure = write?.error?.trim() || t("app.saveFileFailedNoDetail");
+      }
+    } catch (error) {
+      failure = error instanceof Error ? error.message : String(error);
+    }
+    if (failure !== null) {
+      showTransientToast(
+        false,
+        t("app.saveFileFailed", { detail: failure }),
+        5000
+      );
+      return;
+    }
     const newTid = tabIdFromPath(savedRel);
     const mdViewSaveAs = initialMarkdownViewForTab(savedRel);
     setOpenTabs((prev) => {
@@ -695,6 +744,7 @@ export function useFileOperations(p: UseFileOperationsParams) {
     setFilePath,
     setSaveToastKey,
     setSaveToastVisible,
+    showTransientToast,
   ]);
 
   const fileMenuRevertFile = useCallback(async () => {

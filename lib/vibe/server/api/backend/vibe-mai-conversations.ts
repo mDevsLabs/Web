@@ -16,7 +16,7 @@
  */
 
 import type { Hono } from "hono";
-import { extractToken, getDb, verifyToken } from "./config";
+import { extractToken, getDb, verifyToken, withTransaction } from "./config";
 import type { RegisterMultiFn } from "./vibe-common";
 import {
   ensureMAIConversations,
@@ -287,25 +287,28 @@ export function registerVibeMAIConversationRoutes(
       const src = await sql`
         SELECT title, model_id, system_prompt FROM mai_conversations
         WHERE id = ${id}::uuid AND user_id = ${userId} LIMIT 1
-      `.catch(() => []);
+      `;
       if (src.length === 0) {
         return c.json({ error: "Conversation introuvable." }, 404);
       }
 
       const baseTitle = String(src[0].title || "Discussion mAI").slice(0, 100);
-      const created = await sql`
-        INSERT INTO mai_conversations (user_id, title, model_id, system_prompt)
-        VALUES (${userId}, ${`${baseTitle} (copie)`}, ${src[0].model_id || null}, ${
-          src[0].system_prompt || null
-        })
-        RETURNING id
-      `;
-      const newId = String(created[0].id);
-      await sql`
-        INSERT INTO mai_messages (conversation_id, sender_role, content, tool_calls, created_at)
-        SELECT ${newId}::uuid, sender_role, content, tool_calls, created_at
-        FROM mai_messages WHERE conversation_id = ${id}::uuid ORDER BY created_at ASC
-      `.catch(() => {});
+      const newId = await withTransaction(async (tx) => {
+        const created = await tx`
+          INSERT INTO mai_conversations (user_id, title, model_id, system_prompt)
+          VALUES (${userId}, ${`${baseTitle} (copie)`}, ${src[0].model_id || null}, ${
+            src[0].system_prompt || null
+          })
+          RETURNING id
+        `;
+        const createdId = String(created[0].id);
+        await tx`
+          INSERT INTO mai_messages (conversation_id, sender_role, content, tool_calls, created_at)
+          SELECT ${createdId}::uuid, sender_role, content, tool_calls, created_at
+          FROM mai_messages WHERE conversation_id = ${id}::uuid ORDER BY created_at ASC
+        `;
+        return createdId;
+      });
       return c.json({ conversation_id: newId, success: true });
     } catch (err: any) {
       console.error("[Vibe API] mAI Duplicate Conversation Error:", err);

@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -56,14 +55,10 @@ function FileDropzone({ label, onFiles, onRejected, accept, multiple = false, ma
   }, children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", { htmlFor: id, children: label }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "md-muted", children: "D\xE9posez ici ou utilisez le s\xE9lecteur de fichiers." }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { id, type: "file", accept, multiple, disabled, "aria-describedby": error ? `${id}-error` : void 0, onChange: (event) => {
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { id, type: "file", accept, multiple, disabled, "aria-invalid": error ? true : void 0, "aria-describedby": error ? `${id}-error` : void 0, onChange: (event) => {
       select(Array.from(event.target.files ?? []));
       event.target.value = "";
     } }),
-    error && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { id: `${id}-error`, role: "alert", className: "md-field-error", children: error })
+    error && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { id: `${id}-error`, role: "alert", className: "md-error", children: error })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  FileDropzone
-});

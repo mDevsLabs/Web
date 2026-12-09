@@ -347,7 +347,7 @@ function IconTs({ className }: IconProps) {
       <rect fill="#3178c6" height="24" rx="4" width="24" />
       <text
         fill="#fff"
-        fontFamily="system-ui, Segoe UI, sans-serif"
+        fontFamily='"Inter", system-ui, Segoe UI, sans-serif'
         fontSize="10"
         fontWeight="800"
         textAnchor="middle"
@@ -372,7 +372,7 @@ function IconJs({ className }: IconProps) {
       <rect fill="#f7df1e" height="24" rx="4" width="24" />
       <text
         fill="#323330"
-        fontFamily="system-ui, Segoe UI, sans-serif"
+        fontFamily='"Inter", system-ui, Segoe UI, sans-serif'
         fontSize="10"
         fontWeight="800"
         textAnchor="middle"
@@ -427,7 +427,7 @@ function IconCss({ className }: IconProps) {
       <rect fill="#264de4" height="24" rx="4" width="24" />
       <text
         fill="#fff"
-        fontFamily="system-ui, sans-serif"
+        fontFamily='"Inter", system-ui, sans-serif'
         fontSize="7.5"
         fontWeight="800"
         textAnchor="middle"
@@ -452,7 +452,7 @@ function IconHtml({ className }: IconProps) {
       <rect fill="#e34f26" height="24" rx="4" width="24" />
       <text
         fill="#fff"
-        fontFamily="system-ui, sans-serif"
+        fontFamily='"Inter", system-ui, sans-serif'
         fontSize="6.5"
         fontWeight="800"
         textAnchor="middle"

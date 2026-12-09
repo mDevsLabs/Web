@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(integration_exports, require("./integration-timeline.cjs"), module.ex
 __reExport(integration_exports, require("./integration-stats.cjs"), module.exports);
 __reExport(integration_exports, require("./integration-empty-state.cjs"), module.exports);
 __reExport(integration_exports, require("./integration-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./integration-overview.cjs"),
-  ...require("./integration-card.cjs"),
-  ...require("./integration-list.cjs"),
-  ...require("./integration-table.cjs"),
-  ...require("./integration-form.cjs"),
-  ...require("./integration-filters.cjs"),
-  ...require("./integration-timeline.cjs"),
-  ...require("./integration-stats.cjs"),
-  ...require("./integration-empty-state.cjs"),
-  ...require("./integration-settings.cjs")
-});

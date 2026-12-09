@@ -3,6 +3,7 @@ import {
   safeFetchBuffer,
   tokenOriginAllowlist,
 } from "@/lib/web/safe-fetch";
+import { csvCell } from "@/lib/export/formatters";
 import { checkDocumentShape } from "@/lib/web/zip-guard";
 
 // Extraction serveur de contenu, partagée par les outils Agent (read_file).
@@ -15,6 +16,22 @@ import { checkDocumentShape } from "@/lib/web/zip-guard";
 
 export const MAX_EXTRACT_CHARS = 200_000;
 export const MIN_EXTRACT_CHARS = 2000;
+
+// Plafonds ANTI-BOMBE appliqués AVANT de confier les octets à un parseur.
+//
+// `checkDocumentShape` bornait déjà l'archive DOCX à 200 Mo décompressés — un
+// plafond pensé pour la mémoire, pas pour le CPU : 2 000 entrées et 200 Mo
+// restent plusieurs minutes de travail pour mammoth. Pour le PDF, le nombre de
+// pages n'était pas borné du tout. Ces bornes sont volontairement basses (un
+// document de travail, pas une archive) et vérifiées avant l'extraction.
+export const MAX_PDF_PAGES = 300;
+export const MAX_DOCX_ENTRIES = 500;
+export const MAX_DOCX_UNCOMPRESSED_BYTES = 40 * 1024 * 1024;
+
+const EXTRACTION_LIMITS = {
+  maxEntries: MAX_DOCX_ENTRIES,
+  maxTotalUncompressedBytes: MAX_DOCX_UNCOMPRESSED_BYTES,
+};
 
 export type ExtractedDocument = {
   contentType: string;
@@ -106,9 +123,7 @@ function toCsv(rows: string[][]): string {
   return rows
     .map((row) =>
       row
-        .map((cell) =>
-          cell.includes(",") ? `"${cell.replace(/"/g, '""')}"` : cell
-        )
+        .map((cell) => csvCell(cell))
         .join(",")
     )
     .join("\n");
@@ -162,7 +177,12 @@ export async function extractDocument(params: {
   try {
     // Cohérence type déclaré / contenu réel + refus des bombes de
     // décompression AVANT de confier les octets à une bibliothèque.
-    const shape = checkDocumentShape({ buffer, contentType, urlLower });
+    const shape = checkDocumentShape({
+      buffer,
+      contentType,
+      limits: EXTRACTION_LIMITS,
+      urlLower,
+    });
     if (shape.error) {
       return { error: shape.error };
     }
@@ -171,6 +191,21 @@ export async function extractDocument(params: {
       const { PDFParse } = await import("pdf-parse");
       const parser = new PDFParse({ data: new Uint8Array(buffer) });
       try {
+        // Nombre de pages AVANT extraction : un PDF de 50 000 pages est refusé
+        // sans être rendu. `partial: [1]` évite de parcourir les pages pour
+        // obtenir ce seul compteur.
+        const info = await parser.getInfo({ partial: [1] });
+        const totalPages = Number(info.total ?? 0);
+        if (!(Number.isFinite(totalPages) && totalPages >= 1)) {
+          return {
+            error: "PDF illisible : nombre de pages indéterminable.",
+          };
+        }
+        if (totalPages > MAX_PDF_PAGES) {
+          return {
+            error: `PDF refusé : ${totalPages} pages (maximum ${MAX_PDF_PAGES}).`,
+          };
+        }
         const textResult = await parser.getText();
         const pages = textResult.pages ?? [];
         const fullText = pages

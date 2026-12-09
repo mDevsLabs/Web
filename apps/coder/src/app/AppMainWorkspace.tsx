@@ -1948,6 +1948,7 @@ function AppMainWorkspaceInner() {
     setWorkspace,
     setWorkspacePickerOpen,
     shell,
+    showTransientToast,
     t,
     workspace,
   });

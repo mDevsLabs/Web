@@ -14,5 +14,24 @@ export interface TabsProps {
     defaultValue?: string;
     onValueChange?: (value: string) => void;
     label: string;
+    className?: string;
 }
-export function Tabs({ items, label, defaultValue, ...props }: TabsProps) { return <RTabs.Root defaultValue={defaultValue ?? items[0]?.id} {...props} className="md-tabs"><RTabs.List aria-label={label} className="md-tab-list">{items.map(item => <RTabs.Trigger key={item.id} value={item.id} disabled={item.disabled} className="md-tab">{item.label}</RTabs.Trigger>)}</RTabs.List>{items.map(item => <RTabs.Content key={item.id} value={item.id} className="md-tab-panel">{item.content}</RTabs.Content>)}</RTabs.Root>; }
+export function Tabs({ items, label, defaultValue, className, ...props }: TabsProps) {
+    const resolvedDefault = props.value === undefined ? (defaultValue ?? items[0]?.id) : undefined;
+    return (
+        <RTabs.Root defaultValue={resolvedDefault} {...props} className={cx('md-tabs', className)}>
+            <RTabs.List aria-label={label} className="md-tab-list">
+                {items.map(item => (
+                    <RTabs.Trigger key={item.id} value={item.id} disabled={item.disabled} className="md-tab">
+                        {item.label}
+                    </RTabs.Trigger>
+                ))}
+            </RTabs.List>
+            {items.map(item => (
+                <RTabs.Content key={item.id} value={item.id} className="md-tab-panel">
+                    {item.content}
+                </RTabs.Content>
+            ))}
+        </RTabs.Root>
+    );
+}

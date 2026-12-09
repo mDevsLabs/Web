@@ -7,8 +7,11 @@
 // exécuté tel quel par Next, sans réécriture métier.
 // ---------------------------------------------------------------------------
 // Portage hôte : le KV SQLite de Val Town n'existe plus. Les parcours
-// e-mail (codes de vérification) ne sont pas servis par Next ; le stub
-// laisse la révocation et le rate-limit partagé en repli local sûr.
+// e-mail (codes de vérification) ne sont pas servis par Next ; le stub ne
+// sert plus qu'à neutraliser les requêtes de révocation historiques. Le
+// rate-limit partagé, lui, passe désormais par le moteur Redis de l'hôte
+// (`lib/ratelimit.ts`) : un stub qui renvoie toujours zéro ligne laissait
+// toutes les limites Vibe inopérantes.
 const sqlite = {
   execute: async (..._args: any[]): Promise<{ rows: any[] }> => ({
     rows: [],
@@ -16,8 +19,13 @@ const sqlite = {
 };
 import { type NeonQueryFunction, neon } from "@neondatabase/serverless";
 import { jwtVerify, SignJWT } from "jose";
+import postgres from "postgres";
+import { getClientIp } from "@/lib/net/client-ip";
+import { getTierChatWeeklyLimit } from "@/lib/plans/tier-limits";
+import { checkKeyedRateLimit } from "@/lib/ratelimit";
 import {
   AccountBlockedError,
+  AccountNotFoundError,
   AuthAuthorityUnavailableError,
   evaluateRevocationProbes,
 } from "./auth-revocation";
@@ -53,99 +61,51 @@ export function rateLimit(
 }
 
 /**
- * Limiteur PARTAGÉ (SQLite Val Town) pour les parcours de sécurité qui doivent
- * couvrir plusieurs isolates : connexion, inscription, vérification de code,
- * renvoi de code. Un compteur uniquement en mémoire se contourne en répartissant
- * les requêtes sur plusieurs instances.
+ * Limiteur PARTAGÉ pour les parcours de sécurité Vibe qui doivent couvrir
+ * plusieurs isolates : connexion, inscription, vérification de code, messages
+ * mAI, jetons SSE, indicateur de frappe.
  *
- * Politique d'indisponibilité : repli explicite sur le seau LOCAL (dégradé,
- * journalisé). Un attaquant ne gagne alors qu'un facteur « nombre d'isolates »,
- * jamais une absence totale de limite, et les utilisateurs légitimes ne sont
- * pas enfermés dehors par une panne de SQLite.
+ * Le compteur vit dans Redis (`lib/ratelimit.ts`), pas dans un stub qui
+ * répondait toujours zéro ligne — ce qui rendait `hits` toujours égal à 1 et
+ * neutralisait chaque limite. Quand Redis est indisponible, le moteur applique
+ * son repli borné et journalisé (5 essais en production) : la requête n'est
+ * jamais « autorisée sans limite » par silence.
  */
 export async function rateLimitShared(
   key: string,
   limit: number,
   windowMs: number
 ): Promise<boolean> {
-  const now = Date.now();
-  const resetAt = now + windowMs;
   try {
-    await initSQLite();
-    const result = await sqlite.execute({
-      args: [key, resetAt, now, now, resetAt],
-      sql: `INSERT INTO request_rate_limits (bucket_key, hits, reset_at)
-            VALUES (?, 1, ?)
-            ON CONFLICT(bucket_key) DO UPDATE SET
-              hits = CASE WHEN request_rate_limits.reset_at <= ? THEN 1 ELSE request_rate_limits.hits + 1 END,
-              reset_at = CASE WHEN request_rate_limits.reset_at <= ? THEN ? ELSE request_rate_limits.reset_at END
-            RETURNING hits`,
+    const result = await checkKeyedRateLimit({
+      key: `vibe:${key}`,
+      limit,
+      windowSeconds: Math.max(1, Math.ceil(windowMs / 1000)),
     });
-    const hits = Number(result?.rows?.[0]?.[0] ?? 1);
-    return hits <= limit;
+    return result.allowed;
   } catch (error) {
+    // Le moteur ne lève que si son propre repli est cassé : refuser est le
+    // seul choix qui ne transforme pas une panne en absence de limite.
     console.error(
-      "[ratelimit] Limiteur partagé indisponible, repli local:",
+      "[ratelimit] Limiteur partagé Vibe indisponible:",
       error instanceof Error ? error.message : String(error)
     );
-    return rateLimit(key, limit, windowMs);
+    return false;
   }
-}
-
-const IPV4_RE = /^(?:\d{1,3}\.){3}\d{1,3}$/;
-const IPV6_RE = /^[0-9a-f:]+$/i;
-
-function normalizeIp(value: string | undefined): string | null {
-  const raw = String(value || "").trim();
-  if (!raw) return null;
-  let candidate = raw;
-  if (candidate.startsWith("[")) {
-    const closing = candidate.indexOf("]");
-    candidate = closing > 0 ? candidate.slice(1, closing) : candidate;
-  } else if (candidate.includes(":")) {
-    // « 198.51.100.4:8080 » : le suffixe est un port, pas une adresse IPv6.
-    const lastColon = candidate.lastIndexOf(":");
-    const hostPart = candidate.slice(0, lastColon);
-    const portPart = candidate.slice(lastColon + 1);
-    if (IPV4_RE.test(hostPart) && /^\d+$/.test(portPart)) {
-      candidate = hostPart;
-    }
-  }
-  candidate = candidate.trim();
-  if (IPV4_RE.test(candidate)) {
-    const octets = candidate.split(".").map(Number);
-    if (octets.every((o) => Number.isInteger(o) && o >= 0 && o <= 255)) {
-      return candidate;
-    }
-    return null;
-  }
-  if (IPV6_RE.test(candidate) && candidate.includes(":")) {
-    return candidate.toLowerCase();
-  }
-  return null;
 }
 
 /**
  * Adresse cliente pour les limites de sécurité.
  *
- * Le proxy de bord du déploiement ajoute l'adresse qu'il observe en DERNIÈRE
- * position de X-Forwarded-For. Lire la première valeur revenait à lire une
- * valeur fournie par le client : elle changeait à chaque requête et
- * contournait tous les seaux. On ne retient donc que la dernière entrée
- * syntaxiquement valide, puis x-real-ip, sinon « unknown ».
+ * L'extraction est déléguée au helper canonique `getClientIp` : la k-ième
+ * entrée de X-Forwarded-For en partant de la FIN, avec `TRUSTED_PROXY_COUNT`
+ * pour la topologie. Une copie locale (première ou dernière entrée) était
+ * soit falsifiable par le client, soit fausse derrière plusieurs proxys.
  */
 export function clientIp(c: any): string {
-  const forwarded = c.req.header("x-forwarded-for");
-  if (forwarded) {
-    const parts = forwarded
-      .split(",")
-      .map((part: string) => normalizeIp(part))
-      .filter((value: string | null): value is string => Boolean(value));
-    if (parts.length > 0) {
-      return parts.at(-1) as string;
-    }
-  }
-  return normalizeIp(c.req.header("x-real-ip")) || "unknown";
+  return getClientIp({
+    get: (name: string) => c.req.header(name) ?? null,
+  });
 }
 
 export type Tier = "Free" | "Plus" | "Pro" | "Max";
@@ -177,7 +137,8 @@ export function isPaidTier(tier?: string | null): boolean {
   return normalizeTier(tier) !== "Free";
 }
 
-// Limites de tokens mAI hebdomadaires (Input + Output)
+// Limites de tokens mAI hebdomadaires (Input + Output). Miroir de
+// `lib/plans/tier-limits.ts` (source unique de vérité côté hôte).
 export const TIER_LIMITS: Record<Tier, number> = {
   Free: 10_000_000,
   Max: 50_000_000,
@@ -185,11 +146,16 @@ export const TIER_LIMITS: Record<Tier, number> = {
   Pro: 30_000_000,
 };
 
-// Quotas Vibe retirés : la limite de tokens ne bloque plus rien. La fonction
-// reste (le backend l'appelle à plusieurs endroits) et renvoie une valeur
-// inatteignable, ce qui neutralise aussi les messages « quota épuisé ».
-export function getTierMaiTokenLimit(_tier?: string | null): number {
-  return Number.MAX_SAFE_INTEGER;
+/**
+ * Plafond mAI hebdomadaire du forfait, lu sur le moteur de quota de l'hôte.
+ *
+ * Il valait `Number.MAX_SAFE_INTEGER` : Vibe écrivait bien dans
+ * `weekly_usage` mais ne bloquait jamais, si bien qu'un compte pouvait
+ * dépasser sans fin le plafond appliqué au chat mAI. Un forfait illisible
+ * retombe sur `free` — la limite se réduit, elle ne s'étend jamais.
+ */
+export function getTierMaiTokenLimit(tier?: string | null): number {
+  return getTierChatWeeklyLimit(tier);
 }
 
 // Limites de tokens Speech hebdomadaires
@@ -217,7 +183,26 @@ export function getTierRequestLimit(tier?: string | null): number {
 }
 
 /**
+ * La tolérance e-mail/pseudonyme est une décision d'exploitation explicite.
+ * Sans elle, seule l'identité canonique est comparée.
+ */
+function legacyIdentityMatchEnabled(): boolean {
+  const denoValue = (globalThis as any).Deno?.env?.get?.(
+    "CHAT_OWNER_LEGACY_MATCH"
+  );
+  const processValue =
+    typeof process === "undefined"
+      ? undefined
+      : process.env?.CHAT_OWNER_LEGACY_MATCH;
+  return (denoValue ?? processValue) === "true";
+}
+
+/**
  * Calcule l'augmentation temporaire de quota active pour un utilisateur et un type de service.
+ *
+ * `user_id` est comparé à l'ID canonique (et à la cible globale `all`). Les
+ * variantes héritées (e-mail, pseudonyme) ne sont admises qu'en lecture et
+ * uniquement sous `CHAT_OWNER_LEGACY_MATCH=true`, le temps de la migration.
  */
 export async function getUserQuotaBoost(
   sql: any,
@@ -228,21 +213,30 @@ export async function getUserQuotaBoost(
 ): Promise<number> {
   if (!sql || !userId) return 0;
   try {
+    const ownerIds = new Set<string>([String(userId)]);
+    if (legacyIdentityMatchEnabled()) {
+      const identities = await sql`
+        SELECT id::text AS id, email, username
+        FROM users
+        WHERE id::text = ${userId}::text
+           OR email = ${userId}::text
+           OR username = ${userId}::text
+        ORDER BY (id::text = ${userId}::text) DESC
+        LIMIT 1
+      `;
+      const identity = identities[0];
+      if (identity) {
+        for (const value of [identity.id, identity.email, identity.username]) {
+          if (value) ownerIds.add(String(value));
+        }
+      }
+    }
     const rows = await sql`
       SELECT COALESCE(SUM(boost_amount), 0) as total_boost
       FROM user_quota_boosts
       WHERE (
         user_id = 'all'
-        OR user_id = ${userId}::text
-        OR user_id IN (
-          SELECT id::text FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text
-        )
-        OR user_id IN (
-          SELECT email FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text
-        )
-        OR user_id IN (
-          SELECT username FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text
-        )
+        OR user_id = ANY(${[...ownerIds]}::text[])
       )
         AND quota_type = ${quotaType}
         AND is_active = TRUE
@@ -347,6 +341,8 @@ export function getTierMediaUploadLimitBytes(tier?: string | null): number {
 
 let _cachedDb: NeonQueryFunction<false, false> | null = null;
 let _lastDbUrl: string | null = null;
+let _cachedTxDb: ReturnType<typeof postgres> | null = null;
+let _lastTxDbUrl: string | null = null;
 
 export function getDb() {
   const rawUrl =
@@ -369,6 +365,43 @@ export function getDb() {
     _lastDbUrl = url;
   }
   return _cachedDb;
+}
+
+/**
+ * Exécute un bloc SQL dans une transaction PostgreSQL interactive (BEGIN /
+ * COMMIT / ROLLBACK). Si le client retourné par `getDb()` expose `.begin`
+ * (ex. postgres.js ou mock de test), on l'utilise directement ; sinon on ouvre
+ * un client `postgres` dédié compatible avec `SELECT ... FOR UPDATE`.
+ */
+export async function withTransaction<T>(
+  fn: (tx: any) => Promise<T>
+): Promise<T> {
+  const db = getDb() as any;
+  if (typeof db?.begin === "function") {
+    return await db.begin(fn);
+  }
+  const rawUrl =
+    (typeof (globalThis as any).Deno === "undefined"
+      ? null
+      : process.env["DATABASE_URL"]) ||
+    (typeof process === "undefined" ? null : process.env?.DATABASE_URL);
+  if (!rawUrl) {
+    throw new Error("DATABASE_URL not set");
+  }
+  let url = rawUrl;
+  if (url.includes(".neon.tech") && !url.includes("-pooler")) {
+    url = url.replace(/@([^:]+)(\.neon\.tech)/, "@$1-pooler$2");
+  }
+  if (!_cachedTxDb || _lastTxDbUrl !== url) {
+    _cachedTxDb = postgres(url, {
+      connect_timeout: 10,
+      idle_timeout: 5,
+      max: 3,
+      prepare: false,
+    });
+    _lastTxDbUrl = url;
+  }
+  return await _cachedTxDb.begin(fn);
 }
 
 export function getJwtSecret(): Uint8Array {
@@ -396,11 +429,41 @@ export function getJwtSecret(): Uint8Array {
 export async function signToken(
   payload: Record<string, unknown>
 ): Promise<string> {
-  return new SignJWT(payload)
+  const signer = new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
-    .setIssuedAt()
-    .setExpirationTime(JWT_EXPIRY)
-    .sign(getJwtSecret());
+    .setIssuedAt();
+  // Une `exp` explicite fait AUTORITÉ. Elle était écrasée par le TTL par
+  // défaut (7 j), ce qui transformait le jeton local de 60 s en jeton de
+  // semaine : le repli ne doit s'appliquer qu'à un appelant qui n'a rien
+  // demandé.
+  if (payload.exp === undefined || payload.exp === null) {
+    signer.setExpirationTime(JWT_EXPIRY);
+  }
+  return signer.sign(getJwtSecret());
+}
+
+/**
+ * Empreinte SHA-256 d'un jeton de session : la liste noire et
+ * `connected_devices` ne doivent plus contenir de JWT en clair.
+ */
+export async function hashSessionToken(token: string): Promise<string> {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(token)
+  );
+  return Array.from(new Uint8Array(digest))
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+/** Libellé de révocation d'un jeton : son empreinte, jamais le jeton. */
+export function tokenFingerprintLabel(hash: string): string {
+  return `sha256:${hash}`;
+}
+
+/** Libellé de révocation d'une session précise (portée par le jeton). */
+export function tokenJtiLabel(jti: string): string {
+  return `jti:${jti}`;
 }
 
 export async function verifyToken(
@@ -410,29 +473,42 @@ export async function verifyToken(
   const { payload } = await jwtVerify(token, getJwtSecret(), {
     requiredClaims: ["exp"],
   });
+
+  const fingerprint = tokenFingerprintLabel(await hashSessionToken(token));
+  const jti =
+    typeof payload.jti === "string" && payload.jti
+      ? tokenJtiLabel(payload.jti)
+      : "jti:";
+  const revocationKeys = [token, fingerprint, jti];
+
   // Une seule autorité « révoqué » suffit. Une autorité muette rend l'état
-  // INCONNU : le jeton n'est alors jamais accepté sur sa seule signature, et
-  // l'appelant reçoit une erreur temporaire (503) au lieu d'un refus définitif.
+  // INCONNU : le jeton n'est alors jamais accepté sur sa seule signature.
   const revocation = await evaluateRevocationProbes([
     async () => {
       try {
-        const result = await sqlite.execute({
-          args: [token],
-          sql: "SELECT 1 FROM token_blacklist WHERE token = ?",
-        });
-        return result?.rows?.length ? "revoked" : "active";
+        for (const key of revocationKeys) {
+          const result = await sqlite.execute({
+            args: [key],
+            sql: "SELECT 1 FROM token_blacklist WHERE token = ?",
+          });
+          if (result?.rows?.length) return "revoked" as const;
+        }
+        return "active" as const;
       } catch {
-        return "unavailable";
+        return "unavailable" as const;
       }
     },
     async () => {
       try {
         const sql = getDb();
-        const rows =
-          await sql`SELECT 1 FROM token_blacklist WHERE token = ${token} LIMIT 1`;
-        return rows.length > 0 ? "revoked" : "active";
+        const rows = await sql`
+          SELECT 1 FROM token_blacklist
+          WHERE token IN (${revocationKeys[0]}, ${revocationKeys[1]}, ${revocationKeys[2]})
+          LIMIT 1
+        `;
+        return rows.length > 0 ? ("revoked" as const) : ("active" as const);
       } catch {
-        return "unavailable";
+        return "unavailable" as const;
       }
     },
   ]);
@@ -443,24 +519,54 @@ export async function verifyToken(
     );
   }
 
-  // L'état du compte est vérifié à chaque usage du jeton : un blocage
-  // administrateur ne dépend ni de la liste noire ni de l'expiration.
+  // L'état du compte est vérifié à chaque usage du jeton : un blocage, une
+  // suppression ou un changement de mot de passe ne dépendent ni de la liste
+  // noire ni de l'expiration.
   const subject = payload.sub ? String(payload.sub) : "";
   if (subject) {
     try {
       const sql = getDb();
-      const users = await sql`
-        SELECT is_blocked FROM users
-        WHERE id::text = ${subject}::text
-           OR username = ${subject}::text
-           OR email = ${subject}::text
-        LIMIT 1
-      `;
-      if (users.length > 0 && users[0].is_blocked === true) {
+      // L'identité exacte gagne toujours ; les variantes ne sont interrogées
+      // qu'en mode legacy, avec un ordre déterministe.
+      const users = legacyIdentityMatchEnabled()
+        ? await sql`
+            SELECT is_blocked, COALESCE(token_version, 0) AS token_version
+            FROM users
+            WHERE id::text = ${subject}::text
+               OR username = ${subject}::text
+               OR email = ${subject}::text
+            ORDER BY (id::text = ${subject}::text) DESC
+            LIMIT 1
+          `
+        : await sql`
+            SELECT is_blocked, COALESCE(token_version, 0) AS token_version
+            FROM users
+            WHERE id::text = ${subject}::text
+            LIMIT 1
+          `;
+      if (users.length === 0) {
+        throw new AccountNotFoundError();
+      }
+      if (users[0].is_blocked === true) {
         throw new AccountBlockedError();
       }
+      const tokenVersion = Number((payload as { ver?: unknown }).ver ?? 0);
+      if (
+        Number.isFinite(tokenVersion) &&
+        tokenVersion !== Number(users[0].token_version || 0)
+      ) {
+        throw new Error("Token révoqué.");
+      }
     } catch (error) {
-      if (error instanceof AccountBlockedError) throw error;
+      if (
+        error instanceof AccountBlockedError ||
+        error instanceof AccountNotFoundError
+      ) {
+        throw error;
+      }
+      if (error instanceof Error && error.message === "Token révoqué.") {
+        throw error;
+      }
       throw new AuthAuthorityUnavailableError("État du compte indisponible.");
     }
   }
@@ -468,39 +574,219 @@ export async function verifyToken(
   return payload as Record<string, unknown>;
 }
 
+/**
+ * Écrit une valeur de révocation dans les deux autorités (SQLite et Postgres).
+ */
+async function blacklistTokenValue(value: string): Promise<void> {
+  if (!value) return;
+  const expiresAt = new Date(
+    Date.now() + 14 * 24 * 60 * 60 * 1000
+  ).toISOString();
+  let recorded = false;
+  try {
+    await sqlite.execute({
+      args: [value],
+      sql: "INSERT OR IGNORE INTO token_blacklist (token) VALUES (?)",
+    });
+    recorded = true;
+  } catch (error) {
+    console.error(
+      "[revocation] écriture SQLite de la liste noire impossible:",
+      { message: error instanceof Error ? error.message : String(error) }
+    );
+  }
+  try {
+    const sql = getDb();
+    await sql`INSERT INTO token_blacklist (token, revoked_at, expires_at) VALUES (${value}, NOW(), ${expiresAt}::timestamp) ON CONFLICT (token) DO NOTHING`;
+    recorded = true;
+  } catch (error) {
+    console.error(
+      "[revocation] écriture PostgreSQL de la liste noire impossible:",
+      { message: error instanceof Error ? error.message : String(error) }
+    );
+  }
+  if (!recorded) {
+    throw new Error(
+      "Révocation impossible : aucune autorité de liste noire n'a répondu."
+    );
+  }
+
+  // Le chemin rapide de `lib/auth/session.ts` ne lit QUE Redis : une révocation
+  // écrite uniquement dans `token_blacklist` restait invisible jusqu'à
+  // l'expiration du JWT, et un appareil « supprimé » continuait d'être accepté.
+  if (typeof Deno === "undefined" && process.env.REDIS_URL?.trim()) {
+    try {
+      const {
+        revokeJtiInRedis,
+        revokeTokenHashInRedis,
+        revokeTokenInRedis,
+      } = await import("@/lib/auth/session-revocation");
+      if (value.startsWith("sha256:")) {
+        await revokeTokenHashInRedis(value);
+      } else if (value.startsWith("jti:")) {
+        await revokeJtiInRedis(value);
+      } else if (/^[a-f0-9]{64}$/i.test(value)) {
+        // `connected_devices.token_hash` porte l'empreinte nue.
+        await revokeTokenHashInRedis(value);
+      } else {
+        await revokeTokenInRedis(value);
+      }
+    } catch (error) {
+      console.error("[revocation] révocation Redis impossible:", {
+        message: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+}
+
+/** Révoque UNE session par son jeton, sans jamais persister le JWT. */
+export async function blacklistSessionToken(
+  token: string,
+  jti?: string | null
+): Promise<void> {
+  if (!token) return;
+  await blacklistTokenValue(
+    tokenFingerprintLabel(await hashSessionToken(token))
+  );
+  if (jti) {
+    await blacklistTokenValue(tokenJtiLabel(jti));
+  }
+}
+
+/** Révoque une ligne `connected_devices` telle qu'elle est stockée. */
+export async function blacklistDeviceRecord(
+  stored: string | null | undefined,
+  jti?: string | null
+): Promise<void> {
+  if (stored) {
+    await blacklistTokenValue(String(stored));
+  }
+  if (jti) {
+    await blacklistTokenValue(tokenJtiLabel(String(jti)));
+  }
+}
+
+/**
+ * Révoque toutes les sessions d'un compte : incrémente `users.token_version`
+ * puis met en liste noire chaque appareil enregistré.
+ */
+export async function revokeAllUserSessions(
+  userId: string,
+  options?: { deleteDevices?: boolean; keepToken?: string | null }
+): Promise<number | null> {
+  if (!userId) return null;
+  let nextVersion: number | null = null;
+
+  try {
+    const sql = getDb();
+    const rows = await sql`
+      UPDATE users
+      SET token_version = COALESCE(token_version, 0) + 1
+      WHERE id::text = ${userId}::text
+      RETURNING COALESCE(token_version, 0) AS token_version
+    `;
+    if (rows.length > 0) {
+      nextVersion = Number(rows[0].token_version || 0);
+    }
+  } catch (error) {
+    console.error(
+      "[revocation] incrément de users.token_version impossible:",
+      { message: error instanceof Error ? error.message : String(error) }
+    );
+    throw new Error("Révocation de toutes les sessions impossible.");
+  }
+
+  try {
+    const sql = getDb();
+    const devices = await sql`
+      SELECT id, token, token_hash, token_jti
+      FROM connected_devices
+      WHERE user_id = ${userId}::text
+    `;
+    for (const row of devices) {
+      const stored = row.token_hash || row.token;
+      if (!stored) continue;
+      if (options?.keepToken && stored === options.keepToken) continue;
+      await blacklistDeviceRecord(stored, row.token_jti);
+    }
+    if (options?.deleteDevices !== false) {
+      await sql`DELETE FROM connected_devices WHERE user_id = ${userId}::text`;
+    }
+  } catch (error) {
+    // Auxiliaire : la version de session a déjà invalidé les jetons.
+    console.error(
+      "[revocation] mise en liste noire des appareils incomplète:",
+      { message: error instanceof Error ? error.message : String(error) }
+    );
+  }
+
+  return nextVersion;
+}
+
 export async function blacklistToken(token: string) {
   const expiresAt = new Date(
     Date.now() + 14 * 24 * 60 * 60 * 1000
   ).toISOString();
+  let recorded = false;
   try {
     await sqlite.execute({
       args: [token],
       sql: "INSERT OR IGNORE INTO token_blacklist (token) VALUES (?)",
     });
-  } catch {}
+    recorded = true;
+  } catch (error) {
+    console.error("[revocation] écriture SQLite de la liste noire impossible:", {
+      message: error instanceof Error ? error.message : String(error),
+    });
+  }
   try {
     const sql = getDb();
     await sql`INSERT INTO token_blacklist (token, revoked_at, expires_at) VALUES (${token}, NOW(), ${expiresAt}::timestamp) ON CONFLICT (token) DO NOTHING`;
-  } catch {}
+    recorded = true;
+  } catch (error) {
+    console.error(
+      "[revocation] écriture PostgreSQL de la liste noire impossible:",
+      { message: error instanceof Error ? error.message : String(error) }
+    );
+  }
+  if (!recorded) {
+    throw new Error(
+      "Révocation impossible : aucune autorité de liste noire n'a répondu."
+    );
+  }
   if (typeof Deno === "undefined" && process.env.REDIS_URL?.trim()) {
     try {
       const { revokeTokenInRedis } = await import(
         "@/lib/auth/session-revocation"
       );
       await revokeTokenInRedis(token);
-    } catch {}
+    } catch (error) {
+      // La révocation distribuée est le seul mécanisme vu par le chemin
+      // rapide des autres instances : son échec ne doit jamais être muet.
+      console.error("[revocation] révocation Redis impossible:", {
+        message: error instanceof Error ? error.message : String(error),
+      });
+    }
   }
   // Nettoyage opportuniste des vieux tokens
   try {
     const sql = getDb();
     await sql`DELETE FROM token_blacklist WHERE expires_at < NOW() OR revoked_at < NOW() - INTERVAL '14 days'`;
-  } catch {}
+  } catch (error) {
+    console.warn("[revocation] purge PostgreSQL de la liste noire ignorée:", {
+      message: error instanceof Error ? error.message : String(error),
+    });
+  }
   try {
     await sqlite.execute({
       args: [],
       sql: "DELETE FROM token_blacklist WHERE revoked_at < datetime('now', '-14 days')",
     });
-  } catch {}
+  } catch (error) {
+    console.warn("[revocation] purge SQLite de la liste noire ignorée:", {
+      message: error instanceof Error ? error.message : String(error),
+    });
+  }
 }
 
 export function extractToken(req: Request): string | null {

@@ -8,7 +8,7 @@
  *  - Courriers & colis de la boîte aux lettres (récompenses BW/XP + histoire) ;
  *  - Interrupteurs par pièce, porte de garage, électroménager cuisine, douche,
  *    lit (repos + sauvegarde), PC bureau, arsenal, dressing (boutique) et borne garage ;
- *  - Aperçu structuré des chapitres futurs (11+) dans le smartphone.
+ *  - Aperçu structuré des chapitres de la saison 2 (5..8) dans le smartphone.
  */
 
 import type { DistrictId, Vec3 } from '../types.ts';
@@ -170,39 +170,39 @@ export const PHONE_CONTACTS: readonly PhoneContactSpec[] = [
 
 export const FUTURE_CHAPTERS: readonly FutureChapterPreview[] = [
   {
-    number: 11,
-    id: 'camp-11-eclipse',
+    number: 5,
+    id: 's2-5-eclipse',
     title: 'OPÉRATION ÉCLIPSE SOUTERRAINE',
     district: 'owl',
     teaser: 'Infiltration des tunnels d’alimentation sous la Place Centrale Owl pour couper les relais hostiles.',
-    prerequisite: 'Terminer le Chapitre 10 de la campagne',
+    prerequisite: 'Terminer la saison 1 (chapitre 4)',
     status: 'EN PRODUCTION',
   },
   {
-    number: 12,
-    id: 'camp-12-convoi',
+    number: 6,
+    id: 's2-6-convoi',
     title: 'CONVOI BLINDÉ DE BRAISE',
     district: 'braise',
     teaser: 'Poursuite motorisée sur les boulevards thermiques et interception d’un convoi lourd depuis votre garage personnel.',
-    prerequisite: 'Chapitre 11 + Réputation Braise ≥ +30',
+    prerequisite: 'Terminer le chapitre 5 + réputation Braise ≥ +30',
     status: 'BIENTÔT DISPONIBLE',
   },
   {
-    number: 13,
-    id: 'camp-13-givre',
+    number: 7,
+    id: 's2-7-givre',
     title: 'SIGNAL ZÉRO DE GIVREMUR',
     district: 'givremur',
     teaser: 'Assaut coordonné contre la tour de brouillage arctique durant une tempête nocturne.',
-    prerequisite: 'Chapitre 12 + 2 véhicules dans le garage',
+    prerequisite: 'Terminer le chapitre 6 + 2 véhicules dans le garage',
     status: 'PRÉVU',
   },
   {
-    number: 14,
-    id: 'camp-14-apex',
+    number: 8,
+    id: 's2-8-apex',
     title: 'PROTOCOLE CITADELLE APEX',
     district: 'port_aigue',
     teaser: 'Opération combinée terre-air au port de Port-Aigue pour neutraliser la plateforme offshore.',
-    prerequisite: 'Chapitre 13 + Grade Or sur 3 missions',
+    prerequisite: 'Terminer le chapitre 7 + grade Or sur 3 opérations',
     status: 'PRÉVU',
   },
 ];

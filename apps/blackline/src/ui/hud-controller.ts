@@ -65,6 +65,13 @@ export function buildHUD(this:UI):void{this.touchControls?.dispose();this.touchC
       this.game?.blackworld?.buses.handleAction(action);
     });
     this.hudRefs['bw-truck-console']?.addEventListener('click',(ev)=>{
+      const contractBtn=(ev.target as HTMLElement|null)?.closest<HTMLElement>('[data-truck-contract-id]');
+      const contractId=contractBtn?.dataset.truckContractId;
+      if(contractId&&this.state==='playing'){
+        ev.stopPropagation();
+        this.game?.blackworld?.quickStartTruckDelivery(contractId);
+        return;
+      }
       const btn=(ev.target as HTMLElement|null)?.closest<HTMLElement>('[data-truck-action]');
       const action=btn?.dataset.truckAction as TruckAction|undefined;
       if(!action||this.state!=='playing')return;

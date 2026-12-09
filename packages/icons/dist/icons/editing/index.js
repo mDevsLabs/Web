@@ -1,4 +1,3 @@
-"use client";
 import { BrushIcon } from "./brush.js";
 import { BrushCleaningIcon } from "./brush-cleaning.js";
 import { CropIcon } from "./crop.js";

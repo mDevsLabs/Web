@@ -2,9 +2,11 @@
 
 import {
   DownloadIcon,
+  EyeIcon,
   FileTextIcon,
   HistoryIcon,
   PanelRightIcon,
+  PencilIcon,
   Trash2Icon,
 } from "@mdevs/icons";
 import Link from "next/link";
@@ -15,6 +17,8 @@ import useSWR from "swr";
 import { PageBackButton } from "@/components/chat/page-back-button";
 import { AssistantPanel } from "@/components/pages/assistant-panel";
 import { MarkdownEditor } from "@/components/pages/markdown-editor";
+import { PageReading } from "@/components/pages/page-reading";
+import { PageShareDialog } from "@/components/pages/share-dialog";
 import { useProjects } from "@/hooks/use-projects";
 import { normalizePageFont } from "@/lib/pages/style";
 import { countWords, type SelectionAnchor } from "@/lib/pages/text";
@@ -46,7 +50,13 @@ async function readError(response: Response): Promise<string> {
   return "La requête n'a pas abouti.";
 }
 
-export function PageWorkspace({ pageId }: { pageId: string }) {
+export function PageWorkspace({
+  initialMode = "edition",
+  pageId,
+}: {
+  initialMode?: "edition" | "lecture";
+  pageId: string;
+}) {
   const router = useRouter();
   const { data, error, isLoading, mutate } = useSWR<{ page: PageDetail }>(
     `/api/pages/${pageId}`,
@@ -66,6 +76,7 @@ export function PageWorkspace({ pageId }: { pageId: string }) {
   const [selectionAnchor, setSelectionAnchor] =
     useState<SelectionAnchor | null>(null);
   const [panelOpen, setPanelOpen] = useState(true);
+  const [mode, setMode] = useState<"edition" | "lecture">(initialMode);
   const [versionsOpen, setVersionsOpen] = useState(false);
   const [versions, setVersions] = useState<PageRevisionView[]>([]);
   const [ready, setReady] = useState(false);
@@ -281,7 +292,13 @@ export function PageWorkspace({ pageId }: { pageId: string }) {
   }
 
   async function importMarkdown(file: File) {
-    const text = await file.text();
+    let text: string;
+    try {
+      text = await file.text();
+    } catch {
+      toast.error("Le fichier n'a pas pu être lu.");
+      return;
+    }
     if (content.trim()) {
       const ok = await confirmInApp(
         "Remplacer le contenu actuel ? Une version sera conservée avant."
@@ -289,14 +306,33 @@ export function PageWorkspace({ pageId }: { pageId: string }) {
       if (!ok) {
         return;
       }
-      await fetch(`/api/pages/${pageId}`, {
-        body: JSON.stringify({
-          revision: revisionRef.current,
-          snapshot: true,
-        }),
-        headers: { "Content-Type": "application/json" },
-        method: "PATCH",
-      });
+      // Le snapshot est la SEULE copie de secours du contenu local : si le
+      // serveur le refuse (401, 500, réseau), remplacer l'éditeur ferait perdre
+      // la version précédente à la sauvegarde suivante. L'import est donc
+      // interrompu avant toute mutation de l'état local.
+      try {
+        const response = await fetch(`/api/pages/${pageId}`, {
+          body: JSON.stringify({
+            revision: revisionRef.current,
+            snapshot: true,
+          }),
+          headers: { "Content-Type": "application/json" },
+          method: "PATCH",
+        });
+        if (!response.ok) {
+          toast.error(
+            `Import annulé : la version de secours n'a pas pu être enregistrée (${await readError(
+              response
+            )}).`
+          );
+          return;
+        }
+      } catch {
+        toast.error(
+          "Import annulé : impossible de joindre le serveur pour enregistrer la version de secours."
+        );
+        return;
+      }
     }
     latest.current = { ...latest.current, content: text };
     setContent(text);
@@ -341,7 +377,25 @@ export function PageWorkspace({ pageId }: { pageId: string }) {
     );
   }
 
-  const showPanel = panelOpen && page.canEdit;
+  const lecture = mode === "lecture" || !page.canEdit;
+  const showPanel = panelOpen && page.canEdit && !lecture;
+
+  function basculerMode() {
+    const suivant = lecture ? "edition" : "lecture";
+    if (suivant === "lecture") {
+      void save();
+    }
+    setMode(suivant);
+    // Pas de navigation Next : le document et le brouillon local restent en
+    // place, seul le paramètre d'URL rend le mode partageable.
+    const url = new URL(window.location.href);
+    if (suivant === "lecture") {
+      url.searchParams.set("mode", "lecture");
+    } else {
+      url.searchParams.delete("mode");
+    }
+    window.history.replaceState(null, "", url);
+  }
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -386,6 +440,21 @@ export function PageWorkspace({ pageId }: { pageId: string }) {
         )}
         {page.canEdit ? (
           <>
+            <button
+              aria-pressed={lecture}
+              className="chip"
+              data-active={lecture ? "true" : "false"}
+              onClick={basculerMode}
+              type="button"
+            >
+              {lecture ? (
+                <PencilIcon className="size-3.5" />
+              ) : (
+                <EyeIcon className="size-3.5" />
+              )}
+              {lecture ? "Édition" : "Lecture"}
+            </button>
+            <PageShareDialog pageId={pageId} title={title} />
             <button
               className="chip"
               onClick={() => void snapshot()}
@@ -465,19 +534,27 @@ export function PageWorkspace({ pageId }: { pageId: string }) {
         ) : null}
       </header>
       <div className="flex min-h-0 flex-1">
-        <MarkdownEditor
-          defaultFont={normalizePageFont(preferences?.pagesDefaultFont)}
-          onChange={(next) => {
-            latest.current = { ...latest.current, content: next };
-            setContent(next);
-          }}
-          onSelection={(text, anchor) => {
-            setSelection(text);
-            setSelectionAnchor(anchor);
-          }}
-          readOnly={!page.canEdit}
-          value={content}
-        />
+        {lecture ? (
+          <PageReading
+            content={content}
+            defaultFont={normalizePageFont(preferences?.pagesDefaultFont)}
+            title={title}
+          />
+        ) : (
+          <MarkdownEditor
+            defaultFont={normalizePageFont(preferences?.pagesDefaultFont)}
+            onChange={(next) => {
+              latest.current = { ...latest.current, content: next };
+              setContent(next);
+            }}
+            onSelection={(text, anchor) => {
+              setSelection(text);
+              setSelectionAnchor(anchor);
+            }}
+            readOnly={!page.canEdit}
+            value={content}
+          />
+        )}
         {showPanel ? (
           <aside className="fixed inset-0 z-40 flex w-full flex-col border-border/60 bg-background sm:static sm:z-auto sm:w-[420px] sm:shrink-0 sm:border-l">
             <AssistantPanel

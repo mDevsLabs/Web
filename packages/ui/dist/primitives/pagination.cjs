@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -38,7 +37,3 @@ function Pagination({ page, totalPages, onPageChange, label = "Pagination", clas
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "md-button md-button-outline", disabled: current >= total, onClick: () => onPageChange(current + 1), children: "Suivant" })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Pagination
-});

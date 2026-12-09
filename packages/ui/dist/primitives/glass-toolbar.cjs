@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -28,7 +27,3 @@ var import_utils = require("../internal/utils.cjs");
 function GlassToolbar({ label, className, ...props }) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { ...props, role: "group", "aria-label": label, className: (0, import_utils.cx)("md-glass md-toolbar", className) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  GlassToolbar
-});

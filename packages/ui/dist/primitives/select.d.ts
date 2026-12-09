@@ -6,5 +6,6 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
         disabled?: boolean;
     }[];
     placeholder?: string;
+    invalid?: boolean;
 }
 export declare const Select: import("react").ForwardRefExoticComponent<SelectProps & import("react").RefAttributes<HTMLSelectElement>>;

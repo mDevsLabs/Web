@@ -237,11 +237,23 @@ export function hud(this:UI,data:HUDData):void{
                 : '<span class="bw-tc-alert ok">EN TOURNÉE LOGISTIQUE</span>';
       const stopBadge=truck.alignedAtDrop
         ? `<span class="bw-tc-stop aligned">ZONE LIVRAISON : ${escape(truck.alignedAtDrop)} · [E] HAYON & DÉPÔT</span>`
-        : truck.alignedAtDock
+        : truck.alignedAtDock && !truck.quickContracts.length
           ? '<span class="bw-tc-stop aligned">QUAI ENTREPÔT · CHARGEMENT [O]/[E]</span>'
           : truck.nextStopName
             ? `<span class="bw-tc-stop">CIBLE : <b>${escape(truck.nextStopName)}</b> · ${truck.nextStopDist} m</span>`
-            : '<span class="bw-tc-stop">AUCUNE TOURNÉE ACTIVE · TÉL. [P] → LOGISTIQUE</span>';
+            : '<span class="bw-tc-stop">CHOISISSEZ UNE LIVRAISON CI-DESSOUS (1 CLIC)</span>';
+      const quickPickHtml=truck.quickContracts.length>0
+        ? `<div class="bw-tc-quick-pick">
+            <span class="bw-tc-qp-label">LIVRAISON RAPIDE (1 CLIC · CHARGEMENT AUTO & GPS)</span>
+            <div class="bw-tc-qp-grid">
+              ${truck.quickContracts.map((qc)=>`<button type="button" class="bw-tc-qp-card" data-truck-contract-id="${escape(qc.id)}">
+                <strong>${escape(qc.title)}</strong>
+                <span>${qc.parcelCount} colis · +${qc.rewardBw} BW${qc.timeLimitSec?` · ⏱${qc.timeLimitSec}s`:''}</span>
+                <small>1er arrêt : ${escape(qc.firstDestination)}</small>
+              </button>`).join('')}
+            </div>
+          </div>`
+        : '';
       const leftOn=truck.blinker==='left'||truck.hazards;
       const rightOn=truck.blinker==='right'||truck.hazards;
       const timerTag=truck.contractTimeLeftSec!==null?`<span class="bw-tc-pax">⏱ ${truck.contractTimeLeftSec}s</span>`:'';
@@ -254,6 +266,7 @@ export function hud(this:UI,data:HUDData):void{
           ${timerTag}
           <span class="bw-bc-blinkers"><i class="${leftOn?'on':''}">◀</i><i class="${rightOn?'on':''}">▶</i></span>
         </div>
+        ${quickPickHtml}
         <div class="bw-tc-body">
           <div class="bw-tc-speed-group">
             <div class="bw-tc-speed${truck.overspeed?' over':''}"><b>${truck.speedKmh}</b><span>KM/H</span></div>
@@ -372,7 +385,7 @@ export function hud(this:UI,data:HUDData):void{
         const m=bw.mission;
         const pct=Math.min(100,Math.round((m.progress/Math.max(1,m.targetCount))*100));
         const diffTag=m.difficulty==='elite'?' · ÉLITE':m.difficulty==='veteran'?' · VÉTÉRAN':'';
-        const tag=m.kind==='campaign'?`CHAPITRE ${m.chapter??1}`:m.kind==='side'?'MISSION QUARTIER':`CONTRAT${diffTag}`;
+        const tag=m.kind==='campaign'?`CHAPITRE ${m.chapter??1} · OPÉRATION ${m.operation??1}/${m.chapterOperations??3}`:m.kind==='side'?'MISSION QUARTIER':`CONTRAT${diffTag}`;
         const distTxt=m.distanceM!==null?` · ${m.distanceM} M`:'';
         const timerTxt=m.remainingSec!==null?`<b>${m.remainingSec} S</b>`:`<b>+${m.rewardBw} BW</b>`;
         const progressRow=m.targetCount>1?`<div class="bw-ms-bar"><i style="width:${pct}%"></i></div>`:'';

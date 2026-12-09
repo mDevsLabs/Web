@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -22,9 +21,5 @@ __export(arrow_left_square_exports, {
   ArrowLeftSquareIcon: () => ArrowLeftSquareIcon
 });
 module.exports = __toCommonJS(arrow_left_square_exports);
-var import_create_icon = require("../../create-icon.js");
+var import_create_icon = require("../../create-icon.cjs");
 const ArrowLeftSquareIcon = /* @__PURE__ */ (0, import_create_icon.createIcon)("ArrowLeftSquareIcon", [["rect", { "width": "18", "height": "18", "x": "3", "y": "3", "rx": "2" }], ["path", { "d": "m12 8-4 4 4 4" }], ["path", { "d": "M16 12H8" }]]);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ArrowLeftSquareIcon
-});

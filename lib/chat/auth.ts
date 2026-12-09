@@ -5,7 +5,8 @@ import type { MaiUser } from "@/lib/auth/session";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
 import { getPersistedTier } from "@/lib/db/users";
 import { isDevPreviewEnabled } from "@/lib/dev/preview";
-import { checkIpRateLimit } from "@/lib/ratelimit";
+import { ChatbotError } from "@/lib/errors";
+import { checkIpRateLimit, RateLimitUnavailableError } from "@/lib/ratelimit";
 
 export type ChatAuth = {
   sessionToken: string;
@@ -114,5 +115,18 @@ export async function enforceChatRateLimit(
   request: Request,
   userId: string
 ): Promise<void> {
-  await checkIpRateLimit(ipAddress(request), userId);
+  try {
+    await checkIpRateLimit(ipAddress(request), userId);
+  } catch (error) {
+    // En production, l'absence de Redis ne bascule plus sur un seau mémoire
+    // par instance (quota multiplié par N). Le chat IA répond 503.
+    if (error instanceof RateLimitUnavailableError) {
+      throw new ChatbotError("offline:chat", "rate_limit_unavailable", {
+        messageOverride:
+          "Le service de limitation du chat est momentanément indisponible. Réessayez dans quelques minutes.",
+        statusCode: 503,
+      });
+    }
+    throw error;
+  }
 }

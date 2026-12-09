@@ -191,8 +191,19 @@ export async function POST(request: Request) {
        * trouvé ». La première invite à réessayer, la seconde invite à
        * reformuler — deux gestes opposés.
        */
+      arxiv: (searchResponse.arxiv || []).map((hit) => ({
+        ...hit,
+        snippet: cleanSearchSnippet(hit.snippet, 400),
+        title: cleanSearchText(hit.title),
+      })),
       deep: searchResponse.deep ?? false,
       durationMs: dureeMs,
+      errors: searchResponse.errors,
+      github: (searchResponse.github || []).map((hit) => ({
+        ...hit,
+        snippet: cleanSearchSnippet(hit.snippet, 400),
+        title: cleanSearchText(hit.title),
+      })),
       images: searchResponse.images,
       // Dernière passe avant le client : quel que soit le fournisseur, ce qui
       // sort d'ici est du texte plan, décodé et borné. Une source qui
@@ -222,6 +233,9 @@ export async function POST(request: Request) {
         title: cleanSearchText(hit.title),
       })),
       searchId,
+      // Le client s'en sert pour masquer un onglet dont la source est
+      // désactivée, au lieu d'afficher « aucun résultat » trompeur.
+      sources: effectiveSources,
       success: searchResponse.success,
       truncated: searchResponse.truncated ?? false,
       videos: (searchResponse.videos || []).map((hit) => ({

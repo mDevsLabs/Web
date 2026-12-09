@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(exam_exports, require("./exam-timeline.cjs"), module.exports);
 __reExport(exam_exports, require("./exam-stats.cjs"), module.exports);
 __reExport(exam_exports, require("./exam-empty-state.cjs"), module.exports);
 __reExport(exam_exports, require("./exam-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./exam-overview.cjs"),
-  ...require("./exam-card.cjs"),
-  ...require("./exam-list.cjs"),
-  ...require("./exam-table.cjs"),
-  ...require("./exam-form.cjs"),
-  ...require("./exam-filters.cjs"),
-  ...require("./exam-timeline.cjs"),
-  ...require("./exam-stats.cjs"),
-  ...require("./exam-empty-state.cjs"),
-  ...require("./exam-settings.cjs")
-});

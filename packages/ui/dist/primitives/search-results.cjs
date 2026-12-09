@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -38,7 +37,3 @@ function SearchResults({ label, query, items, pending = false, className, ...pro
     !pending && !items.length && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Aucun r\xE9sultat. Essayez une recherche plus large." })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  SearchResults
-});

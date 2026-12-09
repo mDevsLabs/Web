@@ -37,6 +37,7 @@ import type {
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { REASONING_LEVELS } from "@/lib/ai/registry/reasoning";
 import type { MaiSearchSourceKey } from "@/lib/search/sources";
+import type { SummarySource } from "@/lib/search/summary-stream";
 
 export const project = pgTable(
   "Project",
@@ -182,6 +183,8 @@ export const page = pgTable(
     title: text("title").notNull().default("Sans titre"),
     updatedAt: timestamp("updatedAt").notNull().defaultNow(),
     userId: text("userId").notNull(),
+    // Migration 0102 : volume affiché dans la liste sans relire le contenu.
+    wordCount: integer("wordCount").notNull().default(0),
   },
   (table) => ({
     projectIdx: index("Page_projectId_idx").on(table.projectId),
@@ -194,6 +197,28 @@ export const page = pgTable(
 );
 
 export type Page = InferSelectModel<typeof page>;
+
+// Migration 0103 : un lien public par page, révocable sans supprimer la page.
+// Le jeton n'est jamais dérivé de l'identifiant : seul le Main le génère.
+export const pageShare = pgTable(
+  "PageShare",
+  {
+    createdAt: timestamp("createdAt").notNull().defaultNow(),
+    enabled: boolean("enabled").notNull().default(true),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    pageId: uuid("pageId")
+      .notNull()
+      .references(() => page.id, { onDelete: "cascade" }),
+    revokedAt: timestamp("revokedAt"),
+    token: varchar("token", { length: 64 }).notNull(),
+  },
+  (table) => ({
+    pageUnique: uniqueIndex("PageShare_pageId_idx").on(table.pageId),
+    tokenUnique: uniqueIndex("PageShare_token_idx").on(table.token),
+  })
+);
+
+export type PageShare = InferSelectModel<typeof pageShare>;
 
 export const pageRevision = pgTable(
   "PageRevision",
@@ -301,6 +326,14 @@ export const skill = pgTable(
   },
   (table) => ({
     shareIdIdx: index("Skill_shareId_idx").on(table.shareId),
+    // Un lien public désigne UN Skill. Index unique PARTIEL : les Skills
+    // privés ont `shareId IS NULL`, et un index complet les refuserait tous
+    // sauf un (deux `NULL` sont distincts pour un index, pas pour une
+    // contrainte). Une collision de génération devient une erreur, jamais
+    // deux Skills servis derrière le même jeton.
+    shareIdUnique: uniqueIndex("Skill_shareId_key")
+      .on(table.shareId)
+      .where(sql`${table.shareId} is not null`),
     userIdIdx: index("Skill_userId_idx").on(table.userId),
     userPinnedIdx: index("Skill_userId_pinned_idx").on(
       table.userId,
@@ -470,9 +503,11 @@ export type Chat = InferSelectModel<typeof chat>;
 // supprimée en cascade avec la conversation ; une conversation privée ne doit
 // jamais conserver de ligne ici (voir `updateChatVisibilityById`).
 //
-// Le PIN est stocké en SHA-256 simple, conformément au choix produit. Un code
-// de 4 à 6 chiffres reste une faible entropie : la limitation des tentatives
-// est la protection réelle contre l'attaque en ligne, pas le hash.
+// Le PIN est haché en scrypt salé (`lib/chat/pin-hash.ts`), au format
+// auto-descriptif `scrypt$N$r$p$sel$hash`. Les hashes hérités (SHA-256 nu)
+// restent vérifiables le temps d'être ré-encodés. Un code de 4 à 6 chiffres
+// garde une faible entropie : la limitation des tentatives reste la protection
+// contre l'attaque en ligne.
 export const chatSecurity = pgTable("ChatSecurity", {
   chatId: uuid("chatId")
     .primaryKey()
@@ -480,9 +515,14 @@ export const chatSecurity = pgTable("ChatSecurity", {
     .references(() => chat.id, { onDelete: "cascade" }),
   createdAt: timestamp("createdAt").notNull().defaultNow(),
   pinHash: text("pinHash").notNull(),
-  // Version du PIN : les cookies de déverrouillage portent cette valeur, donc
-  // un changement ou une réinitialisation les invalide immédiatement.
+  // Horodatage informatif (affichage, audit) : il ne sert PLUS à invalider les
+  // cookies de déverrouillage — une horloge qui recule, ou deux mises à jour
+  // dans la même milliseconde, rendaient la comparaison inopérante.
   pinUpdatedAt: timestamp("pinUpdatedAt").notNull().defaultNow(),
+  // Version monotone du PIN, incrémentée à chaque changement ou suppression.
+  // Les jetons de déverrouillage portent cette valeur et la comparent
+  // strictement.
+  pinVersion: integer("pinVersion").notNull().default(1),
   resetAttempts: integer("resetAttempts").notNull().default(0),
   resetCodeExpiresAt: timestamp("resetCodeExpiresAt"),
   resetCodeHash: text("resetCodeHash"),
@@ -814,15 +854,26 @@ export const mprojectsApiKeys = pgTable(
     createdAt: timestamp("created_at").defaultNow(),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
     isActive: boolean("is_active").default(true),
+    // Migration 0106 : partie publique de la clé (référence affichable) et
+    // quatre derniers caractères. `apiKey` ne contient plus le secret mais son
+    // empreinte SHA-256 pour les clés créées après la migration.
+    keyLast4: text("key_last4"),
     keyName: text("key_name"),
+    keyPrefix: text("key_prefix"),
     lastUsedAt: timestamp("last_used_at"),
     maxLimit: integer("max_limit"),
     plan: text("plan"),
     requestCount: integer("request_count").default(0),
+    // Migration 0105 : début de la période hebdomadaire du compteur, pour que
+    // la réservation puisse remettre à zéro un compteur périmé (lundi 00:00 UTC).
+    usagePeriodStart: date("usage_period_start"),
     userId: text("user_id").notNull(),
   },
   (table) => ({
     apiKeyIdx: index("mprojects_api_keys_api_key_idx").on(table.apiKey),
+    keyPrefixIdx: index("mprojects_api_keys_key_prefix_idx").on(
+      table.keyPrefix
+    ),
     userIdIdx: index("mprojects_api_keys_user_id_idx").on(table.userId),
   })
 );
@@ -1122,8 +1173,9 @@ export const userPreferences = pgTable("user_preferences", {
     .notNull()
     .default("medium"),
   // Sources activées dans mAI Search (web, news, images, videos,
-  // wikipedia). Une liste illisible ou vide vaut TOUTES les sources : ne
-  // rien chercher n'est jamais l'intention d'un réglage corrompu.
+  // wikipedia, github, arxiv). Une liste illisible ou vide vaut TOUTES les
+  // sources : ne rien chercher n'est jamais l'intention d'un réglage
+  // corrompu.
   searchSources: jsonb("searchSources")
     .notNull()
     .default([
@@ -1132,6 +1184,8 @@ export const userPreferences = pgTable("user_preferences", {
       "images",
       "videos",
       "wikipedia",
+      "github",
+      "arxiv",
     ] as MaiSearchSourceKey[]),
   // Modèle de synthèse par défaut dans mAI Search (migration 0098).
   // Null signifie « modèle souverain par défaut (mAI-2.5 Omni) ».
@@ -2233,6 +2287,9 @@ export const maiSearchQuery = pgTable(
     reasoning: text("reasoning"),
     resultsCount: integer("resultsCount").notNull().default(0),
     summary: text("summary"),
+    // Sources réellement citées : sans elles, rouvrir une synthèse historique
+    // afficherait des [Source n] non cliquables.
+    summarySources: jsonb("summarySources").$type<SummarySource[]>(),
     title: text("title"),
     updatedAt: timestamp("updatedAt").notNull().defaultNow(),
     userId: text("userId").notNull(),
@@ -2351,6 +2408,20 @@ export type BlackworldPassProgress = InferSelectModel<
   typeof blackworldPassProgress
 >;
 
+// Portefeuille BW utilisé par le déblocage du BlackWorld Pass (migration 0110).
+//
+// POURQUOI une table dédiée : la progression du jeu (XP, collection, carrière)
+// reste locale par décision produit, mais un débit de 150 BW ne peut pas être
+// laissé au client — sinon un appel direct débloque tous les paliers avec un
+// solde à zéro. Le solde vit donc par compte, hors du cycle mensuel du Pass.
+export const blackworldWallet = pgTable("BlackworldWallet", {
+  balanceBw: integer("balanceBw").notNull().default(0),
+  updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+  userId: text("userId").notNull().primaryKey(),
+});
+
+export type BlackworldWallet = InferSelectModel<typeof blackworldWallet>;
+
 // ─────────────────────────────────────────────
 // QUIZZLY (migration 0073) : parcours, cœurs, série et quêtes
 // ─────────────────────────────────────────────
@@ -2446,6 +2517,26 @@ export const quizzlyQuizProgress = pgTable(
 );
 
 export type QuizzlyQuizProgress = InferSelectModel<typeof quizzlyQuizProgress>;
+
+// Succès persistés (migration 0101). La clé composite garantit qu'un succès
+// n'est jamais écrit deux fois, même si deux requêtes le détectent ensemble.
+export const quizzlyAchievement = pgTable(
+  "QuizzlyAchievement",
+  {
+    achievementId: varchar("achievementId", { length: 48 }).notNull(),
+    unlockedAt: timestamp("unlockedAt").notNull().defaultNow(),
+    userId: text("userId").notNull(),
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.userId, table.achievementId] }),
+    userUnlockedIdx: index("QuizzlyAchievement_user_unlocked_idx").on(
+      table.userId,
+      table.unlockedAt
+    ),
+  })
+);
+
+export type QuizzlyAchievement = InferSelectModel<typeof quizzlyAchievement>;
 
 export const quizzlyQuest = pgTable(
   "QuizzlyQuest",

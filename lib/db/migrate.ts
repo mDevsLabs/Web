@@ -677,7 +677,7 @@ const runMigrate = async () => {
         "searchLanguage" varchar(10) DEFAULT 'fr' NOT NULL,
         "searchResultCount" integer DEFAULT 10 NOT NULL,
         "searchSafetyLevel" varchar(20) DEFAULT 'medium' NOT NULL,
-        "searchSources" jsonb DEFAULT '["web","news","images","videos","wikipedia"]'::jsonb NOT NULL,
+        "searchSources" jsonb DEFAULT '["web","news","images","videos","wikipedia","github","arxiv"]'::jsonb NOT NULL,
         "showAgentChatIcons" boolean DEFAULT true NOT NULL,
         "theme" varchar(10) DEFAULT 'system' NOT NULL,
         "updatedAt" timestamp DEFAULT now() NOT NULL,
@@ -750,7 +750,7 @@ const runMigrate = async () => {
     noteIgnoredStep(error);
   }
   try {
-    await connection`ALTER TABLE IF EXISTS "user_preferences" ADD COLUMN IF NOT EXISTS "searchSources" jsonb DEFAULT '["web","news","images","videos","wikipedia"]'::jsonb NOT NULL`;
+    await connection`ALTER TABLE IF EXISTS "user_preferences" ADD COLUMN IF NOT EXISTS "searchSources" jsonb DEFAULT '["web","news","images","videos","wikipedia","github","arxiv"]'::jsonb NOT NULL`;
   } catch (error) {
     noteIgnoredStep(error);
   }

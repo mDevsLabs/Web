@@ -1,4 +1,3 @@
-"use client";
 import { createIcon } from "../../create-icon.js";
 const MoreHorizontalIcon = /* @__PURE__ */ createIcon("MoreHorizontalIcon", [
   ["circle", { cx: "12", cy: "12", r: "1" }],

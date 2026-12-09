@@ -4,6 +4,7 @@ import { AppSidebar } from "@/components/chat/app-sidebar";
 import { ChatHost } from "@/components/chat/chat-host";
 import { DataStreamProvider } from "@/components/chat/data-stream-provider";
 import { NotificationPermissionGate } from "@/components/chat/notification-permission-gate";
+import { DesktopUpdateBanner } from "@/components/common/desktop-update-banner";
 import { DevPreviewBadge } from "@/components/common/dev-preview-badge";
 import {
   RouteSkeleton,
@@ -14,8 +15,7 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { ActiveChatProvider } from "@/hooks/use-active-chat";
 import { AgentModeProvider } from "@/hooks/use-agent-mode";
 import { SharedDraftProvider } from "@/hooks/use-shared-draft";
-import { getMaiUser } from "@/lib/auth/session";
-import { MAI_SESSION_COOKIE } from "@/lib/constants";
+import { getMaiUser, readMaiSessionCookie } from "@/lib/auth/session";
 import { isDevNoAiEnabled, isDevPreviewEnabled } from "@/lib/dev/preview";
 import { EconomyProvider } from "@/lib/resources/economy";
 
@@ -67,8 +67,7 @@ async function SidebarShell({ children }: { children: React.ReactNode }) {
   // différente de celle du backend). L'interface doit proposer une sortie —
   // sans elle, l'utilisateur est coincé dans l'application, sans bouton de
   // déconnexion ni accès à /login.
-  const hasDeadSession =
-    !user && Boolean(cookieStore.get(MAI_SESSION_COOKIE)?.value);
+  const hasDeadSession = !user && Boolean(readMaiSessionCookie(cookieStore));
   const rawModelCookie = cookieStore.get("chat-model")?.value;
   const initialModelId = rawModelCookie
     ? decodeURIComponent(rawModelCookie)
@@ -102,6 +101,7 @@ async function SidebarShell({ children }: { children: React.ReactNode }) {
           <AgentModeProvider initialMode={initialAgentMode}>
             <AppSidebar hasDeadSession={hasDeadSession} user={user} />
             <SidebarInset className="flex flex-col has-[.site-root]:bg-white has-[.site-root]:[transform:none] has-[.vibe-root]:[transform:none]">
+              <DesktopUpdateBanner />
               {/*
                 Le noyau de chat n'est chargé que sur les routes de
                 conversation. Les autres applications du groupe — Site, Vibe,

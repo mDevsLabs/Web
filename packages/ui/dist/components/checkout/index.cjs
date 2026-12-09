@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(checkout_exports, require("./checkout-timeline.cjs"), module.exports)
 __reExport(checkout_exports, require("./checkout-stats.cjs"), module.exports);
 __reExport(checkout_exports, require("./checkout-empty-state.cjs"), module.exports);
 __reExport(checkout_exports, require("./checkout-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./checkout-overview.cjs"),
-  ...require("./checkout-card.cjs"),
-  ...require("./checkout-list.cjs"),
-  ...require("./checkout-table.cjs"),
-  ...require("./checkout-form.cjs"),
-  ...require("./checkout-filters.cjs"),
-  ...require("./checkout-timeline.cjs"),
-  ...require("./checkout-stats.cjs"),
-  ...require("./checkout-empty-state.cjs"),
-  ...require("./checkout-settings.cjs")
-});

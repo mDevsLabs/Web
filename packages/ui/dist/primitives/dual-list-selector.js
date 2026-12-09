@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { useId, useState } from "react";
 function DualListSelector({ label, options, value, onValueChange, disabled, className, ...props }) {

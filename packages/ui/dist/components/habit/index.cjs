@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(habit_exports, require("./habit-timeline.cjs"), module.exports);
 __reExport(habit_exports, require("./habit-stats.cjs"), module.exports);
 __reExport(habit_exports, require("./habit-empty-state.cjs"), module.exports);
 __reExport(habit_exports, require("./habit-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./habit-overview.cjs"),
-  ...require("./habit-card.cjs"),
-  ...require("./habit-list.cjs"),
-  ...require("./habit-table.cjs"),
-  ...require("./habit-form.cjs"),
-  ...require("./habit-filters.cjs"),
-  ...require("./habit-timeline.cjs"),
-  ...require("./habit-stats.cjs"),
-  ...require("./habit-empty-state.cjs"),
-  ...require("./habit-settings.cjs")
-});

@@ -118,6 +118,27 @@ function findNodeForKey(
   return null;
 }
 
+async function deleteStoredObject(
+  fileKey: string,
+  fileUrl: string
+): Promise<boolean> {
+  const parsed = findNodeForKey(fileKey, fileUrl);
+  if (!parsed) return false;
+  try {
+    const client = new AwsClient({
+      accessKeyId: parsed.node.accessKeyId,
+      region: parsed.node.region,
+      secretAccessKey: parsed.node.secretAccessKey,
+      service: "s3",
+    });
+    const url = `${parsed.node.endpoint}/${parsed.node.bucket}/${parsed.rawKey}`;
+    const res = await client.fetch(url, { method: "DELETE" });
+    return res.ok || res.status === 204 || res.status === 404;
+  } catch {
+    return false;
+  }
+}
+
 function safeEqual(a: string, b: string) {
   const bufA = Buffer.from(a);
   const bufB = Buffer.from(b);
@@ -178,29 +199,62 @@ export async function GET(req: NextRequest) {
     let purgedFiles = 0;
     let failedFiles = 0;
     for (const f of fileKeys) {
-      const parsed = findNodeForKey(f.file_key, f.file_url);
-      if (!parsed) continue;
-      try {
-        const client = new AwsClient({
-          accessKeyId: parsed.node.accessKeyId,
-          region: parsed.node.region,
-          secretAccessKey: parsed.node.secretAccessKey,
-          service: "s3",
-        });
-        const url = `${parsed.node.endpoint}/${parsed.node.bucket}/${parsed.rawKey}`;
-        const res = await client.fetch(url, { method: "DELETE" });
-        if (res.ok || res.status === 204 || res.status === 404) purgedFiles++;
-        else failedFiles++;
-      } catch {
-        failedFiles++;
+      if (await deleteStoredObject(f.file_key, f.file_url)) purgedFiles++;
+      else failedFiles++;
+    }
+
+    // 4. Fichiers « pending » (upload sans ticket) jamais rattachés. La purge
+    // historique ne joignait que les tickets existants : ces lignes
+    // `ticket_id IS NULL` échappaient à toute collecte et restaient
+    // indéfiniment sur le stockage.
+    let pendingFiles: Array<{
+      file_key: string;
+      file_url: string;
+      id: string;
+    }> = [];
+    try {
+      const rows: any[] = await sql`
+        SELECT id::text AS id, file_key, file_url FROM support_ticket_attachments
+        WHERE ticket_id IS NULL
+          AND created_at < NOW() - INTERVAL '24 hours'
+      `;
+      pendingFiles = rows as Array<{
+        file_key: string;
+        file_url: string;
+        id: string;
+      }>;
+    } catch (e: any) {
+      if (!String(e?.message || "").includes("does not exist")) {
+        console.error("purge pending list error", e);
       }
     }
 
+    let purgedPendingFiles = 0;
+    let failedPendingFiles = 0;
+    for (const f of pendingFiles) {
+      // La ligne n'est supprimée qu'APRÈS la suppression effective de
+      // l'objet : un échec storage laisse la trace pour un nouvel essai au
+      // prochain tick (sinon l'objet devient orphelin et introuvable).
+      if (!(await deleteStoredObject(f.file_key, f.file_url))) {
+        failedPendingFiles++;
+        continue;
+      }
+      try {
+        await sql`DELETE FROM support_ticket_attachments WHERE id = ${f.id}::uuid`;
+        purgedPendingFiles++;
+      } catch (deleteError) {
+        console.error("purge pending delete error", deleteError);
+        failedPendingFiles++;
+      }
+    }
+    const deletedPendingFiles = purgedPendingFiles;
+
     return NextResponse.json({
       checkedAt: new Date().toISOString(),
+      deletedPendingFiles,
       deletedTickets: deletedCount,
-      failedFiles,
-      purgedFiles,
+      failedFiles: failedFiles + failedPendingFiles,
+      purgedFiles: purgedFiles + purgedPendingFiles,
       success: true,
     });
   } catch (err: any) {

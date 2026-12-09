@@ -1,6 +1,6 @@
 {
   "name": "@mdevs/coder",
-  "version": "0.9.6",
+  "version": "0.9.7",
   "private": true,
   "description": "mAI Coder – application de développement assistée par agent (éditeur, terminal, Git, MCP).",
   "homepage": "https://github.com/mDevsLabs/Web",
@@ -63,7 +63,10 @@
     ],
     "win": {
       "icon": "resources/icons/icon.ico",
-      "verifyUpdateCodeSignature": false,
+      "verifyUpdateCodeSignature": true,
+      "publisherName": [
+        "mDevsLabs"
+      ],
       "target": [
         {
           "target": "nsis",
@@ -148,31 +151,31 @@
     "@types/react-dom": "^19.3.0",
     "@types/ssh2-sftp-client": "^9.0.6",
     "@types/ws": "^8.18.2",
-    "@vitejs/plugin-react": "^6.3.0",
-    "concurrently": "^10.0.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
     "cross-env": "^10.1.0",
-    "electron": "45.5.0",
+    "electron": "45.6.1",
     "electron-builder": "^26.18.0",
     "electron-devtools-installer": "^4.0.0",
     "esbuild": "^0.28.2",
     "jsdom": "^31.0.1",
     "png-to-ico": "^3.0.2",
     "typescript": "~7.0.2",
-    "vite": "^8.4.0",
+    "vite": "^8.4.1",
     "vitest": "^5.1.2",
     "wait-on": "^9.5.1"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.14.0",
+    "@anthropic-ai/sdk": "^1.17.0",
     "@chenglou/pretext": "^1.0.0",
-    "@fontsource/inter": "^5.3.0",
+    "@fontsource/inter": "^5.3.1",
     "@google/generative-ai": "^0.24.1",
     "@larksuiteoapi/node-sdk": "^1.77.0",
     "@mdevs/icons": "file:../../packages/icons",
     "@mdevs/ui": "file:../../packages/ui",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@monaco-editor/react": "^4.7.0",
-    "@tanstack/react-virtual": "^3.14.27",
+    "@tanstack/react-virtual": "^3.14.32",
     "@vscode/sudo-prompt": "^9.3.2",
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/addon-search": "^0.16.0",
@@ -184,27 +187,37 @@
     "form-data": "^4.0.6",
     "https-proxy-agent": "^9.1.0",
     "iconv-lite": "^0.7.3",
-    "minimatch": "^11.0.9",
+    "minimatch": "^11.0.10",
     "monaco-editor": "^0.58.0",
     "node-forge": "^1.4.4",
     "node-pty": "^1.1.0",
-    "openai": "^7.65.0",
-    "playwright-core": "^1.65.1",
+    "openai": "^7.71.0",
+    "playwright-core": "^1.65.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
-    "recharts": "^3.11.2",
+    "recharts": "^3.11.3",
     "remark-gfm": "^4.0.1",
-    "sharp": "^0.35.5",
-    "shiki": "^4.6.0",
-    "ssh2-sftp-client": "^12.1.1",
-    "undici": "^8.14.0",
+    "sharp": "^0.35.6",
+    "shiki": "^4.6.1",
+    "ssh2-sftp-client": "^13.0.1",
+    "undici": "^8.14.1",
     "vscode-jsonrpc": "^10.0.2",
-    "ws": "^8.23.1"
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
   },
   "pnpm": {
     "ignoredOptionalDependencies": [
       "cpu-features"
-    ]
+    ],
+    "overrides": {
+      "@electron/asar": "^4.3.4",
+      "cross-spawn": "^7.1.1",
+      "dompurify": "^3.5.1",
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.10",
+      "tar": "^8.1.4",
+      "zod": "^4.6.7"
+    }
   }
 }

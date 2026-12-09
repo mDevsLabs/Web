@@ -7,6 +7,13 @@ import { jwtVerify, SignJWT } from "jose";
 // ou `sub`, donc un jeton de déverrouillage avec `sub` pourrait être rejoué
 // comme cookie de session. L'identité passe par le claim `uid`, et l'audience
 // borne le jeton au déverrouillage de conversation.
+//
+// L'invalidation ne repose PAS sur une horloge : `pinv` porte la version
+// monotone du PIN (`ChatSecurity.pinVersion`), incrémentée à chaque changement
+// ou suppression. Un recul d'horloge, ou deux mises à jour dans la même
+// milliseconde, ne peuvent donc plus laisser un ancien cookie valide. Un jeton
+// antérieur (claim `pv` horodaté) ne porte pas `pinv` : il est refusé, ce qui
+// redemande le PIN une seule fois après déploiement.
 const UNLOCK_AUDIENCE = "mai-chat-unlock";
 const UNLOCK_TTL = "12h";
 
@@ -22,17 +29,21 @@ export function isChatUnlockConfigured(): boolean {
 export async function createChatUnlockToken({
   chatId,
   userId,
-  pinUpdatedAt,
+  pinVersion,
 }: {
   chatId: string;
   userId: string;
-  pinUpdatedAt: number;
+  pinVersion: number;
 }): Promise<string | null> {
   const secret = getUnlockSecret();
   if (!secret) {
     return null;
   }
-  return await new SignJWT({ cid: chatId, pv: pinUpdatedAt, uid: userId })
+  return await new SignJWT({
+    cid: chatId,
+    pinv: pinVersion,
+    uid: userId,
+  })
     .setProtectedHeader({ alg: "HS256" })
     .setAudience(UNLOCK_AUDIENCE)
     .setIssuedAt()
@@ -44,12 +55,12 @@ export async function verifyChatUnlockToken({
   token,
   chatId,
   userId,
-  pinUpdatedAt,
+  pinVersion,
 }: {
   token: string | null | undefined;
   chatId: string;
   userId: string;
-  pinUpdatedAt: number;
+  pinVersion: number;
 }): Promise<boolean> {
   if (!token) {
     return false;
@@ -62,12 +73,12 @@ export async function verifyChatUnlockToken({
     const { payload } = await jwtVerify(token, secret, {
       algorithms: ["HS256"],
       audience: UNLOCK_AUDIENCE,
-      requiredClaims: ["exp"],
+      requiredClaims: ["exp", "pinv"],
     });
     return (
       payload.cid === chatId &&
       payload.uid === userId &&
-      payload.pv === pinUpdatedAt
+      payload.pinv === pinVersion
     );
   } catch {
     return false;

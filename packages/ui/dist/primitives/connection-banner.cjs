@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -32,7 +31,3 @@ function ConnectionBanner({ state, onReconnect, className, ...props }) {
     onReconnect && state === "offline" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "md-button md-button-outline", onClick: onReconnect, children: "Reconnecter" })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ConnectionBanner
-});

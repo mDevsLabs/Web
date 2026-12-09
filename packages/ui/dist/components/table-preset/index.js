@@ -1,4 +1,3 @@
-"use client";
 export * from "./types.js";
 export * from "./table-preset-overview.js";
 export * from "./table-preset-card.js";

@@ -19,7 +19,7 @@ export function useModelCatalog<T>({
   errorMessage,
   getModelId,
 }: ModelCatalogOptions<T>) {
-  const { isAuthenticated, token, loading: authLoading } = useAuth();
+  const { isAuthenticated, loading: authLoading } = useAuth();
   const [models, setModels] = useState<T[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeKeyRef, setActiveKeyRef] = useState<string | null>(null);
@@ -38,11 +38,13 @@ export function useModelCatalog<T>({
       setActiveKeyRef(selectedKeyRef);
 
       const headers: Record<string, string> = {};
-      if (selectedKeyRef && token) {
-        headers.Authorization = `Bearer ${token}`;
+      if (selectedKeyRef) {
+        // Le cookie httpOnly authentifie la session ; on ne transmet que la
+        // référence publique de la clé.
         headers["x-mai-key-ref"] = selectedKeyRef;
       }
       const res = await fetch(endpoint, {
+        credentials: "same-origin",
         headers,
         cache: selectedKeyRef ? "no-store" : "default",
       });
@@ -62,11 +64,11 @@ export function useModelCatalog<T>({
     } finally {
       setLoading(false);
     }
-  }, [emptyError, endpoint, errorMessage, getModelId, token]);
+  }, [emptyError, endpoint, errorMessage, getModelId]);
 
   useEffect(() => {
-    if (isAuthenticated && token) void loadModels();
-  }, [isAuthenticated, loadModels, token]);
+    if (isAuthenticated) void loadModels();
+  }, [isAuthenticated, loadModels]);
 
   return {
     activeKeyRef,

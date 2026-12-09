@@ -1,4 +1,5 @@
 import type { Hono } from "npm:hono@4";
+import { z } from "npm:zod@4";
 import { getDb } from "./config.ts";
 
 export const STATIC_PROJECTS_LIST = [
@@ -495,6 +496,53 @@ export const STATIC_PROJECTS_MAP: Record<string, any> = {
   },
 };
 
+const PROJECT_NAME_MAX_LENGTH = 120;
+const PROJECT_DESCRIPTION_MAX_LENGTH = 2000;
+
+const projectNameSchema = z
+  .string()
+  .trim()
+  .min(1, "Le nom du projet est obligatoire.")
+  .max(
+    PROJECT_NAME_MAX_LENGTH,
+    `Le nom du projet ne doit pas dépasser ${PROJECT_NAME_MAX_LENGTH} caractères.`
+  );
+
+const projectDescriptionSchema = z
+  .string()
+  .max(
+    PROJECT_DESCRIPTION_MAX_LENGTH,
+    `La description ne doit pas dépasser ${PROJECT_DESCRIPTION_MAX_LENGTH} caractères.`
+  );
+
+// `isPublic` doit être un booléen JSON : la valeur était recopiée telle quelle
+// (`body.isPublic || false`), donc `"invalid"` partait vers une colonne bool
+// et faisait échouer la requête en 500.
+const createProjectSchema = z.object({
+  description: projectDescriptionSchema.optional(),
+  isPublic: z.boolean().optional(),
+  name: projectNameSchema,
+});
+
+const updateProjectSchema = z.object({
+  description: projectDescriptionSchema.optional(),
+  isPublic: z.boolean().optional(),
+  name: projectNameSchema.optional(),
+});
+
+function invalidProjectBody(c: any, error: z.ZodError) {
+  return c.json(
+    {
+      error: "Corps de requête invalide.",
+      issues: error.issues.map((issue) => ({
+        message: issue.message,
+        path: issue.path.join("."),
+      })),
+    },
+    400
+  );
+}
+
 export function registerProjectRoutes(app: Hono) {
   // GET /v1/projects
   app.get("/v1/projects", async (c) => {
@@ -508,29 +556,49 @@ export function registerProjectRoutes(app: Hono) {
         object: "list",
       });
     } catch {
-      return c.json({ data: STATIC_PROJECTS_LIST, object: "list" });
+      return c.json({
+        data: STATIC_PROJECTS_LIST,
+        degraded: true,
+        object: "list",
+      });
     }
   });
 
   // POST /v1/projects
   app.post("/v1/projects", async (c) => {
-    const sql = getDb();
-    const userId = c.get("userId");
-    const body = await c.req.json();
-    if (!body.name) {
-      return c.json({ error: "Le nom du projet est obligatoire." }, 400);
+    try {
+      const sql = getDb();
+      const userId = c.get("userId");
+      const raw = await c.req.json().catch(() => null);
+      const parsed = createProjectSchema.safeParse(raw);
+      if (!parsed.success) {
+        return invalidProjectBody(c, parsed.error);
+      }
+
+      // L'ancien identifiant `proj-<base36>` était prévisible et collisionnable.
+      // `randomUUID` fournit un identifiant opaque garanti par la plateforme,
+      // et la migration 0112 le couvre d'un index UNIQUE.
+      const projectId = crypto.randomUUID();
+
+      await sql`
+        INSERT INTO mprojects_projects (user_id, project_id, name, description, is_public)
+        VALUES (${userId}, ${projectId}, ${parsed.data.name}, ${
+          parsed.data.description ?? ""
+        }, ${parsed.data.isPublic ?? false})
+      `;
+
+      return c.json({
+        name: parsed.data.name,
+        project_id: projectId,
+        success: true,
+      });
+    } catch (err) {
+      console.error("Project create error:", err);
+      return c.json(
+        { error: "Erreur serveur lors de la création du projet." },
+        500
+      );
     }
-
-    const projectId = `proj-${Math.random().toString(36).substr(2, 9)}`;
-
-    await sql`
-      INSERT INTO mprojects_projects (user_id, project_id, name, description, is_public)
-      VALUES (${userId}, ${projectId}, ${body.name}, ${body.description || ""}, ${
-        body.isPublic || false
-      })
-    `;
-
-    return c.json({ name: body.name, project_id: projectId, success: true });
   });
 
   // GET /v1/projects/:id
@@ -558,75 +626,116 @@ export function registerProjectRoutes(app: Hono) {
 
   // PUT /v1/projects/:id
   app.put("/v1/projects/:id", async (c) => {
-    const sql = getDb();
-    const userId = c.get("userId");
-    const projectId = c.req.param("id");
-    const body = await c.req.json();
+    try {
+      const sql = getDb();
+      const userId = c.get("userId");
+      const projectId = c.req.param("id");
+      const raw = await c.req.json().catch(() => null);
+      const parsed = updateProjectSchema.safeParse(raw);
+      if (!parsed.success) {
+        return invalidProjectBody(c, parsed.error);
+      }
 
-    const existing =
-      await sql`SELECT id FROM mprojects_projects WHERE user_id = ${userId} AND project_id = ${projectId} LIMIT 1`;
-    if (existing.length === 0) {
-      return c.json({ error: "Projet non trouvé ou non autorisé." }, 404);
+      const existing =
+        await sql`SELECT id FROM mprojects_projects WHERE user_id = ${userId} AND project_id = ${projectId} LIMIT 1`;
+      if (existing.length === 0) {
+        return c.json({ error: "Projet non trouvé ou non autorisé." }, 404);
+      }
+
+      const name = parsed.data.name ?? null;
+      const description = parsed.data.description ?? null;
+      const isPublic = parsed.data.isPublic;
+
+      await sql`
+        UPDATE mprojects_projects
+        SET name = COALESCE(${name}, name),
+            description = COALESCE(${description}, description),
+            is_public = COALESCE(${isPublic}, is_public),
+            updated_at = NOW()
+        WHERE user_id = ${userId} AND project_id = ${projectId}
+      `;
+
+      return c.json({
+        message: "Projet mis à jour.",
+        project_id: projectId,
+        success: true,
+      });
+    } catch (err) {
+      console.error("Project update error:", err);
+      return c.json(
+        { error: "Erreur serveur lors de la mise à jour du projet." },
+        500
+      );
     }
-
-    const name = body.name;
-    const description = body.description;
-    const isPublic = body.isPublic;
-
-    await sql`
-      UPDATE mprojects_projects
-      SET name = COALESCE(${name}, name),
-          description = COALESCE(${description}, description),
-          is_public = COALESCE(${isPublic}, is_public),
-          updated_at = NOW()
-      WHERE user_id = ${userId} AND project_id = ${projectId}
-    `;
-
-    return c.json({
-      message: "Projet mis à jour.",
-      project_id: projectId,
-      success: true,
-    });
   });
 
   // DELETE /v1/projects/:id
   app.delete("/v1/projects/:id", async (c) => {
-    const sql = getDb();
-    const userId = c.get("userId");
-    const projectId = c.req.param("id");
+    try {
+      const sql = getDb();
+      const userId = c.get("userId");
+      const projectId = c.req.param("id");
 
-    const result = await sql`
-      DELETE FROM mprojects_projects
-      WHERE user_id = ${userId} AND project_id = ${projectId}
-      RETURNING id
-    `;
+      const result = await sql`
+        DELETE FROM mprojects_projects
+        WHERE user_id = ${userId} AND project_id = ${projectId}
+        RETURNING id
+      `;
 
-    if (result.length === 0) {
-      return c.json({ error: "Projet non trouvé ou déjà supprimé." }, 404);
+      if (result.length === 0) {
+        return c.json({ error: "Projet non trouvé ou déjà supprimé." }, 404);
+      }
+
+      return c.json({
+        message: "Projet supprimé avec succès.",
+        success: true,
+      });
+    } catch (err) {
+      console.error("Project delete error:", err);
+      return c.json(
+        { error: "Erreur serveur lors de la suppression du projet." },
+        500
+      );
     }
-
-    return c.json({ message: "Projet supprimé avec succès.", success: true });
   });
 
   // GET /v1/projects/:id/stats
   app.get("/v1/projects/:id/stats", async (c) => {
-    const sql = getDb();
-    const userId = c.get("userId");
-    const projectId = c.req.param("id");
+    try {
+      const sql = getDb();
+      const userId = c.get("userId");
+      const projectId = c.req.param("id");
 
-    const projects =
-      await sql`SELECT id, name, created_at FROM mprojects_projects WHERE user_id = ${userId} AND project_id = ${projectId} LIMIT 1`;
-    if (projects.length === 0) {
-      return c.json({ error: "Projet non trouvé." }, 404);
+      // Plus aucun compteur inventé : seules les colonnes réellement écrites
+      // par l'API sont agrégées. Un `requests_count` ou un uptime fabriqués
+      // induisaient l'utilisateur en erreur.
+      const projects = await sql`
+        SELECT project_id, name, description, is_public, created_at, updated_at,
+               GREATEST(0, FLOOR(EXTRACT(EPOCH FROM (NOW() - created_at)) / 86400))::int AS age_days
+        FROM mprojects_projects
+        WHERE user_id = ${userId} AND project_id = ${projectId}
+        LIMIT 1
+      `;
+      if (projects.length === 0) {
+        return c.json({ error: "Projet non trouvé." }, 404);
+      }
+
+      const project = projects[0];
+      return c.json({
+        age_days: Number(project.age_days ?? 0),
+        created_at: project.created_at,
+        description: project.description,
+        is_public: Boolean(project.is_public),
+        name: project.name,
+        project_id: project.project_id ?? projectId,
+        updated_at: project.updated_at,
+      });
+    } catch (err) {
+      console.error("Project stats error:", err);
+      return c.json(
+        { error: "Erreur serveur lors de la lecture des statistiques." },
+        500
+      );
     }
-
-    return c.json({
-      active_deployments: 1,
-      name: projects[0].name,
-      project_id: projectId,
-      requests_count: Math.floor(Math.random() * 500) + 12,
-      status: "healthy",
-      uptime_percentage: 99.98,
-    });
   });
 }

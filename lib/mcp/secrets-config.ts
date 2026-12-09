@@ -1,7 +1,12 @@
 import "server-only";
 
-import { getMcpServerSecrets } from "@/lib/db/queries";
-import { decrypt } from "./encryption";
+import { getMcpServerSecrets, upsertMcpServerSecret } from "@/lib/db/queries";
+import {
+  decrypt,
+  encrypt,
+  mcpSecretContext,
+  needsReencrypt,
+} from "./encryption";
 
 // Injection des secrets MCP au moment de l'appel.
 //
@@ -64,12 +69,13 @@ export async function loadMcpSecretDescriptors(params: {
   // de secrets : la propager oblige l'appelant à fail-closed plutôt que de
   // découvrir/appeler un serveur sans son credential.
   const rows = await getMcpServerSecrets(params);
+  const context = mcpSecretContext(params);
   const descriptors: McpSecretDescriptor[] = [];
   for (const row of rows) {
     if (!isSecretKind(row.kind)) {
       continue;
     }
-    const value = decrypt(row.encryptedValue);
+    const value = decrypt(row.encryptedValue, context);
     if (
       !value ||
       typeof row.key !== "string" ||
@@ -79,6 +85,22 @@ export async function loadMcpSecretDescriptors(params: {
       continue;
     }
     descriptors.push({ key: row.key, kind: row.kind, value });
+
+    // Ré-encodage progressif : une valeur encore au format hérité (`mai1.`,
+    // sans AAD) ou chiffrée avec une clé devenue précédente est réécrite en
+    // `v2.` pour SON contexte. Best-effort : une écriture qui échoue ne prive
+    // pas l'appel en cours de son secret.
+    if (needsReencrypt(row.encryptedValue)) {
+      await upsertMcpServerSecret({
+        encryptedValue: encrypt(value, context),
+        key: row.key,
+        kind: row.kind,
+        serverId: params.serverId,
+        userId: params.userId,
+      }).catch((error) => {
+        console.error("Ré-encodage d'un secret MCP impossible :", error);
+      });
+    }
   }
   return descriptors;
 }

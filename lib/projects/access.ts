@@ -1,6 +1,7 @@
 import "server-only";
 
 import { type SQL, sql } from "drizzle-orm";
+import { resolveReadIdentityVariants } from "@/lib/auth/identity-scope";
 import {
   canManageInvites,
   canManageMembers,
@@ -26,60 +27,10 @@ export type ProjectAccess = {
   role: ProjectRole;
 };
 
-// Identité canonique : les champs userId historiques du dépôt mélangent
-// users.id, email et username (cf. chatOwnerMatches, getPersistedTier). La
-// table users fait foi : on résout les variantes (id + email + username) une
-// seule fois, puis on filtre les tables de collaboration sur ces variantes.
-// SQL natif paramétré (client.unsafe) : le paramètre ne peut pas altérer la
-// requête, mêmes garanties que les tags template drizzle.
-const IDENTITY_LOOKUP_SQL = `
-  SELECT id::text AS id, email, username
-  FROM users
-  WHERE id::text = $1::text
-     OR (email IS NOT NULL AND LOWER(email) = LOWER($1::text))
-     OR (username IS NOT NULL AND LOWER(username) = LOWER($1::text))
-  ORDER BY (id::text = $1::text) DESC
-  LIMIT 1
-`;
-
-async function resolveUserIdentityVariants(params: {
-  userEmail?: string | null;
-  userId: string;
-}): Promise<string[]> {
-  const variants = new Set<string>();
-  if (params.userId) {
-    variants.add(params.userId);
-  }
-  if (params.userEmail) {
-    variants.add(params.userEmail);
-  }
-  try {
-    const { dbReady, getRawClient } = await import("@/lib/db/queries");
-    await dbReady();
-    const client = getRawClient();
-    if (client) {
-      const rows = (await client.unsafe(IDENTITY_LOOKUP_SQL, [
-        params.userId,
-      ])) as Array<{
-        email: string | null;
-        id: string | null;
-        username: string | null;
-      }>;
-      const row = rows[0];
-      if (row) {
-        for (const value of [row.id, row.email, row.username]) {
-          if (value) {
-            variants.add(value);
-          }
-        }
-      }
-    }
-  } catch {
-    // Table users indisponible (tests, environnement dégradé) : les variantes
-    // littérales fournies suffisent — la garde stricte est conservée.
-  }
-  return Array.from(variants).filter(Boolean);
-}
+// Identité canonique : la résolution (et la tolérance legacy, gated par
+// CHAT_OWNER_LEGACY_MATCH) vit dans `lib/auth/identity-scope.ts`. Ici on ne
+// conserve que la construction des conditions SQL.
+const resolveUserIdentityVariants = resolveReadIdentityVariants;
 
 // Les variantes d'identité sont transmises sous forme de paramètres liés
 // (placeholders Drizzle $1, $2...) dans un ARRAY text[] comparé avec ANY().
@@ -118,7 +69,7 @@ export async function getProjectAccess(params: {
     return null;
   }
   const variants = await resolveUserIdentityVariants({
-    userEmail: params.userEmail,
+    email: params.userEmail,
     userId: params.userId,
   });
   if (variants.length === 0) {
@@ -204,7 +155,7 @@ export async function getAccessibleProjectIds(params: {
   userId: string;
 }): Promise<string[]> {
   const variants = await resolveUserIdentityVariants({
-    userEmail: params.userEmail,
+    email: params.userEmail,
     userId: params.userId,
   });
   if (variants.length === 0) {

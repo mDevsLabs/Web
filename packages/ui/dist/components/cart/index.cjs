@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(cart_exports, require("./cart-timeline.cjs"), module.exports);
 __reExport(cart_exports, require("./cart-stats.cjs"), module.exports);
 __reExport(cart_exports, require("./cart-empty-state.cjs"), module.exports);
 __reExport(cart_exports, require("./cart-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./cart-overview.cjs"),
-  ...require("./cart-card.cjs"),
-  ...require("./cart-list.cjs"),
-  ...require("./cart-table.cjs"),
-  ...require("./cart-form.cjs"),
-  ...require("./cart-filters.cjs"),
-  ...require("./cart-timeline.cjs"),
-  ...require("./cart-stats.cjs"),
-  ...require("./cart-empty-state.cjs"),
-  ...require("./cart-settings.cjs")
-});

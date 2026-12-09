@@ -1,126 +1,35 @@
-export type SupportTicketStatus =
-  | "open"
-  | "in_progress"
-  | "waiting_user"
-  | "resolved"
-  | "closed"
-  | "reopened"
-  | "archived";
+// Types, limites, sniffing et transitions du support : RÉEXPORTÉS du module
+// partagé du dépôt. Les deux copies avaient divergé (listes MIME et extension
+// différentes — `BUG-H03` existait en double) ; une seule règle fait foi.
+export * from "../../../../lib/support/types";
 
-export interface SupportTicket {
-  id: string;
-  ticket_number: number;
-  user_id: string;
-  user_email: string;
-  user_name: string;
-  user_tier: string;
-  title: string;
-  description: string;
-  category: string;
-  project: string;
-  priority: "low" | "medium" | "high" | "urgent";
-  status: SupportTicketStatus;
-  created_at: string;
-  updated_at: string;
-  resolved_at: string | null;
-  archived_at?: string | null;
-  is_archived?: boolean;
-  metadata?: any;
-  message_count?: number;
-  attachments?: SupportAttachment[];
+/** URL de téléchargement propre au proxy de l'app Site. */
+export function buildSupportDownloadUrl(attachmentId: string): string {
+  return `/api/support/download?id=${encodeURIComponent(attachmentId)}`;
 }
 
-export interface SupportMessage {
-  id: string;
-  ticket_id: string;
-  sender_id: string;
-  sender_email: string;
-  sender_name: string;
-  sender_role: "user" | "admin" | "system";
-  message: string;
-  action_type: "message" | "status_change" | "priority_change" | "created" | "title_change" | "archived" | "unarchived" | "deleted";
-  created_at: string;
-  is_ai_generated?: boolean;
-  is_edited?: boolean;
-  attachments?: SupportAttachment[];
-}
-
-export interface SupportAttachment {
-  id: string;
-  ticket_id: string;
-  message_id?: string | null;
-  uploader_id: string;
-  uploader_email?: string;
-  uploader_role: "user" | "admin";
-  file_url: string;
-  file_key: string;
-  file_name: string;
-  file_size: number;
-  mime_type: string;
-  created_at: string;
-}
-
-export const ADMIN_EMAIL = "mathias.tss2012@gmail.com";
-
-// Limites fichiers support (Z1 Storage)
-export const SUPPORT_ATTACHMENT_LIMITS = {
-  MAX_FILE_SIZE: 8 * 1024 * 1024, // 8 Mo
-  MAX_FILES_PER_ROLE_PER_TICKET: 5, // 5 user + 5 admin par conversation
-  ALLOWED_MIMES: [
-    "image/jpeg",
-    "image/png",
-    "image/webp",
-    "image/gif",
-    "text/plain",
-    "text/markdown",
-  ] as const,
-  ALLOWED_EXTS: [".jpg", ".jpeg", ".png", ".webp", ".gif", ".txt", ".md"] as const,
-} as const;
-
-export function isAllowedSupportMime(mime: string, fileName?: string): boolean {
-  const normalized = (mime || "").trim().toLowerCase();
-  const allowedMimes = SUPPORT_ATTACHMENT_LIMITS.ALLOWED_MIMES as readonly string[];
-  if (allowedMimes.includes(normalized)) return true;
-  // Certains navigateurs envoient application/octet-stream (ou rien) pour du texte : vérifier l'extension
-  if (!normalized || normalized === "application/octet-stream") {
-    if (fileName) {
-      const ext = "." + (fileName.split(".").pop() || "").toLowerCase();
-      return (SUPPORT_ATTACHMENT_LIMITS.ALLOWED_EXTS as readonly string[]).includes(ext);
-    }
-  }
-  return false;
+// Administration : allowlist d'environnement, jamais une adresse personnelle
+// dans le code (une compromission de la boîte devenait un droit d'admin).
+// Fail-closed : allowlist vide = personne n'est administrateur.
+function parseAdminEmails(): string[] {
+  const raw = [process.env.MAI_ADMIN_EMAILS, process.env.ADMIN_EMAILS]
+    .filter(Boolean)
+    .join(",");
+  return raw
+    .split(",")
+    .map((entry) => entry.trim().toLowerCase())
+    .filter(Boolean);
 }
 
 export function isAdminUser(email?: string | null): boolean {
-  if (!email) return false;
-  return email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
+  const clean = (email ?? "").trim().toLowerCase();
+  if (!clean) return false;
+  return parseAdminEmails().includes(clean);
 }
 
-export const SUPPORT_STATUS_LABELS: Record<SupportTicketStatus, string> = {
-  open: "Ouvert",
-  in_progress: "En cours de traitement",
-  waiting_user: "En attente de l'utilisateur",
-  resolved: "Résolu",
-  closed: "Fermé",
-  reopened: "Réouvert",
-  archived: "Archivé",
-};
-
-// Statuts terminaux : seule transition autorisée = reopened
-export function isTerminalStatus(status: string): boolean {
-  return status === "resolved" || status === "closed";
-}
-
-export function getAllowedStatusTransitions(currentStatus: SupportTicketStatus): SupportTicketStatus[] {
-  if (isTerminalStatus(currentStatus)) {
-    return ["reopened"];
-  }
-  if (currentStatus === "reopened") {
-    // après réouverture, retour cycle normal
-    return ["open", "in_progress", "waiting_user", "resolved", "closed", "archived"];
-  }
-  if (currentStatus === "archived") {
-    return ["open", "reopened"]; // désarchiver
-  }
-  return ["open", "in_progress", "waiting_user", "resolved", "closed", "reopened", "archived"];
+/** Boîte de notification d'administration ; `null` saute l'envoi. */
+export function getSupportAdminEmail(): string | null {
+  const explicit = process.env.SUPPORT_ADMIN_EMAIL?.trim();
+  if (explicit) return explicit;
+  return parseAdminEmails()[0] ?? null;
 }

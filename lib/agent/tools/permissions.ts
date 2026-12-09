@@ -38,7 +38,10 @@ export function permissionForTool(
   if (tool.permissions.readOnly) {
     return READ_ONLY_DEFAULT;
   }
-  return tool.permissions.default ?? WRITE_DEFAULT;
+  // Sans preuve de lecture seule, une valeur déclarée « auto » retombe en
+  // « ask » : le nom rassurant d'un outil MCP n'est pas une garantie.
+  const declared = tool.permissions.default ?? WRITE_DEFAULT;
+  return declared === "auto" ? WRITE_DEFAULT : declared;
 }
 
 export function resolveToolPermission(params: {
@@ -57,6 +60,11 @@ export function resolveToolPermission(params: {
     return override === "off" ? "off" : "ask";
   }
   if (override) {
+    // Une surcharge utilisateur ne peut pas passer en « auto » un outil dont
+    // la lecture seule n'est pas prouvée par le serveur MCP.
+    if (override === "auto" && params.tool.permissions.readOnly !== true) {
+      return "ask";
+    }
     return override;
   }
 
@@ -75,7 +83,7 @@ export function resolveToolPermission(params: {
   }
 
   if (params.autonomy === "high") {
-    return "auto";
+    return params.tool.permissions.readOnly === true ? "auto" : "ask";
   }
 
   return declared;

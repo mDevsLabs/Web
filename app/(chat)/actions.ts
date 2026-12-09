@@ -11,7 +11,7 @@ import {
   buildFallbackTitleFromUserText,
   generateConversationTitleWithModel,
 } from "@/lib/ai/title-generator";
-import { isChatUnlockedForUser } from "@/lib/chat/security";
+import { assertChatUnlocked, isChatUnlockedForUser } from "@/lib/chat/security";
 import {
   deleteMessagesByChatIdAfterTimestamp,
   getChatById,
@@ -114,6 +114,12 @@ export async function deleteTrailingMessages({ id }: { id: string }) {
   ) {
     throw new ChatbotError("unauthorized:chat");
   }
+
+  // Supprimer les messages d'une conversation verrouillée est une mutation de
+  // son contenu : elle exige le déverrouillage PIN, comme le changement de
+  // visibilité. Sans cela, un navigateur laissé ouvert vidait l'historique
+  // protégé sans connaître le code.
+  await assertChatUnlocked({ chatId: message.chatId, userId: session.user.id });
 
   await deleteMessagesByChatIdAfterTimestamp({
     chatId: message.chatId,

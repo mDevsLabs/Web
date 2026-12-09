@@ -1,6 +1,6 @@
 "use client";
 
-import { FileTextIcon, PlusIcon } from "@mdevs/icons";
+import { ClockIcon, FileTextIcon, PlusIcon } from "@mdevs/icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -114,15 +114,25 @@ export function ProjectPages({ projectId }: { projectId: string }) {
         <ul className="flex flex-col gap-2">
           {data?.pages.map((page) => (
             <li
-              className="flex items-center justify-between gap-2"
+              className="flex items-start justify-between gap-3"
               key={page.id}
             >
               <Link
-                className="truncate text-sm hover:underline"
+                className="min-w-0 flex-1 text-sm hover:underline"
                 href={`/pages/${page.id}`}
               >
-                {page.title}
-                {page.canEdit ? "" : " · lecture seule"}
+                <span className="block truncate font-medium">
+                  {page.title}
+                  {page.canEdit ? "" : " · lecture seule"}
+                </span>
+                <span className="mt-0.5 block truncate text-xs text-muted-foreground">
+                  {page.excerpt || "Page vide"}
+                </span>
+                <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                  <ClockIcon className="size-3" />
+                  {(page.wordCount ?? 0).toLocaleString("fr-FR")} mots ·{" "}
+                  {new Date(page.updatedAt).toLocaleDateString("fr-FR")}
+                </span>
               </Link>
               {page.canDetach ? (
                 <button

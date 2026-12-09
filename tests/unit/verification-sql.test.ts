@@ -36,15 +36,30 @@ function assertNoRawDateParam() {
 
 describe("verification : pas d'instance Date brute dans getRawClient()", () => {
   beforeEach(() => {
+    process.env.OTP_HMAC_SECRET = "otp-test-secret-at-least-32-bytes!";
     recordedParams.length = 0;
     nextRows = [];
   });
 
-  it("generateVerificationCode sérialise expires_at en chaîne ISO", async () => {
+  it("generateVerificationCode stocke une empreinte, jamais le code", async () => {
     const code = await generateVerificationCode("a@b.fr", "login");
     expect(code).toMatch(/^\d{6}$/);
     expect(recordedParams.length).toBe(1);
     assertNoRawDateParam();
+    // Le code en clair ne doit apparaître dans AUCUN paramètre SQL : un dump
+    // de base exposait tous les OTP actifs.
+    const stored = String(recordedParams[0][2]);
+    expect(stored).not.toBe(code);
+    expect(stored).toMatch(/^[a-f0-9]{64}$/);
+  });
+
+  it("verifyVerificationCode compare l'empreinte, jamais le code", async () => {
+    nextRows = [[], [{ attempts: 1 }]];
+    await verifyVerificationCode("a@b.fr", "123456", "login");
+    // Ordre du gabarit : email, empreinte, action, expiration.
+    const digest = String(recordedParams[0][1]);
+    expect(digest).toMatch(/^[a-f0-9]{64}$/);
+    expect(digest).not.toBe("123456");
   });
 
   it("regenerateVerificationCode sérialise expires_at en chaîne ISO", async () => {

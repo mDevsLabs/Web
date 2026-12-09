@@ -1,10 +1,8 @@
-// @ts-nocheck
 // ---------------------------------------------------------------------------
 // PORTAGE HÔTE — copie fidèle de auth-revocation.ts (backend Val Town).
 // Transformations : imports .ts sans extension, npm:hono -> hono,
 // Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// Ce module est désormais entièrement vérifié par TypeScript.
 // ---------------------------------------------------------------------------
 /**
  * Décision de révocation d'un JWT, partagée par le backend Val Town.
@@ -30,6 +28,22 @@ export class AuthAuthorityUnavailableError extends Error {
   constructor(message = "État d'authentification indisponible.") {
     super(message);
     this.name = "AuthAuthorityUnavailableError";
+  }
+}
+
+/**
+ * Le compte porté par le jeton n'existe plus : refus définitif (401).
+ *
+ * `verifyToken` laissait passer un `sub` orphelin : un compte supprimé gardait
+ * l'accès aux routes cloud, au temps réel et à la demande de suppression
+ * jusqu'à l'expiration du jeton.
+ */
+export class AccountNotFoundError extends Error {
+  readonly code = "account_not_found";
+
+  constructor(message = "Compte introuvable.") {
+    super(message);
+    this.name = "AccountNotFoundError";
   }
 }
 

@@ -1,10 +1,8 @@
-// @ts-nocheck
 // ---------------------------------------------------------------------------
 // PORTAGE HÔTE — copie fidèle de web-search-limits.ts (backend Val Town).
 // Transformations : imports .ts sans extension, npm:hono -> hono,
 // Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// Ce module est désormais entièrement vérifié par TypeScript.
 // ---------------------------------------------------------------------------
 /**
  * Bornes de la recherche Web publique, partagées par le backend Val Town et

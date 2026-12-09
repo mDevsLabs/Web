@@ -10,6 +10,7 @@ import { AGENT_COLORS, AGENT_ICONS } from "@/components/agents/agent-presets";
 import { ColorPicker } from "@/components/common/color-picker";
 import { UpgradeDialog } from "@/components/common/upgrade-dialog";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
@@ -27,6 +28,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { useTier } from "@/hooks/use-tier";
 import { TOOL_IDS, TOOLS_META } from "@/lib/ai/tools/config";
@@ -326,17 +328,20 @@ export function ConfigurationSection() {
                     </p>
                   )}
                 </div>
-                <label
-                  className="flex cursor-pointer items-center gap-1.5 text-[11px] text-muted-foreground"
-                  title={command.enabled ? "Désactiver" : "Activer"}
-                >
-                  <input
+                <div className="flex items-center gap-2 shrink-0">
+                  <Switch
                     checked={command.enabled}
-                    onChange={() => handleToggleEnabled(command)}
-                    type="checkbox"
+                    id={`config-cmd-enabled-${command.id}`}
+                    onCheckedChange={() => handleToggleEnabled(command)}
                   />
-                  {command.enabled ? "Active" : "Inactive"}
-                </label>
+                  <Label
+                    className="cursor-pointer text-[11px] font-normal text-muted-foreground"
+                    htmlFor={`config-cmd-enabled-${command.id}`}
+                    title={command.enabled ? "Désactiver" : "Activer"}
+                  >
+                    {command.enabled ? "Active" : "Inactive"}
+                  </Label>
+                </div>
                 <Button
                   onClick={() => openEdit(command)}
                   size="sm"
@@ -622,15 +627,13 @@ export function ConfigurationSection() {
                 ) : (
                   <div className="flex flex-col gap-1.5 max-h-40 overflow-y-auto rounded-xl border border-border/40 p-2">
                     {mcpServers.map((server) => (
-                      <label
-                        className="flex items-center gap-2 text-sm"
-                        key={server.id}
-                      >
-                        <input
+                      <div className="flex items-center gap-2" key={server.id}>
+                        <Checkbox
                           checked={selectedMcpServers.has(server.id)}
-                          onChange={(e) => {
+                          id={`config-mcp-${server.id}`}
+                          onCheckedChange={(checked) => {
                             const next = new Set(selectedMcpServers);
-                            if (e.target.checked) {
+                            if (checked === true) {
                               next.add(server.id);
                             } else {
                               next.delete(server.id);
@@ -642,10 +645,14 @@ export function ConfigurationSection() {
                               },
                             });
                           }}
-                          type="checkbox"
                         />
-                        {server.name}
-                      </label>
+                        <Label
+                          className="text-sm font-normal cursor-pointer"
+                          htmlFor={`config-mcp-${server.id}`}
+                        >
+                          {server.name}
+                        </Label>
+                      </div>
                     ))}
                   </div>
                 )}
@@ -659,12 +666,13 @@ export function ConfigurationSection() {
                 </Label>
                 <div className="grid grid-cols-2 gap-1.5 max-h-40 overflow-y-auto rounded-xl border border-border/40 p-2">
                   {TOOL_IDS.map((id) => (
-                    <label className="flex items-center gap-2 text-sm" key={id}>
-                      <input
+                    <div className="flex items-center gap-2" key={id}>
+                      <Checkbox
                         checked={selectedTools.has(id)}
-                        onChange={(e) => {
+                        id={`config-tool-${id}`}
+                        onCheckedChange={(checked) => {
                           const next = new Set(selectedTools);
-                          if (e.target.checked) {
+                          if (checked === true) {
                             next.add(id);
                           } else {
                             next.delete(id);
@@ -673,17 +681,22 @@ export function ConfigurationSection() {
                             payload: { ...form.payload, toolIds: [...next] },
                           });
                         }}
-                        type="checkbox"
                       />
-                      {TOOLS_META[id].label}
-                    </label>
+                      <Label
+                        className="text-sm font-normal cursor-pointer"
+                        htmlFor={`config-tool-${id}`}
+                      >
+                        {TOOLS_META[id].label}
+                      </Label>
+                    </div>
                   ))}
-                  <label className="flex items-center gap-2 text-sm">
-                    <input
+                  <div className="flex items-center gap-2">
+                    <Checkbox
                       checked={selectedTools.has("mcp")}
-                      onChange={(e) => {
+                      id="config-tool-mcp"
+                      onCheckedChange={(checked) => {
                         const next = new Set(selectedTools);
-                        if (e.target.checked) {
+                        if (checked === true) {
                           next.add("mcp");
                         } else {
                           next.delete("mcp");
@@ -692,10 +705,14 @@ export function ConfigurationSection() {
                           payload: { ...form.payload, toolIds: [...next] },
                         });
                       }}
-                      type="checkbox"
                     />
-                    Outils MCP
-                  </label>
+                    <Label
+                      className="text-sm font-normal cursor-pointer"
+                      htmlFor="config-tool-mcp"
+                    >
+                      Outils MCP
+                    </Label>
+                  </div>
                 </div>
               </div>
             )}

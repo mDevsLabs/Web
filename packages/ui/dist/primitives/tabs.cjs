@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -25,13 +24,11 @@ __export(tabs_exports, {
 module.exports = __toCommonJS(tabs_exports);
 var import_jsx_runtime = require("react/jsx-runtime");
 var import_radix_ui = require("radix-ui");
-function Tabs({ items, label, defaultValue, ...props }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_radix_ui.Tabs.Root, { defaultValue: defaultValue ?? items[0]?.id, ...props, className: "md-tabs", children: [
+var import_utils = require("../internal/utils.cjs");
+function Tabs({ items, label, defaultValue, className, ...props }) {
+  const resolvedDefault = props.value === void 0 ? defaultValue ?? items[0]?.id : void 0;
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_radix_ui.Tabs.Root, { defaultValue: resolvedDefault, ...props, className: (0, import_utils.cx)("md-tabs", className), children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Tabs.List, { "aria-label": label, className: "md-tab-list", children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Tabs.Trigger, { value: item.id, disabled: item.disabled, className: "md-tab", children: item.label }, item.id)) }),
     items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Tabs.Content, { value: item.id, className: "md-tab-panel", children: item.content }, item.id))
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Tabs
-});

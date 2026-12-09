@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -29,7 +28,3 @@ function Heading({ level = 2, className, ...props }) {
   const Tag = `h${level}`;
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tag, { ...props, className: (0, import_utils.cx)("md-heading", className) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Heading
-});

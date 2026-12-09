@@ -1,8 +1,12 @@
 import "server-only";
 
-import { ipAddress } from "@vercel/functions";
 import { errorResponse } from "@/lib/api/error-response";
-import { type ApiRateLimitAction, checkApiRateLimit } from "@/lib/ratelimit";
+import { getClientIp } from "@/lib/net/client-ip";
+import {
+  type ApiRateLimitAction,
+  checkApiRateLimit,
+  RateLimitUnavailableError,
+} from "@/lib/ratelimit";
 
 /**
  * Limite une route API coûteuse et renvoie la réponse 429 si le budget est
@@ -17,11 +21,28 @@ export async function enforceApiRateLimit(params: {
   request: Request;
   userId?: string | null;
 }): Promise<Response | null> {
-  const result = await checkApiRateLimit({
-    action: params.action,
-    ip: ipAddress(params.request),
-    userId: params.userId ?? null,
-  });
+  let result: Awaited<ReturnType<typeof checkApiRateLimit>>;
+  try {
+    result = await checkApiRateLimit({
+      action: params.action,
+      // Une seule implémentation de l'extraction d'IP : `ipAddress()` de
+      // @vercel/functions lisait la première entrée de XFF et ignorait
+      // TRUSTED_PROXY_COUNT hors Vercel.
+      ip: getClientIp(params.request.headers),
+      userId: params.userId ?? null,
+    });
+  } catch (error) {
+    if (error instanceof RateLimitUnavailableError) {
+      // Fail-closed : une route coûteuse ne s'exécute pas sans compteur
+      // partagé, sinon le budget serait multiplié par le nombre d'instances.
+      return errorResponse("service_unavailable", {
+        headers: { "Retry-After": "60" },
+        message:
+          "Le service de limitation de débit est momentanément indisponible. Réessayez dans quelques minutes.",
+      });
+    }
+    throw error;
+  }
   if (result.allowed) {
     return null;
   }

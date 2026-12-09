@@ -28,25 +28,25 @@
       "id": "searchOpenAlexWorks",
       "label": "Rechercher des travaux",
       "description": "Travaux scientifiques OpenAlex avec auteurs et citations.",
-      "systemHint": "searchOpenAlexWorks (recherche des travaux scientifiques indexés par OpenAlex)"
+      "systemHint": "searchOpenAlexWorks (recherche des travaux indexés par OpenAlex ; utile pour une revue de littérature ou un DOI, pas pour un contenu full text. Paginer avec page si hasMore. Citer auteurs, année, titre et DOI)"
     },
     {
       "id": "getOpenAlexWork",
       "label": "Lire un travail",
       "description": "Fiche d’un travail OpenAlex à partir de W ou DOI.",
-      "systemHint": "getOpenAlexWork (lit une publication OpenAlex à partir de son identifiant ou DOI)"
+      "systemHint": "getOpenAlexWork (lit une publication par identifiant W ou DOI déjà connu ; ne pas l'utiliser pour chercher par mots-clés. Citer le DOI et la source)"
     },
     {
       "id": "searchOpenAlexAuthors",
       "label": "Rechercher des auteurs",
       "description": "Auteurs et institutions indexés par OpenAlex.",
-      "systemHint": "searchOpenAlexAuthors (recherche un auteur scientifique dans OpenAlex)"
+      "systemHint": "searchOpenAlexAuthors (trouve un auteur et ses institutions ; vérifier l'homonymie et l'ORCID avant d'attribuer des travaux. Paginer avec page)"
     },
     {
       "id": "getOpenAlexAuthor",
       "label": "Profil d’un auteur",
       "description": "Profil public d’un auteur OpenAlex.",
-      "systemHint": "getOpenAlexAuthor (lit le profil public d’un auteur OpenAlex)"
+      "systemHint": "getOpenAlexAuthor (lit un profil d'auteur par identifiant A ; les métriques de citations sont indicatives, pas une évaluation de qualité)"
     }
   ]
 }

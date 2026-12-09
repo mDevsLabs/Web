@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -32,7 +31,3 @@ function RetryPanel({ message, onRetry, pending = false, retryLabel = "R\xE9essa
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { role: "status", className: "md-sr-only", children: pending ? "Nouvelle tentative en cours." : "" })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  RetryPanel
-});

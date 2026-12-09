@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -35,7 +34,3 @@ function FormErrorSummary({ errors, heading = "Corrigez les champs suivants", cl
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { children: errors.map((error, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: `#${error.fieldId}`, children: error.message }) }, `${error.fieldId}-${index}`)) })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  FormErrorSummary
-});

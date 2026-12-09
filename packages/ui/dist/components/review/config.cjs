@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -23,7 +22,3 @@ __export(config_exports, {
 });
 module.exports = __toCommonJS(config_exports);
 const config = { "name": "Review", "label": "Avis", "description": "G\xE9rez vos avis depuis une interface claire.", "fields": [{ "key": "title", "label": "Titre", "kind": "text", "required": true }, { "key": "reviewer", "label": "Auteur", "kind": "text", "required": true }, { "key": "rating", "label": "Note", "kind": "number", "required": true }, { "key": "postedOn", "label": "Date", "kind": "date", "required": true }, { "key": "status", "label": "Statut", "kind": "status", "required": true, "options": ["pending", "published", "hidden"] }], "titleKey": "title", "settings": [{ "key": "notifyReview", "label": "Notifications : avis", "description": "Recevoir un signal lors des changements." }, { "key": "archiveReview", "label": "Archivage automatique", "description": "Archiver les \xE9l\xE9ments termin\xE9s de la section avis." }, { "key": "approveReview", "label": "Validation requise", "description": "Demander une validation avant publication ou activation." }] };
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  config
-});

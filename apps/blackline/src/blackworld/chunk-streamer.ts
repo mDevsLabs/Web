@@ -164,7 +164,7 @@ const DISTRICT_ESSENCES: Record<DistrictId, readonly TreeEssence[]> = {
   braise: ['cypress'],
   port_aigue: ['willow', 'cypress'],
   apex_chantier: ['birch'],
-  foret_est: ['oak', 'beech', 'birch', 'willow'],
+  foret_est: ['oak', 'beech', 'birch', 'willow', 'maple', 'giant_spruce'],
   montagnes_ouest: ['snow_pine'],
   lac_nord: ['willow', 'birch'],
   zoo_sud: ['oak', 'acacia', 'palm'],
@@ -1042,7 +1042,13 @@ export class BlackowlWorldRenderer {
               : getEssencePrototype(district, kind);
       const barkInst = new T.InstancedMesh(proto.barkGeometry, proto.barkMaterial, list.length);
       const leafInst = new T.InstancedMesh(proto.leavesGeometry, proto.leavesMaterial, list.length);
-      const lowPlant = kind === 'bush' || kind === 'fern' || kind === 'reed';
+      const lowPlant =
+        kind === 'bush' ||
+        kind === 'fern' ||
+        kind === 'reed' ||
+        kind === 'berry_bush' ||
+        kind === 'flowering_bush' ||
+        kind === 'mossy_stump';
       barkInst.castShadow = !lowPlant;
       barkInst.receiveShadow = true;
       leafInst.castShadow = !lowPlant;

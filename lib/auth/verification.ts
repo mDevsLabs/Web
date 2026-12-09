@@ -1,6 +1,10 @@
+// Codes de vérification OTP : la base ne contient JAMAIS le code en clair,
+// seulement son empreinte HMAC (email + action + code). Un dump de la base
+// n'expose donc aucun OTP actif.
 import "server-only";
 
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
+import { hashVerificationCode } from "./verification-code-hash";
 
 export const MAX_VERIFICATION_ATTEMPTS = 5;
 
@@ -35,7 +39,7 @@ export async function generateVerificationCode(
   const cleanEmail = email.trim().toLowerCase();
   await sql`
     INSERT INTO verification_codes (email, action, code, expires_at, attempts)
-    VALUES (${cleanEmail}, ${action}, ${code}, ${expiresAtIso}::timestamptz, 0)
+    VALUES (${cleanEmail}, ${action}, ${hashVerificationCode(cleanEmail, action, code)}, ${expiresAtIso}::timestamptz, 0)
     ON CONFLICT (email, action)
     DO UPDATE SET
       code = EXCLUDED.code,
@@ -89,7 +93,7 @@ export async function regenerateVerificationCode(
 
   const updated = await sql<{ email: string }[]>`
     UPDATE verification_codes
-    SET code = ${code}, expires_at = ${expiresAtIso}::timestamptz
+    SET code = ${hashVerificationCode(cleanEmail, action, code)}, expires_at = ${expiresAtIso}::timestamptz
     WHERE email = ${cleanEmail} AND action = ${action} AND attempts = ${attempts}
     RETURNING email
   `;
@@ -111,14 +115,15 @@ export async function verifyVerificationCode(
   if (!sql) throw new Error("Base de données indisponible.");
 
   const cleanEmail = email.trim().toLowerCase();
-  const normalizedCode = String(code).trim();
+  const codeDigest = hashVerificationCode(cleanEmail, action, code);
   const nowIso = new Date().toISOString();
 
-  // Consommation atomique si code valide et non expiré
+  // Consommation atomique : la comparaison porte sur l'EMPREINTE, et le
+  // `DELETE ... RETURNING` garantit qu'un code valide ne sert qu'une fois.
   const accepted = await sql<{ email: string }[]>`
     DELETE FROM verification_codes
     WHERE email = ${cleanEmail}
-      AND code = ${normalizedCode}
+      AND code = ${codeDigest}
       AND action = ${action}
       AND expires_at >= ${nowIso}::timestamptz
       AND attempts < ${MAX_VERIFICATION_ATTEMPTS}
@@ -135,7 +140,7 @@ export async function verifyVerificationCode(
     SET attempts = attempts + 1
     WHERE email = ${cleanEmail}
       AND action = ${action}
-      AND code != ${normalizedCode}
+      AND code != ${codeDigest}
       AND expires_at >= ${nowIso}::timestamptz
       AND attempts < ${MAX_VERIFICATION_ATTEMPTS}
     RETURNING attempts

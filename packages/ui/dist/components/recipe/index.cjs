@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(recipe_exports, require("./recipe-timeline.cjs"), module.exports);
 __reExport(recipe_exports, require("./recipe-stats.cjs"), module.exports);
 __reExport(recipe_exports, require("./recipe-empty-state.cjs"), module.exports);
 __reExport(recipe_exports, require("./recipe-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./recipe-overview.cjs"),
-  ...require("./recipe-card.cjs"),
-  ...require("./recipe-list.cjs"),
-  ...require("./recipe-table.cjs"),
-  ...require("./recipe-form.cjs"),
-  ...require("./recipe-filters.cjs"),
-  ...require("./recipe-timeline.cjs"),
-  ...require("./recipe-stats.cjs"),
-  ...require("./recipe-empty-state.cjs"),
-  ...require("./recipe-settings.cjs")
-});

@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -39,7 +38,3 @@ function MasterDetail({ items, selectedId, onSelectionChange, children, label, e
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", { "aria-label": "D\xE9tails de la s\xE9lection", "aria-live": "polite", children: selectedId ? children : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "md-muted", children: emptyMessage }) })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  MasterDetail
-});

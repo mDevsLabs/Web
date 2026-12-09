@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -23,7 +22,3 @@ __export(config_exports, {
 });
 module.exports = __toCommonJS(config_exports);
 const config = { "name": "Task", "label": "T\xE2ches", "description": "G\xE9rez vos t\xE2ches depuis une interface claire.", "fields": [{ "key": "title", "label": "Titre", "kind": "text", "required": true }, { "key": "assignee", "label": "Assign\xE9 \xE0", "kind": "text", "required": true }, { "key": "estimateHours", "label": "Estimation (h)", "kind": "number", "required": true }, { "key": "dueDate", "label": "\xC9ch\xE9ance", "kind": "date", "required": true }, { "key": "status", "label": "Statut", "kind": "status", "required": true, "options": ["todo", "in-progress", "done", "blocked"] }], "titleKey": "title", "settings": [{ "key": "notifyTask", "label": "Notifications : t\xE2ches", "description": "Recevoir un signal lors des changements." }, { "key": "archiveTask", "label": "Archivage automatique", "description": "Archiver les \xE9l\xE9ments termin\xE9s de la section t\xE2ches." }, { "key": "approveTask", "label": "Validation requise", "description": "Demander une validation avant publication ou activation." }] };
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  config
-});

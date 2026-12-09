@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   callbackUriFor,
   newNonce,
+  OAuthRedirectConfigError,
   openState,
   sanitizeReturnTo,
   sealState,
@@ -21,6 +22,9 @@ const ENV_KEYS = [
   "MCP_ENCRYPTION_PREVIOUS_KEYS",
   "MCP_ENCRYPTION_ALLOW_LEGACY_DERIVED_KEY",
   "MAI_OAUTH_REDIRECT_BASE_URL",
+  "APP_URL",
+  "NEXTAUTH_URL",
+  "NEXT_PUBLIC_APP_URL",
 ] as const;
 
 let saved: Record<string, string | undefined> = {};
@@ -157,17 +161,29 @@ describe("sanitizeReturnTo", () => {
 });
 
 describe("callbackUriFor", () => {
-  it("conserve l'origine et le basePath tels que reçus", () => {
+  it("l'override fait autorité : l'hôte de la requête est ignoré", () => {
+    process.env.MAI_OAUTH_REDIRECT_BASE_URL = "https://mai.example";
     expect(
       callbackUriFor({
         requestUrl:
-          "https://mai.example/demo/api/user-plugins/custom-1/connect",
+          "https://attaquant.exemple/demo/api/user-plugins/custom-1/connect",
       })
     ).toBe("https://mai.example/demo/api/user-plugins/custom-1/callback");
   });
 
-  it("suit le protocole réellement perçu derrière un proxy", () => {
-    for (const protocol of ["https", "https:", "https, http"]) {
+  it("refuse un hôte non déclaré (empoisonnement de `Host`)", () => {
+    process.env.APP_URL = "https://mai.example";
+    expect(() =>
+      callbackUriFor({
+        requestUrl:
+          "https://attaquant.exemple/api/user-plugins/custom-1/connect",
+      })
+    ).toThrow(OAuthRedirectConfigError);
+  });
+
+  it("accepte l'origine déclarée et suit le DERNIER maillon perçu du proxy", () => {
+    process.env.APP_URL = "http://127.0.0.1:3000";
+    for (const protocol of ["https", "https:", "http, https"]) {
       expect(
         callbackUriFor({
           protocol,
@@ -177,13 +193,14 @@ describe("callbackUriFor", () => {
     }
   });
 
-  it("se laisse forcer par MAI_OAUTH_REDIRECT_BASE_URL", () => {
-    process.env.MAI_OAUTH_REDIRECT_BASE_URL = "http://localhost:3000";
-    expect(
+  it("refuse un schéma non https hors boucle locale", () => {
+    process.env.APP_URL = "https://mai.example";
+    expect(() =>
       callbackUriFor({
+        protocol: "http",
         requestUrl: "https://mai.example/api/user-plugins/custom-1/connect",
       })
-    ).toBe("http://localhost:3000/api/user-plugins/custom-1/callback");
+    ).toThrow(OAuthRedirectConfigError);
   });
 
   it("ne fabrique pas une URI hors du flux", () => {

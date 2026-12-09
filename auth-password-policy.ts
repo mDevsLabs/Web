@@ -4,23 +4,33 @@
 // dans les deux runtimes (Deno côté Val Town, Node côté Next) et ne diverge
 // jamais entre les deux.
 //
-// POURQUOI : l'API Hono n'appliquait qu'un contrôle truthy sur `password` ;
-// un compte pouvait y être créé avec un mot de passe d'un caractère, alors que
-// le parcours Next exigeait déjà 6 caractères. Les deux étapes (`/register`
-// et `/verify-register`) appliquent désormais ce schéma, avant l'envoi de
-// l'OTP et à nouveau lors de la validation.
+// POURQUOI les deux bornes :
+// - Le minimum était de 6 caractères, ce qui laisse une clé de recherche
+//   triviale à un attaquant qui obtient un hash. Il passe à 8.
+// - bcrypt tronque silencieusement au-delà de 72 OCTETS UTF-8. La borne était
+//   mesurée en unités UTF-16 (`password.length`) : 30 emojis (4 octets chacun)
+//   passaient le contrôle alors que bcrypt n'en hachait qu'une partie — deux
+//   mots de passe différents devenaient interchangeables. La longueur est donc
+//   mesurée en octets encodés.
 
-/** Longueur minimale, alignée sur le parcours Next historique. */
-export const PASSWORD_MIN_LENGTH = 6;
+/** Longueur minimale, en caractères. */
+export const PASSWORD_MIN_LENGTH = 8;
 
 /**
- * Longueur maximale explicite.
+ * Borne supérieure bcrypt, en OCTETS UTF-8.
  *
- * bcrypt tronque silencieusement au-delà de 72 octets : accepter plus long
- * laisserait croire à l'utilisateur que ses caractères supplémentaires
- * comptent, alors qu'ils sont ignorés par le hachage.
+ * 72 octets est la limite d'entrée de bcrypt ; au-delà, le hachage ignore
+ * silencieusement le reste de la chaîne.
  */
-export const PASSWORD_MAX_LENGTH = 72;
+export const PASSWORD_MAX_BYTES = 72;
+
+/**
+ * Conservé pour les appelants historiques : la borne affichée est de 72, mais
+ * c'est bien la mesure en octets qui fait foi (`PASSWORD_MAX_BYTES`).
+ */
+export const PASSWORD_MAX_LENGTH = PASSWORD_MAX_BYTES;
+
+const UTF8_ENCODER = new TextEncoder();
 
 /**
  * Valide un mot de passe contre la politique commune.
@@ -35,8 +45,10 @@ export function checkPasswordPolicy(password: unknown): string | null {
   if (password.length < PASSWORD_MIN_LENGTH) {
     return `Le mot de passe doit contenir au moins ${PASSWORD_MIN_LENGTH} caractères.`;
   }
-  if (password.length > PASSWORD_MAX_LENGTH) {
-    return `Le mot de passe ne doit pas dépasser ${PASSWORD_MAX_LENGTH} caractères.`;
+  // bcrypt compte des OCTETS, pas des caractères : « 30 emojis » dépasse la
+  // limite alors que `password.length` vaut 60 (unités UTF-16).
+  if (UTF8_ENCODER.encode(password).length > PASSWORD_MAX_BYTES) {
+    return `Le mot de passe ne doit pas dépasser ${PASSWORD_MAX_BYTES} octets (les caractères accentués et les emojis comptent plusieurs octets).`;
   }
   return null;
 }

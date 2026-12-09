@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -23,7 +22,3 @@ __export(config_exports, {
 });
 module.exports = __toCommonJS(config_exports);
 const config = { "name": "Recipe", "label": "Recettes", "description": "G\xE9rez vos recettes depuis une interface claire.", "fields": [{ "key": "title", "label": "Titre", "kind": "text", "required": true }, { "key": "author", "label": "Auteur", "kind": "text", "required": true }, { "key": "prepMinutes", "label": "Pr\xE9paration (min)", "kind": "number", "required": true }, { "key": "servings", "label": "Portions", "kind": "number", "required": true }, { "key": "status", "label": "Statut", "kind": "status", "required": true, "options": ["draft", "published", "archived"] }], "titleKey": "title", "settings": [{ "key": "notifyRecipe", "label": "Notifications : recettes", "description": "Recevoir un signal lors des changements." }, { "key": "archiveRecipe", "label": "Archivage automatique", "description": "Archiver les \xE9l\xE9ments termin\xE9s de la section recettes." }, { "key": "approveRecipe", "label": "Validation requise", "description": "Demander une validation avant publication ou activation." }] };
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  config
-});

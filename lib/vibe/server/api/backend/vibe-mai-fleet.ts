@@ -22,6 +22,11 @@ import {
 } from "./config";
 import { assertDmRecipientAllowed } from "./vibe-dms-core";
 import { executeCreativeTool } from "./vibe-mai-creative";
+import {
+  canInteractWithPost,
+  canViewPost,
+  visibilityFilter,
+} from "./vibe-posts-core";
 import { executeWebSearch } from "./web";
 
 /**
@@ -326,6 +331,9 @@ export class MAIAgentFleet {
             JOIN users u ON u.id = p.author_id
             LEFT JOIN profiles pr ON pr.user_id = u.id
             WHERE p.content ILIKE ('%' || ${query} || '%')
+              AND COALESCE(p.status, 'published') = 'published'
+              AND (p.scheduled_at IS NULL OR p.scheduled_at <= NOW())
+              ${visibilityFilter(uid)}
             ORDER BY p.published_at DESC
             LIMIT ${limit}
           `;
@@ -524,7 +532,11 @@ export class MAIAgentFleet {
 
         case "analyze_trends": {
           const recent = await sql`
-            SELECT content FROM posts WHERE published_at > NOW() - INTERVAL '7 days' ORDER BY published_at DESC LIMIT 200
+            SELECT content FROM posts
+            WHERE visibility = 'public'
+              AND COALESCE(status, 'published') = 'published'
+              AND published_at > NOW() - INTERVAL '7 days'
+            ORDER BY published_at DESC LIMIT 200
           `;
           const tags: Record<string, number> = {};
           for (const r of recent) {
@@ -659,6 +671,9 @@ export class MAIAgentFleet {
             )
           ) {
             throw new Error("post_id UUID valide est requis.");
+          }
+          if (!(await canInteractWithPost(uid, String(post_id)))) {
+            throw new Error("Publication introuvable.");
           }
           const postRows =
             await sql`SELECT id, author_id FROM posts WHERE id = ${String(
@@ -963,6 +978,9 @@ export class MAIAgentFleet {
           ) {
             throw new Error("post_id UUID valide est requis.");
           }
+          if (!(await canInteractWithPost(uid, String(post_id)))) {
+            throw new Error("Publication introuvable.");
+          }
           const exists = await sql`SELECT id FROM posts WHERE id = ${String(
             post_id
           )}::uuid LIMIT 1`;
@@ -1005,6 +1023,9 @@ export class MAIAgentFleet {
             )
           ) {
             throw new Error("post_id UUID valide est requis.");
+          }
+          if (!(await canInteractWithPost(uid, String(post_id)))) {
+            throw new Error("Publication introuvable.");
           }
           const prow =
             await sql`SELECT id, author_id FROM posts WHERE id = ${String(
@@ -1076,6 +1097,9 @@ export class MAIAgentFleet {
           if (!safety.isSafe) {
             throw new Error(`Commentaire refusé par mAI: ${safety.flagReason}`);
           }
+          if (!(await canInteractWithPost(uid, String(post_id)))) {
+            throw new Error("Publication introuvable.");
+          }
           const prow =
             await sql`SELECT id, author_id FROM posts WHERE id = ${String(
               post_id
@@ -1118,6 +1142,9 @@ export class MAIAgentFleet {
             )
           ) {
             throw new Error("post_id UUID valide est requis.");
+          }
+          if (!(await canViewPost(uid, String(post_id)))) {
+            throw new Error("Publication introuvable.");
           }
           const rows = await sql`
             SELECT p.id, p.content, p.likes_count, p.reposts_count, p.replies_count,
@@ -1754,7 +1781,7 @@ export class MAIAgentFleet {
               FROM posts WHERE author_id = ${uid} AND published_at >= ${sinceIso}::timestamptz
               ORDER BY published_at DESC LIMIT 500
             `,
-            sql`SELECT content FROM posts WHERE published_at > NOW() - INTERVAL '7 days' ORDER BY published_at DESC LIMIT 200`,
+            sql`SELECT content FROM posts WHERE visibility = 'public' AND COALESCE(status, 'published') = 'published' AND published_at > NOW() - INTERVAL '7 days' ORDER BY published_at DESC LIMIT 200`,
           ]);
           const tagStats: Record<
             string,

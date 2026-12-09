@@ -228,6 +228,7 @@ export function event(this:UI,type:string,data:Record<string,unknown>):void{
     if(Array.isArray(data.completedMissions))bw.completedMissions=data.completedMissions as string[];
     if(Array.isArray(data.completedSideMissions))bw.completedSideMissions=data.completedSideMissions as string[];
     if(data.missionGrades&&typeof data.missionGrades==='object')bw.missionGrades=data.missionGrades as Record<string,'bronze'|'silver'|'gold'>;
+    if(Array.isArray(data.claimedChapters))bw.claimedChapters=data.claimedChapters.filter((c):c is string=>typeof c==='string').slice(0,8);
     if(Number.isFinite(data.contractsCompleted))bw.contractsCompleted=Number(data.contractsCompleted);
     const bwGain=Math.max(0,Math.floor(Number(data.bw)||0));
     const xpGain=Math.max(0,Math.floor(Number(data.xp)||0));
@@ -237,6 +238,15 @@ export function event(this:UI,type:string,data:Record<string,unknown>):void{
     if(this.game)this.game.bwBalance=wallet(this.profile);
     this.banner(`MISSION RÉUSSIE · ${String(data.title)}${gradeLabel} (+${bwGain} BW · +${xpGain} XP)`,4600);
     if(typeof data.debrief==='string'&&data.debrief)this.notice(data.debrief);
+    if(data.chapter&&typeof data.chapter==='object'){
+      const chapter=data.chapter as Record<string,unknown>;
+      const number=Math.max(1,Math.floor(Number(chapter.chapterNumber)||0));
+      const chapterGrade=chapter.grade==='gold'?'OR':chapter.grade==='silver'?'ARGENT':'BRONZE';
+      const chapterBw=Math.max(0,Math.floor(Number(chapter.rewardBw)||0));
+      const chapterXp=Math.max(0,Math.floor(Number(chapter.rewardXp)||0));
+      this.banner(`CHAPITRE ${number} TERMINÉ · ${String(chapter.title)} · GRADE ${chapterGrade} (+${chapterBw} BW · +${chapterXp} XP)`,6500);
+      if(typeof chapter.debrief==='string'&&chapter.debrief)this.notice(String(chapter.debrief));
+    }
     bumpQuestsAndAchievements(this,'evenements_reussis',1);
     saveProfile(this.profile);
     return;

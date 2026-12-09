@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -23,7 +22,3 @@ __export(config_exports, {
 });
 module.exports = __toCommonJS(config_exports);
 const config = { "name": "Employee", "label": "Collaborateurs", "description": "G\xE9rez vos collaborateurs depuis une interface claire.", "fields": [{ "key": "name", "label": "Nom", "kind": "text", "required": true }, { "key": "email", "label": "E-mail", "kind": "email", "required": true }, { "key": "department", "label": "Service", "kind": "text", "required": true }, { "key": "joinedOn", "label": "Arriv\xE9e", "kind": "date", "required": true }, { "key": "status", "label": "Statut", "kind": "status", "required": true, "options": ["active", "on-leave", "inactive"] }], "titleKey": "name", "settings": [{ "key": "notifyEmployee", "label": "Notifications : collaborateurs", "description": "Recevoir un signal lors des changements." }, { "key": "archiveEmployee", "label": "Archivage automatique", "description": "Archiver les \xE9l\xE9ments termin\xE9s de la section collaborateurs." }, { "key": "approveEmployee", "label": "Validation requise", "description": "Demander une validation avant publication ou activation." }] };
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  config
-});

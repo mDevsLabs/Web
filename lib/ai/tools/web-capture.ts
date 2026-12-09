@@ -1,3 +1,12 @@
+/**
+ * Capture web — transfert externe documenté.
+ *
+ * Le HTML est téléchargé localement via `safeFetchText`. Seules les URL de
+ * capture (`image.thum.io`, `s0.wp.com`) reçoivent une donnée utilisateur : la
+ * page à capturer, PASSÉE PAR `redactUrlForThirdParty` (jetons, clés, codes et
+ * signatures retirés de la query string). Aucun en-tête d'authentification,
+ * aucun cookie et aucun corps de requête ne sont transmis à ces tiers.
+ */
 import { tool } from "ai";
 import { z } from "zod";
 import { safeFetchBuffer, safeFetchText } from "@/lib/web/safe-fetch";
@@ -44,11 +53,12 @@ function detectTechnologies(html: string): string[] {
   return techs;
 }
 
-// Capture d'écran via service externe gratuit sans clé, avec repli.
+// Capture d'écran via service externe gratuit sans clé, avec repli. Les deux
+// services reçoivent la MÊME URL expurgée, encodée dans le chemin.
 function buildScreenshotUrls(url: string): string[] {
   const encoded = encodeURIComponent(url);
   return [
-    `https://image.thum.io/get/width/1200/crop/900/${url}`,
+    `https://image.thum.io/get/width/1200/crop/900/${encoded}`,
     `https://s0.wp.com/mshots/v1/${encoded}?w=1200&h=900`,
   ];
 }
@@ -132,18 +142,22 @@ export const webCapture = tool({
         redactUrlForThirdParty(finalUrl)
       );
 
-      // Vérifie rapidement que le service de capture répond (fallback sinon)
+      // Aucun `fetch` nu : chaque service est interrogé par le client sûr
+      // (DNS épinglé, redirections revalidées, corps plafonné). Le premier
+      // échec bascule sur le repli, sans sonde HEAD séparée.
       let screenshotUrl = screenshotUrls[0];
-      try {
-        const probe = await fetch(screenshotUrl, {
-          method: "HEAD",
-          signal: AbortSignal.timeout(8000),
+      let screenshot: Awaited<ReturnType<typeof safeFetchBuffer>> | null = null;
+      for (const candidate of screenshotUrls) {
+        const attempt = await safeFetchBuffer(candidate, {
+          allowedContentTypes: ["image/"],
+          maxBytes: 2_000_000,
+          timeoutMs: 12_000,
         });
-        if (!probe.ok) {
-          screenshotUrl = screenshotUrls[1];
+        if (attempt.ok) {
+          screenshot = attempt;
+          screenshotUrl = candidate;
+          break;
         }
-      } catch {
-        screenshotUrl = screenshotUrls[1];
       }
 
       const result = {
@@ -162,17 +176,10 @@ export const webCapture = tool({
       // Modèles vision : l'image de capture est transmise au modèle.
       // Plafonnée (2 Mo) : une capture de 4 K en base64 représente plusieurs
       // mégaoctets qui seraient sinon ajoutés au contexte du modèle.
-      try {
-        const image = await safeFetchBuffer(screenshotUrl, {
-          allowedContentTypes: ["image/"],
-          maxBytes: 2_000_000,
-          timeoutMs: 12_000,
-        });
-        if (image.ok) {
-          (result as any).__screenshotBase64 =
-            `data:image/png;base64,${image.buffer.toString("base64")}`;
-        }
-      } catch {}
+      if (screenshot?.ok) {
+        (result as any).__screenshotBase64 =
+          `data:image/png;base64,${screenshot.buffer.toString("base64")}`;
+      }
 
       return result;
     } catch (err: any) {

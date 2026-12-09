@@ -1,4 +1,7 @@
-import { cheminSansBasePath } from "@/lib/security/proxy-policy";
+import {
+  cheminSansBasePath,
+  estCheminStatiquePublic,
+} from "@/lib/security/proxy-policy";
 
 /**
  * Préfixe fixe utilisé par Vercel BotID pour servir son script de vérification
@@ -47,10 +50,10 @@ export function estExempteLectureMaintenance(
     return true;
   }
 
-  return (
-    !normalise.startsWith("/api/") &&
-    /\.(?:png|jpg|jpeg|gif|webp|svg|ico|woff2?|ttf|eot)$/i.test(normalise)
-  );
+  // Un exemption par EXTENSION laissait `/chat/mon-id.png` traverser le proxy
+  // sans session, avant même la vérification de maintenance. Seuls les
+  // répertoires d'assets déclarés sont exemptés — jamais un chemin applicatif.
+  return estCheminStatiquePublic(normalise);
 }
 
 /**
@@ -62,12 +65,9 @@ export function estExempteDeMaintenance(
 ): boolean {
   const normalise = cheminSansBasePath(pathname, basePath);
 
-  // Fichiers statiques indispensables au rendu visuel
-  const isStatic =
-    !normalise.startsWith("/api/") &&
-    /\.(?:png|jpg|jpeg|gif|webp|svg|ico|woff2?|ttf|eot)$/i.test(normalise);
-
-  if (isStatic) {
+  // Fichiers statiques indispensables au rendu visuel : identifiés par leur
+  // répertoire de publication, jamais par l'extension du chemin.
+  if (estCheminStatiquePublic(normalise)) {
     return true;
   }
 

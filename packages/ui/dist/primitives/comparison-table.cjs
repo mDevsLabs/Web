@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 "use client";
 var __defProp = Object.defineProperty;
@@ -38,7 +37,3 @@ function ComparisonTable({ caption, columns, features, className, ...props }) {
     ] }, feature.id)) })
   ] }) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ComparisonTable
-});

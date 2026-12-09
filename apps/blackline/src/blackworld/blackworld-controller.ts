@@ -77,6 +77,7 @@ import {
   type BusMapMarker,
 } from './bus-controller.ts';
 import {
+  acceptAndLoadContractForTruck,
   acceptContract,
   cancelActiveContract,
   createLogisticsState,
@@ -746,14 +747,42 @@ export class BlackWorldController {
   }
 
   preloadWarehouseParcelsToTruck(): number {
-    const moved = preloadContractIntoTruck(this.logistics, 'truck-dock-1');
+    const truckId = this.trucks.activeTruckId ?? 'truck-dock-1';
+    const moved = preloadContractIntoTruck(this.logistics, truckId);
     if (moved > 0) {
       this.game.audio.tone(420, 0.1, 'triangle', 0.1);
       this.game.hooks.event('notice', {
-        text: `${moved} colis pré-chargé${moved > 1 ? 's' : ''} dans le camion BF-01 (Quai 01).`,
+        text: `${moved} colis pré-chargé${moved > 1 ? 's' : ''} dans le camion ${truckId === 'truck-dock-2' ? 'BF-02 (Quai 02)' : 'BF-01 (Quai 01)'}.`,
       });
     }
     return moved;
+  }
+
+  /**
+   * Sélection simplifiée 1-clic d'une tournée de livraison : accepte le contrat,
+   * charge automatiquement les colis dans la soute du camion actif et règle le GPS.
+   */
+  quickStartTruckDelivery(contractId: string): boolean {
+    const truckId = this.trucks.activeTruckId ?? 'truck-dock-1';
+    const res = acceptAndLoadContractForTruck(
+      this.logistics,
+      contractId,
+      truckId,
+      this.city.logisticsNetwork.destinations
+    );
+    if (!res) {
+      this.game.hooks.event('notice', { text: 'Terminez ou annulez votre tournée en cours avant d’en choisir une autre.' });
+      return false;
+    }
+    const first = res.contract.parcels[0];
+    if (first) {
+      this.setGpsTarget({ x: first.truckParkPose.x, z: first.truckParkPose.z });
+    }
+    this.game.audio.tone(520, 0.1, 'triangle', 0.11);
+    this.game.hooks.event('notice', {
+      text: `Tournée lancée : ${res.contract.title} · ${res.loadedCount} colis chargés · GPS actif vers ${first?.destinationName ?? 'destination'}.`,
+    });
+    return true;
   }
 
   getLogisticsOverview() {
@@ -1033,7 +1062,8 @@ export class BlackWorldController {
       saved?.contractsCompleted ?? 0,
       this.currentDistrict,
       saved?.completedSideMissions,
-      saved?.missionGrades
+      saved?.missionGrades,
+      saved?.claimedChapters
     );
     this.syncMissionBeacon();
 
@@ -1166,6 +1196,8 @@ export class BlackWorldController {
         completedSideMissions: [...this.missions.completedSideIds],
         missionGrades: { ...this.missions.missionGrades },
         contractsCompleted: this.missions.contractsCompleted,
+        claimedChapters: [...this.missions.claimedChapters],
+        chapter: outcome.chapter ?? null,
       });
       this.escortVipId = null;
       this.syncMissionBeacon();

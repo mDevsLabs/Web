@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { resolveAccount } from "@/lib/integrations/account";
@@ -41,6 +42,17 @@ export async function POST(
     return errorResponse("auth_required", {
       message: "Connectez-vous pour enregistrer un jeton.",
     });
+  }
+
+  // La validation du jeton appelle le fournisseur : même garde que les autres
+  // routes à requête sortante, avant toute lecture du secret.
+  const limited = await enforceApiRateLimit({
+    action: "integration_token",
+    request,
+    userId: auth.userId,
+  });
+  if (limited) {
+    return limited;
   }
 
   const { provider } = await params;
@@ -136,10 +148,10 @@ export async function POST(
       userId: auth.userId,
     });
 
-    console.info(
-      `[integration] guard=token provider=${descriptor.id} account=${identity.providerAccountId}`
-    );
-
+    // Aucune trace du jeton ni de ses métadonnées : le provider, la longueur
+    // ou un préfixe suffisent à distinguer un type de clé (live vs test) dans
+    // les journaux de la plateforme. L'état de la connexion est lisible dans
+    // la base et dans la fiche du connecteur, pas dans les logs.
     return NextResponse.json({
       accountLabel: identity.accountLabel,
       success: true,

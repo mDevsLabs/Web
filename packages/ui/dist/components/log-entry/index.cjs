@@ -1,4 +1,3 @@
-"use client";
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -27,17 +26,3 @@ __reExport(log_entry_exports, require("./log-entry-timeline.cjs"), module.export
 __reExport(log_entry_exports, require("./log-entry-stats.cjs"), module.exports);
 __reExport(log_entry_exports, require("./log-entry-empty-state.cjs"), module.exports);
 __reExport(log_entry_exports, require("./log-entry-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./log-entry-overview.cjs"),
-  ...require("./log-entry-card.cjs"),
-  ...require("./log-entry-list.cjs"),
-  ...require("./log-entry-table.cjs"),
-  ...require("./log-entry-form.cjs"),
-  ...require("./log-entry-filters.cjs"),
-  ...require("./log-entry-timeline.cjs"),
-  ...require("./log-entry-stats.cjs"),
-  ...require("./log-entry-empty-state.cjs"),
-  ...require("./log-entry-settings.cjs")
-});

@@ -1,4 +1,3 @@
-"use client";
 export * from "./primitives/index.js";
 export * from "./components/product/index.js";
 export * from "./components/order/index.js";
