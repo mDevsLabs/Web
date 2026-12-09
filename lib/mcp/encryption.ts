@@ -355,8 +355,7 @@ export function decryptWithLegacyContext(
     return "";
   }
   return (
-    decrypt(stored, context) ||
-    decrypt(stored, DEFAULT_ENCRYPTION_CONTEXT)
+    decrypt(stored, context) || decrypt(stored, DEFAULT_ENCRYPTION_CONTEXT)
   );
 }
 

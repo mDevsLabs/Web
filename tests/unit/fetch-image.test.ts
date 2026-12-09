@@ -50,9 +50,7 @@ function failedFetch(error: string, status?: number): SafeFetchFailure {
 
 /** Transport factice : aucune connexion réseau dans les tests unitaires. */
 function transport(result: SafeFetchBufferSuccess | SafeFetchFailure) {
-  return vi.fn(
-    async (_url: string, _options: SafeFetchOptions = {}) => result
-  );
+  return vi.fn(async (_url: string, _options: SafeFetchOptions = {}) => result);
 }
 
 describe("parseRemoteImageUrl (validation statique HTTPS)", () => {

@@ -120,7 +120,9 @@ export async function POST(
     );
     if (!lecture.ok) {
       return errorResponse(
-        lecture.reason === "too_large" ? "payload_too_large" : "invalid_request",
+        lecture.reason === "too_large"
+          ? "payload_too_large"
+          : "invalid_request",
         {
           message:
             lecture.reason === "too_large"

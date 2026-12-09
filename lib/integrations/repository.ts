@@ -73,14 +73,14 @@ export async function storeConnection(
     })
     .onConflictDoUpdate({
       set: {
-        accessToken: encrypt(params.accessToken),
+        accessToken: encrypt(params.accessToken, context),
         accountEmail: params.accountEmail,
         accountLabel: params.accountLabel,
         expiresAt: params.expiresAt,
         isPrimary: true,
         refreshToken: params.refreshToken
-        ? encrypt(params.refreshToken, context)
-        : null,
+          ? encrypt(params.refreshToken, context)
+          : null,
         revokedAt: null,
         scopes: params.scopes,
         updatedAt: now,
@@ -141,14 +141,22 @@ export async function listActiveConnections(params: {
 
 /** Le porteur en clair, ou `null` si la ligne n'est plus utilisable. */
 export function readAccessToken(row: IntegrationConnection): string | null {
-  return decrypt(row.accessToken) || null;
+  const context = integrationSecretContext({
+    provider: row.provider,
+    userId: row.userId,
+  });
+  return decryptWithLegacyContext(row.accessToken, context) || null;
 }
 
 export function readRefreshToken(row: IntegrationConnection): string | null {
   if (!row.refreshToken) {
     return null;
   }
-  return decrypt(row.refreshToken) || null;
+  const context = integrationSecretContext({
+    provider: row.provider,
+    userId: row.userId,
+  });
+  return decryptWithLegacyContext(row.refreshToken, context) || null;
 }
 
 /**
@@ -162,15 +170,39 @@ export async function persistRefreshedTokens(params: {
   connectionId: string;
   expectedAccessToken: string;
   expiresAt: Date | null;
+  provider?: IntegrationProviderId;
   refreshToken: string | null;
   scopes: string;
+  userId?: string;
 }): Promise<boolean> {
   const database = await getDb();
   const now = new Date();
+  let context: string | undefined;
+  if (params.provider && params.userId) {
+    context = integrationSecretContext({
+      provider: params.provider,
+      userId: params.userId,
+    });
+  } else {
+    const [existing] = await database
+      .select({
+        provider: integrationConnection.provider,
+        userId: integrationConnection.userId,
+      })
+      .from(integrationConnection)
+      .where(eq(integrationConnection.id, params.connectionId))
+      .limit(1);
+    if (existing) {
+      context = integrationSecretContext({
+        provider: existing.provider,
+        userId: existing.userId,
+      });
+    }
+  }
   const rows = await database
     .update(integrationConnection)
     .set({
-      accessToken: encrypt(params.accessToken),
+      accessToken: encrypt(params.accessToken, context),
       expiresAt: params.expiresAt,
       lastRefreshedAt: now,
       refreshToken: params.refreshToken

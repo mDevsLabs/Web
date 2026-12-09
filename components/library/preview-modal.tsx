@@ -75,24 +75,32 @@ export function PreviewModal({
         </DialogHeader>
 
         <div className="my-3 flex min-h-48 flex-col items-center justify-center overflow-hidden rounded-xl border border-border/40 bg-muted/30 p-4">
-          {previewFile && previewUrl && previewFile.mime_type.startsWith("image/") ? (
+          {previewFile &&
+          previewUrl &&
+          previewFile.mime_type.startsWith("image/") ? (
             <img
               alt={previewFile.original_name}
               className="max-h-80 w-auto rounded-lg object-contain shadow-sm"
               loading="lazy"
               src={previewUrl}
             />
-          ) : previewFile && previewUrl && previewFile.mime_type.startsWith("video/") ? (
+          ) : previewFile &&
+            previewUrl &&
+            previewFile.mime_type.startsWith("video/") ? (
             <video className="max-h-80 w-full rounded-lg" controls>
               <source src={previewUrl} type={previewFile.mime_type} />
               Votre navigateur ne prend pas en charge la lecture de vidéos.
             </video>
-          ) : previewFile && previewUrl && previewFile.mime_type.startsWith("audio/") ? (
+          ) : previewFile &&
+            previewUrl &&
+            previewFile.mime_type.startsWith("audio/") ? (
             <audio className="w-full" controls>
               <source src={previewUrl} type={previewFile.mime_type} />
               Votre navigateur ne prend pas en charge la lecture audio.
             </audio>
-          ) : previewFile && previewUrl && previewFile.mime_type === "application/pdf" ? (
+          ) : previewFile &&
+            previewUrl &&
+            previewFile.mime_type === "application/pdf" ? (
             // Un PDF est un document actif (JavaScript embarqué) : `sandbox=""`
             // le prive de scripts et d'origine, et `no-referrer` évite de
             // transmettre l'URL signée à un éventuel sous-chargement.

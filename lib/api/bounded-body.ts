@@ -17,7 +17,7 @@ export type BoundedBodyResult =
   | { ok: false; reason: "too_large" | "read_error" };
 
 export type BoundedBodyBytesResult =
-  | { ok: true; bytes: Uint8Array }
+  | { ok: true; bytes: Uint8Array<ArrayBuffer> }
   | { ok: false; reason: "too_large" | "read_error" };
 
 /**

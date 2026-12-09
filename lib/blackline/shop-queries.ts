@@ -138,10 +138,7 @@ function normaliserDelta(valeur: number | null | undefined): number {
   if (typeof valeur !== "number" || !Number.isFinite(valeur)) {
     return 0;
   }
-  return Math.min(
-    PASS_WALLET_MAX_DELTA_BW,
-    Math.max(0, Math.floor(valeur))
-  );
+  return Math.min(PASS_WALLET_MAX_DELTA_BW, Math.max(0, Math.floor(valeur)));
 }
 
 /** Même jour calendaire UTC — base du crédit « au plus une fois par jour ». */

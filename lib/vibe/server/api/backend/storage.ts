@@ -623,7 +623,7 @@ export function registerStorageRoutes(app: Hono) {
         return c.json({ error: "Image trop volumineuse (max 10 MB)." }, 413);
       }
       const parsedBody = await parseBoundedMultipart(c.req.raw, rawBytes);
-      const file = parsedBody?.avatar || parsedBody?.file;
+      const file = parsedBody?.get("avatar") || parsedBody?.get("file");
 
       if (!(file instanceof File) || file.size === 0) {
         return c.json({ error: "Fichier invalide ou non fourni." }, 400);
@@ -823,7 +823,7 @@ export function registerStorageRoutes(app: Hono) {
         }
       };
       try {
-        const reserved = await quotaSql<{ bytes_used: number | string }[]>`
+        const reserved = await quotaSql`
           INSERT INTO cloud_storage_usage (user_id, bytes_used, files_count, updated_at)
           SELECT ${userId}::text, ${file.size}::numeric, 1, NOW()
           WHERE ${file.size}::numeric <= ${quotaLimit}::numeric
@@ -1096,7 +1096,7 @@ export function registerStorageRoutes(app: Hono) {
         return c.json({ error: "Fichier trop volumineux (max 10 MB)." }, 413);
       }
       const parsedBody = await parseBoundedMultipart(c.req.raw, rawBytes);
-      const file = parsedBody?.file;
+      const file = parsedBody?.get("file");
       if (!(file instanceof File)) {
         return c.json({ error: "Fichier invalide ou non fourni." }, 400);
       }

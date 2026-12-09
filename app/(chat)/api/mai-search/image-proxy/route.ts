@@ -23,7 +23,8 @@ const SOURCE_IMAGE_HOSTS = new Set(["upload.wikimedia.org"]);
 
 function hostAutorise(hostname: string): boolean {
   return (
-    isAllowedImageHost(hostname) || SOURCE_IMAGE_HOSTS.has(hostname.toLowerCase())
+    isAllowedImageHost(hostname) ||
+    SOURCE_IMAGE_HOSTS.has(hostname.toLowerCase())
   );
 }
 

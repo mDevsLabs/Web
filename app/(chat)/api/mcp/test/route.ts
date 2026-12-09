@@ -148,7 +148,9 @@ export async function POST(request: Request) {
       ];
       if (
         parsed.authType !== "none" &&
-        !explicitValues.some((value) => typeof value === "string" && value.trim())
+        !explicitValues.some(
+          (value) => typeof value === "string" && value.trim()
+        )
       ) {
         return Response.json(
           {

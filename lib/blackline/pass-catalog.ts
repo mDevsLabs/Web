@@ -26,7 +26,7 @@ export const PASS_FINAL_TIER_BONUS_BW = 500;
  * `BlackworldWallet` reste modifié exclusivement par le serveur, dans la
  * transaction de claim : crédit borné, débit atomique, récompense.
  */
-export const PASS_WALLET_MAX_DELTA_BW = 2_000;
+export const PASS_WALLET_MAX_DELTA_BW = 2000;
 
 export type BlackworldPassRewardKind =
   | "bw"

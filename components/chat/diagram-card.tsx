@@ -104,15 +104,7 @@ export function sanitizeSvg(svg: string): string {
       "onmouseover",
       "onfocus",
     ],
-    FORBID_TAGS: [
-      "style",
-      "script",
-      "iframe",
-      "object",
-      "embed",
-      "form",
-      "a",
-    ],
+    FORBID_TAGS: ["style", "script", "iframe", "object", "embed", "form", "a"],
     USE_PROFILES: { svg: true },
   });
 }

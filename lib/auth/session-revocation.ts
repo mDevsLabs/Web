@@ -124,7 +124,9 @@ export async function revokeJtiInRedis(
   jti: string,
   options?: { ttlSeconds?: number }
 ): Promise<boolean> {
-  const clean = String(jti || "").trim().replace(/^jti:/, "");
+  const clean = String(jti || "")
+    .trim()
+    .replace(/^jti:/, "");
   if (!clean) return false;
   const redis = await getRedisClient();
   if (!redis) return false;

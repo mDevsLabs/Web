@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  isMaiSessionRevoked,
-  markMaiSessionRevoked,
-} from "@/lib/auth/session";
+import { isMaiSessionRevoked, markMaiSessionRevoked } from "@/lib/auth/session";
 
 describe("Révocations en mémoire — aucune éviction d'une entrée vivante (F-03)", () => {
   it("une révocation valide survit à plus de 500 nouvelles entrées", () => {

@@ -539,9 +539,7 @@ export async function reserveCloudUploadQuota(params: {
 }): Promise<StorageQuotaReservationResult> {
   const storage = await getUserCloudStorage(params.userId, params.userTier);
   const limit =
-    storage.bytes_limit > 0
-      ? storage.bytes_limit
-      : Number.MAX_SAFE_INTEGER;
+    storage.bytes_limit > 0 ? storage.bytes_limit : Number.MAX_SAFE_INTEGER;
   const bytes = Math.max(0, Math.trunc(params.bytes));
 
   await dbReady().catch(() => null);

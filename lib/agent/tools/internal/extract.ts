@@ -1,9 +1,9 @@
+import { csvCell } from "@/lib/export/formatters";
 import {
   DOCUMENT_MAX_BYTES,
   safeFetchBuffer,
   tokenOriginAllowlist,
 } from "@/lib/web/safe-fetch";
-import { csvCell } from "@/lib/export/formatters";
 import { checkDocumentShape } from "@/lib/web/zip-guard";
 
 // Extraction serveur de contenu, partagée par les outils Agent (read_file).
@@ -121,11 +121,7 @@ export function detectTablesInText(text: string): string[][][] {
 
 function toCsv(rows: string[][]): string {
   return rows
-    .map((row) =>
-      row
-        .map((cell) => csvCell(cell))
-        .join(",")
-    )
+    .map((row) => row.map((cell) => csvCell(cell)).join(","))
     .join("\n");
 }
 

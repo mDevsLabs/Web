@@ -61,7 +61,10 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
     // Le filtre `paths` du job `changes` contient légitimement `- "**"` : il
     // décrit des chemins, pas des branches. Seul le bloc de déclenchement doit
     // être inspecté.
-    const trigger = yaml.slice(yaml.indexOf("on:"), yaml.indexOf("permissions:"));
+    const trigger = yaml.slice(
+      yaml.indexOf("on:"),
+      yaml.indexOf("permissions:")
+    );
     expect(trigger).not.toMatch(/branches:\s*\n\s*-\s*["']?\*\*/);
     expect(trigger).toMatch(/branches:\s*\n\s*-\s*main\s*\n\s*-\s*canary/);
     expect(trigger).toMatch(/tags:\s*\n\s*-\s*["']?v\*["']?/);

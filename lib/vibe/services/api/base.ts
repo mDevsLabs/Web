@@ -362,19 +362,14 @@ export class ApiServiceCore {
     const method = (options.method || "GET").toUpperCase();
     const isReadRequest = method === "GET" || method === "HEAD";
 
-    let response: Response;
-    try {
-      response = await fetch(url, {
-        ...options,
-        credentials: "same-origin",
-        headers,
-      });
-    } catch (networkErr: any) {
-      // Plus d'accès direct de secours : `https://mai.val.run` est arrêté, et
-      // un repli localhost ne pourrait que remplacer une erreur claire par un
-      // échec réseau. Le relais `/api/vibe/**` est le seul chemin.
-      throw networkErr;
-    }
+    // Plus d'accès direct de secours : `https://mai.val.run` est arrêté, et
+    // un repli localhost ne pourrait que remplacer une erreur claire par un
+    // échec réseau. Le relais `/api/vibe/**` est le seul chemin.
+    const response = await fetch(url, {
+      ...options,
+      credentials: "same-origin",
+      headers,
+    });
 
     if (!response.ok) {
       const errJson = (await response.json().catch(() => ({}))) || {};

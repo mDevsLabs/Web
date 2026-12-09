@@ -158,7 +158,7 @@ export async function POST(request: Request) {
   // Seul un chemin interne est accepté — `javascript:`, `//evil.com` et une
   // URL absolue sont refusés à l'ÉCRITURE. Le rendu revalide de son côté.
   const safeLink = sanitizeNotificationLink(link);
-  if (link != null && link !== "" && !safeLink) {
+  if (link !== null && link !== undefined && link !== "" && !safeLink) {
     return errorResponse("invalid_request", {
       message: "Lien de notification invalide : un chemin interne est attendu.",
     });

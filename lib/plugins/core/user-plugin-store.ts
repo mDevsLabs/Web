@@ -7,6 +7,7 @@ import {
   getDb,
   updateMcpServer,
 } from "@/lib/db/queries";
+import { acquireUserScopeLock } from "@/lib/db/queries/advisory-lock";
 import {
   type McpServer,
   mcpServer,
@@ -14,7 +15,6 @@ import {
   userPlugin,
   userPluginSecret,
 } from "@/lib/db/schema";
-import { acquireUserScopeLock } from "@/lib/db/queries/advisory-lock";
 import { decrypt, encrypt, isEncryptionConfigured } from "@/lib/mcp/encryption";
 import { persistInlineMcpSecrets } from "@/lib/mcp/secrets-write";
 import { safeFetchText } from "@/lib/web/safe-fetch";
@@ -107,7 +107,9 @@ async function requireVault(needed: boolean) {
  * au rollback. Un `mcpServerId` déjà lié est renvoyé tel quel (idempotence de
  * `linkMcpServerAsPlugin`).
  */
-async function insertUserPluginWithinQuota(values: typeof userPlugin.$inferInsert) {
+async function insertUserPluginWithinQuota(
+  values: typeof userPlugin.$inferInsert
+) {
   const database = await getDb();
   return database.transaction(async (tx) => {
     await acquireUserScopeLock(tx, "plugins", values.userId);

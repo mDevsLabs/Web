@@ -112,14 +112,14 @@ function VibeAuthRedirect() {
 export interface VibeAppProps {
   /** Page résolue par l'App Router. */
   children: React.ReactNode;
+  /** Le cookie de session existe côté serveur (aucun jeton transmis). */
+  hasSession?: boolean;
   /**
    * Session pré-hydratée par le layout serveur (répliques de /v1/me,
    * /v1/settings, unread_count). `null`/absent : comportement historique,
    * l'AuthContext recharge tout via l'API.
    */
   initialSession?: VibeSessionHydration | null;
-  /** Le cookie de session existe côté serveur (aucun jeton transmis). */
-  hasSession?: boolean;
 }
 
 /**

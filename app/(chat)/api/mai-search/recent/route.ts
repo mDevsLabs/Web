@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
-import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import {
   clearSearchQueries,
   deleteSearchQuery,
@@ -11,6 +10,7 @@ import {
   patchSearchQuery,
   SEARCH_HISTORY_PAGE_SIZE,
 } from "@/lib/db/queries/search-history";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 /**
  * GET /api/mai-search/recent — historique du compte connecté.

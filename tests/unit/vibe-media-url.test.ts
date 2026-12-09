@@ -25,9 +25,9 @@ describe("Validation des URLs média Vibe (BUG-L03)", () => {
     // Les hôtes CDN viennent de la configuration : la liste résolue est
     // transmise explicitement (la variable d'environnement du build n'est pas
     // posée dans les tests).
-    expect(isAllowedVibeMediaUrl("https://cdn.vibe.test/video.mp4", HOSTS)).toBe(
-      true
-    );
+    expect(
+      isAllowedVibeMediaUrl("https://cdn.vibe.test/video.mp4", HOSTS)
+    ).toBe(true);
     expect(
       isAllowedVibeMediaUrl("https://media.example.org/a.png?cache=1", HOSTS)
     ).toBe(true);

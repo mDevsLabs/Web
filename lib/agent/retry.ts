@@ -1,5 +1,5 @@
-import type { AgentToolPermissions } from "@/lib/agent/types";
 import type { AgentToolError } from "@/lib/agent/tool-errors";
+import type { AgentToolPermissions } from "@/lib/agent/types";
 
 // Politique de retry des outils : backoff exponentiel borné avec jitter plein
 // (full jitter), nombre maximal de tentatives configurable, et garde-fous —

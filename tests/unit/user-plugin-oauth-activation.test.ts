@@ -68,22 +68,32 @@ vi.mock("@/lib/mcp/secrets-write", () => ({
   persistInlineMcpSecrets: vi.fn(async () => undefined),
 }));
 
-vi.mock("@/lib/web/ssrf", () => ({
-  validateAndResolveUrl: vi.fn(async (raw: string) => ({
-    host: { url: new URL(raw) },
-  })),
-}));
-
-vi.mock("@/lib/plugins/shared/bounded-fetch", async (importOriginal) => {
-  const actual =
-    await importOriginal<
-      typeof import("@/lib/plugins/shared/bounded-fetch")
-    >();
+vi.mock("@/lib/web/ssrf", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/web/ssrf")>();
   return {
     ...actual,
-    boundedFetchJson: vi.fn(async () => {
+    validateAndResolveUrl: vi.fn(async (raw: string) => ({
+      host: { addresses: ["93.184.216.34"], url: new URL(raw) },
+    })),
+  };
+});
+
+vi.mock("@/lib/web/safe-fetch", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/web/safe-fetch")>();
+  return {
+    ...actual,
+    safeFetchText: vi.fn(async (url: string) => {
       state.fetchCalls += 1;
-      return { data: { hello: "monde" }, ok: true };
+      const text = JSON.stringify({ hello: "monde" });
+      return {
+        bytes: Buffer.byteLength(text, "utf8"),
+        contentType: "application/json",
+        finalUrl: url,
+        ok: true as const,
+        status: 200,
+        text,
+        truncated: false,
+      };
     }),
   };
 });

@@ -11,13 +11,10 @@ let queryCount = 0;
 vi.mock("@/lib/db/queries/connection", () => ({
   dbReady: async () => undefined,
   getRawClient: () =>
-    Object.assign(
-      () => {
-        queryCount += 1;
-        throw new Error("base indisponible");
-      },
-      {}
-    ),
+    Object.assign(() => {
+      queryCount += 1;
+      throw new Error("base indisponible");
+    }, {}),
 }));
 
 vi.mock("@/lib/auth/session-revocation", () => ({

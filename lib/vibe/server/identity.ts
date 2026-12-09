@@ -16,13 +16,13 @@
  */
 import "server-only";
 import { cache } from "react";
+import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
 import {
   DEV_PREVIEW_TIER,
   DEV_PREVIEW_USER_ID,
   isDevPreviewToken,
 } from "@/lib/dev/preview";
-import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
 import { isDevPreviewRequestAllowed } from "@/lib/dev/preview-request";
 import { vibeSql } from "./db";
 

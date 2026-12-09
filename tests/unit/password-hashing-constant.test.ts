@@ -15,10 +15,7 @@ describe("Coût bcrypt unique (F-05)", () => {
 
   it("aucune écriture de mot de passe ne code un coût en dur", () => {
     for (const relative of HASHING_SOURCES) {
-      const source = readFileSync(
-        path.join(process.cwd(), relative),
-        "utf8"
-      );
+      const source = readFileSync(path.join(process.cwd(), relative), "utf8");
       // Les appels de hachage doivent consommer la constante partagée ; un
       // littéral `10` réintroduirait le hash plus faible côté Next.
       const hardCoded = source.match(/bcrypt\.hash\([^)]*,\s*\d+\s*\)/g);

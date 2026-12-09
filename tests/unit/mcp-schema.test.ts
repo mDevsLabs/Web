@@ -428,7 +428,8 @@ describe("Identifiants d'outils MCP", () => {
       requireApproval: "always_allow",
       toolsCache: [
         {
-          description: "Cherche",
+          annotations: { readOnlyHint: true },
+          description: "Search",
           inputSchema: {
             properties: { q: { type: "string" } },
             type: "object",

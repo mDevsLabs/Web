@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { errorResponse, logError } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
 import { resolveAccount } from "@/lib/integrations/account";
 import { packCredential } from "@/lib/integrations/credential-envelope";

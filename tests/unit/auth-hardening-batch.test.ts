@@ -54,8 +54,16 @@ describe("E-01 — l'ID exact gagne sur l'e-mail hérité", () => {
 
   it("le forfait ne se résout plus que par `users.id`", () => {
     const code = codeOnly("lib/db/users.ts");
-    expect(code).not.toMatch(/LOWER\(email\) = LOWER\(\$1::text\)/);
-    expect(code).not.toMatch(/LOWER\(username\) = LOWER\(\$1::text\)/);
+    // `resolveUserIdByEmail` sert uniquement au pont Vibe -> notifications ;
+    // la résolution de forfait (`TIER_LOOKUP_SQL` / `queryPersistedTier`) ne
+    // doit jamais comparer ni e-mail ni pseudonyme.
+    const tierLookup = code.slice(
+      code.indexOf("TIER_LOOKUP_SQL"),
+      code.indexOf("export async function resolveUserIdByEmail")
+    );
+    expect(tierLookup).toContain("WHERE id::text = $1::text");
+    expect(tierLookup).not.toMatch(/LOWER\(email\) = LOWER\(\$1::text\)/);
+    expect(tierLookup).not.toMatch(/LOWER\(username\) = LOWER\(\$1::text\)/);
   });
 });
 

@@ -506,9 +506,7 @@ export function formatSummarySourceCitations(
         if (!safeUrl) {
           continue;
         }
-        const markdownUrl = safeUrl
-          .replace(/\(/g, "%28")
-          .replace(/\)/g, "%29");
+        const markdownUrl = safeUrl.replace(/\(/g, "%28").replace(/\)/g, "%29");
         links.push(`[${index} · ${title}](${markdownUrl})`);
       }
       if (links.length === 0) {

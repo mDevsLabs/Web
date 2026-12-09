@@ -11,10 +11,12 @@ describe("POST /api/settings — corps lu une seule fois", () => {
     const source = read("app/(chat)/api/settings/route.ts");
     const post = source.slice(source.indexOf("export async function POST"));
 
-    // `NextRequest.json()` n'est pas mémorisé : une seconde lecture rejette et
-    // faisait valider `null` par Zod (« champ: objet attendu, null reçu »).
-    expect(post.match(/await req\.json\(\)/g) ?? []).toHaveLength(1);
-    expect(post).toContain("jsonBody = await req.json()");
+    // Le corps JSON est lu une seule fois via `readBoundedBody` (et jamais
+    // `req.json()`, qui consommerait le flux et faisait échouer une seconde
+    // lecture en `null`).
+    expect(post.match(/readBoundedBody\(req,/g) ?? []).toHaveLength(1);
+    expect(post).not.toMatch(/await req\.json\(\)/);
+    expect(post).toContain("jsonBody = JSON.parse(lecture.text)");
     expect(post).toContain("updateProfileSchema.safeParse(raw)");
   });
 });

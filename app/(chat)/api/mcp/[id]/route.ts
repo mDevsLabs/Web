@@ -479,11 +479,7 @@ export async function PATCH(
         message: "Serveur MCP introuvable.",
       });
     }
-    if (
-      json &&
-      typeof json === "object" &&
-      Object.prototype.hasOwnProperty.call(json, "toolsCache")
-    ) {
+    if (json && typeof json === "object" && Object.hasOwn(json, "toolsCache")) {
       return errorResponse("invalid_request", {
         message:
           "Le cache d'outils est découvert côté serveur et ne peut pas être modifié par le client.",

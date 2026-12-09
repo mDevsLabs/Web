@@ -59,9 +59,9 @@ export type MaiUser = {
 export const MAI_SESSION_MAX_AGE_SECONDS = SESSION_TOKEN_MAX_LIFETIME_SECONDS;
 
 /** Lit le jeton sous le nom courant, puis sous l'ancien nom (transition). */
-export function readMaiSessionCookie(
-  cookieStore: { get: (name: string) => { value: string } | undefined }
-): string | null {
+export function readMaiSessionCookie(cookieStore: {
+  get: (name: string) => { value: string } | undefined;
+}): string | null {
   for (const name of MAI_SESSION_COOKIE_NAMES) {
     const value = cookieStore.get(name)?.value;
     if (value) {

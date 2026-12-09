@@ -1,13 +1,26 @@
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { GET } from "@/app/(chat)/api/mai-search/image-proxy/route";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
+import { requireUser } from "@/lib/auth/require-user";
 import { sniffImageType } from "@/lib/search/image-sniff";
 import { safeFetchBuffer } from "@/lib/web/safe-fetch";
+
+vi.mock("@/lib/auth/require-user", () => ({
+  requireUser: vi.fn(),
+}));
+
+vi.mock("@/lib/api/rate-limit", () => ({
+  enforceApiRateLimit: vi.fn(),
+}));
 
 vi.mock("@/lib/web/safe-fetch", () => ({
   safeFetchBuffer: vi.fn(),
 }));
 
+import { GET } from "@/app/(chat)/api/mai-search/image-proxy/route";
+
+const requireUserMock = vi.mocked(requireUser);
+const enforceApiRateLimitMock = vi.mocked(enforceApiRateLimit);
 const safeFetchBufferMock = vi.mocked(safeFetchBuffer);
 
 function pngBytes(extra = 0): Buffer {
@@ -25,7 +38,30 @@ function proxyRequest(target: string): NextRequest {
 
 describe("Proxy d'images — types sûrs et SSRF", () => {
   beforeEach(() => {
+    requireUserMock.mockReset();
+    requireUserMock.mockResolvedValue({
+      user: {
+        email: "user@example.com",
+        id: "u-1",
+        limit: 100,
+        tier: "Free",
+        tokensUsed: 0,
+        username: "user",
+      },
+      userId: "u-1",
+    });
+    enforceApiRateLimitMock.mockReset();
+    enforceApiRateLimitMock.mockResolvedValue(null);
     safeFetchBufferMock.mockReset();
+  });
+
+  it("refuse un appel non authentifié avant tout accès réseau", async () => {
+    requireUserMock.mockResolvedValueOnce(null);
+    const response = await GET(
+      proxyRequest("https://upload.wikimedia.org/wikipedia/commons/image.png")
+    );
+    expect(response.status).toBe(401);
+    expect(safeFetchBufferMock).not.toHaveBeenCalled();
   });
 
   it("détecte uniquement des formats raster par signature", () => {
@@ -44,13 +80,15 @@ describe("Proxy d'images — types sûrs et SSRF", () => {
       buffer: pngBytes(12),
       bytes: 20,
       contentType: "image/png",
-      finalUrl: "https://cdn.example/image.png",
+      finalUrl: "https://upload.wikimedia.org/wikipedia/commons/image.png",
       ok: true,
       status: 200,
       truncated: false,
     });
 
-    const response = await GET(proxyRequest("https://cdn.example/image.png"));
+    const response = await GET(
+      proxyRequest("https://upload.wikimedia.org/wikipedia/commons/image.png")
+    );
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toBe("image/png");
     expect(response.headers.get("x-content-type-options")).toBe("nosniff");
@@ -64,13 +102,13 @@ describe("Proxy d'images — types sûrs et SSRF", () => {
       buffer: Buffer.from("<html><body>click</body></html>"),
       bytes: 32,
       contentType: "text/html",
-      finalUrl: "https://evil.example/x",
+      finalUrl: "https://upload.wikimedia.org/x",
       ok: true,
       status: 200,
       truncated: false,
     });
 
-    const response = await GET(proxyRequest("https://evil.example/x"));
+    const response = await GET(proxyRequest("https://upload.wikimedia.org/x"));
     expect(response.status).toBe(415);
   });
 
@@ -79,13 +117,13 @@ describe("Proxy d'images — types sûrs et SSRF", () => {
       buffer: Buffer.from("<html><script>alert(1)</script></html>"),
       bytes: 39,
       contentType: "image/png",
-      finalUrl: "https://evil.example/y",
+      finalUrl: "https://upload.wikimedia.org/y",
       ok: true,
       status: 200,
       truncated: false,
     });
 
-    const response = await GET(proxyRequest("https://evil.example/y"));
+    const response = await GET(proxyRequest("https://upload.wikimedia.org/y"));
     expect(response.status).toBe(415);
   });
 
@@ -96,14 +134,27 @@ describe("Proxy d'images — types sûrs et SSRF", () => {
       ),
       bytes: 90,
       contentType: "image/svg+xml",
-      finalUrl: "https://evil.example/icon.svg",
+      finalUrl: "https://upload.wikimedia.org/icon.svg",
       ok: true,
       status: 200,
       truncated: false,
     });
 
-    const response = await GET(proxyRequest("https://evil.example/icon.svg"));
+    const response = await GET(
+      proxyRequest("https://upload.wikimedia.org/icon.svg")
+    );
     expect(response.status).toBe(415);
+  });
+
+  it("refuse un hôte hors liste blanche avant tout accès réseau", async () => {
+    const evil = await GET(proxyRequest("https://evil.example/x"));
+    expect(evil.status).toBe(400);
+
+    const metadata = await GET(
+      proxyRequest("http://169.254.169.254/latest/meta-data/")
+    );
+    expect(metadata.status).toBe(400);
+    expect(safeFetchBufferMock).not.toHaveBeenCalled();
   });
 
   it("passe par le transport sûr (pas de fetch nu) et refuse une destination privée", async () => {
@@ -113,7 +164,7 @@ describe("Proxy d'images — types sûrs et SSRF", () => {
     });
 
     const response = await GET(
-      proxyRequest("http://169.254.169.254/latest/meta-data/")
+      proxyRequest("https://upload.wikimedia.org/redirect-to-private")
     );
     expect(response.status).toBe(502);
     expect(safeFetchBufferMock).toHaveBeenCalledTimes(1);

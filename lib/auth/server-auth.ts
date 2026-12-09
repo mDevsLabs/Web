@@ -63,7 +63,10 @@ export const SESSION_TOKEN_LIFETIME = "7d";
  * déploiement est refusée et l'utilisateur se reconnecte une fois (durée de
  * vie 7 j, aucun jeton ne survit au-delà).
  */
-export { MAI_SESSION_AUDIENCES, MAI_SESSION_ISSUER } from "@/lib/auth/session-claims";
+export {
+  MAI_SESSION_AUDIENCES,
+  MAI_SESSION_ISSUER,
+} from "@/lib/auth/session-claims";
 
 // L'égaliseur de temps doit partager le coût du hachage réel : une dérive
 // rouvre l'oracle d'énumération de comptes.
@@ -846,7 +849,11 @@ export async function updateUserProfile(params: {
   }
 
   const currentUser = await sql<
-    { email: string | null; password_hash: string | null; username: string | null }[]
+    {
+      email: string | null;
+      password_hash: string | null;
+      username: string | null;
+    }[]
   >`
     SELECT email, password_hash, username FROM users WHERE id::text = ${params.userId}::text LIMIT 1
   `;
@@ -1184,9 +1191,7 @@ export async function confirmUserEmailChange(params: {
  * supprimer l'ancien objet de stockage : sans elle, chaque changement laissait
  * un avatar orphelin public.
  */
-export async function getUserAvatarUrl(
-  userId: string
-): Promise<string | null> {
+export async function getUserAvatarUrl(userId: string): Promise<string | null> {
   await dbReady();
   const sql = getRawClient();
   if (!sql) return null;

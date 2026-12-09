@@ -59,10 +59,12 @@ function signJwt(claims: Record<string, unknown>, secret: string) {
 }
 
 function claims(overrides: Record<string, unknown> = {}) {
+  const now = Math.floor(Date.now() / 1000);
   return {
     aud: ["mai-web"],
     email: "user@example.com",
-    exp: Math.floor(Date.now() / 1000) + 3600,
+    exp: now + 3600,
+    iat: now - 120,
     id: "u-1",
     iss: "mai",
     jti: "jti-session-detection",

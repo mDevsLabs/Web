@@ -8,6 +8,8 @@ import {
 import {
   assertMcpRuntimeEnabled,
   checkAllowStdio,
+  isForbiddenStdioEnvKey,
+  isGenericInterpreter,
   type McpRuntimePolicyInput,
   type McpRuntimePreferences,
 } from "./policy";
@@ -18,11 +20,6 @@ import {
   redactMcpText,
   redactMcpValue,
 } from "./redaction";
-
-import {
-  isForbiddenStdioEnvKey,
-  isGenericInterpreter,
-} from "./policy";
 
 export { checkAllowStdio, checkGlobalKillSwitch } from "./policy";
 
@@ -561,8 +558,7 @@ async function callStdioProcess<T = Record<string, unknown>>(
   if (
     Object.keys(env).some(
       (key) =>
-        !allowedEnvKeys.has(normalizeEnvKey(key)) ||
-        isForbiddenStdioEnvKey(key)
+        !allowedEnvKeys.has(normalizeEnvKey(key)) || isForbiddenStdioEnvKey(key)
     )
   ) {
     throw new Error("Variable d'environnement stdio non autorisée.");

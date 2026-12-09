@@ -43,7 +43,8 @@ vi.mock("@/lib/cache/redis-client", () => ({
 // VITEST hermétique il est indisponible, et le fail-closed (M-05) refuserait
 // la session avant même de consulter la révocation.
 vi.mock("@/lib/auth/account-state", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/lib/auth/account-state")>();
+  const actual =
+    await importOriginal<typeof import("@/lib/auth/account-state")>();
   return { ...actual, evaluateSessionAuthority: async () => "ok" };
 });
 
@@ -54,7 +55,7 @@ vi.mock("next/headers", () => ({
   })),
 }));
 
-const SECRET = "redis-revocation-test-secret";
+const SECRET = "redis-revocation-test-secret-32-bytes!";
 
 function signJwt(claims: Record<string, unknown>) {
   const encode = (obj: Record<string, unknown>) =>

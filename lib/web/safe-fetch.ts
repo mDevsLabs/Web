@@ -336,8 +336,7 @@ async function fetchCapped(
       if (originInitial !== null && originInitial !== url.origin) {
         return {
           failure: {
-            error:
-              "Redirection interorigine avec un corps POST refusée.",
+            error: "Redirection interorigine avec un corps POST refusée.",
             ok: false,
             status: 302,
           },

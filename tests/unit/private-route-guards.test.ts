@@ -101,7 +101,9 @@ describe("Audit — les routes privées qui touchent la base appellent un garde"
       "utf8"
     );
     expect(layout).not.toMatch(/\bredirect\(/);
-    expect(layout).toMatch(/hasDeadSession[\s\S]{0,200}<AppSidebar/);
+    expect(layout).toMatch(
+      /hasDeadSession[\s\S]*?<AppSidebar\b[^>]*\bhasDeadSession=\{hasDeadSession\}/
+    );
 
     const sidebar = readFileSync(
       path.join(process.cwd(), "components/chat/sidebar-history.tsx"),

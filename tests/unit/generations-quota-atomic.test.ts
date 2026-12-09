@@ -273,9 +273,7 @@ describe("Quotas atomiques et MIME audio (BUG-001, BUG-002, BUG-003)", () => {
       async () =>
         new Response(
           JSON.stringify({
-            data: [
-              { b64_json: PNG_BASE64 },
-            ],
+            data: [{ b64_json: PNG_BASE64 }],
           }),
           { headers: { "content-type": "application/json" }, status: 200 }
         )

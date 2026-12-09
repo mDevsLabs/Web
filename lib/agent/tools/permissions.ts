@@ -38,9 +38,13 @@ export function permissionForTool(
   if (tool.permissions.readOnly) {
     return READ_ONLY_DEFAULT;
   }
-  // Sans preuve de lecture seule, une valeur déclarée « auto » retombe en
-  // « ask » : le nom rassurant d'un outil MCP n'est pas une garantie.
   const declared = tool.permissions.default ?? WRITE_DEFAULT;
+  if (tool.permissions.impact === "local_creation") {
+    return declared;
+  }
+  // Sans preuve de lecture seule (hors création locale interne), une valeur
+  // déclarée « auto » retombe en « ask » : le nom rassurant d'un outil MCP
+  // n'est pas une garantie.
   return declared === "auto" ? WRITE_DEFAULT : declared;
 }
 
@@ -54,6 +58,9 @@ export function resolveToolPermission(params: {
     params.tool.permissions.destructive ||
     params.tool.permissions.impact === "external_mutation" ||
     params.tool.permissions.impact === "deletion";
+  const isSafeAuto =
+    params.tool.permissions.readOnly === true ||
+    params.tool.permissions.impact === "local_creation";
   // La désactivation reste possible, mais aucune surcharge ni autonomie ne
   // peut transformer une mutation externe ou une suppression en exécution libre.
   if (sensitive) {
@@ -61,8 +68,8 @@ export function resolveToolPermission(params: {
   }
   if (override) {
     // Une surcharge utilisateur ne peut pas passer en « auto » un outil dont
-    // la lecture seule n'est pas prouvée par le serveur MCP.
-    if (override === "auto" && params.tool.permissions.readOnly !== true) {
+    // la lecture seule (ou la création locale interne) n'est pas établie.
+    if (override === "auto" && !isSafeAuto) {
       return "ask";
     }
     return override;
@@ -83,7 +90,7 @@ export function resolveToolPermission(params: {
   }
 
   if (params.autonomy === "high") {
-    return params.tool.permissions.readOnly === true ? "auto" : "ask";
+    return isSafeAuto ? "auto" : "ask";
   }
 
   return declared;

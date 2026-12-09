@@ -277,7 +277,7 @@ export async function deleteProject({
         .where(and(eq(project.id, id), projectUserCondition))
         .limit(1);
       if (!owned) {
-        return undefined;
+        return;
       }
 
       const ids = deleteChats

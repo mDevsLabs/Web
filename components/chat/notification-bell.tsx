@@ -236,8 +236,7 @@ export function NotificationBell() {
             const resolved = new URL(targetUrl, window.location.origin);
             if (
               resolved.origin === window.location.origin &&
-              (resolved.protocol === "http:" ||
-                resolved.protocol === "https:")
+              (resolved.protocol === "http:" || resolved.protocol === "https:")
             ) {
               window.location.href = `${resolved.pathname}${resolved.search}${resolved.hash}`;
             }

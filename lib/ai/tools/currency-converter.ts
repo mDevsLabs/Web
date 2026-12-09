@@ -63,7 +63,8 @@ export const currencyConverter = tool({
 
     if (!from || !to) {
       return {
-        error: "Code devise invalide : seuls les codes ISO 4217 à trois lettres (ex : EUR, USD) et BTC/ETH/SOL sont acceptés.",
+        error:
+          "Code devise invalide : seuls les codes ISO 4217 à trois lettres (ex : EUR, USD) et BTC/ETH/SOL sont acceptés.",
       };
     }
 
@@ -87,7 +88,9 @@ export const currencyConverter = tool({
     if (CRYPTO_IDS[from] || CRYPTO_IDS[to]) {
       try {
         const cryptoKey = CRYPTO_IDS[from] ? CRYPTO_IDS[from] : CRYPTO_IDS[to];
-        const fiatKey = CRYPTO_IDS[from] ? to.toLowerCase() : from.toLowerCase();
+        const fiatKey = CRYPTO_IDS[from]
+          ? to.toLowerCase()
+          : from.toLowerCase();
 
         const url = buildApiUrl(
           "https://api.coingecko.com/api/v3/simple/price",

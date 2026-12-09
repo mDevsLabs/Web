@@ -74,7 +74,9 @@ export async function POST(req: NextRequest) {
     );
     if (!lecture.ok) {
       return errorResponse(
-        lecture.reason === "too_large" ? "payload_too_large" : "invalid_request",
+        lecture.reason === "too_large"
+          ? "payload_too_large"
+          : "invalid_request",
         {
           message:
             lecture.reason === "too_large"
@@ -186,7 +188,9 @@ export async function PATCH(req: NextRequest) {
     const lecture = await readBoundedBody(req, LIBRARY_JSON_BODY_MAX_BYTES);
     if (!lecture.ok) {
       return errorResponse(
-        lecture.reason === "too_large" ? "payload_too_large" : "invalid_request",
+        lecture.reason === "too_large"
+          ? "payload_too_large"
+          : "invalid_request",
         { message: "Corps JSON invalide ou trop volumineux." }
       );
     }

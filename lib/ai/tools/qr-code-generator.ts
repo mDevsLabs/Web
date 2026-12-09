@@ -1,5 +1,5 @@
-import QRCode from "qrcode";
 import { tool } from "ai";
+import QRCode from "qrcode";
 import { z } from "zod";
 
 /**

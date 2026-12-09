@@ -21,9 +21,7 @@
 
 export const REGEX_PATTERN_MAX_LENGTH = 400;
 
-export type RegexSafetyVerdict =
-  | { ok: true }
-  | { ok: false; reason: string };
+export type RegexSafetyVerdict = { ok: true } | { ok: false; reason: string };
 
 function reject(reason: string): RegexSafetyVerdict {
   return { ok: false, reason };

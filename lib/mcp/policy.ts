@@ -299,7 +299,7 @@ export function checkAllowStdio(
   const normalizedCommand = normalizeCommand(command);
   if (
     !allowedCommands.has(normalizedCommand) &&
-    !allowedCommands.has(normalizeCommand(name))
+    !allowedCommands.has(normalizeCommand(commandName(command)))
   ) {
     throw new Error("Commande stdio absente de l'allowlist serveur.");
   }

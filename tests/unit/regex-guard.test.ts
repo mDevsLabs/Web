@@ -16,7 +16,9 @@ describe("Garde ReDoS (M-13)", () => {
   });
 
   it("accepte les motifs courants et bornés", () => {
-    expect(checkRegexPatternSafety("^[a-z]+@[a-z]+\\.[a-z]{2,}$").ok).toBe(true);
+    expect(checkRegexPatternSafety("^[a-z]+@[a-z]+\\.[a-z]{2,}$").ok).toBe(
+      true
+    );
     expect(checkRegexPatternSafety("(foo|bar)+").ok).toBe(true);
     expect(checkRegexPatternSafety("(a{2,3})+").ok).toBe(true);
     expect(checkRegexPatternSafety("\\d{3}-\\d{4}").ok).toBe(true);

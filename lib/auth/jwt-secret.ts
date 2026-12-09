@@ -52,7 +52,8 @@ export function requireMaiJwtSecret(): Uint8Array {
   if (secret) {
     return secret;
   }
-  const present = process.env.MAI_JWT_SECRET?.trim() || process.env.JWT_SECRET?.trim();
+  const present =
+    process.env.MAI_JWT_SECRET?.trim() || process.env.JWT_SECRET?.trim();
   if (!present) {
     throw new Error(
       isProduction()

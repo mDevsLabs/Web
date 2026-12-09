@@ -17,7 +17,6 @@
  *      (`ALLOW_LOCAL_CRON_BYPASS=true`) ET sur un hôte loopback. Un appel
  *      distant pendant `next dev` reste refusé.
  */
-import { Receiver } from "@upstash/qstash";
 import { sanitizeSecret, verifyCronAuth } from "./timing";
 
 export const CRON_LOCAL_BYPASS_ENV = "ALLOW_LOCAL_CRON_BYPASS";

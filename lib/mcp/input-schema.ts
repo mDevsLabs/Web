@@ -231,11 +231,13 @@ function convertString(node: McpJsonSchema): z.ZodTypeAny {
   const maxLength = finiteNumber(node.maxLength);
   // Borne par défaut : un serveur peut rétrécir avec `maxLength`, mais ne doit
   // jamais faire tester une regex sur une chaîne de taille arbitraire.
-  let schema = z.string().max(
-    maxLength !== null && maxLength >= 0
-      ? Math.min(maxLength, REGEX_INPUT_MAX_CHARS)
-      : REGEX_INPUT_MAX_CHARS
-  );
+  let schema = z
+    .string()
+    .max(
+      maxLength !== null && maxLength >= 0
+        ? Math.min(maxLength, REGEX_INPUT_MAX_CHARS)
+        : REGEX_INPUT_MAX_CHARS
+    );
   if (minLength !== null && minLength > 0) {
     schema = schema.min(minLength);
   }
