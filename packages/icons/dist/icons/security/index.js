@@ -1,3 +1,4 @@
+"use client";
 import { BadgeCheckIcon } from "./badge-check.js";
 import { FingerprintPatternIcon } from "./fingerprint-pattern.js";
 import { KeyIcon } from "./key.js";

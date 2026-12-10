@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./integration-overview.js";
 export * from "./integration-card.js";

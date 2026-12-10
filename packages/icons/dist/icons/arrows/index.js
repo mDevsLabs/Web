@@ -1,3 +1,4 @@
+"use client";
 import { ArrowAutofitContentIcon } from "./arrow-autofit-content.js";
 import { ArrowAutofitDownIcon } from "./arrow-autofit-down.js";
 import { ArrowAutofitHeightIcon } from "./arrow-autofit-height.js";

@@ -148,4 +148,45 @@ describe("Paquets @mdevs/icons & @mdevs/ui — correctifs et contrats", () => {
     );
     expect(html).toContain("Action");
   });
+
+  it("préserve la directive 'use client' en tête de chaque module ESM et CommonJS généré", () => {
+    const collectJsFiles = (dir: string): string[] => {
+      const out: string[] = [];
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          out.push(...collectJsFiles(full));
+        } else if (entry.isFile() && /\.(js|cjs)$/.test(entry.name)) {
+          out.push(full);
+        }
+      }
+      return out;
+    };
+
+    for (const relDist of ["packages/icons/dist", "packages/ui/dist"]) {
+      const distDir = path.join(process.cwd(), relDist);
+      const files = collectJsFiles(distDir);
+      expect(files.length).toBeGreaterThan(0);
+
+      for (const file of files) {
+        const lines = fs.readFileSync(file, "utf8").split("\n");
+        expect(lines[0], `${file} doit commencer par "use client";`).toBe(
+          '"use client";'
+        );
+        const duplicateDirectives = lines
+          .slice(0, 5)
+          .filter((line) => line.trim() === '"use client";').length;
+        expect(
+          duplicateDirectives,
+          `${file} ne doit pas dupliquer "use client";`
+        ).toBe(1);
+        if (file.endsWith(".cjs")) {
+          expect(
+            lines[1],
+            `${file} doit conserver "use strict"; en ligne 2`
+          ).toBe('"use strict";');
+        }
+      }
+    }
+  });
 });

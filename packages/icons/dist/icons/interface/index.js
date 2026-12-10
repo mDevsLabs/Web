@@ -1,3 +1,4 @@
+"use client";
 import { CircleIcon } from "./circle.js";
 import { CircleAsteriskIcon } from "./circle-asterisk.js";
 import { CircleCheckIcon } from "./circle-check.js";

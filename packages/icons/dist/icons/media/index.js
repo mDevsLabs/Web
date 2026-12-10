@@ -1,3 +1,4 @@
+"use client";
 import { AudioLinesIcon } from "./audio-lines.js";
 import { AudioLinesOffIcon } from "./audio-lines-off.js";
 import { AudioLinesXIcon } from "./audio-lines-x.js";

@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./task-overview.js";
 export * from "./task-card.js";

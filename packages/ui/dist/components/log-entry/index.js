@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./log-entry-overview.js";
 export * from "./log-entry-card.js";

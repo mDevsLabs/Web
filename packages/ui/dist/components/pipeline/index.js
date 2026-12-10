@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./pipeline-overview.js";
 export * from "./pipeline-card.js";

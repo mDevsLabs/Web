@@ -1,3 +1,4 @@
+"use client";
 import { AtSignIcon } from "./at-sign.js";
 import { MailIcon } from "./mail.js";
 import { MailAiIcon } from "./mail-ai.js";

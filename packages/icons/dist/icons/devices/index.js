@@ -1,3 +1,4 @@
+"use client";
 import { CpuIcon } from "./cpu.js";
 import { KeyboardIcon } from "./keyboard.js";
 import { KeyboardMusicIcon } from "./keyboard-music.js";

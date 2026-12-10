@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./comment-overview.js";
 export * from "./comment-card.js";

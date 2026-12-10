@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./monitor-overview.js";
 export * from "./monitor-card.js";

@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./inventory-overview.js";
 export * from "./inventory-card.js";

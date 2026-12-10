@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./saved-filter-overview.js";
 export * from "./saved-filter-card.js";

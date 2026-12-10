@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./contact-overview.js";
 export * from "./contact-card.js";

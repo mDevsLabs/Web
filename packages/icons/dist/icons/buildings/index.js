@@ -1,3 +1,4 @@
+"use client";
 import { BuildingIcon } from "./building.js";
 import { Building2Icon } from "./building-2.js";
 import { BuildingAirportIcon } from "./building-airport.js";

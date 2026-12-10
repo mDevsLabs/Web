@@ -1,3 +1,4 @@
+"use client";
 import { CompassIcon } from "./compass.js";
 import { CompassOffIcon } from "./compass-off.js";
 import { LocateIcon } from "./locate.js";

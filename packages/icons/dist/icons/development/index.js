@@ -1,3 +1,4 @@
+"use client";
 import { ApiIcon } from "./api.js";
 import { ApiAppIcon } from "./api-app.js";
 import { ApiAppOffIcon } from "./api-app-off.js";

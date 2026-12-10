@@ -1,3 +1,4 @@
+"use client";
 import { ArmchairIcon } from "./armchair.js";
 import { Armchair2Icon } from "./armchair-2.js";
 import { Armchair2OffIcon } from "./armchair-2-off.js";

@@ -1,3 +1,4 @@
+"use client";
 import { createIcon } from "./create-icon.js";
 export * from "./icons/animals/index.js";
 export * from "./icons/arrows/index.js";

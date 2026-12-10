@@ -1,3 +1,4 @@
+"use client";
 import { ActivityIcon } from "./activity.js";
 import { ActivityHeartbeatIcon } from "./activity-heartbeat.js";
 import { ActivitySquareIcon } from "./activity-square.js";

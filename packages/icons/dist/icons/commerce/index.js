@@ -1,3 +1,4 @@
+"use client";
 import { CreditCardIcon } from "./credit-card.js";
 import { CreditCardCheckIcon } from "./credit-card-check.js";
 import { CreditCardMinusIcon } from "./credit-card-minus.js";

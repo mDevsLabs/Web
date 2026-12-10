@@ -1,3 +1,4 @@
+"use client";
 import { AmbulanceIcon } from "./ambulance.js";
 import { BikeIcon } from "./bike.js";
 import { BikeOffIcon } from "./bike-off.js";

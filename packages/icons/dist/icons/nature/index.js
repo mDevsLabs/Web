@@ -1,3 +1,4 @@
+"use client";
 import { EarthIcon } from "./earth.js";
 import { EarthLockIcon } from "./earth-lock.js";
 import { FlowerIcon } from "./flower.js";

@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./sleep-session-overview.js";
 export * from "./sleep-session-card.js";

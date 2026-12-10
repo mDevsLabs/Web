@@ -1,3 +1,4 @@
+"use client";
 import { CloudIcon } from "./cloud.js";
 import { CloudAlertIcon } from "./cloud-alert.js";
 import { CloudBackupIcon } from "./cloud-backup.js";

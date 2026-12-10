@@ -1,3 +1,4 @@
+"use client";
 import { CheckIcon } from "./check.js";
 import { CheckCheckIcon } from "./check-check.js";
 import { CheckCircleIcon } from "./check-circle.js";

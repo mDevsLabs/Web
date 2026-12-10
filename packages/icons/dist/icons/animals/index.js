@@ -1,3 +1,4 @@
+"use client";
 import { BatIcon } from "./bat.js";
 import { BirdIcon } from "./bird.js";
 import { CatIcon } from "./cat.js";

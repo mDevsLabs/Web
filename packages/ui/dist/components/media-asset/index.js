@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./media-asset-overview.js";
 export * from "./media-asset-card.js";

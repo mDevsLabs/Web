@@ -38,28 +38,69 @@ function collectSourceFiles(dir) {
   return out;
 }
 
+const DIRECTIVE_LINE_RE =
+  /^[ \t]*(["'])(use client|use strict)\1;?[ \t]*(?:\r?\n|$)/;
+const CJS_RELATIVE_REQUIRE_RE = /require\((['"])(\.[^'"]+)\.js\1\)/g;
+
 /**
- * Réécrit les spéculateurs relatifs `.js` en `.cjs` uniquement dans les sorties
- * CommonJS générées (require("./x.js") -> require("./x.cjs")).
+ * Garantit que `"use client";` figure en toute première ligne des modules ESM et
+ * CommonJS générés (avant `"use strict";` en CJS), sans duplication.
+ * Sans cette directive sur les barils et réexports générés avec `bundle: false`,
+ * Next.js RSC traite ces fichiers comme des Server Components et échoue lors du
+ * passage de références clients (ex. `createIcon` ou primitives UI).
  */
-const cjsRelativeRewritePlugin = {
-  name: "cjs-relative-rewrite",
-  setup(pluginBuild) {
-    pluginBuild.onEnd((result) => {
-      for (const file of result.outputFiles ?? []) {
-        if (!file.path.endsWith(".cjs")) {
-          continue;
+function ensureUseClientDirective(code) {
+  let rest = code;
+  let hasUseStrict = false;
+
+  while (true) {
+    const match = DIRECTIVE_LINE_RE.exec(rest);
+    if (!match) {
+      break;
+    }
+    if (match[2] === "use strict") {
+      hasUseStrict = true;
+    }
+    rest = rest.slice(match[0].length);
+  }
+
+  return hasUseStrict
+    ? `"use client";\n"use strict";\n${rest}`
+    : `"use client";\n${rest}`;
+}
+
+/**
+ * Crée un plugin esbuild qui post-traite les fichiers générés en mémoire :
+ *  - ajoute `"use client";` en première ligne de chaque sortie `.js` et `.cjs` ;
+ *  - réécrit les spéculateurs relatifs `.js` en `.cjs` pour CommonJS.
+ */
+function createOutputPostProcessPlugin({ isCjs }) {
+  return {
+    name: isCjs ? "cjs-post-process" : "esm-post-process",
+    setup(pluginBuild) {
+      pluginBuild.onEnd((result) => {
+        for (const file of result.outputFiles ?? []) {
+          let content = file.text;
+          if (isCjs) {
+            if (!file.path.endsWith(".cjs")) {
+              continue;
+            }
+            content = content.replace(
+              CJS_RELATIVE_REQUIRE_RE,
+              "require($1$2.cjs$1)"
+            );
+          } else if (!file.path.endsWith(".js")) {
+            continue;
+          }
+
+          content = ensureUseClientDirective(content);
+          fs.mkdirSync(path.dirname(file.path), { recursive: true });
+          fs.writeFileSync(file.path, content, "utf8");
         }
-        const raw = file.text.replace(
-          /require\((['"])(\.[^'"]+)\.js\1\)/g,
-          "require($1$2.cjs$1)"
-        );
-        fs.mkdirSync(path.dirname(file.path), { recursive: true });
-        fs.writeFileSync(file.path, raw, "utf8");
-      }
-    });
-  },
-};
+      });
+    },
+  };
+}
 
 const entryPoints = collectSourceFiles(srcDir);
 if (entryPoints.length === 0) {
@@ -82,7 +123,9 @@ await build({
   outdir: distDir,
   outbase: srcDir,
   platform: "neutral",
+  plugins: [createOutputPostProcessPlugin({ isCjs: false })],
   target: "es2022",
+  write: false,
 });
 
 // 3. Sortie CommonJS (.cjs) pour les consommateurs `require()`
@@ -95,7 +138,7 @@ await build({
   outdir: distDir,
   outbase: srcDir,
   platform: "neutral",
-  plugins: [cjsRelativeRewritePlugin],
+  plugins: [createOutputPostProcessPlugin({ isCjs: true })],
   target: "es2022",
   write: false,
 });

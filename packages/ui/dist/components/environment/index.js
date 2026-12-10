@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./environment-overview.js";
 export * from "./environment-card.js";

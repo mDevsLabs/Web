@@ -1,3 +1,4 @@
+"use client";
 import { createIcon } from "../../create-icon.js";
 const MoreVerticalIcon = /* @__PURE__ */ createIcon("MoreVerticalIcon", [
   ["circle", { cx: "12", cy: "12", r: "1" }],

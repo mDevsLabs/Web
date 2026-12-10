@@ -1,3 +1,4 @@
+"use client";
 import { AccessibilityIcon } from "./accessibility.js";
 import { BabyIcon } from "./baby.js";
 import { BabyBottleIcon } from "./baby-bottle.js";

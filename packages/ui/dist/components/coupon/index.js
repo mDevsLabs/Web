@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./coupon-overview.js";
 export * from "./coupon-card.js";

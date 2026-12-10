@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./access-token-overview.js";
 export * from "./access-token-card.js";

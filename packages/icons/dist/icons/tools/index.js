@@ -1,3 +1,4 @@
+"use client";
 import { AnvilIcon } from "./anvil.js";
 import { BoltIcon } from "./bolt.js";
 import { BoltOffIcon } from "./bolt-off.js";

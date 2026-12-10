@@ -1,3 +1,4 @@
+"use client";
 import { BatteryIcon } from "./battery.js";
 import { Battery1Icon } from "./battery-1.js";
 import { Battery2Icon } from "./battery-2.js";

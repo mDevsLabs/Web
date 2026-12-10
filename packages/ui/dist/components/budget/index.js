@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./budget-overview.js";
 export * from "./budget-card.js";

@@ -1,3 +1,4 @@
+"use client";
 export * from "./github.js";
 export * from "./twitter.js";
 export * from "./facebook.js";

@@ -1,3 +1,4 @@
+"use client";
 import { AArrowDownIcon } from "./a-arrow-down.js";
 import { AArrowUpIcon } from "./a-arrow-up.js";
 import { ABIcon } from "./a-b.js";

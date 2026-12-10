@@ -1,3 +1,4 @@
+"use client";
 import { Axis3DIcon } from "./axis-3-d.js";
 import { ChartArcsIcon } from "./chart-arcs.js";
 import { ChartArcs3Icon } from "./chart-arcs-3.js";

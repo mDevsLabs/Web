@@ -1,3 +1,4 @@
+"use client";
 import { AppleIcon } from "./apple.js";
 import { BananaIcon } from "./banana.js";
 import { BeefIcon } from "./beef.js";

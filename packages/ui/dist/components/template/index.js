@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./template-overview.js";
 export * from "./template-card.js";

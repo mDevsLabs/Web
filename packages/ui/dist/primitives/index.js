@@ -1,3 +1,4 @@
+"use client";
 export * from "./theme-provider.js";
 export * from "./glass-surface.js";
 export * from "./glass-card.js";

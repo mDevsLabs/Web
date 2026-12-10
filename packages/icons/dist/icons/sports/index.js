@@ -1,3 +1,4 @@
+"use client";
 import { BallAmericanFootballIcon } from "./ball-american-football.js";
 import { BallAmericanFootballOffIcon } from "./ball-american-football-off.js";
 import { BallBaseballIcon } from "./ball-baseball.js";

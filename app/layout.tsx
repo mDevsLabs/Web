@@ -95,18 +95,32 @@ const THEME_COLOR_SCRIPT = `\
   updateThemeColor();
 })();`;
 
-export default async function RootLayout({
+/**
+ * Injecte le script inline de couleur de thème avec le nonce CSP de la requête.
+ * Isolé dans un composant asynchrone sous `<Suspense fallback={null}>` afin que
+ * `RootLayout` prérende son coquillage HTML/body statique (`cacheComponents: true`,
+ * indispensable pour `/_not-found` et les routes statiques) tout en conservant
+ * le nonce par requête posé par `proxy.ts` et le mode PPR pour les scripts Next.js.
+ */
+async function ThemeColorScript() {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
+  return (
+    <script
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: "Script inline bloquant indispensable pour synchroniser la theme-color et la classe de thème avant le premier rendu du DOM, éliminant tout clignotement ou FOUC (Flash of Unstyled Content)."
+      dangerouslySetInnerHTML={{
+        __html: THEME_COLOR_SCRIPT,
+      }}
+      nonce={nonce}
+    />
+  );
+}
+
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Le nonce est posé par `proxy.ts` à chaque requête. Il est indispensable au
-  // script de thème ci-dessous : la CSP n'autorise plus `'unsafe-inline'`, donc
-  // un script inline sans nonce serait bloqué (FOUC et theme-color figée).
-  // Le lire ici rend le rendu dépendant de la requête, ce qui est de toute
-  // façon la condition d'un nonce valide.
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
-
   return (
     <html
       className={`${fontSans.variable} ${fontMono.variable} font-sans`}
@@ -114,16 +128,10 @@ export default async function RootLayout({
       style={{ "--font-inter": fontSans.style.fontFamily } as CSSProperties}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: "Script inline bloquant indispensable pour synchroniser la theme-color et la classe de thème avant le premier rendu du DOM, éliminant tout clignotement ou FOUC (Flash of Unstyled Content)."
-          dangerouslySetInnerHTML={{
-            __html: THEME_COLOR_SCRIPT,
-          }}
-          nonce={nonce}
-        />
-      </head>
       <body className="antialiased md-root">
+        <Suspense fallback={null}>
+          <ThemeColorScript />
+        </Suspense>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

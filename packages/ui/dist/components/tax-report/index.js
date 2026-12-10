@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./tax-report-overview.js";
 export * from "./tax-report-card.js";

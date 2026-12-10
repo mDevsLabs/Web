@@ -1,3 +1,4 @@
+"use client";
 export * from "./types.js";
 export * from "./deployment-overview.js";
 export * from "./deployment-card.js";

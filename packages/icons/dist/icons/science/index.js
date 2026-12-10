@@ -1,3 +1,4 @@
+"use client";
 import { AtomIcon } from "./atom.js";
 import { Atom2Icon } from "./atom-2.js";
 import { AtomOffIcon } from "./atom-off.js";

@@ -1,3 +1,4 @@
+"use client";
 import { AbacusIcon } from "./abacus.js";
 import { AbacusOffIcon } from "./abacus-off.js";
 import { AbcIcon } from "./abc.js";
