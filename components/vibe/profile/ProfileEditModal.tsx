@@ -111,7 +111,7 @@ export function ProfileEditModal(props: ProfileEditModalProps) {
                     </span>
                   </div>
                   <input
-                    className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white font-mono focus:outline-none focus:border-zinc-500"
+                    className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white font-mono focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
                     id="profile-username"
                     maxLength={30}
                     onChange={(e) =>
@@ -139,7 +139,7 @@ export function ProfileEditModal(props: ProfileEditModalProps) {
                     Nom d’affichage
                   </label>
                   <input
-                    className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-zinc-500"
+                    className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
                     onChange={(e) => setEditName(e.target.value)}
                     type="text"
                     value={editName}
@@ -183,7 +183,7 @@ export function ProfileEditModal(props: ProfileEditModalProps) {
                       Site web
                     </label>
                     <input
-                      className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-zinc-500"
+                      className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
                       maxLength={255}
                       onChange={(e) => setEditWebsite(e.target.value)}
                       placeholder="https://mon-site.fr"
@@ -199,7 +199,7 @@ export function ProfileEditModal(props: ProfileEditModalProps) {
                       Localisation
                     </label>
                     <input
-                      className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-zinc-500"
+                      className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
                       maxLength={100}
                       onChange={(e) => setEditLocation(e.target.value)}
                       placeholder="Paris, France"

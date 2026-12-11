@@ -160,7 +160,7 @@ export const AppearanceSettingsSection: React.FC<
                   Sombre dès
                 </span>
                 <input
-                  className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-zinc-500 text-xs"
+                  className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500 text-xs"
                   onChange={(e) =>
                     setScheduledTheme({
                       ...scheduledTheme,
@@ -176,7 +176,7 @@ export const AppearanceSettingsSection: React.FC<
                   Clair dès
                 </span>
                 <input
-                  className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-zinc-500 text-xs"
+                  className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500 text-xs"
                   onChange={(e) =>
                     setScheduledTheme({
                       ...scheduledTheme,
@@ -289,7 +289,7 @@ export const AppearanceSettingsSection: React.FC<
             réponses.
           </p>
           <select
-            className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-zinc-500 text-xs"
+            className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500 text-xs"
             onChange={(e) => setUiLanguage(e.target.value)}
             value={uiLanguage}
           >

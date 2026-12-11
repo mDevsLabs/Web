@@ -633,7 +633,7 @@ function renderMessagePart({
             </div>
 
             <audio
-              className="w-full h-10 rounded-lg outline-hidden"
+              className="w-full h-10 rounded-lg focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
               controls
               src={audioUrl}
             >

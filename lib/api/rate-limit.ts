@@ -26,8 +26,8 @@ export async function enforceApiRateLimit(params: {
     result = await checkApiRateLimit({
       action: params.action,
       // Une seule implémentation de l'extraction d'IP : `ipAddress()` de
-      // @vercel/functions lisait la première entrée de XFF et ignorait
-      // TRUSTED_PROXY_COUNT hors Vercel.
+      // @vercel/functions ne lit que `x-real-ip` (falsifiable hors Vercel) et
+      // ignore la chaîne `x-forwarded-for` et `TRUSTED_PROXY_COUNT`.
       ip: getClientIp(params.request.headers),
       userId: params.userId ?? null,
     });

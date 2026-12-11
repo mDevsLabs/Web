@@ -520,28 +520,29 @@ export async function setMcpServerSecrets({
   serverId: string;
   userId: string;
   secrets: Array<{
-    kind: "env" | "auth" | "header";
+    kind: "env" | "auth" | "header" | "arg";
     key: string;
     encryptedValue: string;
   }>;
 }) {
   const db = await dbReady();
-  await db
-    .delete(mcpServerSecret)
-    .where(
-      and(
-        eq(mcpServerSecret.serverId, serverId),
-        eq(mcpServerSecret.userId, userId)
-      )
-    );
-  if (secrets.length === 0) {
-    return [];
-  }
-  const rows = await db
-    .insert(mcpServerSecret)
-    .values(secrets.map((s) => ({ ...s, serverId, userId })))
-    .returning();
-  return rows;
+  return db.transaction(async (tx) => {
+    await tx
+      .delete(mcpServerSecret)
+      .where(
+        and(
+          eq(mcpServerSecret.serverId, serverId),
+          eq(mcpServerSecret.userId, userId)
+        )
+      );
+    if (secrets.length === 0) {
+      return [];
+    }
+    return tx
+      .insert(mcpServerSecret)
+      .values(secrets.map((s) => ({ ...s, serverId, userId })))
+      .returning();
+  });
 }
 
 export async function upsertMcpServerSecret({
@@ -553,42 +554,25 @@ export async function upsertMcpServerSecret({
 }: {
   serverId: string;
   userId: string;
-  kind: "env" | "auth" | "header";
+  kind: "env" | "auth" | "header" | "arg";
   key: string;
   encryptedValue: string;
 }) {
   const db = await dbReady();
-  const existing = await db
-    .select()
-    .from(mcpServerSecret)
-    .where(
-      and(
-        eq(mcpServerSecret.serverId, serverId),
-        eq(mcpServerSecret.userId, userId),
-        eq(mcpServerSecret.kind, kind),
-        eq(mcpServerSecret.key, key)
-      )
-    )
-    .limit(1);
-  if (existing.length > 0) {
-    const [updated] = await db
-      .update(mcpServerSecret)
-      .set({ encryptedValue })
-      .where(
-        and(
-          eq(mcpServerSecret.id, existing[0].id),
-          eq(mcpServerSecret.serverId, serverId),
-          eq(mcpServerSecret.userId, userId)
-        )
-      )
-      .returning();
-    return updated;
-  }
-  const [created] = await db
+  const [saved] = await db
     .insert(mcpServerSecret)
     .values({ encryptedValue, key, kind, serverId, userId })
+    .onConflictDoUpdate({
+      set: { encryptedValue },
+      setWhere: eq(mcpServerSecret.userId, userId),
+      target: [
+        mcpServerSecret.serverId,
+        mcpServerSecret.kind,
+        mcpServerSecret.key,
+      ],
+    })
     .returning();
-  return created;
+  return saved;
 }
 
 // ==========================================
@@ -630,32 +614,38 @@ export async function upsertUserMcpPrefs(
   }>
 ) {
   const db = await dbReady();
-  const existing = await db
-    .select()
-    .from(userMcpPrefs)
-    .where(eq(userMcpPrefs.userId, userId))
-    .limit(1);
-  if (existing.length === 0) {
-    const [created] = await db
-      .insert(userMcpPrefs)
-      .values({
-        allowStdio: data.allowStdio ?? false,
-        defaultRateLimitPerMin: data.defaultRateLimitPerMin ?? 60,
-        defaultRequireApproval: data.defaultRequireApproval ?? "write_only",
-        defaultTimeoutMs: data.defaultTimeoutMs ?? 15_000,
-        globalKillSwitch: data.globalKillSwitch ?? false,
-        retentionDays: data.retentionDays ?? 30,
-        userId,
-      })
-      .returning();
-    return created;
-  }
-  const [updated] = await db
-    .update(userMcpPrefs)
-    .set({ ...data, updatedAt: new Date() } as any)
-    .where(eq(userMcpPrefs.userId, userId))
+  const updateSet: Partial<typeof userMcpPrefs.$inferInsert> = {
+    updatedAt: new Date(),
+  };
+  if (data.allowStdio !== undefined) updateSet.allowStdio = data.allowStdio;
+  if (data.defaultRateLimitPerMin !== undefined)
+    updateSet.defaultRateLimitPerMin = data.defaultRateLimitPerMin;
+  if (data.defaultRequireApproval !== undefined)
+    updateSet.defaultRequireApproval = data.defaultRequireApproval;
+  if (data.defaultTimeoutMs !== undefined)
+    updateSet.defaultTimeoutMs = data.defaultTimeoutMs;
+  if (data.globalKillSwitch !== undefined)
+    updateSet.globalKillSwitch = data.globalKillSwitch;
+  if (data.retentionDays !== undefined)
+    updateSet.retentionDays = data.retentionDays;
+
+  const [saved] = await db
+    .insert(userMcpPrefs)
+    .values({
+      allowStdio: data.allowStdio ?? false,
+      defaultRateLimitPerMin: data.defaultRateLimitPerMin ?? 60,
+      defaultRequireApproval: data.defaultRequireApproval ?? "write_only",
+      defaultTimeoutMs: data.defaultTimeoutMs ?? 15_000,
+      globalKillSwitch: data.globalKillSwitch ?? false,
+      retentionDays: data.retentionDays ?? 30,
+      userId,
+    })
+    .onConflictDoUpdate({
+      set: updateSet,
+      target: userMcpPrefs.userId,
+    })
     .returning();
-  return updated;
+  return saved;
 }
 
 export async function getFilteredMcpLogs({

@@ -1,6 +1,8 @@
 import "server-only";
 
+import { hkdfSync } from "node:crypto";
 import { jwtVerify, SignJWT } from "jose";
+import { readMaiJwtSecret } from "@/lib/auth/jwt-secret";
 
 // Jeton séparé de la session mAI. Il n'utilise PAS `sub` : le vérificateur de
 // session (`lib/auth/session.ts`) accepte tout payload signé portant `email`
@@ -16,10 +18,27 @@ import { jwtVerify, SignJWT } from "jose";
 // redemande le PIN une seule fois après déploiement.
 const UNLOCK_AUDIENCE = "mai-chat-unlock";
 const UNLOCK_TTL = "12h";
+const UNLOCK_MAX_LIFETIME_SECONDS = 12 * 60 * 60 + 60;
+const UNLOCK_HKDF_SALT = "mai-chat-unlock-salt-v1";
+const UNLOCK_HKDF_INFO = "mai-chat-unlock-signing-key-v1";
+const UNLOCK_KEY_BYTES = 32;
 
+// Même règle fail-closed que les sessions (`readMaiJwtSecret`) : au moins 32
+// octets, aucun repli sur `JWT_SECRET` en production, et dérivation HKDF dédiée
+// afin que le secret brut ne signe jamais directement les jetons PIN.
 function getUnlockSecret(): Uint8Array | null {
-  const secret = process.env.MAI_JWT_SECRET || process.env.JWT_SECRET || "";
-  return secret ? new TextEncoder().encode(secret) : null;
+  const baseSecret = readMaiJwtSecret();
+  if (!baseSecret) {
+    return null;
+  }
+  const derived = hkdfSync(
+    "sha256",
+    baseSecret,
+    UNLOCK_HKDF_SALT,
+    UNLOCK_HKDF_INFO,
+    UNLOCK_KEY_BYTES
+  );
+  return new Uint8Array(derived);
 }
 
 export function isChatUnlockConfigured(): boolean {
@@ -73,8 +92,15 @@ export async function verifyChatUnlockToken({
     const { payload } = await jwtVerify(token, secret, {
       algorithms: ["HS256"],
       audience: UNLOCK_AUDIENCE,
-      requiredClaims: ["exp", "pinv"],
+      requiredClaims: ["exp", "iat", "pinv", "cid", "uid"],
     });
+    if (
+      typeof payload.iat !== "number" ||
+      typeof payload.exp !== "number" ||
+      payload.exp - payload.iat > UNLOCK_MAX_LIFETIME_SECONDS
+    ) {
+      return false;
+    }
     return (
       payload.cid === chatId &&
       payload.uid === userId &&

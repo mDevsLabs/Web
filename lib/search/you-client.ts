@@ -184,31 +184,119 @@ export interface SearchResponse {
 // Cache mémoire court (TTL = 5 minutes)
 // ─────────────────────────────────────────────
 interface CacheEntry {
+  arxivTruncated: boolean;
   expiresAt: number;
+  fetchedCount: number;
+  githubTruncated: boolean;
   response: SearchResponse;
+}
+
+interface WantedSearchSources {
+  arxiv: boolean;
+  github: boolean;
+  images: boolean;
+  news: boolean;
+  videos: boolean;
+  web: boolean;
 }
 
 const SEARCH_CACHE = new Map<string, CacheEntry>();
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 min
 
-function getFromCache(key: string): SearchResponse | null {
+export function clearMaiSearchCache(): void {
+  SEARCH_CACHE.clear();
+}
+
+function sliceSearchResponseToCount(
+  entry: CacheEntry,
+  requestedCount: number,
+  wanted: WantedSearchSources
+): SearchResponse {
+  const webResults = entry.response.results.slice(0, requestedCount);
+  const newsLimited = entry.response.news.slice(0, requestedCount);
+  const imagesLimited = entry.response.images.slice(0, requestedCount);
+  const videosLimited = entry.response.videos.slice(0, requestedCount);
+  const githubHits = wanted.github
+    ? entry.response.github.slice(0, requestedCount)
+    : [];
+  const arxivHits = wanted.arxiv
+    ? entry.response.arxiv.slice(0, requestedCount)
+    : [];
+
+  const dedicatedCap = Math.min(requestedCount, 30);
+  const githubTruncated =
+    githubHits.length < dedicatedCap ||
+    (requestedCount >= 30 && entry.githubTruncated);
+  const arxivTruncated =
+    arxivHits.length < dedicatedCap ||
+    (requestedCount >= 30 && entry.arxivTruncated);
+
+  const truncated =
+    (wanted.web && webResults.length < requestedCount) ||
+    (wanted.news && newsLimited.length < requestedCount) ||
+    (wanted.images && imagesLimited.length < requestedCount) ||
+    (wanted.videos && videosLimited.length < requestedCount) ||
+    (wanted.github && githubTruncated) ||
+    (wanted.arxiv && arxivTruncated);
+
+  return {
+    ...entry.response,
+    arxiv: arxivHits,
+    cached: true,
+    github: githubHits,
+    images: imagesLimited,
+    news: newsLimited,
+    results: webResults,
+    success:
+      webResults.length > 0 ||
+      imagesLimited.length > 0 ||
+      newsLimited.length > 0 ||
+      videosLimited.length > 0 ||
+      githubHits.length > 0 ||
+      arxivHits.length > 0,
+    truncated,
+    videos: videosLimited,
+  };
+}
+
+function getFromCache(
+  key: string,
+  requestedCount: number,
+  wanted: WantedSearchSources
+): SearchResponse | null {
   const entry = SEARCH_CACHE.get(key);
   if (!entry) return null;
   if (Date.now() > entry.expiresAt) {
     SEARCH_CACHE.delete(key);
     return null;
   }
-  return { ...entry.response, cached: true };
+  // I-05 : une entrée mise en cache pour un volume plus petit (ex. 26 dans un
+  // seau de 50) ne doit jamais sous-livrer une requête demandant 50 résultats.
+  if (entry.fetchedCount < requestedCount) {
+    return null;
+  }
+  return sliceSearchResponseToCount(entry, requestedCount, wanted);
 }
 
-function setInCache(key: string, response: SearchResponse) {
+function setInCache(
+  key: string,
+  response: SearchResponse,
+  meta: {
+    arxivTruncated: boolean;
+    fetchedCount: number;
+    githubTruncated: boolean;
+  }
+) {
   // Limiter la taille du cache à 200 entrées max
   if (SEARCH_CACHE.size > 200) {
     const oldestKey = SEARCH_CACHE.keys().next().value;
     if (oldestKey) SEARCH_CACHE.delete(oldestKey);
   }
   SEARCH_CACHE.set(key, {
+    arxivTruncated: meta.arxivTruncated,
     expiresAt: Date.now() + CACHE_TTL_MS,
+    fetchedCount: meta.fetchedCount,
+    githubTruncated: meta.githubTruncated,
     response,
   });
 }
@@ -359,21 +447,101 @@ export function getYouApiKeys(): string[] {
  * points d'entrée × 4 s » à « 4 s », et les tours restants ne sont tentés que
  * si le tour courant échoue — donc jamais dans le cas courant.
  */
-async function raceFirst<T>(
-  tentatives: Array<() => Promise<T | null>>
+export const YOU_RACE_CANCELLED_REASON = "race_cancelled";
+
+const youRaceTelemetry = {
+  errors: 0,
+  raceCancelled: 0,
+  timeouts: 0,
+  wins: 0,
+};
+
+export function getYouRaceTelemetry() {
+  return { ...youRaceTelemetry };
+}
+
+export function resetYouRaceTelemetry(): void {
+  youRaceTelemetry.errors = 0;
+  youRaceTelemetry.raceCancelled = 0;
+  youRaceTelemetry.timeouts = 0;
+  youRaceTelemetry.wins = 0;
+}
+
+function isTimeoutError(error: unknown, timeoutSignal: AbortSignal): boolean {
+  if (timeoutSignal.aborted) return true;
+  return (
+    error instanceof Error &&
+    (error.name === "TimeoutError" ||
+      timeoutSignal.reason === error ||
+      error.message.toLowerCase().includes("timed out"))
+  );
+}
+
+function recordYouAttemptFailure(params: {
+  error: unknown;
+  label: string;
+  raceSignal?: AbortSignal;
+  timeoutSignal: AbortSignal;
+}): void {
+  const { error, label, raceSignal, timeoutSignal } = params;
+  if (
+    raceSignal?.aborted &&
+    raceSignal.reason === YOU_RACE_CANCELLED_REASON
+  ) {
+    youRaceTelemetry.raceCancelled += 1;
+    console.info(
+      JSON.stringify({
+        event: "you_search_attempt",
+        outcome: "race_cancelled",
+        target: label,
+      })
+    );
+    return;
+  }
+  if (isTimeoutError(error, timeoutSignal)) {
+    youRaceTelemetry.timeouts += 1;
+    console.warn(
+      JSON.stringify({
+        event: "you_search_attempt",
+        outcome: "timeout",
+        target: label,
+      })
+    );
+    return;
+  }
+  youRaceTelemetry.errors += 1;
+}
+
+/**
+ * Exécute les tentatives d'un même tour EN PARALLÈLE : dès que la première
+ * répond avec une valeur non nulle, toutes les tentatives perdantes encore en
+ * vol sont annulées immédiatement (`AbortController.abort`) afin de ne pas
+ * consommer de crédits You.com supplémentaires.
+ */
+export async function raceFirst<T>(
+  tentatives: Array<(signal: AbortSignal) => Promise<T | null>>
 ): Promise<T | null> {
   if (tentatives.length === 0) {
     return null;
   }
-  // `Promise.any` résout dès la première promesse tenue, même si sa valeur
-  // vaut `null` : on rejette explicitement les retours vides afin qu'une
-  // clé en échec rapide n'interrompe pas les autres clés encore en vol.
+  const controllers = tentatives.map(() => new AbortController());
+  let winnerIndex = -1;
+
   try {
     return await Promise.any(
-      tentatives.map(async (tentative) => {
-        const valeur = await tentative();
+      tentatives.map(async (tentative, index) => {
+        const valeur = await tentative(controllers[index].signal);
         if (valeur === null || valeur === undefined) {
           throw new Error("empty_attempt");
+        }
+        if (winnerIndex === -1) {
+          winnerIndex = index;
+          youRaceTelemetry.wins += 1;
+          for (let j = 0; j < controllers.length; j += 1) {
+            if (j !== index && !controllers[j].signal.aborted) {
+              controllers[j].abort(YOU_RACE_CANCELLED_REASON);
+            }
+          }
         }
         return valeur;
       })
@@ -543,9 +711,18 @@ async function fetchYouWebOnce(
   query: string,
   count: number,
   key: string,
-  endpoint: string
+  endpoint: string,
+  raceSignal?: AbortSignal
 ): Promise<YouWebPayload | null> {
+  if (raceSignal?.aborted) {
+    return null;
+  }
   const safeCount = Math.max(1, Math.min(count, YOU_API_COUNT_MAX));
+  const timeoutSignal = AbortSignal.timeout(YOU_REQUEST_TIMEOUT_MS);
+  const requestSignal = raceSignal
+    ? AbortSignal.any([raceSignal, timeoutSignal])
+    : timeoutSignal;
+
   try {
     let res = await fetch(endpoint, {
       body: JSON.stringify({ count: safeCount, query }),
@@ -556,13 +733,16 @@ async function fetchYouWebOnce(
         "X-API-Key": key,
       },
       method: "POST",
-      signal: AbortSignal.timeout(YOU_REQUEST_TIMEOUT_MS),
+      signal: requestSignal,
     });
 
     // Certains comptes ou limites `count` rejettent le POST (400/405/422) :
     // on retente alors en GET avec un volume borné pour éviter un basculement
     // inutile vers le repli.
     if (!res.ok && YOU_RETRY_GET_STATUSES.has(res.status)) {
+      if (raceSignal?.aborted) {
+        return null;
+      }
       const getCount = Math.min(safeCount, YOU_MAX_PER_REQUEST);
       const getUrl = `${endpoint}?query=${encodeURIComponent(query)}&count=${getCount}`;
       res = await fetch(getUrl, {
@@ -572,7 +752,7 @@ async function fetchYouWebOnce(
           "X-API-Key": key,
         },
         method: "GET",
-        signal: AbortSignal.timeout(YOU_REQUEST_TIMEOUT_MS),
+        signal: requestSignal,
       });
     }
 
@@ -587,9 +767,14 @@ async function fetchYouWebOnce(
       return null;
     }
     return parseYouWebPayload(data, query);
-  } catch {
-    // Erreur ou timeout : un autre tour (ou une autre clé) prendra le
-    // relais.
+  } catch (error) {
+    // Distingue explicitement annulation de course perdue vs timeout réseau réel.
+    recordYouAttemptFailure({
+      error,
+      label: endpoint,
+      raceSignal,
+      timeoutSignal,
+    });
     return null;
   }
 }
@@ -630,7 +815,8 @@ async function fetchYouWeb(query: string, count = 10): Promise<YouWebPayload> {
   for (const endpoint of YOU_SEARCH_ENDPOINTS) {
     const resultat = await raceFirst(
       keys.map(
-        (key) => async () => fetchYouWebOnce(query, premierTour, key, endpoint)
+        (key) => async (signal) =>
+          fetchYouWebOnce(query, premierTour, key, endpoint, signal)
       )
     );
     if (resultat) {
@@ -852,10 +1038,15 @@ async function fetchYouImages(
   const keys = getYouApiKeys();
   if (keys.length === 0) return [];
 
-  // Les clés sont essayées EN PARALLÈLE : une clé expirée ne doit pas
-  // retarder une clé valide de quatre secondes. Voir `raceFirst`.
+  // Les clés sont essayées EN PARALLÈLE et les perdantes sont immédiatement
+  // annulées dès qu'une clé répond. Voir `raceFirst`.
   const resultat = await raceFirst(
-    keys.map((key) => async () => {
+    keys.map((key) => async (raceSignal) => {
+      if (raceSignal.aborted) {
+        return null;
+      }
+      const timeoutSignal = AbortSignal.timeout(4000);
+      const signal = AbortSignal.any([raceSignal, timeoutSignal]);
       try {
         const url = `https://api.you.com/v1/images?q=${encodeURIComponent(query)}&count=${count}`;
         const res = await fetch(url, {
@@ -864,7 +1055,7 @@ async function fetchYouImages(
             "X-API-Key": key,
           },
           method: "GET",
-          signal: AbortSignal.timeout(4000),
+          signal,
         });
 
         if (!res.ok) {
@@ -887,7 +1078,13 @@ async function fetchYouImages(
             title: item.title || query,
           }))
           .filter((img: SearchImageHit) => img.image_url);
-      } catch {
+      } catch (error) {
+        recordYouAttemptFailure({
+          error,
+          label: "https://api.you.com/v1/images",
+          raceSignal,
+          timeoutSignal,
+        });
         return null;
       }
     })
@@ -1416,7 +1613,15 @@ export async function executeMaiSearch(params: {
   const countBucket = Math.ceil(count / 25) * 25;
   const deep = params.deep === true;
   const cacheKey = `${sources.join(",")}:${lang}:${safetyLevel}:${deep ? "deep" : "std"}:${countBucket}:${trimmed.toLowerCase()}`;
-  const cached = getFromCache(cacheKey);
+  const wanted: WantedSearchSources = {
+    arxiv: wantArxiv,
+    github: wantGithub,
+    images: wantImages,
+    news: wantNews,
+    videos: wantVideos,
+    web: wantWeb,
+  };
+  const cached = getFromCache(cacheKey, count, wanted);
   if (cached) return cached;
 
   /**
@@ -1704,7 +1909,11 @@ export async function executeMaiSearch(params: {
   };
 
   if (response.success) {
-    setInCache(cacheKey, response);
+    setInCache(cacheKey, response, {
+      arxivTruncated: arxivResultat.truncated,
+      fetchedCount: count,
+      githubTruncated: githubResultat.truncated,
+    });
   }
 
   return response;

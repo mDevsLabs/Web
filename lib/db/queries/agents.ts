@@ -4,14 +4,25 @@ import { dedupeAgentTemplatesByName } from "@/lib/agent-templates/dedupe";
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { agent, agentTemplate, chat } from "../schema";
 import { acquireUserScopeLock } from "./advisory-lock";
+import * as connection from "./connection";
 import { getDb } from "./connection";
+
+function getAgentReadDb() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof connection.getHttpDb === "function") {
+    return connection.getHttpDb();
+  }
+  return getDb();
+}
 
 // ==========================================
 // AGENT QUERIES (remplace Mode IA)
 // ==========================================
 
 export async function getAgentsByUserId({ userId }: { userId: string }) {
-  const database = await getDb();
+  const database = getAgentReadDb();
   return database
     .select()
     .from(agent)
@@ -26,7 +37,7 @@ export async function getAgentById({
   id: string;
   userId?: string;
 }) {
-  const database = await getDb();
+  const database = getAgentReadDb();
   const conditions = [eq(agent.id, id)];
   if (userId) {
     conditions.push(eq(agent.userId, userId));
@@ -208,7 +219,7 @@ export async function duplicateAgent({
 }
 
 export async function getAgentTemplates() {
-  const database = await getDb();
+  const database = getAgentReadDb();
   const rows = await database
     .select()
     .from(agentTemplate)
@@ -222,7 +233,7 @@ export async function getAgentTemplates() {
 }
 
 export async function getAgentStatsByUserId({ userId }: { userId: string }) {
-  const database = await getDb();
+  const database = getAgentReadDb();
 
   // Liste des agents de l'utilisateur
   const userAgents = await database

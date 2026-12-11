@@ -6,7 +6,7 @@
 
 import "server-only";
 
-import { dbReady, getRawClient } from "@/lib/db/queries";
+import * as queries from "@/lib/db/queries";
 import { vibeSql } from "@/lib/vibe/server/db";
 import { tableExists } from "@/lib/vibe/server/schema";
 
@@ -52,8 +52,18 @@ export async function portraitsPour(
   if (uniques.length === 0) {
     return cartes;
   }
-  await dbReady();
-  const client = getRawClient();
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  let client: ReturnType<typeof queries.getRawClient> | undefined;
+  if (hasDbUrl && typeof queries.getHttpSql === "function") {
+    client = queries.getHttpSql() as unknown as ReturnType<
+      typeof queries.getRawClient
+    >;
+  } else {
+    await queries.dbReady();
+    client = queries.getRawClient();
+  }
   let hotes: LigneHote[] = [];
   if (client) {
     try {

@@ -91,7 +91,6 @@ async function ensureTableTypes(client: ReturnType<typeof postgres>) {
   if (_migrationRan) {
     return;
   }
-  _migrationRan = true;
 
   // DDL HORS du chemin de requête.
   //
@@ -104,6 +103,7 @@ async function ensureTableTypes(client: ReturnType<typeof postgres>) {
   // `DB_RUNTIME_DDL_REPAIR=true` reste disponible pour le dépannage ponctuel
   // d'un environnement cassé, et seulement là.
   if (process.env.DB_RUNTIME_DDL_REPAIR !== "true") {
+    _migrationRan = true;
     return;
   }
   console.warn(
@@ -129,6 +129,7 @@ async function ensureTableTypes(client: ReturnType<typeof postgres>) {
   await ensureChatAndProjectTables(client, run);
   await ensureMcpAndNotificationTables(client, run);
   await ensureSkillAndAgentTables(client, run);
+  _migrationRan = true;
 }
 
 let _migrationPromise: Promise<void> | null = null;
@@ -164,7 +165,10 @@ function initDb() {
   });
   _rawClient = client;
   _db = drizzle(client);
-  _migrationPromise = ensureTableTypes(client);
+  _migrationPromise = ensureTableTypes(client).catch((error) => {
+    _migrationPromise = null;
+    throw error;
+  });
 }
 
 let _httpSql: ReturnType<typeof neon> | undefined;
@@ -172,7 +176,29 @@ let _httpDb: ReturnType<typeof drizzleHttp> | undefined;
 
 /**
  * Retourne un client HTTP serverless Neon (sans connexion TCP persistante).
- * À réserver aux lectures isolées sans transaction dans les routes serverless.
+ *
+ * Inventaire des lectures pures sans transaction migrées sur le driver HTTP
+ * (`getHttpSql()` / `getHttpDb()`, repli TCP uniquement hors URL ou en test
+ * unitaire mocké) :
+ * - Sessions & identité : `lib/auth/session.ts` (`resolveUserFromDb`),
+ *   `lib/auth/account-state.ts` (`readAccountStateFromSql`),
+ *   `lib/auth/identity-scope.ts` (`resolveCanonicalIdentity`,
+ *   `resolveCanonicalUserIdByEmail`), `lib/db/users.ts` (`queryPersistedTier`).
+ * - Chat, Planning, Skills & Agents : `lib/db/queries/planning.ts`,
+ *   `lib/db/queries/skills.ts`, `lib/ai/models.server.ts`,
+ *   `lib/db/queries/chats.ts` (`getWeeklyAiTokenUsage`),
+ *   `lib/db/queries/agents.ts`, `lib/db/queries/commands.ts`,
+ *   `lib/db/queries/users.ts`, `lib/db/queries/memories.ts`,
+ *   `lib/db/queries/notifications.ts`.
+ * - Stockage, Quizzly, Recherche & Statistiques : `lib/db/queries/storage.ts`,
+ *   `app/(chat)/api/storage/private/route.ts`, `lib/quizzly/portraits.ts`,
+ *   `app/(chat)/api/quizzly/profil/[userId]/route.ts`,
+ *   `app/(chat)/api/search/route.ts`, `lib/search/sources/sql-sources.ts`,
+ *   `lib/search/sources/upstream-sources.ts`, `lib/stats/activity-stats.ts`,
+ *   `lib/stats/usage-stats.ts`.
+ *
+ * Les écritures transactionnelles (`transaction`), verrous consultatifs et
+ * chemins stricts restent sur le pool TCP (`getDb()` / `getRawClient()`).
  */
 export function getHttpSql() {
   if (!_httpSql) {
@@ -204,6 +230,7 @@ export function resetDbClientsForTests() {
   _httpSql = undefined;
   _httpDb = undefined;
   _migrationPromise = null;
+  _migrationRan = false;
 }
 
 export function getDb() {
@@ -229,9 +256,22 @@ export async function dbReady() {
   if (!_db) {
     initDb();
   }
+  if (!_migrationRan && !_migrationPromise && _rawClient) {
+    _migrationPromise = ensureTableTypes(_rawClient).catch((error) => {
+      _migrationPromise = null;
+      throw error;
+    });
+  }
   if (_migrationPromise) {
-    await _migrationPromise;
-    _migrationPromise = null; // éviter de re-await
+    try {
+      await _migrationPromise;
+      _migrationPromise = null; // éviter de re-await
+    } catch (error) {
+      // Réinitialiser avant relance : une erreur transitoire ne doit pas
+      // empoisonner définitivement tous les appels suivants.
+      _migrationPromise = null;
+      throw error;
+    }
   }
   if (!_db) {
     throw new Error("Database initialization failed.");

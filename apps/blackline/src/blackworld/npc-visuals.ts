@@ -29,7 +29,7 @@ import { createFarNpc, createMidNpc } from '../render/npc-lod.ts';
 import { material, meshBeveledBox, meshBox, optimizeModel } from '../render/primitives.ts';
 import { aimSoldierArms } from '../render/soldier-pose.ts';
 import { finishMaterial } from '../surfaces.ts';
-import type { SoldierVisual } from '../render/soldiers.ts';
+import { applySoldierLod, type SoldierLod, type SoldierVisual } from '../render/soldiers.ts';
 import { createWeapon } from '../render/weapons.ts';
 import type { DistrictId, WeaponSpec } from '../types.ts';
 import type { NpcRole } from './npc-disposition.ts';
@@ -789,11 +789,7 @@ export function createBlackworldNpcVisual(
     hat: headwear === 'none' ? undefined : headwearColor,
     hair: hairColor,
   };
-  const mid = createMidNpc(palette, role === 'enemy');
-  const far = createFarNpc(palette, role === 'enemy');
-  mid.visible = false;
-  far.visible = false;
-  root.add(mid, far);
+  root.userData.lodGroups = [body];
   root.scale.set(heightScale, heightScale, heightScale);
 
   optimizeModel(body);
@@ -812,12 +808,15 @@ export function createBlackworldNpcVisual(
     body.add(carriedParcel);
   }
 
+  const isHostile = role === 'enemy';
   const visual: SoldierVisual = {
     root,
     full: body,
-    mid,
-    far,
     lod: 'full',
+    lodFactory: {
+      mid: () => createMidNpc(palette, isHostile),
+      far: () => createFarNpc(palette, isHostile),
+    },
     leftLeg,
     rightLeg,
     leftKnee,
@@ -838,6 +837,8 @@ export function createBlackworldNpcVisual(
   aimSoldierArms(visual);
   return visual;
 }
+
+export { applySoldierLod, type SoldierLod };
 
 /** Remplace le groupe d'arme vide d'un civil recruté par un vrai modèle. */
 export function equipNpcWeapon(visual: SoldierVisual, weapon: WeaponSpec): void {

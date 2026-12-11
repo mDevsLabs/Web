@@ -7,13 +7,12 @@
 import * as T from 'three';
 import type { Game } from '../game.ts';
 import { pressed } from '../keybindings.ts';
-import { clamp, damp } from '../math.ts';
+import { clamp, damp, dampAngle } from '../math.ts';
 import { supportHeight } from '../traversal.ts';
 import type { Vec3 } from '../types.ts';
 import { getBiomeLayouts } from './biome-layouts.ts';
 import { BLACKOWL_HALF } from './districts.ts';
 import { LAKE_WATER_Y, terrainHeightAt, waterLevelAt } from './terrain.ts';
-import { dampAngle } from './vehicle-controller.ts';
 
 export type CraftKind = 'rowboat' | 'kayak';
 

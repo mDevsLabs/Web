@@ -16,6 +16,10 @@ import {
   loadMcpSecretDescriptors,
   mergeMcpSecrets,
 } from "@/lib/mcp/secrets-config";
+import {
+  UNTRUSTED_SYSTEM_NOTICE,
+  wrapUntrustedContent,
+} from "@/lib/security/untrusted-content";
 
 export type McpContext = {
   userMcpServers: Awaited<ReturnType<typeof getMcpServersByUserId>>;
@@ -159,12 +163,16 @@ export async function loadMcpContext(params: {
         userId,
       });
       const merged = mergeMcpSecrets({
+        args: server.args,
         authConfig: server.authConfig,
         authType: server.authType,
         env: server.env,
         headers: server.headers,
         secrets,
       });
+      if (merged.args) {
+        server.args = merged.args;
+      }
       server.authConfig = merged.authConfig;
       server.env = merged.env;
       server.headers = merged.headers;
@@ -173,6 +181,23 @@ export async function loadMcpContext(params: {
       config.timeoutMs = server.timeoutMs ?? prefs.defaultTimeoutMs;
       config.rateLimitPerMin =
         server.rateLimitPerMin ?? prefs.defaultRateLimitPerMin;
+      if (server.authType === "oauth2") {
+        const { ensureFreshMcpOAuthAccessToken } = await import(
+          "@/lib/mcp/oauth"
+        );
+        const refreshed = await ensureFreshMcpOAuthAccessToken({
+          serverId: server.id,
+          userId,
+        });
+        if (!refreshed.ok) {
+          throw new Error(refreshed.error);
+        }
+        server.authConfig = {
+          ...(merged.authConfig ?? {}),
+          token: refreshed.accessToken,
+        };
+        config.authConfig = server.authConfig;
+      }
       if (!server.toolsCache || (server.toolsCache as unknown[]).length === 0) {
         try {
           const discoveredTools = await fetchMcpTools(config, prefs);
@@ -258,10 +283,12 @@ export async function loadMcpContext(params: {
   if (hasMcpEnabled) {
     const activeServerNames = [
       ...new Set(
-        scopedMcpServers.map((server) => redactMcpText(server.name, 120))
+        scopedMcpServers.map((server) =>
+          wrapUntrustedContent(redactMcpText(server.name, 120))
+        )
       ),
     ].join(", ");
-    mcpAddendum = `Tu as accès à des outils externes connectés via le protocole MCP (${activeServerNames}). Outils MCP disponibles: ${mcpToolKeys.join(", ")}. Lorsque l'utilisateur demande une action ou une recherche, tu DOIS appeler directement l'outil MCP correspondant et ne JAMAIS affirmer que tu n'as pas accès à cet outil.`;
+    mcpAddendum = `Tu as accès à des outils externes connectés via le protocole MCP (${activeServerNames}). Outils MCP disponibles: ${mcpToolKeys.join(", ")}. Lorsque l'utilisateur demande une action ou une recherche, tu DOIS appeler directement l'outil MCP correspondant et ne JAMAIS affirmer que tu n'as pas accès à cet outil.\n\n${UNTRUSTED_SYSTEM_NOTICE}`;
   }
 
   return {

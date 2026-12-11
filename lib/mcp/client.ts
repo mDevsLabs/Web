@@ -1,4 +1,5 @@
 import type { ChildProcessWithoutNullStreams } from "node:child_process";
+import { checkKeyedRateLimit } from "@/lib/ratelimit";
 import { safeFetchText } from "@/lib/web/safe-fetch";
 import {
   callBuiltinBridgeTool,
@@ -105,30 +106,31 @@ export function getEffectiveTimeout(
   );
 }
 
-// Rate-limit in-memory (par process) — fallback si pas de Redis. Un UUID de
-// serveur est global et unique : la clé ne permet pas à un utilisateur de
-// contourner la limite d'un autre serveur.
-const _rateMap = new Map<string, number[]>();
-export function checkRateLimit(serverId: string, limitPerMin: number): void {
+// Rate-limit distribué via `lib/ratelimit` (Redis + repli mémoire borné).
+export async function checkRateLimit(
+  serverId: string,
+  limitPerMin: number
+): Promise<void> {
   if (!Number.isFinite(limitPerMin) || limitPerMin <= 0) return;
   const normalizedLimit = Math.max(1, Math.floor(limitPerMin));
-  const now = Date.now();
-  const windowMs = 60_000;
-  const arr = (_rateMap.get(serverId) ?? []).filter(
-    (timestamp) => now - timestamp < windowMs
-  );
-  if (arr.length >= normalizedLimit) {
+  const result = await checkKeyedRateLimit({
+    key: `mcp:${serverId}`,
+    limit: normalizedLimit,
+    scope: "mcp",
+    windowSeconds: 60,
+  });
+  if (!result.allowed) {
     throw new Error(
       `Rate limit dépassé (${normalizedLimit}/min) pour ce serveur MCP.`
     );
   }
-  arr.push(now);
-  _rateMap.set(serverId, arr);
 }
 
 /** Utile pour les tests et pour un worker qui recycle ses limites mémoire. */
 export function clearMcpRateLimits(): void {
-  _rateMap.clear();
+  void import("@/lib/ratelimit")
+    .then((mod) => mod.clearKeyedRateLimitsForTests?.())
+    .catch(() => undefined);
 }
 
 export function getFilteredTools(
@@ -326,6 +328,10 @@ function validateRemoteUrl(raw: string | null | undefined): URL {
 }
 
 /** Validation de base avant toute découverte ou tout appel sortant. */
+export function hasUnresolvedArgSecretRef(arg: string): boolean {
+  return /\$\{secret:arg:[A-Za-z0-9_-]+\}/.test(arg);
+}
+
 export function validateMcpConfig(config: McpServerConfig): void {
   if (!config || typeof config !== "object") {
     throw new Error("Configuration MCP invalide.");
@@ -358,6 +364,11 @@ export function validateMcpConfig(config: McpServerConfig): void {
       )
     ) {
       throw new Error("Arguments stdio trop volumineux ou non autorisés.");
+    }
+    if (args.some((arg) => hasUnresolvedArgSecretRef(arg))) {
+      throw new Error(
+        "Un secret d'argument MCP référencé est manquant ou non déchiffré."
+      );
     }
   } else {
     validateRemoteUrl(config.url);
@@ -428,6 +439,41 @@ function parseMcpResponse<T>(rawText: string): McpJsonRpcResponse<T> {
   );
 }
 
+class McpHttpStatusError extends Error {
+  readonly status?: number;
+
+  constructor(message: string, status?: number) {
+    super(message);
+    this.name = "McpHttpStatusError";
+    this.status = status;
+  }
+}
+
+async function prepareOAuthServerConfig(
+  config: McpServerConfig,
+  forceRefresh = false
+): Promise<McpServerConfig> {
+  if (config.authType !== "oauth2" || !config.id || !config.userId) {
+    return config;
+  }
+  const { ensureFreshMcpOAuthAccessToken } = await import("./oauth");
+  const refreshed = await ensureFreshMcpOAuthAccessToken({
+    forceRefresh,
+    serverId: config.id,
+    userId: config.userId,
+  });
+  if (!refreshed.ok) {
+    throw new Error(refreshed.error);
+  }
+  return {
+    ...config,
+    authConfig: {
+      ...(config.authConfig ?? {}),
+      token: refreshed.accessToken,
+    },
+  };
+}
+
 async function sendHttpJsonRpc<T = unknown>(
   url: string,
   request: McpJsonRpcRequest,
@@ -459,8 +505,9 @@ async function sendHttpJsonRpc<T = unknown>(
 
   if (!response.ok) {
     const status = response.status ? ` (HTTP ${response.status})` : "";
-    throw new Error(
-      `Erreur serveur MCP${status}: ${redactMcpText(response.error || "réponse refusée", 500)}`
+    throw new McpHttpStatusError(
+      `Erreur serveur MCP${status}: ${redactMcpText(response.error || "réponse refusée", 500)}`,
+      response.status
     );
   }
 
@@ -504,6 +551,11 @@ async function callStdioProcess<T = Record<string, unknown>>(
     args.some((arg) => arg.length > 2000 || /[\r\n\0]/.test(arg))
   ) {
     throw new Error("Arguments stdio trop volumineux ou non autorisés.");
+  }
+  if (args.some((arg) => hasUnresolvedArgSecretRef(arg))) {
+    throw new Error(
+      "Un secret d'argument MCP référencé est manquant ou non déchiffré."
+    );
   }
 
   const normalize = normalizeCommandForPlatform;
@@ -690,71 +742,101 @@ export async function fetchMcpTools(
   prefs?: McpRuntimePrefs | null
 ): Promise<McpToolDefinition[]> {
   assertMcpRuntimeEnabled(config, prefs);
-  validateMcpConfig(config);
+  let effectiveConfig = await prepareOAuthServerConfig(config, false);
+  validateMcpConfig(effectiveConfig);
   const req: McpJsonRpcRequest = {
     id: makeRequestId("list"),
     jsonrpc: "2.0",
     method: "tools/list",
     params: {},
   };
-  const timeout = getEffectiveTimeout(config);
+  const timeout = getEffectiveTimeout(effectiveConfig);
 
-  if (config.transport === "stdio") {
-    checkAllowStdio(config, prefs);
-    if (!config.command)
+  if (effectiveConfig.transport === "stdio") {
+    checkAllowStdio(effectiveConfig, prefs);
+    if (!effectiveConfig.command)
       throw new Error("Commande manquante pour le transport stdio");
     const result = await callStdioProcess<{ tools?: McpToolDefinition[] }>(
-      config.command,
-      config.args ?? [],
-      config.env ?? {},
+      effectiveConfig.command,
+      effectiveConfig.args ?? [],
+      effectiveConfig.env ?? {},
       req,
       timeout
     );
     return Array.isArray(result?.tools) ? result.tools : [];
   }
 
-  const targetUrl = config.url;
+  const targetUrl = effectiveConfig.url;
   if (!targetUrl) throw new Error("URL manquante pour le serveur MCP");
-  const builtinBridge = resolveBuiltinHttpBridge(config);
+  const builtinBridge = resolveBuiltinHttpBridge(effectiveConfig);
   if (builtinBridge) {
-    return listBuiltinBridgeTools(builtinBridge, config);
+    return listBuiltinBridgeTools(builtinBridge, effectiveConfig);
   }
-  const headers = buildMcpHeaders(config);
-  try {
-    const result = await sendHttpJsonRpc<{ tools?: McpToolDefinition[] }>(
-      targetUrl,
-      req,
-      headers,
-      timeout
-    );
-    return Array.isArray(result?.tools) ? result.tools : [];
-  } catch (error: unknown) {
-    const errMsg = redactMcpError(error).toLowerCase();
-    if (errMsg.includes("initializ") || errMsg.includes("-32002")) {
-      // Some MCP servers require the official initialize handshake first.
-      try {
-        await sendHttpJsonRpc(
-          targetUrl,
-          {
-            id: makeRequestId("init"),
-            jsonrpc: "2.0",
-            method: "initialize",
-            params: {
-              capabilities: {},
-              clientInfo: { name: "mAI-Web", version: "1.0.0" },
-              protocolVersion: "2024-11-05",
-            },
-          },
-          headers,
-          timeout
-        );
-        const retryResult = await sendHttpJsonRpc<{
-          tools?: McpToolDefinition[];
-        }>(targetUrl, req, headers, timeout);
-        return Array.isArray(retryResult?.tools) ? retryResult.tools : [];
-      } catch {
-        // Preserve the original error, which is more useful to the caller.
+
+  const executeHttpList = async (cfg: McpServerConfig) => {
+    const headers = buildMcpHeaders(cfg);
+    try {
+      const result = await sendHttpJsonRpc<{ tools?: McpToolDefinition[] }>(
+        targetUrl,
+        req,
+        headers,
+        timeout
+      );
+      return Array.isArray(result?.tools) ? result.tools : [];
+    } catch (error: unknown) {
+      if (error instanceof McpHttpStatusError && error.status === 401) {
+        throw error;
       }
+      const errMsg = redactMcpError(error).toLowerCase();
+      if (errMsg.includes("initializ") || errMsg.includes("-32002")) {
+        // Some MCP servers require the official initialize handshake first.
+        try {
+          await sendHttpJsonRpc(
+            targetUrl,
+            {
+              id: makeRequestId("init"),
+              jsonrpc: "2.0",
+              method: "initialize",
+              params: {
+                capabilities: {},
+                clientInfo: { name: "mAI-Web", version: "1.0.0" },
+                protocolVersion: "2024-11-05",
+              },
+            },
+            headers,
+            timeout
+          );
+          const retryResult = await sendHttpJsonRpc<{
+            tools?: McpToolDefinition[];
+          }>(targetUrl, req, headers, timeout);
+          return Array.isArray(retryResult?.tools) ? retryResult.tools : [];
+        } catch (retryErr) {
+          if (
+            retryErr instanceof McpHttpStatusError &&
+            retryErr.status === 401
+          ) {
+            throw retryErr;
+          }
+          // Preserve the original error, which is more useful to the caller.
+        }
+      }
+      throw error;
+    }
+  };
+
+  try {
+    return await executeHttpList(effectiveConfig);
+  } catch (error) {
+    if (
+      error instanceof McpHttpStatusError &&
+      error.status === 401 &&
+      effectiveConfig.authType === "oauth2" &&
+      effectiveConfig.id &&
+      effectiveConfig.userId
+    ) {
+      effectiveConfig = await prepareOAuthServerConfig(effectiveConfig, true);
+      validateMcpConfig(effectiveConfig);
+      return await executeHttpList(effectiveConfig);
     }
     throw error;
   }
@@ -776,8 +858,13 @@ export async function callMcpTool(
   if (!args || typeof args !== "object" || Array.isArray(args)) {
     throw new Error("Arguments d'appel MCP invalides.");
   }
-  validateMcpConfig(config);
-  if (config.id) checkRateLimit(config.id, config.rateLimitPerMin ?? 60);
+  let effectiveConfig = await prepareOAuthServerConfig(config, false);
+  validateMcpConfig(effectiveConfig);
+  if (effectiveConfig.id)
+    await checkRateLimit(
+      effectiveConfig.id,
+      effectiveConfig.rateLimitPerMin ?? 60
+    );
 
   const req: McpJsonRpcRequest = {
     id: makeRequestId("call"),
@@ -785,37 +872,58 @@ export async function callMcpTool(
     method: "tools/call",
     params: { arguments: args, name: toolName },
   };
-  const timeout = getEffectiveTimeout(config);
-  if (config.transport === "stdio") {
-    checkAllowStdio(config, prefs);
-    if (!config.command) throw new Error("Commande stdio manquante");
+  const timeout = getEffectiveTimeout(effectiveConfig);
+  if (effectiveConfig.transport === "stdio") {
+    checkAllowStdio(effectiveConfig, prefs);
+    if (!effectiveConfig.command) throw new Error("Commande stdio manquante");
     return callStdioProcess<McpToolCallResult>(
-      config.command,
-      config.args ?? [],
-      config.env ?? {},
+      effectiveConfig.command,
+      effectiveConfig.args ?? [],
+      effectiveConfig.env ?? {},
       req,
       timeout
     );
   }
 
-  const targetUrl = config.url;
+  const targetUrl = effectiveConfig.url;
   if (!targetUrl) throw new Error("URL du serveur MCP manquante");
-  const builtinBridge = resolveBuiltinHttpBridge(config);
+  const builtinBridge = resolveBuiltinHttpBridge(effectiveConfig);
   if (builtinBridge) {
     return callBuiltinBridgeTool(
       builtinBridge,
-      config,
+      effectiveConfig,
       toolName,
       args,
       timeout
     );
   }
-  return sendHttpJsonRpc<McpToolCallResult>(
-    targetUrl,
-    req,
-    buildMcpHeaders(config),
-    timeout
-  );
+
+  try {
+    return await sendHttpJsonRpc<McpToolCallResult>(
+      targetUrl,
+      req,
+      buildMcpHeaders(effectiveConfig),
+      timeout
+    );
+  } catch (error) {
+    if (
+      error instanceof McpHttpStatusError &&
+      error.status === 401 &&
+      effectiveConfig.authType === "oauth2" &&
+      effectiveConfig.id &&
+      effectiveConfig.userId
+    ) {
+      effectiveConfig = await prepareOAuthServerConfig(effectiveConfig, true);
+      validateMcpConfig(effectiveConfig);
+      return await sendHttpJsonRpc<McpToolCallResult>(
+        targetUrl,
+        req,
+        buildMcpHeaders(effectiveConfig),
+        timeout
+      );
+    }
+    throw error;
+  }
 }
 
 /** Teste la connexion à un serveur MCP et découvre ses outils. */

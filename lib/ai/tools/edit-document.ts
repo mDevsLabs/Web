@@ -53,15 +53,22 @@ export const editDocument = ({ session, dataStream }: EditDocumentProps) =>
         };
       }
 
-      const document = await getDocumentById({ id });
+      const sessionUserId =
+        session.user?.id ||
+        (session.user as unknown as { email?: string })?.email;
+      if (!sessionUserId) {
+        return { error: "Forbidden" };
+      }
+
+      const document = await getDocumentById({
+        id,
+        userId: String(sessionUserId),
+      });
 
       if (!document) {
         return { error: "Document introuvable" };
       }
 
-      const sessionUserId =
-        session.user?.id ||
-        (session.user as unknown as { email?: string })?.email;
       if (
         document.userId !== sessionUserId &&
         document.userId !== session.user?.id

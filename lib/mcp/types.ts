@@ -104,6 +104,8 @@ export type McpServerConfig = {
   uptimeStatus?: string;
   lastSyncAt?: string | Date | null;
   lastCallAt?: string | Date | null;
+  /** Propriétaire canonique côté serveur : nécessaire pour le rafraîchissement OAuth. */
+  userId?: string;
 };
 
 export type McpJsonRpcRequest = {

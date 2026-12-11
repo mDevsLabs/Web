@@ -12,6 +12,7 @@
  */
 
 import { circleBlocked, visible } from '../math.ts';
+import { nextPaint } from '../preload.ts';
 import type { MapData, Prop } from '../types.ts';
 import {
   buildBuildingColliders,
@@ -164,13 +165,9 @@ export function chunkCoords(x: number, z: number): { cx: number; cz: number; key
 }
 
 let cachedCity: BlackowlCityData | null = null;
+let pendingCityPromise: Promise<BlackowlCityData> | null = null;
 
-/**
- * Assemble (et met en cache) la métropole Blackowl et ses 4 grands biomes cardinaux (1 700 × 1 700 m).
- */
-export function getBlackowlCity(): BlackowlCityData {
-  if (cachedCity) return cachedCity;
-
+function createCityState() {
   const biome = getBiomeLayouts();
   const blocks = getCityBlocks();
   const buildings = [...buildPrelaidBuildings(blocks), ...biome.buildings];
@@ -189,6 +186,46 @@ export function getBlackowlCity(): BlackowlCityData {
   const busNetwork = getBusNetwork();
   const metroNetwork = getMetroNetwork();
   const logisticsNetwork = createLogisticsNetwork(buildings);
+  return {
+    biome,
+    blocks,
+    buildings,
+    roads,
+    sidewalks,
+    crosswalks,
+    cars,
+    lamps,
+    trafficLights,
+    roundabouts,
+    recreationZones,
+    trees,
+    urbanProps,
+    landscape,
+    tramNetwork,
+    busNetwork,
+    metroNetwork,
+    logisticsNetwork,
+  };
+}
+
+type CityBuildState = ReturnType<typeof createCityState>;
+
+function populatePropsAndChunks(state: CityBuildState) {
+  const {
+    biome,
+    buildings,
+    cars,
+    lamps,
+    trafficLights,
+    roundabouts,
+    recreationZones,
+    trees,
+    urbanProps,
+    landscape,
+    tramNetwork,
+    busNetwork,
+    metroNetwork,
+  } = state;
 
   // Dégagement strict autour de chaque bouche d'accès métro (empêche bancs/sculptures/haies/lampadaires de bloquer les escaliers ou escalators)
   const inMetroEntranceClearance = (x: number, z: number, hw = 0.5, hd = 0.5): boolean => {
@@ -200,7 +237,6 @@ export function getBlackowlCity(): BlackowlCityData {
     return false;
   };
 
-  // Grille complète des 324 chunks (18 × 18 de 100 m couvrant [-900, +900]²)
   const chunks = new Map<string, ChunkContent>();
   for (let cz = 0; cz < CHUNKS_PER_AXIS; cz++) {
     for (let cx = 0; cx < CHUNKS_PER_AXIS; cx++) {
@@ -722,7 +758,14 @@ export function getBlackowlCity(): BlackowlCityData {
     }
   }
 
-  // Graphe de navigation macro orthogonal (coins de trottoirs dégagés, places, devantures, quais tramway)
+  return { chunks, allProps, interactions };
+}
+
+type CityChunksState = ReturnType<typeof populatePropsAndChunks>;
+
+function buildBaseNavNodes(state: CityBuildState, chunksState: CityChunksState) {
+  const { blocks, buildings, tramNetwork, busNetwork } = state;
+  const { allProps } = chunksState;
   const navNodes: MacroNavNode[] = [];
   const resolveClearSpot = (x: number, z: number): { x: number; z: number } => {
     if (!circleBlocked({ x, z }, 0.48, allProps, 0, 1.63)) return { x, z };
@@ -857,26 +900,56 @@ export function getBlackowlCity(): BlackowlCityData {
     addNode(b.x, b.z + b.d / 2 + 2.4, isShopLike ? 'shop_front' : 'building_door', b.id);
   }
 
-  // Rattachement de chaque devanture/place aux nœuds de trottoir visibles sans traverser de mur ou clôture
-  for (let i = 0; i < navNodes.length; i++) {
-    const n = navNodes[i];
-    if (n.buildingId?.startsWith(PLAYER_HOUSE_ID)) continue;
-    if (n.tag === 'sidewalk' && n.neighbors.length >= 2) continue;
-    const candidates = navNodes
-      .map((other, idx) => ({ idx, other, d: Math.hypot(other.x - n.x, other.z - n.z) }))
-      .filter((item) => item.idx !== i && item.d < 95 && !item.other.buildingId?.startsWith(PLAYER_HOUSE_ID))
-      .sort((a, b) => a.d - b.d);
-    const clear = candidates
-      .filter(
-        (item) =>
-          !crossesPlayerHousePerimeter(n.x, n.z, item.other.x, item.other.z) &&
-          visible({ x: n.x, y: 0.92, z: n.z }, { x: item.other.x, y: 0.92, z: item.other.z }, allProps) &&
-          visible({ x: n.x, y: 1.25, z: n.z }, { x: item.other.x, y: 1.25, z: item.other.z }, allProps)
-      )
-      .slice(0, 4);
-    const toLink = clear.length > 0 ? clear : candidates.slice(0, 2);
-    for (const item of toLink) connect(i, item.idx);
-  }
+  const linkRange = (start: number, end: number) => {
+    for (let i = start; i < end; i++) {
+      const n = navNodes[i];
+      if (n.buildingId?.startsWith(PLAYER_HOUSE_ID)) continue;
+      if (n.tag === 'sidewalk' && n.neighbors.length >= 2) continue;
+      const candidates = navNodes
+        .map((other, idx) => ({ idx, other, d: Math.hypot(other.x - n.x, other.z - n.z) }))
+        .filter((item) => item.idx !== i && item.d < 95 && !item.other.buildingId?.startsWith(PLAYER_HOUSE_ID))
+        .sort((a, b) => a.d - b.d);
+      const clear = candidates
+        .filter(
+          (item) =>
+            !crossesPlayerHousePerimeter(n.x, n.z, item.other.x, item.other.z) &&
+            visible({ x: n.x, y: 0.92, z: n.z }, { x: item.other.x, y: 0.92, z: item.other.z }, allProps) &&
+            visible({ x: n.x, y: 1.25, z: n.z }, { x: item.other.x, y: 1.25, z: item.other.z }, allProps)
+        )
+        .slice(0, 4);
+      const toLink = clear.length > 0 ? clear : candidates.slice(0, 2);
+      for (const item of toLink) connect(i, item.idx);
+    }
+  };
+  return { navNodes, addNode, connect, linkRange };
+}
+
+function finalizeBlackowlCity(
+  state: CityBuildState,
+  chunksState: CityChunksState,
+  navNodes: MacroNavNode[],
+  addNode: (x: number, z: number, tag?: MacroNavNode['tag'], buildingId?: string) => number,
+  connect: (a: number, b: number) => void
+): BlackowlCityData {
+  const {
+    biome,
+    buildings,
+    roads,
+    sidewalks,
+    crosswalks,
+    cars,
+    lamps,
+    trafficLights,
+    roundabouts,
+    recreationZones,
+    trees,
+    landscape,
+    tramNetwork,
+    busNetwork,
+    metroNetwork,
+    logisticsNetwork,
+  } = state;
+  const { chunks, allProps, interactions } = chunksState;
 
   // Nœuds de promenade des 4 grands biomes (Forêt Est, Montagnes Ouest, Lac Nord, Bio-Zoo Sud)
   const cityNodeLimit = navNodes.length;
@@ -960,4 +1033,45 @@ export function getBlackowlCity(): BlackowlCityData {
     biome,
   };
   return cachedCity;
+}
+
+/**
+ * Assemble (et met en cache) la métropole Blackowl et ses 4 grands biomes cardinaux (1 700 × 1 700 m).
+ */
+export function getBlackowlCity(): BlackowlCityData {
+  if (cachedCity) return cachedCity;
+  const state = createCityState();
+  const chunksState = populatePropsAndChunks(state);
+  const { navNodes, addNode, connect, linkRange } = buildBaseNavNodes(state, chunksState);
+  linkRange(0, navNodes.length);
+  return finalizeBlackowlCity(state, chunksState, navNodes, addNode, connect);
+}
+
+/** Variante coopérative : découpe l'assemblage CPU en tranches pour garder la boucle d'affichage fluide. */
+export async function buildBlackowlCityAsync(
+  onProgress?: (label: string, fraction: number) => void
+): Promise<BlackowlCityData> {
+  if (cachedCity) return cachedCity;
+  if (pendingCityPromise) return pendingCityPromise;
+  pendingCityPromise = (async () => {
+    onProgress?.('Génération du plan Blackowl…', 0.15);
+    const state = createCityState();
+    await nextPaint();
+    onProgress?.('Assemblage des 324 chunks…', 0.4);
+    const chunksState = populatePropsAndChunks(state);
+    await nextPaint();
+    const { navNodes, addNode, connect, linkRange } = buildBaseNavNodes(state, chunksState);
+    const step = 96;
+    for (let start = 0; start < navNodes.length; start += step) {
+      linkRange(start, Math.min(navNodes.length, start + step));
+      onProgress?.('Graphe de navigation…', 0.45 + (0.45 * Math.min(start + step, navNodes.length)) / Math.max(1, navNodes.length));
+      await nextPaint();
+    }
+    const city = finalizeBlackowlCity(state, chunksState, navNodes, addNode, connect);
+    onProgress?.('Blackowl prête', 1);
+    return city;
+  })().finally(() => {
+    pendingCityPromise = null;
+  });
+  return pendingCityPromise;
 }

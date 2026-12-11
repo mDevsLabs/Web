@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { errorResponse } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { toMcpServerDto } from "@/lib/mcp/dto";
 import { MCP_TEMPLATE_LIST } from "@/lib/mcp-templates/catalog";
 import { installMcpTemplate } from "@/lib/mcp-templates/install";
@@ -44,6 +45,10 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const user = await getMaiUser();
   if (!user) {
     return errorResponse("auth_required");

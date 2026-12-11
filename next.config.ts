@@ -175,6 +175,25 @@ const nextConfig: NextConfig = {
         headers: [...securityHeaders],
         source: "/(.*)",
       },
+      // Service worker hôte : jamais mis en cache HTTP afin de déployer toute
+      // mise à jour immédiatement et d'appliquer une CSP dédiée stricte.
+      {
+        headers: [
+          {
+            key: "Content-Type",
+            value: "application/javascript; charset=utf-8",
+          },
+          {
+            key: "Cache-Control",
+            value: "no-cache, no-store, must-revalidate",
+          },
+          {
+            key: "Service-Worker-Allowed",
+            value: "/",
+          },
+        ],
+        source: "/sw.js",
+      },
       // Artefacts du jeu Blackline. Les chunks À NOM HACHÉ peuvent être mis en
       // cache indéfiniment. L'entrée `blackline.js` porte un nom FIXE : son
       // contenu change à chaque build et référence des chunks hachés. La mettre
@@ -203,7 +222,16 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=604800",
+            value: "no-cache, must-revalidate",
+          },
+        ],
+        source: "/blackline/manifest.json",
+      },
+      {
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
           },
         ],
         source: "/blackline/fonts/:path*",

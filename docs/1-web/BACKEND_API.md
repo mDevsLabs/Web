@@ -1,11 +1,11 @@
 # Backend mAI — architecture et routes
 
 > Périmètre: **le graphe d'imports transitif complet de `main.ts`**, c'est-à-dire
-> 64 fichiers / 34 145 lignes / 659 déclarations de routes relevées dans `API_INVENTORY.json`. Base URL: `https://mai.val.run`.
+> 68 fichiers (dont les variantes locales ignorées si absentes) / 37 279 lignes / 662 déclarations de routes Hono et 168 routes Next.js relevées dans `API_INVENTORY.json`. Base URL: `https://mai.val.run`.
 >
 > ⚠️ **Phase de décommissionnement Val Town (2026-2027)** :
-> L'ensemble des routes Next.js (`app/(chat)/api/**`) a été migré pour s'exécuter directement sur PostgreSQL Neon (Drizzle ORM) et auprès des fournisseurs IA externes (OpenRouter pour LLM et Speech, CometAPI pour Images).
-> La dépendance `MAI_API_URL` est supprimée de Next.js. Ce document est conservé comme référence d'architecture pour le décommissionnement final des modules de la racine.
+> L'application principale Next.js (`app/(chat)/api/**`) exécute directement la persistance PostgreSQL Neon (Drizzle ORM), l'authentification et les appels aux fournisseurs IA externes (OpenRouter pour LLM et Speech, CometAPI pour Images).
+> La variable `MAI_API_URL` (`lib/constants.ts`, défaut `https://mai.val.run`) reste utilisée uniquement par le relais de transition Site (`app/(chat)/api/site/backend/[...path]/route.ts`) et les replis legacy encore en cours de migration. Ce document décrit le backend Hono (Val Town) jusqu'à son extinction finale.
 >
 > Ce document décrit le **backend Hono (Val Town)**, pas l'application Next.js.
 > Pour le BFF Next et l'Agent, voir `AGENTS.md`, `docs/1-web/AGENT_ENGINE.md` et
@@ -408,6 +408,12 @@ Importe `maiModels.ts` (281 l.): le catalogue de modèles mAI.
 | Quota | `GET /v1/images/usage` |
 | Historique | `GET` / `PATCH` `/v1/images/history[/:id]` |
 | Midjourney | `POST /mj/submit/{imagine,action,describe,blend}` · `GET /mj/task/:id/fetch` |
+
+Côté application Next (`app/(chat)/api/models/**`), les alias publics maintenus par compatibilité sont documentés dans [API_INVENTORY.json](API_INVENTORY.json) et couverts par test de contrat :
+- `GET /api/models/image` (alias compatibilité de `GET /api/models/images`) ;
+- `GET /api/models/audio` (alias compatibilité de `GET /api/models/speech`, consommé par `lib/client/api-endpoints.ts`).
+
+*(Les anciennes routes mortes `/api/suggestions` et `/api/site/ollama/*` ont été retirées.)*
 
 ### 6.5 `audio.ts` (821 l.) — 45 handlers
 

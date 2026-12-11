@@ -723,17 +723,44 @@ export async function ensureMcpAndNotificationTables(
     "id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
     "serverId" uuid NOT NULL REFERENCES "McpServer"("id") ON DELETE CASCADE,
     "userId" text NOT NULL,
-    "kind" varchar(20) NOT NULL CHECK ("kind" IN ('env','auth','header')),
+    "kind" varchar(20) NOT NULL CHECK ("kind" IN ('env','auth','header','arg')),
     "key" text NOT NULL,
     "encryptedValue" text NOT NULL,
     "createdAt" timestamp DEFAULT now() NOT NULL,
     CONSTRAINT "mcp_server_secret_unique" UNIQUE("serverId","kind","key")
   )`);
+  await run(client`DO $$
+    DECLARE
+      c RECORD;
+    BEGIN
+      FOR c IN
+        SELECT con.conname
+        FROM pg_constraint con
+        JOIN pg_class rel ON rel.oid = con.conrelid
+        JOIN pg_namespace nsp ON nsp.oid = rel.relnamespace
+        WHERE nsp.nspname = current_schema()
+          AND rel.relname = 'mcp_server_secret'
+          AND con.contype = 'c'
+          AND pg_get_constraintdef(con.oid) LIKE '%kind%'
+          AND pg_get_constraintdef(con.oid) NOT LIKE '%arg%'
+      LOOP
+        EXECUTE format('ALTER TABLE "mcp_server_secret" DROP CONSTRAINT IF EXISTS %I', c.conname);
+      END LOOP;
+      BEGIN
+        ALTER TABLE "mcp_server_secret"
+          ADD CONSTRAINT "mcp_server_secret_kind_check"
+          CHECK ("kind" IN ('env','auth','header','arg'));
+      EXCEPTION WHEN duplicate_object THEN NULL;
+      END;
+    END $$;`);
   await run(
     client`CREATE INDEX IF NOT EXISTS "mcp_server_secret_serverId_idx" ON "mcp_server_secret" USING btree ("serverId")`
   );
   await run(
     client`CREATE INDEX IF NOT EXISTS "mcp_server_secret_userId_idx" ON "mcp_server_secret" USING btree ("userId")`
+  );
+  await run(
+    client`CREATE UNIQUE INDEX IF NOT EXISTS "mcp_server_secret_unique_idx" ON "mcp_server_secret" USING btree ("serverId","kind","key")`
   );
 
   await run(
@@ -867,6 +894,9 @@ export async function ensureSkillAndAgentTables(
     client`CREATE INDEX IF NOT EXISTS "Agent_shareId_idx" ON "Agent" USING btree ("shareId")`
   );
   await run(
+    client`CREATE UNIQUE INDEX IF NOT EXISTS "Agent_shareId_key" ON "Agent" USING btree ("shareId") WHERE "shareId" IS NOT NULL`
+  );
+  await run(
     client`CREATE INDEX IF NOT EXISTS "Agent_userId_createdAt_idx" ON "Agent" USING btree ("userId", "createdAt" DESC)`
   );
 
@@ -996,6 +1026,9 @@ END $$;`
   );
   await run(
     client`CREATE INDEX IF NOT EXISTS "SkillUsage_userId_idx" ON "SkillUsage" USING btree ("userId")`
+  );
+  await run(
+    client`CREATE UNIQUE INDEX IF NOT EXISTS "SkillUsage_skillId_userId_key" ON "SkillUsage" USING btree ("skillId", "userId")`
   );
 
   await run(client`CREATE TABLE IF NOT EXISTS "PluginInstallation" (

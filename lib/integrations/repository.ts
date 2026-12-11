@@ -7,10 +7,13 @@ import {
   integrationConnection,
 } from "@/lib/db/schema";
 import {
-  decryptWithLegacyContext,
+  decryptWithLegacyContextInfo,
   encrypt,
   integrationSecretContext,
+  isEncryptionConfigured,
+  needsReencrypt,
 } from "@/lib/mcp/encryption";
+import { redactMcpError } from "@/lib/mcp/redaction";
 import type { IntegrationProviderId } from "./providers";
 
 /**
@@ -140,23 +143,84 @@ export async function listActiveConnections(params: {
 }
 
 /** Le porteur en clair, ou `null` si la ligne n'est plus utilisable. */
-export function readAccessToken(row: IntegrationConnection): string | null {
-  const context = integrationSecretContext({
-    provider: row.provider,
-    userId: row.userId,
-  });
-  return decryptWithLegacyContext(row.accessToken, context) || null;
-}
-
-export function readRefreshToken(row: IntegrationConnection): string | null {
-  if (!row.refreshToken) {
+async function readAndMigrateIntegrationSecret(params: {
+  column: "accessToken" | "refreshToken";
+  rawValue: string | null | undefined;
+  row: IntegrationConnection;
+}): Promise<string | null> {
+  const { column, rawValue, row } = params;
+  if (!rawValue) {
     return null;
   }
   const context = integrationSecretContext({
     provider: row.provider,
     userId: row.userId,
   });
-  return decryptWithLegacyContext(row.refreshToken, context) || null;
+  const { plain, usedFallbackContext } = decryptWithLegacyContextInfo(
+    rawValue,
+    context
+  );
+  if (!plain) {
+    return null;
+  }
+  if (
+    (usedFallbackContext || needsReencrypt(rawValue)) &&
+    isEncryptionConfigured()
+  ) {
+    const upgraded = encrypt(plain, context);
+    try {
+      const db = await getDb();
+      const targetColumn =
+        column === "accessToken"
+          ? integrationConnection.accessToken
+          : integrationConnection.refreshToken;
+      const updated = await db
+        .update(integrationConnection)
+        .set({
+          [column]: upgraded,
+          updatedAt: new Date(),
+        })
+        .where(
+          and(
+            eq(integrationConnection.id, row.id),
+            eq(integrationConnection.userId, row.userId),
+            eq(targetColumn, rawValue)
+          )
+        )
+        .returning({ id: integrationConnection.id });
+      if (updated.length > 0) {
+        console.info(
+          `[integrations] Migration AAD contextuelle (${column}) effectuée pour connexion=${row.id} provider=${row.provider}`
+        );
+      }
+    } catch (error) {
+      console.error(
+        `[integrations] Ré-encodage contextuel (${column}) impossible :`,
+        redactMcpError(error)
+      );
+    }
+  }
+  return plain;
+}
+
+export async function readAccessToken(
+  row: IntegrationConnection
+): Promise<string | null> {
+  return readAndMigrateIntegrationSecret({
+    column: "accessToken",
+    rawValue: row.accessToken,
+    row,
+  });
+}
+
+export async function readRefreshToken(
+  row: IntegrationConnection
+): Promise<string | null> {
+  return readAndMigrateIntegrationSecret({
+    column: "refreshToken",
+    rawValue: row.refreshToken,
+    row,
+  });
 }
 
 /**

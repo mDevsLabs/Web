@@ -1,6 +1,5 @@
 import { wallet } from '../../../lib/game/shop-catalog.js';
-import { getBlackowlCity } from '../../blackworld/city-generator.ts';
-import { DISTRICTS } from '../../blackworld/districts.ts';
+import { BLACKOWL_ENTERABLE_COUNT, DISTRICT_SUMMARIES } from '../../blackworld/district-meta.ts';
 import { ACHIEVEMENTS } from '../../quests/achievements.ts';
 import { WEAPONS, rankFor, weaponById } from '../../types.ts';
 import type { UI } from '../../ui.ts';
@@ -15,14 +14,13 @@ export function homeMarkup(ui: UI) {
   const weapon = weaponById(config.weapon);
   const rank = rankFor(profile.xp);
   const bw = profile.blackworld;
-  const city = getBlackowlCity();
-  const totalEnterable = city.buildings.filter((b) => b.enterable).length;
+  const totalEnterable = BLACKOWL_ENTERABLE_COUNT;
   const discovered = bw?.discoveredDistricts?.length ?? 1;
   const visited = bw?.visitedBuildings?.length ?? 0;
   const shootouts = bw?.shootoutsWon ?? 0;
   const dialogues = bw?.dialoguesCompleted ?? 0;
   const achievementsCount = Object.keys(profile.achievements ?? {}).length;
-  const currentDistrict = DISTRICTS[bw?.lastDistrict ?? 'owl'];
+  const currentDistrict = DISTRICT_SUMMARIES[bw?.lastDistrict ?? 'owl'];
   const hasPlayedBW = (bw?.playSeconds ?? 0) > 0 || visited > 0 || dialogues > 0;
 
   return `<section class="play-screen command-home bw-home">

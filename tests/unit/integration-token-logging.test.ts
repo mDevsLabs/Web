@@ -64,7 +64,10 @@ describe("sauvegarde d'un jeton d'intégration — journalisation muette", () =>
     const response = await POST(
       new NextRequest("http://localhost/api/integration/vercel/token", {
         body: JSON.stringify({ token: TOKEN }),
-        headers: { "content-type": "application/json" },
+        headers: {
+          "content-type": "application/json",
+          origin: "http://localhost",
+        },
         method: "POST",
       }),
       { params: Promise.resolve({ provider: "vercel" }) }

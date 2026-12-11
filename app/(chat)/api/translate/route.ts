@@ -7,6 +7,10 @@ import {
   zodIssuesMessage,
 } from "@/lib/api/error-response";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
+import {
+  enforceWeeklyTokenQuota,
+  resolveEffectiveUserTier,
+} from "@/lib/chat/auth";
 import { recordTokenUsage } from "@/lib/db/queries";
 import { isDevNoAiEnabled } from "@/lib/dev/preview";
 import {
@@ -154,12 +158,27 @@ export async function POST(request: Request) {
     }
 
     // ── Repli mAI ─────────────────────────────────────────────────────────
-    // Le quota est vérifié et débité par le backend via /v1/chat/completions :
-    // cette route ne duplique pas la règle, elle ne fait que la laisser
-    // s'appliquer au passage.
+    // Le repli consomme OpenRouter directement : vérifier le forfait et le
+    // quota hebdomadaire en base avant l'appel modèle (S-01).
+    const translateUserId = user.id || user.email;
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const quotaResponse = await enforceWeeklyTokenQuota({
+      resetAt: user.resetAt,
+      tier: tierResult.tier,
+      tokensUsedHint: user.tokensUsed,
+      userId: translateUserId,
+    });
+    if (quotaResponse) {
+      return quotaResponse;
+    }
+
     const model = await getUtilityModel({
       sessionToken,
-      userId: user.id || user.email,
+      tier: tierResult.tier,
+      userId: translateUserId,
     });
 
     const { text: translated, usage } = await generateText({

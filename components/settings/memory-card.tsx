@@ -585,7 +585,7 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
         {/* Tags & importance */}
         <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="flex items-center gap-1 rounded-lg border border-border/60 bg-background px-2 h-7">
+            <div className="flex items-center gap-1 rounded-lg border border-border/60 bg-background px-2 h-7 focus-within:ring-2 focus-within:ring-primary/20">
               <TagIcon className="size-3 text-muted-foreground" />
               <input
                 aria-label="Tags de la nouvelle mémoire"

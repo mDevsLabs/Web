@@ -1,5 +1,6 @@
 import { stdin as input, stdout as output } from "node:process";
 import * as readline from "node:readline/promises";
+import { getRedisClient } from "../lib/cache/redis-client.ts";
 import {
   badgeBlocked,
   badgeTier,
@@ -8,6 +9,35 @@ import {
   isYes,
   sql,
 } from "./admin-shared.ts";
+
+async function syncRedisAccountStateFromCli(
+  userId: string | number,
+  state:
+    | { blocked: boolean; tokenVersion: number }
+    | { missing: true },
+  revokeUser = false
+) {
+  if (!process.env.REDIS_URL?.trim()) return;
+  try {
+    const redis = await getRedisClient();
+    if (!redis || redis.isReady === false) return;
+    const key = String(userId).trim().toLowerCase();
+    if (!key) return;
+    const isMissing = "missing" in state && state.missing === true;
+    await redis.set(
+      `auth:account-state:${key}`,
+      JSON.stringify({ ...state, updatedAt: Date.now() }),
+      { EX: isMissing ? 300 : 30 * 24 * 60 * 60 }
+    );
+    if (revokeUser) {
+      await redis.set(`auth:revoked-user:${key}`, String(Date.now()), {
+        EX: 30 * 24 * 60 * 60,
+      });
+    }
+  } catch {
+    // Non bloquant en CLI si Redis local est absent.
+  }
+}
 
 export async function initCustomersTable() {
   try {
@@ -321,21 +351,27 @@ async function handleToggleBlockCustomer(rl: readline.Interface) {
       }
     }
 
-    await sql`
+    const updatedRows = await sql<{ token_version: number | string | null }[]>`
       UPDATE users
-      SET is_blocked = ${newStatus}
-      WHERE id = ${current.id};
+      SET is_blocked = ${newStatus},
+          token_version = CASE
+            WHEN ${newStatus}::boolean THEN COALESCE(token_version, 0) + 1
+            ELSE COALESCE(token_version, 0)
+          END
+      WHERE id = ${current.id}
+      RETURNING COALESCE(token_version, 0) AS token_version;
     `;
+    const nextVersion = Number(updatedRows[0]?.token_version || 0);
+    await syncRedisAccountStateFromCli(
+      current.id,
+      { blocked: newStatus, tokenVersion: nextVersion },
+      newStatus
+    );
 
     if (newStatus) {
       // Le blocage doit invalider les JWT DÉJÀ émis, pas seulement empêcher
       // une prochaine connexion : `token_version` est la version portée par
       // chaque jeton (`ver`), et un ancien jeton ne la reconnaît plus.
-      await sql`
-        UPDATE users
-        SET token_version = COALESCE(token_version, 0) + 1
-        WHERE id = ${current.id};
-      `.catch(() => {});
       await sql`
         DELETE FROM connected_devices
         WHERE user_id = ${current.id}::text;
@@ -407,6 +443,7 @@ async function handleDeleteCustomer(rl: readline.Interface) {
       await sql`DELETE FROM weekly_usage WHERE user_id = ${current.id}::text;`;
       await sql`DELETE FROM weekly_speech_usage WHERE user_id = ${current.id}::text;`;
       await sql`DELETE FROM users WHERE id = ${current.id};`;
+      await syncRedisAccountStateFromCli(current.id, { missing: true }, true);
 
       console.log(
         `\n${c.brightGreen}🗑️  Le compte de ${current.username} (${current.email}) a été supprimé définitivement.${c.reset}\n`

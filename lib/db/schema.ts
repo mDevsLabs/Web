@@ -387,6 +387,10 @@ export const skillUsage = pgTable(
   },
   (table) => ({
     skillIdIdx: index("SkillUsage_skillId_idx").on(table.skillId),
+    skillUserUnique: uniqueIndex("SkillUsage_skillId_userId_key").on(
+      table.skillId,
+      table.userId
+    ),
     userIdIdx: index("SkillUsage_userId_idx").on(table.userId),
   })
 );
@@ -450,6 +454,9 @@ export const chat = pgTable(
     projectId: uuid("projectId").references(() => project.id, {
       onDelete: "set null",
     }),
+    publicCreatedAt: timestamp("publicCreatedAt"),
+    publicRevokedAt: timestamp("publicRevokedAt"),
+    publicTokenHash: varchar("publicTokenHash", { length: 64 }),
     skillId: uuid("skillId").references(() => skill.id, {
       onDelete: "set null",
     }),
@@ -631,6 +638,11 @@ export const document = pgTable(
     userId: text("userId").notNull(),
   },
   (table) => ({
+    idUserCreatedIdx: index("Document_id_userId_createdAt_idx").on(
+      table.id,
+      table.userId,
+      table.createdAt
+    ),
     pk: primaryKey({ columns: [table.id, table.createdAt] }),
     projectIdx: index("Document_projectId_idx").on(table.projectId),
   })
@@ -652,6 +664,11 @@ export const suggestion = pgTable(
     userId: text("userId").notNull(),
   },
   (table) => ({
+    docUserCreatedIdx: index("Suggestion_documentId_userId_createdAt_idx").on(
+      table.documentId,
+      table.userId,
+      table.createdAt
+    ),
     documentRef: foreignKey({
       columns: [table.documentId, table.documentCreatedAt],
       foreignColumns: [document.id, document.createdAt],
@@ -780,7 +797,6 @@ export type WeeklySpeechUsage = InferSelectModel<typeof weeklySpeechUsage>;
 export const mprojectsSpeechGenerations = pgTable(
   "mprojects_speech_generations",
   {
-    apiKey: text("api_key"),
     audioUrl: text("audio_url"),
     characterCount: integer("character_count").notNull().default(0),
     createdAt: timestamp("created_at").notNull().defaultNow(),
@@ -815,7 +831,6 @@ export type MprojectsSpeechGenerations = InferSelectModel<
 export const mprojectsImageGenerations = pgTable(
   "mprojects_image_generations",
   {
-    apiKey: text("api_key"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     height: integer("height").notNull().default(1024),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
@@ -1072,7 +1087,14 @@ export const userNotificationPrefs = pgTable("user_notification_prefs", {
     .default(true),
   aiResponse: boolean("aiResponse").notNull().default(true),
   createdAt: timestamp("createdAt").notNull().defaultNow(),
+  emailDigestFrequency: varchar("emailDigestFrequency", {
+    enum: ["off", "daily", "weekly"],
+    length: 16,
+  })
+    .notNull()
+    .default("off"),
   enabled: boolean("enabled").notNull().default(false),
+  lastDigestSentAt: timestamp("lastDigestSentAt"),
   mcpAccessRequest: boolean("mcpAccessRequest").notNull().default(true),
   mcpCreated: boolean("mcpCreated").notNull().default(true),
   news: boolean("news").notNull().default(true),
@@ -1080,6 +1102,7 @@ export const userNotificationPrefs = pgTable("user_notification_prefs", {
     .notNull()
     .default(true),
   projectCreated: boolean("projectCreated").notNull().default(true),
+  pushEnabled: boolean("pushEnabled").notNull().default(false),
   quotaWarning: boolean("quotaWarning").notNull().default(true),
   regenerateMode: varchar("regenerateMode", {
     enum: ["truncate", "fork"],
@@ -1093,6 +1116,81 @@ export const userNotificationPrefs = pgTable("user_notification_prefs", {
 export type UserNotificationPrefs = InferSelectModel<
   typeof userNotificationPrefs
 >;
+
+/**
+ * Souscriptions Web Push par navigateur/appareil.
+ * Les clés `p256dh`/`auth` sont chiffrées au repos via `MCP_ENCRYPTION_KEY`.
+ */
+export const pushSubscription = pgTable(
+  "push_subscriptions",
+  {
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    disabledAt: timestamp("disabled_at"),
+    endpoint: text("endpoint").notNull(),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    keysEncrypted: text("keys_encrypted").notNull(),
+    lastSeenAt: timestamp("last_seen_at").notNull().defaultNow(),
+    userAgent: text("user_agent"),
+    userId: text("user_id").notNull(),
+  },
+  (table) => ({
+    endpointUniqueIdx: uniqueIndex("push_subscriptions_endpoint_key").on(
+      table.endpoint
+    ),
+    userIdx: index("push_subscriptions_user_id_idx").on(table.userId),
+  })
+);
+
+export type PushSubscriptionRow = InferSelectModel<typeof pushSubscription>;
+
+/**
+ * Alertes de veille mAI Search (exécution événementielle QStash uniquement).
+ */
+export const maiSearchAlert = pgTable(
+  "mai_search_alerts",
+  {
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    enabled: boolean("enabled").notNull().default(true),
+    frequency: varchar("frequency", {
+      enum: ["daily", "weekly"],
+      length: 16,
+    })
+      .notNull()
+      .default("daily"),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    lang: varchar("lang", { length: 16 }).notNull().default("fr"),
+    lastDigestHashes: jsonb("last_digest_hashes")
+      .$type<string[]>()
+      .notNull()
+      .default([]),
+    lastDigestPreview: jsonb("last_digest_preview")
+      .$type<Array<{ title: string; url: string }>>()
+      .notNull()
+      .default([]),
+    lastRunAt: timestamp("last_run_at"),
+    nextRunAt: timestamp("next_run_at").notNull(),
+    pauseReason: text("pause_reason"),
+    query: text("query").notNull(),
+    resultCount: integer("result_count").notNull().default(10),
+    sources: jsonb("sources")
+      .$type<string[]>()
+      .notNull()
+      .default(["web", "news"]),
+    timezone: varchar("timezone", { length: 64 })
+      .notNull()
+      .default("Europe/Paris"),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+    userId: text("user_id").notNull(),
+  },
+  (table) => ({
+    nextRunEnabledIdx: index("mai_search_alerts_next_run_enabled_idx")
+      .on(table.nextRunAt)
+      .where(sql`${table.enabled} = true`),
+    userIdx: index("mai_search_alerts_user_id_idx").on(table.userId),
+  })
+);
+
+export type MaiSearchAlertRow = InferSelectModel<typeof maiSearchAlert>;
 
 export const userPreferences = pgTable("user_preferences", {
   customInstructions: text("customInstructions").notNull().default(""),
@@ -1261,7 +1359,9 @@ export const mcpServerSecret = pgTable(
     encryptedValue: text("encryptedValue").notNull(),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
     key: text("key").notNull(),
-    kind: varchar("kind", { enum: ["env", "auth", "header"] }).notNull(),
+    kind: varchar("kind", {
+      enum: ["env", "auth", "header", "arg"],
+    }).notNull(),
     serverId: uuid("serverId")
       .notNull()
       .references(() => mcpServer.id, { onDelete: "cascade" }),
@@ -1270,7 +1370,7 @@ export const mcpServerSecret = pgTable(
   (table) => ({
     kindIdx: index("mcp_server_secret_kind_idx").on(table.kind),
     serverIdIdx: index("mcp_server_secret_serverId_idx").on(table.serverId),
-    unique: index("mcp_server_secret_unique_idx").on(
+    unique: uniqueIndex("mcp_server_secret_unique_idx").on(
       table.serverId,
       table.kind,
       table.key
@@ -1380,7 +1480,9 @@ export const userPluginSecret = pgTable(
     encryptedValue: text("encryptedValue").notNull(),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
     key: text("key").notNull(),
-    kind: varchar("kind", { enum: ["env", "auth", "header"] }).notNull(),
+    kind: varchar("kind", {
+      enum: ["env", "auth", "header", "arg"],
+    }).notNull(),
     pluginId: uuid("pluginId")
       .notNull()
       .references(() => userPlugin.id, { onDelete: "cascade" }),
@@ -1507,6 +1609,9 @@ export const agent = pgTable(
   },
   (table) => ({
     shareIdIdx: index("Agent_shareId_idx").on(table.shareId),
+    shareIdUnique: uniqueIndex("Agent_shareId_key")
+      .on(table.shareId)
+      .where(sql`${table.shareId} is not null`),
     userCreatedIdx: index("Agent_userId_createdAt_idx").on(
       table.userId,
       table.createdAt
@@ -2516,6 +2621,90 @@ export const quizzlyQuizProgress = pgTable(
   })
 );
 
+export type QuizzlyUserQuestion = {
+  correctAnswers: number[];
+  explanation: string;
+  id: string;
+  options: string[];
+  prompt: string;
+  type: "multiple_choice" | "single_choice";
+};
+
+export const quizzlyUserQuiz = pgTable(
+  "QuizzlyUserQuiz",
+  {
+    bestScore: integer("bestScore").notNull().default(0),
+    createdAt: timestamp("createdAt").notNull().defaultNow(),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    questions: jsonb("questions").$type<QuizzlyUserQuestion[]>().notNull().default([]),
+    sourceFilename: varchar("sourceFilename", { length: 255 }),
+    sourceKind: varchar("sourceKind", {
+      enum: ["pdf", "docx", "text"],
+      length: 16,
+    })
+      .notNull()
+      .default("text"),
+    subjectLabel: varchar("subjectLabel", { length: 80 })
+      .notNull()
+      .default("Cours personnel"),
+    title: varchar("title", { length: 160 }).notNull(),
+    updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+    userId: text("userId").notNull(),
+    validatedAt: timestamp("validatedAt"),
+  },
+  (table) => ({
+    userIdx: index("QuizzlyUserQuiz_userId_idx").on(table.userId),
+  })
+);
+
+export type QuizzlyUserQuizRow = InferSelectModel<typeof quizzlyUserQuiz>;
+
+export const quizzlyUserSynthese = pgTable(
+  "QuizzlyUserSynthese",
+  {
+    commonMistakes: jsonb("commonMistakes").$type<string[]>().notNull().default([]),
+    createdAt: timestamp("createdAt").notNull().defaultNow(),
+    formulaOrRule: text("formulaOrRule"),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    keyPoints: jsonb("keyPoints").$type<string[]>().notNull().default([]),
+    mnemonic: text("mnemonic"),
+    quizId: uuid("quizId")
+      .notNull()
+      .references(() => quizzlyUserQuiz.id, { onDelete: "cascade" }),
+    summary: text("summary").notNull(),
+    title: varchar("title", { length: 160 }).notNull(),
+    userId: text("userId").notNull(),
+  },
+  (table) => ({
+    userIdx: index("QuizzlyUserSynthese_userId_idx").on(table.userId),
+  })
+);
+
+export type QuizzlyUserSyntheseRow = InferSelectModel<typeof quizzlyUserSynthese>;
+
+export const quizzlyCardReview = pgTable(
+  "QuizzlyCardReview",
+  {
+    cardId: varchar("cardId", { length: 160 }).notNull(),
+    dueAt: timestamp("dueAt").notNull().defaultNow(),
+    ease: doublePrecision("ease").notNull().default(2.5),
+    intervalDays: integer("intervalDays").notNull().default(0),
+    lastGrade: smallint("lastGrade").notNull().default(0),
+    repetitions: integer("repetitions").notNull().default(0),
+    updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+    userId: text("userId").notNull(),
+  },
+  (table) => ({
+    dueIdx: index("QuizzlyCardReview_userId_dueAt_idx").on(
+      table.userId,
+      table.dueAt
+    ),
+    pk: primaryKey({ columns: [table.userId, table.cardId] }),
+  })
+);
+
+export type QuizzlyCardReviewRow = InferSelectModel<typeof quizzlyCardReview>;
+
 export type QuizzlyQuizProgress = InferSelectModel<typeof quizzlyQuizProgress>;
 
 // Succès persistés (migration 0101). La clé composite garantit qu'un succès
@@ -2667,6 +2856,10 @@ export const quizzlyFriendship = pgTable(
     destinataire: index("QuizzlyFriendship_addressee_idx").on(
       table.addresseeId,
       table.status
+    ),
+    paireUnique: uniqueIndex("QuizzlyFriendship_paire_idx").on(
+      sql`LEAST(${table.requesterId}, ${table.addresseeId})`,
+      sql`GREATEST(${table.requesterId}, ${table.addresseeId})`
     ),
   })
 );

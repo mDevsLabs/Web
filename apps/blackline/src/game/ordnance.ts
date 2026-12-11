@@ -5,7 +5,7 @@ import { moveCharacter } from '../character-physics.ts';
 import { createGrenade,disposeEquipment } from '../equipment.ts';
 import { clamp,distance,rayBox,visible } from '../math.ts';
 import { combineCollisionBoxes } from '../spatial.ts';
-import type { Vec3 } from '../types.ts';
+import type { Box,Vec3 } from '../types.ts';
 import { setGrenadeHandKind } from '../viewmodel.ts';
 import { World } from '../world.ts';
 import { addKnockback,blastExposure,blastFalloff,blastFlash,blastKnockback,blastShake,coverFactor,decayKnockback } from './blast.ts';
@@ -20,6 +20,8 @@ import type { Game } from '../game.ts';
 
 /** Vitesse d'impact (m/s) au-dessus de laquelle un rebond s'entend. */
 const BOUNCE_SOUND_SPEED=2.5;
+/** Tampon de boîtes réutilisé par les grenades pour zéro allocation par pas. */
+const GRENADE_BOX_BUF:Box[]=[];
 
 function triggerExplosiveBlast(this:Game,p:Vec3,owner:Actor,radius:number,maxDmg:number,kind:'grenade'|'shot'){
   this.effects.explosion({x:p.x,y:p.y+.3,z:p.z});
@@ -165,7 +167,6 @@ export function updateGrenades(this:Game,dt:number):void{
       if(this.time-this.smokeClouds[i].bornAt>=SMOKE_LIFETIME)this.smokeClouds.splice(i,1);
     }
   }
-  this.smokeVolume?.update(this.smokeClouds??[],this.time);
   const smokeHere=this.smokeClouds?.reduce((max,c)=>Math.max(max,smokeDensity(c,this.eye(this.player),this.time)),0)??0;
   this.audio?.updateSmoke?.(smokeHere);
   if(this.grenades.length){
@@ -178,7 +179,7 @@ export function updateGrenades(this:Game,dt:number):void{
     },dynProps=this.world.dynamicCollisionBoxes?.()??[];
     for(let i=this.grenades.length-1;i>=0;i--){
       const g=this.grenades[i],kind=g.kind??'frag',isRocket=kind==='rocket',body=g.body,p=g.mesh.position;
-      const boxes=body.resting?[]:combineCollisionBoxes(this.world.map.props,dynProps,body,grenadeReach(body,dt));
+      const boxes=body.resting?[]:combineCollisionBoxes(this.world.map.props,dynProps,body,grenadeReach(body,dt),GRENADE_BOX_BUF);
       const step=stepGrenade(body,dt,boxes,bounds,kind,isRocket);
       p.set(body.x,body.y,body.z);
       if(isRocket){

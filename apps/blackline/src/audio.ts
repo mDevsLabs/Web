@@ -48,18 +48,44 @@ export class GameAudio {
   private birdCooldown=0;
   private truckEngOsc:OscillatorNode|null=null;private truckEngSub:OscillatorNode|null=null;private truckEngFilter:BiquadFilterNode|null=null;private truckEngGain:GainNode|null=null;
   private truckReverseNextBeep=0;
+  private economyMuted=false;
+  private windZeroSince=Infinity;private waterZeroSince=Infinity;private sledZeroSince=Infinity;private smokeZeroSince=Infinity;
+  private tramZeroSince=Infinity;private busZeroSince=Infinity;private truckZeroSince=Infinity;private vehicleZeroSince=Infinity;
+  private burstPool:{filter:BiquadFilterNode;gain:GainNode;panner:StereoPannerNode|null;busyUntil:number}[]=[];
   /** Timers de séquences différées (bips, scans) : annulés au démontage. */
   private timers=new Set<ReturnType<typeof setTimeout>>();
+  /** Active ou coupe les boucles audio ambiantes/transports lorsque le mode économie est actif. */
+  setEconomyMode(muted:boolean){
+    if(this.economyMuted===muted)return;
+    this.economyMuted=muted;
+    if(muted){
+      this.stopWind();this.stopWater();this.stopSled();this.stopSmoke();
+      this.stopTram();this.stopBus();this.stopTruck();this.stopVehicle();
+    }
+  }
+  private stopNode(n:{stop?:()=>void;disconnect?:()=>void}|null|undefined){
+    if(!n)return;
+    try{n.stop?.();}catch{}
+    try{n.disconnect?.();}catch{}
+  }
+  private stopWind(){this.stopNode(this.windSrc);this.stopNode(this.windFilter);this.stopNode(this.windGain);this.windSrc=null;this.windFilter=null;this.windGain=null;this.windZeroSince=Infinity;}
+  private stopWater(){this.stopNode(this.waterSrc);this.stopNode(this.waterFilter);this.stopNode(this.waterGain);this.waterSrc=null;this.waterFilter=null;this.waterGain=null;this.waterZeroSince=Infinity;}
+  private stopSled(){this.stopNode(this.sledSrc);this.stopNode(this.sledFilter);this.stopNode(this.sledGain);this.sledSrc=null;this.sledFilter=null;this.sledGain=null;this.sledZeroSince=Infinity;}
+  private stopSmoke(){this.stopNode(this.smokeSrc);this.stopNode(this.smokeFilter);this.stopNode(this.smokeGain);this.smokeSrc=null;this.smokeFilter=null;this.smokeGain=null;this.smokeZeroSince=Infinity;}
+  private stopTram(){this.stopNode(this.tramInvOsc);this.stopNode(this.tramInvHarm);this.stopNode(this.tramInvGain);this.stopNode(this.tramRollSrc);this.stopNode(this.tramRollFilter);this.stopNode(this.tramRollGain);this.stopNode(this.tramSquealOsc);this.stopNode(this.tramSquealGain);this.tramInvOsc=null;this.tramInvHarm=null;this.tramInvGain=null;this.tramRollSrc=null;this.tramRollFilter=null;this.tramRollGain=null;this.tramSquealOsc=null;this.tramSquealGain=null;this.tramZeroSince=Infinity;}
+  private stopBus(){this.stopNode(this.busEngOsc);this.stopNode(this.busEngSub);this.stopNode(this.busEngFilter);this.stopNode(this.busEngGain);this.stopNode(this.busRollSrc);this.stopNode(this.busRollGain);this.busEngOsc=null;this.busEngSub=null;this.busEngFilter=null;this.busEngGain=null;this.busRollSrc=null;this.busRollGain=null;this.busZeroSince=Infinity;}
+  private stopTruck(){this.stopNode(this.truckEngOsc);this.stopNode(this.truckEngSub);this.stopNode(this.truckEngFilter);this.stopNode(this.truckEngGain);this.truckEngOsc=null;this.truckEngSub=null;this.truckEngFilter=null;this.truckEngGain=null;this.truckZeroSince=Infinity;}
+  private stopVehicle(){this.stopNode(this.engOsc);this.stopNode(this.engSub);this.stopNode(this.engFilter);this.stopNode(this.engGain);this.stopNode(this.skidSrc);this.stopNode(this.skidGain);this.engOsc=null;this.engSub=null;this.engFilter=null;this.engGain=null;this.skidSrc=null;this.skidGain=null;this.vehicleZeroSince=Infinity;}
   /** Suspend le contexte audio (pause, menu, arrière-plan) sans le fermer. */
   suspend(){if(this.context&&this.context.state==='running')void this.context.suspend();}
   /** Reprend le contexte audio après une suspension. */
   resume(){if(this.context&&this.context.state==='suspended')void this.context.resume();}
   /** Programmes un effet différé dont l'identifiant est suivi pour annulation. */
   private later(fn:()=>void,ms:number){const id=setTimeout(()=>{this.timers.delete(id);fn();},ms);this.timers.add(id);}
-  init(){if(!this.context){this.context=new AudioContext();this.master=this.context.createGain();this.master.gain.value=this.volume;this.master.connect(this.context.destination);const n=this.context.createBuffer(1,this.context.sampleRate,this.context.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.noise=n;}if(this.context.state==='suspended')void this.context.resume();}
+  init(){if(!this.context){this.context=new AudioContext();this.master=this.context.createGain();this.master.gain.value=this.volume;this.master.connect(this.context.destination);const n=this.context.createBuffer(1,this.context.sampleRate,this.context.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.noise=n;const hasPanner=typeof this.context.createStereoPanner==='function';for(let i=0;i<12;i++){const filter=this.context.createBiquadFilter(),gain=this.context.createGain(),panner=hasPanner?this.context.createStereoPanner():null;filter.type='lowpass';gain.gain.value=0;filter.connect(gain);if(panner){gain.connect(panner);panner.connect(this.master);}else gain.connect(this.master);this.burstPool.push({filter,gain,panner,busyUntil:0});}}if(this.context.state==='suspended')void this.context.resume();}
   setVolume(v:number){this.volume=v;if(this.master)this.master.gain.setTargetAtTime(v,this.context!.currentTime,.05);}
   tone(freq:number,duration=.1,type:OscillatorType='sine',gain=.15){if(!this.context||!this.master)return;const c=this.context,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(this.master);o.start(t);o.stop(t+duration);}
-  burst(duration:number,lowpass:number,gain:number,pan=0){if(!this.context||!this.master||!this.noise)return;const c=this.context,t=c.currentTime,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),p=typeof c.createStereoPanner==='function'?c.createStereoPanner():null;s.buffer=this.noise;f.type='lowpass';f.frequency.setValueAtTime(lowpass,t);f.frequency.exponentialRampToValueAtTime(100,t+duration);g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration);s.connect(f);f.connect(g);if(p){p.pan.value=clamp(pan,-1,1);g.connect(p);p.connect(this.master);}else g.connect(this.master);s.start(t);s.stop(t+duration);}
+  burst(duration:number,lowpass:number,gain:number,pan=0){if(!this.context||!this.master||!this.noise)return;const c=this.context,t=c.currentTime,s=c.createBufferSource();s.buffer=this.noise;let slot:typeof this.burstPool[number]|null=null;for(let i=0;i<this.burstPool.length;i++)if(this.burstPool[i].busyUntil<=t){slot=this.burstPool[i];break;}if(slot){slot.busyUntil=t+duration+.02;slot.filter.frequency.cancelScheduledValues(t);slot.filter.frequency.setValueAtTime(lowpass,t);slot.filter.frequency.exponentialRampToValueAtTime(100,t+duration);slot.gain.gain.cancelScheduledValues(t);slot.gain.gain.setValueAtTime(gain,t);slot.gain.gain.exponentialRampToValueAtTime(.0001,t+duration);if(slot.panner)slot.panner.pan.value=clamp(pan,-1,1);s.connect(slot.filter);s.start(t);s.stop(t+duration);return;}const f=c.createBiquadFilter(),g=c.createGain(),p=typeof c.createStereoPanner==='function'?c.createStereoPanner():null;f.type='lowpass';f.frequency.setValueAtTime(lowpass,t);f.frequency.exponentialRampToValueAtTime(100,t+duration);g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration);s.connect(f);f.connect(g);if(p){p.pan.value=clamp(pan,-1,1);g.connect(p);p.connect(this.master);}else g.connect(this.master);s.start(t);s.stop(t+duration);}
   shot(id='ar',distance=0,pan=0,indoor=false){
     const atten=1/(1+distance*.07);
     if(id==='knife'){this.burst(.09,3200,.14,pan);this.tone(420,.055,'triangle',.03);return;}
@@ -98,6 +124,15 @@ export class GameAudio {
   updateSmoke(density:number){
     if(!this.context||!this.master||!this.noise||this.context.state!=='running')return;
     const c=this.context,t=c.currentTime;
+    if(this.economyMuted||density<=.005){
+      if(this.smokeSrc){
+        this.smokeGain?.gain.setTargetAtTime(0,t,.12);
+        if(this.smokeZeroSince===Infinity)this.smokeZeroSince=t;
+        if(this.economyMuted||t-this.smokeZeroSince>=.28)this.stopSmoke();
+      }
+      return;
+    }
+    this.smokeZeroSince=Infinity;
     if(!this.smokeSrc){
       const src=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();src.buffer=this.noise;src.loop=true;filter.type='bandpass';filter.frequency.value=1650;filter.Q.value=.8;gain.gain.value=0;src.connect(filter);filter.connect(gain);gain.connect(this.master);src.start();this.smokeSrc=src;this.smokeFilter=filter;this.smokeGain=gain;
     }
@@ -229,12 +264,17 @@ export class GameAudio {
     if(!this.context||!this.master||!this.noise||this.context.state!=='running')return;
     const c=this.context,t=c.currentTime;
     const atten=opts.interior?1:clamp(1/(1+opts.distance*.045),0,1);
-    if(!opts.active||atten<.02){
-      this.tramInvGain?.gain.setTargetAtTime(0,t,.14);
-      this.tramRollGain?.gain.setTargetAtTime(0,t,.14);
-      this.tramSquealGain?.gain.setTargetAtTime(0,t,.1);
+    if(this.economyMuted||!opts.active||atten<.02){
+      if(this.tramInvOsc||this.tramRollSrc||this.tramSquealOsc){
+        this.tramInvGain?.gain.setTargetAtTime(0,t,.14);
+        this.tramRollGain?.gain.setTargetAtTime(0,t,.14);
+        this.tramSquealGain?.gain.setTargetAtTime(0,t,.1);
+        if(this.tramZeroSince===Infinity)this.tramZeroSince=t;
+        if(this.economyMuted||t-this.tramZeroSince>=.32)this.stopTram();
+      }
       return;
     }
+    this.tramZeroSince=Infinity;
     if(!this.tramInvOsc){
       const o1=c.createOscillator(),o2=c.createOscillator(),g=c.createGain();
       o1.type='sine';o2.type='triangle';g.gain.value=0;
@@ -310,11 +350,16 @@ export class GameAudio {
     if(!this.context||!this.master||!this.noise||this.context.state!=='running')return;
     const c=this.context,t=c.currentTime;
     const atten=opts.active?1/(1+Math.max(0,opts.distance)*.055):0;
-    if(!opts.active||atten<.03){
-      this.busEngGain?.gain.setTargetAtTime(0,t,.14);
-      this.busRollGain?.gain.setTargetAtTime(0,t,.12);
+    if(this.economyMuted||!opts.active||atten<.03){
+      if(this.busEngOsc||this.busRollSrc){
+        this.busEngGain?.gain.setTargetAtTime(0,t,.14);
+        this.busRollGain?.gain.setTargetAtTime(0,t,.12);
+        if(this.busZeroSince===Infinity)this.busZeroSince=t;
+        if(this.economyMuted||t-this.busZeroSince>=.32)this.stopBus();
+      }
       return;
     }
+    this.busZeroSince=Infinity;
     if(!this.busEngOsc){
       const o=c.createOscillator(),s=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();
       o.type='sawtooth';s.type='triangle';f.type='lowpass';f.Q.value=1.8;g.gain.value=0;
@@ -356,10 +401,15 @@ export class GameAudio {
   updateTruck(o:{active:boolean;speed:number;throttle:number;braking:boolean;reverse:boolean;cargoMoving:boolean;interior:boolean}){
     if(!this.context||!this.master||this.context.state!=='running')return;
     const c=this.context,t=c.currentTime;
-    if(!o.active){
-      this.truckEngGain?.gain.setTargetAtTime(0,t,.14);
+    if(this.economyMuted||!o.active){
+      if(this.truckEngOsc){
+        this.truckEngGain?.gain.setTargetAtTime(0,t,.14);
+        if(this.truckZeroSince===Infinity)this.truckZeroSince=t;
+        if(this.economyMuted||t-this.truckZeroSince>=.3)this.stopTruck();
+      }
       return;
     }
+    this.truckZeroSince=Infinity;
     if(!this.truckEngOsc){
       const osc=c.createOscillator(),sub=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();
       osc.type='sawtooth';sub.type='triangle';f.type='lowpass';f.Q.value=2.0;g.gain.value=0;
@@ -377,7 +427,7 @@ export class GameAudio {
       this.tone(940,.22,'sine',o.interior?.04:.075);
     }
   }
-  updateVehicle(o:{active:boolean;rpm:number;load:number;motorcycle:boolean;skid:number}){if(!this.context||!this.master||this.context.state!=='running')return;const c=this.context,t=c.currentTime;if(!o.active){this.engGain?.gain.setTargetAtTime(0,t,.12);this.skidGain?.gain.setTargetAtTime(0,t,.08);return;}if(!this.engOsc){const osc=c.createOscillator(),sub=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();osc.type='sawtooth';sub.type='square';f.type='lowpass';f.Q.value=2.2;g.gain.value=0;osc.connect(f);sub.connect(f);f.connect(g);g.connect(this.master);osc.start();sub.start();this.engOsc=osc;this.engSub=sub;this.engFilter=f;this.engGain=g;}if(!this.skidSrc&&this.noise){const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=this.noise;src.loop=true;f.type='bandpass';f.frequency.value=1750;f.Q.value=4;g.gain.value=0;src.connect(f);f.connect(g);g.connect(this.master);src.start();this.skidSrc=src;this.skidGain=g;}const rpm=clamp(o.rpm,0,1),load=clamp(o.load,0,1),freq=(o.motorcycle?58:34)+rpm*(o.motorcycle?175:118);this.engOsc.frequency.setTargetAtTime(freq,t,.05);this.engSub!.frequency.setTargetAtTime(freq/2,t,.05);this.engFilter!.frequency.setTargetAtTime(360+rpm*1500+load*650,t,.06);this.engGain!.gain.setTargetAtTime(.03+load*.045+rpm*.015,t,.08);this.skidGain?.gain.setTargetAtTime(clamp(o.skid,0,1)*.055,t,.05);}
+  updateVehicle(o:{active:boolean;rpm:number;load:number;motorcycle:boolean;skid:number}){if(!this.context||!this.master||this.context.state!=='running')return;const c=this.context,t=c.currentTime;if(this.economyMuted||!o.active){if(this.engOsc||this.skidSrc){this.engGain?.gain.setTargetAtTime(0,t,.12);this.skidGain?.gain.setTargetAtTime(0,t,.08);if(this.vehicleZeroSince===Infinity)this.vehicleZeroSince=t;if(this.economyMuted||t-this.vehicleZeroSince>=.28)this.stopVehicle();}return;}this.vehicleZeroSince=Infinity;if(!this.engOsc){const osc=c.createOscillator(),sub=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();osc.type='sawtooth';sub.type='square';f.type='lowpass';f.Q.value=2.2;g.gain.value=0;osc.connect(f);sub.connect(f);f.connect(g);g.connect(this.master);osc.start();sub.start();this.engOsc=osc;this.engSub=sub;this.engFilter=f;this.engGain=g;}if(!this.skidSrc&&this.noise){const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=this.noise;src.loop=true;f.type='bandpass';f.frequency.value=1750;f.Q.value=4;g.gain.value=0;src.connect(f);f.connect(g);g.connect(this.master);src.start();this.skidSrc=src;this.skidGain=g;}const rpm=clamp(o.rpm,0,1),load=clamp(o.load,0,1),freq=(o.motorcycle?58:34)+rpm*(o.motorcycle?175:118);this.engOsc.frequency.setTargetAtTime(freq,t,.05);this.engSub!.frequency.setTargetAtTime(freq/2,t,.05);this.engFilter!.frequency.setTargetAtTime(360+rpm*1500+load*650,t,.06);this.engGain!.gain.setTargetAtTime(.03+load*.045+rpm*.015,t,.08);this.skidGain?.gain.setTargetAtTime(clamp(o.skid,0,1)*.055,t,.05);}
   /** Joue un tintement pentatonique cristallin pour les carillons éoliens. */
   windChime(intensity=.5){
     if(!this.context||!this.master)return;
@@ -391,7 +441,15 @@ export class GameAudio {
   updateSled(speed:number,carving:boolean){
     if(!this.context||!this.master||!this.noise||this.context.state!=='running')return;
     const c=this.context,t=c.currentTime;
-    if(speed<=0.4){this.sledGain?.gain.setTargetAtTime(0,t,.1);return;}
+    if(this.economyMuted||speed<=0.4){
+      if(this.sledSrc){
+        this.sledGain?.gain.setTargetAtTime(0,t,.1);
+        if(this.sledZeroSince===Infinity)this.sledZeroSince=t;
+        if(this.economyMuted||t-this.sledZeroSince>=.26)this.stopSled();
+      }
+      return;
+    }
+    this.sledZeroSince=Infinity;
     if(!this.sledSrc){
       const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
       src.buffer=this.noise;src.loop=true;f.type='bandpass';f.frequency.value=1200;f.Q.value=1.2;g.gain.value=0;
@@ -416,25 +474,43 @@ export class GameAudio {
   updateBlackworldAmbience(opts:{windStrength:number;fountainProximity:number;chimeProximity:number;natureProximity?:number;indoor:boolean;dt:number}){
     if(!this.context||!this.master||!this.noise||this.context.state!=='running')return;
     const c=this.context,t=c.currentTime;
-    if(!this.windSrc){
-      const ws=c.createBufferSource(),wf=c.createBiquadFilter(),wg=c.createGain();
-      ws.buffer=this.noise;ws.loop=true;wf.type='bandpass';wf.frequency.value=340;wf.Q.value=1.6;wg.gain.value=0;
-      ws.connect(wf);wf.connect(wg);wg.connect(this.master);ws.start();
-      this.windSrc=ws;this.windFilter=wf;this.windGain=wg;
-    }
-    if(!this.waterSrc){
-      const bs=c.createBufferSource(),bf=c.createBiquadFilter(),bg=c.createGain();
-      bs.buffer=this.noise;bs.loop=true;bf.type='bandpass';bf.frequency.value=1150;bf.Q.value=0.95;bg.gain.value=0;
-      bs.connect(bf);bf.connect(bg);bg.connect(this.master);bs.start();
-      this.waterSrc=bs;this.waterFilter=bf;this.waterGain=bg;
-    }
     const indoorMul=opts.indoor?.18:1;
-    const targetWind=clamp((opts.windStrength-.15)*.024,0,.032)*indoorMul;
-    const targetWater=clamp(opts.fountainProximity*.052,0,.06)*(opts.indoor?.25:1);
-    this.windGain?.gain.setTargetAtTime(targetWind,t,.25);
-    this.windFilter?.frequency.setTargetAtTime(260+opts.windStrength*260,t,.25);
-    this.waterGain?.gain.setTargetAtTime(targetWater,t,.2);
-    this.waterFilter?.frequency.setTargetAtTime(980+Math.sin(t*2.1)*180+opts.fountainProximity*260,t,.2);
+    const targetWind=this.economyMuted?0:clamp((opts.windStrength-.15)*.024,0,.032)*indoorMul;
+    const targetWater=this.economyMuted?0:clamp(opts.fountainProximity*.052,0,.06)*(opts.indoor?.25:1);
+    if(targetWind<.0005){
+      if(this.windSrc){
+        this.windGain?.gain.setTargetAtTime(0,t,.2);
+        if(this.windZeroSince===Infinity)this.windZeroSince=t;
+        if(this.economyMuted||t-this.windZeroSince>=.45)this.stopWind();
+      }
+    }else{
+      this.windZeroSince=Infinity;
+      if(!this.windSrc){
+        const ws=c.createBufferSource(),wf=c.createBiquadFilter(),wg=c.createGain();
+        ws.buffer=this.noise;ws.loop=true;wf.type='bandpass';wf.frequency.value=340;wf.Q.value=1.6;wg.gain.value=0;
+        ws.connect(wf);wf.connect(wg);wg.connect(this.master);ws.start();
+        this.windSrc=ws;this.windFilter=wf;this.windGain=wg;
+      }
+      this.windGain?.gain.setTargetAtTime(targetWind,t,.25);
+      this.windFilter?.frequency.setTargetAtTime(260+opts.windStrength*260,t,.25);
+    }
+    if(targetWater<.0005){
+      if(this.waterSrc){
+        this.waterGain?.gain.setTargetAtTime(0,t,.18);
+        if(this.waterZeroSince===Infinity)this.waterZeroSince=t;
+        if(this.economyMuted||t-this.waterZeroSince>=.42)this.stopWater();
+      }
+    }else{
+      this.waterZeroSince=Infinity;
+      if(!this.waterSrc){
+        const bs=c.createBufferSource(),bf=c.createBiquadFilter(),bg=c.createGain();
+        bs.buffer=this.noise;bs.loop=true;bf.type='bandpass';bf.frequency.value=1150;bf.Q.value=0.95;bg.gain.value=0;
+        bs.connect(bf);bf.connect(bg);bg.connect(this.master);bs.start();
+        this.waterSrc=bs;this.waterFilter=bf;this.waterGain=bg;
+      }
+      this.waterGain?.gain.setTargetAtTime(targetWater,t,.2);
+      this.waterFilter?.frequency.setTargetAtTime(980+Math.sin(t*2.1)*180+opts.fountainProximity*260,t,.2);
+    }
     this.chimeCooldown=Math.max(0,this.chimeCooldown-opts.dt);
     if(opts.chimeProximity>.12&&opts.windStrength>.45&&this.chimeCooldown<=0){
       this.windChime(opts.chimeProximity*opts.windStrength);
@@ -509,6 +585,8 @@ export class GameAudio {
     this.engOsc=null;this.engSub=null;this.engFilter=null;this.engGain=null;this.skidSrc=null;this.skidGain=null;this.smokeSrc=null;this.smokeGain=null;this.smokeFilter=null;
     this.windSrc=null;this.windGain=null;this.windFilter=null;
     this.waterSrc=null;this.waterGain=null;this.waterFilter=null;
+    for(const slot of this.burstPool){try{slot.filter.disconnect();slot.gain.disconnect();slot.panner?.disconnect();}catch{}}
+    this.burstPool.length=0;
     try{this.radioMaster?.disconnect();}catch{/* déjà déconnecté */}
     this.radioMaster=null;this.radioNextBeat=0;
     if(!this.context)return;const context=this.context;this.context=null;this.master=null;this.noise=null;try{void context.close();}catch{/* un contexte déjà fermé ne doit pas faire échouer le démontage */}

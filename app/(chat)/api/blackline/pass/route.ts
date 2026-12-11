@@ -1,10 +1,7 @@
 import { z } from "zod";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
-import {
-  PASS_TOTAL_TIERS,
-  PASS_WALLET_MAX_DELTA_BW,
-} from "@/lib/blackline/pass-catalog";
+import { PASS_TOTAL_TIERS } from "@/lib/blackline/pass-catalog";
 import {
   claimBlackworldPassTier,
   getBlackworldPassState,
@@ -13,15 +10,6 @@ import {
 const claimSchema = z
   .object({
     tier: z.number().int().min(1).max(PASS_TOTAL_TIERS),
-    // M-51 : DELTA de BW gagné, jamais un solde absolu. Un ancien client qui
-    // enverrait encore `walletBw` est refusé par `.strict()` (400) plutôt que
-    // de voir sa valeur ignorée en silence.
-    walletDelta: z
-      .number()
-      .int()
-      .nonnegative()
-      .max(PASS_WALLET_MAX_DELTA_BW)
-      .optional(),
   })
   .strict();
 
@@ -57,8 +45,7 @@ export async function POST(request: Request) {
     const result = await claimBlackworldPassTier(
       session.userId,
       parsed.data.tier,
-      new Date(),
-      parsed.data.walletDelta ?? 0
+      new Date()
     );
     if (!result.ok) {
       // Solde insuffisant : 402 (paiement requis), pas un 400 générique —

@@ -3,7 +3,10 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { put } from "@vercel/blob";
 import type { ApiErrorPayload } from "@/lib/api/error-schema";
-import { resolveReadIdentityVariants } from "@/lib/auth/identity-scope";
+import {
+  legacyIdentityMatchEnabled,
+  resolveReadIdentityVariants,
+} from "@/lib/auth/identity-scope";
 import { getTierStorageBytes } from "@/lib/plans/tier-limits";
 import { decideCloudUpload } from "@/lib/storage/cloud-upload-policy";
 import { deleteStorageObject } from "@/lib/storage/private-files";
@@ -12,7 +15,21 @@ import {
   selectStorageNode,
   uploadWithFallback,
 } from "@/lib/vibe/server/api/backend/storage";
+import * as connection from "./connection";
 import { dbReady, getRawClient } from "./connection";
+
+async function resolveStorageReadSql() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof connection.getHttpSql === "function") {
+    return connection.getHttpSql() as unknown as NonNullable<
+      ReturnType<typeof getRawClient>
+    >;
+  }
+  await dbReady().catch(() => null);
+  return getRawClient();
+}
 
 const DEFAULT_CLOUD_UPLOAD_MAX_BYTES = 50 * 1024 * 1024;
 
@@ -49,8 +66,7 @@ export async function getUserCloudStorage(
   userId: string,
   userTier = "Free"
 ): Promise<CloudStorageStats> {
-  await dbReady().catch(() => null);
-  const sql = getRawClient();
+  const sql = await resolveStorageReadSql();
   if (!sql) {
     const bytesLimit = getTierStorageBytes(userTier);
     return {
@@ -116,8 +132,7 @@ export async function getUserCloudFiles(
   userId: string,
   limit = 200
 ): Promise<CloudFileInfo[]> {
-  await dbReady().catch(() => null);
-  const sql = getRawClient();
+  const sql = await resolveStorageReadSql();
   if (!sql) return [];
 
   try {
@@ -154,8 +169,7 @@ export async function getUserCloudFileObject(
   userId: string,
   fileId: string
 ): Promise<CloudFileObject | null> {
-  await dbReady().catch(() => null);
-  const sql = getRawClient();
+  const sql = await resolveStorageReadSql();
   if (!sql) return null;
 
   try {
@@ -300,19 +314,28 @@ export async function uploadUserCloudFile(params: {
     };
   }
 
-  // Résolution de l'identifiant canonique et du forfait réel en base pour
-  // que `cloud_files.user_id` et le quota restent cohérents même si la session
-  // portait un e-mail ou un pseudo.
+  // Résolution de l'identifiant canonique et du forfait réel en base.
+  // L'ID exact gagne toujours ; les correspondances e-mail/pseudo ne sont
+  // tentées que sous `CHAT_OWNER_LEGACY_MATCH=true` (S-04).
   let canonicalUserId = params.userId;
   let effectiveTier = params.userTier || "Free";
   try {
-    const userRows = await sql<{ id: string; tier: string | null }[]>`
-      SELECT id::text AS id, tier FROM users
-      WHERE id::text = ${params.userId}::text
-         OR LOWER(email) = LOWER(${params.userId})
-         OR LOWER(username) = LOWER(${params.userId})
-      LIMIT 1
-    `;
+    const legacy = legacyIdentityMatchEnabled();
+    const userRows = legacy
+      ? await sql<{ id: string; tier: string | null }[]>`
+          SELECT id::text AS id, tier FROM users
+          WHERE id::text = ${params.userId}::text
+             OR (email IS NOT NULL AND LOWER(email) = LOWER(${params.userId}))
+             OR (username IS NOT NULL AND LOWER(username) = LOWER(${params.userId}))
+          ORDER BY (id::text = ${params.userId}::text) DESC, id
+          LIMIT 1
+        `
+      : await sql<{ id: string; tier: string | null }[]>`
+          SELECT id::text AS id, tier FROM users
+          WHERE id::text = ${params.userId}::text
+          ORDER BY id
+          LIMIT 1
+        `;
     if (userRows[0]?.id) {
       canonicalUserId = userRows[0].id;
       effectiveTier = userRows[0].tier || effectiveTier;

@@ -5,6 +5,7 @@ import bcrypt from "bcryptjs";
 import { bumpAccountTokenVersion } from "@/lib/auth/account-state";
 import { isAdminUser } from "@/lib/auth/admin-policy";
 import { BCRYPT_ROUNDS } from "@/lib/auth/password-hashing";
+import { invalidatePersistedTierAsync } from "@/lib/db/users";
 import { sendHtmlEmail } from "@/lib/site/email";
 import { getSessionIdentityStrict } from "@/lib/site/session-auth";
 
@@ -262,6 +263,7 @@ export async function updateUserByAdmin(
     WHERE id::text = ${String(params.userId)}
        OR LOWER(username) = ${String(params.userId).toLowerCase().trim().replace(/^@/, "")}
        OR LOWER(email) = ${String(params.userId).toLowerCase().trim()}
+    ORDER BY (id::text = ${String(params.userId)}) DESC, id
     LIMIT 1;
   `;
 
@@ -415,6 +417,10 @@ export async function updateUserByAdmin(
   // Application en base de données
   if (targetTier) {
     await sql`UPDATE users SET tier = ${targetTier} WHERE id = ${user.id};`;
+    // F-07 : invalider le cache de forfait local + Redis et incrémenter
+    // `token_version` afin qu'une rétrogradation prenne effet immédiatement.
+    await invalidatePersistedTierAsync(String(user.id));
+    await bumpAccountTokenVersion(String(user.id));
   }
 
   if (targetUsername) {

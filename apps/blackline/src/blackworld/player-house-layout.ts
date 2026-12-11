@@ -15,6 +15,8 @@
  */
 
 import type { Prop, Vec3 } from '../types.ts';
+import type { HouseRoomId } from './house-room-ids.ts';
+export { HOUSE_ROOM_IDS, type HouseRoomId } from './house-room-ids.ts';
 
 export const PLAYER_HOUSE_ID = 'owl-player-house';
 export const PLAYER_HOUSE_NAME = 'VILLA DU JOUEUR';
@@ -132,19 +134,6 @@ export function getPlayerHouseStairRailingSpec(): HouseStairRailSideSpec[] {
     };
   });
 }
-
-export type HouseRoomId =
-  | 'entree'
-  | 'salon'
-  | 'cuisine'
-  | 'arsenal'
-  | 'garage'
-  | 'bureau'
-  | 'chambre'
-  | 'chambre_sport'
-  | 'salle_de_bain'
-  | 'dressing'
-  | 'exterieur';
 
 export interface HouseRoomSpec {
   id: HouseRoomId;

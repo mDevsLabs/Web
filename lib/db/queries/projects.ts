@@ -12,6 +12,10 @@ import {
 } from "drizzle-orm";
 import { legacyIdentityMatchEnabled } from "@/lib/auth/identity-scope";
 import { ChatbotError } from "@/lib/errors";
+import {
+  classifyOwnerVariant,
+  sanitizePublicOwnerId,
+} from "@/lib/projects/owner-display";
 import { checkInviteUsability } from "@/lib/projects/permissions";
 import { buildPrivateFileDownloadUrl } from "@/lib/storage/private-urls";
 import {
@@ -410,7 +414,7 @@ export async function getProjectChats({
     if (!includeArchived) {
       conditions.push(eq(chat.isArchived, false));
     }
-    return await db
+    const rows = await db
       .select({
         agentColor: agent.color,
         agentIcon: agent.icon,
@@ -426,7 +430,6 @@ export async function getProjectChats({
         )`,
         lastMessageAt: chat.lastMessageAt,
         mode: chat.mode,
-        ownerVariant: chat.userId,
         pinned: chat.pinned,
         projectId: chat.projectId,
         skillId: chat.skillId,
@@ -445,6 +448,12 @@ export async function getProjectChats({
         desc(chat.createdAt)
       )
       .limit(Math.min(Math.max(limit, 1), 200));
+
+    return rows.map((row) => ({
+      ...row,
+      ownerVariant: classifyOwnerVariant(row.userId),
+      userId: sanitizePublicOwnerId(row.userId),
+    }));
   } catch (error) {
     throw new ChatbotError("bad_request:database", { cause: error });
   }

@@ -1,7 +1,17 @@
 import "server-only";
 
 import { and, desc, eq, inArray, or, sql } from "drizzle-orm";
-import { getDb } from "@/lib/db/queries";
+import * as queries from "@/lib/db/queries";
+
+function getSearchReadDb() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof queries.getHttpDb === "function") {
+    return queries.getHttpDb();
+  }
+  return queries.getDb();
+}
 import {
   agent,
   agentRun,
@@ -38,7 +48,7 @@ import {
 const chatSource: SourceResolver = {
   key: "chat",
   search: async (ctx, terms) => {
-    const database = getDb();
+    const database = getSearchReadDb();
     // Les archives sont comprises, et signalées dans la ligne secondaire : les
     // cacher laisserait un trou muet dans l'historique, alors qu'une
     // conversation archivée reste une conversation.
@@ -104,7 +114,7 @@ function messageText(parts: unknown): string {
 const messageSource: SourceResolver = {
   key: "message",
   search: async (ctx, terms) => {
-    const database = getDb();
+    const database = getSearchReadDb();
     // `Message_v2` ne porte aucun `userId` : le propriétaire passe par la
     // discussion. Sans cette jointure, la recherche lirait les conversations
     // d'autrui — le pire bug possible ici.
@@ -155,7 +165,7 @@ const messageSource: SourceResolver = {
 const projectSource: SourceResolver = {
   key: "project",
   search: async (ctx, terms) => {
-    const database = getDb();
+    const database = getSearchReadDb();
     const identity = identityList(ctx.userIds);
     // Possédé OU partagé : un projet partagé passe par `ProjectMember`, sinon la
     // recherche ne verrait que la moitié de ce que l'utilisateur voit dans la
@@ -207,7 +217,7 @@ const pageSource: SourceResolver = {
       userEmail: ctx.user.email,
       userId: ctx.user.id ?? "",
     });
-    const database = getDb();
+    const database = getSearchReadDb();
     const identity = identityList(ctx.userIds);
     const owned = sql`${maiPage.userId}::text IN (${identity})`;
     const shared =
@@ -268,7 +278,7 @@ const docSource: SourceResolver = {
       return EMPTY;
     }
 
-    const database = getDb();
+    const database = getSearchReadDb();
     const rows = await database
       .select({
         contentType: projectFile.contentType,
@@ -313,7 +323,7 @@ const docSource: SourceResolver = {
 const skillSource: SourceResolver = {
   key: "skill",
   search: async (ctx, terms) => {
-    const database = getDb();
+    const database = getSearchReadDb();
     const rows = await database
       .select({
         description: skill.description,
@@ -363,7 +373,7 @@ const skillSource: SourceResolver = {
 const mcpSource: SourceResolver = {
   key: "mcp",
   search: async (ctx, terms) => {
-    const database = getDb();
+    const database = getSearchReadDb();
     const rows = await database
       .select({
         description: mcpServer.description,
@@ -404,7 +414,7 @@ const mcpSource: SourceResolver = {
 const botSource: SourceResolver = {
   key: "bot",
   search: async (ctx, terms) => {
-    const database = getDb();
+    const database = getSearchReadDb();
     const rows = await database
       .select({
         description: agent.description,
@@ -447,7 +457,7 @@ const botSource: SourceResolver = {
 const memorySource: SourceResolver = {
   key: "memory",
   search: async (ctx, terms) => {
-    const database = getDb();
+    const database = getSearchReadDb();
     // Aucune restriction de portée : `searchMemories` (lib/db/queries.ts) ne
     // lit que la mémoire globale, alors qu'un compte peut avoir des souvenirs
     // liés à un bot ou à un projet — qui sont les siens aussi.
@@ -514,7 +524,7 @@ function commandBody(payload: unknown): string {
 const commandSource: SourceResolver = {
   key: "command",
   search: async (ctx, terms) => {
-    const database = getDb();
+    const database = getSearchReadDb();
     const rows = await database
       .select({
         description: customCommand.description,
@@ -571,7 +581,7 @@ const commandSource: SourceResolver = {
 const planningSource: SourceResolver = {
   key: "planning",
   search: async (ctx, terms) => {
-    const database = getDb();
+    const database = getSearchReadDb();
     const rows = await database
       .select({
         id: scheduledMessage.id,
@@ -616,7 +626,7 @@ const planningSource: SourceResolver = {
 const runSource: SourceResolver = {
   key: "run",
   search: async (ctx, terms) => {
-    const database = getDb();
+    const database = getSearchReadDb();
     // `AgentStep` n'a pas de `userId` : on remonte au run, puis à son
     // propriétaire. `AgentRun.chatId` est une FK non nulle, donc chaque étape a
     // une conversation vers laquelle pointer.
@@ -666,7 +676,7 @@ const runSource: SourceResolver = {
 const statsSource: SourceResolver = {
   key: "stats",
   search: async (ctx, terms) => {
-    const database = getDb();
+    const database = getSearchReadDb();
     // Agrégat : un modèle est un HIT, pas une ligne. `count(*) OVER ()` est donc
     // posé APRÈS le regroupement — il compte les groupes, c'est-à-dire les
     // modèles distincts qui correspondent.
@@ -711,7 +721,7 @@ const statsSource: SourceResolver = {
 const imageSource: SourceResolver = {
   key: "image",
   search: async (ctx, terms) => {
-    const database = getDb();
+    const database = getSearchReadDb();
     const rows = await database
       .select({
         createdAt: mprojectsImageGenerations.createdAt,
@@ -756,7 +766,7 @@ const imageSource: SourceResolver = {
 const audioSource: SourceResolver = {
   key: "audio",
   search: async (ctx, terms) => {
-    const database = getDb();
+    const database = getSearchReadDb();
     const rows = await database
       .select({
         createdAt: mprojectsSpeechGenerations.createdAt,

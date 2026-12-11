@@ -1,5 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 import { type NextRequest, NextResponse } from "next/server";
+import { readBoundedMultipart } from "@/lib/api/bounded-body";
 import {
   inspectSupportFile,
   isAdminUser,
@@ -36,25 +37,28 @@ function getSql() {
 
 export async function POST(req: NextRequest) {
   try {
-    // Garde anti-DoS : refuse avant de bufferiser le body (le plafond file.size seul arrive trop tard)
-    const contentLength = Number.parseInt(
-      req.headers.get("content-length") || "0",
-      10
-    );
-    const maxRequestSize =
-      SUPPORT_ATTACHMENT_LIMITS.MAX_FILE_SIZE + 1024 * 1024; // marge multipart
-    if (Number.isFinite(contentLength) && contentLength > maxRequestSize) {
-      return NextResponse.json(
-        { error: "Fichier trop volumineux (max 8 Mo).", success: false },
-        { status: 413 }
-      );
-    }
-
-    // Identité vérifiée côté serveur (session signée) — jamais depuis le formulaire
+    // Identité vérifiée côté serveur (session signée) avant toute lecture réseau
     const auth = await authenticateSession(req);
     if (!auth.ok) return auth.response;
 
-    const form = await req.formData();
+    // Garde anti-DoS : lecture stream bornée en octets (y compris en chunked sans Content-Length)
+    const maxRequestSize =
+      SUPPORT_ATTACHMENT_LIMITS.MAX_FILE_SIZE + 1024 * 1024; // marge multipart
+    const lecture = await readBoundedMultipart(req, maxRequestSize);
+    if (!lecture.ok) {
+      if (lecture.reason === "too_large") {
+        return NextResponse.json(
+          { error: "Fichier trop volumineux (max 8 Mo).", success: false },
+          { status: 413 }
+        );
+      }
+      return NextResponse.json(
+        { error: "Corps multipart invalide.", success: false },
+        { status: 400 }
+      );
+    }
+
+    const form = lecture.formData;
     const file = form.get("file") as File | null;
     const ticketIdRaw = (form.get("ticketId") as string | null)?.trim() || null;
 

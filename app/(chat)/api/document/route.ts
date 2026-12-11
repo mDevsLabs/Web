@@ -48,7 +48,11 @@ export async function GET(request: Request) {
   }
   const { user: maiUser, userId } = session;
 
-  const documents = await getDocumentsById({ id });
+  const documents = await getDocumentsById({
+    email: maiUser.email,
+    id,
+    userId,
+  });
   const [doc] = documents;
 
   if (!doc) {
@@ -96,7 +100,11 @@ export async function POST(request: Request) {
     ).toResponse();
   }
 
-  const documents = await getDocumentsById({ id });
+  const documents = await getDocumentsById({
+    email: maiUser.email,
+    id,
+    userId,
+  });
 
   if (documents.length > 0) {
     const [doc] = documents;
@@ -107,7 +115,12 @@ export async function POST(request: Request) {
   }
 
   if (isManualEdit && documents.length > 0) {
-    const result = await updateDocumentContent({ content, id });
+    const result = await updateDocumentContent({
+      content,
+      email: maiUser.email,
+      id,
+      userId,
+    });
     return Response.json(result, { status: 200 });
   }
 
@@ -148,7 +161,11 @@ export async function DELETE(request: Request) {
   }
   const { user: maiUser, userId } = session;
 
-  const documents = await getDocumentsById({ id });
+  const documents = await getDocumentsById({
+    email: maiUser.email,
+    id,
+    userId,
+  });
   const [doc] = documents;
 
   // Fail-closed : un document absent n'est PAS « probablement à moi ». L'ancienne
@@ -181,6 +198,7 @@ export async function DELETE(request: Request) {
   }
 
   const documentsDeleted = await deleteDocumentsByIdAfterTimestamp({
+    email: maiUser.email,
     id,
     timestamp: parsedTimestamp,
     userId,

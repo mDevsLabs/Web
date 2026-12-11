@@ -22,7 +22,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   onClose,
   isFullScreen = false,
 }) => {
-  const { loginWithToken, isAuthenticated, isLoadingSession } = useAuth();
+  const { completeSession, isAuthenticated, isLoadingSession } = useAuth();
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [step, setStep] = useState<'credentials' | 'otp'>('credentials');
 
@@ -92,9 +92,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           throw new Error("Vous devez accepter les Conditions d'utilisation pour créer un compte.");
         }
         const res: any = await ApiService.register(email.trim(), username.trim(), password);
-        if (res?.token) {
-          // Inscription directe (sans OTP côté serveur)
-          await loginWithToken(res.token);
+        if (res?.success && res?.status !== 'verification_required') {
+          // Inscription directe (session posée en cookie HttpOnly)
+          await completeSession();
           if (onClose) onClose();
           return;
         }
@@ -112,9 +112,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         if (res?.email) {
           setEmail(res.email);
         }
-        if (res?.token) {
-          // Connexion directe (sans OTP côté serveur)
-          await loginWithToken(res.token);
+        if (res?.success && res?.status !== 'verification_required') {
+          // Connexion directe (session posée en cookie HttpOnly)
+          await completeSession();
           if (onClose) onClose();
           return;
         }
@@ -145,20 +145,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setIsLoading(true);
 
     try {
-      let token = '';
-      if (mode === 'register') {
-        const res = await ApiService.verifyRegister(email.trim(), username.trim(), password, otpCode.trim());
-        token = res.token;
-      } else {
-        const res = await ApiService.verifyLogin(email.trim(), otpCode.trim());
-        token = res.token;
-      }
+      const res =
+        mode === 'register'
+          ? await ApiService.verifyRegister(email.trim(), username.trim(), password, otpCode.trim())
+          : await ApiService.verifyLogin(email.trim(), otpCode.trim());
 
-      if (!token) {
+      if (!res?.success) {
         throw new Error('Code incorrect ou expiré.');
       }
 
-      await loginWithToken(token);
+      await completeSession();
       if (onClose) onClose();
     } catch (err: any) {
       setError(err.message || 'Code invalide ou expiré.');

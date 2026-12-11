@@ -34,6 +34,7 @@ import {
   splitInlineSecrets,
 } from "@/lib/mcp/secrets-write";
 import type { McpServerConfig } from "@/lib/mcp/types";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const createMcpSchema = z.object({
   args: z.array(z.string().max(2000)).max(64).optional(),
@@ -108,6 +109,10 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const user = await getMaiUser();
   if (!user) {
     return errorResponse("auth_required");
@@ -199,6 +204,7 @@ export async function POST(request: Request) {
     if (inlineSecretCount > 0) {
       try {
         await persistInlineMcpSecrets({
+          args: parsed.args,
           authConfig: parsed.authConfig,
           env: parsed.env,
           headers: parsed.headers,
@@ -227,6 +233,7 @@ export async function POST(request: Request) {
           userId,
         });
         const effective = mergeMcpSecrets({
+          args: created.args,
           authConfig: created.authConfig,
           authType: created.authType,
           env: created.env,
@@ -235,10 +242,12 @@ export async function POST(request: Request) {
         });
         const effectiveConfig = {
           ...(created as any),
+          ...(effective.args ? { args: effective.args } : {}),
           authConfig: effective.authConfig,
           env: effective.env,
           headers: effective.headers,
           toolsCache: [],
+          userId,
         };
         validateMcpConfig(effectiveConfig);
         const discoveredTools = await fetchMcpTools(effectiveConfig, prefs);

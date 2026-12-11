@@ -16,6 +16,7 @@ import {
   ModelSelectorCompact,
   type SharedModel,
 } from "@/components/chat/model-selector-compact";
+import { AsyncErrorBanner } from "@/components/common/async-state";
 import {
   OptionSelector,
   type OptionSelectorItem,
@@ -138,7 +139,12 @@ export function PreferencesTab() {
     "truncate"
   );
 
-  const { data: prefModelsData } = useSWR(
+  const {
+    data: prefModelsData,
+    error: prefModelsError,
+    isLoading: isLoadingPrefModels,
+    mutate: mutatePrefModels,
+  } = useSWR(
     `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/models`,
     fetcher,
     { dedupingInterval: 60_000 }
@@ -155,7 +161,10 @@ export function PreferencesTab() {
         ? []
         : [...REASONING_LEVELS];
 
-  const { data: imageModelsData } = useSWR(
+  const {
+    data: imageModelsData,
+    error: _imageModelsError,
+  } = useSWR(
     `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/models/images`,
     fetcher,
     { dedupingInterval: 60_000 }
@@ -163,7 +172,12 @@ export function PreferencesTab() {
   const _imageModels: SharedModel[] =
     imageModelsData?.data || imageModelsData?.models || [];
 
-  const { data: audioModelsData } = useSWR(
+  const {
+    data: audioModelsData,
+    error: audioModelsError,
+    isLoading: isLoadingAudioModels,
+    mutate: mutateAudioModels,
+  } = useSWR(
     `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/models/speech`,
     fetcher,
     { dedupingInterval: 60_000 }
@@ -193,17 +207,27 @@ export function PreferencesTab() {
     }
   }, [audioModelVoices, defaultAudioVoice]);
 
-  const { data: customPrefData, mutate: mutateCustomPref } = useSWR(
-    "/api/user/preferences",
-    fetcher,
-    { dedupingInterval: 30_000 }
-  );
+  const {
+    data: customPrefData,
+    error: customPrefError,
+    isLoading: isLoadingCustomPref,
+    mutate: mutateCustomPref,
+  } = useSWR("/api/user/preferences", fetcher, { dedupingInterval: 30_000 });
 
-  const { data: notifPrefsData, mutate: mutateNotifPrefs } = useSWR(
-    "/api/notifications/preferences",
-    fetcher,
-    { dedupingInterval: 10_000 }
-  );
+  const {
+    data: notifPrefsData,
+    error: notifPrefsError,
+    isLoading: isLoadingNotifPrefs,
+    mutate: mutateNotifPrefs,
+  } = useSWR("/api/notifications/preferences", fetcher, {
+    dedupingInterval: 10_000,
+  });
+
+  const isPrefsBusy = isLoadingCustomPref && !customPrefData;
+  const isPrefsBlocked = isPrefsBusy || Boolean(customPrefError && !customPrefData);
+  const isRegenBlocked =
+    (isLoadingNotifPrefs && !notifPrefsData) ||
+    Boolean(notifPrefsError && !notifPrefsData);
 
   const customInstructionsMax = getCustomInstructionsEffectiveMax(tierRaw);
   const customInstructionsOverLimit = exceedsCustomInstructionsProductLimit(
@@ -548,6 +572,14 @@ export function PreferencesTab() {
 
   return (
     <div className="py-6 flex flex-col gap-6 max-w-4xl">
+      {customPrefError && !customPrefData ? (
+        <AsyncErrorBanner
+          message="Impossible de charger vos préférences enregistrées. Les réglages de compte sont verrouillés pour éviter toute perte."
+          onRetry={() => void mutateCustomPref()}
+          title="Préférences indisponibles"
+        />
+      ) : null}
+
       <div
         className="surface-card flex flex-col gap-5 scroll-mt-6"
         id="prefs-defaults"
@@ -567,12 +599,20 @@ export function PreferencesTab() {
           </div>
         </div>
 
+        {prefModelsError && prefModels.length === 0 ? (
+          <AsyncErrorBanner
+            message="Impossible de récupérer la liste des modèles."
+            onRetry={() => void mutatePrefModels()}
+          />
+        ) : null}
+
         <div className="flex flex-col gap-2 pt-2">
           <Label className="text-xs font-medium text-muted-foreground">
             Modèle par défaut
           </Label>
           <ModelSelectorCompact
             capabilities={prefModelsData?.capabilities}
+            disabled={isPrefsBlocked || (isLoadingPrefModels && !prefModelsData)}
             models={prefModels.length > 0 ? prefModels : undefined}
             onModelChange={handleModelChange}
             selectedModelId={defaultModelId}
@@ -589,6 +629,7 @@ export function PreferencesTab() {
           </Label>
           {supportedReasoningLevels.length > 0 ? (
             <OptionSelector
+              disabled={isPrefsBlocked}
               items={supportedReasoningLevels.map((level) => ({
                 id: level,
                 label: REASONING_LEVEL_LABELS[level],
@@ -620,6 +661,7 @@ export function PreferencesTab() {
             Visibilité par défaut des conversations
           </Label>
           <OptionSelector
+            disabled={isPrefsBlocked}
             items={[
               { id: "private", label: "Privée (recommandé)" },
               { id: "public", label: "Publique" },
@@ -654,6 +696,7 @@ export function PreferencesTab() {
             Application préférée
           </Label>
           <OptionSelector
+            disabled={isPrefsBlocked}
             items={favoriteAppOptions}
             onChange={handleFavoriteAppChange}
             placeholder="Application"
@@ -724,6 +767,7 @@ export function PreferencesTab() {
           <div className="flex items-center gap-2 shrink-0">
             <Switch
               checked={customEnabled}
+              disabled={isPrefsBlocked}
               id="prefs-custom-instructions-switch"
               onCheckedChange={handleCustomEnabledChange}
             />
@@ -746,7 +790,8 @@ export function PreferencesTab() {
               : `(max ${formatCharCount(getCustomInstructionsEffectiveMax(tierRaw))}c)`}
           </Label>
           <textarea
-            className="field-input resize-y"
+            className="field-input resize-y disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={isPrefsBlocked}
             id="settings-custom-instructions"
             maxLength={getCustomInstructionsEffectiveMax(tierRaw)}
             onBlur={handleCustomInstructionsBlur}
@@ -798,7 +843,8 @@ export function PreferencesTab() {
               Température ({customTemp})
             </Label>
             <input
-              className="w-full accent-primary"
+              className="w-full accent-primary disabled:cursor-not-allowed disabled:opacity-60"
+              disabled={isPrefsBlocked}
               id="settings-temperature"
               max={2}
               min={0}
@@ -818,7 +864,8 @@ export function PreferencesTab() {
               Top P ({customTopP})
             </Label>
             <input
-              className="w-full accent-primary"
+              className="w-full accent-primary disabled:cursor-not-allowed disabled:opacity-60"
+              disabled={isPrefsBlocked}
               id="settings-top-p"
               max={1}
               min={0}
@@ -853,12 +900,20 @@ export function PreferencesTab() {
           </div>
         </div>
 
+        {audioModelsError && audioModels.length === 0 ? (
+          <AsyncErrorBanner
+            message="Impossible de charger les modèles de synthèse vocale."
+            onRetry={() => void mutateAudioModels()}
+          />
+        ) : null}
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
           <div className="flex flex-col gap-2">
             <Label className="text-xs font-medium text-muted-foreground">
               Modèle audio par défaut
             </Label>
             <ModelSelectorCompact
+              disabled={isPrefsBlocked || (isLoadingAudioModels && !audioModelsData)}
               models={audioModels.length > 0 ? audioModels : undefined}
               onModelChange={(val) => {
                 handleAudioModelChange(val);
@@ -888,6 +943,7 @@ export function PreferencesTab() {
               </div>
             ) : (
               <VoiceOptionSelector
+                disabled={isPrefsBlocked}
                 onChange={handleAudioVoiceChange}
                 value={defaultAudioVoice}
                 voices={audioModelVoices}
@@ -911,7 +967,8 @@ export function PreferencesTab() {
           </div>
           <input
             aria-label="Vitesse de lecture audio"
-            className="w-full accent-foreground"
+            className="w-full accent-foreground disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={isPrefsBlocked}
             max={2.0}
             min={0.5}
             onChange={(e) =>
@@ -956,6 +1013,7 @@ export function PreferencesTab() {
               Langue de dictée vocale
             </Label>
             <OptionSelector
+              disabled={isPrefsBlocked}
               items={DICTATION_LANGUAGES.map((entry) => ({
                 id: entry.value,
                 label: entry.label,
@@ -970,6 +1028,7 @@ export function PreferencesTab() {
               Traduire les réponses en
             </Label>
             <OptionSelector
+              disabled={isPrefsBlocked}
               items={TRANSLATION_TARGETS.map((entry) => ({
                 id: entry.code,
                 label: entry.label,
@@ -1000,13 +1059,20 @@ export function PreferencesTab() {
             </p>
           </div>
         </div>
+        {notifPrefsError && !notifPrefsData ? (
+          <AsyncErrorBanner
+            message="Impossible de charger le mode de régénération."
+            onRetry={() => void mutateNotifPrefs()}
+          />
+        ) : null}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <button
-            className={`p-3 rounded-xl border text-left flex flex-col gap-1 cursor-pointer transition-all ${
+            className={`p-3 rounded-xl border text-left flex flex-col gap-1 cursor-pointer transition-all disabled:cursor-not-allowed disabled:opacity-60 ${
               regenerateMode === "truncate"
                 ? "bg-primary/10 border-primary/30 ring-1 ring-primary/20"
                 : "bg-muted/20 border-border/50 hover:bg-muted/40"
             }`}
+            disabled={isRegenBlocked}
             onClick={() => handleRegenerateModeChange("truncate")}
             type="button"
           >
@@ -1019,11 +1085,12 @@ export function PreferencesTab() {
             </span>
           </button>
           <button
-            className={`p-3 rounded-xl border text-left flex flex-col gap-1 cursor-pointer transition-all ${
+            className={`p-3 rounded-xl border text-left flex flex-col gap-1 cursor-pointer transition-all disabled:cursor-not-allowed disabled:opacity-60 ${
               regenerateMode === "fork"
                 ? "bg-primary/10 border-primary/30 ring-1 ring-primary/20"
                 : "bg-muted/20 border-border/50 hover:bg-muted/40"
             }`}
+            disabled={isRegenBlocked}
             onClick={() => handleRegenerateModeChange("fork")}
             type="button"
           >

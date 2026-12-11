@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { ensureAgentNotificationsInstalled } from "@/lib/agent/notifications/install";
 import { runSchedulerTick } from "@/lib/agent/scheduler/engine";
 import { errorResponse } from "@/lib/api/error-response";
-import { authorizeCronRequest } from "@/lib/security/cron-auth";
+import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 
 export const maxDuration = 300;
 
@@ -16,7 +16,7 @@ async function isAuthorized(request: Request): Promise<boolean> {
   // Fail-closed par défaut (voir `lib/security/cron-auth.ts`) : preview,
   // staging et CI refusent aussi. Le bypass n'existe que sur loopback avec
   // `ALLOW_LOCAL_CRON_BYPASS=true`.
-  const decision = authorizeCronRequest(request);
+  const decision = await authorizeCronRequestAsync(request);
   if (!decision.ok) {
     if (decision.reason === "missing_secret") {
       console.error(

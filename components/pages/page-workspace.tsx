@@ -20,6 +20,7 @@ import { MarkdownEditor } from "@/components/pages/markdown-editor";
 import { PageReading } from "@/components/pages/page-reading";
 import { PageShareDialog } from "@/components/pages/share-dialog";
 import { useProjects } from "@/hooks/use-projects";
+import { segmentMarkdownToSlides } from "@/lib/export/presentation-slides";
 import { normalizePageFont } from "@/lib/pages/style";
 import { countWords, type SelectionAnchor } from "@/lib/pages/text";
 import type {
@@ -404,7 +405,7 @@ export function PageWorkspace({
         <FileTextIcon className="size-4 text-muted-foreground" />
         <input
           aria-label="Titre de la page"
-          className="min-w-0 flex-1 bg-transparent text-base font-semibold outline-none"
+          className="min-w-0 flex-1 rounded-md bg-transparent text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           disabled={!page.canEdit}
           onChange={(event) => {
             const next = event.target.value;
@@ -493,7 +494,7 @@ export function PageWorkspace({
               <summary className="chip cursor-pointer list-none">
                 <DownloadIcon className="size-3.5" /> Télécharger
               </summary>
-              <div className="absolute right-0 z-20 mt-1 flex w-36 flex-col rounded-xl border border-border bg-popover p-1 shadow-lg">
+              <div className="absolute right-0 z-20 mt-1 flex w-56 flex-col rounded-xl border border-border bg-popover p-1 shadow-lg">
                 {(
                   [
                     ["md", "Markdown"],
@@ -501,6 +502,10 @@ export function PageWorkspace({
                     ["html", "HTML"],
                     ["docx", "Word"],
                     ["pdf", "PDF"],
+                    [
+                      "slides-pdf",
+                      `Présentation PDF (${segmentMarkdownToSlides(content, title).length} diapos)`,
+                    ],
                   ] as const
                 ).map(([format, label]) => (
                   <a

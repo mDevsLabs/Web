@@ -14,16 +14,13 @@
  * lisibles) et celui de Vibe (des colonnes) — ET il dit clairement ce qui
  * n'a pas de transport derrière lui.
  *
- * ── Le mensonge de l'e-mail et du push ────────────────────────────────────
+ * ── Transports Web Push et Digest e-mail ──────────────────────────────────
  *
- * `email_notifications` et `push_notifications` existent dans la base Vibe,
- * mais AUCUN transport ne les honore côté hôte : il n'y a pas d'envoi
- * d'e-mail pour Vibe, et pas de Web Push. Les exposer comme des réglages
- * fonctionnels serait promettre un envoi qui n'existe pas.
- *
- * Ils sont donc ici, mais MARQUÉS comme sans effet : l'interface peut les
- * afficher en les présentant honnêtement, ou les retirer. Le choix est fait
- * par l'interface, pas caché dans ce module.
+ * `push_notifications` est honoré côté hôte via le transport Web Push
+ * (RFC 8291/8292, `lib/notifications/push.ts`) lorsque les clés VAPID sont
+ * configurées ; `email_notifications` s'appuie sur le digest e-mail opt-in
+ * (`lib/notifications/digest.ts`, `lib/site/email.ts`). Si les clés VAPID
+ * manquent sur l'instance, l'interface indique honnêtement « non configuré ».
  *
  * Client-safe : aucun import serveur, aucune base.
  */
@@ -34,9 +31,9 @@ export type VibeNotificationPreferences = {
   likes: boolean;
   /** Messages privés. */
   directMessages: boolean;
-  /** Notifications par e-mail — SANS transport côté hôte. */
+  /** Notifications par e-mail (digest opt-in côté hôte). */
   email: boolean;
-  /** Notifications push — SANS Web Push configuré. */
+  /** Notifications Web Push (RFC 8291/8292 lorsque VAPID est configuré). */
   push: boolean;
   /** Réponses, citations et mentions. */
   replies: boolean;
@@ -55,13 +52,10 @@ export const VIBE_NOTIFICATION_DEFAULTS: VibeNotificationPreferences = {
 };
 
 /**
- * Réglages qui n'ont AUCUN effet derrière eux.
- *
- * L'interface doit le dire : un réglage qui ne fait rien est pire
- * qu'un réglage absent, parce qu'il occupe une place dans l'écran et
- * promet une protection.
+ * Réglages sans transport dédié : vide depuis le câblage Web Push + digest
+ * e-mail opt-in (Lot B2). Conservé pour compatibilité des imports existants.
  */
-export const VIBE_NOTIFICATION_WITHOUT_TRANSPORT = ["email", "push"] as const;
+export const VIBE_NOTIFICATION_WITHOUT_TRANSPORT = [] as const;
 
 /**
  * Extrait les préférences de notification d'un objet `UserSettings`.

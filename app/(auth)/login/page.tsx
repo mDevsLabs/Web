@@ -24,13 +24,16 @@ import { loginAction, resendCodeAction, verifyLoginAction } from "../actions";
 export default function LoginPage() {
   const router = useRouter();
 
-  // Étape 1 : Saisie identifiants | Étape 2 : Vérification OTP
-  const [step, setStep] = useState<"credentials" | "otp">("credentials");
+  // Étape 1 : Identifiants | Étape 2 : OTP e-mail | Étape 3 : Challenge TOTP
+  const [step, setStep] = useState<"credentials" | "otp" | "totp">(
+    "credentials"
+  );
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [targetEmail, setTargetEmail] = useState("");
   const [otpCode, setOtpCode] = useState("");
+  const [totpCode, setTotpCode] = useState("");
   const [acceptedTerms, setAcceptedTerms] = useState(true);
   const [returnTo, setReturnTo] = useState("/");
   // Une destination explicite (redirectUrl/next) prime sur le menu favori :
@@ -57,6 +60,18 @@ export default function LoginPage() {
     }
     return () => clearTimeout(timer);
   }, [step, countdown]);
+
+  const finishAuthenticatedRedirect = async () => {
+    toast.success("Connexion réussie ! Bienvenue sur mAI Web");
+    if (hasExplicitReturnTo) {
+      router.push(returnTo);
+      router.refresh();
+      return;
+    }
+    const favorite = await resolveFavoriteAppAfterLogin();
+    router.push(favoriteAppToPath(favorite));
+    router.refresh();
+  };
 
   // Étape 1 : Envoi des identifiants
   const handleCredentialsSubmit = async (e: React.FormEvent) => {
@@ -94,18 +109,18 @@ export default function LoginPage() {
       return;
     }
 
+    if (res.status === "totp_required") {
+      setTargetEmail(res.email || identifier);
+      setTotpCode("");
+      setStep("totp");
+      return;
+    }
+
     // Réglage administrateur `require_login_verification = false` : l'action
     // serveur a déjà posé le jeton de session. Aucun code ne sera envoyé, donc
     // on ouvre la session tout de suite comme après un OTP validé.
     if (res.status === "authenticated") {
-      toast.success("Connexion réussie ! Bienvenue sur mAI Web");
-      if (hasExplicitReturnTo) {
-        router.push(returnTo);
-      } else {
-        const favorite = await resolveFavoriteAppAfterLogin();
-        router.push(favoriteAppToPath(favorite));
-      }
-      router.refresh();
+      await finishAuthenticatedRedirect();
       return;
     }
 
@@ -116,7 +131,7 @@ export default function LoginPage() {
     toast.success("Code de sécurité envoyé par e-mail !");
   };
 
-  // Étape 2 : Vérification du code OTP
+  // Étape 2 : Vérification du code OTP e-mail
   const handleOtpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!otpCode || otpCode.trim().length < 4) {
@@ -140,22 +155,51 @@ export default function LoginPage() {
       return;
     }
 
-    toast.success("Connexion réussie ! Bienvenue sur mAI Web");
-    if (hasExplicitReturnTo) {
-      router.push(returnTo);
-      router.refresh();
+    if (res.status === "totp_required") {
+      setTotpCode("");
+      setStep("totp");
       return;
     }
-    // Entrée neutre : ouvrir l'application favorite (réglage « Menu favori »).
-    // Le cache local répond instantanément ; resolveFavoriteAppAfterLogin
-    // rattrape par la base si le cache est absent ou périmé.
-    const favorite = await resolveFavoriteAppAfterLogin();
-    const favoritePath = favoriteAppToPath(favorite);
-    router.push(favoritePath);
-    router.refresh();
+
+    await finishAuthenticatedRedirect();
   };
 
-  // Renvoi du code
+  // Étape 3 : Validation du challenge 2FA TOTP (ou code de secours)
+  const handleTotpSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = totpCode.trim();
+    if (cleaned.length < 6) {
+      toast.error("Veuillez saisir un code TOTP ou un code de secours.");
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const response = await fetch("/api/auth/totp/challenge", {
+        body: JSON.stringify({ code: cleaned }),
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        method: "POST",
+      });
+      const json = (await response.json()) as {
+        message?: string;
+        success?: boolean;
+      };
+      if (!response.ok || !json.success) {
+        toast.error(json.message || "Code de vérification invalide ou expiré.");
+        return;
+      }
+    } catch {
+      toast.error("Impossible de contacter le serveur. Réessayez.");
+      return;
+    } finally {
+      setIsLoading(false);
+    }
+
+    await finishAuthenticatedRedirect();
+  };
+
+  // Renvoi du code OTP e-mail
   const handleResend = async () => {
     if (!canResend) {
       return;
@@ -189,7 +233,8 @@ export default function LoginPage() {
               Connexion à mAI Web
             </h1>
             <p className="text-sm text-muted-foreground mt-1">
-              Accédez à votre espace d'intelligence artificielle et vos modèles.
+              Accédez à votre espace d&apos;intelligence artificielle et vos
+              modèles.
             </p>
           </div>
 
@@ -202,7 +247,7 @@ export default function LoginPage() {
                 className="text-xs font-medium text-muted-foreground"
                 htmlFor="identifier"
               >
-                E-mail ou Nom d'utilisateur
+                E-mail ou Nom d&apos;utilisateur
               </Label>
               <div className="relative">
                 <Input
@@ -270,14 +315,14 @@ export default function LoginPage() {
                   className="text-xs leading-normal font-normal text-muted-foreground cursor-pointer select-none"
                   htmlFor="login-terms"
                 >
-                  J'accepte les{" "}
+                  J&apos;accepte les{" "}
                   <a
                     className="font-medium text-foreground underline underline-offset-4 hover:text-primary transition-colors"
                     href={TERMS_URL}
                     rel="noopener noreferrer"
                     target="_blank"
                   >
-                    conditions d'utilisation
+                    conditions d&apos;utilisation
                   </a>
                 </Label>
               </div>
@@ -312,6 +357,74 @@ export default function LoginPage() {
                 Créer un compte
               </Link>
             </p>
+          </form>
+        </>
+      ) : step === "totp" ? (
+        <>
+          <div>
+            <div className="flex items-center gap-2 mb-2 text-primary font-medium text-xs">
+              <ShieldCheckIcon className="size-4" />
+              Double authentification (TOTP)
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">
+              Vérification en deux étapes
+            </h1>
+            <p className="text-sm text-muted-foreground mt-1">
+              Saisissez le code à 6 chiffres de votre application
+              d&apos;authentification ou un code de secours à usage unique.
+            </p>
+          </div>
+
+          <form className="flex flex-col gap-4" onSubmit={handleTotpSubmit}>
+            <div className="flex flex-col gap-2">
+              <Label
+                className="text-xs font-medium text-muted-foreground"
+                htmlFor="totpCode"
+              >
+                Code TOTP ou code de secours
+              </Label>
+              <Input
+                autoComplete="one-time-code"
+                autoFocus
+                className="h-12 text-center text-lg font-mono tracking-[0.2em] font-bold rounded-lg border-border/60 bg-muted/40 focus:bg-background"
+                id="totpCode"
+                maxLength={24}
+                onChange={(e) => setTotpCode(e.target.value)}
+                placeholder="123456 ou XXXXX-XXXXX"
+                required
+                type="text"
+                value={totpCode}
+              />
+            </div>
+
+            <button
+              className="h-10 w-full rounded-lg bg-foreground text-background font-medium text-sm transition-opacity hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+              disabled={isLoading}
+              type="submit"
+            >
+              {isLoading ? (
+                <>
+                  <Loader2Icon className="size-4 animate-spin" />
+                  Vérification...
+                </>
+              ) : (
+                "Valider et se connecter"
+              )}
+            </button>
+
+            <div className="flex items-center justify-between text-[13px] text-muted-foreground pt-2">
+              <button
+                className="flex items-center gap-1 hover:text-foreground cursor-pointer"
+                onClick={() => {
+                  setTotpCode("");
+                  setStep("credentials");
+                }}
+                type="button"
+              >
+                <ArrowLeftIcon className="size-3.5" />
+                Retour
+              </button>
+            </div>
           </form>
         </>
       ) : (

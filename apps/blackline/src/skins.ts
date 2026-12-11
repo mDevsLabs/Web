@@ -43,3 +43,10 @@ export function applyWeaponSkin(root:T.Group,body:number,id:SkinId){
     o.material=m;
   });
 }
+/** Libère les textures et matériaux de skins d'armes au démontage complet. */
+export function disposeSkinCaches():void{
+  for(const t of maps.values())t.dispose();
+  maps.clear();
+  for(const m of palettes.values())m.dispose();
+  palettes.clear();
+}

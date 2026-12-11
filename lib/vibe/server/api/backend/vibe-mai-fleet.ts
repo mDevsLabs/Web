@@ -6,6 +6,7 @@
 // Ce code Deno n'était pas dans le périmètre de types du projet ; il est
 // exécuté tel quel par Next, sans réécriture métier.
 // ---------------------------------------------------------------------------
+import { isAllowedVibeMediaUrlServer } from "@/lib/vibe/server/media-url";
 import { fetchOpenRouter } from "./openrouter-fetch";
 /**
  * ============================================================================
@@ -367,14 +368,18 @@ export class MAIAgentFleet {
             DO UPDATE SET images_generated = daily_image_usage.images_generated + 1
           `;
 
+          // F-35 : assets auto-hébergés sur l'origine (autorisés par la CSP
+          // `img-src 'self'`, `remotePatterns` et `isAllowedVibeMediaUrlServer`),
+          // à la place des anciennes URLs externes `images.unsplash.com`.
           const sampleImages = [
-            "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
-            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80",
-            "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=1200&q=80",
-            "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=1200&q=80",
-          ];
+            "/images/vibe/vibe-sample-1.png",
+            "/images/vibe/vibe-sample-2.png",
+            "/images/vibe/vibe-sample-3.png",
+            "/images/vibe/vibe-sample-4.png",
+          ].filter((url) => isAllowedVibeMediaUrlServer(url));
           const chosen =
-            sampleImages[Math.floor(Math.random() * sampleImages.length)];
+            sampleImages[Math.floor(Math.random() * sampleImages.length)] ??
+            "/images/vibe/vibe-sample-1.png";
 
           resultData = {
             aspect_ratio,

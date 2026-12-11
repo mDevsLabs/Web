@@ -1,9 +1,128 @@
+import {
+  DEFAULT_ENCRYPTION_CONTEXT,
+  decrypt,
+  encrypt,
+  isEncryptionConfigured,
+  McpEncryptionConfigError,
+  mcpOAuthStateContext,
+  mcpOAuthTransactionContext,
+} from "@/lib/mcp/encryption";
+import { timingSafeCompare } from "@/lib/security/timing";
 import { readEnv } from "@/lib/utils/env";
 import "server-only";
 
-import { randomBytes } from "node:crypto";
+import { createHmac, hkdfSync, randomBytes } from "node:crypto";
 import { getRedisClient } from "@/lib/cache/redis-client";
-import { decrypt, encrypt, isEncryptionConfigured } from "@/lib/mcp/encryption";
+
+export type OauthNonceCookieBinding = {
+  nonce: string;
+  pluginId?: string;
+  provider: string;
+  userId?: string;
+};
+
+function deriveNonceHmacKey(): Buffer | null {
+  const raw = readEnv("MCP_ENCRYPTION_KEY")?.trim();
+  if (!raw) {
+    return null;
+  }
+  const ikm = Buffer.from(raw, "utf8");
+  const salt = Buffer.from("mai:oauth:nonce-cookie:salt:v1", "utf8");
+  const info = Buffer.from("mai:oauth:nonce-cookie:mac:v1", "utf8");
+  return Buffer.from(hkdfSync("sha256", ikm, salt, info, 32));
+}
+
+/**
+ * Scelle le nonce de double soumission OAuth par HMAC-SHA256 dérivé par HKDF,
+ * en liant le fournisseur, l'utilisateur connecté et le plugin cible.
+ */
+export function sealNonceCookie(binding: OauthNonceCookieBinding): string {
+  const key = deriveNonceHmacKey();
+  if (!key) {
+    throw new Error(
+      "MCP_ENCRYPTION_KEY manquante pour signer le cookie OAuth."
+    );
+  }
+  const encoded = Buffer.from(
+    JSON.stringify({
+      i: binding.pluginId ?? "",
+      n: binding.nonce,
+      p: binding.provider,
+      u: binding.userId ?? "",
+      v: 1,
+    }),
+    "utf8"
+  ).toString("base64url");
+  const mac = createHmac("sha256", key).update(encoded).digest("base64url");
+  return `${encoded}.${mac}`;
+}
+
+/**
+ * Vérifie et extrait le nonce d'un cookie de double soumission signé.
+ * Refuse tout cookie brut non signé, falsifié ou lié à un autre contexte.
+ */
+export function openNonceCookie(
+  rawCookie: string | undefined,
+  expected: {
+    pluginId?: string;
+    provider: string;
+    userId?: string;
+  }
+): string | null {
+  if (!rawCookie) {
+    return null;
+  }
+  const dotIdx = rawCookie.indexOf(".");
+  if (dotIdx <= 0 || dotIdx === rawCookie.length - 1) {
+    return null;
+  }
+  const encoded = rawCookie.slice(0, dotIdx);
+  const providedMac = rawCookie.slice(dotIdx + 1);
+  const key = deriveNonceHmacKey();
+  if (!key) {
+    return null;
+  }
+  const expectedMac = createHmac("sha256", key)
+    .update(encoded)
+    .digest("base64url");
+  if (!timingSafeCompare(providedMac, expectedMac)) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(
+      Buffer.from(encoded, "base64url").toString("utf8")
+    ) as { i?: unknown; n?: unknown; p?: unknown; u?: unknown; v?: unknown };
+    if (
+      parsed.v !== 1 ||
+      typeof parsed.n !== "string" ||
+      !parsed.n ||
+      parsed.p !== expected.provider
+    ) {
+      return null;
+    }
+    if (
+      expected.pluginId !== undefined &&
+      !timingSafeCompare(
+        typeof parsed.i === "string" ? parsed.i : "",
+        expected.pluginId
+      )
+    ) {
+      return null;
+    }
+    if (
+      expected.userId !== undefined &&
+      !timingSafeCompare(
+        typeof parsed.u === "string" ? parsed.u : "",
+        expected.userId
+      )
+    ) {
+      return null;
+    }
+    return parsed.n;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * État scellé et URI de rappel OAuth pour les plugins OAuth personnels
@@ -18,12 +137,18 @@ export const MAI_OAUTH_STATE_COOKIE = "mai_oauth_nonce";
 export const STATE_TTL_MS = 5 * 60 * 1000;
 export const STATE_COOKIE_MAX_AGE_S = 10 * 60;
 
+export const MCP_TEMPLATE_OAUTH_PROVIDER = "mcp-template";
+
 export function stateCookieName(provider: string): string {
   return `${MAI_OAUTH_STATE_COOKIE}-${provider}`;
 }
 
 export function stateCookiePath(basePath = ""): string {
   return `${basePath.replace(/\/+$/, "")}/api/user-plugins`;
+}
+
+export function mcpOAuthCookiePath(basePath = ""): string {
+  return `${basePath.replace(/\/+$/, "")}/api/mcp/templates`;
 }
 
 export function newNonce(): string {
@@ -105,23 +230,26 @@ export function sanitizeReturnTo(
   return raw.slice(0, 500);
 }
 
-export function sealState(payload: OAuthStatePayload): string {
+export function sealState(
+  payload: OAuthStatePayload,
+  context: string = DEFAULT_ENCRYPTION_CONTEXT
+): string {
   if (!isEncryptionConfigured()) {
-    throw new Error(
+    throw new McpEncryptionConfigError(
       "Coffre non configuré : MCP_ENCRYPTION_KEY manquante, impossible de sceller un état OAuth."
     );
   }
-  return encrypt(JSON.stringify(payload));
+  return encrypt(JSON.stringify(payload), context);
 }
 
 export function openState(
   raw: string | null | undefined,
-  expected: { nonce: string | undefined; provider: string }
+  expected: { context?: string; nonce: string | undefined; provider: string }
 ): OAuthStatePayload | null {
   if (!raw || !isEncryptionConfigured()) {
     return null;
   }
-  const plain = decrypt(raw);
+  const plain = decrypt(raw, expected.context ?? DEFAULT_ENCRYPTION_CONTEXT);
   if (!plain) {
     return null;
   }
@@ -148,13 +276,283 @@ export function openState(
   if (payload.p !== expected.provider) {
     return null;
   }
-  if (!expected.nonce || payload.n !== expected.nonce) {
+  if (!expected.nonce || !timingSafeCompare(payload.n, expected.nonce)) {
     return null;
   }
   if (payload.x < Date.now()) {
     return null;
   }
   return sanitizeReturnTo(payload.r) ? (payload as OAuthStatePayload) : null;
+}
+
+export type McpOAuthTransaction = {
+  clientId: string;
+  clientSecret?: string;
+  codeVerifier: string;
+  expiresAt: number;
+  redirectUri: string;
+  revocationEndpoint?: string;
+  scopes?: string[];
+  templateId: string;
+  tokenEndpoint: string;
+  tokenEndpointAuthMethod?: string;
+  userId: string;
+};
+
+function mcpTxnKey(nonce: string): string {
+  return `oauth:mcp-tx:${nonce}`;
+}
+
+/**
+ * Émet un état OAuth dédié aux modèles MCP :
+ * - stocke de façon chiffrée (HKDF + AAD) le `code_verifier` PKCE et les métadonnées
+ *   d'échange côté serveur dans Redis (jamais exposés au navigateur) ;
+ * - émet le nonce à usage unique (`issueOauthNonce`) dans Redis ;
+ * - scelle l'état URL (`sealState` avec contexte par utilisateur et modèle) et
+ *   le cookie de double soumission signé (`sealNonceCookie`).
+ */
+export async function issueMcpTemplateOAuthState(params: {
+  canonicalUserId: string;
+  clientId: string;
+  clientSecret?: string;
+  codeVerifier: string;
+  redirectUri: string;
+  returnTo?: string | null;
+  revocationEndpoint?: string;
+  scopes?: string[];
+  templateId: string;
+  tokenEndpoint: string;
+  tokenEndpointAuthMethod?: string;
+}): Promise<{
+  cookieName: string;
+  cookieValue: string;
+  nonce: string;
+  state: string;
+} | null> {
+  if (!isEncryptionConfigured()) {
+    throw new McpEncryptionConfigError(
+      "Coffre non configuré : MCP_ENCRYPTION_KEY manquante, impossible d'initier le flux OAuth MCP."
+    );
+  }
+  if (!params.canonicalUserId || !params.templateId) {
+    return null;
+  }
+
+  const nonce = newNonce();
+  const expiresAt = Date.now() + STATE_TTL_MS;
+  const ttlSeconds = Math.floor(STATE_TTL_MS / 1000);
+  const txn: McpOAuthTransaction = {
+    clientId: params.clientId,
+    ...(params.clientSecret ? { clientSecret: params.clientSecret } : {}),
+    codeVerifier: params.codeVerifier,
+    expiresAt,
+    redirectUri: params.redirectUri,
+    ...(params.revocationEndpoint
+      ? { revocationEndpoint: params.revocationEndpoint }
+      : {}),
+    ...(params.scopes?.length ? { scopes: params.scopes } : {}),
+    templateId: params.templateId,
+    tokenEndpoint: params.tokenEndpoint,
+    ...(params.tokenEndpointAuthMethod
+      ? { tokenEndpointAuthMethod: params.tokenEndpointAuthMethod }
+      : {}),
+    userId: params.canonicalUserId,
+  };
+
+  let redis: Awaited<ReturnType<typeof getRedisClient>>;
+  try {
+    redis = await getRedisClient();
+    if (!redis?.isReady) {
+      return null;
+    }
+    const encryptedTxn = encrypt(
+      JSON.stringify(txn),
+      mcpOAuthTransactionContext({
+        nonce,
+        templateId: params.templateId,
+        userId: params.canonicalUserId,
+      })
+    );
+    await redis.set(mcpTxnKey(nonce), encryptedTxn, { EX: ttlSeconds });
+  } catch {
+    return null;
+  }
+
+  const nonceIssued = await issueOauthNonce(nonce);
+  if (!nonceIssued) {
+    await redis.del(mcpTxnKey(nonce)).catch(() => {});
+    return null;
+  }
+
+  const state = sealState(
+    {
+      i: params.templateId,
+      n: nonce,
+      p: MCP_TEMPLATE_OAUTH_PROVIDER,
+      r: sanitizeReturnTo(params.returnTo) ?? `/tools/mcp/${params.templateId}`,
+      u: params.canonicalUserId,
+      x: expiresAt,
+    },
+    mcpOAuthStateContext({
+      templateId: params.templateId,
+      userId: params.canonicalUserId,
+    })
+  );
+
+  const cookieValue = sealNonceCookie({
+    nonce,
+    pluginId: params.templateId,
+    provider: MCP_TEMPLATE_OAUTH_PROVIDER,
+    userId: params.canonicalUserId,
+  });
+
+  return {
+    cookieName: stateCookieName(MCP_TEMPLATE_OAUTH_PROVIDER),
+    cookieValue,
+    nonce,
+    state,
+  };
+}
+
+export type ConsumeMcpTemplateOAuthStateResult =
+  | {
+      ok: true;
+      payload: OAuthStatePayload;
+      txn: McpOAuthTransaction;
+    }
+  | {
+      message: string;
+      ok: false;
+      reason:
+        | "cookie_invalid"
+        | "replay_or_expired"
+        | "state_invalid"
+        | "txn_missing"
+        | "user_mismatch";
+    };
+
+/**
+ * Valide et consomme de façon atomique un retour OAuth MCP :
+ * vérifie la session utilisateur canonique, le cookie signé HMAC, l'état chiffré,
+ * puis consomme le nonce dans Redis avant tout échange de code.
+ */
+export async function consumeMcpTemplateOAuthState(params: {
+  canonicalUserId: string;
+  rawNonceCookie: string | undefined;
+  rawState: string | null | undefined;
+  templateId: string;
+}): Promise<ConsumeMcpTemplateOAuthStateResult> {
+  const nonce = openNonceCookie(params.rawNonceCookie, {
+    pluginId: params.templateId,
+    provider: MCP_TEMPLATE_OAUTH_PROVIDER,
+    userId: params.canonicalUserId,
+  });
+  if (!nonce) {
+    return {
+      message: "Jeton de session OAuth invalide ou absent.",
+      ok: false,
+      reason: "cookie_invalid",
+    };
+  }
+
+  const payload = openState(params.rawState, {
+    context: mcpOAuthStateContext({
+      templateId: params.templateId,
+      userId: params.canonicalUserId,
+    }),
+    nonce,
+    provider: MCP_TEMPLATE_OAUTH_PROVIDER,
+  });
+  if (!payload || payload.i !== params.templateId) {
+    return {
+      message: "État de connexion OAuth invalide ou expiré. Recommencez.",
+      ok: false,
+      reason: "state_invalid",
+    };
+  }
+  if (!timingSafeCompare(params.canonicalUserId, payload.u)) {
+    return {
+      message: "Session utilisateur incompatible avec l'état OAuth.",
+      ok: false,
+      reason: "user_mismatch",
+    };
+  }
+
+  // Consommation atomique AVANT toute lecture/échange auprès du fournisseur.
+  if (!(await consumeOauthNonce(payload.n))) {
+    return {
+      message: "État de connexion OAuth déjà utilisé ou expiré. Recommencez.",
+      ok: false,
+      reason: "replay_or_expired",
+    };
+  }
+
+  try {
+    const redis = await getRedisClient();
+    if (!redis?.isReady) {
+      return {
+        message: "Le magasin de transactions OAuth est indisponible.",
+        ok: false,
+        reason: "txn_missing",
+      };
+    }
+    const encryptedTxn = await redis.get(mcpTxnKey(payload.n));
+    await redis.del(mcpTxnKey(payload.n)).catch(() => {});
+    if (!encryptedTxn) {
+      return {
+        message: "Transaction OAuth expirée ou introuvable. Recommencez.",
+        ok: false,
+        reason: "txn_missing",
+      };
+    }
+    const plain = decrypt(
+      encryptedTxn,
+      mcpOAuthTransactionContext({
+        nonce: payload.n,
+        templateId: params.templateId,
+        userId: params.canonicalUserId,
+      })
+    );
+    if (!plain) {
+      return {
+        message: "Transaction OAuth corrompue ou indéchiffrable.",
+        ok: false,
+        reason: "txn_missing",
+      };
+    }
+    const txn = JSON.parse(plain) as Partial<McpOAuthTransaction>;
+    if (
+      typeof txn.clientId !== "string" ||
+      !txn.clientId ||
+      typeof txn.codeVerifier !== "string" ||
+      !txn.codeVerifier ||
+      typeof txn.tokenEndpoint !== "string" ||
+      !txn.tokenEndpoint ||
+      typeof txn.redirectUri !== "string" ||
+      !txn.redirectUri ||
+      txn.templateId !== params.templateId ||
+      !timingSafeCompare(txn.userId ?? "", params.canonicalUserId) ||
+      typeof txn.expiresAt !== "number" ||
+      txn.expiresAt < Date.now()
+    ) {
+      return {
+        message: "Transaction OAuth expirée ou invalide. Recommencez.",
+        ok: false,
+        reason: "txn_missing",
+      };
+    }
+    return {
+      ok: true,
+      payload,
+      txn: txn as McpOAuthTransaction,
+    };
+  } catch {
+    return {
+      message: "Impossible de valider la transaction OAuth.",
+      ok: false,
+      reason: "txn_missing",
+    };
+  }
 }
 
 /**

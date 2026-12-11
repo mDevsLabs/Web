@@ -142,10 +142,8 @@ function VibeApp() {
     if (!isAuthenticated) return;
     refreshUnreadCounts();
 
-    // Temps réel (SSE) : badges poussés par le serveur, plus de polling 15 s.
-    // L'intervalle ne sert que de filet de sécurité.
-    const token = ApiService.getToken();
-    if (token) RealtimeService.start(token);
+    // Temps réel (SSE) : badges poussés par le serveur via cookie HttpOnly.
+    RealtimeService.start('cookie-session');
     const handleUnread = () => refreshUnreadCounts();
     const handleRealtimeUnread = (e: any) => {
       const d = e?.detail;

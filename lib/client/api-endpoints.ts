@@ -37,7 +37,7 @@ export const apiEndpoints = {
   agents: () => apiUrl("/api/agents"),
   /** Générations audio de l'utilisateur. La route n'accepte aucun paramètre. */
   audioHistory: () => apiUrl("/api/audio/history"),
-  /** Catalogue des modèles audio. */
+  /** Catalogue des modèles audio (alias compatibilité maintenu vers `/api/models/speech`). */
   audioModels: () => apiUrl("/api/models/audio"),
 
   chatById: (chatId: string) => apiUrl(`/api/chats/${chatId}`),
@@ -67,7 +67,10 @@ export const apiEndpoints = {
   messagesForChat: (chatId: string) => apiUrl(`/api/messages?chatId=${chatId}`),
 
   models: () => apiUrl("/api/models"),
-  /** Recherche globale : discussions, messages, projets et fichiers Cloud. */
+  /**
+   * @deprecated Alias conservé pour compatibilité ; préférer `searchIndex`
+   * (`/api/recherche`) pour la recherche multi-sources du compte.
+   */
   search: (query: string, limit = 20) =>
     apiUrl(`/api/search?q=${encodeURIComponent(query)}&limit=${limit}`),
 

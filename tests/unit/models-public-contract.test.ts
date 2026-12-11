@@ -45,7 +45,7 @@ function findForbiddenKeys(value: unknown, path = "$"): string[] {
   return found;
 }
 
-describe("contrat public de /api/models", () => {
+describe("contrat minimisé de /api/models (authentifié via proxy.ts)", () => {
   const payload = buildPublicModelsPayload(FALLBACK_MODELS);
 
   it("n'expose que les trois clés documentées", () => {
@@ -73,5 +73,30 @@ describe("contrat public de /api/models", () => {
       expect(typeof model.id).toBe("string");
       expect(payload.capabilities[model.id]).toBeDefined();
     }
+  });
+});
+
+describe("cohérence proxy.ts / /api/models (I-02)", () => {
+  it("protège /api/models derrière proxy.ts (absent de estRouteApiAutonome)", async () => {
+    const { estRouteApiAutonome } = await import("@/lib/security/proxy-policy");
+    expect(estRouteApiAutonome("/api/models", "")).toBe(false);
+    expect(estRouteApiAutonome("/api/models/images", "")).toBe(false);
+  });
+
+  it("route /api/models et page /blackline conservent leurs contrats durcis", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const routeSrc = fs.readFileSync(
+      path.join(process.cwd(), "app/(chat)/api/models/route.ts"),
+      "utf8"
+    );
+    expect(routeSrc).not.toContain("la route n'exige aucune authentification");
+    expect(routeSrc).toContain("proxy.ts");
+
+    const blacklineSrc = fs.readFileSync(
+      path.join(process.cwd(), "app/(chat)/blackline/page.tsx"),
+      "utf8"
+    );
+    expect(blacklineSrc).toContain('redirect("/site?connexion=1&redirectUrl=%2Fblackline")');
   });
 });

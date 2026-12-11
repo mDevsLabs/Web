@@ -778,6 +778,69 @@
       "when": 1797700000000,
       "tag": "0113_users_identity_unique",
       "breakpoints": true
+    },
+    {
+      "idx": 111,
+      "version": "7",
+      "when": 1797800000000,
+      "tag": "0114_agent_share_id_unique",
+      "breakpoints": true
+    },
+    {
+      "idx": 112,
+      "version": "7",
+      "when": 1797900000000,
+      "tag": "0115_schema_unique_and_isolation_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 113,
+      "version": "7",
+      "when": 1798000000000,
+      "tag": "0116_purge_plaintext_secrets",
+      "breakpoints": true
+    },
+    {
+      "idx": 114,
+      "version": "7",
+      "when": 1798100000000,
+      "tag": "0117_mcp_args_and_legacy_purge",
+      "breakpoints": true
+    },
+    {
+      "idx": 115,
+      "version": "7",
+      "when": 1798200000000,
+      "tag": "0118_push_subscriptions_and_digest",
+      "breakpoints": true
+    },
+    {
+      "idx": 116,
+      "version": "7",
+      "when": 1798300000000,
+      "tag": "0119_mai_search_alerts",
+      "breakpoints": true
+    },
+    {
+      "idx": 117,
+      "version": "7",
+      "when": 1798400000000,
+      "tag": "0120_quizzly_user_imports",
+      "breakpoints": true
+    },
+    {
+      "idx": 118,
+      "version": "7",
+      "when": 1798500000000,
+      "tag": "0121_quizzly_srs",
+      "breakpoints": true
+    },
+    {
+      "idx": 119,
+      "version": "7",
+      "when": 1798600000000,
+      "tag": "0122_chat_public_share",
+      "breakpoints": true
     }
   ]
 }

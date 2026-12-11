@@ -80,7 +80,7 @@ export const FeedSettingsSection: React.FC<FeedSettingsSectionProps> = ({
           Mots-clés &amp; #Hashtags masqués
         </label>
         <input
-          className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
+          className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
           onChange={(e) => setBlockedKeywords(e.target.value)}
           placeholder="spoilers, politique, crypto (séparés par des virgules)"
           type="text"

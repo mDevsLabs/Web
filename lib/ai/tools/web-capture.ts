@@ -53,10 +53,15 @@ function detectTechnologies(html: string): string[] {
   return techs;
 }
 
-// Capture d'écran via service externe gratuit sans clé, avec repli. Les deux
-// services reçoivent la MÊME URL expurgée, encodée dans le chemin.
+/**
+ * Construit les URLs de capture transmises aux services tiers (`image.thum.io`
+ * puis `s0.wp.com/mshots`). Applique systématiquement `redactUrlForThirdParty`
+ * avant encodage afin d'exclure identifiants (`user:pass@`), jetons et fragments
+ * sensibles.
+ */
 function buildScreenshotUrls(url: string): string[] {
-  const encoded = encodeURIComponent(url);
+  const sanitized = redactUrlForThirdParty(url);
+  const encoded = encodeURIComponent(sanitized);
   return [
     `https://image.thum.io/get/width/1200/crop/900/${encoded}`,
     `https://s0.wp.com/mshots/v1/${encoded}?w=1200&h=900`,

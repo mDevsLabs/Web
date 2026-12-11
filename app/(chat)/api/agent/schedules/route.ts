@@ -11,6 +11,10 @@ import { getMaiUser } from "@/lib/auth/session";
 import { authenticateChatRequest, enforceChatRateLimit } from "@/lib/chat/auth";
 import { planifierReveil } from "@/lib/cron/schedule";
 import {
+  observeWakeScheduleResult,
+  type WakeObservation,
+} from "@/lib/cron/wake-observer";
+import {
   createAgentSchedule,
   listAgentSchedules,
 } from "@/lib/db/agent-foundation-queries";
@@ -158,15 +162,21 @@ export async function POST(request: Request) {
   // démarre — un événement avec runId = schedule.id fabriquait des
   // notifications mensongères (lien vers un run qui n'existe pas).
 
+  let wake: WakeObservation = { wakeScheduled: false };
   if (schedule.status === "active" && schedule.nextDueAt) {
     const dueDate = new Date(schedule.nextDueAt);
-    await planifierReveil({
+    const wakeResult = await planifierReveil({
       deduplicationId: `agent-${schedule.id}-${dueDate.getTime()}`,
       echeance: dueDate,
       payload: { scheduleId: schedule.id },
       route: "/api/cron/agent",
     });
+    wake = observeWakeScheduleResult(wakeResult, {
+      entityId: schedule.id,
+      kind: "agent_schedule",
+      route: "/api/cron/agent",
+    });
   }
 
-  return Response.json({ schedule }, { status: 201 });
+  return Response.json({ schedule, ...wake }, { status: 201 });
 }

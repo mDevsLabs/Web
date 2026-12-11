@@ -16,6 +16,8 @@
 //
 // Testé par tests/unit/ssrf-network.test.ts.
 
+import { redactMcpText } from "@/lib/mcp/redaction";
+
 /** Plages bloquées, en notation CIDR IPv4. */
 const BLOCKED_IPV4_RANGES: [number, number, string][] = [
   [0x00_00_00_00, 0xff_00_00_00, "0.0.0.0/8 (réseau source)"],
@@ -304,21 +306,40 @@ const THIRD_PARTY_SECRET_PARAMS =
 
 /**
  * Prépare une URL pour un service tiers (capture, aperçu, raccourcisseur) : les
- * paramètres ressemblant à un secret sont masqués. Un service externe ne doit
- * pas recevoir le jeton de session présent dans une URL signée ou un lien de
- * réinitialisation.
+ * identifiants utilisateur (`user:pass@`), les paramètres de requête et les
+ * fragments `#` ressemblant à un secret sont masqués.
  */
 export function redactUrlForThirdParty(raw: string): string {
   try {
     const parsed = new URL(raw);
+    parsed.username = "";
+    parsed.password = "";
     for (const name of [...parsed.searchParams.keys()]) {
-      if (THIRD_PARTY_SECRET_PARAMS.test(name)) {
+      const value = parsed.searchParams.get(name) ?? "";
+      if (
+        THIRD_PARTY_SECRET_PARAMS.test(name) ||
+        redactMcpText(value, 2000) !== value
+      ) {
         parsed.searchParams.set(name, "***");
+      }
+    }
+    if (parsed.hash) {
+      const rawHash = parsed.hash.slice(1);
+      const hasSecretHash =
+        rawHash.split("&").some((part) => {
+          const [k, v] = part.split("=", 2);
+          return (
+            Boolean(k && THIRD_PARTY_SECRET_PARAMS.test(k)) ||
+            Boolean(v && redactMcpText(v, 2000) !== v)
+          );
+        }) || redactMcpText(rawHash, 2000) !== rawHash;
+      if (hasSecretHash) {
+        parsed.hash = "#***";
       }
     }
     return parsed.toString();
   } catch {
-    return raw;
+    return redactMcpText(raw, 2000);
   }
 }
 

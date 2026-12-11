@@ -25,24 +25,34 @@
  */
 export const FAVICON_SERVICE_HOST = "https://favicon.im";
 
+const STRICT_HOSTNAME_RE =
+  /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$/;
+
 /**
- * URL d'icône pour un nom de domaine.
+ * URL d'icône pour un nom de domaine transmise au service tiers `favicon.im`.
  *
- * Un domaine vide rend une chaîne vide: l'appelant affiche alors son icône
- * de repli locale, plutôt que de demander une image qui ne peut pas exister.
+ * Seul le nom d'hôte validé est envoyé (jamais d'identifiants, chemin ni
+ * query string). Une entrée invalide ou vide rend `""`.
  */
 export function buildFaviconUrlForDomain(domain: string): string {
-  const propre = domain.trim().toLowerCase();
-  if (!propre) {
+  const propre = domain.trim().toLowerCase().replace(/\.+$/, "");
+  if (!propre || propre.length > 253 || !STRICT_HOSTNAME_RE.test(propre)) {
     return "";
   }
   return `${FAVICON_SERVICE_HOST}/${encodeURIComponent(propre)}`;
 }
 
-/** URL d'icône pour une adresse de page. */
+/**
+ * URL d'icône pour une adresse HTTP(S) de page : seul `parsed.hostname` (l'hôte
+ * d'origine, sans identifiants, chemin, port ni paramètres) est transmis à `favicon.im`.
+ */
 export function buildFaviconUrl(urlStr: string): string {
   try {
-    return buildFaviconUrlForDomain(new URL(urlStr).hostname);
+    const parsed = new URL(urlStr);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return "";
+    }
+    return buildFaviconUrlForDomain(parsed.hostname);
   } catch {
     return "";
   }

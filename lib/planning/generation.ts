@@ -1,6 +1,10 @@
 import { convertToModelMessages, type ModelMessage } from "ai";
-import type { ChatModel } from "@/lib/ai/models";
+import { type ChatModel, DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { getModelCapabilitiesFor } from "@/lib/ai/registry";
+import {
+  filterModelsForTier,
+  isModelAllowedForTier,
+} from "@/lib/ai/registry/tiers";
 import {
   CHAT_FALLBACK_FINAL_RESPONSE,
   createChatStreamControls,
@@ -184,6 +188,91 @@ export function planningToolsSupported(params: {
     return false;
   }
   return getModelCapabilitiesFor(params.modelId, [...params.models]).tools;
+}
+
+const PLANNING_FALLBACK_ORDER = [
+  DEFAULT_CHAT_MODEL,
+  "mai-2.5-omni",
+  "mai-2",
+  "google/gemma-4-26b-a4b-it:free",
+  "nvidia/nemotron-3.5-lightning:free",
+] as const;
+
+export type PlanningModelResolution = {
+  effectiveModel: string;
+  entry: ChatModel | null;
+  fallbackFromModel: string | null;
+};
+
+/**
+ * Valide le modèle demandé contre le catalogue accessible au forfait courant
+ * (mêmes règles que le chat et le résumé : présence au catalogue +
+ * `isModelAllowedForTier`). Si le modèle a été retiré ou n'est plus autorisé
+ * (ex. rétrogradation vers Free), choisit explicitement un repli autorisé
+ * sans jamais substituer silencieusement un modèle non autorisé.
+ */
+export function resolvePlanningModel(params: {
+  catalogModels: readonly ChatModel[];
+  requestedModel: string;
+  tier: string;
+}): PlanningModelResolution {
+  const requested = params.requestedModel.trim() || DEFAULT_CHAT_MODEL;
+  const matched = params.catalogModels.find(
+    (model) =>
+      model.id === requested ||
+      model.id.toLowerCase() === requested.toLowerCase()
+  );
+
+  if (
+    matched &&
+    isModelAllowedForTier(matched.id, params.tier, {
+      fournisseur: matched.fournisseur,
+      isFree: matched.isFree,
+    })
+  ) {
+    return {
+      effectiveModel: matched.id,
+      entry: matched,
+      fallbackFromModel: null,
+    };
+  }
+
+  const allowedCatalog = filterModelsForTier(
+    [...params.catalogModels],
+    params.tier
+  );
+  let fallbackEntry: ChatModel | undefined;
+  for (const candidateId of PLANNING_FALLBACK_ORDER) {
+    fallbackEntry = allowedCatalog.find(
+      (model) => model.id.toLowerCase() === candidateId
+    );
+    if (fallbackEntry) {
+      break;
+    }
+  }
+  fallbackEntry ??= allowedCatalog[0];
+
+  if (fallbackEntry) {
+    return {
+      effectiveModel: fallbackEntry.id,
+      entry: fallbackEntry,
+      fallbackFromModel: requested,
+    };
+  }
+
+  for (const candidateId of PLANNING_FALLBACK_ORDER) {
+    if (isModelAllowedForTier(candidateId, params.tier)) {
+      return {
+        effectiveModel: candidateId,
+        entry: null,
+        fallbackFromModel: requested,
+      };
+    }
+  }
+
+  throw new Error(
+    `Aucun modèle autorisé disponible pour le forfait « ${params.tier} ».`
+  );
 }
 
 export function planningModelToolParams(params: {

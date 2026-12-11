@@ -163,8 +163,8 @@ export function McpLogsTab({
                           "text-[10px] uppercase font-semibold",
                           log.actionType === "write" ||
                             log.actionType === "delete"
-                            ? "bg-amber-500/10 text-amber-600 border-amber-500/20"
-                            : "bg-sky-500/10 text-sky-600 border-sky-500/20"
+                            ? "border-warning/20 bg-warning/10 text-warning"
+                            : "border-info/20 bg-info/10 text-info"
                         )}
                         variant="outline"
                       >
@@ -178,7 +178,7 @@ export function McpLogsTab({
                             Erreur
                           </span>
                         ) : (
-                          <span className="text-emerald-600 font-medium flex items-center gap-1">
+                          <span className="flex items-center gap-1 font-medium text-success">
                             <CheckCircle2Icon className="size-3" />
                             Succès
                           </span>

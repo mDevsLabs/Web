@@ -1,11 +1,18 @@
-import { ipAddress } from "@vercel/functions";
 import { checkBotId } from "botid/server";
-import { isPaidTier, parseCanonicalTier } from "@/lib/auth/plan";
+import { errorResponse } from "@/lib/api/error-response";
+import {
+  type CanonicalTier,
+  isPaidTier,
+  parseCanonicalTier,
+} from "@/lib/auth/plan";
 import type { MaiUser } from "@/lib/auth/session";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
+import { getWeeklyAiTokenUsage } from "@/lib/db/queries/chats";
 import { getPersistedTier } from "@/lib/db/users";
-import { isDevPreviewEnabled } from "@/lib/dev/preview";
+import { isDevPreviewEnabled, isDevPreviewUserId } from "@/lib/dev/preview";
 import { ChatbotError } from "@/lib/errors";
+import { getClientIp } from "@/lib/net/client-ip";
+import { getTierChatWeeklyLimit } from "@/lib/plans/tier-limits";
 import { checkIpRateLimit, RateLimitUnavailableError } from "@/lib/ratelimit";
 
 export type ChatAuth = {
@@ -92,8 +99,10 @@ export async function authenticateChatRequest(): Promise<{
     return { error: "unauthorized", tierFailure: tierResult.reason };
   }
 
+  const canonicalTier = parseCanonicalTier(authoritativeTier) ?? "free";
   const maiUserWithAuthoritativeTier: MaiUser = {
     ...maiUser,
+    limit: getTierChatWeeklyLimit(canonicalTier),
     tier: authoritativeTier,
   };
 
@@ -107,8 +116,128 @@ export async function authenticateChatRequest(): Promise<{
   };
 }
 
+/**
+ * Résout le forfait effectif en privilégiant `users.tier` sur le JWT (même règle
+ * que `authenticateChatRequest`, sans BotID pour les routes `requireUser()`).
+ * Fail-closed si le forfait en base est invalide ou si la base est injoignable.
+ */
+export async function resolveEffectiveUserTier(
+  maiUser: MaiUser
+): Promise<
+  { ok: true; tier: CanonicalTier } | { ok: false; response: Response }
+> {
+  const userId = maiUser.id || maiUser.email;
+  if (isDevPreviewEnabled() && isDevPreviewUserId(userId)) {
+    return { ok: true, tier: parseCanonicalTier(maiUser.tier) ?? "max" };
+  }
+
+  const tierResult = await resolveAuthoritativeTier({ userId });
+  if (tierResult.ok) {
+    const canonical = parseCanonicalTier(tierResult.tier);
+    if (canonical) {
+      return { ok: true, tier: canonical };
+    }
+    return {
+      ok: false,
+      response: errorResponse("plan_required", {
+        message:
+          "Le forfait enregistré pour ce compte est inconnu ou invalide.",
+      }),
+    };
+  }
+  if (tierResult.reason === "missing") {
+    const sessionTier = parseCanonicalTier(maiUser.tier);
+    if (sessionTier) {
+      return { ok: true, tier: sessionTier };
+    }
+    return {
+      ok: false,
+      response: errorResponse("plan_required", {
+        message: "Le forfait de session est inconnu ou invalide.",
+      }),
+    };
+  }
+  return {
+    ok: false,
+    response:
+      tierResult.reason === "unavailable"
+        ? errorResponse("service_unavailable", {
+            message:
+              "Impossible de vérifier votre forfait pour le moment. Veuillez réessayer.",
+          })
+        : errorResponse("plan_required", {
+            message: "Le forfait enregistré pour ce compte est invalide.",
+          }),
+  };
+}
+
 export function weeklyQuotaExceeded(maiUser: MaiUser): boolean {
   return maiUser.tokensUsed >= maiUser.limit;
+}
+
+/**
+ * S-01 : Vérifie le quota hebdomadaire directement sur `weekly_usage` en base.
+ * Le chemin rapide de `resolveMaiSession` n'embarquant ni `tokensUsed` réel
+ * ni `limit` à jour dans le JWT, les routes IA interactives contrôlent
+ * l'usage réel en base et refusent (fail-closed 503) si la lecture échoue.
+ */
+export async function enforceWeeklyTokenQuota(params: {
+  tier: string;
+  userId: string;
+  tokensUsedHint?: number;
+  resetAt?: string | null;
+  message?: string;
+  upgradeUrl?: string;
+}): Promise<Response | null> {
+  const canonicalTier = parseCanonicalTier(params.tier) ?? "free";
+  const limit = getTierChatWeeklyLimit(canonicalTier);
+
+  if (
+    params.tokensUsedHint !== undefined &&
+    limit > 0 &&
+    params.tokensUsedHint >= limit
+  ) {
+    return errorResponse("quota_exceeded", {
+      details: {
+        limit,
+        ...(params.resetAt ? { resetAt: params.resetAt } : {}),
+        ...(params.upgradeUrl ? { upgradeUrl: params.upgradeUrl } : {}),
+        used: params.tokensUsedHint,
+      },
+      message:
+        params.message ??
+        "Votre limite hebdomadaire de tokens est atteinte. Consultez la page des forfaits mAI pour continuer.",
+    });
+  }
+
+  // Le profil synthétique d'Aperçu Dev n'a pas de ligne Neon associée.
+  if (isDevPreviewEnabled() && isDevPreviewUserId(params.userId)) {
+    return null;
+  }
+
+  const used = await getWeeklyAiTokenUsage({ userId: params.userId });
+  if (used === null) {
+    return errorResponse("service_unavailable", {
+      message:
+        "Impossible de vérifier votre quota hebdomadaire pour le moment. Veuillez réessayer.",
+    });
+  }
+
+  if (limit > 0 && used >= limit) {
+    return errorResponse("quota_exceeded", {
+      details: {
+        limit,
+        ...(params.resetAt ? { resetAt: params.resetAt } : {}),
+        ...(params.upgradeUrl ? { upgradeUrl: params.upgradeUrl } : {}),
+        used,
+      },
+      message:
+        params.message ??
+        "Votre limite hebdomadaire de tokens est atteinte. Consultez la page des forfaits mAI pour continuer.",
+    });
+  }
+
+  return null;
 }
 
 export async function enforceChatRateLimit(
@@ -116,7 +245,7 @@ export async function enforceChatRateLimit(
   userId: string
 ): Promise<void> {
   try {
-    await checkIpRateLimit(ipAddress(request), userId);
+    await checkIpRateLimit(getClientIp(request.headers), userId);
   } catch (error) {
     // En production, l'absence de Redis ne bascule plus sur un seau mémoire
     // par instance (quota multiplié par N). Le chat IA répond 503.

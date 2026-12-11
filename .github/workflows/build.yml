@@ -196,6 +196,51 @@ jobs:
       - name: Tests unitaires (vitest)
         run: pnpm run test:unit
 
+  # ─────────────────────────────────────────────────────────────────────────────
+  # JOB — Intégration PostgreSQL éphémère (I-07, zéro coût Neon prod)
+  # Conteneur postgres:16 dédié : rejeu idempotent de toutes les migrations SQL,
+  # détection 42P01/42703, réparation d'index, schéma non-public, cron_ticks,
+  # evaluateSessionAuthority SQL et réplication des notifications.
+  # ─────────────────────────────────────────────────────────────────────────────
+  integration-pg:
+    name: Intégration PostgreSQL éphémère
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: mai_integration
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_USER: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+        ports:
+          - 5432:5432
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Installer les dépendances
+        run: pnpm install --frozen-lockfile
+      - name: Exécuter la suite d'intégration PostgreSQL éphémère
+        env:
+          PG_IT_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/mai_integration
+        run: pnpm run test:integration
+
   deploy-vercel:
     needs: [version, quality, changes]
     name: Déploiement Vercel
@@ -762,6 +807,7 @@ jobs:
           path: agency-agents
           fetch-depth: 1
       - name: Vérifier le commit épinglé du dépôt builtin team
+        working-directory: ${{ github.workspace }}
         shell: bash
         run: |
           EXPECTED="dca2ec4dfad654e7e0b355786aa79566ecdeb7d1"
@@ -833,6 +879,7 @@ jobs:
           path: agency-agents
           fetch-depth: 1
       - name: Vérifier le commit épinglé du dépôt builtin team
+        working-directory: ${{ github.workspace }}
         shell: bash
         run: |
           EXPECTED="dca2ec4dfad654e7e0b355786aa79566ecdeb7d1"
@@ -893,6 +940,7 @@ jobs:
           path: agency-agents
           fetch-depth: 1
       - name: Vérifier le commit épinglé du dépôt builtin team
+        working-directory: ${{ github.workspace }}
         shell: bash
         run: |
           EXPECTED="dca2ec4dfad654e7e0b355786aa79566ecdeb7d1"

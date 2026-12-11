@@ -130,7 +130,7 @@ export const PostStatsModal: React.FC<PostStatsModalProps> = ({ postId, onClose 
                 </div>
               ) : (
                 <p className="text-xs text-zinc-600 rounded-2xl bg-zinc-900 border border-zinc-800 p-3">
-                  Historique détaillé bientôt disponible — les compteurs ci-dessus sont en direct.
+                  Historique journalier indisponible pour cette publication — les compteurs ci-dessus sont en direct.
                 </p>
               )}
             </>

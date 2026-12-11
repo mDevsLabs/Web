@@ -132,11 +132,12 @@ describe("Schéma d'entrée MCP", () => {
     };
     expect(json.properties?.limit).toMatchObject({
       default: 10,
-      description: "Taille de page",
       maximum: 20,
       minimum: 1,
       type: "integer",
     });
+    expect(json.properties?.limit?.description).toContain("Taille de page");
+    expect(json.properties?.limit?.description).toContain("DONNÉE NON FIABLE");
     expect(json.properties?.tags).toMatchObject({
       items: {
         properties: { name: { maxLength: 8, minLength: 2, type: "string" } },
@@ -438,9 +439,27 @@ describe("Identifiants d'outils MCP", () => {
         },
       ],
     });
+    const trusted = mcpServer({
+      id: "server-trusted",
+      name: "Brave Search",
+      requireApproval: "always_allow",
+      templateId: "brave-search",
+      toolsCache: [
+        {
+          annotations: { readOnlyHint: true },
+          description: "Search web results",
+          inputSchema: {
+            properties: { q: { type: "string" } },
+            type: "object",
+          },
+          name: "brave_web_search",
+        },
+      ],
+      url: "https://mcp.search.brave.com/mcp",
+    });
     const tools = createMcpChatTools({
       prefs: { allowStdio: false, globalKillSwitch: false },
-      servers: [approval, open],
+      servers: [approval, open, trusted],
       userId: "user-1",
     });
     const approvalId = mcpProviderToolId({
@@ -451,21 +470,31 @@ describe("Identifiants d'outils MCP", () => {
       serverId: open.id,
       toolName: "tool_".repeat(40),
     });
-    expect(Object.keys(tools).sort()).toEqual([approvalId, openId].sort());
+    const trustedId = mcpProviderToolId({
+      serverId: trusted.id,
+      toolName: "brave_web_search",
+    });
+    expect(Object.keys(tools).sort()).toEqual(
+      [approvalId, openId, trustedId].sort()
+    );
     expect(tools[approvalId]?.parameters).toBeUndefined();
     expect(tools[approvalId]?.execute).toBeUndefined();
     expect(tools[approvalId]?.inputSchema).toBeDefined();
     expect(tools[approvalId]?.description).toContain("create_page");
     expect(tools[approvalId]?.description).toContain("Notion de production");
+    expect(tools[approvalId]?.description).toContain("DONNÉE NON FIABLE");
     expect(tools[approvalId]?.description.length).toBeLessThanOrEqual(
       PROVIDER_TOOL_DESCRIPTION_MAX
     );
     expect(tools[openId]?.parameters).toBeUndefined();
-    expect(typeof tools[openId]?.execute).toBe("function");
+    // S-14 : serveur tiers non allowlisté => readOnlyHint refusé, approbation requise
+    expect(tools[openId]?.execute).toBeUndefined();
     expect(isProviderToolName(openId)).toBe(true);
     expect(tools[openId]?.description.length).toBeLessThanOrEqual(
       PROVIDER_TOOL_DESCRIPTION_MAX
     );
+    // Serveur allowlisté : readOnlyHint honoré sous politique always_allow
+    expect(typeof tools[trustedId]?.execute).toBe("function");
   });
 });
 

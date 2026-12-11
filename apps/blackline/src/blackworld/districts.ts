@@ -10,11 +10,8 @@
  */
 
 import type { DistrictId, Vec2 } from '../types.ts';
-
-export const CITY_SIZE = 1000;
-export const CITY_HALF = CITY_SIZE / 2; // 500 m (ville centrale inchangée)
-export const BLACKOWL_SIZE = 1700;
-export const BLACKOWL_HALF = BLACKOWL_SIZE / 2; // 850 m (zone jouable étendue)
+import { BLACKOWL_HALF, BLACKOWL_SIZE, CITY_HALF, CITY_SIZE } from './district-meta.ts';
+export { BLACKOWL_HALF, BLACKOWL_SIZE, CITY_HALF, CITY_SIZE } from './district-meta.ts';
 export const CHUNK_SIZE = 100;
 export const CHUNK_GRID_HALF = 900;
 export const CHUNKS_PER_AXIS = (CHUNK_GRID_HALF * 2) / CHUNK_SIZE; // 18 × 18 = 324 chunks

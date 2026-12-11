@@ -15,6 +15,8 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import postgres from "postgres";
+import { resolveWorkingSchema } from "../lib/db/working-schema.ts";
+import { warnOnInsecureEnvFiles } from "../lib/security/env-permissions.ts";
 
 // Tables absolument requises par les routes /api/chat et /api/agent. Toute
 // absence produit un 500 avant l'appel au modèle IA.
@@ -36,6 +38,7 @@ const REQUIRED_TABLES = [
   // Migration 0063 : la table unifiée des notifications. Sans elle, la
   // cloche mAI ne peut ni lire ni écrire — et le tick de réplication n'a
   "Notification",
+  "push_subscriptions",
   "user_notification_prefs",
   "user_preferences",
   "UsageEvent",
@@ -54,6 +57,7 @@ const REQUIRED_TABLES = [
   "UserFormResponse",
   // Migration 0060 : mAI Search
   "MaiSearchQuery",
+  "mai_search_alerts",
   // Migration 0064 : réglages du jeu Blackline. Sans cette table, la lecture
   // des réglages échoue et /blackline retombe silencieusement sur les
   // réglages locaux de l'appareil.
@@ -85,6 +89,9 @@ const REQUIRED_TABLES = [
   // Migration 0074 : un signalement d'exercice ne peut pas s'enregistrer
   // si la table manque.
   "QuizzlyReport",
+  "QuizzlyUserQuiz",
+  "QuizzlyUserSynthese",
+  "QuizzlyCardReview",
   // Migration 0077 : ligues et amis. Sans ces tables, le classement et
   // les demandes n'ont nulle part où s'écrire.
   "QuizzlyLeagueCohort",
@@ -130,10 +137,6 @@ const REQUIRED_COLUMNS = [
   { column: "token_jti", table: "connected_devices" },
   // Migration 0086 : code d'accès / bypass de maintenance.
   { column: "accessCode", table: "MaintenanceWindow" },
-  // Migration 0106 : identification publique des clés API (le secret n'est
-  // plus projeté ni stocké en clair).
-  { column: "key_prefix", table: "mprojects_api_keys" },
-  { column: "key_last4", table: "mprojects_api_keys" },
   // Migration 0072 : le verrou de révision et le rattachement projet sont
   // relus à chaque enregistrement.
   { column: "projectId", table: "Page" },
@@ -209,12 +212,18 @@ const REQUIRED_COLUMNS = [
   { column: "quizId", table: "QuizzlyReport" },
   { column: "subjectId", table: "QuizzlyReport" },
   { column: "userId", table: "QuizzlyReport" },
+  { column: "questions", table: "QuizzlyUserQuiz" },
+  { column: "quizId", table: "QuizzlyUserSynthese" },
+  { column: "dueAt", table: "QuizzlyCardReview" },
   // Migration 0071 : sans ces colonnes, la barre latérale ne peut ni épingler,
   // ni renommer, ni rouvrir la réflexion d'une recherche.
   { column: "pinned", table: "MaiSearchQuery" },
   { column: "reasoning", table: "MaiSearchQuery" },
   { column: "summarySources", table: "MaiSearchQuery" },
   { column: "title", table: "MaiSearchQuery" },
+  { column: "next_run_at", table: "mai_search_alerts" },
+  { column: "last_digest_hashes", table: "mai_search_alerts" },
+  { column: "enabled", table: "mai_search_alerts" },
   // Migration 0069 : le PIN et sa version sont relus à chaque ouverture ; les
   // colonnes reset* portent la réinitialisation par e-mail. Une base
   // partiellement migrée doit être signalée AVANT le déploiement.
@@ -223,6 +232,9 @@ const REQUIRED_COLUMNS = [
   { column: "mcpServerId", table: "UserPlugin" },
   { column: "encryptedValue", table: "UserPluginSecret" },
   { column: "chatId", table: "ChatSecurity" },
+  { column: "publicTokenHash", table: "Chat" },
+  { column: "publicCreatedAt", table: "Chat" },
+  { column: "publicRevokedAt", table: "Chat" },
   { column: "createdAt", table: "ChatSecurity" },
   { column: "pinHash", table: "ChatSecurity" },
   { column: "pinUpdatedAt", table: "ChatSecurity" },
@@ -248,6 +260,12 @@ const REQUIRED_COLUMNS = [
   { column: "isEnabled", table: "UserMemory" },
   { column: "isImportant", table: "UserMemory" },
   { column: "planningTaskCompleted", table: "user_notification_prefs" },
+  { column: "pushEnabled", table: "user_notification_prefs" },
+  { column: "emailDigestFrequency", table: "user_notification_prefs" },
+  { column: "lastDigestSentAt", table: "user_notification_prefs" },
+  { column: "endpoint", table: "push_subscriptions" },
+  { column: "keys_encrypted", table: "push_subscriptions" },
+  { column: "disabled_at", table: "push_subscriptions" },
   { column: "quotaWarning", table: "user_notification_prefs" },
   { column: "stopReason", table: "AgentRun" },
   { column: "parentRunId", table: "AgentRun" },
@@ -361,13 +379,13 @@ const REQUIRED_COLUMNS = [
   { column: "lastMessageAt", table: "Chat" },
 ];
 
-// `mprojects_api_keys` (et sa colonne `key_name`, migration 0040) est
-// volontairement ABSENTE de cette garde : aucune migration journalisée ne crée
-// cette table — seul le 0040 fait un `ALTER TABLE IF EXISTS` dessus, et elle est
-// créée hors Drizzle par le backend. L'y exiger rendrait le contrôle bloquant
-// rouge sur tout environnement où la table n'existe pas, ce qui est pire que
-// l'absence de garde. La protection réelle de `key_name` est le contrat
-// tests/unit/api-key-migration-safety.test.ts.
+// `mprojects_api_keys` (migrations 0040 et 0106) est créée hors Drizzle par
+// le backend. On vérifie ses colonnes uniquement si la table est présente afin
+// de ne pas faire échouer une base vierge où elle n'existe pas encore.
+const OPTIONAL_TABLE_COLUMNS = [
+  { column: "key_prefix", table: "mprojects_api_keys" },
+  { column: "key_last4", table: "mprojects_api_keys" },
+];
 
 const REQUIRED_INDEXES = [
   "UsageEvent_userId_createdAt_idx",
@@ -393,6 +411,12 @@ const REQUIRED_INDEXES = [
   // Migration 0109 : un `shareId` de Skill désigne UN Skill. Index unique
   // partiel : sans lui, deux liens publics pouvaient se confondre.
   "Skill_shareId_key",
+  // Migration 0114 : unicité du lien de partage d'Agent.
+  "Agent_shareId_key",
+  // Migration 0115 : alignement des index uniques Drizzle/SQL.
+  "SkillUsage_skillId_userId_key",
+  "mcp_server_secret_unique_idx",
+  "QuizzlyFriendship_paire_idx",
   // Migration 0113 : l'unicité insensible à la casse des identités. Sans ces
   // index, une adresse ou un pseudonyme libéré puis réattribué rouvre les
   // données de l'ancien titulaire, et deux inscriptions concurrentes peuvent
@@ -405,6 +429,8 @@ const envFiles =
   process.argv.slice(2).length > 0
     ? process.argv.slice(2)
     : [".env.local", ".env"];
+
+warnOnInsecureEnvFiles(process.cwd());
 
 let databaseUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL || "";
 databaseUrl = databaseUrl
@@ -447,11 +473,16 @@ const missingColumns = [];
 const missingIndexes = [];
 
 try {
-  // Liste complète des tables du schéma public (~140 lignes) : on filtre en JS
+  // Le schéma porteur est résolu dynamiquement (comme dans lib/db/migrate.ts)
+  // afin de fonctionner à l'identique sur public et sur tout schéma non-public.
+  const workingSchema = await resolveWorkingSchema(sql);
+  console.log(`[check-db-schema] Schéma porteur résolu : ${workingSchema}`);
+
+  // Liste complète des tables du schéma porteur (~140 lignes) : on filtre en JS
   // pour éviter les subtilités d'interpolation de listes de postgres.js.
   const allTables = await sql`
     SELECT table_name FROM information_schema.tables
-    WHERE table_schema = 'public'
+    WHERE table_schema = ${workingSchema}
   `;
   const foundTableSet = new Set(allTables.map((row) => row.table_name));
   for (const table of REQUIRED_TABLES) {
@@ -461,18 +492,23 @@ try {
   const indexes = await sql`
     SELECT indexname
     FROM pg_indexes
-    WHERE schemaname = 'public'
+    WHERE schemaname = ${workingSchema}
   `;
   const foundIndexSet = new Set(indexes.map((row) => row.indexname));
   for (const index of REQUIRED_INDEXES) {
     if (!foundIndexSet.has(index)) missingIndexes.push(index);
   }
 
-  for (const { column, table } of REQUIRED_COLUMNS) {
+  const columnsToCheck = [
+    ...REQUIRED_COLUMNS,
+    ...OPTIONAL_TABLE_COLUMNS.filter(({ table }) => foundTableSet.has(table)),
+  ];
+
+  for (const { column, table } of columnsToCheck) {
     const found = await sql`
       SELECT c.column_name
       FROM information_schema.columns c
-      WHERE c.table_schema = 'public'
+      WHERE c.table_schema = ${workingSchema}
         AND c.table_name = ${table}
         AND c.column_name = ${column}
       LIMIT 1
@@ -486,7 +522,7 @@ try {
     missingIndexes.length > 0
   ) {
     console.error(
-      `::error::Schéma de base obsolète sur ${target} : migrations non appliquées.`
+      `::error::Schéma de base obsolète sur ${target} (schéma : ${workingSchema}) : migrations non appliquées.`
     );
     if (missingTables.length > 0) {
       console.error(
@@ -505,7 +541,7 @@ try {
   }
 
   console.log(
-    `✓ Schéma de base OK sur ${target} (${REQUIRED_TABLES.length} tables, ${REQUIRED_COLUMNS.length} colonnes critiques vérifiées).`
+    `✓ Schéma de base OK sur ${target} (schéma : ${workingSchema}, ${REQUIRED_TABLES.length} tables, ${REQUIRED_COLUMNS.length} colonnes critiques vérifiées).`
   );
 } catch (error) {
   console.error(

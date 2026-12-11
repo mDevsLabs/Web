@@ -528,26 +528,21 @@ export async function activerPageShare(params: {
   rotate: boolean;
 }) {
   const db = await dbReady();
-  const existing = await getPageShareByPage(params.pageId);
-  if (!existing) {
-    const [created] = await db
-      .insert(pageShare)
-      .values({
-        pageId: params.pageId,
-        token: randomBytes(24).toString("base64url"),
-      })
-      .returning();
-    return created;
-  }
-  const token = params.rotate
-    ? randomBytes(24).toString("base64url")
-    : existing.token;
-  const [updated] = await db
-    .update(pageShare)
-    .set({ enabled: true, revokedAt: null, token })
-    .where(eq(pageShare.pageId, params.pageId))
+  const freshToken = randomBytes(24).toString("base64url");
+  const [saved] = await db
+    .insert(pageShare)
+    .values({
+      pageId: params.pageId,
+      token: freshToken,
+    })
+    .onConflictDoUpdate({
+      set: params.rotate
+        ? { enabled: true, revokedAt: null, token: freshToken }
+        : { enabled: true, revokedAt: null },
+      target: pageShare.pageId,
+    })
     .returning();
-  return updated;
+  return saved;
 }
 
 export async function revoquerPageShare(pageId: string) {

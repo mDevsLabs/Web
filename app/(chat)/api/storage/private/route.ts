@@ -7,7 +7,20 @@ import {
 } from "@/lib/auth/identity-scope";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
-import { dbReady, getRawClient } from "@/lib/db/queries/connection";
+import * as connection from "@/lib/db/queries/connection";
+
+async function resolvePrivateReadSql() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof connection.getHttpSql === "function") {
+    return connection.getHttpSql() as unknown as NonNullable<
+      ReturnType<typeof connection.getRawClient>
+    >;
+  }
+  await connection.dbReady().catch(() => null);
+  return connection.getRawClient();
+}
 import { getProjectAccess } from "@/lib/projects/access";
 import { fetchStorageObject } from "@/lib/storage/private-files";
 import {
@@ -96,7 +109,7 @@ async function canReadCloudFile(params: {
     return true;
   }
 
-  const sql = getRawClient();
+  const sql = await resolvePrivateReadSql();
   if (!sql) return false;
   try {
     const references = await sql<{ projectId: string }[]>`
@@ -123,7 +136,7 @@ async function canReadCloudFile(params: {
 async function findSupportAttachment(
   attachmentId: string
 ): Promise<SupportAttachmentRow | null> {
-  const sql = getRawClient();
+  const sql = await resolvePrivateReadSql();
   if (!sql) return null;
   try {
     const rows = await sql<SupportAttachmentRow[]>`
@@ -248,8 +261,7 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    await dbReady().catch(() => null);
-    const sql = getRawClient();
+    const sql = await resolvePrivateReadSql();
     if (!sql) {
       return NextResponse.json(
         { error: "Base de données indisponible." },

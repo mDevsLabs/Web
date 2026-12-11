@@ -6,6 +6,7 @@
  *     badge ÉQUIPÉ et synchronisation instantanée avec BlackLine Classique !
  */
 
+import './bw-session-style.ts';
 import { equipLoadoutWeapon, normalizeCareer } from '../../lib/game/career.js';
 import { assignGarageSlot, equipItem, normalizeCollection, ownsVehicle, purchase, setPersonalVehicleChoice, SHOP_ITEMS, wallet } from '../../lib/game/shop-catalog.js';
 import { scaleShopPrice } from '../blackworld/difficulty.ts';

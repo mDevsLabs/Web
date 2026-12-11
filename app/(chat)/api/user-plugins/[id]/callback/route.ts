@@ -1,10 +1,12 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { logError } from "@/lib/api/error-response";
+import { errorResponse, logError } from "@/lib/api/error-response";
+import { requireUser } from "@/lib/auth/require-user";
 import { internalUrl } from "@/lib/integrations/redirect";
 import {
   callbackUriFor,
   consumeOauthNonce,
   OAuthRedirectConfigError,
+  openNonceCookie,
   openState,
   stateCookieName,
 } from "@/lib/plugins/core/oauth-state";
@@ -13,6 +15,7 @@ import {
   readPluginSecret,
   storeOauthAccessToken,
 } from "@/lib/plugins/core/user-plugin-store";
+import { timingSafeCompare } from "@/lib/security/timing";
 import { safeFetchText } from "@/lib/web/safe-fetch";
 import { validateAndResolveUrl } from "@/lib/web/ssrf";
 
@@ -43,16 +46,66 @@ function fail(request: NextRequest, pluginId: string, message: string) {
   return response;
 }
 
+function rejectForbidden(
+  request: NextRequest,
+  message: string
+): NextResponse {
+  const response = NextResponse.json(
+    {
+      code: "access_denied",
+      message,
+      status: 403,
+    },
+    { status: 403 }
+  );
+  response.cookies.set({
+    httpOnly: true,
+    maxAge: 0,
+    name: stateCookieName(PROVIDER_KEY),
+    path: `${request.nextUrl.basePath ?? ""}/api/user-plugins`,
+    sameSite: "lax",
+    value: "",
+  });
+  return response;
+}
+
+// Callback OAuth appelé par redirection cross-site depuis le fournisseur externe :
+// `origineConfiance` n'est PAS appliquée ici car le navigateur arrive en cross-site.
+// La protection anti-CSRF repose sur la session authentifiée (`requireUser`), le
+// cookie de double soumission signé (`openNonceCookie`) et le contrôle `auth.userId === payload.u`.
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireUser();
+  if (!auth) {
+    return errorResponse("auth_required", {
+      message: "Connectez-vous pour finaliser la connexion du plugin.",
+    });
+  }
   const { id } = await params;
   const state = request.nextUrl.searchParams.get("state");
   const code = request.nextUrl.searchParams.get("code");
   const providerError = request.nextUrl.searchParams.get("error");
-  const nonce = request.cookies.get(stateCookieName(PROVIDER_KEY))?.value;
+  const rawNonceCookie = request.cookies.get(stateCookieName(PROVIDER_KEY))?.value;
+  const nonce = openNonceCookie(rawNonceCookie, {
+    pluginId: id,
+    provider: PROVIDER_KEY,
+    userId: auth.userId,
+  });
+  if (!nonce) {
+    return rejectForbidden(
+      request,
+      "Jeton de session OAuth invalide ou absent."
+    );
+  }
   const payload = openState(state, { nonce, provider: PROVIDER_KEY });
+  if (payload && !timingSafeCompare(auth.userId, payload.u)) {
+    return rejectForbidden(
+      request,
+      "Session utilisateur incompatible avec l'état OAuth."
+    );
+  }
   if (!payload || payload.i !== id) {
     return fail(request, id, "État de connexion invalide. Recommencez.");
   }

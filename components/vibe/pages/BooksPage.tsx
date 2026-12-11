@@ -993,7 +993,7 @@ export const BooksPage: React.FC<{
               {shareTab === "send" && (
                 <div className="space-y-3">
                   <input
-                    className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60"
                     onChange={(e) => setSendQuery(e.target.value)}
                     placeholder="Rechercher un compte..."
                     value={sendQuery}
@@ -1135,7 +1135,7 @@ export const BooksPage: React.FC<{
                     </p>
                     <div className="flex items-center gap-2">
                       <input
-                        className="flex-1 min-w-0 bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-[11px] text-zinc-300 focus:outline-none"
+                        className="flex-1 min-w-0 bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-[11px] text-zinc-300 focus-visible:ring-2 focus-visible:ring-zinc-400/60"
                         onFocus={(e) => e.target.select()}
                         readOnly
                         value={shareLink || "Code indisponible"}
@@ -1486,7 +1486,7 @@ export const BooksPage: React.FC<{
             )}
             <input
               autoFocus
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
+              className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white placeholder-zinc-600 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
               maxLength={60}
               onChange={(e) => setFormTitle(e.target.value)}
               onKeyDown={(e) => {
@@ -1605,7 +1605,7 @@ export const BooksPage: React.FC<{
             )}
             <input
               autoFocus
-              className={`w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500 ${
+              className={`w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white placeholder-zinc-600 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500 ${
                 joinMode === "code"
                   ? "font-mono tracking-[0.25em] text-center uppercase"
                   : ""

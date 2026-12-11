@@ -50,7 +50,7 @@ export async function accessTokenForProvider(params: {
   if (!row) {
     return NOT_CONNECTED;
   }
-  const accessToken = readAccessToken(row);
+  const accessToken = await readAccessToken(row);
   if (!accessToken) {
     return { accessToken: null, revoked: true, scopes: row.scopes };
   }
@@ -94,7 +94,7 @@ export function createIntegrationSecretResolver(params: {
         provider,
         userId: params.userId,
       });
-      const raw = row ? readAccessToken(row) : null;
+      const raw = row ? await readAccessToken(row) : null;
       if (!raw) {
         return;
       }

@@ -29,6 +29,7 @@
 
 /** Valeurs acceptées pour un réglage d'énumération. */
 const ENUMS = {
+  gtaoQuality: ["half", "full"],
   hitFeedback: ["both", "visual", "audio", "none"],
   motionLevel: ["full", "reduced", "off"],
   phoneTheme: ["light", "dark"],

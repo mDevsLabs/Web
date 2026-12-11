@@ -219,9 +219,9 @@ export async function getUserQuotaBoost(
         SELECT id::text AS id, email, username
         FROM users
         WHERE id::text = ${userId}::text
-           OR email = ${userId}::text
-           OR username = ${userId}::text
-        ORDER BY (id::text = ${userId}::text) DESC
+           OR (email IS NOT NULL AND LOWER(email) = LOWER(${userId}::text))
+           OR (username IS NOT NULL AND LOWER(username) = LOWER(${userId}::text))
+        ORDER BY (id::text = ${userId}::text) DESC, id
         LIMIT 1
       `;
       const identity = identities[0];
@@ -423,14 +423,24 @@ export function getJwtSecret(): Uint8Array {
   return encoded;
 }
 
+export const VIBE_TOKEN_ISSUER = "mai-vibe";
+export const VIBE_TOKEN_AUDIENCE = "mai-vibe-api";
+export const VIBE_TOKEN_TYPE = "vibe_auth";
+const VIBE_TOKEN_MAX_LIFETIME_SECONDS = 7 * 24 * 60 * 60 + 60;
+
 // ─────────────────────────────────────────────
 // Helpers d'authentification & Utilitaires
 // ─────────────────────────────────────────────
 export async function signToken(
   payload: Record<string, unknown>
 ): Promise<string> {
-  const signer = new SignJWT(payload)
-    .setProtectedHeader({ alg: "HS256" })
+  const signer = new SignJWT({
+    ...payload,
+    typ: VIBE_TOKEN_TYPE,
+  })
+    .setProtectedHeader({ alg: "HS256", typ: VIBE_TOKEN_TYPE })
+    .setIssuer(VIBE_TOKEN_ISSUER)
+    .setAudience(VIBE_TOKEN_AUDIENCE)
     .setIssuedAt();
   // Une `exp` explicite fait AUTORITÉ. Elle était écrasée par le TTL par
   // défaut (7 j), ce qui transformait le jeton local de 60 s en jeton de
@@ -466,23 +476,59 @@ export function tokenJtiLabel(jti: string): string {
   return `jti:${jti}`;
 }
 
+/**
+ * Lit le `jti` d'un JWT déjà vérifié pour révoquer sans stocker le jeton brut.
+ */
+export function readTokenJti(token: string): string | null {
+  try {
+    const encoded = token.split(".")[1];
+    if (!encoded) return null;
+    const padded = encoded.replace(/-/g, "+").replace(/_/g, "/");
+    const json = JSON.parse(
+      new TextDecoder().decode(
+        Uint8Array.from(atob(padded), (char) => char.charCodeAt(0))
+      )
+    ) as { jti?: unknown };
+    return typeof json.jti === "string" && json.jti ? json.jti : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function verifyToken(
   token: string
 ): Promise<Record<string, unknown>> {
-  // Valider d’abord la signature et l’expiration : aucun accès réseau pour un JWT invalide.
+  // Valider d’abord la signature, l’algorithme, l’émetteur, l’audience, le `typ`
+  // et l’expiration : un jeton SSE (`sse_stream`), PIN ou autre usage signé
+  // avec le même secret ne doit jamais ouvrir les routes Vibe standard.
   const { payload } = await jwtVerify(token, getJwtSecret(), {
-    requiredClaims: ["exp"],
+    algorithms: ["HS256"],
+    audience: VIBE_TOKEN_AUDIENCE,
+    issuer: VIBE_TOKEN_ISSUER,
+    requiredClaims: ["exp", "iat", "iss", "aud", "typ"],
   });
+  if (
+    payload.iss !== VIBE_TOKEN_ISSUER ||
+    payload.typ !== VIBE_TOKEN_TYPE ||
+    payload.typ === "sse_stream" ||
+    typeof payload.iat !== "number" ||
+    typeof payload.exp !== "number" ||
+    payload.exp - payload.iat > VIBE_TOKEN_MAX_LIFETIME_SECONDS
+  ) {
+    throw new Error("Token Vibe invalide.");
+  }
 
-  const fingerprint = tokenFingerprintLabel(await hashSessionToken(token));
+  const tokenHash = await hashSessionToken(token);
+  const fingerprint = tokenFingerprintLabel(tokenHash);
   const jti =
     typeof payload.jti === "string" && payload.jti
       ? tokenJtiLabel(payload.jti)
       : "jti:";
-  const revocationKeys = [token, fingerprint, jti];
+  const revocationKeys = [fingerprint, jti];
 
   // Une seule autorité « révoqué » suffit. Une autorité muette rend l'état
   // INCONNU : le jeton n'est alors jamais accepté sur sa seule signature.
+  // F-20 : le JWT brut n'est JAMAIS transmis en paramètre SQL.
   const revocation = await evaluateRevocationProbes([
     async () => {
       try {
@@ -503,7 +549,12 @@ export async function verifyToken(
         const sql = getDb();
         const rows = await sql`
           SELECT 1 FROM token_blacklist
-          WHERE token IN (${revocationKeys[0]}, ${revocationKeys[1]}, ${revocationKeys[2]})
+          WHERE token IN (${revocationKeys[0]}, ${revocationKeys[1]})
+             OR (
+               token NOT LIKE 'sha256:%'
+               AND token NOT LIKE 'jti:%'
+               AND encode(sha256(convert_to(token, 'UTF8')), 'hex') = ${tokenHash}
+             )
           LIMIT 1
         `;
         return rows.length > 0 ? ("revoked" as const) : ("active" as const);
@@ -533,9 +584,9 @@ export async function verifyToken(
             SELECT is_blocked, COALESCE(token_version, 0) AS token_version
             FROM users
             WHERE id::text = ${subject}::text
-               OR username = ${subject}::text
-               OR email = ${subject}::text
-            ORDER BY (id::text = ${subject}::text) DESC
+               OR (username IS NOT NULL AND LOWER(username) = LOWER(${subject}::text))
+               OR (email IS NOT NULL AND LOWER(email) = LOWER(${subject}::text))
+            ORDER BY (id::text = ${subject}::text) DESC, id
             LIMIT 1
           `
         : await sql`
@@ -724,50 +775,8 @@ export async function revokeAllUserSessions(
 }
 
 export async function blacklistToken(token: string) {
-  const expiresAt = new Date(
-    Date.now() + 14 * 24 * 60 * 60 * 1000
-  ).toISOString();
-  let recorded = false;
-  try {
-    await sqlite.execute({
-      args: [token],
-      sql: "INSERT OR IGNORE INTO token_blacklist (token) VALUES (?)",
-    });
-    recorded = true;
-  } catch (error) {
-    console.error("[revocation] écriture SQLite de la liste noire impossible:", {
-      message: error instanceof Error ? error.message : String(error),
-    });
-  }
-  try {
-    const sql = getDb();
-    await sql`INSERT INTO token_blacklist (token, revoked_at, expires_at) VALUES (${token}, NOW(), ${expiresAt}::timestamp) ON CONFLICT (token) DO NOTHING`;
-    recorded = true;
-  } catch (error) {
-    console.error(
-      "[revocation] écriture PostgreSQL de la liste noire impossible:",
-      { message: error instanceof Error ? error.message : String(error) }
-    );
-  }
-  if (!recorded) {
-    throw new Error(
-      "Révocation impossible : aucune autorité de liste noire n'a répondu."
-    );
-  }
-  if (typeof Deno === "undefined" && process.env.REDIS_URL?.trim()) {
-    try {
-      const { revokeTokenInRedis } = await import(
-        "@/lib/auth/session-revocation"
-      );
-      await revokeTokenInRedis(token);
-    } catch (error) {
-      // La révocation distribuée est le seul mécanisme vu par le chemin
-      // rapide des autres instances : son échec ne doit jamais être muet.
-      console.error("[revocation] révocation Redis impossible:", {
-        message: error instanceof Error ? error.message : String(error),
-      });
-    }
-  }
+  if (!token) return;
+  await blacklistSessionToken(token, readTokenJti(token));
   // Nettoyage opportuniste des vieux tokens
   try {
     const sql = getDb();

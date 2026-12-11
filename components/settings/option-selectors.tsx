@@ -28,6 +28,7 @@ export type VoiceOptionSelectorProps = {
   onChange: (voiceId: string) => void;
   placeholder?: string;
   disabled?: boolean;
+  id?: string;
 };
 
 export function VoiceOptionSelector({
@@ -36,6 +37,7 @@ export function VoiceOptionSelector({
   onChange,
   placeholder = "Voix par défaut du modèle",
   disabled,
+  id,
 }: VoiceOptionSelectorProps) {
   const items = useMemo<OptionSelectorItem[]>(
     () =>
@@ -54,6 +56,7 @@ export function VoiceOptionSelector({
       groupBy={(item) =>
         voices.find((v) => v.id === item.id)?.category ?? "Voix"
       }
+      id={id}
       items={items}
       onChange={onChange}
       placeholder={placeholder}

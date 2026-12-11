@@ -33,11 +33,12 @@
  * par en-tête uniquement, fail-closed en production.
  */
 import { errorResponse } from "@/lib/api/error-response";
+import { sendPendingEmailDigests } from "@/lib/notifications/digest";
 import {
   listVibeRecipients,
   replicateVibeNotifications,
 } from "@/lib/notifications/replication";
-import { authorizeCronRequest } from "@/lib/security/cron-auth";
+import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 export const maxDuration = 120;
 
 /**
@@ -55,7 +56,7 @@ function causeEchec(error: unknown): string {
 async function isAuthorized(request: Request): Promise<boolean> {
   // Fail-closed dans tout environnement déployé (voir
   // `lib/security/cron-auth.ts`), preview et staging compris.
-  const decision = authorizeCronRequest(request);
+  const decision = await authorizeCronRequestAsync(request);
   if (!decision.ok) {
     if (decision.reason === "missing_secret") {
       console.error(
@@ -98,6 +99,14 @@ export async function POST(request: Request) {
     echecs.push(`vibe:globaux:${causeEchec(error)}`);
   }
 
+  let digestsSent = 0;
+  try {
+    const digestRes = await sendPendingEmailDigests();
+    digestsSent = digestRes.sent;
+  } catch (error) {
+    echecs.push(`digest:${causeEchec(error)}`);
+  }
+
   // Un échec partiel ne doit pas faire échouer le tick : la réplication
   // est idempotente, donc le tick suivant reprendra ce qui manque. Mais il
   // doit être VISIBLE — c'est le journal et le compteur.
@@ -106,6 +115,7 @@ export async function POST(request: Request) {
   }
 
   return Response.json({
+    digestsSent,
     echecs: echecs.length,
     repliquees: vibe,
     success: true,

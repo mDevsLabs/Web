@@ -1,5 +1,5 @@
 import "server-only";
-import { and, count, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, count, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import {
   type NOTIFICATION_TYPES,
   type NotificationOrigin,
@@ -7,14 +7,25 @@ import {
   originForNotificationType,
 } from "@/lib/notifications/types";
 import { notification, userNotificationPrefs } from "../schema";
+import * as connection from "./connection";
 import { dbReady } from "./connection";
+
+async function resolveNotificationReadDb() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof connection.getHttpDb === "function") {
+    return connection.getHttpDb();
+  }
+  return await dbReady();
+}
 
 // ==========================================
 // NOTIFICATIONS QUERIES
 // ==========================================
 
 export async function getUserNotificationPrefs(userId: string) {
-  const db = await dbReady();
+  const db = await resolveNotificationReadDb();
   const [prefs] = await db
     .select()
     .from(userNotificationPrefs)
@@ -57,6 +68,8 @@ export async function upsertUserNotificationPrefs(
     mcpAccessRequest: boolean;
     news: boolean;
     planningTaskCompleted: boolean;
+    pushEnabled: boolean;
+    emailDigestFrequency: "off" | "daily" | "weekly";
     quotaWarning: boolean;
     regenerateMode: "truncate" | "fork";
     // Préférences Agent (migration 0017) : elles existent en base et sont
@@ -70,40 +83,61 @@ export async function upsertUserNotificationPrefs(
   }>
 ) {
   const db = await dbReady();
-  const { userNotificationPrefs } = await import("../schema");
-  const existing = await db
-    .select()
-    .from(userNotificationPrefs)
-    .where(eq(userNotificationPrefs.userId, userId))
-    .limit(1);
-  if (existing.length === 0) {
-    const [created] = await db
-      .insert(userNotificationPrefs)
-      .values({
-        agentApprovalRequired: data.agentApprovalRequired ?? true,
-        agentRunFailed: data.agentRunFailed ?? true,
-        agentRunFinished: data.agentRunFinished ?? true,
-        agentUserInputRequired: data.agentUserInputRequired ?? true,
-        aiResponse: data.aiResponse ?? true,
-        enabled: data.enabled ?? false,
-        mcpAccessRequest: data.mcpAccessRequest ?? true,
-        mcpCreated: data.mcpCreated ?? true,
-        news: data.news ?? true,
-        planningTaskCompleted: data.planningTaskCompleted ?? true,
-        projectCreated: data.projectCreated ?? true,
-        quotaWarning: data.quotaWarning ?? true,
-        regenerateMode: data.regenerateMode ?? "truncate",
-        userId,
-      })
-      .returning();
-    return created;
-  }
-  const [updated] = await db
-    .update(userNotificationPrefs)
-    .set({ ...data, updatedAt: new Date() } as any)
-    .where(eq(userNotificationPrefs.userId, userId))
+  const updateSet: Partial<typeof userNotificationPrefs.$inferInsert> = {
+    updatedAt: new Date(),
+  };
+  if (data.enabled !== undefined) updateSet.enabled = data.enabled;
+  if (data.aiResponse !== undefined) updateSet.aiResponse = data.aiResponse;
+  if (data.projectCreated !== undefined)
+    updateSet.projectCreated = data.projectCreated;
+  if (data.mcpCreated !== undefined) updateSet.mcpCreated = data.mcpCreated;
+  if (data.mcpAccessRequest !== undefined)
+    updateSet.mcpAccessRequest = data.mcpAccessRequest;
+  if (data.news !== undefined) updateSet.news = data.news;
+  if (data.planningTaskCompleted !== undefined)
+    updateSet.planningTaskCompleted = data.planningTaskCompleted;
+  if (data.pushEnabled !== undefined) updateSet.pushEnabled = data.pushEnabled;
+  if (data.emailDigestFrequency !== undefined)
+    updateSet.emailDigestFrequency = data.emailDigestFrequency;
+  if (data.quotaWarning !== undefined)
+    updateSet.quotaWarning = data.quotaWarning;
+  if (data.regenerateMode !== undefined)
+    updateSet.regenerateMode = data.regenerateMode;
+  if (data.agentApprovalRequired !== undefined)
+    updateSet.agentApprovalRequired = data.agentApprovalRequired;
+  if (data.agentRunFailed !== undefined)
+    updateSet.agentRunFailed = data.agentRunFailed;
+  if (data.agentRunFinished !== undefined)
+    updateSet.agentRunFinished = data.agentRunFinished;
+  if (data.agentUserInputRequired !== undefined)
+    updateSet.agentUserInputRequired = data.agentUserInputRequired;
+
+  const [saved] = await db
+    .insert(userNotificationPrefs)
+    .values({
+      agentApprovalRequired: data.agentApprovalRequired ?? true,
+      agentRunFailed: data.agentRunFailed ?? true,
+      agentRunFinished: data.agentRunFinished ?? true,
+      agentUserInputRequired: data.agentUserInputRequired ?? true,
+      aiResponse: data.aiResponse ?? true,
+      emailDigestFrequency: data.emailDigestFrequency ?? "off",
+      enabled: data.enabled ?? false,
+      mcpAccessRequest: data.mcpAccessRequest ?? true,
+      mcpCreated: data.mcpCreated ?? true,
+      news: data.news ?? true,
+      planningTaskCompleted: data.planningTaskCompleted ?? true,
+      projectCreated: data.projectCreated ?? true,
+      pushEnabled: data.pushEnabled ?? false,
+      quotaWarning: data.quotaWarning ?? true,
+      regenerateMode: data.regenerateMode ?? "truncate",
+      userId,
+    })
+    .onConflictDoUpdate({
+      set: updateSet,
+      target: userNotificationPrefs.userId,
+    })
     .returning();
-  return updated;
+  return saved;
 }
 
 export async function createNotification(data: {
@@ -112,6 +146,7 @@ export async function createNotification(data: {
   title: string;
   body?: string | null;
   dedupeKey?: string | null;
+  isGhostMode?: boolean;
   link?: string | null;
   /** Origine de l'événement. Déduite du type quand elle est omise. */
   origin?: NotificationOrigin;
@@ -120,9 +155,13 @@ export async function createNotification(data: {
   /** Charge utile propre à la source. */
   sourceMeta?: Record<string, unknown> | null;
 }) {
+  if (data.isGhostMode) {
+    return null;
+  }
   const db = await dbReady();
   const { notification } = await import("../schema");
   const origin = data.origin ?? originForNotificationType(data.type);
+  let shouldSendPush = origin === "vibe";
   // check prefs gating
   try {
     const prefs = await getUserNotificationPrefs(data.userId);
@@ -133,6 +172,11 @@ export async function createNotification(data: {
     // les notifications natives de mAI obéissent à `prefs.enabled`.
     if (!prefs.enabled && origin === "mai") {
       return null;
+    }
+    if (origin === "mai") {
+      shouldSendPush = Boolean(
+        (prefs as { pushEnabled?: boolean }).pushEnabled
+      );
     }
     // Le gate DOIT couvrir les 12 types. Un type absent de cette table
     // valait `undefined`, donc différent de `false` : la notification passait
@@ -185,6 +229,19 @@ export async function createNotification(data: {
     .onConflictDoNothing()
 
     .returning();
+  if (created && shouldSendPush) {
+    // Envoi Web Push borné, best-effort (ne bloque jamais l'écriture en base).
+    import("@/lib/notifications/push")
+      .then(({ sendWebPushToUser }) =>
+        sendWebPushToUser({
+          body: created.body,
+          link: created.link,
+          title: created.title,
+          userId: created.userId,
+        })
+      )
+      .catch(() => undefined);
+  }
   return created;
 }
 
@@ -272,7 +329,35 @@ export async function replicateNotificationsBatch(
       target: [notification.origin, notification.sourceId],
       where: sql`${notification.sourceId} is not null`,
     })
-    .returning({ id: notification.id });
+    .returning({
+      body: notification.body,
+      id: notification.id,
+      link: notification.link,
+      title: notification.title,
+      userId: notification.userId,
+    });
+
+  // Seules les lignes réellement insérées (non dupliquées par ON CONFLICT)
+  // déclenchent un Web Push : rejouer le tick ne renvoie aucun doublon.
+  if (inserted.length > 0) {
+    import("@/lib/notifications/push")
+      .then(async ({ isWebPushConfigured, sendWebPushToUser }) => {
+        if (!isWebPushConfigured()) {
+          return;
+        }
+        await Promise.all(
+          inserted.slice(0, 20).map((item) =>
+            sendWebPushToUser({
+              body: item.body,
+              link: item.link,
+              title: item.title,
+              userId: item.userId,
+            })
+          )
+        );
+      })
+      .catch(() => undefined);
+  }
 
   return inserted.length;
 }
@@ -291,7 +376,7 @@ export async function getNotificationsByUserId({
   /** Restreint la lecture à certaines origines. Absent = toutes. */
   origins?: NotificationOrigin[];
 }) {
-  const db = await dbReady();
+  const db = await resolveNotificationReadDb();
   const { notification } = await import("../schema");
   const conditions = [eq(notification.userId, userId)];
   if (unreadOnly) {
@@ -314,7 +399,7 @@ export async function getUnreadNotificationCount(
   userId: string,
   origins?: NotificationOrigin[]
 ) {
-  const db = await dbReady();
+  const db = await resolveNotificationReadDb();
   const { notification } = await import("../schema");
   const conditions = [
     eq(notification.userId, userId),
@@ -468,4 +553,98 @@ export async function broadcastNewsNotification(data: {
     sent += chunk.length;
   }
   return { sent };
+}
+
+/**
+ * Liste les `sourceId` encore marqués non lus sur la table hôte `Notification`
+ * pour un compte et une origine donnés, afin de converger l'état lu depuis
+ * l'application source sans jamais écrire dans ses tables.
+ */
+export async function listUnreadReplicatedSourceIds(params: {
+  origin: NotificationOrigin;
+  userId: string;
+}): Promise<string[]> {
+  const db = await resolveNotificationReadDb();
+  const { notification } = await import("../schema");
+  const rows = await db
+    .select({ sourceId: notification.sourceId })
+    .from(notification)
+    .where(
+      and(
+        eq(notification.userId, params.userId),
+        eq(notification.origin, params.origin),
+        eq(notification.isRead, false),
+        isNotNull(notification.sourceId)
+      )
+    )
+    .limit(500);
+  return rows
+    .map((r) => r.sourceId)
+    .filter((id): id is string => typeof id === "string" && id.length > 0);
+}
+
+/**
+ * Marque comme lues dans la table hôte `Notification` les notifications déjà
+ * lues dans leur application d'origine.
+ */
+export async function markReplicatedNotificationsRead(params: {
+  origin: NotificationOrigin;
+  sourceIds: readonly string[];
+  userId: string;
+}): Promise<number> {
+  if (params.sourceIds.length === 0) return 0;
+  const db = await dbReady();
+  const { notification } = await import("../schema");
+  const updated = await db
+    .update(notification)
+    .set({ isRead: true })
+    .where(
+      and(
+        eq(notification.userId, params.userId),
+        eq(notification.origin, params.origin),
+        eq(notification.isRead, false),
+        inArray(notification.sourceId, [...params.sourceIds])
+      )
+    )
+    .returning({ id: notification.id });
+  return updated.length;
+}
+
+/**
+ * Liste les adresses e-mail des comptes ayant au moins une notification
+ * répliquée encore non lue sur l'hôte (lecture pure via `getHttpSql` si dispo).
+ */
+export async function listHostEmailsWithUnreadNotifications(
+  origin: NotificationOrigin,
+  limit = 500
+): Promise<string[]> {
+  const query = `
+    SELECT DISTINCT LOWER(u.email) AS email
+    FROM "Notification" n
+    JOIN users u ON u.id::text = n."userId"
+    WHERE n.origin = $1
+      AND n."isRead" = false
+      AND u.email IS NOT NULL
+      AND TRIM(u.email) <> ''
+    LIMIT $2
+  `;
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  let rows: Array<{ email: string | null }> = [];
+  if (hasDbUrl && typeof connection.getHttpSql === "function") {
+    rows = (await connection
+      .getHttpSql()
+      .query(query, [origin, limit])) as Array<{ email: string | null }>;
+  } else {
+    await dbReady();
+    const raw = connection.getRawClient();
+    if (!raw) return [];
+    rows = (await raw.unsafe(query, [origin, limit])) as Array<{
+      email: string | null;
+    }>;
+  }
+  return rows
+    .map((r) => String(r.email ?? "").trim().toLowerCase())
+    .filter((e) => e.length > 0);
 }

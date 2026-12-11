@@ -1,5 +1,27 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === "development";
+
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  [
+    "script-src 'self' 'unsafe-inline' https://cdn.botpress.cloud https://files.bpcontent.cloud",
+    isDev ? "'unsafe-eval'" : "",
+  ]
+    .filter(Boolean)
+    .join(" "),
+  "style-src 'self' 'unsafe-inline' https://cdn.botpress.cloud",
+  "img-src 'self' data: blob: https://upload.fs.fr https://avatars.githubusercontent.com https://s3.z1storage.com https://*.s3.z1storage.com https://*.r2.dev https://cdn.botpress.cloud https://files.bpcontent.cloud",
+  "font-src 'self' data:",
+  "connect-src 'self' https://mai.val.run https://mai.instatus.com https://cdn.botpress.cloud https://files.bpcontent.cloud https://*.botpress.cloud wss://*.botpress.cloud",
+  "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://cdn.botpress.cloud",
+  "worker-src 'self' blob:",
+].join("; ");
+
 const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
@@ -22,14 +44,11 @@ const nextConfig: NextConfig = {
   images: {
     minimumCacheTTL: 2592000, // 30 jours de cache
     remotePatterns: [
-      { protocol: "https", hostname: "upload.fs.fr" },
-      { protocol: "https", hostname: "files.bpcontent.cloud" },
-      { protocol: "https", hostname: "mai.instatus.com" },
-      { protocol: "https", hostname: "openrouter.ai" },
-      { protocol: "https", hostname: "avatars.githubusercontent.com" },
-      { protocol: "https", hostname: "s3.z1storage.com" },
-      { protocol: "https", hostname: "*.s3.z1storage.com" },
-      { protocol: "https", hostname: "*.z1storage.com" },
+      { protocol: "https", hostname: "upload.fs.fr", pathname: "/*" },
+      { protocol: "https", hostname: "avatars.githubusercontent.com", pathname: "/u/**" },
+      { protocol: "https", hostname: "s3.z1storage.com", pathname: "/*/**" },
+      { protocol: "https", hostname: "*.s3.z1storage.com", pathname: "/**" },
+      { protocol: "https", hostname: "*.r2.dev", pathname: "/**" },
     ],
     formats: ["image/avif", "image/webp"],
   },
@@ -38,6 +57,7 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: [
+          { key: "Content-Security-Policy", value: CONTENT_SECURITY_POLICY },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

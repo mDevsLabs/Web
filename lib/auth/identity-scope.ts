@@ -20,7 +20,7 @@
 
 import "server-only";
 
-import { dbReady, getRawClient } from "@/lib/db/queries/connection";
+import * as connection from "@/lib/db/queries/connection";
 import { legacyIdentityMatchEnabled } from "./legacy-identity";
 
 export { legacyIdentityMatchEnabled } from "./legacy-identity";
@@ -90,28 +90,36 @@ export async function resolveCanonicalIdentity(
     return null;
   }
   try {
-    await dbReady();
-    const sql = getRawClient();
+    const legacy = legacyIdentityMatchEnabled();
+    const query = legacy
+      ? `SELECT id::text AS id, email, username
+         FROM users
+         WHERE id::text = $1::text
+            OR (email IS NOT NULL AND lower(email) = lower($1::text))
+            OR (username IS NOT NULL AND lower(username) = lower($1::text))
+         ORDER BY (id::text = $1::text) DESC, id
+         LIMIT 1`
+      : `SELECT id::text AS id, email, username
+         FROM users
+         WHERE id::text = $1::text
+         ORDER BY id
+         LIMIT 1`;
+    const hasDbUrl = Boolean(
+      process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+    );
+    if (hasDbUrl && typeof connection.getHttpSql === "function") {
+      const httpSql = connection.getHttpSql();
+      const rows = (await httpSql.query(query, [
+        identifier,
+      ])) as CanonicalIdentity[];
+      return rows[0] ?? null;
+    }
+    await connection.dbReady();
+    const sql = connection.getRawClient();
     if (!sql) {
       return null;
     }
-    const legacy = legacyIdentityMatchEnabled();
-    const rows = (await sql.unsafe(
-      legacy
-        ? `SELECT id::text AS id, email, username
-           FROM users
-           WHERE id::text = $1::text
-              OR (email IS NOT NULL AND lower(email) = lower($1::text))
-              OR (username IS NOT NULL AND lower(username) = lower($1::text))
-           ORDER BY (id::text = $1::text) DESC, id
-           LIMIT 1`
-        : `SELECT id::text AS id, email, username
-           FROM users
-           WHERE id::text = $1::text
-           ORDER BY id
-           LIMIT 1`,
-      [identifier]
-    )) as CanonicalIdentity[];
+    const rows = (await sql.unsafe(query, [identifier])) as CanonicalIdentity[];
     return rows[0] ?? null;
   } catch {
     return null;
@@ -138,4 +146,46 @@ export async function resolveReadIdentityVariants(
     }
   }
   return [...variants].filter(Boolean);
+}
+
+/**
+ * Résout l'identifiant canonique `users.id` exclusivement par adresse e-mail
+ * normalisée (`lower(email)`), sans aucune correspondance polymorphe sur
+ * `users.id` ni `users.username`.
+ */
+export async function resolveCanonicalUserIdByEmail(
+  email: string | null | undefined
+): Promise<string | null> {
+  const normalized = email?.trim().toLowerCase();
+  if (!normalized || !normalized.includes("@")) {
+    return null;
+  }
+  try {
+    const query = `SELECT id::text AS id
+       FROM users
+       WHERE email IS NOT NULL AND LOWER(email) = LOWER($1::text)
+       ORDER BY id
+       LIMIT 1`;
+    const hasDbUrl = Boolean(
+      process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+    );
+    if (hasDbUrl && typeof connection.getHttpSql === "function") {
+      const httpSql = connection.getHttpSql();
+      const rows = (await httpSql.query(query, [normalized])) as Array<{
+        id: string | null;
+      }>;
+      return rows[0]?.id ?? null;
+    }
+    await connection.dbReady();
+    const sql = connection.getRawClient();
+    if (!sql) {
+      return null;
+    }
+    const rows = (await sql.unsafe(query, [normalized])) as Array<{
+      id: string | null;
+    }>;
+    return rows[0]?.id ?? null;
+  } catch {
+    return null;
+  }
 }

@@ -3,7 +3,7 @@ import type { Game } from '../game.ts';
 import { setRootProperty,toggleRootClass } from '../root.ts';
 import { adaptiveEnabled,adaptiveFloor,effectiveQuality } from './performance-policy.ts';
 import { renderBudget } from '../input.ts';
-import { syncAmbientOcclusion } from './post-fx.ts';
+import { resizeAmbientOcclusion,syncAmbientOcclusion } from './post-fx.ts';
 import { renderDimensions } from '../graphics-policy.ts';
 import type { Settings } from '../types.ts';
 export function applySettings(this:Game,settings:Settings,keepShadowSize=false){
@@ -13,11 +13,13 @@ export function applySettings(this:Game,settings:Settings,keepShadowSize=false){
   setRootProperty('--touch-opacity',String(settings.touchOpacity??.8));
   toggleRootClass('left-handed',settings.leftHanded===true);
   setRootProperty('--touch-scale',String(settings.touchScale??1));
-  this.audio.setVolume(settings.volume);this.player.name=settings.callsign||'OPÉRATEUR';
+  this.audio.setVolume(settings.volume);this.audio.setEconomyMode?.(settings.batterySaver===true);this.player.name=settings.callsign||'OPÉRATEUR';
   this.camera.fov=settings.fov;this.camera.updateProjectionMatrix();
   const quality=this.software?'performance':effectiveQuality(settings,this.autoQuality?.tier),budget=renderBudget(quality,this.mobile);
-  this.renderer.shadowMap.enabled=!this.software&&budget.shadows>0;this.renderer.shadowMap.needsUpdate=true;
-  this.bloom.enabled=!this.software&&budget.bloom;
+  this.renderer.shadowMap.enabled=!this.software&&budget.shadows>0;
+  this.renderer.shadowMap.type=quality==='ultra'?T.PCFSoftShadowMap:T.PCFShadowMap;
+  this.renderer.shadowMap.needsUpdate=true;
+  this.bloom.enabled=!this.software&&budget.bloom&&settings.screenEffects!==false;
   // Rendu logiciel : pas de post-traitement plein écran (film/FXAA), trop coûteux sur CPU.
   this.film.enabled=!this.lowSpec;
   this.film.uniforms.strength.value=0; // Clean UHD image; grain obscures small enemies.
@@ -43,8 +45,15 @@ export function resize(this:Game){
   this.adaptiveScale=Math.max(minScale,Math.min(1,current));
   const target=renderDimensions(w,h,window.devicePixelRatio??1,budget,this.settings.renderResolution??'auto',this.renderLimits,adaptiveEnabled(this.settings)?this.adaptiveScale:1,minScale,this.settings.renderHeight??0);
   this.baseRatio=target.ratio;
-  this.renderer.setPixelRatio(target.ratio);this.renderer.setSize(w,h,false);
-  this.composer.setPixelRatio(target.ratio);this.composer.setSize(w,h);
+  const rt=this.composer.renderTarget1;
+  const comp=this.composer as unknown as { _width?:number;_height?:number;_pixelRatio:number };
+  const sizeChanged=!rt||rt.width!==target.width||rt.height!==target.height||comp._width!==w||comp._height!==h;
+  if(sizeChanged){
+    this.renderer.setPixelRatio(target.ratio);this.renderer.setSize(w,h,false);
+    comp._pixelRatio=target.ratio;
+    this.composer.setSize(w,h);
+    resizeAmbientOcclusion(this);
+  }
   this.camera.aspect=w/h;this.camera.updateProjectionMatrix();this.gunCamera.aspect=w/h;this.gunCamera.updateProjectionMatrix();
   const size=this.renderer.getDrawingBufferSize(new T.Vector2());
   this.fxaa.uniforms.resolution.value.set(1/size.x,1/size.y);this.film.uniforms.texel.value.set(1/size.x,1/size.y);

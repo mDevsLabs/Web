@@ -1,7 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
-import { dbReady, getDb } from "@/lib/db/queries";
+import * as queries from "@/lib/db/queries";
 import {
   quizzlyLeagueSeat,
   quizzlyProfile,
@@ -35,8 +35,13 @@ export async function GET(
   }
 
   try {
-    await dbReady();
-    const db = getDb();
+    const hasDbUrl = Boolean(
+      process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+    );
+    const db =
+      hasDbUrl && typeof queries.getHttpDb === "function"
+        ? queries.getHttpDb()
+        : (await queries.dbReady(), queries.getDb());
     const [profil] = await db
       .select()
       .from(quizzlyProfile)
@@ -85,6 +90,8 @@ export async function GET(
     );
     const streakActif = expiration.etat.streakCount;
 
+    const isMe = userId === session.userId;
+
     return Response.json(
       {
         avatarUrl: portrait?.avatarUrl ?? null,
@@ -92,11 +99,13 @@ export async function GET(
         equippedBadge: cosmetiques.equippedBadge ?? null,
         equippedFrame: cosmetiques.equippedFrame,
         equippedTitle: cosmetiques.equippedTitle ?? null,
-        isMe: userId === session.userId,
+        isMe,
         league: ligueOuBronze(profil.league),
         niveau: niveau.niveau,
         quizzesPassedCount: quizReussis.length,
-        schoolYear: profil.schoolYear || "6e",
+        // I-01 : le niveau scolaire d'un élève (potentiellement mineur) n'est
+        // exposé qu'au titulaire du compte, jamais aux tiers qui connaissent son UUID.
+        ...(isMe ? { schoolYear: profil.schoolYear || "6e" } : {}),
         streakBest: recordSerie(profil.streakCount, profil.streakBest),
         streakCount: streakActif,
         userId,

@@ -26,7 +26,7 @@
  * `CRON_SECRET` par en-tête uniquement, fail-closed en production.
  */
 import { errorResponse } from "@/lib/api/error-response";
-import { authorizeCronRequest } from "@/lib/security/cron-auth";
+import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 import { vibeSql } from "@/lib/vibe/server/db";
 
 export const maxDuration = 60;
@@ -34,7 +34,7 @@ export const maxDuration = 60;
 async function isAuthorized(request: Request): Promise<boolean> {
   // Fail-closed dans tout environnement déployé (voir
   // `lib/security/cron-auth.ts`), pas seulement en production.
-  const decision = authorizeCronRequest(request);
+  const decision = await authorizeCronRequestAsync(request);
   if (!decision.ok) {
     if (decision.reason === "missing_secret") {
       console.error(

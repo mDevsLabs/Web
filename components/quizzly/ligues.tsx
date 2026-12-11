@@ -97,7 +97,7 @@ type ProfilPublic = {
   league: LeagueId;
   niveau: number;
   quizzesPassedCount: number;
-  schoolYear: string;
+  schoolYear?: string | null;
   streakBest: number;
   streakCount: number;
   userId: string;
@@ -263,12 +263,14 @@ function ModalActiviteJoueur({
                 <span className="text-base font-semibold text-foreground">
                   {profil.quizzesPassedCount}
                 </span>
-                <div className="flex items-center gap-1 text-[10px] text-muted-foreground truncate">
-                  <IconeClasse year={profil.schoolYear as SchoolYear} />
-                  <span className="truncate">
-                    {libelleAnnee(profil.schoolYear as SchoolYear)}
-                  </span>
-                </div>
+                {profil.isMe && profil.schoolYear ? (
+                  <div className="flex items-center gap-1 text-[10px] text-muted-foreground truncate">
+                    <IconeClasse year={profil.schoolYear as SchoolYear} />
+                    <span className="truncate">
+                      {libelleAnnee(profil.schoolYear as SchoolYear)}
+                    </span>
+                  </div>
+                ) : null}
               </div>
             </div>
 

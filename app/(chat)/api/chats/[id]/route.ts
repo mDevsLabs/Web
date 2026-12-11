@@ -51,7 +51,6 @@ const buildPatchSchema = (tier?: string | null) =>
   z.object({
     customInstructions: buildNullableCustomInstructionsSchema(tier),
     isArchived: z.boolean().optional(),
-    modeId: z.string().max(20).nullable().optional(),
     pinned: z.boolean().optional(),
     projectId: z.string().uuid().nullable().optional(),
     tags: z.array(z.string().min(1).max(30)).max(10).optional(),
@@ -187,14 +186,12 @@ export async function PATCH(
     }
     if (
       parsed.customInstructions !== undefined ||
-      parsed.modeId !== undefined ||
       parsed.temperatureOverride !== undefined
     ) {
       await updateChatCustomInstructionsById({
         chatId: id,
         customInstructions: parsed.customInstructions ?? undefined,
         email: user.email,
-        modeId: parsed.modeId ?? undefined,
         temperatureOverride: parsed.temperatureOverride ?? undefined,
         userId,
       });

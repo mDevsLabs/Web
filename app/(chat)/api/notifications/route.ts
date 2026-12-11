@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse } from "@/lib/api/error-response";
+import { isAdminUser } from "@/lib/auth/admin-policy";
 import { requireUser } from "@/lib/auth/require-user";
 import { getRedisClient } from "@/lib/cache/redis-client";
 import {
@@ -89,16 +90,6 @@ const notificationSchema = z.object({
   type: z.string().max(50).nullish(),
 });
 
-function isAdminEmail(email?: string | null): boolean {
-  if (!email) return false;
-  const raw = process.env.MAI_ADMIN_EMAILS || process.env.ADMIN_EMAILS || "";
-  const allow = raw
-    .split(",")
-    .map((s) => s.trim().toLowerCase())
-    .filter(Boolean);
-  return allow.includes(email.toLowerCase());
-}
-
 export async function GET(request: Request) {
   const session = await requireUser();
   if (!session) {
@@ -165,8 +156,8 @@ export async function POST(request: Request) {
   }
 
   if (broadcast) {
-    // Broadcast réservé aux admins (corrige : tout authentifié pouvait spammer)
-    if (!isAdminEmail(user.email)) {
+    // Broadcast réservé aux admins (politique unifiée dans lib/auth/admin-policy.ts).
+    if (!isAdminUser({ email: user.email, userId: session.userId })) {
       return errorResponse("access_denied");
     }
     const result = await broadcastNewsNotification({

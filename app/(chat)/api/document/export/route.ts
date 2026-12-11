@@ -49,7 +49,7 @@ export async function GET(request: Request) {
   }
   const { user: maiUser, userId } = session;
 
-  const doc = await getDocumentById({ id });
+  const doc = await getDocumentById({ email: maiUser.email, id, userId });
   if (!doc) {
     return new ChatbotError("not_found:document").toResponse();
   }

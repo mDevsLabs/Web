@@ -52,6 +52,37 @@ export function translateArgs(rawArgs) {
 }
 
 /**
+ * Résout l'hôte réel d'écoute et les arguments Next.js pour le lancement dev.
+ * S-09 : sans `--host` ni `--hostname`, impose `127.0.0.1` par défaut.
+ *
+ * @param {string[]} rawArgs
+ * @returns {{ boundHost: string; forwardedArgs: string[] }}
+ */
+export function resolveDevLaunch(rawArgs = []) {
+  const forwardedArgs = translateArgs(rawArgs);
+  let hasHostname = false;
+  let boundHost = "127.0.0.1";
+  for (let i = 0; i < forwardedArgs.length; i++) {
+    const arg = forwardedArgs[i];
+    if (arg === "--hostname" || arg === "-H") {
+      hasHostname = true;
+      const nextArg = forwardedArgs[i + 1];
+      if (nextArg !== undefined && !nextArg.startsWith("-")) {
+        boundHost = nextArg;
+        i++;
+      }
+    } else if (arg.startsWith("--hostname=")) {
+      hasHostname = true;
+      boundHost = arg.slice("--hostname=".length).trim() || "0.0.0.0";
+    }
+  }
+  if (!hasHostname) {
+    forwardedArgs.push("--hostname", "127.0.0.1");
+  }
+  return { boundHost, forwardedArgs };
+}
+
+/**
  * Exécute Next.js dev avec les arguments traduits.
  *
  * @param {string[]} rawArgs
@@ -59,10 +90,13 @@ export function translateArgs(rawArgs) {
 export function runDevServer(rawArgs = []) {
   const require = createRequire(import.meta.url);
   const nextBin = require.resolve("next/dist/bin/next");
-  const forwardedArgs = translateArgs(rawArgs);
+  const { boundHost, forwardedArgs } = resolveDevLaunch(rawArgs);
 
   const child = spawn(process.execPath, [nextBin, "dev", ...forwardedArgs], {
-    env: process.env,
+    env: {
+      ...process.env,
+      MAI_DEV_BIND_HOST: boundHost,
+    },
     stdio: "inherit",
   });
 

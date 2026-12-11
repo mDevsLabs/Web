@@ -6,13 +6,15 @@ Blackline (`apps/blackline/`) — étendu avec le mode monde ouvert **BlackWorld
 
 | Élément | Valeur |
 |---|---|
-| Source | `apps/blackline/` — 140 fichiers `.ts`, 21 feuilles `.css` |
-| Build | Vite → `public/blackline/` (artefact, non versionné) |
-| Bundle | 13 chunks JS ; entrée **au nom stable** `assets/blackline.js` (11 Ko) |
-| Moteur | `three-core` 522 Ko, `game` 84 Ko — chargés **à la demande** |
-| Feuille de style | `components/blackline/blackline.css` (générée, re-ancrée) |
+| Source | `apps/blackline/` — 258 fichiers `.ts`/`.tsx`, 24 feuilles `.css` |
+| Build | Vite 8 (Rolldown) → `public/blackline/` (artefact, copie atomique par staging, non versionné) |
+| Bundle | 28 chunks JS ; entrée **au nom stable** `assets/blackline.js` (8,2 Ko / 3,6 Ko gzip) + `interface` (216,7 Ko / 71,0 Ko gzip) |
+| Moteur & mondes | `three-core` 587,8 Ko (145,4 Ko gzip), `three-effects` 60,7 Ko, `weapon-models` 38,7 Ko, `world-models` 110,7 Ko, `world-terrain` 11,2 Ko, `game` 196,5 Ko — chargés **à la demande** (préfetch bas-priorité parallèle après validation PEGI 16) |
+| BlackWorld paresseux | `blackworld-data` 383,7 Ko, `blackworld-transit` 275,6 Ko, `blackworld-world` 426,1 Ko, `bw-phone-app` 307,6 Ko (chargé en idle dans BlackWorld) |
+| Feuilles de style | Critique `components/blackline/blackline.css` (113,8 Ko / 24,0 Ko gzip, ré-ancrée) + différées `@mdevs/ui` téléphone (`blackline-phone.css`, 51,3 Ko) et session BlackWorld (`blackline-blackworld.css`, 31,3 Ko) |
+| Compression HTTP | Gzip / Brotli actifs en production (`compress: true` par défaut Next.js + CDN Vercel sur `/blackline/assets/*`) |
 | Route | `/blackline` (groupe `(chat)` : la barre latérale mAI reste visible) |
-| Réglages | table `BlacklineSettings` (migration 0064), par compte |
+| Réglages | table `BlacklineSettings` (migration 0064), par compte (`gtaoQuality: 'half'` par défaut en Ultra) |
 | Accès | ouvert à **tous** les forfaits — aucun token IA consommé |
 | Classification | **PEGI 16** — confirmation d'âge à chaque lancement par défaut, opt-out local possible |
 
@@ -77,6 +79,19 @@ vivants par page — un jeu relancé plusieurs fois finit par échouer.
 des écouteurs, libération des entrées tactiles, du son, du monde, des effets
 et du post-traitement, puis `forceContextLoss()` sur le contexte.
 
+`scripts/build-blackline.mjs` vérifie ensuite strictement les budgets en octets par
+chunk nommé (`interface`, `weapon-models`, `world-models`, `world-terrain`,
+`three-core`, `three-effects`, `blackworld-data`, `blackworld-transit`,
+`blackworld-world`, `game`, `bw-phone-app` et `mount-*.css`), interdit tout marqueur
+de données de ville dans `blackline.js` / `interface`, puis publie les artefacts
+vers `public/blackline/` via un répertoire temporaire renommé atomiquement (police
+`blackline-<hash>.woff` incluse, `mount-*.css` orpheline exclue).
+
+Les caches procéduraux GPU (géométries/textures/matériaux) sont purgés dans
+`Game.dispose()` avant `forceContextLoss()`, tandis que le graphe CPU pur de
+la ville (`getBlackowlCity`) reste mémoïsé sur la session pour accélérer les
+remontages.
+
 `tests/unit/blackline-integration-contract.test.ts` vérifie que les deux
 moitiés restent d'accord — c'est le seul endroit où elles peuvent l'être, les
 deux fichiers ne se compilant pas ensemble.
@@ -108,10 +123,13 @@ est le point d'accès unique. L'application autonome monte le jeu sur `<html>`
 
 ## La feuille de style
 
-`components/blackline/blackline.css` est produite par
-`scripts/build-blackline-css.mjs`, qui lit le CSS du build Vite et le
+`components/blackline/blackline.css` (critique : accueil, menu et HUD de base)
+ainsi que les feuilles différées `blackline-phone.css` (`@mdevs/ui` + police Inter)
+et `blackline-blackworld.css` (HUD/panneaux de session BlackWorld) sont produites
+par `scripts/build-blackline-css.mjs`, qui lit les feuilles du build Vite et les
 **re-ancre** sous `.blackline-root` — la même mécanique que
-`scripts/build-vibe-css.mjs`.
+`scripts/build-vibe-css.mjs`. Les feuilles différées sont injectées à la demande
+lors du chargement de `bw-phone-app` et `bw-session-style` (CSS dans `/blackline/assets/`).
 
 Deux transformations vont au-delà du ré-ancrage :
 
@@ -285,12 +303,17 @@ réservés par session : plus deux « GARDE ELSA » simultanés.
 - La mémoire de la confirmation d'âge est **par navigateur**, pas par compte
   ni par personne : un autre profil mAI sur le même appareil hérite de
   l'accord. La révocation est disponible dans les paramètres de Blackline.
-- Le moteur (522 Ko) est chargé au lancement du jeu, pas à l'entrée dans la
-  page : l'interface mAI et l'écran d'âge restent instantanés.
+- Le moteur (`three-core`, `three-effects`, `weapon-models`, `world-models`,
+  `world-terrain`, `game`) est préchargé en parallèle basse priorité après validation
+  de l'âge PEGI 16 (`navigator.connection.saveData` / réseaux lents exclus), pas à
+  l'entrée dans la page : l'interface mAI et l'écran d'âge restent instantanés.
+- Le viseur FPS du HUD échantillonne `renderer.info` (draw calls, triangles,
+  géométries, textures) et les temps de frame médian / p95 à **1 Hz** uniquement.
 - La visée exige un pointeur. Le jeu gère un repli sans capture de souris.
 - Sur mobile, le jeu se joue en paysage : le portrait met la partie en pause.
 - Le rendu reste procédural (géométrie et matériaux générés, aucune texture
 externe) : le réalisme proche est stylisé, pas photoréaliste.
-- La mesure de fréquence d’écran utilise 40 images : sur une machine très lente
-ou un onglet masqué au lancement, la cible peut rester à 60 par défaut jusqu’au
-prochain échantillon.
+- La mesure de fréquence d’écran utilise 40 images et se ré-échantillonne lors
+  des changements de visibilité, redimensionnement ou changement d’écran (`dpr`) :
+  sur une machine très lente ou un onglet masqué au lancement, la cible reste à
+  60 par défaut jusqu’au prochain échantillon.

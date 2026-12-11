@@ -33,6 +33,7 @@
     "prepare": "husky",
     "start": "next start",
     "test": "cross-env PLAYWRIGHT=True playwright test",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:unit": "vitest run",
     "typecheck": "tsc --noEmit",
     "typecheck:backend": "tsc -p tsconfig.backend.json"

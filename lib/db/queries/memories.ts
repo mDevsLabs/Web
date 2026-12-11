@@ -1,9 +1,31 @@
 import "server-only";
 import { and, count, desc, eq, exists, isNull, or, sql } from "drizzle-orm";
+import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
 import { MEMORY_CONTENT_MAX_LENGTH } from "@/lib/constants";
 import { agent, project, projectMember, userMemory } from "../schema";
 import { getAgentById } from "./agents";
+import * as connection from "./connection";
 import { _rawClient, dbReady, getDb } from "./connection";
+
+function getMemoryReadDb() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof connection.getHttpDb === "function") {
+    return connection.getHttpDb();
+  }
+  return getDb();
+}
+
+function getMemoryReadSql() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof connection.getHttpSql === "function") {
+    return connection.getHttpSql() as unknown as NonNullable<typeof _rawClient>;
+  }
+  return _rawClient;
+}
 
 export async function getGlobalMemories({
   userId,
@@ -14,7 +36,7 @@ export async function getGlobalMemories({
   limit?: number;
   includeDisabled?: boolean;
 }) {
-  const database = await getDb();
+  const database = getMemoryReadDb();
   const conditions = [
     eq(userMemory.userId, userId),
     isNull(userMemory.agentId),
@@ -42,7 +64,7 @@ export async function getAgentMemories({
   limit?: number;
   includeDisabled?: boolean;
 }) {
-  const database = await getDb();
+  const database = getMemoryReadDb();
   const conditions = [
     eq(userMemory.userId, userId),
     eq(userMemory.agentId, agentId),
@@ -69,7 +91,7 @@ export async function getProjectMemories({
   limit?: number;
   includeDisabled?: boolean;
 }) {
-  const database = await getDb();
+  const database = getMemoryReadDb();
   const conditions = [
     eq(userMemory.userId, userId),
     eq(userMemory.projectId, projectId),
@@ -94,7 +116,7 @@ export async function countMemories({
   agentId?: string | null;
   projectId?: string | null;
 }) {
-  const database = await getDb();
+  const database = getMemoryReadDb();
   const conditions = memoryScopeConditions({ agentId, projectId, userId });
   const [result] = await database
     .select({ value: count() })
@@ -127,14 +149,27 @@ export async function getUserScopeMemoriesForChat({
 
 export async function getGhostMemoryEnabled(userId: string): Promise<boolean> {
   try {
-    await dbReady();
-    if (!_rawClient) {
+    let rawSql = getMemoryReadSql();
+    if (!rawSql) {
+      await dbReady();
+      rawSql = _rawClient;
+    }
+    if (!rawSql) {
       return false;
     }
-    const rows = await _rawClient`
-      SELECT ghost_memory_enabled FROM users
-      WHERE id::text = ${userId}::text OR username = ${userId}::text OR email = ${userId}::text
-      LIMIT 1`;
+    const legacy = legacyIdentityMatchEnabled();
+    const rows = legacy
+      ? await rawSql`
+          SELECT ghost_memory_enabled FROM users
+          WHERE id::text = ${userId}::text
+             OR (username IS NOT NULL AND LOWER(username) = LOWER(${userId}::text))
+             OR (email IS NOT NULL AND LOWER(email) = LOWER(${userId}::text))
+          ORDER BY (id::text = ${userId}::text) DESC, id
+          LIMIT 1`
+      : await rawSql`
+          SELECT ghost_memory_enabled FROM users
+          WHERE id::text = ${userId}::text
+          LIMIT 1`;
     return Boolean((rows as any[])[0]?.ghost_memory_enabled);
   } catch (e) {
     console.error("getGhostMemoryEnabled error", e);

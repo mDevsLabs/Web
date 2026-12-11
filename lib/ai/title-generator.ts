@@ -1,6 +1,12 @@
 import { generateText, type LanguageModel } from "ai";
 
 export const TITLE_FALLBACK_MODEL_ID = "mai-2.5-omni";
+export const TITLE_GENERATION_TIMEOUT_MS = 12_000;
+
+export type TitleUsageReport = {
+  modelId: string;
+  usage: Record<string, unknown>;
+};
 
 const FORBIDDEN_GENERIC_TITLES = new Set([
   "new conversation",
@@ -52,15 +58,19 @@ export function buildFallbackTitleFromUserText(userText: string): string {
  * repli sur `mai-2.5-omni` si le premier modèle échoue ou renvoie un résultat vide.
  */
 export async function generateConversationTitleWithModel(params: {
+  abortSignal?: AbortSignal;
   assistantText: string;
   generate?: typeof generateText;
   instructions: string;
   modelId?: string | null;
+  onUsage?: (report: TitleUsageReport) => Promise<void> | void;
   resolveModel: (targetModelId: string) => LanguageModel;
+  timeoutMs?: number;
   userText: string;
 }): Promise<string> {
   const fallbackTitle = buildFallbackTitleFromUserText(params.userText);
   const runGenerate = params.generate ?? generateText;
+  const timeoutMs = params.timeoutMs ?? TITLE_GENERATION_TIMEOUT_MS;
   const combined = params.assistantText
     ? `Utilisateur: ${params.userText}\nAssistant (début): ${params.assistantText}`
     : params.userText;
@@ -76,13 +86,33 @@ export async function generateConversationTitleWithModel(params: {
   }
 
   for (const candidateModelId of candidates) {
+    if (params.abortSignal?.aborted) {
+      break;
+    }
+    const timeoutSignal = AbortSignal.timeout(timeoutMs);
+    const attemptSignal = params.abortSignal
+      ? AbortSignal.any([params.abortSignal, timeoutSignal])
+      : timeoutSignal;
     try {
-      const { text } = await runGenerate({
+      const result = await runGenerate({
+        abortSignal: attemptSignal,
         instructions: params.instructions,
         model: params.resolveModel(candidateModelId),
         prompt,
       });
-      const sanitized = sanitizeGeneratedTitle(text);
+      const rawUsage = (result as { totalUsage?: unknown; usage?: unknown })
+        .totalUsage ?? (result as { usage?: unknown }).usage;
+      if (
+        rawUsage &&
+        typeof rawUsage === "object" &&
+        typeof params.onUsage === "function"
+      ) {
+        await params.onUsage({
+          modelId: candidateModelId,
+          usage: rawUsage as Record<string, unknown>,
+        });
+      }
+      const sanitized = sanitizeGeneratedTitle(result.text);
       if (sanitized) {
         return sanitized;
       }

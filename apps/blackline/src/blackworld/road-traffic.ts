@@ -13,6 +13,7 @@
  */
 
 import * as T from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { circleBlocked, clamp } from '../math.ts';
 import type { Box, Vec3 } from '../types.ts';
 import { PRELAID_ROUNDABOUTS, vehicleFootprint, type CarVariant } from './city-layout.ts';
@@ -135,6 +136,75 @@ const TRAFFIC_COLORS = [
   0xc93b32, 0x2a5b88, 0xe0e6e8, 0x2b3338, 0x3b7256,
   0xdba63a, 0x748590, 0x8f4630, 0x463d68, 0x347682,
 ];
+
+/**
+ * Fusionne par matériau les sous-parties statiques d'un véhicule du trafic (carrosserie,
+ * châssis, chromes, plaques, galerie…) tout en conservant séparés les roues, vitres
+ * destructibles, phares/feux de freinage, gyrophare, clignotants et conducteur.
+ */
+function mergeStaticVehicleMeshes(
+  group: T.Group,
+  preserved: Set<T.Object3D>,
+  hazardMat: T.Material,
+  shadowMat: T.Material,
+  ownedGeos: T.BufferGeometry[]
+): void {
+  const toMerge: T.Mesh[] = [];
+  for (let i = 0; i < group.children.length; i++) {
+    const child = group.children[i];
+    if (!(child instanceof T.Mesh)) continue;
+    if (preserved.has(child)) continue;
+    if (Array.isArray(child.material) || child.material === hazardMat) continue;
+    toMerge.push(child);
+  }
+  const buckets = new Map<T.Material, { list: T.BufferGeometry[]; shadowCaster: boolean }>();
+  const removedGeos = new Set<T.BufferGeometry>();
+  for (let i = 0; i < toMerge.length; i++) {
+    const m = toMerge[i];
+    const mat = m.material as T.Material;
+    m.updateMatrix();
+    const g = m.geometry.clone().applyMatrix4(m.matrix);
+    let bucket = buckets.get(mat);
+    if (!bucket) {
+      bucket = { list: [], shadowCaster: mat !== shadowMat };
+      buckets.set(mat, bucket);
+    }
+    bucket.list.push(g);
+    removedGeos.add(m.geometry);
+    m.geometry.dispose();
+    group.remove(m);
+  }
+  if (removedGeos.size > 0) {
+    let write = 0;
+    for (let i = 0; i < ownedGeos.length; i++) {
+      if (!removedGeos.has(ownedGeos[i])) ownedGeos[write++] = ownedGeos[i];
+    }
+    ownedGeos.length = write;
+  }
+  for (const [mat, bucket] of buckets) {
+    const list = bucket.list;
+    const mixed = list.some((g) => g.index) && list.some((g) => !g.index);
+    if (mixed) {
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].index) {
+          const orig = list[i];
+          list[i] = orig.toNonIndexed();
+          orig.dispose();
+        }
+      }
+    }
+    const merged = mergeGeometries(list, false);
+    for (let i = 0; i < list.length; i++) list[i].dispose();
+    if (!merged) continue;
+    ownedGeos.push(merged);
+    const mesh = new T.Mesh(merged, mat);
+    mesh.castShadow = bucket.shadowCaster;
+    mesh.receiveShadow = bucket.shadowCaster;
+    mesh.updateMatrix();
+    mesh.matrixAutoUpdate = false;
+    group.add(mesh);
+  }
+}
 
 export function buildTrafficVehicleMesh(
   variant: CarVariant,
@@ -343,6 +413,19 @@ export function buildTrafficVehicleMesh(
       box(0.32, 0.24, 0.66, 0, 0.75, 0.2, paint, 0.05);
       box(0.26, 0.16, 0.28, 0, 0.74, -0.62, paint, -0.16);
     }
+    const preserved = new Set<T.Object3D>([
+      brakeMesh,
+      ...parts.windshield,
+      ...parts.rearWindow,
+      ...parts.sideGlassL,
+      ...parts.sideGlassR,
+      ...parts.headlightL,
+      ...parts.headlightR,
+      ...parts.taillightL,
+      ...parts.taillightR,
+      ...parts.lightbar,
+    ]);
+    mergeStaticVehicleMeshes(group, preserved, hazardMat, sm.shadow, ownedGeos);
     return { group, wheels, frontWheels, brakeMesh, brakeMat, riderGroup, kickstandGroup, parts };
   }
 
@@ -408,6 +491,19 @@ export function buildTrafficVehicleMesh(
         addWheel(wx, wheelR, wz, wz > 0, tireGeo, rimGeo);
       }
     }
+    const preserved = new Set<T.Object3D>([
+      brakeMesh,
+      ...parts.windshield,
+      ...parts.rearWindow,
+      ...parts.sideGlassL,
+      ...parts.sideGlassR,
+      ...parts.headlightL,
+      ...parts.headlightR,
+      ...parts.taillightL,
+      ...parts.taillightR,
+      ...parts.lightbar,
+    ]);
+    mergeStaticVehicleMeshes(group, preserved, hazardMat, sm.shadow, ownedGeos);
     return { group, wheels, frontWheels, brakeMesh, brakeMat, hazardMat, driverGroup, parts };
   }
 
@@ -494,6 +590,19 @@ export function buildTrafficVehicleMesh(
         addWheel(wx, wheelR, wz, wz > 0, tireGeo, rimGeo);
       }
     }
+    const preserved = new Set<T.Object3D>([
+      brakeMesh,
+      ...parts.windshield,
+      ...parts.rearWindow,
+      ...parts.sideGlassL,
+      ...parts.sideGlassR,
+      ...parts.headlightL,
+      ...parts.headlightR,
+      ...parts.taillightL,
+      ...parts.taillightR,
+      ...parts.lightbar,
+    ]);
+    mergeStaticVehicleMeshes(group, preserved, hazardMat, sm.shadow, ownedGeos);
     return { group, wheels, frontWheels, brakeMesh, brakeMat, hazardMat, driverGroup, parts };
   }
 
@@ -780,6 +889,20 @@ export function buildTrafficVehicleMesh(
     box(bodyW * 0.64, 0.38, 0.1, 0, 0.54, bodyL / 2 + 0.09, sm.chrome);
     box(bodyW - 0.38, 0.08, cabinL * 0.78, 0, deckY + cabinH + 0.04, -0.18, sm.pole);
   }
+
+  const preserved = new Set<T.Object3D>([
+    brakeMesh,
+    ...parts.windshield,
+    ...parts.rearWindow,
+    ...parts.sideGlassL,
+    ...parts.sideGlassR,
+    ...parts.headlightL,
+    ...parts.headlightR,
+    ...parts.taillightL,
+    ...parts.taillightR,
+    ...parts.lightbar,
+  ]);
+  mergeStaticVehicleMeshes(group, preserved, hazardMat, sm.shadow, ownedGeos);
 
   return {
     group,

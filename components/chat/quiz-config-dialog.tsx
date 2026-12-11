@@ -86,7 +86,7 @@ ${shuffleQuestions ? "Mélangez l'ordre des questions et l'ordre des options de 
       <DialogContent className="sm:max-w-[540px]">
         <DialogHeader>
           <div className="flex items-center gap-2">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-500">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-warning/10 text-warning">
               <TrophyIcon className="size-4" />
             </span>
             <DialogTitle>Créer un Quiz Quizzly</DialogTitle>
@@ -108,8 +108,8 @@ ${shuffleQuestions ? "Mélangez l'ordre des questions et l'ordre des options de 
                 className={cn(
                   "text-[10.5px] font-medium",
                   theme.trim().length >= 20
-                    ? "text-emerald-600 dark:text-emerald-400"
-                    : "text-amber-500"
+                    ? "text-success"
+                    : "text-warning"
                 )}
               >
                 {theme.trim().length}/20 min
@@ -120,7 +120,7 @@ ${shuffleQuestions ? "Mélangez l'ordre des questions et l'ordre des options de 
                 "mt-1",
                 theme.trim().length > 0 &&
                   theme.trim().length < 20 &&
-                  "border-amber-500/60 focus-visible:ring-amber-500/30"
+                  "border-warning/60 focus-visible:ring-warning/30"
               )}
               onChange={(e) => setTheme(e.target.value)}
               placeholder="Ex: Les principes clés de l'architecture logicielle en TypeScript..."
@@ -128,7 +128,7 @@ ${shuffleQuestions ? "Mélangez l'ordre des questions et l'ordre des options de 
               value={theme}
             />
             {theme.trim().length > 0 && theme.trim().length < 20 && (
-              <p className="mt-1 text-[11px] text-amber-500">
+              <p className="mt-1 text-[11px] text-warning">
                 Encore {20 - theme.trim().length} caractère
                 {20 - theme.trim().length > 1 ? "s" : ""} requis.
               </p>
@@ -150,7 +150,7 @@ ${shuffleQuestions ? "Mélangez l'ordre des questions et l'ordre des options de 
                 1
               </span>
               <input
-                className="flex-1 accent-amber-500 cursor-pointer h-2 bg-muted rounded-lg appearance-none"
+                className="h-2 flex-1 cursor-pointer appearance-none rounded-lg bg-muted accent-warning"
                 max={50}
                 min={1}
                 onChange={(e) => setQuestionCount(Number(e.target.value))}
@@ -171,7 +171,7 @@ ${shuffleQuestions ? "Mélangez l'ordre des questions et l'ordre des options de 
                 Type de questions
               </Label>
               <select
-                className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-xs shadow-xs focus:outline-none focus:ring-1 focus:ring-ring"
+                className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-xs shadow-xs focus-visible:outline-2 focus-visible:outline-ring"
                 onChange={(e) => setQuestionType(e.target.value as any)}
                 value={questionType}
               >
@@ -186,7 +186,7 @@ ${shuffleQuestions ? "Mélangez l'ordre des questions et l'ordre des options de 
                 Difficulté
               </Label>
               <select
-                className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-xs shadow-xs focus:outline-none focus:ring-1 focus:ring-ring"
+                className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-xs shadow-xs focus-visible:outline-2 focus-visible:outline-ring"
                 onChange={(e) => setDifficulty(e.target.value as any)}
                 value={difficulty}
               >
@@ -207,7 +207,7 @@ ${shuffleQuestions ? "Mélangez l'ordre des questions et l'ordre des options de 
               </span>
               <input
                 checked={shuffleQuestions}
-                className="size-4 accent-amber-500"
+                className="size-4 accent-warning"
                 onChange={(e) => setShuffleQuestions(e.target.checked)}
                 type="checkbox"
               />
@@ -218,7 +218,7 @@ ${shuffleQuestions ? "Mélangez l'ordre des questions et l'ordre des options de 
               </span>
               <input
                 checked={showExplanations}
-                className="size-4 accent-amber-500"
+                className="size-4 accent-warning"
                 onChange={(e) => setShowExplanations(e.target.checked)}
                 type="checkbox"
               />
@@ -230,7 +230,7 @@ ${shuffleQuestions ? "Mélangez l'ordre des questions et l'ordre des options de 
               Annuler
             </Button>
             <Button
-              className="gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-xs"
+              className="gap-2 bg-warning text-warning-foreground shadow-xs hover:bg-warning/90"
               disabled={isGenerating}
               type="submit"
             >

@@ -55,7 +55,7 @@ export function AgentAudioToolResult({
       </div>
 
       <audio
-        className="h-10 w-full rounded-lg outline-hidden"
+        className="h-10 w-full rounded-lg focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
         controls
         src={output.audio_url}
       >

@@ -18,7 +18,7 @@
 
 import { clamp } from '../math.ts';
 import type { Vec2, Vec3 } from '../types.ts';
-import { BLACKOWL_HALF, CITY_HALF } from './districts.ts';
+import { BLACKOWL_HALF, CITY_HALF } from './district-meta.ts';
 
 export type TerrainSurfaceKind =
   | 'city'

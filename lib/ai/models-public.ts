@@ -1,9 +1,9 @@
-// Contrat public de `GET /api/models`.
+// Contrat minimisé de `GET /api/models`.
 //
-// La route est servie SANS authentification : son payload est lu par le chat,
-// l'Agent, les projets et les réglages. Il ne doit exposer que l'identité des
-// modèles, leurs capacités et leurs niveaux de réflexion — jamais une
-// tarification interne, une clé de fournisseur, ni un quota privé.
+// La route exige une session valide (protégée par `proxy.ts`) et alimente le
+// chat, l'Agent, les projets et les réglages. Son payload ne doit exposer que
+// l'identité des modèles, leurs capacités et leurs niveaux de réflexion —
+// jamais une tarification interne, une clé de fournisseur, ni un quota privé.
 //
 // Ce module isole la construction du payload pour que le contrat soit testable
 // sans lancer la route ni la base.

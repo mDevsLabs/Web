@@ -86,6 +86,9 @@ const sessionMessageSchema = z.object({
 export const buildPostRequestBodySchema = (tier?: string | null) =>
   z.object({
     agentId: z.string().uuid().nullable().optional(),
+    // Comparaison côte-à-côte (Lot I) : réutilise la route /api/chat existante.
+    compareRole: z.enum(["primary", "secondary"]).optional(),
+    compareSecondaryModel: z.string().min(1).max(200).optional(),
     customInstructions: buildCustomInstructionsSchema(tier),
     enabledTools: z.array(z.string()).optional().default([]),
     // Historique complet de la session en mode Fantôme : envoyé par le client à

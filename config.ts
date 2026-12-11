@@ -153,24 +153,60 @@ function normalizeIp(value: string | undefined): string | null {
   return null;
 }
 
+const DEFAULT_TRUSTED_PROXY_COUNT = 1;
+
 /**
- * Adresse cliente pour les limites de sécurité.
- *
- * Le proxy de bord du déploiement ajoute l'adresse qu'il observe en DERNIÈRE
- * position de X-Forwarded-For. Lire la première valeur revenait à lire une
- * valeur fournie par le client : elle changeait à chaque requête et
- * contournait tous les seaux. On ne retient donc que la dernière entrée
- * syntaxiquement valide, puis x-real-ip, sinon « unknown ».
+ * Lit `TRUSTED_PROXY_COUNT`. Toute valeur absente, non entière ou < 1 retombe
+ * sur 1 : une topologie illisible ne doit jamais élargir la confiance accordée
+ * à l'en-tête.
  */
-export function clientIp(c: any): string {
+export function resolveTrustedProxyCount(
+  raw: string | null | undefined = (globalThis as any).Deno?.env?.get?.(
+    "TRUSTED_PROXY_COUNT"
+  ) ??
+    (typeof process === "undefined"
+      ? undefined
+      : process.env?.TRUSTED_PROXY_COUNT)
+): number {
+  const parsed = Number.parseInt(String(raw ?? "").trim(), 10);
+  if (!Number.isSafeInteger(parsed) || parsed < 1) {
+    return DEFAULT_TRUSTED_PROXY_COUNT;
+  }
+  return parsed;
+}
+
+/**
+ * Adresse cliente fail-closed pour les limites de sécurité (contrat aligné sur
+ * `lib/net/client-ip.ts`).
+ *
+ * L'en-tête `x-forwarded-for` est rejeté en entier dès qu'une entrée n'est pas
+ * une IP valide ou que la chaîne est plus courte que `TRUSTED_PROXY_COUNT`,
+ * puis on retombe sur `x-real-ip` puis `"unknown"`. Sinon on extrait la k-ième
+ * IP en partant de la fin (`k = TRUSTED_PROXY_COUNT`).
+ */
+export function clientIp(
+  c: any,
+  trustedProxyCount: number = resolveTrustedProxyCount()
+): string {
+  const depth =
+    Number.isSafeInteger(trustedProxyCount) && trustedProxyCount >= 1
+      ? trustedProxyCount
+      : DEFAULT_TRUSTED_PROXY_COUNT;
   const forwarded = c.req.header("x-forwarded-for");
   if (forwarded) {
-    const parts = forwarded
-      .split(",")
-      .map((part: string) => normalizeIp(part))
-      .filter((value: string | null): value is string => Boolean(value));
-    if (parts.length > 0) {
-      return parts.at(-1) as string;
+    const parts = forwarded.split(",").map((part: string) => part.trim());
+    if (parts.length >= depth) {
+      const normalized = parts.map((part: string) => normalizeIp(part));
+      if (
+        normalized.every((value: string | null): value is string =>
+          Boolean(value)
+        )
+      ) {
+        const candidate = normalized.at(-depth);
+        if (candidate !== undefined) {
+          return candidate;
+        }
+      }
     }
   }
   return normalizeIp(c.req.header("x-real-ip")) || "unknown";
@@ -269,6 +305,45 @@ export function legacyIdentityMatchEnabled(): boolean {
 }
 
 /**
+ * Résout les variantes d'identifiant autorisées pour la lecture de compteurs
+ * historiques (`user_quota_boosts`, `weekly_speech_usage`,
+ * `mprojects_daily_image_usage`).
+ *
+ * Par défaut, seul l'identifiant canonique (`users.id`) est retenu ; l'e-mail
+ * et le pseudonyme ne sont ajoutés que si `CHAT_OWNER_LEGACY_MATCH=true`.
+ */
+export async function resolveReadOwnerIds(
+  sql: any,
+  userId: string | number | null | undefined
+): Promise<string[]> {
+  if (!userId) return [];
+  const ownerIds = new Set<string>([String(userId)]);
+  if (!sql || !legacyIdentityMatchEnabled()) {
+    return [...ownerIds];
+  }
+  try {
+    const identities = await sql`
+      SELECT id::text AS id, email, username
+      FROM users
+      WHERE id::text = ${userId}::text
+         OR email = ${userId}::text
+         OR username = ${userId}::text
+      ORDER BY (id::text = ${userId}::text) DESC
+      LIMIT 1
+    `;
+    const identity = identities[0];
+    if (identity) {
+      for (const value of [identity.id, identity.email, identity.username]) {
+        if (value) ownerIds.add(String(value));
+      }
+    }
+  } catch {
+    // Tolérant : l'identifiant canonique seul reste retenu.
+  }
+  return [...ownerIds];
+}
+
+/**
  * Calcule l'augmentation temporaire de quota active pour un utilisateur et un type de service.
  *
  * `user_id` est comparé à l'ID canonique (et à la cible globale `all`). Les
@@ -284,30 +359,13 @@ export async function getUserQuotaBoost(
 ): Promise<number> {
   if (!sql || !userId) return 0;
   try {
-    const ownerIds = new Set<string>([String(userId)]);
-    if (legacyIdentityMatchEnabled()) {
-      const identities = await sql`
-        SELECT id::text AS id, email, username
-        FROM users
-        WHERE id::text = ${userId}::text
-           OR email = ${userId}::text
-           OR username = ${userId}::text
-        ORDER BY (id::text = ${userId}::text) DESC
-        LIMIT 1
-      `;
-      const identity = identities[0];
-      if (identity) {
-        for (const value of [identity.id, identity.email, identity.username]) {
-          if (value) ownerIds.add(String(value));
-        }
-      }
-    }
+    const ownerIds = await resolveReadOwnerIds(sql, userId);
     const rows = await sql`
       SELECT COALESCE(SUM(boost_amount), 0) as total_boost
       FROM user_quota_boosts
       WHERE (
         user_id = 'all'
-        OR user_id = ANY(${[...ownerIds]}::text[])
+        OR user_id = ANY(${ownerIds}::text[])
       )
         AND quota_type = ${quotaType}
         AND is_active = TRUE

@@ -1,6 +1,12 @@
+import { Dialog as DialogPrimitive } from "radix-ui";
 import type React from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  Dialog,
+  DialogDescription,
+  DialogPortal,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   BACKGROUND_PRESETS,
   type BackgroundPreset,
@@ -77,8 +83,25 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
   onPublished,
   open,
 }) => {
+  const titleId = useId();
+  const descId = useId();
+  const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(
+    null
+  );
+
   // Navigation par onglets dans la fenêtre contextuelle
   const [activeTab, setActiveTab] = useState<TabId>("media");
+  const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
+  const stickerTabRefs = useRef<
+    Partial<Record<keyof typeof STICKER_CATEGORIES, HTMLButtonElement | null>>
+  >({});
+
+  useEffect(() => {
+    setPortalContainer(
+      (document.querySelector(".vibe-root") as HTMLElement | null) ??
+        document.body
+    );
+  }, []);
 
   // Médias
   const [choix, setChoix] = useState<Choix[]>([]);
@@ -155,15 +178,7 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
     };
   }, [open]);
 
-  // Fermeture par touche Escape
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  // Fermeture gérée nativement par Radix Dialog (Escape + piège à focus + retour focus).
 
   // Gestion des médias
   const selectionner = useCallback(
@@ -292,6 +307,26 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
   const terminerGlissement = useCallback(() => {
     glissementRef.current = null;
   }, []);
+
+  const deplacerStickerClavier = useCallback(
+    (index: number, dxPx: number, dyPx: number) => {
+      const rect = canevasRef.current?.getBoundingClientRect();
+      const stepX = rect?.width ? dxPx / rect.width : dxPx / 270;
+      const stepY = rect?.height ? dyPx / rect.height : dyPx / 480;
+      setStickers((liste) =>
+        liste.map((sticker, i) =>
+          i === index
+            ? {
+                ...sticker,
+                x: Math.min(0.95, Math.max(0.05, sticker.x + stepX)),
+                y: Math.min(0.95, Math.max(0.05, sticker.y + stepY)),
+              }
+            : sticker
+        )
+      );
+    },
+    []
+  );
 
   // ── Sondage ───────────────────────────────────────────────────────────────
   const majOption = useCallback((index: number, valeur: string) => {
@@ -435,47 +470,71 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
   const canvasBackground =
     choix.length === 0 || mediaContain ? presetFondActif.preview : "#000000";
 
-  return createPortal(
-    <div
-      className="vibe-story-composer-backdrop fixed inset-0 z-[85] flex items-center justify-center bg-black/80 backdrop-blur-md p-2 sm:p-4 md:p-6 overflow-y-auto"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div
-        className="vibe-story-composer-modal relative flex flex-col w-full max-w-4xl max-h-[94vh] sm:max-h-[90vh] bg-zinc-950 border border-white/10 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* ── En-tête contextuel ─────────────────────────────────────────── */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 bg-zinc-950/90 backdrop-blur-sm shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div
-              className="size-8 rounded-full bg-gradient-to-tr from-rose-500 via-pink-500 to-amber-500 flex items-center justify-center text-xs font-bold shadow-md shadow-rose-500/20"
-              style={{ color: "#ffffff" }}
-            >
-              ✦
-            </div>
-            <div>
-              <h2 className="text-sm font-bold text-white tracking-wide">
-                Nouvelle Story
-              </h2>
-              <p className="text-[11px] text-white/50">
-                Visible 24 heures par vos abonnés
-              </p>
-            </div>
-          </div>
+  const composerTabs = [
+    ["media", "Média"],
+    ["colors", "Couleurs"],
+    ["text", "Texte"],
+    ["stickers", "Stickers"],
+    ["filters", "Filtres"],
+    ["poll", "Sondage"],
+  ] as const;
 
-          <div className="flex items-center gap-2">
-            <button
-              aria-label="Fermer"
-              className="size-8 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition"
-              onClick={onClose}
-              type="button"
-            >
-              ✕
-            </button>
+  const stickerCatKeys = Object.keys(STICKER_CATEGORIES) as Array<
+    keyof typeof STICKER_CATEGORIES
+  >;
+
+  return (
+    <Dialog
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) onClose();
+      }}
+      open={open}
+    >
+      <DialogPortal container={portalContainer ?? undefined}>
+        <DialogPrimitive.Overlay className="vibe-story-composer-backdrop fixed inset-0 z-[1050] bg-black/80 backdrop-blur-md" />
+        <DialogPrimitive.Content
+          aria-describedby={descId}
+          aria-labelledby={titleId}
+          aria-modal="true"
+          className="vibe-story-composer-modal fixed left-1/2 top-1/2 z-[1051] flex w-[calc(100%-1rem)] max-w-4xl max-h-[94vh] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 shadow-2xl outline-none sm:w-[calc(100%-2rem)] sm:max-h-[90vh] sm:rounded-3xl"
+        >
+          {/* ── En-tête contextuel ─────────────────────────────────────────── */}
+          <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 bg-zinc-950/90 backdrop-blur-sm shrink-0">
+            <div className="flex items-center gap-2.5">
+              <div
+                aria-hidden="true"
+                className="size-8 rounded-full bg-gradient-to-tr from-rose-500 via-pink-500 to-amber-500 flex items-center justify-center text-xs font-bold shadow-md shadow-rose-500/20"
+                style={{ color: "#ffffff" }}
+              >
+                ✦
+              </div>
+              <div>
+                <DialogTitle
+                  className="text-sm font-bold text-white tracking-wide"
+                  id={titleId}
+                >
+                  Nouvelle Story
+                </DialogTitle>
+                <DialogDescription
+                  className="text-[11px] text-white/50"
+                  id={descId}
+                >
+                  Visible 24 heures par vos abonnés
+                </DialogDescription>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                aria-label="Fermer le compositeur de story"
+                className="flex size-11 items-center justify-center rounded-full text-white/70 hover:text-white hover:bg-white/10 transition"
+                onClick={onClose}
+                type="button"
+              >
+                ✕
+              </button>
+            </div>
           </div>
-        </div>
 
         {/* ── Corps: 2 colonnes sur tablette/desktop, empilé sur mobile ── */}
         <div className="grid grid-cols-1 md:grid-cols-12 flex-1 overflow-hidden min-h-0">
@@ -547,41 +606,75 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                 const estBadge = isBadgeSticker(sticker.emoji);
                 return (
                   <div
-                    className="absolute z-20 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none select-none active:cursor-grabbing group"
+                    className="absolute z-20 -translate-x-1/2 -translate-y-1/2 group"
                     key={`${sticker.emoji}-${index}`}
-                    onPointerCancel={terminerGlissement}
-                    onPointerDown={demarrerGlissement(index)}
-                    onPointerMove={deplacerSticker}
-                    onPointerUp={terminerGlissement}
                     style={{
                       left: `${sticker.x * 100}%`,
                       top: `${sticker.y * 100}%`,
                     }}
                   >
-                    {estBadge ? (
-                      <span className="vibe-story-badge shadow-xl">
-                        {sticker.emoji}
-                      </span>
-                    ) : (
-                      <span className="text-3xl sm:text-4xl drop-shadow-lg leading-none block">
-                        {sticker.emoji}
-                      </span>
-                    )}
                     <button
-                      aria-label="Supprimer sticker"
-                      className="absolute -right-2 -top-2 size-5 rounded-full text-[10px] font-bold flex items-center justify-center shadow-md opacity-90 hover:opacity-100 hover:scale-110 transition"
+                      aria-label={`Sticker ${sticker.emoji}. Utilisez les flèches pour déplacer (Maj pour grand pas)`}
+                      aria-roledescription="autocollant déplaçable"
+                      className="cursor-grab touch-none select-none rounded-lg border-0 bg-transparent p-0.5 active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                      onKeyDown={(e) => {
+                        const pxStep = e.shiftKey ? 10 : 1;
+                        if (e.key === "ArrowLeft") {
+                          e.preventDefault();
+                          deplacerStickerClavier(index, -pxStep, 0);
+                        } else if (e.key === "ArrowRight") {
+                          e.preventDefault();
+                          deplacerStickerClavier(index, pxStep, 0);
+                        } else if (e.key === "ArrowUp") {
+                          e.preventDefault();
+                          deplacerStickerClavier(index, 0, -pxStep);
+                        } else if (e.key === "ArrowDown") {
+                          e.preventDefault();
+                          deplacerStickerClavier(index, 0, pxStep);
+                        } else if (
+                          e.key === "Delete" ||
+                          e.key === "Backspace"
+                        ) {
+                          e.preventDefault();
+                          retirerSticker(index);
+                        }
+                      }}
+                      onPointerCancel={terminerGlissement}
+                      onPointerDown={demarrerGlissement(index)}
+                      onPointerMove={deplacerSticker}
+                      onPointerUp={terminerGlissement}
+                      type="button"
+                    >
+                      {estBadge ? (
+                        <span className="vibe-story-badge shadow-xl">
+                          {sticker.emoji}
+                        </span>
+                      ) : (
+                        <span className="text-3xl sm:text-4xl drop-shadow-lg leading-none block">
+                          {sticker.emoji}
+                        </span>
+                      )}
+                    </button>
+                    <button
+                      aria-label={`Supprimer le sticker ${sticker.emoji}`}
+                      className="absolute -right-5 -top-5 flex size-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-white"
                       onClick={(e) => {
                         e.stopPropagation();
                         retirerSticker(index);
                       }}
                       onPointerDown={(e) => e.stopPropagation()}
-                      style={{
-                        backgroundColor: "#ffffff",
-                        color: "#09090b",
-                      }}
                       type="button"
                     >
-                      ✕
+                      <span
+                        aria-hidden="true"
+                        className="flex size-5 items-center justify-center rounded-full text-[10px] font-bold shadow-md opacity-90 transition group-hover:opacity-100 group-hover:scale-110"
+                        style={{
+                          backgroundColor: "#ffffff",
+                          color: "#09090b",
+                        }}
+                      >
+                        ✕
+                      </span>
                     </button>
                   </div>
                 );
@@ -666,37 +759,69 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
           {/* ── Colonne Droite: Panneau d'outils (7 col / 12) ───────────── */}
           <div className="md:col-span-7 flex flex-col overflow-hidden bg-zinc-950">
             {/* Barre d'onglets ergonomique */}
-            <div className="flex border-b border-white/10 overflow-x-auto no-scrollbar shrink-0 bg-zinc-900/30">
-              {(
-                [
-                  ["media", "Média"],
-                  ["colors", "Couleurs"],
-                  ["text", "Texte"],
-                  ["stickers", "Stickers"],
-                  ["filters", "Filtres"],
-                  ["poll", "Sondage"],
-                ] as const
-              ).map(([tabKey, label]) => (
-                <button
-                  className={`px-3.5 py-2.5 text-xs font-semibold whitespace-nowrap transition border-b-2 ${
-                    activeTab === tabKey
-                      ? "border-rose-500 text-white bg-white/5"
-                      : "border-transparent text-white/60 hover:text-white hover:bg-white/5"
-                  }`}
-                  key={tabKey}
-                  onClick={() => {
-                    setActiveTab(tabKey);
-                    haptics.light();
-                  }}
-                  type="button"
-                >
-                  {label}
-                </button>
-              ))}
+            <div
+              aria-label="Outils de création de story"
+              className="flex border-b border-white/10 overflow-x-auto no-scrollbar shrink-0 bg-zinc-900/30"
+              role="tablist"
+            >
+              {composerTabs.map(([tabKey, label], tabIndex) => {
+                const isSelected = activeTab === tabKey;
+                return (
+                  <button
+                    aria-controls={`story-tabpanel-${tabKey}`}
+                    aria-selected={isSelected}
+                    className={`min-h-11 px-3.5 py-2.5 text-xs font-semibold whitespace-nowrap transition border-b-2 ${
+                      isSelected
+                        ? "border-rose-500 text-white bg-white/5"
+                        : "border-transparent text-white/60 hover:text-white hover:bg-white/5"
+                    }`}
+                    id={`story-tab-${tabKey}`}
+                    key={tabKey}
+                    onClick={() => {
+                      setActiveTab(tabKey);
+                      haptics.light();
+                    }}
+                    onKeyDown={(e) => {
+                      let nextIdx: number | null = null;
+                      if (e.key === "ArrowRight") {
+                        nextIdx = (tabIndex + 1) % composerTabs.length;
+                      } else if (e.key === "ArrowLeft") {
+                        nextIdx =
+                          (tabIndex - 1 + composerTabs.length) %
+                          composerTabs.length;
+                      } else if (e.key === "Home") {
+                        nextIdx = 0;
+                      } else if (e.key === "End") {
+                        nextIdx = composerTabs.length - 1;
+                      }
+                      if (nextIdx !== null) {
+                        e.preventDefault();
+                        const nextTab = composerTabs[nextIdx][0];
+                        setActiveTab(nextTab);
+                        haptics.light();
+                        tabRefs.current[nextTab]?.focus();
+                      }
+                    }}
+                    ref={(el) => {
+                      tabRefs.current[tabKey] = el;
+                    }}
+                    role="tab"
+                    tabIndex={isSelected ? 0 : -1}
+                    type="button"
+                  >
+                    {label}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Contenu de l'onglet actif */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+            <div
+              aria-labelledby={`story-tab-${activeTab}`}
+              className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4"
+              id={`story-tabpanel-${activeTab}`}
+              role="tabpanel"
+            >
               {/* ── Onglet 1: Média ─────────────────────────────────────── */}
               {activeTab === "media" ? (
                 <div className="space-y-4">
@@ -728,42 +853,54 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                       {choix.map((c, i) => (
                         <div
-                          className={`relative aspect-[9/16] overflow-hidden rounded-xl border-2 transition cursor-pointer ${
+                          className={`relative aspect-[9/16] overflow-hidden rounded-xl border-2 transition ${
                             indexMediaActif === i
                               ? "border-rose-500 ring-2 ring-rose-500/20"
                               : "border-white/10 hover:border-white/30"
                           }`}
                           key={c.objetUrl}
-                          onClick={() => setIndexMediaActif(i)}
                         >
-                          {c.type === "video" ? (
-                            <video
-                              className="h-full w-full object-cover"
-                              muted
-                              playsInline
-                              src={c.objetUrl}
-                            />
-                          ) : (
-                            <img
-                              alt=""
-                              className="h-full w-full object-cover"
-                              src={c.objetUrl}
-                            />
-                          )}
                           <button
-                            aria-label="Supprimer ce média"
-                            className="absolute right-1 top-1 size-5 rounded-full text-[10px] flex items-center justify-center transition"
+                            aria-label={`Sélectionner le média ${i + 1}`}
+                            aria-pressed={indexMediaActif === i}
+                            className="block h-full w-full cursor-pointer"
+                            onClick={() => setIndexMediaActif(i)}
+                            type="button"
+                          >
+                            {c.type === "video" ? (
+                              <video
+                                className="h-full w-full object-cover"
+                                muted
+                                playsInline
+                                src={c.objetUrl}
+                              />
+                            ) : (
+                              <img
+                                alt=""
+                                className="h-full w-full object-cover"
+                                src={c.objetUrl}
+                              />
+                            )}
+                          </button>
+                          <button
+                            aria-label={`Supprimer le média ${i + 1}`}
+                            className="absolute -right-2 -top-2 flex size-11 items-center justify-center rounded-full"
                             onClick={(e) => {
                               e.stopPropagation();
                               retirer(c.objetUrl);
                             }}
-                            style={{
-                              backgroundColor: "rgba(9, 9, 11, 0.78)",
-                              color: "#ffffff",
-                            }}
                             type="button"
                           >
-                            ✕
+                            <span
+                              aria-hidden="true"
+                              className="flex size-5 items-center justify-center rounded-full text-[10px]"
+                              style={{
+                                backgroundColor: "rgba(9, 9, 11, 0.78)",
+                                color: "#ffffff",
+                              }}
+                            >
+                              ✕
+                            </span>
                           </button>
                         </div>
                       ))}
@@ -867,7 +1004,8 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                       </span>
                     </div>
                     <textarea
-                      className="mt-1.5 w-full resize-none rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-rose-500 focus:outline-none transition"
+                      aria-label="Texte et légende de la story"
+                      className="mt-1.5 w-full resize-none rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-rose-500 focus-visible:ring-2 focus-visible:ring-rose-500/60 transition"
                       maxLength={500}
                       onChange={(e) => setLegende(e.target.value)}
                       placeholder="Écrivez votre message ou légende ici..."
@@ -1025,30 +1163,51 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                   </div>
 
                   {/* Sous-onglets de catégories */}
-                  <div className="flex gap-1 rounded-xl bg-white/5 p-1 border border-white/10">
-                    {(
-                      Object.keys(STICKER_CATEGORIES) as Array<
-                        keyof typeof STICKER_CATEGORIES
-                      >
-                    ).map((cat) => (
-                      <button
-                        className={`flex-1 py-1 rounded-lg text-[11px] font-medium transition ${
-                          stickerCategory === cat
-                            ? "bg-rose-500 shadow"
-                            : "text-white/60 hover:text-white"
-                        }`}
-                        key={cat}
-                        onClick={() => setStickerCategory(cat)}
-                        style={
-                          stickerCategory === cat
-                            ? { color: "#ffffff" }
-                            : undefined
-                        }
-                        type="button"
-                      >
-                        {STICKER_CATEGORIES[cat].label}
-                      </button>
-                    ))}
+                  <div
+                    aria-label="Catégories de stickers"
+                    className="flex gap-1 rounded-xl bg-white/5 p-1 border border-white/10"
+                    role="tablist"
+                  >
+                    {stickerCatKeys.map((cat, catIndex) => {
+                      const isCatActive = stickerCategory === cat;
+                      return (
+                        <button
+                          aria-selected={isCatActive}
+                          className={`min-h-11 flex-1 py-1 rounded-lg text-[11px] font-medium transition ${
+                            isCatActive
+                              ? "bg-rose-500 shadow"
+                              : "text-white/60 hover:text-white"
+                          }`}
+                          key={cat}
+                          onClick={() => setStickerCategory(cat)}
+                          onKeyDown={(e) => {
+                            let nextIdx: number | null = null;
+                            if (e.key === "ArrowRight") {
+                              nextIdx = (catIndex + 1) % stickerCatKeys.length;
+                            } else if (e.key === "ArrowLeft") {
+                              nextIdx =
+                                (catIndex - 1 + stickerCatKeys.length) %
+                                stickerCatKeys.length;
+                            }
+                            if (nextIdx !== null) {
+                              e.preventDefault();
+                              const nextCat = stickerCatKeys[nextIdx];
+                              setStickerCategory(nextCat);
+                              stickerTabRefs.current[nextCat]?.focus();
+                            }
+                          }}
+                          ref={(el) => {
+                            stickerTabRefs.current[cat] = el;
+                          }}
+                          role="tab"
+                          style={isCatActive ? { color: "#ffffff" } : undefined}
+                          tabIndex={isCatActive ? 0 : -1}
+                          type="button"
+                        >
+                          {STICKER_CATEGORIES[cat].label}
+                        </button>
+                      );
+                    })}
                   </div>
 
                   {/* Palette de stickers de la catégorie */}
@@ -1091,8 +1250,8 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                           >
                             <span>{st.emoji}</span>
                             <button
-                              aria-label="Retirer"
-                              className="text-white/50 hover:text-white text-[10px]"
+                              aria-label={`Retirer le sticker ${st.emoji}`}
+                              className="flex min-h-11 min-w-11 items-center justify-center text-white/50 hover:text-white text-xs"
                               onClick={() => retirerSticker(i)}
                               type="button"
                             >
@@ -1209,11 +1368,15 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                   {sondage.actif ? (
                     <div className="space-y-3 pt-1">
                       <div>
-                        <label className="text-[11px] font-medium text-white/70">
+                        <label
+                          className="text-[11px] font-medium text-white/70"
+                          htmlFor="story-poll-question"
+                        >
                           Question du sondage
                         </label>
                         <input
-                          className="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-rose-500 focus:outline-none"
+                          className="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-rose-500 focus-visible:ring-2 focus-visible:ring-rose-500/60"
+                          id="story-poll-question"
                           maxLength={120}
                           onChange={(e) =>
                             setSondage((actuel) => ({
@@ -1227,13 +1390,14 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                       </div>
 
                       <div className="space-y-2">
-                        <label className="text-[11px] font-medium text-white/70">
+                        <span className="block text-[11px] font-medium text-white/70">
                           Options de réponse (2 à 4)
-                        </label>
+                        </span>
                         {sondage.options.map((option, index) => (
                           <div className="flex items-center gap-2" key={index}>
                             <input
-                              className="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-rose-500 focus:outline-none"
+                              aria-label={`Option ${index + 1}`}
+                              className="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-rose-500 focus-visible:ring-2 focus-visible:ring-rose-500/60"
                               maxLength={60}
                               onChange={(e) => majOption(index, e.target.value)}
                               placeholder={`Option ${index + 1}`}
@@ -1241,8 +1405,8 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                             />
                             {sondage.options.length > 2 ? (
                               <button
-                                aria-label="Supprimer cette option"
-                                className="size-8 rounded-full border border-white/15 text-white/50 hover:text-white hover:bg-white/10 flex items-center justify-center text-xs shrink-0"
+                                aria-label={`Supprimer l'option ${index + 1}`}
+                                className="size-11 rounded-full border border-white/15 text-white/50 hover:text-white hover:bg-white/10 flex items-center justify-center text-xs shrink-0"
                                 onClick={() => retirerOption(index)}
                                 type="button"
                               >
@@ -1307,13 +1471,15 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
               </div>
 
               {erreur ? (
-                <p className="text-xs text-rose-400 font-medium">{erreur}</p>
+                <p className="text-xs text-rose-400 font-medium" role="alert">
+                  {erreur}
+                </p>
               ) : null}
             </div>
           </div>
         </div>
-      </div>
-    </div>,
-    document.querySelector(".vibe-root") || document.body
+        </DialogPrimitive.Content>
+      </DialogPortal>
+    </Dialog>
   );
 };

@@ -7,6 +7,7 @@ import { useCallback } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { AppMenuItems } from "@/components/common/app-menu-items";
+import { EconomyStatusPill } from "@/components/common/economy-status-pill";
 import { useOptionalAuth } from "@/components/site/auth-provider";
 import {
   DropdownMenu,
@@ -174,6 +175,8 @@ export function AppSwitcherMenu({
             applications.
           </div>
         )}
+
+        <EconomyStatusPill className="mx-1 mb-1.5 flex w-[calc(100%-0.5rem)] justify-start rounded-lg px-2.5 py-1.5" />
 
         {/*
           Les entrées sont rendues par le module partagé : l'ordre du menu

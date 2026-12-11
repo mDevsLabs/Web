@@ -11,6 +11,7 @@ import {
   registerInstaboxModelIds,
   resolveLiveInstaboxChatModels,
 } from "@/lib/ai/instabox-models";
+import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
 import { isPaidTier } from "@/lib/auth/plan";
 import { getMaiUser } from "@/lib/auth/session";
 import { getHttpSql } from "@/lib/db/queries/connection";
@@ -291,23 +292,34 @@ export async function fetchModelsForUser(params: {
 }): Promise<ChatModel[]> {
   try {
     const neonCatalog = await getCachedChatCatalog();
-    if (!neonCatalog) {
-      return FALLBACK_MODELS;
-    }
 
     let tier: string | null = null;
     if (params.userId?.trim()) {
       const sql = getHttpSql() as unknown as SqlClient;
-      const rows =
-        await sql`SELECT tier FROM users WHERE id::text = ${params.userId}::text OR email = ${params.userId}::text OR username = ${params.userId}::text LIMIT 1`.catch(
-          () => []
-        );
+      const legacy = legacyIdentityMatchEnabled();
+      const rows = (
+        legacy
+          ? await sql`
+              SELECT tier FROM users
+              WHERE id::text = ${params.userId}::text
+                 OR (email IS NOT NULL AND LOWER(email) = LOWER(${params.userId}::text))
+                 OR (username IS NOT NULL AND LOWER(username) = LOWER(${params.userId}::text))
+              ORDER BY (id::text = ${params.userId}::text) DESC, id
+              LIMIT 1`
+          : await sql`
+              SELECT tier FROM users
+              WHERE id::text = ${params.userId}::text
+              LIMIT 1`
+      ).catch(() => []);
       tier = typeof rows[0]?.tier === "string" ? rows[0].tier : null;
     }
 
-    return filterChatModelsByAccess(neonCatalog, isPaidTier(tier));
+    return filterChatModelsByAccess(
+      neonCatalog ?? FALLBACK_MODELS,
+      isPaidTier(tier)
+    );
   } catch (err) {
     console.error("Erreur fetchModelsForUser:", err);
-    return FALLBACK_MODELS;
+    return filterChatModelsByAccess(FALLBACK_MODELS, false);
   }
 }

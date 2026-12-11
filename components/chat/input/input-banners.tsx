@@ -100,7 +100,7 @@ export function EditingBanner({ onCancelEdit }: { onCancelEdit?: () => void }) {
 
 export function NoToolsWarning() {
   return (
-    <div className="mb-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center gap-2 text-[11.5px] text-amber-700 dark:text-amber-400">
+    <div className="mb-2 flex items-center gap-2 rounded-xl border border-warning/30 bg-warning/10 px-3 py-1.5 text-[11.5px] text-warning">
       <TriangleAlertIcon className="size-3.5 shrink-0" />
       <span>
         Ce modèle ne prend pas en charge les outils (tools). Les MCP,

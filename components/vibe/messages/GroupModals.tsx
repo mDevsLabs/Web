@@ -113,7 +113,7 @@ const MemberSearchBlock: React.FC<{
         <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
         <input
           autoFocus={autoFocus}
-          className="vibe-chat-search-input w-full p-2.5 pl-9 rounded-xl text-xs focus:outline-none"
+          className="vibe-chat-search-input w-full p-2.5 pl-9 rounded-xl text-xs focus-visible:ring-2 focus-visible:ring-zinc-400/60"
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder={placeholder}
           type="text"
@@ -209,7 +209,7 @@ export const CreateGroupModal: React.FC<{
         </div>
         <input
           autoFocus
-          className="vibe-chat-search-input w-full p-2.5 rounded-xl text-xs focus:outline-none"
+          className="vibe-chat-search-input w-full p-2.5 rounded-xl text-xs focus-visible:ring-2 focus-visible:ring-zinc-400/60"
           maxLength={50}
           onChange={(e) => onNameChange(e.target.value)}
           placeholder="Nom du groupe"

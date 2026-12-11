@@ -3,7 +3,7 @@ import "server-only";
 import { inArray } from "drizzle-orm";
 import { normalizeModelDisplayName } from "@/lib/ai/models";
 import { fetchUserModels } from "@/lib/ai/models.server";
-import { getDb } from "@/lib/db/queries";
+import * as queries from "@/lib/db/queries";
 import { getUserCloudFiles } from "@/lib/db/queries/storage";
 import { pluginInstallation } from "@/lib/db/schema";
 import { PLUGIN_MANIFEST_LIST } from "@/lib/plugins/core/catalog";
@@ -87,7 +87,13 @@ const modelSource: SourceResolver = {
 const pluginSource: SourceResolver = {
   key: "plugin",
   search: async (ctx, terms) => {
-    const database = getDb();
+    const hasDbUrl = Boolean(
+      process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+    );
+    const database =
+      hasDbUrl && typeof queries.getHttpDb === "function"
+        ? queries.getHttpDb()
+        : queries.getDb();
     const installed = await database
       .select({ pluginId: pluginInstallation.pluginId })
       .from(pluginInstallation)

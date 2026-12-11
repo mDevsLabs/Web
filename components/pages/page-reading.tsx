@@ -33,7 +33,7 @@ export function PageReading({
       attributes: {
         "aria-label": "Page en lecture",
         class:
-          "prose prose-neutral dark:prose-invert max-w-none focus:outline-none",
+          "prose prose-neutral dark:prose-invert max-w-none rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
       },
     },
     extensions: pageEditorExtensions(),

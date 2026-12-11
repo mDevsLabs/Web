@@ -145,6 +145,16 @@ function candidateBuiltinTeamRepoPaths(): string[] {
     candidates.push(path.join(resourcesPath, BUNDLED_BUILTIN_TEAM_REL_PATH));
     candidates.push(path.join(resourcesPath, "builtin-team", "agency-agents"));
   }
+  const moduleDir =
+    typeof import.meta.dirname === "string" ? import.meta.dirname : "";
+  if (moduleDir) {
+    candidates.push(
+      path.resolve(moduleDir, "..", BUNDLED_BUILTIN_TEAM_REL_PATH)
+    );
+    candidates.push(
+      path.resolve(moduleDir, "..", "..", BUNDLED_BUILTIN_TEAM_REL_PATH)
+    );
+  }
   candidates.push(path.resolve(process.cwd(), BUNDLED_BUILTIN_TEAM_REL_PATH));
   candidates.push(path.resolve(BUILTIN_TEAM_REPO_PATH));
   return [...new Set(candidates.map((candidate) => path.resolve(candidate)))];

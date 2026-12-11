@@ -1,6 +1,7 @@
 import { jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
+import { SESSION_TOKEN_MAX_LIFETIME_SECONDS } from "@/lib/auth/account-state";
 import { readMaiJwtSecret } from "@/lib/auth/jwt-secret";
 import { isMaiSessionRevoked, resolveMaiSession } from "@/lib/auth/session";
 import {
@@ -49,7 +50,15 @@ export async function verifyMaiSessionToken(
     ) {
       return null;
     }
-    if (typeof payload.exp !== "number" || payload.exp * 1000 <= Date.now()) {
+    // Borne inconditionnelle alignée sur `lib/auth/session.ts` : aucun jeton
+    // de plus de 7 jours ne peut être accepté côté Site même si sa signature
+    // correspond.
+    if (
+      typeof payload.iat !== "number" ||
+      typeof payload.exp !== "number" ||
+      payload.exp * 1000 <= Date.now() ||
+      payload.exp - payload.iat > SESSION_TOKEN_MAX_LIFETIME_SECONDS + 60
+    ) {
       return null;
     }
     const userId = typeof payload.sub === "string" ? payload.sub.trim() : "";

@@ -6,6 +6,11 @@ import {
   getMcpServerByTemplateId,
   getMcpServerSecrets,
 } from "@/lib/db/queries";
+import {
+  getMcpOAuthStatus,
+  isMcpOAuthTemplateSupported,
+  type McpOAuthConnectionStatus,
+} from "@/lib/mcp/oauth";
 import { getMcpTemplate } from "@/lib/mcp-templates/catalog";
 import McpDetailClient from "./mcp-detail-client";
 
@@ -18,17 +23,20 @@ export const metadata: Metadata = {
 // Page dédiée d'un modèle MCP (URL stable, serveur) : le même modèle
 // d'expérience que la page de détail des Plugins. Accessible en lien direct,
 // avec bouton retour fonctionnel. Aucun secret n'est lu ici : seul l'ÉTAT de
-// configuration (quel champ est renseigné) est calculé côté serveur.
+// configuration (quel champ est renseigné ou état OAuth) est calculé côté serveur.
 export default async function McpDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ templateId: string }>;
+  searchParams?: Promise<{ connected?: string; error?: string }>;
 }) {
-  const { templateId } = await params;
+  const [{ templateId }, resolvedSearch] = await Promise.all([
+    params,
+    searchParams ?? Promise.resolve({}),
+  ]);
   const nativePlugin: Record<string, string> = {
-    linear: "linear",
     notion: "notion",
-    sentry: "sentry",
     stripe: "stripe",
   };
   const pluginId = nativePlugin[templateId];
@@ -62,8 +70,11 @@ export default async function McpDetailPage({
   let enabled = false;
   let installedServerId: string | null = null;
   let configuredFields: string[] = [];
+  let oauthStatus: McpOAuthConnectionStatus | null = null;
   const installError: string | null =
-    manifest.activation === "requires_oauth_flow"
+    manifest.activation === "requires_oauth_flow" ||
+    (manifest.authType === "oauth2" &&
+      !isMcpOAuthTemplateSupported(manifest.id))
       ? "Cette intégration exige un flux OAuth interactif non encore pris en charge par mAI Web : l'installation est refusée côté serveur."
       : manifest.activation === "requires_vetted_stdio"
         ? "Cette intégration stdio attend un wrapper vérifié par l'infrastructure. L'exécution de la commande du modèle est bloquée par sécurité."
@@ -84,18 +95,33 @@ export default async function McpDetailPage({
         userId,
       }).catch(() => []);
       configuredFields = secrets.map((secret) => secret.key);
+      if (manifest.authType === "oauth2") {
+        oauthStatus = await getMcpOAuthStatus({
+          serverId: server.id,
+          userId,
+        }).catch(() => null);
+      }
     }
   }
+
+  const initialError =
+    typeof resolvedSearch.error === "string" && resolvedSearch.error.trim()
+      ? resolvedSearch.error.trim()
+      : null;
+  const initialConnected = resolvedSearch.connected === "1";
 
   return (
     <McpDetailClient
       configuredFields={configuredFields}
       enabled={enabled}
+      initialConnected={initialConnected}
+      initialError={initialError}
       installError={installError}
       installed={installed}
       installedServerId={installedServerId}
       locked={locked}
       manifest={manifest}
+      oauthStatus={oauthStatus}
     />
   );
 }

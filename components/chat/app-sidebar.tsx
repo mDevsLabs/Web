@@ -477,7 +477,7 @@ export function AppSidebar({
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button
-                    className="group-data-[collapsible=icon]:hidden flex items-center gap-1.5 cursor-pointer text-left focus:outline-hidden"
+                    className="group-data-[collapsible=icon]:hidden flex items-center gap-1.5 cursor-pointer rounded-md text-left"
                     title="Choisir l'application mAI"
                     type="button"
                   >
@@ -510,11 +510,11 @@ export function AppSidebar({
                   de recherche disparaît donc avec le reste de l'en-tête. */}
               <div className="group-data-[collapsible=icon]:hidden flex items-center">
                 <Button
-                  aria-label="Rechercher"
+                  aria-label="Rechercher dans mon compte"
                   className="text-sidebar-foreground/60 transition-colors duration-150 hover:text-sidebar-foreground"
                   onClick={handleOpenSearch}
                   size="icon-sm"
-                  title="Rechercher dans tout le compte"
+                  title="Rechercher dans mon compte"
                   variant="ghost"
                 >
                   <SearchIcon />
@@ -600,13 +600,13 @@ export function AppSidebar({
                   </SidebarMenuButton>
                 </SidebarMenuItem>
 
-                {/* 4. Search : mAI Search (moteur de recherche You.com & résumé IA) */}
+                {/* 4. Recherche web : mAI Search (moteur de recherche You.com & résumé IA) */}
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
                     className="h-8 rounded-lg text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
                     isActive={isSearchActive}
-                    tooltip="Search"
+                    tooltip="Recherche web (mAI Search)"
                   >
                     <Link
                       data-onboarding="nav-search"
@@ -614,7 +614,7 @@ export function AppSidebar({
                       onClick={handleNavClick}
                     >
                       <SearchIcon className="size-4" />
-                      <span>Search</span>
+                      <span>Recherche web</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

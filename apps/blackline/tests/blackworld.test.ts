@@ -6,9 +6,12 @@ import { buildingHeight, FLOOR_HEIGHT } from '../src/blackworld/buildings.ts';
 import { getBlackowlCity } from '../src/blackworld/city-generator.ts';
 import { HARBOR_BOUNDS } from '../src/blackworld/city-layout.ts';
 import { pickDialogueForNpc } from '../src/blackworld/dialogue-catalog.ts';
+import { BLACKOWL_ENTERABLE_COUNT, DISTRICT_SUMMARIES } from '../src/blackworld/district-meta.ts';
 import { BLACKOWL_SIZE, DISTRICT_IDS, DISTRICTS, PERIMETER_BIOME_IDS, districtAt, sampleAtmosphere } from '../src/blackworld/districts.ts';
+import { HOUSE_ROOM_IDS, PLAYER_HOUSE_LOT, HOUSE_ROOMS } from '../src/blackworld/player-house-layout.ts';
 import { evaluateNpcDecision } from '../src/blackworld/npc-disposition.ts';
 import {
+  applySoldierLod,
   createBlackworldNpcVisual,
   resolveNpcArchetype,
 } from '../src/blackworld/npc-visuals.ts';
@@ -55,6 +58,12 @@ test('Blackowl couvre 1 700 × 1 700 m avec Owl au centre et ses 10 secteurs dis
 test('Blackowl contient tous les types de bâtiments visitables (boutiques, cinéma, restos, bureaux, chantiers…)', () => {
   const city = getBlackowlCity();
   const enterables = city.buildings.filter((b) => b.enterable);
+  assert.equal(enterables.length, BLACKOWL_ENTERABLE_COUNT);
+  assert.deepEqual(HOUSE_ROOM_IDS, HOUSE_ROOMS.map((r) => r.id));
+  for (const id of DISTRICT_IDS) {
+    assert.equal(DISTRICT_SUMMARIES[id].name, DISTRICTS[id].name);
+    assert.equal(DISTRICT_SUMMARIES[id].accentHex, DISTRICTS[id].accentHex);
+  }
   assert.ok(enterables.length >= 40, `seulement ${enterables.length} bâtiments visitables`);
   const archetypes = new Set<BuildingArchetype>(enterables.map((b) => b.archetype));
   for (const required of [
@@ -401,6 +410,10 @@ test('Anatomie humaine 3D détaillée (< 44 maillages en proche, LOD léger au l
   for (const role of roles) {
     for (const d of ['owl', 'apex_chantier', 'braise'] as const) {
       const v = createBlackworldNpcVisual(role, d, 7, WEAPONS[0]);
+      // Instanciation paresseuse par niveau : seul `full` est initialement attaché à la racine.
+      assert.equal(v.root.children.length, 1);
+      assert.equal(v.mid, undefined);
+      assert.equal(v.far, undefined);
       let totalMeshes = 0;
       let headMeshes = 0;
       let midMeshes = 0;
@@ -411,9 +424,15 @@ test('Anatomie humaine 3D détaillée (< 44 maillages en proche, LOD léger au l
       v.head.traverse((o) => {
         if (o instanceof T.Mesh) headMeshes++;
       });
+      applySoldierLod(v, 'mid');
+      assert.equal(v.root.children.length, 1);
+      assert.equal(v.mid?.parent, v.root);
       v.mid?.traverse((o) => {
         if (o instanceof T.Mesh) midMeshes++;
       });
+      applySoldierLod(v, 'far');
+      assert.equal(v.root.children.length, 1);
+      assert.equal(v.far?.parent, v.root);
       v.far?.traverse((o) => {
         if (o instanceof T.Mesh) farMeshes++;
       });

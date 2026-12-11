@@ -60,7 +60,7 @@ export const RenameConversationModal: React.FC<{
         <h3 className="text-sm font-bold">Renommer la conversation</h3>
         <input
           autoFocus
-          className="vibe-chat-search-input w-full p-2.5 rounded-xl text-xs focus:outline-none"
+          className="vibe-chat-search-input w-full p-2.5 rounded-xl text-xs focus-visible:ring-2 focus-visible:ring-zinc-400/60"
           maxLength={50}
           onChange={(e) => setValue(e.target.value)}
           placeholder={fallbackName}

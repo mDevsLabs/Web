@@ -9,11 +9,13 @@ import { GET as getSpeechModels } from "./speech/route";
 // Agent (niveaux de réflexion, accès par forfait, limites de fichiers).
 // Supporte également le filtrage ?type=image et ?type=audio pour compatibilité.
 //
-// CONTRAT PUBLIC : la route n'exige aucune authentification. Le payload est
-// limité à `capabilities`, `entries` et `models` (voir
+// CONTRAT AUTHENTIFIÉ ET MINIMISÉ : la route est protégée par `proxy.ts`
+// (cohérent avec `?type=image` qui exige aussi une session). Le payload reste
+// strictement limité à `capabilities`, `entries` et `models` (voir
 // `lib/ai/models-public.ts`) ; aucun tarif interne, secret de fournisseur ou
 // quota privé ne doit y apparaître. Le test
-// `tests/unit/models-public-contract.test.ts` verrouille cette liste.
+// `tests/unit/models-public-contract.test.ts` verrouille ce contrat et le
+// maintien hors de `estRouteApiAutonome`.
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const type = searchParams.get("type")?.toLowerCase()?.trim();

@@ -1,3 +1,4 @@
+import '../styles/phone.css';
 import {
   Badge,
   Button,
@@ -1050,7 +1051,7 @@ export function PhoneAppShell({
                                 // M-51 : delta borné, jamais un solde absolu.
                                 // Le serveur plafonne et crédite au plus une
                                 // fois par jour ; c'est lui qui débite.
-                                const state = await claimPassTierOnServer(t.tier, wallet(ui.profile));
+                                const state = await claimPassTierOnServer(t.tier);
                                 const applied = applyPassClaimToProfile(ui.profile, state);
                                 if (applied.armorBonus && ui.game) {
                                   ui.game.player.armor = Math.min(100, (ui.game.player.armor ?? 0) + applied.armorBonus);
@@ -1671,7 +1672,7 @@ export function PhoneAppShell({
                     data-pset-str="renderResolution"
                     aria-label="Résolution de rendu"
                     value={s.renderResolution ?? 'auto'}
-                    options={(['auto', 'native', '1080p', '1440p', '4k', '8k'] as const).map((r) => ({
+                    options={(ui.mobile ? (['auto', 'native', '1080p', '1440p'] as const) : (['auto', 'native', '1080p', '1440p', '4k', '8k'] as const)).map((r) => ({
                       value: r,
                       label: r.toUpperCase(),
                     }))}
@@ -1680,6 +1681,23 @@ export function PhoneAppShell({
                     }
                   />
                 </div>
+                {!ui.mobile && (
+                  <div className="bw-pset-row">
+                    <span>Occlusion ambiante (Ultra)</span>
+                    <Select
+                      data-pset-str="gtaoQuality"
+                      aria-label="Occlusion ambiante (Ultra)"
+                      value={s.gtaoQuality ?? 'half'}
+                      options={[
+                        { value: 'half', label: 'Demi-réso (rapide)' },
+                        { value: 'full', label: 'Pleine réso' },
+                      ]}
+                      onChange={(e) =>
+                        applySettingsPatch({ gtaoQuality: e.target.value as Settings['gtaoQuality'] })
+                      }
+                    />
+                  </div>
+                )}
                 <RangeSlider
                   label={`Champ de vision FOV (${s.fov}°)`}
                   min={65}

@@ -177,7 +177,7 @@ export const MCP_TEMPLATES: McpTemplateDefinition[] = [
   },
   {
     manifest: {
-      activation: "requires_oauth_flow",
+      activation: "ready",
       author: "mAI",
       authType: "oauth2",
       category: "collab",
@@ -193,13 +193,13 @@ export const MCP_TEMPLATES: McpTemplateDefinition[] = [
       requireApproval: "write_only",
       setupInstructions: [
         "1. Linear expose un serveur MCP distant authentifié (https://mcp.linear.app/mcp), documenté sur https://linear.app/docs/mcp.",
-        "2. L'accès requiert l'authentification OAuth côté client Linear : le flux interactif n'est pas encore pris en charge par mAI Web, l'installation est donc refusée.",
-        "3. Aucun token personnel n'est demandé ici : ne collez jamais une clé API Linear dans un champ non vérifié.",
+        "2. Cliquez sur « Connecter avec OAuth 2.0 » pour autoriser mAI Web via le flux OAuth 2.0 + PKCE officiel (aucun identifiant client à saisir).",
+        "3. Vos jetons OAuth (accès et rafraîchissement) sont chiffrés côté serveur avec AES-256-GCM et peuvent être révoqués à tout moment.",
       ],
       tags: ["Linear", "Projets", "Tickets"],
       transport: "http",
       url: "https://mcp.linear.app/mcp",
-      verifiedAt: "2026-09-14",
+      verifiedAt: "2026-12-10",
     },
   },
   {
@@ -244,7 +244,7 @@ export const MCP_TEMPLATES: McpTemplateDefinition[] = [
   },
   {
     manifest: {
-      activation: "requires_oauth_flow",
+      activation: "ready",
       author: "mAI",
       authType: "oauth2",
       category: "devtools",
@@ -259,14 +259,14 @@ export const MCP_TEMPLATES: McpTemplateDefinition[] = [
       readOnly: true,
       requireApproval: "always_allow",
       setupInstructions: [
-        "1. Sentry héberge son serveur MCP sur https://mcp.sentry.dev/mcp (OAuth 2.0 uniquement).",
-        "2. Ce point d'accès n'accepte pas d'authentification par token personnel : l'installation est donc refusée tant que le flux OAuth interactif n'est pas disponible dans mAI Web.",
-        "3. Pour un usage local, l'équipe Sentry documente aussi une exécution via son CLI (voir la documentation officielle).",
+        "1. Sentry héberge son serveur MCP sur https://mcp.sentry.dev/mcp (OAuth 2.0 + PKCE).",
+        "2. Cliquez sur « Connecter avec OAuth 2.0 » pour autoriser l'accès en lecture depuis votre compte Sentry (aucun token ni CLIENT_ID manuel requis).",
+        "3. Vous pouvez rafraîchir automatiquement la session ou révoquer l'autorisation à tout moment depuis cette fiche.",
       ],
       tags: ["Sentry", "Erreurs", "Monitoring"],
       transport: "http",
       url: "https://mcp.sentry.dev/mcp",
-      verifiedAt: "2026-09-14",
+      verifiedAt: "2026-12-10",
     },
   },
   {

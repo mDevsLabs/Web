@@ -15,7 +15,14 @@ import {
   userPlugin,
   userPluginSecret,
 } from "@/lib/db/schema";
-import { decrypt, encrypt, isEncryptionConfigured } from "@/lib/mcp/encryption";
+import {
+  decryptWithLegacyContextInfo,
+  encrypt,
+  isEncryptionConfigured,
+  needsReencrypt,
+  pluginSecretContext,
+} from "@/lib/mcp/encryption";
+import { redactMcpError } from "@/lib/mcp/redaction";
 import { persistInlineMcpSecrets } from "@/lib/mcp/secrets-write";
 import { safeFetchText } from "@/lib/web/safe-fetch";
 import { validateAndResolveUrl } from "@/lib/web/ssrf";
@@ -413,17 +420,22 @@ async function upsertPluginSecret(params: {
 }) {
   await requireVault(true);
   const database = await getDb();
+  const context = pluginSecretContext({
+    pluginId: params.pluginId,
+    userId: params.userId,
+  });
+  const encryptedValue = encrypt(params.value, context);
   await database
     .insert(userPluginSecret)
     .values({
-      encryptedValue: encrypt(params.value),
+      encryptedValue,
       key: params.key,
       kind: params.kind,
       pluginId: params.pluginId,
       userId: params.userId,
     })
     .onConflictDoUpdate({
-      set: { encryptedValue: encrypt(params.value) },
+      set: { encryptedValue },
       target: [
         userPluginSecret.pluginId,
         userPluginSecret.kind,
@@ -620,8 +632,43 @@ export async function readPluginSecret(params: {
   if (!row) {
     return null;
   }
-  const value = decrypt(row.encryptedValue);
-  return value || null;
+  const context = pluginSecretContext({
+    pluginId: params.pluginId,
+    userId: params.userId,
+  });
+  const { plain, usedFallbackContext } = decryptWithLegacyContextInfo(
+    row.encryptedValue,
+    context
+  );
+  if (!plain) {
+    return null;
+  }
+  // Migration douce best-effort vers l'AAD contextuel `plugin:<id>:<userId>`
+  if (
+    (usedFallbackContext || needsReencrypt(row.encryptedValue)) &&
+    isEncryptionConfigured()
+  ) {
+    const upgraded = encrypt(plain, context);
+    try {
+      await database
+        .update(userPluginSecret)
+        .set({ encryptedValue: upgraded })
+        .where(
+          and(
+            eq(userPluginSecret.pluginId, params.pluginId),
+            eq(userPluginSecret.userId, params.userId),
+            eq(userPluginSecret.key, params.key),
+            eq(userPluginSecret.encryptedValue, row.encryptedValue)
+          )
+        );
+    } catch (error) {
+      console.error(
+        "[user-plugins] Ré-encodage contextuel du secret impossible :",
+        redactMcpError(error)
+      );
+    }
+  }
+  return plain;
 }
 
 export async function storeOauthAccessToken(params: {

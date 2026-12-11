@@ -10,10 +10,12 @@ import {
   OAuthRedirectConfigError,
   STATE_COOKIE_MAX_AGE_S,
   STATE_TTL_MS,
+  sealNonceCookie,
   sealState,
   stateCookieName,
 } from "@/lib/plugins/core/oauth-state";
 import { getUserPlugin } from "@/lib/plugins/core/user-plugin-store";
+import { origineConfiance } from "@/lib/security/origine-confiance";
 
 const PROVIDER_KEY = "userplugin";
 
@@ -21,6 +23,14 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  // Route GET déclenchant une mutation d'état (cookie nonce OAuth + redirection) :
+  // on exige `origineConfiance` pour bloquer le déclenchement cross-site / same-site.
+  if (!origineConfiance(request)) {
+    return errorResponse("access_denied", {
+      message: "Origine de la requête non autorisée.",
+      status: 403,
+    });
+  }
   const auth = await requireUser();
   if (!auth) {
     return errorResponse("auth_required", {
@@ -111,7 +121,12 @@ export async function GET(
     path: `${base}/api/user-plugins`,
     sameSite: "lax",
     secure: isProductionEnvironment,
-    value: nonce,
+    value: sealNonceCookie({
+      nonce,
+      pluginId: id,
+      provider: PROVIDER_KEY,
+      userId: auth.userId,
+    }),
   });
   return response;
 }

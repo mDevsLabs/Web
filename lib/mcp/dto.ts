@@ -151,6 +151,13 @@ export function extractMcpSecretKeys(
  * rester modifiable dans l'interface.
  */
 export function redactArgument(argument: string): string {
+  const maskedRef = argument.replace(
+    /\$\{secret:arg:[A-Za-z0-9_-]+\}/g,
+    "***"
+  );
+  if (maskedRef !== argument) {
+    return maskedRef;
+  }
   const eq = argument.indexOf("=");
   if (eq > 0) {
     const name = argument.slice(0, eq);
@@ -222,6 +229,30 @@ export function sanitizeUrlForClient(
   return redactMcpText(parsed.toString(), 4000);
 }
 
+function redactArgumentsList(args: string[]): string[] {
+  const result: string[] = [];
+  for (let i = 0; i < args.length; i += 1) {
+    const raw = args[i] ?? "";
+    const bare = raw.replace(/^-+/, "");
+    if (
+      raw.startsWith("-") &&
+      !raw.includes("=") &&
+      (isMcpSecretKey(bare) ||
+        isMcpSecretKey(bare.replace(/-/g, "_")) ||
+        /^header$/i.test(bare) ||
+        /^bearer$/i.test(bare)) &&
+      i + 1 < args.length
+    ) {
+      result.push(redactArgument(raw));
+      result.push("***");
+      i += 1;
+      continue;
+    }
+    result.push(redactArgument(raw));
+  }
+  return result;
+}
+
 /** Convertit une ligne `McpServer` en DTO sans secret. */
 export function toMcpServerDto(
   row: unknown,
@@ -238,7 +269,7 @@ export function toMcpServerDto(
   const overrides = redactMcpValue(asRecord(record.toolOverrides));
 
   return {
-    args: args.map(redactArgument),
+    args: redactArgumentsList(args),
     authConfig: {},
     authType: safeString(record.authType, "none") || "none",
     avgLatencyMs: finiteNumber(record.avgLatencyMs, 0),

@@ -38,6 +38,10 @@ export function bindMenu(this:UI){
     const bwDeploy=this.app.querySelector<HTMLButtonElement>('#bw-deploy');
     if(bwDeploy){
       bwDeploy.disabled=!this.engineReady;
+      const warmBw=()=>this.game?.preloadBlackWorld?.();
+      bwDeploy.addEventListener('pointerenter',warmBw,{once:true});
+      bwDeploy.addEventListener('focus',warmBw,{once:true});
+      bwDeploy.addEventListener('pointerdown',warmBw,{once:true});
       bwDeploy.onclick=()=>{
         if(!this.engineReady)return;
         if(!this.game){this.notice('Le moteur 3D n’est pas disponible. Activez WebGL et rechargez.');return;}
@@ -46,7 +50,15 @@ export function bindMenu(this:UI){
         this.killRows=[];
         this.game.stamina=100;
         this.game.bwBalance=wallet(this.profile);
-        this.game.startBlackWorld(this.profile,this.profile.blackworld);
+        bwDeploy.disabled=true;
+        bwDeploy.textContent='CHARGEMENT BLACKOWL…';
+        void this.game.startBlackWorld(this.profile,this.profile.blackworld,(label,pct)=>{
+          if(this.app.contains(bwDeploy))bwDeploy.textContent=`${label.toUpperCase()} (${Math.round(pct*100)}%)`;
+        }).catch((err)=>{
+          console.error('Impossible de charger Blackowl', err);
+          if(this.app.contains(bwDeploy)){bwDeploy.disabled=false;bwDeploy.textContent='JOUER À BLACKWORLD';}
+          this.notice('Impossible de charger Blackowl.');
+        });
       };
     }
 

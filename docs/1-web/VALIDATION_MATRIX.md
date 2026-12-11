@@ -8,6 +8,7 @@ workflow Vercel. Chaque ligne indique où le comportement est vérifié
 ## Légende
 
 - **Unitaire** : test Vitest (`pnpm test:unit`) — aucun réseau, aucune base réelle.
+- **Intégration PostgreSQL** : `pnpm test:integration` (`vitest.integration.config.ts`) — instance PostgreSQL locale ou conteneur CI éphémère (`PG_IT_DATABASE_URL`, budget borné 120 s/test, job CI 10 min, zéro coût Neon prod).
 - **Typecheck** : `pnpm typecheck` (tsc --noEmit).
 - **Lint** : `pnpm check` (Ultracite/Biome) — hors diagnostics préexistants.
 - **Build** : `pnpm build` (Next).
@@ -95,6 +96,7 @@ workflow Vercel. Chaque ligne indique où le comportement est vérifié
 pnpm check          # Ultracite/Biome : lint + format de tout le dépôt
 pnpm typecheck      # tsc --noEmit — Ne voit PAS les modules backend (hors tsconfig)
 pnpm test:unit      # Vitest : logique pure et garde-fous, sans réseau ni base
+pnpm test:integration # Vitest : intégration PostgreSQL éphémère (PG_IT_DATABASE_URL requis, max 120 s/test)
 pnpm plugins:gen    # régénération des catalogues de plugins dérivés
 pnpm plugins:check  # validation des catalogues de plugins générés
 pnpm build          # Next build (équivalent reproductible du build Vercel)

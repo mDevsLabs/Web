@@ -15,22 +15,22 @@
 -- Idempotente: sûre à rejouer sur une base déjà migrée.
 
 --> statement-breakpoint
-ALTER TABLE "mprojects_api_keys" ADD COLUMN IF NOT EXISTS "key_prefix" text;
+DO $$
+BEGIN
+  IF to_regclass('public."mprojects_api_keys"') IS NOT NULL THEN
+    ALTER TABLE "mprojects_api_keys" ADD COLUMN IF NOT EXISTS "key_prefix" text;
+    ALTER TABLE "mprojects_api_keys" ADD COLUMN IF NOT EXISTS "key_last4" text;
+    CREATE INDEX IF NOT EXISTS "mprojects_api_keys_key_prefix_idx" ON "mprojects_api_keys" ("key_prefix");
 
---> statement-breakpoint
-ALTER TABLE "mprojects_api_keys" ADD COLUMN IF NOT EXISTS "key_last4" text;
-
---> statement-breakpoint
-CREATE INDEX IF NOT EXISTS "mprojects_api_keys_key_prefix_idx" ON "mprojects_api_keys" ("key_prefix");
-
---> statement-breakpoint
--- Backfill des lignes historiques dont le secret est encore en clair. Aucune
--- empreinte n'est calculée ici (pgcrypto n'est pas garanti) : seule la partie
--- publique est dérivée, et uniquement pour les formats `mai-<tier>-XXXXX-…`.
-UPDATE "mprojects_api_keys"
-SET
-  "key_prefix" = substring("api_key" from '^(mai-(?:free|plus|pro|max)-[A-Za-z0-9]{5})'),
-  "key_last4" = right("api_key", 4)
-WHERE "key_prefix" IS NULL
-  AND "api_key" ~ '^mai-(free|plus|pro|max)-[A-Za-z0-9]{5}-'
-  AND "api_key" !~ '^[a-f0-9]{64}$';
+    -- Backfill des lignes historiques dont le secret est encore en clair. Aucune
+    -- empreinte n'est calculée ici (pgcrypto n'est pas garanti) : seule la partie
+    -- publique est dérivée, et uniquement pour les formats `mai-<tier>-XXXXX-…`.
+    UPDATE "mprojects_api_keys"
+    SET
+      "key_prefix" = substring("api_key" from '^(mai-(?:free|plus|pro|max)-[A-Za-z0-9]{5})'),
+      "key_last4" = right("api_key", 4)
+    WHERE "key_prefix" IS NULL
+      AND "api_key" ~ '^mai-(free|plus|pro|max)-[A-Za-z0-9]{5}-'
+      AND "api_key" !~ '^[a-f0-9]{64}$';
+  END IF;
+END $$;

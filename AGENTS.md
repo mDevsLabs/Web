@@ -27,7 +27,7 @@ Le projet est en transition finale pour le décommissionnement complet de Val To
 | Authentification | Neon natif (codes OTP `verification_codes`, sessions, blacklist) | `lib/auth/verification.ts`, `lib/auth/server-auth.ts` |
 | Ordonnanceur CRON | **Aucun ordonnanceur automatique** (planificateur `cron-master.yml` supprimé) ; ticks déclenchés manuellement | `scripts/cron/`, `lib/cron/` |
 | Modèles d'IA & LLMs | Fournisseurs directs (OpenRouter GPT, Comet API) | `lib/ai/models.ts`, `models.ts` |
-| Usage & Quotas | Moteur d'usage en % par forfait (Free: 100, Plus: 200, Pro: 400, Max: 1 000) | `lib/plans/usage-engine.ts` |
+| Usage & Quotas | Quotas hebdomadaires en jetons (`weekly_usage.tokens_used`, `TIER_LIMITS.*.chatWeeklyTokens`, `resolveBillableTotal`) ; utilitaire d'affichage en % (`usage-engine.ts`) | `lib/plans/tier-limits.ts`, `lib/plans/usage-engine.ts` |
 | Backend Val Town (legacy) | En décommissionnement — 64 modules racine | Déployé sur `https://mai.val.run` (transition) |
 
 Conséquences pratiques:
@@ -35,7 +35,7 @@ Conséquences pratiques:
 - **Persistance directe sur Neon** : Toutes les écritures et lectures critiques (utilisateurs, OTP, messages, fils de discussion, projets) s'exécutent directement sur PostgreSQL Neon via Drizzle avec transactions sécurisées.
 - **Modèles mAI-2.5** : Les alias souverains `mai-2.5-opal`, `mai-2.5-apex` et `mai-2.5-omni` sont routés vers les backends OpenRouter GPT (`openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-luna`) avec le prompt d'identité souverain injecté via `mai-identity.ts`.
 - **Ordonnancement des 5 ticks cron** (`/api/cron/agent`, `/api/cron/planning`, `/api/cron/vibe`, `/api/cron/notifications`, `/api/cron/quizzly`) : **aucun ordonnanceur automatique périodique n'est actif**. Le planificateur GitHub Actions `cron-master.yml`, `vercel.json` `crons` et les ticks paresseux (`lib/cron/lazy.ts`, `/api/cron/daily`) ont été supprimés. L'ordonnancement de production est **événementiel via Upstash QStash** (`lib/cron/schedule.ts`, activé par `CRON_EVENT_DRIVEN=on`) lors de la création ou du réordonnancement de tâches `/api/planning` et `/api/agent/schedules`, ou déclenché à la demande via `scripts/cron/run-tick.mjs`. **Raison CU** : à 10–15 min, un ping périodique réveillait le compute 96–144×/j ; l'offre gratuite Neon (100 CU-hours/mois, 0,25 CU, auto-suspend 5 min) ne tient pas ce rythme. Le val Val Town `cron.ts` doit être **désactivé**.
-- **Remplacement des tokens par un usage en %** : Le comptage brut de tokens par message est remplacé par une jauge en pourcentage par forfait avec réinitialisation le lundi à 00:00 UTC. Le blocage de quota de requêtes publiques mAI est levé.
+- **Comptabilisation et enforcement des quotas hebdomadaires** : L'enforcement serveur des quotas (Chat, Agent, Planning, Traduction, Titres) repose exclusivement sur les jetons hebdomadaires (`weekly_usage.tokens_used` comparé à `TIER_LIMITS[tier].chatWeeklyTokens`, incluant les jetons de reasoning via `resolveBillableTotal`). Le module `lib/plans/usage-engine.ts` fournit uniquement un utilitaire d'affichage en pourcentage pour l'interface et n'est pas utilisé comme barrière de quota. Le blocage de quota de requêtes publiques mAI est levé.
 - Le détail du backend est documenté dans **`docs/1-web/BACKEND_API.md`** (les 64
   fichiers du graphe d'imports transitif de `main.ts`).
 - Le détail de l'Agent est dans **`docs/1-web/AGENT_ENGINE.md`**.
@@ -653,13 +653,7 @@ prolonge la fenêtre d'activité d'au moins 5 minutes :
 4. **CRON événementiels** : aucun CRON périodique (ni Val Town `cron.ts`, ni lazy ticks).
    Les tâches planifiées réveillent l'app uniquement à leur échéance exacte via
    QStash (`lib/cron/schedule.ts`, `CRON_EVENT_DRIVEN=on`).
-5. **Sessions JWT + Redis & caches publics** : `getMaiUser()` / `resolveSessionIdentity()`
-   valident les JWT HS256 localement avec liste de révocation Redis (`auth:revoked:*`),
-   sans interroger Neon sur les lectures ordinaires ; `getMaiUserStrict()` /
-   `requireSensitiveUser()` restent stricts pour les mutations sensibles et la
-   génération IA. Les catalogues publics (`models`, `changelog`, `plugins`)
-   utilisent `"use cache"` (`cacheLife("hours")`, `cacheTag`) avec invalidation via
-   `POST /api/admin/cache/revalidate`.
+5. **Sessions JWT + Redis & caches publics** : `getMaiUser()` / `resolveSessionIdentity()` valident les JWT HS256 localement et vérifient la révocation (`auth:revoked:*`) ainsi que l'état du compte (`auth:account-state:*`, `blocked` + `tokenVersion`) dans Redis avec un **cache mémoire local de 60 s (`ACCOUNT_STATE_TTL_MS = 60_000`)**, sans interroger Neon sur les lectures ordinaires tant que Redis répond (et en maintenant les lectures en ligne lors d'une micro-coupure Neon si l'état est en Redis). Les mutations de compte (`bumpAccountTokenVersion`, connexion, inscription, blocage) publient immédiatement le nouvel état dans Redis. `getMaiUserStrict()` / `requireSensitiveUser()` (et les misses/indisponibilités Redis via `getHttpSql()`) restent stricts et interrogent Neon. Les catalogues publics (`models`, `changelog`, `plugins`) utilisent `"use cache"` (`cacheLife("hours")`, `cacheTag`) avec invalidation via `POST /api/admin/cache/revalidate`.
 
 ## 11. Invariants d'infrastructure
 

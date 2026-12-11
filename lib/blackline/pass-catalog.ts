@@ -16,18 +16,6 @@ export const PASS_TIER_COST_BW = 150;
 /** Prime BW du dernier palier, en plus de son véhicule. */
 export const PASS_FINAL_TIER_BONUS_BW = 500;
 
-/**
- * Plafond du DELTA de BW qu'un claim peut créditer (M-51).
- *
- * Le jeu gagne ses BW localement (progression solo par décision produit) ;
- * le claim est le seul point de rencontre avec le serveur. Le client ne
- * transmet plus un solde ABSOLU (un `walletBw: 1_000_000` créditait le compte
- * entier), mais un delta de BW gagné, que le serveur plafonne. Le solde
- * `BlackworldWallet` reste modifié exclusivement par le serveur, dans la
- * transaction de claim : crédit borné, débit atomique, récompense.
- */
-export const PASS_WALLET_MAX_DELTA_BW = 2000;
-
 export type BlackworldPassRewardKind =
   | "bw"
   | "xp"

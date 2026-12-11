@@ -41,6 +41,9 @@ export function SearchHomeLanding({
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground">
             mAI <span className="text-primary">Search</span>
           </h1>
+          <span className="rounded-full border border-border/60 bg-muted/60 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+            Recherche web
+          </span>
         </div>
         <p className="text-sm sm:text-base text-muted-foreground max-w-xl leading-relaxed">
           Moteur de recherche web, actualités, vidéos et images instantané,
@@ -57,7 +60,7 @@ export function SearchHomeLanding({
         <div className="relative flex items-center w-full rounded-2xl border border-border/70 bg-card/80 backdrop-blur-md shadow-md transition-all focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary/50 hover:border-foreground/30 p-1">
           <SearchIcon className="size-5 text-muted-foreground ml-4 shrink-0" />
           <input
-            aria-label="Recherche mAI"
+            aria-label="Recherche web mAI"
             className="w-full bg-transparent px-3.5 py-4 text-base sm:text-lg outline-none placeholder:text-muted-foreground/60"
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}

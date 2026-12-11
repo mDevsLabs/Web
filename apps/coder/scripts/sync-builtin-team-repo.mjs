@@ -15,10 +15,12 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, "..");
 const manifestPath = path.join(__dirname, "builtin-team-integrity.json");
-const configuredSource = process.env.ASYNC_BUILTIN_TEAM_SOURCE;
+const configuredSource = (process.env.ASYNC_BUILTIN_TEAM_SOURCE ?? "").trim();
 const allowUnpinned = process.env.ASYNC_BUILTIN_TEAM_ALLOW_UNPINNED === "true";
 const fallbackSourceRoots = [
   path.resolve(projectRoot, "..", "agency-agents"),
+  path.resolve(projectRoot, "..", "..", "agency-agents"),
+  path.resolve(projectRoot, "..", "..", "..", "agency-agents"),
   path.resolve("D:\\WebstormProjects\\agency-agents"),
 ];
 const sourceCandidates = configuredSource
@@ -190,6 +192,11 @@ const sourceRoot = sourceCandidates.find((candidate) => {
 });
 
 if (!sourceRoot) {
+  if (configuredSource) {
+    fail(
+      `source ASYNC_BUILTIN_TEAM_SOURCE introuvable : ${sourceCandidates[0]}`
+    );
+  }
   const triedPaths = sourceCandidates.join(", ");
   console.warn(
     `[builtin-team] source repo not found (tried: ${triedPaths}). Set ASYNC_BUILTIN_TEAM_SOURCE to sync. Keeping existing target untouched.`

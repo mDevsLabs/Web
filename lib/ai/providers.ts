@@ -11,6 +11,8 @@ import {
 } from "@/lib/ai/instabox-models";
 import { createDevNoAiLanguageModel } from "@/lib/dev/mock-ai";
 import { isDevNoAiEnabled } from "@/lib/dev/preview";
+import { redactMcpText } from "@/lib/mcp/redaction";
+import { TECHNICAL_TIMEOUTS_MS } from "@/lib/plans/tier-capabilities";
 import { injectMaiIdentityPrompt } from "@/mai-identity";
 import { titleModel } from "./models";
 import type { ReasoningDetailsSink } from "./reasoning-details";
@@ -488,6 +490,107 @@ function createLazyRoutedLanguageModel(
   } as unknown as LanguageModel;
 }
 
+/**
+ * Enveloppe `fetch` avec délai maximal sur la réponse initiale / inactivité
+ * (`TECHNICAL_TIMEOUTS_MS.modelCall`, 120 s), sans interrompre un flux
+ * streaming actif dont les octets continuent d'arriver au-delà de 120 s.
+ */
+export async function fetchWithModelCallTimeout(
+  url: string,
+  init?: RequestInit,
+  options?: { fetchFn?: typeof fetch; timeoutMs?: number }
+): Promise<Response> {
+  const fetchFn = options?.fetchFn ?? fetch;
+  const timeoutMs = options?.timeoutMs ?? TECHNICAL_TIMEOUTS_MS.modelCall;
+  const timeoutController = new AbortController();
+  const callerSignal = init?.signal ?? undefined;
+  const combinedSignal = callerSignal
+    ? AbortSignal.any([callerSignal, timeoutController.signal])
+    : timeoutController.signal;
+
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  let cleaned = false;
+
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    if (timer !== null) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    callerSignal?.removeEventListener("abort", cleanup);
+  };
+
+  const resetTimer = () => {
+    if (cleaned) return;
+    if (timer !== null) {
+      clearTimeout(timer);
+    }
+    timer = setTimeout(() => {
+      timeoutController.abort(
+        new DOMException(
+          `Délai d'attente OpenRouter dépassé (${timeoutMs} ms).`,
+          "TimeoutError"
+        )
+      );
+    }, timeoutMs);
+  };
+
+  if (callerSignal?.aborted) {
+    cleaned = true;
+  } else {
+    callerSignal?.addEventListener("abort", cleanup, { once: true });
+    resetTimer();
+  }
+
+  let response: Response;
+  try {
+    response = await fetchFn(url, {
+      ...init,
+      signal: combinedSignal,
+    });
+  } catch (error) {
+    cleanup();
+    throw error;
+  }
+
+  if (!response.body) {
+    cleanup();
+    return response;
+  }
+
+  const reader = response.body.getReader();
+  const wrappedBody = new ReadableStream<Uint8Array>({
+    async cancel(reason) {
+      cleanup();
+      await reader.cancel(reason).catch(() => {});
+    },
+    async pull(controller) {
+      try {
+        const { done, value } = await reader.read();
+        if (done) {
+          cleanup();
+          controller.close();
+          return;
+        }
+        // Un octet reçu prouve l'activité du fournisseur : on réarme le délai
+        // d'inactivité pour ne jamais couper une génération légitimement longue.
+        resetTimer();
+        controller.enqueue(value);
+      } catch (error) {
+        cleanup();
+        controller.error(error);
+      }
+    },
+  });
+
+  return new Response(wrappedBody, {
+    headers: response.headers,
+    status: response.status,
+    statusText: response.statusText,
+  });
+}
+
 function createOpenRouterLanguageModel(
   modelId: string,
   options?: {
@@ -550,7 +653,7 @@ function createOpenRouterLanguageModel(
         }
       }
 
-      let response = await fetch(urlStr, nextInit);
+      let response = await fetchWithModelCallTimeout(urlStr, nextInit);
       if (
         response.status === 400 &&
         normalizedBody &&
@@ -558,6 +661,7 @@ function createOpenRouterLanguageModel(
           "temperature" in normalizedBody ||
           "top_p" in normalizedBody)
       ) {
+        await response.body?.cancel().catch(() => {});
         const strippedBody = { ...normalizedBody };
         delete strippedBody.reasoning;
         delete strippedBody.temperature;
@@ -565,7 +669,7 @@ function createOpenRouterLanguageModel(
         console.warn(
           `[openrouter] retry_without_optional_params requestedModel=${modelId} targetModel=${targetModelId}`
         );
-        response = await fetch(urlStr, {
+        response = await fetchWithModelCallTimeout(urlStr, {
           ...init,
           body: JSON.stringify(strippedBody),
         });
@@ -575,10 +679,14 @@ function createOpenRouterLanguageModel(
         const preview = await response
           .clone()
           .text()
-          .then((txt) => txt.slice(0, 400))
+          .then((txt) => redactMcpText(txt, 400))
           .catch(() => "");
+        const requestId =
+          response.headers.get("x-request-id") ??
+          response.headers.get("openrouter-request-id") ??
+          "";
         console.error(
-          `[openrouter] upstream_error status=${response.status} requestedModel=${modelId} targetModel=${targetModelId} body=${preview}`
+          `[openrouter] upstream_error status=${response.status}${requestId ? ` requestId=${redactMcpText(requestId, 120)}` : ""} requestedModel=${modelId} targetModel=${targetModelId} body=${preview}`
         );
         return response;
       }

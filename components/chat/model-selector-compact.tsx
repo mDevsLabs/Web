@@ -116,6 +116,8 @@ type ModelSelectorCompactProps = {
   onEmptySelect?: () => void;
   /** Désactive le déclencheur (ex. enregistrement d'un modèle en cours). */
   disabled?: boolean;
+  /** Identifiant HTML du déclencheur pour associer un <label htmlFor>. */
+  id?: string;
 };
 
 const DEFAULT_EMPTY_LABEL = "Par défaut / Automatique";
@@ -403,6 +405,7 @@ function PureModelSelectorCompact({
   side,
   onEmptySelect,
   disabled,
+  id,
 }: ModelSelectorCompactProps) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -590,6 +593,7 @@ function PureModelSelectorCompact({
             className="h-11 max-w-[min(220px,calc(100vw-9rem))] justify-between gap-1.5 rounded-lg px-2 text-[12px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer touch-manipulation sm:h-7 sm:max-w-[220px]"
             data-testid="model-selector"
             disabled={disabled}
+            id={id}
             suppressHydrationWarning
             type="button"
             variant="ghost"
@@ -606,6 +610,7 @@ function PureModelSelectorCompact({
             className="h-9 w-full justify-between gap-2 rounded-lg border border-border/60 bg-background px-3 text-[13px] font-normal text-foreground hover:bg-muted/50 cursor-pointer"
             data-testid="model-selector"
             disabled={disabled}
+            id={id}
             suppressHydrationWarning
             type="button"
             variant="outline"

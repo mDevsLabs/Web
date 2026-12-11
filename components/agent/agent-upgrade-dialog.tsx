@@ -44,7 +44,7 @@ export function AgentUpgradeDialog({
       <DialogContent className="max-w-md" data-testid="agent-upgrade-dialog">
         <DialogHeader>
           <div className="flex items-center gap-3">
-            <div className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md">
+            <div className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-tier-max-from to-tier-max-to text-white shadow-md">
               <CrownIcon className="size-5" />
             </div>
             <div>
@@ -64,18 +64,18 @@ export function AgentUpgradeDialog({
 
         <div className="grid grid-cols-3 gap-2 py-1">
           <PlanBadge
-            color="from-sky-400 to-blue-500"
+            color="from-tier-plus-from to-tier-plus-to"
             icon={ZapIcon}
             label="Plus"
           />
           <PlanBadge
-            color="from-violet-500 to-purple-600"
+            color="from-tier-pro-from to-tier-pro-to"
             highlight
             icon={SparklesIcon}
             label="Pro"
           />
           <PlanBadge
-            color="from-amber-400 to-orange-500"
+            color="from-tier-max-from to-tier-max-to"
             icon={CrownIcon}
             label="Max"
           />

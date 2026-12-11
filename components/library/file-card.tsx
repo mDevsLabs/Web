@@ -55,54 +55,110 @@ export function FileCard({
   const CategoryIcon = CATEGORY_ICONS[category];
 
   return (
-    <div
-      className={`group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border bg-card/60 backdrop-blur-md transition-all ${
+    <figure
+      className={`surface-card group relative mb-4 break-inside-avoid transition-all ${
         isSelected
           ? "border-primary ring-1 ring-primary"
-          : "border-border/60 hover:shadow-sm"
+          : "hover:shadow-sm"
       }`}
+      data-flush="true"
+      data-interactive="true"
     >
-      {/* Sélection (au survol, ou toujours si la sélection est active) */}
+      {/* Vignette + nom du fichier unifiés sur un seul bouton tabulable */}
       <button
-        className={`absolute left-2 top-2 z-10 rounded-md bg-background/80 p-1 shadow-xs backdrop-blur-sm transition-opacity ${
-          isSelected
-            ? "opacity-100"
-            : "cursor-pointer opacity-0 group-hover:opacity-100"
-        }`}
-        onClick={() => onSelect(file.id)}
-        title={isSelected ? "Désélectionner" : "Sélectionner"}
+        aria-label={`Ouvrir l'aperçu de ${file.original_name}`}
+        className="group/open block w-full cursor-pointer text-left"
+        onClick={() => onOpenPreview(file)}
         type="button"
       >
-        {isSelected ? (
-          <CheckSquareIcon className="size-4 text-primary" />
+        {isImage ? (
+          <img
+            alt={file.original_name}
+            className="max-h-56 w-full bg-muted/30 object-cover"
+            loading="lazy"
+            src={file.url}
+          />
         ) : (
-          <SquareIcon className="size-4 text-muted-foreground" />
+          <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-muted/30 text-muted-foreground">
+            <CategoryIcon className="size-8" />
+            <span className="px-3 text-[10px] font-mono uppercase tracking-wider">
+              {file.original_name.split(".").pop() || "fichier"}
+            </span>
+          </div>
         )}
+        <span className="block truncate px-3 pt-3 text-xs font-medium text-foreground group-hover/open:underline">
+          {file.original_name}
+        </span>
       </button>
 
-      {/* Actions rapides au survol */}
-      <div className="absolute right-2 top-2 z-10 flex items-center gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+      <figcaption className="flex items-center gap-1.5 px-3 pb-3 pt-0.5 text-[11px] text-muted-foreground">
+        {formatBytes(file.size_bytes)}
+        <span aria-hidden="true">·</span>
+        {formatDate(file.uploaded_at)}
+        {isPinned && (
+          <span className="ml-auto flex items-center gap-0.5 text-warning">
+            <PinIcon className="size-3 fill-warning" />
+            Favori
+          </span>
+        )}
+      </figcaption>
+
+      {/* Sélection (révélée au survol ou focus dans la carte, ou si sélection active) */}
+      <button
+        aria-label={
+          isSelected
+            ? `Désélectionner ${file.original_name}`
+            : `Sélectionner ${file.original_name}`
+        }
+        aria-pressed={isSelected}
+        className={`absolute left-0.5 top-0.5 z-10 flex size-11 cursor-pointer items-center justify-center transition-opacity ${
+          isSelected
+            ? "opacity-100"
+            : "pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 focus-visible:pointer-events-auto focus-visible:opacity-100"
+        }`}
+        onClick={() => onSelect(file.id)}
+        type="button"
+      >
+        <span className="flex size-7 items-center justify-center rounded-md bg-background/85 shadow-xs backdrop-blur-sm">
+          {isSelected ? (
+            <CheckSquareIcon className="size-4 text-primary" />
+          ) : (
+            <SquareIcon className="size-4 text-muted-foreground" />
+          )}
+        </span>
+      </button>
+
+      {/* Actions rapides au survol ou au focus dans la carte */}
+      <div className="absolute right-0.5 top-0.5 z-10 flex items-center opacity-100 transition-opacity sm:pointer-events-none sm:opacity-0 sm:group-hover:pointer-events-auto sm:group-hover:opacity-100 sm:group-focus-within:pointer-events-auto sm:group-focus-within:opacity-100">
         <button
-          className={`cursor-pointer rounded-md bg-background/80 p-1 shadow-xs backdrop-blur-sm transition-colors ${
+          aria-label={
+            isPinned
+              ? `Retirer ${file.original_name} des favoris`
+              : `Ajouter ${file.original_name} aux favoris`
+          }
+          aria-pressed={isPinned}
+          className={`flex size-11 cursor-pointer items-center justify-center transition-colors ${
             isPinned
               ? "text-warning"
               : "text-muted-foreground hover:text-foreground"
           }`}
           onClick={() => onTogglePin(file.id)}
-          title={isPinned ? "Retirer des favoris" : "Ajouter aux favoris"}
           type="button"
         >
-          <PinIcon className={`size-4 ${isPinned ? "fill-warning" : ""}`} />
+          <span className="flex size-7 items-center justify-center rounded-md bg-background/85 shadow-xs backdrop-blur-sm">
+            <PinIcon className={`size-4 ${isPinned ? "fill-warning" : ""}`} />
+          </span>
         </button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
-              aria-label="Actions du fichier"
-              className="cursor-pointer rounded-md bg-background/80 p-1 text-muted-foreground shadow-xs backdrop-blur-sm transition-colors hover:text-foreground"
-              title="Plus d'actions"
+              aria-label={`Actions pour ${file.original_name}`}
+              className="flex size-11 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
               type="button"
             >
-              <MoreHorizontalIcon className="size-4" />
+              <span className="flex size-7 items-center justify-center rounded-md bg-background/85 shadow-xs backdrop-blur-sm">
+                <MoreHorizontalIcon className="size-4" />
+              </span>
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-52">
@@ -152,50 +208,6 @@ export function FileCard({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-
-      {/* Vignette : le clic ouvre l'aperçu */}
-      <button
-        className="block w-full cursor-pointer text-left"
-        onClick={() => onOpenPreview(file)}
-        type="button"
-      >
-        {isImage ? (
-          <img
-            alt={file.original_name}
-            className="max-h-56 w-full bg-muted/30 object-cover"
-            loading="lazy"
-            src={file.url}
-          />
-        ) : (
-          <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-muted/30 text-muted-foreground">
-            <CategoryIcon className="size-8" />
-            <span className="px-3 text-[10px] font-mono uppercase tracking-wider">
-              {file.original_name.split(".").pop() || "fichier"}
-            </span>
-          </div>
-        )}
-      </button>
-
-      <figcaption className="flex flex-col gap-0.5 p-3">
-        <span
-          className="cursor-pointer truncate text-xs font-medium text-foreground hover:underline"
-          onClick={() => onOpenPreview(file)}
-          title={file.original_name}
-        >
-          {file.original_name}
-        </span>
-        <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-          {formatBytes(file.size_bytes)}
-          <span aria-hidden="true">·</span>
-          {formatDate(file.uploaded_at)}
-          {isPinned && (
-            <span className="ml-auto flex items-center gap-0.5 text-warning">
-              <PinIcon className="size-3 fill-warning" />
-              Favori
-            </span>
-          )}
-        </span>
-      </figcaption>
-    </div>
+    </figure>
   );
 }

@@ -2,12 +2,13 @@ import { type NextRequest, NextResponse } from "next/server";
 import { API_ERROR_STATUS } from "./lib/api/error-codes";
 import { DEFAULT_MESSAGES_FR } from "./lib/api/error-messages";
 import { isLiveSessionToken } from "./lib/auth/token-liveness";
+import { estChatPublic } from "./lib/chat/public-share-policy";
 import {
   MAI_MAINTENANCE_BYPASS_COOKIE,
   MAI_SESSION_COOKIE_NAMES,
 } from "./lib/constants";
 import {
-  isAllowedDevPreviewHost,
+  isAllowedDevPreviewRequest,
   isDevPreviewEnabled,
 } from "./lib/dev/preview";
 import { isMaintenanceBypassValid } from "./lib/maintenance/maintenance-bypass";
@@ -164,9 +165,9 @@ export async function proxy(request: NextRequest) {
     return continueWithCsp();
   }
 
-  // Page partagée : lisible sans session, mais seulement sur le chemin exact
-  // /p/<jeton>. Toute autre variante retombe dans la garde d'authentification.
-  if (estPagePublique(pathname, base)) {
+  // Page partagée ou conversation publique : lisible sans session uniquement
+  // sur `/p/<jeton>` ou `/c/<jeton>`. Toute autre variante retombe dans l'auth.
+  if (estPagePublique(pathname, base) || estChatPublic(pathname, base)) {
     return continueWithCsp();
   }
 
@@ -231,11 +232,14 @@ export async function proxy(request: NextRequest) {
     if (isAuthRoute) {
       return continueWithCsp();
     }
-    // Mode Aperçu Dev local (localhost uniquement, jamais en prod/CI/tests) :
+    // Mode Aperçu Dev local (boucle locale stricte, jamais en prod/CI/tests/conteneur) :
     // laisse accéder à toutes les pages et API sans connexion pour tester les visuels.
     if (
       isDevPreviewEnabled() &&
-      isAllowedDevPreviewHost(request.nextUrl.hostname)
+      isAllowedDevPreviewRequest({
+        headers: request.headers,
+        hostname: request.nextUrl.hostname,
+      })
     ) {
       return continueWithCsp();
     }

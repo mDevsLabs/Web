@@ -27,10 +27,10 @@ export function CodeDiffView({
 
   const cellClasses = (type: "insert" | "delete" | "equal" | "empty") => {
     if (type === "insert") {
-      return "bg-emerald-500/15 text-emerald-800 dark:text-emerald-200";
+      return "bg-success/15 text-success";
     }
     if (type === "delete") {
-      return "bg-red-500/15 text-red-800 dark:text-red-200";
+      return "bg-destructive/15 text-destructive";
     }
     if (type === "empty") {
       return "bg-muted/20";
@@ -47,10 +47,10 @@ export function CodeDiffView({
             Comparaison ({language || "code"})
           </span>
           <div className="flex items-center gap-2">
-            <span className="font-medium text-emerald-600 dark:text-emerald-400">
+            <span className="font-medium text-success">
               +{additions}
             </span>
-            <span className="font-medium text-red-600 dark:text-red-400">
+            <span className="font-medium text-destructive">
               -{deletions}
             </span>
           </div>
@@ -151,9 +151,9 @@ export function CodeDiffView({
                 const isDelete = line.type === "delete";
 
                 const rowBg = isInsert
-                  ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-200"
+                  ? "bg-success/15 text-success"
                   : isDelete
-                    ? "bg-red-500/15 text-red-800 dark:text-red-200"
+                    ? "bg-destructive/15 text-destructive"
                     : "hover:bg-muted/20 text-foreground";
 
                 const sign = isInsert ? "+" : isDelete ? "-" : " ";

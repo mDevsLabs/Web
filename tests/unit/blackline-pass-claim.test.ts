@@ -67,7 +67,7 @@ describe("POST /api/blackline/pass", () => {
       ok: false,
     });
 
-    const res = await post({ tier: 1, walletDelta: 40 });
+    const res = await post({ tier: 1 });
 
     expect(res.status).toBe(402);
     const body = (await res.json()) as {
@@ -76,7 +76,7 @@ describe("POST /api/blackline/pass", () => {
     };
     expect(body.details?.balanceBw).toBe(40);
     expect(body.message).toContain("BW insuffisants");
-    expect(claimMock).toHaveBeenCalledWith("user-1", 1, expect.any(Date), 40);
+    expect(claimMock).toHaveBeenCalledWith("user-1", 1, expect.any(Date));
   });
 
   it("M-51 : refuse un solde absolu `walletBw` (400), rien n'est crédité", async () => {
@@ -86,11 +86,13 @@ describe("POST /api/blackline/pass", () => {
     expect(claimMock).not.toHaveBeenCalled();
   });
 
-  it("M-51 : refuse un delta au-delà du plafond serveur (400)", async () => {
-    const res = await post({ tier: 1, walletDelta: 1_000_000 });
+  it("F-05 / M-51 : refuse tout `walletDelta` client arbitraire (400)", async () => {
+    for (const walletDelta of [1, 40, 2000, 1_000_000]) {
+      const res = await post({ tier: 1, walletDelta });
 
-    expect(res.status).toBe(400);
-    expect(claimMock).not.toHaveBeenCalled();
+      expect(res.status).toBe(400);
+      expect(claimMock).not.toHaveBeenCalled();
+    }
   });
 
   it("refuse un déblocage hors séquence (400)", async () => {
@@ -103,7 +105,7 @@ describe("POST /api/blackline/pass", () => {
     const res = await post({ tier: 3 });
 
     expect(res.status).toBe(400);
-    expect(claimMock).toHaveBeenCalledWith("user-1", 3, expect.any(Date), 0);
+    expect(claimMock).toHaveBeenCalledWith("user-1", 3, expect.any(Date));
   });
 
   it("renvoie l'état complet quand le débit a réussi", async () => {
@@ -124,7 +126,7 @@ describe("POST /api/blackline/pass", () => {
       totalTiers: 50,
     });
 
-    const res = await post({ tier: 1, walletDelta: 150 });
+    const res = await post({ tier: 1 });
 
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({
@@ -158,8 +160,9 @@ describe("claimBlackworldPassTier — invariant de transaction", () => {
     // M-51 : plus de solde absolu accepté ; le delta est plafonné et crédité
     // au plus une fois par jour UTC.
     expect(source).not.toContain("normaliserSoldeAnnonce");
-    expect(source).toContain("normaliserDelta");
-    expect(source).toContain("memeJourUtc(walletRow.updatedAt, now)");
+    expect(source).not.toContain("normaliserDelta");
+    expect(source).not.toContain("memeJourUtc");
+    expect(source).not.toContain("walletDelta");
     // La progression n'est plus lue hors transaction avant le débit.
     expect(source).not.toContain("const state = await getBlackworldPassState");
   });

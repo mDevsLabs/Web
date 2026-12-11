@@ -921,7 +921,7 @@ export const MAIStudioPage: React.FC = () => {
                 {isRenaming ? (
                   <input
                     autoFocus
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60"
                     maxLength={120}
                     onBlur={() => {
                       if (cancelRenameRef.current) {
@@ -1403,7 +1403,7 @@ export const MAIStudioPage: React.FC = () => {
               )}
 
               <input
-                className="flex-1 py-3 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
+                className="flex-1 py-3 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
                 onChange={handleInputChange}
                 placeholder="Écrivez un message, ou tapez @ ou / pour un outil (ex: /image, /search, /trends)..."
                 ref={inputRef}

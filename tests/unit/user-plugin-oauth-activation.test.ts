@@ -60,8 +60,20 @@ vi.mock("@/lib/db/queries", async () => {
 
 vi.mock("@/lib/mcp/encryption", () => ({
   decrypt: (value: string) => value,
+  decryptWithLegacyContextInfo: (value: string) => ({
+    plain: value,
+    usedFallbackContext: false,
+  }),
   encrypt: (value: string) => value,
   isEncryptionConfigured: () => true,
+  needsReencrypt: () => false,
+  pluginSecretContext: ({
+    pluginId,
+    userId,
+  }: {
+    pluginId: string;
+    userId: string;
+  }) => `plugin:${pluginId}:${userId}`,
 }));
 
 vi.mock("@/lib/mcp/secrets-write", () => ({

@@ -5,6 +5,14 @@
  * ============================================================================
  */
 
+/**
+ * Purge les traces de l'ancien stockage JWT en `localStorage` (`vibe_jwt_token`).
+ * La session repose uniquement sur les cookies `HttpOnly` / BFF.
+ */
+export function purgeLegacyAuthStorage(): void {
+  AppStorage.removeItem('vibe_jwt_token');
+}
+
 export class AppStorage {
   private static memoryCache = new Map<string, string>();
 

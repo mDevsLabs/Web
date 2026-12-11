@@ -1,8 +1,111 @@
+import { getMcpTemplate } from "@/lib/mcp-templates/catalog";
+import { resolveBuiltinHttpBridge } from "./builtin-http-bridge";
+import { redactMcpText } from "./redaction";
 import type {
   McpActionType,
   McpApprovalPolicy,
   McpToolAnnotations,
 } from "./types";
+
+export type McpServerTrustInput = {
+  id?: string | null;
+  templateId?: string | null;
+  transport?: string | null;
+  url?: string | null;
+};
+
+export type McpClassifyOptions = {
+  /** Vrai uniquement si le serveur fait partie d'une allowlist de confiance. */
+  trustedServer?: boolean;
+};
+
+export type McpExecutionDecisionLog = {
+  actionType: McpActionType;
+  approvedByUser?: boolean;
+  decision: "allow" | "ask";
+  policy: McpApprovalPolicy;
+  readOnlyHint: boolean;
+  serverId?: string | null;
+  serverName?: string | null;
+  stage: "prepare" | "execute";
+  toolName: string;
+  trustedServer: boolean;
+};
+
+function normalizeTrustedUrl(raw: string | null | undefined): string | null {
+  const trimmed = raw?.trim();
+  if (!trimmed) {
+    return null;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    const pathname = parsed.pathname.replace(/\/+$/, "") || "";
+    return `${parsed.origin.toLowerCase()}${pathname}${parsed.search}`;
+  } catch {
+    return trimmed.replace(/\/+$/, "").toLowerCase();
+  }
+}
+
+function readTrustedServerAllowlist(): Set<string> {
+  const raw = process.env.MCP_TRUSTED_READONLY_SERVERS ?? "";
+  return new Set(
+    raw
+      .split(",")
+      .map((entry) => entry.trim())
+      .filter(Boolean)
+  );
+}
+
+/**
+ * Détermine si un serveur MCP appartient à l'allowlist de confiance autorisant
+ * la prise en compte de `readOnlyHint: true`. Tout serveur tiers / personnalisé
+ * retourne `false` (fail-closed : approbation `ask` requise).
+ */
+export function isTrustedMcpServer(server: McpServerTrustInput): boolean {
+  if (resolveBuiltinHttpBridge({ url: server.url ?? null }) !== null) {
+    return true;
+  }
+
+  const normalizedUrl = normalizeTrustedUrl(server.url);
+  const allowlist = readTrustedServerAllowlist();
+  if (server.id && allowlist.has(server.id.trim())) {
+    return true;
+  }
+  if (server.templateId && allowlist.has(server.templateId.trim())) {
+    return true;
+  }
+  if (normalizedUrl) {
+    for (const entry of allowlist) {
+      if (normalizeTrustedUrl(entry) === normalizedUrl) {
+        return true;
+      }
+    }
+  }
+
+  if (server.templateId) {
+    const template = getMcpTemplate(server.templateId);
+    if (template && template.activation === "ready" && template.url) {
+      const tplUrl = normalizeTrustedUrl(template.url);
+      if (tplUrl && normalizedUrl === tplUrl) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+/** Journalise sans secret chaque décision d'autorisation / exécution MCP. */
+export function logMcpExecutionDecision(entry: McpExecutionDecisionLog): void {
+  const safeServer = redactMcpText(
+    entry.serverName ?? entry.serverId ?? "inconnu",
+    120
+  );
+  const safeTool = redactMcpText(entry.toolName, 160);
+  console.info(
+    `[mcp:decision] stage=${entry.stage} decision=${entry.decision} trusted=${entry.trustedServer} action=${entry.actionType} policy=${entry.policy} readOnlyHint=${entry.readOnlyHint} approvedByUser=${Boolean(entry.approvedByUser)} server=${safeServer} tool=${safeTool}`
+  );
+}
 
 /**
  * Classification d'un outil MCP.
@@ -15,7 +118,8 @@ import type {
 export function classifyToolAction(
   toolName: string,
   description?: string,
-  annotations?: McpToolAnnotations
+  annotations?: McpToolAnnotations,
+  options?: McpClassifyOptions
 ): McpActionType {
   if (annotations?.destructiveHint === true) {
     return "delete";
@@ -51,8 +155,10 @@ export function classifyToolAction(
     return "execute";
   }
 
-  // 4. Lecture / Consultation — uniquement si le serveur a PROUVÉ la lecture seule.
+  // 4. Lecture / Consultation — uniquement si le serveur appartient à
+  // l'allowlist de confiance ET a déclaré la lecture seule.
   if (
+    options?.trustedServer === true &&
     annotations?.readOnlyHint === true &&
     /get|list|read|fetch|search|find|query|describe|inspect|view|show|check/.test(
       normalized
@@ -72,10 +178,16 @@ export function classifyToolAction(
 export function needsApproval(
   policy: McpApprovalPolicy,
   actionType: McpActionType,
-  annotations?: McpToolAnnotations
+  annotations?: McpToolAnnotations,
+  options?: McpClassifyOptions
 ): boolean {
-  // Une surcharge « always_allow » ne peut jamais couvrir un outil dont la
-  // lecture seule n'est pas prouvée par le serveur.
+  // Un serveur MCP tiers hors allowlist reste toujours soumis à approbation
+  // explicite (`ask`), même s'il auto-déclare `readOnlyHint: true`.
+  if (options?.trustedServer !== true) {
+    return true;
+  }
+  // Une surcharge « always_allow » ne peut jamais couvrir un outil destructif
+  // ou dont la lecture seule n'est pas prouvée par le serveur.
   if (annotations?.destructiveHint === true) {
     return true;
   }

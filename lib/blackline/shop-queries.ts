@@ -20,7 +20,6 @@ import {
   nextUnlockablePassTier,
   PASS_TIER_COST_BW,
   PASS_TOTAL_TIERS,
-  PASS_WALLET_MAX_DELTA_BW,
   passRewardBw,
 } from "@/lib/blackline/pass-catalog";
 import { dbReady, getDb } from "@/lib/db/queries";
@@ -128,26 +127,6 @@ function normaliserPaliersRevendiques(valeur: unknown): number[] {
         tier <= PASS_TOTAL_TIERS
     )
     .sort((a, b) => a - b);
-}
-
-/**
- * Delta de BW déclaré par l'appareil, ramené à un entier positif borné par
- * `PASS_WALLET_MAX_DELTA_BW`. Un delta illisible vaut 0 : il ne crédite rien.
- */
-function normaliserDelta(valeur: number | null | undefined): number {
-  if (typeof valeur !== "number" || !Number.isFinite(valeur)) {
-    return 0;
-  }
-  return Math.min(PASS_WALLET_MAX_DELTA_BW, Math.max(0, Math.floor(valeur)));
-}
-
-/** Même jour calendaire UTC — base du crédit « au plus une fois par jour ». */
-function memeJourUtc(a: Date, b: Date): boolean {
-  return (
-    a.getUTCFullYear() === b.getUTCFullYear() &&
-    a.getUTCMonth() === b.getUTCMonth() &&
-    a.getUTCDate() === b.getUTCDate()
-  );
 }
 
 export async function listBlackworldShopItems(): Promise<
@@ -263,21 +242,15 @@ export type BlackworldPassClaimResult =
  *
  * DÉSORMAIS : verrou consultatif par compte et par mois, lecture verrouillée
  * de la progression, débit conditionnel `balanceBw >= cost` (zéro ligne
- * affectée = refus), crédit de la récompense BW, puis écriture du palier. Un
- * rejeu du même palier ne débite rien (idempotence) ; deux claims concurrents
- * qui passent ensemble ne peuvent pas débiter deux fois.
- *
- * Le solde BW est gagné en local par le jeu (progression solo), mais le client
- * n'annonce plus un solde ABSOLU (M-51) : un `walletBw: 1_000_000` créditait
- * le compte entier en un appel. Il transmet un DELTA de BW gagné, que le
- * serveur plafonne (`PASS_WALLET_MAX_DELTA_BW`) et n'accepte qu'UNE FOIS par
- * jour UTC. Le solde serveur reste l'unique autorité du débit.
+ * affectée = refus), crédit de la récompense BW côté serveur uniquement, puis
+ * écriture du palier. Un rejeu du même palier ne débite rien (idempotence) ;
+ * deux claims concurrents qui passent ensemble ne peuvent pas débiter deux
+ * fois. Aucun crédit déclaratif client n'est accepté.
  */
 export async function claimBlackworldPassTier(
   userId: string,
   requestedTier: number,
-  now: Date = new Date(),
-  walletDelta: number | null = null
+  now: Date = new Date()
 ): Promise<BlackworldPassClaimResult> {
   if (
     !Number.isInteger(requestedTier) ||
@@ -340,15 +313,11 @@ export async function claimBlackworldPassTier(
     }
 
     // Portefeuille : ligne créée à la demande puis verrouillée, comme la
-    // progression — le débit ne peut pas courir avec un autre claim. Le
-    // `returning` distingue une ligne NEUVE (premier claim : le crédit du jour
-    // est encore permis) d'une ligne existante (déjà créditée ou non).
-    const walletCree = await tx
+    // progression — le débit ne peut pas courir avec un autre claim.
+    await tx
       .insert(blackworldWallet)
       .values({ userId })
-      .onConflictDoNothing({ target: blackworldWallet.userId })
-      .returning({ userId: blackworldWallet.userId });
-    const walletEstNeuf = walletCree.length > 0;
+      .onConflictDoNothing({ target: blackworldWallet.userId });
     const [walletRow] = await tx
       .select()
       .from(blackworldWallet)
@@ -394,29 +363,7 @@ export async function claimBlackworldPassTier(
       };
     }
 
-    // M-51 : le delta déclaré est crédité AU PLUS UNE FOIS par jour UTC et
-    // plafonné. L'ancien mécanisme acceptait un solde absolu : un appel
-    // `{"tier":1,"walletBw":1000000}` créditait le portefeuille entier et
-    // débloquait tous les paliers. Le crédit ne remplace jamais le solde, il
-    // s'y ajoute, et une ligne déjà mise à jour aujourd'hui n'en reçoit pas.
-    const delta = normaliserDelta(walletDelta);
-    const dejaCrediteAujourdhui =
-      !walletEstNeuf &&
-      walletRow?.updatedAt instanceof Date &&
-      memeJourUtc(walletRow.updatedAt, now);
-    let creditedBw = 0;
-    if (delta > 0 && !dejaCrediteAujourdhui) {
-      const [crediteDelta] = await tx
-        .update(blackworldWallet)
-        .set({
-          balanceBw: sql`${blackworldWallet.balanceBw} + ${delta}`,
-          updatedAt: now,
-        })
-        .where(eq(blackworldWallet.userId, userId))
-        .returning({ balanceBw: blackworldWallet.balanceBw });
-      balanceBw = crediteDelta?.balanceBw ?? balanceBw + delta;
-      creditedBw = delta;
-    }
+    const creditedBw = 0;
 
     const costBw =
       Number.isFinite(tierDef.costBw) && tierDef.costBw > 0

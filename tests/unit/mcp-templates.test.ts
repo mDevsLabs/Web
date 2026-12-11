@@ -14,6 +14,7 @@ import {
   splitTemplateArgs,
   templateRequiresConfiguration,
 } from "@/lib/mcp-templates/install";
+import { getMcpTemplateAvailability } from "@/lib/mcp-templates/transport-status";
 import { isLucideIconName } from "@/lib/plugins/core/icon-allowlist";
 
 // Le catalogue MCP est une source de vérité statique : ces tests garantissent
@@ -214,6 +215,32 @@ describe("Préparation d'installation d'un modèle MCP", () => {
   it("signale les modèles qui exigent une configuration avant activation", () => {
     expect(templateRequiresConfiguration(getMcpTemplate("gitlab")!)).toBe(true);
     expect(templateRequiresConfiguration(getMcpTemplate("notion")!)).toBe(true);
+    expect(templateRequiresConfiguration(getMcpTemplate("linear")!)).toBe(true);
+    expect(templateRequiresConfiguration(getMcpTemplate("sentry")!)).toBe(true);
+  });
+
+  it("débloque Linear et Sentry en OAuth interactif tout en bloquant un modèle OAuth non câblé", () => {
+    for (const id of ["linear", "sentry"] as const) {
+      const tpl = getMcpTemplate(id)!;
+      expect(tpl.activation).toBe("ready");
+      expect(tpl.authType).toBe("oauth2");
+      expect(
+        getMcpTemplateAvailability({
+          activation: tpl.activation,
+          authType: tpl.authType,
+          id: tpl.id,
+          transport: tpl.transport,
+        })
+      ).toMatchObject({ badgeLabel: "OAuth 2.0", supported: true });
+    }
+    expect(
+      getMcpTemplateAvailability({
+        activation: "ready",
+        authType: "oauth2",
+        id: "unwired-oauth-provider",
+        transport: "http",
+      })
+    ).toMatchObject({ badgeLabel: "OAuth bientôt", supported: false });
   });
 });
 

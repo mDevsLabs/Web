@@ -17,7 +17,8 @@ import * as T from 'three';
 import type { Actor } from '../ai.ts';
 import type { Game } from '../game.ts';
 import { pressed } from '../keybindings.ts';
-import { circleBlocked, clamp, damp, rayBox } from '../math.ts';
+import { circleBlocked, clamp, damp, dampAngle, rayBox } from '../math.ts';
+export { dampAngle } from '../math.ts';
 import { nearBoxes } from '../spatial.ts';
 import { supportHeight } from '../traversal.ts';
 import type { Box, Vec2, Vec3 } from '../types.ts';
@@ -147,14 +148,6 @@ type EntryCandidate =
   | { kind: 'parked'; placement: CarPlacement; gap: number }
   | { kind: 'traffic'; index: number; gap: number; speed: number; variant?: CarVariant };
 
-/** Angle `from` amorti vers `to` par le plus court chemin. */
-export function dampAngle(from: number, to: number, lambda: number, dt: number): number {
-  let d = (to - from) % (Math.PI * 2);
-  if (d > Math.PI) d -= Math.PI * 2;
-  if (d < -Math.PI) d += Math.PI * 2;
-  return from + d * (1 - Math.exp(-lambda * dt));
-}
-
 /**
  * Régime moteur simulé (0..1) sur une boîte à 5 rapports : remonte dans chaque
  * rapport, retombe au passage du suivant ; s'emballe à l'arrêt sous accélérateur.
@@ -243,6 +236,9 @@ export class VehicleController {
   private wasDriving = false;
   private readonly obstacleCache: Vec3[] = [];
   private readonly bodyCache: MovingBody[] = [];
+  private readonly boxCache: Box[] = [];
+  private readonly obstaclePool: Vec3[] = [];
+  private readonly bodyPool: MovingBody[] = [];
   private readonly camTarget = new T.Vector3();
   private readonly charredMat = new T.MeshStandardMaterial({ color: 0x1a1918, roughness: 0.96, metalness: 0.22 });
 
@@ -284,7 +280,7 @@ export class VehicleController {
         }
       }
     }
-    const traffic = this.game.world.openWorld?.roadTraffic.nearestCar(p.x, p.z, ENTER_REACH);
+    const traffic = this.game.world.openWorld?.roadTraffic?.nearestCar(p.x, p.z, ENTER_REACH);
     if (traffic && (!best || traffic.gap < best.gap)) best = { kind: 'traffic', ...traffic };
     return best;
   }
@@ -409,7 +405,8 @@ export class VehicleController {
 
   private takeParked(c: CarPlacement): ManagedVehicle | null {
     const renderer = this.game.world.openWorld;
-    if (!renderer) return null;
+    const roadTraffic = renderer?.roadTraffic;
+    if (!renderer || !roadTraffic) return null;
     this.recycleIfFull();
     const content = this.city.chunks.get(chunkCoords(c.x, c.z).key);
     const at = content ? content.cars.indexOf(c) : -1;
@@ -431,7 +428,7 @@ export class VehicleController {
     this.root.add(mesh.group);
     const spec = vehicleSpecFor(c.variant);
     const state = createVehicleState(c.x, c.z, c.rotY);
-    const box = renderer.roadTraffic.addCollider({ x: c.x, z: c.z, w: 1, d: 1, h: spec.height, solid: true, topWalkable: true });
+    const box = roadTraffic.addCollider({ x: c.x, z: c.z, w: 1, d: 1, h: spec.height, solid: true, topWalkable: true });
     const v = this.manage(c.variant, spec, state, mesh, box, { kind: 'parked', placement: c, prop }, { geos, mats });
     const prevMask = renderer.consumeParkedCarDamage(parkedCarKey(c));
     if (prevMask) {
@@ -556,13 +553,13 @@ export class VehicleController {
     if (at >= 0) this.vehicles.splice(at, 1);
     if (v === this.driving) this.driving = null;
     if (v.origin.kind === 'traffic') {
-      renderer?.roadTraffic.restore(v.origin.index);
+      renderer?.roadTraffic?.restore(v.origin.index);
       return;
     }
     this.root.remove(v.mesh.group);
     for (const geo of v.owned?.geos ?? []) geo.dispose();
     for (const mat of v.owned?.mats ?? []) mat.dispose();
-    renderer?.roadTraffic.removeCollider(v.box);
+    renderer?.roadTraffic?.removeCollider(v.box);
     if (v.origin.kind === 'garage') return;
     const c = v.origin.placement;
     if (v.origin.prop) v.origin.prop.solid = true;
@@ -577,7 +574,8 @@ export class VehicleController {
    */
   syncGarageVehicles(slots: readonly [string | null, string | null], vehicleColors?: Record<string, number>): void {
     const renderer = this.game.world.openWorld;
-    if (!renderer) return;
+    const roadTraffic = renderer?.roadTraffic;
+    if (!renderer || !roadTraffic) return;
     for (const idx of [0, 1] as const) {
       const modelId = slots[idx] as PersonalVehicleModelId | null;
       const existing = this.vehicles.find(
@@ -622,7 +620,7 @@ export class VehicleController {
       this.root.add(mesh.group);
       const spec = personalVehicleSpec(catalog.id);
       const state = createVehicleState(bay.x, bay.z, bay.rotY, bay.y);
-      const box = renderer.roadTraffic.addCollider({
+      const box = roadTraffic.addCollider({
         x: bay.x,
         y: bay.y,
         z: bay.z,
@@ -1295,9 +1293,16 @@ export class VehicleController {
   /** Véhicules immobiles ou abandonnés que le trafic doit contourner. */
   trafficObstacles(): readonly Vec3[] {
     this.obstacleCache.length = 0;
-    for (const v of this.vehicles) {
+    let poolIdx = 0;
+    for (let i = 0; i < this.vehicles.length; i++) {
+      const v = this.vehicles[i];
       if (v === this.driving || v.health.condition === 'destroyed' || v.origin.kind === 'traffic') continue;
-      this.obstacleCache.push({ x: v.state.x, y: v.state.y, z: v.state.z });
+      const slot = this.obstaclePool[poolIdx] ?? (this.obstaclePool[poolIdx] = { x: 0, y: 0, z: 0 });
+      poolIdx++;
+      slot.x = v.state.x;
+      slot.y = v.state.y;
+      slot.z = v.state.z;
+      this.obstacleCache.push(slot);
     }
     return this.obstacleCache;
   }
@@ -1305,9 +1310,18 @@ export class VehicleController {
   /** Véhicules en mouvement (pour l'esquive des piétons). */
   movingBodies(): readonly MovingBody[] {
     this.bodyCache.length = 0;
-    for (const v of this.vehicles) {
+    let poolIdx = 0;
+    for (let i = 0; i < this.vehicles.length; i++) {
+      const v = this.vehicles[i];
       if (v.health.condition === 'destroyed' || vehicleSpeed(v.state) < 3.5) continue;
-      this.bodyCache.push({ x: v.state.x, z: v.state.z, vx: v.state.vx, vz: v.state.vz, halfW: v.spec.halfW });
+      const slot = this.bodyPool[poolIdx] ?? (this.bodyPool[poolIdx] = { x: 0, z: 0, vx: 0, vz: 0, halfW: 0 });
+      poolIdx++;
+      slot.x = v.state.x;
+      slot.z = v.state.z;
+      slot.vx = v.state.vx;
+      slot.vz = v.state.vz;
+      slot.halfW = v.spec.halfW;
+      this.bodyCache.push(slot);
     }
     return this.bodyCache;
   }
@@ -1329,7 +1343,12 @@ export class VehicleController {
 
   /** Boîtes de collision dynamiques des véhicules actifs (y compris ceux garés au garage). */
   vehicleBoxes(): readonly Box[] {
-    return this.vehicles.filter((v) => v.box.solid && v.health.condition !== 'destroyed').map((v) => v.box);
+    this.boxCache.length = 0;
+    for (let i = 0; i < this.vehicles.length; i++) {
+      const v = this.vehicles[i];
+      if (v.box.solid && v.health.condition !== 'destroyed') this.boxCache.push(v.box);
+    }
+    return this.boxCache;
   }
 
   /** État résumé des véhicules actuellement présents au garage ou gérés pour les slots du joueur. */
@@ -1349,6 +1368,14 @@ export class VehicleController {
       });
     }
     return out.sort((a, b) => a.slotIndex - b.slotIndex);
+  }
+
+  /** Parcourt les groupes visuels actifs des véhicules pour l'interpolation 120→affichage Hz. */
+  visitVisuals(cb: (obj: T.Object3D) => void): void {
+    for (let i = 0; i < this.vehicles.length; i++) {
+      const v = this.vehicles[i];
+      if (v.mesh.group.visible) cb(v.mesh.group);
+    }
   }
 
   /** Remet toute la flotte à sa place (fin de session). */

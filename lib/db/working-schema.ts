@@ -53,6 +53,10 @@ export async function resolveWorkingSchema(
     WHERE c.relkind = 'r'
       AND c.relname = ANY(${TABLES_REPERES}::text[])
       AND n.nspname NOT IN ('pg_catalog', 'information_schema')
+    ORDER BY
+      (n.nspname IS NOT DISTINCT FROM current_schema()) DESC,
+      (n.nspname = 'public') DESC,
+      n.nspname
     LIMIT 1
   `;
   return porteur?.schema ?? SCHEMA_PAR_DEFAUT;

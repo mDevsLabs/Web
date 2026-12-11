@@ -1,41 +1,128 @@
+import type { Object3D } from 'three';
 import { FUSE_BY_KIND } from './grenade-physics.ts';
 import type { AIContext } from '../ai.ts';
 import type { Game } from '../game.ts';
-import { clamp,damp,visible } from '../math.ts';
+import { angleDiff,clamp,damp,visible } from '../math.ts';
 import { squadOrders } from '../squad.ts';
 import { scheduleFrame,suspendFrame } from './frame-control.ts';
 import { FramePacer } from './frame-pacer.ts';
 import { updatePostFx } from './post-fx.ts';
+import { publishBootMetric } from './perf-telemetry.ts';
 import { adaptiveEnabled,adaptiveFloor,idleRender,stepAdaptiveResolution,targetFPS } from './performance-policy.ts';
 import { FixedStepClock,MAX_FRAME_TIME } from './timing.ts';
+import type { Box } from '../types.ts';
 
 type Point={x:number;y:number;z:number};
-type Interpolation={clock:FixedStepClock;prevCam:Point;currCam:Point;hasCam:boolean;renderedCam:boolean;stepYaw:number;stepPitch:number;prev:Map<number,Point>};
+type TrafficOb={x:number;y:number;z:number;radius?:number};
+type TransportPose={px:number;py:number;pz:number;pyaw:number;ppitch:number;cx:number;cy:number;cz:number;cyaw:number;cpitch:number;seen:number;applied:boolean};
+type Interpolation={clock:FixedStepClock;prevCam:Point;currCam:Point;hasCam:boolean;renderedCam:boolean;stepYaw:number;stepPitch:number;prev:Map<number,Point>;actorIds:Set<number>;trafficObstacles:TrafficOb[];transports:Map<Object3D,TransportPose>;transportTick:number;shadowPx:number;shadowPy:number;shadowPz:number;shadowDynSig:number};
 /** Au-delà, on considère un téléport (respawn) : pas d'interpolation. */
 const TELEPORT=3;
 const states=new WeakMap<Game,Interpolation>();
-function interpolation(game:Game):Interpolation{let s=states.get(game);if(!s){s={clock:new FixedStepClock(),prevCam:{x:0,y:0,z:0},currCam:{x:0,y:0,z:0},hasCam:false,renderedCam:false,stepYaw:0,stepPitch:0,prev:new Map()};states.set(game,s);}return s;}
+function interpolation(game:Game):Interpolation{let s=states.get(game);if(!s){s={clock:new FixedStepClock(),prevCam:{x:0,y:0,z:0},currCam:{x:0,y:0,z:0},hasCam:false,renderedCam:false,stepYaw:0,stepPitch:0,prev:new Map(),actorIds:new Set(),trafficObstacles:[],transports:new Map(),transportTick:0,shadowPx:Number.NaN,shadowPy:Number.NaN,shadowPz:Number.NaN,shadowDynSig:Number.NaN};states.set(game,s);}return s;}
+/** Détecte sans aucune allocation un mouvement réel d'un caster d'ombre dans le frustum proche (68 m). */
+function hasShadowCasterMotion(game:Game,it:Interpolation):boolean{
+  const p=game.player;
+  if(!p)return true;
+  if(Math.abs(p.x-it.shadowPx)>0.015||Math.abs(p.y-it.shadowPy)>0.015||Math.abs(p.z-it.shadowPz)>0.015||Math.abs(p.vx)+Math.abs(p.vz)>0.04){
+    it.shadowPx=p.x;it.shadowPy=p.y;it.shadowPz=p.z;
+    return true;
+  }
+  if(game.grenades.length>0)return true;
+  const actors=game.actors;
+  let sig=0;
+  for(let i=0;i<actors.length;i++){
+    const a=actors[i];
+    if(a===p)continue;
+    if(Math.abs(a.x-p.x)>66||Math.abs(a.z-p.z)>66)continue;
+    if(!a.alive){if(a.respawnTime>1.2)return true;continue;}
+    if(Math.abs(a.vx)+Math.abs(a.vz)>0.04)return true;
+    sig+=Math.round(a.x*20)+Math.round(a.z*20)*131;
+  }
+  const dyn=game.dynamicCollisionBoxes?.();
+  if(dyn){
+    for(let i=0;i<dyn.length;i++){
+      const b=dyn[i];
+      if(Math.abs(b.x-p.x)>75||Math.abs(b.z-p.z)>75)continue;
+      sig+=Math.round(b.x*16)*17+Math.round(b.z*16)*53;
+    }
+  }
+  if(sig!==it.shadowDynSig){it.shadowDynSig=sig;return true;}
+  return false;
+}
 const copy=(to:Point,from:Point)=>{to.x=from.x;to.y=from.y;to.z=from.z;};
 const far=(a:Point,b:Point)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y)+Math.abs(a.z-b.z)>TELEPORT;
 function capturePrevious(game:Game,it:Interpolation){
   copy(it.prevCam,it.hasCam?it.currCam:game.camera.position);
-  for(const a of game.actors){const p=it.prev.get(a.id);if(p)copy(p,a);else it.prev.set(a.id,{x:a.x,y:a.y,z:a.z});}
+  const prune=it.prev.size>game.actors.length;
+  if(prune)it.actorIds.clear();
+  for(const a of game.actors){
+    if(prune)it.actorIds.add(a.id);
+    const p=it.prev.get(a.id);
+    if(p)copy(p,a);else it.prev.set(a.id,{x:a.x,y:a.y,z:a.z});
+  }
+  if(prune){for(const id of it.prev.keys())if(!it.actorIds.has(id))it.prev.delete(id);}
+  if(game.config.mode==='blackworld'&&game.blackworld?.visitTransportVisuals){
+    const tick=++it.transportTick;
+    game.blackworld.visitTransportVisuals((obj)=>{
+      const p=it.transports.get(obj);
+      const px=obj.position.x,py=obj.position.y,pz=obj.position.z,pyaw=obj.rotation.y,ppitch=obj.rotation.x;
+      if(p){p.px=px;p.py=py;p.pz=pz;p.pyaw=pyaw;p.ppitch=ppitch;p.seen=tick;p.applied=false;}
+      else it.transports.set(obj,{px,py,pz,pyaw,ppitch,cx:px,cy:py,cz:pz,cyaw:pyaw,cpitch:ppitch,seen:tick,applied:false});
+    });
+    if(it.transports.size>0&&tick%120===0){
+      for(const [k,v] of it.transports)if(v.seen!==tick)it.transports.delete(k);
+    }
+  }
 }
-function captureCurrent(game:Game,it:Interpolation){copy(it.currCam,game.camera.position);it.hasCam=true;it.stepYaw=game.player?.yaw??0;it.stepPitch=game.player?.pitch??0;}
+export function pruneInterpolationActor(game:Game,actorId:number):void{states.get(game)?.prev.delete(actorId);}
+function captureCurrent(game:Game,it:Interpolation){
+  copy(it.currCam,game.camera.position);it.hasCam=true;it.stepYaw=game.player?.yaw??0;it.stepPitch=game.player?.pitch??0;
+  if(game.config.mode==='blackworld'&&game.blackworld?.visitTransportVisuals){
+    const tick=it.transportTick;
+    game.blackworld.visitTransportVisuals((obj)=>{
+      const p=it.transports.get(obj);
+      if(!p||p.seen!==tick)return;
+      p.cx=obj.position.x;p.cy=obj.position.y;p.cz=obj.position.z;p.cyaw=obj.rotation.y;p.cpitch=obj.rotation.x;
+    });
+  }
+}
 /** Rendu entre les deux derniers pas fixes (alpha) + rotation souris appliquée sans attendre le prochain pas. */
 function applyInterpolation(game:Game,it:Interpolation){
   if(!it.hasCam)return;const back=1-it.clock.alpha;
   if(!far(it.prevCam,it.currCam)){const c=game.camera.position;c.set(it.currCam.x-(it.currCam.x-it.prevCam.x)*back,it.currCam.y-(it.currCam.y-it.prevCam.y)*back,it.currCam.z-(it.currCam.z-it.prevCam.z)*back);it.renderedCam=true;}
   if(game.state==='playing'&&game.player){game.camera.rotation.y+=game.player.yaw-it.stepYaw;game.camera.rotation.x+=game.player.pitch-it.stepPitch;it.stepYaw=game.player.yaw;it.stepPitch=game.player.pitch;}
   for(const a of game.actors){const p=it.prev.get(a.id),v=game.visuals.get(a.id);if(!p||!v||!v.root.visible||far(p,a))continue;v.root.position.x-=(a.x-p.x)*back;v.root.position.y-=(a.y-p.y)*back;v.root.position.z-=(a.z-p.z)*back;}
+  if(it.transports.size>0&&back>1e-5){
+    const tick=it.transportTick;
+    for(const [obj,p] of it.transports){
+      if(p.seen!==tick||!obj.visible)continue;
+      const dx=p.cx-p.px,dy=p.cy-p.py,dz=p.cz-p.pz;
+      if(Math.abs(dx)+Math.abs(dy)+Math.abs(dz)>8)continue;
+      obj.position.set(p.cx-dx*back,p.cy-dy*back,p.cz-dz*back);
+      obj.rotation.y=p.cyaw-angleDiff(p.cyaw,p.pyaw)*back;
+      obj.rotation.x=p.cpitch-(p.cpitch-p.ppitch)*back;
+      p.applied=true;
+    }
+  }
 }
 /** La simulation (visée, tirs) doit relire la position exacte du dernier pas, pas la position interpolée. */
-function restoreSimulated(game:Game){const it=states.get(game);if(!it?.renderedCam)return;game.camera.position.set(it.currCam.x,it.currCam.y,it.currCam.z);it.renderedCam=false;}
+function restoreSimulated(game:Game){
+  const it=states.get(game);if(!it)return;
+  if(it.renderedCam){game.camera.position.set(it.currCam.x,it.currCam.y,it.currCam.z);it.renderedCam=false;}
+  for(const [obj,p] of it.transports){
+    if(!p.applied)continue;
+    obj.position.set(p.cx,p.cy,p.cz);
+    obj.rotation.y=p.cyaw;
+    obj.rotation.x=p.cpitch;
+    p.applied=false;
+  }
+}
 /** À appeler quand la simulation reprend (pause, respawn, changement de carte) pour repartir d'un état propre. */
-export function resetInterpolation(game:Game){const it=states.get(game);if(!it)return;it.clock.reset();it.hasCam=false;it.renderedCam=false;it.prev.clear();}
+export function resetInterpolation(game:Game){const it=states.get(game);if(!it)return;it.clock.reset();it.hasCam=false;it.renderedCam=false;it.prev.clear();it.transports.clear();}
 export function renderFrame(this:Game,now:number):void{
-    this.frameRequest=undefined;if(this.disposed||this.preparing)return;if(document.hidden){suspendFrame.call(this);return;}const idle=idleRender(this.state,this.settings);if(idle&&this.renderDirty===false)return;this.pacer??=new FramePacer();const limit=targetFPS(this.state,this.settings,false,this.displayHz);if(!this.pacer.due(now,limit)){scheduleFrame.call(this,this.pacer.delay(performance.now()));return;}this.pacer.rendered(now);const rawDt=(now-this.lastFrame)/1000,dt=Math.min(.1,Math.max(.001,rawDt));this.lastFrame=now;this.frames++;this.fpsTime+=rawDt;
-    if(this.fpsTime>=1){this.fps=Math.round(this.frames/this.fpsTime);this.frames=0;this.fpsTime=0;this.hooks.performance(this.fps,this.resolution);
+    this.frameRequest=undefined;if(this.disposed||this.preparing)return;if(document.hidden){suspendFrame.call(this);return;}const idle=idleRender(this.state,this.settings);if(idle&&this.renderDirty===false)return;this.pacer??=new FramePacer();const limit=targetFPS(this.state,this.settings,false,this.displayHz);if(!this.pacer.due(now,limit)){scheduleFrame.call(this,this.pacer.delay(performance.now()));return;}const frameWorkStart=performance.now();this.pacer.rendered(now);const rawDt=(now-this.lastFrame)/1000,dt=Math.min(.1,Math.max(.001,rawDt));this.lastFrame=now;this.frames++;this.fpsTime+=rawDt;
+    if(this.fpsTime>=1){this.fps=Math.round(this.frames/this.fpsTime);this.frames=0;this.fpsTime=0;this.perfStats=this.telemetry?.sample(this.renderer);this.hooks.performance(this.fps,this.resolution,this.perfStats);
       if(adaptiveEnabled(this.settings)&&(this.state==='playing'||this.state==='dead')){
         const floor=this.software?.35:adaptiveFloor(this.mobile,this.settings.quality==='performance'?'performance':'auto');
         const next=stepAdaptiveResolution(this.adaptiveScale,this.slowTime,this.fps,limit,floor);
@@ -87,7 +174,16 @@ export function renderFrame(this:Game,now:number):void{
         }
         this.noises=this.noises.filter(n=>this.time-n.time<3);this.updateGrenades(dt);this.hitTime=Math.max(0,this.hitTime-dt);this.damageFlash=damp(this.damageFlash,0,4,dt);
       }
-      this.hudTime+=dt;captureCurrent(this,it);}this.updateVisuals(frameDt);applyInterpolation(this,it);this.world.update(frameDt,this.player,this.config.mode==='blackworld'?{
+      this.hudTime+=dt;captureCurrent(this,it);}
+      const trafficObstacles=it.trafficObstacles;
+      if(this.config.mode==='blackworld'&&this.blackworld){
+        trafficObstacles.length=0;
+        for(const o of this.blackworld.vehicles.trafficObstacles())trafficObstacles.push(o);
+        for(const o of this.blackworld.buses.trafficObstacles())trafficObstacles.push(o);
+        for(const o of this.blackworld.trams.trafficObstacles())trafficObstacles.push(o);
+        for(const o of this.blackworld.trucks.trafficObstacles())trafficObstacles.push(o);
+      }
+      this.updateVisuals(frameDt);applyInterpolation(this,it);this.smokeVolume?.update(this.smokeClouds??[],this.time);this.world.update(frameDt,this.player,this.config.mode==='blackworld'?{
         onExplosion:(pos)=>{this.effects.aircraftExplosion(pos);this.world.openWorld?.impulsePropsAt(pos,16,13);this.audio.explosion(Math.hypot(pos.x-this.player.x,pos.z-this.player.z));},
         onCrashTrail:(pos,burning)=>{this.effects.aircraftTrail(pos,burning);},
         onRetaliateShot:(from,to)=>{
@@ -106,7 +202,7 @@ export function renderFrame(this:Game,now:number):void{
         player:this.player,
         actors:this.actors,
         staticProps:this.world.map.props,
-        obstacles:[...(this.blackworld?.vehicles.trafficObstacles()??[]),...(this.blackworld?.buses.trafficObstacles()??[]),...(this.blackworld?.trams.trafficObstacles()??[]),...(this.blackworld?.trucks.trafficObstacles()??[])],
+        obstacles:trafficObstacles,
         tramCrossings:this.blackworld?.trams.activeCrossings(),
         onHorn:(dist,heavy)=>this.audio.horn?.(dist,heavy),
         onAccident:(kind,pos,dirX,dirZ,speed)=>{
@@ -157,12 +253,15 @@ export function renderFrame(this:Game,now:number):void{
       }:undefined,{x:-Math.sin(this.camera.rotation.y),z:-Math.cos(this.camera.rotation.y)});if(this.config.mode==='blackworld'&&this.world.openWorld){const amb=this.world.openWorld.sampleAmbience(this.player);this.audio.updateBlackworldAmbience({...amb,indoor:this.indoor,dt:frameDt});}this.effects.update(frameDt);if(this.hudTime>1/(this.settings.batterySaver?15:30)||this.hitTime>.14){this.hudTime=0;this.hooks.hud(this.snapshot());}
     }
     this.film.uniforms.time.value=now*.001;if(!this.software)updatePostFx(this);
-    // Un déplacement de l’ancre invalide la carte d’ombres sur cette image.
+    // Actualisation des ombres pilotée par l'activité des casters proches (+ repli lent céleste 1,2 s).
     const shadowMap = this.renderer.shadowMap;
     if (shadowMap?.enabled) {
       const anchorMoved = this.world.openWorld?.consumeShadowRefresh() ?? false;
-      const interval = 1000 / (this.settings.batterySaver ? 20 : 30);
-      if (anchorMoved || now - (this.lastShadowFrame ?? 0) >= interval) {
+      const it = interpolation(this);
+      const casterActive = hasShadowCasterMotion(this, it);
+      const minInterval = 1000 / (this.settings.batterySaver ? 20 : 30);
+      const elapsed = now - (this.lastShadowFrame ?? 0);
+      if (anchorMoved || (casterActive && elapsed >= minInterval) || elapsed >= 1200) {
         shadowMap.needsUpdate = true;
         this.lastShadowFrame = now;
       }
@@ -173,5 +272,5 @@ export function renderFrame(this:Game,now:number):void{
     // Rendu logiciel : on court-circuite le composeur (post-traitement plein écran) et on
     // rend la scène directement. Le rendu de l'arme en surimpression reste inchangé.
     if(this.lowSpec){this.renderer.autoClear=true;this.renderer.render(this.scene,this.camera);}else{this.composer.render();}if(this.state==='playing'||this.state==='paused'){this.renderer.autoClear=false;this.renderer.clearDepth();if(this.gun.visible)this.renderer.render(this.gunScene,this.gunCamera);this.renderer.autoClear=true;}
-    restoreSimulated(this);this.renderDirty=false;if(!idle)scheduleFrame.call(this,this.pacer.delay(performance.now()));
+    restoreSimulated(this);this.telemetry?.record(rawDt*1000,performance.now()-frameWorkStart);if(this.state==='playing'&&!this.firstPlayableRecorded){this.firstPlayableRecorded=true;const store=(typeof window!=='undefined'?(window as Window&{__BLACKLINE_BOOT_METRICS__?:{startedAt:number}}).__BLACKLINE_BOOT_METRICS__:undefined);if(store)publishBootMetric('firstPlayableFrameMs',performance.now()-store.startedAt);}this.renderDirty=false;if(!idle)scheduleFrame.call(this,this.pacer.delay(performance.now()));
   }

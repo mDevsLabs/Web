@@ -113,4 +113,71 @@ describe("BUG-C01 — plus de résolution polymorphe sur les routes sensibles", 
     );
     expect(verify).toMatch(/ORDER BY \(id::text = \$\{subject\}::text\) DESC/);
   });
+
+  it("C-06 : audio.ts, images.ts et apps/site/lib/tiers.ts ne contiennent aucune sous-requête IN (SELECT email|username)", () => {
+    for (const file of [
+      "audio.ts",
+      "images.ts",
+      "apps/site/lib/tiers.ts",
+    ]) {
+      const code = codeOnly(file);
+      expect(code, file).not.toContain("IN (SELECT username");
+      expect(code, file).not.toContain("IN (SELECT email");
+      expect(code, file).not.toMatch(/IN\s*\(\s*SELECT\s+(?:id|email|username)/i);
+    }
+
+    // Contrôle audio.ts / images.ts : seul users.id canonique est autorisé
+    // hors drapeau CHAT_OWNER_LEGACY_MATCH.
+    for (const file of ["audio.ts", "images.ts"]) {
+      const code = codeOnly(file);
+      expect(code, file).toContain("legacyIdentityMatchEnabled");
+      expect(code, file).toContain("resolveReadOwnerIds");
+    }
+  });
+});
+
+describe("C-05 — Résolution IP fail-closed unifiée (config.ts et apps/site)", () => {
+  it("apps/site et config.ts rejettent les entrées XFF malformées et appliquent TRUSTED_PROXY_COUNT", async () => {
+    const { getClientIp: hostGetClientIp } = await import("@/lib/net/client-ip");
+    const { getClientIp: siteGetClientIp } = await import(
+      "../../apps/site/lib/client-ip"
+    );
+
+    const makeHeaders = (map: Record<string, string>) => ({
+      get: (name: string) => map[name.toLowerCase()] ?? null,
+    });
+
+    // Trafic légitime derrière 1 proxy : identique entre hôte, apps/site et config.ts
+    const legit = makeHeaders({ "x-forwarded-for": "6.6.6.6, 198.51.100.7" });
+    expect(hostGetClientIp(legit, 1)).toBe("198.51.100.7");
+    expect(siteGetClientIp(legit, 1)).toBe("198.51.100.7");
+
+    // En-tête partiellement forgé/invalide -> rejet complet et repli sur x-real-ip / unknown
+    const poisoned = makeHeaders({
+      "x-forwarded-for": "evil-spoof, 198.51.100.7",
+      "x-real-ip": "203.0.113.9",
+    });
+    expect(hostGetClientIp(poisoned, 1)).toBe("203.0.113.9");
+    expect(siteGetClientIp(poisoned, 1)).toBe("203.0.113.9");
+
+    // Plusieurs proxys de confiance (TRUSTED_PROXY_COUNT=2)
+    const twoProxies = makeHeaders({
+      "x-forwarded-for": "1.1.1.1, 198.51.100.42, 10.0.0.1",
+    });
+    expect(hostGetClientIp(twoProxies, 2)).toBe("198.51.100.42");
+    expect(siteGetClientIp(twoProxies, 2)).toBe("198.51.100.42");
+
+    // Zéro .split(',')[0] sur x-forwarded-for dans apps/site et config.ts
+    for (const file of [
+      "config.ts",
+      "apps/site/lib/bearer-auth.ts",
+      "apps/site/lib/openai-auth.ts",
+      "apps/site/app/api/v1/web/search/route.ts",
+      "apps/site/app/api/v1/devices/route.ts",
+      "apps/site/app/api/v1/devices/[id]/route.ts",
+    ]) {
+      const code = codeOnly(file);
+      expect(code, file).not.toMatch(/x-forwarded-for[\s\S]{0,60}\.split\s*\(\s*['"],['"]\s*\)\s*\[\s*0\s*\]/);
+    }
+  });
 });

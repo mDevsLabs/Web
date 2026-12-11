@@ -1,6 +1,6 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { type Skill, skill, skillUsage, skillVersion } from "../schema";
 import { getDb, getHttpDb } from "./connection";
 
@@ -291,30 +291,28 @@ export async function trackSkillUsage({
   userId: string;
 }) {
   const database = await getDb();
-  const [existing] = await database
-    .select()
-    .from(skillUsage)
-    .where(and(eq(skillUsage.skillId, skillId), eq(skillUsage.userId, userId)));
-  if (existing) {
-    await database
-      .update(skillUsage)
-      .set({
-        invocationCount: (existing.invocationCount ?? 0) + 1,
-        lastInvokedAt: new Date(),
+  const now = new Date();
+  await database.transaction(async (tx) => {
+    await tx
+      .insert(skillUsage)
+      .values({
+        invocationCount: 1,
+        lastInvokedAt: now,
+        skillId,
+        userId,
       })
-      .where(eq(skillUsage.id, existing.id));
-  } else {
-    await database.insert(skillUsage).values({
-      invocationCount: 1,
-      lastInvokedAt: new Date(),
-      skillId,
-      userId,
-    });
-  }
-  await database
-    .update(skill)
-    .set({ lastUsedAt: new Date() })
-    .where(eq(skill.id, skillId));
+      .onConflictDoUpdate({
+        set: {
+          invocationCount: sql`COALESCE(${skillUsage.invocationCount}, 0) + 1`,
+          lastInvokedAt: now,
+        },
+        target: [skillUsage.skillId, skillUsage.userId],
+      });
+    await tx
+      .update(skill)
+      .set({ lastUsedAt: now })
+      .where(eq(skill.id, skillId));
+  });
 }
 
 export async function deleteSkill({

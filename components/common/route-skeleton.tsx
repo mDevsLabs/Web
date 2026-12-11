@@ -71,7 +71,7 @@ export function RouteSkeleton({
 
       {Array.from({ length: cards }, (_unused, index) => (
         <div
-          className="rounded-2xl border border-border/60 bg-card/60 p-4 sm:p-6"
+          className="surface-card sm:p-6"
           key={`card-${index}`}
         >
           <LinesSkeleton count={index === 0 ? 4 : 3} />

@@ -8,6 +8,7 @@ import type {
 import { executeScheduledRun } from "@/lib/agent/scheduler/execute";
 import { nextOccurrenceFromRule } from "@/lib/agent/scheduler/occurrence";
 import { planifierReveil } from "@/lib/cron/schedule";
+import { observeWakeScheduleResult } from "@/lib/cron/wake-observer";
 import {
   claimOccurrence,
   deactivateScheduleAfterRun,
@@ -243,6 +244,7 @@ export async function processDueSchedule(params: {
         expectedRevision: params.schedule.revision,
         id: params.schedule.id,
         lastError:
+          execution.reason ??
           "Aucun outil disponible pour cette tâche (réglages ou forfait).",
       });
       return { outcome: "claimed", runId: execution.runId ?? undefined };
@@ -344,10 +346,15 @@ async function closeScheduleAfterRun(params: {
       lastRunAt: params.now,
       nextDueAt: params.nextDue,
     });
-    await planifierReveil({
+    const wakeResult = await planifierReveil({
       deduplicationId: `agent-${params.schedule.id}-${params.nextDue.getTime()}`,
       echeance: params.nextDue,
       payload: { scheduleId: params.schedule.id },
+      route: "/api/cron/agent",
+    });
+    observeWakeScheduleResult(wakeResult, {
+      entityId: params.schedule.id,
+      kind: "agent_schedule",
       route: "/api/cron/agent",
     });
     return;

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { errorResponse } from "@/lib/api/error-response";
 import { readIdentityCandidates } from "@/lib/auth/identity-scope";
 import { getMaiUser } from "@/lib/auth/session";
-import { getDb } from "@/lib/db/queries";
+import * as queries from "@/lib/db/queries";
 import { chat, message, project } from "@/lib/db/schema";
 import { buildPrivateFileDownloadUrl } from "@/lib/storage/private-urls";
 
@@ -28,6 +28,11 @@ function identityList(userIds: string[]) {
   );
 }
 
+/**
+ * @deprecated Alias historique conservé uniquement pour compatibilité arrière
+ * (4 listes : discussions, messages, projets, fichiers). Utiliser `/api/recherche`
+ * (`searchIndex`, index unifié couvrant l'ensemble des sources du compte).
+ */
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const q = searchParams.get("q")?.trim() ?? "";
@@ -73,7 +78,13 @@ export async function GET(request: Request) {
   const escapedFull = `%${q.replace(/[%_]/g, "\\$&")}%`;
 
   try {
-    const db = getDb();
+    const hasDbUrl = Boolean(
+      process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+    );
+    const db =
+      hasDbUrl && typeof queries.getHttpDb === "function"
+        ? queries.getHttpDb()
+        : queries.getDb();
 
     // Le périmètre d'identité est une liste de valeurs, pas un tableau SQL :
     // voir `identityList`. Une liste vide produirait `IN ()`, qui est une

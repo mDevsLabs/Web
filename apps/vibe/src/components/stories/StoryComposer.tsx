@@ -1,5 +1,5 @@
 import type React from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ApiService } from "../../services/api";
 import { haptics } from "../../services/haptics";
@@ -200,6 +200,13 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
   onPublished,
   open,
 }) => {
+  const titleId = useId();
+  const descId = useId();
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
+  const stickerTabRefs = useRef<
+    Partial<Record<keyof typeof STICKER_CATEGORIES, HTMLButtonElement | null>>
+  >({});
   const [activeTab, setActiveTab] = useState<TabId>("media");
 
   const [choix, setChoix] = useState<Choix[]>([]);
@@ -263,11 +270,42 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
 
   useEffect(() => {
     if (!open) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const modal = modalRef.current;
+    if (modal) {
+      const firstFocusable = modal.querySelector<HTMLElement>(
+        'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex="0"]'
+      );
+      firstFocusable?.focus();
+    }
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key === "Tab" && modal) {
+        const focusables = Array.from(
+          modal.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex="0"]'
+          )
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      previousFocus?.focus?.();
+    };
   }, [open, onClose]);
 
   const selectionner = useCallback(
@@ -391,6 +429,26 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
   const terminerGlissement = useCallback(() => {
     glissementRef.current = null;
   }, []);
+
+  const deplacerStickerClavier = useCallback(
+    (index: number, dxPx: number, dyPx: number) => {
+      const rect = canevasRef.current?.getBoundingClientRect();
+      const stepX = rect?.width ? dxPx / rect.width : dxPx / 270;
+      const stepY = rect?.height ? dyPx / rect.height : dyPx / 480;
+      setStickers((liste) =>
+        liste.map((sticker, i) =>
+          i === index
+            ? {
+                ...sticker,
+                x: Math.min(0.95, Math.max(0.05, sticker.x + stepX)),
+                y: Math.min(0.95, Math.max(0.05, sticker.y + stepY)),
+              }
+            : sticker
+        )
+      );
+    },
+    []
+  );
 
   const majOption = useCallback((index: number, valeur: string) => {
     setSondage((actuel) => ({
@@ -537,6 +595,19 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
 
   const textConfig = getTextStyleClasses();
 
+  const composerTabs = [
+    ["media", "Média"],
+    ["colors", "Couleurs"],
+    ["text", "Texte"],
+    ["stickers", "Stickers"],
+    ["filters", "Filtres"],
+    ["poll", "Sondage"],
+  ] as const;
+
+  const stickerCatKeys = Object.keys(STICKER_CATEGORIES) as Array<
+    keyof typeof STICKER_CATEGORIES
+  >;
+
   return createPortal(
     <div
       className="vibe-story-composer-backdrop fixed inset-0 z-[85] flex items-center justify-center bg-black/80 backdrop-blur-md p-2 sm:p-4 md:p-6 overflow-y-auto"
@@ -545,20 +616,31 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
       }}
     >
       <div
+        aria-describedby={descId}
+        aria-labelledby={titleId}
+        aria-modal="true"
         className="vibe-story-composer-modal relative flex flex-col w-full max-w-4xl max-h-[94vh] sm:max-h-[90vh] bg-zinc-950 border border-white/10 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
+        ref={modalRef}
+        role="dialog"
       >
         {/* En-tête contextuel */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 bg-zinc-950/90 backdrop-blur-sm shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="size-8 rounded-full bg-gradient-to-tr from-rose-500 via-pink-500 to-amber-500 flex items-center justify-center text-white text-xs font-bold shadow-md shadow-rose-500/20">
-
+            <div
+              aria-hidden="true"
+              className="size-8 rounded-full bg-gradient-to-tr from-rose-500 via-pink-500 to-amber-500 flex items-center justify-center text-white text-xs font-bold shadow-md shadow-rose-500/20"
+            >
+              ✦
             </div>
             <div>
-              <h2 className="text-sm font-bold text-white tracking-wide">
+              <h2
+                className="text-sm font-bold text-white tracking-wide"
+                id={titleId}
+              >
                 Nouvelle Story
               </h2>
-              <p className="text-[11px] text-white/50">
+              <p className="text-[11px] text-white/50" id={descId}>
                 Visible 24 heures par vos abonnés
               </p>
             </div>
@@ -566,8 +648,8 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
 
           <div className="flex items-center gap-2">
             <button
-              aria-label="Fermer"
-              className="size-8 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition"
+              aria-label="Fermer le compositeur de story"
+              className="flex size-11 items-center justify-center rounded-full text-white/70 hover:text-white hover:bg-white/10 transition"
               onClick={onClose}
               type="button"
             >
@@ -634,29 +716,58 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                 const estBadge = isBadge(sticker.emoji);
                 return (
                   <div
-                    className="absolute z-20 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none select-none active:cursor-grabbing group"
+                    className="absolute z-20 -translate-x-1/2 -translate-y-1/2 group"
                     key={`${sticker.emoji}-${index}`}
-                    onPointerCancel={terminerGlissement}
-                    onPointerDown={demarrerGlissement(index)}
-                    onPointerMove={deplacerSticker}
-                    onPointerUp={terminerGlissement}
                     style={{
                       left: `${sticker.x * 100}%`,
                       top: `${sticker.y * 100}%`,
                     }}
                   >
-                    {estBadge? (
-                      <span className="vibe-story-badge shadow-xl">
-                        {sticker.emoji}
-                      </span>
-                    ): (
-                      <span className="text-3xl sm:text-4xl drop-shadow-lg leading-none block">
-                        {sticker.emoji}
-                      </span>
-                    )}
                     <button
-                      aria-label="Supprimer sticker"
-                      className="absolute -right-2 -top-2 size-5 rounded-full bg-white text-zinc-950 text-[10px] font-bold flex items-center justify-center shadow-md opacity-90 hover:opacity-100 hover:scale-110 transition"
+                      aria-label={`Sticker ${sticker.emoji}. Utilisez les touches fléchées pour déplacer (Maj pour grand pas)`}
+                      aria-roledescription="autocollant déplaçable"
+                      className="cursor-grab touch-none select-none rounded-lg border-0 bg-transparent p-0.5 active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                      onKeyDown={(e) => {
+                        const pxStep = e.shiftKey ? 10 : 1;
+                        if (e.key === "ArrowLeft") {
+                          e.preventDefault();
+                          deplacerStickerClavier(index, -pxStep, 0);
+                        } else if (e.key === "ArrowRight") {
+                          e.preventDefault();
+                          deplacerStickerClavier(index, pxStep, 0);
+                        } else if (e.key === "ArrowUp") {
+                          e.preventDefault();
+                          deplacerStickerClavier(index, 0, -pxStep);
+                        } else if (e.key === "ArrowDown") {
+                          e.preventDefault();
+                          deplacerStickerClavier(index, 0, pxStep);
+                        } else if (
+                          e.key === "Delete" ||
+                          e.key === "Backspace"
+                        ) {
+                          e.preventDefault();
+                          retirerSticker(index);
+                        }
+                      }}
+                      onPointerCancel={terminerGlissement}
+                      onPointerDown={demarrerGlissement(index)}
+                      onPointerMove={deplacerSticker}
+                      onPointerUp={terminerGlissement}
+                      type="button"
+                    >
+                      {estBadge? (
+                        <span className="vibe-story-badge shadow-xl">
+                          {sticker.emoji}
+                        </span>
+                      ): (
+                        <span className="text-3xl sm:text-4xl drop-shadow-lg leading-none block">
+                          {sticker.emoji}
+                        </span>
+                      )}
+                    </button>
+                    <button
+                      aria-label={`Supprimer le sticker ${sticker.emoji}`}
+                      className="absolute -right-5 -top-5 flex size-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-white"
                       onClick={(e) => {
                         e.stopPropagation();
                         retirerSticker(index);
@@ -664,7 +775,12 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                       onPointerDown={(e) => e.stopPropagation()}
                       type="button"
                     >
-                      ✕
+                      <span
+                        aria-hidden="true"
+                        className="flex size-5 items-center justify-center rounded-full bg-white text-zinc-950 text-[10px] font-bold shadow-md opacity-90 group-hover:opacity-100 group-hover:scale-110 transition"
+                      >
+                        ✕
+                      </span>
                     </button>
                   </div>
                 );
@@ -734,36 +850,68 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
 
           {/* Colonne Droite: Outils */}
           <div className="md:col-span-7 flex flex-col overflow-hidden bg-zinc-950">
-            <div className="flex border-b border-white/10 overflow-x-auto no-scrollbar shrink-0 bg-zinc-900/30">
-              {(
-                [
-                  ["media", " Média"],
-                  ["colors", " Couleurs"],
-                  ["text", " Texte"],
-                  ["stickers", " Stickers"],
-                  ["filters", " Filtres"],
-                  ["poll", " Sondage"],
-                ] as const
-              ).map(([tabKey, label]) => (
-                <button
-                  className={`px-3.5 py-2.5 text-xs font-semibold whitespace-nowrap transition border-b-2 ${
-                    activeTab === tabKey
-? "border-rose-500 text-white bg-white/5"
-: "border-transparent text-white/60 hover:text-white hover:bg-white/5"
-                  }`}
-                  key={tabKey}
-                  onClick={() => {
-                    setActiveTab(tabKey);
-                    haptics.light();
-                  }}
-                  type="button"
-                >
-                  {label}
-                </button>
-              ))}
+            <div
+              aria-label="Outils de création de story"
+              className="flex border-b border-white/10 overflow-x-auto no-scrollbar shrink-0 bg-zinc-900/30"
+              role="tablist"
+            >
+              {composerTabs.map(([tabKey, label], tabIndex) => {
+                const isSelected = activeTab === tabKey;
+                return (
+                  <button
+                    aria-controls={`story-tabpanel-${tabKey}`}
+                    aria-selected={isSelected}
+                    className={`min-h-11 px-3.5 py-2.5 text-xs font-semibold whitespace-nowrap transition border-b-2 ${
+                      isSelected
+                        ? "border-rose-500 text-white bg-white/5"
+                        : "border-transparent text-white/60 hover:text-white hover:bg-white/5"
+                    }`}
+                    id={`story-tab-${tabKey}`}
+                    key={tabKey}
+                    onClick={() => {
+                      setActiveTab(tabKey);
+                      haptics.light();
+                    }}
+                    onKeyDown={(e) => {
+                      let nextIdx: number | null = null;
+                      if (e.key === "ArrowRight") {
+                        nextIdx = (tabIndex + 1) % composerTabs.length;
+                      } else if (e.key === "ArrowLeft") {
+                        nextIdx =
+                          (tabIndex - 1 + composerTabs.length) %
+                          composerTabs.length;
+                      } else if (e.key === "Home") {
+                        nextIdx = 0;
+                      } else if (e.key === "End") {
+                        nextIdx = composerTabs.length - 1;
+                      }
+                      if (nextIdx !== null) {
+                        e.preventDefault();
+                        const nextTab = composerTabs[nextIdx][0];
+                        setActiveTab(nextTab);
+                        haptics.light();
+                        tabRefs.current[nextTab]?.focus();
+                      }
+                    }}
+                    ref={(el) => {
+                      tabRefs.current[tabKey] = el;
+                    }}
+                    role="tab"
+                    tabIndex={isSelected ? 0 : -1}
+                    type="button"
+                  >
+                    {label}
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+            <div
+              aria-labelledby={`story-tab-${activeTab}`}
+              className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4"
+              id={`story-tabpanel-${activeTab}`}
+              role="tabpanel"
+            >
               {activeTab === "media"? (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -914,7 +1062,8 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                       </span>
                     </div>
                     <textarea
-                      className="mt-1.5 w-full resize-none rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-rose-500 focus:outline-none transition"
+                      aria-label="Texte et légende de la story"
+                      className="mt-1.5 w-full resize-none rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-rose-500 focus-visible:ring-2 focus-visible:ring-rose-500/60 transition"
                       maxLength={500}
                       onChange={(e) => setLegende(e.target.value)}
                       placeholder="Écrivez votre message ou légende ici..."
@@ -1065,21 +1214,50 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                     </span>
                   </div>
 
-                  <div className="flex gap-1 rounded-xl bg-white/5 p-1 border border-white/10">
-                    {(Object.keys(STICKER_CATEGORIES) as Array<keyof typeof STICKER_CATEGORIES>).map((cat) => (
-                      <button
-                        className={`flex-1 py-1 rounded-lg text-[11px] font-medium transition ${
-                          stickerCategory === cat
-? "bg-rose-500 text-white shadow"
-: "text-white/60 hover:text-white"
-                        }`}
-                        key={cat}
-                        onClick={() => setStickerCategory(cat)}
-                        type="button"
-                      >
-                        {STICKER_CATEGORIES[cat].label}
-                      </button>
-                    ))}
+                  <div
+                    aria-label="Catégories de stickers"
+                    className="flex gap-1 rounded-xl bg-white/5 p-1 border border-white/10"
+                    role="tablist"
+                  >
+                    {stickerCatKeys.map((cat, catIndex) => {
+                      const isCatActive = stickerCategory === cat;
+                      return (
+                        <button
+                          aria-selected={isCatActive}
+                          className={`min-h-11 flex-1 py-1 rounded-lg text-[11px] font-medium transition ${
+                            isCatActive
+                              ? "bg-rose-500 text-white shadow"
+                              : "text-white/60 hover:text-white"
+                          }`}
+                          key={cat}
+                          onClick={() => setStickerCategory(cat)}
+                          onKeyDown={(e) => {
+                            let nextIdx: number | null = null;
+                            if (e.key === "ArrowRight") {
+                              nextIdx = (catIndex + 1) % stickerCatKeys.length;
+                            } else if (e.key === "ArrowLeft") {
+                              nextIdx =
+                                (catIndex - 1 + stickerCatKeys.length) %
+                                stickerCatKeys.length;
+                            }
+                            if (nextIdx !== null) {
+                              e.preventDefault();
+                              const nextCat = stickerCatKeys[nextIdx];
+                              setStickerCategory(nextCat);
+                              stickerTabRefs.current[nextCat]?.focus();
+                            }
+                          }}
+                          ref={(el) => {
+                            stickerTabRefs.current[cat] = el;
+                          }}
+                          role="tab"
+                          tabIndex={isCatActive ? 0 : -1}
+                          type="button"
+                        >
+                          {STICKER_CATEGORIES[cat].label}
+                        </button>
+                      );
+                    })}
                   </div>
 
                   <div className="flex flex-wrap gap-2 p-1">
@@ -1120,8 +1298,8 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                           >
                             <span>{st.emoji}</span>
                             <button
-                              aria-label="Retirer"
-                              className="text-white/50 hover:text-white text-[10px]"
+                              aria-label={`Retirer le sticker ${st.emoji}`}
+                              className="flex min-h-11 min-w-11 items-center justify-center text-white/50 hover:text-white text-xs"
                               onClick={() => retirerSticker(i)}
                               type="button"
                             >
@@ -1208,11 +1386,15 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                   {sondage.actif? (
                     <div className="space-y-3 pt-1">
                       <div>
-                        <label className="text-[11px] font-medium text-white/70">
+                        <label
+                          className="text-[11px] font-medium text-white/70"
+                          htmlFor="story-poll-question"
+                        >
                           Question du sondage
                         </label>
                         <input
-                          className="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-rose-500 focus:outline-none"
+                          className="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-rose-500 focus-visible:ring-2 focus-visible:ring-rose-500/60"
+                          id="story-poll-question"
                           maxLength={120}
                           onChange={(e) =>
                             setSondage((actuel) => ({
@@ -1226,13 +1408,14 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                       </div>
 
                       <div className="space-y-2">
-                        <label className="text-[11px] font-medium text-white/70">
+                        <span className="block text-[11px] font-medium text-white/70">
                           Options de réponse (2 à 4)
-                        </label>
+                        </span>
                         {sondage.options.map((option, index) => (
                           <div className="flex items-center gap-2" key={index}>
                             <input
-                              className="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-rose-500 focus:outline-none"
+                              aria-label={`Option ${index + 1}`}
+                              className="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-rose-500 focus-visible:ring-2 focus-visible:ring-rose-500/60"
                               maxLength={60}
                               onChange={(e) => majOption(index, e.target.value)}
                               placeholder={`Option ${index + 1}`}
@@ -1240,8 +1423,8 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                             />
                             {sondage.options.length > 2? (
                               <button
-                                aria-label="Supprimer cette option"
-                                className="size-8 rounded-full border border-white/15 text-white/50 hover:text-white hover:bg-white/10 flex items-center justify-center text-xs shrink-0"
+                                aria-label={`Supprimer l'option ${index + 1}`}
+                                className="size-11 rounded-full border border-white/15 text-white/50 hover:text-white hover:bg-white/10 flex items-center justify-center text-xs shrink-0"
                                 onClick={() => retirerOption(index)}
                                 type="button"
                               >
@@ -1304,7 +1487,9 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
               </div>
 
               {erreur? (
-                <p className="text-xs text-rose-400 font-medium">{erreur}</p>
+                <p className="text-xs text-rose-400 font-medium" role="alert">
+                  {erreur}
+                </p>
               ): null}
             </div>
           </div>

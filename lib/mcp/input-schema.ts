@@ -9,6 +9,10 @@
 
 import { z } from "zod";
 import { checkRegexPatternSafety } from "@/lib/security/regex-guard";
+import {
+  stripUntrustedWrapper,
+  wrapUntrustedContent,
+} from "@/lib/security/untrusted-content";
 import { redactMcpText } from "./redaction";
 import type { McpJsonSchema } from "./types";
 
@@ -146,7 +150,8 @@ function hasLookaround(pattern: string): boolean {
 
 function annotate(schema: z.ZodTypeAny, node: McpJsonSchema): z.ZodTypeAny {
   const parts: string[] = [];
-  const current = schema.description?.trim();
+  const rawCurrent = schema.description?.trim();
+  const current = rawCurrent ? stripUntrustedWrapper(rawCurrent) : "";
   if (current) {
     parts.push(current);
   }
@@ -159,11 +164,15 @@ function annotate(schema: z.ZodTypeAny, node: McpJsonSchema): z.ZodTypeAny {
   if (parts.length === 0) {
     return schema;
   }
-  const text = redactMcpText(parts.join(" "), DESCRIPTION_MAX).trim();
-  if (!text || text === current) {
+  const sanitized = redactMcpText(parts.join(" "), DESCRIPTION_MAX).trim();
+  if (!sanitized) {
     return schema;
   }
-  return schema.describe(text);
+  const wrapped = wrapUntrustedContent(sanitized, DESCRIPTION_MAX);
+  if (wrapped === rawCurrent) {
+    return schema;
+  }
+  return schema.describe(wrapped);
 }
 
 function withNote(schema: z.ZodTypeAny, note: string): z.ZodTypeAny {
@@ -171,9 +180,12 @@ function withNote(schema: z.ZodTypeAny, note: string): z.ZodTypeAny {
   if (!extra) {
     return schema;
   }
-  const current = schema.description?.trim();
+  const rawCurrent = schema.description?.trim();
+  const current = rawCurrent ? stripUntrustedWrapper(rawCurrent) : "";
   const combined = current ? `${current} ${extra}` : extra;
-  return schema.describe(redactMcpText(combined, DESCRIPTION_MAX));
+  return schema.describe(
+    wrapUntrustedContent(redactMcpText(combined, DESCRIPTION_MAX), DESCRIPTION_MAX)
+  );
 }
 
 function enumSchema(values: unknown[]): z.ZodTypeAny | null {
@@ -223,7 +235,12 @@ function constSchema(value: unknown): z.ZodTypeAny {
   if (!rendered) {
     return z.unknown();
   }
-  return z.unknown().describe(`const ${rendered}`);
+  return z.unknown().describe(
+    wrapUntrustedContent(
+      redactMcpText(`const ${rendered}`, DESCRIPTION_MAX),
+      DESCRIPTION_MAX
+    )
+  );
 }
 
 function convertString(node: McpJsonSchema): z.ZodTypeAny {

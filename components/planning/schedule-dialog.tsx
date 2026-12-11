@@ -50,7 +50,7 @@ import {
   WandSparklesIcon,
   XIcon,
 } from "@mdevs/icons";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { CloudFilePickerDialog } from "@/components/chat/cloud-file-picker-dialog";
@@ -171,7 +171,16 @@ export function ScheduleDialog({
   onClose,
   onSuccess,
 }: ScheduleDialogProps) {
+  const baseId = useId();
+  const promptRef = useRef<HTMLTextAreaElement>(null);
+  const scheduledAtRef = useRef<HTMLInputElement>(null);
+  const chatSelectRef = useRef<HTMLSelectElement>(null);
   const [step, setStep] = useState<StepId>("quoi");
+  const [fieldErrors, setFieldErrors] = useState<{
+    prompt?: string;
+    scheduledAt?: string;
+    selectedChatId?: string;
+  }>({});
   const [title, setTitle] = useState("Envoi planifié");
   const [prompt, setPrompt] = useState("");
   const [scheduledAt, setScheduledAt] = useState("");
@@ -264,6 +273,7 @@ export function ScheduleDialog({
     // sans avoir rien saisi désoriente plus qu'il n'aide.
     setStep("quoi");
     setNaturalWhen("");
+    setFieldErrors({});
   }, [initialData]);
 
   // Liste des discussions pour le mode "Continuer un fil existant"
@@ -338,17 +348,26 @@ export function ScheduleDialog({
   /** Valide l'étape courante ; renvoie true si l'on peut avancer. */
   const validateStep = (id: StepId): boolean => {
     if (id === "quoi" && !prompt.trim()) {
-      toast.error("Décrivez ce que l'IA doit produire.");
+      const msg = "Décrivez ce que l'IA doit produire.";
+      setFieldErrors((prev) => ({ ...prev, prompt: msg }));
+      toast.error(msg);
+      requestAnimationFrame(() => promptRef.current?.focus());
       return false;
     }
     if (id === "quand" && !scheduledAt) {
-      toast.error("Choisissez une date et une heure.");
+      const msg = "Choisissez une date et une heure.";
+      setFieldErrors((prev) => ({ ...prev, scheduledAt: msg }));
+      toast.error(msg);
+      requestAnimationFrame(() => scheduledAtRef.current?.focus());
       return false;
     }
     if (id === "comment" && createMode === "existing_chat" && !selectedChatId) {
       // Le fil est choisi À CETTE ÉTAPE : la validation doit y rester, sinon
       // l'utilisateur est renvoyé sur « Quand» pour un champ qui n'y est pas.
-      toast.error("Sélectionnez la discussion à continuer.");
+      const msg = "Sélectionnez la discussion à continuer.";
+      setFieldErrors((prev) => ({ ...prev, selectedChatId: msg }));
+      toast.error(msg);
+      requestAnimationFrame(() => chatSelectRef.current?.focus());
       return false;
     }
     return true;
@@ -430,11 +449,23 @@ export function ScheduleDialog({
         );
       }
 
-      toast.success(
-        initialData
-          ? "Planification modifiée avec succès"
-          : "Message planifié avec succès !"
-      );
+      const savedData = await res.json().catch(() => null);
+      if (
+        savedData &&
+        savedData.wakeScheduled === false &&
+        savedData.wakeReason &&
+        savedData.wakeReason !== "disabled"
+      ) {
+        toast.warning(
+          "Planification enregistrée, mais le réveil automatique QStash n'a pas pu être programmé."
+        );
+      } else {
+        toast.success(
+          initialData
+            ? "Planification modifiée avec succès"
+            : "Message planifié avec succès !"
+        );
+      }
       onSuccess();
       onClose();
     } catch (err: any) {
@@ -486,7 +517,7 @@ export function ScheduleDialog({
               <button
                 aria-current={active ? "step" : undefined}
                 className={cn(
-                  "chip flex-1 justify-center gap-2 py-1.5 text-xs",
+                  "chip min-h-11 flex-1 justify-center gap-2 py-1.5 text-xs",
                   done && "text-success"
                 )}
                 data-active={active ? "true" : undefined}
@@ -518,7 +549,7 @@ export function ScheduleDialog({
                 <div className="flex flex-wrap gap-1.5">
                   {TEMPLATES.map((template) => (
                     <button
-                      className="chip gap-1.5"
+                      className="chip min-h-11 gap-1.5"
                       key={template.id}
                       onClick={() => applyTemplate(template)}
                       type="button"
@@ -531,11 +562,15 @@ export function ScheduleDialog({
               )}
 
               <div>
-                <Label className="text-xs font-semibold text-muted-foreground">
+                <Label
+                  className="text-xs font-semibold text-muted-foreground"
+                  htmlFor={`${baseId}-title`}
+                >
                   Titre
                 </Label>
                 <Input
                   className="mt-1"
+                  id={`${baseId}-title`}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Ex. : Veille IA du matin"
                   value={title}
@@ -544,7 +579,10 @@ export function ScheduleDialog({
 
               <div>
                 <div className="flex items-center justify-between">
-                  <Label className="text-xs font-semibold text-muted-foreground">
+                  <Label
+                    className="text-xs font-semibold text-muted-foreground"
+                    htmlFor={`${baseId}-prompt`}
+                  >
                     Consigne envoyée à l'IA
                   </Label>
                   <span className="font-mono text-[10px] text-muted-foreground">
@@ -552,21 +590,51 @@ export function ScheduleDialog({
                   </span>
                 </div>
                 <Textarea
-                  className="mt-1 min-h-[110px] text-sm"
-                  onChange={(e) => setPrompt(e.target.value)}
+                  aria-describedby={
+                    fieldErrors.prompt ? `${baseId}-prompt-error` : undefined
+                  }
+                  aria-invalid={Boolean(fieldErrors.prompt)}
+                  className={cn(
+                    "mt-1 min-h-[110px] text-sm",
+                    fieldErrors.prompt && "border-destructive"
+                  )}
+                  id={`${baseId}-prompt`}
+                  onChange={(e) => {
+                    setPrompt(e.target.value);
+                    if (fieldErrors.prompt && e.target.value.trim()) {
+                      setFieldErrors((prev) => ({
+                        ...prev,
+                        prompt: undefined,
+                      }));
+                    }
+                  }}
                   placeholder="Que voulez-vous demander à l'IA à cette date ?"
+                  ref={promptRef}
                   required
                   value={prompt}
                 />
+                {fieldErrors.prompt ? (
+                  <p
+                    className="mt-1 text-xs text-destructive"
+                    id={`${baseId}-prompt-error`}
+                    role="alert"
+                  >
+                    {fieldErrors.prompt}
+                  </p>
+                ) : null}
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <Label className="text-xs font-semibold text-muted-foreground">
+                  <Label
+                    className="text-xs font-semibold text-muted-foreground"
+                    htmlFor={`${baseId}-agent`}
+                  >
                     Agent (optionnel)
                   </Label>
                   <select
                     className="field-input mt-1 text-sm"
+                    id={`${baseId}-agent`}
                     onChange={(e) => {
                       const agId = e.target.value || null;
                       setSelectedAgentId(agId);
@@ -589,12 +657,16 @@ export function ScheduleDialog({
                 </div>
 
                 <div>
-                  <Label className="text-xs font-semibold text-muted-foreground">
+                  <Label
+                    className="text-xs font-semibold text-muted-foreground"
+                    htmlFor={`${baseId}-model`}
+                  >
                     Modèle
                   </Label>
                   <div className="mt-1">
                     <ModelSelectorCompact
                       fallbackModels={FALLBACK_MODELS}
+                      id={`${baseId}-model`}
                       modal
                       onModelChange={setSelectedModel}
                       placeholder="Modèle de langage"
@@ -611,12 +683,16 @@ export function ScheduleDialog({
           {step === "quand" && (
             <div className="space-y-4">
               <div>
-                <Label className="text-xs font-semibold text-muted-foreground">
+                <Label
+                  className="text-xs font-semibold text-muted-foreground"
+                  htmlFor={`${baseId}-natural`}
+                >
                   En une phrase
                 </Label>
                 <div className="mt-1 flex items-center gap-2">
                   <Input
                     className="font-mono text-sm"
+                    id={`${baseId}-natural`}
                     onChange={(e) => applyNaturalWhen(e.target.value)}
                     placeholder="demain 9h · dans 2 heures · lundi prochain 8h"
                     value={naturalWhen}
@@ -638,7 +714,7 @@ export function ScheduleDialog({
                     { label: "Dans 3 jours", minutes: 60 * 24 * 3 },
                   ].map((preset) => (
                     <button
-                      className="chip"
+                      className="chip min-h-11"
                       key={preset.label}
                       onClick={() => setPresetTime(preset.minutes)}
                       type="button"
@@ -650,27 +726,63 @@ export function ScheduleDialog({
               </div>
 
               <div>
-                <Label className="text-xs font-semibold text-muted-foreground">
+                <Label
+                  className="text-xs font-semibold text-muted-foreground"
+                  htmlFor={`${baseId}-scheduled-at`}
+                >
                   Date & heure d'exécution
                 </Label>
                 <Input
-                  className="mt-1 font-mono text-sm"
+                  aria-describedby={
+                    fieldErrors.scheduledAt
+                      ? `${baseId}-scheduled-at-error`
+                      : undefined
+                  }
+                  aria-invalid={Boolean(fieldErrors.scheduledAt)}
+                  className={cn(
+                    "mt-1 font-mono text-sm",
+                    fieldErrors.scheduledAt && "border-destructive"
+                  )}
+                  id={`${baseId}-scheduled-at`}
                   onChange={(e) => {
                     setScheduledAt(e.target.value);
                     setNaturalWhen("");
+                    if (fieldErrors.scheduledAt && e.target.value) {
+                      setFieldErrors((prev) => ({
+                        ...prev,
+                        scheduledAt: undefined,
+                      }));
+                    }
                   }}
+                  ref={scheduledAtRef}
                   required
                   type="datetime-local"
                   value={scheduledAt}
                 />
+                {fieldErrors.scheduledAt ? (
+                  <p
+                    className="mt-1 text-xs text-destructive"
+                    id={`${baseId}-scheduled-at-error`}
+                    role="alert"
+                  >
+                    {fieldErrors.scheduledAt}
+                  </p>
+                ) : null}
               </div>
 
               <div>
-                <Label className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                <span
+                  className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground"
+                  id={`${baseId}-recurrence-label`}
+                >
                   <RepeatIcon className="size-3.5" />
                   Répétition
-                </Label>
-                <div className="mt-1 grid grid-cols-4 gap-1.5">
+                </span>
+                <div
+                  aria-labelledby={`${baseId}-recurrence-label`}
+                  className="mt-1 grid grid-cols-4 gap-1.5"
+                  role="group"
+                >
                   {(
                     [
                       { id: "none", label: "Une fois" },
@@ -680,7 +792,8 @@ export function ScheduleDialog({
                     ] as const
                   ).map((r) => (
                     <button
-                      className="chip justify-center py-1.5"
+                      aria-pressed={recurrence === r.id}
+                      className="chip min-h-11 justify-center py-1.5"
                       data-active={recurrence === r.id ? "true" : undefined}
                       key={r.id}
                       onClick={() => setRecurrence(r.id)}
@@ -700,11 +813,15 @@ export function ScheduleDialog({
                     {/* Fuseau IANA explicite + réglages mensuels */}
                     <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                       <div>
-                        <Label className="text-xs font-semibold text-muted-foreground">
+                        <Label
+                          className="text-xs font-semibold text-muted-foreground"
+                          htmlFor={`${baseId}-timezone`}
+                        >
                           Fuseau horaire
                         </Label>
                         <select
                           className="field-input mt-1 text-sm"
+                          id={`${baseId}-timezone`}
                           onChange={(e) => setTimezone(e.target.value)}
                           value={timezone}
                         >
@@ -717,11 +834,15 @@ export function ScheduleDialog({
                       </div>
                       {recurrence === "monthly" && (
                         <div>
-                          <Label className="text-xs font-semibold text-muted-foreground">
+                          <Label
+                            className="text-xs font-semibold text-muted-foreground"
+                            htmlFor={`${baseId}-day-of-month`}
+                          >
                             Jour du mois (1–31)
                           </Label>
                           <Input
                             className="mt-1"
+                            id={`${baseId}-day-of-month`}
                             max={31}
                             min={1}
                             onChange={(e) => {
@@ -738,10 +859,17 @@ export function ScheduleDialog({
                     </div>
                     {recurrence === "monthly" && (
                       <div className="mt-2">
-                        <Label className="text-xs font-semibold text-muted-foreground">
+                        <span
+                          className="text-xs font-semibold text-muted-foreground"
+                          id={`${baseId}-monthly-policy-label`}
+                        >
                           Si le jour n'existe pas (ex. 31 en février)
-                        </Label>
-                        <div className="mt-1 grid grid-cols-3 gap-1.5">
+                        </span>
+                        <div
+                          aria-labelledby={`${baseId}-monthly-policy-label`}
+                          className="mt-1 grid grid-cols-3 gap-1.5"
+                          role="group"
+                        >
                           {(
                             [
                               {
@@ -762,7 +890,8 @@ export function ScheduleDialog({
                             ] as const
                           ).map((p) => (
                             <button
-                              className="chip flex-col items-center gap-0.5 py-1.5 text-center"
+                              aria-pressed={monthlyPolicy === p.id}
+                              className="chip min-h-11 flex-col items-center gap-0.5 py-1.5 text-center"
                               data-active={
                                 monthlyPolicy === p.id ? "true" : undefined
                               }
@@ -826,14 +955,28 @@ export function ScheduleDialog({
           {step === "comment" && (
             <div className="space-y-4">
               <div>
-                <Label className="text-xs font-semibold text-muted-foreground">
+                <span
+                  className="text-xs font-semibold text-muted-foreground"
+                  id={`${baseId}-destination-label`}
+                >
                   Destination
-                </Label>
-                <div className="mt-1 flex gap-2">
+                </span>
+                <div
+                  aria-labelledby={`${baseId}-destination-label`}
+                  className="mt-1 flex gap-2"
+                  role="group"
+                >
                   <button
-                    className="chip flex-1 flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left normal-case"
+                    aria-pressed={createMode === "new_chat"}
+                    className="chip min-h-11 flex-1 flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left normal-case"
                     data-active={createMode === "new_chat" ? "true" : undefined}
-                    onClick={() => setCreateMode("new_chat")}
+                    onClick={() => {
+                      setCreateMode("new_chat");
+                      setFieldErrors((prev) => ({
+                        ...prev,
+                        selectedChatId: undefined,
+                      }));
+                    }}
                     type="button"
                   >
                     <span className="text-xs font-semibold">
@@ -844,7 +987,8 @@ export function ScheduleDialog({
                     </span>
                   </button>
                   <button
-                    className="chip flex-1 flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left normal-case"
+                    aria-pressed={createMode === "existing_chat"}
+                    className="chip min-h-11 flex-1 flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left normal-case"
                     data-active={
                       createMode === "existing_chat" ? "true" : undefined
                     }
@@ -861,9 +1005,31 @@ export function ScheduleDialog({
                 </div>
                 {createMode === "existing_chat" && (
                   <div className="mt-2">
+                    <Label className="sr-only" htmlFor={`${baseId}-chat-id`}>
+                      Discussion existante à continuer
+                    </Label>
                     <select
-                      className="field-input text-sm"
-                      onChange={(e) => setSelectedChatId(e.target.value)}
+                      aria-describedby={
+                        fieldErrors.selectedChatId
+                          ? `${baseId}-chat-id-error`
+                          : undefined
+                      }
+                      aria-invalid={Boolean(fieldErrors.selectedChatId)}
+                      className={cn(
+                        "field-input text-sm",
+                        fieldErrors.selectedChatId && "border-destructive"
+                      )}
+                      id={`${baseId}-chat-id`}
+                      onChange={(e) => {
+                        setSelectedChatId(e.target.value);
+                        if (fieldErrors.selectedChatId && e.target.value) {
+                          setFieldErrors((prev) => ({
+                            ...prev,
+                            selectedChatId: undefined,
+                          }));
+                        }
+                      }}
+                      ref={chatSelectRef}
                       required
                       value={selectedChatId}
                     >
@@ -878,6 +1044,15 @@ export function ScheduleDialog({
                         </option>
                       ))}
                     </select>
+                    {fieldErrors.selectedChatId ? (
+                      <p
+                        className="mt-1 text-xs text-destructive"
+                        id={`${baseId}-chat-id-error`}
+                        role="alert"
+                      >
+                        {fieldErrors.selectedChatId}
+                      </p>
+                    ) : null}
                     {availableChats && availableChats.length === 0 && (
                       <p className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground">
                         <MessagesSquareIcon className="size-3" />
@@ -890,10 +1065,17 @@ export function ScheduleDialog({
               </div>
 
               <div>
-                <Label className="text-xs font-semibold text-muted-foreground">
+                <span
+                  className="text-xs font-semibold text-muted-foreground"
+                  id={`${baseId}-tools-label`}
+                >
                   Outils disponibles pour l'exécution
-                </Label>
-                <div className="mt-1.5 grid gap-2 sm:grid-cols-3">
+                </span>
+                <div
+                  aria-labelledby={`${baseId}-tools-label`}
+                  className="mt-1.5 grid gap-2 sm:grid-cols-3"
+                  role="group"
+                >
                   {SCHEDULE_TOOL_MODES.map((mode) => {
                     const meta = SCHEDULE_TOOL_MODE_META[mode];
                     const Icon = TOOL_MODE_ICONS[mode];
@@ -941,16 +1123,16 @@ export function ScheduleDialog({
 
               <div>
                 <div className="flex items-center justify-between">
-                  <Label className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                  <span className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
                     <CloudIcon className="size-3.5" />
                     Fichiers de la bibliothèque
-                  </Label>
+                  </span>
                   <span className="text-[11px] text-muted-foreground">
                     {cloudFileUrls.length}/10
                   </span>
                 </div>
                 <Button
-                  className="mt-1 h-8 w-full border border-dashed border-border/60 bg-muted/40 text-[12px] text-muted-foreground hover:bg-muted/70"
+                  className="mt-1 min-h-11 w-full border border-dashed border-border/60 bg-muted/40 text-[12px] text-muted-foreground hover:bg-muted/70"
                   disabled={cloudFileUrls.length >= 10}
                   onClick={() => setIsCloudPickerOpen(true)}
                   type="button"
@@ -961,43 +1143,50 @@ export function ScheduleDialog({
                 </Button>
                 {cloudFileUrls.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 pt-1.5">
-                    {cloudFileUrls.map((url, i) => (
-                      <span
-                        className="inline-flex max-w-[240px] items-center gap-1.5 rounded-full border border-border/40 bg-muted px-2.5 py-1 text-[11px]"
-                        key={url}
-                      >
-                        <CloudIcon className="size-2.5 shrink-0 text-muted-foreground" />
-                        <span className="truncate">
-                          {cloudFileNames[url] || url.split("/").pop() || url}
-                        </span>
-                        <button
-                          className="cursor-pointer rounded-full p-0.5 hover:bg-muted-foreground/20"
-                          onClick={() => {
-                            setCloudFileUrls((prev) =>
-                              prev.filter((_, idx) => idx !== i)
-                            );
-                            setCloudFileNames((prev) => {
-                              const copy = { ...prev };
-                              delete copy[url];
-                              return copy;
-                            });
-                          }}
-                          type="button"
+                    {cloudFileUrls.map((url, i) => {
+                      const fileLabel =
+                        cloudFileNames[url] || url.split("/").pop() || url;
+                      return (
+                        <span
+                          className="inline-flex max-w-[240px] items-center gap-1 rounded-full border border-border/40 bg-muted py-1 pl-2.5 pr-1 text-[11px]"
+                          key={url}
                         >
-                          <XIcon className="size-3" />
-                        </button>
-                      </span>
-                    ))}
+                          <CloudIcon className="size-2.5 shrink-0 text-muted-foreground" />
+                          <span className="truncate">{fileLabel}</span>
+                          <button
+                            aria-label={`Retirer le fichier ${fileLabel}`}
+                            className="-my-2 -mr-1 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-muted-foreground/20"
+                            onClick={() => {
+                              setCloudFileUrls((prev) =>
+                                prev.filter((_, idx) => idx !== i)
+                              );
+                              setCloudFileNames((prev) => {
+                                const copy = { ...prev };
+                                delete copy[url];
+                                return copy;
+                              });
+                            }}
+                            type="button"
+                          >
+                            <XIcon className="size-3" />
+                          </button>
+                        </span>
+                      );
+                    })}
                   </div>
                 )}
               </div>
 
               <div>
-                <Label className="text-xs font-semibold text-muted-foreground">
+                <Label
+                  className="text-xs font-semibold text-muted-foreground"
+                  htmlFor={`${baseId}-instructions`}
+                >
                   Consignes personnalisées (optionnel)
                 </Label>
                 <Input
                   className="mt-1 text-sm"
+                  id={`${baseId}-instructions`}
                   onChange={(e) => setCustomInstructions(e.target.value)}
                   placeholder="Ex. : réponds en trois puces, sans préambule."
                   value={customInstructions}

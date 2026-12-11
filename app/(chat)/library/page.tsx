@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
+import { AsyncState } from "@/components/common/async-state";
 import {
   BulkActionsBar,
   CATEGORY_ICONS,
@@ -51,6 +52,7 @@ export default function LibraryPage() {
   const [files, setFiles] = useState<CloudFile[]>([]);
   const [storage, setStorage] = useState<StorageUsage | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Le modèle actuel (cookie chat-model) accepte-t-il les fichiers ?
@@ -191,6 +193,8 @@ export default function LibraryPage() {
 
   // Charger les données de la bibliothèque
   const fetchLibraryData = useCallback(async () => {
+    setIsLoading(true);
+    setLoadError(null);
     try {
       const res = await fetch("/api/library");
       if (!res.ok) {
@@ -201,7 +205,9 @@ export default function LibraryPage() {
       setStorage(data.storage || null);
     } catch (err) {
       console.error(err);
-      toast.error("Erreur lors de la récupération de votre bibliothèque.");
+      const message = "Erreur lors de la récupération de votre bibliothèque.";
+      setLoadError(message);
+      toast.error(message);
     } finally {
       setIsLoading(false);
     }
@@ -725,12 +731,19 @@ export default function LibraryPage() {
 
       {/* Contenu principal */}
       <div className="mt-4">
-        {isLoading ? (
-          <div className="flex flex-col items-center justify-center gap-3 py-16 text-muted-foreground">
-            <Loader2Icon className="size-6 animate-spin text-primary" />
-            <span className="text-sm">Chargement de votre bibliothèque…</span>
-          </div>
-        ) : activeTab === "dossiers" && folderFilter ? (
+        <AsyncState
+          error={loadError && files.length === 0 ? loadError : undefined}
+          errorMessage={
+            loadError ??
+            "Impossible de récupérer les fichiers de votre bibliothèque."
+          }
+          errorTitle="Bibliothèque indisponible"
+          isEmpty={false}
+          isLoading={isLoading && files.length === 0}
+          loadingLabel="Chargement de votre bibliothèque…"
+          onRetry={() => void fetchLibraryData()}
+        >
+          {activeTab === "dossiers" && folderFilter ? (
           <div>
             <div className="mb-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
@@ -784,7 +797,8 @@ export default function LibraryPage() {
                 const entry = folders.get(cat);
                 return (
                   <button
-                    className="group flex cursor-pointer items-center gap-3.5 rounded-2xl border border-border/60 bg-card/60 p-4 text-left transition-all hover:border-border hover:shadow-sm"
+                    className="surface-card group flex cursor-pointer items-center gap-3.5 bg-card/60 p-4 text-left shadow-none hover:shadow-sm"
+                    data-interactive="true"
                     key={cat}
                     onClick={() => setFolderFilter(cat)}
                     type="button"
@@ -841,6 +855,7 @@ export default function LibraryPage() {
             viewMode={viewMode}
           />
         )}
+        </AsyncState>
       </div>
 
       {/* Modale de Renommage */}

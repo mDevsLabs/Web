@@ -7,7 +7,12 @@ import { toolFailure, toolSuccess } from "@/lib/agent/types";
 import { getUserMcpPrefs } from "@/lib/db/queries";
 import type { McpServer } from "@/lib/db/schema";
 import { inputSchemaFor, mcpServerToConfig } from "@/lib/mcp/chat-tools";
-import { classifyToolAction, needsApproval } from "@/lib/mcp/classifier";
+import {
+  classifyToolAction,
+  isTrustedMcpServer,
+  logMcpExecutionDecision,
+  needsApproval,
+} from "@/lib/mcp/classifier";
 import {
   callMcpTool,
   getFilteredTools,
@@ -119,15 +124,39 @@ export async function buildMcpAgentTools(params: {
     return [];
   }
   const merged = mergeMcpSecrets({
+    args: params.server.args,
     authConfig: params.server.authConfig,
     authType: params.server.authType,
     env: params.server.env,
     headers: params.server.headers,
     secrets,
   });
+  if (merged.args) {
+    serverConfig.args = merged.args;
+  }
   serverConfig.authConfig = merged.authConfig;
   serverConfig.env = merged.env;
   serverConfig.headers = merged.headers;
+  if (params.server.authType === "oauth2") {
+    try {
+      const { ensureFreshMcpOAuthAccessToken } = await import(
+        "@/lib/mcp/oauth"
+      );
+      const refreshed = await ensureFreshMcpOAuthAccessToken({
+        serverId: params.server.id,
+        userId: params.userId,
+      });
+      if (!refreshed.ok) {
+        return [];
+      }
+      serverConfig.authConfig = {
+        ...(serverConfig.authConfig ?? {}),
+        token: refreshed.accessToken,
+      };
+    } catch {
+      return [];
+    }
+  }
   try {
     validateMcpConfig(serverConfig);
   } catch {
@@ -145,19 +174,41 @@ export async function buildMcpAgentTools(params: {
         toolName: cached.name,
       });
     const summary = `[MCP · ${redactMcpText(params.server.name, 120)}] ${redactMcpText(cached.name, 160)}`;
+    const trustedServer = isTrustedMcpServer({
+      id: params.server.id,
+      templateId: params.server.templateId,
+      transport: params.server.transport,
+      url: params.server.url,
+    });
     const actionType = classifyToolAction(
       cached.name,
       cached.description,
-      cached.annotations
+      cached.annotations,
+      { trustedServer }
     );
     const policy = resolveRequireApproval(serverConfig, cached.name);
     const requiresApproval = needsApproval(
       policy,
       actionType,
-      cached.annotations
+      cached.annotations,
+      { trustedServer }
     );
-    // Seule l'annotation du serveur prouve la lecture seule, jamais le nom.
-    const readOnly = cached.annotations?.readOnlyHint === true;
+    // Seule une source allowlistée + annotation readOnlyHint prouve la lecture seule.
+    const readOnly =
+      trustedServer &&
+      actionType === "read" &&
+      cached.annotations?.readOnlyHint === true;
+    logMcpExecutionDecision({
+      actionType,
+      decision: requiresApproval ? "ask" : "allow",
+      policy,
+      readOnlyHint: cached.annotations?.readOnlyHint === true,
+      serverId: params.server.id,
+      serverName: params.server.name,
+      stage: "prepare",
+      toolName: cached.name,
+      trustedServer,
+    });
     const idempotencyKey =
       cached.annotations?.idempotentHint === true
         ? `${params.server.id}:${cached.name}`
@@ -178,6 +229,17 @@ export async function buildMcpAgentTools(params: {
         toolName: cached.name,
       }),
       execute: async (input) => {
+        logMcpExecutionDecision({
+          actionType,
+          decision: requiresApproval ? "ask" : "allow",
+          policy,
+          readOnlyHint: cached.annotations?.readOnlyHint === true,
+          serverId: params.server.id,
+          serverName: params.server.name,
+          stage: "execute",
+          toolName: cached.name,
+          trustedServer,
+        });
         try {
           const result = await callMcpTool(
             serverConfig,

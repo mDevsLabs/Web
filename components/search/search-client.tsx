@@ -19,6 +19,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
+import { SearchAlertsPanel } from "@/components/search/search-alerts-panel";
 import { SearchDedicatedFilters } from "@/components/search/search-dedicated-filters";
 import { SearchDedicatedResults } from "@/components/search/search-dedicated-results";
 import { SearchDrawerConversation } from "@/components/search/search-drawer-conversation";
@@ -1300,6 +1301,14 @@ Peux-tu m'aider à analyser ou approfondir cela ?`;
                   submittedQuery={submittedQuery}
                 />
               ) : null}
+
+              <SearchAlertsPanel
+                currentQuery={submittedQuery || query}
+                onSelectQuery={(q) => {
+                  setQuery(q);
+                  void runSearch(q);
+                }}
+              />
             </main>
           </div>
         ) : (

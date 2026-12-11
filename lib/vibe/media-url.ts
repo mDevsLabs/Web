@@ -150,3 +150,71 @@ export function isAllowedVibeMediaUrl(
   }
   return allowedHosts.some((pattern) => hostMatches(parsed.hostname, pattern));
 }
+
+/**
+ * Normalise une URL de média Vibe autorisée (`string` nettoyée, sinon `null`).
+ */
+export function sanitizeVibeMediaUrl(
+  rawUrl: unknown,
+  allowedHosts?: readonly string[]
+): string | null {
+  if (!isAllowedVibeMediaUrl(rawUrl, allowedHosts)) {
+    return null;
+  }
+  return (rawUrl as string).trim();
+}
+
+/**
+ * Vrai si l'URL peut être utilisée comme avatar Vibe dans `<img src>`.
+ *
+ * Accepte tout média Vibe autorisé ainsi que les avatars SVG DiceBear
+ * générés pour le compte système `@mAI` (`https://api.dicebear.com/7.x/...`).
+ * Refuse `data:`, `javascript:`, `http:`, tout domaine tiers et tout SVG
+ * arbitraire sur le stockage.
+ */
+export function isAllowedVibeAvatarUrl(
+  rawUrl: unknown,
+  allowedHosts?: readonly string[]
+): boolean {
+  if (isAllowedVibeMediaUrl(rawUrl, allowedHosts)) {
+    return true;
+  }
+  if (typeof rawUrl !== "string") {
+    return false;
+  }
+  const value = rawUrl.trim();
+  if (
+    value.length === 0 ||
+    value.length > VIBE_MEDIA_MAX_URL_LENGTH ||
+    UNSAFE_CHARS.test(value)
+  ) {
+    return false;
+  }
+  let parsed: URL;
+  try {
+    parsed = new URL(value);
+  } catch {
+    return false;
+  }
+  return (
+    parsed.protocol === "https:" &&
+    !parsed.username &&
+    !parsed.password &&
+    !parsed.port &&
+    parsed.hostname.toLowerCase() === "api.dicebear.com" &&
+    parsed.pathname.startsWith("/7.x/")
+  );
+}
+
+/**
+ * Normalise une URL d'avatar Vibe autorisée (`string` nettoyée, sinon `null`).
+ */
+export function sanitizeVibeAvatarUrl(
+  rawUrl: unknown,
+  allowedHosts?: readonly string[]
+): string | null {
+  if (!isAllowedVibeAvatarUrl(rawUrl, allowedHosts)) {
+    return null;
+  }
+  return (rawUrl as string).trim();
+}

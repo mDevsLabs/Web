@@ -5,6 +5,7 @@ import {
   zodIssuesMessage,
 } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { enforceChatRateLimit } from "@/lib/chat/auth";
 import { userPluginCreateSchema } from "@/lib/plugins/core/user-plugin-input";
 import {
@@ -30,6 +31,10 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const user = await getMaiUser();
   if (!user) {
     return errorResponse("auth_required");

@@ -1014,7 +1014,7 @@ export const MAIDrawer: React.FC<MAIDrawerProps> = ({
                 <Search className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
                 <input
                   autoFocus
-                  className="flex-1 bg-transparent text-xs text-white placeholder-zinc-500 focus:outline-none"
+                  className="flex-1 bg-transparent text-xs text-white placeholder-zinc-500 rounded-md focus-visible:ring-2 focus-visible:ring-zinc-400/60"
                   onChange={(e) => setPostPickerQuery(e.target.value)}
                   placeholder="Rechercher une publication à mentionner…"
                   type="text"
@@ -1127,7 +1127,7 @@ export const MAIDrawer: React.FC<MAIDrawerProps> = ({
             )}
 
             <input
-              className="flex-1 p-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-600"
+              className="flex-1 p-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-600"
               onChange={handleInputChange}
               placeholder="Tapez @ ou / pour un outil ou écrivez..."
               ref={inputRef}

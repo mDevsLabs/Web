@@ -61,6 +61,36 @@ describe("Source builtin team épinglée (BUG-M20)", () => {
     );
     expect(workflow).toContain(`ref: ${manifest.commit}`);
     expect(workflow).toContain(`EXPECTED="${manifest.commit}"`);
+
+    // Les jobs Coder définissent `defaults.run.working-directory: apps/coder`,
+    // alors que `actions/checkout` clone `agency-agents` à la racine du
+    // workspace (`path: agency-agents`). Chaque vérification git doit donc
+    // explicitement revenir à `${{ github.workspace }}`.
+    const githubWorkspaceExpr = ["$", "{{ github.workspace }}"].join("");
+    const verifySteps = workflow.match(
+      /- name: Vérifier le commit épinglé du dépôt builtin team[\s\S]*?git -C agency-agents rev-parse HEAD/g
+    );
+    expect(verifySteps).toHaveLength(3);
+    for (const step of verifySteps ?? []) {
+      expect(step).toContain(`working-directory: ${githubWorkspaceExpr}`);
+    }
+  });
+
+  it("refuse une variable ASYNC_BUILTIN_TEAM_SOURCE explicite vers un dossier absent", () => {
+    const missingDir = path.join(
+      os.tmpdir(),
+      `builtin-team-missing-${Date.now()}-${Math.random().toString(16).slice(2)}`
+    );
+    const result = spawnSync(process.execPath, [scriptPath], {
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        ASYNC_BUILTIN_TEAM_SOURCE: missingDir,
+      },
+      timeout: 30_000,
+    });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("ASYNC_BUILTIN_TEAM_SOURCE introuvable");
   });
 
   it("refuse la synchronisation quand le commit récupéré diffère", () => {

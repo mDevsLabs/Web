@@ -1,7 +1,7 @@
-import { timingSafeEqual } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 import { AwsClient } from "aws4fetch";
 import { type NextRequest, NextResponse } from "next/server";
+import { timingSafeCompare } from "@/lib/security/timing";
 
 function getSql() {
   const url = process.env.DATABASE_URL;
@@ -139,13 +139,6 @@ async function deleteStoredObject(
   }
 }
 
-function safeEqual(a: string, b: string) {
-  const bufA = Buffer.from(a);
-  const bufB = Buffer.from(b);
-  if (bufA.length !== bufB.length) return false;
-  return timingSafeEqual(bufA, bufB);
-}
-
 export async function GET(req: NextRequest) {
   // Fail-closed : sans CRON_SECRET configuré, l'endpoint refuse tout appel.
   // Secret accepté uniquement en en-tête (Authorization: Bearer ou x-cron-secret), jamais en query string (loggée par les proxies).
@@ -154,7 +147,11 @@ export async function GET(req: NextRequest) {
     req.headers.get("authorization") || req.headers.get("x-cron-secret") || "";
   const provided = authHeader.replace(/^Bearer\s+/i, "").trim();
 
-  if (!cronSecret || !provided || !safeEqual(provided, cronSecret)) {
+  if (
+    !cronSecret ||
+    !provided ||
+    !timingSafeCompare(provided, cronSecret)
+  ) {
     return NextResponse.json(
       { error: "Non autorisé.", success: false },
       { status: 401 }

@@ -49,7 +49,10 @@ export const PREFIXES_API_AUTONOMES = [
  * lui répondait 401 avant que le handler n'ait lu le code (le handler est déjà
  * exempté du blocage de maintenance, et rate-limité).
  */
-export const CHEMINS_API_AUTONOMES = ["/api/maintenance/bypass"] as const;
+export const CHEMINS_API_AUTONOMES = [
+  "/api/maintenance/bypass",
+  "/api/notifications/digest/unsubscribe",
+] as const;
 
 /**
  * Sous-chemins de `/api/site/v1/` qui n'ont rien d'autonome.
@@ -119,8 +122,11 @@ export const CHEMINS_STATIQUES_PUBLICS = [
   "/favicon.ico",
   "/favicon.png",
   "/logo.png",
-  "/sitemap.xml",
+  "/manifest.webmanifest",
+  "/offline",
   "/robots.txt",
+  "/sitemap.xml",
+  "/sw.js",
 ] as const;
 
 /**

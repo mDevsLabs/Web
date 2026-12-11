@@ -184,7 +184,7 @@ export async function GET(request: Request) {
       typeof input.documentId === "string"
     ) {
       const [document, project] = await Promise.all([
-        getDocumentById({ id: input.documentId }).catch(() => null),
+        getDocumentById({ id: input.documentId, userId }).catch(() => null),
         getProjectAccess({
           projectId: input.projectId,
           userEmail: user.email,

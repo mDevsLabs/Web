@@ -4,6 +4,7 @@ import {
   zodIssuesMessage,
 } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { userPluginUpdateSchema } from "@/lib/plugins/core/user-plugin-input";
 import {
   deleteUserPlugin,
@@ -33,6 +34,10 @@ export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const user = await getMaiUser();
   if (!user) {
     return errorResponse("auth_required");
@@ -72,9 +77,13 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const user = await getMaiUser();
   if (!user) {
     return errorResponse("auth_required");

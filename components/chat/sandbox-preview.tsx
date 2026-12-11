@@ -150,7 +150,7 @@ export function SandboxPreview({ content }: { content: string }) {
         <button
           className={cn(
             "rounded-md border border-border/50 px-2 py-1 hover:bg-muted",
-            tailwindEnabled && "bg-cyan-500/15 text-cyan-600 dark:text-cyan-400"
+            tailwindEnabled && "bg-info/15 text-info"
           )}
           onClick={() => setTailwindEnabled((v) => !v)}
           title="Injecter Tailwind CSS (CDN)"
@@ -161,7 +161,7 @@ export function SandboxPreview({ content }: { content: string }) {
         <button
           className={cn(
             "rounded-md border border-border/50 px-2 py-1 hover:bg-muted",
-            reactMode && "bg-sky-500/15 text-sky-600 dark:text-sky-400"
+            reactMode && "bg-info/15 text-info"
           )}
           onClick={() => setReactMode((v) => !v)}
           title="Injecter React + Babel (transpilation JSX dans l'iframe)"
@@ -211,8 +211,7 @@ export function SandboxPreview({ content }: { content: string }) {
         <button
           className={cn(
             "inline-flex items-center gap-1 rounded-md border border-border/50 px-2 py-1 hover:bg-muted",
-            autoRefresh &&
-              "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+            autoRefresh && "bg-success/15 text-success"
           )}
           onClick={() => setAutoRefresh((v) => !v)}
           title={autoRefresh ? "Refresh auto activé" : "Refresh auto en pause"}
@@ -294,9 +293,9 @@ export function SandboxPreview({ content }: { content: string }) {
                 <div
                   className={cn(
                     "flex gap-2 whitespace-pre-wrap break-words border-b border-zinc-900 py-0.5",
-                    log.level === "error" && "text-red-400",
-                    log.level === "warn" && "text-amber-300",
-                    log.level === "info" && "text-sky-300"
+                    log.level === "error" && "text-destructive",
+                    log.level === "warn" && "text-warning",
+                    log.level === "info" && "text-info"
                   )}
                   key={log.id}
                 >

@@ -14,7 +14,7 @@ import {
   Trash2Icon,
   ZapIcon,
 } from "@mdevs/icons";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { PageBackButton } from "@/components/chat/page-back-button";
 import { Button } from "@/components/ui/button";
@@ -28,6 +28,7 @@ import {
 import { extractApiErrorMessage } from "@/lib/api/client-error";
 import { getMcpCategoryLabel } from "@/lib/mcp-templates/catalog";
 import { McpTemplateLogo } from "@/lib/mcp-templates/logo";
+import { getMcpTemplateAvailability } from "@/lib/mcp-templates/transport-status";
 import type { McpTemplateManifest } from "@/lib/mcp-templates/types";
 import { cn } from "@/lib/utils";
 
@@ -41,11 +42,70 @@ import { cn } from "@/lib/utils";
 
 type ConnectionState = "not_configured" | "configured" | "connected" | "error";
 
+export type McpOAuthStatusView = {
+  connected: boolean;
+  expiresAt: string | null;
+  hasRefreshToken: boolean;
+  lastError: string | null;
+  scopes: string[];
+  status:
+    | "connected"
+    | "error"
+    | "expired"
+    | "expired_refreshable"
+    | "not_connected";
+};
+
 function connectionState(params: {
+  authType: string;
   credentials: { key: string; required: boolean }[];
   enabled: boolean;
   configuredFields: string[];
+  oauthError?: string | null;
+  oauthStatus?: McpOAuthStatusView | null;
 }): { label: string; state: ConnectionState; tone: string } {
+  if (params.authType === "oauth2") {
+    if (params.oauthError && !params.oauthStatus?.connected) {
+      return {
+        label: "Erreur OAuth",
+        state: "error",
+        tone: "text-destructive",
+      };
+    }
+    if (params.oauthStatus?.connected) {
+      return params.enabled
+        ? {
+            label: "Connecté (OAuth 2.0)",
+            state: "connected",
+            tone: "text-success",
+          }
+        : {
+            label: "Autorisé (désactivé)",
+            state: "configured",
+            tone: "text-muted-foreground",
+          };
+    }
+    if (params.oauthStatus?.status === "expired_refreshable") {
+      return {
+        label: "Jeton expiré (rafraîchissement automatique prêt)",
+        state: "configured",
+        tone: "text-warning",
+      };
+    }
+    if (params.oauthStatus?.status === "error") {
+      return {
+        label: "Autorisation révoquée ou expirée",
+        state: "error",
+        tone: "text-destructive",
+      };
+    }
+    return {
+      label: "Non connecté",
+      state: "not_configured",
+      tone: "text-muted-foreground",
+    };
+  }
+
   const required = params.credentials.filter((c) => c.required);
   const missing = required.filter(
     (c) => !params.configuredFields.includes(c.key)
@@ -55,7 +115,7 @@ function connectionState(params: {
       ? {
           label: "Connecté",
           state: "connected",
-          tone: "text-emerald-600 dark:text-emerald-400",
+          tone: "text-success",
         }
       : {
           label: "Configuré (désactivé)",
@@ -68,19 +128,19 @@ function connectionState(params: {
       ? {
           label: "Connecté",
           state: "connected",
-          tone: "text-emerald-600 dark:text-emerald-400",
+          tone: "text-success",
         }
       : {
           label: "Prêt à activer",
           state: "configured",
-          tone: "text-amber-600 dark:text-amber-400",
+          tone: "text-warning",
         };
   }
   if (params.configuredFields.length > 0) {
     return {
       label: "Configuration incomplète",
       state: "not_configured",
-      tone: "text-amber-600 dark:text-amber-400",
+      tone: "text-warning",
     };
   }
   return {
@@ -93,30 +153,58 @@ function connectionState(params: {
 export default function McpDetailClient({
   configuredFields,
   enabled,
+  initialConnected = false,
+  initialError = null,
   installError,
   installedServerId,
   locked,
   manifest,
   installed,
+  oauthStatus: initialOAuthStatus = null,
 }: {
   configuredFields: string[];
   enabled: boolean;
+  initialConnected?: boolean;
+  initialError?: string | null;
   installError: string | null;
   installedServerId: string | null;
   locked: boolean;
   manifest: McpTemplateManifest;
   installed: boolean;
+  oauthStatus?: McpOAuthStatusView | null;
 }) {
   const [isBusy, setIsBusy] = useState(false);
   const [serverId, setServerId] = useState(installedServerId);
   const [state, setState] = useState({ configuredFields, enabled, installed });
+  const [oauthState, setOAuthState] = useState<McpOAuthStatusView | null>(
+    initialOAuthStatus
+  );
+  const [oauthBannerError, setOAuthBannerError] = useState<string | null>(
+    initialError ?? initialOAuthStatus?.lastError ?? null
+  );
   const [secretDrafts, setSecretDrafts] = useState<Record<string, string>>({});
   const [confirmDelete, setConfirmDelete] = useState(false);
 
+  const isInteractiveOAuth =
+    manifest.authType === "oauth2" &&
+    manifest.activation === "ready" &&
+    !installError;
+
+  useEffect(() => {
+    if (initialConnected) {
+      toast.success(`« ${manifest.name} » autorisé via OAuth 2.0.`);
+    } else if (initialError) {
+      toast.error(initialError);
+    }
+  }, [initialConnected, initialError, manifest.name]);
+
   const connection = connectionState({
+    authType: manifest.authType,
     configuredFields: state.configuredFields,
     credentials: manifest.credentials,
     enabled: state.enabled,
+    oauthError: oauthBannerError,
+    oauthStatus: oauthState,
   });
 
   const runAction = async (
@@ -229,6 +317,39 @@ export default function McpDetailClient({
     );
   };
 
+  const handleConnectOAuth = () => {
+    const returnTo = encodeURIComponent(`/tools/mcp/${manifest.id}`);
+    window.location.assign(
+      `/api/mcp/templates/${manifest.id}/oauth/connect?returnTo=${returnTo}`
+    );
+  };
+
+  const handleRevokeOAuth = () => {
+    if (!serverId) {
+      return;
+    }
+    runAction(
+      () => fetch(`/api/mcp/${serverId}/oauth/revoke`, { method: "POST" }),
+      () => {
+        setOAuthBannerError(null);
+        setOAuthState({
+          connected: false,
+          expiresAt: null,
+          hasRefreshToken: false,
+          lastError: null,
+          scopes: [],
+          status: "not_connected",
+        });
+        setState((s) => ({
+          ...s,
+          configuredFields: [],
+          enabled: false,
+        }));
+      },
+      `Autorisation OAuth de « ${manifest.name} » révoquée.`
+    );
+  };
+
   const handleSync = () => {
     if (!state.installed || !serverId) {
       return;
@@ -269,15 +390,34 @@ export default function McpDetailClient({
             {manifest.description}
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
-            <span className="rounded-full bg-muted px-2 py-0.5">
-              {getMcpCategoryLabel(manifest.category)}
-            </span>
-            <span className="rounded-full bg-muted px-2 py-0.5">
-              {manifest.transport.toUpperCase()}
-              {manifest.authType === "none"
-                ? " · sans auth"
-                : ` · auth ${manifest.authType}`}
-            </span>
+            {(() => {
+              const availability = getMcpTemplateAvailability(manifest);
+              return (
+                <>
+                  <span className="rounded-full bg-muted px-2 py-0.5">
+                    {getMcpCategoryLabel(manifest.category)}
+                  </span>
+                  <span className="rounded-full bg-muted px-2 py-0.5">
+                    {availability.transportLabel}
+                    {manifest.authType === "none"
+                      ? " · sans auth"
+                      : ` · auth ${manifest.authType}`}
+                  </span>
+                  <span
+                    className={cn(
+                      "rounded-full border px-2 py-0.5 font-medium",
+                      availability.badgeTone === "success"
+                        ? "border-success/30 bg-success/10 text-success"
+                        : availability.badgeTone === "destructive"
+                          ? "border-destructive/30 bg-destructive/10 text-destructive"
+                          : "border-warning/30 bg-warning/10 text-warning"
+                    )}
+                  >
+                    {availability.badgeLabel}
+                  </span>
+                </>
+              );
+            })()}
             <span className="rounded-full bg-muted px-2 py-0.5">
               {tierLabel}
             </span>
@@ -296,16 +436,16 @@ export default function McpDetailClient({
         className={cn(
           "flex items-center gap-3 rounded-2xl border p-4",
           connection.state === "connected"
-            ? "border-emerald-500/30 bg-emerald-500/[0.04]"
+            ? "border-success/30 bg-success/[0.04]"
             : connection.state === "error" || installError
-              ? "border-red-500/30 bg-red-500/[0.04]"
+              ? "border-destructive/30 bg-destructive/[0.04]"
               : "border-border/60 bg-card"
         )}
       >
         {installError ? (
-          <AlertTriangleIcon className="size-5 shrink-0 text-red-500" />
+          <AlertTriangleIcon className="size-5 shrink-0 text-destructive" />
         ) : connection.state === "connected" ? (
-          <CheckCircle2Icon className="size-5 shrink-0 text-emerald-500" />
+          <CheckCircle2Icon className="size-5 shrink-0 text-success" />
         ) : (
           <CircleSlashIcon className="size-5 shrink-0 text-muted-foreground" />
         )}
@@ -314,14 +454,30 @@ export default function McpDetailClient({
             État : {installError ? "Indisponible" : connection.label}
           </span>
           <span className="text-xs text-muted-foreground">
-            {state.installed
-              ? `Serveur installé${state.enabled ? " et activé" : " (désactivé)"} — ${state.configuredFields.length} champ(s) secret(s) renseigné(s).`
-              : (installError ??
-                "Ce serveur n'est pas encore installé sur votre compte.")}
+            {oauthBannerError && !oauthState?.connected
+              ? oauthBannerError
+              : isInteractiveOAuth
+                ? oauthState?.connected
+                  ? `Connecté via OAuth 2.0${state.enabled ? " et actif" : " (désactivé)"}${
+                      oauthState.scopes.length > 0
+                        ? ` — scopes : ${oauthState.scopes.join(", ")}`
+                        : ""
+                    }${
+                      oauthState.expiresAt
+                        ? ` — expire le ${new Date(oauthState.expiresAt).toLocaleString("fr-FR")}`
+                        : ""
+                    }.`
+                  : state.installed
+                    ? "Serveur enregistré, en attente d'autorisation OAuth 2.0."
+                    : "Prêt pour une connexion OAuth 2.0 en 1 clic (sans saisie de CLIENT_ID)."
+                : state.installed
+                  ? `Serveur installé${state.enabled ? " et activé" : " (désactivé)"} — ${state.configuredFields.length} champ(s) secret(s) renseigné(s).`
+                  : (installError ??
+                    "Ce serveur n'est pas encore installé sur votre compte.")}
           </span>
         </div>
         {locked ? (
-          <span className="flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+          <span className="flex items-center gap-1 rounded-full bg-warning/10 px-2.5 py-1 text-[11px] font-semibold text-warning">
             <LockIcon className="size-3" />
             {tierLabel}
           </span>
@@ -330,7 +486,58 @@ export default function McpDetailClient({
 
       {/* Actions principales */}
       <div className="flex flex-wrap items-center gap-2">
-        {locked ? null : state.installed ? (
+        {locked ? null : isInteractiveOAuth ? (
+          <>
+            <Button disabled={isBusy} onClick={handleConnectOAuth}>
+              {isBusy ? (
+                <Loader2Icon className="size-4 animate-spin" />
+              ) : (
+                <ZapIcon className="size-4" />
+              )}
+              {oauthState?.connected
+                ? "Reconnecter OAuth"
+                : "Connecter avec OAuth 2.0"}
+            </Button>
+            {state.installed && serverId && oauthState?.connected ? (
+              <>
+                <Button
+                  disabled={isBusy}
+                  onClick={handleToggle}
+                  variant="outline"
+                >
+                  <ZapIcon className="size-4" />
+                  {state.enabled ? "Désactiver" : "Activer"}
+                </Button>
+                <Button
+                  disabled={isBusy}
+                  onClick={handleSync}
+                  variant="outline"
+                >
+                  <RefreshCwIcon className="size-4" />
+                  Synchroniser les outils
+                </Button>
+                <Button
+                  disabled={isBusy}
+                  onClick={handleRevokeOAuth}
+                  variant="outline"
+                >
+                  <ShieldCheckIcon className="size-4" />
+                  Révoquer l'accès OAuth
+                </Button>
+              </>
+            ) : null}
+            {state.installed && serverId ? (
+              <Button
+                disabled={isBusy}
+                onClick={() => setConfirmDelete(true)}
+                variant="destructive"
+              >
+                <Trash2Icon className="size-4" />
+                Déconnecter
+              </Button>
+            ) : null}
+          </>
+        ) : state.installed ? (
           <>
             <Button disabled={isBusy} onClick={handleToggle} variant="outline">
               {isBusy ? (
@@ -354,14 +561,28 @@ export default function McpDetailClient({
             </Button>
           </>
         ) : (
-          <Button disabled={isBusy} onClick={handleInstall}>
-            {isBusy ? (
-              <Loader2Icon className="size-4 animate-spin" />
-            ) : (
-              <ZapIcon className="size-4" />
-            )}
-            Connecter ce serveur
-          </Button>
+          (() => {
+            const availability = getMcpTemplateAvailability(manifest);
+            const blockedReason = installError ?? availability.reason;
+            return (
+              <Button
+                disabled={isBusy || Boolean(blockedReason)}
+                onClick={handleInstall}
+                title={blockedReason ?? undefined}
+              >
+                {isBusy ? (
+                  <Loader2Icon className="size-4 animate-spin" />
+                ) : blockedReason ? (
+                  <LockIcon className="size-4" />
+                ) : (
+                  <ZapIcon className="size-4" />
+                )}
+                {blockedReason
+                  ? `Indisponible (${availability.badgeLabel})`
+                  : "Connecter ce serveur"}
+              </Button>
+            );
+          })()
         )}
         <a
           className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
@@ -376,9 +597,9 @@ export default function McpDetailClient({
 
       {/* Champ sécurisé par credential : saisie → chiffrement serveur */}
       {manifest.credentials.length > 0 && !locked ? (
-        <section className="flex flex-col gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/[0.04] p-4">
+        <section className="flex flex-col gap-3 rounded-2xl border border-warning/30 bg-warning/[0.04] p-4">
           <h2 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-            <KeyIcon className="size-4 text-amber-500" />
+            <KeyIcon className="size-4 text-warning" />
             Authentification
           </h2>
           {manifest.credentials.map((credential) => {
@@ -391,13 +612,13 @@ export default function McpDetailClient({
                   <span className="text-xs font-medium text-foreground">
                     {credential.label}
                     {credential.required ? (
-                      <span className="ml-1.5 text-[10px] font-semibold text-amber-600">
+                      <span className="ml-1.5 text-[10px] font-semibold text-warning">
                         requis
                       </span>
                     ) : null}
                   </span>
                   {isConfigured ? (
-                    <span className="flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                    <span className="flex items-center gap-1 text-[11px] font-medium text-success">
                       <ShieldCheckIcon className="size-3" />
                       Renseigné (masqué)
                     </span>
@@ -418,7 +639,7 @@ export default function McpDetailClient({
                 <div className="flex items-center gap-2">
                   <input
                     autoComplete="off"
-                    className="h-9 flex-1 rounded-xl border border-border/60 bg-background px-3 font-mono text-xs text-foreground outline-none focus:border-primary/50"
+                    className="h-9 flex-1 rounded-xl border border-border/60 bg-background px-3 font-mono text-xs text-foreground outline-none focus:border-primary/50 focus-visible:ring-2 focus-visible:ring-ring/40"
                     onChange={(event) =>
                       setSecretDrafts((d) => ({
                         ...d,
@@ -440,7 +661,7 @@ export default function McpDetailClient({
           })}
           <div className="flex items-center justify-between gap-2">
             <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
-              <ShieldCheckIcon className="size-3 text-emerald-500" />
+              <ShieldCheckIcon className="size-3 text-success" />
               Chiffré AES-256-GCM côté serveur. Jamais affiché, journalisé ni
               renvoyé au modèle.
             </p>

@@ -15,6 +15,7 @@
  */
 
 import type { Hono } from "hono";
+import { isAllowedVibeMediaUrlServer } from "@/lib/vibe/server/media-url";
 import { extractToken, getDb, verifyToken, withTransaction } from "./config";
 import { pushRealtimeEvent } from "./realtime";
 import type { RegisterMultiFn } from "./vibe-common";
@@ -436,10 +437,25 @@ export function registerDMGroupRoutes(
         await sql`UPDATE dm_conversations SET group_name = ${groupName} WHERE id = ${groupId}::uuid`;
       }
       if (avatar_url !== undefined) {
-        const url =
-          avatar_url === null
-            ? null
-            : String(avatar_url).trim().slice(0, 1000) || null;
+        let url: string | null = null;
+        if (
+          avatar_url !== null &&
+          !(typeof avatar_url === "string" && avatar_url.trim() === "")
+        ) {
+          if (
+            typeof avatar_url !== "string" ||
+            !isAllowedVibeMediaUrlServer(avatar_url)
+          ) {
+            return c.json(
+              {
+                error:
+                  "URL d'avatar de groupe refusée : seuls les fichiers du stockage Vibe sont autorisés.",
+              },
+              400
+            );
+          }
+          url = avatar_url.trim();
+        }
         await sql`UPDATE dm_conversations SET group_avatar_url = ${url} WHERE id = ${groupId}::uuid`;
       }
 

@@ -127,7 +127,7 @@ export function MarkdownEditor({
         "aria-label": "Contenu de la page",
         "aria-multiline": "true",
         class:
-          "prose prose-sm dark:prose-invert max-w-none min-h-[50vh] px-1 focus:outline-none",
+          "prose prose-sm dark:prose-invert max-w-none min-h-[50vh] rounded-md px-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
         role: "textbox",
       },
     },
@@ -802,7 +802,7 @@ export function MarkdownEditor({
       ) : (
         <textarea
           aria-label="Source Markdown"
-          className="min-h-0 flex-1 resize-none bg-transparent px-4 py-4 font-mono text-sm outline-none sm:px-8"
+          className="min-h-0 flex-1 resize-none rounded-md bg-transparent px-4 py-4 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/40 sm:px-8"
           onChange={(event) => onChange(event.target.value)}
           onSelect={publishSelectionFromSource}
           readOnly={readOnly}

@@ -1,8 +1,10 @@
-import { timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 /**
- * Compare deux chaînes de caractères en temps constant.
- * Évite les fuites d'informations par canal auxiliaire temporel (timing attacks).
+ * Compare deux chaînes de caractères en temps constant sans fuite de longueur.
+ * Les deux entrées sont hachées via HMAC-SHA256 à l'aide d'une clé éphémère
+ * aléatoire de 32 octets, produisant systématiquement deux condensats de 32 octets
+ * comparés par `timingSafeEqual` sans sortie anticipée sur `length`.
  *
  * @param a Première chaîne (ex: valeur reçue)
  * @param b Seconde chaîne (ex: secret de référence)
@@ -15,12 +17,10 @@ export function timingSafeCompare(
   if (typeof a !== "string" || typeof b !== "string") {
     return false;
   }
-  const bufA = Buffer.from(a);
-  const bufB = Buffer.from(b);
-  if (bufA.length !== bufB.length) {
-    return false;
-  }
-  return timingSafeEqual(bufA, bufB);
+  const key = randomBytes(32);
+  const digestA = createHmac("sha256", key).update(a, "utf8").digest();
+  const digestB = createHmac("sha256", key).update(b, "utf8").digest();
+  return timingSafeEqual(digestA, digestB);
 }
 
 /**

@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { PASSWORD_MIN_LENGTH } from "@/auth-password-policy";
+import { TotpSecurityCard } from "@/components/settings/totp-security-card";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -522,6 +523,12 @@ export function ProfileTab() {
           </button>
         </div>
       </form>
+
+      {/* Gestion 2FA TOTP (en dehors du formulaire profil pour éviter les
+          soumissions imbriquées) */}
+      <div className="mt-6">
+        <TotpSecurityCard />
+      </div>
 
       {/* Modale de validation OTP du nouvel e-mail */}
       <AlertDialog onOpenChange={setShowEmailOtpModal} open={showEmailOtpModal}>

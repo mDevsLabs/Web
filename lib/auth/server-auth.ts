@@ -6,8 +6,14 @@ import { classifyClientIp } from "@/auth-login-security";
 import { shouldRequireLoginVerification } from "@/auth-login-verification-policy";
 import { checkPasswordPolicy } from "@/auth-password-policy";
 import { decideResend, normalizeResendAction } from "@/auth-resend-policy";
-import { bumpAccountTokenVersion } from "@/lib/auth/account-state";
+import { bumpAccountTokenVersion, syncAccountState } from "@/lib/auth/account-state";
 import { requireMaiJwtSecret } from "@/lib/auth/jwt-secret";
+import {
+  createOtpChallengeToken,
+  createTotpChallengeToken,
+  verifyOtpChallengeToken,
+} from "@/lib/auth/otp-challenge";
+import { isUserTotpEnabled } from "@/lib/auth/totp";
 import {
   assertTimingEqualizerCost,
   BCRYPT_ROUNDS,
@@ -27,14 +33,17 @@ import {
 } from "@/lib/auth/verification";
 import { MAI_API_URL } from "@/lib/constants";
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
+import { invalidatePersistedTierAsync } from "@/lib/db/users";
 import { sendVerificationEmail } from "@/lib/site/email";
 
 export type AuthActionResult =
   | {
       success: true;
+      challengeToken?: string;
       email?: string;
       status?: string;
       token?: string;
+      totpChallengeToken?: string;
       tier?: string;
     }
   | { success: false; error: string; code?: string };
@@ -337,6 +346,28 @@ export async function loginUser(params: {
   }
 
   if (!requiresOtp) {
+    // Si la 2FA TOTP est activée, aucune session complète n'est émise avant
+    // la validation du challenge TOTP de courte durée.
+    if (await isUserTotpEnabled(user.id)) {
+      const totpChallengeToken = await createTotpChallengeToken({
+        email: user.email,
+        userId: user.id,
+      });
+      if (!totpChallengeToken) {
+        return {
+          code: "service_unavailable",
+          error: "Impossible d'initialiser la vérification 2FA.",
+          success: false,
+        };
+      }
+      return {
+        email: user.email,
+        status: "totp_required",
+        success: true,
+        totpChallengeToken,
+      };
+    }
+
     const tier = user.tier || "Free";
     const token = await signUserToken(
       {
@@ -359,14 +390,23 @@ export async function loginUser(params: {
       userAgent: params.userAgent || "",
       userId: user.id,
     });
+    await syncAccountState(user.id, {
+      blocked: false,
+      tokenVersion: Number(user.token_version || 0),
+    });
 
     return { success: true, tier, token };
   }
 
   const code = await generateVerificationCode(user.email, "login");
   await sendVerificationEmail(user.email, code, "login");
+  const challengeToken = await createOtpChallengeToken({
+    action: "login",
+    email: user.email,
+  });
 
   return {
+    ...(challengeToken ? { challengeToken } : {}),
     email: user.email,
     status: "verification_required",
     success: true,
@@ -450,6 +490,28 @@ export async function verifyLoginUser(params: {
     };
   }
 
+  // Si la 2FA TOTP est activée, on exige le second facteur avant toute
+  // émission de session complète.
+  if (await isUserTotpEnabled(user.id)) {
+    const totpChallengeToken = await createTotpChallengeToken({
+      email: user.email,
+      userId: user.id,
+    });
+    if (!totpChallengeToken) {
+      return {
+        code: "service_unavailable",
+        error: "Impossible d'initialiser la vérification 2FA.",
+        success: false,
+      };
+    }
+    return {
+      email: user.email,
+      status: "totp_required",
+      success: true,
+      totpChallengeToken,
+    };
+  }
+
   const tier = user.tier || "Free";
   const token = await signUserToken(
     {
@@ -470,12 +532,122 @@ export async function verifyLoginUser(params: {
     userAgent: params.userAgent || "",
     userId: user.id,
   });
+  await syncAccountState(user.id, {
+    blocked: false,
+    tokenVersion: Number(user.token_version || 0),
+  });
 
   return {
     success: true,
     tier,
     token,
   };
+}
+
+/**
+ * Finalise une connexion après validation du challenge TOTP (ou code de secours).
+ * Ne doit être appelée QU'après vérification réussie du challenge signé + code.
+ */
+export async function completeTotpLoginSession(params: {
+  ip?: string;
+  userAgent?: string;
+  userId: string;
+}): Promise<AuthActionResult> {
+  await dbReady();
+  const sql = getRawClient();
+  if (!sql) {
+    return {
+      code: "service_unavailable",
+      error: "Base de données indisponible.",
+      success: false,
+    };
+  }
+
+  const rows = await sql<
+    {
+      avatar_url?: string | null;
+      email: string;
+      id: string;
+      is_blocked?: boolean;
+      phone?: string | null;
+      tier?: string;
+      token_version?: number | string | null;
+      username: string;
+    }[]
+  >`
+    SELECT id::text, email, username, tier, phone, avatar_url, is_blocked,
+           COALESCE(token_version, 0) AS token_version
+    FROM users
+    WHERE id::text = ${params.userId}::text
+    LIMIT 1
+  `;
+
+  const user = rows[0];
+  if (!user || user.is_blocked) {
+    return {
+      code: "invalid_credentials",
+      error: "Code de vérification invalide ou expiré.",
+      success: false,
+    };
+  }
+
+  const tier = user.tier || "Free";
+  const token = await signUserToken(
+    {
+      avatarUrl: user.avatar_url || null,
+      email: user.email,
+      id: user.id,
+      phone: user.phone || "",
+      sub: user.id,
+      tier,
+      username: user.username,
+    },
+    { tokenVersion: Number(user.token_version || 0) }
+  );
+
+  await recordConnectedDevice({
+    ip: params.ip || "Inconnue",
+    token,
+    userAgent: params.userAgent || "",
+    userId: user.id,
+  });
+  await syncAccountState(user.id, {
+    blocked: false,
+    tokenVersion: Number(user.token_version || 0),
+  });
+
+  return {
+    success: true,
+    tier,
+    token,
+  };
+}
+
+/**
+ * Vérifie le mot de passe courant d'un compte en temps constant (pour les
+ * actions sensibles TOTP : désactivation, régénération des codes de secours).
+ */
+export async function verifyUserPasswordById(
+  userId: string,
+  password: string
+): Promise<boolean> {
+  if (!userId || !password) {
+    return false;
+  }
+  await dbReady();
+  const sql = getRawClient();
+  if (!sql) {
+    return false;
+  }
+  const rows = await sql<{ password_hash?: string | null }[]>`
+    SELECT password_hash
+    FROM users
+    WHERE id::text = ${userId}::text
+    LIMIT 1
+  `;
+  const storedHash = rows[0]?.password_hash || BCRYPT_TIMING_EQUALIZER_HASH;
+  const matched = await bcrypt.compare(password, storedHash);
+  return Boolean(rows[0]?.password_hash && matched);
 }
 
 /**
@@ -552,7 +724,12 @@ export async function registerUser(params: {
         );
       });
     }
+    const challengeToken = await createOtpChallengeToken({
+      action: "register",
+      email: cleanEmail,
+    });
     return {
+      ...(challengeToken ? { challengeToken } : {}),
       email: cleanEmail,
       status: "verification_required",
       success: true,
@@ -561,8 +738,13 @@ export async function registerUser(params: {
 
   const code = await generateVerificationCode(cleanEmail, "register");
   await sendVerificationEmail(cleanEmail, code, "register");
+  const challengeToken = await createOtpChallengeToken({
+    action: "register",
+    email: cleanEmail,
+  });
 
   return {
+    ...(challengeToken ? { challengeToken } : {}),
     email: cleanEmail,
     status: "verification_required",
     success: true,
@@ -694,6 +876,10 @@ export async function verifyRegisterUser(params: {
     userAgent: params.userAgent || "",
     userId: newUserId,
   });
+  await syncAccountState(newUserId, {
+    blocked: false,
+    tokenVersion: 0,
+  });
 
   return {
     success: true,
@@ -703,10 +889,11 @@ export async function verifyRegisterUser(params: {
 }
 
 /**
- * 5. Renvoi d'un code OTP existant
+ * 5. Renvoi d'un code OTP existant (exige le challenge signé issu du 1er facteur)
  */
 export async function resendVerificationCodeUser(params: {
   action: string;
+  challengeToken?: string | null;
   email: string;
 }): Promise<AuthActionResult> {
   const cleanEmail = (params.email || "").trim().toLowerCase();
@@ -716,6 +903,20 @@ export async function resendVerificationCodeUser(params: {
     return {
       code: "invalid_request",
       error: "E-mail ou action invalide.",
+      success: false,
+    };
+  }
+
+  const challengeValid = await verifyOtpChallengeToken({
+    action: normalizedAction,
+    email: cleanEmail,
+    token: params.challengeToken,
+  });
+  if (!challengeValid) {
+    return {
+      code: "access_denied",
+      error:
+        "Session de vérification expirée ou invalide. Veuillez recommencer la connexion.",
       success: false,
     };
   }
@@ -1379,6 +1580,9 @@ async function finalizeTierChange(params: {
     UPDATE mprojects_api_keys SET plan = ${params.tier} WHERE user_id = ${params.user.id}::text
   `.catch(() => {});
 
+  // F-07 : invalider le cache de forfait local et Redis dès la mutation.
+  await invalidatePersistedTierAsync(params.user.id);
+
   if (params.notifyUpgradeEmail && params.user.email) {
     await sendVerificationEmail(
       params.user.email,
@@ -1702,20 +1906,40 @@ export async function redeemUpgradeCodeForUser(params: {
           normalizePlanTierLabel(
             typeof upstreamData.tier === "string" ? upstreamData.tier : null
           ) ?? "Plus";
-        // S'assurer que Neon reflète aussi le nouveau forfait
-        await updateUserTierRow(sql, {
+        // F-08 : refuser toute rétrogradation même sur le chemin amont,
+        // invalider le cache de forfait, incrémenter token_version et réémettre
+        // un jeton signé avec la nouvelle version.
+        const currentTier = await readCurrentTier(sql, params.userId);
+        if (
+          currentTier &&
+          getTierRank(resolvedTier) < getTierRank(currentTier)
+        ) {
+          return {
+            code: "downgrade_refused",
+            error: `Ce code débloque le forfait ${resolvedTier}, inférieur à votre forfait actuel (${currentTier}).`,
+            success: false,
+          };
+        }
+
+        const updatedUser = await updateUserTierRow(sql, {
           email: params.email,
           tier: resolvedTier,
           userId: params.userId,
-        }).catch(() => null);
+        });
+        if (!updatedUser) {
+          return {
+            code: "user_not_found",
+            error: "Compte utilisateur introuvable.",
+            success: false,
+          };
+        }
 
-        return {
-          success: true,
+        return finalizeTierChange({
+          notifyUpgradeEmail: false,
+          sql,
           tier: resolvedTier,
-          ...(typeof upstreamData.token === "string" && upstreamData.token
-            ? { token: upstreamData.token }
-            : {}),
-        };
+          user: updatedUser,
+        });
       }
 
       if (

@@ -6,6 +6,7 @@ import {
   ExternalLinkIcon,
   KeyIcon,
   Loader2Icon,
+  LockIcon,
   PlusIcon,
   Trash2Icon,
   ZapIcon,
@@ -31,6 +32,7 @@ import {
 } from "@/lib/mcp-templates/catalog";
 import { McpTemplateIcon } from "@/lib/mcp-templates/icon";
 import { McpTemplateLogo } from "@/lib/mcp-templates/logo";
+import { getMcpTemplateAvailability } from "@/lib/mcp-templates/transport-status";
 import type { McpTemplateCatalogEntry } from "@/lib/mcp-templates/types";
 import { matchesQuery, sortByRelevance } from "@/lib/tools/search";
 import { TOOLS_ACTIONS_ID } from "@/lib/tools/tabs";
@@ -60,6 +62,9 @@ export default function McpPanel({
   );
   const servers = useMemo(() => data?.servers ?? [], [data]);
   const [category, setCategory] = useState<string | null>(null);
+  const [transportFilter, setTransportFilter] = useState<
+    "all" | "ready" | "oauth" | "stdio"
+  >("all");
   const [busyTemplateId, setBusyTemplateId] = useState<string | null>(null);
   const [details, setDetails] = useState<McpTemplateCatalogEntry | null>(null);
   const [actionsAnchor, setActionsAnchor] = useState<HTMLElement | null>(null);
@@ -101,6 +106,13 @@ export default function McpPanel({
 
   const handleConnect = (template: McpTemplateCatalogEntry) => {
     if (template.installed) {
+      return;
+    }
+    if (template.authType === "oauth2" && template.activation === "ready") {
+      const returnTo = encodeURIComponent("/tools?tab=plugins");
+      window.location.assign(
+        `/api/mcp/templates/${template.id}/oauth/connect?returnTo=${returnTo}`
+      );
       return;
     }
     runAction(
@@ -148,21 +160,40 @@ export default function McpPanel({
   // Recherche globale : filtrage par catégorie + correspondance, puis tri par
   // pertinence (nom > description > tags) et alphabétiquement.
   const filtered = useMemo(() => {
-    const matching = merged.filter(
-      (template) =>
-        (!category || template.category === category) &&
-        matchesQuery(searchQuery, {
-          primary: template.name,
-          secondary: [template.description, template.transport],
-          tags: template.tags,
-        })
-    );
+    const matching = merged.filter((template) => {
+      if (category && template.category !== category) {
+        return false;
+      }
+      if (transportFilter === "ready") {
+        if (!getMcpTemplateAvailability(template).supported) {
+          return false;
+        }
+      } else if (transportFilter === "oauth") {
+        if (
+          template.activation !== "requires_oauth_flow" &&
+          template.authType !== "oauth2"
+        ) {
+          return false;
+        }
+      } else if (
+        transportFilter === "stdio" &&
+        template.activation !== "requires_vetted_stdio" &&
+        template.transport !== "stdio"
+      ) {
+        return false;
+      }
+      return matchesQuery(searchQuery, {
+        primary: template.name,
+        secondary: [template.description, template.transport],
+        tags: template.tags,
+      });
+    });
     return sortByRelevance(matching, searchQuery, (template) => ({
       primary: template.name,
       secondary: [template.description, template.transport],
       tags: template.tags,
     }));
-  }, [merged, searchQuery, category]);
+  }, [merged, searchQuery, category, transportFilter]);
 
   const sortedInstalled = useMemo(
     () =>
@@ -263,6 +294,36 @@ export default function McpPanel({
         ))}
       </section>
 
+      {/* Filtre par transport réellement supporté */}
+      <section
+        aria-label="Transports MCP supportés"
+        className="flex flex-wrap items-center gap-2"
+      >
+        {(
+          [
+            { id: "all", label: "Tous les transports" },
+            { id: "ready", label: "HTTP distant (supporté)" },
+            { id: "oauth", label: "OAuth 2.0" },
+            { id: "stdio", label: "stdio désactivé" },
+          ] as const
+        ).map((option) => (
+          <button
+            aria-pressed={transportFilter === option.id}
+            className={cn(
+              "min-h-11 shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+              transportFilter === option.id
+                ? "border-foreground/30 bg-foreground/10 text-foreground"
+                : "border-border/60 text-muted-foreground hover:text-foreground"
+            )}
+            key={option.id}
+            onClick={() => setTransportFilter(option.id)}
+            type="button"
+          >
+            {option.label}
+          </button>
+        ))}
+      </section>
+
       {/* Catalogue */}
       <section className="flex flex-col gap-3">
         <h3 className="text-sm font-semibold text-foreground">
@@ -276,12 +337,14 @@ export default function McpPanel({
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {filtered.map((template) => {
               const isBusy = busyTemplateId === template.id;
+              const availability = getMcpTemplateAvailability(template);
               return (
                 <div
                   className="group flex items-center gap-3 rounded-2xl border border-transparent p-3 transition-colors hover:border-border/50 hover:bg-muted/30"
                   key={template.id}
                 >
                   <Link
+                    aria-label={`${template.name} — voir la fiche détaillée`}
                     className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-border/50 bg-card p-1.5 shadow-sm cursor-pointer"
                     href={`/tools/mcp/${template.id}`}
                     title={`${template.name} — voir la fiche détaillée`}
@@ -292,19 +355,41 @@ export default function McpPanel({
                     />
                   </Link>
                   <Link
-                    className="flex min-w-0 flex-1 flex-col"
+                    className="flex min-w-0 flex-1 flex-col gap-0.5"
                     href={`/tools/mcp/${template.id}`}
                   >
-                    <span className="truncate text-sm font-semibold text-foreground">
-                      {template.name}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="truncate text-sm font-semibold text-foreground">
+                        {template.name}
+                      </span>
+                      <span className="rounded-full border border-border/60 bg-muted/60 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                        {availability.transportLabel}
+                      </span>
+                      <span
+                        className={cn(
+                          "rounded-full border px-2 py-0.5 text-[10px] font-medium",
+                          availability.badgeTone === "success"
+                            ? "border-success/30 bg-success/10 text-success"
+                            : availability.badgeTone === "destructive"
+                              ? "border-destructive/30 bg-destructive/10 text-destructive"
+                              : "border-warning/30 bg-warning/10 text-warning"
+                        )}
+                      >
+                        {availability.badgeLabel}
+                      </span>
+                    </div>
                     <span className="truncate text-xs text-muted-foreground">
                       {template.description}
                     </span>
                   </Link>
                   {template.installed ? (
                     <Button
-                      className="size-9 shrink-0 rounded-full"
+                      aria-label={
+                        template.enabled
+                          ? `Désactiver ${template.name}`
+                          : `Activer ${template.name}`
+                      }
+                      className="size-11 shrink-0 rounded-full"
                       disabled={isBusy}
                       onClick={() => handleToggle(template)}
                       title={template.enabled ? "Désactiver" : "Activer"}
@@ -323,9 +408,10 @@ export default function McpPanel({
                         />
                       )}
                     </Button>
-                  ) : (
+                  ) : availability.supported ? (
                     <Button
-                      className="size-9 shrink-0 rounded-full"
+                      aria-label={`Connecter ${template.name}`}
+                      className="size-11 shrink-0 rounded-full"
                       disabled={isBusy}
                       onClick={() => handleConnect(template)}
                       title="Connecter"
@@ -336,6 +422,16 @@ export default function McpPanel({
                       ) : (
                         <PlusIcon className="size-4" />
                       )}
+                    </Button>
+                  ) : (
+                    <Button
+                      aria-label={`${template.name} : ${availability.badgeLabel}. ${availability.reason ?? ""}`}
+                      className="size-11 shrink-0 rounded-full"
+                      disabled
+                      title={availability.reason ?? availability.badgeLabel}
+                      variant="ghost"
+                    >
+                      <LockIcon className="size-4 text-muted-foreground" />
                     </Button>
                   )}
                 </div>
@@ -442,6 +538,18 @@ export default function McpPanel({
                 </ol>
               </section>
 
+              {(() => {
+                const detailsAvailability = getMcpTemplateAvailability(details);
+                return !details.installed && detailsAvailability.reason ? (
+                  <p
+                    className="rounded-xl border border-warning/30 bg-warning/10 px-3 py-2 text-xs text-warning"
+                    role="status"
+                  >
+                    {detailsAvailability.reason}
+                  </p>
+                ) : null;
+              })()}
+
               <DialogFooter className="gap-2">
                 {details.installed ? (
                   <>
@@ -467,14 +575,19 @@ export default function McpPanel({
                   </>
                 ) : (
                   <Button
-                    disabled={busyTemplateId === details.id}
+                    disabled={
+                      busyTemplateId === details.id ||
+                      !getMcpTemplateAvailability(details).supported
+                    }
                     onClick={() => {
                       handleConnect(details);
                       setDetails(null);
                     }}
                   >
                     <PlusIcon className="size-4" />
-                    Connecter
+                    {getMcpTemplateAvailability(details).supported
+                      ? "Connecter"
+                      : getMcpTemplateAvailability(details).badgeLabel}
                   </Button>
                 )}
               </DialogFooter>

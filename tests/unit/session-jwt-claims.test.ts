@@ -106,3 +106,25 @@ describe("Version de session — absence de `ver` vaut 0 (M-06)", () => {
     expect(await verifyJwtPayload(token)).toBeNull();
   });
 });
+
+describe("Version de session non numérique rejetée fail-closed (I-02)", () => {
+  it("refuse tout JWT dont `ver` est une chaîne, négatif, décimal ou null", async () => {
+    process.env.MAI_JWT_SECRET = SECRET;
+    const now = Math.floor(Date.now() / 1000);
+    const enc = new TextEncoder().encode(SECRET);
+
+    for (const badVer of ["abc", -1, 1.5, null, Number.NaN] as const) {
+      const token = await new SignJWT({
+        jti: "j-bad-ver",
+        sub: "1",
+        typ: "JWT",
+        ver: badVer,
+      })
+        .setProtectedHeader({ alg: "HS256" })
+        .setIssuedAt(now)
+        .setExpirationTime(now + 3600)
+        .sign(enc);
+      expect(await verifyJwtPayload(token)).toBeNull();
+    }
+  });
+});

@@ -1,7 +1,8 @@
 import {ARENAS} from '../maps/catalog.ts';
 import { magnification } from '../aim-optics.ts';
 import { reloadPose,reloadProgress } from '../combat-motion.ts';
-import type { HUDData } from '../game.ts';
+import type { HUDData } from '../game/contracts.ts';
+import { formatPerfSummary } from '../game/perf-telemetry.ts';
 import { clamp,distance,visible } from '../math.ts';
 import { hardpointMarkup,squadMarkup } from '../tactical-hud.ts';
 import { setRootProperty } from '../root.ts';
@@ -482,7 +483,7 @@ export function hud(this:UI,data:HUDData):void{
   }
 
   set('hud-coordinates',`${Math.round(data.player.x).toString().padStart(2,'0')} / ${Math.round(data.player.z).toString().padStart(2,'0')}`);
-  set('hud-fps',this.settings.showFPS?`${data.fps} FPS / ${data.resolution}`:'');
+  set('hud-fps',this.settings.showFPS?formatPerfSummary(data.fps,data.resolution,data.perfStats):'');
   setRootProperty('--crosshair',this.settings.crosshair);
   r['crosshair'].style.opacity=data.aiming||data.state!=='playing'||!!tram||!!bus?'0':'1';
   r['crosshair'].style.setProperty('--gap',`${6+Math.hypot(data.player.vx,data.player.vz)*1.15}px`);

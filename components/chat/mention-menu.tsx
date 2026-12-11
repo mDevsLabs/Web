@@ -419,7 +419,7 @@ function MentionItem({
         role="option"
         type="button"
       >
-        <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400">
+        <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-info/10 text-info">
           <BrainIcon className="size-3.5" />
         </div>
         <div className="flex flex-col min-w-0">
@@ -427,7 +427,7 @@ function MentionItem({
             <span className="text-[13px] font-medium text-foreground truncate">
               @{item.label}
             </span>
-            <span className="text-[10px] bg-sky-500/10 text-sky-600 dark:text-sky-400 font-semibold px-1.5 py-0.2 rounded">
+            <span className="rounded bg-info/10 px-1.5 py-0.2 text-[10px] font-semibold text-info">
               Mémoire
             </span>
             {isMemoryBlocked &&
@@ -516,7 +516,7 @@ function MentionItem({
         role="option"
         type="button"
       >
-        <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+        <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-success/10 text-success">
           <PluginIcon className="size-3.5" icon={item.plugin.icon} />
         </div>
         <div className="flex flex-col min-w-0">
@@ -524,7 +524,7 @@ function MentionItem({
             <span className="text-[13px] font-medium text-foreground truncate">
               @{item.label}
             </span>
-            <span className="text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold px-1.5 py-0.2 rounded">
+            <span className="rounded bg-success/10 px-1.5 py-0.2 text-[10px] font-semibold text-success">
               Plugin
             </span>
             {isDisabled && (
@@ -560,7 +560,7 @@ function MentionItem({
         role="option"
         type="button"
       >
-        <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400">
+        <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-info/10 text-info">
           <CpuIcon className="size-3.5" />
         </div>
         <div className="flex flex-col min-w-0">
@@ -568,7 +568,7 @@ function MentionItem({
             <span className="text-[13px] font-medium text-foreground truncate">
               @{item.label}
             </span>
-            <span className="text-[10px] bg-purple-500/10 text-purple-600 dark:text-purple-400 font-semibold px-1.5 py-0.2 rounded uppercase">
+            <span className="rounded bg-info/10 px-1.5 py-0.2 text-[10px] font-semibold uppercase text-info">
               {item.server.transport}
             </span>
             {isDisabled && (
@@ -841,7 +841,7 @@ export function MentionMenu({
                   "text-[10px] normal-case",
                   supportsTools
                     ? "text-primary"
-                    : "text-amber-600 dark:text-amber-400 font-medium"
+                    : "font-medium text-warning"
                 )}
               >
                 {supportsTools
@@ -871,7 +871,7 @@ export function MentionMenu({
             <div className="px-4 py-2 bg-muted/40 border-t border-b border-border/40 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
               <span>Plugins</span>
               {!supportsTools && (
-                <span className="text-[10px] normal-case text-amber-600 dark:text-amber-400 font-medium">
+                <span className="text-[10px] font-medium normal-case text-warning">
                   Indisponible avec ce modèle
                 </span>
               )}
@@ -898,7 +898,7 @@ export function MentionMenu({
             <div className="px-4 py-2 bg-muted/40 border-t border-b border-border/40 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
               <span>Serveurs MCP</span>
               {!supportsTools && (
-                <span className="text-[10px] normal-case text-amber-600 dark:text-amber-400 font-medium">
+                <span className="text-[10px] font-medium normal-case text-warning">
                   Indisponible avec ce modèle
                 </span>
               )}

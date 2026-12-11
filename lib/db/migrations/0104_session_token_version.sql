@@ -12,16 +12,20 @@
 -- Idempotente : sûre à rejouer sur une base déjà migrée.
 
 --> statement-breakpoint
-ALTER TABLE "users" ADD COLUMN IF NOT EXISTS "token_version" integer DEFAULT 0 NOT NULL;
+DO $$
+BEGIN
+  IF to_regclass('public."users"') IS NOT NULL THEN
+    ALTER TABLE "users" ADD COLUMN IF NOT EXISTS "token_version" integer DEFAULT 0 NOT NULL;
+  END IF;
+END $$;
 
 --> statement-breakpoint
-ALTER TABLE "connected_devices" ADD COLUMN IF NOT EXISTS "token_hash" text;
-
---> statement-breakpoint
-ALTER TABLE "connected_devices" ADD COLUMN IF NOT EXISTS "token_jti" text;
-
---> statement-breakpoint
-CREATE INDEX IF NOT EXISTS "connected_devices_token_hash_idx" ON "connected_devices" ("token_hash");
-
---> statement-breakpoint
-CREATE INDEX IF NOT EXISTS "connected_devices_token_jti_idx" ON "connected_devices" ("token_jti");
+DO $$
+BEGIN
+  IF to_regclass('public."connected_devices"') IS NOT NULL THEN
+    ALTER TABLE "connected_devices" ADD COLUMN IF NOT EXISTS "token_hash" text;
+    ALTER TABLE "connected_devices" ADD COLUMN IF NOT EXISTS "token_jti" text;
+    CREATE INDEX IF NOT EXISTS "connected_devices_token_hash_idx" ON "connected_devices" ("token_hash");
+    CREATE INDEX IF NOT EXISTS "connected_devices_token_jti_idx" ON "connected_devices" ("token_jti");
+  END IF;
+END $$;

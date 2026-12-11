@@ -108,7 +108,7 @@ function StatusDot({ status }: { status: AgentStepEvent["status"] }) {
     return <TriangleAlertIcon className="size-3.5 text-destructive" />;
   }
   if (status === "completed") {
-    return <CheckCircle2Icon className="size-3.5 text-emerald-500" />;
+    return <CheckCircle2Icon className="size-3.5 text-success" />;
   }
   if (status === "skipped") {
     return <CircleDashedIcon className="size-3.5 text-muted-foreground" />;
@@ -125,8 +125,7 @@ const RUN_STATUS_BADGES: Record<
     label: "Arrêté",
   },
   completed: {
-    className:
-      "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    className: "border-success/30 bg-success/10 text-success",
     label: "Terminé",
   },
   failed: {
@@ -142,13 +141,11 @@ const RUN_STATUS_BADGES: Record<
     label: "En cours",
   },
   timed_out: {
-    className:
-      "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+    className: "border-warning/30 bg-warning/10 text-warning",
     label: "Délai dépassé",
   },
   waiting_for_approval: {
-    className:
-      "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+    className: "border-warning/30 bg-warning/10 text-warning",
     label: "En attente d'approbation",
   },
   waiting_for_tool: {
@@ -314,7 +311,7 @@ function ToolRetryGroup({
               {CATEGORY_LABELS[last.category] ?? last.category}
             </span>
             {activities.length > 1 ? (
-              <span className="shrink-0 rounded-full bg-amber-500/10 px-1.5 text-[10px] font-medium text-amber-600 dark:text-amber-400">
+              <span className="shrink-0 rounded-full bg-warning/10 px-1.5 text-[10px] font-medium text-warning">
                 {activities.length} tentatives
               </span>
             ) : null}

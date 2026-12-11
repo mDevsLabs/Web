@@ -1,13 +1,13 @@
 import { errorResponse } from "@/lib/api/error-response";
 import { cloreLiguesEchues } from "@/lib/quizzly/league-store";
-import { authorizeCronRequest } from "@/lib/security/cron-auth";
+import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 
 export const maxDuration = 60;
 
 async function isAuthorized(request: Request): Promise<boolean> {
   // Fail-closed dans tout environnement déployé (voir
   // `lib/security/cron-auth.ts`).
-  const decision = authorizeCronRequest(request);
+  const decision = await authorizeCronRequestAsync(request);
   if (!decision.ok) {
     if (decision.reason === "missing_secret") {
       console.error(

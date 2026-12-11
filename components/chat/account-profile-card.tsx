@@ -45,16 +45,19 @@ function statusBadge(status?: string) {
   switch (status) {
     case PROFILE_STATUS.AWAITING:
       return {
-        className: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
+        className: "bg-warning/15 text-warning",
         label: "En attente",
       };
     case PROFILE_STATUS.SUBMITTED:
       return {
-        className: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
+        className: "bg-success/15 text-success",
         label: "Succès",
       };
     case PROFILE_STATUS.INVALID:
-      return { className: "bg-red-500/15 text-red-600", label: "Erreur" };
+      return {
+        className: "bg-destructive/15 text-destructive",
+        label: "Erreur",
+      };
     case PROFILE_STATUS.CANCELLED:
       return { className: "bg-muted text-muted-foreground", label: "Annulé" };
     case PROFILE_STATUS.NO_CHANGE:
@@ -64,7 +67,7 @@ function statusBadge(status?: string) {
       };
     default:
       return {
-        className: "bg-sky-500/20 text-sky-600 dark:text-sky-400 animate-pulse",
+        className: "bg-info/20 text-info animate-pulse",
         label: "Préparation…",
       };
   }
@@ -286,7 +289,7 @@ export function AccountProfileCard({
         )}
 
         {status === PROFILE_STATUS.SUBMITTED && (
-          <div className="flex items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+          <div className="flex items-center gap-2 rounded-lg border border-success/20 bg-success/10 px-3 py-2 text-xs font-medium text-success">
             <CheckCircle2Icon className="size-4 shrink-0" />
             <span>Profil mis à jour avec succès.</span>
           </div>
@@ -330,9 +333,9 @@ export function AccountProfileCard({
         )}
 
         {canInteract && (
-          <div className="space-y-2.5 rounded-xl border border-amber-500/25 bg-amber-500/5 p-3.5">
+          <div className="space-y-2.5 rounded-xl border border-warning/25 bg-warning/5 p-3.5">
             <div className="flex items-center gap-2 text-xs font-medium text-foreground">
-              <ShieldCheckIcon className="size-4 text-amber-600" />
+              <ShieldCheckIcon className="size-4 text-warning" />
               <span>Confirmation requise</span>
             </div>
 

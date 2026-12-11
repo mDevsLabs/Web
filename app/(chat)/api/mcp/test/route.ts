@@ -15,6 +15,7 @@ import {
   mergeMcpSecrets,
 } from "@/lib/mcp/secrets-config";
 import type { McpServerConfig } from "@/lib/mcp/types";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const testMcpSchema = z.object({
   args: z.array(z.string()).optional(),
@@ -44,6 +45,10 @@ const testMcpSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const user = await getMaiUser();
   if (!user) {
     return new ChatbotError("unauthorized:chat").toResponse();
@@ -121,6 +126,7 @@ export async function POST(request: Request) {
         userId,
       });
       const secrets = mergeMcpSecrets({
+        args: existingServer.args,
         authConfig: existingServer.authConfig,
         authType: existingServer.authType,
         env: existingServer.env,
@@ -128,16 +134,42 @@ export async function POST(request: Request) {
         secrets: descriptors,
       });
       candidateConfig = {
-        args: existingServer.args as string[] | undefined,
+        args: (secrets.args ?? existingServer.args) as string[] | undefined,
         authConfig: secrets.authConfig as McpServerConfig["authConfig"],
         authType: existingServer.authType as McpServerConfig["authType"],
         command: existingServer.command,
         env: secrets.env,
         headers: secrets.headers,
+        id: existingServer.id,
         name: existingServer.name,
         transport: existingServer.transport as McpServerConfig["transport"],
         url: existingServer.url,
+        userId,
       } as McpServerConfig;
+      if (candidateConfig.authType === "oauth2") {
+        const { ensureFreshMcpOAuthAccessToken } = await import(
+          "@/lib/mcp/oauth"
+        );
+        const refreshed = await ensureFreshMcpOAuthAccessToken({
+          serverId: existingServer.id,
+          userId,
+        });
+        if (!refreshed.ok) {
+          return Response.json(
+            {
+              message: refreshed.error,
+              success: false,
+              tools: [],
+              toolsCount: 0,
+            },
+            { status: 400 }
+          );
+        }
+        candidateConfig.authConfig = {
+          ...(candidateConfig.authConfig ?? {}),
+          token: refreshed.accessToken,
+        };
+      }
     } else {
       // Sans serveur enregistré, aucun secret du coffre n'est chargé : les
       // identifiants doivent être saisis explicitement dans la requête.

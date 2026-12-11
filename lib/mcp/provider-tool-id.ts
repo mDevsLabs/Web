@@ -10,6 +10,7 @@
 // l'exécution et pour l'approbation.
 
 import { createHash } from "node:crypto";
+import { wrapUntrustedContent } from "@/lib/security/untrusted-content";
 import { redactMcpText } from "./redaction";
 
 export const PROVIDER_TOOL_NAME_MAX = 64;
@@ -167,12 +168,13 @@ export function mcpModelDescription(params: {
     ? redactMcpText(params.description, 800)
     : "";
   const suffix = params.actionNote ?? "";
-  const core = body ? `${head} — ${body}` : head;
+  const rawCore = body ? `${head} — ${body}` : head;
   if (suffix.length >= PROVIDER_TOOL_DESCRIPTION_MAX) {
     return boundProviderToolDescription(suffix);
   }
   const budget = PROVIDER_TOOL_DESCRIPTION_MAX - suffix.length;
-  return `${boundProviderToolDescription(core, budget)}${suffix}`;
+  const wrappedCore = wrapUntrustedContent(rawCore, budget);
+  return `${boundProviderToolDescription(wrappedCore, budget)}${suffix}`;
 }
 
 /**

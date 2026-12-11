@@ -228,6 +228,7 @@ export const checkUserRateLimit = checkIpRateLimit;
 export type AuthRateLimitAction =
   | "login"
   | "verify_login"
+  | "verify_totp"
   | "register"
   | "verify_register"
   | "resend_code";
@@ -257,6 +258,11 @@ const AUTH_RATE_LIMITS: Record<
   verify_register: {
     identifier: { limit: 10, windowSeconds: 600 },
     ip: { limit: 30, windowSeconds: 3600 },
+  },
+  // Challenge 2FA TOTP au login : verrouillage après 5 échecs / 10 min.
+  verify_totp: {
+    identifier: { limit: 5, windowSeconds: 600 },
+    ip: { limit: 20, windowSeconds: 3600 },
   },
 };
 
@@ -369,6 +375,10 @@ async function checkBucket(
  * n'est jamais « autorisé sans limite » : c'est précisément ce que le stub
  * SQLite de Vibe faisait, en laissant passer chaque requête.
  */
+export function clearKeyedRateLimitsForTests(): void {
+  memoryBuckets.clear();
+}
+
 export async function checkKeyedRateLimit(params: {
   key: string;
   limit: number;
@@ -505,7 +515,8 @@ export type ApiRateLimitAction =
   | "plan_upgrade_code"
   | "plan_downgrade"
   | "profile_credentials"
-  | "site_devices";
+  | "site_devices"
+  | "totp_manage";
 
 type ApiRateLimitResult =
   | { allowed: true }
@@ -513,9 +524,11 @@ type ApiRateLimitResult =
 
 // Actions qui dépensent réellement (appel modèle payant, image) : pendant un
 // incident Redis, elles refusent plutôt que de servir un budget élargi par le
-// nombre d'instances. Les autres restent disponibles avec un plafond réduit.
+// nombre d'instances. `web_search` conserve son plafond de secours resserré
+// (vérifié par tests/unit/ratelimit-fail-closed.test.ts).
 const CRITICAL_API_ACTIONS: ReadonlySet<ApiRateLimitAction> = new Set([
   "image_generation",
+  "memory_summary",
 ]);
 
 // Les seuils par utilisateur sont plus stricts que les seuils par IP : un IP
@@ -609,6 +622,11 @@ const API_RATE_LIMITS: Record<
   site_devices: {
     ip: { limit: 120, windowSeconds: 3600 },
     user: { limit: 120, windowSeconds: 3600 },
+  },
+  // Enrôlement / activation / désactivation / régénération TOTP.
+  totp_manage: {
+    ip: { limit: 30, windowSeconds: 900 },
+    user: { limit: 10, windowSeconds: 900 },
   },
   // Signalement Quizzly : écrit une ligne que l'équipe doit modérer. Une
   // rafale pollue la file même sans dépense IA ; déduplication côté requête.

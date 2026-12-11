@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { type CSSProperties, Suspense } from "react";
 import { AppDialogHost } from "@/components/common/app-dialog-host";
 import { PlatformBridge } from "@/components/common/platform-bridge";
+import { PwaHost } from "@/components/common/pwa-host";
 import { SuiteCommandBarHost } from "@/components/common/suite-command-bar-host";
 import { SWRProvider } from "@/components/common/swr-provider";
 import { ThemePreferenceSync } from "@/components/common/theme-preference-sync";
@@ -16,11 +17,25 @@ import "@mdevs/ui/styles.css";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "mAI",
+  },
   description:
     "mAI Web — Votre assistant d'intelligence artificielle tout-en-un.",
   icons: {
-    apple: [{ type: "image/png", url: "/logo.png" }],
-    icon: [{ type: "image/png", url: "/logo.png" }],
+    apple: [
+      {
+        sizes: "180x180",
+        type: "image/png",
+        url: "/icons/apple-touch-icon.png",
+      },
+    ],
+    icon: [
+      { sizes: "192x192", type: "image/png", url: "/icons/icon-192.png" },
+      { sizes: "512x512", type: "image/png", url: "/icons/icon-512.png" },
+    ],
     shortcut: { type: "image/png", url: "/logo.png" },
   },
   // Plus jamais l'ancien backend Val Town : voir `lib/seo/canonical-origin.ts`.
@@ -143,6 +158,7 @@ export default function RootLayout({
               <Suspense fallback={null}>
                 <PlatformBridge />
               </Suspense>
+              <PwaHost />
               {/* Le thème est partagé par la suite : au montage, la préférence du
                   compte aligne next-themes (voir le composant pour le contrat). */}
               <ThemePreferenceSync />

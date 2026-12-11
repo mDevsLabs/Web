@@ -32,6 +32,7 @@ import { VerifiedBadge } from "@/components/vibe/common/VerifiedBadge";
 import { PostCard } from "@/components/vibe/feed/PostCard";
 import { formatCompactCount } from "@/lib/vibe/algorithms";
 import { useAuth } from "@/lib/vibe/context/AuthContext";
+import { sanitizeVibeAvatarUrl } from "@/lib/vibe/media-url";
 import { ApiService } from "@/lib/vibe/services/api";
 import { haptics } from "@/lib/vibe/services/haptics";
 import { NotificationService } from "@/lib/vibe/services/notificationService";
@@ -483,7 +484,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
         <div className="relative">
           <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
-            className="w-full pl-10 pr-9 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 text-xs focus:outline-none focus:border-white transition-colors"
+            className="w-full pl-10 pr-9 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 text-xs focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-white transition-colors"
             onChange={(e) => handleInputChange(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Rechercher sur Vibe..."
@@ -568,34 +569,36 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
                   Aucun compte trouvé pour « {query} »
                 </div>
               ) : (
-                userResults.map((u) => (
-                  <button
-                    className="w-full flex items-center gap-3 p-4 hover:bg-zinc-900/60 transition-colors text-left"
-                    key={u.id}
-                    onClick={() => onOpenProfile(u.username)}
-                  >
-                    {/* Avatar */}
-                    <div className="relative flex-shrink-0">
-                      {u.avatar_url ? (
-                        <img
-                          alt={u.username}
-                          className="w-11 h-11 rounded-full object-cover bg-zinc-800"
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src =
-                              `https://api.dicebear.com/7.x/initials/svg?seed=${u.username}`;
-                          }}
-                          src={u.avatar_url}
-                        />
-                      ) : (
-                        <div className="w-11 h-11 rounded-full bg-zinc-800 flex items-center justify-center">
-                          <span className="text-sm font-bold text-zinc-400">
-                            {(u.display_name ||
-                              u.username ||
-                              "?")[0].toUpperCase()}
-                          </span>
-                        </div>
-                      )}
-                    </div>
+                userResults.map((u) => {
+                  const safeAvatarUrl = sanitizeVibeAvatarUrl(u.avatar_url);
+                  return (
+                    <button
+                      className="w-full flex items-center gap-3 p-4 hover:bg-zinc-900/60 transition-colors text-left"
+                      key={u.id}
+                      onClick={() => onOpenProfile(u.username)}
+                    >
+                      {/* Avatar */}
+                      <div className="relative flex-shrink-0">
+                        {safeAvatarUrl ? (
+                          <img
+                            alt={u.username}
+                            className="w-11 h-11 rounded-full object-cover bg-zinc-800"
+                            onError={(e) => {
+                              (e.target as HTMLImageElement).src =
+                                `https://api.dicebear.com/7.x/initials/svg?seed=${u.username}`;
+                            }}
+                            src={safeAvatarUrl}
+                          />
+                        ) : (
+                          <div className="w-11 h-11 rounded-full bg-zinc-800 flex items-center justify-center">
+                            <span className="text-sm font-bold text-zinc-400">
+                              {(u.display_name ||
+                                u.username ||
+                                "?")[0].toUpperCase()}
+                            </span>
+                          </div>
+                        )}
+                      </div>
 
                     {/* Infos */}
                     <div className="flex-1 min-w-0">
@@ -626,7 +629,8 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
 
                     <ChevronRight className="w-4 h-4 text-zinc-700 flex-shrink-0" />
                   </button>
-                ))
+                  );
+                })
               )}
             </div>
           )}

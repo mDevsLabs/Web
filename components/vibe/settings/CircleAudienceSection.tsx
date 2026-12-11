@@ -196,7 +196,7 @@ export const CircleAudienceSection: React.FC<CircleAudienceSectionProps> = ({
             )}
           </div>
           <input
-            className="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 text-white placeholder-zinc-500 text-xs focus:outline-none focus:border-zinc-500 transition-colors"
+            className="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 text-white placeholder-zinc-500 text-xs focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500 transition-colors"
             onChange={(e) => setCircleSearchQuery(e.target.value)}
             placeholder="Rechercher un utilisateur par @pseudo ou nom complet..."
             type="text"

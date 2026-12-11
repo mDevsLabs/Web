@@ -110,7 +110,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
 
   return (
     <div className="relative w-full" ref={containerRef}>
-      <div className="flex items-center gap-2 rounded-full bg-zinc-950 border border-zinc-800 px-3 py-2 focus-within:border-zinc-600 transition-colors">
+      <div className="flex items-center gap-2 rounded-full bg-zinc-950 border border-zinc-800 px-3 py-2 focus-within:border-zinc-600 focus-within:ring-2 focus-within:ring-zinc-400/50 transition-colors">
         {isSearching ? (
           <Loader2 className="w-4 h-4 text-zinc-500 animate-spin shrink-0" />
         ) : (

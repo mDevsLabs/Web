@@ -794,6 +794,56 @@ export function registerVibeUsersRoutes(
         website,
         location,
       } = body;
+
+      // S-16 : une URL fournie par le client doit venir du stockage Vibe
+      // autorisé (ou être explicitement effacée via null / ""). Refus avant
+      // toute écriture SQL pour éviter une mise à jour partielle.
+      let nextAvatarUrl: string | null | undefined;
+      if (avatarUrl !== undefined) {
+        if (
+          avatarUrl === null ||
+          (typeof avatarUrl === "string" && avatarUrl.trim() === "")
+        ) {
+          nextAvatarUrl = null;
+        } else if (
+          typeof avatarUrl !== "string" ||
+          !isAllowedVibeMediaUrlServer(avatarUrl)
+        ) {
+          return c.json(
+            {
+              error:
+                "URL d'avatar refusée : seuls les fichiers du stockage Vibe sont autorisés.",
+            },
+            400
+          );
+        } else {
+          nextAvatarUrl = avatarUrl.trim();
+        }
+      }
+
+      let nextBannerUrl: string | null | undefined;
+      if (bannerUrl !== undefined) {
+        if (
+          bannerUrl === null ||
+          (typeof bannerUrl === "string" && bannerUrl.trim() === "")
+        ) {
+          nextBannerUrl = null;
+        } else if (
+          typeof bannerUrl !== "string" ||
+          !isAllowedVibeMediaUrlServer(bannerUrl)
+        ) {
+          return c.json(
+            {
+              error:
+                "URL de bannière refusée : seuls les fichiers du stockage Vibe sont autorisés.",
+            },
+            400
+          );
+        } else {
+          nextBannerUrl = bannerUrl.trim();
+        }
+      }
+
       const sql = getDb();
 
       // Vérifier et mettre à jour le nom d'utilisateur avec vérification stricte de non-duplication
@@ -829,8 +879,8 @@ export function registerVibeUsersRoutes(
         }
       }
 
-      if (avatarUrl) {
-        await sql`UPDATE users SET avatar_url = ${avatarUrl} WHERE id = ${userId}`;
+      if (nextAvatarUrl !== undefined) {
+        await sql`UPDATE users SET avatar_url = ${nextAvatarUrl} WHERE id = ${userId}`;
       }
 
       // Écriture réelle des champs fournis (les champs vides sont bien enregistrés
@@ -885,11 +935,6 @@ export function registerVibeUsersRoutes(
         }
         nextInterests = cleaned;
       }
-
-      const nextAvatarUrl =
-        avatarUrl === undefined ? undefined : avatarUrl || null;
-      const nextBannerUrl =
-        bannerUrl === undefined ? undefined : bannerUrl || null;
 
       // Site web : « https:// » ajouté si absent, validé par URL, vide → null
       let nextWebsite: string | null | undefined;

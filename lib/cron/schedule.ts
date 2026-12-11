@@ -1,5 +1,11 @@
 import "server-only";
 import { Client } from "@upstash/qstash";
+import { getCronBaseUrl } from "@/lib/cron/base-url";
+import { masquer } from "@/lib/cron/log-mask";
+import { isLoopbackHostname } from "@/lib/security/cron-auth";
+import { sanitizeSecret } from "@/lib/security/timing";
+
+export { getCronBaseUrl };
 
 /**
  * Ordonnancement événementiel via Upstash QStash.
@@ -9,11 +15,16 @@ import { Client } from "@upstash/qstash";
  * l'endpoint CRON cible (`/api/cron/planning` ou `/api/cron/agent`).
  *
  * Garde-fou : actif uniquement lorsque `CRON_EVENT_DRIVEN === "on"` et que
- * `QSTASH_TOKEN` ainsi que l'URL publique de l'application sont disponibles.
+ * `QSTASH_TOKEN` ainsi que l'URL publique HTTPS de l'application sont valides.
+ * Un chemin absolu est refusé, `http://` est refusé hors loopback local, et
+ * `CRON_SECRET` n'est plus transmis lorsque la signature `Upstash-Signature`
+ * (`QSTASH_CURRENT_SIGNING_KEY`) est activée.
  */
 
+const ALLOWED_CRON_ROUTE_RE = /^\/api\/cron\/[a-z0-9-]+$/;
+
 export type PlanifierReveilParams = {
-  /** Chemin relatif (ex. "/api/cron/planning") ou URL complète. */
+  /** Chemin relatif autorisé (ex. "/api/cron/planning"). */
   route: string;
   /** Date/heure cible du réveil (Date, timestamp ms ou chaîne ISO). */
   echeance: Date | number | string;
@@ -46,42 +57,52 @@ function getQstashClient(token: string): Client {
   return cachedClient;
 }
 
-export function getCronBaseUrl(): string | null {
-  const explicit =
-    process.env.APP_URL?.trim() ||
-    process.env.NEXT_PUBLIC_APP_URL?.trim() ||
-    process.env.AUTH_URL?.trim();
-  if (explicit) {
-    return explicit.replace(/\/+$/, "");
-  }
-
-  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (vercelProd) {
-    return vercelProd.startsWith("http")
-      ? vercelProd.replace(/\/+$/, "")
-      : `https://${vercelProd.replace(/\/+$/, "")}`;
-  }
-
-  const vercelUrl = process.env.VERCEL_URL?.trim();
-  if (vercelUrl) {
-    return vercelUrl.startsWith("http")
-      ? vercelUrl.replace(/\/+$/, "")
-      : `https://${vercelUrl.replace(/\/+$/, "")}`;
-  }
-
-  return null;
-}
-
 function resolveTargetUrl(route: string): string | null {
-  if (/^https?:\/\//i.test(route)) {
-    return route;
+  const trimmedRoute = route.trim();
+  if (!ALLOWED_CRON_ROUTE_RE.test(trimmedRoute)) {
+    return null;
   }
+
   const base = getCronBaseUrl();
   if (!base) {
     return null;
   }
-  const normalizedRoute = route.startsWith("/") ? route : `/${route}`;
-  return `${base}${normalizedRoute}`;
+
+  let parsedBase: URL;
+  try {
+    parsedBase = new URL(base);
+  } catch {
+    return null;
+  }
+
+  if (parsedBase.username || parsedBase.password) {
+    return null;
+  }
+
+  const isHttps = parsedBase.protocol === "https:";
+  const isLocalDevHttp =
+    parsedBase.protocol === "http:" &&
+    isLoopbackHostname(parsedBase.hostname) &&
+    process.env.NODE_ENV !== "production" &&
+    !process.env.VERCEL &&
+    !process.env.VERCEL_ENV;
+
+  if (!isHttps && !isLocalDevHttp) {
+    return null;
+  }
+
+  try {
+    const resolved = new URL(trimmedRoute, parsedBase.origin);
+    if (
+      resolved.origin !== parsedBase.origin ||
+      resolved.pathname !== trimmedRoute
+    ) {
+      return null;
+    }
+    return resolved.toString();
+  } catch {
+    return null;
+  }
 }
 
 export async function planifierReveil(
@@ -94,9 +115,6 @@ export async function planifierReveil(
   const token = process.env.QSTASH_TOKEN?.trim();
   const targetUrl = resolveTargetUrl(params.route);
   if (!(token && targetUrl)) {
-    console.warn(
-      "[cron/schedule] QSTASH_TOKEN ou URL d'application manquante — réveil non programmé"
-    );
     return { reason: "missing_config", scheduled: false };
   }
 
@@ -111,7 +129,14 @@ export async function planifierReveil(
 
   const nowSeconds = Math.floor(Date.now() / 1000);
   const notBefore = Math.max(nowSeconds, Math.floor(echeanceMs / 1000));
-  const cronSecret = process.env.CRON_SECRET?.trim();
+  const hasQstashSigning = Boolean(
+    sanitizeSecret(process.env.QSTASH_CURRENT_SIGNING_KEY)
+  );
+  const cronSecret = sanitizeSecret(process.env.CRON_SECRET);
+  const headers =
+    !hasQstashSigning && cronSecret
+      ? { Authorization: `Bearer ${cronSecret}` }
+      : undefined;
 
   try {
     const client = getQstashClient(token);
@@ -123,9 +148,7 @@ export async function planifierReveil(
       ...(params.deduplicationId
         ? { deduplicationId: params.deduplicationId }
         : {}),
-      headers: cronSecret
-        ? { Authorization: `Bearer ${cronSecret}` }
-        : undefined,
+      headers,
       notBefore,
       retries: 2,
       url: targetUrl,
@@ -141,10 +164,9 @@ export async function planifierReveil(
 
     return { messageId, notBefore, scheduled: true };
   } catch (error) {
-    console.error(
-      "[cron/schedule] Échec de programmation QStash (non bloquant):",
-      error
-    );
+    // Le détail masqué est conservé à titre diagnostique avant le retour
+    // structuré ; l'appelant émet l'alerte unique via `observeWakeScheduleResult`.
+    void masquer(error instanceof Error ? error.message : String(error));
     return { reason: "error", scheduled: false };
   }
 }

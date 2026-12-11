@@ -40,7 +40,14 @@ test('les profils Ultra sont sauvegardables et l’économie ne baisse jamais le
  for(const id of ['smooth','4k','uhd']){const s=normalizeSettings({...DEFAULT_SETTINGS,...graphicsPreset(id)});assert.equal(s.quality,'ultra');assert.equal(s.adaptive,false);assert.equal(targetFPS('playing',s),140);const save=normalizeSave({settings:s});assert.equal(save.settings.renderResolution,s.renderResolution);}
  const s=normalizeSettings({...DEFAULT_SETTINGS,renderResolution:'8k',batterySaver:true});assert.equal(s.renderResolution,'8k');assert.equal(targetFPS('playing',s),30);
  assert.equal(normalizeSettings({...DEFAULT_SETTINGS,renderResolution:'32k',fpsLimit:999}).renderResolution,'auto');assert.equal('fpsLimit' in normalizeSettings({...DEFAULT_SETTINGS,fpsLimit:999}),false);
- assert.equal(normalizeSettings({},true).batterySaver,true);
+ assert.equal(normalizeSettings({},true).batterySaver,false);
+ assert.equal(normalizeSettings({batterySaver:true},true).batterySaver,true);
+ // Mobile 4K/8K strictement borné/refusé (évite l'allocation de ~530 Mo HalfFloat)
+ const mobBudget=renderBudget('ultra',true);
+ assert.equal(normalizeSettings({renderResolution:'8k'},true).renderResolution,'1080p');
+ const mob8k=renderDimensions(390,844,3,mobBudget,'8k',limits);
+ assert.ok(mob8k.width*mob8k.height<=mobBudget.pixels);
+ assert.equal(mob8k.limited,true);
 });
 test('le cadenceur atteint la cible 140 seulement quand le rafraîchissement le permet',()=>{
  for(const refresh of [60,90,120,140,144,165,240])for(const target of [30,60,90,120,140]){const pacer=new FramePacer();let frames=0;for(let i=0;i<refresh*10;i++){const now=i*1000/refresh;if(pacer.due(now,target)){pacer.rendered(now);frames++;}}assert.ok(Math.abs(frames-Math.min(refresh,target)*10)<=1,`${refresh}Hz / ${target}FPS : ${frames}`);}

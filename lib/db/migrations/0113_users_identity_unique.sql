@@ -17,6 +17,11 @@
 --> statement-breakpoint
 DO $$
 BEGIN
+  IF to_regclass('public."users"') IS NULL THEN
+    RAISE NOTICE 'users absente : index d''unicité ignorés';
+    RETURN;
+  END IF;
+
   BEGIN
     CREATE UNIQUE INDEX IF NOT EXISTS "uq_users_email_lower"
       ON "users" (lower(email));

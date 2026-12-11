@@ -72,7 +72,7 @@ export function AgentScheduleHistoryPanel() {
       </div>
       {selectedId &&
       list?.schedules.find((item) => item.id === selectedId)?.lastError ? (
-        <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-sm">
+        <p className="rounded-lg border border-warning/30 bg-warning/10 p-3 text-sm text-warning">
           Motif de pause :{" "}
           {list.schedules.find((item) => item.id === selectedId)?.lastError}
         </p>

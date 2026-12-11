@@ -1,8 +1,8 @@
 import "server-only";
 
-import { dbReady, getRawClient } from "@/lib/db/queries/connection";
+import * as connection from "@/lib/db/queries/connection";
 import { legacyIdentityMatchEnabled } from "./legacy-identity";
-import { revokeUserSessionsInRedis } from "./session-revocation";
+import * as sessionRevocation from "./session-revocation";
 
 /**
  * Autorité unique de l'état d'un compte pour une session : `is_blocked` et
@@ -15,13 +15,16 @@ import { revokeUserSessionsInRedis } from "./session-revocation";
  * continuait à consommer du quota jusqu'à l'expiration de son JWT, et un mot de
  * passe changé ne révoquait rien.
  *
- * Le TTL est volontairement très court (30 s) : c'est une vérification légère,
- * pas un cache de confiance. Toute mutation qui doit prendre effet immédiatement
- * (blocage, mot de passe, déconnexion globale, suppression) appelle
- * `bumpAccountTokenVersion` / `invalidateAccountState`, ce qui jette l'entrée
- * locale ET publie la révocation dans Redis pour les autres instances.
+ * Optimisation CU Neon (I-01) : chaque mutation de compte (`bumpAccountTokenVersion`,
+ * blocage, connexion, inscription) publie `{ blocked, tokenVersion }` dans Redis
+ * (`auth:account-state:<id>`). Les lectures ordinaires (`getMaiUser`) lisent ce
+ * verdict depuis Redis avec un cache mémoire local de **60 secondes** (`ACCOUNT_STATE_TTL_MS`),
+ * sans réveiller Neon tant que Redis répond. L'interrogation SQL directe (via
+ * `getHttpSql()` serverless sans connexion TCP persistante) est réservée aux
+ * fonctions strictes (`getMaiUserStrict`, `requireSensitiveUser`), à l'amorçage
+ * initial lors d'un miss Redis et au repli en cas d'indisponibilité Redis.
  */
-export const ACCOUNT_STATE_TTL_MS = 30_000;
+export const ACCOUNT_STATE_TTL_MS = 60_000;
 
 // Durée de vie maximale d'un JWT de session. Le backend historique signait 7 j
 // et le signataire Next 30 j : un jeton pouvait survivre 23 jours à une
@@ -51,24 +54,64 @@ export function invalidateAccountState(userId: string): void {
   stateCache.delete(normalizeUserId(userId));
 }
 
-async function readAccountState(userId: string): Promise<AccountStateLoad> {
+function writeLocalAccountStateCache(cleanKey: string, load: AccountStateLoad): void {
+  if (load.status === "unavailable") {
+    return;
+  }
+  if (stateCache.size >= ACCOUNT_STATE_MAX_ENTRIES) {
+    const oldest = stateCache.keys().next().value as string | undefined;
+    if (oldest) stateCache.delete(oldest);
+  }
+  stateCache.set(cleanKey, {
+    expiresAt: Date.now() + ACCOUNT_STATE_TTL_MS,
+    load,
+  });
+}
+
+/**
+ * Synchronise immédiatement l'état du compte dans le cache local (60 s) et
+ * dans Redis (`auth:account-state:<userId>`) après connexion ou mutation.
+ */
+export async function syncAccountState(
+  userId: string,
+  state: AccountState
+): Promise<void> {
+  const clean = normalizeUserId(userId || "");
+  if (!clean) return;
+  writeLocalAccountStateCache(clean, { state, status: "ok" });
+  if (typeof sessionRevocation.publishAccountStateInRedis === "function") {
+    await sessionRevocation.publishAccountStateInRedis(clean, state);
+  }
+}
+
+async function resolveReadSqlClient() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof connection.getHttpSql === "function") {
+    return connection.getHttpSql();
+  }
+  await connection.dbReady();
+  return connection.getRawClient();
+}
+
+async function readAccountStateFromSql(
+  userId: string
+): Promise<AccountStateLoad> {
   // Tests hermétiques : `fetch` est stubbé pour simuler l'API distante, et le
   // driver Neon serverless passe aussi par `fetch`.
   if (process.env.VITEST && !process.env.TEST_WITH_REAL_DB) {
     return { status: "unavailable" };
   }
   try {
-    await dbReady();
-    const sql = getRawClient();
+    const sql = await resolveReadSqlClient();
     if (!sql) return { status: "unavailable" };
 
     // L'ID canonique gagne TOUJOURS. La tolérance e-mail / pseudonyme n'est
     // active que sous `CHAT_OWNER_LEGACY_MATCH` : sans elle, une identité
     // héritée ne peut pas désigner le compte d'un autre titulaire.
     const legacy = legacyIdentityMatchEnabled();
-    const rows = await sql<
-      { is_blocked: boolean | null; token_version: number | string | null }[]
-    >`
+    const rows = (await sql`
       SELECT is_blocked, COALESCE(token_version, 0) AS token_version
       FROM users
       WHERE id::text = ${userId}::text
@@ -78,50 +121,74 @@ async function readAccountState(userId: string): Promise<AccountStateLoad> {
          )
       ORDER BY (id::text = ${userId}::text) DESC, id
       LIMIT 1
-    `;
+    `) as { is_blocked: boolean | null; token_version: number | string | null }[];
     if (rows.length === 0) {
       // Compte supprimé : son jeton n'a plus aucun porteur. C'est un refus
       // définitif, pas une indisponibilité.
+      if (typeof sessionRevocation.publishAccountStateInRedis === "function") {
+        void sessionRevocation.publishAccountStateInRedis(userId, {
+          missing: true,
+        });
+      }
       return { status: "missing" };
     }
+    const state: AccountState = {
+      blocked: rows[0].is_blocked === true,
+      tokenVersion: Number(rows[0].token_version || 0),
+    };
+    if (typeof sessionRevocation.publishAccountStateInRedis === "function") {
+      // Amorçage Redis (write-through) : les lectures suivantes n'éveillent
+      // plus Neon tant que l'entrée Redis reste fraîche.
+      void sessionRevocation.publishAccountStateInRedis(userId, state);
+    }
     return {
+      state,
       status: "ok",
-      state: {
-        blocked: rows[0].is_blocked === true,
-        tokenVersion: Number(rows[0].token_version || 0),
-      },
     };
   } catch {
     return { status: "unavailable" };
   }
 }
 
-/** Lit l'état du compte, avec un cache mémoire de 30 s au plus. */
+async function readAccountState(
+  userId: string,
+  options?: { sqlOnly?: boolean }
+): Promise<AccountStateLoad> {
+  if (
+    !options?.sqlOnly &&
+    typeof sessionRevocation.readAccountStateFromRedis === "function"
+  ) {
+    const redisLoad = await sessionRevocation.readAccountStateFromRedis(userId);
+    if (redisLoad.status === "ok") {
+      return { state: redisLoad.state, status: "ok" };
+    }
+    if (redisLoad.status === "missing") {
+      return { status: "missing" };
+    }
+  }
+  return readAccountStateFromSql(userId);
+}
+
+/** Lit l'état du compte (Redis puis cache mémoire local 60 s au plus). */
 export async function loadAccountState(
-  userId: string
+  userId: string,
+  options?: { bypassCache?: boolean; sqlOnly?: boolean }
 ): Promise<AccountStateLoad> {
   const clean = normalizeUserId(userId || "");
   if (!clean) return { status: "missing" };
 
-  const cached = stateCache.get(clean);
-  if (cached && Date.now() < cached.expiresAt) {
-    return cached.load;
+  if (!options?.bypassCache && !options?.sqlOnly) {
+    const cached = stateCache.get(clean);
+    if (cached && Date.now() < cached.expiresAt) {
+      return cached.load;
+    }
   }
 
-  const load = await readAccountState(clean);
+  const load = await readAccountState(clean, { sqlOnly: options?.sqlOnly });
   // Une indisponibilité n'est JAMAIS mise en cache : la mémoriser, même
   // quelques secondes, faisait accepter une session (ou refuser un compte
   // bloqué) sur un verdict qu'on savait faux.
-  if (load.status !== "unavailable") {
-    if (stateCache.size >= ACCOUNT_STATE_MAX_ENTRIES) {
-      const oldest = stateCache.keys().next().value as string | undefined;
-      if (oldest) stateCache.delete(oldest);
-    }
-    stateCache.set(clean, {
-      expiresAt: Date.now() + ACCOUNT_STATE_TTL_MS,
-      load,
-    });
-  }
+  writeLocalAccountStateCache(clean, load);
   return load;
 }
 
@@ -140,24 +207,35 @@ export type SessionAuthorityVerdict = "ok" | "refused" | "unavailable";
  * strict n'a donc plus de traitement privilégié pour ce cas.
  */
 export async function evaluateSessionAuthority(params: {
+  bypassCache?: boolean;
+  sqlOnly?: boolean;
   tokenVersion?: number | null;
   userId: string;
 }): Promise<SessionAuthorityVerdict> {
-  const load = await loadAccountState(params.userId);
+  const load = await loadAccountState(params.userId, {
+    bypassCache: params.bypassCache,
+    sqlOnly: params.sqlOnly,
+  });
   if (load.status === "unavailable") {
     return "unavailable";
   }
   if (load.status === "missing" || load.state.blocked) {
     return "refused";
   }
-  // L'ABSENCE de `ver` vaut 0, comme pour le mode strict. Auparavant le chemin
-  // rapide sautait la comparaison quand le claim manquait : un jeton sans
-  // `ver` échappait à toute révocation par `token_version`.
-  const payloadVersion = Number(params.tokenVersion ?? 0);
+  // L'ABSENCE de `ver` vaut 0, comme pour le mode strict. En revanche, une
+  // valeur présente non numérique, non entière ou négative est refusée
+  // explicitement (fail-closed) au lieu d'être ignorée par `Number.isFinite`.
+  const rawVersion: unknown = params.tokenVersion;
   if (
-    Number.isFinite(payloadVersion) &&
-    payloadVersion !== load.state.tokenVersion
+    rawVersion !== undefined &&
+    (typeof rawVersion !== "number" ||
+      !Number.isInteger(rawVersion) ||
+      rawVersion < 0)
   ) {
+    return "refused";
+  }
+  const payloadVersion = rawVersion ?? 0;
+  if (payloadVersion !== load.state.tokenVersion) {
     return "refused";
   }
   return "ok";
@@ -178,18 +256,24 @@ export async function bumpAccountTokenVersion(
   invalidateAccountState(userId);
 
   let nextVersion: number | null = null;
+  let blockedState = false;
+  let updatedFromDb = false;
   try {
-    await dbReady();
-    const sql = getRawClient();
+    await connection.dbReady();
+    const sql = connection.getRawClient();
     if (sql) {
-      const rows = await sql<{ token_version: number | string }[]>`
+      const rows = await sql<
+        { is_blocked: boolean | null; token_version: number | string }[]
+      >`
         UPDATE users
         SET token_version = COALESCE(token_version, 0) + 1
         WHERE id::text = ${userId}::text
-        RETURNING token_version
+        RETURNING is_blocked, token_version
       `;
       if (rows.length > 0) {
         nextVersion = Number(rows[0].token_version || 0);
+        blockedState = rows[0].is_blocked === true;
+        updatedFromDb = true;
       }
     }
   } catch (err) {
@@ -199,8 +283,19 @@ export async function bumpAccountTokenVersion(
     );
   }
 
+  if (
+    updatedFromDb &&
+    nextVersion !== null &&
+    typeof sessionRevocation.publishAccountStateInRedis === "function"
+  ) {
+    await sessionRevocation.publishAccountStateInRedis(userId, {
+      blocked: blockedState,
+      tokenVersion: nextVersion,
+    });
+  }
+
   // Révocation immédiate pour les instances qui ne liraient pas encore la
-  // colonne (cache chaud, Redis en avance sur Neon).
-  await revokeUserSessionsInRedis(userId);
+  // nouvelle version (cache mémoire ≤ 60 s, Redis lu à chaque requête).
+  await sessionRevocation.revokeUserSessionsInRedis(userId);
   return nextVersion;
 }

@@ -56,6 +56,8 @@
       // (source : le CSS produit par le build Vite du jeu). Générée, donc
       // jamais écrite à la main — même règle que pour vibe.css.
       "!components/blackline/blackline.css",
+      "!components/blackline/blackline-phone.css",
+      "!components/blackline/blackline-blackworld.css",
       // Sources Vibe d'origine (app Vite) : conservées uniquement comme
       // référence de génération (feuille de style, ordre des tables de
       // réglages) et de comparaison. Ni compilées par Next ni typées

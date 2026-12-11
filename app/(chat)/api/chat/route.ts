@@ -16,8 +16,9 @@ import { getMaiUser } from "@/lib/auth/session";
 import {
   authenticateChatRequest,
   enforceChatRateLimit,
-  weeklyQuotaExceeded,
+  enforceWeeklyTokenQuota,
 } from "@/lib/chat/auth";
+import { evaluateCompareBudget } from "@/lib/chat/compare";
 import { buildChatContext } from "@/lib/chat/context";
 import { loadMcpContext } from "@/lib/chat/mcp";
 import { buildMemoryContext } from "@/lib/chat/memory";
@@ -89,6 +90,8 @@ export async function POST(request: Request) {
       temperatureOverride?: number | null;
       enabledTools?: string[];
       isGhostMode?: boolean;
+      compareRole?: "primary" | "secondary";
+      compareSecondaryModel?: string;
     };
 
     const { auth, error } = await authenticateChatRequest();
@@ -101,17 +104,15 @@ export async function POST(request: Request) {
       return new ChatbotError("unauthorized:chat").toResponse();
     }
 
-    // 1. Vérification du quota hebdomadaire
-    if (weeklyQuotaExceeded(auth.maiUser)) {
-      return errorResponse("quota_exceeded", {
-        details: {
-          limit: auth.maiUser.limit,
-          resetAt: auth.maiUser.resetAt,
-          used: auth.maiUser.tokensUsed,
-        },
-        message:
-          "Votre limite hebdomadaire de tokens est atteinte. Consultez la page des forfaits mAI pour continuer.",
-      });
+    // 1. Vérification du quota hebdomadaire sur weekly_usage (S-01)
+    const quotaResponse = await enforceWeeklyTokenQuota({
+      resetAt: auth.maiUser.resetAt,
+      tier: auth.maiUser.tier,
+      tokensUsedHint: auth.maiUser.tokensUsed,
+      userId: auth.userId,
+    });
+    if (quotaResponse) {
+      return quotaResponse;
     }
 
     await enforceChatRateLimit(request, auth.userId);
@@ -128,6 +129,12 @@ export async function POST(request: Request) {
         )
       : null;
 
+    // Lot I : la branche secondaire d'une comparaison de modèles suit
+    // strictement le chemin fantôme (aucune persistance tant que l'utilisateur
+    // ne choisit pas « Garder » ou « Garder les deux » via fork).
+    const effectiveGhostMode =
+      body.compareRole === "secondary" ? true : (body.isGhostMode ?? false);
+
     // 2. Résolution du contexte (chat, projet, skill, agent, mémoire utilisateur)
     const ctx = await buildChatContext(request, auth, {
       agentId: (body as any).agentId ?? null,
@@ -135,7 +142,7 @@ export async function POST(request: Request) {
       enabledTools: body.enabledTools,
       ghostHistory: body.ghostHistory ?? null,
       id: body.id,
-      isGhostMode: body.isGhostMode ?? false,
+      isGhostMode: effectiveGhostMode,
       message: (body.message as any) ?? null,
       messages: (refreshedMessages as any) ?? null,
       pendingPrompt: body.pendingPrompt,
@@ -203,6 +210,60 @@ export async function POST(request: Request) {
         message:
           "Ce modèle est réservé aux forfaits mAI Plus, Pro et Max. Passez à un forfait supérieur ou choisissez un modèle gratuit.",
       });
+    }
+
+    // Lot I : vérification pré-vol du double décompte et de l'éligibilité du
+    // second modèle AVANT tout appel fournisseur.
+    if (
+      body.compareRole === "primary" &&
+      typeof body.compareSecondaryModel === "string" &&
+      body.compareSecondaryModel.trim().length > 0
+    ) {
+      const secondaryModelId = body.compareSecondaryModel.trim();
+      const secondaryCatalogModel = models.find(
+        (candidate) =>
+          candidate.id === secondaryModelId ||
+          candidate.id.toLowerCase() === secondaryModelId.toLowerCase()
+      );
+      const secondaryAllowed = isModelAllowedForTier(
+        secondaryModelId,
+        ctx.maiUser.tier,
+        {
+          fournisseur: secondaryCatalogModel?.fournisseur,
+          isFree: secondaryCatalogModel?.isFree,
+        }
+      );
+      const promptChars = JSON.stringify(
+        body.message ?? body.messages ?? ""
+      ).length;
+      const compareDecision = evaluateCompareBudget({
+        primaryModelAllowed: true,
+        primaryModelId: ctx.chatModel,
+        promptChars,
+        secondaryModelAllowed: secondaryAllowed,
+        secondaryModelId,
+        tier: ctx.maiUser.tier,
+        tokensUsed: auth.maiUser.tokensUsed ?? 0,
+      });
+      if (!compareDecision.allowed) {
+        const status =
+          compareDecision.reason === "model_not_allowed"
+            ? 403
+            : compareDecision.reason === "same_model"
+              ? 400
+              : 402;
+        return Response.json(
+          {
+            canRunSingle: compareDecision.canRunSingle,
+            code: compareDecision.reason,
+            error: compareDecision.message,
+            estimatedDoubleTokens: compareDecision.estimatedDoubleTokens,
+            remainingTokens: compareDecision.remainingTokens,
+            singleRunTokens: compareDecision.singleRunTokens,
+          },
+          { status }
+        );
+      }
     }
     const effectiveModelId = requestedCatalogModel?.id ?? ctx.chatModel;
     const modelCapabilities = getModelCapabilitiesFor(effectiveModelId, models);

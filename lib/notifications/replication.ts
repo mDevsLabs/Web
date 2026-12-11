@@ -37,6 +37,9 @@ import "server-only";
  */
 
 import {
+  listHostEmailsWithUnreadNotifications,
+  listUnreadReplicatedSourceIds,
+  markReplicatedNotificationsRead,
   type replicateNotification,
   replicateNotificationsBatch,
 } from "@/lib/db/queries/notifications";
@@ -44,6 +47,16 @@ import { resolveUserIdByEmail } from "@/lib/db/users";
 import type { NotificationType } from "@/lib/notifications/types";
 import { vibeSql } from "@/lib/vibe/server/db";
 import { isoDeep } from "@/lib/vibe/server/shape";
+
+export const VIBE_REPLICATION_ACCOUNT_LIMIT = 100;
+export const VIBE_REPLICATION_RECIPIENT_LIMIT = 500;
+
+function replicationErrorCause(error: unknown): string {
+  if (error && typeof error === "object" && "code" in error) {
+    return String((error as { code: unknown }).code).slice(0, 40);
+  }
+  return error instanceof Error ? error.name : "inconnu";
+}
 
 // ─────────────────────────────────────────────
 // Vibe
@@ -174,67 +187,182 @@ export async function replicateVibeNotifications(
       WHERE LOWER(destinataire.email) = ${normalized}
         AND NOT n.is_read
       ORDER BY n.created_at DESC
-      LIMIT 100
+      LIMIT ${VIBE_REPLICATION_ACCOUNT_LIMIT}
     `;
-  } catch {
-    return 0;
-  }
-  if (!Array.isArray(notifications) || notifications.length === 0) {
-    return 0;
+  } catch (error) {
+    console.error(
+      JSON.stringify({
+        cause: replicationErrorCause(error),
+        event: "notifications_replication_query_failed",
+        operation: "read_vibe_unread",
+      })
+    );
+    throw error;
   }
 
-  const itemsToReplicate: Parameters<typeof replicateNotification>[0][] = [];
-  for (const row of notifications) {
-    const type = VIBE_TYPE_MAP[String(row.type ?? "")];
-    if (!type) {
-      continue;
+  if (
+    Array.isArray(notifications) &&
+    notifications.length >= VIBE_REPLICATION_ACCOUNT_LIMIT
+  ) {
+    console.warn(
+      JSON.stringify({
+        cap: VIBE_REPLICATION_ACCOUNT_LIMIT,
+        count: notifications.length,
+        event: "notifications_replication_cap_reached",
+        scope: "account",
+      })
+    );
+  }
+
+  let replicatedCount = 0;
+  if (Array.isArray(notifications) && notifications.length > 0) {
+    const itemsToReplicate: Parameters<typeof replicateNotification>[0][] = [];
+    for (const row of notifications) {
+      const type = VIBE_TYPE_MAP[String(row.type ?? "")];
+      if (!type) {
+        continue;
+      }
+      itemsToReplicate.push({
+        body: row.message ?? null,
+        createdAt: row.created_at ? new Date(row.created_at) : new Date(),
+        link: vibeLink(row),
+        origin: "vibe",
+        sourceId: String(row.id),
+        sourceMeta: isoDeep({
+          actor_avatar_url: row.actor_avatar_url ?? null,
+          actor_username: row.actor_username ?? null,
+          post_id: row.post_id ?? null,
+          type: String(row.type ?? ""),
+        }) as Record<string, unknown>,
+        title: vibeTitle(String(row.type ?? ""), row.message),
+        type,
+        userId,
+      });
     }
-    itemsToReplicate.push({
-      body: row.message ?? null,
-      createdAt: row.created_at ? new Date(row.created_at) : new Date(),
-      link: vibeLink(row),
+
+    replicatedCount = await replicateNotificationsBatch(itemsToReplicate);
+  }
+
+  // Convergence bidirectionnelle en lecture seule sur Vibe : si des
+  // notifications Vibe encore marquées non lues sur l'hôte ont depuis été
+  // lues dans Vibe, on met à jour `Notification` côté hôte (jamais d'écriture
+  // SQL vers Vibe).
+  try {
+    const hostUnreadSourceIds = await listUnreadReplicatedSourceIds({
       origin: "vibe",
-      sourceId: String(row.id),
-      sourceMeta: isoDeep({
-        actor_avatar_url: row.actor_avatar_url ?? null,
-        actor_username: row.actor_username ?? null,
-        post_id: row.post_id ?? null,
-        type: String(row.type ?? ""),
-      }) as Record<string, unknown>,
-      title: vibeTitle(String(row.type ?? ""), row.message),
-      type,
       userId,
     });
+    if (hostUnreadSourceIds.length > 0) {
+      const readInVibe = (await sql`
+        SELECT n.id::text AS id
+        FROM notifications n
+        JOIN users destinataire ON destinataire.id = n.recipient_id
+        WHERE LOWER(destinataire.email) = ${normalized}
+          AND n.id::text = ANY(${hostUnreadSourceIds}::text[])
+          AND n.is_read = TRUE
+      `) as unknown as Array<{ id?: unknown }>;
+      const sourceIdsToMarkRead = Array.isArray(readInVibe)
+        ? readInVibe
+            .map((r) => String(r.id ?? "").trim())
+            .filter((id) => id.length > 0)
+        : [];
+      if (sourceIdsToMarkRead.length > 0) {
+        await markReplicatedNotificationsRead({
+          origin: "vibe",
+          sourceIds: sourceIdsToMarkRead,
+          userId,
+        });
+      }
+    }
+  } catch (error) {
+    console.error(
+      JSON.stringify({
+        cause: replicationErrorCause(error),
+        event: "notifications_replication_query_failed",
+        operation: "sync_vibe_read_state",
+      })
+    );
+    throw error;
   }
 
-  return replicateNotificationsBatch(itemsToReplicate);
+  return replicatedCount;
 }
 
 /**
- * Liste des COMPTES Vibe ayant au moins une notification non lue.
- *
- * Le tick parcourt les comptes : chaque compte a son destinataire, et les
- * notifications ne portent pas l'email de leur destinataire.
+ * Liste des COMPTES Vibe à synchroniser : comptes ayant au moins une
+ * notification non lue sur Vibe OU au moins une notification Vibe encore
+ * marquée non lue sur la table hôte (pour propager les lectures Vibe -> mAI).
  */
 export async function listVibeRecipients(): Promise<string[]> {
   const sql = vibeSql();
   if (!sql) {
     return [];
   }
+  const emails = new Set<string>();
   try {
-    // L'email est renvoyé tel quel : c'est la clé que la réplication
-    // utilise, et il n'a pas besoin d'être converti en identifiant.
     const rows = await sql`
       SELECT DISTINCT u.email
       FROM notifications n
       JOIN users u ON u.id = n.recipient_id
       WHERE NOT n.is_read
-      LIMIT 500
+      LIMIT ${VIBE_REPLICATION_RECIPIENT_LIMIT}
     `;
-    return rows
-      .map((row: any) => String(row.email ?? ""))
-      .filter((email) => email.length > 0);
-  } catch {
-    return [];
+    if (
+      Array.isArray(rows) &&
+      rows.length >= VIBE_REPLICATION_RECIPIENT_LIMIT
+    ) {
+      console.warn(
+        JSON.stringify({
+          cap: VIBE_REPLICATION_RECIPIENT_LIMIT,
+          count: rows.length,
+          event: "notifications_replication_cap_reached",
+          scope: "vibe_recipients",
+        })
+      );
+    }
+    for (const row of rows as Array<{ email?: unknown }>) {
+      const e = String(row.email ?? "").trim().toLowerCase();
+      if (e.length > 0) emails.add(e);
+    }
+  } catch (error) {
+    console.error(
+      JSON.stringify({
+        cause: replicationErrorCause(error),
+        event: "notifications_replication_query_failed",
+        operation: "list_vibe_recipients",
+      })
+    );
+    throw error;
   }
+
+  try {
+    const hostUnreadEmails = await listHostEmailsWithUnreadNotifications(
+      "vibe",
+      VIBE_REPLICATION_RECIPIENT_LIMIT
+    );
+    if (hostUnreadEmails.length >= VIBE_REPLICATION_RECIPIENT_LIMIT) {
+      console.warn(
+        JSON.stringify({
+          cap: VIBE_REPLICATION_RECIPIENT_LIMIT,
+          count: hostUnreadEmails.length,
+          event: "notifications_replication_cap_reached",
+          scope: "host_unread_vibe_recipients",
+        })
+      );
+    }
+    for (const e of hostUnreadEmails) {
+      emails.add(e);
+    }
+  } catch (error) {
+    console.error(
+      JSON.stringify({
+        cause: replicationErrorCause(error),
+        event: "notifications_replication_query_failed",
+        operation: "list_host_unread_vibe_recipients",
+      })
+    );
+    throw error;
+  }
+
+  return [...emails];
 }

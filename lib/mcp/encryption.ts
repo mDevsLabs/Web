@@ -90,6 +90,46 @@ export function pluginSecretContext({
   return `plugin:${pluginId}:${userId}`;
 }
 
+/** Contexte d'un secret TOTP : lié au compte (AAD anti-substitution). */
+export function totpSecretContext({ userId }: { userId: string }): string {
+  return `totp:${userId}`;
+}
+
+/** Contexte d'un état OAuth scellé pour modèle MCP (HKDF + AAD par utilisateur/modèle). */
+export function mcpOAuthStateContext({
+  templateId,
+  userId,
+}: {
+  templateId: string;
+  userId: string;
+}): string {
+  return `mcp:oauth:state:${templateId}:${userId}`;
+}
+
+/** Contexte d'une transaction PKCE/OAuth MCP stockée côté serveur dans Redis. */
+export function mcpOAuthTransactionContext({
+  nonce,
+  templateId,
+  userId,
+}: {
+  nonce: string;
+  templateId: string;
+  userId: string;
+}): string {
+  return `mcp:oauth:txn:${nonce}:${templateId}:${userId}`;
+}
+
+/** Contexte d'un client DCR (RFC 7591) mis en cache pour un modèle MCP. */
+export function mcpOAuthDcrContext({
+  redirectUri,
+  templateId,
+}: {
+  redirectUri: string;
+  templateId: string;
+}): string {
+  return `mcp:oauth:dcr:${templateId}:${redirectUri}`;
+}
+
 /** Format d'enveloppe + identifiant de clé + contexte, authentifiés par GCM. */
 function aadFor(keyId: string, context: string): Buffer {
   return Buffer.from(`${FORMAT_PREFIX}|${keyId}|${context}`, "utf8");
@@ -347,16 +387,34 @@ export function decrypt(
  * Les appelants doivent réécrire la valeur sous le nouveau contexte après
  * lecture (`needsReencrypt` / `reencrypt`).
  */
+export type LegacyContextDecryptResult = {
+  plain: string;
+  usedFallbackContext: boolean;
+};
+
+export function decryptWithLegacyContextInfo(
+  stored: string,
+  context: string
+): LegacyContextDecryptResult {
+  if (!stored) {
+    return { plain: "", usedFallbackContext: false };
+  }
+  const direct = decrypt(stored, context);
+  if (direct) {
+    return { plain: direct, usedFallbackContext: false };
+  }
+  const fallback = decrypt(stored, DEFAULT_ENCRYPTION_CONTEXT);
+  if (fallback) {
+    return { plain: fallback, usedFallbackContext: true };
+  }
+  return { plain: "", usedFallbackContext: false };
+}
+
 export function decryptWithLegacyContext(
   stored: string,
   context: string
 ): string {
-  if (!stored) {
-    return "";
-  }
-  return (
-    decrypt(stored, context) || decrypt(stored, DEFAULT_ENCRYPTION_CONTEXT)
-  );
+  return decryptWithLegacyContextInfo(stored, context).plain;
 }
 
 /** Vrai si la valeur n'est pas déjà au format `v2` de la clé courante. */

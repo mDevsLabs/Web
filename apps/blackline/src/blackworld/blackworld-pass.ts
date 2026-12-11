@@ -19,18 +19,11 @@ import {
   wallet,
 } from '../../lib/game/shop-catalog.js';
 import type { BlackWorldSave, Profile } from '../types.ts';
+import { activeBoostBonus, getActiveBoosts, type ActivePassBoost } from './blackworld-boosts.ts';
+export { activeBoostBonus, getActiveBoosts, type ActivePassBoost } from './blackworld-boosts.ts';
 
 export const PASS_TOTAL_TIERS = 50;
 export const PASS_TIER_COST_BW = 150;
-
-/**
- * Plafond du delta de BW envoyé au serveur (M-51).
- *
- * Le jeu est autonome et n'importe pas `lib/blackline/pass-catalog.ts` : cette
- * valeur doit rester alignée sur `PASS_WALLET_MAX_DELTA_BW`. Le serveur
- * re-plafonne de toute façon — c'est lui qui tranche.
- */
-export const PASS_WALLET_MAX_DELTA_BW = 2_000;
 
 export type PassRewardKind = 'bw' | 'xp' | 'skin' | 'outfit' | 'vehicle' | 'weapon' | 'gear';
 export type PassBoostKind = 'bw_mult' | 'xp_mult' | 'stamina' | 'armor' | 'vehicle_durability';
@@ -50,15 +43,6 @@ export interface PassTierDef {
   color: string;
 }
 
-export interface ActivePassBoost {
-  id: string;
-  kind: string;
-  label: string;
-  value: number;
-  expiresAt: number;
-}
-
-/** Réponse de `POST /api/blackline/pass` : le serveur y décrit l'état complet. */
 export interface PassClaimServerState {
   activeBoosts?: Array<{
     expiresAt: string;
@@ -232,20 +216,6 @@ export function nextPassTier(claimed: readonly number[]): number {
     if (!set.has(t)) return t;
   }
   return PASS_TOTAL_TIERS + 1;
-}
-
-export function getActiveBoosts(profile: Profile, nowMs = Date.now()): ActivePassBoost[] {
-  const list = profile.blackworld?.activeBoosts ?? [];
-  return list.filter((b) => b.expiresAt > nowMs);
-}
-
-export function activeBoostBonus(profile: Profile | undefined, kind: string, nowMs = Date.now()): number {
-  if (!profile) return 0;
-  let total = 0;
-  for (const b of getActiveBoosts(profile, nowMs)) {
-    if (b.kind === kind) total += b.value;
-  }
-  return total;
 }
 
 export function addTimedBoost(profile: Profile, boost: Omit<ActivePassBoost, 'expiresAt'>, durationMin: number, nowMs = Date.now()): void {
@@ -458,22 +428,12 @@ export function applyPassClaimToProfile(
  */
 export async function claimPassTierOnServer(
   tier: number,
-  walletDelta: number,
 ): Promise<PassClaimServerState> {
-  // M-51 : on n'envoie plus un solde ABSOLU (`walletBw`), que le serveur
-  // reprenait tel quel pour relever le portefeuille. On envoie un delta borné ;
-  // le serveur le plafonne à nouveau et ne l'accepte qu'une fois par jour.
   const res = await fetch('/api/blackline/pass', {
     method: 'POST',
     credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      tier,
-      walletDelta: Math.min(
-        PASS_WALLET_MAX_DELTA_BW,
-        Math.max(0, integer(walletDelta)),
-      ),
-    }),
+    body: JSON.stringify({ tier }),
   });
   const data = await res.json().catch(() => null) as (PassClaimServerState & {
     error?: { message?: string };

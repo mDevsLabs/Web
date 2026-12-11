@@ -175,6 +175,8 @@ export class BusSystem {
   private passengerSeed = 17;
   private passengerAnimClock = 0;
   private lastAnnouncedStop = '';
+  private readonly colliderCache: Box[] = [];
+  private readonly obstacleCache: { x: number; y: number; z: number; radius: number }[] = [];
 
   constructor(
     private readonly game: Game,
@@ -315,31 +317,37 @@ export class BusSystem {
 
   /** Colliders OBB temps réel de tous les bus (exclut le bus dans lequel le joueur se trouve). */
   getColliders(): Box[] {
-    // Murs de tunnel B3 et glissières de viaduc : ils manquaient totalement aux collisions.
-    const out: Box[] = [...this.infra.getColliders()];
-    for (const u of this.units) {
+    const out = this.colliderCache;
+    out.length = 0;
+    const infraCols = this.infra.getColliders();
+    for (let i = 0; i < infraCols.length; i++) out.push(infraCols[i]);
+    for (let i = 0; i < this.units.length; i++) {
+      const u = this.units[i];
       if (u === this.drivingUnit || u === this.passengerUnit) continue;
       out.push(u.box);
     }
     return out;
   }
 
-  /** Positions des bus pour que le trafic routier les anticipe sans collision. */
   /** Empreintes longitudinales complètes (12 m) pour que le trafic PNJ s'arrête avant tout contact avec la carrosserie. */
   trafficObstacles(): { x: number; y: number; z: number; radius: number }[] {
-    const out: { x: number; y: number; z: number; radius: number }[] = [];
-    for (const u of this.units) {
+    const out = this.obstacleCache;
+    const needed = this.units.length * 4;
+    while (out.length < needed) out.push({ x: 0, y: 0, z: 0, radius: 1.65 });
+    let k = 0;
+    for (let i = 0; i < this.units.length; i++) {
+      const u = this.units[i];
       const fx = Math.sin(u.state.yaw);
       const fz = Math.cos(u.state.yaw);
       for (const off of [-5.2, -1.8, 1.8, 5.2]) {
-        out.push({
-          x: u.state.x + fx * off,
-          y: 0,
-          z: u.state.z + fz * off,
-          radius: 1.65,
-        });
+        const slot = out[k++];
+        slot.x = u.state.x + fx * off;
+        slot.y = 0;
+        slot.z = u.state.z + fz * off;
+        slot.radius = 1.65;
       }
     }
+    out.length = k;
     return out;
   }
 
@@ -1269,6 +1277,14 @@ export class BusSystem {
       isPlayer: u === this.drivingUnit || u === this.passengerUnit,
       isStationParked: u.kind === 'station' && u !== this.drivingUnit,
     }));
+  }
+
+  /** Parcourt les groupes visuels des bus actifs pour l'interpolation 120→affichage Hz. */
+  visitVisuals(cb: (obj: T.Object3D) => void): void {
+    for (let i = 0; i < this.units.length; i++) {
+      const u = this.units[i];
+      if (u.visual.root.visible) cb(u.visual.root);
+    }
   }
 
   dispose(): void {

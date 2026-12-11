@@ -11,6 +11,7 @@ import {
   validateTokenFields,
 } from "@/lib/integrations/token-fields";
 import { isEncryptionConfigured } from "@/lib/mcp/encryption";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 /**
  * Connexion par jeton personnel.
@@ -37,6 +38,10 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ provider: string }> }
 ) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const auth = await requireUser();
   if (!auth) {
     return errorResponse("auth_required", {
