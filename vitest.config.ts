@@ -26,5 +26,8 @@ export default defineConfig({
     ],
     // Bloque toute requête réseau réelle dans les tests unitaires.
     setupFiles: ["tests/unit/setup.ts"],
+    // 349 fichiers en workers parallèles : la contention I/O, les transforms Vite
+    // à froid et les tests avec sous-processus dépassent ponctuellement 5 s.
+    testTimeout: 30_000,
   },
 });

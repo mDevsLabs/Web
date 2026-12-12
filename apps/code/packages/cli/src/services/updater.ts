@@ -1,0 +1,466 @@
+import { spawnSync } from "node:child_process"
+import crypto from "node:crypto"
+import fs from "node:fs"
+import os from "node:os"
+import path from "node:path"
+import { Context, Effect, Layer } from "effect"
+import { parse, type ParseError } from "jsonc-parser"
+import { openUrl } from "@mdevs/mai-util/open"
+import { MAI_CODE_VERSION } from "../version"
+import { action, parseReleaseVersion, type Policy } from "./updater-action"
+
+export const methods = ["curl", "npm", "pnpm", "bun", "yarn", "vp", "brew", "winget"] as const
+
+export type Method = (typeof methods)[number]
+export type RunResult = { readonly type: "available" | "installed"; readonly version: string }
+export type CheckResult = RunResult | { readonly type: "unavailable"; readonly message: string }
+
+export interface ReleaseAsset {
+  readonly name: string
+  readonly browser_download_url: string
+  readonly size: number
+}
+
+export interface InstallerManifestEntry {
+  readonly name: string
+  readonly sha256: string
+  readonly size: number
+}
+
+export const MAI_RELEASES_API_URL = "https://api.github.com/repos/mDevsLabs/Web/releases/latest"
+export const MAI_RELEASES_PAGE_URL = "https://github.com/mDevsLabs/Web/releases"
+export const MAI_INSTALL_SCRIPT_URL = "https://mai-officiel.vercel.app/install.sh"
+
+export class UpgradeError extends Error {
+  readonly title: string
+  readonly detail: string
+  readonly command?: string
+  readonly retry: string
+
+  constructor(
+    input: {
+      readonly title: string
+      readonly detail: string
+      readonly command?: string
+      readonly retry: string
+    },
+    options?: ErrorOptions,
+  ) {
+    super(input.detail, options)
+    this.name = "UpgradeError"
+    this.title = input.title
+    this.detail = input.detail
+    this.command = input.command
+    this.retry = input.retry
+  }
+}
+
+export interface Interface {
+  readonly run: (onInstall?: (version: string) => void) => Effect.Effect<RunResult | undefined>
+  readonly check: () => Effect.Effect<CheckResult | undefined, Error>
+  readonly apply: (version: string) => Effect.Effect<void, Error>
+  readonly method: () => Effect.Effect<Method | undefined>
+  readonly managed: (version?: string) => Effect.Effect<UpgradeError | undefined, Error>
+  readonly latest: (method?: Method) => Effect.Effect<string, Error>
+  readonly upgrade: (method: Method, version: string) => Effect.Effect<void, Error>
+  readonly removal: (
+    method: Method,
+  ) => { readonly command: ReadonlyArray<string>; readonly run: Effect.Effect<void, Error> } | undefined
+}
+
+export class Service extends Context.Service<Service, Interface>()("@mdevs/mai-cli/Updater") {}
+
+export function decodePolicy(text: string): Policy | undefined {
+  const errors: ParseError[] = []
+  const input: unknown = parse(text, errors, { allowTrailingComma: true })
+  if (errors.length || typeof input !== "object" || input === null) return
+  if ("update" in input) {
+    const value = input.update
+    if (value === "disable" || value === "notify" || value === "auto") return value
+    return
+  }
+  if (!("autoupdate" in input)) return
+  if (input.autoupdate === false) return "disable"
+  if (input.autoupdate === "notify") return "notify"
+  if (input.autoupdate === true) return "auto"
+}
+
+export function extractSemverFromTag(raw: string): string | undefined {
+  const match = raw.trim().match(/([0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)/)
+  if (!match) return undefined
+  const parsed = parseReleaseVersion(match[1])
+  return parsed ? match[1] : undefined
+}
+
+function compareSemver(aRaw: string, bRaw: string): number {
+  const a = parseReleaseVersion(aRaw)
+  const b = parseReleaseVersion(bRaw)
+  if (!a || !b) return 0
+  const pa = a.core.split(".").map(Number)
+  const pb = b.core.split(".").map(Number)
+  for (let i = 0; i < 3; i += 1) {
+    if (pa[i] !== pb[i]) return pa[i] > pb[i] ? 1 : -1
+  }
+  if (a.prerelease.length === 0 && b.prerelease.length > 0) return 1
+  if (a.prerelease.length > 0 && b.prerelease.length === 0) return -1
+  const len = Math.max(a.prerelease.length, b.prerelease.length)
+  for (let i = 0; i < len; i += 1) {
+    const ai = a.prerelease[i]
+    const bi = b.prerelease[i]
+    if (ai === undefined) return -1
+    if (bi === undefined) return 1
+    if (ai !== bi) return ai > bi ? 1 : -1
+  }
+  return 0
+}
+
+export function resolveCliAssetName(platform: string = process.platform, arch: string = process.arch): string | undefined {
+  if (platform === "linux" && arch === "x64") return "mai-cli-linux-x64-baseline.tar.gz"
+  if (platform === "linux" && arch === "arm64") return "mai-cli-linux-arm64.tar.gz"
+  if (platform === "darwin" && arch === "arm64") return "mai-cli-darwin-arm64.tar.gz"
+  if (platform === "darwin" && arch === "x64") return "mai-cli-darwin-x64.tar.gz"
+  if (platform === "win32" && arch === "x64") return "mai-cli-windows-x64-baseline.zip"
+  return undefined
+}
+
+export function detectInstallMethod(execPath = process.execPath, argv1 = process.argv[1] ?? ""): Method | undefined {
+  const full = `${execPath} ${argv1}`.replaceAll("\\", "/").toLowerCase()
+  if (full.includes("/.pnpm/") || full.includes("pnpm")) return "pnpm"
+  if (full.includes("node_modules/@mdevs/mai-cli")) return "npm"
+  const execBase = path.basename(execPath).toLowerCase()
+  const normalizedExec = execPath.replaceAll("\\", "/").toLowerCase()
+  if (normalizedExec.includes("/.mai/bin/") || (!full.includes("node_modules") && (execBase === "mai" || execBase === "mai.exe"))) {
+    return "curl"
+  }
+  return undefined
+}
+
+export function verifyArchiveIntegrity(
+  bytes: Uint8Array,
+  expectedSha256: string,
+  expectedSize?: number,
+): { readonly ok: true; readonly digest: string } | { readonly ok: false; readonly reason: string } {
+  const normalizedExpected = expectedSha256.trim().toLowerCase()
+  if (!/^[a-f0-9]{64}$/.test(normalizedExpected)) {
+    return { ok: false, reason: "Empreinte SHA-256 absente ou invalide dans installer-manifest.json." }
+  }
+  if (typeof expectedSize === "number" && Number.isFinite(expectedSize) && expectedSize > 0 && bytes.byteLength !== expectedSize) {
+    return {
+      ok: false,
+      reason: `Taille d’archive inattendue : ${bytes.byteLength} octets reçus contre ${expectedSize} attendus.`,
+    }
+  }
+  const digest = crypto.createHash("sha256").update(bytes).digest("hex").toLowerCase()
+  if (digest !== normalizedExpected) {
+    return {
+      ok: false,
+      reason: `Empreinte SHA-256 invalide (${digest.slice(0, 12)}… ≠ ${normalizedExpected.slice(0, 12)}…).`,
+    }
+  }
+  return { ok: true, digest }
+}
+
+export async function fetchLatestMaiRelease(input?: {
+  readonly releasesUrl?: string
+  readonly fetcher?: typeof fetch
+}): Promise<
+  | {
+      readonly ok: true
+      readonly version: string
+      readonly tagName: string
+      readonly htmlUrl: string
+      readonly assets: ReadonlyArray<ReleaseAsset>
+    }
+  | { readonly ok: false; readonly message: string }
+> {
+  const releasesUrl = input?.releasesUrl || process.env.MAI_CODE_RELEASES_URL?.trim() || MAI_RELEASES_API_URL
+  const fetcher = input?.fetcher ?? fetch
+  try {
+    const response = await fetcher(releasesUrl, {
+      headers: {
+        Accept: "application/vnd.github+json",
+        "User-Agent": `mai/${MAI_CODE_VERSION}`,
+      },
+      signal: AbortSignal.timeout(8000),
+    })
+    if (!response.ok) {
+      return {
+        ok: false,
+        message: `Version actuelle ${MAI_CODE_VERSION}. Impossible d’interroger mDevsLabs/Web (HTTP ${response.status}).`,
+      }
+    }
+    const payload = (await response.json()) as {
+      tag_name?: unknown
+      name?: unknown
+      html_url?: unknown
+      assets?: unknown
+    }
+    const tagRaw = typeof payload.tag_name === "string" ? payload.tag_name : typeof payload.name === "string" ? payload.name : ""
+    const semver = extractSemverFromTag(tagRaw)
+    if (!semver) {
+      return {
+        ok: false,
+        message: `Version actuelle ${MAI_CODE_VERSION}. Impossible d’analyser le tag de release mDevsLabs/Web.`,
+      }
+    }
+    const htmlUrl = typeof payload.html_url === "string" ? payload.html_url : MAI_RELEASES_PAGE_URL
+    const rawAssets = Array.isArray(payload.assets) ? payload.assets : []
+    const assets: ReleaseAsset[] = rawAssets.flatMap((item) => {
+      if (typeof item !== "object" || item === null) return []
+      const candidate = item as { name?: unknown; browser_download_url?: unknown; size?: unknown }
+      if (typeof candidate.name !== "string" || typeof candidate.browser_download_url !== "string") return []
+      return [
+        {
+          name: candidate.name,
+          browser_download_url: candidate.browser_download_url,
+          size: typeof candidate.size === "number" ? candidate.size : 0,
+        },
+      ]
+    })
+    return { ok: true, version: semver, tagName: tagRaw, htmlUrl, assets }
+  } catch {
+    return {
+      ok: false,
+      message: `Version actuelle ${MAI_CODE_VERSION}. Hors ligne ou releases mDevsLabs/Web inaccessibles (${MAI_RELEASES_PAGE_URL}).`,
+    }
+  }
+}
+
+export async function checkMaiUpdateStatus(input?: {
+  readonly currentVersion?: string
+  readonly releasesUrl?: string
+  readonly fetcher?: typeof fetch
+}): Promise<CheckResult | undefined> {
+  const currentVersion = input?.currentVersion ?? MAI_CODE_VERSION
+  const latest = await fetchLatestMaiRelease({
+    releasesUrl: input?.releasesUrl,
+    fetcher: input?.fetcher,
+  })
+  if (!latest.ok) {
+    return { type: "unavailable", message: latest.message }
+  }
+  const decision = action(currentVersion, latest.version, "notify")
+  if (decision !== "none" && compareSemver(latest.version, currentVersion) > 0) {
+    return { type: "available", version: latest.version }
+  }
+  return undefined
+}
+
+export interface ApplyUpdateOptions {
+  readonly releasesUrl?: string
+  readonly fetcher?: typeof fetch
+  readonly targetExecPath?: string
+  readonly platform?: string
+  readonly arch?: string
+  readonly openBrowser?: boolean
+}
+
+function findExtractedBinary(dir: string, binName: string): string | undefined {
+  const direct = path.join(dir, binName)
+  if (fs.existsSync(direct) && fs.statSync(direct).isFile()) return direct
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) {
+      const nested = findExtractedBinary(full, binName)
+      if (nested) return nested
+    } else if (entry.isFile() && entry.name === binName) {
+      return full
+    }
+  }
+  return undefined
+}
+
+async function applyCurlSelfUpdate(version: string, options?: ApplyUpdateOptions): Promise<void> {
+  const platform = options?.platform ?? process.platform
+  const arch = options?.arch ?? process.arch
+  const assetName = resolveCliAssetName(platform, arch)
+  if (!assetName) {
+    throw new Error(`Plateforme non prise en charge pour l’auto-mise à jour : ${platform}/${arch}`)
+  }
+
+  const targetExec = path.resolve(options?.targetExecPath ?? process.execPath)
+  const targetDir = path.dirname(targetExec)
+  try {
+    fs.accessSync(targetDir, fs.constants.W_OK)
+  } catch {
+    throw new Error(
+      `Dossier « ${targetDir} » en lecture seule. Mettez à jour via mAI Desktop ou « curl -fsSL ${MAI_INSTALL_SCRIPT_URL} | bash ».`,
+    )
+  }
+
+  const release = await fetchLatestMaiRelease({
+    releasesUrl: options?.releasesUrl,
+    fetcher: options?.fetcher,
+  })
+  if (!release.ok) {
+    throw new Error(release.message)
+  }
+
+  const asset = release.assets.find((item) => item.name === assetName)
+  const manifestAsset = release.assets.find((item) => item.name === "installer-manifest.json")
+  if (!asset || !manifestAsset) {
+    throw new Error(
+      `Archive ${assetName} ou manifeste installer-manifest.json introuvable pour la version ${version}. Téléchargez depuis ${MAI_RELEASES_PAGE_URL}.`,
+    )
+  }
+
+  const fetcher = options?.fetcher ?? fetch
+  const manifestRes = await fetcher(manifestAsset.browser_download_url, {
+    headers: { "User-Agent": `mai/${MAI_CODE_VERSION}` },
+    signal: AbortSignal.timeout(10_000),
+  })
+  if (!manifestRes.ok) {
+    throw new Error(`Impossible de télécharger installer-manifest.json (HTTP ${manifestRes.status}).`)
+  }
+  const manifestJson = (await manifestRes.json()) as { files?: ReadonlyArray<Partial<InstallerManifestEntry>> }
+  const manifestEntry = Array.isArray(manifestJson.files)
+    ? manifestJson.files.find((entry) => entry?.name === assetName)
+    : undefined
+  if (!manifestEntry || typeof manifestEntry.sha256 !== "string") {
+    throw new Error(`Entrée ${assetName} absente de installer-manifest.json : mise à jour annulée par sécurité.`)
+  }
+
+  const archiveRes = await fetcher(asset.browser_download_url, {
+    headers: { "User-Agent": `mai/${MAI_CODE_VERSION}` },
+    signal: AbortSignal.timeout(120_000),
+  })
+  if (!archiveRes.ok) {
+    throw new Error(`Téléchargement de ${assetName} impossible (HTTP ${archiveRes.status}).`)
+  }
+  const archiveBytes = new Uint8Array(await archiveRes.arrayBuffer())
+  const integrity = verifyArchiveIntegrity(
+    archiveBytes,
+    manifestEntry.sha256,
+    typeof manifestEntry.size === "number" ? manifestEntry.size : asset.size,
+  )
+  if (!integrity.ok) {
+    throw new Error(integrity.reason)
+  }
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "mai-cli-upgrade-"))
+  const archiveFile = path.join(tmpDir, assetName)
+  const extractDir = path.join(tmpDir, "extract")
+  fs.mkdirSync(extractDir, { recursive: true })
+  try {
+    fs.writeFileSync(archiveFile, archiveBytes)
+    if (assetName.endsWith(".tar.gz")) {
+      const tarRes = spawnSync("tar", ["-xzf", archiveFile, "-C", extractDir], { encoding: "utf8", timeout: 60_000 })
+      if (tarRes.status !== 0) {
+        throw new Error(tarRes.stderr?.trim() || "Échec de décompression tar.gz.")
+      }
+    } else if (platform === "win32") {
+      const psRes = spawnSync(
+        "powershell.exe",
+        ["-NoProfile", "-Command", `Expand-Archive -Path '${archiveFile}' -DestinationPath '${extractDir}' -Force`],
+        { encoding: "utf8", timeout: 60_000 },
+      )
+      if (psRes.status !== 0) {
+        throw new Error(psRes.stderr?.trim() || "Échec de décompression zip.")
+      }
+    } else {
+      const unzipRes = spawnSync("unzip", ["-oq", archiveFile, "-d", extractDir], { encoding: "utf8", timeout: 60_000 })
+      if (unzipRes.status !== 0) {
+        throw new Error(unzipRes.stderr?.trim() || "Échec de décompression zip.")
+      }
+    }
+
+    const binName = platform === "win32" ? "mai.exe" : "mai"
+    const extractedBin = findExtractedBinary(extractDir, binName)
+    if (!extractedBin) {
+      throw new Error(`Binaire « ${binName} » introuvable dans l’archive extraite.`)
+    }
+
+    const stagedPath = path.join(targetDir, `.${binName}.upgrade-${process.pid}`)
+    const backupPath = path.join(targetDir, `.${binName}.bak-${process.pid}`)
+    fs.copyFileSync(extractedBin, stagedPath)
+    if (platform !== "win32") {
+      fs.chmodSync(stagedPath, 0o755)
+    }
+
+    const hadTarget = fs.existsSync(targetExec)
+    try {
+      if (hadTarget) {
+        fs.renameSync(targetExec, backupPath)
+      }
+      fs.renameSync(stagedPath, targetExec)
+      if (hadTarget && fs.existsSync(backupPath)) {
+        fs.rmSync(backupPath, { force: true })
+      }
+    } catch (swapError) {
+      fs.rmSync(stagedPath, { force: true })
+      if (hadTarget && fs.existsSync(backupPath) && !fs.existsSync(targetExec)) {
+        try {
+          fs.renameSync(backupPath, targetExec)
+        } catch {
+          // Meilleur effort de restauration
+        }
+      }
+      throw swapError
+    }
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true })
+  }
+}
+
+export async function applyMaiUpdate(
+  version: string,
+  method = detectInstallMethod(),
+  options?: ApplyUpdateOptions,
+): Promise<void> {
+  const clean = extractSemverFromTag(version)
+  if (!clean) {
+    throw new Error(`Version de mise à jour mAI Code invalide : ${version}`)
+  }
+  if (method === "curl") {
+    await applyCurlSelfUpdate(clean, options)
+    return
+  }
+  if (method === "npm" || method === "pnpm") {
+    const cmd = method === "pnpm" ? "pnpm" : "npm"
+    const args = method === "pnpm" ? ["add", "-g", `@mdevs/mai-cli@${clean}`] : ["install", "-g", `@mdevs/mai-cli@${clean}`]
+    const result = spawnSync(cmd, args, { encoding: "utf8", timeout: 120_000 })
+    if (result.status !== 0) {
+      throw new Error(result.stderr?.trim() || `Échec de ${cmd} ${args.join(" ")}`)
+    }
+    return
+  }
+  if (options?.openBrowser !== false && process.stdout.isTTY) {
+    await openUrl(`${MAI_RELEASES_PAGE_URL}`).catch(() => undefined)
+  }
+  throw new Error(
+    `Mise à jour manuelle requise pour la version ${clean} : utilisez mAI Desktop, « curl -fsSL ${MAI_INSTALL_SCRIPT_URL} | bash » ou ${MAI_RELEASES_PAGE_URL}`,
+  )
+}
+
+/**
+ * Service de mise à jour mAI Code (/update et `mai upgrade`).
+ * Interroge uniquement les releases officielles mDevsLabs/Web à la demande (jamais l'upstream).
+ */
+export const layer = Layer.succeed(
+  Service,
+  Service.of({
+    run: () =>
+      Effect.tryPromise(async () => {
+        if (process.env.NODE_ENV === "test") return undefined
+        const status = await checkMaiUpdateStatus()
+        if (status?.type === "available" || status?.type === "installed") {
+          return status
+        }
+        return undefined
+      }).pipe(Effect.catch(() => Effect.succeed(undefined))),
+    check: () => Effect.tryPromise(() => checkMaiUpdateStatus()),
+    apply: (version) => Effect.tryPromise(() => applyMaiUpdate(version)),
+    method: () => Effect.succeed(detectInstallMethod()),
+    managed: () => Effect.succeed(undefined),
+    latest: () =>
+      Effect.tryPromise(async () => {
+        const res = await fetchLatestMaiRelease()
+        return res.ok ? res.version : MAI_CODE_VERSION
+      }),
+    upgrade: (method, version) => Effect.tryPromise(() => applyMaiUpdate(version, method)),
+    removal: () => undefined,
+  }),
+)
+
+export * as Updater from "./updater"
+export { action, type Action, type Policy } from "./updater-action"

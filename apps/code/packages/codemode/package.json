@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@mdevs/mai-codemode",
+  "version": "0.9.7",
+  "description": "Exécuteur Code Mode isolé pour mAI Code",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mDevsLabs/Web.git",
+    "directory": "apps/code/packages/codemode"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "bun run script/build.ts",
+    "pack": "bun run script/pack.ts",
+    "typecheck": "bun check --no-script",
+    "typecheck:tsc": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "acorn": "8.15.0",
+    "effect": "catalog:",
+    "psychoscript": "0.16.0"
+  },
+  "devDependencies": {
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native": "catalog:"
+  },
+  "author": "mDevsLabs <contact@mdevslabs.com>",
+  "homepage": "https://mai-officiel.vercel.app/coder",
+  "bugs": {
+    "url": "https://github.com/mDevsLabs/Web/issues"
+  },
+  "keywords": [
+    "mai",
+    "mai-code",
+    "codemode"
+  ]
+}

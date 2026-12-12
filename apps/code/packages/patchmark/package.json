@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@mdevs/mai-patchmark",
+  "version": "0.9.7",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "bun test --only-failures",
+    "fuzz": "bun scripts/fuzz-differential.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native": "catalog:",
+    "commonmark": "0.31.2",
+    "commonmark-spec": "0.31.2",
+    "micromark": "^4.0.0",
+    "micromark-extension-gfm": "^3.0.0"
+  },
+  "description": "Analyseur de diff et patchs de code mAI Code",
+  "author": "mDevsLabs <contact@mdevslabs.com>",
+  "homepage": "https://mai-officiel.vercel.app/coder",
+  "bugs": {
+    "url": "https://github.com/mDevsLabs/Web/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mDevsLabs/Web.git",
+    "directory": "apps/code/packages/patchmark"
+  },
+  "keywords": [
+    "mai",
+    "mai-code",
+    "patchmark"
+  ]
+}

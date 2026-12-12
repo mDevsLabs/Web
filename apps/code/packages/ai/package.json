@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "version": "0.9.7",
+  "name": "@mdevs/mai-ai",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "scripts": {
+    "setup:recording-env": "bun run script/setup-recording-env.ts",
+    "test": "bun test --timeout 30000 --only-failures",
+    "typecheck": "bun check --no-script && bun check --no-script -p tsconfig.types.json",
+    "typecheck:tsc": "tsc --noEmit && tsc --noEmit -p tsconfig.types.json",
+    "build": "tsc -p tsconfig.build.json",
+    "pack": "bun run script/pack.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./effect": "./src/effect.ts",
+    "./apis": "./src/apis.ts",
+    "./testing": "./src/testing.ts",
+    "./experimental": "./src/experimental.ts",
+    "./internal": "./src/internal.ts",
+    "./providers": "./src/providers.ts",
+    "./providers/mai": "./src/providers/mai.ts",
+    "./providers/openai-compatible": "./src/providers/openai-compatible.ts",
+    "./providers/openai-compatible-responses": "./src/providers/openai-compatible-responses.ts",
+    "./providers/openai-compatible/decisions": "./src/providers/openai-compatible/decisions.ts",
+    "./providers/openai-compatible/embeddings": "./src/providers/openai-compatible/embeddings.ts",
+    "./providers/openai-compatible/images": "./src/providers/openai-compatible/images.ts",
+    "./providers/openai-compatible/responses": "./src/providers/openai-compatible/responses.ts",
+    "./providers/openai-compatible/speech": "./src/providers/openai-compatible/speech.ts",
+    "./providers/openai-compatible/transcriptions": "./src/providers/openai-compatible/transcriptions.ts"
+  },
+  "devDependencies": {
+    "@clack/prompts": "1.0.0-alpha.1",
+    "@effect/platform-node": "catalog:",
+    "@mdevs/mai-http-recorder": "workspace:*",
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native": "catalog:",
+    "@valibot/to-json-schema": "1.8.0",
+    "typescript": "catalog:",
+    "valibot": "1.5.0",
+    "zod": "catalog:"
+  },
+  "dependencies": {
+    "@aws-sdk/credential-providers": "3.1057.0",
+    "@mdevs/mai-auth": "workspace:*",
+    "@mdevs/mai-schema": "workspace:*",
+    "@smithy/eventstream-codec": "4.2.14",
+    "@smithy/util-utf8": "4.2.2",
+    "aws4fetch": "1.0.20",
+    "effect": "catalog:",
+    "google-auth-library": "10.9.1"
+  },
+  "description": "Couche IA souveraine mAI pour mAI Code",
+  "author": "mDevsLabs <contact@mdevslabs.com>",
+  "homepage": "https://mai-officiel.vercel.app/coder",
+  "bugs": {
+    "url": "https://github.com/mDevsLabs/Web/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mDevsLabs/Web.git",
+    "directory": "apps/code/packages/ai"
+  },
+  "keywords": [
+    "mai",
+    "mai-code",
+    "ai"
+  ]
+}

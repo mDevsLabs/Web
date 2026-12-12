@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "version": "0.9.7",
+  "name": "@mdevs/mai-sdk",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mDevsLabs/Web.git",
+    "directory": "apps/code/packages/sdk"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./effect": "./src/effect/index.ts",
+    "./environment": "./src/environment/index.ts",
+    "./environment/effect": "./src/environment/effect.ts",
+    "./workerd": "./src/workerd.ts",
+    "./workerd/effect": "./src/effect/workerd.ts"
+  },
+  "scripts": {
+    "build": "bun run script/build.ts",
+    "pack": "bun run script/pack.ts",
+    "test": "bun run ../core/script/test.ts --timeout=5000",
+    "typecheck": "bun check --no-script -b",
+    "typecheck:tsc": "tsc -b",
+    "verify:package": "bun run script/verify-package.ts"
+  },
+  "dependencies": {
+    "@mdevs/mai-client": "workspace:*",
+    "@mdevs/mai-core": "workspace:*",
+    "@mdevs/mai-plugin": "workspace:*",
+    "@mdevs/mai-schema": "workspace:*",
+    "@mdevs/mai-server": "workspace:*",
+    "@mdevs/mai-util": "workspace:*",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@mdevs/mai-ai": "workspace:*",
+    "@mdevs/mai-httpapi-codegen": "workspace:*",
+    "@mdevs/mai-protocol": "workspace:*",
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native": "catalog:"
+  },
+  "description": "Kit de développement logiciel `@mdevs/mai-sdk` pour mAI Code",
+  "author": "mDevsLabs <contact@mdevslabs.com>",
+  "homepage": "https://mai-officiel.vercel.app/coder",
+  "bugs": {
+    "url": "https://github.com/mDevsLabs/Web/issues"
+  },
+  "keywords": [
+    "mai",
+    "mai-code",
+    "sdk"
+  ]
+}

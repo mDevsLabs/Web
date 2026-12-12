@@ -23,7 +23,7 @@ tests/debug/
 # d'entrée du jeu Blackline (`apps/blackline/src/main.ts`) — le fichier existait
 # en local, le build Vite le résolvait, et la CI échouait sur un checkout
 # propre. Un motif ancré ne peut plus rien avaler hors de la racine.
-/main.ts
+# Le point d'entrée `/main.ts` est versionné (exigé par root-modules-graph.test.ts).
 /main-projects.ts
 /aiModels.ts
 /maiModels.ts
@@ -69,6 +69,8 @@ credentials*.json
 *.sql
 *.dump
 *.sql.gz
+# Les migrations Drizzle versionnées restent suivies par Git.
+!lib/db/migrations/*.sql
 *.log
 coverage/
 

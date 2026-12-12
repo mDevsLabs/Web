@@ -19,6 +19,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { runCodemod } from "../tools/mai-rename/codemod.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, "..");
@@ -35,12 +36,6 @@ const DEFAULT_MAPPING = path.join(
   "tools",
   "mai-rename",
   "mapping.json"
-);
-const CODEMOD_SCRIPT = path.join(
-  REPO_ROOT,
-  "tools",
-  "mai-rename",
-  "codemod.mjs"
 );
 
 const TEXT_EXTENSIONS = new Set([
@@ -225,41 +220,26 @@ function checkoutUpstreamRef(sourceRepo, ref, destDir) {
 }
 
 function prepareNormalizedUpstreamTree(workDir) {
-  const denyRes = runCommand(
-    process.execPath,
-    [
-      CODEMOD_SCRIPT,
-      "--dir",
-      workDir,
-      "--apply-denylist",
-      "--denylist",
-      DEFAULT_DENYLIST,
-      "--mapping",
-      DEFAULT_MAPPING,
-    ],
-    REPO_ROOT
-  );
-  if (denyRes.status !== 0) {
+  // Appel direct in-process à runCodemod plutôt que 3 sous-processus Node par arbre
+  // (évite 6 démarrages de VM et la dérive de timeout en CI).
+  try {
+    runCodemod({
+      dir: workDir,
+      mappingPath: DEFAULT_MAPPING,
+      denylistPath: DEFAULT_DENYLIST,
+      applyDenylistFlag: true,
+    });
+  } catch (error) {
     throw new Error(
-      `Échec de l'application de la denylist sur ${workDir} : ${denyRes.stderr || denyRes.stdout}`
+      `Échec de l'application de la denylist ou du codemod sur ${workDir} : ${error instanceof Error ? error.message : String(error)}`
     );
   }
-  const codemodRes = runCommand(
-    process.execPath,
-    [CODEMOD_SCRIPT, "--dir", workDir, "--mapping", DEFAULT_MAPPING],
-    REPO_ROOT
-  );
-  if (codemodRes.status !== 0) {
-    throw new Error(
-      `Échec du codemod de renommage sur ${workDir} : ${codemodRes.stderr || codemodRes.stdout}`
-    );
-  }
-  const checkRes = runCommand(
-    process.execPath,
-    [CODEMOD_SCRIPT, "--dir", workDir, "--mapping", DEFAULT_MAPPING, "--check"],
-    REPO_ROOT
-  );
-  return { idempotent: checkRes.status === 0 };
+  const checkRes = runCodemod({
+    dir: workDir,
+    mappingPath: DEFAULT_MAPPING,
+    check: true,
+  });
+  return { idempotent: checkRes.ok };
 }
 
 function mergeThreeWay(baseDir, oursDir, theirsDir, stageOutDir) {

@@ -34,7 +34,13 @@
     "out",
     ".turbo"
   ],
-  "skipFiles": ["LICENSE", "NOTICE.md", "UPSTREAM.json", "bun.lock"],
+  "skipFiles": [
+    "LICENSE",
+    "NOTICE.md",
+    "UPSTREAM.json",
+    "bun.lock",
+    "@brendonovich%2Fvite-plugin-opencode@0.1.3.patch"
+  ],
   "skipRelPaths": ["AGENTS.md", "docs/README.md", "docs/ARBORESCENCE.md"],
   "preserveLiterals": [
     "git+https://github.com/anomalyco/opencode.git",
@@ -235,15 +241,23 @@
       "note": "En-têtes HTTP HTTP personnalisés"
     },
     {
-      "type": "literal",
-      "from": "OpenCode",
+      "type": "regex",
+      "from": "\\bOpenCode(?=[A-Z0-9_])",
+      "flags": "g",
       "to": "MaiCode",
-      "note": "Symboles et chaînes PascalCase"
+      "note": "Identifiants TypeScript PascalCase (ex. MaiCodeClient, MaiCodeApp)"
+    },
+    {
+      "type": "regex",
+      "from": "\\bOpenCode(?![A-Za-z0-9_])",
+      "flags": "g",
+      "to": "mAI Code",
+      "note": "Nom produit visible et documentation (mAI Code)"
     },
     {
       "type": "literal",
       "from": "Opencode",
-      "to": "MaiCode",
+      "to": "mAI Code",
       "note": "Variante PascalCase"
     },
     {

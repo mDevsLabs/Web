@@ -1,0 +1,52 @@
+[data-component="shimmer-surface"] {
+  position: relative;
+  border-radius: 14px;
+  padding: 1px;
+  background: var(--v2-border-border-base);
+  transition: background 240ms ease, box-shadow 240ms ease;
+
+  [data-slot="shimmer-surface-inner"] {
+    position: relative;
+    border-radius: 13px;
+    background: var(--v2-background-bg-base);
+  }
+
+  &[data-active="true"][data-tone="prism"] {
+    background: linear-gradient(
+      120deg,
+      rgba(255, 79, 216, 0.55),
+      rgba(56, 189, 248, 0.65),
+      rgba(52, 211, 153, 0.55),
+      rgba(251, 191, 36, 0.55),
+      rgba(255, 79, 216, 0.55)
+    );
+    background-size: 240% 240%;
+    animation: mai-surface-prism 4.5s ease infinite;
+    box-shadow: 0 8px 28px rgba(56, 189, 248, 0.14);
+  }
+
+  &[data-active="true"][data-tone="brand"] {
+    background: linear-gradient(110deg, rgba(56, 189, 248, 0.5), rgba(168, 85, 247, 0.5));
+  }
+
+  &[data-active="true"][data-tone="subtle"] {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--v2-border-border-focus) 45%, transparent);
+  }
+}
+
+@keyframes mai-surface-prism {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+:root[data-motion="reduce"] [data-component="shimmer-surface"] {
+  animation: none;
+  transition: none;
+}
