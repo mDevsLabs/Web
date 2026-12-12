@@ -6,7 +6,7 @@ import {
 } from "@/lib/plans/tier-capabilities";
 
 // Limites de durée des runs : la limite PRODUIT dépend du forfait (Plus 1 h,
-// Pro 3 h, Max aucune) et s'applique au temps d'ACTIVITÉ cumulé du run — pas au
+// Pro 3 h, Max 12 h) et s'applique au temps d'ACTIVITÉ cumulé du run — pas au
 // temps de latence entre les invocations qui l'avancent. Elle utilise une
 // horloge injectable pour rester testable et indépendante de l'hébergement.
 // Les timeouts TECHNIQUES (modèle, outil, réseau, invocation) restent courts et
@@ -91,7 +91,8 @@ export type DurationLimitDecision = {
 };
 
 // Décision pour une limite explicite (produit), sur le temps d'activité
-// cumulé. `limitMs === null` (Max) : jamais dépassée.
+// cumulé. `limitMs === null` : aucune limite explicite (cas d'un appel direct
+// à `evaluateDurationLimitAgainst`, pas du forfait Max).
 export function evaluateDurationLimitAgainst(params: {
   checkpoint: DurationCheckpoint;
   clock?: AgentRunClock;

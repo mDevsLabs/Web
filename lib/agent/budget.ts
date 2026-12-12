@@ -12,7 +12,7 @@ import {
 //    les forfaits). Il protège l'hébergement : au-delà, on force une réponse
 //    finale puis on rend la main, checkpoint persisté.
 //  - `productLimitMs` : limite PRODUIT cumulée du run, par forfait (Plus 1 h,
-//    Pro 3 h, Max aucune). Elle est appliquée par `lib/agent/limits.ts` sur le
+//    Pro 3 h, Max 12 h). Elle est appliquée par `lib/agent/limits.ts` sur le
 //    temps d'ACTIVITÉ cumulé, checkpoint après checkpoint — le run peut donc
 //    être avancé par plusieurs invocations sans perdre son compteur.
 //
