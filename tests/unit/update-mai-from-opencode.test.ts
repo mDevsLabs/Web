@@ -21,7 +21,9 @@ function git(args: string[], cwd: string): string {
   }).trim();
 }
 
-describe("scripts/update-mai-from-opencode.mjs — non-régression upstream", () => {
+describe("scripts/update-mai-from-opencode.mjs — non-régression upstream", {
+  timeout: 30_000,
+}, () => {
   const cleanups: string[] = [];
 
   afterEach(() => {

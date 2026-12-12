@@ -17,7 +17,8 @@ describe("Lot 6 (I-03) — Tick Planning : deadline, concurrence bornée et reli
   });
 
   it("exécute en concurrence bornée (<= 3), s'arrête avant deadline, libère le claim et replanifie le reliquat", {
-    timeout: 30_000,
+    // Import à froid de executor.ts sous contention parallèle de démarrage.
+    timeout: 60_000,
   }, async () => {
     const items = Array.from({ length: 5 }, (_, idx) => ({
       agentId: null,

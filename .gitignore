@@ -75,6 +75,8 @@ coverage/
 # Fichiers temporaires, sauvegardes et artefacts de travail
 *.bak
 *.tmp
-/artifacts/
+# Les définitions d'artifacts dans /artifacts sont du code source (importé par
+# components/chat/artifact.tsx et lib/artifacts/server.ts), pas des artefacts
+# générés : elles doivent être versionnées, sinon le typecheck CI échoue.
 !lib/artifacts/
 RAPPORT_IMPLANTATION_MDEVS_UI_ICONS.txt

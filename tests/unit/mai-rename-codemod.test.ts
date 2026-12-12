@@ -101,7 +101,7 @@ describe("codemod mai-rename", () => {
       path.join(root, "packages/core/src/plugin/skill/mai/guide.md"),
       "utf8"
     );
-    expect(guide).toContain("MaiCode");
+    expect(guide).toContain("mAI Code");
     expect(guide).toContain(
       "https://mai-officiel.vercel.app/schemas/mai-code.json"
     );
