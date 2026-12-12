@@ -259,7 +259,7 @@ export function AppSidebar({
   const pathname = usePathname();
   const { setOpenMobile, toggleSidebar } = useSidebar();
 
-  const { isDesktop, openCoder } = useIsDesktopApp();
+  const { isDesktop, launchMaiCode, openCli } = useIsDesktopApp();
   type NavMenuKey = "plus";
   const [openMenu, setOpenMenu] = useState<NavMenuKey | null>(null);
 
@@ -353,10 +353,24 @@ export function AppSidebar({
         return;
       }
 
+      if (path === "/coder#cli") {
+        if (!isDesktop) {
+          toast.error(
+            "mAI CLI nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder."
+          );
+          return;
+        }
+        void openCli().then((result) => {
+          if (!result.success)
+            toast.error(result.error || "Impossible de lancer mAI CLI");
+        });
+        return;
+      }
+
       if (path === "/coder") {
         if (!isDesktop) {
           toast.error(
-            "mAI Coder nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder.",
+            "mAI Code nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder.",
             {
               action: {
                 label: "Télécharger",
@@ -371,10 +385,10 @@ export function AppSidebar({
           );
           return;
         }
-        // Coder : redirection vers son espace, avec déclenchement de la fenêtre native si disponible
-        void openCoder().then((result) => {
+        // mAI Code : redirection vers son espace, avec déclenchement de la fenêtre native si disponible
+        void launchMaiCode().then((result) => {
           if (!result.success)
-            toast.error(result.error || "Impossible de lancer Coder");
+            toast.error(result.error || "Impossible de lancer mAI Code");
         });
         router.push("/coder");
         return;
@@ -387,7 +401,15 @@ export function AppSidebar({
       resetChat();
       router.push("/");
     },
-    [handleNavClick, isDesktop, isUserLoggedIn, openCoder, resetChat, router]
+    [
+      handleNavClick,
+      isDesktop,
+      isUserLoggedIn,
+      launchMaiCode,
+      openCli,
+      resetChat,
+      router,
+    ]
   );
 
   const handleNewChat = useCallback(() => {

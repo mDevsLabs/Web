@@ -58,6 +58,20 @@ apps/coder/release/
 public/blackline/
 apps/blackline/dist/
 
+# Secrets et sauvegardes de bases : jamais versionnés, même par accident.
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials*.json
+*.sql
+*.dump
+*.sql.gz
+*.log
+coverage/
+
 # Fichiers temporaires, sauvegardes et artefacts de travail
 *.bak
 *.tmp

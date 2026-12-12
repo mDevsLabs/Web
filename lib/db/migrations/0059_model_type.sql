@@ -16,7 +16,9 @@ DROP CONSTRAINT IF EXISTS "openrouter_models_provider_check";
 --> statement-breakpoint
 DO $$ BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'openrouter_models_type_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'openrouter_models_type_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'openrouter_models'))
   ) THEN
     ALTER TABLE "openrouter_models"
     ADD CONSTRAINT "openrouter_models_type_check"
@@ -27,7 +29,9 @@ END $$;
 --> statement-breakpoint
 DO $$ BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'openrouter_models_fournisseur_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'openrouter_models_fournisseur_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'openrouter_models'))
   ) THEN
     ALTER TABLE "openrouter_models"
     ADD CONSTRAINT "openrouter_models_fournisseur_check"
@@ -42,39 +46,45 @@ CREATE INDEX IF NOT EXISTS "openrouter_models_type_idx" ON "openrouter_models" (
 CREATE INDEX IF NOT EXISTS "openrouter_models_fournisseur_idx" ON "openrouter_models" ("fournisseur");
 
 --> statement-breakpoint
--- Classification des modèles audio existants
-UPDATE "openrouter_models"
-SET "type" = 'audio'
-WHERE "type" = 'chat'
-  AND (
-    (architecture->'output_modalities') ? 'audio'
-    OR (architecture->'output_modalities') ? 'speech'
-    OR (architecture->>'modality') ILIKE '%audio%'
-    OR (architecture->>'modality') ILIKE '%speech%'
-  );
+-- Classification des modèles audio / image / laboratoire si colonnes présentes
+DO $$ BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = current_schema() AND table_name = 'openrouter_models' AND column_name = 'architecture'
+  ) AND EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = current_schema() AND table_name = 'openrouter_models' AND column_name = 'provider'
+  ) THEN
+    UPDATE "openrouter_models"
+    SET "type" = 'audio'
+    WHERE "type" = 'chat'
+      AND (
+        (architecture->'output_modalities') ? 'audio'
+        OR (architecture->'output_modalities') ? 'speech'
+        OR (architecture->>'modality') ILIKE '%audio%'
+        OR (architecture->>'modality') ILIKE '%speech%'
+      );
 
---> statement-breakpoint
--- Classification des modèles image existants
-UPDATE "openrouter_models"
-SET "type" = 'image'
-WHERE "type" = 'chat'
-  AND (
-    (architecture->'output_modalities') ? 'image'
-    OR (architecture->>'modality') ILIKE '%image%'
-    OR provider = 'cometapi'
-    OR fournisseur = 'cometapi'
-  );
+    UPDATE "openrouter_models"
+    SET "type" = 'image'
+    WHERE "type" = 'chat'
+      AND (
+        (architecture->'output_modalities') ? 'image'
+        OR (architecture->>'modality') ILIKE '%image%'
+        OR provider = 'cometapi'
+        OR fournisseur = 'cometapi'
+      );
 
---> statement-breakpoint
--- Renseigner le laboratoire concepteur dans provider s'il était resté 'openrouter' par défaut
-UPDATE "openrouter_models"
-SET "provider" = split_part(id, '/', 1)
-WHERE ("provider" = 'openrouter' OR "provider" IS NULL OR "provider" = '')
-  AND id LIKE '%/%';
+    UPDATE "openrouter_models"
+    SET "provider" = split_part(id, '/', 1)
+    WHERE ("provider" = 'openrouter' OR "provider" IS NULL OR "provider" = '')
+      AND id LIKE '%/%';
+  END IF;
+END $$;
 
 --> statement-breakpoint
 -- Mise à jour de la procédure stockée sync_openrouter_models
-CREATE OR REPLACE FUNCTION public.sync_openrouter_models(payload jsonb, started_at timestamp with time zone)
+CREATE OR REPLACE FUNCTION sync_openrouter_models(payload jsonb, started_at timestamp with time zone)
  RETURNS TABLE(upserted integer, retired integer, skipped boolean)
  LANGUAGE plpgsql
 AS $function$

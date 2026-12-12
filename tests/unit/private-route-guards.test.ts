@@ -42,6 +42,7 @@ const GARDE = new RegExp(
  */
 const ROUTES_PUBLIQUES_ASSUMEES = new Set([
   "agents/templates/route.ts", // catalogue statique de modèles d'agents
+  "notifications/digest/unsubscribe/route.ts", // désinscription e-mail authentifiée par jeton HMAC signé
   "skills/share/[shareId]/route.ts", // skill partagé, lu par son jeton public
 ]);
 

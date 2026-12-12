@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { errorResponse } from "@/lib/api/error-response";
-import { requireAuthenticatedTier } from "@/lib/auth/plan-guard";
+import {
+  planGuardResponse,
+  requireAuthenticatedTier,
+} from "@/lib/auth/plan-guard";
 import {
   deleteUserCourseQuiz,
   getUserCourseQuizWithSynthese,
@@ -15,9 +18,10 @@ export async function GET(
   context: { params: Promise<{ id: string }> }
 ) {
   const guard = await requireAuthenticatedTier();
-  if (!guard.ok) {
-    return guard.response;
+  if (!guard.allowed) {
+    return planGuardResponse(guard)!;
   }
+  const userId = guard.user.id || guard.user.email;
   const { id } = await context.params;
   if (!UUID_RE.test(id)) {
     return errorResponse("not_found", {
@@ -25,7 +29,7 @@ export async function GET(
       status: 404,
     });
   }
-  const found = await getUserCourseQuizWithSynthese(id, guard.userId);
+  const found = await getUserCourseQuizWithSynthese(id, userId);
   if (!found) {
     return errorResponse("not_found", {
       message: "Quiz personnel introuvable.",
@@ -53,9 +57,10 @@ export async function DELETE(
     return crossOrigin;
   }
   const guard = await requireAuthenticatedTier();
-  if (!guard.ok) {
-    return guard.response;
+  if (!guard.allowed) {
+    return planGuardResponse(guard)!;
   }
+  const userId = guard.user.id || guard.user.email;
   const { id } = await context.params;
   if (!UUID_RE.test(id)) {
     return errorResponse("not_found", {
@@ -63,7 +68,7 @@ export async function DELETE(
       status: 404,
     });
   }
-  const deleted = await deleteUserCourseQuiz(id, guard.userId);
+  const deleted = await deleteUserCourseQuiz(id, userId);
   if (!deleted) {
     return errorResponse("not_found", {
       message: "Quiz personnel introuvable.",

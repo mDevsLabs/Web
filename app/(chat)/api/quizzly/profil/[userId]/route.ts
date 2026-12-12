@@ -38,10 +38,15 @@ export async function GET(
     const hasDbUrl = Boolean(
       process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
     );
-    const db =
-      hasDbUrl && typeof queries.getHttpDb === "function"
-        ? queries.getHttpDb()
-        : (await queries.dbReady(), queries.getDb());
+    let db:
+      | ReturnType<typeof queries.getHttpDb>
+      | ReturnType<typeof queries.getDb>;
+    if (hasDbUrl && typeof queries.getHttpDb === "function") {
+      db = queries.getHttpDb();
+    } else {
+      await queries.dbReady();
+      db = queries.getDb();
+    }
     const [profil] = await db
       .select()
       .from(quizzlyProfile)

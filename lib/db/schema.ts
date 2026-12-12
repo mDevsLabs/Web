@@ -2636,7 +2636,10 @@ export const quizzlyUserQuiz = pgTable(
     bestScore: integer("bestScore").notNull().default(0),
     createdAt: timestamp("createdAt").notNull().defaultNow(),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
-    questions: jsonb("questions").$type<QuizzlyUserQuestion[]>().notNull().default([]),
+    questions: jsonb("questions")
+      .$type<QuizzlyUserQuestion[]>()
+      .notNull()
+      .default([]),
     sourceFilename: varchar("sourceFilename", { length: 255 }),
     sourceKind: varchar("sourceKind", {
       enum: ["pdf", "docx", "text"],
@@ -2662,7 +2665,10 @@ export type QuizzlyUserQuizRow = InferSelectModel<typeof quizzlyUserQuiz>;
 export const quizzlyUserSynthese = pgTable(
   "QuizzlyUserSynthese",
   {
-    commonMistakes: jsonb("commonMistakes").$type<string[]>().notNull().default([]),
+    commonMistakes: jsonb("commonMistakes")
+      .$type<string[]>()
+      .notNull()
+      .default([]),
     createdAt: timestamp("createdAt").notNull().defaultNow(),
     formulaOrRule: text("formulaOrRule"),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
@@ -2680,7 +2686,9 @@ export const quizzlyUserSynthese = pgTable(
   })
 );
 
-export type QuizzlyUserSyntheseRow = InferSelectModel<typeof quizzlyUserSynthese>;
+export type QuizzlyUserSyntheseRow = InferSelectModel<
+  typeof quizzlyUserSynthese
+>;
 
 export const quizzlyCardReview = pgTable(
   "QuizzlyCardReview",

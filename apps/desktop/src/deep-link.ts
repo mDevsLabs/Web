@@ -1,7 +1,8 @@
 // Liens profonds `mai://`.
 //
 // Deux formes seulement :
-//   mai://coder
+//   mai://code
+//   mai://cli
 //   mai://open?path=/pages/<id>
 //
 // Le chemin est résolu contre l'origine de l'application et doit rester dans
@@ -30,7 +31,8 @@ const SEGMENTS_AUTORISES = new Set([
 ]);
 
 export type DeepLink =
-  | { kind: "coder" }
+  | { kind: "code" }
+  | { kind: "cli" }
   | { kind: "route"; path: string }
   | null;
 
@@ -44,8 +46,11 @@ export function parseDeepLink(raw: string): DeepLink {
   if (url.protocol !== "mai:") {
     return null;
   }
-  if (url.hostname === "coder" || url.pathname === "//coder") {
-    return { kind: "coder" };
+  if (url.hostname === "code" || url.pathname === "//code") {
+    return { kind: "code" };
+  }
+  if (url.hostname === "cli" || url.pathname === "//cli") {
+    return { kind: "cli" };
   }
   if (url.hostname !== "open") {
     return null;

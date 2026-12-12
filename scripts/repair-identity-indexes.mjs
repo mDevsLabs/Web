@@ -49,7 +49,8 @@ export function buildDeduplicatedEmail(email, rowId, takenLowerEmails) {
   const suffixBase = sanitizeIdForSuffix(rowId);
 
   for (let attempt = 0; attempt < 1000; attempt += 1) {
-    const tag = attempt === 0 ? `dup-${suffixBase}` : `dup-${suffixBase}-${attempt}`;
+    const tag =
+      attempt === 0 ? `dup-${suffixBase}` : `dup-${suffixBase}-${attempt}`;
     const candidate =
       atIndex > 0
         ? `${trimmed.slice(0, atIndex)}+${tag}${trimmed.slice(atIndex)}`
@@ -60,14 +61,20 @@ export function buildDeduplicatedEmail(email, rowId, takenLowerEmails) {
       return candidate;
     }
   }
-  throw new Error(`Impossible de générer un e-mail unique pour la ligne ${rowId}.`);
+  throw new Error(
+    `Impossible de générer un e-mail unique pour la ligne ${rowId}.`
+  );
 }
 
 /**
  * Construit un pseudonyme unique valide (`^(?=.*[a-z_])[a-z0-9_]{2,30}$`)
  * pour dédupliquer une ligne secondaire sans collision ni pseudonyme numérique.
  */
-export function buildDeduplicatedUsername(username, rowId, takenLowerUsernames) {
+export function buildDeduplicatedUsername(
+  username,
+  rowId,
+  takenLowerUsernames
+) {
   const normalizedBase = String(username ?? "")
     .trim()
     .toLowerCase()
@@ -75,7 +82,8 @@ export function buildDeduplicatedUsername(username, rowId, takenLowerUsernames) 
   const suffixBase = sanitizeIdForSuffix(rowId);
 
   for (let attempt = 0; attempt < 1000; attempt += 1) {
-    const suffix = attempt === 0 ? `_dup_${suffixBase}` : `_dup_${suffixBase}_${attempt}`;
+    const suffix =
+      attempt === 0 ? `_dup_${suffixBase}` : `_dup_${suffixBase}_${attempt}`;
     const maxPrefixLen = Math.max(1, 30 - suffix.length);
     let prefix = normalizedBase.slice(0, maxPrefixLen).replace(/^_+/, "");
     if (!prefix || /^[0-9]+$/.test(prefix)) {
@@ -87,7 +95,9 @@ export function buildDeduplicatedUsername(username, rowId, takenLowerUsernames) 
       return candidate;
     }
   }
-  throw new Error(`Impossible de générer un pseudonyme unique pour la ligne ${rowId}.`);
+  throw new Error(
+    `Impossible de générer un pseudonyme unique pour la ligne ${rowId}.`
+  );
 }
 
 async function listSchemaTables(sql, schema) {
@@ -121,7 +131,9 @@ async function listSchemaIndexes(sql, schema) {
 async function findNormalizedDuplicates(sql, schema, columnName, hasCreatedAt) {
   const qSchema = quoteIdent(schema);
   const qCol = quoteIdent(columnName);
-  const orderExpr = hasCreatedAt ? `created_at ASC NULLS LAST, id ASC` : `id ASC`;
+  const orderExpr = hasCreatedAt
+    ? "created_at ASC NULLS LAST, id ASC"
+    : "id ASC";
 
   const dupGroups = await sql.unsafe(`
     SELECT lower(${qCol}) AS normalized_value, COUNT(*)::int AS total
@@ -236,7 +248,8 @@ export async function repairIdentityAndCuIndexes(sql, options = {}) {
     if (
       apply &&
       dedupe &&
-      (report.emailDuplicates.length > 0 || report.usernameDuplicates.length > 0)
+      (report.emailDuplicates.length > 0 ||
+        report.usernameDuplicates.length > 0)
     ) {
       await sql.begin(async (tx) => {
         if (report.emailDuplicates.length > 0) {
@@ -299,7 +312,9 @@ export async function repairIdentityAndCuIndexes(sql, options = {}) {
       });
     }
   } else {
-    warn(`[repair-indexes] Table ${schema}.users absente : index 0113 ignorés.`);
+    warn(
+      `[repair-indexes] Table ${schema}.users absente : index 0113 ignorés.`
+    );
   }
 
   // Définition des index 0113 et 0096 applicables selon les tables présentes.
@@ -328,7 +343,8 @@ export async function repairIdentityAndCuIndexes(sql, options = {}) {
       name: "WakiesMessage_parts_trgm_idx",
       requiresTrgm: true,
       blockedByDuplicates: false,
-      ddl: `CREATE INDEX IF NOT EXISTS "WakiesMessage_parts_trgm_idx" ON ${qSchema}."WakiesMessage" USING gin ((parts::text) gin_trgm_ops)`,
+      buildDdl: (opClass) =>
+        `CREATE INDEX IF NOT EXISTS "WakiesMessage_parts_trgm_idx" ON ${qSchema}."WakiesMessage" USING gin ((parts::text) ${opClass})`,
     });
   }
   if (tables.has("Message_v2")) {
@@ -336,7 +352,8 @@ export async function repairIdentityAndCuIndexes(sql, options = {}) {
       name: "Message_v2_parts_trgm_idx",
       requiresTrgm: true,
       blockedByDuplicates: false,
-      ddl: `CREATE INDEX IF NOT EXISTS "Message_v2_parts_trgm_idx" ON ${qSchema}."Message_v2" USING gin ((parts::text) gin_trgm_ops)`,
+      buildDdl: (opClass) =>
+        `CREATE INDEX IF NOT EXISTS "Message_v2_parts_trgm_idx" ON ${qSchema}."Message_v2" USING gin ((parts::text) ${opClass})`,
     });
   }
 
@@ -350,9 +367,16 @@ export async function repairIdentityAndCuIndexes(sql, options = {}) {
     const needsTrgm = specs.some(
       (s) => s.requiresTrgm && !existingIndexes.has(s.name)
     );
+    let trgmOpClass = null;
     if (needsTrgm) {
       try {
-        await sql.unsafe(`CREATE EXTENSION IF NOT EXISTS pg_trgm`);
+        try {
+          await sql.unsafe(
+            "CREATE EXTENSION IF NOT EXISTS pg_trgm SCHEMA public"
+          );
+        } catch {
+          await sql.unsafe("CREATE EXTENSION IF NOT EXISTS pg_trgm");
+        }
         log("[repair-indexes] Extension pg_trgm vérifiée/activée.");
       } catch (error) {
         warn(
@@ -360,6 +384,16 @@ export async function repairIdentityAndCuIndexes(sql, options = {}) {
             error instanceof Error ? error.message : String(error)
           }`
         );
+      }
+      const [opRow] = await sql`
+        SELECT n.nspname AS schema
+        FROM pg_opclass oc
+        JOIN pg_namespace n ON n.oid = oc.opcnamespace
+        WHERE oc.opcname = 'gin_trgm_ops'
+        LIMIT 1
+      `;
+      if (opRow?.schema) {
+        trgmOpClass = `${quoteIdent(opRow.schema)}.gin_trgm_ops`;
       }
     }
 
@@ -377,7 +411,15 @@ export async function repairIdentityAndCuIndexes(sql, options = {}) {
         );
         continue;
       }
-      await sql.unsafe(spec.ddl);
+      if (spec.requiresTrgm && !trgmOpClass) {
+        report.skippedIndexes.push(spec.name);
+        warn(
+          `[repair-indexes] Index ${spec.name} ignoré : classe d'opérateur gin_trgm_ops introuvable.`
+        );
+        continue;
+      }
+      const ddl = spec.buildDdl ? spec.buildDdl(trgmOpClass) : spec.ddl;
+      await sql.unsafe(ddl);
       report.createdIndexes.push(spec.name);
       log(`[repair-indexes] Index créé : ${spec.name}`);
     }
@@ -471,7 +513,8 @@ async function main() {
     ) {
       console.log(
         "[repair-indexes] [DRY-RUN] Aucune modification appliquée. Relancez avec --apply" +
-          (report.emailDuplicates.length > 0 || report.usernameDuplicates.length > 0
+          (report.emailDuplicates.length > 0 ||
+          report.usernameDuplicates.length > 0
             ? " --dedupe"
             : "") +
           " pour réparer."

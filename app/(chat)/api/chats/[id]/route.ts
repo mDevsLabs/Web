@@ -100,11 +100,23 @@ export async function GET(
     });
   }
 
+  // Projection EXPLICITE : un `{ ...chat }` renvoyait instructions
+  // personnalisées, température, métadonnées internes et tout champ ajouté plus
+  // tard au schéma, sans revue. Seuls les champs utiles au client sortent.
   return Response.json({
-    ...chat,
+    createdAt: chat.createdAt,
+    id: chat.id,
+    isArchived: chat.isArchived,
     isOwner: lockState.isOwner,
     isSecure: lockState.isSecure,
+    lastMessageAt: chat.lastMessageAt,
     locked: false,
+    pinned: chat.pinned,
+    projectId: chat.projectId,
+    tags: chat.tags,
+    title: chat.title,
+    userId: chat.userId,
+    visibility: chat.visibility,
   });
 }
 
@@ -122,7 +134,17 @@ export async function PATCH(
   if (!chat) {
     return new ChatbotError("not_found:database").toResponse();
   }
-  if (!chatOwnerMatches({ chatUserId: chat.userId, userId })) {
+  // Même juge que GET et DELETE : sans email ni username, une conversation
+  // héritée restait inaccessible en écriture alors qu'elle est lisible et
+  // supprimable, et l'écart entre les trois verbes n'était pas documenté.
+  if (
+    !chatOwnerMatches({
+      chatUserId: chat.userId,
+      email: user.email,
+      userId,
+      username: (user as { username?: string | null }).username ?? null,
+    })
+  ) {
     return new ChatbotError("forbidden:chat").toResponse();
   }
 

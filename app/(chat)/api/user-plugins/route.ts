@@ -5,7 +5,6 @@ import {
   zodIssuesMessage,
 } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
-import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { enforceChatRateLimit } from "@/lib/chat/auth";
 import { userPluginCreateSchema } from "@/lib/plugins/core/user-plugin-input";
 import {
@@ -13,6 +12,7 @@ import {
   listUserPlugins,
   UserPluginError,
 } from "@/lib/plugins/core/user-plugin-store";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 export async function GET() {
   const user = await getMaiUser();

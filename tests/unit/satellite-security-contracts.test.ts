@@ -44,9 +44,7 @@ describe("F-24 — durcissement des arbres satellites apps/site et apps/vibe", (
       "apps/vibe/src/services/realtimeService.ts"
     );
     const authCtxSrc = readRepoFile("apps/vibe/src/context/AuthContext.tsx");
-    const storageSrc = readRepoFile(
-      "apps/vibe/src/services/storageAdapter.ts"
-    );
+    const storageSrc = readRepoFile("apps/vibe/src/services/storageAdapter.ts");
 
     expect(apiSrc).not.toMatch(SET_ITEM_JWT_RE);
     expect(apiSrc).not.toMatch(SET_TOKEN_FN_RE);

@@ -273,7 +273,33 @@ export type AuthRateLimitResult =
 // Repli mémoire (fenêtre fixe) : actif quand Redis est absent/indisponible,
 // pour ne jamais laisser les actions d'auth sans aucune protection.
 const memoryBuckets = new Map<string, { count: number; resetAt: number }>();
+// Plafond dur du repli mémoire : sans éviction, un attaquant qui fait varier la
+// clé (IP, identifiant) faisait croître la Map sans borne jusqu'à l'OOM — un
+// déni de service déclenché par le rate-limit lui-même. `Map` conserve l'ordre
+// d'insertion : la première clé est la plus ancienne.
 const MEMORY_BUCKETS_MAX = 10_000;
+
+function setMemoryBucket(
+  key: string,
+  value: { count: number; resetAt: number }
+): void {
+  if (memoryBuckets.size >= MEMORY_BUCKETS_MAX && !memoryBuckets.has(key)) {
+    const now = Date.now();
+    for (const [candidate, entry] of memoryBuckets) {
+      if (now >= entry.resetAt) {
+        memoryBuckets.delete(candidate);
+      }
+    }
+  }
+  while (memoryBuckets.size >= MEMORY_BUCKETS_MAX && !memoryBuckets.has(key)) {
+    const oldest = memoryBuckets.keys().next().value;
+    if (oldest === undefined) {
+      break;
+    }
+    memoryBuckets.delete(oldest);
+  }
+  memoryBuckets.set(key, value);
+}
 
 function checkMemoryBucket(
   key: string,
@@ -282,7 +308,7 @@ function checkMemoryBucket(
 ): AuthRateLimitResult {
   const entry = memoryBuckets.get(key);
   if (!entry || now >= entry.resetAt) {
-    memoryBuckets.set(key, {
+    setMemoryBucket(key, {
       count: 1,
       resetAt: now + policy.windowSeconds * 1000,
     });
@@ -741,7 +767,7 @@ async function incrementBucket(
   const now = Date.now();
   const entry = memoryBuckets.get(key);
   if (!entry || now >= entry.resetAt) {
-    memoryBuckets.set(key, {
+    setMemoryBucket(key, {
       count: 1,
       resetAt: now + policy.windowSeconds * 1000,
     });

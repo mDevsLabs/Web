@@ -184,7 +184,10 @@ function withNote(schema: z.ZodTypeAny, note: string): z.ZodTypeAny {
   const current = rawCurrent ? stripUntrustedWrapper(rawCurrent) : "";
   const combined = current ? `${current} ${extra}` : extra;
   return schema.describe(
-    wrapUntrustedContent(redactMcpText(combined, DESCRIPTION_MAX), DESCRIPTION_MAX)
+    wrapUntrustedContent(
+      redactMcpText(combined, DESCRIPTION_MAX),
+      DESCRIPTION_MAX
+    )
   );
 }
 
@@ -235,12 +238,14 @@ function constSchema(value: unknown): z.ZodTypeAny {
   if (!rendered) {
     return z.unknown();
   }
-  return z.unknown().describe(
-    wrapUntrustedContent(
-      redactMcpText(`const ${rendered}`, DESCRIPTION_MAX),
-      DESCRIPTION_MAX
-    )
-  );
+  return z
+    .unknown()
+    .describe(
+      wrapUntrustedContent(
+        redactMcpText(`const ${rendered}`, DESCRIPTION_MAX),
+        DESCRIPTION_MAX
+      )
+    );
 }
 
 function convertString(node: McpJsonSchema): z.ZodTypeAny {

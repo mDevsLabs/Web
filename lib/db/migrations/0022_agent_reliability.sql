@@ -16,7 +16,11 @@ ALTER TABLE "AgentRun" ADD COLUMN IF NOT EXISTS "goalReached" boolean;
 ALTER TABLE "AgentRun" ADD COLUMN IF NOT EXISTS "feedbackAt" timestamp;
 --> statement-breakpoint
 DO $$ BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'AgentRun_parentRunId_fkey') THEN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'AgentRun_parentRunId_fkey'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'AgentRun'))
+  ) THEN
     ALTER TABLE "AgentRun" ADD CONSTRAINT "AgentRun_parentRunId_fkey"
       FOREIGN KEY ("parentRunId") REFERENCES "AgentRun"("id") ON DELETE SET NULL;
   END IF;

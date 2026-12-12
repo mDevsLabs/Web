@@ -59,7 +59,7 @@ export function validatePushSubscriptionInput(raw: unknown):
   }
 
   const checked = safeExternalUrl(endpointRaw);
-  if (!("url" in checked) || checked.url.protocol !== "https:") {
+  if (checked.url?.protocol !== "https:") {
     return {
       message: "Endpoint push refusé : HTTPS public obligatoire.",
       ok: false,

@@ -11,6 +11,8 @@ vi.mock("@/lib/db/queries/connection", () => ({
 }));
 
 vi.mock("@/lib/auth/session-revocation", () => ({
+  publishAccountStateInRedis: async () => false,
+  readAccountStateFromRedis: async () => ({ status: "miss" as const }),
   revokeUserSessionsInRedis: async () => {},
 }));
 

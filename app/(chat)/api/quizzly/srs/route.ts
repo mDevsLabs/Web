@@ -2,7 +2,10 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { readBoundedBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
-import { requireAuthenticatedTier } from "@/lib/auth/plan-guard";
+import {
+  planGuardResponse,
+  requireAuthenticatedTier,
+} from "@/lib/auth/plan-guard";
 import type { SrsGrade } from "@/lib/quizzly/srs";
 import {
   getUserSrsQueue,
@@ -19,10 +22,11 @@ const reviewSchema = z
 
 export async function GET() {
   const guard = await requireAuthenticatedTier();
-  if (!guard.ok) {
-    return guard.response;
+  if (!guard.allowed) {
+    return planGuardResponse(guard)!;
   }
-  const data = await getUserSrsQueue(guard.userId);
+  const userId = guard.user.id || guard.user.email;
+  const data = await getUserSrsQueue(userId);
   return NextResponse.json(data, { headers: { "Cache-Control": "no-store" } });
 }
 
@@ -32,9 +36,10 @@ export async function POST(request: Request) {
     return crossOrigin;
   }
   const guard = await requireAuthenticatedTier();
-  if (!guard.ok) {
-    return guard.response;
+  if (!guard.allowed) {
+    return planGuardResponse(guard)!;
   }
+  const userId = guard.user.id || guard.user.email;
 
   const bodyResult = await readBoundedBody(request, 2048);
   if (!bodyResult.ok) {
@@ -59,7 +64,7 @@ export async function POST(request: Request) {
   const saved = await recordUserSrsReview({
     cardId: parsed.data.cardId,
     grade: parsed.data.grade as SrsGrade,
-    userId: guard.userId,
+    userId,
   });
 
   return NextResponse.json(

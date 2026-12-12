@@ -3,13 +3,7 @@ import { FileCard } from "./file-card";
 import { FilesTable } from "./files-table";
 import type { CloudFile } from "./library-types";
 
-export function EmptyState({
-  hint,
-  title,
-}: {
-  hint?: string;
-  title: string;
-}) {
+export function EmptyState({ hint, title }: { hint?: string; title: string }) {
   return (
     <div className="surface-card flex flex-col items-center justify-center border-border/40 bg-card/30 p-8 py-16 text-center text-muted-foreground">
       <div className="mb-3 flex size-12 items-center justify-center rounded-full bg-muted/60">

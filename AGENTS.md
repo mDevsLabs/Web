@@ -631,9 +631,9 @@ Des pièges déjà payés, à ne pas réintroduire:
 
 ## 10. Ne pas réveiller Neon — règles d'économie CU-hours
 
-Neon `ep-old-fog` fonctionne à **0,25 CU** avec auto-suspend après **5 minutes**
-d'inactivité (quota gratuit : 100 CU-hours/mois). Chaque requête SQL isolée
-prolonge la fenêtre d'activité d'au moins 5 minutes :
+Neon fonctionne à faible CU avec auto-suspend après quelques minutes
+d'inactivité (paramètres exacts, endpoint et quota : `docs/private/OPERATIONS.md`).
+Chaque requête SQL isolée prolonge la fenêtre d'activité d'au moins 5 minutes :
 
 1. **Middleware sans Postgres** : `proxy.ts` exempte `/ping`, BotID (`x-is-human: false`),
    `/api/cron/*`, `/api/app-version` et `/api/health`, et lit la maintenance via
@@ -665,8 +665,8 @@ ou les sessions cessent d'être révocables.
 
 `getClientIp` (`lib/net/client-ip.ts`) ne lit **jamais** la première entrée de
 `x-forwarded-for` : elle est entièrement contrôlée par le client. Il lit la
-k-ième en partant de la fin, `k = TRUSTED_PROXY_COUNT` (**entier ≥ 1, défaut
-`1`** — Vercel ajoute une seule entrée).
+k-ième en partant de la fin, `k = TRUSTED_PROXY_COUNT`. La valeur correcte
+dépend de la topologie de déploiement : voir `docs/private/OPERATIONS.md`.
 
 - Un proxy de confiance de plus ⇒ `TRUSTED_PROXY_COUNT` +1. Derrière Nginx seul,
   garder `1`. Derrière Cloudflare **puis** Nginx, `2`.
@@ -717,9 +717,8 @@ partagé, considérer les secrets comme exposés et les **faire tourner**.
 
 Les routes `app/api/cron/**` sont **fail-closed** (`lib/security/cron-auth.ts`) :
 un `CRON_SECRET` configuré est la seule autorité ; sans lui, tout environnement
-déployé (`NODE_ENV=production`, `VERCEL*`, `CI`, `STAGING`) refuse. Le bypass
-local exige **deux** conditions : `ALLOW_LOCAL_CRON_BYPASS=true` et un hôte
-loopback (`localhost`, `127.0.0.1`, `::1`). Jamais en production.
+déployé (`NODE_ENV=production`, `VERCEL*`, `CI`, `STAGING`) refuse. Le bypass local exige **deux** conditions (valeurs exactes et topologie :
+`docs/private/OPERATIONS.md`). Jamais en production.
 
 ### 11.5 Dépendances bêta, doublons et overrides
 

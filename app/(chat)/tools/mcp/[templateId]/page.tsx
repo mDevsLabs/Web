@@ -33,7 +33,8 @@ export default async function McpDetailPage({
 }) {
   const [{ templateId }, resolvedSearch] = await Promise.all([
     params,
-    searchParams ?? Promise.resolve({}),
+    searchParams ??
+      Promise.resolve({} as { connected?: string; error?: string }),
   ]);
   const nativePlugin: Record<string, string> = {
     notion: "notion",

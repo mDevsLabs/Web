@@ -17,7 +17,7 @@
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('public."users"') IS NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'users')) IS NULL THEN
     RAISE NOTICE 'users absente : index d''unicité ignorés';
     RETURN;
   END IF;

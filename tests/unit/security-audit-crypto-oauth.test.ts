@@ -25,7 +25,9 @@ describe("Reproduction F-04 — Multipart stream borné (chunked 413)", () => {
     return { getPulls: () => pulled, stream };
   }
 
-  it("support/upload rejette en 413 un multipart chunked > plafond sans tout allouer", { timeout: 15_000 }, async () => {
+  it("support/upload rejette en 413 un multipart chunked > plafond sans tout allouer", {
+    timeout: 15_000,
+  }, async () => {
     vi.doMock("@/lib/site/session-auth", () => ({
       authenticateSession: vi.fn(async () => ({
         identity: { userId: "user-1" },
@@ -33,9 +35,7 @@ describe("Reproduction F-04 — Multipart stream borné (chunked 413)", () => {
       })),
     }));
 
-    const { POST } = await import(
-      "@/app/(chat)/api/site/support/upload/route"
-    );
+    const { POST } = await import("@/app/(chat)/api/site/support/upload/route");
 
     const { getPulls, stream } = oversizedChunkedStream(1024 * 1024, 15);
     const req = new NextRequest("https://mai.example/api/site/support/upload", {
@@ -45,7 +45,7 @@ describe("Reproduction F-04 — Multipart stream borné (chunked 413)", () => {
         "content-type": "multipart/form-data; boundary=----repro",
       },
       method: "POST",
-    } as RequestInit & { duplex: "half" });
+    } as unknown as ConstructorParameters<typeof NextRequest>[1]);
 
     const res = await POST(req);
     expect(res.status).toBe(413);
@@ -65,16 +65,19 @@ describe("Reproduction F-04 — Multipart stream borné (chunked 413)", () => {
     );
 
     const { getPulls, stream } = oversizedChunkedStream(2 * 1024 * 1024, 12);
-    const req = new NextRequest("https://mai.example/api/site/backend/upload-avatar", {
-      body: stream,
-      duplex: "half",
-      headers: {
-        "content-type": "multipart/form-data; boundary=----repro",
-        host: "mai.example",
-        origin: "https://mai.example",
-      },
-      method: "POST",
-    } as RequestInit & { duplex: "half" });
+    const req = new NextRequest(
+      "https://mai.example/api/site/backend/upload-avatar",
+      {
+        body: stream,
+        duplex: "half",
+        headers: {
+          "content-type": "multipart/form-data; boundary=----repro",
+          host: "mai.example",
+          origin: "https://mai.example",
+        },
+        method: "POST",
+      } as unknown as ConstructorParameters<typeof NextRequest>[1]
+    );
 
     const res = await POST(req, {
       params: Promise.resolve({ path: ["upload-avatar"] }),
@@ -98,7 +101,9 @@ describe("Reproduction F-12 — Callback OAuth plugin lié à la session et nonc
     vi.restoreAllMocks();
   });
 
-  it("refuse en 403 un callback initié par A et rejoué dans la session de B", { timeout: 15_000 }, async () => {
+  it("refuse en 403 un callback initié par A et rejoué dans la session de B", {
+    timeout: 15_000,
+  }, async () => {
     vi.doMock("@/lib/auth/require-user", () => ({
       requireUser: vi.fn(async () => ({
         user: { id: "user-B", tier: "free" },
@@ -128,7 +133,9 @@ describe("Reproduction F-12 — Callback OAuth plugin lié à la session et nonc
       "@/app/(chat)/api/user-plugins/[id]/callback/route"
     );
 
-    const url = new URL("https://mai.example/api/user-plugins/plugin-1/callback");
+    const url = new URL(
+      "https://mai.example/api/user-plugins/plugin-1/callback"
+    );
     url.searchParams.set("state", state);
     url.searchParams.set("code", "auth-code-123");
 
@@ -315,15 +322,24 @@ describe("Reproduction F-13 — AAD contextuel sur secrets de plugins", () => {
 
     // Doit être déchiffrable avec le contexte exact (plugin-A, user-1)
     expect(
-      decrypt(cipher, pluginSecretContext({ pluginId: "plugin-A", userId: "user-1" }))
+      decrypt(
+        cipher,
+        pluginSecretContext({ pluginId: "plugin-A", userId: "user-1" })
+      )
     ).toBe("oauth-secret-user-1");
 
     // Doit échouer sous user-2 ou plugin-B
     expect(
-      decrypt(cipher, pluginSecretContext({ pluginId: "plugin-A", userId: "user-2" }))
+      decrypt(
+        cipher,
+        pluginSecretContext({ pluginId: "plugin-A", userId: "user-2" })
+      )
     ).toBe("");
     expect(
-      decrypt(cipher, pluginSecretContext({ pluginId: "plugin-B", userId: "user-1" }))
+      decrypt(
+        cipher,
+        pluginSecretContext({ pluginId: "plugin-B", userId: "user-1" })
+      )
     ).toBe("");
   });
 });
@@ -348,8 +364,11 @@ describe("Reproduction F-14 — Migration auto contexte global -> contextuel", (
       integrationSecretContext,
     } = await import("@/lib/mcp/encryption");
 
-    const globalCipher = encrypt("legacy-access-token", DEFAULT_ENCRYPTION_CONTEXT);
-    const persistedUpdates: Array<Record<string, unknown>> = [];
+    const globalCipher = encrypt(
+      "legacy-access-token",
+      DEFAULT_ENCRYPTION_CONTEXT
+    );
+    const persistedUpdates: Record<string, unknown>[] = [];
 
     vi.doMock("@/lib/db/queries", () => ({
       getDb: async () => ({

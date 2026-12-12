@@ -71,10 +71,10 @@ export const OFFICIAL_APPS: AppDownload[] = [
   },
   {
     description:
-      "Atelier de développement natif combinant agent IA autonome, éditeur Monaco, terminaux PTY intégrés, gestion Git et support MCP.",
+      "Atelier de développement natif combinant agent IA autonome, diff multi-fichiers, terminaux PTY intégrés, gestion Git et support MCP/LSP avec connexion mAI unique.",
     iconKey: "code-2",
     id: "coder",
-    name: "mAI Coder",
+    name: "mAI Code",
     platforms: [
       {
         device: "apple",
@@ -93,7 +93,7 @@ export const OFFICIAL_APPS: AppDownload[] = [
       },
     ],
     releaseUrl: WEB_RELEASE_URL,
-    tagline: "L'IDE IA autonome pour macOS, Windows et Linux.",
+    tagline: "L'agent de code et terminal natif pour macOS, Windows et Linux.",
   },
   {
     description:

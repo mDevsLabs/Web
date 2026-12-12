@@ -103,7 +103,7 @@ self.addEventListener("fetch", (event) => {
           return cached;
         }
         return fetch(request).then((response) => {
-          if (response && response.ok && response.type === "basic") {
+          if (response?.ok && response.type === "basic") {
             const copy = response.clone();
             caches
               .open(STATIC_CACHE)
@@ -188,7 +188,10 @@ self.addEventListener("notificationclick", (event) => {
       .matchAll({ includeUncontrolled: true, type: "window" })
       .then((windowClients) => {
         for (const client of windowClients) {
-          if (client.url.startsWith(self.location.origin) && "focus" in client) {
+          if (
+            client.url.startsWith(self.location.origin) &&
+            "focus" in client
+          ) {
             if ("navigate" in client) {
               client.navigate(targetUrl).catch(() => undefined);
             }

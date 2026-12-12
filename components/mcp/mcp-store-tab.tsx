@@ -190,15 +190,15 @@ export function McpStoreTab({
                       <ZapIcon className="size-3.5" />
                       {installed.isEnabled ? "Désactiver" : "Activer"}
                     </>
-                  ) : !availability.supported ? (
-                    <>
-                      <LockIcon className="size-3.5" />
-                      {availability.badgeLabel}
-                    </>
-                  ) : (
+                  ) : availability.supported ? (
                     <>
                       <PlusIcon className="size-3.5" />
                       Connecter en 1 clic
+                    </>
+                  ) : (
+                    <>
+                      <LockIcon className="size-3.5" />
+                      {availability.badgeLabel}
                     </>
                   )}
                 </Button>

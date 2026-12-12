@@ -97,7 +97,7 @@ type ProfilPublic = {
   league: LeagueId;
   niveau: number;
   quizzesPassedCount: number;
-  schoolYear?: string | null;
+  schoolYear?: SchoolYear | null;
   streakBest: number;
   streakCount: number;
   userId: string;

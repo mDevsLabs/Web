@@ -64,6 +64,7 @@ function loadIsolated(file: string, stubs: Record<string, unknown> = {}) {
             "rateLimitBucketCount",
             "resetRateLimitBucketsForTests",
             "purgeExpiredRateBuckets",
+            "resolveTrustedProxyCount",
             "randomIntInclusive",
             "generateNumericCode",
             "clientIp",
@@ -80,6 +81,7 @@ function loadIsolated(file: string, stubs: Record<string, unknown> = {}) {
                 "MAX_RATE_LIMIT_BUCKETS",
                 "RATE_LIMIT_SWEEP_INTERVAL_MS",
                 "lastRateLimitSweepAt",
+                "DEFAULT_TRUSTED_PROXY_COUNT",
                 "IPV4_RE",
                 "IPV6_RE",
               ].includes(declaration.id.name)

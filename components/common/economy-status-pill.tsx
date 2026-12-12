@@ -46,11 +46,11 @@ export function EconomyStatusPill({
     >
       <GaugeIcon aria-hidden="true" className="size-3.5 shrink-0" />
       <span className={compact ? "hidden sm:inline" : "inline"}>{label}</span>
-      {!compact ? (
+      {compact ? null : (
         <span className="hidden lg:inline text-warning/90">
           — animations et actualisations réduites
         </span>
-      ) : null}
+      )}
     </Link>
   );
 }

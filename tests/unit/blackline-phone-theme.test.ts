@@ -54,8 +54,14 @@ describe("Téléphone OWL-OS : thème clair, icônes noires et intégration @mde
   });
 
   it("isole le thème clair @mdevs/ui et la police Inter dans la feuille différée du téléphone", () => {
-    const phoneCssPath = path.join(ROOT, "components/blackline/blackline-phone.css");
-    const criticalCssPath = path.join(ROOT, "components/blackline/blackline.css");
+    const phoneCssPath = path.join(
+      ROOT,
+      "components/blackline/blackline-phone.css"
+    );
+    const criticalCssPath = path.join(
+      ROOT,
+      "components/blackline/blackline.css"
+    );
     expect(fs.existsSync(phoneCssPath)).toBe(true);
     const phoneCss = fs.readFileSync(phoneCssPath, "utf8");
     const criticalCss = fs.readFileSync(criticalCssPath, "utf8");

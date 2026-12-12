@@ -329,7 +329,9 @@ export function McpServerModal({
                 <option value="http">Distant HTTP (supporté)</option>
                 <option value="sse">Distant SSE (supporté)</option>
                 <option value="websocket">WebSocket (non supporté)</option>
-                <option value="stdio">Local Stdio (désactivé par défaut)</option>
+                <option value="stdio">
+                  Local Stdio (désactivé par défaut)
+                </option>
               </select>
               {formTransport === "websocket" ? (
                 <p className="text-[11px] text-destructive" role="status">

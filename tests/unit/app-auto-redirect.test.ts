@@ -18,14 +18,14 @@ describe("resolveTargetApp", () => {
     vi.unstubAllGlobals();
   });
 
-  it("identifie coder à partir du paramètre ?app=coder", () => {
+  it("identifie code à partir du paramètre ?app=coder", () => {
     window.location.search = "?app=coder";
-    expect(resolveTargetApp()).toBe("coder");
+    expect(resolveTargetApp()).toBe("code");
   });
 
-  it("identifie coder à partir de l'alias ?app=code", () => {
+  it("identifie code à partir de ?app=code", () => {
     window.location.search = "?app=code";
-    expect(resolveTargetApp()).toBe("coder");
+    expect(resolveTargetApp()).toBe("code");
   });
 
   it("identifie vibe à partir du paramètre ?app=vibe", () => {
@@ -43,8 +43,8 @@ describe("resolveTargetApp", () => {
 
   it("identifie la cible à partir de window.maiDesktop.targetApp", () => {
     window.location.search = "";
-    (window as any).maiDesktop = { targetApp: "coder" };
-    expect(resolveTargetApp()).toBe("coder");
+    (window as any).maiDesktop = { targetApp: "code" };
+    expect(resolveTargetApp()).toBe("code");
 
     (window as any).maiDesktop = { targetApp: "vibe" };
     expect(resolveTargetApp()).toBe("vibe");

@@ -47,12 +47,8 @@ export function CodeDiffView({
             Comparaison ({language || "code"})
           </span>
           <div className="flex items-center gap-2">
-            <span className="font-medium text-success">
-              +{additions}
-            </span>
-            <span className="font-medium text-destructive">
-              -{deletions}
-            </span>
+            <span className="font-medium text-success">+{additions}</span>
+            <span className="font-medium text-destructive">-{deletions}</span>
           </div>
         </div>
         <div className="flex items-center rounded-md border border-border/50 bg-background p-0.5">

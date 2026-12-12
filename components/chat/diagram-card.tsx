@@ -102,6 +102,8 @@ export function sanitizeSvg(svg: string): string {
   return DOMPurify.sanitize(svg, {
     FORBID_ATTR: [
       "style",
+      "class",
+      "id",
       "onerror",
       "onload",
       "onclick",
@@ -117,6 +119,14 @@ export function sanitizeSvg(svg: string): string {
       "embed",
       "form",
       "a",
+      // Animation SVG et références externes : `animate`/`set` permettaient de
+      // faire varier un attribut (href, display) après la purification, et
+      // `image`/`use` de charger ou référencer une ressource distante. Mermaid
+      // et Kroki n'en ont pas besoin.
+      "animate",
+      "set",
+      "image",
+      "use",
     ],
     USE_PROFILES: { svg: true },
   });

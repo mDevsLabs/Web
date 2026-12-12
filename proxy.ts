@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { API_ERROR_STATUS } from "./lib/api/error-codes";
 import { DEFAULT_MESSAGES_FR } from "./lib/api/error-messages";
 import { isLiveSessionToken } from "./lib/auth/token-liveness";
+import { isSignedSessionToken } from "./lib/auth/token-signature";
 import { estChatPublic } from "./lib/chat/public-share-policy";
 import {
   MAI_MAINTENANCE_BYPASS_COOKIE,
@@ -62,7 +63,13 @@ export async function proxy(request: NextRequest) {
     return response;
   };
 
-  if (pathname.startsWith("/ping")) {
+  // Correspondance EXACTE (ou slash final) : `startsWith("/ping")` exemptait
+  // aussi `/ping-pong-admin` et toute route future dont le nom commence par
+  // « ping ». Le middleware ne doit jamais s'ouvrir par préfixe approximatif.
+  const estSousChemin = (path: string, prefix: string) =>
+    path === prefix || path.startsWith(`${prefix}/`);
+
+  if (pathname === "/ping" || pathname === "/ping/") {
     return withCsp(new Response("pong", { status: 200 }));
   }
 
@@ -184,7 +191,10 @@ export async function proxy(request: NextRequest) {
   // arrive souvent après une redirection ou une expiration de session, et il ne
   // contient aucune donnée de l'utilisateur. La lui refuser produirait des
   // rapports muets, donc un mode d'observation qui n'observe rien.
-  if (pathname.startsWith("/api/security/csp-report")) {
+  if (
+    pathname === "/api/security/csp-report" ||
+    pathname === "/api/security/csp-report/"
+  ) {
     return continueWithCsp();
   }
 
@@ -201,8 +211,10 @@ export async function proxy(request: NextRequest) {
   }
 
   // Routes publiques autorisées
+  // Exact ou sous-chemin réel : `/login` et `/login/verify` oui,
+  // `/login-admin` non.
   const isAuthRoute =
-    pathname.startsWith("/login") || pathname.startsWith("/register");
+    estSousChemin(pathname, "/login") || estSousChemin(pathname, "/register");
 
   // Bypass limité aux assets réellement statiques, identifiés par leur
   // RÉPERTOIRE de publication — jamais par l'extension du chemin. L'ancienne
@@ -224,7 +236,11 @@ export async function proxy(request: NextRequest) {
   // session. Le traiter comme absent rend /login accessible et fait répondre
   // 401 les API, au lieu de laisser entrer dans une application où plus rien
   // ne fonctionne et d'où l'on ne peut pas sortir.
-  const token = isLiveSessionToken(rawToken) ? rawToken : null;
+  // Double contrôle : structure + expiration, PUIS signature HS256. Un jeton
+  // forgé avec un `exp` futur était accepté par le seul contrôle structurel.
+  const liveToken = isLiveSessionToken(rawToken) ? rawToken : null;
+  const token =
+    liveToken && (await isSignedSessionToken(liveToken)) ? liveToken : null;
   const isApiRoute = pathname.startsWith("/api/");
 
   // 1. Utilisateur non authentifié tentant d'accéder à une route privée

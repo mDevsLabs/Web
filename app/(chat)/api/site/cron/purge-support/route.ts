@@ -147,11 +147,7 @@ export async function GET(req: NextRequest) {
     req.headers.get("authorization") || req.headers.get("x-cron-secret") || "";
   const provided = authHeader.replace(/^Bearer\s+/i, "").trim();
 
-  if (
-    !cronSecret ||
-    !provided ||
-    !timingSafeCompare(provided, cronSecret)
-  ) {
+  if (!cronSecret || !provided || !timingSafeCompare(provided, cronSecret)) {
     return NextResponse.json(
       { error: "Non autorisé.", success: false },
       { status: 401 }

@@ -600,35 +600,38 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
                         )}
                       </div>
 
-                    {/* Infos */}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-sm font-bold text-white truncate">
-                          {u.display_name || u.username}
-                        </span>
-                        <VerifiedBadge
-                          isVerified={u.is_verified}
-                          size="xs"
-                          tier={(u as any).tier}
-                        />
-                      </div>
-                      <div className="text-xs text-zinc-500">@{u.username}</div>
-                      {u.bio && (
-                        <div className="text-xs text-zinc-400 mt-0.5 truncate">
-                          {u.bio}
+                      {/* Infos */}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-sm font-bold text-white truncate">
+                            {u.display_name || u.username}
+                          </span>
+                          <VerifiedBadge
+                            isVerified={u.is_verified}
+                            size="xs"
+                            tier={(u as any).tier}
+                          />
                         </div>
-                      )}
-                      {/* `followers_count` est optionnel : le test de type couvre null ET undefined, ce que `!== null` ne faisait pas. */}
-                      {typeof u.followers_count === "number" &&
-                        u.followers_count > 0 && (
-                          <div className="text-[11px] text-zinc-600 mt-0.5 font-mono">
-                            {u.followers_count.toLocaleString("fr-FR")} abonnés
+                        <div className="text-xs text-zinc-500">
+                          @{u.username}
+                        </div>
+                        {u.bio && (
+                          <div className="text-xs text-zinc-400 mt-0.5 truncate">
+                            {u.bio}
                           </div>
                         )}
-                    </div>
+                        {/* `followers_count` est optionnel : le test de type couvre null ET undefined, ce que `!== null` ne faisait pas. */}
+                        {typeof u.followers_count === "number" &&
+                          u.followers_count > 0 && (
+                            <div className="text-[11px] text-zinc-600 mt-0.5 font-mono">
+                              {u.followers_count.toLocaleString("fr-FR")}{" "}
+                              abonnés
+                            </div>
+                          )}
+                      </div>
 
-                    <ChevronRight className="w-4 h-4 text-zinc-700 flex-shrink-0" />
-                  </button>
+                      <ChevronRight className="w-4 h-4 text-zinc-700 flex-shrink-0" />
+                    </button>
                   );
                 })
               )}

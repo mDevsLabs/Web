@@ -6,9 +6,9 @@
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('public.openrouter_models') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'openrouter_models')) IS NOT NULL THEN
     -- 1. mAI-2.5-Opal (Flagship)
-    INSERT INTO public.openrouter_models (
+    INSERT INTO openrouter_models (
       id,
       provider,
       name,
@@ -64,7 +64,7 @@ BEGIN
       fournisseur = 'openrouter';
 
     -- 2. mAI-2.5-Apex (Rigueur & Performance)
-    INSERT INTO public.openrouter_models (
+    INSERT INTO openrouter_models (
       id,
       provider,
       name,
@@ -120,7 +120,7 @@ BEGIN
       fournisseur = 'openrouter';
 
     -- 3. mAI-2.5-Omni (Polyvalence quotidienne)
-    INSERT INTO public.openrouter_models (
+    INSERT INTO openrouter_models (
       id,
       provider,
       name,

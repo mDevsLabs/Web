@@ -88,14 +88,16 @@ describe("S-12 — Chiffrement TOTP, hachage des backup codes et purge des secre
     process.env.MCP_ENCRYPTION_KEY =
       "cle-maitresse-totp-test-minimum-32-octets!!";
 
-    let storedRow: {
+    type StoredTotpRow = {
       backupCodes: string[];
       createdAt: Date;
       secret: string;
       userId: string;
       verified: boolean;
       verifiedAt: Date | null;
-    } | null = null;
+    };
+    let storedRow: StoredTotpRow | null = null;
+    const readStoredRow = (): StoredTotpRow | null => storedRow;
 
     vi.resetModules();
     vi.doMock("@/lib/db/queries/connection", () => ({
@@ -153,11 +155,11 @@ describe("S-12 — Chiffrement TOTP, hachage des backup codes et purge des secre
         userId: "user-bob",
       })
     ).toBe(true);
-    expect(storedRow?.verified).toBe(true);
+    expect(readStoredRow()?.verified).toBe(true);
 
     // Un ciphertext copié sur un autre userId doit échouer au déchiffrement (AAD).
     expect(
-      totpModule.decryptTotpSecret(storedRow!.secret, "user-attaquant")
+      totpModule.decryptTotpSecret(readStoredRow()!.secret, "user-attaquant")
     ).toBeNull();
 
     // Un backup code fonctionne une fois, puis est consommé.
@@ -185,7 +187,7 @@ describe("S-12 — Chiffrement TOTP, hachage des backup codes et purge des secre
     expect(fnStart).toBeGreaterThan(-1);
     const fnEnd = source.indexOf("\nexport ", fnStart + 10);
     const body = source.slice(fnStart, fnEnd === -1 ? undefined : fnEnd);
-    expect(body).not.toContain("VALUES (${token}");
+    expect(body).not.toContain("VALUES ($" + "{token}");
     expect(body).not.toContain("args: [token]");
     expect(body).toContain("blacklistSessionToken");
   });

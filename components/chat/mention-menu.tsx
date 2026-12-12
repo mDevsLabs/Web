@@ -839,9 +839,7 @@ export function MentionMenu({
               <span
                 className={cn(
                   "text-[10px] normal-case",
-                  supportsTools
-                    ? "text-primary"
-                    : "font-medium text-warning"
+                  supportsTools ? "text-primary" : "font-medium text-warning"
                 )}
               >
                 {supportsTools

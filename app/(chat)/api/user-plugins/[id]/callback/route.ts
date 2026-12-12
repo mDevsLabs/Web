@@ -46,10 +46,7 @@ function fail(request: NextRequest, pluginId: string, message: string) {
   return response;
 }
 
-function rejectForbidden(
-  request: NextRequest,
-  message: string
-): NextResponse {
+function rejectForbidden(request: NextRequest, message: string): NextResponse {
   const response = NextResponse.json(
     {
       code: "access_denied",
@@ -87,7 +84,9 @@ export async function GET(
   const state = request.nextUrl.searchParams.get("state");
   const code = request.nextUrl.searchParams.get("code");
   const providerError = request.nextUrl.searchParams.get("error");
-  const rawNonceCookie = request.cookies.get(stateCookieName(PROVIDER_KEY))?.value;
+  const rawNonceCookie = request.cookies.get(
+    stateCookieName(PROVIDER_KEY)
+  )?.value;
   const nonce = openNonceCookie(rawNonceCookie, {
     pluginId: id,
     provider: PROVIDER_KEY,

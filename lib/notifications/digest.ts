@@ -177,11 +177,11 @@ export async function sendPendingEmailDigests(options?: {
     `;
 
     try {
-      await doSend({
-        html,
-        subject: `mAI — ${uniqueItems.length} nouvelle${uniqueItems.length > 1 ? "s" : ""} notification${uniqueItems.length > 1 ? "s" : ""}`,
-        to: email,
-      });
+      await doSend(
+        email,
+        `mAI — ${uniqueItems.length} nouvelle${uniqueItems.length > 1 ? "s" : ""} notification${uniqueItems.length > 1 ? "s" : ""}`,
+        html
+      );
       await db
         .update(userNotificationPrefs)
         .set({ lastDigestSentAt: now })

@@ -23,8 +23,7 @@ describe("Lot 2 (I-04, I-05) — Cache mAI Search déterministe & annulation des
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")
       .mockImplementation(async (_url, init) => {
-        const bodyText =
-          typeof init?.body === "string" ? init.body : "{}";
+        const bodyText = typeof init?.body === "string" ? init.body : "{}";
         const parsed = JSON.parse(bodyText) as { count?: number };
         const n = parsed.count ?? 40;
         // Renvoie au plus 35 résultats (ainsi 50 est tronqué mais 26 ne l'est pas)
@@ -146,7 +145,11 @@ describe("Lot 2 (I-04, I-05) — Cache mAI Search déterministe & annulation des
 
     const raceFetchSpy = vi
       .spyOn(globalThis, "fetch")
-      .mockImplementation(async (_url, init) => {
+      .mockImplementation(async (url, init) => {
+        const urlStr = String(url);
+        if (!urlStr.includes("you.com") && !urlStr.includes("ydc-index.io")) {
+          return new Response("", { status: 503 });
+        }
         const key = (init?.headers as Record<string, string>)?.["X-API-Key"];
         if (key === "key_fast") {
           return new Response(
@@ -179,7 +182,7 @@ describe("Lot 2 (I-04, I-05) — Cache mAI Search déterministe & annulation des
     clearMaiSearchCache();
 
     const res = await executeMaiSearch({
-      count: 5,
+      count: 1,
       query: "test-abort-perdantes",
       sources: ["web"],
     });

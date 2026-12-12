@@ -17,7 +17,7 @@
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('public."mprojects_api_keys"') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'mprojects_api_keys')) IS NOT NULL THEN
     ALTER TABLE "mprojects_api_keys" ADD COLUMN IF NOT EXISTS "key_prefix" text;
     ALTER TABLE "mprojects_api_keys" ADD COLUMN IF NOT EXISTS "key_last4" text;
     CREATE INDEX IF NOT EXISTS "mprojects_api_keys_key_prefix_idx" ON "mprojects_api_keys" ("key_prefix");

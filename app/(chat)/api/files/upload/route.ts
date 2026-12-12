@@ -9,6 +9,7 @@ import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { reserveCloudUploadQuota } from "@/lib/db/queries/storage";
 import { decideCloudUpload } from "@/lib/storage/cloud-upload-policy";
+import { extensionForMimeType } from "@/lib/vibe/server/api/backend/upload-policy";
 
 const ALLOWED_UPLOAD_TYPES = [
   "image/jpeg",
@@ -179,10 +180,14 @@ export async function POST(request: Request) {
       });
     }
 
-    const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, "_");
     // Namespace par utilisateur + suffixe unique : deux utilisateurs ne peuvent
-    // pas s'écraser mutuellement les fichiers sur le blob privé.
-    const blobKey = `uploads/${session.user.id}/${nanoid()}-${safeName}`;
+    // pas s'écraser mutuellement les fichiers sur le blob privé. L'extension
+    // vient EXCLUSIVEMENT du type binaire validé : conserver le nom fourni par
+    // le client laissait déposer `charge.js` ou `page.shtml`, servi tel quel
+    // depuis l'origine Blob.
+    const blobKey = `uploads/${session.user.id}/${nanoid()}.${extensionForMimeType(
+      decision.contentType
+    )}`;
 
     // La réservation porte la condition de borne dans l'UPDATE : deux envois
     // concurrents ne peuvent pas tous deux franchir le quota. Elle est libérée
@@ -203,6 +208,11 @@ export async function POST(request: Request) {
     try {
       const data = await put(blobKey, fileBuffer, {
         access: "private",
+        // Le type est forcé par le sniffing binaire, jamais déduit du nom ni du
+        // Content-Type déclaré par le client. `contentDisposition` n'est pas
+        // accepté par PutCommandOptions dans @vercel/blob 2.x : l'objet reste
+        // privé et son extension ne peut plus être active (voir `blobKey`).
+        contentType: decision.contentType,
       });
       uploadedUrl = data.url;
       const validUntil = Date.now() + 10 * 60 * 1000;

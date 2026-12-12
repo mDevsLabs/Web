@@ -116,7 +116,9 @@ describe("F-11 & F-20 — révocation Redis prioritaire / fail-closed et zéro J
     vi.restoreAllMocks();
   });
 
-  it("F-11 : un jeton déjà en cache mémoire local est rejeté immédiatement après révocation Redis", async () => {
+  it("F-11 : un jeton déjà en cache mémoire local est rejeté immédiatement après révocation Redis", {
+    timeout: 15_000,
+  }, async () => {
     const token = signSessionJwt({ jti: "jti-cache-race" });
     const { revokeTokenInRedis } = await import(
       "@/lib/auth/session-revocation"

@@ -3,20 +3,20 @@
 
 --> statement-breakpoint
 DO $$ BEGIN
-  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name='users') THEN
-    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='users' AND column_name='default_image_model') THEN
+  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name='users') THEN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='users' AND column_name='default_image_model') THEN
       ALTER TABLE "users" ADD COLUMN "default_image_model" text DEFAULT 'black-forest-labs/flux-schnell';
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='users' AND column_name='default_image_size') THEN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='users' AND column_name='default_image_size') THEN
       ALTER TABLE "users" ADD COLUMN "default_image_size" varchar(20) DEFAULT '1024x1024';
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='users' AND column_name='default_audio_model') THEN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='users' AND column_name='default_audio_model') THEN
       ALTER TABLE "users" ADD COLUMN "default_audio_model" text DEFAULT 'deepgram/flux-tts:free';
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='users' AND column_name='default_audio_voice') THEN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='users' AND column_name='default_audio_voice') THEN
       ALTER TABLE "users" ADD COLUMN "default_audio_voice" varchar(50) DEFAULT 'flux-alexis-en';
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='users' AND column_name='default_audio_speed') THEN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='users' AND column_name='default_audio_speed') THEN
       ALTER TABLE "users" ADD COLUMN "default_audio_speed" double precision DEFAULT 1.0;
     END IF;
   END IF;

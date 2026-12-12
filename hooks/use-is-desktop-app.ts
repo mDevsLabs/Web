@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 
 export interface MaiDesktopBridge {
   applyWebUpdate?: () => Promise<{ error?: string; success: boolean }>;
-  getCoderStatus?: () => Promise<{
+  getCodeStatus?: () => Promise<{
     installed?: boolean;
     running?: boolean;
     activeWorkspace?: string | null;
@@ -16,8 +16,11 @@ export interface MaiDesktopBridge {
     appUpdate?: { version?: string } | null;
     webPending?: boolean;
   }>;
-  hasCoder?: boolean;
+  hasCode?: boolean;
   isElectron?: boolean;
+  launchMaiCode?: (opts?: {
+    workspacePath?: string;
+  }) => Promise<{ success: boolean; error?: string }>;
   onUpdateAvailable?: (
     callback: (payload?: { version?: string } | null) => void
   ) => () => void;
@@ -26,9 +29,6 @@ export interface MaiDesktopBridge {
   ) => () => void;
   openAbout?: () => Promise<void>;
   openCli?: () => Promise<{ success: boolean; error?: string }>;
-  openCoder?: (opts?: {
-    workspacePath?: string;
-  }) => Promise<{ success: boolean; error?: string }>;
   platform?: string;
   quit?: () => void;
   retryConnection?: () => Promise<{ success: boolean }>;
@@ -50,16 +50,17 @@ export function useIsDesktopApp(): {
   isChecking: boolean;
   platform?: string;
   version?: string;
-  hasCoder: boolean;
-  openCoder: (opts?: {
+  hasCode: boolean;
+  launchMaiCode: (opts?: {
     workspacePath?: string;
   }) => Promise<{ success: boolean; error?: string }>;
+  openCli: () => Promise<{ success: boolean; error?: string }>;
 } {
   const [isDesktop, setIsDesktop] = useState<boolean>(false);
   const [isChecking, setIsChecking] = useState<boolean>(true);
   const [platform, setPlatform] = useState<string | undefined>(undefined);
   const [version, setVersion] = useState<string | undefined>(undefined);
-  const [hasCoder, setHasCoder] = useState<boolean>(false);
+  const [hasCode, setHasCode] = useState<boolean>(false);
 
   useEffect(() => {
     let active = true;
@@ -70,13 +71,13 @@ export function useIsDesktopApp(): {
       setIsDesktop(detected);
       setPlatform(desktop?.platform);
       setVersion(desktop?.version);
-      setHasCoder(Boolean(desktop?.hasCoder || shell));
-      if (desktop?.getCoderStatus) {
-        void desktop
-          .getCoderStatus()
+      setHasCode(Boolean(desktop?.hasCode || shell));
+      const readStatus = desktop?.getCodeStatus;
+      if (readStatus) {
+        void readStatus()
           .then((status) => {
             if (active && typeof status.installed === "boolean")
-              setHasCoder(status.installed);
+              setHasCode(status.installed);
           })
           .catch(() => {});
       }
@@ -87,29 +88,55 @@ export function useIsDesktopApp(): {
     };
   }, []);
 
-  const openCoder = useCallback(async (opts?: { workspacePath?: string }) => {
+  const launchMaiCode = useCallback(
+    async (opts?: { workspacePath?: string }) => {
+      try {
+        const launcher =
+          typeof window === "undefined"
+            ? undefined
+            : window.maiDesktop?.launchMaiCode;
+        if (launcher) {
+          return await launcher(opts);
+        }
+        return {
+          error: "Environnement de bureau non disponible",
+          success: false,
+        };
+      } catch {
+        return {
+          error:
+            "Le lancement de mAI Code a échoué. Réessayez depuis l’application de bureau.",
+          success: false,
+        };
+      }
+    },
+    []
+  );
+
+  const openCli = useCallback(async () => {
     try {
-      if (typeof window !== "undefined" && window.maiDesktop?.openCoder) {
-        return await window.maiDesktop.openCoder(opts);
+      if (typeof window !== "undefined" && window.maiDesktop?.openCli) {
+        return await window.maiDesktop.openCli();
       }
       return {
-        error: "Environnement de bureau non disponible",
+        error:
+          "Le terminal mAI CLI nécessite l’application de bureau mAI Desktop.",
         success: false,
       };
     } catch {
       return {
-        error:
-          "Le lancement de Coder a échoué. Réessayez depuis l’application de bureau.",
+        error: "Le lancement de mAI CLI a échoué.",
         success: false,
       };
     }
   }, []);
 
   return {
-    hasCoder,
+    hasCode,
     isChecking,
     isDesktop,
-    openCoder,
+    launchMaiCode,
+    openCli,
     platform,
     version,
   };

@@ -28,6 +28,7 @@ export const AGENT_TOOL_TIMEOUT_MS = TECHNICAL_TIMEOUTS_MS.toolExecution;
 export const AGENT_BUDGET_DEFAULT: AgentExecutionBudget = {
   maxDurationMs: TECHNICAL_TIMEOUTS_MS.invocation,
   maxRetries: 2,
+  maxRunTokens: 3_000_000,
   maxSteps: 12,
   maxToolCalls: 24,
   productLimitMs: null,
@@ -38,6 +39,7 @@ export const AGENT_BUDGET_DEFAULT: AgentExecutionBudget = {
 export const AGENT_BUDGET_RESTRICTED: AgentExecutionBudget = {
   maxDurationMs: 30_000,
   maxRetries: 1,
+  maxRunTokens: 100_000,
   maxSteps: 3,
   maxToolCalls: 4,
   productLimitMs: null,
@@ -50,9 +52,11 @@ export function resolveAgentExecutionBudget(params: {
   if (rank === 0) {
     return { ...AGENT_BUDGET_RESTRICTED };
   }
+  const limit = tierRunLimit(params.tier);
   return {
     ...AGENT_BUDGET_DEFAULT,
-    productLimitMs: tierRunLimit(params.tier).limitMs,
+    maxRunTokens: limit.limitTokens,
+    productLimitMs: limit.limitMs,
   };
 }
 

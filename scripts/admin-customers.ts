@@ -12,9 +12,7 @@ import {
 
 async function syncRedisAccountStateFromCli(
   userId: string | number,
-  state:
-    | { blocked: boolean; tokenVersion: number }
-    | { missing: true },
+  state: { blocked: boolean; tokenVersion: number } | { missing: true },
   revokeUser = false
 ) {
   if (!process.env.REDIS_URL?.trim()) return;

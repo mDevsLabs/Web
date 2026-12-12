@@ -151,10 +151,7 @@ export function extractMcpSecretKeys(
  * rester modifiable dans l'interface.
  */
 export function redactArgument(argument: string): string {
-  const maskedRef = argument.replace(
-    /\$\{secret:arg:[A-Za-z0-9_-]+\}/g,
-    "***"
-  );
+  const maskedRef = argument.replace(/\$\{secret:arg:[A-Za-z0-9_-]+\}/g, "***");
   if (maskedRef !== argument) {
     return maskedRef;
   }

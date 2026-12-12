@@ -37,8 +37,16 @@ import { cn } from "@/lib/utils";
  */
 const safeUrlTransform: UrlTransform = (url) => {
   const valeur = String(url ?? "").trim();
-  if (valeur.startsWith("/") || valeur.startsWith("#")) {
+  // Antislash normalisé en `/` par le navigateur, et `//hôte` déjà absolu :
+  // les deux doivent être refusés comme adresses internes.
+  if (valeur.includes("\\")) {
+    return null;
+  }
+  if (valeur.startsWith("#")) {
     return valeur;
+  }
+  if (valeur.startsWith("/")) {
+    return valeur.startsWith("//") ? null : valeur;
   }
   try {
     const analysee = new URL(valeur);

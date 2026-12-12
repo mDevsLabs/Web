@@ -132,7 +132,7 @@ describe("Validation d'origine et allowlist mAI Desktop", () => {
   });
 });
 
-describe("IPC desktop:open-coder et séparation de trustedSender", () => {
+describe("IPC desktop:launch-mai-code et séparation de trustedSender", () => {
   it("refuse les origines HTTP / hors allowlist et n'appelle jamais cookies.get({})", async () => {
     tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "mai-desktop-main-"));
     const prefsFile = path.join(tempDir, "preferences.json");
@@ -146,7 +146,7 @@ describe("IPC desktop:open-coder et séparation de trustedSender", () => {
     const cookiesGet = vi.fn(
       async () => [] as Array<{ name: string; value: string }>
     );
-    const launchCoder = vi.fn(async () => ({ success: true }));
+    const launchCode = vi.fn(async () => ({ success: true }));
     const windows: any[] = [];
 
     class MockBrowserWindow {
@@ -226,14 +226,15 @@ describe("IPC desktop:open-coder et séparation de trustedSender", () => {
       };
       return { ...electronMock, default: electronMock };
     });
-    vi.doMock("../../apps/desktop/src/coder-launcher", () => ({
-      coderVersionError: () => null,
-      launchCoder,
-      readEmbeddedCoderVersion: () => ({ version: "0.9.7" }),
-      resolveCoderExecutable: () => "/tmp/coder",
+    vi.doMock("../../apps/desktop/src/code-launcher", () => ({
+      codeVersionError: () => null,
+      launchCode,
+      readEmbeddedCodeVersion: () => ({ version: "0.9.7" }),
+      resolveCodeExecutable: () => "/tmp/code",
     }));
     vi.doMock("../../apps/desktop/src/cli-window", () => ({
       openCliWindow: vi.fn(async () => ({ success: true })),
+      registerCliSessionTokenProvider: vi.fn(),
     }));
     vi.doMock("../../apps/desktop/src/about-window", () => ({
       openAboutWindow: vi.fn(),
@@ -262,12 +263,12 @@ describe("IPC desktop:open-coder et séparation de trustedSender", () => {
     };
     expect(sanitizedPrefs.appUrl).toBe(OFFICIAL_APP_ORIGIN);
 
-    const openCoder = handlers.get("desktop:open-coder")!;
-    expect(openCoder).toBeTypeOf("function");
+    const launchMaiCodeHandler = handlers.get("desktop:launch-mai-code")!;
+    expect(launchMaiCodeHandler).toBeTypeOf("function");
 
     // 1. Rejette une frame HTTP même sur le même host.
     mainWin.webContents.mainFrame.url = "http://mai-officiel.vercel.app";
-    const httpAttempt = await openCoder({
+    const httpAttempt = await launchMaiCodeHandler({
       sender: mainWin.webContents,
       senderFrame: mainWin.webContents.mainFrame,
     });
@@ -276,7 +277,7 @@ describe("IPC desktop:open-coder et séparation de trustedSender", () => {
 
     // 2. Rejette un domaine hors allowlist.
     mainWin.webContents.mainFrame.url = "https://attacker.example.com";
-    const evilAttempt = await openCoder({
+    const evilAttempt = await launchMaiCodeHandler({
       sender: mainWin.webContents,
       senderFrame: mainWin.webContents.mainFrame,
     });
@@ -285,7 +286,7 @@ describe("IPC desktop:open-coder et séparation de trustedSender", () => {
 
     // 3. Sur origine de confiance sans cookie local, n'effectue jamais de repli cookies.get({}).
     mainWin.webContents.mainFrame.url = OFFICIAL_APP_ORIGIN;
-    const missingCookie = await openCoder({
+    const missingCookie = await launchMaiCodeHandler({
       sender: mainWin.webContents,
       senderFrame: mainWin.webContents.mainFrame,
     });
@@ -294,13 +295,13 @@ describe("IPC desktop:open-coder et séparation de trustedSender", () => {
     expect(cookiesGet).toHaveBeenCalledWith({ url: OFFICIAL_APP_ORIGIN });
     expect(cookiesGet).not.toHaveBeenCalledWith({});
 
-    // 4. Avec cookie valide sur l'origine de confiance, transmet le jeton à Coder sans cookies.get({}).
+    // 4. Avec cookie valide sur l'origine de confiance, transmet le jeton à mAI Code sans cookies.get({}).
     cookiesGet.mockClear();
     const jwt = createJwt();
     cookiesGet.mockResolvedValueOnce([
       { name: "mai_session_token", value: jwt },
     ]);
-    const okAttempt = await openCoder(
+    const okAttempt = await launchMaiCodeHandler(
       {
         sender: mainWin.webContents,
         senderFrame: mainWin.webContents.mainFrame,
@@ -311,7 +312,7 @@ describe("IPC desktop:open-coder et séparation de trustedSender", () => {
     expect(cookiesGet).toHaveBeenCalledTimes(1);
     expect(cookiesGet).toHaveBeenCalledWith({ url: OFFICIAL_APP_ORIGIN });
     expect(cookiesGet).not.toHaveBeenCalledWith({});
-    expect(launchCoder).toHaveBeenCalledWith({
+    expect(launchCode).toHaveBeenCalledWith({
       sessionToken: jwt,
       workspacePath: "/tmp/ws",
     });

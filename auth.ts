@@ -74,9 +74,9 @@ function isUniqueViolation(error: unknown): boolean {
 
 /** Refus métier d'un code d'abonnement, porté jusqu'à la réponse HTTP. */
 class CodeAbonnementError extends Error {
-  status: number;
+  status: 400 | 403 | 404 | 409 | 410 | 429;
 
-  constructor(status: number, message: string) {
+  constructor(status: 400 | 403 | 404 | 409 | 410 | 429, message: string) {
     super(message);
     this.status = status;
   }
@@ -1137,8 +1137,11 @@ export function registerAuthRoutes(app: Hono) {
       // n'est écrit ici avant que chaque champ soit validé.
       let cleanUsername: string | null = null;
       if (username?.trim()) {
-        cleanUsername = username.trim().toLowerCase().replace(/^@/, "");
-        if (!/^(?=.*[a-z_])[a-z0-9_]{2,30}$/.test(cleanUsername)) {
+        const normalizedUsername = username
+          .trim()
+          .toLowerCase()
+          .replace(/^@/, "");
+        if (!/^(?=.*[a-z_])[a-z0-9_]{2,30}$/.test(normalizedUsername)) {
           return c.json(
             {
               error:
@@ -1147,6 +1150,7 @@ export function registerAuthRoutes(app: Hono) {
             400
           );
         }
+        cleanUsername = normalizedUsername;
         const existing =
           await sql`SELECT id FROM users WHERE LOWER(username) = ${cleanUsername} AND id::text != ${userId}::text LIMIT 1`;
         if (existing.length > 0) {
@@ -1280,22 +1284,24 @@ export function registerAuthRoutes(app: Hono) {
         `;
         const row = refreshed[0];
         if (row) {
-          refreshedToken = await signToken({
-            avatarUrl: row.avatar_url || null,
-            email: row.email,
-            id: userId,
-            phone: row.phone || "",
-            sub: userId,
-            tier: row.tier || "Free",
-            username: row.username,
-            ver: nextVersion ?? 0,
-          }).catch((error: unknown) => {
+          try {
+            refreshedToken = await signToken({
+              avatarUrl: row.avatar_url || null,
+              email: row.email,
+              id: userId,
+              phone: row.phone || "",
+              sub: userId,
+              tier: row.tier || "Free",
+              username: row.username,
+              ver: nextVersion ?? 0,
+            });
+          } catch (error: unknown) {
             // Le mot de passe est déjà changé et toutes les sessions révoquées :
             // le jeton de continuité est un confort, mais son échec se trace.
             console.warn("[auth] jeton de continuité non émis:", {
               message: error instanceof Error ? error.message : String(error),
             });
-          });
+          }
         }
       }
 

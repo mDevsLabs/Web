@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import { NextRequest, type NextResponse } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { decrypt, mcpSecretContext } from "@/lib/mcp/encryption";
 
@@ -22,13 +22,17 @@ type StoredServer = {
   args: string[];
   authConfig: Record<string, unknown>;
   authType: "none" | "bearer" | "basic" | "oauth2" | "custom_headers";
+  avgLatencyMs: number;
+  callCount: number;
   command: string | null;
+  createdAt: Date;
   description: string;
   env: Record<string, string>;
   headers: Record<string, string>;
   icon: string;
   id: string;
   isEnabled: boolean;
+  lastCallAt: Date | null;
   lastSyncAt: Date | null;
   name: string;
   rateLimitPerMin: number;
@@ -38,6 +42,7 @@ type StoredServer = {
   toolOverrides: Record<string, unknown>;
   toolsCache: unknown[];
   transport: "sse" | "http" | "stdio" | "websocket";
+  updatedAt: Date;
   uptimeStatus: string;
   url: string | null;
   userId: string;
@@ -129,13 +134,17 @@ vi.mock("@/lib/db/queries", () => ({
         args: data.args ?? [],
         authConfig: data.authConfig ?? {},
         authType: data.authType ?? "none",
+        avgLatencyMs: 0,
+        callCount: 0,
         command: data.command ?? null,
+        createdAt: new Date(),
         description: data.description ?? "",
         env: data.env ?? {},
         headers: data.headers ?? {},
         icon: data.icon ?? "server",
         id: `srv-${state.servers.length + 1}`,
         isEnabled: data.isEnabled ?? true,
+        lastCallAt: null,
         lastSyncAt: null,
         name: data.name,
         rateLimitPerMin: data.rateLimitPerMin ?? 60,
@@ -145,6 +154,7 @@ vi.mock("@/lib/db/queries", () => ({
         toolOverrides: {},
         toolsCache: [],
         transport: data.transport ?? "http",
+        updatedAt: new Date(),
         uptimeStatus: "unknown",
         url: data.url ?? null,
         userId: data.userId,
@@ -447,7 +457,9 @@ describe("Flux OAuth 2.0 interactif pour templates MCP (F-07)", () => {
     expect(redirectLocation.searchParams.get("code_challenge")).toBeTruthy();
 
     const stateParam = redirectLocation.searchParams.get("state")!;
-    const nonceCookie = connectRes.cookies.get("mai_oauth_nonce-mcp-template");
+    const nonceCookie = (connectRes as NextResponse).cookies.get(
+      "mai_oauth_nonce-mcp-template"
+    );
     expect(nonceCookie?.value).toBeTruthy();
     expect(nonceCookie?.path).toBe("/api/mcp/templates");
 
@@ -548,7 +560,15 @@ describe("Flux OAuth 2.0 interactif pour templates MCP (F-07)", () => {
       headers: merged.headers,
       userId: state.currentUser!.id,
     };
-    const firstCall = await callMcpTool(runtimeConfig, "list_issues", {});
+    const firstCall = await callMcpTool(
+      runtimeConfig,
+      "list_issues",
+      {},
+      {
+        allowStdio: false,
+        globalKillSwitch: false,
+      }
+    );
     expect(firstCall.content?.[0]).toMatchObject({
       text: expect.stringContaining("Bearer lin_oauth_access_initial"),
     });
@@ -566,7 +586,15 @@ describe("Flux OAuth 2.0 interactif pour templates MCP (F-07)", () => {
       mcpSecretContext({ serverId: server.id, userId: state.currentUser!.id })
     );
 
-    const rotatedCall = await callMcpTool(staleConfig, "list_issues", {});
+    const rotatedCall = await callMcpTool(
+      staleConfig,
+      "list_issues",
+      {},
+      {
+        allowStdio: false,
+        globalKillSwitch: false,
+      }
+    );
     expect(rotatedCall.content?.[0]).toMatchObject({
       text: expect.stringContaining("Bearer lin_oauth_access_rotated"),
     });
@@ -677,7 +705,7 @@ describe("Flux OAuth 2.0 interactif pour templates MCP (F-07)", () => {
     const stateParam = new URL(
       connectRes.headers.get("location")!
     ).searchParams.get("state")!;
-    const cookieVal = connectRes.cookies.get(
+    const cookieVal = (connectRes as NextResponse).cookies.get(
       "mai_oauth_nonce-mcp-template"
     )!.value;
 
@@ -762,13 +790,17 @@ describe("Flux OAuth 2.0 interactif pour templates MCP (F-07)", () => {
       args: [],
       authConfig: {},
       authType: "oauth2",
+      avgLatencyMs: 0,
+      callCount: 0,
       command: null,
+      createdAt: new Date(),
       description: "",
       env: {},
       headers: {},
       icon: "target",
       id: serverId,
       isEnabled: true,
+      lastCallAt: null,
       lastSyncAt: null,
       name: "Linear",
       rateLimitPerMin: 60,
@@ -778,6 +810,7 @@ describe("Flux OAuth 2.0 interactif pour templates MCP (F-07)", () => {
       toolOverrides: {},
       toolsCache: [],
       transport: "http",
+      updatedAt: new Date(),
       uptimeStatus: "online",
       url: "https://mcp.linear.app/mcp",
       userId: state.currentUser!.id,

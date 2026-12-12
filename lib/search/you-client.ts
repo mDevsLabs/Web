@@ -484,10 +484,7 @@ function recordYouAttemptFailure(params: {
   timeoutSignal: AbortSignal;
 }): void {
   const { error, label, raceSignal, timeoutSignal } = params;
-  if (
-    raceSignal?.aborted &&
-    raceSignal.reason === YOU_RACE_CANCELLED_REASON
-  ) {
+  if (raceSignal?.aborted && raceSignal.reason === YOU_RACE_CANCELLED_REASON) {
     youRaceTelemetry.raceCancelled += 1;
     console.info(
       JSON.stringify({

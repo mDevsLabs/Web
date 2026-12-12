@@ -8,7 +8,7 @@ import { detectPlatform } from "@/lib/platform";
 
 // Pose data-platform sur <html> (CSS conditionnel/tests) pour distinguer
 // web, Electron et WebView Capacitor dès le premier rendu client,
-// et gère la redirection automatique vers l'espace Coder ou Vibe.
+// et gère la redirection automatique vers l'espace mAI Code ou Vibe.
 function PlatformBridgeInner() {
   useAppAutoRedirect();
   useNativeAppUpdate();

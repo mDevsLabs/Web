@@ -18,13 +18,13 @@ export async function generateVerificationCode(
 ): Promise<string> {
   const isDeletion = action === "delete_account";
   const length = isDeletion ? 8 : 6;
-  const min = 10 ** (length - 1);
-  const max = 10 ** length - 1;
-  const range = max - min;
-
+  // Plage COMPLÈTE [0, 10^length - 1] : l'ancien tirage partait de
+  // `10^(length-1)` et excluait tous les codes à zéro initial (10 % de
+  // l'espace pour 6 chiffres), réduisant l'entropie et la variété des codes.
+  // Le diviseur est 2^32 (et non 0xffffffff) pour que la borne 1.0 soit exclue.
   const randomValue =
-    crypto.getRandomValues(new Uint32Array(1))[0] / 0xff_ff_ff_ff;
-  const code = Math.floor(min + randomValue * range)
+    crypto.getRandomValues(new Uint32Array(1))[0] / 4_294_967_296;
+  const code = Math.floor(randomValue * 10 ** length)
     .toString()
     .padStart(length, "0");
   // Le client `postgres` partagé avec Drizzle a ses sérialiseurs de `Date`
@@ -81,11 +81,9 @@ export async function regenerateVerificationCode(
   }
 
   const length = action === "delete_account" ? 8 : 6;
-  const min = 10 ** (length - 1);
-  const max = 10 ** length - 1;
   const randomValue =
-    crypto.getRandomValues(new Uint32Array(1))[0] / 0xff_ff_ff_ff;
-  const code = Math.floor(min + randomValue * (max - min))
+    crypto.getRandomValues(new Uint32Array(1))[0] / 4_294_967_296;
+  const code = Math.floor(randomValue * 10 ** length)
     .toString()
     .padStart(length, "0");
   const expiresAt = new Date(Date.now() + 10 * 60_000);

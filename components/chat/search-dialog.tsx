@@ -138,15 +138,16 @@ export function SearchDialog() {
     },
     filter === "tools" ? "all" : filter
   );
-  const totalResults = countQuickSearchResults(
-    {
-      chats: grouped.chats,
-      files: grouped.files,
-      messages: grouped.messages,
-      projects: grouped.projects,
-    },
-    "all"
-  ) + grouped.tools.length;
+  const totalResults =
+    countQuickSearchResults(
+      {
+        chats: grouped.chats,
+        files: grouped.files,
+        messages: grouped.messages,
+        projects: grouped.projects,
+      },
+      "all"
+    ) + grouped.tools.length;
   const visibleResults =
     filter === "all"
       ? totalResults
@@ -251,7 +252,8 @@ export function SearchDialog() {
                 type="button"
               >
                 <FileIcon className="size-3" />
-                Fichiers {grouped.files.length > 0 && `(${grouped.files.length})`}
+                Fichiers{" "}
+                {grouped.files.length > 0 && `(${grouped.files.length})`}
               </button>
               <button
                 aria-pressed={filter === "tools"}

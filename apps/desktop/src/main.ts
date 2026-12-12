@@ -2,13 +2,13 @@
 import { app, BrowserWindow, Menu, shell, dialog, nativeImage, ipcMain, globalShortcut } from "electron";
 import fs from "node:fs";
 import path from "node:path";
-import { openCliWindow } from "./cli-window";
+import { openCliWindow, registerCliSessionTokenProvider } from "./cli-window";
 import {
-  coderVersionError,
-  launchCoder,
-  readEmbeddedCoderVersion,
-  resolveCoderExecutable,
-} from "./coder-launcher";
+  codeVersionError,
+  launchCode,
+  readEmbeddedCodeVersion,
+  resolveCodeExecutable,
+} from "./code-launcher";
 import { openAboutWindow } from "./about-window";
 import {
   type AppUrlValidationOptions,
@@ -474,11 +474,9 @@ function navigateDeepLink(chemin: string): void {
     .catch(() => showOfflinePage());
 }
 
-async function ouvrirCoderDepuisLien(): Promise<void> {
-  showMainWindow();
+async function lireJetonSessionBureau(): Promise<string | null> {
   const window = mainWindow;
-  if (!window || window.isDestroyed()) return;
-  let sessionToken: string | null = null;
+  if (!window || window.isDestroyed()) return null;
   try {
     const trustedOrigin =
       getTrustedOrigin(window.webContents.getURL(), getUrlValidationOptions()) ??
@@ -486,26 +484,32 @@ async function ouvrirCoderDepuisLien(): Promise<void> {
     const cookies = await window.webContents.session.cookies.get({
       url: trustedOrigin,
     });
-    sessionToken = pickSessionToken(cookies);
+    return pickSessionToken(cookies);
   } catch (error) {
     console.warn("[mAI] lecture du cookie de session impossible :", error);
+    return null;
   }
+}
+
+async function ouvrirCodeDepuisBureau(opts?: { workspacePath?: string }): Promise<void> {
+  showMainWindow();
+  const sessionToken = await lireJetonSessionBureau();
   if (!sessionToken) {
     notifierBureau({
-      body: "Connectez-vous à mAI dans la fenêtre principale, puis rouvrez mai://coder.",
+      body: "Connectez-vous à mAI dans la fenêtre principale avant d’ouvrir mAI Code.",
       iconPath: getIconPath(),
       onClick: showMainWindow,
-      title: "mAI Coder",
+      title: "mAI Code",
     });
     return;
   }
-  const resultat = await launchCoder({ sessionToken });
+  const resultat = await launchCode({ ...(opts ?? {}), sessionToken });
   if (!resultat.success) {
     notifierBureau({
-      body: resultat.error ?? "Impossible d’ouvrir Coder.",
+      body: resultat.error ?? "Impossible d’ouvrir mAI Code.",
       iconPath: getIconPath(),
       onClick: showMainWindow,
-      title: "mAI Coder",
+      title: "mAI Code",
     });
   }
 }
@@ -513,8 +517,21 @@ async function ouvrirCoderDepuisLien(): Promise<void> {
 async function handleDeepLink(raw: string): Promise<void> {
   const lien = parseDeepLink(raw);
   if (!lien) return;
-  if (lien.kind === "coder") {
-    await ouvrirCoderDepuisLien();
+  if (lien.kind === "code") {
+    await ouvrirCodeDepuisBureau();
+    return;
+  }
+  if (lien.kind === "cli") {
+    showMainWindow();
+    const res = await openCliWindow();
+    if (!res.success) {
+      notifierBureau({
+        body: res.error ?? "Impossible d’ouvrir mAI CLI.",
+        iconPath: getIconPath(),
+        onClick: showMainWindow,
+        title: "mAI CLI",
+      });
+    }
     return;
   }
   navigateDeepLink(lien.path);
@@ -722,6 +739,23 @@ function createMenu(): void {
       ],
     },
     {
+      label: "Applications",
+      submenu: [
+        {
+          label: "Ouvrir mAI Code",
+          click: () => {
+            void ouvrirCodeDepuisBureau();
+          },
+        },
+        {
+          label: "Ouvrir mAI CLI (Terminal)",
+          click: () => {
+            void openCliWindow();
+          },
+        },
+      ],
+    },
+    {
       label: "Fenêtre",
       submenu: [
         { role: "minimize" as const },
@@ -805,9 +839,17 @@ app.whenReady().then(async () => {
     console.warn("[mAI] enregistrement du protocole mai:// impossible :", error);
   }
 
+  registerCliSessionTokenProvider(lireJetonSessionBureau);
+
   createTray({
     iconPath: getIconPath(),
     onCheckUpdates: openAboutWindow,
+    onLaunchMaiCode: () => {
+      void ouvrirCodeDepuisBureau();
+    },
+    onOpenCli: () => {
+      void openCliWindow();
+    },
     onQuit: () => app.quit(),
     onShow: showMainWindow,
   });
@@ -942,17 +984,21 @@ ipcMain.handle("desktop:open-cli", async (event) => {
   return openCliWindow();
 });
 
-ipcMain.handle("desktop:open-coder", async (event, opts) => {
-  if (!trustedSender(event)) return { success: false, error: "Ouverture de Coder refusée depuis cette fenêtre." };
+async function handleLaunchCodeIpc(
+  event: Electron.IpcMainInvokeEvent,
+  opts?: { workspacePath?: string }
+) {
+  if (!trustedSender(event)) {
+    return { success: false, error: "Ouverture de mAI Code refusée depuis cette fenêtre." };
+  }
   // Le cookie de session mAI est httpOnly : seul le Main peut le lire. Il est
-  // transmis à Coder par l environnement du processus enfant, jamais par un
-  // argument de ligne de commande ni par le renderer.
+  // transmis à mAI Code via l environnement et un fichier 0600, jamais par CLI argv ou renderer.
   const trustedOrigin = getTrustedOrigin(
     event.senderFrame?.url,
     getUrlValidationOptions()
   );
   if (!trustedOrigin) {
-    return { success: false, error: "Ouverture de Coder refusée depuis cette origine." };
+    return { success: false, error: "Ouverture de mAI Code refusée depuis cette origine." };
   }
   let sessionToken: string | null = null;
   try {
@@ -966,16 +1012,20 @@ ipcMain.handle("desktop:open-coder", async (event, opts) => {
   if (!sessionToken) {
     return { success: false, error: sessionTokenError() };
   }
-  return launchCoder({ ...(opts ?? {}), sessionToken });
-});
+  return launchCode({ ...(opts ?? {}), sessionToken });
+}
 
-ipcMain.handle("desktop:get-coder-status", (event) => {
+function handleGetCodeStatusIpc(event: Electron.IpcMainInvokeEvent) {
   if (!trustedSender(event)) return { installed: false };
-  const embedded = readEmbeddedCoderVersion();
-  const error = coderVersionError();
+  const embedded = readEmbeddedCodeVersion();
+  const error = codeVersionError();
   return {
     error: error ?? undefined,
-    installed: Boolean(resolveCoderExecutable()) && !error,
+    installed: Boolean(resolveCodeExecutable()) && !error,
     version: embedded?.version,
   };
-});
+}
+
+ipcMain.handle("desktop:launch-mai-code", (event, opts) => handleLaunchCodeIpc(event, opts));
+ipcMain.handle("desktop:open-code", (event, opts) => handleLaunchCodeIpc(event, opts));
+ipcMain.handle("desktop:get-code-status", (event) => handleGetCodeStatusIpc(event));

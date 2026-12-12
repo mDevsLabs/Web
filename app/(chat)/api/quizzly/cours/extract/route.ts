@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { readBoundedMultipart } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
-import { requireAuthenticatedTier } from "@/lib/auth/plan-guard";
+import {
+  planGuardResponse,
+  requireAuthenticatedTier,
+} from "@/lib/auth/plan-guard";
 import { MAX_COURSE_UPLOAD_BYTES } from "@/lib/quizzly/import-course-pure";
 import { extractCourseDocumentForPreview } from "@/lib/quizzly/user-quiz-queries";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
@@ -16,8 +19,8 @@ export async function POST(request: Request) {
     return crossOrigin;
   }
   const guard = await requireAuthenticatedTier();
-  if (!guard.ok) {
-    return guard.response;
+  if (!guard.allowed) {
+    return planGuardResponse(guard)!;
   }
 
   const multipart = await readBoundedMultipart(

@@ -2,8 +2,8 @@
 /**
  * AUDIT DE SÉCURITÉ DES SOUS-APPLICATIONS.
  *
- * `pnpm audit` à la racine ne regarde QUE le lockfile racine. Les six
- * sous-applications (`apps/blackline`, `apps/coder`, `apps/desktop`,
+ * `pnpm audit` à la racine ne regarde QUE le lockfile racine. Les cinq
+ * sous-applications (`apps/blackline`, `apps/desktop`,
  * `apps/mobile`, `apps/site`, `apps/vibe`) ont chacune leur `pnpm-lock.yaml` :
  * une vulnérabilité haute dans l'une d'elles n'apparaissait nulle part dans
  * l'audit hebdomadaire.

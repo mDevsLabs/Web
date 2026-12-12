@@ -51,6 +51,7 @@ describe("F-01 — assainissement des URLs dans WebSearchResults", () => {
     );
     expect(src).not.toMatch(RAW_HREF_RE);
     const guardMatches = src.match(GUARD_CALL_RE);
-    expect(guardMatches).toHaveLength(3);
+    expect(guardMatches).toHaveLength(2);
+    expect(src.match(/href=\{safeUrl\}/g)).toHaveLength(3);
   });
 });

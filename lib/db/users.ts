@@ -126,8 +126,8 @@ async function queryPersistedTier(userId: string): Promise<TierRow | null> {
   // Lecture pure sans transaction (I-06) : préfère le driver HTTP serverless
   // `getHttpSql()` dès qu'une URL Postgres est configurée, tout en conservant
   // `getRawClient()` pour les tests hermétiques qui mockent `getRawClient`.
-  const queriesMod = (await import("./queries")) as {
-    dbReady: () => Promise<void>;
+  const queriesMod = (await import("./queries")) as unknown as {
+    dbReady: () => Promise<unknown>;
     getHttpSql?: () => ReturnType<
       typeof import("./queries/connection").getHttpSql
     >;
@@ -138,9 +138,15 @@ async function queryPersistedTier(userId: string): Promise<TierRow | null> {
   const hasDbUrl = Boolean(
     process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
   );
-  if (hasDbUrl && typeof queriesMod.getHttpSql === "function") {
+  if (
+    hasDbUrl &&
+    Object.hasOwn(queriesMod, "getHttpSql") &&
+    typeof queriesMod.getHttpSql === "function"
+  ) {
     const httpClient = queriesMod.getHttpSql();
-    const rows = (await httpClient.query(TIER_LOOKUP_SQL, [userId])) as TierRow[];
+    const rows = (await httpClient.query(TIER_LOOKUP_SQL, [
+      userId,
+    ])) as TierRow[];
     return rows[0] ?? null;
   }
   await queriesMod.dbReady();

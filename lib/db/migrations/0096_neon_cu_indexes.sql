@@ -13,7 +13,11 @@
 --> statement-breakpoint
 DO $$
 BEGIN
-  CREATE EXTENSION IF NOT EXISTS pg_trgm;
+  BEGIN
+    CREATE EXTENSION IF NOT EXISTS pg_trgm SCHEMA public;
+  EXCEPTION WHEN OTHERS THEN
+    CREATE EXTENSION IF NOT EXISTS pg_trgm;
+  END;
 EXCEPTION WHEN OTHERS THEN NULL;
 END
 $$;
@@ -21,7 +25,7 @@ $$;
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('"WakiesNotification"') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'WakiesNotification')) IS NOT NULL THEN
     CREATE INDEX IF NOT EXISTS "WakiesNotification_createdAt_idx"
       ON "WakiesNotification" ("createdAt");
   END IF;
@@ -31,10 +35,21 @@ $$;
 
 --> statement-breakpoint
 DO $$
+DECLARE
+  trgm_schema text;
 BEGIN
-  IF to_regclass('"WakiesMessage"') IS NOT NULL THEN
-    EXECUTE 'CREATE INDEX IF NOT EXISTS "WakiesMessage_parts_trgm_idx"'
-      || ' ON "WakiesMessage" USING gin ((parts::text) gin_trgm_ops)';
+  IF to_regclass(format('%I.%I', current_schema(), 'WakiesMessage')) IS NOT NULL THEN
+    SELECT n.nspname INTO trgm_schema
+    FROM pg_opclass oc
+    JOIN pg_namespace n ON n.oid = oc.opcnamespace
+    WHERE oc.opcname = 'gin_trgm_ops'
+    LIMIT 1;
+    IF trgm_schema IS NOT NULL THEN
+      EXECUTE format(
+        'CREATE INDEX IF NOT EXISTS "WakiesMessage_parts_trgm_idx" ON "WakiesMessage" USING gin ((parts::text) %I.gin_trgm_ops)',
+        trgm_schema
+      );
+    END IF;
   END IF;
 EXCEPTION WHEN OTHERS THEN NULL;
 END
@@ -42,10 +57,21 @@ $$;
 
 --> statement-breakpoint
 DO $$
+DECLARE
+  trgm_schema text;
 BEGIN
-  IF to_regclass('"Message_v2"') IS NOT NULL THEN
-    EXECUTE 'CREATE INDEX IF NOT EXISTS "Message_v2_parts_trgm_idx"'
-      || ' ON "Message_v2" USING gin ((parts::text) gin_trgm_ops)';
+  IF to_regclass(format('%I.%I', current_schema(), 'Message_v2')) IS NOT NULL THEN
+    SELECT n.nspname INTO trgm_schema
+    FROM pg_opclass oc
+    JOIN pg_namespace n ON n.oid = oc.opcnamespace
+    WHERE oc.opcname = 'gin_trgm_ops'
+    LIMIT 1;
+    IF trgm_schema IS NOT NULL THEN
+      EXECUTE format(
+        'CREATE INDEX IF NOT EXISTS "Message_v2_parts_trgm_idx" ON "Message_v2" USING gin ((parts::text) %I.gin_trgm_ops)',
+        trgm_schema
+      );
+    END IF;
   END IF;
 EXCEPTION WHEN OTHERS THEN NULL;
 END

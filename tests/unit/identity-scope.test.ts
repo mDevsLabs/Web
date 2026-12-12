@@ -115,15 +115,13 @@ describe("BUG-C01 — plus de résolution polymorphe sur les routes sensibles", 
   });
 
   it("C-06 : audio.ts, images.ts et apps/site/lib/tiers.ts ne contiennent aucune sous-requête IN (SELECT email|username)", () => {
-    for (const file of [
-      "audio.ts",
-      "images.ts",
-      "apps/site/lib/tiers.ts",
-    ]) {
+    for (const file of ["audio.ts", "images.ts", "apps/site/lib/tiers.ts"]) {
       const code = codeOnly(file);
       expect(code, file).not.toContain("IN (SELECT username");
       expect(code, file).not.toContain("IN (SELECT email");
-      expect(code, file).not.toMatch(/IN\s*\(\s*SELECT\s+(?:id|email|username)/i);
+      expect(code, file).not.toMatch(
+        /IN\s*\(\s*SELECT\s+(?:id|email|username)/i
+      );
     }
 
     // Contrôle audio.ts / images.ts : seul users.id canonique est autorisé
@@ -138,7 +136,9 @@ describe("BUG-C01 — plus de résolution polymorphe sur les routes sensibles", 
 
 describe("C-05 — Résolution IP fail-closed unifiée (config.ts et apps/site)", () => {
   it("apps/site et config.ts rejettent les entrées XFF malformées et appliquent TRUSTED_PROXY_COUNT", async () => {
-    const { getClientIp: hostGetClientIp } = await import("@/lib/net/client-ip");
+    const { getClientIp: hostGetClientIp } = await import(
+      "@/lib/net/client-ip"
+    );
     const { getClientIp: siteGetClientIp } = await import(
       "../../apps/site/lib/client-ip"
     );
@@ -177,7 +177,9 @@ describe("C-05 — Résolution IP fail-closed unifiée (config.ts et apps/site)"
       "apps/site/app/api/v1/devices/[id]/route.ts",
     ]) {
       const code = codeOnly(file);
-      expect(code, file).not.toMatch(/x-forwarded-for[\s\S]{0,60}\.split\s*\(\s*['"],['"]\s*\)\s*\[\s*0\s*\]/);
+      expect(code, file).not.toMatch(
+        /x-forwarded-for[\s\S]{0,60}\.split\s*\(\s*['"],['"]\s*\)\s*\[\s*0\s*\]/
+      );
     }
   });
 });

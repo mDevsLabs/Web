@@ -11,7 +11,7 @@ DO $$
 DECLARE
   c RECORD;
 BEGIN
-  IF to_regclass('public."mcp_server_secret"') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'mcp_server_secret')) IS NOT NULL THEN
     FOR c IN
       SELECT con.conname
       FROM pg_constraint con
@@ -38,7 +38,7 @@ END $$;
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('public."McpServer"') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'McpServer')) IS NOT NULL THEN
     UPDATE "McpServer"
     SET
       "authConfig" = '{}'::json,

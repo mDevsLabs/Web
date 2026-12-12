@@ -64,10 +64,7 @@ export function isWhitelistedColorFile(relPath) {
     return true;
   }
   // Logos de marques des connecteurs / plugins.
-  if (
-    normalized.startsWith("lib/plugins/") &&
-    normalized.includes("logo")
-  ) {
+  if (normalized.startsWith("lib/plugins/") && normalized.includes("logo")) {
     return true;
   }
   return false;
@@ -128,14 +125,10 @@ const isDirectExecution =
 if (isDirectExecution) {
   const report = auditDesignColors();
   for (const item of report.whitelisted) {
-    console.log(
-      `[WHITELIST] ${String(item.count).padStart(3)} ${item.file}`
-    );
+    console.log(`[WHITELIST] ${String(item.count).padStart(3)} ${item.file}`);
   }
   for (const item of report.violations) {
-    console.log(
-      `[VIOLATION] ${String(item.count).padStart(3)} ${item.file}`
-    );
+    console.log(`[VIOLATION] ${String(item.count).padStart(3)} ${item.file}`);
   }
   console.log(
     `Analysés : ${report.scannedFiles} fichiers | Whitelistés : ${report.totalWhitelisted} | Violations : ${report.totalViolations} (${report.violations.length} fichiers)`

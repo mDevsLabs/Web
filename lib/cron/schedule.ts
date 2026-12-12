@@ -105,10 +105,14 @@ function resolveTargetUrl(route: string): string | null {
   }
 }
 
+export function isEventDrivenCronEnabled(): boolean {
+  return process.env.CRON_EVENT_DRIVEN === "on";
+}
+
 export async function planifierReveil(
   params: PlanifierReveilParams
 ): Promise<PlanifierReveilResult> {
-  if (process.env.CRON_EVENT_DRIVEN !== "on") {
+  if (!isEventDrivenCronEnabled()) {
     return { reason: "disabled", scheduled: false };
   }
 

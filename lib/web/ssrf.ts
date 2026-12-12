@@ -199,6 +199,18 @@ export function blockedIpReason(rawHost: string): string | null {
   if (/^f[cd][0-9a-f]{2}:/.test(host)) {
     return "fc00::/7 (adresse locale unique IPv6)";
   }
+  // Tunnels et traductions : leurs adresses encapsulent une destination IPv4
+  // qui peut être privée (127.0.0.1, 169.254.169.254…). Les refuser en bloc
+  // ferme le contournement par encapsulation.
+  if (/^2001:0{0,4}:/.test(host)) {
+    return "2001::/32 (Teredo)";
+  }
+  if (/^2002:/.test(host)) {
+    return "2002::/16 (6to4)";
+  }
+  if (/^64:ff9b:1:/.test(host)) {
+    return "64:ff9b:1::/48 (NAT64 local)";
+  }
   return null;
 }
 
@@ -211,6 +223,9 @@ export function isPrivateOrBlockedHost(hostname: string): boolean {
   const host = hostname
     .toLowerCase()
     .trim()
+    // Le point final d'un nom absolu (`localhost.`) contournait la comparaison
+    // lexicale : on le retire AVANT tout contrôle.
+    .replace(/\.$/, "")
     .replace(/^\[|\]$/g, "");
   if (!host) {
     return true;

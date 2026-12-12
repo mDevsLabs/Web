@@ -31,8 +31,7 @@ const diffSchema = new Schema({
 
         switch (mark.attrs.type) {
           case DiffType.Inserted:
-            className =
-              "rounded-sm bg-success/15 px-0.5 -mx-0.5 text-success";
+            className = "rounded-sm bg-success/15 px-0.5 -mx-0.5 text-success";
             break;
           case DiffType.Deleted:
             className =

@@ -20,7 +20,9 @@ describe("isolation des feuilles Blackline exécutées", () => {
 
   it("ne modifie aucun sélecteur hors de .blackline-root", () => {
     for (const rel of FICHIERS_CSS) {
-      const css = postcss.parse(fs.readFileSync(path.join(process.cwd(), rel), "utf8"));
+      const css = postcss.parse(
+        fs.readFileSync(path.join(process.cwd(), rel), "utf8")
+      );
       const violations: string[] = [];
       css.walkRules((rule) => {
         let parent: typeof rule.parent | postcss.Document = rule.parent;
@@ -42,7 +44,9 @@ describe("isolation des feuilles Blackline exécutées", () => {
 
   it("préfixe ses animations, pour ne pas heurter l'interface mAI", () => {
     for (const rel of FICHIERS_CSS) {
-      const css = postcss.parse(fs.readFileSync(path.join(process.cwd(), rel), "utf8"));
+      const css = postcss.parse(
+        fs.readFileSync(path.join(process.cwd(), rel), "utf8")
+      );
       css.walkAtRules((rule) => {
         if (rule.name.endsWith("keyframes")) {
           expect(rule.params.startsWith("blackline-"), rel).toBe(true);
@@ -60,7 +64,9 @@ describe("isolation des feuilles Blackline exécutées", () => {
       "touch-device",
     ];
     for (const rel of FICHIERS_CSS) {
-      const css = postcss.parse(fs.readFileSync(path.join(process.cwd(), rel), "utf8"));
+      const css = postcss.parse(
+        fs.readFileSync(path.join(process.cwd(), rel), "utf8")
+      );
       const malAncres: string[] = [];
       css.walkRules((rule) => {
         for (const selector of rule.selectors) {
@@ -80,7 +86,11 @@ describe("isolation des feuilles Blackline exécutées", () => {
     const malAncres: string[] = [];
     css.walkRules((rule) => {
       for (const selector of rule.selectors) {
-        if (/\.blackline-root\.(nav-item|hero|sidebar|footer|menu-main)\b/.test(selector)) {
+        if (
+          /\.blackline-root\.(nav-item|hero|sidebar|footer|menu-main)\b/.test(
+            selector
+          )
+        ) {
           malAncres.push(selector);
         }
       }
@@ -90,7 +100,9 @@ describe("isolation des feuilles Blackline exécutées", () => {
 
   it("borne le jeu au viewport : plus aucune position fixe", () => {
     for (const rel of FICHIERS_CSS) {
-      const css = postcss.parse(fs.readFileSync(path.join(process.cwd(), rel), "utf8"));
+      const css = postcss.parse(
+        fs.readFileSync(path.join(process.cwd(), rel), "utf8")
+      );
       const fixes: string[] = [];
       css.walkDecls((decl) => {
         if (decl.prop === "position" && decl.value.trim() === "fixed") {

@@ -20,9 +20,7 @@ const ROOT = path.resolve(import.meta.dirname, "..", "..");
  * Temps d'exécution borné : 120 s max par scénario, CI job 10 min max.
  */
 const EPHEMERAL_PG_URL =
-  process.env.PG_IT_DATABASE_URL ??
-  process.env.INTEGRATION_DATABASE_URL ??
-  "";
+  process.env.PG_IT_DATABASE_URL ?? process.env.INTEGRATION_DATABASE_URL ?? "";
 
 function assertSafeEphemeralUrl(rawUrl: string): void {
   if (!rawUrl) return;
@@ -80,24 +78,11 @@ async function seedLegacyBaseTables(
       "created_at" timestamp DEFAULT now() NOT NULL,
       "updated_at" timestamp DEFAULT now() NOT NULL
     );
-    CREATE TABLE IF NOT EXISTS ${qSchema}."token_blacklist" (
-      "id" serial PRIMARY KEY,
-      "token" text NOT NULL,
-      "expires_at" timestamp,
-      "created_at" timestamp DEFAULT now() NOT NULL
-    );
     CREATE TABLE IF NOT EXISTS ${qSchema}."weekly_usage" (
       "id" serial PRIMARY KEY,
       "user_id" text NOT NULL,
       "week_start" date NOT NULL,
       "tokens_used" bigint DEFAULT 0 NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS ${qSchema}."weekly_speech_usage" (
-      "id" serial PRIMARY KEY,
-      "user_id" text NOT NULL,
-      "week_start" date NOT NULL,
-      "tokens_used" bigint DEFAULT 0 NOT NULL,
-      "requests_count" integer DEFAULT 0 NOT NULL
     );
     CREATE TABLE IF NOT EXISTS ${qSchema}."connected_devices" (
       "id" text PRIMARY KEY,
@@ -115,19 +100,24 @@ async function seedLegacyBaseTables(
       "plan" text,
       "key_name" text
     );
-    CREATE TABLE IF NOT EXISTS ${qSchema}."mprojects_image_generations" (
-      "id" serial PRIMARY KEY,
-      "user_id" text NOT NULL,
-      "title" text,
-      "pinned" boolean DEFAULT false NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS ${qSchema}."mprojects_speech_generations" (
-      "id" serial PRIMARY KEY,
-      "user_id" text NOT NULL,
-      "api_key" text
-    );
     CREATE TABLE IF NOT EXISTS ${qSchema}."openrouter_models" (
       "id" text PRIMARY KEY,
+      "model_number" bigint GENERATED ALWAYS AS IDENTITY,
+      "provider" text,
+      "name" text,
+      "description" text,
+      "created" bigint,
+      "context_length" integer,
+      "max_output_tokens" integer,
+      "architecture" jsonb DEFAULT '{}'::jsonb,
+      "pricing" jsonb DEFAULT '{}'::jsonb,
+      "supported_parameters" jsonb DEFAULT '[]'::jsonb,
+      "upstream" jsonb DEFAULT '{}'::jsonb,
+      "overrides" jsonb DEFAULT '{}'::jsonb,
+      "isActive" boolean DEFAULT true NOT NULL,
+      "is_available" boolean DEFAULT true NOT NULL,
+      "last_seen_at" timestamptz,
+      "updated_at" timestamptz DEFAULT now() NOT NULL,
       "fournisseur" varchar(50) DEFAULT 'openrouter' NOT NULL,
       "type" varchar(20) DEFAULT 'chat' NOT NULL
     );
@@ -193,7 +183,13 @@ describe.skipIf(!EPHEMERAL_PG_URL)(
           .unsafe(`DROP SCHEMA IF EXISTS "${mainSchema}" CASCADE`)
           .catch(() => {});
         await adminSql
+          .unsafe(`DROP SCHEMA IF EXISTS "${mainSchema}_drizzle" CASCADE`)
+          .catch(() => {});
+        await adminSql
           .unsafe(`DROP SCHEMA IF EXISTS "${nonPublicSchema}" CASCADE`)
+          .catch(() => {});
+        await adminSql
+          .unsafe(`DROP SCHEMA IF EXISTS "${nonPublicSchema}_drizzle" CASCADE`)
           .catch(() => {});
         await adminSql.end();
       }
@@ -204,7 +200,10 @@ describe.skipIf(!EPHEMERAL_PG_URL)(
       try {
         await sql`SELECT set_config('search_path', ${`"${mainSchema}", public`}, false)`;
         const db = drizzle(sql);
-        await migrate(db, { migrationsFolder: path.join(ROOT, "lib/db/migrations") });
+        await migrate(db, {
+          migrationsFolder: path.join(ROOT, "lib/db/migrations"),
+          migrationsSchema: `${mainSchema}_drizzle`,
+        });
 
         // Rejeu SQL idempotent de toutes les migrations journalisées (échoue volontairement si une migration n'est pas idempotente)
         const journal = JSON.parse(
@@ -258,6 +257,7 @@ describe.skipIf(!EPHEMERAL_PG_URL)(
         // Migrer le schéma non-public
         await migrate(drizzle(altSql), {
           migrationsFolder: path.join(ROOT, "lib/db/migrations"),
+          migrationsSchema: `${nonPublicSchema}_drizzle`,
         });
 
         // Simuler des doublons d'identité et la perte des index uniques 0113
@@ -311,12 +311,12 @@ describe.skipIf(!EPHEMERAL_PG_URL)(
         expect(afterRepair.code).toBe(0);
 
         // Échec volontaire sur 42703 (colonne manquante)
-        await altSql`ALTER TABLE "UserMemory" DROP COLUMN "scope"`;
+        await altSql`ALTER TABLE "UserMemory" DROP COLUMN "isEnabled"`;
         const colCheck = await runCheckDbSchema(nonPublicSchemaUrl);
         expect(colCheck.code).toBe(1);
-        expect(colCheck.stderr).toContain("UserMemory.scope");
+        expect(colCheck.stderr).toContain("UserMemory.isEnabled");
         await expect(
-          altSql`SELECT "scope" FROM "UserMemory" LIMIT 1`
+          altSql`SELECT "isEnabled" FROM "UserMemory" LIMIT 1`
         ).rejects.toMatchObject({ code: "42703" });
 
         // Échec volontaire sur 42P01 (table manquante)
@@ -406,7 +406,9 @@ describe.skipIf(!EPHEMERAL_PG_URL)(
 
         vi.doMock("@/lib/db/queries/connection", async (importOriginal) => {
           const actual =
-            await importOriginal<typeof import("@/lib/db/queries/connection")>();
+            await importOriginal<
+              typeof import("@/lib/db/queries/connection")
+            >();
           return {
             ...actual,
             dbReady: async () => undefined,
@@ -476,7 +478,9 @@ describe.skipIf(!EPHEMERAL_PG_URL)(
         vi.resetModules();
         vi.doMock("@/lib/db/queries/connection", async (importOriginal) => {
           const actual =
-            await importOriginal<typeof import("@/lib/db/queries/connection")>();
+            await importOriginal<
+              typeof import("@/lib/db/queries/connection")
+            >();
           return {
             ...actual,
             dbReady: async () => db,

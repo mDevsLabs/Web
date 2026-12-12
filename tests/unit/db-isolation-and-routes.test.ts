@@ -66,10 +66,16 @@ describe("S-05 — Cloisonnement inter-comptes Documents & Suggestions", () => {
 
     function extractStrings(node: unknown, out: string[] = []): string[] {
       if (!node || typeof node !== "object") return out;
-      if ("name" in node && typeof (node as { name: unknown }).name === "string") {
+      if (
+        "name" in node &&
+        typeof (node as { name: unknown }).name === "string"
+      ) {
         out.push((node as { name: string }).name);
       }
-      if ("queryChunks" in node && Array.isArray((node as { queryChunks: unknown[] }).queryChunks)) {
+      if (
+        "queryChunks" in node &&
+        Array.isArray((node as { queryChunks: unknown[] }).queryChunks)
+      ) {
         for (const chunk of (node as { queryChunks: unknown[] }).queryChunks) {
           extractStrings(chunk, out);
         }
@@ -77,14 +83,26 @@ describe("S-05 — Cloisonnement inter-comptes Documents & Suggestions", () => {
       return out;
     }
 
-    const dbMock = {
+    function withThen<T extends Record<string, unknown>>(
+      obj: T,
+      rows: unknown[]
+    ): T {
+      return Object.assign(obj, {
+        // biome-ignore lint/suspicious/noThenProperty: chaîne Drizzle intentionnellement thenable dans le mock
+        then: (fn: (v: unknown) => unknown) => Promise.resolve(rows).then(fn),
+      });
+    }
+
+    const dbMock: {
+      delete: () => unknown;
+      select: () => unknown;
+      transaction: (fn: (tx: unknown) => Promise<unknown>) => Promise<unknown>;
+      update: () => unknown;
+    } = {
       delete: () => ({
         where: (expr: unknown) => {
           whereClauses.push(extractStrings(expr).join(","));
-          return {
-            returning: async () => [],
-            then: (fn: (v: unknown) => unknown) => Promise.resolve([]).then(fn),
-          };
+          return withThen({ returning: async () => [] }, []);
         },
       }),
       select: () => ({
@@ -93,28 +111,25 @@ describe("S-05 — Cloisonnement inter-comptes Documents & Suggestions", () => {
             const cols = extractStrings(expr);
             whereClauses.push(cols.join(","));
             const isSuggestion =
-              (tbl as { [k: symbol]: unknown }) &&
-              JSON.stringify(tbl).includes("originalText");
+              typeof tbl === "object" && tbl !== null && "originalText" in tbl;
             const rows = isSuggestion ? suggestionsStore : docVersions;
             const filtered = cols.includes("userId") ? [rows[0]] : rows;
-            const makeResult = (list: unknown[]) => ({
-              limit: async () => list,
-              orderBy: (...args: unknown[]) => {
-                orderByClauses.push(args.length);
-                return {
+            const makeResult = (list: unknown[]) =>
+              withThen(
+                {
                   limit: async () => list,
-                  then: (fn: (v: unknown) => unknown) =>
-                    Promise.resolve(list).then(fn),
-                };
-              },
-              then: (fn: (v: unknown) => unknown) =>
-                Promise.resolve(list).then(fn),
-            });
+                  orderBy: (...args: unknown[]) => {
+                    orderByClauses.push(args.length);
+                    return withThen({ limit: async () => list }, list);
+                  },
+                },
+                list
+              );
             return makeResult(filtered);
           },
         }),
       }),
-      transaction: async (fn: (tx: typeof dbMock) => Promise<unknown>) => fn(dbMock),
+      transaction: async (fn: (tx: unknown) => Promise<unknown>) => fn(dbMock),
       update: () => ({
         set: () => ({
           where: (expr: unknown) => {
@@ -133,8 +148,14 @@ describe("S-05 — Cloisonnement inter-comptes Documents & Suggestions", () => {
 
     const docs = await import("@/lib/db/queries/documents");
 
-    await docs.getDocumentsById({ id: "shared-doc-id", userId: "user-a" } as never);
-    await docs.getDocumentById({ id: "shared-doc-id", userId: "user-a" } as never);
+    await docs.getDocumentsById({
+      id: "shared-doc-id",
+      userId: "user-a",
+    } as never);
+    await docs.getDocumentById({
+      id: "shared-doc-id",
+      userId: "user-a",
+    } as never);
     await docs.updateDocumentContent({
       content: "Nouveau A",
       id: "shared-doc-id",
@@ -169,7 +190,9 @@ describe("S-10 — Suppression complète de Chat.modeId dans le PATCH", () => {
       "utf8"
     );
     const fnSlice = chatsCode.slice(
-      chatsCode.indexOf("export async function updateChatCustomInstructionsById"),
+      chatsCode.indexOf(
+        "export async function updateChatCustomInstructionsById"
+      ),
       chatsCode.indexOf("export async function bulkUpdateChats")
     );
     expect(fnSlice).not.toContain("modeId");
@@ -246,7 +269,7 @@ describe("F-26 — resolveUserIdByEmail sans polymorphisme", () => {
   });
 
   it("rejette un identifiant non-email (ex. '42') et ne fait jamais OR id::text = $1", async () => {
-    const unsafeMock = vi.fn(async () => [{ id: "42" }]);
+    const unsafeMock = vi.fn(async (..._args: unknown[]) => [{ id: "42" }]);
     vi.doMock("@/lib/db/queries/connection", () => ({
       dbReady: async () => ({}),
       getRawClient: () => ({ unsafe: unsafeMock }),
@@ -272,6 +295,7 @@ describe("F-26 — resolveUserIdByEmail sans polymorphisme", () => {
 
 describe("F-29 — getProjectChats / GET /api/projects/[id] ne fuit jamais d'e-mail", () => {
   beforeEach(() => {
+    vi.doUnmock("@/lib/db/queries");
     vi.resetModules();
   });
 
@@ -343,9 +367,12 @@ describe("F-29 — getProjectChats / GET /api/projects/[id] ne fuit jamais d'e-m
     }));
 
     const { GET } = await import("@/app/(chat)/api/projects/[id]/route");
-    const response = await GET(new Request("https://m-ai.fr/api/projects/proj-1"), {
-      params: Promise.resolve({ id: "proj-1" }),
-    });
+    const response = await GET(
+      new Request("https://m-ai.fr/api/projects/proj-1"),
+      {
+        params: Promise.resolve({ id: "proj-1" }),
+      }
+    );
     const text = await response.text();
     expect(response.status).toBe(200);
     expect(text).not.toContain("auteur.secret@exemple.fr");
@@ -386,7 +413,7 @@ describe("F-30 — Validation d'agentId à la création et modification d'une pl
     }));
 
     const { POST } = await import("@/app/(chat)/api/planning/route");
-    const future = new Date(Date.now() + 3600_000).toISOString();
+    const future = new Date(Date.now() + 3_600_000).toISOString();
     const response = await POST(
       new Request("https://m-ai.fr/api/planning", {
         body: JSON.stringify({

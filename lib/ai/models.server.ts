@@ -297,16 +297,15 @@ export async function fetchModelsForUser(params: {
     if (params.userId?.trim()) {
       const sql = getHttpSql() as unknown as SqlClient;
       const legacy = legacyIdentityMatchEnabled();
-      const rows = (
-        legacy
-          ? await sql`
+      const rows = await (legacy
+        ? sql`
               SELECT tier FROM users
               WHERE id::text = ${params.userId}::text
                  OR (email IS NOT NULL AND LOWER(email) = LOWER(${params.userId}::text))
                  OR (username IS NOT NULL AND LOWER(username) = LOWER(${params.userId}::text))
               ORDER BY (id::text = ${params.userId}::text) DESC, id
               LIMIT 1`
-          : await sql`
+        : sql`
               SELECT tier FROM users
               WHERE id::text = ${params.userId}::text
               LIMIT 1`

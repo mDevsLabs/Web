@@ -8,7 +8,10 @@ import {
   MAX_TRANSCRIPTION_BYTES,
   validateAudioForTranscription,
 } from "@/lib/audio/transcription-pure";
-import { requireAuthenticatedTier } from "@/lib/auth/plan-guard";
+import {
+  planGuardResponse,
+  requireAuthenticatedTier,
+} from "@/lib/auth/plan-guard";
 import {
   releaseWeeklySpeechQuota,
   reserveWeeklySpeechQuota,
@@ -36,10 +39,11 @@ export async function POST(request: Request) {
   }
 
   const guard = await requireAuthenticatedTier();
-  if (!guard.ok) {
-    return guard.response;
+  if (!guard.allowed) {
+    return planGuardResponse(guard)!;
   }
-  const { tier, userId } = guard;
+  const { tier, user } = guard;
+  const userId = user.id || user.email;
 
   const limited = await enforceApiRateLimit({
     action: "audio_generation",
@@ -117,12 +121,13 @@ export async function POST(request: Request) {
   );
   const speechLimit = getTierSpeechWeeklyLimit(tier);
   const reservation = await reserveWeeklySpeechQuota({
-    limit: speechLimit,
     tokens: estimatedTokens,
     userId,
+    userKeys: [user.id, user.email, user.username],
+    weeklyLimit: speechLimit,
   });
 
-  if (!reservation.allowed) {
+  if (!reservation.ok) {
     return errorResponse("quota_exceeded", {
       message:
         "Votre quota audio hebdomadaire est épuisé pour la transcription.",
@@ -143,6 +148,7 @@ export async function POST(request: Request) {
     await releaseWeeklySpeechQuota({
       tokens: estimatedTokens,
       userId,
+      weekStart: reservation.weekStart,
     }).catch(() => undefined);
     return errorResponse(
       result.status === 503 ? "service_unavailable" : "upstream_error",

@@ -28,6 +28,11 @@ export function safePreviewUrl(raw: string | null | undefined): string | null {
   if (!value || /[\u0000-\u001F\u007F]/.test(value)) {
     return null;
   }
+  // Un antislash est normalisé en `/` par les navigateurs : `/\evil.com`
+  // devenait `//evil.com`, une URL absolue déguisée en chemin interne.
+  if (value.includes("\\")) {
+    return null;
+  }
   // Chemin interne : une seule barre, sinon `//evil.com` est une URL absolue.
   if (value.startsWith("/")) {
     return value.startsWith("//") ? null : value;

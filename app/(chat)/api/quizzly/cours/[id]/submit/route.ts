@@ -2,7 +2,10 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { readBoundedBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
-import { requireAuthenticatedTier } from "@/lib/auth/plan-guard";
+import {
+  planGuardResponse,
+  requireAuthenticatedTier,
+} from "@/lib/auth/plan-guard";
 import { submitUserCourseQuiz } from "@/lib/quizzly/user-quiz-queries";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
@@ -21,9 +24,10 @@ export async function POST(
     return crossOrigin;
   }
   const guard = await requireAuthenticatedTier();
-  if (!guard.ok) {
-    return guard.response;
+  if (!guard.allowed) {
+    return planGuardResponse(guard)!;
   }
+  const userId = guard.user.id || guard.user.email;
   const { id } = await context.params;
 
   const bodyResult = await readBoundedBody(request, 16 * 1024);
@@ -49,7 +53,7 @@ export async function POST(
   const result = await submitUserCourseQuiz({
     answers: parsed.data.answers,
     quizId: id,
-    userId: guard.userId,
+    userId,
   });
   if (!result) {
     return errorResponse("not_found", {

@@ -39,7 +39,9 @@ export async function transcribeAudioWithOpenRouter(params: {
   | { ok: true; result: TranscriptionResult }
   | { message: string; ok: false; status: number }
 > {
-  const apiKey = resolveOpenRouterApiKey(params.userOpenRouterKey);
+  const apiKey = resolveOpenRouterApiKey({
+    apiKey: params.userOpenRouterKey,
+  });
   if (!apiKey) {
     return {
       message:

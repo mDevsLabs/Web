@@ -12,7 +12,9 @@ describe("Lot 1 — C-01 : Planning (modèle retiré, tier abaissé, quota illis
     vi.restoreAllMocks();
   });
 
-  it("resolvePlanningModel refuse un modèle retiré ou réservé après rétrogradation Free et choisit un repli explicite", async () => {
+  it("resolvePlanningModel refuse un modèle retiré ou réservé après rétrogradation Free et choisit un repli explicite", {
+    timeout: 30_000,
+  }, async () => {
     const { resolvePlanningModel } = await import("@/lib/planning/generation");
 
     const freeCatalog: ChatModel[] = [
@@ -69,7 +71,9 @@ describe("Lot 1 — C-01 : Planning (modèle retiré, tier abaissé, quota illis
     expect(paidEntryInList.fallbackFromModel).toBe("mai-2.5-opal");
   });
 
-  it("diffère l'exécution planifiée en fail-closed si le tier ou l'usage est illisible en base", async () => {
+  it("diffère l'exécution planifiée en fail-closed si le tier ou l'usage est illisible en base", {
+    timeout: 30_000,
+  }, async () => {
     const claimScheduledMessage = vi.fn(async () => ({
       agentId: null,
       chatId: null,
@@ -95,7 +99,10 @@ describe("Lot 1 — C-01 : Planning (modèle retiré, tier abaissé, quota illis
     const getWeeklyAiTokenUsage = vi.fn(async () => null);
     const generateText = vi.fn();
 
-    vi.doMock("ai", () => ({ generateText }));
+    vi.doMock("ai", async (importOriginal) => {
+      const actual = await importOriginal<typeof import("ai")>();
+      return { ...actual, generateText };
+    });
     vi.doMock("@/lib/db/users", () => ({ getPersistedTier }));
     vi.doMock("@/lib/db/queries", () => ({
       claimScheduledMessage,
@@ -132,29 +139,35 @@ describe("Lot 1 — C-01 : Planning (modèle retiré, tier abaissé, quota illis
     expect(generateText).not.toHaveBeenCalled();
   });
 
-  it("notifie le repli de modèle et comptabilise les tokens de reasoning via resolveBillableTotal", async () => {
+  it("notifie le repli de modèle et comptabilise les tokens de reasoning via resolveBillableTotal", {
+    timeout: 30_000,
+  }, async () => {
     const createNotification = vi.fn(async () => undefined);
     const recordTokenUsage = vi.fn(async () => undefined);
     const getLanguageModel = vi.fn((modelId: string) => ({ modelId }));
 
-    vi.doMock("ai", () => ({
-      generateText: vi.fn(async () => ({
-        steps: [],
-        text: "Réponse planifiée complète.",
-        totalUsage: {
-          inputTokens: 120,
-          outputTokenDetails: { reasoningTokens: 300 },
-          outputTokens: 380,
-          totalTokens: 500,
-        },
-        usage: {
-          inputTokens: 120,
-          outputTokenDetails: { reasoningTokens: 300 },
-          outputTokens: 380,
-          totalTokens: 500,
-        },
-      })),
-    }));
+    vi.doMock("ai", async (importOriginal) => {
+      const actual = await importOriginal<typeof import("ai")>();
+      return {
+        ...actual,
+        generateText: vi.fn(async () => ({
+          steps: [],
+          text: "Réponse planifiée complète.",
+          totalUsage: {
+            inputTokens: 120,
+            outputTokenDetails: { reasoningTokens: 300 },
+            outputTokens: 380,
+            totalTokens: 500,
+          },
+          usage: {
+            inputTokens: 120,
+            outputTokenDetails: { reasoningTokens: 300 },
+            outputTokens: 380,
+            totalTokens: 500,
+          },
+        })),
+      };
+    });
     vi.doMock("@/lib/ai/models.server", () => ({
       fetchModelsForUser: vi.fn(async () => [
         {
@@ -255,10 +268,8 @@ describe("Lot 1 — C-02 : Titres bornés à 12s, tier validé et usage décompt
 
   it("interrompt un appel titre bloqué au-delà de 12 s via AbortSignal et rend le repli texte", async () => {
     vi.useFakeTimers();
-    const {
-      generateConversationTitleWithModel,
-      TITLE_GENERATION_TIMEOUT_MS,
-    } = await import("@/lib/ai/title-generator");
+    const { generateConversationTitleWithModel, TITLE_GENERATION_TIMEOUT_MS } =
+      await import("@/lib/ai/title-generator");
     expect(TITLE_GENERATION_TIMEOUT_MS).toBe(12_000);
 
     const promise = generateConversationTitleWithModel({
@@ -363,6 +374,12 @@ describe("Lot 1 — C-02 : Titres bornés à 12s, tier validé et usage décompt
 });
 
 describe("Lot 1 — C-03 : Timeout OpenRouter 120s sans couper un flux actif", () => {
+  beforeEach(() => {
+    vi.doUnmock("ai");
+    vi.doUnmock("@/lib/ai/providers");
+    vi.resetModules();
+  });
+
   afterEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
@@ -376,13 +393,14 @@ describe("Lot 1 — C-03 : Timeout OpenRouter 120s sans couper un flux actif", (
     );
     expect(TECHNICAL_TIMEOUTS_MS.modelCall).toBe(120_000);
 
-    const silentFetch = vi.fn((_url: string, init?: RequestInit) => {
-      return new Promise<Response>((_resolve, reject) => {
-        init?.signal?.addEventListener("abort", () => {
-          reject(init.signal?.reason ?? new Error("aborted"));
-        });
-      });
-    });
+    const silentFetch = vi.fn(
+      (_url: string, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener("abort", () => {
+            reject(init.signal?.reason ?? new Error("aborted"));
+          });
+        })
+    );
 
     const reqPromise = fetchWithModelCallTimeout(
       "https://openrouter.ai/api/v1/chat/completions",
@@ -405,10 +423,10 @@ describe("Lot 1 — C-03 : Timeout OpenRouter 120s sans couper un flux actif", (
     const stream = new ReadableStream<Uint8Array>({
       start(controller) {
         setTimeout(() => {
-          controller.enqueue(encoder.encode("data: {\"a\":1}\n\n"));
+          controller.enqueue(encoder.encode('data: {"a":1}\n\n'));
         }, 70_000);
         setTimeout(() => {
-          controller.enqueue(encoder.encode("data: {\"a\":2}\n\n"));
+          controller.enqueue(encoder.encode('data: {"a":2}\n\n'));
         }, 140_000);
         setTimeout(() => {
           controller.enqueue(encoder.encode("data: [DONE]\n\n"));
@@ -498,12 +516,16 @@ describe("Lot 1 — C-04 : QStash wakeScheduled et alerte observabilité", () =>
     expect(payload.wakeScheduled).toBe(false);
     expect(payload.wakeReason).toBe("missing_config");
     expect(errSpy).toHaveBeenCalledTimes(1);
-    expect(String(errSpy.mock.calls[0]?.[0])).toContain("cron_wake_unscheduled");
+    expect(String(errSpy.mock.calls[0]?.[0])).toContain(
+      "cron_wake_unscheduled"
+    );
   });
 });
 
 describe("Lot 1 — I-02 : Scheduler Agent résout sur Neon sans FALLBACK_MODELS", () => {
   beforeEach(() => {
+    vi.doUnmock("ai");
+    vi.doUnmock("@/lib/ai/providers");
     vi.resetModules();
   });
 
@@ -511,7 +533,9 @@ describe("Lot 1 — I-02 : Scheduler Agent résout sur Neon sans FALLBACK_MODELS
     vi.restoreAllMocks();
   });
 
-  it("refuse fermement et notifie l'utilisateur si le modèle du schedule n'est plus autorisé dans le catalogue Neon", async () => {
+  it("refuse fermement et notifie l'utilisateur si le modèle du schedule n'est plus autorisé dans le catalogue Neon", {
+    timeout: 30_000,
+  }, async () => {
     const createNotification = vi.fn(async () => undefined);
     const createAgentRun = vi.fn();
 

@@ -97,6 +97,8 @@ describe("cohérence proxy.ts / /api/models (I-02)", () => {
       path.join(process.cwd(), "app/(chat)/blackline/page.tsx"),
       "utf8"
     );
-    expect(blacklineSrc).toContain('redirect("/site?connexion=1&redirectUrl=%2Fblackline")');
+    expect(blacklineSrc).toContain(
+      'redirect("/site?connexion=1&redirectUrl=%2Fblackline")'
+    );
   });
 });

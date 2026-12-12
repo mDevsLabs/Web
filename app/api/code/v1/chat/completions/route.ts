@@ -1,0 +1,322 @@
+import {
+  INSTABOX_FOURNISSEUR,
+  isInstaboxFamilyModelId,
+} from "@/lib/ai/instabox-access";
+import {
+  getInstaboxApiKey,
+  getInstaboxBaseUrl,
+  hasInstaboxApiKey,
+} from "@/lib/ai/instabox-client";
+import type { ChatModel } from "@/lib/ai/models";
+import { fetchModelsForUser, fetchUserModels } from "@/lib/ai/models.server";
+import {
+  fetchWithModelCallTimeout,
+  MAI_BACKING_MODELS,
+  prepareOpenRouterRequestBody,
+  resolveOpenRouterApiKey,
+  resolveOpenRouterModelId,
+} from "@/lib/ai/providers";
+import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
+import { readBoundedBody } from "@/lib/api/bounded-body";
+import { errorResponse, logError } from "@/lib/api/error-response";
+import { enforceChatRateLimit, enforceWeeklyTokenQuota } from "@/lib/chat/auth";
+import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
+import { forwardOpenAiCompatibleResponse } from "@/lib/code/chat-proxy";
+import { ChatbotError } from "@/lib/errors";
+import { RateLimitUnavailableError } from "@/lib/ratelimit";
+import { ensureUsageIncluded } from "@/usage-accounting";
+
+export const maxDuration = 300;
+
+const MAX_CODE_CHAT_BODY_BYTES = 8 * 1024 * 1024;
+
+function findModelInCatalog(
+  catalog: readonly ChatModel[],
+  requested: string
+): ChatModel | undefined {
+  const clean = requested.trim().toLowerCase();
+  return catalog.find((candidate) => {
+    const id = candidate.id.toLowerCase();
+    return id === clean || id === `mdevslabs/${clean}`;
+  });
+}
+
+function openAiStyleError(
+  message: string,
+  code: string,
+  type: string,
+  status: number,
+  param?: string
+): Response {
+  return Response.json(
+    {
+      error: {
+        code,
+        message,
+        ...(param ? { param } : {}),
+        type,
+      },
+    },
+    { status }
+  );
+}
+
+export async function POST(request: Request) {
+  const auth = await requireCodeBearerUser(request);
+  if (!auth.ok) {
+    return auth.response;
+  }
+
+  try {
+    await enforceChatRateLimit(request, auth.userId);
+  } catch (rateError) {
+    if (rateError instanceof RateLimitUnavailableError) {
+      return errorResponse("service_unavailable", {
+        message: rateError.message,
+      });
+    }
+    if (rateError instanceof ChatbotError) {
+      return rateError.toResponse();
+    }
+    return errorResponse("rate_limited");
+  }
+
+  const bodyResult = await readBoundedBody(request, MAX_CODE_CHAT_BODY_BYTES);
+  if (!bodyResult.ok) {
+    return openAiStyleError(
+      bodyResult.reason === "too_large"
+        ? "Le corps de la requête dépasse la limite autorisée (8 Mo)."
+        : "Impossible de lire le corps de la requête.",
+      bodyResult.reason === "too_large"
+        ? "payload_too_large"
+        : "invalid_request_body",
+      "invalid_request_error",
+      bodyResult.reason === "too_large" ? 413 : 400
+    );
+  }
+
+  let body: Record<string, unknown>;
+  try {
+    const parsed = JSON.parse(bodyResult.text) as unknown;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return openAiStyleError(
+        "Le corps JSON doit être un objet.",
+        "invalid_request_body",
+        "invalid_request_error",
+        400
+      );
+    }
+    body = parsed as Record<string, unknown>;
+  } catch {
+    return openAiStyleError(
+      "Le corps de la requête doit être un JSON valide.",
+      "invalid_request_body",
+      "invalid_request_error",
+      400
+    );
+  }
+
+  const rawModel = typeof body.model === "string" ? body.model.trim() : "";
+  if (!rawModel) {
+    return openAiStyleError(
+      "Le paramètre « model » est obligatoire.",
+      "missing_model",
+      "invalid_request_error",
+      400,
+      "model"
+    );
+  }
+  const requestedModel = rawModel.startsWith("mai/")
+    ? rawModel.slice(4).trim()
+    : rawModel;
+
+  if (!Array.isArray(body.messages) || body.messages.length === 0) {
+    return openAiStyleError(
+      "Le paramètre « messages » doit contenir au moins un message.",
+      "invalid_messages",
+      "invalid_request_error",
+      400,
+      "messages"
+    );
+  }
+
+  // Vérification du catalogue & du forfait en amont (fail-closed).
+  const [fullCatalog, userModels] = await Promise.all([
+    fetchUserModels({ tier: "max" }),
+    fetchModelsForUser({ apiKey: null, userId: auth.userId }),
+  ]);
+
+  const fullMatch = findModelInCatalog(fullCatalog, requestedModel);
+  const userMatch = findModelInCatalog(userModels, requestedModel);
+
+  if (!fullMatch && !userMatch) {
+    return openAiStyleError(
+      `Le modèle « ${requestedModel} » est introuvable dans le catalogue mAI.`,
+      "model_not_found",
+      "invalid_request_error",
+      400,
+      "model"
+    );
+  }
+
+  const effectiveCatalogEntry = userMatch ?? fullMatch!;
+  const effectiveModelId = effectiveCatalogEntry.id;
+
+  const allowedByTier =
+    Boolean(userMatch) &&
+    isModelAllowedForTier(effectiveModelId, auth.user.tier, {
+      fournisseur: effectiveCatalogEntry.fournisseur,
+      isFree: effectiveCatalogEntry.isFree,
+    });
+
+  if (!allowedByTier) {
+    return openAiStyleError(
+      `Le modèle « ${effectiveModelId} » nécessite un forfait payant mAI (Plus, Pro ou Max). Choisissez un modèle gratuit (mAI-2, mAI-2-Mini, mAI-2.5-Omni) ou passez à un forfait supérieur.`,
+      "model_access_denied",
+      "permission_error",
+      403,
+      "model"
+    );
+  }
+
+  // Vérification fail-closed du quota hebdomadaire sur Neon (`weekly_usage`).
+  const quotaResponse = await enforceWeeklyTokenQuota({
+    resetAt: auth.user.resetAt,
+    tier: auth.user.tier,
+    tokensUsedHint: auth.user.tokensUsed,
+    userId: auth.userId,
+  });
+  if (quotaResponse) {
+    return quotaResponse;
+  }
+
+  // Nettoyage strict de toute clé ou en-tête injecté par le client.
+  const {
+    api_key: _dropApiKey,
+    authorization: _dropAuthLower,
+    Authorization: _dropAuthUpper,
+    ...safeBody
+  } = body;
+
+  const isOpenRouterAlias = Boolean(
+    MAI_BACKING_MODELS[effectiveModelId.toLowerCase().trim()]
+  );
+  const isInstaboxOnly =
+    !isOpenRouterAlias &&
+    (effectiveCatalogEntry.fournisseur === INSTABOX_FOURNISSEUR ||
+      isInstaboxFamilyModelId(effectiveModelId));
+
+  try {
+    if (isInstaboxOnly) {
+      if (!hasInstaboxApiKey()) {
+        return errorResponse("service_unavailable", {
+          message:
+            "Ce modèle souverain local est temporairement indisponible sur cette instance.",
+        });
+      }
+      const instaboxBody = ensureUsageIncluded({
+        ...safeBody,
+        model: effectiveModelId,
+      });
+      const upstream = await fetchWithModelCallTimeout(
+        `${getInstaboxBaseUrl()}/chat/completions`,
+        {
+          body: JSON.stringify(instaboxBody),
+          headers: {
+            Authorization: `Bearer ${getInstaboxApiKey()}`,
+            "Content-Type": "application/json",
+          },
+          method: "POST",
+          signal: request.signal,
+        }
+      );
+      return await forwardOpenAiCompatibleResponse({
+        model: effectiveModelId,
+        requestBody: instaboxBody,
+        upstream,
+        userEmail: auth.user.email,
+        userId: auth.userId,
+      });
+    }
+
+    const openRouterBaseUrl =
+      process.env.OPENROUTER_BASE_URL?.replace(/\/+$/, "") ||
+      "https://openrouter.ai/api/v1";
+
+    let openRouterKey: string;
+    try {
+      openRouterKey = resolveOpenRouterApiKey({
+        baseUrl: openRouterBaseUrl,
+      });
+    } catch (keyError) {
+      return errorResponse("service_unavailable", {
+        message:
+          keyError instanceof Error
+            ? keyError.message
+            : "Fournisseur IA mAI non configuré.",
+      });
+    }
+
+    const targetModelId = resolveOpenRouterModelId(effectiveModelId);
+    const preparedBody = ensureUsageIncluded(
+      prepareOpenRouterRequestBody(
+        { ...safeBody, model: targetModelId },
+        effectiveModelId,
+        targetModelId
+      )
+    );
+
+    const requestHeaders = {
+      Authorization: `Bearer ${openRouterKey}`,
+      "Content-Type": "application/json",
+      "HTTP-Referer": "https://mai-officiel.vercel.app",
+      "X-Title": "mAI Code",
+    };
+
+    let upstream = await fetchWithModelCallTimeout(
+      `${openRouterBaseUrl}/chat/completions`,
+      {
+        body: JSON.stringify(preparedBody),
+        headers: requestHeaders,
+        method: "POST",
+        signal: request.signal,
+      }
+    );
+
+    if (
+      upstream.status === 400 &&
+      ("reasoning" in preparedBody ||
+        "temperature" in preparedBody ||
+        "top_p" in preparedBody)
+    ) {
+      await upstream.body?.cancel().catch(() => {});
+      const stripped = { ...preparedBody };
+      delete stripped.reasoning;
+      delete stripped.temperature;
+      delete stripped.top_p;
+      upstream = await fetchWithModelCallTimeout(
+        `${openRouterBaseUrl}/chat/completions`,
+        {
+          body: JSON.stringify(stripped),
+          headers: requestHeaders,
+          method: "POST",
+          signal: request.signal,
+        }
+      );
+    }
+
+    return await forwardOpenAiCompatibleResponse({
+      model: effectiveModelId,
+      requestBody: preparedBody,
+      upstream,
+      userEmail: auth.user.email,
+      userId: auth.userId,
+    });
+  } catch (error) {
+    logError("POST /api/code/v1/chat/completions", error);
+    return errorResponse("upstream_error", {
+      message:
+        "Erreur lors de la communication avec le moteur d'inférence mAI.",
+    });
+  }
+}

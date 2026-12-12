@@ -23,7 +23,7 @@ const createSchema = z
     isEnabled: z.boolean().optional(),
     isImportant: z.boolean().optional(),
     projectId: z.string().uuid().nullable().optional(),
-    tags: z.array(z.string().max(30)).optional(),
+    tags: z.array(z.string().max(30)).max(20).optional(),
   })
   .refine((data) => !(data.agentId && data.projectId), {
     message: "Un seul scope autorisé (agent ou projet)",
@@ -34,7 +34,7 @@ const updateSchema = z.object({
   id: z.string().uuid(),
   isEnabled: z.boolean().optional(),
   isImportant: z.boolean().optional(),
-  tags: z.array(z.string().max(30)).optional(),
+  tags: z.array(z.string().max(30)).max(20).optional(),
 });
 
 async function resolveScope(

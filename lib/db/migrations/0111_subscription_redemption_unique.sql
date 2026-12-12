@@ -17,7 +17,7 @@
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('subscription_code_redemptions') IS NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'subscription_code_redemptions')) IS NULL THEN
     RAISE NOTICE 'subscription_code_redemptions absente : aucune contrainte à ajouter';
     RETURN;
   END IF;
@@ -34,7 +34,7 @@ END $$;
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('subscription_code_redemptions') IS NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'subscription_code_redemptions')) IS NULL THEN
     RETURN;
   END IF;
 
@@ -45,7 +45,7 @@ END $$;
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('subscription_code_redemptions') IS NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'subscription_code_redemptions')) IS NULL THEN
     RETURN;
   END IF;
 

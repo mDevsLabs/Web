@@ -13,7 +13,7 @@
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('mprojects_projects') IS NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'mprojects_projects')) IS NULL THEN
     RAISE NOTICE 'mprojects_projects absente : aucune contrainte à ajouter';
     RETURN;
   END IF;

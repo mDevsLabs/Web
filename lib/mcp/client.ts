@@ -157,9 +157,22 @@ export function getFilteredTools(
   return filtered;
 }
 
+// En-têtes interdits : les laisser passer laissait un serveur MCP distant (ou
+// sa configuration) réécrire l'hôte de la requête, le framing du corps ou la
+// connexion — un vecteur de SSRF/request-smuggling côté client HTTP.
+const FORBIDDEN_MCP_HEADERS = new Set([
+  "host",
+  "content-length",
+  "transfer-encoding",
+  "connection",
+]);
+
 function validateHeaderName(name: string): void {
   if (!/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(name)) {
     throw new Error(`Nom d'en-tête MCP invalide : ${redactMcpText(name, 80)}.`);
+  }
+  if (FORBIDDEN_MCP_HEADERS.has(name.toLowerCase())) {
+    throw new Error(`En-tête MCP interdit : ${redactMcpText(name, 80)}.`);
   }
 }
 
@@ -573,10 +586,9 @@ async function callStdioProcess<T = Record<string, unknown>>(
       "Commande stdio générique interdite. Utilisez un wrapper MCP vérifié."
     );
   }
-  if (
-    !allowedCommands.has(normalize(command)) &&
-    !allowedCommands.has(normalize(commandName))
-  ) {
+  // Chemin exécutable exact, jamais le basename : un binaire homonyme placé
+  // dans un répertoire contrôlé ne doit pas hériter de l'autorisation.
+  if (!allowedCommands.has(normalize(command))) {
     throw new Error("Commande stdio absente de l'allowlist serveur.");
   }
 
@@ -588,10 +600,20 @@ async function callStdioProcess<T = Record<string, unknown>>(
     } catch {
       throw new Error("Allowlist d'arguments stdio invalide.");
     }
+    // Deux formats coexistent dans le dépôt : tableau exact (client) et objet
+    // indexé par commande (policy). Les accepter ICI évite qu'une allowlist
+    // valide pour la garde publique soit ignorée à l'exécution.
+    const entry =
+      allowedArgs &&
+      typeof allowedArgs === "object" &&
+      !Array.isArray(allowedArgs)
+        ? ((allowedArgs as Record<string, unknown>)[command] ??
+          (allowedArgs as Record<string, unknown>)[commandName])
+        : allowedArgs;
     const same =
-      Array.isArray(allowedArgs) &&
-      allowedArgs.length === args.length &&
-      allowedArgs.every((value, index) => value === args[index]);
+      Array.isArray(entry) &&
+      entry.length === args.length &&
+      entry.every((value, index) => value === args[index]);
     if (!same) {
       throw new Error(
         "Arguments stdio absents de l'allowlist exacte du serveur."

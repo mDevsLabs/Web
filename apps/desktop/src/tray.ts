@@ -8,6 +8,8 @@ let tray: Tray | null = null;
 export function createTray(options: {
   iconPath?: string;
   onCheckUpdates: () => void;
+  onLaunchMaiCode?: () => void;
+  onOpenCli?: () => void;
   onQuit: () => void;
   onShow: () => void;
 }): Tray | null {
@@ -25,6 +27,12 @@ export function createTray(options: {
     tray.setContextMenu(
       Menu.buildFromTemplate([
         { click: options.onShow, label: "Ouvrir mAI" },
+        ...(options.onLaunchMaiCode
+          ? [{ click: options.onLaunchMaiCode, label: "Ouvrir mAI Code" }]
+          : []),
+        ...(options.onOpenCli
+          ? [{ click: options.onOpenCli, label: "Ouvrir mAI CLI" }]
+          : []),
         { type: "separator" },
         { click: options.onCheckUpdates, label: "Vérifier les mises à jour" },
         { type: "separator" },

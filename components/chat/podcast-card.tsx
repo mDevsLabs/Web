@@ -274,9 +274,7 @@ export function PodcastCard({
               <span
                 className={cn(
                   "mr-1.5 font-bold",
-                  seg.speaker === "host"
-                    ? "text-info"
-                    : "text-warning"
+                  seg.speaker === "host" ? "text-info" : "text-warning"
                 )}
               >
                 {SPEAKER_LABEL[seg.speaker]} :

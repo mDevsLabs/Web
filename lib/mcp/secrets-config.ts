@@ -60,10 +60,7 @@ function asStringRecord(value: unknown): Record<string, string> {
 
 function isSecretKind(value: string): value is McpSecretKind {
   return (
-    value === "env" ||
-    value === "auth" ||
-    value === "header" ||
-    value === "arg"
+    value === "env" || value === "auth" || value === "header" || value === "arg"
   );
 }
 
@@ -204,9 +201,9 @@ export function mergeMcpSecrets(params: {
   }
 
   return {
-    ...(params.args !== undefined
-      ? { args: resolveMcpArgs(params.args, params.secrets) }
-      : {}),
+    ...(params.args === undefined
+      ? {}
+      : { args: resolveMcpArgs(params.args, params.secrets) }),
     authConfig,
     env,
     headers,

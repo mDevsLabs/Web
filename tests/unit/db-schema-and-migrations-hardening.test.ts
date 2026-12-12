@@ -43,7 +43,9 @@ describe("S-11 — Migrations sur tables non versionnées protégées par to_reg
 describe("F-31 — migrate.ts désactive les prepared statements (prepare: false)", () => {
   it("passe prepare: false à postgres() pour compatibilité pooler transactionnel", () => {
     const code = readFileSync(path.join(ROOT, "lib/db/migrate.ts"), "utf8");
-    expect(code).toMatch(/postgres\(dbUrl,\s*\{\s*max:\s*1,\s*prepare:\s*false\s*\}/);
+    expect(code).toMatch(
+      /postgres\(dbUrl,\s*\{\s*max:\s*1,\s*prepare:\s*false\s*\}/
+    );
   });
 });
 
@@ -76,7 +78,9 @@ describe("F-32 — Agent.shareId possède un index unique partiel et sa migratio
       "utf8"
     );
     expect(sql).toContain("Agent_shareId_key");
-    expect(sql).toContain('CREATE UNIQUE INDEX IF NOT EXISTS "Agent_shareId_key"');
+    expect(sql).toContain(
+      'CREATE UNIQUE INDEX IF NOT EXISTS "Agent_shareId_key"'
+    );
   });
 });
 

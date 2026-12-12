@@ -2,14 +2,16 @@
   "name": "@mdevs/web",
   "version": "0.9.7",
   "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "admin": "tsx scripts/admin-cli.ts",
     "build": "node scripts/validate-site-news.mjs && node scripts/build-vibe-css.mjs && node scripts/build-site-css.mjs && node scripts/build-blackline.mjs && node scripts/build-blackline-css.mjs && node scripts/build-next.mjs",
-    "build:all": "pnpm run build && pnpm --dir apps/coder run build && pnpm --dir apps/desktop run build",
+    "build:all": "pnpm run build && pnpm --dir apps/cli run build && pnpm --dir apps/desktop run build",
     "build:blackline": "node scripts/build-blackline.mjs && node scripts/build-blackline-css.mjs",
-    "build:coder": "pnpm --dir apps/coder run build",
-    "build:coder:main": "pnpm --dir apps/coder run build:main",
-    "build:coder:renderer": "pnpm --dir apps/coder run build:renderer",
+    "build:cli": "pnpm --dir apps/cli run build",
+    "build:code": "node apps/cli/scripts/build.mjs --skip-install --skip-web-ui --skip-ripgrep && (cd apps/code/packages/desktop && bun run build)",
     "build:limited": "node scripts/run-with-memory-limit.mjs 3072 node scripts/build-next.mjs",
     "build:site-css": "node scripts/build-site-css.mjs",
     "check": "ultracite check",
@@ -23,7 +25,8 @@
     "desktop:build": "pnpm --dir apps/desktop run build",
     "desktop:dev": "pnpm --dir apps/desktop run dev",
     "dev": "node scripts/dev.mjs",
-    "dev:coder": "pnpm --dir apps/coder run dev",
+    "dev:cli": "bun run --cwd apps/code/packages/cli src/index.ts",
+    "dev:code": "bun --cwd apps/code/packages/desktop dev",
     "fix": "ultracite fix",
     "models:update": "tsx updateModels.ts",
     "optimizer:check": "tsx scripts/optimizer.ts --ci",
@@ -40,6 +43,43 @@
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,json,jsonc,css}": "node node_modules/@biomejs/biome/bin/biome check --write --files-ignore-unknown=true"
+  },
+  "overrides": {
+    "@ai-sdk/provider": "4.0.39",
+    "@auth/core": "^0.41.3",
+    "@esbuild-kit/core-utils>esbuild": "^0.25.0",
+    "@opentelemetry/core": "^2.8.0",
+    "@opentelemetry/resources": "^2.8.0",
+    "@opentelemetry/sdk-metrics": "^2.8.0",
+    "@opentelemetry/sdk-trace-base": "^2.8.0",
+    "@vercel/cli-config>zod": "^4.6.6",
+    "baseline-browser-mapping": "^2.11.40",
+    "cross-spawn": "^7.1.0",
+    "katex": "^0.19.1",
+    "kysely": "^0.29.9",
+    "lodash-es": "^4.18.1",
+    "markdown-it": "^15.0.3",
+    "mdast-util-to-hast": "^13.2.2",
+    "nanoid": "^6.0.2",
+    "nodemailer": "^10.6.4",
+    "postcss": "^8.5.34",
+    "postcss-selector-parser": "^7.2.1",
+    "prosemirror-commands": "^1.7.2",
+    "prosemirror-dropcursor": "^1.8.4",
+    "prosemirror-gapcursor": "^1.4.1",
+    "prosemirror-history": "^1.5.2",
+    "prosemirror-inputrules": "^1.7.0",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "1.25.13",
+    "prosemirror-schema-list": "^1.6.1",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-tables": "^1.8.5",
+    "prosemirror-transform": "^1.12.7",
+    "prosemirror-view": "^1.44.1",
+    "source-map-js": "^1.2.4",
+    "undici": "^7.29.1",
+    "uuid": "^11.1.1",
+    "ws": "^8.23.1"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.130",
@@ -231,5 +271,10 @@
         "@opentelemetry/api-logs": "0.223.0"
       }
     }
-  }
+  },
+  "trustedDependencies": [
+    "better-sqlite3",
+    "bufferutil",
+    "esbuild"
+  ]
 }

@@ -56,13 +56,15 @@ if (isTrustedWebOrigin) {
   // Expose une API minimale et sécurisée uniquement au renderer mAI Web vérifié.
   contextBridge.exposeInMainWorld("maiDesktop", {
     applyWebUpdate: () => ipcRenderer.invoke("desktop:apply-web-update"),
-    getCoderStatus: () => ipcRenderer.invoke("desktop:get-coder-status"),
+    getCodeStatus: () => ipcRenderer.invoke("desktop:get-code-status"),
     getUpdateState: () => ipcRenderer.invoke("desktop:get-update-state"),
+    launchMaiCode: (opts?: { workspacePath?: string }) =>
+      ipcRenderer.invoke("desktop:launch-mai-code", opts),
     openAbout: () => ipcRenderer.invoke("desktop:open-about"),
     openCli: () => ipcRenderer.invoke("desktop:open-cli"),
     quit: () => ipcRenderer.send("desktop:quit"),
     retryConnection: () => ipcRenderer.invoke("desktop:retry-connection"),
-    hasCoder: true,
+    hasCode: true,
     // Permet au site de détecter qu'il tourne dans Electron
     isElectron: true,
     // Gestion d'événements IPC autorisés
@@ -70,7 +72,6 @@ if (isTrustedWebOrigin) {
       const validChannels = [
         "update-available",
         "update-downloaded",
-        "coder-status",
         "desktop:update-available",
         "desktop:web-update",
       ];
@@ -93,8 +94,6 @@ if (isTrustedWebOrigin) {
       ipcRenderer.on("desktop:web-update", listener);
       return () => ipcRenderer.removeListener("desktop:web-update", listener);
     },
-    openCoder: (opts?: { workspacePath?: string }) =>
-      ipcRenderer.invoke("desktop:open-coder", opts),
     platform: process.platform,
     targetApp: (() => {
       const arg = process.argv.find((a) => a.startsWith("--app="));

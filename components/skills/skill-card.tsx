@@ -24,7 +24,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { TOOLS_META } from "@/lib/ai/tools/config";
 import type { Skill } from "@/lib/db/schema";
-import { cn } from "@/lib/utils";
 
 export function SkillCard({
   skill,
@@ -99,7 +98,8 @@ export function SkillCard({
               )}
               {(skill as any).mcpServerIds?.length > 0 && (
                 <span className="text-[10px] text-muted-foreground">
-                  {Object.keys((skill as any).mcpToolFilter || {}).length} filtres
+                  {Object.keys((skill as any).mcpToolFilter || {}).length}{" "}
+                  filtres
                 </span>
               )}
             </div>

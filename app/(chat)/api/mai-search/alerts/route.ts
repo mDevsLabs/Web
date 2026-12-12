@@ -2,7 +2,10 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { readBoundedBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
-import { requireAuthenticatedTier } from "@/lib/auth/plan-guard";
+import {
+  planGuardResponse,
+  requireAuthenticatedTier,
+} from "@/lib/auth/plan-guard";
 import { isEventDrivenCronEnabled, planifierReveil } from "@/lib/cron/schedule";
 import { getUserPreferences } from "@/lib/db/queries";
 import {
@@ -43,17 +46,19 @@ const createAlertSchema = z
  */
 export async function GET() {
   const guard = await requireAuthenticatedTier();
-  if (!guard.ok) {
-    return guard.response;
+  if (!guard.allowed) {
+    return planGuardResponse(guard)!;
   }
+  const userId = guard.user.id || guard.user.email;
+  const tier = guard.tier;
 
-  const alerts = await listUserSearchAlerts(guard.userId);
+  const alerts = await listUserSearchAlerts(userId);
   return NextResponse.json(
     {
       alerts,
       limits: {
-        maxAlerts: getTierSearchAlertLimit(guard.tier),
-        maxResultsPerSource: getTierSearchResultsMax(guard.tier),
+        maxAlerts: getTierSearchAlertLimit(tier),
+        maxResultsPerSource: getTierSearchResultsMax(tier),
       },
       qstashConfigured: isEventDrivenCronEnabled(),
     },
@@ -68,9 +73,11 @@ export async function POST(request: Request) {
   }
 
   const guard = await requireAuthenticatedTier();
-  if (!guard.ok) {
-    return guard.response;
+  if (!guard.allowed) {
+    return planGuardResponse(guard)!;
   }
+  const userId = guard.user.id || guard.user.email;
+  const tier = guard.tier;
 
   const bodyResult = await readBoundedBody(request, 8192);
   if (!bodyResult.ok) {
@@ -104,8 +111,8 @@ export async function POST(request: Request) {
     });
   }
 
-  const existing = await listUserSearchAlerts(guard.userId);
-  const maxAlerts = getTierSearchAlertLimit(guard.tier);
+  const existing = await listUserSearchAlerts(userId);
+  const maxAlerts = getTierSearchAlertLimit(tier);
   if (existing.length >= maxAlerts) {
     return errorResponse("quota_exceeded", {
       message: `Vous avez atteint le plafond de ${maxAlerts} veilles pour votre forfait.`,
@@ -113,7 +120,7 @@ export async function POST(request: Request) {
     });
   }
 
-  const prefs = await getUserPreferences(guard.userId).catch(() => null);
+  const prefs = await getUserPreferences(userId).catch(() => null);
   const resolved = resolveAlertSearchConfig({
     preferredCount: prefs?.searchResultCount ?? null,
     preferredSources: Array.isArray(prefs?.searchSources)
@@ -121,11 +128,13 @@ export async function POST(request: Request) {
       : null,
     requestedCount: parsed.data.count ?? null,
     requestedSources: parsed.data.sources ?? null,
-    tier: guard.tier,
+    tier,
   });
 
   const timezone = normalizeAlertTimeZone(parsed.data.timezone);
-  const lang = normalizeAlertLanguage(parsed.data.lang ?? prefs?.searchLang);
+  const lang = normalizeAlertLanguage(
+    parsed.data.lang ?? prefs?.searchLanguage
+  );
   const nextRunAt = computeNextAlertRunAt({
     frequency: parsed.data.frequency,
     timezone,
@@ -139,7 +148,7 @@ export async function POST(request: Request) {
     resultCount: resolved.count,
     sources: resolved.sources,
     timezone,
-    userId: guard.userId,
+    userId,
   });
 
   const wake = await planifierReveil({

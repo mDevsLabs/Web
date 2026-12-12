@@ -778,10 +778,9 @@ export function ScheduleDialog({
                   <RepeatIcon className="size-3.5" />
                   Répétition
                 </span>
-                <div
+                <fieldset
                   aria-labelledby={`${baseId}-recurrence-label`}
-                  className="mt-1 grid grid-cols-4 gap-1.5"
-                  role="group"
+                  className="m-0 mt-1 grid min-w-0 grid-cols-4 gap-1.5 border-0 p-0"
                 >
                   {(
                     [
@@ -802,7 +801,7 @@ export function ScheduleDialog({
                       {r.label}
                     </button>
                   ))}
-                </div>
+                </fieldset>
                 {recurrence !== "none" && (
                   <>
                     <p className="mt-1.5 text-[11px] text-muted-foreground">
@@ -865,10 +864,9 @@ export function ScheduleDialog({
                         >
                           Si le jour n'existe pas (ex. 31 en février)
                         </span>
-                        <div
+                        <fieldset
                           aria-labelledby={`${baseId}-monthly-policy-label`}
-                          className="mt-1 grid grid-cols-3 gap-1.5"
-                          role="group"
+                          className="m-0 mt-1 grid min-w-0 grid-cols-3 gap-1.5 border-0 p-0"
                         >
                           {(
                             [
@@ -905,7 +903,7 @@ export function ScheduleDialog({
                               </span>
                             </button>
                           ))}
-                        </div>
+                        </fieldset>
                       </div>
                     )}
 
@@ -961,10 +959,9 @@ export function ScheduleDialog({
                 >
                   Destination
                 </span>
-                <div
+                <fieldset
                   aria-labelledby={`${baseId}-destination-label`}
-                  className="mt-1 flex gap-2"
-                  role="group"
+                  className="m-0 mt-1 flex min-w-0 gap-2 border-0 p-0"
                 >
                   <button
                     aria-pressed={createMode === "new_chat"}
@@ -1002,7 +999,7 @@ export function ScheduleDialog({
                       Les réponses s'ajoutent au fil choisi
                     </span>
                   </button>
-                </div>
+                </fieldset>
                 {createMode === "existing_chat" && (
                   <div className="mt-2">
                     <Label className="sr-only" htmlFor={`${baseId}-chat-id`}>
@@ -1071,10 +1068,9 @@ export function ScheduleDialog({
                 >
                   Outils disponibles pour l'exécution
                 </span>
-                <div
+                <fieldset
                   aria-labelledby={`${baseId}-tools-label`}
-                  className="mt-1.5 grid gap-2 sm:grid-cols-3"
-                  role="group"
+                  className="m-0 mt-1.5 grid min-w-0 gap-2 border-0 p-0 sm:grid-cols-3"
                 >
                   {SCHEDULE_TOOL_MODES.map((mode) => {
                     const meta = SCHEDULE_TOOL_MODE_META[mode];
@@ -1118,7 +1114,7 @@ export function ScheduleDialog({
                       </button>
                     );
                   })}
-                </div>
+                </fieldset>
               </div>
 
               <div>

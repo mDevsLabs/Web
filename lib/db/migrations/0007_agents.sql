@@ -52,32 +52,32 @@ CREATE INDEX IF NOT EXISTS "AgentTemplate_isPublic_idx" ON "AgentTemplate" USING
 CREATE INDEX IF NOT EXISTS "AgentTemplate_name_idx" ON "AgentTemplate" USING btree ("name");
 
 --> statement-breakpoint
-DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Chat' AND column_name='agentId') THEN
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Chat' AND column_name='agentId') THEN
   ALTER TABLE "Chat" ADD COLUMN "agentId" uuid REFERENCES "Agent"("id") ON DELETE SET NULL;
 END IF; END $$;
 
 --> statement-breakpoint
-DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='users' AND column_name='default_agent_id') THEN
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='users' AND column_name='default_agent_id') THEN
   ALTER TABLE "users" ADD COLUMN "default_agent_id" uuid REFERENCES "Agent"("id") ON DELETE SET NULL;
 END IF; END $$;
 
 --> statement-breakpoint
-DO $$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Chat' AND column_name='modeId') THEN
+DO $$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Chat' AND column_name='modeId') THEN
   ALTER TABLE "Chat" DROP COLUMN "modeId";
 END IF; END $$;
 
 --> statement-breakpoint
-DO $$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='users' AND column_name='default_ai_mode') THEN
+DO $$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='users' AND column_name='default_ai_mode') THEN
   ALTER TABLE "users" DROP COLUMN "default_ai_mode";
 END IF; END $$;
 
 --> statement-breakpoint
-DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Agent' AND column_name='emoji') THEN
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Agent' AND column_name='emoji') THEN
   ALTER TABLE "Agent" ADD COLUMN "emoji" varchar(10) DEFAULT NULL;
 END IF; END $$;
 
 --> statement-breakpoint
-DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='AgentTemplate' AND column_name='emoji') THEN
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='AgentTemplate' AND column_name='emoji') THEN
   ALTER TABLE "AgentTemplate" ADD COLUMN "emoji" varchar(10) DEFAULT NULL;
 END IF; END $$;
 

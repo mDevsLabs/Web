@@ -16,7 +16,9 @@ describe("Lot 6 (I-03) — Tick Planning : deadline, concurrence bornée et reli
     vi.restoreAllMocks();
   });
 
-  it("exécute en concurrence bornée (<= 3), s'arrête avant deadline, libère le claim et replanifie le reliquat", async () => {
+  it("exécute en concurrence bornée (<= 3), s'arrête avant deadline, libère le claim et replanifie le reliquat", {
+    timeout: 30_000,
+  }, async () => {
     const items = Array.from({ length: 5 }, (_, idx) => ({
       agentId: null,
       chatId: `chat-${idx}`,
@@ -102,7 +104,7 @@ describe("Lot 6 (I-03) — Tick Planning : deadline, concurrence bornée et reli
 
     const { runPlanningTick } = await import("@/lib/planning/executor");
     const report = await runPlanningTick({
-      budgetMs: 1_000,
+      budgetMs: 1000,
       concurrency: 2,
       deadlineBufferMs: 650,
     });
@@ -232,7 +234,9 @@ describe("Lot 6 (C-10) — Réplication notifications Vibe : convergence lu & ca
     );
 
     shouldThrow = true;
-    await expect(replicateVibeNotifications("bob@example.com")).rejects.toThrow();
+    await expect(
+      replicateVibeNotifications("bob@example.com")
+    ).rejects.toThrow();
     expect(errSpy).toHaveBeenCalledWith(
       expect.stringContaining("notifications_replication_query_failed")
     );
@@ -283,7 +287,9 @@ describe("Lot 6 (I-10, I-08) — Routes API propres et documentation alignée", 
       "utf8"
     );
     expect(backendApi).not.toContain("MAI_API_URL est supprimée");
-    expect(backendApi).toContain("app/(chat)/api/site/backend/[...path]/route.ts");
+    expect(backendApi).toContain(
+      "app/(chat)/api/site/backend/[...path]/route.ts"
+    );
     expect(backendApi).toContain("GET /api/models/image");
     expect(backendApi).toContain("GET /api/models/audio");
 

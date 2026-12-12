@@ -20,6 +20,7 @@ import {
   SparklesIcon,
   StoreIcon,
   TargetIcon,
+  TerminalIcon,
   TrophyIcon,
   UsersIcon,
 } from "@mdevs/icons";
@@ -240,11 +241,18 @@ const MAI_SUITE_APPS = [
     title: "BlackWorld (Jeu 3D)",
   },
   {
-    description: "Espace de développement et programmation assisté par IA",
+    description: "Agent de code autonome, terminaux PTY et LSP/MCP",
     href: "/coder",
     icon: Code2Icon,
-    id: "app-coder",
-    title: "Coder",
+    id: "app-code",
+    title: "mAI Code",
+  },
+  {
+    description: "Terminal CLI agentique mAI Code (commande `mai`)",
+    href: "/coder#cli",
+    icon: TerminalIcon,
+    id: "app-cli",
+    title: "mAI CLI",
   },
   {
     description: "Réseau social, créations et vidéos",
@@ -474,9 +482,8 @@ export function SuiteCommandBar({
               >
                 <SearchIcon className="size-4 text-primary" />
                 <span>
-                  Tout voir dans «{" "}
-                  <strong>Rechercher dans mon compte</strong> » pour «{" "}
-                  {cleanQuery} »
+                  Tout voir dans « <strong>Rechercher dans mon compte</strong> »
+                  pour « {cleanQuery} »
                 </span>
                 <CommandShortcut>Mon compte</CommandShortcut>
               </CommandItem>
@@ -574,9 +581,10 @@ export function SuiteCommandBar({
           }
         >
           {MAI_SUITE_APPS.filter(
-            // Coder n'existe que dans l'application de bureau : hors desktop,
-            // l'entrée ne propose qu'un accès impossible.
-            (app) => app.id !== "app-coder" || isDesktop
+            // mAI Code et mAI CLI ne s'exécutent que dans l'application de bureau :
+            // hors desktop, les entrées sont masquées.
+            (app) =>
+              (app.id !== "app-code" && app.id !== "app-cli") || isDesktop
           ).map((app) => {
             const AppIcon = app.icon;
             const isCurrent =

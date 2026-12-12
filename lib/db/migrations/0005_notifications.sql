@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS "user_notification_prefs" (
 
 --> statement-breakpoint
 DO $$ BEGIN
-  IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='user_notification_prefs' AND column_name='regenerateMode') THEN
+  IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='user_notification_prefs' AND column_name='regenerateMode') THEN
     -- ensure check constraint exists even if column added earlier without it
     BEGIN
       ALTER TABLE "user_notification_prefs" ADD CONSTRAINT "user_notification_prefs_regenerateMode_check" CHECK ("regenerateMode" IN ('truncate','fork'));
@@ -49,7 +49,7 @@ END $$;
 
 --> statement-breakpoint
 DO $$ BEGIN
-  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='user_notification_prefs' AND column_name='regenerateMode') THEN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='user_notification_prefs' AND column_name='regenerateMode') THEN
     ALTER TABLE "user_notification_prefs" ADD COLUMN "regenerateMode" varchar DEFAULT 'truncate' NOT NULL;
   END IF;
 END $$;

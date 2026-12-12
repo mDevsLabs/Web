@@ -21,6 +21,7 @@ async function resolvePrivateReadSql() {
   await connection.dbReady().catch(() => null);
   return connection.getRawClient();
 }
+
 import { getProjectAccess } from "@/lib/projects/access";
 import { fetchStorageObject } from "@/lib/storage/private-files";
 import {

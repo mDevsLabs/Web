@@ -41,12 +41,12 @@ export function internalServerError(
 }
 
 /** Variante Hono : `return internalServerErrorJson(c, "register", err)`. */
-export function internalServerErrorJson(
-  c: { json: (body: InternalErrorPayload, status: number) => unknown },
+export function internalServerErrorJson<T = Response>(
+  c: { json: (body: InternalErrorPayload, status: number) => T },
   context: string,
   error: unknown,
   status = 500
-) {
+): T {
   return c.json(internalServerError(context, error), status);
 }
 

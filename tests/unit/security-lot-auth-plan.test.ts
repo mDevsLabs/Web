@@ -8,7 +8,7 @@ vi.mock("@/lib/site/email", () => ({
     sendVerificationEmailMock(...args),
 }));
 
-const regenerateVerificationCodeMock = vi.fn(async () => ({
+const regenerateVerificationCodeMock = vi.fn(async (..._args: unknown[]) => ({
   code: "654321",
   expiresAt: new Date(Date.now() + 600_000).toISOString(),
 }));
@@ -25,7 +25,7 @@ vi.mock("@/lib/db/users", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/db/users")>();
   return {
     ...actual,
-    invalidatePersistedTier: (...args: unknown[]) => {
+    invalidatePersistedTier: (...args: [string]) => {
       invalidatePersistedTierMock(...args);
       return actual.invalidatePersistedTier(...args);
     },

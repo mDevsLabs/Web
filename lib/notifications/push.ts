@@ -168,7 +168,7 @@ export async function sendWebPushToUser(params: {
     subs.map(async (sub) => {
       try {
         const checked = safeExternalUrl(sub.endpoint);
-        if (!("url" in checked) || checked.url.protocol !== "https:") {
+        if (checked.url?.protocol !== "https:") {
           failed += 1;
           return;
         }

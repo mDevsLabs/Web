@@ -493,8 +493,8 @@ async function resolveUserFromDb(
   }
 
   try {
-    const queriesMod = (await import("@/lib/db/queries")) as {
-      dbReady: () => Promise<void>;
+    const queriesMod = (await import("@/lib/db/queries")) as unknown as {
+      dbReady: () => Promise<unknown>;
       getHttpSql?: () => unknown;
       getRawClient: () => unknown;
     };
@@ -502,7 +502,11 @@ async function resolveUserFromDb(
       process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
     );
     let rawSql: unknown;
-    if (hasDbUrl && typeof queriesMod.getHttpSql === "function") {
+    if (
+      hasDbUrl &&
+      Object.hasOwn(queriesMod, "getHttpSql") &&
+      typeof queriesMod.getHttpSql === "function"
+    ) {
       rawSql = queriesMod.getHttpSql();
     } else {
       await queriesMod.dbReady();
@@ -565,20 +569,18 @@ async function resolveUserFromDb(
      * `numeric_id` ne caste que les identifiants numériques : un uuid ou un
      * e-mail ne doit pas faire échouer l'expression.
      */
-    const rows = await sql<
-      {
-        avatar_url: string | null;
-        email: string | null;
-        id: string | null;
-        is_blocked: boolean | null;
-        phone: string | null;
-        revoked: boolean;
-        tier: string | null;
-        token_version: number | string | null;
-        tokens_used: number | string;
-        username: string | null;
-      }[]
-    >`
+    const rows = await sql<{
+      avatar_url: string | null;
+      email: string | null;
+      id: string | null;
+      is_blocked: boolean | null;
+      phone: string | null;
+      revoked: boolean;
+      tier: string | null;
+      token_version: number | string | null;
+      tokens_used: number | string;
+      username: string | null;
+    }>`
       WITH revoked AS (
         SELECT 1 AS hit FROM token_blacklist
         WHERE token IN (${revocationLabels.token}, ${revocationLabels.jti})

@@ -299,14 +299,15 @@ export async function publishAccountStateInRedis(
     return false;
   }
 
-  const isMissing = "missing" in state && state.missing === true;
-  const payload: CachedAccountStatePayload = isMissing
-    ? { missing: true, updatedAt: Date.now() }
-    : {
-        blocked: Boolean(state.blocked),
-        tokenVersion: Math.max(0, Math.trunc(state.tokenVersion)),
-        updatedAt: Date.now(),
-      };
+  const isMissing = "missing" in state;
+  const payload: CachedAccountStatePayload =
+    "missing" in state
+      ? { missing: true, updatedAt: Date.now() }
+      : {
+          blocked: Boolean(state.blocked),
+          tokenVersion: Math.max(0, Math.trunc(state.tokenVersion)),
+          updatedAt: Date.now(),
+        };
 
   try {
     await redis.set(
@@ -362,7 +363,7 @@ export async function readAccountStateFromRedis(
     if (raw === null) {
       return { status: "miss" };
     }
-    const parsed = JSON.parse(raw) as Partial<CachedAccountStatePayload> | null;
+    const parsed = JSON.parse(raw) as Record<string, unknown> | null;
     if (!parsed || typeof parsed !== "object") {
       return { status: "miss" };
     }

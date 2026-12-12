@@ -220,11 +220,18 @@ function isInsideKatex(node: Node): boolean {
 type VibePurifier = ReturnType<typeof DOMPurify>;
 let vibePurifier: VibePurifier | null = null;
 
-function getPurifier(): VibePurifier {
+function getPurifier(): VibePurifier | null {
   if (vibePurifier) return vibePurifier;
-  const purifier = DOMPurify(
-    typeof window === "undefined" ? undefined : window
-  );
+  if (typeof window === "undefined") {
+    return null;
+  }
+  const purifier = DOMPurify(window);
+  if (
+    typeof purifier?.addHook !== "function" ||
+    typeof purifier?.sanitize !== "function"
+  ) {
+    return null;
+  }
   purifier.addHook("uponSanitizeAttribute", (node, data) => {
     if (data.attrName === "style") {
       const declarations = String(data.attrValue)
@@ -272,7 +279,12 @@ function getPurifier(): VibePurifier {
 /** Assainit du HTML riche déjà rendu (sortie markdown-it/KaTeX/hljs ou éditeur). */
 export function sanitizeRichHtml(html: string): string {
   if (!html) return "";
-  return getPurifier().sanitize(html, {
+  const purifier = getPurifier();
+  if (!purifier) {
+    // Hors DOM (SSR / Vitest Node) : repli fail-closed par échappement HTML.
+    return escapeHtml(html);
+  }
+  return purifier.sanitize(html, {
     ALLOW_DATA_ATTR: false,
     ALLOWED_ATTR,
     ALLOWED_TAGS,

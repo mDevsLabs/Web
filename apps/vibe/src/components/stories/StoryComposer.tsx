@@ -401,7 +401,7 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
   }, []);
 
   const demarrerGlissement = useCallback(
-    (index: number) => (e: React.PointerEvent<HTMLDivElement>) => {
+    (index: number) => (e: React.PointerEvent<HTMLButtonElement>) => {
       e.preventDefault();
       e.stopPropagation();
       e.currentTarget.setPointerCapture(e.pointerId);
@@ -411,7 +411,7 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
   );
 
   const deplacerSticker = useCallback(
-    (e: React.PointerEvent<HTMLDivElement>) => {
+    (e: React.PointerEvent<HTMLButtonElement>) => {
       const index = glissementRef.current;
       const rect = canevasRef.current?.getBoundingClientRect();
       if (index === null ||!rect) return;

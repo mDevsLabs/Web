@@ -33,7 +33,7 @@ describe("Recherche multi-source — Extension aux 4 univers", () => {
 
   it("associe un label explicite à chacune des 4 nouvelles sources", () => {
     expect(SEARCH_SOURCE_LABELS.site).toContain("Site");
-    expect(SEARCH_SOURCE_LABELS.coder).toContain("Coder");
+    expect(SEARCH_SOURCE_LABELS.coder).toContain("mAI Code");
     expect(SEARCH_SOURCE_LABELS.cli).toContain("CLI");
     expect(SEARCH_SOURCE_LABELS.vibe).toContain("Vibe");
   });

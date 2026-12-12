@@ -38,6 +38,9 @@ export const PREFIXES_API_AUTONOMES = [
   // Recherche publique de contenu du site vitrine et du support
   "/api/site/search/",
   "/api/skills/share/",
+  // Endpoints dédiés à mAI CLI et mAI Code : authentification par Bearer JWT
+  // (ou routes /api/code/auth/* pour la connexion OTP), jamais par cookie.
+  "/api/code/",
 ] as const;
 
 /**

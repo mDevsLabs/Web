@@ -1,6 +1,7 @@
 import { tool } from "ai";
 import Papa from "papaparse";
 import { z } from "zod";
+import { wrapUntrustedContent } from "@/lib/security/untrusted-content";
 import { DOCUMENT_MAX_BYTES, safeFetchBuffer } from "@/lib/web/safe-fetch";
 import { checkDocumentShape } from "@/lib/web/zip-guard";
 
@@ -239,7 +240,7 @@ export const documentParser = tool({
           isTruncated: text.length > limit,
           length: text.length,
           tables: [],
-          text: text.slice(0, limit),
+          text: wrapUntrustedContent(text.slice(0, limit), limit + 200),
           url,
         };
       }

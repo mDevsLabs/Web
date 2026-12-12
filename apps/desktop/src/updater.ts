@@ -161,6 +161,13 @@ export function resolveRequestedChannel(
   return "stable";
 }
 
+// Exclure les anciens installateurs Coder et les paquets dédiés mAI Code
+// publiés sur la même release GitHub.
+function isOtherAppInstaller(name: string): boolean {
+  const lower = name.toLowerCase();
+  return lower.includes("coder") || lower.includes("mai-code");
+}
+
 export function selectAssetForCurrentPlatform(
   assets: ReleaseAsset[]
 ): ReleaseAsset | null {
@@ -174,7 +181,7 @@ export function selectAssetForCurrentPlatform(
     const winExe = assets.filter(
       (a) =>
         a.name.endsWith(".exe") &&
-        !a.name.toLowerCase().includes("coder") &&
+        !isOtherAppInstaller(a.name) &&
         !a.name.toLowerCase().includes("debug") &&
         !a.name.toLowerCase().includes("portable") &&
         !a.name.toLowerCase().includes("uninstall")
@@ -191,8 +198,7 @@ export function selectAssetForCurrentPlatform(
   if (platform === "darwin") {
     // macOS : .dmg (ou .zip)
     const dmgs = assets.filter(
-      (a) =>
-        a.name.endsWith(".dmg") && !a.name.toLowerCase().includes("coder")
+      (a) => a.name.endsWith(".dmg") && !isOtherAppInstaller(a.name)
     );
     if (arch === "arm64") {
       const armDmg = dmgs.find((a) => a.name.toLowerCase().includes("arm64"));
@@ -207,7 +213,7 @@ export function selectAssetForCurrentPlatform(
       (a) =>
         a.name.endsWith(".zip") &&
         a.name.toLowerCase().includes("mac") &&
-        !a.name.toLowerCase().includes("coder")
+        !isOtherAppInstaller(a.name)
     );
     return zips[0] ?? null;
   }
@@ -215,21 +221,17 @@ export function selectAssetForCurrentPlatform(
   if (platform === "linux") {
     // Linux : AppImage en priorité, sinon deb ou rpm
     const appImages = assets.filter(
-      (a) =>
-        a.name.endsWith(".AppImage") &&
-        !a.name.toLowerCase().includes("coder")
+      (a) => a.name.endsWith(".AppImage") && !isOtherAppInstaller(a.name)
     );
     if (appImages.length > 0) return appImages[0];
 
     const debs = assets.filter(
-      (a) =>
-        a.name.endsWith(".deb") && !a.name.toLowerCase().includes("coder")
+      (a) => a.name.endsWith(".deb") && !isOtherAppInstaller(a.name)
     );
     if (debs.length > 0) return debs[0];
 
     const rpms = assets.filter(
-      (a) =>
-        a.name.endsWith(".rpm") && !a.name.toLowerCase().includes("coder")
+      (a) => a.name.endsWith(".rpm") && !isOtherAppInstaller(a.name)
     );
     return rpms[0] ?? null;
   }

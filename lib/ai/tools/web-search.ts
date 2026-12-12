@@ -2,6 +2,7 @@ import { tool } from "ai";
 import { z } from "zod";
 import { normalizeMaiSearchLanguage } from "@/lib/search/sources";
 import { executeMaiSearch } from "@/lib/search/you-client";
+import { wrapUntrustedContent } from "@/lib/security/untrusted-content";
 
 // Recherche web du Chat et de l'Agent.
 //
@@ -105,10 +106,17 @@ export const webSearch = tool({
       };
     }
 
+    // Les extraits viennent du Web : chaque champ textuel est délimité avant
+    // d'entrer dans le contexte du modèle (anti-injection de prompt).
     return {
       count: results.length,
       query,
-      results,
+      results: results.map((result) => ({
+        ...result,
+        snippet: wrapUntrustedContent(result.snippet, 1200),
+        source: wrapUntrustedContent(result.source, 200),
+        title: wrapUntrustedContent(result.title, 300),
+      })),
       source: response.provider,
       truncated: response.truncated === true,
     };

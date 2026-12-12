@@ -39,9 +39,15 @@ function statusBadge(status?: string) {
         label: "Succès",
       };
     case PHOTO_STATUS.INVALID:
-      return { className: "bg-destructive/15 text-destructive", label: "Erreur" };
+      return {
+        className: "bg-destructive/15 text-destructive",
+        label: "Erreur",
+      };
     case PHOTO_STATUS.FAILED:
-      return { className: "bg-destructive/15 text-destructive", label: "Échec" };
+      return {
+        className: "bg-destructive/15 text-destructive",
+        label: "Échec",
+      };
     case PHOTO_STATUS.CANCELLED:
       return { className: "bg-muted text-muted-foreground", label: "Annulé" };
     default:

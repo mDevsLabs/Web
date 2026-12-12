@@ -16,10 +16,11 @@ const REQUIRED_PUBLISH_NEEDS = [
   "mobile-ios",
   "build-android",
   "build-ios",
-  "coder-check",
-  "coder-windows",
-  "coder-macos",
-  "coder-linux",
+  "code-check",
+  "cli-build",
+  "code-windows",
+  "code-macos",
+  "code-linux",
 ] as const;
 
 type JobResult = "success" | "failure" | "cancelled" | "skipped";

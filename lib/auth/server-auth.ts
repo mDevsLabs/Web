@@ -6,14 +6,16 @@ import { classifyClientIp } from "@/auth-login-security";
 import { shouldRequireLoginVerification } from "@/auth-login-verification-policy";
 import { checkPasswordPolicy } from "@/auth-password-policy";
 import { decideResend, normalizeResendAction } from "@/auth-resend-policy";
-import { bumpAccountTokenVersion, syncAccountState } from "@/lib/auth/account-state";
+import {
+  bumpAccountTokenVersion,
+  syncAccountState,
+} from "@/lib/auth/account-state";
 import { requireMaiJwtSecret } from "@/lib/auth/jwt-secret";
 import {
   createOtpChallengeToken,
   createTotpChallengeToken,
   verifyOtpChallengeToken,
 } from "@/lib/auth/otp-challenge";
-import { isUserTotpEnabled } from "@/lib/auth/totp";
 import {
   assertTimingEqualizerCost,
   BCRYPT_ROUNDS,
@@ -26,6 +28,7 @@ import {
   MAI_SESSION_TOKEN_TYPE,
 } from "@/lib/auth/session-claims";
 import { hashSessionToken } from "@/lib/auth/session-revocation";
+import { isUserTotpEnabled } from "@/lib/auth/totp";
 import {
   generateVerificationCode,
   regenerateVerificationCode,

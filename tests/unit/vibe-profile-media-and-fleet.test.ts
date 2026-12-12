@@ -15,7 +15,10 @@ vi.mock("@/lib/vibe/server/api/backend/config", () => ({
     const sql = (strings: TemplateStringsArray, ..._values: unknown[]) => {
       const query = strings.join("?");
       sqlLog.push(query);
-      if (query.includes("FROM users u") && query.includes("LEFT JOIN profiles")) {
+      if (
+        query.includes("FROM users u") &&
+        query.includes("LEFT JOIN profiles")
+      ) {
         return Promise.resolve([
           {
             avatar_url: "https://s3.z1storage.com/vibe-bucket/avatars/7.png",

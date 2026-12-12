@@ -357,12 +357,12 @@ export async function uploadWithFallback(
         headers["Content-Disposition"] = options.contentDisposition;
       }
       const signed = await s3Client.sign(uploadUrl, {
-        body: payload,
+        body: payload as Uint8Array<ArrayBuffer>,
         headers,
         method: "PUT",
       });
       const res = await fetch(signed.url, {
-        body: payload,
+        body: payload as Uint8Array<ArrayBuffer>,
         headers: signed.headers,
         method: "PUT",
       });
@@ -501,9 +501,13 @@ export async function purgeUserCloudStorage(userId: string): Promise<void> {
 
   let files: { r2_key: string | null; url: string | null }[] = [];
   try {
-    files = await sql`
+    const rows = await sql`
       SELECT r2_key, url FROM cloud_files WHERE user_id = ${userId}::text
     `;
+    files = rows.map((row) => ({
+      r2_key: typeof row.r2_key === "string" ? row.r2_key : null,
+      url: typeof row.url === "string" ? row.url : null,
+    }));
   } catch (err) {
     console.error(
       "[storage] lecture cloud_files impossible pour la purge:",
@@ -513,8 +517,13 @@ export async function purgeUserCloudStorage(userId: string): Promise<void> {
   }
 
   for (const file of files) {
+    if (!file.r2_key) continue;
     try {
-      const { node, rawKey } = findStorageNodeForRecord(file.r2_key, file.url);
+      const { node, rawKey } = findStorageNodeForRecord(
+        file.r2_key,
+        file.url ?? undefined
+      );
+      if (!rawKey) continue;
       const candidates = [node];
       if (!file.r2_key?.startsWith("node-")) {
         for (const fallbackNode of getFallbackNodes(node).slice(1)) {
@@ -628,7 +637,7 @@ async function parseBoundedMultipart(
     return null;
   }
   try {
-    return await new Response(bytes, {
+    return await new Response(bytes as Uint8Array<ArrayBuffer>, {
       headers: { "content-type": contentType },
     }).formData();
   } catch {

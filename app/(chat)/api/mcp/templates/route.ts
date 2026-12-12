@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { errorResponse } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
-import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { toMcpServerDto } from "@/lib/mcp/dto";
 import { MCP_TEMPLATE_LIST } from "@/lib/mcp-templates/catalog";
 import { installMcpTemplate } from "@/lib/mcp-templates/install";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 // Catalogue MCP de l'écran /mcp : il expose désormais le catalogue statique
 // (source de vérité unique) et plus les lignes de la table McpTemplate, qui

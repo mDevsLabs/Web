@@ -89,10 +89,18 @@ export async function generateConversationTitleWithModel(params: {
     if (params.abortSignal?.aborted) {
       break;
     }
-    const timeoutSignal = AbortSignal.timeout(timeoutMs);
+    const timeoutController = new AbortController();
+    const timeoutTimer = setTimeout(() => {
+      timeoutController.abort(
+        new DOMException(
+          `Délai de génération de titre dépassé (${timeoutMs} ms).`,
+          "TimeoutError"
+        )
+      );
+    }, timeoutMs);
     const attemptSignal = params.abortSignal
-      ? AbortSignal.any([params.abortSignal, timeoutSignal])
-      : timeoutSignal;
+      ? AbortSignal.any([params.abortSignal, timeoutController.signal])
+      : timeoutController.signal;
     try {
       const result = await runGenerate({
         abortSignal: attemptSignal,
@@ -100,8 +108,9 @@ export async function generateConversationTitleWithModel(params: {
         model: params.resolveModel(candidateModelId),
         prompt,
       });
-      const rawUsage = (result as { totalUsage?: unknown; usage?: unknown })
-        .totalUsage ?? (result as { usage?: unknown }).usage;
+      const rawUsage =
+        (result as { totalUsage?: unknown; usage?: unknown }).totalUsage ??
+        (result as { usage?: unknown }).usage;
       if (
         rawUsage &&
         typeof rawUsage === "object" &&
@@ -121,6 +130,8 @@ export async function generateConversationTitleWithModel(params: {
         `Échec génération titre avec le modèle ${candidateModelId}:`,
         error instanceof Error ? error.message : error
       );
+    } finally {
+      clearTimeout(timeoutTimer);
     }
   }
 

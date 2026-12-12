@@ -220,11 +220,7 @@ export async function deleteDocumentsByIdAfterTimestamp({
       return await tx
         .delete(document)
         .where(
-          and(
-            eq(document.id, id),
-            gt(document.createdAt, timestamp),
-            docOwner
-          )
+          and(eq(document.id, id), gt(document.createdAt, timestamp), docOwner)
         )
         .returning();
     });

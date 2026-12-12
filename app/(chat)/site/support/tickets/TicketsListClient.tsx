@@ -375,7 +375,7 @@ export default function TicketsListClient({
               <option value="mAI Web">mAI Web</option>
               <option value="mAI Pulse">mAI Pulse</option>
               <option value="mAI CLI">mAI CLI</option>
-              <option value="mAI Coder">mAI Coder</option>
+              <option value="mAI Code">mAI Code</option>
               <option value="mSearch">mSearch</option>
               <option value="Modèles IA">Modèles IA</option>
             </select>

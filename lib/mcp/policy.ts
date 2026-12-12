@@ -297,10 +297,10 @@ export function checkAllowStdio(
       .filter(Boolean)
   );
   const normalizedCommand = normalizeCommand(command);
-  if (
-    !allowedCommands.has(normalizedCommand) &&
-    !allowedCommands.has(normalizeCommand(commandName(command)))
-  ) {
+  // Correspondance sur le chemin EXÉCUTABLE exact. Le repli sur le basename
+  // autorisait n'importe quel binaire homonyme placé ailleurs sur le disque
+  // (`/tmp/evil/node`) dès lors que `node` figurait dans l'allowlist.
+  if (!allowedCommands.has(normalizedCommand)) {
     throw new Error("Commande stdio absente de l'allowlist serveur.");
   }
 

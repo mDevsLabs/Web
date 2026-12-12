@@ -157,7 +157,7 @@ export async function resolveCanonicalUserIdByEmail(
   email: string | null | undefined
 ): Promise<string | null> {
   const normalized = email?.trim().toLowerCase();
-  if (!normalized || !normalized.includes("@")) {
+  if (!normalized?.includes("@")) {
     return null;
   }
   try {

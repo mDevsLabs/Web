@@ -54,7 +54,10 @@ export function invalidateAccountState(userId: string): void {
   stateCache.delete(normalizeUserId(userId));
 }
 
-function writeLocalAccountStateCache(cleanKey: string, load: AccountStateLoad): void {
+function writeLocalAccountStateCache(
+  cleanKey: string,
+  load: AccountStateLoad
+): void {
   if (load.status === "unavailable") {
     return;
   }
@@ -121,7 +124,10 @@ async function readAccountStateFromSql(
          )
       ORDER BY (id::text = ${userId}::text) DESC, id
       LIMIT 1
-    `) as { is_blocked: boolean | null; token_version: number | string | null }[];
+    `) as {
+      is_blocked: boolean | null;
+      token_version: number | string | null;
+    }[];
     if (rows.length === 0) {
       // Compte supprimé : son jeton n'a plus aucun porteur. C'est un refus
       // définitif, pas une indisponibilité.

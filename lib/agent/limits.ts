@@ -64,6 +64,12 @@ export function closeActivity(
 }
 
 // Temps d'activité cumulé, tranche en cours incluse.
+//
+// La tranche ouverte est BORNÉE par le timeout technique d'une invocation :
+// après un crash de la plateforme, `activeSince` peut dater de plusieurs heures
+// alors que le run n'a pas travaillé. Compter tout l'intervalle imputait cette
+// attente au quota de l'utilisateur et faisait expirer un run qui n'avait
+// presque pas tourné.
 export function accumulatedActiveMs(
   checkpoint: DurationCheckpoint,
   clock: AgentRunClock = systemClock()
@@ -71,7 +77,10 @@ export function accumulatedActiveMs(
   const currentSlice =
     checkpoint.activeSince === null
       ? 0
-      : Math.max(0, clock.now() - checkpoint.activeSince);
+      : Math.min(
+          Math.max(0, clock.now() - checkpoint.activeSince),
+          TECHNICAL_LIMITS.invocation
+        );
   return checkpoint.activeMs + currentSlice;
 }
 
@@ -119,13 +128,19 @@ export function evaluateDurationLimit(params: {
 // sûr ? La limite produit prime (elle est commerciale) ; le plafond technique
 // d'invocation est traité séparément par le runtime (budget de l'invocation).
 export type SafeStopDecision =
-  | { reason: "product_limit"; remainingMs: number | null; stop: true }
+  | {
+      reason: "product_limit" | "token_limit";
+      remainingMs: number | null;
+      stop: true;
+    }
   | { reason: null; remainingMs: number | null; stop: false };
 
 export function shouldStopAtSafePoint(params: {
   checkpoint: DurationCheckpoint;
   clock?: AgentRunClock;
   productLimitMs: number | null | undefined;
+  tokenLimit?: number | null;
+  tokensUsed?: number;
 }): SafeStopDecision {
   const decision = evaluateDurationLimitAgainst({
     checkpoint: params.checkpoint,
@@ -135,6 +150,20 @@ export function shouldStopAtSafePoint(params: {
   if (decision.exceeded) {
     return {
       reason: "product_limit",
+      remainingMs: decision.remainingMs,
+      stop: true,
+    };
+  }
+  // Plafond budgétaire : même quand la durée est encore loin de sa limite, un
+  // run qui a consommé son budget de tokens doit s'arrêter proprement.
+  if (
+    typeof params.tokenLimit === "number" &&
+    params.tokenLimit >= 0 &&
+    typeof params.tokensUsed === "number" &&
+    params.tokensUsed >= params.tokenLimit
+  ) {
+    return {
+      reason: "token_limit",
       remainingMs: decision.remainingMs,
       stop: true,
     };

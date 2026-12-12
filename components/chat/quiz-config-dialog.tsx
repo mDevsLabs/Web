@@ -107,9 +107,7 @@ ${shuffleQuestions ? "Mélangez l'ordre des questions et l'ordre des options de 
               <span
                 className={cn(
                   "text-[10.5px] font-medium",
-                  theme.trim().length >= 20
-                    ? "text-success"
-                    : "text-warning"
+                  theme.trim().length >= 20 ? "text-success" : "text-warning"
                 )}
               >
                 {theme.trim().length}/20 min

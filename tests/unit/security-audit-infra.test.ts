@@ -22,7 +22,7 @@ describe("Reproduction F-16 — QStash cible relative et HTTPS strict", () => {
       QSTASH_TOKEN: "qstash-token",
     };
     vi.doMock("@upstash/qstash", () => ({
-      Client: vi.fn(function MockClient() {
+      Client: vi.fn(function mockClient() {
         return { publishJSON: publishJsonMock };
       }),
     }));
@@ -99,12 +99,15 @@ describe("Reproduction F-17 — Masquage de la sortie de run-tick.mjs", () => {
       res.writeHead(200, { "content-type": "application/json" });
       res.end(
         JSON.stringify({
-          debug: "Bearer tok_super_secret sk-or-v1-0123456789abcdef user@test.fr",
+          debug:
+            "Bearer tok_super_secret sk-or-v1-0123456789abcdef user@test.fr",
         })
       );
     });
 
-    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    await new Promise<void>((resolve) =>
+      server.listen(0, "127.0.0.1", resolve)
+    );
     const addr = server.address();
     const port = typeof addr === "object" && addr ? addr.port : 0;
 
@@ -277,9 +280,9 @@ describe("Reproduction F-36 — Nettoyage URL tiers & garde Kroki", () => {
     expect(url).not.toContain("pass");
     expect(url).not.toContain("abc");
 
-    expect(
-      buildFaviconUrlForDomain("user:pass@site.com/page?token=abc")
-    ).toBe("");
+    expect(buildFaviconUrlForDomain("user:pass@site.com/page?token=abc")).toBe(
+      ""
+    );
     expect(buildFaviconUrl("javascript:alert(1)")).toBe("");
     expect(buildFaviconUrl("ftp://site.com/file")).toBe("");
   });
@@ -291,6 +294,8 @@ describe("Reproduction F-36 — Nettoyage URL tiers & garde Kroki", () => {
       "utf8"
     );
     // Doit contenir un mécanisme explicite d'autorisation / opt-in avant renderPlantUml
-    expect(cardSrc).toMatch(/kroki.*opt|krokiConsent|authorizeKroki|krokiAuthorized/i);
+    expect(cardSrc).toMatch(
+      /kroki.*opt|krokiConsent|authorizeKroki|krokiAuthorized/i
+    );
   });
 });

@@ -1,5 +1,10 @@
 # Notes de version
 
+## 0.9.7
+
+### Corrections
+* **Corrections** : corrections multiples apportées
+
 ## 0.9.6
 
 ### Nouveautés

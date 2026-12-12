@@ -144,11 +144,9 @@ export function PreferencesTab() {
     error: prefModelsError,
     isLoading: isLoadingPrefModels,
     mutate: mutatePrefModels,
-  } = useSWR(
-    `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/models`,
-    fetcher,
-    { dedupingInterval: 60_000 }
-  );
+  } = useSWR(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/models`, fetcher, {
+    dedupingInterval: 60_000,
+  });
   const prefModels: ChatModel[] = prefModelsData?.models || [];
   // Niveaux réellement acceptés par le modèle par défaut : le catalogue est
   // l'autorité, une liste universelle proposerait des efforts que le
@@ -161,10 +159,7 @@ export function PreferencesTab() {
         ? []
         : [...REASONING_LEVELS];
 
-  const {
-    data: imageModelsData,
-    error: _imageModelsError,
-  } = useSWR(
+  const { data: imageModelsData, error: _imageModelsError } = useSWR(
     `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/models/images`,
     fetcher,
     { dedupingInterval: 60_000 }
@@ -224,7 +219,8 @@ export function PreferencesTab() {
   });
 
   const isPrefsBusy = isLoadingCustomPref && !customPrefData;
-  const isPrefsBlocked = isPrefsBusy || Boolean(customPrefError && !customPrefData);
+  const isPrefsBlocked =
+    isPrefsBusy || Boolean(customPrefError && !customPrefData);
   const isRegenBlocked =
     (isLoadingNotifPrefs && !notifPrefsData) ||
     Boolean(notifPrefsError && !notifPrefsData);
@@ -612,7 +608,9 @@ export function PreferencesTab() {
           </Label>
           <ModelSelectorCompact
             capabilities={prefModelsData?.capabilities}
-            disabled={isPrefsBlocked || (isLoadingPrefModels && !prefModelsData)}
+            disabled={
+              isPrefsBlocked || (isLoadingPrefModels && !prefModelsData)
+            }
             models={prefModels.length > 0 ? prefModels : undefined}
             onModelChange={handleModelChange}
             selectedModelId={defaultModelId}
@@ -913,7 +911,9 @@ export function PreferencesTab() {
               Modèle audio par défaut
             </Label>
             <ModelSelectorCompact
-              disabled={isPrefsBlocked || (isLoadingAudioModels && !audioModelsData)}
+              disabled={
+                isPrefsBlocked || (isLoadingAudioModels && !audioModelsData)
+              }
               models={audioModels.length > 0 ? audioModels : undefined}
               onModelChange={(val) => {
                 handleAudioModelChange(val);

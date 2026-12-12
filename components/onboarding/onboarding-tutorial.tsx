@@ -108,7 +108,7 @@ export function OnboardingTutorial() {
     );
 
     setTooltipPos({ left, top });
-  }, [rect, active, step]);
+  }, [rect, active]);
 
   if (!active || !current) {
     return null;
@@ -133,7 +133,10 @@ export function OnboardingTutorial() {
     >
       <DialogPortal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-[1050] bg-transparent" />
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1050]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[1050]"
+        >
           {rect ? (
             <div
               className="pointer-events-none fixed rounded-xl ring-2 ring-primary ring-offset-2 ring-offset-background transition-all duration-300"

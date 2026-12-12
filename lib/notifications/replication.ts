@@ -321,7 +321,9 @@ export async function listVibeRecipients(): Promise<string[]> {
       );
     }
     for (const row of rows as Array<{ email?: unknown }>) {
-      const e = String(row.email ?? "").trim().toLowerCase();
+      const e = String(row.email ?? "")
+        .trim()
+        .toLowerCase();
       if (e.length > 0) emails.add(e);
     }
   } catch (error) {

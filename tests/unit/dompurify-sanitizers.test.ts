@@ -29,7 +29,10 @@ vi.mock("dompurify", () => {
       out = out.replace(pairRe, "").replace(selfRe, "");
     }
     for (const attr of forbidAttr) {
-      const attrRe = new RegExp(`\\s${attr}\\s*=\\s*("[^"]*"|'[^']*'|[^\\s>]+)`, "gi");
+      const attrRe = new RegExp(
+        `\\s${attr}\\s*=\\s*("[^"]*"|'[^']*'|[^\\s>]+)`,
+        "gi"
+      );
       out = out.replace(attrRe, "");
     }
     return out;

@@ -238,7 +238,10 @@ function chatHistoryFilterConditions({
     conditions.push(sql`${tag} = ANY(${chat.tags})`);
   }
   if (search) {
-    const escaped = `%${search.replace(/[%_]/g, "\\$&")}%`;
+    // Le backslash est lui-même un caractère d'échappement ILIKE : sans être
+    // échappé en premier, il transformait `a\%` en motif valide au lieu d'un
+    // littéral, et la recherche divergeait du texte saisi.
+    const escaped = `%${search.replace(/[\\%_]/g, "\\$&")}%`;
     conditions.push(sql`${chat.title} ILIKE ${escaped}`);
   }
   return conditions;
@@ -699,7 +702,9 @@ export async function saveMessages({ messages }: { messages: DBMessage[] }) {
       // conversation : le lot touchait N chats, donc N allers-retours Neon.
       const latestByChat = new Map<string, number>();
       for (const msg of messages) {
-        const ts = msg.createdAt ? new Date(msg.createdAt).getTime() : Date.now();
+        const ts = msg.createdAt
+          ? new Date(msg.createdAt).getTime()
+          : Date.now();
         const prev = latestByChat.get(msg.chatId) ?? 0;
         if (ts > prev) {
           latestByChat.set(msg.chatId, ts);

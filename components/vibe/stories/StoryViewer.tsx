@@ -340,7 +340,11 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
       className="vibe-story-viewer fixed inset-0 z-[90] flex flex-col bg-zinc-950"
       onPointerCancel={() => setPaused(false)}
       onPointerDown={(e) => {
-        if ((e.target as HTMLElement).closest("button, a, input, textarea, select")) {
+        if (
+          (e.target as HTMLElement).closest(
+            "button, a, input, textarea, select"
+          )
+        ) {
           return;
         }
         pointerRef.current = { x: e.clientX, y: e.clientY };
@@ -351,7 +355,11 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
         pointerRef.current = null;
         setPaused(false);
         if (!depart) return;
-        if ((e.target as HTMLElement).closest("button, a, input, textarea, select")) {
+        if (
+          (e.target as HTMLElement).closest(
+            "button, a, input, textarea, select"
+          )
+        ) {
           return;
         }
         const dx = e.clientX - depart.x;

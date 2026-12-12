@@ -4,10 +4,12 @@
 # apps/blackline, apps/site, apps/vibe, lib/quizzly/curriculum et CHANGELOG.md
 # doivent rester disponibles.
 
-# Applications natives et éditeur : builds séparés (Electron, Capacitor).
-apps/coder/
+# Applications natives et éditeur : builds séparés (Electron, Capacitor, Bun).
+apps/code/
+apps/cli/
 apps/desktop/
 apps/mobile/
+tools/mai-rename/
 
 # Documentation interne à la racine uniquement ; conserver apps/site/docs/.
 /docs/
@@ -18,13 +20,65 @@ playwright-report/
 test-results/
 coverage/
 
-# Outillage local et CI.
+# Outillage local et CI. Ces fichiers ne sont jamais lus par `pnpm build` ni
+# par les fonctions déployées.
 .github/
 .husky/
 .freebuff/
 .agents/
+scripts/
 *.log
 *.tsbuildinfo
+
+# Secrets : un déploiement CLI ne doit jamais téléverser un `.env` local.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials*.json
+
+# Documentation interne (la documentation du site vit dans apps/site/docs/).
+AGENTS.md
+CLAUDE.md
+README.md
+
+# Backend Val Town historique à la racine : exécuté par Deno, jamais par Next.
+main.ts
+main-projects.ts
+aiModels.ts
+maiModels.ts
+api-*.ts
+api-context.ts
+auth*.ts
+audio.ts
+config.ts
+cron.ts
+devices.ts
+email.ts
+image-route-policy.ts
+images.ts
+mai-identity.ts
+mai-translate.ts
+models.ts
+models-cron.ts
+openrouter-fetch.ts
+openrouter-models.ts
+portable-tools.ts
+projects.ts
+realtime.ts
+storage.ts
+translate.ts
+updateModels.ts
+
+# Bases et sauvegardes locales.
+*.sql
+*.dump
+*.sqlite
+*.db
 
 # Dépendances et caches : reconstruits par Vercel.
 node_modules/

@@ -23,6 +23,7 @@ function getUsageStatsReadDb() {
   }
   return queries.getDb();
 }
+
 import {
   chat,
   mprojectsImageGenerations,
@@ -511,7 +512,7 @@ async function getEarliestDate(userIds: string[]): Promise<Date | null> {
     userIds.map((userId) => sql`${userId}`),
     sql`, `
   );
-  const rows = await database.execute<{ earliest: string | null }>(sql`
+  const result = await database.execute<{ earliest: string | null }>(sql`
     SELECT min(earliest_at) AS earliest FROM (
       SELECT min("createdAt") AS earliest_at FROM "UsageEvent"
         WHERE "userId" IN (${userIdList}) AND "isGhostMode" = false
@@ -523,6 +524,7 @@ async function getEarliestDate(userIds: string[]): Promise<Date | null> {
         WHERE "user_id" IN (${userIdList})
     ) AS sources
   `);
+  const rows = Array.isArray(result) ? result : result.rows;
   const value = rows[0]?.earliest;
   if (!value) {
     return null;

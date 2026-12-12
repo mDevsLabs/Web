@@ -11,7 +11,7 @@
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('public."verification_codes"') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'verification_codes')) IS NOT NULL THEN
     DELETE FROM "verification_codes"
     WHERE "code" !~ '^[a-f0-9]{64}$'
        OR "expires_at" < NOW();
@@ -21,7 +21,7 @@ END $$;
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('public."token_blacklist"') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'token_blacklist')) IS NOT NULL THEN
     DELETE FROM "token_blacklist"
     WHERE "expires_at" < NOW()
        OR "revoked_at" < NOW() - interval '14 days';
@@ -31,10 +31,10 @@ END $$;
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('public."mprojects_speech_generations"') IS NOT NULL
+  IF to_regclass(format('%I.%I', current_schema(), 'mprojects_speech_generations')) IS NOT NULL
      AND EXISTS (
        SELECT 1 FROM information_schema.columns
-       WHERE table_schema = 'public'
+       WHERE table_schema = current_schema()
          AND table_name = 'mprojects_speech_generations'
          AND column_name = 'api_key'
      ) THEN
@@ -47,10 +47,10 @@ END $$;
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('public."mprojects_image_generations"') IS NOT NULL
+  IF to_regclass(format('%I.%I', current_schema(), 'mprojects_image_generations')) IS NOT NULL
      AND EXISTS (
        SELECT 1 FROM information_schema.columns
-       WHERE table_schema = 'public'
+       WHERE table_schema = current_schema()
          AND table_name = 'mprojects_image_generations'
          AND column_name = 'api_key'
      ) THEN
@@ -63,10 +63,10 @@ END $$;
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('public."mprojects_image_tasks"') IS NOT NULL
+  IF to_regclass(format('%I.%I', current_schema(), 'mprojects_image_tasks')) IS NOT NULL
      AND EXISTS (
        SELECT 1 FROM information_schema.columns
-       WHERE table_schema = 'public'
+       WHERE table_schema = current_schema()
          AND table_name = 'mprojects_image_tasks'
          AND column_name = 'api_key'
      ) THEN

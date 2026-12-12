@@ -283,11 +283,13 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
     "/*": [
       "./.github/**",
-      "./apps/coder/**",
+      "./apps/cli/**",
+      "./apps/code/**",
       "./apps/desktop/**",
       "./apps/mobile/**",
       "./docs/**",
       "./tests/**",
+      "./tools/mai-rename/**",
     ],
     "/site": ["./lib/quizzly/curriculum/**"],
   },

@@ -155,7 +155,7 @@ export async function runDailyBriefingForUser(params: {
     userId: params.userId,
   });
 
-  if (!created) {
+  if (created.status !== "created") {
     return {
       message:
         "Plafond de Pages atteint pour votre forfait : le briefing quotidien n'a pas été créé.",
@@ -165,7 +165,7 @@ export async function runDailyBriefingForUser(params: {
 
   await createNotification({
     body: `Votre ${title} est prêt (${todaysTasks.length} tâche(s), ${alerts.length} veille(s)).`,
-    link: `/pages/${created.id}`,
+    link: `/pages/${created.page.id}`,
     origin: "mai",
     sourceId: `daily-briefing:${params.userId}:${dayKey}`,
     title,
@@ -176,7 +176,7 @@ export async function runDailyBriefingForUser(params: {
   return {
     deduplicated: false,
     ok: true,
-    pageId: created.id,
+    pageId: created.page.id,
     title,
   };
 }

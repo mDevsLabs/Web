@@ -8,7 +8,7 @@ import {
   validateAudioForTranscription,
 } from "@/lib/audio/transcription-pure";
 
-function makeTinyWavBytes(durationSeconds = 1): Uint8Array {
+function makeTinyWavBytes(durationSeconds = 1): Uint8Array<ArrayBuffer> {
   const sampleRate = 8000;
   const byteRate = sampleRate * 2;
   const dataSize = byteRate * durationSeconds;
@@ -105,11 +105,11 @@ describe("Lot C — Transcription audio serveur (validation, catalogue, quota av
     let allowQuota = true;
 
     vi.doMock("@/lib/auth/plan-guard", () => ({
+      planGuardResponse: () => null,
       requireAuthenticatedTier: async () => ({
-        ok: true,
+        allowed: true,
         tier: "free",
-        user: { email: "alice@exemple.fr", id: "user-1" },
-        userId: "user-1",
+        user: { email: "alice@exemple.fr", id: "user-1", tier: "Free" },
       }),
     }));
     vi.doMock("@/lib/api/rate-limit", () => ({
@@ -121,7 +121,9 @@ describe("Lot C — Transcription audio serveur (validation, catalogue, quota av
       },
       reserveWeeklySpeechQuota: async () => {
         events.push("reserve_quota");
-        return { allowed: allowQuota };
+        return allowQuota
+          ? { limit: 10_000, ok: true, used: 100, weekStart: "2026-12-07" }
+          : { limit: 10_000, ok: false, used: 10_000 };
       },
     }));
     vi.doMock("@/lib/audio/transcription", () => ({

@@ -83,7 +83,7 @@ describe("BUG-H03 — inventaire des Server Actions", () => {
       "utf8"
     );
     expect(cron).toContain("CRON_SECRET");
-    expect(cron).toContain("timingSafeEqual");
+    expect(cron).toContain("timingSafeCompare");
   });
 
   it("chaque action exportée porte un marqueur de garde", () => {

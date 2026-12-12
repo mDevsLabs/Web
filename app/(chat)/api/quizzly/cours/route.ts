@@ -2,7 +2,10 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { readBoundedBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
-import { requireAuthenticatedTier } from "@/lib/auth/plan-guard";
+import {
+  planGuardResponse,
+  requireAuthenticatedTier,
+} from "@/lib/auth/plan-guard";
 import { MAX_COURSE_TEXT_CHARS } from "@/lib/quizzly/import-course-pure";
 import {
   generateUserCourseQuiz,
@@ -22,10 +25,11 @@ const generateSchema = z
 
 export async function GET() {
   const guard = await requireAuthenticatedTier();
-  if (!guard.ok) {
-    return guard.response;
+  if (!guard.allowed) {
+    return planGuardResponse(guard)!;
   }
-  const data = await listUserCourseQuizzes(guard.userId);
+  const userId = guard.user.id || guard.user.email;
+  const data = await listUserCourseQuizzes(userId);
   return NextResponse.json(data, { headers: { "Cache-Control": "no-store" } });
 }
 
@@ -35,9 +39,11 @@ export async function POST(request: Request) {
     return crossOrigin;
   }
   const guard = await requireAuthenticatedTier();
-  if (!guard.ok) {
-    return guard.response;
+  if (!guard.allowed) {
+    return planGuardResponse(guard)!;
   }
+  const userId = guard.user.id || guard.user.email;
+  const tier = guard.tier;
 
   const bodyResult = await readBoundedBody(request, 128 * 1024);
   if (!bodyResult.ok) {
@@ -67,8 +73,8 @@ export async function POST(request: Request) {
     sourceFilename: parsed.data.sourceFilename ?? null,
     sourceKind: parsed.data.sourceKind,
     subjectLabel: parsed.data.subjectLabel ?? null,
-    tier: guard.tier,
-    userId: guard.userId,
+    tier,
+    userId,
   });
 
   if (!generated.ok) {

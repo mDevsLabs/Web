@@ -2,7 +2,10 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { readBoundedBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
-import { requireAuthenticatedTier } from "@/lib/auth/plan-guard";
+import {
+  planGuardResponse,
+  requireAuthenticatedTier,
+} from "@/lib/auth/plan-guard";
 import { planifierReveil } from "@/lib/cron/schedule";
 import {
   deleteUserSearchAlert,
@@ -32,9 +35,10 @@ export async function PATCH(
   }
 
   const guard = await requireAuthenticatedTier();
-  if (!guard.ok) {
-    return guard.response;
+  if (!guard.allowed) {
+    return planGuardResponse(guard)!;
   }
+  const userId = guard.user.id || guard.user.email;
 
   const { id } = await context.params;
   if (!UUID_RE.test(id)) {
@@ -44,7 +48,7 @@ export async function PATCH(
     });
   }
 
-  const existing = await getUserSearchAlertById(id, guard.userId);
+  const existing = await getUserSearchAlertById(id, userId);
   if (!existing) {
     return errorResponse("not_found", {
       message: "Veille introuvable.",
@@ -90,7 +94,7 @@ export async function PATCH(
     id,
     nextRunAt,
     pauseReason: nextEnabled ? null : existing.pauseReason,
-    userId: guard.userId,
+    userId,
   });
 
   let scheduled = false;
@@ -120,9 +124,10 @@ export async function DELETE(
   }
 
   const guard = await requireAuthenticatedTier();
-  if (!guard.ok) {
-    return guard.response;
+  if (!guard.allowed) {
+    return planGuardResponse(guard)!;
   }
+  const userId = guard.user.id || guard.user.email;
 
   const { id } = await context.params;
   if (!UUID_RE.test(id)) {
@@ -132,7 +137,7 @@ export async function DELETE(
     });
   }
 
-  const deleted = await deleteUserSearchAlert(id, guard.userId);
+  const deleted = await deleteUserSearchAlert(id, userId);
   if (!deleted) {
     return errorResponse("not_found", {
       message: "Veille introuvable.",

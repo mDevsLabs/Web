@@ -90,7 +90,7 @@ export async function POST(request: Request) {
           title: h.title,
           url: h.url,
         })),
-        ...(searchRes.web ?? []).map((h) => ({
+        ...(searchRes.results ?? []).map((h) => ({
           title: h.title,
           url: h.url,
         })),

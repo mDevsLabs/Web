@@ -72,6 +72,16 @@ async function runAtomically(
   if (typeof transactional.transaction === "function") {
     return await transactional.transaction(queries);
   }
+  // Fail-closed : sans transaction, `pg_advisory_xact_lock` est relâché à la fin
+  // de l'instruction qui l'acquiert, AVANT la lecture du solde. Poursuivre
+  // hors transaction annulait silencieusement le verrou et rouvrait la course
+  // entre deux réservations. Seul un double de test explicitement autorisé peut
+  // emprunter ce chemin.
+  if (process.env.API_QUOTA_ALLOW_NON_TRANSACTIONAL !== "true") {
+    throw new Error(
+      "Réservation de quota refusée : le driver SQL ne fournit pas de transaction."
+    );
+  }
   const results: unknown[] = [];
   for (const query of queries) {
     results.push(await query);
@@ -87,7 +97,7 @@ export async function reserveApiRequestQuota(
   const limit = Math.max(0, Math.trunc(params.limit));
 
   // 1. Verrou consultatif par compte : sérialise les réservations concurrentes.
-  const lockQuery = sql`SELECT pg_advisory_xact_lock(hashtext(${params.userId}::text))`;
+  const lockQuery = sql`SELECT pg_advisory_xact_lock(hashtextextended(${params.userId}::text, 0))`;
 
   // 2. Remise à zéro idempotente des clés dont la période est périmée.
   const resetQuery = sql`
@@ -189,11 +199,23 @@ export async function reserveApiRequestQuota(
 export async function releaseApiRequestQuota(
   sql: SqlClient,
   apiKey: string,
-  cost = 1
+  cost = 1,
+  periodStart?: string
 ): Promise<void> {
   const amount = Math.max(1, Math.trunc(cost));
-  // GREATEST : une libération ne doit jamais rendre le compteur négatif, même
-  // si la ligne a été remise à zéro entre la réservation et l'échec.
+  // La période de réservation est indispensable : sans elle, une libération
+  // arrivée après le reset hebdomadaire créditait la semaine SUIVANTE (jusqu'à
+  // `cost` requêtes gratuites à cheval sur deux périodes). GREATEST empêche en
+  // outre un compteur négatif si la ligne a été remise à zéro entre-temps.
+  if (periodStart) {
+    await sql`
+      UPDATE mprojects_api_keys
+      SET request_count = GREATEST(request_count - ${amount}::int, 0)
+      WHERE api_key = ${apiKey}::text
+        AND usage_period_start = ${periodStart}::date
+    `;
+    return;
+  }
   await sql`
     UPDATE mprojects_api_keys
     SET request_count = GREATEST(request_count - ${amount}::int, 0)

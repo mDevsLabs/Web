@@ -4,7 +4,6 @@ import {
   zodIssuesMessage,
 } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
-import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { userPluginUpdateSchema } from "@/lib/plugins/core/user-plugin-input";
 import {
   deleteUserPlugin,
@@ -13,6 +12,7 @@ import {
   UserPluginError,
   updateUserPlugin,
 } from "@/lib/plugins/core/user-plugin-store";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 export async function GET(
   _request: Request,

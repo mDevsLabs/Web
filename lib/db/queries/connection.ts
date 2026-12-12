@@ -71,10 +71,14 @@ async function ensureColumnDefaults(
       `SELECT table_name, column_name FROM information_schema.columns
        WHERE (table_name, column_name) IN (${values}) AND column_default IS NULL`
     );
+    // Les noms viennent du catalogue, mais ils sont réinjectés dans du DDL :
+    // un guillemet dans un identifiant casserait la requête (voire permettrait
+    // une injection si le catalogue était compromis). On double les guillemets.
+    const quoteIdent = (value: string) => `"${value.replace(/"/g, '""')}"`;
     for (const { column_name, table_name } of missing) {
       try {
         await client.unsafe(
-          `ALTER TABLE "${table_name}" ALTER COLUMN "${column_name}" SET DEFAULT now()`
+          `ALTER TABLE ${quoteIdent(table_name)} ALTER COLUMN ${quoteIdent(column_name)} SET DEFAULT now()`
         );
       } catch {
         // Une réparation peut échouer (droits, table supprimée entre-temps) :

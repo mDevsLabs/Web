@@ -45,7 +45,7 @@ export function AppSwitcherMenu({
 }: AppSwitcherProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const { isDesktop, openCoder } = useIsDesktopApp();
+  const { isDesktop, launchMaiCode, openCli } = useIsDesktopApp();
   const currentApp =
     currentAppOverride === undefined
       ? appKeyFromPath(pathname)
@@ -98,10 +98,24 @@ export function AppSwitcherMenu({
         return;
       }
 
+      if (key === "cli") {
+        if (!isDesktop) {
+          toast.error(
+            "mAI CLI nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder."
+          );
+          return;
+        }
+        void openCli().then((result) => {
+          if (!result.success)
+            toast.error(result.error || "Impossible de lancer mAI CLI");
+        });
+        return;
+      }
+
       if (key === "code") {
         if (!isDesktop) {
           toast.error(
-            "mAI Coder nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder.",
+            "mAI Code nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder.",
             {
               action: {
                 label: "Télécharger",
@@ -116,9 +130,9 @@ export function AppSwitcherMenu({
           );
           return;
         }
-        void openCoder().then((result) => {
+        void launchMaiCode().then((result) => {
           if (!result.success)
-            toast.error(result.error || "Impossible de lancer Coder");
+            toast.error(result.error || "Impossible de lancer mAI Code");
         });
         router.push("/coder");
         return;
@@ -132,7 +146,7 @@ export function AppSwitcherMenu({
 
       router.push(path);
     },
-    [currentApp, isAuthed, isDesktop, openCoder, resetChat, router]
+    [currentApp, isAuthed, isDesktop, launchMaiCode, openCli, resetChat, router]
   );
 
   return (
@@ -180,7 +194,7 @@ export function AppSwitcherMenu({
 
         {/*
           Les entrées sont rendues par le module partagé : l'ordre du menu
-          (mAI, Site, Vibe, Coder, Blackline, Quizzly) n'existe qu'à un seul
+          (mAI, Site, Vibe, mAI Code, mAI CLI, Blackline, Quizzly) n'existe qu'à un seul
           endroit, et les trois rendus du menu ne peuvent plus diverger.
         */}
         <AppMenuItems

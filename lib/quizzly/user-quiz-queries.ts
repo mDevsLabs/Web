@@ -66,7 +66,7 @@ export async function extractCourseDocumentForPreview(params: {
       maxChars: MAX_COURSE_TEXT_CHARS,
       url: `file:///${encodeURIComponent(params.filename)}`,
     });
-    const text = (extracted.text || "").trim();
+    const text = (extracted.data?.text || "").trim();
     const textCheck = validateCourseText(text);
     if (!textCheck.ok) {
       return { message: textCheck.message, ok: false, status: 400 };

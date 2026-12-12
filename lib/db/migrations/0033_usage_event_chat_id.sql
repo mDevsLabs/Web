@@ -61,8 +61,8 @@ UPDATE "UsageEvent"
 -- Backfill Agent : `agent:<runId>:<revision>` → AgentRun.chatId (NOT NULL).
 DO $$
 BEGIN
-  IF to_regclass('public."UsageEvent"') IS NOT NULL
-     AND to_regclass('public."AgentRun"') IS NOT NULL
+  IF to_regclass(format('%I.%I', current_schema(), 'UsageEvent')) IS NOT NULL
+     AND to_regclass(format('%I.%I', current_schema(), 'AgentRun')) IS NOT NULL
   THEN
     UPDATE "UsageEvent" u
        SET "chatId" = r."chatId"

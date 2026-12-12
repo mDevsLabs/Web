@@ -6,7 +6,8 @@ DO $$
 BEGIN
   IF EXISTS (
     SELECT 1 FROM information_schema.tables
-    WHERE table_name = 'dm_conv_meta'
+    WHERE table_schema = current_schema()
+      AND table_name = 'dm_conv_meta'
   ) THEN
     ALTER TABLE "dm_conv_meta" ADD COLUMN IF NOT EXISTS "deleted_before" TIMESTAMPTZ;
   END IF;

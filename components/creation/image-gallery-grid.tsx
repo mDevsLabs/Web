@@ -98,7 +98,8 @@ export function ImageGalleryGrid({
             <div
               className={cn(
                 "surface-card group relative flex flex-col",
-                item.pinned && "border-warning/50 bg-warning/5 dark:bg-warning/10"
+                item.pinned &&
+                  "border-warning/50 bg-warning/5 dark:bg-warning/10"
               )}
               data-flush="true"
               data-interactive="true"

@@ -645,6 +645,10 @@ export async function listHostEmailsWithUnreadNotifications(
     }>;
   }
   return rows
-    .map((r) => String(r.email ?? "").trim().toLowerCase())
+    .map((r) =>
+      String(r.email ?? "")
+        .trim()
+        .toLowerCase()
+    )
     .filter((e) => e.length > 0);
 }

@@ -44,8 +44,8 @@ ALTER TABLE "UsageEvent" ADD COLUMN IF NOT EXISTS "chatProjectId" uuid;
 -- Backfill depuis `Chat`, pour les conversations encore vivantes.
 DO $$
 BEGIN
-  IF to_regclass('public."UsageEvent"') IS NOT NULL
-     AND to_regclass('public."Chat"') IS NOT NULL
+  IF to_regclass(format('%I.%I', current_schema(), 'UsageEvent')) IS NOT NULL
+     AND to_regclass(format('%I.%I', current_schema(), 'Chat')) IS NOT NULL
   THEN
     UPDATE "UsageEvent" u
        SET "chatMode" = c."mode",

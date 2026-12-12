@@ -170,10 +170,9 @@ export function ImagePromptControls({
           >
             Format & Dimensions
           </span>
-          <div
+          <fieldset
             aria-labelledby={`${baseId}-aspect-label`}
-            className="grid grid-cols-3 gap-2 sm:grid-cols-5"
-            role="group"
+            className="m-0 grid min-w-0 grid-cols-3 gap-2 border-0 p-0 sm:grid-cols-5"
           >
             {ASPECT_RATIOS.map((r) => (
               <button
@@ -195,7 +194,7 @@ export function ImagePromptControls({
                 </span>
               </button>
             ))}
-          </div>
+          </fieldset>
         </div>
 
         {/* Paramètres avancés (Prompt négatif) */}

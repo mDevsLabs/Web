@@ -4,7 +4,7 @@ Client **Capacitor 6** qui ouvre `https://mai-officiel.vercel.app` dans une
 WebView Android ou iOS. Il n'embarque **ni le serveur Next.js, ni aucune logique
 métier** : une connexion réseau et un site distant accessible sont nécessaires.
 
-Ce n'est pas l'endroit du CLI ni de mAI Coder : ils utilisent des terminaux et des
+Ce n'est pas l'endroit de mAI CLI ni de mAI Code : ils utilisent des terminaux et des
 fichiers locaux et sont distribués par [mAI Desktop](../desktop/README.md).
 
 ## Raccourcis natifs

@@ -57,9 +57,7 @@ export function FileCard({
   return (
     <figure
       className={`surface-card group relative mb-4 break-inside-avoid transition-all ${
-        isSelected
-          ? "border-primary ring-1 ring-primary"
-          : "hover:shadow-sm"
+        isSelected ? "border-primary ring-1 ring-primary" : "hover:shadow-sm"
       }`}
       data-flush="true"
       data-interactive="true"

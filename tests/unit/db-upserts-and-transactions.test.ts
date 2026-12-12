@@ -4,53 +4,68 @@ const { dbMock, resetDbMock, state } = vi.hoisted(() => {
   const state = {
     chatsSelectCalledInsideTx: false,
     inTransaction: false,
-    insertCalls: [] as Array<{ hasOnConflict: boolean; table: unknown; values: unknown }>,
+    insertCalls: [] as Array<{
+      hasOnConflict: boolean;
+      table: unknown;
+      values: unknown;
+    }>,
     selectCalls: 0,
     updateReturningQueue: [] as Array<Array<{ id: string }>>,
   };
+
+  function makeThenable<T extends Record<string, unknown>>(
+    obj: T,
+    run: () => Promise<unknown>
+  ): T {
+    return Object.assign(obj, {
+      // biome-ignore lint/suspicious/noThenProperty: chaîne Drizzle intentionnellement thenable dans le mock
+      then: (
+        onFulfilled?: (v: unknown) => unknown,
+        onRejected?: (e: unknown) => unknown
+      ) => run().then(onFulfilled, onRejected),
+    });
+  }
 
   function makeInsertChain(table: unknown, values: unknown) {
     const call = { hasOnConflict: false, table, values };
     state.insertCalls.push(call);
 
     const resolveResult = async () => [values];
-    const chain: Record<string, unknown> = {
-      onConflictDoNothing: () => {
-        call.hasOnConflict = true;
-        return {
-          returning: resolveResult,
-          then: (onFulfilled: (v: unknown) => unknown) =>
-            Promise.resolve([]).then(onFulfilled),
-        };
+    const chain = makeThenable(
+      {
+        onConflictDoNothing: () => {
+          call.hasOnConflict = true;
+          return makeThenable({ returning: resolveResult }, () =>
+            Promise.resolve([])
+          );
+        },
+        onConflictDoUpdate: (config: { set?: unknown; target?: unknown }) => {
+          call.hasOnConflict = true;
+          return makeThenable(
+            {
+              returning: async () => [
+                { ...(values as object), ...(config.set as object) },
+              ],
+            },
+            () => Promise.resolve([])
+          );
+        },
+        returning: async () => {
+          if (!call.hasOnConflict) {
+            throw Object.assign(new Error("23505 duplicate key"), {
+              code: "23505",
+            });
+          }
+          return [values];
+        },
       },
-      onConflictDoUpdate: (config: { set?: unknown; target?: unknown }) => {
-        call.hasOnConflict = true;
-        return {
-          returning: async () => [{ ...(values as object), ...(config.set as object) }],
-          then: (onFulfilled: (v: unknown) => unknown) =>
-            Promise.resolve([]).then(onFulfilled),
-        };
-      },
-      returning: async () => {
-        if (!call.hasOnConflict) {
-          throw Object.assign(new Error("23505 duplicate key"), {
-            code: "23505",
-          });
-        }
-        return [values];
-      },
-      then: (
-        onFulfilled: (v: unknown) => unknown,
-        onRejected?: (e: unknown) => unknown
-      ) => {
-        if (!call.hasOnConflict) {
-          return Promise.reject(
-            Object.assign(new Error("23505 duplicate key"), { code: "23505" })
-          ).then(onFulfilled, onRejected);
-        }
-        return Promise.resolve([]).then(onFulfilled, onRejected);
-      },
-    };
+      () =>
+        call.hasOnConflict
+          ? Promise.resolve([])
+          : Promise.reject(
+              Object.assign(new Error("23505 duplicate key"), { code: "23505" })
+            )
+    );
     return chain;
   }
 
@@ -59,22 +74,18 @@ const { dbMock, resetDbMock, state } = vi.hoisted(() => {
       state.updateReturningQueue.shift() ?? [{ id: "row-1" }];
     return {
       set: () => ({
-        where: () => ({
-          returning: returningFn,
-          then: (onFulfilled: (v: unknown) => unknown) =>
-            Promise.resolve([]).then(onFulfilled),
-        }),
+        where: () =>
+          makeThenable({ returning: returningFn }, () => Promise.resolve([])),
       }),
     };
   }
 
   function makeDeleteChain() {
     return {
-      where: () => ({
-        returning: async () => [{ id: "chat-1" }],
-        then: (onFulfilled: (v: unknown) => unknown) =>
-          Promise.resolve([]).then(onFulfilled),
-      }),
+      where: () =>
+        makeThenable({ returning: async () => [{ id: "chat-1" }] }, () =>
+          Promise.resolve([])
+        ),
     };
   }
 
@@ -86,11 +97,10 @@ const { dbMock, resetDbMock, state } = vi.hoisted(() => {
     const rows = state.inTransaction ? [{ id: "chat-1" }] : [];
     return {
       from: () => ({
-        where: () => ({
-          limit: async () => rows,
-          then: (onFulfilled: (v: unknown) => unknown) =>
-            Promise.resolve(rows).then(onFulfilled),
-        }),
+        where: () =>
+          makeThenable({ limit: async () => rows }, () =>
+            Promise.resolve(rows)
+          ),
       }),
     };
   }
@@ -221,7 +231,10 @@ describe("F-02 — saveMessages transactionnel et idempotent (onConflictDoNothin
   });
 
   it("exécute INSERT et UPDATE dans db.transaction avec onConflictDoNothing", async () => {
-    const txSpy = vi.spyOn(dbMock as { transaction: (...a: unknown[]) => unknown }, "transaction");
+    const txSpy = vi.spyOn(
+      dbMock as { transaction: (...a: unknown[]) => unknown },
+      "transaction"
+    );
     const { saveMessages } = await import("@/lib/db/queries/chats");
 
     await saveMessages({

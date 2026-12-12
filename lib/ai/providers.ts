@@ -734,14 +734,16 @@ export function getTitleModel(options?: {
 export async function getUtilityModel(options?: {
   apiKey?: string | null;
   sessionToken?: string | null;
+  tier?: string | null;
   userId?: string | null;
 }) {
   const { getMaiUser } = await import("@/lib/auth/session");
-  const maiUser = options?.sessionToken
-    ? await getMaiUser(options.sessionToken).catch(() => null)
-    : null;
+  const maiUser =
+    options?.tier === undefined && options?.sessionToken
+      ? await getMaiUser(options.sessionToken).catch(() => null)
+      : null;
   return getLanguageModel(
-    resolveTierCompatibleModelId(titleModel.id, maiUser?.tier),
+    resolveTierCompatibleModelId(titleModel.id, options?.tier ?? maiUser?.tier),
     options
   );
 }

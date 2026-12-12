@@ -10,12 +10,14 @@ import {
   getFilteredTools,
   validateMcpConfig,
 } from "@/lib/mcp/client";
+import { ensureFreshMcpOAuthAccessToken } from "@/lib/mcp/oauth";
 import { toMcpRuntimePreferences } from "@/lib/mcp/policy";
 import { redactMcpError, redactMcpText } from "@/lib/mcp/redaction";
 import {
   loadMcpSecretDescriptors,
   mergeMcpSecrets,
 } from "@/lib/mcp/secrets-config";
+import type { McpServerConfig } from "@/lib/mcp/types";
 import {
   UNTRUSTED_SYSTEM_NOTICE,
   wrapUntrustedContent,
@@ -182,9 +184,6 @@ export async function loadMcpContext(params: {
       config.rateLimitPerMin =
         server.rateLimitPerMin ?? prefs.defaultRateLimitPerMin;
       if (server.authType === "oauth2") {
-        const { ensureFreshMcpOAuthAccessToken } = await import(
-          "@/lib/mcp/oauth"
-        );
         const refreshed = await ensureFreshMcpOAuthAccessToken({
           serverId: server.id,
           userId,
@@ -192,11 +191,12 @@ export async function loadMcpContext(params: {
         if (!refreshed.ok) {
           throw new Error(refreshed.error);
         }
-        server.authConfig = {
+        const nextAuthConfig = {
           ...(merged.authConfig ?? {}),
           token: refreshed.accessToken,
-        };
-        config.authConfig = server.authConfig;
+        } as McpServerConfig["authConfig"];
+        server.authConfig = nextAuthConfig;
+        config.authConfig = nextAuthConfig;
       }
       if (!server.toolsCache || (server.toolsCache as unknown[]).length === 0) {
         try {

@@ -77,10 +77,15 @@ describe("S-17 — durcissement prototype Worker et garde d'import Python", () =
         typeof self.postMessage === "function" ? self.postMessage.bind(self) : null;
       ${fnMatch?.[0] ?? ""}
       lockDownWorkerRealm();
-      globalThis.__capturedPostMessage = workerPostMessage;
+      self.__capturedPostMessage = workerPostMessage;
     `;
 
-    const context = vm.createContext(fakeSelf);
+    const context = vm.createContext({
+      Object,
+      console,
+      globalThis: fakeSelf,
+      self: fakeSelf,
+    });
     vm.runInContext(scriptSource, context);
 
     expect(fakeSelf.fetch).toBeUndefined();
@@ -91,7 +96,9 @@ describe("S-17 — durcissement prototype Worker et garde d'import Python", () =
     expect(workerGlobalProto.fetch).toBeUndefined();
     expect(Object.getPrototypeOf(fakeSelf)?.fetch).toBeUndefined();
     expect(typeof fakeSelf.__capturedPostMessage).toBe("function");
-    expect((fakeSelf.__capturedPostMessage as () => string)()).toBe("OWN_POSTMESSAGE");
+    expect((fakeSelf.__capturedPostMessage as () => string)()).toBe(
+      "OWN_POSTMESSAGE"
+    );
 
     // Même si une propriété sur un prototype parent est non configurable, le filet
     // sectionne la chaîne de prototypes via Object.setPrototypeOf(self, null).
@@ -109,7 +116,15 @@ describe("S-17 — durcissement prototype Worker et garde d'import Python", () =
     hardenedSelf.globalThis = hardenedSelf;
     hardenedSelf.Object = Object;
     hardenedSelf.console = { warn: () => {} };
-    vm.runInContext(scriptSource, vm.createContext(hardenedSelf));
+    vm.runInContext(
+      scriptSource,
+      vm.createContext({
+        Object,
+        console,
+        globalThis: hardenedSelf,
+        self: hardenedSelf,
+      })
+    );
     expect(hardenedSelf.fetch).toBeUndefined();
     expect(Object.getPrototypeOf(hardenedSelf)).toBeNull();
   });
@@ -132,6 +147,6 @@ describe("S-17 — durcissement prototype Worker et garde d'import Python", () =
     expect(workerSrc).toContain('"pyodide"');
     expect(workerSrc).toContain("importlib.import_module");
     expect(workerSrc).toContain("_gcd_import");
-    expect(workerSrc).toContain("sys.modules[_blocked_root] = None");
+    expect(workerSrc).toContain("_mai_sys.modules[_mai_root] = None");
   });
 });
