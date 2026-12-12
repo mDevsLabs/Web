@@ -443,7 +443,6 @@ export async function buildChatContext(
       customInstructions: customInstructions ?? null,
       id,
       mode: mode ?? "chat",
-      modeId: selectedChatMode ?? undefined,
       projectId: projectId ?? null,
       skillId: effectiveSkillId ?? null,
       tags: tags ?? [],

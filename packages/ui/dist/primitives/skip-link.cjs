@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -28,7 +27,3 @@ var import_utils = require("../internal/utils.cjs");
 function SkipLink({ targetId = "main-content", children = "Aller au contenu", className, ...props }) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { ...props, href: `#${encodeURIComponent(targetId)}`, className: (0, import_utils.cx)("md-skip-link", className), children });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  SkipLink
-});

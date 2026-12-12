@@ -17,6 +17,7 @@
 
 import * as T from 'three';
 import { clamp, damp } from '../math.ts';
+import { nextPaint } from '../preload.ts';
 import { environmentMaps, clearEnvironmentTextureCaches } from '../render/environment-surfaces.ts';
 import { skyMaterial, SUN_POSITION } from '../render/lighting.ts';
 import { Batch, geometries, material } from '../render/primitives.ts';
@@ -80,14 +81,14 @@ import {
   type LandscapeMaterials,
 } from './landscape-decor.ts';
 import { chunkEdgeDistance, chunkTier, streamingLead } from './visual-lod.ts';
-import { AerialTrafficSystem, type AerialCallbacks } from './aerial-traffic.ts';
+import type { AerialCallbacks, AerialTrafficSystem } from './aerial-traffic.ts';
 import {
   createRecreationMaterials,
   renderRecreationZones,
   type RecreationMaterials,
 } from './recreation-props.ts';
 import { renderDistrictFlavor, disposeDistrictFlavorMaterials } from './district-flavor.ts';
-import { RoadTrafficSystem, type TrafficCallbacks } from './road-traffic.ts';
+import type { RoadTrafficSystem, TrafficCallbacks } from './road-traffic.ts';
 import { PLAYER_HOUSE_ID, PLAYER_HOUSE_LOT } from './player-house-layout.ts';
 import { PlayerHouseDynamicRig, type PlayerHouseVisualState } from './player-house-meshes.ts';
 import { defaultHouseLights } from './player-house-interactions.ts';
@@ -116,11 +117,13 @@ interface StreamedChunk {
   content: ChunkContent;
   lod0: T.Group;
   lod1: T.Group;
+  hasLod0: boolean;
   trees: T.InstancedMesh[];
   lamps: T.InstancedMesh[];
   biomeMeshes: T.Mesh[];
   grassMesh: T.InstancedMesh | null;
   signs: { x: number; z: number; y: number }[];
+  signKeys: string[];
   signGroup: T.Group;
   tier?: 'detail' | 'shell' | 'far' | 'cull';
   shadowOn?: boolean;
@@ -164,7 +167,7 @@ const DISTRICT_ESSENCES: Record<DistrictId, readonly TreeEssence[]> = {
   braise: ['cypress'],
   port_aigue: ['willow', 'cypress'],
   apex_chantier: ['birch'],
-  foret_est: ['oak', 'beech', 'birch', 'willow'],
+  foret_est: ['oak', 'beech', 'birch', 'willow', 'maple', 'giant_spruce'],
   montagnes_ouest: ['snow_pine'],
   lac_nord: ['willow', 'birch'],
   zoo_sud: ['oak', 'acacia', 'palm'],
@@ -172,31 +175,31 @@ const DISTRICT_ESSENCES: Record<DistrictId, readonly TreeEssence[]> = {
 
 export class BlackowlWorldRenderer {
   readonly root = new T.Group();
-  readonly buildingMats: BuildingMaterials;
-  readonly streetMats: StreetMaterials;
-  readonly landscapeMats: LandscapeMaterials;
-  readonly recreationMats: RecreationMaterials;
-  readonly biomeTerrainMat: T.MeshStandardMaterial;
-  readonly biomeWaterMat: T.ShaderMaterial;
-  readonly biomeMats: BiomeRenderMaterials;
-  readonly sky: T.ShaderMaterial;
-  readonly skyMesh: T.Mesh;
-  readonly sun: T.DirectionalLight;
+  buildingMats!: BuildingMaterials;
+  streetMats!: StreetMaterials;
+  landscapeMats!: LandscapeMaterials;
+  recreationMats!: RecreationMaterials;
+  biomeTerrainMat!: T.MeshStandardMaterial;
+  biomeWaterMat!: T.ShaderMaterial;
+  biomeMats!: BiomeRenderMaterials;
+  sky!: T.ShaderMaterial;
+  skyMesh!: T.Mesh;
+  sun!: T.DirectionalLight;
   readonly sunTarget = new T.Object3D();
-  readonly hemi: T.HemisphereLight;
-  readonly waterMat: T.ShaderMaterial;
-  readonly plazaMat: T.MeshStandardMaterial;
-  readonly particles: T.Points;
-  readonly particleMat: T.PointsMaterial;
-  readonly particlePositions: Float32Array;
-  readonly particleVel: Float32Array;
+  hemi!: T.HemisphereLight;
+  waterMat!: T.ShaderMaterial;
+  plazaMat!: T.MeshStandardMaterial;
+  particles!: T.Points;
+  particleMat!: T.PointsMaterial;
+  particlePositions!: Float32Array;
+  particleVel!: Float32Array;
   readonly gpsBeaconGroup = new T.Group();
-  readonly gpsRing: T.Mesh;
-  readonly gpsBeam: T.Mesh;
+  gpsRing!: T.Mesh;
+  gpsBeam!: T.Mesh;
   readonly missionBeaconGroup = new T.Group();
   readonly objectiveProps = new ObjectivePropSystem();
-  readonly missionRing: T.Mesh;
-  readonly missionBeam: T.Mesh;
+  missionRing!: T.Mesh;
+  missionBeam!: T.Mesh;
 
   private readonly chunks = new Map<string, StreamedChunk>();
   private readonly pendingTextureWarmup = new Map<string, Set<T.Texture>>();
@@ -206,27 +209,28 @@ export class BlackowlWorldRenderer {
   private readonly ownedMaterials: T.Material[] = [];
   private readonly ownedGeometries: T.BufferGeometry[] = [];
   private readonly ownedTextures: T.Texture[] = [];
-  private readonly signAtlas: SignAtlas;
-  private readonly lampPoleGeo: T.CylinderGeometry;
-  private readonly lampHeadGeo: T.BoxGeometry;
-  private readonly lampPoleMat: T.MeshStandardMaterial;
-  private readonly lampGlowMat: T.MeshStandardMaterial;
-  readonly aerialTraffic: AerialTrafficSystem;
-  readonly roadTraffic: RoadTrafficSystem;
-  readonly doors: BuildingDoorSystem;
-  readonly destructibles: DestructiblePropSystem;
-  readonly glassPanels: GlassPanelSystem;
-  readonly ambientDynamics: AmbientDynamicsSystem;
+  private signAtlas!: SignAtlas;
+  private lampPoleGeo!: T.CylinderGeometry;
+  private lampHeadGeo!: T.BoxGeometry;
+  private lampPoleMat!: T.MeshStandardMaterial;
+  private lampGlowMat!: T.MeshStandardMaterial;
+  aerialTraffic: AerialTrafficSystem | null = null;
+  roadTraffic: RoadTrafficSystem | null = null;
+  doors!: BuildingDoorSystem;
+  destructibles!: DestructiblePropSystem;
+  glassPanels!: GlassPanelSystem;
+  ambientDynamics!: AmbientDynamicsSystem;
   readonly vehicleLights = new VehicleNightLightPool();
   readonly streetLights = new StreetLightPool();
-  private readonly lampHaloGeo: T.PlaneGeometry;
-  private readonly lampHaloMat: T.MeshBasicMaterial;
+  private lampHaloGeo!: T.PlaneGeometry;
+  private lampHaloMat!: T.MeshBasicMaterial;
   private readonly damagedParkedCars = new Map<string, VehicleDamageMask>();
   private readonly brokenLampKeys = new Set<string>();
   private vehicleHeadlightHook: ((pos: Vec3) => HeadlightSourceSample[]) | null = null;
   private readonly dynamicColliderCache: Box[] = [];
-  private readonly garageDoorProp: Prop | null;
-  readonly playerHouseRig: PlayerHouseDynamicRig;
+  private garageDoorProp: Prop | null = null;
+  playerHouseRig!: PlayerHouseDynamicRig;
+  private disposed = false;
   houseVisualState: Omit<PlayerHouseVisualState, 'nightFactor'> = {
     lights: defaultHouseLights(),
     garageDoorOpen: true,
@@ -252,13 +256,60 @@ export class BlackowlWorldRenderer {
   readonly postFx = { grade: new T.Color(1, 1, 1), sunDir: this.skySunDir, sunVisible: 1 };
   private lastAnchorZ = Infinity;
   private currentParticleKind = 'urban';
+  private readonly pendingRebuildKeys = new Set<string>();
 
   constructor(
     readonly scene: T.Scene,
     readonly city: BlackowlCityData,
     readonly mobile = false,
-    readonly software = false
+    readonly software = false,
+    opts?: { deferInit?: boolean }
   ) {
+    if (!opts?.deferInit) {
+      this.initMaterialsAndSky();
+      this.initBaseTerrainAndDynamics();
+      this.streamAround({ x: -44, y: 0, z: 42 }, 9);
+      this.finalizeRootSetup();
+    }
+  }
+
+  /** Instanciation coopérative en étapes afin de préserver la réactivité de l'interface lors du lancement BlackWorld. */
+  static async createAsync(
+    scene: T.Scene,
+    city: BlackowlCityData,
+    mobile = false,
+    software = false,
+    onProgress?: (label: string, fraction: number) => void
+  ): Promise<BlackowlWorldRenderer> {
+    const renderer = new BlackowlWorldRenderer(scene, city, mobile, software, { deferInit: true });
+    onProgress?.('Matériaux et ciel Blackowl…', 0.25);
+    renderer.initMaterialsAndSky();
+    await nextPaint();
+    onProgress?.('Relief et infrastructures…', 0.55);
+    renderer.initBaseTerrainAndDynamics();
+    await nextPaint();
+    onProgress?.('Streaming initial du quartier…', 0.85);
+    renderer.streamAround({ x: -44, y: 0, z: 42 }, 9);
+    renderer.finalizeRootSetup();
+    return renderer;
+  }
+
+  /** Branche paresseusement le trafic routier et aérien une fois `blackworld-transit` chargé. */
+  attachTransit(
+    AerialCtor: typeof import('./aerial-traffic.ts').AerialTrafficSystem,
+    RoadCtor: typeof import('./road-traffic.ts').RoadTrafficSystem
+  ): void {
+    if (this.disposed || this.roadTraffic) return;
+    this.aerialTraffic = new AerialCtor();
+    this.roadTraffic = new RoadCtor(this.streetMats);
+    this.root.add(this.aerialTraffic.root, this.roadTraffic.root);
+    if (this.software) {
+      simplifyMaterials(this.aerialTraffic.root);
+      simplifyMaterials(this.roadTraffic.root);
+    }
+  }
+
+  private initMaterialsAndSky(): void {
     this.buildingMats = createBuildingMaterials();
     this.streetMats = createStreetMaterials();
     this.landscapeMats = createLandscapeMaterials();
@@ -288,22 +339,15 @@ export class BlackowlWorldRenderer {
     this.applyMetroPortalDiscard(this.biomeTerrainMat);
     this.biomeWaterMat = createLakeWaterMaterial();
     this.biomeMats = createBiomeRenderMaterials();
-    this.signAtlas = new SignAtlas(mobile);
+    this.signAtlas = new SignAtlas(this.mobile);
     this.ownedTextures.push(this.signAtlas.texture);
     this.ownedMaterials.push(this.signAtlas.material);
 
     const cobble = environmentMaps('cobble_plaza');
-    const cobbleCol = cobble.color.clone();
-    cobbleCol.repeat.set(8, 8);
-    cobbleCol.needsUpdate = true;
-    const cobbleNorm = cobble.normal.clone();
-    cobbleNorm.repeat.set(8, 8);
-    cobbleNorm.needsUpdate = true;
-    this.ownedTextures.push(cobbleCol, cobbleNorm);
     this.plazaMat = new T.MeshStandardMaterial({
       color: 0xaab0a8,
-      map: cobbleCol,
-      normalMap: cobbleNorm,
+      map: cobble.color,
+      normalMap: cobble.normal,
       normalScale: new T.Vector2(0.55, 0.55),
       roughness: 0.78,
       metalness: 0.06,
@@ -335,7 +379,7 @@ export class BlackowlWorldRenderer {
     this.sun = new T.DirectionalLight(owl.sunColor, owl.sunIntensity);
     this.sun.position.copy(SUN_POSITION);
     this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(mobile ? 1024 : 4096, mobile ? 1024 : 4096);
+    this.sun.shadow.mapSize.set(this.mobile ? 1024 : 4096, this.mobile ? 1024 : 4096);
     Object.assign(this.sun.shadow.camera, {
       left: -62,
       right: 62,
@@ -357,6 +401,9 @@ export class BlackowlWorldRenderer {
       fragmentShader: waterFragment,
     });
     this.ownedMaterials.push(this.waterMat);
+  }
+
+  private initBaseTerrainAndDynamics(): void {
     this.buildBaseTerrainAndSkyline();
 
     // 4. Géométries partagées pour lampadaires instanciés
@@ -374,7 +421,7 @@ export class BlackowlWorldRenderer {
     this.ownedGeometries.push(halo.geometry);
     this.ownedMaterials.push(halo.material);
     this.ownedTextures.push(halo.texture);
-    this.streetLights.setBudget(streetLightBudget(this.quality, mobile));
+    this.streetLights.setBudget(streetLightBudget(this.quality, this.mobile));
 
     // 5. Particules ambiantes locales (suivent le joueur : neige, braises, pollen, embruns, néon)
     const maxParticles = 360;
@@ -404,7 +451,7 @@ export class BlackowlWorldRenderer {
     const pTex = new T.CanvasTexture(pCanvas);
     this.ownedTextures.push(pTex);
     this.particleMat = new T.PointsMaterial({
-      color: owl.particleColor,
+      color: DISTRICTS.owl.particleColor,
       map: pTex,
       size: 0.24,
       transparent: true,
@@ -445,9 +492,7 @@ export class BlackowlWorldRenderer {
     this.root.add(this.missionBeaconGroup);
     this.root.add(this.objectiveProps.root);
 
-    // 6c. Trafic aérien réaliste destructible + trafic routier + portes interactives & sécurité + fontaines/carillons/micro-physique
-    this.aerialTraffic = new AerialTrafficSystem();
-    this.roadTraffic = new RoadTrafficSystem(this.streetMats);
+    // 6c. Portes interactives & sécurité + fontaines/carillons/micro-physique (trafic chargé via attachTransit)
     this.doors = new BuildingDoorSystem(this.city.buildings);
     this.destructibles = new DestructiblePropSystem(this.city);
     this.glassPanels = new GlassPanelSystem(this.city);
@@ -467,11 +512,11 @@ export class BlackowlWorldRenderer {
       this.vehicleLights.root,
       this.streetLights.root
     );
-    this.root.add(this.aerialTraffic.root, this.roadTraffic.root, this.ambientDynamics.root, this.playerHouseRig.root);
+    this.root.add(this.ambientDynamics.root, this.playerHouseRig.root);
+  }
 
-    // 7. Pré-construction des chunks immédiats autour de la Place centrale Owl
-    this.streamAround({ x: -44, y: 0, z: 42 }, 9);
-    scene.add(this.root);
+  private finalizeRootSetup(): void {
+    this.scene.add(this.root);
     this.root.updateMatrixWorld(true);
     // Rendu logiciel : matériaux PBR → Lambert (coût par fragment réduit).
     if (this.software) simplifyMaterials(this.root);
@@ -568,12 +613,27 @@ export class BlackowlWorldRenderer {
     const moss = environmentMaps('moss_stone');
     const steel = environmentMaps('steel_deck');
 
-    const cloneRepeat = (tex: T.Texture, rx: number, ry: number) => {
-      const c = tex.clone();
-      c.repeat.set(rx, ry);
-      c.needsUpdate = true;
-      this.ownedTextures.push(c);
-      return c;
+    const sectorMaterial = (
+      surface: ReturnType<typeof environmentMaps>,
+      tint: number,
+      roughness: number,
+      metalness = 0.06,
+      emissive = 0,
+      emissiveIntensity = 0
+    ) => {
+      const m = new T.MeshStandardMaterial({
+        color: tint,
+        map: surface.color,
+        normalMap: surface.normal,
+        normalScale: new T.Vector2(0.55, 0.55),
+        roughnessMap: surface.roughness,
+        roughness,
+        metalness,
+        ...(emissive ? { emissive: new T.Color(emissive), emissiveIntensity } : {}),
+      });
+      this.applyMetroPortalDiscard(m);
+      this.ownedMaterials.push(m);
+      return m;
     };
 
     // Socle urbain strictement borné à la métropole centrale [-500, +500]² (évite tout chevauchement sous les lacs et rivières)
@@ -592,35 +652,12 @@ export class BlackowlWorldRenderer {
     baseGround.receiveShadow = true;
     this.root.add(baseGround);
 
-    const sectorMaterial = (
-      surface: ReturnType<typeof environmentMaps>,
-      tint: number,
-      repeat: number,
-      roughness: number,
-      metalness = 0.06,
-      emissive = 0,
-      emissiveIntensity = 0
-    ) => {
-      const m = new T.MeshStandardMaterial({
-        color: tint,
-        map: cloneRepeat(surface.color, repeat, repeat),
-        normalMap: cloneRepeat(surface.normal, repeat, repeat),
-        normalScale: new T.Vector2(0.55, 0.55),
-        roughnessMap: cloneRepeat(surface.roughness, repeat, repeat),
-        roughness,
-        metalness,
-        ...(emissive ? { emissive: new T.Color(emissive), emissiveIntensity } : {}),
-      });
-      this.applyMetroPortalDiscard(m);
-      this.ownedMaterials.push(m);
-      return m;
-    };
-
     // ── SOLS POLAIRES EXACTS DES 6 QUARTIERS (ZÉRO Z-FIGHTING, 1:1 avec districtAt()) ──
     // Note : après rotationX(-PI/2), un point (r cos θ, r sin θ, 0) devient (r cos θ, 0, -r sin θ),
     // donc atan2(z, x) = -θ → un secteur [deg0, deg1] dans districtAt correspond à θ ∈ [-deg1, -deg0] !
+    // Le tiling UV est porté par la géométrie (0 clonage de textures GPU).
     const deg = (v: number) => (v * Math.PI) / 180;
-    const addPolarWedge = (deg0: number, deg1: number, mat: T.Material) => {
+    const addPolarWedge = (deg0: number, deg1: number, mat: T.Material, uvRepeat: number) => {
       const startTheta = deg(-deg1);
       const lengthTheta = deg(deg1 - deg0);
       const geo = new T.RingGeometry(OWL_RADIUS, 710, 28, 1, startTheta, lengthTheta);
@@ -631,13 +668,15 @@ export class BlackowlWorldRenderer {
         const cx = clamp(pos.getX(i), -CITY_HALF, CITY_HALF);
         const cy = clamp(pos.getY(i), -CITY_HALF, CITY_HALF);
         pos.setXY(i, cx, cy);
-        uv.setXY(i, (cx + CITY_HALF) / CITY_SIZE, (cy + CITY_HALF) / CITY_SIZE);
+        uv.setXY(i, ((cx + CITY_HALF) / CITY_SIZE) * uvRepeat, ((cy + CITY_HALF) / CITY_SIZE) * uvRepeat);
       }
       this.ownedGeometries.push(geo);
       const mesh = new T.Mesh(geo, mat);
       mesh.rotation.x = -Math.PI / 2;
       mesh.position.y = -0.025;
       mesh.receiveShadow = true;
+      mesh.updateMatrix();
+      mesh.matrixAutoUpdate = false;
       this.root.add(mesh);
     };
 
@@ -646,23 +685,29 @@ export class BlackowlWorldRenderer {
     const owlPos = owlDiskGeo.attributes.position;
     const owlUv = owlDiskGeo.attributes.uv;
     for (let i = 0; i < owlPos.count; i++) {
-      owlUv.setXY(i, (owlPos.getX(i) + OWL_RADIUS) / (OWL_RADIUS * 2), (owlPos.getY(i) + OWL_RADIUS) / (OWL_RADIUS * 2));
+      owlUv.setXY(
+        i,
+        ((owlPos.getX(i) + OWL_RADIUS) / (OWL_RADIUS * 2)) * 28,
+        ((owlPos.getY(i) + OWL_RADIUS) / (OWL_RADIUS * 2)) * 28
+      );
     }
     this.ownedGeometries.push(owlDiskGeo);
-    const owlDisk = new T.Mesh(owlDiskGeo, sectorMaterial(cobble, 0x7d847e, 28, 0.84, 0.08));
+    const owlDisk = new T.Mesh(owlDiskGeo, sectorMaterial(cobble, 0x7d847e, 0.84, 0.08));
     owlDisk.rotation.x = -Math.PI / 2;
     owlDisk.position.y = -0.018;
     owlDisk.receiveShadow = true;
+    owlDisk.updateMatrix();
+    owlDisk.matrixAutoUpdate = false;
     this.root.add(owlDisk);
 
     // 2. Sylva [-162°, -90°] — pierre & mousse verdoyante
-    addPolarWedge(-162, -90, sectorMaterial(moss, 0x6f8f5f, 75, 0.94));
+    addPolarWedge(-162, -90, sectorMaterial(moss, 0x6f8f5f, 0.94), 75);
     // 3. Givremur [-90°, -18°] — glace & neige PBR haute spécularité clearcoat
     const iceMat = new T.MeshPhysicalMaterial({
       color: 0xd9eef7,
-      map: cloneRepeat(ice.color, 72, 72),
-      normalMap: cloneRepeat(ice.normal, 72, 72),
-      roughnessMap: cloneRepeat(ice.roughness, 72, 72),
+      map: ice.color,
+      normalMap: ice.normal,
+      roughnessMap: ice.roughness,
       roughness: 0.15,
       clearcoat: 1,
       clearcoatRoughness: 0.08,
@@ -670,13 +715,13 @@ export class BlackowlWorldRenderer {
     });
     this.applyMetroPortalDiscard(iceMat);
     this.ownedMaterials.push(iceMat);
-    addPolarWedge(-90, -18, iceMat);
+    addPolarWedge(-90, -18, iceMat, 72);
     // 4. Apex-Chantier [-18°, +54°] — dalles acier & béton industriel
-    addPolarWedge(-18, 54, sectorMaterial(steel, 0x616c75, 75, 0.62, 0.34));
+    addPolarWedge(-18, 54, sectorMaterial(steel, 0x616c75, 0.62, 0.34), 75);
     // 5. Port-Aigue [+54°, +126°] — dalles portuaires & quais gris-bleu
-    addPolarWedge(54, 126, sectorMaterial(asphalt, 0x69767d, 78, 0.82, 0.14));
+    addPolarWedge(54, 126, sectorMaterial(asphalt, 0x69767d, 0.82, 0.14), 78);
     // 6. Braise [+126°, +198°] — basalte calciné & veines incandescentes
-    addPolarWedge(126, 198, sectorMaterial(basalt, 0x8f6b5c, 74, 0.88, 0.08, 0xff4c18, 0.28));
+    addPolarWedge(126, 198, sectorMaterial(basalt, 0x8f6b5c, 0.88, 0.08, 0xff4c18, 0.28), 74);
 
     // Fissures de lave lumineuses dans Braise (exclusivement dans les cours d'îlots hors routes/bâtiments)
     const lavaGlow = new T.MeshStandardMaterial({
@@ -735,17 +780,17 @@ export class BlackowlWorldRenderer {
     const roadBatch = new Batch();
     const roadMat = new T.MeshStandardMaterial({
       color: 0x262e32,
-      map: cloneRepeat(asphalt.color, 18, 18),
-      normalMap: cloneRepeat(asphalt.normal, 18, 18),
+      map: asphalt.color,
+      normalMap: asphalt.normal,
       normalScale: new T.Vector2(0.42, 0.42),
-      roughnessMap: cloneRepeat(asphalt.roughness, 18, 18),
+      roughnessMap: asphalt.roughness,
       roughness: 0.76,
       metalness: 0.14,
     });
     const sidewalkMat = new T.MeshStandardMaterial({
       color: 0x9aa39c,
-      map: cloneRepeat(cobble.color, 24, 4),
-      normalMap: cloneRepeat(cobble.normal, 24, 4),
+      map: cobble.color,
+      normalMap: cobble.normal,
       roughness: 0.84,
       metalness: 0.05,
     });
@@ -904,17 +949,22 @@ export class BlackowlWorldRenderer {
     }
   }
 
-  private buildChunk(content: ChunkContent): StreamedChunk {
-    const lod0 = new T.Group();
-    const lod1 = new T.Group();
-    const b0 = new Batch();
-    const b1 = new Batch();
+  private discardBatch(batch: Batch): void {
+    for (const list of batch.entries.values()) {
+      for (let i = 0; i < list.length; i++) list[i].dispose();
+    }
+    batch.entries.clear();
+  }
 
-    const signGroup = new T.Group();
-    const signs: StreamedChunk['signs'] = [];
+  private populateChunkLod0(chunk: StreamedChunk): void {
+    if (chunk.hasLod0 || chunk.disposed) return;
+    const { content, lod0, signGroup, signs, signKeys } = chunk;
+    const b0 = new Batch();
+    const b1Discard = new Batch();
+    const keyOut = { key: '' };
     for (const b of content.buildings) {
       const cols = content.buildingColliders.get(b.id) ?? [];
-      renderBuildingMeshes(b, cols, b0, b1, this.buildingMats);
+      renderBuildingMeshes(b, cols, b0, b1Discard, this.buildingMats);
       const sp = computeBuildingSignPlacement(b);
       if (sp) {
         const sign = this.signAtlas.sign(
@@ -926,14 +976,14 @@ export class BlackowlWorldRenderer {
           sp.z,
           0,
           0xf2f7eb,
-          0x152221
+          0x152221,
+          keyOut
         );
         signGroup.add(sign);
         signs.push({ x: sp.x, z: sp.z, y: sp.y });
+        if (keyOut.key) signKeys.push(keyOut.key);
       }
     }
-    // Une enseigne par bâtiment devient un seul mesh par chunk : un draw call
-    // partagé au lieu d'un par façade, et l'atlas reste stable pendant le streaming.
     this.signAtlas.batch(signGroup);
     signGroup.traverse((o) => {
       if (o instanceof T.Mesh) {
@@ -942,15 +992,90 @@ export class BlackowlWorldRenderer {
       }
     });
     lod0.add(signGroup);
+    renderCars(content.cars, b0, b1Discard, this.streetMats, this.damagedParkedCars);
+    renderTrafficLights(content.trafficLights, b0, this.streetMats);
+    renderRoundabouts(content.roundabouts, b0, b1Discard, this.streetMats);
+    renderUrbanProps(content.staticProps, content.plazas, b0, b1Discard, this.streetMats, this.plazaMat);
+    renderRecreationZones(content.recreationZones, b0, b1Discard, this.streetMats, this.recreationMats);
+    renderLandscapeChunk(content.landscape, b0, b1Discard, this.landscapeMats);
+    renderDistrictFlavor(content, b0);
+    renderBiomePropsChunk(content.biomeProps, b0, b1Discard, this.biomeMats);
+    renderEastQuay(b0, b1Discard, content.centerZ - CHUNK_SIZE / 2, content.centerZ + CHUNK_SIZE / 2);
+    this.discardBatch(b1Discard);
+    b0.finish(lod0);
+    lod0.traverse((o) => {
+      o.updateMatrix();
+      o.matrixAutoUpdate = false;
+    });
+    if (this.software) simplifyMaterials(lod0);
+    const textures = collectTextures([lod0]);
+    for (const tex of textures) if (this.warmedTextures.has(tex)) textures.delete(tex);
+    if (textures.size) {
+      const existing = this.pendingTextureWarmup.get(chunk.key);
+      if (existing) {
+        for (const t of textures) existing.add(t);
+      } else {
+        this.pendingTextureWarmup.set(chunk.key, textures);
+      }
+    }
+    chunk.hasLod0 = true;
+  }
+
+  private buildChunk(content: ChunkContent, includeLod0 = true): StreamedChunk {
+    const lod0 = new T.Group();
+    const lod1 = new T.Group();
+    const b0 = new Batch();
+    const b1 = new Batch();
+
+    const signGroup = new T.Group();
+    const signs: StreamedChunk['signs'] = [];
+    const signKeys: string[] = [];
+    const keyOut = { key: '' };
+    for (const b of content.buildings) {
+      const cols = content.buildingColliders.get(b.id) ?? [];
+      renderBuildingMeshes(b, cols, b0, b1, this.buildingMats);
+      if (includeLod0) {
+        const sp = computeBuildingSignPlacement(b);
+        if (sp) {
+          const sign = this.signAtlas.sign(
+            b.name,
+            sp.w,
+            sp.h,
+            sp.x,
+            sp.y,
+            sp.z,
+            0,
+            0xf2f7eb,
+            0x152221,
+            keyOut
+          );
+          signGroup.add(sign);
+          signs.push({ x: sp.x, z: sp.z, y: sp.y });
+          if (keyOut.key) signKeys.push(keyOut.key);
+        }
+      }
+    }
+    if (includeLod0) {
+      // Une enseigne par bâtiment devient un seul mesh par chunk : un draw call
+      // partagé au lieu d'un par façade, et l'atlas reste stable pendant le streaming.
+      this.signAtlas.batch(signGroup);
+      signGroup.traverse((o) => {
+        if (o instanceof T.Mesh) {
+          o.castShadow = false;
+          o.receiveShadow = false;
+        }
+      });
+      lod0.add(signGroup);
+    }
 
     // Voitures garées détaillées, feux tricolores, ronds-points, places/fontaines, kiosques, bancs, stades & décors paysagers
     renderCars(content.cars, b0, b1, this.streetMats, this.damagedParkedCars);
-    renderTrafficLights(content.trafficLights, b0, this.streetMats);
+    if (includeLod0) renderTrafficLights(content.trafficLights, b0, this.streetMats);
     renderRoundabouts(content.roundabouts, b0, b1, this.streetMats);
     renderUrbanProps(content.staticProps, content.plazas, b0, b1, this.streetMats, this.plazaMat);
     renderRecreationZones(content.recreationZones, b0, b1, this.streetMats, this.recreationMats);
     renderLandscapeChunk(content.landscape, b0, b1, this.landscapeMats);
-    renderDistrictFlavor(content, b0);
+    if (includeLod0) renderDistrictFlavor(content, b0);
     renderBiomePropsChunk(content.biomeProps, b0, b1, this.biomeMats);
     // Quai pilote de Port-Aigue (tronçon Est) : décor visuel branché par chunk.
     renderEastQuay(b0, b1, content.centerZ - CHUNK_SIZE / 2, content.centerZ + CHUNK_SIZE / 2);
@@ -984,7 +1109,12 @@ export class BlackowlWorldRenderer {
       }
     }
 
-    b0.finish(lod0);
+    if (includeLod0) {
+      b0.finish(lod0);
+    } else {
+      this.discardBatch(b0);
+      lod0.visible = false;
+    }
     b1.finish(lod1);
     // Une enveloppe lointaine ne projette pas d'ombre : seuls les chunks en
     // détail participent à la shadow map, sur décision de `streamAround`.
@@ -1042,7 +1172,13 @@ export class BlackowlWorldRenderer {
               : getEssencePrototype(district, kind);
       const barkInst = new T.InstancedMesh(proto.barkGeometry, proto.barkMaterial, list.length);
       const leafInst = new T.InstancedMesh(proto.leavesGeometry, proto.leavesMaterial, list.length);
-      const lowPlant = kind === 'bush' || kind === 'fern' || kind === 'reed';
+      const lowPlant =
+        kind === 'bush' ||
+        kind === 'fern' ||
+        kind === 'reed' ||
+        kind === 'berry_bush' ||
+        kind === 'flowering_bush' ||
+        kind === 'mossy_stump';
       barkInst.castShadow = !lowPlant;
       barkInst.receiveShadow = true;
       leafInst.castShadow = !lowPlant;
@@ -1119,26 +1255,47 @@ export class BlackowlWorldRenderer {
     }
 
     this.root.add(lod0, lod1);
+    const freezeStaticMatrices = (obj: T.Object3D) => {
+      obj.traverse((o) => {
+        o.updateMatrix();
+        o.matrixAutoUpdate = false;
+      });
+    };
+    if (includeLod0) freezeStaticMatrices(lod0);
+    freezeStaticMatrices(lod1);
+    for (let i = 0; i < trees.length; i++) freezeStaticMatrices(trees[i]);
+    for (let i = 0; i < lamps.length; i++) freezeStaticMatrices(lamps[i]);
+    if (grassMesh) freezeStaticMatrices(grassMesh);
+    for (let i = 0; i < biomeMeshes.length; i++) freezeStaticMatrices(biomeMeshes[i]);
     const streamed: StreamedChunk = {
       key: content.key,
       content,
       lod0,
       lod1,
+      hasLod0: includeLod0,
       trees,
       lamps,
       biomeMeshes,
       grassMesh,
       signs,
+      signKeys,
       signGroup,
       disposed: false,
     };
     this.chunks.set(content.key, streamed);
-    const textures = collectTextures([lod0, lod1, ...trees, ...lamps, ...biomeMeshes, ...(grassMesh ? [grassMesh] : [])]);
+    const textures = collectTextures([
+      ...(includeLod0 ? [lod0] : []),
+      lod1,
+      ...trees,
+      ...lamps,
+      ...biomeMeshes,
+      ...(grassMesh ? [grassMesh] : []),
+    ]);
     for (const texture of textures) if (this.warmedTextures.has(texture)) textures.delete(texture);
     if (textures.size) this.pendingTextureWarmup.set(content.key, textures);
     // Rendu logiciel : les nouveaux meshes du chunk passent en Lambert.
     if (this.software) {
-      simplifyMaterials(lod0);
+      if (includeLod0) simplifyMaterials(lod0);
       simplifyMaterials(lod1);
       for (const t of trees) simplifyMaterials(t);
       for (const l of lamps) simplifyMaterials(l);
@@ -1148,24 +1305,16 @@ export class BlackowlWorldRenderer {
     return streamed;
   }
 
-  /**
-   * Reconstruit immédiatement le chunk contenant (x, z) s'il est chargé, par exemple
-   * après le départ ou le retour d'une voiture garée (le rendu des voitures est fusionné).
-   */
-  rebuildChunkAt(x: number, z: number): void {
-    const chunk = this.chunks.get(chunkCoords(x, z).key);
-    if (!chunk) return;
-    const { tier, shadowOn, detailWaitUntil, shaderWarmup } = chunk;
+  private applyRebuildNow(chunk: StreamedChunk): void {
+    const { tier, shadowOn, detailWaitUntil, shaderWarmup, hasLod0 } = chunk;
     this.disposeChunk(chunk);
-    const fresh = this.buildChunk(chunk.content);
+    const fresh = this.buildChunk(chunk.content, hasLod0 || tier === 'detail');
     fresh.tier = tier;
-    // Préserve l'état transitoire (sinon le rebuild synchrone en pleine frame
-    // provoquait un pop LOD d'une frame).
     fresh.detailWaitUntil = detailWaitUntil;
     fresh.shaderWarmup = shaderWarmup;
     if (tier) {
-      fresh.lod0.visible = tier === 'detail';
-      fresh.lod1.visible = tier === 'shell' || tier === 'far';
+      fresh.lod0.visible = fresh.hasLod0 && tier === 'detail';
+      fresh.lod1.visible = !fresh.hasLod0 || tier === 'shell' || tier === 'far';
     }
     if (!shadowOn) {
       fresh.lod0.traverse((o) => {
@@ -1173,6 +1322,16 @@ export class BlackowlWorldRenderer {
       });
     }
     fresh.shadowOn = shadowOn;
+  }
+
+  /**
+   * Planifie la reconstruction du chunk contenant (x, z) dans la file budgétée (jamais
+   * en pleine frame de physique) : voiture garée déplacée, vitre ou décor brisé.
+   */
+  rebuildChunkAt(x: number, z: number): void {
+    const key = chunkCoords(x, z).key;
+    if (!this.chunks.has(key)) return;
+    this.pendingRebuildKeys.add(key);
   }
 
   /** Prépare au plus une texture par image, puis lance une compilation à la fois. */
@@ -1226,13 +1385,16 @@ export class BlackowlWorldRenderer {
   private disposeChunk(chunk: StreamedChunk): void {
     if (chunk.disposed) return;
     chunk.disposed = true;
+    this.pendingRebuildKeys.delete(chunk.key);
+    this.signAtlas.releaseChunkSigns(chunk.signKeys);
     this.finishLodFade(chunk);
     this.pendingTextureWarmup.delete(chunk.key);
     this.pendingShaderWarmup.delete(chunk);
+    const sharedGeos = new Set(geometries.values());
     const cleanGroup = (g: T.Group) => {
       this.root.remove(g);
       g.traverse((o) => {
-        if (o instanceof T.Mesh && ![...geometries.values()].includes(o.geometry)) {
+        if (o instanceof T.Mesh && !sharedGeos.has(o.geometry)) {
           o.geometry.dispose();
         }
       });
@@ -1326,18 +1488,33 @@ export class BlackowlWorldRenderer {
         }
       }
     }
+    const budgeted = maxBuildsPerFrame < 9;
+    const budgetStart = typeof performance !== 'undefined' ? performance.now() : 0;
+    const buildBudgetMs = this.quality === 'performance' ? 3 : 4.5;
+    const budgetExhausted = () =>
+      budgeted && typeof performance !== 'undefined' && performance.now() - budgetStart > buildBudgetMs;
+
+    if (this.pendingRebuildKeys.size > 0) {
+      for (const rKey of [...this.pendingRebuildKeys]) {
+        if (budgetExhausted()) break;
+        this.pendingRebuildKeys.delete(rKey);
+        const existing = this.chunks.get(rKey);
+        if (existing) {
+          this.applyRebuildNow(existing);
+          built++;
+        }
+      }
+    }
+
     missing.sort((a, b) => a.score - b.score);
     // Accélère le chargement des chunks très proches (< 85 m) devant le joueur sans bloquer la frame
     const effectiveMaxBuilds = missing.length > 0 && missing[0].dist < 85 ? Math.max(maxBuildsPerFrame, 3) : maxBuildsPerFrame;
-    const budgetStart = typeof performance !== 'undefined' ? performance.now() : 0;
-    // Budget par frame réduit en palier Performance : moins de chunks construits par
-    // frame, donc des FPS plus réguliers sur les appareils peu puissants.
-    const buildBudgetMs = this.quality === 'performance' ? 3 : 4.5;
     for (const item of missing) {
       if (built >= effectiveMaxBuilds) break;
-      // Garde des FPS stables tout en chargeant vite la vue proche.
-      if (built > 0 && typeof performance !== 'undefined' && performance.now() - budgetStart > buildBudgetMs) break;
-      this.buildChunk(item.content);
+      // Soumet aussi le 1er chunk au budget temps de 4,5 ms (sauf chargement initial sync).
+      if (budgetExhausted()) break;
+      const includeLod0 = !budgeted || item.dist < cfg.lod0;
+      this.buildChunk(item.content, includeLod0);
       built++;
     }
 
@@ -1351,9 +1528,13 @@ export class BlackowlWorldRenderer {
       const previousTier = chunk.tier;
       const tier = chunkTier(dist, previousTier, cfg.lod0, cfg.lod1);
       chunk.tier = tier;
-      // Ne retarde ni le détail déjà affiché, ni les objets au voisinage immédiat.
-      // Sans enveloppe disponible, le rendu normal reste le seul repli.
-      const canDefer = tier === 'detail' && dist > 12 && chunk.lod1.children.length > 0 &&
+      if (tier === 'detail' && !chunk.hasLod0 && !budgetExhausted()) {
+        this.populateChunkLod0(chunk);
+      }
+      if (chunk.hasLod0 && tier === 'detail') {
+        this.signAtlas.touchChunkSigns(chunk.signKeys);
+      }
+      const canDefer = chunk.hasLod0 && tier === 'detail' && dist > 12 && chunk.lod1.children.length > 0 &&
         !chunk.lodFade && (previousTier !== 'detail' || !chunk.lod0.visible);
       if (canDefer) {
         chunk.detailWaitUntil ??= this.time + 0.25;
@@ -1370,8 +1551,8 @@ export class BlackowlWorldRenderer {
         this.pendingShaderWarmup.delete(chunk);
         chunk.shaderWarmup = tier === 'detail' ? 'done' : undefined;
       }
-      const useLod0 = tier === 'detail' && !deferDetail;
-      const useLod1 = deferDetail || tier === 'shell' || tier === 'far';
+      const useLod0 = chunk.hasLod0 && tier === 'detail' && !deferDetail;
+      const useLod1 = !chunk.hasLod0 || deferDetail || tier === 'shell' || tier === 'far';
       this.showChunkLod(chunk, useLod0, useLod1, this.quality !== 'performance' && dist > 12 && !deferDetail);
       const showTrees = (tier === 'detail' || tier === 'shell') && dist <= cfg.treeDist;
       const treeShadows = dist < 110;
@@ -1384,6 +1565,7 @@ export class BlackowlWorldRenderer {
       const castShadow = useLod0 && dist < cfg.lod0 * 1.15;
       if (chunk.shadowOn !== castShadow) {
         chunk.shadowOn = castShadow;
+        this.shadowRefreshPending = true;
         chunk.lod0.traverse((o) => {
           if (o instanceof T.Mesh) o.castShadow = castShadow;
         });
@@ -1415,9 +1597,11 @@ export class BlackowlWorldRenderer {
       this.placeSun();
       this.shadowRefreshPending = true;
     }
+    this.signAtlas.flushUpload();
   }
 
   private shadowRefreshPending = false;
+  private lastCelestialSig = -999;
 
   consumeShadowRefresh(): boolean {
     const pending = this.shadowRefreshPending;
@@ -1497,6 +1681,11 @@ export class BlackowlWorldRenderer {
       .addScaledVector(this.moonDir, 1 - sunW)
       .normalize()
       .multiplyScalar(92);
+    const celestialSig = Math.round(this.sunOffset.x * 20) + Math.round(this.sunOffset.y * 20) * 1e3 + Math.round(this.sunOffset.z * 20) * 1e6;
+    if (celestialSig !== this.lastCelestialSig) {
+      this.lastCelestialSig = celestialSig;
+      this.shadowRefreshPending = true;
+    }
     (this.sky.uniforms.sun.value as T.Vector3).copy(this.skySunDir);
     (this.sky.uniforms.moon.value as T.Vector3).copy(this.moonDir);
     this.sky.uniforms.night.value = clamp((0.5 - day) / 0.3, 0, 1);
@@ -1506,7 +1695,9 @@ export class BlackowlWorldRenderer {
 
   setQuality(quality: Quality): void {
     this.quality = quality;
-    applyTextureAnisotropy(this.ownedTextures, quality);
+    const texSet = collectTextures([this.root]);
+    for (let i = 0; i < this.ownedTextures.length; i++) texSet.add(this.ownedTextures[i]);
+    applyTextureAnisotropy(texSet, quality);
     const cfg = (this.mobile ? LOD_SETTINGS_MOBILE : LOD_SETTINGS)[quality];
     this.particles.geometry.setDrawRange(0, cfg.particles);
     this.particles.visible = quality !== 'performance';
@@ -1623,7 +1814,7 @@ export class BlackowlWorldRenderer {
   dynamicColliders(): Box[] {
     const out = this.dynamicColliderCache;
     out.length = 0;
-    for (const c of this.roadTraffic.getColliders()) out.push(c);
+    if (this.roadTraffic) for (const c of this.roadTraffic.getColliders()) out.push(c);
     for (const c of this.doors.getColliders()) out.push(c);
     if (this.garageDoorProp && this.garageDoorProp.solid !== false) {
       out.push(this.garageDoorProp);
@@ -1656,8 +1847,8 @@ export class BlackowlWorldRenderer {
     this.objectiveProps.update(dt);
 
     // Animation urbaine continue : trafic aérien, trafic routier, grues d'Apex, bouées portuaires
-    if (!lite) this.aerialTraffic.update(dt, playerPos, aerialCallbacks);
-    this.roadTraffic.update(dt, playerPos, trafficCallbacks);
+    if (!lite) this.aerialTraffic?.update(dt, playerPos, aerialCallbacks);
+    this.roadTraffic?.update(dt, playerPos, trafficCallbacks);
     if (!lite) {
       for (let i = 0; i < this.rotatingProps.length; i++) {
         this.rotatingProps[i].rotation.y = Math.sin(this.time * 0.18 + i) * 0.9;
@@ -1691,7 +1882,7 @@ export class BlackowlWorldRenderer {
     }
     if (!lite) {
       const hlSources = [
-        ...this.roadTraffic.headlightSources(focus),
+        ...(this.roadTraffic?.headlightSources(focus) ?? []),
         ...(this.vehicleHeadlightHook?.(focus) ?? []),
       ];
       this.vehicleLights.update(eveningFactor, hlSources);
@@ -1797,21 +1988,23 @@ export class BlackowlWorldRenderer {
   }
 
   dispose(): void {
+    this.disposed = true;
     for (const chunk of [...this.chunks.values()]) {
       this.disposeChunk(chunk);
     }
     this.scene.remove(this.root);
+    const sharedGeos = new Set(geometries.values());
     this.root.traverse((o) => {
       if (o instanceof T.DirectionalLight) o.shadow.dispose();
-      if (o instanceof T.Mesh && ![...geometries.values()].includes(o.geometry)) {
+      if (o instanceof T.Mesh && !sharedGeos.has(o.geometry)) {
         o.geometry.dispose();
       }
     });
     for (const g of this.ownedGeometries) g.dispose();
     for (const m of this.ownedMaterials) m.dispose();
     for (const t of this.ownedTextures) t.dispose();
-    this.aerialTraffic.dispose();
-    this.roadTraffic.dispose();
+    this.aerialTraffic?.dispose();
+    this.roadTraffic?.dispose();
     this.doors.dispose();
     this.destructibles.dispose();
     this.glassPanels.dispose();

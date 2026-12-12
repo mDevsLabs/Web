@@ -68,7 +68,7 @@ export function AgentHome({
 
       {modelCompatibilityKnown && !modelIsCompatible ? (
         <div
-          className="flex w-full items-start gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-left text-xs leading-5 text-amber-900 dark:text-amber-200"
+          className="flex w-full items-start gap-2 rounded-2xl border border-warning/30 bg-warning/10 px-3 py-2.5 text-left text-xs leading-5 text-warning"
           role="status"
         >
           <AlertTriangleIcon className="mt-0.5 size-4 shrink-0" />

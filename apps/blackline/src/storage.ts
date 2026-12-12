@@ -1,8 +1,8 @@
 import { normalizeCareer,recordWeeklyMatch } from '../lib/game/career.js';
 import { integer,normalizeCollection,ownedVehicles,ownsVehicle,ownsWeapon } from '../lib/game/shop-catalog.js';
 import { normalizeBlackWorldDifficulty } from './blackworld/difficulty.ts';
-import { HOUSE_ROOMS } from './blackworld/player-house-layout.ts';
-import { DEFAULT_PERSONAL_VEHICLE, normalizeGarageSlots } from './blackworld/vehicle-catalog.ts';
+import { HOUSE_ROOM_IDS } from './blackworld/house-room-ids.ts';
+import { DEFAULT_PERSONAL_VEHICLE, normalizeGarageSlots } from './blackworld/garage-slots.ts';
 import type { BankTransactionEntry } from './types.ts';
 import { normalizeProgress } from './progression.ts';
 import { clearVault,readVault,writeVault } from './save-vault.ts';
@@ -62,6 +62,7 @@ export function normalizeBlackWorldSave(value:unknown,collection?:Profile['colle
   const gradesInput=(v.missionGrades&&typeof v.missionGrades==='object'?v.missionGrades:{}) as Record<string,unknown>;
   const missionGrades:Record<string,'bronze'|'silver'|'gold'>={};
   for(const [k,val]of Object.entries(gradesInput)){if(k.length<=48&&(val==='bronze'||val==='silver'||val==='gold'))missionGrades[k]=val;}
+  const claimedChapters=Array.isArray(v.claimedChapters)?[...new Set(v.claimedChapters.filter((c):c is string=>typeof c==='string'&&/^chapter-\d{1,2}$/.test(c)))].slice(0,8):[];
   const memoryInput=(v.npcMemory&&typeof v.npcMemory==='object'&&!Array.isArray(v.npcMemory)?v.npcMemory:{}) as Record<string,unknown>;
   const npcMemory:Record<string,number>={};
   for(const [k,val]of Object.entries(memoryInput).slice(0,64)){const n=integer(val);if(k.length>0&&k.length<=48&&n>0)npcMemory[k]=Math.min(999,n);}
@@ -70,7 +71,7 @@ export function normalizeBlackWorldSave(value:unknown,collection?:Profile['colle
   const ownedVeh=collection?ownedVehicles(collection):[DEFAULT_PERSONAL_VEHICLE];
   const personalVehicle=typeof v.personalVehicle==='string'&&(!collection||ownsVehicle(collection,v.personalVehicle))?v.personalVehicle:DEFAULT_PERSONAL_VEHICLE;
   const garageSlots=normalizeGarageSlots(v.garageSlots,ownedVeh,personalVehicle);
-  const validRoomIds=new Set<string>(HOUSE_ROOMS.map(r=>r.id));
+  const validRoomIds=new Set<string>(HOUSE_ROOM_IDS);
   const lightsRaw=v.houseLights&&typeof v.houseLights==='object'&&!Array.isArray(v.houseLights)?v.houseLights as Record<string,unknown>:null;
   const houseLights:Record<string,boolean>={};
   if(lightsRaw){for(const [rk,rv]of Object.entries(lightsRaw)){if(validRoomIds.has(rk)&&typeof rv==='boolean')houseLights[rk]=rv;}}
@@ -98,6 +99,7 @@ export function normalizeBlackWorldSave(value:unknown,collection?:Profile['colle
     completedMissions,
     completedSideMissions,
     missionGrades,
+    ...(claimedChapters.length?{claimedChapters}:{}),
     contractsCompleted:integer(v.contractsCompleted),
     aircraftDowned:integer(v.aircraftDowned),
     npcMemory,

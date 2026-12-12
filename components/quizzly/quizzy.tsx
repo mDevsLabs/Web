@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { sourcesQuizzy } from "@/lib/quizzly/quizzy-media";
-import { useEconomy } from "@/lib/resources/economy";
+import { useEffetsQuizzly } from "@/lib/quizzly/use-effets-quizzly";
 import { cn } from "@/lib/utils";
 
 /**
@@ -62,18 +62,6 @@ export function poseDuScore(bilan: {
   return "bad";
 }
 
-function useMouvementReduit(): boolean {
-  const [reduit, setReduit] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const appliquer = () => setReduit(media.matches);
-    appliquer();
-    media.addEventListener("change", appliquer);
-    return () => media.removeEventListener("change", appliquer);
-  }, []);
-  return reduit;
-}
-
 export function Quizzy({
   className,
   pose,
@@ -83,9 +71,7 @@ export function Quizzy({
   pose: QuizzyPose;
   taille?: "compact" | "score";
 }) {
-  const { isEconomy } = useEconomy();
-  const mouvementReduit = useMouvementReduit();
-  const anime = !(isEconomy || mouvementReduit);
+  const anime = useEffetsQuizzly();
   const [signature, setSignature] = useState(`${pose}:${anime}`);
   const [secours, setSecours] = useState(0);
   const suivante = `${pose}:${anime}`;
@@ -102,7 +88,8 @@ export function Quizzy({
     <img
       alt={LEGENDES[pose]}
       className={cn(
-        "pointer-events-none shrink-0 object-contain motion-safe:quizzy-pop select-none",
+        "pointer-events-none shrink-0 object-contain select-none",
+        anime && "motion-safe:quizzy-pop",
         compact ? "h-24 w-24 sm:h-32 sm:w-32" : "h-32 w-32 sm:h-40 sm:w-40",
         className
       )}

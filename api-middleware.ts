@@ -2,9 +2,11 @@ import type { Hono } from "npm:hono@4";
 import {
   releaseApiRequestQuota,
   reserveApiQuotaOrRefuse,
+  shouldReleaseQuota,
 } from "./api-quota.ts";
 import {
   AccountBlockedError,
+  AccountNotFoundError,
   AuthAuthorityUnavailableError,
 } from "./auth-revocation.ts";
 import {
@@ -13,9 +15,113 @@ import {
   getUserQuotaBoost,
   getWeekData,
   normalizeTier,
+  rateLimitShared,
   verifyToken,
 } from "./config.ts";
 import type { SqlClient } from "./openrouter-models.ts";
+
+/**
+ * Routes publiques de l'API, séparées par MÉTHODE.
+ *
+ * Le préfixe seul ne disait pas ce qu'on exposait : `/v1/posts*` englobait la
+ * création, la modification et la suppression de publications, et `/search*`
+ * acceptait `/searchXYZ` (préfixe sans délimiteur). Une route est désormais
+ * publique soit parce qu'elle est un point d'authentification (liste exacte,
+ * toutes méthodes), soit parce qu'elle est une LECTURE (GET/HEAD) d'une
+ * ressource publique, avec un segment exact ou terminé par `/`.
+ */
+const ROUTES_AUTH_PUBLIQUES = new Set([
+  "/",
+  "/api",
+  "/api/",
+  "/v1",
+  "/v1/",
+  "/vibe",
+  "/vibe/",
+  "/api/vibe",
+  "/api/vibe/",
+  "/v1/login",
+  "/v1/register",
+  "/v1/verify-login",
+  "/v1/verify-register",
+  "/v1/resend-code",
+]);
+
+const CHEMINS_LECTURE_PUBLICS = new Set([
+  "/feed",
+  "/search",
+  "/v1/models",
+  "/models",
+  "/v1beta/models",
+  "/v1/models/images",
+  "/models/images",
+  "/v1/images/models",
+  "/images/models",
+  "/v1/models/speech",
+  "/models/speech",
+  "/v1/speech/models",
+  "/speech/models",
+  "/v1/speech/voices",
+  "/speech/voices",
+  "/v1/audio/models",
+  "/v1/audio/voices",
+  "/v1/models/mai",
+  "/v1/mai/models",
+  "/models/mai",
+  "/mai/models",
+  "/v1/status",
+  "/status",
+  "/v1/web/search",
+]);
+
+const PREFIXES_LECTURE_PUBLICS = [
+  "/v1/models/images/",
+  "/models/images/",
+  "/v1/web/",
+  "/v1/feed",
+  "/api/vibe/feed",
+  "/vibe/feed",
+  "/v1/posts",
+  "/api/vibe/posts",
+  "/v1/trends",
+  "/api/vibe/trends",
+  "/v1/profiles",
+  "/api/vibe/profiles",
+  "/v1/search",
+  "/api/vibe/search",
+  "/vibe/search",
+  "/search",
+] as const;
+
+/** Un préfixe ne correspond qu'à un segment complet (`/v1/posts` ≠ `/v1/postsXYZ`). */
+function correspondAuPrefixe(pathname: string, prefixe: string): boolean {
+  if (prefixe.endsWith("/")) {
+    return pathname.startsWith(prefixe);
+  }
+  return pathname === prefixe || pathname.startsWith(`${prefixe}/`);
+}
+
+/**
+ * Décide si une requête peut être servie sans authentification.
+ *
+ * Seules les LECTURES (`GET`/`HEAD`) des ressources publiques le peuvent. Une
+ * mutation (`POST`, `PATCH`, `DELETE`) exige une identité, même sur un chemin
+ * dont la lecture est publique.
+ */
+export function isPublicApiRoute(pathname: string, method: string): boolean {
+  if (ROUTES_AUTH_PUBLIQUES.has(pathname)) {
+    return true;
+  }
+  if (method !== "GET" && method !== "HEAD") {
+    return false;
+  }
+  return (
+    CHEMINS_LECTURE_PUBLICS.has(pathname) ||
+    PREFIXES_LECTURE_PUBLICS.some((prefixe) =>
+      correspondAuPrefixe(pathname, prefixe)
+    )
+  );
+}
 
 export function registerMiddleware(
   app: Hono,
@@ -67,60 +173,22 @@ export function registerMiddleware(
       return;
     }
 
-    const isPublicRoute =
-      path === "/" ||
-      path === "/api" ||
-      path === "/api/" ||
-      path === "/v1" ||
-      path === "/v1/" ||
-      path === "/vibe" ||
-      path === "/vibe/" ||
-      path === "/api/vibe" ||
-      path === "/api/vibe/" ||
-      path === "/v1/login" ||
-      path === "/v1/register" ||
-      path === "/v1/verify-login" ||
-      path === "/v1/verify-register" ||
-      path === "/v1/resend-code" ||
-      path.startsWith("/v1/feed") ||
-      path.startsWith("/api/vibe/feed") ||
-      path.startsWith("/vibe/feed") ||
-      path === "/feed" ||
-      path.startsWith("/v1/posts") ||
-      path.startsWith("/api/vibe/posts") ||
-      path.startsWith("/v1/trends") ||
-      path.startsWith("/api/vibe/trends") ||
-      path.startsWith("/v1/profiles") ||
-      path.startsWith("/api/vibe/profiles") ||
-      path.startsWith("/v1/search") ||
-      path.startsWith("/api/vibe/search") ||
-      path.startsWith("/vibe/search") ||
-      path.startsWith("/search") ||
-      path === "/v1/models" ||
-      path === "/models" ||
-      path === "/v1beta/models" ||
-      path === "/v1/models/images" ||
-      path === "/models/images" ||
-      path === "/v1/images/models" ||
-      path === "/images/models" ||
-      path.startsWith("/v1/models/images/") ||
-      path.startsWith("/models/images/") ||
-      path === "/v1/models/speech" ||
-      path === "/models/speech" ||
-      path === "/v1/speech/models" ||
-      path === "/speech/models" ||
-      path === "/v1/speech/voices" ||
-      path === "/speech/voices" ||
-      path === "/v1/audio/models" ||
-      path === "/v1/audio/voices" ||
-      path === "/v1/models/mai" ||
-      path === "/v1/mai/models" ||
-      path === "/models/mai" ||
-      path === "/mai/models" ||
-      path === "/v1/status" ||
-      path === "/status" ||
-      path === "/v1/web/search" ||
-      path.startsWith("/v1/web/");
+    // Le flux SSE s'authentifie lui-même : en-tête `Authorization`, ou jeton
+    // SSE éphémère à usage unique dans `?token=` émis par
+    // `POST /v1/realtime/token`. Le middleware ne peut pas le vérifier sans le
+    // consommer, donc il laisse passer — et le handler refuse tout ce qui n'est
+    // pas un jeton SSE valide (un JWT de session en query est rejeté).
+    if (
+      path === "/v1/realtime/stream" ||
+      path === "/realtime/stream" ||
+      path === "/vibe/realtime/stream" ||
+      path === "/api/vibe/realtime/stream"
+    ) {
+      await next();
+      return;
+    }
+
+    const isPublicRoute = isPublicApiRoute(path, c.req.method);
 
     const authHeader =
       c.req.header("Authorization") || c.req.header("authorization");
@@ -129,17 +197,16 @@ export function registerMiddleware(
       c.req.header("X-API-Key") ||
       c.req.header("x-goog-api-key") ||
       c.req.header("X-Goog-Api-Key");
-    const queryApiKey =
-      c.req.query("api_key") ||
-      c.req.query("key") ||
-      // JWT de session en query : requis pour le flux SSE (EventSource ne
-      // peut pas définir d'en-têtes) — cf. realtime.ts /v1/realtime/stream
-      c.req.query("token");
-
+    // AUCUN identifiant n'est lu dans la query string.
+    //
+    // `?api_key=`, `?key=` et `?token=` acceptaient des credentials dans l'URL :
+    // ils finissaient dans les journaux d'accès (Val Town, CDN, proxys),
+    // l'historique navigateur et l'en-tête `Referer`. L'authentification passe
+    // exclusivement par `Authorization`, `x-api-key` ou `x-goog-api-key`. Le
+    // flux SSE utilise un jeton éphémère dédié (voir realtime.ts).
     let rawApiKey =
       (authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : authHeader) ||
       headerApiKey ||
-      queryApiKey ||
       null;
 
     if (rawApiKey) {
@@ -157,7 +224,11 @@ export function registerMiddleware(
     const apiKey = rawApiKey;
     const startTime = Date.now();
 
-    const systemMaiApiKey = Deno.env.get("MAI_API_KEY");
+    // `Deno` n'existe pas dans le runtime Next : une référence directe faisait
+    // échouer chaque requête en `ReferenceError`.
+    const systemMaiApiKey =
+      (globalThis as any).Deno?.env?.get?.("MAI_API_KEY") ??
+      (typeof process === "undefined" ? undefined : process.env?.MAI_API_KEY);
 
     let userPlan = "Free";
     let currentUserId: string | null = null;
@@ -165,14 +236,28 @@ export function registerMiddleware(
     let matchedApiKey: string | null = null;
     // Authentification par clé API enregistrée (par opposition à un JWT de session ou à la clé système)
     let isRegisteredApiKey = false;
+    // Authentification par JWT de session : elle ne consomme pas le quota des
+    // clés API, mais un quota par compte lui est appliqué plus bas — sans quoi
+    // le JWT contournait entièrement le plafond des clés.
+    let isSessionJwt = false;
 
-    function timingSafeEqual(a: string, b: string): boolean {
-      if (a.length !== b.length) {
-        return false;
-      }
+    // Comparaison à temps constant sans révéler la LONGUEUR du secret.
+    //
+    // L'ancienne version retournait immédiatement quand les tailles
+    // différaient : un attaquant apprenait, caractère par caractère, la
+    // longueur de `MAI_API_KEY`. On compare désormais les empreintes SHA-256
+    // (toujours 32 octets) : la durée ne dépend ni du contenu ni de la taille.
+    async function comparerSecret(a: string, b: string): Promise<boolean> {
+      const encodeur = new TextEncoder();
+      const [empreinteA, empreinteB] = await Promise.all([
+        crypto.subtle.digest("SHA-256", encodeur.encode(a)),
+        crypto.subtle.digest("SHA-256", encodeur.encode(b)),
+      ]);
+      const octetsA = new Uint8Array(empreinteA);
+      const octetsB = new Uint8Array(empreinteB);
       let diff = 0;
-      for (let i = 0; i < a.length; i++) {
-        diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      for (let i = 0; i < octetsA.length; i++) {
+        diff |= octetsA[i] ^ octetsB[i];
       }
       return diff === 0;
     }
@@ -193,7 +278,7 @@ export function registerMiddleware(
         const rows = await sql`
           SELECT k.*, u.tier as user_tier, u.id as u_id, u.is_blocked as user_blocked
           FROM mprojects_api_keys k
-          LEFT JOIN users u ON k.user_id = u.id::text OR k.user_id = u.username OR k.user_id = u.email
+          LEFT JOIN users u ON k.user_id = u.id::text
           WHERE k.api_key = ${apiKey}::text
           LIMIT 1
         `;
@@ -230,7 +315,7 @@ export function registerMiddleware(
           }
         } else if (
           systemMaiApiKey &&
-          timingSafeEqual(apiKey, systemMaiApiKey)
+          (await comparerSecret(apiKey, systemMaiApiKey))
         ) {
           userPlan = "Plus";
           currentUserId = "system-mai";
@@ -267,37 +352,57 @@ export function registerMiddleware(
                 403
               );
             }
+            if (tokenError instanceof AccountNotFoundError) {
+              // Compte supprimé : le jeton n'a plus de porteur. 401 explicite,
+              // pas un 403 « clé invalide » qui laisserait croire à une erreur
+              // de configuration côté client.
+              return c.json(
+                { error: "Session invalidée : compte introuvable." },
+                401
+              );
+            }
             if (!isPublicRoute) {
               return c.json({ error: "Invalid API Key." }, 403);
             }
           }
           if (sessionPayload) {
             const subject = String(sessionPayload.sub || "");
-            if (subject) {
-              const uRows = await sql`
-                SELECT tier, is_blocked FROM users
-                WHERE id::text = ${subject}::text OR username = ${subject}::text OR email = ${subject}::text
-                LIMIT 1
-              `;
-              if (uRows.length > 0) {
-                if (uRows[0].is_blocked === true) {
-                  return c.json(
-                    {
-                      blocked: true,
-                      error:
-                        "Ce compte est bloqué. Contactez le support pour demander sa réactivation.",
-                    },
-                    403
-                  );
-                }
-                if (uRows[0].tier) {
-                  userPlan = normalizeTier(uRows[0].tier);
-                }
-                currentUserId = subject;
-              } else if (!isPublicRoute) {
-                // Jeton signé d'un compte disparu : aucun accès.
-                return c.json({ error: "Invalid API Key." }, 403);
+            // Un JWT VALIDE sans `sub` n'identifie personne. Il franchissait
+            // pourtant la garde 401 (`apiKey` renseigné, `userId` null) et le
+            // handler s'exécutait avec un `userId = null`. Refus explicite.
+            if (!subject) {
+              return c.json(
+                { error: "Session invalide : sujet manquant." },
+                401
+              );
+            }
+            // `sub` est l'ID canonique : aucune variante e-mail/pseudonyme
+            // n'est acceptée ici, même en mode legacy (une session est
+            // toujours émise avec `users.id`).
+            const uRows = await sql`
+              SELECT tier, is_blocked FROM users
+              WHERE id::text = ${subject}::text
+              LIMIT 1
+            `;
+            if (uRows.length > 0) {
+              if (uRows[0].is_blocked === true) {
+                return c.json(
+                  {
+                    blocked: true,
+                    error:
+                      "Ce compte est bloqué. Contactez le support pour demander sa réactivation.",
+                  },
+                  403
+                );
               }
+              if (uRows[0].tier) {
+                userPlan = normalizeTier(uRows[0].tier);
+              }
+              currentUserId = subject;
+              isSessionJwt = true;
+            } else if (!isPublicRoute) {
+              // Jeton signé d'un compte disparu : aucun accès.
+              return c.json({ error: "Invalid API Key." }, 403);
             }
           }
         }
@@ -411,7 +516,63 @@ export function registerMiddleware(
         );
       }
       // Route publique sans place disponible : la requête reste servie au
-      // niveau public, sans débit supplémentaire (comportement documenté).
+      // niveau public, sans débit supplémentaire. MAIS l'identité et le forfait
+      // déjà posés dans le contexte doivent être EFFACÉS : sinon le handler
+      // s'exécutait avec `userId`/`userPlan` complets, gratuitement.
+      if (!quotaReserved) {
+        userPlan = "Free";
+        currentUserId = null;
+        matchedApiKey = null;
+        isRegisteredApiKey = false;
+        (c as any).set("userPlan", userPlan);
+        (c as any).set("userId", null);
+        (c as any).set("apiKey", null);
+        (c as any).set("matchedApiKey", null);
+      }
+    }
+
+    // Quota des appels API authentifiés par JWT.
+    //
+    // Le JWT n'était soumis à AUCUN plafond : il suffisait de se connecter au
+    // navigateur pour appeler l'API sans consommer de quota. Le compteur est
+    // distinct de celui des clés (il n'y a pas de clé à débiter) mais suit le
+    // même forfait hebdomadaire et la même majoration éventuelle.
+    if (isSessionJwt && currentUserId && !isPublicRoute) {
+      try {
+        const sql = database();
+        const boost = await getUserQuotaBoost(sql, currentUserId, "api");
+        const limite = getTierRequestLimit(userPlan) + boost;
+        // La fenêtre suit la semaine du forfait (lundi 00:00 UTC) : la clé
+        // porte `weekStartStr`, et la durée court jusqu'à la remise à zéro.
+        const { nextResetIso, weekStartStr } = getWeekData();
+        const fenetre = Math.max(
+          60_000,
+          new Date(nextResetIso).getTime() - Date.now()
+        );
+        const autorise = await rateLimitShared(
+          `api-jwt:${currentUserId}:${weekStartStr}`,
+          limite,
+          fenetre
+        );
+        if (!autorise) {
+          return c.json(
+            {
+              code: "quota_exceeded",
+              error: "Quota exceeded for your account.",
+              limit: limite,
+              remaining: 0,
+              resetAt: nextResetIso,
+            },
+            429
+          );
+        }
+      } catch (quotaErr) {
+        console.error("[quota] Contrôle du quota JWT indisponible:", quotaErr);
+        return c.json(
+          { error: "Quota service unavailable. Please retry later." },
+          503
+        );
+      }
     }
 
     let handlerError: unknown = null;
@@ -442,9 +603,11 @@ export function registerMiddleware(
         const handlerDebited = Boolean(
           (c as any).get?.("quotaDebitedByHandler")
         );
+        // Une réponse 201/204 est un succès : la réservation doit rester
+        // comptée. Seul un statut >= 400 (ou une exception) est remboursé.
         if (
           quotaReserved &&
-          (handlerError || status !== 200 || handlerDebited)
+          shouldReleaseQuota({ handlerDebited, handlerError, status })
         ) {
           await releaseApiRequestQuota(sql, effectiveKeyToLog as string);
         }

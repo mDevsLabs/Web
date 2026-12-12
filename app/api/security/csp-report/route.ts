@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readBoundedBody } from "@/lib/api/bounded-body";
 
 // Rapports de violation CSP.
 //
@@ -43,8 +44,10 @@ function prune(now: number) {
 }
 
 export async function POST(request: Request) {
-  const contentLength = Number(request.headers.get("content-length"));
-  if (contentLength && contentLength > MAX_CSP_REPORT_BYTES) {
+  // Le flux est borné en OCTETS avant tout décodage : `request.text()`
+  // materialisait le rapport entier, et `length` comptait des unités UTF-16.
+  const lecture = await readBoundedBody(request, MAX_CSP_REPORT_BYTES);
+  if (!lecture.ok) {
     return NextResponse.json(
       { error: "Payload trop volumineux.", ok: false },
       { status: 413 }
@@ -53,14 +56,7 @@ export async function POST(request: Request) {
 
   let payload: unknown;
   try {
-    const rawText = await request.text();
-    if (rawText.length > MAX_CSP_REPORT_BYTES) {
-      return NextResponse.json(
-        { error: "Payload trop volumineux.", ok: false },
-        { status: 413 }
-      );
-    }
-    payload = JSON.parse(rawText);
+    payload = JSON.parse(lecture.text);
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 });
   }

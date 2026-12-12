@@ -39,6 +39,7 @@ BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM pg_constraint
     WHERE conname = 'ChatSecurity_pinHash_sha256_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'ChatSecurity'))
   ) THEN
     ALTER TABLE "ChatSecurity"
       ADD CONSTRAINT "ChatSecurity_pinHash_sha256_check"
@@ -52,6 +53,7 @@ BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM pg_constraint
     WHERE conname = 'ChatSecurity_resetCodeHash_sha256_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'ChatSecurity'))
   ) THEN
     ALTER TABLE "ChatSecurity"
       ADD CONSTRAINT "ChatSecurity_resetCodeHash_sha256_check"

@@ -16,24 +16,27 @@ describe("catalogue des applications", () => {
       "site",
       "vibe",
       "code",
+      "cli",
       "blackline",
       "quizzly",
     ]);
   });
 
-  it("expose le menu des applications dans son ordre d'affichage sans CLI", () => {
+  it("expose le menu des applications dans son ordre d'affichage avec Code et CLI", () => {
     expect(APP_MENU_ORDER.map((entry) => entry.entry.key)).toEqual([
       "mai",
       "site",
       "vibe",
       "code",
+      "cli",
       "blackline",
       "quizzly",
     ]);
   });
 
-  it("retombe sur mAI pour une ancienne préférence cli", () => {
-    expect(normalizeAppKey("cli")).toBe("mai");
+  it("reconnaît cli comme application à part entière", () => {
+    expect(normalizeAppKey("cli")).toBe("cli");
+    expect(normalizeAppKey("coder")).toBe("code");
   });
 
   it("pointe chaque application vers sa route d'entrée", () => {
@@ -41,6 +44,7 @@ describe("catalogue des applications", () => {
     expect(APP_CATALOG.site.path).toBe("/site");
     expect(APP_CATALOG.vibe.path).toBe("/vibe");
     expect(APP_CATALOG.code.path).toBe("/coder");
+    expect(APP_CATALOG.cli.path).toBe("/coder#cli");
     expect(APP_CATALOG.blackline.path).toBe("/blackline");
     expect(APP_CATALOG.quizzly.path).toBe("/quizzly");
   });
@@ -56,6 +60,7 @@ describe("catalogue des applications", () => {
       "Votre plateforme de divertissement"
     );
     expect(APP_CATALOG.code.description).toBe("L'outil de codage pour IA");
+    expect(APP_CATALOG.cli.description).toBe("Terminal CLI agentique mAI Code");
     expect(APP_CATALOG.blackline.description).toBe(
       "Détendez-vous en attendant votre agent !"
     );
@@ -72,6 +77,7 @@ describe("normalizeAppKey", () => {
       "site",
       "vibe",
       "code",
+      "cli",
       "blackline",
       "quizzly",
     ] as const) {

@@ -23,12 +23,20 @@ describe("Proxy — préfixes autonomes réellement déclarés", () => {
     expect(PREFIXES_API_AUTONOMES).toContain("/api/site/search/");
     expect(PREFIXES_API_AUTONOMES).toContain("/api/cron/");
     expect(PREFIXES_API_AUTONOMES).toContain("/api/skills/share/");
+    expect(PREFIXES_API_AUTONOMES).toContain("/api/code/");
   });
 
   it("n'exempte aucun préfixe approximatif", () => {
     for (const prefixe of PREFIXES_API_AUTONOMES) {
       expect(prefixe.endsWith("/")).toBe(true);
     }
+  });
+
+  it("exclut le relais d'appareils, qui ne sert que la session du porteur", () => {
+    expect(estPrefixeApiAutonome("/api/site/v1/devices")).toBe(false);
+    expect(estPrefixeApiAutonome("/api/site/v1/devices/dev_1")).toBe(false);
+    // La comparaison reste stricte : un chemin voisin n'hérite de rien.
+    expect(estPrefixeApiAutonome("/api/site/v1/devicesevil")).toBe(true);
   });
 });
 
@@ -39,6 +47,8 @@ describe("Proxy — un client sans cookie atteint son endpoint public/autonome",
     "/api/skills/share/abc123",
     "/api/site/github/stats?repo=mDevsLabs/CLI",
     "/api/site/search/query?q=mai",
+    "/api/code/auth/login",
+    "/api/code/v1/models",
   ])("%s est exempté", (pathname) => {
     const sansQuery = pathname.split("?")[0] ?? pathname;
     expect(estPrefixeApiAutonome(sansQuery)).toBe(true);
@@ -59,6 +69,9 @@ describe("Proxy — l'exemption ne déborde pas sur le privé ni sur v1beta supp
     "/api/site/support/upload",
     "/api/site/ollama/chat",
     "/api/chats",
+    "/api/code",
+    "/api/codeevil/models",
+    "/api/code/../../chats",
   ])("%s n'est pas exempté", (pathname) => {
     expect(estPrefixeApiAutonome(pathname)).toBe(false);
   });

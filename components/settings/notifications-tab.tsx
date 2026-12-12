@@ -12,7 +12,11 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { reopenNotificationPrompt } from "@/components/chat/notification-permission-gate";
+import { AsyncErrorBanner } from "@/components/common/async-state";
+import { WebPushDigestCard } from "@/components/settings/web-push-digest-card";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { useAutosavePreference } from "@/hooks/use-autosave-preference";
 import {
   readVibeNotificationPreferences,
@@ -98,6 +102,9 @@ const COLONNE_VIBE: Record<keyof VibeNotificationPreferences, string> = {
 
 export function NotificationsTab() {
   const [notifEnabled, setNotifEnabled] = useState(false);
+  const [digestFrequency, setDigestFrequency] = useState<
+    "daily" | "off" | "weekly"
+  >("off");
   const [browserPerm, setBrowserPerm] = useState<string>("default");
 
   // ── Préférences mAI ─────────────────────────────────────────────────────
@@ -109,23 +116,38 @@ export function NotificationsTab() {
     VIBE_NOTIFICATION_DEFAULTS
   );
 
-  const { data: notifPrefsData, mutate: mutateNotifPrefs } = useSWR(
-    "/api/notifications/preferences",
-    fetcher,
-    { dedupingInterval: 10_000 }
-  );
+  const {
+    data: notifPrefsData,
+    error: notifPrefsError,
+    isLoading: isLoadingNotifPrefs,
+    mutate: mutateNotifPrefs,
+  } = useSWR("/api/notifications/preferences", fetcher, {
+    dedupingInterval: 10_000,
+  });
 
   // Les réglages Vibe sont lus par l'API Vibe (le backend social), pas par
   // une route de l'hôte : c'est là que `user_settings` vit. La lecture passe
   // donc par `ApiService`, comme la page Vibe elle-même.
-  const { data: vibeSettingsData } = useSWR(
+  const {
+    data: vibeSettingsData,
+    error: vibeSettingsError,
+    isLoading: isLoadingVibeSettings,
+    mutate: mutateVibeSettings,
+  } = useSWR(
     "notifications-vibe-settings",
     async () => {
       const reponse = await ApiService.getSettings();
       return reponse?.settings ?? null;
     },
-    { dedupingInterval: 30_000, shouldRetryOnError: false }
+    { dedupingInterval: 30_000 }
   );
+
+  const isMaiLoading = isLoadingNotifPrefs && !notifPrefsData;
+  const isMaiBlocked =
+    isMaiLoading || Boolean(notifPrefsError && !notifPrefsData);
+  const isVibeLoading = isLoadingVibeSettings && !vibeSettingsData;
+  const isVibeBlocked =
+    isVibeLoading || Boolean(vibeSettingsError && !vibeSettingsData);
 
   useEffect(() => {
     if (!notifPrefsData) {
@@ -153,6 +175,13 @@ export function NotificationsTab() {
     });
     if (typeof notifPrefsData.enabled === "boolean") {
       setNotifEnabled(notifPrefsData.enabled);
+    }
+    if (
+      notifPrefsData.emailDigestFrequency === "off" ||
+      notifPrefsData.emailDigestFrequency === "daily" ||
+      notifPrefsData.emailDigestFrequency === "weekly"
+    ) {
+      setDigestFrequency(notifPrefsData.emailDigestFrequency);
     }
   }, [notifPrefsData]);
 
@@ -331,9 +360,8 @@ export function NotificationsTab() {
             </span>
             <button
               aria-label="Redemander l'autorisation"
-              className="inline-flex items-center justify-center rounded-lg p-1.5 text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer shrink-0"
+              className="inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer shrink-0"
               onClick={handleRequestNotificationPermission}
-              title="Redemander l'autorisation"
               type="button"
             >
               <RefreshCwIcon className="size-3.5" />
@@ -377,9 +405,20 @@ export function NotificationsTab() {
           </div>
         )}
 
+        {notifPrefsError && !notifPrefsData ? (
+          <AsyncErrorBanner
+            message="Impossible de charger vos préférences de notification mAI."
+            onRetry={() => void mutateNotifPrefs()}
+            title="Préférences mAI indisponibles"
+          />
+        ) : null}
+
         {/* Toggle global — ne concerne QUE mAI */}
-        <label className="flex items-center justify-between gap-3 p-3 rounded-xl border border-border/50 bg-muted/20 cursor-pointer">
-          <div className="flex flex-col">
+        <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-border/50 bg-muted/20">
+          <Label
+            className="flex flex-col flex-1 items-start cursor-pointer font-normal"
+            htmlFor="notif-global-switch"
+          >
             <span className="text-sm font-semibold text-foreground">
               Activer les notifications mAI
             </span>
@@ -388,12 +427,12 @@ export function NotificationsTab() {
               actualités mAI sont activées par défaut. Les notifications de Vibe
               se règlent plus bas.
             </span>
-          </div>
-          <input
+          </Label>
+          <Switch
             checked={notifEnabled}
-            className="size-5 shrink-0 accent-primary"
-            onChange={(e) => {
-              const v = e.target.checked;
+            disabled={isMaiBlocked}
+            id="notif-global-switch"
+            onCheckedChange={(v) => {
               const precedente = notifEnabled;
               setNotifEnabled(v);
               if (v) {
@@ -412,9 +451,8 @@ export function NotificationsTab() {
                 handleRequestNotificationPermission();
               }
             }}
-            type="checkbox"
           />
-        </label>
+        </div>
 
         {/* ══════════════════════════════════════════════════════════════ */}
         {/* GROUPE mAI */}
@@ -488,26 +526,28 @@ export function NotificationsTab() {
               label: "Alerte de quota",
             },
           ].map((item) => (
-            <label
-              className="flex items-center justify-between p-2.5 rounded-xl bg-muted/20 border border-border/30 cursor-pointer"
+            <div
+              className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-muted/20 border border-border/30"
               key={item.key}
             >
-              <div className="flex flex-col pr-3">
+              <Label
+                className="flex flex-col flex-1 pr-3 items-start cursor-pointer font-normal"
+                htmlFor={`notif-mai-${item.key}`}
+              >
                 <span className="text-sm font-medium text-foreground">
                   {item.label}
                 </span>
                 <span className="text-xs text-muted-foreground">
                   {item.desc}
                 </span>
-              </div>
-              <input
+              </Label>
+              <Switch
                 checked={maiPrefs[item.key]}
-                className="size-4 shrink-0 accent-primary"
-                disabled={!notifEnabled}
-                onChange={(e) => basculerMai(item.key, e.target.checked)}
-                type="checkbox"
+                disabled={!notifEnabled || isMaiBlocked}
+                id={`notif-mai-${item.key}`}
+                onCheckedChange={(checked) => basculerMai(item.key, checked)}
               />
-            </label>
+            </div>
           ))}
         </div>
 
@@ -524,6 +564,13 @@ export function NotificationsTab() {
               Vibe
             </p>
           </div>
+          {vibeSettingsError && !vibeSettingsData ? (
+            <AsyncErrorBanner
+              message="Impossible de charger vos préférences de notification Vibe."
+              onRetry={() => void mutateVibeSettings()}
+              title="Préférences Vibe indisponibles"
+            />
+          ) : null}
           {[
             {
               desc: "J'aime et réactions sur vos publications",
@@ -546,25 +593,28 @@ export function NotificationsTab() {
               label: "Messages privés",
             },
           ].map((item) => (
-            <label
-              className="flex items-center justify-between p-2.5 rounded-xl bg-muted/20 border border-border/30 cursor-pointer"
+            <div
+              className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-muted/20 border border-border/30"
               key={item.key}
             >
-              <div className="flex flex-col pr-3">
+              <Label
+                className="flex flex-col flex-1 pr-3 items-start cursor-pointer font-normal"
+                htmlFor={`notif-vibe-${item.key}`}
+              >
                 <span className="text-sm font-medium text-foreground">
                   {item.label}
                 </span>
                 <span className="text-xs text-muted-foreground">
                   {item.desc}
                 </span>
-              </div>
-              <input
+              </Label>
+              <Switch
                 checked={vibePrefs[item.key]}
-                className="size-4 shrink-0 accent-primary"
-                onChange={(e) => basculerVibe(item.key, e.target.checked)}
-                type="checkbox"
+                disabled={isVibeBlocked}
+                id={`notif-vibe-${item.key}`}
+                onCheckedChange={(checked) => basculerVibe(item.key, checked)}
               />
-            </label>
+            </div>
           ))}
           <p className="text-[11px] text-muted-foreground">
             Le retour haptique et les animations Vibe restent dans les{" "}
@@ -581,6 +631,29 @@ export function NotificationsTab() {
           </p>
         </div>
       </div>
+
+      <WebPushDigestCard
+        digestFrequency={digestFrequency}
+        onDigestChange={async (value) => {
+          const previous = digestFrequency;
+          setDigestFrequency(value);
+          try {
+            const res = await fetch("/api/notifications/preferences", {
+              body: JSON.stringify({ emailDigestFrequency: value }),
+              headers: { "Content-Type": "application/json" },
+              method: "PATCH",
+            });
+            if (!res.ok) {
+              throw new Error("save_failed");
+            }
+            await mutateNotifPrefs();
+            toast.success("Préférence de récapitulatif e-mail enregistrée.");
+          } catch {
+            setDigestFrequency(previous);
+            toast.error("Impossible d'enregistrer cette préférence.");
+          }
+        }}
+      />
 
       <div
         className="p-4 rounded-xl border border-border/60 bg-muted/20 flex items-start gap-3 scroll-mt-6"

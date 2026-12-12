@@ -7,6 +7,7 @@ import {
 } from "@/lib/ai/catalog/media-defaults";
 import type { ReasoningLevel } from "@/lib/ai/registry/reasoning";
 import { normalizeAppKey } from "@/lib/apps/catalog";
+import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
 import { normalizeCreationMode } from "@/lib/creation/mode";
 import { ChatbotError } from "@/lib/errors";
 import {
@@ -26,7 +27,28 @@ import {
   normalizeMaiSearchSources,
 } from "@/lib/search/sources";
 import { normalizeThemePreference } from "@/lib/theme/preference";
+import * as connection from "./connection";
 import { _rawClient, dbReady } from "./connection";
+
+async function resolveUserReadDb() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof connection.getHttpDb === "function") {
+    return connection.getHttpDb();
+  }
+  return await dbReady();
+}
+
+function resolveUserReadSql() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof connection.getHttpSql === "function") {
+    return connection.getHttpSql() as unknown as NonNullable<typeof _rawClient>;
+  }
+  return _rawClient;
+}
 
 // ==========================================
 // USER AI PREFERENCES QUERIES
@@ -35,7 +57,7 @@ import { _rawClient, dbReady } from "./connection";
 export async function getUserPreferences(userId: string) {
   const { userPreferences } = await import("../schema");
   try {
-    const db = await dbReady();
+    const db = await resolveUserReadDb();
     const [row] = await db
       .select()
       .from(userPreferences)
@@ -269,64 +291,7 @@ export async function upsertUserPreferences(
 
   try {
     const db = await dbReady();
-    const [existing] = await db
-      .select()
-      .from(userPreferences)
-      .where(eq(userPreferences.userId, userId))
-      .limit(1);
-
-    if (!existing) {
-      const [created] = await db
-        .insert(userPreferences)
-        .values({
-          customInstructions: data.customInstructions ?? "",
-          customInstructionsEnabled: data.enabled ?? false,
-          defaultAgentId: data.defaultAgentId ?? null,
-          // La validité (mai | site | vibe | code) est imposée par le schéma
-          // zod de la route ; ici on borne quand même la écriture : une valeur
-          // inattendue vaut « mai », comme un tier illisible vaut free.
-          defaultApp: normalizeAppKey(data.defaultApp),
-          defaultAudioModel: data.defaultAudioModel ?? DEFAULT_AUDIO_MODEL,
-          defaultAudioSpeed: data.defaultAudioSpeed ?? 1.0,
-          defaultAudioVoice: data.defaultAudioVoice ?? DEFAULT_AUDIO_VOICE,
-          defaultChatModel: data.defaultChatModel ?? null,
-          defaultChatVisibility: data.defaultChatVisibility ?? "private",
-          defaultCreationMode: normalizeCreationMode(data.defaultCreationMode),
-          defaultDictationLanguage: normalizeDictationLanguage(
-            data.defaultDictationLanguage
-          ),
-          defaultImageModel: data.defaultImageModel ?? DEFAULT_IMAGE_MODEL,
-          defaultImageSize: data.defaultImageSize ?? "1024x1024",
-          defaultTemperature: data.temperature ?? 0.7,
-          defaultTopP: data.topP ?? 0.9,
-          defaultTranslationLanguage:
-            normalizeTranslationTarget(data.defaultTranslationLanguage) ??
-            DEFAULT_TRANSLATION_TARGET,
-          ghostMemoryEnabled: data.ghostMemoryEnabled ?? false,
-          pagesDefaultFont: normalizePageFont(data.pagesDefaultFont),
-          pagesDefaultModel: data.pagesDefaultModel?.trim() || null,
-          pagesDefaultPrompt: data.pagesDefaultPrompt ?? "",
-          reasoningLevel: data.reasoningLevel ?? "medium",
-          searchLanguage: normalizeMaiSearchLanguage(data.searchLanguage),
-          searchResultCount: normalizeMaiSearchResultCount(
-            data.searchResultCount
-          ),
-          searchSafetyLevel: normalizeMaiSearchSafetyLevel(
-            data.searchSafetyLevel
-          ),
-          searchSources: normalizeMaiSearchSources(data.searchSources),
-          searchSummaryModel: data.searchSummaryModel?.trim() || null,
-          showAgentChatIcons: data.showAgentChatIcons ?? true,
-          // Une valeur illisible retombe sur « system », comme un tier
-          // illisible vaut free.
-          theme: normalizeThemePreference(data.theme),
-          userId,
-        })
-        .returning();
-      return created;
-    }
-
-    const updatePayload: Record<string, any> = {
+    const updatePayload: Partial<typeof userPreferences.$inferInsert> = {
       updatedAt: new Date(),
     };
     if (data.customInstructions !== undefined)
@@ -405,13 +370,59 @@ export async function upsertUserPreferences(
         data.searchSummaryModel?.trim() || null;
     }
 
-    const [updated] = await db
-      .update(userPreferences)
-      .set(updatePayload)
-      .where(eq(userPreferences.userId, userId))
+    const [saved] = await db
+      .insert(userPreferences)
+      .values({
+        customInstructions: data.customInstructions ?? "",
+        customInstructionsEnabled: data.enabled ?? false,
+        defaultAgentId: data.defaultAgentId ?? null,
+        // La validité (mai | site | vibe | code) est imposée par le schéma
+        // zod de la route ; ici on borne quand même la écriture : une valeur
+        // inattendue vaut « mai », comme un tier illisible vaut free.
+        defaultApp: normalizeAppKey(data.defaultApp),
+        defaultAudioModel: data.defaultAudioModel ?? DEFAULT_AUDIO_MODEL,
+        defaultAudioSpeed: data.defaultAudioSpeed ?? 1.0,
+        defaultAudioVoice: data.defaultAudioVoice ?? DEFAULT_AUDIO_VOICE,
+        defaultChatModel: data.defaultChatModel ?? null,
+        defaultChatVisibility: data.defaultChatVisibility ?? "private",
+        defaultCreationMode: normalizeCreationMode(data.defaultCreationMode),
+        defaultDictationLanguage: normalizeDictationLanguage(
+          data.defaultDictationLanguage
+        ),
+        defaultImageModel: data.defaultImageModel ?? DEFAULT_IMAGE_MODEL,
+        defaultImageSize: data.defaultImageSize ?? "1024x1024",
+        defaultTemperature: data.temperature ?? 0.7,
+        defaultTopP: data.topP ?? 0.9,
+        defaultTranslationLanguage:
+          normalizeTranslationTarget(data.defaultTranslationLanguage) ??
+          DEFAULT_TRANSLATION_TARGET,
+        ghostMemoryEnabled: data.ghostMemoryEnabled ?? false,
+        pagesDefaultFont: normalizePageFont(data.pagesDefaultFont),
+        pagesDefaultModel: data.pagesDefaultModel?.trim() || null,
+        pagesDefaultPrompt: data.pagesDefaultPrompt ?? "",
+        reasoningLevel: data.reasoningLevel ?? "medium",
+        searchLanguage: normalizeMaiSearchLanguage(data.searchLanguage),
+        searchResultCount: normalizeMaiSearchResultCount(
+          data.searchResultCount
+        ),
+        searchSafetyLevel: normalizeMaiSearchSafetyLevel(
+          data.searchSafetyLevel
+        ),
+        searchSources: normalizeMaiSearchSources(data.searchSources),
+        searchSummaryModel: data.searchSummaryModel?.trim() || null,
+        showAgentChatIcons: data.showAgentChatIcons ?? true,
+        // Une valeur illisible retombe sur « system », comme un tier
+        // illisible vaut free.
+        theme: normalizeThemePreference(data.theme),
+        userId,
+      })
+      .onConflictDoUpdate({
+        set: updatePayload,
+        target: userPreferences.userId,
+      })
       .returning();
 
-    return updated;
+    return saved;
   } catch (error) {
     // Les anciens comptes ne peuvent pas enregistrer ce nouveau champ sans migration.
     if (
@@ -450,7 +461,7 @@ export async function getUserModelPreferences(userId: string): Promise<{
   // pas perdre les préférences des environnements dont la migration n'est pas
   // encore appliquée.
   try {
-    const db = await dbReady();
+    const db = await resolveUserReadDb();
     const { userPreferences } = await import("../schema");
     const [row] = await db
       .select({
@@ -480,13 +491,23 @@ export async function getUserModelPreferences(userId: string): Promise<{
   }
 
   try {
-    if (!_rawClient) {
+    const rawSql = resolveUserReadSql();
+    if (!rawSql) {
       return empty;
     }
-    const rows = await _rawClient`
-      SELECT custom_instructions, custom_instructions_enabled, default_temperature, default_top_p FROM users
-      WHERE id::text = ${userId}::text OR username = ${userId}::text OR email = ${userId}::text
-      LIMIT 1`;
+    const legacy = legacyIdentityMatchEnabled();
+    const rows = legacy
+      ? await rawSql`
+          SELECT custom_instructions, custom_instructions_enabled, default_temperature, default_top_p FROM users
+          WHERE id::text = ${userId}::text
+             OR (username IS NOT NULL AND LOWER(username) = LOWER(${userId}::text))
+             OR (email IS NOT NULL AND LOWER(email) = LOWER(${userId}::text))
+          ORDER BY (id::text = ${userId}::text) DESC, id
+          LIMIT 1`
+      : await rawSql`
+          SELECT custom_instructions, custom_instructions_enabled, default_temperature, default_top_p FROM users
+          WHERE id::text = ${userId}::text
+          LIMIT 1`;
     const row = (rows as any[])[0];
     if (!row) {
       return empty;

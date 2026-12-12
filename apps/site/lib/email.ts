@@ -257,7 +257,15 @@ export async function sendSupportTicketCreatedEmail({
   ticket: SupportTicketEmailPayload;
   appUrl?: string;
 }) {
-  const adminEmail = "mathias.tss2012@gmail.com";
+  // Fail-safe : sans boîte d'administration configurée, la copie est sautée.
+  // Aucune adresse personnelle n'est devinée en dur.
+  const adminEmail = getEnv("SUPPORT_ADMIN_EMAIL");
+  if (!adminEmail) {
+    console.warn(
+      "[Support] SUPPORT_ADMIN_EMAIL absent : notification d'administration sautée."
+    );
+    return false;
+  }
   const ticketRef = ticket.ticket_number
     ? `#TICK-${ticket.ticket_number}`
     : `#${ticket.id.slice(0, 8)}`;

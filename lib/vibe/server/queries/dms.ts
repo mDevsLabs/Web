@@ -32,7 +32,10 @@ export async function readConversations(
   }
   // Colonnes ajoutées paresseusement par `ensureDMTables` : sans elles, la
   // page retombe sur l'API, qui les crée.
-  if (!(await columnExists("dm_conversations", "is_group"))) {
+  if (
+    !(await columnExists("dm_conversations", "is_group")) ||
+    !(await columnExists("dm_conv_meta", "deleted_before"))
+  ) {
     return null;
   }
 
@@ -60,10 +63,23 @@ export async function readConversations(
               AND blk.blocked_user_id = CASE WHEN dm.participant_one_id = ${userId} THEN dm.participant_two_id ELSE dm.participant_one_id END
         LEFT JOIN LATERAL (
           SELECT COUNT(*)::int AS count FROM direct_messages m
-          WHERE m.conversation_id = dm.id AND m.recipient_id = ${userId} AND m.is_read = FALSE
+          WHERE m.conversation_id = dm.id
+            AND m.recipient_id = ${userId}
+            AND m.is_read = FALSE
+            AND (meta.deleted_before IS NULL OR m.created_at > meta.deleted_before)
+            AND NOT EXISTS (SELECT 1 FROM dm_hidden_messages h WHERE h.message_id = m.id AND h.user_id = ${userId})
         ) unread ON TRUE
         WHERE COALESCE(dm.is_group, FALSE) = FALSE
           AND (dm.participant_one_id = ${userId} OR dm.participant_two_id = ${userId})
+          AND (
+            meta.deleted_before IS NULL
+            OR EXISTS (
+              SELECT 1 FROM direct_messages m
+              WHERE m.conversation_id = dm.id
+                AND m.created_at > meta.deleted_before
+                AND NOT EXISTS (SELECT 1 FROM dm_hidden_messages h WHERE h.message_id = m.id AND h.user_id = ${userId})
+            )
+          )
         ORDER BY dm.last_message_at DESC
       `,
       sql`

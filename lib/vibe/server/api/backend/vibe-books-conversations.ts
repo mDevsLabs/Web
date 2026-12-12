@@ -17,6 +17,7 @@
  * ============================================================================
  */
 
+import { withTransaction } from "./config";
 import { ensureDMTables, pushToUsers } from "./vibe-dms-core";
 
 let bookConvTablesReady = false;
@@ -214,39 +215,89 @@ export async function renameBookConversation(
   }
 }
 
-/** Transfère la propriété : created_by + rôles dm_group_members. */
+/** Transfère la propriété de façon atomique : verrou + revalidation + created_by & rôles. */
 export async function transferBookConversationOwnership(
   sql: any,
   bookId: string,
   fromUserId: number,
   toUserId: number
 ): Promise<void> {
-  try {
-    const conversationId = await getBookConversationId(sql, bookId);
-    if (!conversationId) return;
-    await sql`
-      UPDATE dm_conversations SET created_by = ${toUserId} WHERE id = ${conversationId}::uuid
-    `.catch(() => {});
-    await sql`
+  const runTx =
+    typeof sql?.begin === "function"
+      ? (fn: (tx: any) => Promise<any>) => sql.begin(fn)
+      : withTransaction;
+
+  const result = await runTx(async (tx: any) => {
+    const convRows = await tx`
+      SELECT id, created_by FROM dm_conversations
+      WHERE book_id = ${bookId}::uuid
+      FOR UPDATE
+    `;
+    if (convRows.length === 0) return null;
+    const conversationId = String(convRows[0].id);
+    if (Number(convRows[0].created_by) !== fromUserId) {
+      const err: any = new Error("Conflit lors du transfert de propriété.");
+      err.status = 409;
+      throw err;
+    }
+
+    const lockedMembers = await tx`
+      SELECT user_id, role FROM dm_group_members
+      WHERE conversation_id = ${conversationId}::uuid
+        AND user_id IN (${fromUserId}, ${toUserId})
+      ORDER BY user_id ASC
+      FOR UPDATE
+    `;
+    const targetMember = lockedMembers.find(
+      (r: any) => Number(r.user_id) === toUserId
+    );
+    if (!targetMember) {
+      const err: any = new Error(
+        "Le destinataire ne fait pas partie de la conversation."
+      );
+      err.status = 404;
+      throw err;
+    }
+
+    const updatedConv = await tx`
+      UPDATE dm_conversations SET created_by = ${toUserId}
+      WHERE id = ${conversationId}::uuid AND created_by = ${fromUserId}
+      RETURNING id
+    `;
+    if (updatedConv.length === 0) {
+      const err: any = new Error("Conflit lors du transfert de propriété.");
+      err.status = 409;
+      throw err;
+    }
+    const promoted = await tx`
       UPDATE dm_group_members SET role = 'admin'
       WHERE conversation_id = ${conversationId}::uuid AND user_id = ${toUserId}
-    `.catch(() => {});
-    await sql`
+      RETURNING user_id
+    `;
+    if (promoted.length === 0) {
+      const err: any = new Error("Conflit lors du transfert de propriété.");
+      err.status = 409;
+      throw err;
+    }
+    await tx`
       UPDATE dm_group_members SET role = 'member'
       WHERE conversation_id = ${conversationId}::uuid AND user_id = ${fromUserId}
-    `.catch(() => {});
-    const memberIds = await fetchConversationMemberIds(sql, conversationId);
-    await pushToUsers(memberIds, "group_updated", {
-      action: "admin_transferred",
-      book_id: bookId,
-      conversation_id: conversationId,
-    });
-  } catch (err) {
-    console.warn(
-      "[vibe-books-conversations] transfer failed:",
-      (err as any)?.message
-    );
-  }
+    `;
+    const memberRows = await tx`
+      SELECT user_id FROM dm_group_members WHERE conversation_id = ${conversationId}::uuid
+    `;
+    return {
+      conversationId,
+      memberIds: (memberRows as any[]).map((r) => Number(r.user_id)),
+    };
+  });
+
+  if (!result) return;
+  await pushToUsers(result.memberIds, "group_updated", {
+    action: "admin_transferred",
+    book_id: bookId,
+    conversation_id: result.conversationId,
+  });
 }
 
 /** Supprime la conversation, ses messages et prévient les membres. */

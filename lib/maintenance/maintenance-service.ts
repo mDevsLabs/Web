@@ -168,12 +168,12 @@ export function resolveMaintenancePhase(
 
 async function readMaintenanceFromEdgeConfig(): Promise<MaintenanceRecord | null> {
   try {
-    const { get } = await import("@vercel/edge-config");
+    const { get } = await import("@vercel/global-config");
     const raw = await get<unknown>(EDGE_CONFIG_MAINTENANCE_KEY);
     return toMaintenanceRecord(raw);
   } catch (error) {
     console.warn(
-      "[maintenance] Lecture Edge Config impossible :",
+      "[maintenance] Lecture Global Config impossible :",
       error instanceof Error ? error.message : String(error)
     );
     return null;
@@ -243,7 +243,7 @@ async function readMaintenanceFromDb(): Promise<MaintenanceRecord | null> {
  * ou Redis est configuré.
  *
  * Ordre de lecture :
- *   1. Vercel Edge Config (`@vercel/edge-config`, clé `maintenance`) ;
+ *   1. Vercel Global Config (`@vercel/global-config`, clé `maintenance`, repli `EDGE_CONFIG`) ;
  *   2. Redis (`REDIS_URL`, clé `maintenance`) ;
  *   3. Base PostgreSQL uniquement si aucun des deux n'est configuré.
  */
@@ -275,7 +275,9 @@ export async function getMaintenanceState(
     cachedMaintenance = null;
   }
 
-  const hasEdgeConfig = Boolean(process.env.EDGE_CONFIG?.trim());
+  const hasEdgeConfig = Boolean(
+    process.env.GLOBAL_CONFIG?.trim() || process.env.EDGE_CONFIG?.trim()
+  );
   if (hasEdgeConfig) {
     const record = await readMaintenanceFromEdgeConfig();
     return cacheMaintenanceDecision(record, nowMs);
@@ -325,8 +327,9 @@ export async function syncMaintenanceToEdgeConfig(
   record: MaintenanceRecord | null
 ): Promise<boolean> {
   const edgeConfigId =
+    process.env.GLOBAL_CONFIG_ID?.trim() ||
     process.env.EDGE_CONFIG_ID?.trim() ||
-    extractEdgeConfigId(process.env.EDGE_CONFIG);
+    extractEdgeConfigId(process.env.GLOBAL_CONFIG || process.env.EDGE_CONFIG);
   const apiToken = (
     process.env.VERCEL_EDGE_CONFIG_TOKEN ||
     process.env.VERCEL_API_TOKEN ||
@@ -420,8 +423,12 @@ export async function createMaintenanceWindow(
   const startAt = input.startAt ?? new Date();
   const endAt = input.endAt;
   const description = input.description ?? "";
+  // Pas de mise en majuscules : les nouveaux codes sont des chaînes base64url
+  // sensibles à la casse (128 bits), auxquelles un `toUpperCase` retirerait
+  // de l'entropie. Les codes historiques `MAI-MAINT-…` restent normalisés à
+  // la comparaison.
   const accessCode =
-    input.accessCode?.trim().toUpperCase() || generateMaintenanceAccessCode();
+    input.accessCode?.trim() || generateMaintenanceAccessCode();
 
   const rows = (await sql`
     INSERT INTO "MaintenanceWindow" ("name", "description", "startAt", "endAt", "isActive", "accessCode")
@@ -440,6 +447,41 @@ export async function createMaintenanceWindow(
     await syncMaintenanceToEdgeConfig(record);
   }
   return record;
+}
+
+/**
+ * Invalide le code d'accès d'une maintenance après une série d'échecs.
+ *
+ * Le code est effacé en base (et non seulement ignoré) pour que la rotation
+ * soit effective sur toutes les instances : un jeton de bypass déjà émis ne
+ * correspond plus non plus, puisque la signature dépend du code. Effet de bord
+ * assumé : plus aucun contournement n'est possible jusqu'à la génération d'un
+ * nouveau code par un administrateur.
+ */
+export async function invalidateMaintenanceAccessCode(
+  maintenanceId: string
+): Promise<boolean> {
+  const sql = getDbClient();
+  if (!sql) {
+    return false;
+  }
+  try {
+    await sql`
+      UPDATE "MaintenanceWindow"
+      SET "accessCode" = '', "updatedAt" = NOW()
+      WHERE "id" = ${maintenanceId}
+    `;
+  } catch (error) {
+    console.warn(
+      "[maintenance] Invalidation du code impossible :",
+      error instanceof Error ? error.message : String(error)
+    );
+    return false;
+  }
+  clearMaintenanceCache();
+  const record = await readMaintenanceFromDb();
+  await syncMaintenanceToEdgeConfig(record);
+  return true;
 }
 
 /**

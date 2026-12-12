@@ -8,23 +8,18 @@
  */
 
 import type { CarVariant } from './city-layout.ts';
-
-export type PersonalVehicleCategory = 'car' | 'motorcycle';
-
-export type PersonalVehicleModelId =
-  | 'citadine'
-  | 'sentinel_gt'
-  | 'apex_coupe'
-  | 'nomad_suv'
-  | 'solaris_x'
-  | 'touring_v6'
-  | 'titan_pickup'
-  | 'gt8_coupe'
-  | 'moto_hornet'
-  | 'moto_viper'
-  | 'moto_lynx'
-  | 'scooter_300'
-  | 'moto_caferacer';
+import {
+  DEFAULT_PERSONAL_VEHICLE,
+  normalizeGarageSlots,
+  type PersonalVehicleCategory,
+  type PersonalVehicleModelId,
+} from './garage-slots.ts';
+export {
+  DEFAULT_PERSONAL_VEHICLE,
+  normalizeGarageSlots,
+  type PersonalVehicleCategory,
+  type PersonalVehicleModelId,
+} from './garage-slots.ts';
 
 export interface PersonalVehicleSpec {
   id: PersonalVehicleModelId;
@@ -279,33 +274,10 @@ export const PERSONAL_VEHICLES: readonly PersonalVehicleSpec[] = [
   },
 ];
 
-export const DEFAULT_PERSONAL_VEHICLE: PersonalVehicleModelId = 'citadine';
-
 export function personalVehicleById(id: string | null | undefined): PersonalVehicleSpec {
   return PERSONAL_VEHICLES.find((v) => v.id === id) ?? PERSONAL_VEHICLES[0];
 }
 
 export function isValidPersonalVehicleId(id: unknown): id is PersonalVehicleModelId {
   return typeof id === 'string' && PERSONAL_VEHICLES.some((v) => v.id === id);
-}
-
-/** Normalise la paire d'emplacements (strictement 2 places) selon la liste des véhicules possédés. */
-export function normalizeGarageSlots(
-  raw: unknown,
-  ownedIds: readonly string[],
-  fallbackPersonal: string = DEFAULT_PERSONAL_VEHICLE
-): [string | null, string | null] {
-  const owned = new Set(ownedIds);
-  const validPersonal = owned.has(fallbackPersonal) ? fallbackPersonal : DEFAULT_PERSONAL_VEHICLE;
-  if (!Array.isArray(raw)) {
-    return [validPersonal, null];
-  }
-  const s0 = typeof raw[0] === 'string' && owned.has(raw[0]) ? raw[0] : null;
-  const s1 = typeof raw[1] === 'string' && owned.has(raw[1]) ? raw[1] : null;
-  if (!s0 && !s1) return [validPersonal, null];
-  // Slot 0 vide mais slot 1 valide : on place le véhicule personnel par défaut
-  // en tête (ou on décale) pour ne pas laisser un emplacement vide alors qu'un
-  // véhicule valide est possédé.
-  if (!s0 && s1) return s1 === validPersonal ? [validPersonal, null] : [validPersonal, s1];
-  return [s0, s1];
 }

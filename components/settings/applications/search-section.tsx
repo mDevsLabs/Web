@@ -4,6 +4,14 @@ import { SearchIcon } from "@mdevs/icons";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
 import { SourceIcon } from "@/components/search/source-icon";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useAutosaveSection } from "@/hooks/use-autosave-section";
 import {
   MAI_SEARCH_LANGUAGE_LABELS,
@@ -164,26 +172,33 @@ export function SearchSettingsSection({
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="flex flex-col gap-1.5">
-            <label
+            <Label
               className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider"
               htmlFor="search-language"
             >
               Langue
-            </label>
-            <select
-              className="field-input text-xs w-full py-1.5 px-2.5 rounded-lg border border-border/70 bg-card text-foreground"
-              id="search-language"
-              onChange={(e) =>
-                setSearchLanguage(e.target.value as MaiSearchLanguage)
+            </Label>
+            <Select
+              onValueChange={(value) =>
+                setSearchLanguage(value as MaiSearchLanguage)
               }
               value={searchLanguage}
             >
-              {MAI_SEARCH_LANGUAGES.map((langue) => (
-                <option key={langue} value={langue}>
-                  {MAI_SEARCH_LANGUAGE_LABELS[langue]}
-                </option>
-              ))}
-            </select>
+              <SelectTrigger
+                className="w-full text-xs"
+                id="search-language"
+                size="sm"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent position="popper">
+                {MAI_SEARCH_LANGUAGES.map((langue) => (
+                  <SelectItem key={langue} value={langue}>
+                    {MAI_SEARCH_LANGUAGE_LABELS[langue]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <span className="text-[10px] text-muted-foreground">
               Langue de l'encyclopédie et des recherches.
             </span>
@@ -252,26 +267,33 @@ export function SearchSettingsSection({
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label
+            <Label
               className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider"
               htmlFor="search-safety"
             >
               Filtre de sécurité
-            </label>
-            <select
-              className="field-input text-xs w-full py-1.5 px-2.5 rounded-lg border border-border/70 bg-card text-foreground"
-              id="search-safety"
-              onChange={(e) =>
-                setSearchSafetyLevel(e.target.value as MaiSearchSafetyLevel)
+            </Label>
+            <Select
+              onValueChange={(value) =>
+                setSearchSafetyLevel(value as MaiSearchSafetyLevel)
               }
               value={searchSafetyLevel}
             >
-              {MAI_SEARCH_SAFETY_LEVELS.map((niveau) => (
-                <option key={niveau} value={niveau}>
-                  {MAI_SEARCH_SAFETY_LABELS[niveau]}
-                </option>
-              ))}
-            </select>
+              <SelectTrigger
+                className="w-full text-xs"
+                id="search-safety"
+                size="sm"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent position="popper">
+                {MAI_SEARCH_SAFETY_LEVELS.map((niveau) => (
+                  <SelectItem key={niveau} value={niveau}>
+                    {MAI_SEARCH_SAFETY_LABELS[niveau]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <span className="text-[10px] text-muted-foreground">
               Retire les résultats manifestement sensibles.
             </span>

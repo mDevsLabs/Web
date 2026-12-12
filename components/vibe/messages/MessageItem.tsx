@@ -41,6 +41,7 @@ import {
   type MessageBubbleShape,
   type MessageBubbleTheme,
 } from "@/lib/vibe/context/ThemeContext";
+import { isAllowedVibeMediaUrl } from "@/lib/vibe/media-url";
 import {
   browserToDeepLCode,
   TRANSLATION_LANGUAGES,
@@ -156,9 +157,17 @@ export const MessageItem: React.FC<MessageItemProps> = ({
   const mdLinkRe = /\[[^\]]*\]\((https?:\/\/[^\s)]+)\)/g;
   const hasMdLinks = !richMsg && mdLinkRe.test(m.content);
   const contentForMedia = richMsg ? plainSrc : m.content.replace(mdLinkRe, " ");
-  // Extract possible media URLs inside message (hors liens markdown)
-  const urls = contentForMedia.match(/https?:\/\/[^\s]+/g) || [];
-  const nonUrlText = contentForMedia.replace(/https?:\/\/[^\s]+/g, "").trim();
+  // Médias réellement affichables : seuls les fichiers du stockage Vibe.
+  // Une URL arbitraire (hôte inconnu, `javascript:`) reste du texte — elle ne
+  // doit jamais devenir `<img>`, `<video>` ou `href` de pièce jointe.
+  const urls = (contentForMedia.match(/https?:\/\/[^\s]+/g) || []).filter(
+    (url) => isAllowedVibeMediaUrl(url)
+  );
+  // Retire uniquement les URLs rendues comme médias : une URL refusée est
+  // conservée dans le texte, où RichContent la rend comme lien (et l'assainit).
+  const nonUrlText = urls
+    .reduce((text, url) => text.replace(url, " "), contentForMedia)
+    .trim();
   // HTML sans les URLs média en texte (les <a href> restent intacts)
   const richSource =
     richMsg && urls.length > 0 ? stripUrlsFromHtml(m.content) : m.content;

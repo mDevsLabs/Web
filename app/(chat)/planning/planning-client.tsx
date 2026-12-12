@@ -47,6 +47,11 @@ import {
 import { normalizeModelDisplayName } from "@/lib/ai/models";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
 import type { Agent, ScheduledMessage } from "@/lib/db/schema";
+import {
+  DAILY_BRIEFING_PROMPT_MARKER,
+  DAILY_BRIEFING_SCHEDULE_TITLE,
+  isDailyBriefingSchedule,
+} from "@/lib/planning/daily-briefing-pure";
 import { formatInZone } from "@/lib/planning/recurrence";
 import {
   deriveScheduleToolMode,
@@ -72,6 +77,8 @@ export function PlanningClient({
   const [executingId, setExecutingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [isTriggeringDue, setIsTriggeringDue] = useState(false);
+  const [briefingBusy, setBriefingBusy] = useState(false);
+  const [briefingHour, setBriefingHour] = useState(8);
   const isVisible = usePageVisible();
   const isIdle = useIdle(DEFAULT_IDLE_DELAY_MS);
   const canPoll = isVisible && !isIdle;
@@ -118,6 +125,61 @@ export function PlanningClient({
       item.status === "pending" &&
       new Date(item.scheduledAt).getTime() <= Date.now()
   );
+
+  const activeBriefing = (pendingSchedules || []).find((item) =>
+    isDailyBriefingSchedule(item)
+  );
+
+  const handleToggleDailyBriefing = async () => {
+    setBriefingBusy(true);
+    try {
+      if (activeBriefing) {
+        const res = await fetch(`/api/planning/${activeBriefing.id}`, {
+          method: "DELETE",
+        });
+        if (!res.ok) {
+          throw new Error("Impossible de désactiver le briefing quotidien.");
+        }
+        toast.success("Briefing quotidien désactivé.");
+      } else {
+        const timezone =
+          Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Paris";
+        const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
+        tomorrow.setHours(briefingHour, 0, 0, 0);
+        const res = await fetch("/api/planning", {
+          body: JSON.stringify({
+            createMode: "new_chat",
+            hour: briefingHour,
+            minute: 0,
+            prompt: `${DAILY_BRIEFING_PROMPT_MARKER} Compose la Page Briefing du jour.`,
+            recurrence: "daily",
+            scheduledAt: tomorrow.toISOString(),
+            timezone,
+            title: DAILY_BRIEFING_SCHEDULE_TITLE,
+            toolMode: "none",
+          }),
+          headers: { "Content-Type": "application/json" },
+          method: "POST",
+        });
+        if (!res.ok) {
+          const err = (await res.json().catch(() => ({}))) as {
+            message?: string;
+          };
+          throw new Error(
+            err.message || "Impossible d'activer le briefing quotidien."
+          );
+        }
+        toast.success(`Briefing quotidien activé à ${briefingHour}h00.`);
+      }
+      await Promise.all([mutate(), mutatePending()]);
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Erreur briefing quotidien."
+      );
+    } finally {
+      setBriefingBusy(false);
+    }
+  };
 
   const handleExecuteAllDue = async () => {
     setIsTriggeringDue(true);
@@ -241,7 +303,7 @@ export function PlanningClient({
       case "pending":
         return (
           <Badge
-            className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20"
+            className="border-warning/20 bg-warning/10 text-warning"
             variant="outline"
           >
             <ClockIcon className="mr-1 size-3" />
@@ -251,7 +313,7 @@ export function PlanningClient({
       case "processing":
         return (
           <Badge
-            className="bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
+            className="border-info/20 bg-info/10 text-info"
             variant="outline"
           >
             <Loader2Icon className="mr-1 size-3 animate-spin" />
@@ -261,7 +323,7 @@ export function PlanningClient({
       case "completed":
         return (
           <Badge
-            className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
+            className="border-success/20 bg-success/10 text-success"
             variant="outline"
           >
             <CheckCircle2Icon className="mr-1 size-3" />
@@ -359,6 +421,48 @@ export function PlanningClient({
             >
               <PlusIcon className="size-4" />
               <span>Nouvelle planification</span>
+            </Button>
+          </div>
+        </div>
+
+        {/* Preset Briefing quotidien (Lot E) */}
+        <div className="mt-4 surface-muted flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs">
+            <p className="font-semibold text-foreground">
+              Briefing quotidien (Page automatique)
+            </p>
+            <p className="text-muted-foreground mt-0.5">
+              Compose chaque matin une Page unique regroupant vos tâches du
+              jour, vos veilles mAI Search, votre mémoire et vos quêtes Quizzly.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            {!activeBriefing && (
+              <select
+                aria-label="Heure du briefing quotidien"
+                className="field-input text-xs py-1"
+                onChange={(e) => setBriefingHour(Number(e.target.value))}
+                value={briefingHour}
+              >
+                {[6, 7, 8, 9, 10, 12, 18].map((h) => (
+                  <option key={h} value={h}>
+                    {String(h).padStart(2, "0")}:00
+                  </option>
+                ))}
+              </select>
+            )}
+            <Button
+              disabled={briefingBusy}
+              onClick={handleToggleDailyBriefing}
+              size="sm"
+              variant={activeBriefing ? "outline" : "default"}
+            >
+              {briefingBusy && (
+                <Loader2Icon className="mr-1.5 size-3.5 animate-spin" />
+              )}
+              {activeBriefing
+                ? "Désactiver le briefing"
+                : "Activer le briefing"}
             </Button>
           </div>
         </div>
@@ -471,7 +575,7 @@ export function PlanningClient({
                           {getStatusBadge(item.status)}
                           {item.recurrence && item.recurrence !== "none" && (
                             <Badge
-                              className="bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20"
+                              className="border-info/20 bg-info/10 text-info"
                               variant="outline"
                             >
                               <RepeatIcon className="mr-1 size-3" />
@@ -489,7 +593,7 @@ export function PlanningClient({
                             {formatDateTime(item.scheduledAt)}
                           </span>
                           {item.status === "pending" && isDue && (
-                            <span className="font-medium text-amber-500">
+                            <span className="font-medium text-warning">
                               (Échéance atteinte)
                             </span>
                           )}
@@ -531,7 +635,7 @@ export function PlanningClient({
                               {isExec ? (
                                 <Loader2Icon className="size-3.5 animate-spin" />
                               ) : (
-                                <PlayIcon className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                                <PlayIcon className="size-3.5 text-success" />
                               )}
                             </Button>
                             <Button
@@ -558,7 +662,7 @@ export function PlanningClient({
                             title="Réactiver"
                             variant="outline"
                           >
-                            <RefreshCwIcon className="size-3.5 text-amber-600 dark:text-amber-400" />
+                            <RefreshCwIcon className="size-3.5 text-warning" />
                           </Button>
                         )}
                         <Button

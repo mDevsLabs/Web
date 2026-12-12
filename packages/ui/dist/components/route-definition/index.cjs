@@ -27,17 +27,3 @@ __reExport(route_definition_exports, require("./route-definition-timeline.cjs"),
 __reExport(route_definition_exports, require("./route-definition-stats.cjs"), module.exports);
 __reExport(route_definition_exports, require("./route-definition-empty-state.cjs"), module.exports);
 __reExport(route_definition_exports, require("./route-definition-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./route-definition-overview.cjs"),
-  ...require("./route-definition-card.cjs"),
-  ...require("./route-definition-list.cjs"),
-  ...require("./route-definition-table.cjs"),
-  ...require("./route-definition-form.cjs"),
-  ...require("./route-definition-filters.cjs"),
-  ...require("./route-definition-timeline.cjs"),
-  ...require("./route-definition-stats.cjs"),
-  ...require("./route-definition-empty-state.cjs"),
-  ...require("./route-definition-settings.cjs")
-});

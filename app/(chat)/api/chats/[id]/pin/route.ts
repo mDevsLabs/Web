@@ -2,7 +2,11 @@ import { z } from "zod";
 import { chatOwnerMatches } from "@/lib/agent/channel";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
-import { hashChatPin, verifyChatPin } from "@/lib/chat/pin-hash";
+import {
+  hashChatPin,
+  isLegacyChatPinHash,
+  verifyChatPin,
+} from "@/lib/chat/pin-hash";
 import {
   clearChatUnlockCookie,
   setChatUnlockCookie,
@@ -12,6 +16,7 @@ import {
   deleteChatSecurity,
   getChatById,
   getChatSecurity,
+  refreshChatPinHash,
   upsertChatSecurity,
 } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
@@ -115,17 +120,28 @@ export async function POST(
           message: "Trop de tentatives. Réessayez dans quelques minutes.",
         });
       }
-      if (!verifyChatPin(parsed.data.currentPin, existing.pinHash)) {
+      if (!(await verifyChatPin(parsed.data.currentPin, existing.pinHash))) {
         return errorResponse("access_denied", {
           message: "Code PIN actuel incorrect.",
         });
       }
       await resetChatPinAttempt({ chatId: id, userId });
+      // Hash hérité encore valide : il est ré-encodé au passage, avant même
+      // le remplacement demandé. `upsertChatSecurity` réécrit le hash de toute
+      // façon ; ce chemin couvre le cas où l'écriture qui suit échoue.
+      if (isLegacyChatPinHash(existing.pinHash)) {
+        await refreshChatPinHash({
+          chatId: id,
+          pinHash: await hashChatPin(parsed.data.currentPin),
+        }).catch((error) => {
+          console.error("Ré-encodage du PIN impossible :", error);
+        });
+      }
     }
 
     const saved = await upsertChatSecurity({
       chatId: id,
-      pinHash: hashChatPin(parsed.data.pin),
+      pinHash: await hashChatPin(parsed.data.pin),
     });
     if (!saved) {
       return errorResponse("invalid_request", {
@@ -136,7 +152,7 @@ export async function POST(
 
     const cookieSet = await setChatUnlockCookie({
       chatId: id,
-      pinUpdatedAt: saved.pinUpdatedAt.getTime(),
+      pinVersion: saved.pinVersion,
       userId,
     });
     if (!cookieSet) {
@@ -210,7 +226,7 @@ export async function DELETE(
         message: "Trop de tentatives. Réessayez dans quelques minutes.",
       });
     }
-    if (!verifyChatPin(parsed.data.currentPin, existing.pinHash)) {
+    if (!(await verifyChatPin(parsed.data.currentPin, existing.pinHash))) {
       return errorResponse("access_denied", {
         message: "Code PIN actuel incorrect.",
       });

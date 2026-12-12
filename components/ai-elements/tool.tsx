@@ -9,11 +9,13 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import {
+  extractRawToolId,
+  resolveToolDisplayInfo,
+} from "@/lib/ai/tools/display";
 import { PluginToolLogo } from "@/lib/integrations/logo";
-import { mcpHashedToolLabel } from "@/lib/mcp/provider-tool-label";
-import { getPluginByToolId } from "@/lib/plugins/core/catalog";
 import { cn } from "@/lib/utils";
-import { CheckCircleIcon, ChevronDownIcon, CircleIcon, ClockIcon, WrenchIcon, XCircleIcon } from "@mdevs/icons";
+import { CheckCircleIcon, ChevronDownIcon, CircleIcon, ClockIcon, XCircleIcon } from "@mdevs/icons";
 import { isValidElement } from "react";
 
 import { CodeBlock } from "./code-block";
@@ -52,13 +54,13 @@ const statusLabels: Record<ToolPart["state"], string> = {
 };
 
 const statusIcons: Record<ToolPart["state"], ReactNode> = {
-  "approval-requested": <ClockIcon className="size-4 text-yellow-600" />,
-  "approval-responded": <CheckCircleIcon className="size-4 text-blue-600" />,
+  "approval-requested": <ClockIcon className="size-4 text-warning" />,
+  "approval-responded": <CheckCircleIcon className="size-4 text-info" />,
   "input-available": <ClockIcon className="size-4 animate-pulse" />,
   "input-streaming": <CircleIcon className="size-4" />,
-  "output-available": <CheckCircleIcon className="size-4 text-green-600" />,
-  "output-denied": <XCircleIcon className="size-4 text-orange-600" />,
-  "output-error": <XCircleIcon className="size-4 text-red-600" />,
+  "output-available": <CheckCircleIcon className="size-4 text-success" />,
+  "output-denied": <XCircleIcon className="size-4 text-warning" />,
+  "output-error": <XCircleIcon className="size-4 text-destructive" />,
 };
 
 export const getStatusBadge = (status: ToolPart["state"]) => (
@@ -68,31 +70,6 @@ export const getStatusBadge = (status: ToolPart["state"]) => (
   </Badge>
 );
 
-const TOOL_FRIENDLY_NAMES: Record<string, string> = {
-  audioGenerate: "Synthèse vocale",
-  calculator: "Calculateur",
-  codeExecution: "Exécution de code",
-  createDocument: "Création de document",
-  currencyConverter: "Convertisseur de devises",
-  dateTime: "Date & Fuseau horaire",
-  editDocument: "Modification de document",
-  generateChart: "Génération de graphique",
-  getWeather: "Météo en direct",
-  getAccountUsage: "Consommation & forfait",
-  getUsageStats: "Analyse des statistiques",
-  imageGenerate: "Génération d'image",
-  memory: "Mémoire utilisateur",
-  note: "Bloc-notes",
-  qrCodeGenerator: "Générateur de QR Code",
-  quizzly: "Quiz interactif",
-  readUrl: "Lecture de page Web",
-  requestSuggestions: "Suggestions de modifications",
-  updateAccountProfile: "Modification du profil",
-  updateProfilePicture: "Photo de profil",
-  updateDocument: "Mise à jour du document",
-  webSearch: "Recherche Web",
-};
-
 export const ToolHeader = ({
   className,
   title,
@@ -101,24 +78,17 @@ export const ToolHeader = ({
   toolName,
   ...props
 }: ToolHeaderProps) => {
-  const rawKey = type === "dynamic-tool" ? (toolName ?? "") : type.replace(/^tool-/, "");
-  const hashedMcp = rawKey.startsWith("mcp_") ? mcpHashedToolLabel(rawKey) : null;
-  const friendlyName =
-    TOOL_FRIENDLY_NAMES[rawKey] ||
-    (hashedMcp
-      ? `MCP : ${hashedMcp.methodLabel.replace(/_/g, " ")}`
-      : rawKey.startsWith("mcp_")
-        ? `MCP : ${rawKey.replace(/^mcp_/, "").replace(/_/g, " ")}`
-        : rawKey);
-  // Un outil de connecteur porte un nom français dans son manifeste : s'en
-  // servir évite d'afficher `searchDriveFiles` brut, et c'est ce nom-là qui
-  // dit à l'utilisateur quelle application vient de répondre.
-  const pluginManifest = getPluginByToolId(rawKey);
-  const pluginTool = pluginManifest?.tools.find((item) => item.id === rawKey);
-  const pluginLabel = pluginManifest
-    ? `${pluginManifest.name} · ${pluginTool?.label ?? rawKey}`
-    : undefined;
-  const derivedName = title ?? pluginLabel ?? (type === "dynamic-tool" ? (toolName ?? "Outil") : friendlyName);
+  const rawKey =
+    extractRawToolId({ toolName, type }) ??
+    (type === "dynamic-tool" ? (toolName ?? "") : type.replace(/^tool-/, ""));
+  const displayInfo = resolveToolDisplayInfo(rawKey);
+  const derivedName =
+    title ??
+    (displayInfo.category === "plugin"
+      ? displayInfo.label
+      : type === "dynamic-tool"
+        ? (displayInfo.label !== rawKey ? displayInfo.label : (toolName ?? "Outil"))
+        : displayInfo.label);
 
   return (
     <CollapsibleTrigger

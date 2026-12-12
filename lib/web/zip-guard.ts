@@ -157,6 +157,7 @@ export function looksLikePdf(buffer: Buffer): boolean {
 export function checkDocumentShape(params: {
   buffer: Buffer;
   contentType: string;
+  limits?: { maxEntries?: number; maxTotalUncompressedBytes?: number };
   urlLower: string;
 }): { kind: "docx" | "pdf" | "other"; error?: string } {
   const { buffer, contentType, urlLower } = params;
@@ -177,7 +178,7 @@ export function checkDocumentShape(params: {
         kind: "other",
       };
     }
-    const inspection = inspectZipArchive(buffer);
+    const inspection = inspectZipArchive(buffer, params.limits);
     if (!inspection.ok) {
       return { error: inspection.error, kind: "other" };
     }

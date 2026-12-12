@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cx } from "../internal/utils.js";
 function PageHeader({ title, description, breadcrumbs, actions, headingLevel = 1, className, ...props }) {

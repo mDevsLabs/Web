@@ -41,6 +41,7 @@
  *    touche à aucune base.
  */
 
+import { readCapped } from "./bounded-http";
 import { type MaiSearchLanguage, normalizeMaiSearchLanguage } from "./sources";
 
 // ─────────────────────────────────────────────
@@ -283,7 +284,7 @@ async function callMediaWiki(
     if (!res.ok) {
       return null;
     }
-    const texte = await readCapped(res);
+    const texte = await readCapped(res, WIKIPEDIA_MAX_BYTES);
     if (texte === null) {
       return null;
     }
@@ -293,41 +294,8 @@ async function callMediaWiki(
   }
 }
 
-/**
- * Lit le corps d'une réponse en le plafonnant.
- *
- * `null` quand le plafond est dépassé : la réponse est abandonnée plutôt
- * que tronquée au milieu d'un JSON — un fragment ne serait pas analysable.
- */
-async function readCapped(res: Response): Promise<string | null> {
-  const reader = res.body?.getReader();
-  if (!reader) {
-    return res.text().catch(() => null);
-  }
-  const decoder = new TextDecoder();
-  let total = 0;
-  let texte = "";
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) {
-        break;
-      }
-      total += value.byteLength;
-      if (total > WIKIPEDIA_MAX_BYTES) {
-        await reader.cancel().catch(() => {});
-        return null;
-      }
-      texte += decoder.decode(value, { stream: true });
-    }
-    texte += decoder.decode();
-    return texte;
-  } catch {
-    return null;
-  } finally {
-    reader.releaseLock();
-  }
-}
+// La lecture plafonnée est centralisée dans `lib/search/bounded-http.ts` :
+// aucun repli vers `response.text()` (sans borne) n'est autorisé ici.
 
 // ─────────────────────────────────────────────
 // Recherche

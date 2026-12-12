@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
+import { RouteSkeleton } from "@/components/common/route-skeleton";
 
 /**
  * Hôte du noyau de chat.
@@ -25,7 +26,7 @@ import { usePathname } from "next/navigation";
  */
 const ChatShell = dynamic(
   () => import("@/components/chat/shell").then((module) => module.ChatShell),
-  { loading: () => null }
+  { loading: () => <RouteSkeleton cards={3} /> }
 );
 
 export function ChatHost() {

@@ -5,19 +5,19 @@
  * ============================================================================
  */
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import type { User, Profile, MAIQuotas } from '../types/vibe';
 import { ApiService } from '../services/api';
 import { RealtimeService } from '../services/realtimeService';
+import { purgeLegacyAuthStorage } from '../services/storageAdapter';
 
 interface AuthContextType {
   user: User | null;
   profile: Profile | null;
   isAuthenticated: boolean;
   isLoadingSession: boolean;
-  token: string | null;
   quotas: MAIQuotas | null;
-  loginWithToken: (token: string) => Promise<void>;
+  completeSession: () => Promise<void>;
   logout: () => void;
   refreshQuotas: () => Promise<void>;
   updateUserAvatar: (avatarUrl: string) => Promise<void>;
@@ -31,18 +31,18 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [token, setToken] = useState<string | null>(() => ApiService.getToken());
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [quotas, setQuotas] = useState<MAIQuotas | null>(null);
-  const [isLoadingSession, setIsLoadingSession] = useState(() => Boolean(ApiService.getToken()));
+  const [isLoadingSession, setIsLoadingSession] = useState(true);
   const [showOnboarding, setShowOnboarding] = useState(false);
+  const epochRef = useRef(0);
 
   /** Après session établie : ouvre l'onboarding si jamais terminé (getSettings séparé). */
-  const checkOnboarding = async (expectedToken: string) => {
+  const checkOnboarding = async (epoch: number) => {
     try {
       const res = await ApiService.getSettings();
-      if (ApiService.getToken() !== expectedToken) return;
+      if (epochRef.current !== epoch) return;
       if (res?.settings && res.settings.onboarding_completed === false) {
         setShowOnboarding(true);
       }
@@ -55,16 +55,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const restartOnboarding = () => setShowOnboarding(true);
 
   /**
-   * Frontière de session : ferme SSE avant de supprimer le JWT et purge les
-   * données offline via ApiService.removeToken(). TEST: logout => aucun retry
-   * realtime avec l'ancien token et aucun snapshot de feed lisible ensuite.
+   * Frontière de session : ferme SSE et purge l'état local sans jeton en `localStorage`.
    */
   const clearLocalSession = () => {
-    const token = ApiService.getToken();
+    epochRef.current += 1;
     RealtimeService.reset();
-    if (token) void ApiService.revokeSession(token);
+    void ApiService.revokeSession();
     ApiService.removeToken();
-    setToken(null);
     setUser(null);
     setProfile(null);
     setQuotas(null);
@@ -73,24 +70,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const fetchSession = async () => {
-    const currentToken = ApiService.getToken();
-    if (!currentToken) {
-      setIsLoadingSession(false);
-      return;
-    }
-
+    const epoch = epochRef.current;
     try {
       const data = await ApiService.getCurrentUser();
       // Une réponse de l'ancienne session ne doit pas réécrire l'UI après un logout.
-      if (ApiService.getToken() !== currentToken) return;
+      if (epochRef.current !== epoch) return;
       setUser(data.user);
       setProfile(data.profile);
       setQuotas(data.quotas);
-      checkOnboarding(currentToken);
+      checkOnboarding(epoch);
     } catch (err: any) {
       // On ne déconnecte que sur une vraie invalidation (401) de la session courante.
       // Une erreur réseau ou un 500 ponctuel ne doit pas détruire la session.
-      if (err?.status === 401 && ApiService.getToken() === currentToken) {
+      if (err?.status === 401 && epochRef.current === epoch) {
         console.warn('[AuthContext] Session expirée ou non autorisée:', err.message);
         clearLocalSession();
       } else {
@@ -133,9 +125,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const loginWithToken = async (newToken: string) => {
-    ApiService.setToken(newToken);
-    setToken(newToken);
+  const completeSession = async () => {
+    epochRef.current += 1;
     setIsLoadingSession(true);
     await fetchSession();
   };
@@ -145,6 +136,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   useEffect(() => {
+    purgeLegacyAuthStorage();
     fetchSession().catch(() => {});
   }, []);
 
@@ -153,11 +145,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       value={{
         user,
         profile,
-        isAuthenticated: !!user && !!token,
+        isAuthenticated: !!user,
         isLoadingSession,
-        token,
         quotas,
-        loginWithToken,
+        completeSession,
         logout,
         refreshQuotas,
         updateUserAvatar,

@@ -12,6 +12,7 @@ import {
   GraduationCapIcon,
   HeartIcon,
   LibraryIcon,
+  Loader2Icon,
   MessageSquareIcon,
   SearchIcon,
   SettingsIcon,
@@ -19,12 +20,14 @@ import {
   SparklesIcon,
   StoreIcon,
   TargetIcon,
+  TerminalIcon,
   TrophyIcon,
   UsersIcon,
 } from "@mdevs/icons";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import useSWR from "swr";
+import { Button } from "@/components/ui/button";
 import {
   CommandDialog,
   CommandEmpty,
@@ -36,6 +39,13 @@ import {
   CommandShortcut,
 } from "@/components/ui/command";
 import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
+import { useQuickSearch } from "@/hooks/use-quick-search";
+import { MAI_PENDING_ATTACHMENT_KEY } from "@/lib/constants";
+import {
+  SEARCH_SOURCE_LABELS,
+  type SearchHit,
+  type SearchIndexResponse,
+} from "@/lib/search/types";
 import { fetcher } from "@/lib/utils";
 
 type ResumeQuizzlyLight = {
@@ -203,18 +213,18 @@ const MAI_SUITE_APPS = [
     title: "mAI Chat & Agents",
   },
   {
-    description: "Moteur de recherche moderne avec synthèse IA",
+    description: "Moteur de recherche web avec synthèse IA",
     href: "/search",
     icon: GlobeIcon,
     id: "app-search",
-    title: "mAI Search (Web)",
+    title: "Recherche web (mAI Search)",
   },
   {
-    description: "Recherche exhaustive dans votre compte mAI",
+    description: "Conversations, fichiers, projets, skills, bots et outils",
     href: "/recherche",
     icon: SearchIcon,
     id: "app-recherche",
-    title: "Recherche interne globale",
+    title: "Rechercher dans mon compte",
   },
   {
     description: "Révisez le collège et le lycée un quiz à la fois",
@@ -231,11 +241,18 @@ const MAI_SUITE_APPS = [
     title: "BlackWorld (Jeu 3D)",
   },
   {
-    description: "Espace de développement et programmation assisté par IA",
+    description: "Agent de code autonome, terminaux PTY et LSP/MCP",
     href: "/coder",
     icon: Code2Icon,
-    id: "app-coder",
-    title: "Coder",
+    id: "app-code",
+    title: "mAI Code",
+  },
+  {
+    description: "Terminal CLI agentique mAI Code (commande `mai`)",
+    href: "/coder#cli",
+    icon: TerminalIcon,
+    id: "app-cli",
+    title: "mAI CLI",
   },
   {
     description: "Réseau social, créations et vidéos",
@@ -304,6 +321,33 @@ export function SuiteCommandBar({
   );
 
   const cleanQuery = searchQuery.trim();
+  const {
+    data: quickResults,
+    error: quickError,
+    loading: quickLoading,
+    retry: retryQuickSearch,
+    retrying: quickRetrying,
+  } = useQuickSearch<SearchIndexResponse>(searchQuery, open, 5);
+  const accountHits = quickResults?.hits ?? [];
+
+  const handleSelectHit = useCallback(
+    (hit: SearchHit) => {
+      onOpenChange(false);
+      if (hit.pendingPrompt) {
+        try {
+          localStorage.setItem(MAI_PENDING_ATTACHMENT_KEY, hit.pendingPrompt);
+        } catch {
+          // Stockage indisponible : on poursuit vers la destination.
+        }
+      }
+      if (hit.external) {
+        window.open(hit.href, "_blank", "noopener,noreferrer");
+        return;
+      }
+      router.push(hit.href);
+    },
+    [onOpenChange, router]
+  );
 
   return (
     <CommandDialog
@@ -356,39 +400,108 @@ export function SuiteCommandBar({
 
       <CommandList className="max-h-[380px] p-2">
         <CommandEmpty className="py-6 text-center text-sm text-muted-foreground">
-          Aucun élément correspondant à « {cleanQuery} ».
+          {quickLoading
+            ? "Recherche dans votre compte…"
+            : `Aucun élément correspondant à « ${cleanQuery} ».`}
         </CommandEmpty>
 
-        {/* Passerelle recherche Web / Recherche interne dès qu'une requête est saisie */}
+        {/* Résultats en direct depuis l'index unifié /api/recherche */}
         {cleanQuery.length >= 2 && (
-          <CommandGroup heading="Recherche élargie">
-            <CommandItem
-              className="flex items-center gap-2.5 rounded-xl px-3 py-2 cursor-pointer"
-              onSelect={() =>
-                handleSelect(`/recherche?q=${encodeURIComponent(cleanQuery)}`)
-              }
-            >
-              <SearchIcon className="size-4 text-primary" />
-              <span>
-                Chercher « <strong>{cleanQuery}</strong> » dans le compte
-                complet
-              </span>
-              <CommandShortcut>Recherche</CommandShortcut>
-            </CommandItem>
-            <CommandItem
-              className="flex items-center gap-2.5 rounded-xl px-3 py-2 cursor-pointer"
-              onSelect={() =>
-                handleSelect(`/search?q=${encodeURIComponent(cleanQuery)}`)
-              }
-            >
-              <GlobeIcon className="size-4 text-primary" />
-              <span>
-                Chercher « <strong>{cleanQuery}</strong> » sur le Web avec mAI
-                Search
-              </span>
-              <CommandShortcut>mAI Search</CommandShortcut>
-            </CommandItem>
-          </CommandGroup>
+          <>
+            {quickLoading ? (
+              <div
+                className="flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground"
+                role="status"
+              >
+                <Loader2Icon className="size-3.5 animate-spin" />
+                <span>Recherche dans l&apos;ensemble de votre compte…</span>
+              </div>
+            ) : null}
+
+            {quickError ? (
+              <div
+                className="mx-2 my-1 flex items-center justify-between gap-2 rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs"
+                role="alert"
+              >
+                <span className="text-destructive">
+                  Impossible de charger les résultats du compte.
+                </span>
+                <Button
+                  disabled={quickRetrying}
+                  onClick={() => void retryQuickSearch()}
+                  size="sm"
+                  type="button"
+                  variant="outline"
+                >
+                  Réessayer
+                </Button>
+              </div>
+            ) : null}
+
+            {accountHits.length > 0 ? (
+              <CommandGroup
+                heading={`Résultats dans votre compte (${quickResults?.total ?? accountHits.length})`}
+              >
+                {accountHits.slice(0, 15).map((hit) => (
+                  <CommandItem
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 cursor-pointer"
+                    key={`hit-${hit.source}-${hit.id}`}
+                    keywords={[
+                      cleanQuery,
+                      hit.title,
+                      hit.subtitle ?? "",
+                      SEARCH_SOURCE_LABELS[hit.source],
+                    ]}
+                    onSelect={() => handleSelectHit(hit)}
+                    value={`hit-${hit.source}-${hit.id}-${hit.title}`}
+                  >
+                    <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <span className="truncate font-medium">{hit.title}</span>
+                      {hit.subtitle ? (
+                        <span className="truncate text-[11px] text-muted-foreground">
+                          {hit.subtitle}
+                        </span>
+                      ) : null}
+                    </div>
+                    <CommandShortcut>
+                      {SEARCH_SOURCE_LABELS[hit.source]}
+                    </CommandShortcut>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            ) : null}
+
+            <CommandGroup heading="Recherche élargie">
+              <CommandItem
+                className="flex items-center gap-2.5 rounded-xl px-3 py-2 cursor-pointer"
+                keywords={[cleanQuery, "compte", "recherche", "mon compte"]}
+                onSelect={() =>
+                  handleSelect(`/recherche?q=${encodeURIComponent(cleanQuery)}`)
+                }
+              >
+                <SearchIcon className="size-4 text-primary" />
+                <span>
+                  Tout voir dans « <strong>Rechercher dans mon compte</strong> »
+                  pour « {cleanQuery} »
+                </span>
+                <CommandShortcut>Mon compte</CommandShortcut>
+              </CommandItem>
+              <CommandItem
+                className="flex items-center gap-2.5 rounded-xl px-3 py-2 cursor-pointer"
+                keywords={[cleanQuery, "web", "internet", "mAI Search"]}
+                onSelect={() =>
+                  handleSelect(`/search?q=${encodeURIComponent(cleanQuery)}`)
+                }
+              >
+                <GlobeIcon className="size-4 text-primary" />
+                <span>
+                  Chercher « <strong>{cleanQuery}</strong> » sur le Web
+                </span>
+                <CommandShortcut>Recherche web</CommandShortcut>
+              </CommandItem>
+            </CommandGroup>
+          </>
         )}
 
         {/* Section Quizzly */}
@@ -468,9 +581,10 @@ export function SuiteCommandBar({
           }
         >
           {MAI_SUITE_APPS.filter(
-            // Coder n'existe que dans l'application de bureau : hors desktop,
-            // l'entrée ne propose qu'un accès impossible.
-            (app) => app.id !== "app-coder" || isDesktop
+            // mAI Code et mAI CLI ne s'exécutent que dans l'application de bureau :
+            // hors desktop, les entrées sont masquées.
+            (app) =>
+              (app.id !== "app-code" && app.id !== "app-cli") || isDesktop
           ).map((app) => {
             const AppIcon = app.icon;
             const isCurrent =

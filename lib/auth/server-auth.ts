@@ -2,8 +2,33 @@ import "server-only";
 
 import bcrypt from "bcryptjs";
 import { SignJWT } from "jose";
+import { classifyClientIp } from "@/auth-login-security";
+import { shouldRequireLoginVerification } from "@/auth-login-verification-policy";
 import { checkPasswordPolicy } from "@/auth-password-policy";
 import { decideResend, normalizeResendAction } from "@/auth-resend-policy";
+import {
+  bumpAccountTokenVersion,
+  syncAccountState,
+} from "@/lib/auth/account-state";
+import { requireMaiJwtSecret } from "@/lib/auth/jwt-secret";
+import {
+  createOtpChallengeToken,
+  createTotpChallengeToken,
+  verifyOtpChallengeToken,
+} from "@/lib/auth/otp-challenge";
+import {
+  assertTimingEqualizerCost,
+  BCRYPT_ROUNDS,
+  BCRYPT_TIMING_EQUALIZER_HASH,
+} from "@/lib/auth/password-hashing";
+import { getTierRank } from "@/lib/auth/plan";
+import {
+  MAI_SESSION_AUDIENCES,
+  MAI_SESSION_ISSUER,
+  MAI_SESSION_TOKEN_TYPE,
+} from "@/lib/auth/session-claims";
+import { hashSessionToken } from "@/lib/auth/session-revocation";
+import { isUserTotpEnabled } from "@/lib/auth/totp";
 import {
   generateVerificationCode,
   regenerateVerificationCode,
@@ -11,34 +36,101 @@ import {
 } from "@/lib/auth/verification";
 import { MAI_API_URL } from "@/lib/constants";
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
+import { invalidatePersistedTierAsync } from "@/lib/db/users";
 import { sendVerificationEmail } from "@/lib/site/email";
 
 export type AuthActionResult =
   | {
       success: true;
+      challengeToken?: string;
       email?: string;
       status?: string;
       token?: string;
+      totpChallengeToken?: string;
       tier?: string;
     }
   | { success: false; error: string; code?: string };
 
 function getJwtSecret(): Uint8Array {
-  const secret = process.env.MAI_JWT_SECRET || process.env.JWT_SECRET;
-  if (!secret) {
-    throw new Error("MAI_JWT_SECRET manquant.");
-  }
-  return new TextEncoder().encode(secret);
+  return requireMaiJwtSecret();
 }
 
+// Durée de vie unique du produit, alignée sur le backend historique (`7d`) et
+// sur le `maxAge` du cookie. Le signataire Next émettait 30 j sans rotation :
+// un jeton révoqué restait rejouable presque un mois.
+export const SESSION_TOKEN_LIFETIME = "7d";
+
+/**
+ * Revendications d'origine des jetons de session.
+ *
+ * Sans `iss`/`aud`, un JWT signé avec `MAI_JWT_SECRET` pour n'importe quel
+ * autre usage (service interne, preview, autre application du même domaine)
+ * était accepté comme session. L'émetteur Next les pose désormais
+ * systématiquement ; `apps/site` les exige.
+ *
+ * Les vérificateurs (hôte ET `apps/site`) les exigent désormais, ainsi que
+ * `typ`, `jti` et `ver` : un jeton d'un autre usage signé avec le même secret
+ * — SSE, Vibe local, déverrouillage PIN — n'est plus accepté comme session.
+ * Les jetons émis AVANT ce changement n'en portent pas : une session d'avant
+ * déploiement est refusée et l'utilisateur se reconnecte une fois (durée de
+ * vie 7 j, aucun jeton ne survit au-delà).
+ */
+export {
+  MAI_SESSION_AUDIENCES,
+  MAI_SESSION_ISSUER,
+} from "@/lib/auth/session-claims";
+
+// L'égaliseur de temps doit partager le coût du hachage réel : une dérive
+// rouvre l'oracle d'énumération de comptes.
+assertTimingEqualizerCost();
+
+/**
+ * Signe un JWT de session avec son identifiant unique (`jti`) et la version de
+ * session du compte (`ver`).
+ *
+ * `jti` permet de révoquer UNE session sans conserver le jeton en clair ;
+ * `ver` permet de révoquer TOUTES les sessions d'un compte en incrémentant
+ * `users.token_version` (changement de mot de passe, blocage, déconnexion
+ * globale, suppression).
+ */
 export async function signUserToken(
-  payload: Record<string, unknown>
+  payload: Record<string, unknown>,
+  options?: { tokenVersion?: number }
 ): Promise<string> {
-  return new SignJWT(payload)
-    .setProtectedHeader({ alg: "HS256" })
+  const jti =
+    typeof payload.jti === "string" && payload.jti
+      ? payload.jti
+      : globalThis.crypto.randomUUID();
+  const tokenVersion = Number(options?.tokenVersion ?? payload.ver ?? 0);
+  return new SignJWT({
+    ...payload,
+    jti,
+    // `typ` est un claim, pas seulement l'en-tête protégé : c'est ce que le
+    // vérificateur de session exige pour distinguer un jeton SSE ou Vibe.
+    typ: MAI_SESSION_TOKEN_TYPE,
+    ver: tokenVersion,
+  })
+    .setProtectedHeader({ alg: "HS256", typ: "JWT" })
+    .setIssuer(MAI_SESSION_ISSUER)
+    .setAudience([...MAI_SESSION_AUDIENCES])
     .setIssuedAt()
-    .setExpirationTime("30d")
+    .setExpirationTime(SESSION_TOKEN_LIFETIME)
     .sign(getJwtSecret());
+}
+
+/** Lit le `jti` d'un jeton qu'on vient d'émettre (aucune vérification : c'est
+ *  notre propre signature, et seules les valeurs internes sont lues). */
+function readTokenJti(token: string): string | null {
+  try {
+    const encoded = token.split(".")[1];
+    if (!encoded) return null;
+    const parsed = JSON.parse(
+      Buffer.from(encoded, "base64url").toString("utf8")
+    ) as { jti?: unknown };
+    return typeof parsed.jti === "string" && parsed.jti ? parsed.jti : null;
+  } catch {
+    return null;
+  }
 }
 
 export function parseUserAgent(ua: string) {
@@ -111,19 +203,43 @@ export function parseUserAgent(ua: string) {
   };
 }
 
+/**
+ * Enregistre un appareil connecté SANS jamais persister le JWT.
+ *
+ * La table `connected_devices` contenait le jeton complet en clair : une fuite
+ * de base (ou une lecture support) suffisait à rejouer n'importe quelle session.
+ * Seules l'empreinte SHA-256 et le `jti` sont stockés — le premier pour
+ * reconnaître l'appareil courant, le second pour révoquer une session précise
+ * (`DELETE /v1/devices/:id`). Une clé API n'est jamais un appareil : c'est un
+ * identifiant de programme, pas une session navigateur.
+ */
 export async function recordConnectedDevice(params: {
   ip: string;
   token: string;
   userAgent: string;
   userId: string;
 }): Promise<void> {
+  if (!params.token) return;
+  // Une clé API (`mai-…`) ne doit jamais entrer dans `connected_devices` : le
+  // handler `GET /v1/devices` le faisait, exposant la clé en clair.
+  if (/^(mai|mproject)_?/i.test(params.token) && !params.token.includes(".")) {
+    return;
+  }
   try {
     await dbReady();
     const sql = getRawClient();
     if (!sql) return;
 
+    const tokenHash = `sha256:${hashSessionToken(params.token)}`;
+    const jti = readTokenJti(params.token);
+    // Une IP privée ou illisible ne doit pas être présentée comme une adresse
+    // publique : `classifyClientIp` renvoie `Local` ou `Inconnue`.
+    const connectionIp = classifyClientIp(params.ip).ip;
+
     const existing = await sql`
-      SELECT id FROM connected_devices WHERE token = ${params.token} LIMIT 1
+      SELECT id FROM connected_devices
+      WHERE token = ${tokenHash} OR token_hash = ${tokenHash}
+      LIMIT 1
     `.catch(() => []);
 
     if (existing.length === 0) {
@@ -131,12 +247,14 @@ export async function recordConnectedDevice(params: {
         params.userAgent || ""
       );
       await sql`
-        INSERT INTO connected_devices (user_id, token, os, device_model, device_version, ip_address, device_name, last_active)
-        VALUES (${params.userId}::text, ${params.token}, ${os}, ${device_model}, ${device_version}, ${params.ip || "Inconnue"}, ${device_name}, NOW())
+        INSERT INTO connected_devices (user_id, token, token_hash, token_jti, os, device_model, device_version, ip_address, device_name, last_active)
+        VALUES (${params.userId}::text, ${tokenHash}, ${tokenHash}, ${jti}, ${os}, ${device_model}, ${device_version}, ${connectionIp}, ${device_name}, NOW())
       `.catch(() => {});
     } else {
       await sql`
-        UPDATE connected_devices SET last_active = NOW() WHERE token = ${params.token}
+        UPDATE connected_devices
+        SET last_active = NOW(), token_jti = COALESCE(${jti}, token_jti)
+        WHERE token_hash = ${tokenHash} OR token = ${tokenHash}
       `.catch(() => {});
     }
   } catch (err) {
@@ -149,7 +267,9 @@ export async function recordConnectedDevice(params: {
  */
 export async function loginUser(params: {
   identifier: string;
+  ip?: string;
   password?: string;
+  userAgent?: string;
 }): Promise<AuthActionResult> {
   const cleanIdentifier = (params.identifier || "").trim().toLowerCase();
   const password = params.password || "";
@@ -174,53 +294,122 @@ export async function loginUser(params: {
 
   const rows = await sql<
     {
+      avatar_url?: string | null;
       email: string;
       id: string;
       is_blocked?: boolean;
       password_hash?: string | null;
+      phone?: string | null;
       tier?: string;
+      token_version?: number | string | null;
       username: string;
     }[]
   >`
-    SELECT id::text, email, username, password_hash, tier, is_blocked
+    SELECT id::text, email, username, password_hash, tier, is_blocked,
+           phone, avatar_url, COALESCE(token_version, 0) AS token_version
     FROM users
     WHERE LOWER(email) = ${cleanIdentifier} OR LOWER(username) = ${cleanIdentifier}
     LIMIT 1
   `;
 
-  if (rows.length === 0) {
-    return {
-      code: "invalid_credentials",
-      error: "Identifiants invalides.",
-      success: false,
-    };
-  }
-
   const user = rows[0];
-  if (user.is_blocked) {
-    return {
-      code: "account_blocked",
-      error: "Ce compte a été suspendu.",
-      success: false,
-    };
-  }
 
-  // Compte sans mot de passe local (hash NULL) : refus propre, sans bcrypt.
-  const validPassword = user.password_hash
-    ? await bcrypt.compare(password, user.password_hash)
-    : false;
-  if (!validPassword) {
+  // Temps constant quel que soit l'identifiant : bcrypt tourne aussi quand le
+  // compte n'existe pas (ou n'a pas de hash local), sur un hash constant qui
+  // n'accepte jamais. Avant, la comparaison n'était faite que sur un compte
+  // existant — une différence de temps mesurable révélait son existence.
+  const storedHash = user?.password_hash || BCRYPT_TIMING_EQUALIZER_HASH;
+  const validPassword = await bcrypt.compare(password, storedHash);
+
+  // Réponse unique : compte inexistant, mot de passe faux et compte bloqué ne
+  // se distinguent plus (un 403 « compte bloqué» ne s'affichait qu'avec le BON
+  // mot de passe, confirmant sa validité).
+  if (!(user && validPassword) || user.is_blocked) {
     return {
       code: "invalid_credentials",
       error: "Identifiants invalides.",
       success: false,
     };
+  }
+
+  // Politique PARTAGÉE avec le backend Hono : un compte dont le réglage
+  // administrateur désactive l'OTP ne doit pas recevoir un code ici mais un
+  // jeton direct. Défaut sûr si la colonne est absente ou illisible.
+  let requiresOtp = true;
+  try {
+    const flags = await sql<{ require_login_verification: unknown }[]>`
+      SELECT require_login_verification
+      FROM users
+      WHERE id::text = ${user.id}::text
+      LIMIT 1
+    `;
+    requiresOtp = shouldRequireLoginVerification(flags[0] ?? null);
+  } catch {
+    requiresOtp = true;
+  }
+
+  if (!requiresOtp) {
+    // Si la 2FA TOTP est activée, aucune session complète n'est émise avant
+    // la validation du challenge TOTP de courte durée.
+    if (await isUserTotpEnabled(user.id)) {
+      const totpChallengeToken = await createTotpChallengeToken({
+        email: user.email,
+        userId: user.id,
+      });
+      if (!totpChallengeToken) {
+        return {
+          code: "service_unavailable",
+          error: "Impossible d'initialiser la vérification 2FA.",
+          success: false,
+        };
+      }
+      return {
+        email: user.email,
+        status: "totp_required",
+        success: true,
+        totpChallengeToken,
+      };
+    }
+
+    const tier = user.tier || "Free";
+    const token = await signUserToken(
+      {
+        avatarUrl: user.avatar_url || null,
+        email: user.email,
+        id: user.id,
+        phone: user.phone || "",
+        sub: user.id,
+        tier,
+        username: user.username,
+      },
+      { tokenVersion: Number(user.token_version || 0) }
+    );
+
+    // La session directe est enregistrée exactement comme celle issue de
+    // l'OTP : sans cela elle serait invisible et impossible à révoquer.
+    await recordConnectedDevice({
+      ip: params.ip || "Inconnue",
+      token,
+      userAgent: params.userAgent || "",
+      userId: user.id,
+    });
+    await syncAccountState(user.id, {
+      blocked: false,
+      tokenVersion: Number(user.token_version || 0),
+    });
+
+    return { success: true, tier, token };
   }
 
   const code = await generateVerificationCode(user.email, "login");
   await sendVerificationEmail(user.email, code, "login");
+  const challengeToken = await createOtpChallengeToken({
+    action: "login",
+    email: user.email,
+  });
 
   return {
+    ...(challengeToken ? { challengeToken } : {}),
     email: user.email,
     status: "verification_required",
     success: true,
@@ -274,19 +463,23 @@ export async function verifyLoginUser(params: {
       is_blocked?: boolean;
       phone?: string;
       tier?: string;
+      token_version?: number | string | null;
       username: string;
     }[]
   >`
-    SELECT id::text, email, username, tier, phone, avatar_url, is_blocked
+    SELECT id::text, email, username, tier, phone, avatar_url, is_blocked,
+           COALESCE(token_version, 0) AS token_version
     FROM users
     WHERE LOWER(email) = ${cleanEmail}
     LIMIT 1
   `;
 
   if (rows.length === 0) {
+    // Même réponse qu'un code invalide : « Compte introuvable » distinguait
+    // une adresse existante d'une adresse inconnue.
     return {
-      code: "user_not_found",
-      error: "Compte introuvable.",
+      code: "invalid_code",
+      error: "Code invalide ou expiré.",
       success: false,
     };
   }
@@ -300,16 +493,41 @@ export async function verifyLoginUser(params: {
     };
   }
 
+  // Si la 2FA TOTP est activée, on exige le second facteur avant toute
+  // émission de session complète.
+  if (await isUserTotpEnabled(user.id)) {
+    const totpChallengeToken = await createTotpChallengeToken({
+      email: user.email,
+      userId: user.id,
+    });
+    if (!totpChallengeToken) {
+      return {
+        code: "service_unavailable",
+        error: "Impossible d'initialiser la vérification 2FA.",
+        success: false,
+      };
+    }
+    return {
+      email: user.email,
+      status: "totp_required",
+      success: true,
+      totpChallengeToken,
+    };
+  }
+
   const tier = user.tier || "Free";
-  const token = await signUserToken({
-    avatarUrl: user.avatar_url || null,
-    email: user.email,
-    id: user.id,
-    phone: user.phone || "",
-    sub: user.id,
-    tier,
-    username: user.username,
-  });
+  const token = await signUserToken(
+    {
+      avatarUrl: user.avatar_url || null,
+      email: user.email,
+      id: user.id,
+      phone: user.phone || "",
+      sub: user.id,
+      tier,
+      username: user.username,
+    },
+    { tokenVersion: Number(user.token_version || 0) }
+  );
 
   await recordConnectedDevice({
     ip: params.ip || "Inconnue",
@@ -317,12 +535,122 @@ export async function verifyLoginUser(params: {
     userAgent: params.userAgent || "",
     userId: user.id,
   });
+  await syncAccountState(user.id, {
+    blocked: false,
+    tokenVersion: Number(user.token_version || 0),
+  });
 
   return {
     success: true,
     tier,
     token,
   };
+}
+
+/**
+ * Finalise une connexion après validation du challenge TOTP (ou code de secours).
+ * Ne doit être appelée QU'après vérification réussie du challenge signé + code.
+ */
+export async function completeTotpLoginSession(params: {
+  ip?: string;
+  userAgent?: string;
+  userId: string;
+}): Promise<AuthActionResult> {
+  await dbReady();
+  const sql = getRawClient();
+  if (!sql) {
+    return {
+      code: "service_unavailable",
+      error: "Base de données indisponible.",
+      success: false,
+    };
+  }
+
+  const rows = await sql<
+    {
+      avatar_url?: string | null;
+      email: string;
+      id: string;
+      is_blocked?: boolean;
+      phone?: string | null;
+      tier?: string;
+      token_version?: number | string | null;
+      username: string;
+    }[]
+  >`
+    SELECT id::text, email, username, tier, phone, avatar_url, is_blocked,
+           COALESCE(token_version, 0) AS token_version
+    FROM users
+    WHERE id::text = ${params.userId}::text
+    LIMIT 1
+  `;
+
+  const user = rows[0];
+  if (!user || user.is_blocked) {
+    return {
+      code: "invalid_credentials",
+      error: "Code de vérification invalide ou expiré.",
+      success: false,
+    };
+  }
+
+  const tier = user.tier || "Free";
+  const token = await signUserToken(
+    {
+      avatarUrl: user.avatar_url || null,
+      email: user.email,
+      id: user.id,
+      phone: user.phone || "",
+      sub: user.id,
+      tier,
+      username: user.username,
+    },
+    { tokenVersion: Number(user.token_version || 0) }
+  );
+
+  await recordConnectedDevice({
+    ip: params.ip || "Inconnue",
+    token,
+    userAgent: params.userAgent || "",
+    userId: user.id,
+  });
+  await syncAccountState(user.id, {
+    blocked: false,
+    tokenVersion: Number(user.token_version || 0),
+  });
+
+  return {
+    success: true,
+    tier,
+    token,
+  };
+}
+
+/**
+ * Vérifie le mot de passe courant d'un compte en temps constant (pour les
+ * actions sensibles TOTP : désactivation, régénération des codes de secours).
+ */
+export async function verifyUserPasswordById(
+  userId: string,
+  password: string
+): Promise<boolean> {
+  if (!userId || !password) {
+    return false;
+  }
+  await dbReady();
+  const sql = getRawClient();
+  if (!sql) {
+    return false;
+  }
+  const rows = await sql<{ password_hash?: string | null }[]>`
+    SELECT password_hash
+    FROM users
+    WHERE id::text = ${userId}::text
+    LIMIT 1
+  `;
+  const storedHash = rows[0]?.password_hash || BCRYPT_TIMING_EQUALIZER_HASH;
+  const matched = await bcrypt.compare(password, storedHash);
+  return Boolean(rows[0]?.password_hash && matched);
 }
 
 /**
@@ -377,23 +705,49 @@ export async function registerUser(params: {
   }
 
   const existing = await sql`
-    SELECT id FROM users
+    SELECT email FROM users
     WHERE LOWER(email) = ${cleanEmail} OR LOWER(username) = ${cleanUsername}
     LIMIT 1
   `;
 
   if (existing.length > 0) {
+    // Réponse NEUTRE : « déjà pris » confirmait l'existence d'une adresse ou
+    // d'un pseudonyme. Le titulaire légitime est prévenu sur son adresse ;
+    // l'appelant reçoit exactement la même réponse qu'un envoi réussi.
+    const holderEmail = String(existing[0]?.email || "")
+      .trim()
+      .toLowerCase();
+    if (holderEmail && holderEmail === cleanEmail) {
+      await sendVerificationEmail(holderEmail, "", "account_exists", {
+        username: cleanUsername,
+      }).catch((mailErr) => {
+        console.warn(
+          "[auth] envoi e-mail compte existant:",
+          mailErr instanceof Error ? mailErr.message : mailErr
+        );
+      });
+    }
+    const challengeToken = await createOtpChallengeToken({
+      action: "register",
+      email: cleanEmail,
+    });
     return {
-      code: "already_exists",
-      error: "Email ou nom d'utilisateur déjà pris.",
-      success: false,
+      ...(challengeToken ? { challengeToken } : {}),
+      email: cleanEmail,
+      status: "verification_required",
+      success: true,
     };
   }
 
   const code = await generateVerificationCode(cleanEmail, "register");
   await sendVerificationEmail(cleanEmail, code, "register");
+  const challengeToken = await createOtpChallengeToken({
+    action: "register",
+    email: cleanEmail,
+  });
 
   return {
+    ...(challengeToken ? { challengeToken } : {}),
     email: cleanEmail,
     status: "verification_required",
     success: true,
@@ -466,19 +820,36 @@ export async function verifyRegisterUser(params: {
     LIMIT 1
   `;
   if (conflict.length > 0) {
+    // Ne pas confirmer QUEL champ est déjà pris : le code OTP prouve la
+    // maîtrise de l'adresse, pas la disponibilité du pseudonyme.
     return {
       code: "already_exists",
-      error: "Email ou nom d'utilisateur déjà pris.",
+      error: "Impossible de créer le compte avec ces informations.",
       success: false,
     };
   }
 
-  const hashedPassword = await bcrypt.hash(password, 10);
-  const inserted = await sql<{ id: string }[]>`
-    INSERT INTO users (email, username, password_hash, tier, created_at)
-    VALUES (${cleanEmail}, ${cleanUsername}, ${hashedPassword}, 'Free', NOW())
-    RETURNING id::text
-  `;
+  const hashedPassword = await bcrypt.hash(password, BCRYPT_ROUNDS);
+  let inserted: { id: string }[];
+  try {
+    inserted = await sql<{ id: string }[]>`
+      INSERT INTO users (email, username, password_hash, tier, created_at)
+      VALUES (${cleanEmail}, ${cleanUsername}, ${hashedPassword}, 'Free', NOW())
+      RETURNING id::text
+    `;
+  } catch (err) {
+    // `23505` : la contrainte `UNIQUE (lower(email|username))` a tranché entre
+    // le contrôle préalable et l'insertion. C'est un refus métier, jamais un
+    // 500 : le contrôle préalable n'est qu'un confort, l'index est l'arbitre.
+    if ((err as { code?: string })?.code === "23505") {
+      return {
+        code: "already_exists",
+        error: "Impossible de créer le compte avec ces informations.",
+        success: false,
+      };
+    }
+    throw err;
+  }
 
   const newUserId = inserted[0]?.id;
   if (!newUserId) {
@@ -489,21 +860,28 @@ export async function verifyRegisterUser(params: {
     };
   }
 
-  const token = await signUserToken({
-    avatarUrl: null,
-    email: cleanEmail,
-    id: newUserId,
-    phone: "",
-    sub: newUserId,
-    tier: "Free",
-    username: cleanUsername,
-  });
+  const token = await signUserToken(
+    {
+      avatarUrl: null,
+      email: cleanEmail,
+      id: newUserId,
+      phone: "",
+      sub: newUserId,
+      tier: "Free",
+      username: cleanUsername,
+    },
+    { tokenVersion: 0 }
+  );
 
   await recordConnectedDevice({
     ip: params.ip || "Inconnue",
     token,
     userAgent: params.userAgent || "",
     userId: newUserId,
+  });
+  await syncAccountState(newUserId, {
+    blocked: false,
+    tokenVersion: 0,
   });
 
   return {
@@ -514,10 +892,11 @@ export async function verifyRegisterUser(params: {
 }
 
 /**
- * 5. Renvoi d'un code OTP existant
+ * 5. Renvoi d'un code OTP existant (exige le challenge signé issu du 1er facteur)
  */
 export async function resendVerificationCodeUser(params: {
   action: string;
+  challengeToken?: string | null;
   email: string;
 }): Promise<AuthActionResult> {
   const cleanEmail = (params.email || "").trim().toLowerCase();
@@ -527,6 +906,20 @@ export async function resendVerificationCodeUser(params: {
     return {
       code: "invalid_request",
       error: "E-mail ou action invalide.",
+      success: false,
+    };
+  }
+
+  const challengeValid = await verifyOtpChallengeToken({
+    action: normalizedAction,
+    email: cleanEmail,
+    token: params.challengeToken,
+  });
+  if (!challengeValid) {
+    return {
+      code: "access_denied",
+      error:
+        "Session de vérification expirée ou invalide. Veuillez recommencer la connexion.",
       success: false,
     };
   }
@@ -599,10 +992,21 @@ export async function resendVerificationCodeUser(params: {
   return { success: true };
 }
 
-const PROFILE_USERNAME_PATTERN = /^[a-z0-9_]{2,30}$/;
+// Un pseudonyme purement numérique se confond avec un ID dans les colonnes
+// polymorphes : au moins une lettre ou un underscore est exigé.
+const PROFILE_USERNAME_PATTERN = /^(?=.*[a-z_])[a-z0-9_]{2,30}$/;
 const PROFILE_EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// `phone` sert d'identifiant de connexion : il est normalisé (espaces, points,
+// parenthèses, tirets retirés) puis validé, sinon deux écritures du même numéro
+// créent deux identités distinctes et le login ne retrouve plus le compte.
+const PROFILE_PHONE_PATTERN = /^\+?\d{6,15}$/;
+const PROFILE_AUTO_LOGOUT_MAX_MINUTES = 10_080; // 7 jours
 const LEADING_AT_PATTERN = /^@/;
 const NEW_EMAIL_ACTION = "verify_new_email";
+
+function normalizePhone(input: string): string {
+  return input.replace(/[\s().-]/g, "").trim();
+}
 
 /**
  * Met à jour le profil de l'utilisateur directement dans Neon.
@@ -649,9 +1053,13 @@ export async function updateUserProfile(params: {
   }
 
   const currentUser = await sql<
-    { email: string | null; password_hash: string | null }[]
+    {
+      email: string | null;
+      password_hash: string | null;
+      username: string | null;
+    }[]
   >`
-    SELECT email, password_hash FROM users WHERE id::text = ${params.userId}::text LIMIT 1
+    SELECT email, password_hash, username FROM users WHERE id::text = ${params.userId}::text LIMIT 1
   `;
   if (currentUser.length === 0) {
     return { error: "Utilisateur introuvable.", success: false };
@@ -671,9 +1079,25 @@ export async function updateUserProfile(params: {
   let pendingEmail: string | null = null;
   let newHash: string | null = null;
   const phoneProvided = phone !== undefined;
-  const cleanPhone = phone?.trim() || null;
-  if (cleanPhone && cleanPhone.length > 50) {
+  const cleanPhone = phone ? normalizePhone(phone) : null;
+  if (cleanPhone && !PROFILE_PHONE_PATTERN.test(cleanPhone)) {
     return { error: "Numéro de téléphone invalide.", success: false };
+  }
+
+  // Bornes strictes : `auto_logout_minutes` pilotait la durée de session et
+  // acceptait un entier négatif, nul ou démesuré.
+  if (
+    autoLogoutMinutes !== undefined &&
+    !(
+      Number.isInteger(autoLogoutMinutes) &&
+      autoLogoutMinutes >= 1 &&
+      autoLogoutMinutes <= PROFILE_AUTO_LOGOUT_MAX_MINUTES
+    )
+  ) {
+    return {
+      error: "Durée de déconnexion automatique invalide (1 à 10 080 minutes).",
+      success: false,
+    };
   }
 
   if (username?.trim()) {
@@ -742,18 +1166,34 @@ export async function updateUserProfile(params: {
         success: false,
       };
     }
-    newHash = await bcrypt.hash(password, 10);
+    newHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
   }
 
-  await sql`
-    UPDATE users SET
-      username = COALESCE(${cleanUsername}::text, username),
-      phone = CASE WHEN ${phoneProvided}::boolean THEN ${cleanPhone}::varchar ELSE phone END,
-      newsletter = COALESCE(${newsletter ?? null}::boolean, newsletter),
-      notify_limits = COALESCE(${notifyLimits ?? null}::boolean, notify_limits),
-      password_hash = COALESCE(${newHash}::text, password_hash)
-    WHERE id::text = ${params.userId}::text
-  `;
+  // Toutes les validations sont passées : l'écriture ci-dessous est unique et
+  // donc atomique. Un échec de validation tardive ne laisse plus un username
+  // modifié derrière un conflit d'e-mail.
+
+  try {
+    await sql`
+      UPDATE users SET
+        username = COALESCE(${cleanUsername}::text, username),
+        phone = CASE WHEN ${phoneProvided}::boolean THEN ${cleanPhone}::varchar ELSE phone END,
+        newsletter = COALESCE(${newsletter ?? null}::boolean, newsletter),
+        notify_limits = COALESCE(${notifyLimits ?? null}::boolean, notify_limits),
+        password_hash = COALESCE(${newHash}::text, password_hash)
+      WHERE id::text = ${params.userId}::text
+    `;
+  } catch (err) {
+    // Unicité arbitrée par la base, pas par le SELECT de confort.
+    if ((err as { code?: string })?.code === "23505") {
+      return {
+        error:
+          "Ce nom d'utilisateur ou ce numéro est déjà utilisé par un autre compte.",
+        success: false,
+      };
+    }
+    throw err;
+  }
 
   if (autoLogoutMinutes !== undefined) {
     // Colonne absente du DDL de réparation : écriture tolérante, isolée du
@@ -766,6 +1206,46 @@ export async function updateUserProfile(params: {
         err instanceof Error ? err.message : err
       );
     });
+  }
+
+  // Changement de mot de passe OU de pseudonyme : toutes les sessions
+  // existantes sont révoquées (token_version incrémenté + révocation Redis).
+  // Un pseudonyme est une identité lisible : le laisser vivre dans un jeton
+  // émis avant le renommage perpétuait l'ancienne identité. Le porteur courant
+  // reçoit un jeton neuf, sinon la modification le déconnecterait lui-même.
+  const currentUsername = (currentUser[0].username || "").trim().toLowerCase();
+  const usernameChanged = Boolean(
+    cleanUsername && cleanUsername !== currentUsername
+  );
+  let refreshedToken: string | undefined;
+  if (newHash || usernameChanged) {
+    const nextVersion = await bumpAccountTokenVersion(params.userId);
+    if (nextVersion !== null) {
+      const refreshed = await sql<
+        {
+          avatar_url: string | null;
+          email: string | null;
+          phone: string | null;
+          tier: string | null;
+          username: string | null;
+        }[]
+      >`
+        SELECT email, username, phone, avatar_url, tier
+        FROM users WHERE id::text = ${params.userId}::text LIMIT 1
+      `;
+      const row = refreshed[0];
+      if (row) {
+        refreshedToken = await trySignRefreshedToken({
+          avatarUrl: row.avatar_url,
+          email: row.email || "",
+          id: params.userId,
+          phone: row.phone,
+          tier: row.tier || "Free",
+          tokenVersion: nextVersion,
+          username: row.username || "Utilisateur",
+        });
+      }
+    }
   }
 
   if (pendingEmail) {
@@ -790,10 +1270,14 @@ export async function updateUserProfile(params: {
       email: pendingEmail,
       status: "email_verification_required",
       success: true,
+      ...(refreshedToken ? { token: refreshedToken } : {}),
     };
   }
 
-  return { success: true };
+  return {
+    success: true,
+    ...(refreshedToken ? { token: refreshedToken } : {}),
+  };
 }
 
 /**
@@ -830,24 +1314,99 @@ export async function confirmUserEmailChange(params: {
     };
   }
 
-  const existing = await sql`
-    SELECT id FROM users WHERE LOWER(email) = ${cleanEmail} AND id::text != ${params.userId}::text LIMIT 1
-  `;
-  if (existing.length > 0) {
+  // Unicité et écriture dans la MÊME instruction : entre le SELECT de contrôle
+  // et l'UPDATE, une autre inscription pouvait prendre l'adresse, et deux
+  // comptes finissaient avec le même e-mail (le login en choisissait un au
+  // hasard). Le `NOT EXISTS` est comparé en minuscules, comme le login.
+  let updated: { id: string }[];
+  try {
+    updated = await sql<{ id: string }[]>`
+      UPDATE users SET email = ${cleanEmail}
+      WHERE id::text = ${params.userId}::text
+        AND NOT EXISTS (
+          SELECT 1 FROM users other
+          WHERE LOWER(other.email) = ${cleanEmail}
+            AND other.id::text <> ${params.userId}::text
+        )
+      RETURNING id::text AS id
+    `;
+  } catch (err) {
+    // `23505` : l'index unique a tranché entre le NOT EXISTS et l'écriture.
+    if ((err as { code?: string })?.code === "23505") {
+      updated = [];
+    } else {
+      throw err;
+    }
+  }
+  if (updated.length === 0) {
+    // Soit le compte a disparu, soit l'adresse est prise : dans les deux cas,
+    // rien n'a été écrit.
     return {
-      error: "Cette adresse email est déjà utilisée par un autre compte.",
+      code: "email_unavailable",
+      error:
+        "Cette adresse email est déjà utilisée par un autre compte, ou le compte est introuvable.",
       success: false,
     };
   }
 
-  const updated = await sql<{ id: string }[]>`
-    UPDATE users SET email = ${cleanEmail} WHERE id::text = ${params.userId}::text RETURNING id::text AS id
-  `;
-  if (updated.length === 0) {
-    return { error: "Utilisateur introuvable.", success: false };
+  // Une adresse réattribuée ne doit jamais rouvrir la session d'un ancien
+  // titulaire : le jeton portait l'ancienne adresse, et la résolution legacy
+  // pouvait la rattacher au NOUVEAU compte. On incrémente `token_version` (et
+  // publie la révocation Redis) puis on rend un jeton neuf au seul porteur
+  // courant, qui reste connecté.
+  const nextVersion = await bumpAccountTokenVersion(params.userId);
+  let refreshedToken: string | undefined;
+  if (nextVersion !== null) {
+    const rows = await sql<
+      {
+        avatar_url: string | null;
+        email: string | null;
+        phone: string | null;
+        tier: string | null;
+        username: string | null;
+      }[]
+    >`
+      SELECT email, username, phone, avatar_url, tier
+      FROM users WHERE id::text = ${params.userId}::text LIMIT 1
+    `;
+    const row = rows[0];
+    if (row) {
+      refreshedToken = await trySignRefreshedToken({
+        avatarUrl: row.avatar_url,
+        email: row.email || cleanEmail,
+        id: params.userId,
+        phone: row.phone,
+        tier: row.tier || "Free",
+        tokenVersion: nextVersion,
+        username: row.username || "Utilisateur",
+      });
+    }
   }
 
-  return { email: cleanEmail, success: true };
+  return {
+    email: cleanEmail,
+    success: true,
+    ...(refreshedToken ? { token: refreshedToken } : {}),
+  };
+}
+
+/**
+ * URL de l'avatar actuellement persisté. Lue AVANT le remplacement pour pouvoir
+ * supprimer l'ancien objet de stockage : sans elle, chaque changement laissait
+ * un avatar orphelin public.
+ */
+export async function getUserAvatarUrl(userId: string): Promise<string | null> {
+  await dbReady();
+  const sql = getRawClient();
+  if (!sql) return null;
+  try {
+    const rows = await sql<{ avatar_url: string | null }[]>`
+      SELECT avatar_url FROM users WHERE id::text = ${userId}::text LIMIT 1
+    `;
+    return rows[0]?.avatar_url ?? null;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -937,21 +1496,25 @@ async function trySignRefreshedToken(params: {
   id: string;
   phone?: string | null;
   tier: string;
+  tokenVersion?: number;
   username: string;
 }): Promise<string | undefined> {
   if (!(process.env.MAI_JWT_SECRET || process.env.JWT_SECRET)) {
     return undefined;
   }
   try {
-    return await signUserToken({
-      avatarUrl: params.avatarUrl || null,
-      email: params.email,
-      id: params.id,
-      phone: params.phone || "",
-      sub: params.id,
-      tier: params.tier,
-      username: params.username,
-    });
+    return await signUserToken(
+      {
+        avatarUrl: params.avatarUrl || null,
+        email: params.email,
+        id: params.id,
+        phone: params.phone || "",
+        sub: params.id,
+        tier: params.tier,
+        username: params.username,
+      },
+      { tokenVersion: params.tokenVersion }
+    );
   } catch {
     return undefined;
   }
@@ -995,6 +1558,21 @@ async function updateUserTierRow(
   return null;
 }
 
+/**
+ * Forfait ACTUEL du compte, lu sur l'ID canonique. Sert à refuser une
+ * rétrogradation : un code ne fait que monter dans l'ordre
+ * Free < Plus < Pro < Max.
+ */
+async function readCurrentTier(
+  runner: SqlQueryRunner,
+  userId: string
+): Promise<PlanTierLabel | null> {
+  const rows = await runner<{ tier: string | null }[]>`
+    SELECT tier FROM users WHERE id::text = ${userId}::text LIMIT 1
+  `;
+  return rows[0] ? normalizePlanTierLabel(rows[0].tier) : null;
+}
+
 async function finalizeTierChange(params: {
   notifyUpgradeEmail: boolean;
   sql: SqlQueryRunner;
@@ -1004,6 +1582,9 @@ async function finalizeTierChange(params: {
   await params.sql`
     UPDATE mprojects_api_keys SET plan = ${params.tier} WHERE user_id = ${params.user.id}::text
   `.catch(() => {});
+
+  // F-07 : invalider le cache de forfait local et Redis dès la mutation.
+  await invalidatePersistedTierAsync(params.user.id);
 
   if (params.notifyUpgradeEmail && params.user.email) {
     await sendVerificationEmail(
@@ -1022,12 +1603,19 @@ async function finalizeTierChange(params: {
     });
   }
 
+  // Un changement de forfait (montée comme descente) incrémente la version de
+  // session : l'ancien jeton portait `payload.tier`, qui ne doit plus décider
+  // quoi que ce soit. Le jeton retourné porte la nouvelle version.
+  const tokenVersion =
+    (await bumpAccountTokenVersion(params.user.id)) ?? undefined;
+
   const token = await trySignRefreshedToken({
     avatarUrl: params.user.avatar_url,
     email: params.user.email,
     id: params.user.id,
     phone: params.user.phone,
     tier: params.tier,
+    tokenVersion,
     username: params.user.username,
   });
 
@@ -1126,25 +1714,6 @@ export async function redeemUpgradeCodeForUser(params: {
       };
     }
 
-    try {
-      const redemptions = await sql<{ id: number }[]>`
-        SELECT id FROM subscription_code_redemptions
-        WHERE code_id = ${matchedCodeId} AND user_id = ${params.userId}::text
-        LIMIT 1
-      `;
-      if (redemptions.length > 0) {
-        return {
-          code: "already_redeemed",
-          error: "Vous avez déjà débloqué votre forfait avec ce code.",
-          success: false,
-        };
-      }
-    } catch (err) {
-      if (isUndefinedTableError(err)) {
-        hasRedemptionsTable = false;
-      }
-    }
-
     const targetTier = normalizePlanTierLabel(codeRow.tier);
     if (!targetTier || targetTier === "Free") {
       return {
@@ -1154,9 +1723,50 @@ export async function redeemUpgradeCodeForUser(params: {
       };
     }
 
+    // Un code ne RÉTROGRADE jamais : un compte Max saisissant un code Plus
+    // perdait ses avantages par une simple saisie.
+    const currentTier = await readCurrentTier(sql, params.userId);
+    if (currentTier && getTierRank(targetTier) < getTierRank(currentTier)) {
+      return {
+        code: "downgrade_refused",
+        error: `Ce code débloque le forfait ${targetTier}, inférieur à votre forfait actuel (${currentTier}).`,
+        success: false,
+      };
+    }
+
+    // La table de rachats porte la contrainte UNIQUE(code_id, user_id) : son
+    // absence (base non migrée) est le seul cas où l'insertion n'est pas
+    // possible.
+    try {
+      await sql`SELECT 1 FROM subscription_code_redemptions LIMIT 1`;
+    } catch (err) {
+      if (isUndefinedTableError(err)) {
+        hasRedemptionsTable = false;
+      }
+    }
+
     let updatedUser: UpdatedUserRow | null = null;
     try {
       updatedUser = await runInSqlTransaction(sql, async (tx) => {
+        // Le RACHAT est inséré d'abord : la contrainte UNIQUE(code_id,
+        // user_id) départage deux requêtes concurrentes du même compte avant
+        // que le compteur d'utilisation ne soit incrémenté. L'ordre inverse
+        // (compteur puis journal) consommait deux usages pour un seul rachat.
+        if (hasRedemptionsTable) {
+          const rachat = await tx<{ id: number }[]>`
+            INSERT INTO subscription_code_redemptions (code_id, user_id)
+            VALUES (${matchedCodeId}, ${params.userId}::text)
+            ON CONFLICT DO NOTHING
+            RETURNING id
+          `;
+          if (rachat.length === 0) {
+            throw new PlanActionError(
+              "already_redeemed",
+              "Vous avez déjà débloqué votre forfait avec ce code."
+            );
+          }
+        }
+
         const claim = await tx<{ id: number }[]>`
           UPDATE subscription_codes
           SET uses_count = COALESCE(uses_count, 0) + 1,
@@ -1194,14 +1804,6 @@ export async function redeemUpgradeCodeForUser(params: {
           );
         }
 
-        if (hasRedemptionsTable) {
-          await tx`
-            INSERT INTO subscription_code_redemptions (code_id, user_id)
-            VALUES (${matchedCodeId}, ${params.userId}::text)
-            ON CONFLICT DO NOTHING
-          `;
-        }
-
         return userRow;
       });
     } catch (err) {
@@ -1219,14 +1821,51 @@ export async function redeemUpgradeCodeForUser(params: {
     });
   }
 
-  // 2. Repli vers les variables d'environnement Next.js
+  // 2. Repli vers les variables d'environnement Next.js.
+  //
+  // Tolérance TRANSITOIRE : ces codes n'ont ni plafond ni date d'expiration, et
+  // ils sont donc journalisés comme les autres (un rachat par compte) au lieu
+  // d'être utilisables indéfiniment sans trace. La cible reste la table
+  // `subscription_codes`.
   const envTier = readEnvUpgradeCodes()[inputCode] ?? null;
   if (envTier) {
-    const updatedUser = await updateUserTierRow(sql, {
-      email: params.email,
-      tier: envTier,
-      userId: params.userId,
-    });
+    const currentTier = await readCurrentTier(sql, params.userId);
+    if (currentTier && getTierRank(envTier) < getTierRank(currentTier)) {
+      return {
+        code: "downgrade_refused",
+        error: `Ce code débloque le forfait ${envTier}, inférieur à votre forfait actuel (${currentTier}).`,
+        success: false,
+      };
+    }
+
+    let updatedUser: UpdatedUserRow | null = null;
+    try {
+      updatedUser = await runInSqlTransaction(sql, async (tx) => {
+        const rachat = await tx<{ id: number }[]>`
+          INSERT INTO subscription_code_redemptions (code_id, user_id, code_label)
+          VALUES (NULL, ${params.userId}::text, ${inputCode}::text)
+          ON CONFLICT DO NOTHING
+          RETURNING id
+        `;
+        if (rachat.length === 0) {
+          throw new PlanActionError(
+            "already_redeemed",
+            "Vous avez déjà débloqué votre forfait avec ce code."
+          );
+        }
+        return updateUserTierRow(tx, {
+          email: params.email,
+          tier: envTier,
+          userId: params.userId,
+        });
+      });
+    } catch (err) {
+      if (err instanceof PlanActionError) {
+        return { code: err.code, error: err.message, success: false };
+      }
+      throw err;
+    }
+
     if (!updatedUser) {
       return {
         code: "user_not_found",
@@ -1270,20 +1909,40 @@ export async function redeemUpgradeCodeForUser(params: {
           normalizePlanTierLabel(
             typeof upstreamData.tier === "string" ? upstreamData.tier : null
           ) ?? "Plus";
-        // S'assurer que Neon reflète aussi le nouveau forfait
-        await updateUserTierRow(sql, {
+        // F-08 : refuser toute rétrogradation même sur le chemin amont,
+        // invalider le cache de forfait, incrémenter token_version et réémettre
+        // un jeton signé avec la nouvelle version.
+        const currentTier = await readCurrentTier(sql, params.userId);
+        if (
+          currentTier &&
+          getTierRank(resolvedTier) < getTierRank(currentTier)
+        ) {
+          return {
+            code: "downgrade_refused",
+            error: `Ce code débloque le forfait ${resolvedTier}, inférieur à votre forfait actuel (${currentTier}).`,
+            success: false,
+          };
+        }
+
+        const updatedUser = await updateUserTierRow(sql, {
           email: params.email,
           tier: resolvedTier,
           userId: params.userId,
-        }).catch(() => null);
+        });
+        if (!updatedUser) {
+          return {
+            code: "user_not_found",
+            error: "Compte utilisateur introuvable.",
+            success: false,
+          };
+        }
 
-        return {
-          success: true,
+        return finalizeTierChange({
+          notifyUpgradeEmail: false,
+          sql,
           tier: resolvedTier,
-          ...(typeof upstreamData.token === "string" && upstreamData.token
-            ? { token: upstreamData.token }
-            : {}),
-        };
+          user: updatedUser,
+        });
       }
 
       if (

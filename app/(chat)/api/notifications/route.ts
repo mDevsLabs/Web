@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse } from "@/lib/api/error-response";
+import { isAdminUser } from "@/lib/auth/admin-policy";
 import { requireUser } from "@/lib/auth/require-user";
 import { getRedisClient } from "@/lib/cache/redis-client";
 import {
@@ -11,6 +12,7 @@ import {
   markAllNotificationsRead,
 } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
+import { sanitizeNotificationLink } from "@/lib/notifications/link";
 import { replicateVibeNotifications } from "@/lib/notifications/replication";
 import {
   isNotificationOrigin,
@@ -88,16 +90,6 @@ const notificationSchema = z.object({
   type: z.string().max(50).nullish(),
 });
 
-function isAdminEmail(email?: string | null): boolean {
-  if (!email) return false;
-  const raw = process.env.MAI_ADMIN_EMAILS || process.env.ADMIN_EMAILS || "";
-  const allow = raw
-    .split(",")
-    .map((s) => s.trim().toLowerCase())
-    .filter(Boolean);
-  return allow.includes(email.toLowerCase());
-}
-
 export async function GET(request: Request) {
   const session = await requireUser();
   if (!session) {
@@ -153,14 +145,24 @@ export async function POST(request: Request) {
   }
   const { type, title, body: notifBody, link, broadcast } = parsed.data;
 
+  // F-12 : le lien est rendu en `href` et utilisé comme cible de navigation.
+  // Seul un chemin interne est accepté — `javascript:`, `//evil.com` et une
+  // URL absolue sont refusés à l'ÉCRITURE. Le rendu revalide de son côté.
+  const safeLink = sanitizeNotificationLink(link);
+  if (link !== null && link !== undefined && link !== "" && !safeLink) {
+    return errorResponse("invalid_request", {
+      message: "Lien de notification invalide : un chemin interne est attendu.",
+    });
+  }
+
   if (broadcast) {
-    // Broadcast réservé aux admins (corrige : tout authentifié pouvait spammer)
-    if (!isAdminEmail(user.email)) {
+    // Broadcast réservé aux admins (politique unifiée dans lib/auth/admin-policy.ts).
+    if (!isAdminUser({ email: user.email, userId: session.userId })) {
       return errorResponse("access_denied");
     }
     const result = await broadcastNewsNotification({
       body: notifBody ?? null,
-      link: link ?? null,
+      link: safeLink,
       title,
     });
     return NextResponse.json(result);
@@ -186,7 +188,7 @@ export async function POST(request: Request) {
   }
   const created = await createNotification({
     body: notifBody ?? null,
-    link: link ?? null,
+    link: safeLink,
     title,
     type: type as NotificationType,
     userId: session.userId,

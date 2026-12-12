@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { validateApiKey } from './api-key-manager';
 import { checkRateLimit } from './bearer-auth';
+import { getClientIp } from './client-ip';
 import { OpenAIErrorResponse } from './openai-types';
 
 export interface AuthenticatedOpenAIContext {
@@ -68,7 +69,7 @@ export async function authenticateOpenAIRequest(
   }
 
   // Rate Limiting (60 requêtes/min par IP/clé)
-  const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0] || req.headers.get('x-real-ip') || '127.0.0.1';
+  const clientIp = getClientIp(req.headers);
   const rateLimitKey = `openai_${validation.keyInfo.id}_${clientIp}`;
   const rateCheck = checkRateLimit(rateLimitKey);
 

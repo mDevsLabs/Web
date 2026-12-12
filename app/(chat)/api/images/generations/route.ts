@@ -27,6 +27,9 @@ const IMAGE_DIMENSION_MIN = 64;
 const IMAGE_DIMENSION_MAX = 4096;
 const IMAGE_UPSTREAM_TIMEOUT_MS = 120_000;
 const GENERATED_IMAGE_MAX_BYTES = 20 * 1024 * 1024;
+// En dessous de cette taille, aucun PNG/JPEG/WebP/GIF réel ne peut exister :
+// c'est le signe d'un base64 tronqué ou d'un payload texte/HTML.
+const GENERATED_IMAGE_MIN_BYTES = 64;
 const GENERATED_IMAGE_TIMEOUT_MS = 15_000;
 const GENERATED_IMAGE_TYPES = [
   "image/jpeg",
@@ -49,17 +52,41 @@ const UPSTREAM_FETCH_TYPES = [
  * octets sont indisponibles — l'appelant libère alors la réservation de quota
  * et renvoie une erreur (persistance bloquante).
  */
+type PersistImageBytesResult =
+  | { ok: true; url: string }
+  | { ok: false; reason: "invalid_image" | "storage" | "upstream" };
+
 async function persistImageBytes(params: {
   base64?: string;
   url?: string;
   userId: string;
-}): Promise<string | null> {
+}): Promise<PersistImageBytesResult> {
   let bytes: Uint8Array | null = null;
   let contentType = "image/png";
 
   if (params.base64) {
-    bytes = new Uint8Array(Buffer.from(params.base64, "base64"));
-    contentType = sniffImageMime(bytes) ?? contentType;
+    // Un base64 sans MIME connu ne devient JAMAIS `image/png` par défaut :
+    // les octets doivent prouver leur format. Un payload texte/HTML était
+    // sinon persisté et re-servi comme une image.
+    const decoded = Buffer.from(params.base64, "base64");
+    if (
+      decoded.byteLength < GENERATED_IMAGE_MIN_BYTES ||
+      decoded.byteLength > GENERATED_IMAGE_MAX_BYTES
+    ) {
+      logError("Image générée : base64 de taille invalide", {
+        bytes: decoded.byteLength,
+      });
+      return { ok: false, reason: "invalid_image" };
+    }
+    const sniffed = sniffImageMime(new Uint8Array(decoded));
+    if (!sniffed || !GENERATED_IMAGE_TYPES.includes(sniffed)) {
+      logError("Image générée : base64 non reconnu comme image raster", {
+        bytes: decoded.byteLength,
+      });
+      return { ok: false, reason: "invalid_image" };
+    }
+    bytes = new Uint8Array(decoded);
+    contentType = sniffed;
   } else if (params.url) {
     const fetched = await safeFetchBuffer(params.url, {
       allowedContentTypes: UPSTREAM_FETCH_TYPES,
@@ -72,25 +99,24 @@ async function persistImageBytes(params: {
         error: fetched.error,
         status: fetched.status,
       });
-      return null;
+      return { ok: false, reason: "upstream" };
     }
     bytes = new Uint8Array(fetched.buffer);
-    const headerType = fetched.contentType.split(";")[0]?.trim().toLowerCase();
+    // Le Content-Type amont ne remplace pas la signature binaire : un 200
+    // `image/png` transportant du HTML restait accepté par l'ancien repli.
     const sniffed = sniffImageMime(bytes);
-    if (sniffed) {
-      contentType = sniffed;
-    } else if (headerType && GENERATED_IMAGE_TYPES.includes(headerType)) {
-      contentType = headerType;
-    } else {
+    if (!sniffed || !GENERATED_IMAGE_TYPES.includes(sniffed)) {
       logError("Image générée : octets amont non reconnus comme image", {
-        contentType: headerType || "inconnu",
+        contentType:
+          fetched.contentType.split(";")[0]?.trim().toLowerCase() || "inconnu",
       });
-      return null;
+      return { ok: false, reason: "invalid_image" };
     }
+    contentType = sniffed;
   }
 
   if (!bytes) {
-    return null;
+    return { ok: false, reason: "invalid_image" };
   }
 
   const stored = await persistGeneratedImage({
@@ -102,9 +128,12 @@ async function persistImageBytes(params: {
     logError("Image générée : stockage durable indisponible", {
       reason: stored.reason,
     });
-    return null;
+    return {
+      ok: false,
+      reason: stored.reason === "invalid_image" ? "invalid_image" : "storage",
+    };
   }
-  return stored.url;
+  return { ok: true, url: stored.url };
 }
 
 // Dimension tolérante : absente, nulle ou vide → valeur par défaut ; sinon un
@@ -274,9 +303,9 @@ export async function POST(req: NextRequest) {
     // sur le stockage objet, on libère la réservation de quota et on renvoie une
     // erreur. On ne confirme JAMAIS une ligne avec une URL signée de repli —
     // ainsi toute image présente dans l'historique est durable et liée au compte.
-    let storedImageUrl: string | null = null;
+    let persisted: PersistImageBytesResult | null = null;
     try {
-      storedImageUrl = await persistImageBytes({
+      persisted = await persistImageBytes({
         base64: first.b64_json,
         url: first.url,
         userId,
@@ -284,14 +313,27 @@ export async function POST(req: NextRequest) {
     } catch (persistErr) {
       logError("Image générée : persistance impossible", persistErr);
     }
-    if (!storedImageUrl) {
+    if (!persisted?.ok) {
       await releaseReservation();
+      // Le fournisseur a répondu, mais ses octets ne sont pas une image
+      // exploitable : c'est une anomalie AMONT (502), pas une panne de notre
+      // stockage — et rien n'a été persisté.
+      if (
+        persisted &&
+        (persisted.reason === "invalid_image" ||
+          persisted.reason === "upstream")
+      ) {
+        return errorResponse("upstream_error", {
+          message: "Le fournisseur a renvoyé une image illisible. Réessayez.",
+          status: 502,
+        });
+      }
       return errorResponse("service_unavailable", {
         message:
           "Le stockage de l'image est momentanément indisponible. Réessayez dans un instant.",
       });
     }
-    const imageUrl = storedImageUrl;
+    const imageUrl = persisted.url;
 
     // Confirmation de la réservation existante : même si cette mise à jour
     // échoue, la ligne `pending` reste comptabilisée (aucun contournement).

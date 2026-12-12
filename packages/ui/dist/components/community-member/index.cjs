@@ -27,17 +27,3 @@ __reExport(community_member_exports, require("./community-member-timeline.cjs"),
 __reExport(community_member_exports, require("./community-member-stats.cjs"), module.exports);
 __reExport(community_member_exports, require("./community-member-empty-state.cjs"), module.exports);
 __reExport(community_member_exports, require("./community-member-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./community-member-overview.cjs"),
-  ...require("./community-member-card.cjs"),
-  ...require("./community-member-list.cjs"),
-  ...require("./community-member-table.cjs"),
-  ...require("./community-member-form.cjs"),
-  ...require("./community-member-filters.cjs"),
-  ...require("./community-member-timeline.cjs"),
-  ...require("./community-member-stats.cjs"),
-  ...require("./community-member-empty-state.cjs"),
-  ...require("./community-member-settings.cjs")
-});

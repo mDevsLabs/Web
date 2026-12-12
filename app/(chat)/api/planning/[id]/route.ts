@@ -4,7 +4,12 @@ import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { planifierReveil } from "@/lib/cron/schedule";
 import {
+  observeWakeScheduleResult,
+  type WakeObservation,
+} from "@/lib/cron/wake-observer";
+import {
   deleteScheduledMessage,
+  getAgentById,
   getScheduledMessageById,
   updateScheduledMessage,
 } from "@/lib/db/queries";
@@ -122,6 +127,16 @@ export async function PATCH(
       }
     }
 
+    if (parsed.agentId) {
+      const ownedAgent = await getAgentById({
+        id: parsed.agentId,
+        userId,
+      });
+      if (!ownedAgent) {
+        return errorResponse("not_found", { message: "Bot introuvable." });
+      }
+    }
+
     // Une planification terminée, échouée ou annulée qui est modifiée (ou
     // réactivée) doit repartir en "pending" pour être de nouveau exécutée.
     const terminalStatuses = ["cancelled", "completed", "failed"];
@@ -169,17 +184,23 @@ export async function PATCH(
       });
     }
 
+    let wake: WakeObservation = { wakeScheduled: false };
     if (updated.status === "pending" && updated.scheduledAt) {
       const nextDate = new Date(updated.scheduledAt);
-      await planifierReveil({
+      const wakeResult = await planifierReveil({
         deduplicationId: `planning-${updated.id}-${nextDate.getTime()}`,
         echeance: nextDate,
         payload: { scheduledMessageId: updated.id },
         route: "/api/cron/planning",
       });
+      wake = observeWakeScheduleResult(wakeResult, {
+        entityId: updated.id,
+        kind: "planning",
+        route: "/api/cron/planning",
+      });
     }
 
-    return NextResponse.json(updated);
+    return NextResponse.json({ ...updated, ...wake });
   } catch (error: unknown) {
     if (error instanceof z.ZodError) {
       const issues = error.issues

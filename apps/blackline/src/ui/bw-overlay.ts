@@ -6,6 +6,7 @@
  *     badge ÉQUIPÉ et synchronisation instantanée avec BlackLine Classique !
  */
 
+import './bw-session-style.ts';
 import { equipLoadoutWeapon, normalizeCareer } from '../../lib/game/career.js';
 import { assignGarageSlot, equipItem, normalizeCollection, ownsVehicle, purchase, setPersonalVehicleChoice, SHOP_ITEMS, wallet } from '../../lib/game/shop-catalog.js';
 import { scaleShopPrice } from '../blackworld/difficulty.ts';
@@ -17,6 +18,7 @@ import {
   ZOO_ENCLOSURES,
 } from '../blackworld/biome-layouts.ts';
 import { ARCHETYPE_LABELS, type InteractionKind } from '../blackworld/buildings-data.ts';
+import { CAMPAIGN_CHAPTERS } from '../blackworld/missions.ts';
 import { getBlackowlCity } from '../blackworld/city-generator.ts';
 import {
   BLACKOWL_HALF,
@@ -1413,38 +1415,68 @@ export function toggleMissionsOverlay(ui: UI, initialTab: MissionsTab = 'campaig
     const active = mm.active;
     const closeLabel = ui.mobile ? 'FERMER' : `FERMER [${escape(keyLabel(ui.settings.bindings?.missions?.[0] ?? 'KeyJ'))} / ÉCHAP]`;
 
+    const chaptersDone = CAMPAIGN_CHAPTERS.filter((chapter) => mm.chapterCompleted(chapter.id)).length;
     const campaignHtml = `<div class="bw-missions-section">
       <div class="bw-missions-sec-head">
-        <span>★ CAMPAGNE PRINCIPALE DE BLACKOWL (${mm.completedCampaignIds.size}/${mm.campaign.length})</span>
-        <small>Balise 3D dorée automatique · Primes Or +30 %</small>
+        <span>★ CAMPAGNE PRINCIPALE DE BLACKOWL (${chaptersDone}/${CAMPAIGN_CHAPTERS.length} CHAPITRES · ${mm.completedCampaignIds.size}/${mm.campaign.length} OPÉRATIONS)</span>
+        <small>Déverrouillage séquentiel · prime de chapitre versée une seule fois</small>
       </div>
-      <div class="bw-missions-grid">
-        ${mm.campaign
-          .map((m) => {
-            const done = mm.completedCampaignIds.has(m.id);
-            const isActive = active?.def.id === m.id;
-            const dName = DISTRICTS[m.district].short;
-            const gTxt = gradeBadge(mm.missionGrades[m.id]);
-            return `<article class="bw-mission-item ${done ? 'done' : ''} ${isActive ? 'active' : ''}">
-              <div class="bw-mi-head">
-                <span>CHAP. ${m.chapter} · ${escape(dName)} · ${diffBadge(m.difficulty)}${gTxt}</span>
-                <b>+${mm.rewardBwOf(m)} BW</b>
+      <div class="bw-chapter-list">
+        ${CAMPAIGN_CHAPTERS.map((chapter) => {
+          const chapterMissions = mm.chapterMissions(chapter.id);
+          const doneCount = mm.chapterProgress(chapter.id);
+          const completed = doneCount === chapterMissions.length;
+          const chapterActive = chapterMissions.some((mission) => active?.def.id === mission.id);
+          const aggregateGrade = mm.chapterGrade(chapter.id);
+          const claimed = mm.claimedChapters.has(chapter.id);
+          const initialState = completed ? '' : 'open';
+          return `<details class="bw-campaign-chapter ${completed ? 'complete' : ''} ${chapterActive ? 'active' : ''}" ${initialState}>
+            <summary class="bw-chapter-summary">
+              <div>
+                <span class="bw-chapter-eyebrow">CHAPITRE ${['I', 'II', 'III', 'IV'][chapter.number - 1] ?? chapter.number} · ${doneCount}/${chapterMissions.length} OPÉRATIONS</span>
+                <strong>${escape(chapter.title)}</strong>
               </div>
-              <h3>${escape(m.title)}</h3>
-              <p>${escape(m.briefing)}</p>
-              ${m.bonusObjective ? `<small>◇ ${escape(m.bonusObjective.label)}</small>` : ''}
-              <div class="bw-mi-foot">
-                ${
-                  isActive
-                    ? `<span class="bw-mi-pill active">EN COURS</span><button type="button" class="secondary-button" id="bw-abandon-mission">ABANDONNER</button>`
-                    : done
-                      ? `<button type="button" class="secondary-button" data-start-campaign="${m.id}">REJOUER ✓</button>`
-                      : `<button type="button" class="primary-button" data-start-campaign="${m.id}">ACTIVER</button>`
-                }
+              <div class="bw-chapter-meta">
+                <b>${completed ? (aggregateGrade ? `GRADE ${aggregateGrade === 'gold' ? 'OR' : aggregateGrade === 'silver' ? 'ARGENT' : 'BRONZE'}` : 'TERMINÉ') : 'EN COURS'}</b>
+                <small>${claimed ? 'PRIME VERSÉE' : `PRIME +${mm.chapterRewardBwOf(chapter)} BW · +${mm.chapterRewardXpOf(chapter)} XP`}</small>
               </div>
-            </article>`;
-          })
-          .join('')}
+            </summary>
+            <div class="bw-chapter-body">
+              <p class="bw-chapter-briefing">${escape(chapter.briefing)}</p>
+              <div class="bw-missions-grid">
+                ${chapterMissions.map((m) => {
+                  const done = mm.completedCampaignIds.has(m.id);
+                  const isActive = active?.def.id === m.id;
+                  const unlocked = done || mm.isCampaignMissionUnlocked(m.id);
+                  const dName = DISTRICTS[m.district].short;
+                  const gTxt = gradeBadge(mm.missionGrades[m.id]);
+                  return `<article class="bw-mission-item ${done ? 'done' : ''} ${isActive ? 'active' : ''} ${unlocked ? '' : 'locked'}">
+                    <div class="bw-mi-head">
+                      <span>OPÉRATION ${m.operation} · ${escape(dName)} · ${diffBadge(m.difficulty)}${gTxt}</span>
+                      <b>+${mm.rewardBwOf(m)} BW</b>
+                    </div>
+                    <h3>${escape(m.title)}</h3>
+                    <p>${escape(m.briefing)}</p>
+                    ${m.bonusObjective ? `<small>◇ ${escape(m.bonusObjective.label)}</small>` : ''}
+                    ${done && m.debrief ? `<small class="bw-mi-debrief">✓ ${escape(m.debrief)}</small>` : ''}
+                    <div class="bw-mi-foot">
+                      ${
+                        isActive
+                          ? `<span class="bw-mi-pill active">EN COURS</span><button type="button" class="secondary-button" id="bw-abandon-mission">ABANDONNER</button>`
+                          : done
+                            ? `<button type="button" class="secondary-button" data-start-campaign="${m.id}">REJOUER ✓</button>`
+                            : unlocked
+                              ? `<button type="button" class="primary-button" data-start-campaign="${m.id}">ACTIVER</button>`
+                              : `<span class="bw-mi-pill locked">VERROUILLÉE · OPÉRATION PRÉCÉDENTE</span>`
+                      }
+                    </div>
+                  </article>`;
+                }).join('')}
+              </div>
+              ${completed ? `<div class="bw-chapter-debrief"><span>DÉBRIEF DE CHAPITRE</span><p>${escape(chapter.debrief)}</p></div>` : ''}
+            </div>
+          </details>`;
+        }).join('')}
       </div>
     </div>`;
 
@@ -1561,7 +1593,7 @@ export function toggleMissionsOverlay(ui: UI, initialTab: MissionsTab = 'campaig
         <button type="button" class="secondary-button" id="bw-overlay-close">${closeLabel}</button>
       </div>
       <div class="bw-inline-tabs">
-        <button type="button" class="${activeTab === 'campaign' ? 'active' : ''}" data-mission-tab="campaign">★ CAMPAGNE (${mm.campaign.length})</button>
+        <button type="button" class="${activeTab === 'campaign' ? 'active' : ''}" data-mission-tab="campaign">★ CAMPAGNE (${CAMPAIGN_CHAPTERS.length} CHAP. · ${mm.campaign.length})</button>
         <button type="button" class="${activeTab === 'side' ? 'active' : ''}" data-mission-tab="side">◈ QUARTIERS (${mm.sideMissions.length})</button>
         <button type="button" class="${activeTab === 'contracts' ? 'active' : ''}" data-mission-tab="contracts">⚡ CONTRATS (${mm.availableContracts.length})</button>
         <button type="button" class="${activeTab === 'quests' ? 'active' : ''}" data-mission-tab="quests">✦ QUÊTES${claimable > 0 ? ` · ${claimable} À RÉCLAMER` : ''}</button>

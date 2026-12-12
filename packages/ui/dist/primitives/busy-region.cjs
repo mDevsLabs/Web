@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -31,7 +30,3 @@ function BusyRegion({ label, busy, busyMessage = "Chargement en cours\u2026", ch
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { role: "region", "aria-label": label, "aria-busy": busy, children })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  BusyRegion
-});

@@ -27,17 +27,3 @@ __reExport(lesson_exports, require("./lesson-timeline.cjs"), module.exports);
 __reExport(lesson_exports, require("./lesson-stats.cjs"), module.exports);
 __reExport(lesson_exports, require("./lesson-empty-state.cjs"), module.exports);
 __reExport(lesson_exports, require("./lesson-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./lesson-overview.cjs"),
-  ...require("./lesson-card.cjs"),
-  ...require("./lesson-list.cjs"),
-  ...require("./lesson-table.cjs"),
-  ...require("./lesson-form.cjs"),
-  ...require("./lesson-filters.cjs"),
-  ...require("./lesson-timeline.cjs"),
-  ...require("./lesson-stats.cjs"),
-  ...require("./lesson-empty-state.cjs"),
-  ...require("./lesson-settings.cjs")
-});

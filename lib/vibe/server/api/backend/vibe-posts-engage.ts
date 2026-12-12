@@ -22,7 +22,12 @@ import {
   isPaidTier,
   rateLimit,
   verifyToken,
+  withTransaction,
 } from "./config";
+import {
+  isAllowedVibeMediaUrlServer,
+  VIBE_MEDIA_URL_REJECTED_MESSAGE,
+} from "@/lib/vibe/server/media-url";
 import { pushRealtimeEvent } from "./realtime";
 import { ensureCircleTable } from "./vibe-circle";
 import { isBlockEitherWay, type RegisterMultiFn } from "./vibe-common";
@@ -30,11 +35,12 @@ import { ensureMAIAccount, getMAIUserId } from "./vibe-dms";
 import { generateMAICommentAnswer } from "./vibe-mai";
 import { MAIAgentFleet } from "./vibe-mai-fleet";
 import {
+  canInteractWithPost,
+  canViewPost,
   ensurePostColumns,
   ensureProfilePinnedPostsTable,
   isUuid,
   stripHtmlTags,
-  visibilityFilter,
 } from "./vibe-posts-core";
 
 export function registerPostEngagementRoutes(registerMulti: RegisterMultiFn) {
@@ -47,19 +53,16 @@ export function registerPostEngagementRoutes(registerMulti: RegisterMultiFn) {
       const userId = Number(payload.sub || (payload as any).id);
 
       const postId = c.req.param("id");
+      if (!isUuid(postId)) {
+        return c.json({ error: "Identifiant de post invalide." }, 400);
+      }
       const sql = getDb();
+      await ensurePostColumns().catch(() => {});
 
       // L'auteur d'un post privé n'est pas le seul à pouvoir le lire : un
-      // like/repost est un engagement soumis à la même audience et aux mêmes
-      // blocages que la lecture.
-      const accessible = await sql`
-        SELECT p.id FROM posts p
-        WHERE p.id = ${postId}::uuid
-          AND (COALESCE(p.status, 'published') <> 'scheduled' OR p.author_id = ${userId})
-          ${visibilityFilter(userId)}
-        LIMIT 1
-      `;
-      if (accessible.length === 0) {
+      // like/repost est un engagement soumis à la même audience, statut et
+      // aux mêmes blocages que la lecture.
+      if (!(await canInteractWithPost(userId, postId))) {
         return c.json({ error: "Publication introuvable." }, 404);
       }
 
@@ -186,16 +189,13 @@ export function registerPostEngagementRoutes(registerMulti: RegisterMultiFn) {
       const userId = Number(payload.sub || (payload as any).id);
 
       const postId = c.req.param("id");
+      if (!isUuid(postId)) {
+        return c.json({ error: "Identifiant de post invalide." }, 400);
+      }
       const sql = getDb();
+      await ensurePostColumns().catch(() => {});
 
-      const accessible = await sql`
-        SELECT p.id FROM posts p
-        WHERE p.id = ${postId}::uuid
-          AND (COALESCE(p.status, 'published') <> 'scheduled' OR p.author_id = ${userId})
-          ${visibilityFilter(userId)}
-        LIMIT 1
-      `;
-      if (accessible.length === 0) {
+      if (!(await canInteractWithPost(userId, postId))) {
         return c.json({ error: "Publication introuvable." }, 404);
       }
 
@@ -331,6 +331,11 @@ export function registerPostEngagementRoutes(registerMulti: RegisterMultiFn) {
       }
 
       const sql = getDb();
+      await ensurePostColumns().catch(() => {});
+      if (!(await canInteractWithPost(userId, postId))) {
+        return c.json({ error: "Publication introuvable." }, 404);
+      }
+
       // Toggle : supprime les deux types puis réinsère si un nouveau choix
       await sql`
         DELETE FROM post_interactions
@@ -376,23 +381,44 @@ export function registerPostEngagementRoutes(registerMulti: RegisterMultiFn) {
       const userId = Number(payload.sub || (payload as any).id);
 
       const postId = c.req.param("id");
-      const sql = getDb();
-
-      const existing = await sql`
-        SELECT id FROM bookmarks WHERE user_id = ${userId} AND post_id = ${postId}::uuid
-      `;
-
-      if (existing.length > 0) {
-        await sql`DELETE FROM bookmarks WHERE id = ${existing[0].id}::uuid`;
-        await sql`UPDATE posts SET bookmarks_count = GREATEST(0, bookmarks_count - 1) WHERE id = ${postId}::uuid`;
-        return c.json({ bookmarked: false, success: true });
+      if (!isUuid(postId)) {
+        return c.json({ error: "Identifiant de post invalide." }, 400);
       }
-      await sql`
+      await ensurePostColumns().catch(() => {});
+      if (!(await canInteractWithPost(userId, postId))) {
+        return c.json({ error: "Publication introuvable." }, 404);
+      }
+
+      // Le compteur ne bouge QUE si la ligne de signet a réellement été créée
+      // ou supprimée. `ON CONFLICT DO NOTHING` sans `RETURNING` laissait deux
+      // requêtes concurrentes incrémenter deux fois `bookmarks_count` alors
+      // qu'une seule ligne existait (CWE-362).
+      const bookmarked = await withTransaction(async (tx: any) => {
+        const existing = await tx`
+          SELECT id FROM bookmarks WHERE user_id = ${userId} AND post_id = ${postId}::uuid
+        `;
+
+        if (existing.length > 0) {
+          const deleted = await tx`
+            DELETE FROM bookmarks WHERE id = ${existing[0].id}::uuid RETURNING id
+          `;
+          if (deleted.length > 0) {
+            await tx`UPDATE posts SET bookmarks_count = GREATEST(0, bookmarks_count - 1) WHERE id = ${postId}::uuid`;
+          }
+          return false;
+        }
+
+        const inserted = await tx`
           INSERT INTO bookmarks (user_id, post_id) VALUES (${userId}, ${postId}::uuid)
           ON CONFLICT (user_id, post_id) DO NOTHING
+          RETURNING id
         `;
-      await sql`UPDATE posts SET bookmarks_count = bookmarks_count + 1 WHERE id = ${postId}::uuid`;
-      return c.json({ bookmarked: true, success: true });
+        if (inserted.length > 0) {
+          await tx`UPDATE posts SET bookmarks_count = bookmarks_count + 1 WHERE id = ${postId}::uuid`;
+        }
+        return true;
+      });
+      return c.json({ bookmarked, success: true });
     } catch (err: any) {
       return c.json(
         { error: err.message || "Erreur lors de l'enregistrement." },
@@ -433,26 +459,11 @@ export function registerPostEngagementRoutes(registerMulti: RegisterMultiFn) {
       }
 
       // Visibilité du post parent : les commentaires d'un post à audience
-      // restreinte (Abonnés / Cercle Privé) ne fuient pas par cette route.
+      // restreinte (Abonnés / Cercle Privé / planifié / bloqué) ne fuient pas par cette route.
       await ensureCircleTable().catch(() => {});
-      const parentPost =
-        await sql`SELECT author_id, visibility FROM posts WHERE id = ${postId}::uuid LIMIT 1`;
-      if (parentPost.length > 0) {
-        const vis = String(parentPost[0].visibility || "public");
-        const authorId = Number(parentPost[0].author_id);
-        let canView =
-          vis === "public" ||
-          (currentUserId !== null && authorId === currentUserId);
-        if (!canView && currentUserId !== null && vis === "followers") {
-          const followerRows =
-            await sql`SELECT 1 FROM follows WHERE follower_id = ${currentUserId} AND following_id = ${authorId} LIMIT 1`;
-          canView = followerRows.length > 0;
-        } else if (!canView && currentUserId !== null && vis === "circle") {
-          const memberRows =
-            await sql`SELECT 1 FROM circle_members WHERE user_id = ${authorId} AND member_user_id = ${currentUserId} LIMIT 1`;
-          canView = memberRows.length > 0;
-        }
-        if (!canView) return c.json({ aiDigest: null, comments: [], count: 0 });
+      await ensurePostColumns().catch(() => {});
+      if (!(await canViewPost(currentUserId, postId))) {
+        return c.json({ aiDigest: null, comments: [], count: 0 });
       }
 
       const comments = await sql`
@@ -587,6 +598,9 @@ export function registerPostEngagementRoutes(registerMulti: RegisterMultiFn) {
 
       const sql = getDb();
       await ensurePostColumns().catch(() => {});
+      if (!(await canInteractWithPost(viewerId, postId))) {
+        return c.json({ error: "Publication introuvable." }, 404);
+      }
       const updated = await sql`
         UPDATE posts
         SET views_count = COALESCE(views_count, 0) + 1
@@ -881,10 +895,14 @@ export function registerPostEngagementRoutes(registerMulti: RegisterMultiFn) {
             400
           );
         }
+        const url = m.url.trim().slice(0, 2048);
+        if (!isAllowedVibeMediaUrlServer(url)) {
+          return c.json({ error: VIBE_MEDIA_URL_REJECTED_MESSAGE }, 400);
+        }
         normalizedCommentMedia.push({
           alt_text: String(m.alt_text || m.alt || "").slice(0, 500),
           media_type: type || (isVideo ? "video/mp4" : "image/jpeg"),
-          url: m.url.trim().slice(0, 2048),
+          url,
         });
       }
 
@@ -895,14 +913,7 @@ export function registerPostEngagementRoutes(registerMulti: RegisterMultiFn) {
       // les blocages et le statut de publication. Un UUID connu ne suffit pas :
       // sans cette garde, un compte extérieur pouvait commenter un post privé,
       // abonnés ou cercle et déclencher une notification à son auteur.
-      const commentable = await sql`
-        SELECT p.id FROM posts p
-        WHERE p.id = ${postId}::uuid
-          AND (COALESCE(p.status, 'published') <> 'scheduled' OR p.author_id = ${userId})
-          ${visibilityFilter(userId)}
-        LIMIT 1
-      `;
-      if (commentable.length === 0) {
+      if (!(await canInteractWithPost(userId, postId))) {
         return c.json({ error: "Publication introuvable." }, 404);
       }
 
@@ -946,11 +957,20 @@ export function registerPostEngagementRoutes(registerMulti: RegisterMultiFn) {
         if (!isUuid(parent_comment_id)) {
           return c.json({ error: "Commentaire parent invalide." }, 400);
         }
+        // Le parent appartient FORCÉMENT au post ciblé : sans cette
+        // condition, un commentaire du post A pouvait être accroché comme
+        // parent d'une réponse publiée sous le post B (fil corrompu et
+        // notification envoyée au mauvais auteur).
         const parentRows = await sql`
-          SELECT id, depth, parent_comment_id FROM comments WHERE id = ${parent_comment_id}::uuid LIMIT 1
+          SELECT id, depth, parent_comment_id FROM comments
+          WHERE id = ${parent_comment_id}::uuid AND post_id = ${postId}::uuid
+          LIMIT 1
         `;
         if (parentRows.length === 0) {
-          return c.json({ error: "Commentaire parent introuvable." }, 404);
+          return c.json(
+            { error: "Commentaire parent invalide pour cette publication." },
+            404
+          );
         }
         const parent = parentRows[0];
         // On répond toujours à la racine du fil si le parent est déjà profond
@@ -1164,7 +1184,7 @@ export function registerPostEngagementRoutes(registerMulti: RegisterMultiFn) {
       "/v1/posts/:id/comments",
       "/comments/:id",
     ],
-    handleAddComment
+        handleAddComment
   );
 
   // 4. LIKE / UNLIKE A COMMENT
@@ -1174,13 +1194,31 @@ export function registerPostEngagementRoutes(registerMulti: RegisterMultiFn) {
       if (!token) return c.json({ error: "Non authentifié." }, 401);
       const payload = await verifyToken(token);
       const userId = Number(payload.sub || (payload as any).id);
+      const postIdParam = c.req.param("id");
       const commentId = c.req.param("commentId");
 
       if (!isUuid(commentId)) {
         return c.json({ error: "Identifiant de commentaire invalide." }, 400);
       }
+      if (postIdParam && !isUuid(postIdParam)) {
+        return c.json({ error: "Identifiant de post invalide." }, 400);
+      }
 
       const sql = getDb();
+      await ensurePostColumns().catch(() => {});
+      const cmRows = await sql`
+        SELECT author_id, post_id FROM comments WHERE id = ${commentId}::uuid LIMIT 1
+      `;
+      if (cmRows.length === 0) {
+        return c.json({ error: "Commentaire introuvable." }, 404);
+      }
+      const targetPostId = String(cmRows[0].post_id);
+      if (postIdParam && targetPostId !== postIdParam) {
+        return c.json({ error: "Publication introuvable." }, 404);
+      }
+      if (!(await canInteractWithPost(userId, targetPostId))) {
+        return c.json({ error: "Publication introuvable." }, 404);
+      }
 
       let alreadyLiked = false;
       try {

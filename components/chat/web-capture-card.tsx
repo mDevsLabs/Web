@@ -48,7 +48,7 @@ export function WebCaptureCard({
 
   if (output?.error) {
     return (
-      <div className="w-[min(100%,450px)] rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600">
+      <div className="w-[min(100%,450px)] rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
         {output.error}
       </div>
     );
@@ -59,7 +59,7 @@ export function WebCaptureCard({
   return (
     <div className="w-[min(100%,520px)] overflow-hidden rounded-xl border border-border/50 bg-card/60 shadow-xs">
       <div className="flex items-center gap-2 border-b border-border/40 px-3 py-2">
-        <CameraIcon className="size-3.5 shrink-0 text-sky-500" />
+        <CameraIcon className="size-3.5 shrink-0 text-info" />
         <span className="truncate text-[12.5px] font-semibold">
           {output?.title || output?.url}
         </span>

@@ -213,7 +213,7 @@ export default function PrivacyPage() {
             </p>
             <ul className="list-disc list-inside space-y-2 ml-4 text-sm font-light">
               <li>
-                <strong className="text-slate-800">mai_token &amp; mai_user</strong>: Cookies de session sécurisés avec attributs <code className="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">SameSite=Lax</code> et <code className="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">Secure</code> permettant de préserver votre authentification.
+                <strong className="text-slate-800">mai_session_token</strong>: Cookie de session <code className="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">HttpOnly</code> (inaccessible au JavaScript), <code className="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">SameSite=Lax</code> et <code className="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">Secure</code> en production, permettant de préserver votre authentification.
               </li>
               <li>
                 <strong className="text-slate-800">mai_cookie_consent</strong>: Enregistre vos préférences de consentement conformément à la directive ePrivacy.

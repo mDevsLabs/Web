@@ -22,7 +22,9 @@ ALTER TABLE "QuizzlyQuizProgress" ADD COLUMN IF NOT EXISTS "lastAttempt" jsonb;
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyQuizProgress_last_attempt_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyQuizProgress_last_attempt_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyQuizProgress'))
   ) THEN
     ALTER TABLE "QuizzlyQuizProgress"
       ADD CONSTRAINT "QuizzlyQuizProgress_last_attempt_check"

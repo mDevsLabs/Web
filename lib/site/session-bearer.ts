@@ -1,24 +1,18 @@
-import type { NextRequest } from "next/server";
 import { getMaiSessionToken } from "@/lib/auth/session";
 
 /**
- * Résolution du `Authorization` sortant d'un relais de route (issue #10).
+ * Résolution du `Authorization` sortant d'un relais de route.
  *
- * Deux sources possibles, dans cet ordre :
- * 1. un Bearer fourni par le client — les clients externes de l'API (clé
- *    d'API) continuent d'authentifier leurs propres appels ;
- * 2. sinon le cookie httpOnly `mai_session_token` — les pages du Site ne
- *    détiennent plus de jeton, le relais le lit côté serveur.
+ * Une seule source est admise : le cookie httpOnly `mai_session_token`, lu et
+ * vérifié côté serveur. Un `Authorization` fourni par le client n'est JAMAIS
+ * relayé — le relais devenait alors un mandataire ouvert (n'importe quel
+ * porteur faisait passer son propre jeton pour la session du Site, et le
+ * backend aval l'acceptait sans savoir qui l'avait émis).
+ *
+ * L'appelant doit avoir établi la session (`requireUser()`) avant d'appeler
+ * cette fonction : son résultat n'est qu'un transport, pas une autorisation.
  */
-export async function resolveAuthorizationHeader(
-  req: NextRequest
-): Promise<string> {
-  const header = (
-    req.headers.get("authorization") ||
-    req.headers.get("Authorization") ||
-    ""
-  ).trim();
-  if (header) return header;
+export async function resolveAuthorizationHeader(): Promise<string> {
   const token = await getMaiSessionToken();
   return token ? `Bearer ${token}` : "";
 }

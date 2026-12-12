@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -33,7 +32,3 @@ function RangeSlider({ label, id, className, ...props }) {
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { ...props, id: id ?? generated, type: "range", className: (0, import_utils.cx)("md-range", className) })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  RangeSlider
-});

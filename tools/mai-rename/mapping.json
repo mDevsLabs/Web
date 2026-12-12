@@ -1,0 +1,348 @@
+{
+  "description": "Table de renommage déterministe et idempotente OpenCode -> mAI Code.",
+  "scope": "@mdevs/mai-",
+  "binaryExtensions": [
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".ico",
+    ".icns",
+    ".woff",
+    ".woff2",
+    ".ttf",
+    ".otf",
+    ".wasm",
+    ".node",
+    ".bin",
+    ".exe",
+    ".dmg",
+    ".zip",
+    ".tar",
+    ".gz",
+    ".pdf",
+    ".mp3",
+    ".mp4",
+    ".car",
+    ".lottie"
+  ],
+  "skipDirectories": [
+    "node_modules",
+    ".git",
+    "dist",
+    "dist-node",
+    "out",
+    ".turbo"
+  ],
+  "skipFiles": ["LICENSE", "NOTICE.md", "UPSTREAM.json", "bun.lock"],
+  "skipRelPaths": ["AGENTS.md", "docs/README.md", "docs/ARBORESCENCE.md"],
+  "preserveLiterals": [
+    "git+https://github.com/anomalyco/opencode.git",
+    "https://github.com/anomalyco/opencode.git",
+    "https://github.com/anomalyco/opencode",
+    "OpenCode (upstream base v2.5.1)",
+    "OpenCode v2.5.1 (MIT License)",
+    "Internal fork of OpenCode",
+    "Copyright (c) 2025 opencode",
+    "@brendonovich/vite-plugin-opencode",
+    "@brendonovich%2Fvite-plugin-opencode",
+    "@opencode/pty-darwin-arm64",
+    "@opencode/pty-darwin-x64",
+    "@opencode/pty-linux-arm64-gnu",
+    "@opencode/pty-linux-arm64-musl",
+    "@opencode/pty-linux-x64-gnu",
+    "@opencode/pty-linux-x64-musl",
+    "@opencode/pty-win32-arm64",
+    "@opencode/pty-win32-x64",
+    "@opencode/pty",
+    "`${name}/bin/${target.platform === \"win32\" ? \"opencode-pty.exe\" : \"opencode-pty\"}`",
+    "@textjs/opencode",
+    "opencode-gitlab-auth"
+  ],
+  "contentReplacements": [
+    {
+      "type": "literal",
+      "from": "@opencode/",
+      "to": "@mdevs/mai-",
+      "note": "Scope des paquets workspace internes"
+    },
+    {
+      "type": "literal",
+      "from": "opencode-ai",
+      "to": "@mdevs/mai-cli",
+      "note": "Ancien nom du paquet CLI v1"
+    },
+    {
+      "type": "literal",
+      "from": "ai.opencode.desktop",
+      "to": "app.mai.officiel.code",
+      "note": "Identifiant d'application Desktop"
+    },
+    {
+      "type": "literal",
+      "from": "ai.opencode",
+      "to": "app.mai.officiel",
+      "note": "Préfixe d'identifiant Desktop"
+    },
+    {
+      "type": "literal",
+      "from": "https://opencode.ai/config.json",
+      "to": "https://mai-officiel.vercel.app/schemas/mai-code.json",
+      "note": "Schéma JSON de configuration mAI"
+    },
+    {
+      "type": "literal",
+      "from": "https://opencode.ai/desktop-theme.json",
+      "to": "https://mai-officiel.vercel.app/schemas/mai-code-theme.json",
+      "note": "Schéma JSON de thème"
+    },
+    {
+      "type": "literal",
+      "from": "https://opencode.ai/schemas/",
+      "to": "https://mai-officiel.vercel.app/schemas/",
+      "note": "Schémas JSON"
+    },
+    {
+      "type": "literal",
+      "from": "https://opencode.ai",
+      "to": "https://mai-officiel.vercel.app",
+      "note": "Domaine web principal"
+    },
+    {
+      "type": "literal",
+      "from": "hello@opencode.ai",
+      "to": "contact@mai-officiel.app",
+      "note": "Adresse de contact"
+    },
+    {
+      "type": "literal",
+      "from": "opencode.ai",
+      "to": "mai-officiel.vercel.app",
+      "note": "Domaine restant"
+    },
+    {
+      "type": "literal",
+      "from": "opencode://",
+      "to": "mai-code://",
+      "note": "Schéma URI Desktop"
+    },
+    {
+      "type": "literal",
+      "from": "~/.config/opencode",
+      "to": "~/.config/mai",
+      "note": "Répertoire de configuration utilisateur"
+    },
+    {
+      "type": "literal",
+      "from": "~/.local/share/opencode",
+      "to": "~/.local/share/mai",
+      "note": "Répertoire de données utilisateur"
+    },
+    {
+      "type": "literal",
+      "from": "~/.cache/opencode",
+      "to": "~/.cache/mai",
+      "note": "Répertoire de cache utilisateur"
+    },
+    {
+      "type": "literal",
+      "from": "~/.local/state/opencode",
+      "to": "~/.local/state/mai",
+      "note": "Répertoire d'état utilisateur"
+    },
+    {
+      "type": "literal",
+      "from": "opencode.jsonc",
+      "to": "mai.jsonc",
+      "note": "Fichier de config projet JSONC"
+    },
+    {
+      "type": "literal",
+      "from": "opencode.json",
+      "to": "mai.json",
+      "note": "Fichier de config projet JSON"
+    },
+    {
+      "type": "literal",
+      "from": ".opencode",
+      "to": ".mai",
+      "note": "Répertoire projet local"
+    },
+    {
+      "type": "literal",
+      "from": "opencode-desktop",
+      "to": "mai-code-desktop",
+      "note": "Nom d'artefact et lanceur Desktop"
+    },
+    {
+      "type": "literal",
+      "from": "opencode-cli",
+      "to": "mai-cli",
+      "note": "Binaire CLI embarqué"
+    },
+    {
+      "type": "literal",
+      "from": "opencode-pty",
+      "to": "mai-pty",
+      "note": "Sous-module PTY interne"
+    },
+    {
+      "type": "literal",
+      "from": "OPENCODE_",
+      "to": "MAI_CODE_",
+      "note": "Préfixe des variables d'environnement"
+    },
+    {
+      "type": "literal",
+      "from": "opencode_",
+      "to": "mai_",
+      "note": "Préfixes snake_case"
+    },
+    {
+      "type": "literal",
+      "from": "OPENCODE-",
+      "to": "MAI-",
+      "note": "Préfixes majuscules kebab"
+    },
+    {
+      "type": "literal",
+      "from": "opencode-",
+      "to": "mai-",
+      "note": "Préfixes kebab-case"
+    },
+    {
+      "type": "literal",
+      "from": "-opencode",
+      "to": "-mai",
+      "note": "Suffixes kebab-case"
+    },
+    {
+      "type": "literal",
+      "from": "_opencode",
+      "to": "_mai",
+      "note": "Suffixes snake_case"
+    },
+    {
+      "type": "literal",
+      "from": "opencode2",
+      "to": "mai2",
+      "note": "Alias CLI v2"
+    },
+    {
+      "type": "literal",
+      "from": "X-OpenCode-",
+      "to": "X-Mai-",
+      "note": "En-têtes HTTP HTTP personnalisés"
+    },
+    {
+      "type": "literal",
+      "from": "OpenCode",
+      "to": "MaiCode",
+      "note": "Symboles et chaînes PascalCase"
+    },
+    {
+      "type": "literal",
+      "from": "Opencode",
+      "to": "MaiCode",
+      "note": "Variante PascalCase"
+    },
+    {
+      "type": "literal",
+      "from": "openCode",
+      "to": "maiCode",
+      "note": "Symboles camelCase"
+    },
+    {
+      "type": "literal",
+      "from": "OPENCODE",
+      "to": "MAI_CODE",
+      "note": "Constantes majuscules"
+    },
+    {
+      "type": "regex",
+      "from": "opencode",
+      "to": "mai",
+      "flags": "gi",
+      "note": "Dernier recours insensible à la casse"
+    }
+  ],
+  "pathReplacements": [
+    {
+      "type": "literal",
+      "from": "opencode-desktop",
+      "to": "mai-code-desktop"
+    },
+    {
+      "type": "literal",
+      "from": "opencode-cli",
+      "to": "mai-cli"
+    },
+    {
+      "type": "literal",
+      "from": "opencode-pty",
+      "to": "mai-pty"
+    },
+    {
+      "type": "literal",
+      "from": "opencode.jsonc",
+      "to": "mai.jsonc"
+    },
+    {
+      "type": "literal",
+      "from": "opencode.json",
+      "to": "mai.json"
+    },
+    {
+      "type": "literal",
+      "from": ".opencode",
+      "to": ".mai"
+    },
+    {
+      "type": "literal",
+      "from": "opencode2",
+      "to": "mai2"
+    },
+    {
+      "type": "literal",
+      "from": "opencode-",
+      "to": "mai-"
+    },
+    {
+      "type": "literal",
+      "from": "-opencode",
+      "to": "-mai"
+    },
+    {
+      "type": "literal",
+      "from": "opencode_",
+      "to": "mai_"
+    },
+    {
+      "type": "literal",
+      "from": "_opencode",
+      "to": "_mai"
+    },
+    {
+      "type": "literal",
+      "from": "X-OpenCode-",
+      "to": "X-Mai-",
+      "note": "En-têtes HTTP HTTP personnalisés"
+    },
+    {
+      "type": "literal",
+      "from": "OpenCode",
+      "to": "MaiCode"
+    },
+    {
+      "type": "literal",
+      "from": "OPENCODE",
+      "to": "MAI_CODE"
+    },
+    {
+      "type": "regex",
+      "from": "opencode",
+      "to": "mai",
+      "flags": "gi"
+    }
+  ]
+}

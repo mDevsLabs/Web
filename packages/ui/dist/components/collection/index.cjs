@@ -27,17 +27,3 @@ __reExport(collection_exports, require("./collection-timeline.cjs"), module.expo
 __reExport(collection_exports, require("./collection-stats.cjs"), module.exports);
 __reExport(collection_exports, require("./collection-empty-state.cjs"), module.exports);
 __reExport(collection_exports, require("./collection-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./collection-overview.cjs"),
-  ...require("./collection-card.cjs"),
-  ...require("./collection-list.cjs"),
-  ...require("./collection-table.cjs"),
-  ...require("./collection-form.cjs"),
-  ...require("./collection-filters.cjs"),
-  ...require("./collection-timeline.cjs"),
-  ...require("./collection-stats.cjs"),
-  ...require("./collection-empty-state.cjs"),
-  ...require("./collection-settings.cjs")
-});

@@ -123,7 +123,7 @@ export const TagInput: React.FC<TagInputProps> = ({
         )}
         <input
           aria-describedby={id ? `${id}-hint` : undefined}
-          className="flex-1 min-w-[8rem] bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none disabled:cursor-not-allowed"
+          className="flex-1 min-w-[8rem] bg-transparent text-sm text-white placeholder-zinc-500 rounded-md focus-visible:ring-2 focus-visible:ring-zinc-400/60 disabled:cursor-not-allowed"
           disabled={disabled || isFull}
           id={id}
           maxLength={maxLength}

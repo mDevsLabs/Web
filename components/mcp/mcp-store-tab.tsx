@@ -1,7 +1,14 @@
-import { Loader2Icon, PlusIcon, StoreIcon, ZapIcon } from "@mdevs/icons";
+import {
+  Loader2Icon,
+  LockIcon,
+  PlusIcon,
+  StoreIcon,
+  ZapIcon,
+} from "@mdevs/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { McpServerDto } from "@/lib/mcp/dto";
+import { getMcpTemplateAvailability } from "@/lib/mcp-templates/transport-status";
 import { matchesQuery, sortByRelevance } from "@/lib/tools/search";
 import { cn } from "@/lib/utils";
 import type { McpTemplateRow, STORE_CONNECTORS } from "./mcp-types";
@@ -66,6 +73,7 @@ export function McpStoreTab({
             (s) => (s.templateId ?? null) === tpl.id || s.name === tpl.name
           );
           const isBusy = installingConnector === tpl.name;
+          const availability = getMcpTemplateAvailability(tpl);
           return (
             <div
               className={cn(
@@ -115,11 +123,24 @@ export function McpStoreTab({
               </div>
               <div className="flex items-center gap-1.5 flex-wrap mb-3">
                 <Badge
-                  className="text-[10px] uppercase font-semibold px-2 py-0.5"
+                  className="text-[10px] font-semibold px-2 py-0.5"
                   variant="outline"
                 >
-                  {tpl.transport}
+                  {availability.transportLabel}
                 </Badge>
+                {!availability.supported && (
+                  <Badge
+                    className={cn(
+                      "text-[10px] px-2 py-0.5",
+                      availability.badgeTone === "destructive"
+                        ? "border-destructive/30 bg-destructive/10 text-destructive"
+                        : "border-warning/30 bg-warning/10 text-warning"
+                    )}
+                    variant="outline"
+                  >
+                    {availability.badgeLabel}
+                  </Badge>
+                )}
                 {tpl.authType !== "none" && (
                   <Badge
                     className="text-[10px] px-2 py-0.5"
@@ -132,14 +153,27 @@ export function McpStoreTab({
                   {tpl.minTier.toUpperCase()}
                 </Badge>
               </div>
+              {!installed && availability.reason ? (
+                <p className="mb-2 text-[11px] text-warning" role="status">
+                  {availability.reason}
+                </p>
+              ) : null}
               <div className="mt-auto">
                 <Button
                   className={cn(
                     "w-full gap-2 text-xs font-medium",
                     installed?.isEnabled && "border-success/40 text-success"
                   )}
-                  disabled={Boolean(installingConnector)}
+                  disabled={
+                    Boolean(installingConnector) ||
+                    (!installed && !availability.supported)
+                  }
                   onClick={() => handleStoreConnector(connector, installed)}
+                  title={
+                    !installed && availability.reason
+                      ? availability.reason
+                      : undefined
+                  }
                   variant={installed?.isEnabled ? "outline" : "default"}
                 >
                   {isBusy ? (
@@ -156,10 +190,15 @@ export function McpStoreTab({
                       <ZapIcon className="size-3.5" />
                       {installed.isEnabled ? "Désactiver" : "Activer"}
                     </>
-                  ) : (
+                  ) : availability.supported ? (
                     <>
                       <PlusIcon className="size-3.5" />
                       Connecter en 1 clic
+                    </>
+                  ) : (
+                    <>
+                      <LockIcon className="size-3.5" />
+                      {availability.badgeLabel}
                     </>
                   )}
                 </Button>

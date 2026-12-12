@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -28,7 +27,3 @@ var import_utils = require("../internal/utils.cjs");
 function Separator({ orientation = "horizontal", decorative = true, className, ...props }) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { ...props, role: decorative ? "none" : "separator", "aria-orientation": decorative ? void 0 : orientation, className: (0, import_utils.cx)("md-separator", className), "data-orientation": orientation });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Separator
-});

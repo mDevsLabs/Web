@@ -142,12 +142,16 @@ export function ImageRenameModal({
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-xs font-medium text-muted-foreground">
+          <label
+            className="text-xs font-medium text-muted-foreground"
+            htmlFor="image-rename-input"
+          >
             Titre personnalisé
           </label>
           <input
             autoFocus
-            className="w-full rounded-xl border border-border bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+            className="w-full rounded-xl border border-border bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            id="image-rename-input"
             onChange={(e) => onTitleChange(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") {

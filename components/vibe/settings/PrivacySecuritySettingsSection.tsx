@@ -6,8 +6,28 @@
  */
 
 import { ShieldIcon as Shield } from "@mdevs/icons";
+import Link from "next/link";
 import type React from "react";
+import useSWR from "swr";
 import { TRANSLATION_LANGUAGES } from "@/lib/vibe/services/api";
+
+type TotpStatus = {
+  enrolled: boolean;
+  vaultConfigured: boolean;
+  verified: boolean;
+};
+
+const fetchTotpStatus = async (url: string): Promise<TotpStatus | null> => {
+  try {
+    const res = await fetch(url, { credentials: "same-origin" });
+    if (!res.ok) {
+      return null;
+    }
+    return (await res.json()) as TotpStatus;
+  } catch {
+    return null;
+  }
+};
 
 export interface PrivacySecuritySettingsSectionProps {
   allowDms: "everyone" | "following" | "nobody";
@@ -42,6 +62,24 @@ export const PrivacySecuritySettingsSection: React.FC<
   hideVerifiedBadge,
   setHideVerifiedBadge,
 }) => {
+  const { data: totpStatus } = useSWR<TotpStatus | null>(
+    "/api/auth/totp/status",
+    fetchTotpStatus,
+    { revalidateOnFocus: false }
+  );
+
+  const totpLabel = totpStatus?.verified
+    ? "ACTIF"
+    : totpStatus?.enrolled
+      ? "EN ATTENTE"
+      : "DÉSACTIVÉ";
+
+  const totpDescription = totpStatus?.verified
+    ? "La double authentification TOTP est activée sur votre compte mAI."
+    : totpStatus?.vaultConfigured === false
+      ? "La 2FA TOTP est indisponible tant que le coffre de secrets n'est pas configuré."
+      : "La 2FA TOTP n'est pas encore activée. Vous pouvez la configurer dans les réglages Sécurité mAI.";
+
   return (
     <div className="p-5 sm:p-6 rounded-3xl bg-zinc-950 border border-zinc-800 space-y-4">
       <div className="flex items-center gap-2 text-white font-bold text-sm">
@@ -50,7 +88,7 @@ export const PrivacySecuritySettingsSection: React.FC<
       </div>
 
       <div className="space-y-4 text-xs">
-        {/* 2FA — Actif et obligatoire */}
+        {/* 2FA TOTP — état réel issu du serveur hôte */}
         <div className="flex items-center gap-3 p-3 rounded-2xl bg-zinc-900 border border-zinc-800">
           <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
             <Shield className="w-4 h-4 text-white" />
@@ -58,14 +96,26 @@ export const PrivacySecuritySettingsSection: React.FC<
           <div className="flex-1">
             <div className="flex items-center gap-2">
               <span className="font-semibold text-white text-xs">
-                Double authentification (2FA)
+                Double authentification (2FA TOTP)
               </span>
-              <span className="text-[10px] bg-white text-black px-2 py-0.5 rounded-full font-bold">
-                ACTIF
+              <span
+                className={
+                  totpStatus?.verified
+                    ? "text-[10px] bg-white text-black px-2 py-0.5 rounded-full font-bold"
+                    : "text-[10px] bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-full font-bold"
+                }
+              >
+                {totpLabel}
               </span>
             </div>
             <p className="text-zinc-500 text-[11px] mt-0.5">
-              La 2FA est activée sur votre compte et obligatoire sur Vibe.
+              {totpDescription}{" "}
+              <Link
+                className="text-zinc-300 underline underline-offset-2 hover:text-white"
+                href="/settings?tab=profile#profile-totp"
+              >
+                Gérer
+              </Link>
             </p>
           </div>
         </div>
@@ -75,7 +125,7 @@ export const PrivacySecuritySettingsSection: React.FC<
             Qui peut vous envoyer des messages privés (DM)
           </label>
           <select
-            className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-zinc-500"
+            className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
             onChange={(e) => setAllowDms(e.target.value as any)}
             value={allowDms}
           >
@@ -108,7 +158,7 @@ export const PrivacySecuritySettingsSection: React.FC<
               Langue de la traduction automatique
             </label>
             <select
-              className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-zinc-500"
+              className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
               onChange={(e) => setDmTranslateLang(e.target.value)}
               value={dmTranslateLang}
             >
@@ -126,7 +176,7 @@ export const PrivacySecuritySettingsSection: React.FC<
             Qui peut vous mentionner (@pseudo)
           </label>
           <select
-            className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-zinc-500"
+            className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
             onChange={(e) => setAllowMentions(e.target.value as any)}
             value={allowMentions}
           >

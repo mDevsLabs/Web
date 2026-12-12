@@ -184,7 +184,7 @@ const PureChatItem = ({
             value={titleValue}
           />
           <button
-            className="p-1 text-emerald-500 hover:bg-background/80 rounded"
+            className="rounded p-1 text-success hover:bg-background/80"
             onClick={handleRename}
             title="Enregistrer"
             type="button"

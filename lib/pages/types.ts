@@ -13,6 +13,7 @@ export type PageSummary = {
   revision: number;
   title: string;
   updatedAt: string;
+  wordCount: number;
 };
 
 export type PageProposalView = {
@@ -48,6 +49,14 @@ export type PageUpdatedEvent = {
   content: string;
   revision: number;
   title: string;
+};
+
+export type PageShareView = {
+  createdAt: string;
+  enabled: boolean;
+  path: string;
+  revokedAt: string | null;
+  token: string;
 };
 
 export type PageRevisionView = {

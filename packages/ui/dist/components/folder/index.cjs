@@ -27,17 +27,3 @@ __reExport(folder_exports, require("./folder-timeline.cjs"), module.exports);
 __reExport(folder_exports, require("./folder-stats.cjs"), module.exports);
 __reExport(folder_exports, require("./folder-empty-state.cjs"), module.exports);
 __reExport(folder_exports, require("./folder-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./folder-overview.cjs"),
-  ...require("./folder-card.cjs"),
-  ...require("./folder-list.cjs"),
-  ...require("./folder-table.cjs"),
-  ...require("./folder-form.cjs"),
-  ...require("./folder-filters.cjs"),
-  ...require("./folder-timeline.cjs"),
-  ...require("./folder-stats.cjs"),
-  ...require("./folder-empty-state.cjs"),
-  ...require("./folder-settings.cjs")
-});

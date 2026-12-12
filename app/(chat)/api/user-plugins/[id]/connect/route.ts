@@ -5,13 +5,17 @@ import { isProductionEnvironment } from "@/lib/constants";
 import { isEncryptionConfigured } from "@/lib/mcp/encryption";
 import {
   callbackUriFor,
+  issueOauthNonce,
   newNonce,
+  OAuthRedirectConfigError,
   STATE_COOKIE_MAX_AGE_S,
   STATE_TTL_MS,
+  sealNonceCookie,
   sealState,
   stateCookieName,
 } from "@/lib/plugins/core/oauth-state";
 import { getUserPlugin } from "@/lib/plugins/core/user-plugin-store";
+import { origineConfiance } from "@/lib/security/origine-confiance";
 
 const PROVIDER_KEY = "userplugin";
 
@@ -19,6 +23,14 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  // Route GET déclenchant une mutation d'état (cookie nonce OAuth + redirection) :
+  // on exige `origineConfiance` pour bloquer le déclenchement cross-site / same-site.
+  if (!origineConfiance(request)) {
+    return errorResponse("access_denied", {
+      message: "Origine de la requête non autorisée.",
+      status: 403,
+    });
+  }
   const auth = await requireUser();
   if (!auth) {
     return errorResponse("auth_required", {
@@ -48,10 +60,22 @@ export async function GET(
         "Le coffre de secrets n'est pas configuré sur cette instance : MCP_ENCRYPTION_KEY doit être posée sur le serveur.",
     });
   }
-  const redirectUri = callbackUriFor({
-    protocol: request.headers.get("x-forwarded-proto"),
-    requestUrl: request.url,
-  });
+  // L'URI de retour ne dépend jamais du `Host` reçu : soit une origine
+  // configurée fait autorité, soit l'hôte est refusé (fail-closed).
+  let redirectUri: string | null;
+  try {
+    redirectUri = callbackUriFor({
+      protocol: request.headers.get("x-forwarded-proto"),
+      requestUrl: request.url,
+    });
+  } catch (error) {
+    if (error instanceof OAuthRedirectConfigError) {
+      return errorResponse("service_unavailable", {
+        message: error.message,
+      });
+    }
+    throw error;
+  }
   if (!redirectUri) {
     logError("GET /api/user-plugins/[id]/connect", new Error(request.url));
     return errorResponse("internal_error", {
@@ -59,6 +83,12 @@ export async function GET(
     });
   }
   const nonce = newNonce();
+  if (!(await issueOauthNonce(nonce))) {
+    return errorResponse("service_unavailable", {
+      message:
+        "Le magasin de states OAuth est indisponible. Réessayez la connexion dans quelques instants.",
+    });
+  }
   const state = sealState({
     i: plugin.id,
     n: nonce,
@@ -91,7 +121,12 @@ export async function GET(
     path: `${base}/api/user-plugins`,
     sameSite: "lax",
     secure: isProductionEnvironment,
-    value: nonce,
+    value: sealNonceCookie({
+      nonce,
+      pluginId: id,
+      provider: PROVIDER_KEY,
+      userId: auth.userId,
+    }),
   });
   return response;
 }

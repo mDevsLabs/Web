@@ -195,7 +195,7 @@ export function UsageTab() {
                 ? "bg-destructive"
                 : aiPercent > 75
                   ? "bg-warning"
-                  : "bg-gradient-to-r from-indigo-500 to-purple-600"
+                  : "bg-foreground"
             }`}
             style={{ width: `${aiPercent}%` }}
           />
@@ -216,7 +216,7 @@ export function UsageTab() {
       >
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="p-2 rounded-xl bg-purple-500/10 text-purple-500 ring-1 ring-purple-500/20 shrink-0">
+            <div className="p-2 rounded-xl bg-muted text-foreground ring-1 ring-border/60 shrink-0">
               <ImageIcon className="size-5" />
             </div>
             <div className="min-w-0">
@@ -247,7 +247,7 @@ export function UsageTab() {
                 ? "bg-destructive"
                 : imagesPercent > 75
                   ? "bg-warning"
-                  : "bg-gradient-to-r from-purple-500 to-pink-600"
+                  : "bg-foreground"
             }`}
             style={{ width: `${imagesPercent}%` }}
           />

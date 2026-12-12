@@ -98,7 +98,7 @@ export const ConversationList: React.FC<ConversationListProps> = ({
         <div className="relative">
           <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
-            className="vibe-chat-search-input w-full py-2 pl-9 pr-8 rounded-2xl text-xs focus:outline-none"
+            className="vibe-chat-search-input w-full py-2 pl-9 pr-8 rounded-2xl text-xs focus-visible:ring-2 focus-visible:ring-zinc-400/60"
             onChange={(e) => onSearchUsers(e.target.value)}
             placeholder="Rechercher un membre (@nom)..."
             type="text"

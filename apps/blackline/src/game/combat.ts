@@ -106,7 +106,7 @@ export function shoot(this:Game,a:Actor,dir:Vec3):void{
     let segHead=false;
     let segGround=false;
     let segNearest=maxRange;
-    let airHit:ReturnType<NonNullable<typeof ow>['aerialTraffic']['raycastHit']>=null;
+    let airHit:ReturnType<NonNullable<NonNullable<typeof ow>['aerialTraffic']>['raycastHit']>=null;
 
     for(let hop=0;hop<3;hop++){
       const traced=traceShot(segOrigin,shotDir,a,this.actors,this.world.map.props,remainingRange,0,dynProps,this.world.map.groundHeight);
@@ -148,7 +148,7 @@ export function shoot(this:Game,a:Actor,dir:Vec3):void{
       // Traversal balistique à travers l'habitacle d'un véhicule aux vitres déjà brisées
       if(!airHit&&!segHitActor&&segHitBox&&this.blackworld){
         const managed=this.blackworld.vehicles.findManagedByBox(segHitBox);
-        const traffic=managed?null:ow?.roadTraffic.findCarByBox(segHitBox)??null;
+        const traffic=managed?null:ow?.roadTraffic?.findCarByBox(segHitBox)??null;
         const parked=managed||traffic?null:ow?.findParkedCarByBox(segHitBox)??null;
         const pose=managed
           ?{x:managed.x,y:managed.y,z:managed.z,yaw:managed.yaw,variant:managed.variant}

@@ -517,7 +517,7 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
               <PenLine className="w-3.5 h-3.5 text-zinc-400 vibe-dark:text-zinc-500 shrink-0" />
               <input
                 autoFocus
-                className="flex-1 bg-transparent text-xs text-black vibe-dark:text-white placeholder-zinc-400 vibe-dark:placeholder-zinc-500 focus:outline-none"
+                className="flex-1 bg-transparent text-xs text-black vibe-dark:text-white placeholder-zinc-400 vibe-dark:placeholder-zinc-500 rounded-md focus-visible:ring-2 focus-visible:ring-zinc-400/60"
                 onChange={(e) => onChangeCustomPresetText(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
@@ -555,7 +555,7 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
           <div className="flex items-center gap-2 px-1 animate-fadeIn">
             <Clock className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
             <input
-              className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-100 vibe-dark:bg-zinc-900 border border-zinc-200 vibe-dark:border-zinc-800 text-xs text-black vibe-dark:text-white focus:outline-none"
+              className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-100 vibe-dark:bg-zinc-900 border border-zinc-200 vibe-dark:border-zinc-800 text-xs text-black vibe-dark:text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60"
               min={new Date(
                 Date.now() - new Date().getTimezoneOffset() * 60_000
               )
@@ -747,7 +747,7 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
               </div>
               <input
                 autoFocus
-                className="w-full mb-2 px-3 py-2 rounded-xl bg-zinc-100 vibe-dark:bg-zinc-900 border border-zinc-200 vibe-dark:border-zinc-800 text-xs text-black vibe-dark:text-white focus:outline-none"
+                className="w-full mb-2 px-3 py-2 rounded-xl bg-zinc-100 vibe-dark:bg-zinc-900 border border-zinc-200 vibe-dark:border-zinc-800 text-xs text-black vibe-dark:text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60"
                 onChange={(e) => onChangeBookPickerQuery(e.target.value)}
                 placeholder="Filtrer par contenu ou @auteur…"
                 type="text"

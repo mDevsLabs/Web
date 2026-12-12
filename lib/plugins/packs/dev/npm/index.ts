@@ -106,8 +106,9 @@ function npmGetPackage(deps: PluginToolDeps) {
 function npmSearch(deps: PluginToolDeps) {
   return tool({
     description: "Cherche des paquets npm par mot-clé.",
-    execute: async ({ maxResults, text }) => {
+    execute: async ({ maxResults, page, text }) => {
       const result = await npmCall(deps, "/-/v1/search", {
+        from: (page - 1) * maxResults,
         size: maxResults,
         text,
       });
@@ -125,13 +126,17 @@ function npmSearch(deps: PluginToolDeps) {
           };
         });
       return {
+        hasMore: packages.length >= maxResults,
+        nextPage: page + 1,
         packages,
+        page,
         source: sourceRef(`${BASE}/-/v1/search`, "Recherche npm"),
         total: packages.length,
       };
     },
     inputSchema: z.object({
       maxResults: z.number().int().min(1).max(10).default(5),
+      page: z.number().int().min(1).max(1000).default(1),
       text: z.string().trim().min(1).max(80),
     }),
   });

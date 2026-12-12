@@ -513,6 +513,10 @@
 }
 
 /* Focus ring harmonisé sur toute l'app (clavier & a11y) */
+.vibe-root :where(button, a, input:not(.vibe-chat-input):not(.no-ring), textarea:not(.no-ring), select, [tabindex]):focus:not(:focus-visible) {
+  outline: none;
+}
+
 .vibe-root :where(button, a, input:not(.vibe-chat-input):not(.no-ring), textarea:not(.no-ring), select, [tabindex]):focus-visible {
   outline: 2px solid color-mix(in srgb, var(--vibe-accent, #7c8cff) 70%, transparent);
   outline-offset: 2px;
@@ -736,7 +740,12 @@
   color: #71717a !important;
 }
 
-.vibe-root .rte-content:focus { outline: none; }
+.vibe-root .rte-content:focus:not(:focus-visible) { outline: none; }
+.vibe-root .rte-content:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--vibe-accent, #7c8cff) 70%, transparent);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
 
 .vibe-root .rte-content ul,
 .vibe-root .rich-content ul {

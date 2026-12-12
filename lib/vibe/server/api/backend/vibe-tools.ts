@@ -477,7 +477,9 @@ export const MAI_TOOLS_CATALOG: MAICatalogTool[] = [
     id: "readUrl",
     mention_tag: "@lire",
     name: "Lire une URL",
-    sensitive: false,
+    // Destination arbitraire fournie par le modèle : outil sensible, même si
+    // le transport sûr bloque désormais les adresses internes.
+    sensitive: true,
     slash_command: "/lire",
   },
   {

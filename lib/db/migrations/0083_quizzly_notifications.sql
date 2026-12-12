@@ -6,8 +6,10 @@ DO $$ BEGIN
     SELECT 1
     FROM pg_constraint c
     JOIN pg_class t ON t.oid = c.conrelid
+    JOIN pg_namespace n ON n.oid = t.relnamespace
     WHERE c.conname = 'Notification_type_check'
       AND t.relname = 'Notification'
+      AND n.nspname = current_schema()
   ) THEN
     ALTER TABLE "Notification" DROP CONSTRAINT "Notification_type_check";
   END IF;

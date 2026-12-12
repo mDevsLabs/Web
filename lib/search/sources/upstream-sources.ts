@@ -3,12 +3,13 @@ import "server-only";
 import { inArray } from "drizzle-orm";
 import { normalizeModelDisplayName } from "@/lib/ai/models";
 import { fetchUserModels } from "@/lib/ai/models.server";
-import { getDb } from "@/lib/db/queries";
+import * as queries from "@/lib/db/queries";
 import { getUserCloudFiles } from "@/lib/db/queries/storage";
 import { pluginInstallation } from "@/lib/db/schema";
 import { PLUGIN_MANIFEST_LIST } from "@/lib/plugins/core/catalog";
 import type { SearchHit } from "@/lib/search/types";
 import { getSearchIndex } from "@/lib/site/search-index";
+import { buildPrivateFileDownloadUrl } from "@/lib/storage/private-urls";
 import { vibeSql } from "@/lib/vibe/server/db";
 import { EMPTY, type SourceResolver } from "./helpers";
 import {
@@ -86,7 +87,13 @@ const modelSource: SourceResolver = {
 const pluginSource: SourceResolver = {
   key: "plugin",
   search: async (ctx, terms) => {
-    const database = getDb();
+    const hasDbUrl = Boolean(
+      process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+    );
+    const database =
+      hasDbUrl && typeof queries.getHttpDb === "function"
+        ? queries.getHttpDb()
+        : queries.getDb();
     const installed = await database
       .select({ pluginId: pluginInstallation.pluginId })
       .from(pluginInstallation)
@@ -158,7 +165,8 @@ const cloudFileSource: SourceResolver = {
       })
       .map((file) => ({
         external: true,
-        href: file.url,
+        // L'objet est privé : le résultat pointe vers le proxy authentifié.
+        href: buildPrivateFileDownloadUrl(String(file.id)),
         id: file.id,
         meta: file.mime_type,
         source: "file" as const,

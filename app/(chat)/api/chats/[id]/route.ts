@@ -51,7 +51,6 @@ const buildPatchSchema = (tier?: string | null) =>
   z.object({
     customInstructions: buildNullableCustomInstructionsSchema(tier),
     isArchived: z.boolean().optional(),
-    modeId: z.string().max(20).nullable().optional(),
     pinned: z.boolean().optional(),
     projectId: z.string().uuid().nullable().optional(),
     tags: z.array(z.string().min(1).max(30)).max(10).optional(),
@@ -101,11 +100,23 @@ export async function GET(
     });
   }
 
+  // Projection EXPLICITE : un `{ ...chat }` renvoyait instructions
+  // personnalisées, température, métadonnées internes et tout champ ajouté plus
+  // tard au schéma, sans revue. Seuls les champs utiles au client sortent.
   return Response.json({
-    ...chat,
+    createdAt: chat.createdAt,
+    id: chat.id,
+    isArchived: chat.isArchived,
     isOwner: lockState.isOwner,
     isSecure: lockState.isSecure,
+    lastMessageAt: chat.lastMessageAt,
     locked: false,
+    pinned: chat.pinned,
+    projectId: chat.projectId,
+    tags: chat.tags,
+    title: chat.title,
+    userId: chat.userId,
+    visibility: chat.visibility,
   });
 }
 
@@ -123,7 +134,17 @@ export async function PATCH(
   if (!chat) {
     return new ChatbotError("not_found:database").toResponse();
   }
-  if (!chatOwnerMatches({ chatUserId: chat.userId, userId })) {
+  // Même juge que GET et DELETE : sans email ni username, une conversation
+  // héritée restait inaccessible en écriture alors qu'elle est lisible et
+  // supprimable, et l'écart entre les trois verbes n'était pas documenté.
+  if (
+    !chatOwnerMatches({
+      chatUserId: chat.userId,
+      email: user.email,
+      userId,
+      username: (user as { username?: string | null }).username ?? null,
+    })
+  ) {
     return new ChatbotError("forbidden:chat").toResponse();
   }
 
@@ -187,14 +208,12 @@ export async function PATCH(
     }
     if (
       parsed.customInstructions !== undefined ||
-      parsed.modeId !== undefined ||
       parsed.temperatureOverride !== undefined
     ) {
       await updateChatCustomInstructionsById({
         chatId: id,
         customInstructions: parsed.customInstructions ?? undefined,
         email: user.email,
-        modeId: parsed.modeId ?? undefined,
         temperatureOverride: parsed.temperatureOverride ?? undefined,
         userId,
       });
@@ -236,15 +255,15 @@ export async function DELETE(
       return Response.json({ id, success: true }, { status: 200 });
     }
 
-    const isOwner =
-      chatOwnerMatches({
-        chatUserId: chat.userId,
-        email: user.email,
-        userId,
-        username: (user as { username?: string | null }).username ?? null,
-      }) ||
-      (user.email && chat.userId === user.email) ||
-      (user.id && chat.userId === user.id);
+    // Aucune clause hors helper : `chatOwnerMatches` porte seul le verrou
+    // CHAT_OWNER_LEGACY_MATCH. Une comparaison e-mail ajoutée ici rouvrirait
+    // la suppression d'une conversation héritée (BUG-H02).
+    const isOwner = chatOwnerMatches({
+      chatUserId: chat.userId,
+      email: user.email,
+      userId,
+      username: (user as { username?: string | null }).username ?? null,
+    });
 
     if (!isOwner) {
       return new ChatbotError("forbidden:chat").toResponse();

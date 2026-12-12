@@ -21,19 +21,19 @@ CREATE INDEX IF NOT EXISTS "UserMemory_agentId_idx" ON "UserMemory" USING btree 
 CREATE INDEX IF NOT EXISTS "UserMemory_projectId_idx" ON "UserMemory" USING btree ("projectId");
 
 --> statement-breakpoint
-DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Agent' AND column_name='memoryMode') THEN
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Agent' AND column_name='memoryMode') THEN
   ALTER TABLE "Agent" ADD COLUMN "memoryMode" varchar(10) DEFAULT 'global' NOT NULL;
 END IF; END $$;
 
 --> statement-breakpoint
-DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.table_constraints WHERE constraint_name='Agent_memoryMode_check' AND table_name='Agent') THEN
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.table_constraints WHERE table_schema = current_schema() AND constraint_name='Agent_memoryMode_check' AND table_name='Agent') THEN
   ALTER TABLE "Agent" ADD CONSTRAINT "Agent_memoryMode_check" CHECK ("memoryMode" IN ('global','custom'));
 END IF; END $$;
 
 --> statement-breakpoint
 DO $$ BEGIN
-  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name='users') THEN
-    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='users' AND column_name='ghost_memory_enabled') THEN
+  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name='users') THEN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='users' AND column_name='ghost_memory_enabled') THEN
       ALTER TABLE "users" ADD COLUMN "ghost_memory_enabled" boolean DEFAULT false NOT NULL;
     END IF;
   END IF;

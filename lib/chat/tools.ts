@@ -1,4 +1,5 @@
 import type { UIMessageStreamWriter } from "ai";
+import { searchArxiv } from "@/lib/ai/tools/arxiv-search";
 import { askUser } from "@/lib/ai/tools/ask-user";
 import { audioGenerate } from "@/lib/ai/tools/audio-generate";
 import { audioPodcast } from "@/lib/ai/tools/audio-podcast";
@@ -15,6 +16,7 @@ import { generateChart } from "@/lib/ai/tools/generate-chart";
 import { generateDiagram } from "@/lib/ai/tools/generate-diagram";
 import { getAccountUsage } from "@/lib/ai/tools/get-account-usage";
 import { getUsageStatsTool } from "@/lib/ai/tools/get-usage-stats";
+import { searchGithub } from "@/lib/ai/tools/github-search";
 import { imageGenerate } from "@/lib/ai/tools/image-generate";
 import { memory } from "@/lib/ai/tools/memory";
 import { note } from "@/lib/ai/tools/note";
@@ -236,6 +238,8 @@ export function createChatTools(
       }),
       qrCodeGenerator,
       readUrl,
+      searchArxiv,
+      searchGithub,
       requestSuggestions: requestSuggestions({
         dataStream,
         modelId: chatModel,

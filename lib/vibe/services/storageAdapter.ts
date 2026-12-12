@@ -5,6 +5,19 @@
  * ============================================================================
  */
 
+/**
+ * Purge des secrets d'authentification hérités du stockage de l'appareil.
+ *
+ * Vibe a longtemps persisté le JWT de session de l'hôte dans `localStorage`
+ * (`vibe_jwt_token`). Le cookie httpOnly est désormais la SEULE source
+ * d'identité ; toute valeur résiduelle est un jeton de 7 jours lisible par le
+ * moindre script de la page. Le retrait est idempotent et ne touche qu'à cette
+ * clé : les préférences d'interface restent en place.
+ */
+export function purgeLegacyAuthStorage(): void {
+  AppStorage.removeItem("vibe_jwt_token");
+}
+
 export class AppStorage {
   private static readonly memoryCache = new Map<string, string>();
 

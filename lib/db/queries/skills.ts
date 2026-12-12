@@ -1,11 +1,27 @@
 import "server-only";
-import { and, desc, eq } from "drizzle-orm";
+import { randomBytes } from "node:crypto";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { type Skill, skill, skillUsage, skillVersion } from "../schema";
 import { getDb, getHttpDb } from "./connection";
 
 // ==========================================
 // SKILLS QUERIES
 // ==========================================
+
+/**
+ * Jeton public d'un Skill partagé.
+ *
+ * `Math.random()` (xorshift128+) ne fournit qu'environ 41 bits observables et
+ * un lien public valide indéfiniment : il était énumérable. `randomBytes(16)`
+ * donne 128 bits cryptographiques, encodés en base64url (22 caractères, sans
+ * remplissage). Un `shareId` n'est pas une autorisation — la ligne doit aussi
+ * rester `isPublic` — mais il ne doit pas être devinable.
+ */
+export const SKILL_SHARE_ID_BYTES = 16;
+
+export function generateSkillShareId(): string {
+  return randomBytes(SKILL_SHARE_ID_BYTES).toString("base64url");
+}
 
 export async function getSkillsByUserId({ userId }: { userId: string }) {
   // Lecture HTTP isolée sans pool TCP persistant.
@@ -60,7 +76,7 @@ export async function getPublicSkillByShareId({
   shareId,
 }: {
   shareId: string;
-}) {
+}): Promise<Skill | null> {
   // Lecture HTTP isolée sans pool TCP persistant.
   const database = getHttpDb();
   const [result] = await database
@@ -107,9 +123,7 @@ export async function createSkill(data: {
       name: data.name,
       parameters: (data.parameters as any) ?? [],
       pinned: data.pinned ?? false,
-      shareId: data.isPublic
-        ? Math.random().toString(36).substring(2, 10)
-        : null,
+      shareId: data.isPublic ? generateSkillShareId() : null,
       tags: data.tags ?? [],
       templateId: (data.templateId as any) ?? null,
       tools: (data.tools as any) ?? [],
@@ -277,30 +291,28 @@ export async function trackSkillUsage({
   userId: string;
 }) {
   const database = await getDb();
-  const [existing] = await database
-    .select()
-    .from(skillUsage)
-    .where(and(eq(skillUsage.skillId, skillId), eq(skillUsage.userId, userId)));
-  if (existing) {
-    await database
-      .update(skillUsage)
-      .set({
-        invocationCount: (existing.invocationCount ?? 0) + 1,
-        lastInvokedAt: new Date(),
+  const now = new Date();
+  await database.transaction(async (tx) => {
+    await tx
+      .insert(skillUsage)
+      .values({
+        invocationCount: 1,
+        lastInvokedAt: now,
+        skillId,
+        userId,
       })
-      .where(eq(skillUsage.id, existing.id));
-  } else {
-    await database.insert(skillUsage).values({
-      invocationCount: 1,
-      lastInvokedAt: new Date(),
-      skillId,
-      userId,
-    });
-  }
-  await database
-    .update(skill)
-    .set({ lastUsedAt: new Date() })
-    .where(eq(skill.id, skillId));
+      .onConflictDoUpdate({
+        set: {
+          invocationCount: sql`COALESCE(${skillUsage.invocationCount}, 0) + 1`,
+          lastInvokedAt: now,
+        },
+        target: [skillUsage.skillId, skillUsage.userId],
+      });
+    await tx
+      .update(skill)
+      .set({ lastUsedAt: now })
+      .where(eq(skill.id, skillId));
+  });
 }
 
 export async function deleteSkill({
@@ -316,6 +328,30 @@ export async function deleteSkill({
     .where(and(eq(skill.id, id), eq(skill.userId, userId)))
     .returning();
   return deleted ?? null;
+}
+
+//
+// Rotation du lien public par l'auteur : un lien partagé ne doit jamais être
+// permanent. Sans cette action, le seul moyen de « révoquer » un partage était
+// de rendre le Skill privé — ce qui supprimait aussi tout le partage.
+//
+export async function regenerateSkillShareId({
+  id,
+  userId,
+}: {
+  id: string;
+  userId: string;
+}) {
+  const database = await getDb();
+  const [updated] = await database
+    .update(skill)
+    .set({
+      shareId: generateSkillShareId(),
+      updatedAt: new Date(),
+    })
+    .where(and(eq(skill.id, id), eq(skill.userId, userId)))
+    .returning();
+  return updated ?? null;
 }
 
 export async function togglePinSkill({

@@ -7,12 +7,11 @@
 import * as T from 'three';
 import type { Game } from '../game.ts';
 import { pressed } from '../keybindings.ts';
-import { clamp, damp } from '../math.ts';
+import { clamp, damp, dampAngle } from '../math.ts';
 import type { Vec3 } from '../types.ts';
 import { CHAIRLIFT_END, CHAIRLIFT_START } from './biome-layouts.ts';
 import { createSledBody, stepSledBody, type SledBody, type SledInput } from './sled-physics.ts';
 import { SLED_TRACKS, terrainHeightAt } from './terrain.ts';
-import { dampAngle } from './vehicle-controller.ts';
 
 interface ManagedSled {
   body: SledBody;

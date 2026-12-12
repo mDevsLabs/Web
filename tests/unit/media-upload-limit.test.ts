@@ -79,18 +79,29 @@ describe("Plafond d'upload des médias par forfait", () => {
     expect(handler).not.toContain("extractTierFromApiKey");
   });
 
-  it("refuse avant toute lecture du corps du fichier", () => {
-    // `await file.arrayBuffer()` matérialise le fichier en mémoire. Le refus de
-    // taille doit donc précéder cette lecture, sinon un fichier refusé coûte
-    // quand même son empreinte mémoire à l'isolate.
+  it("refuse avant toute matérialisation du corps en mémoire", () => {
+    // `c.req.parseBody()` et `file.arrayBuffer()` matérialisent tout le corps
+    // avant le contrôle de taille. Le handler doit donc lire le flux avec un
+    // plafond (`readRequestBodyWithCap`, qui vérifie Content-Length puis
+    // annule le flux au dépassement) AVANT de parser le multipart.
     const storage = source("storage.ts");
     const handler = storage.slice(
       storage.indexOf("const handleUploadFile"),
       storage.indexOf('app.post("/upload-file"')
     );
-    expect(handler.indexOf("file.size > maxFileBytes")).toBeLessThan(
-      handler.indexOf("file.arrayBuffer()")
+    expect(handler).toContain("readRequestBodyWithCap");
+    expect(handler).not.toContain("c.req.parseBody()");
+    expect(handler.indexOf("readRequestBodyWithCap")).toBeLessThan(
+      handler.indexOf("parseBoundedMultipart")
     );
+    // `file.arrayBuffer()` est acceptable APRÈS `parseBoundedMultipart` : le
+    // corps a déjà été lu avec plafond, le `File` provient de ces octets en
+    // mémoire. Il est interdit AVANT, car il matérialiserait le flux réseau.
+    const parseAt = handler.indexOf("parseBoundedMultipart");
+    const fileBytesAt = handler.indexOf("file.arrayBuffer()");
+    if (fileBytesAt !== -1) {
+      expect(parseAt).toBeLessThan(fileBytesAt);
+    }
   });
 
   it("laisse l'avatar et le Cloud hors du plafond par forfait", () => {

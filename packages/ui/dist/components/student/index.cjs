@@ -27,17 +27,3 @@ __reExport(student_exports, require("./student-timeline.cjs"), module.exports);
 __reExport(student_exports, require("./student-stats.cjs"), module.exports);
 __reExport(student_exports, require("./student-empty-state.cjs"), module.exports);
 __reExport(student_exports, require("./student-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./student-overview.cjs"),
-  ...require("./student-card.cjs"),
-  ...require("./student-list.cjs"),
-  ...require("./student-table.cjs"),
-  ...require("./student-form.cjs"),
-  ...require("./student-filters.cjs"),
-  ...require("./student-timeline.cjs"),
-  ...require("./student-stats.cjs"),
-  ...require("./student-empty-state.cjs"),
-  ...require("./student-settings.cjs")
-});

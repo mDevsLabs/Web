@@ -1,6 +1,7 @@
 // Contrat partagé par le terminal local et son preload ; aucun accès système ici.
 export type CliState = {
   maiInstalled: boolean;
+  bundledCli?: boolean;
   npmInstalled: boolean;
   nodeInstalled: boolean;
   running: boolean;

@@ -27,17 +27,3 @@ __reExport(medical_appointment_exports, require("./medical-appointment-timeline.
 __reExport(medical_appointment_exports, require("./medical-appointment-stats.cjs"), module.exports);
 __reExport(medical_appointment_exports, require("./medical-appointment-empty-state.cjs"), module.exports);
 __reExport(medical_appointment_exports, require("./medical-appointment-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./medical-appointment-overview.cjs"),
-  ...require("./medical-appointment-card.cjs"),
-  ...require("./medical-appointment-list.cjs"),
-  ...require("./medical-appointment-table.cjs"),
-  ...require("./medical-appointment-form.cjs"),
-  ...require("./medical-appointment-filters.cjs"),
-  ...require("./medical-appointment-timeline.cjs"),
-  ...require("./medical-appointment-stats.cjs"),
-  ...require("./medical-appointment-empty-state.cjs"),
-  ...require("./medical-appointment-settings.cjs")
-});

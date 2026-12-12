@@ -27,17 +27,3 @@ __reExport(deal_exports, require("./deal-timeline.cjs"), module.exports);
 __reExport(deal_exports, require("./deal-stats.cjs"), module.exports);
 __reExport(deal_exports, require("./deal-empty-state.cjs"), module.exports);
 __reExport(deal_exports, require("./deal-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./deal-overview.cjs"),
-  ...require("./deal-card.cjs"),
-  ...require("./deal-list.cjs"),
-  ...require("./deal-table.cjs"),
-  ...require("./deal-form.cjs"),
-  ...require("./deal-filters.cjs"),
-  ...require("./deal-timeline.cjs"),
-  ...require("./deal-stats.cjs"),
-  ...require("./deal-empty-state.cjs"),
-  ...require("./deal-settings.cjs")
-});

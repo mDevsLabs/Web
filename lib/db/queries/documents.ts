@@ -1,6 +1,7 @@
 import "server-only";
-import { and, asc, desc, eq, gt } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray } from "drizzle-orm";
 import type { ArtifactKind } from "@/lib/artifacts/kinds";
+import { readIdentityCandidates } from "@/lib/auth/identity-scope";
 import { ChatbotError } from "@/lib/errors";
 import {
   type DocumentProposal,
@@ -10,6 +11,22 @@ import {
   suggestion,
 } from "../schema";
 import { dbReady } from "./connection";
+
+function documentOwnerFilter(userId: string, email?: string | null) {
+  const candidates = readIdentityCandidates({ email, userId });
+  if (candidates.length <= 1) {
+    return eq(document.userId, candidates[0] ?? userId);
+  }
+  return inArray(document.userId, candidates);
+}
+
+function suggestionOwnerFilter(userId: string, email?: string | null) {
+  const candidates = readIdentityCandidates({ email, userId });
+  if (candidates.length <= 1) {
+    return eq(suggestion.userId, candidates[0] ?? userId);
+  }
+  return inArray(suggestion.userId, candidates);
+}
 
 export async function saveDocument({
   id,
@@ -38,16 +55,21 @@ export async function saveDocument({
 export async function updateDocumentContent({
   id,
   content,
+  userId,
+  email,
 }: {
   id: string;
   content: string;
+  userId: string;
+  email?: string | null;
 }) {
   try {
     const db = await dbReady();
+    const ownerFilter = documentOwnerFilter(userId, email);
     const docs = await db
       .select()
       .from(document)
-      .where(eq(document.id, id))
+      .where(and(eq(document.id, id), ownerFilter))
       .orderBy(desc(document.createdAt))
       .limit(1);
 
@@ -59,7 +81,13 @@ export async function updateDocumentContent({
     return await db
       .update(document)
       .set({ content })
-      .where(and(eq(document.id, id), eq(document.createdAt, latest.createdAt)))
+      .where(
+        and(
+          eq(document.id, id),
+          eq(document.createdAt, latest.createdAt),
+          ownerFilter
+        )
+      )
       .returning();
   } catch (error) {
     if (error instanceof ChatbotError) {
@@ -69,27 +97,44 @@ export async function updateDocumentContent({
   }
 }
 
-export async function getDocumentsById({ id }: { id: string }) {
+export async function getDocumentsById({
+  id,
+  userId,
+  email,
+}: {
+  id: string;
+  userId: string;
+  email?: string | null;
+}) {
   try {
     const db = await dbReady();
     return await db
       .select()
       .from(document)
-      .where(eq(document.id, id))
+      .where(and(eq(document.id, id), documentOwnerFilter(userId, email)))
       .orderBy(asc(document.createdAt));
   } catch (error) {
     throw new ChatbotError("bad_request:database", { cause: error });
   }
 }
 
-export async function getDocumentById({ id }: { id: string }) {
+export async function getDocumentById({
+  id,
+  userId,
+  email,
+}: {
+  id: string;
+  userId: string;
+  email?: string | null;
+}) {
   try {
     const db = await dbReady();
     const [selectedDocument] = await db
       .select()
       .from(document)
-      .where(eq(document.id, id))
-      .orderBy(desc(document.createdAt));
+      .where(and(eq(document.id, id), documentOwnerFilter(userId, email)))
+      .orderBy(desc(document.createdAt))
+      .limit(1);
     return selectedDocument;
   } catch (error) {
     throw new ChatbotError("bad_request:database", { cause: error });
@@ -138,28 +183,47 @@ export async function getDocumentsByProject({
   }
 }
 
+/**
+ * Supprime les versions d'un document postérieures à `timestamp`.
+ *
+ * `userId` est OBLIGATOIRE : la condition de propriété est répétée dans le
+ * `WHERE` (défense en profondeur). Le contrôle de la route ne suffit pas — une
+ * erreur d'ordre des conditions, ou un futur appelant, laisserait supprimer le
+ * document d'un autre compte.
+ */
 export async function deleteDocumentsByIdAfterTimestamp({
   id,
   timestamp,
+  userId,
+  email,
 }: {
   id: string;
   timestamp: Date;
+  userId: string;
+  email?: string | null;
 }) {
   try {
     const db = await dbReady();
-    await db
-      .delete(suggestion)
-      .where(
-        and(
-          eq(suggestion.documentId, id),
-          gt(suggestion.documentCreatedAt, timestamp)
-        )
-      );
+    const docOwner = documentOwnerFilter(userId, email);
+    const sugOwner = suggestionOwnerFilter(userId, email);
+    return await db.transaction(async (tx) => {
+      await tx
+        .delete(suggestion)
+        .where(
+          and(
+            eq(suggestion.documentId, id),
+            gt(suggestion.documentCreatedAt, timestamp),
+            sugOwner
+          )
+        );
 
-    return await db
-      .delete(document)
-      .where(and(eq(document.id, id), gt(document.createdAt, timestamp)))
-      .returning();
+      return await tx
+        .delete(document)
+        .where(
+          and(eq(document.id, id), gt(document.createdAt, timestamp), docOwner)
+        )
+        .returning();
+    });
   } catch (error) {
     throw new ChatbotError("bad_request:database", { cause: error });
   }
@@ -180,15 +244,25 @@ export async function saveSuggestions({
 
 export async function getSuggestionsByDocumentId({
   documentId,
+  userId,
+  email,
 }: {
   documentId: string;
+  userId: string;
+  email?: string | null;
 }) {
   try {
     const db = await dbReady();
     return await db
       .select()
       .from(suggestion)
-      .where(eq(suggestion.documentId, documentId));
+      .where(
+        and(
+          eq(suggestion.documentId, documentId),
+          suggestionOwnerFilter(userId, email)
+        )
+      )
+      .orderBy(asc(suggestion.createdAt), asc(suggestion.id));
   } catch (error) {
     throw new ChatbotError("bad_request:database", { cause: error });
   }
@@ -231,15 +305,19 @@ export async function saveDocumentProposal({
 
 export async function getDocumentProposalById({
   id,
+  userId,
 }: {
   id: string;
+  userId: string;
 }): Promise<DocumentProposal | null> {
   try {
     const db = await dbReady();
     const [row] = await db
       .select()
       .from(documentProposal)
-      .where(eq(documentProposal.id, id))
+      .where(
+        and(eq(documentProposal.id, id), eq(documentProposal.userId, userId))
+      )
       .limit(1);
     return row ?? null;
   } catch (error) {
@@ -275,16 +353,20 @@ export async function getPendingProposalsByDocumentId({
 export async function resolveDocumentProposal({
   id,
   status,
+  userId,
 }: {
   id: string;
   status: "accepted" | "rejected" | "stale";
+  userId: string;
 }): Promise<DocumentProposal | null> {
   try {
     const db = await dbReady();
     const rows = await db
       .update(documentProposal)
       .set({ resolvedAt: new Date(), status })
-      .where(eq(documentProposal.id, id))
+      .where(
+        and(eq(documentProposal.id, id), eq(documentProposal.userId, userId))
+      )
       .returning();
     return rows[0] ?? null;
   } catch (error) {

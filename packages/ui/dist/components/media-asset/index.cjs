@@ -27,17 +27,3 @@ __reExport(media_asset_exports, require("./media-asset-timeline.cjs"), module.ex
 __reExport(media_asset_exports, require("./media-asset-stats.cjs"), module.exports);
 __reExport(media_asset_exports, require("./media-asset-empty-state.cjs"), module.exports);
 __reExport(media_asset_exports, require("./media-asset-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./media-asset-overview.cjs"),
-  ...require("./media-asset-card.cjs"),
-  ...require("./media-asset-list.cjs"),
-  ...require("./media-asset-table.cjs"),
-  ...require("./media-asset-form.cjs"),
-  ...require("./media-asset-filters.cjs"),
-  ...require("./media-asset-timeline.cjs"),
-  ...require("./media-asset-stats.cjs"),
-  ...require("./media-asset-empty-state.cjs"),
-  ...require("./media-asset-settings.cjs")
-});

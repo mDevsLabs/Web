@@ -49,6 +49,12 @@ export type SafeFetchBufferSuccess = {
 };
 
 export type SafeFetchOptions = {
+  /**
+   * Protocoles autorisés, comparés à l'URL de CHAQUE saut. Par défaut http et
+   * https ; un appelant qui exige HTTPS (`["https:"]`) refuse donc aussi une
+   * redirection vers `http:`.
+   */
+  allowedProtocols?: readonly string[];
   /** Délai maximal, connexion et lecture du corps incluses. */
   allowedContentTypes?: Array<string | RegExp>;
   headers?: Record<string, string>;
@@ -119,13 +125,83 @@ function withoutSensitiveHeaders(
  * et le contenu déjà lu est renvoyé avec `truncated: true` : on ne laisse
  * jamais la réponse entière s'accumuler en mémoire.
  */
+function raceAbort<T>(
+  promise: Promise<T>,
+  signal?: AbortSignal,
+  onAbort?: () => void
+): Promise<T> {
+  if (!signal) {
+    return promise;
+  }
+  if (signal.aborted) {
+    onAbort?.();
+    const reason = signal.reason;
+    return Promise.reject(
+      reason instanceof Error
+        ? reason
+        : new Error("Requête interrompue (délai global dépassé).")
+    );
+  }
+  return new Promise<T>((resolve, reject) => {
+    const cleanup = () => {
+      signal.removeEventListener("abort", handleAbort);
+    };
+    const handleAbort = () => {
+      cleanup();
+      onAbort?.();
+      const reason = signal.reason;
+      reject(
+        reason instanceof Error
+          ? reason
+          : new Error("Requête interrompue (délai global dépassé).")
+      );
+    };
+    signal.addEventListener("abort", handleAbort, { once: true });
+    promise.then(
+      (value) => {
+        cleanup();
+        resolve(value);
+      },
+      (err) => {
+        cleanup();
+        reject(err);
+      }
+    );
+  });
+}
+
 export async function readStreamCapped(
   stream: AsyncIterable<unknown> & { destroy?: (error?: Error) => void },
-  maxBytes: number
+  maxBytes: number,
+  signal?: AbortSignal
 ): Promise<{ buffer: Buffer; bytes: number; truncated: boolean }> {
   const chunks: Buffer[] = [];
   let total = 0;
-  for await (const chunk of stream) {
+  const iterator = stream[Symbol.asyncIterator]();
+  const abortDestroy = () => {
+    const reason = signal?.reason;
+    stream.destroy?.(
+      reason instanceof Error
+        ? reason
+        : new Error("Requête interrompue (délai global dépassé).")
+    );
+    void iterator.return?.().catch(() => undefined);
+  };
+
+  if (signal?.aborted) {
+    abortDestroy();
+    const reason = signal.reason;
+    throw reason instanceof Error
+      ? reason
+      : new Error("Requête interrompue (délai global dépassé).");
+  }
+
+  for (;;) {
+    const step = await raceAbort(iterator.next(), signal, abortDestroy);
+    if (step.done) {
+      break;
+    }
+    const chunk = step.value;
     const buf = Buffer.isBuffer(chunk)
       ? chunk
       : Buffer.from(chunk as ArrayBufferLike);
@@ -136,6 +212,7 @@ export async function readStreamCapped(
       }
       total = maxBytes;
       stream.destroy?.();
+      void iterator.return?.().catch(() => undefined);
       return { buffer: Buffer.concat(chunks), bytes: total, truncated: true };
     }
     chunks.push(buf);
@@ -234,6 +311,20 @@ function requestOnce(params: {
 }): Promise<SingleResponse> {
   return new Promise((resolve, reject) => {
     const isHttps = params.url.protocol === "https:";
+    let settled = false;
+    const finishResolve = (val: SingleResponse) => {
+      if (settled) return;
+      settled = true;
+      params.signal?.removeEventListener("abort", onAbort);
+      resolve(val);
+    };
+    const finishReject = (err: unknown) => {
+      if (settled) return;
+      settled = true;
+      params.signal?.removeEventListener("abort", onAbort);
+      reject(err);
+    };
+
     const request = (isHttps ? httpsRequest : httpRequest)(
       {
         headers: params.headers,
@@ -245,7 +336,7 @@ function requestOnce(params: {
         signal: params.signal,
       },
       (response) => {
-        resolve({
+        finishResolve({
           headers: response.headers,
           status: response.statusCode ?? 0,
           stream: response,
@@ -253,10 +344,26 @@ function requestOnce(params: {
       }
     );
 
+    const onAbort = () => {
+      const reason = params.signal?.reason;
+      const err =
+        reason instanceof Error
+          ? reason
+          : new Error(`Délai global dépassé (${params.timeoutMs} ms).`);
+      request.destroy(err);
+      finishReject(err);
+    };
+
+    if (params.signal?.aborted) {
+      onAbort();
+      return;
+    }
+    params.signal?.addEventListener("abort", onAbort, { once: true });
+
     request.setTimeout(params.timeoutMs, () => {
       request.destroy(new Error(`Délai dépassé (${params.timeoutMs} ms).`));
     });
-    request.on("error", reject);
+    request.on("error", finishReject);
     request.end(params.body);
   });
 }
@@ -297,117 +404,177 @@ async function fetchCapped(
     ...options.headers,
   };
 
+  const globalController = new AbortController();
+  const globalTimer = setTimeout(() => {
+    globalController.abort(
+      new Error(`Délai global dépassé (${timeoutMs} ms).`)
+    );
+  }, timeoutMs);
+  const effectiveSignal = options.signal
+    ? AbortSignal.any([options.signal, globalController.signal])
+    : globalController.signal;
+
   let currentUrl = target;
-  for (let hop = 0; hop <= maxRedirects; hop += 1) {
-    const resolved = await validateAndResolveUrl(currentUrl, {
-      resolver: options.resolver,
-    });
-    if (resolved.error !== undefined) {
-      return { failure: { error: resolved.error, ok: false } };
-    }
-    const { addresses, url } = resolved.host;
-
-    let response: SingleResponse;
-    try {
-      response = await requestOnce({
-        addresses,
-        body: options.body,
-        // Le jeton n'est envoyé que si l'origine de CE saut est autorisée.
-        headers: headersForHop(
-          headers,
-          url.toString(),
-          options.tokenOriginAllowlist,
-          options.sensitiveHeaders
-        ),
-        method: options.method,
-        signal: options.signal,
-        timeoutMs,
-        url,
+  let originInitial: string | null = null;
+  try {
+    for (let hop = 0; hop <= maxRedirects; hop += 1) {
+      const resolved = await validateAndResolveUrl(currentUrl, {
+        resolver: options.resolver,
       });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "inconnue";
-      return {
-        failure: { error: `Requête impossible : ${message}.`, ok: false },
-      };
-    }
+      if (resolved.error !== undefined) {
+        return { failure: { error: resolved.error, ok: false } };
+      }
+      const { addresses, url } = resolved.host;
 
-    if (response.status >= 300 && response.status < 400) {
-      const location = response.headers.location;
-      response.stream.destroy?.();
-      if (!location) {
+      // La résolution DNS de `validateAndResolveUrl` autorise http et https ;
+      // un appelant peut resserrer ce périmètre (photo de profil : HTTPS seul).
+      if (
+        options.allowedProtocols !== undefined &&
+        !options.allowedProtocols.includes(url.protocol)
+      ) {
         return {
           failure: {
-            error: "Redirection sans destination fournie.",
+            error: `Protocole non autorisé (${url.protocol}).`,
+            ok: false,
+          },
+        };
+      }
+
+      // Un corps POST ne suit JAMAIS une redirection vers une autre origine :
+      // rejouer la requête transmettrait le contenu (jetons MCP inclus) au
+      // serveur de destination choisi par un `Location:` tiers. Les en-têtes
+      // sensibles sont, eux, déjà retirés par `headersForHop`.
+      if (hop > 0 && options.method === "POST" && options.body !== undefined) {
+        if (originInitial !== null && originInitial !== url.origin) {
+          return {
+            failure: {
+              error: "Redirection interorigine avec un corps POST refusée.",
+              ok: false,
+              status: 302,
+            },
+          };
+        }
+      }
+      originInitial ??= url.origin;
+
+      let response: SingleResponse;
+      try {
+        response = await requestOnce({
+          addresses,
+          body: options.body,
+          // Le jeton n'est envoyé que si l'origine de CE saut est autorisée.
+          headers: headersForHop(
+            headers,
+            url.toString(),
+            options.tokenOriginAllowlist,
+            options.sensitiveHeaders
+          ),
+          method: options.method,
+          signal: effectiveSignal,
+          timeoutMs,
+          url,
+        });
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "inconnue";
+        return {
+          failure: { error: `Requête impossible : ${message}.`, ok: false },
+        };
+      }
+
+      if (response.status >= 300 && response.status < 400) {
+        const location = response.headers.location;
+        response.stream.destroy?.();
+        if (!location) {
+          return {
+            failure: {
+              error: "Redirection sans destination fournie.",
+              ok: false,
+              status: response.status,
+            },
+          };
+        }
+        const next = resolveRedirectTarget(location, url.toString());
+        if (!next) {
+          return {
+            failure: {
+              error: "Redirection vers un protocole non autorisé.",
+              ok: false,
+              status: response.status,
+            },
+          };
+        }
+        if (hop === maxRedirects) {
+          return {
+            failure: {
+              error: `Trop de redirections (max ${maxRedirects}).`,
+              ok: false,
+              status: response.status,
+            },
+          };
+        }
+        currentUrl = next.toString();
+        continue; // Chaque saut est revalidé : c'est tout l'intérêt.
+      }
+
+      if (response.status < 200 || response.status >= 300) {
+        response.stream.destroy?.();
+        return {
+          failure: {
+            error: `HTTP ${response.status}`,
             ok: false,
             status: response.status,
           },
         };
       }
-      const next = resolveRedirectTarget(location, url.toString());
-      if (!next) {
+
+      const contentType = String(response.headers["content-type"] ?? "");
+      if (!contentTypeAllowed(contentType, options.allowedContentTypes)) {
+        response.stream.destroy?.();
         return {
           failure: {
-            error: "Redirection vers un protocole non autorisé.",
+            error: `Type de contenu refusé (${contentType || "inconnu"}).`,
             ok: false,
             status: response.status,
           },
         };
       }
-      if (hop === maxRedirects) {
+
+      let body: { buffer: Buffer; bytes: number; truncated: boolean };
+      try {
+        body = await readStreamCapped(
+          response.stream,
+          maxBytes,
+          effectiveSignal
+        );
+      } catch (error) {
+        response.stream.destroy?.();
+        const message = error instanceof Error ? error.message : "inconnue";
         return {
-          failure: {
-            error: `Trop de redirections (max ${maxRedirects}).`,
-            ok: false,
-            status: response.status,
-          },
+          failure: { error: `Requête interrompue : ${message}.`, ok: false },
         };
       }
-      currentUrl = next.toString();
-      continue; // Chaque saut est revalidé : c'est tout l'intérêt.
-    }
 
-    if (response.status < 200 || response.status >= 300) {
-      response.stream.destroy?.();
-      return {
-        failure: {
-          error: `HTTP ${response.status}`,
-          ok: false,
-          status: response.status,
-        },
+      const success: SafeFetchSuccess = {
+        bytes: body.bytes,
+        contentType,
+        finalUrl: url.toString(),
+        ok: true,
+        status: response.status,
+        text: body.buffer.toString("utf8"),
+        truncated: body.truncated,
       };
+      return { buffer: body.buffer, response: success };
     }
 
-    const contentType = String(response.headers["content-type"] ?? "");
-    if (!contentTypeAllowed(contentType, options.allowedContentTypes)) {
-      response.stream.destroy?.();
-      return {
-        failure: {
-          error: `Type de contenu refusé (${contentType || "inconnu"}).`,
-          ok: false,
-          status: response.status,
-        },
-      };
-    }
-
-    const body = await readStreamCapped(response.stream, maxBytes);
-    const success: SafeFetchSuccess = {
-      bytes: body.bytes,
-      contentType,
-      finalUrl: url.toString(),
-      ok: true,
-      status: response.status,
-      text: body.buffer.toString("utf8"),
-      truncated: body.truncated,
+    return {
+      failure: {
+        error: `Trop de redirections (max ${maxRedirects}).`,
+        ok: false,
+      },
     };
-    return { buffer: body.buffer, response: success };
+  } finally {
+    clearTimeout(globalTimer);
   }
-
-  return {
-    failure: {
-      error: `Trop de redirections (max ${maxRedirects}).`,
-      ok: false,
-    },
-  };
 }
 
 /** Télécharge un corps borné et le renvoie en texte UTF-8. */

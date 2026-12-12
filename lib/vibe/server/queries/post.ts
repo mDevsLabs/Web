@@ -151,7 +151,7 @@ export async function readPostSeed(
   }
 
   await fetchPostMedia([postRow]);
-  await attachQuotedPosts([postRow]);
+  await attachQuotedPosts([postRow], viewerId);
   await attachPollsAndCollabs([postRow], viewerId).catch(() => {});
   await attachBookRefs([postRow], viewerId).catch(() => {});
 

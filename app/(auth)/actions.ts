@@ -1,6 +1,6 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 // Schéma de mot de passe PARTAGÉ avec le backend Hono (auth.ts) : les deux
 // parcours appliquent les mêmes bornes et ne peuvent pas diverger.
 import { checkPasswordPolicy } from "@/auth-password-policy";
@@ -12,6 +12,10 @@ import {
   guardAuthAction,
 } from "@/lib/auth/actions-guard";
 import {
+  OTP_CHALLENGE_COOKIE,
+  TOTP_CHALLENGE_COOKIE,
+} from "@/lib/auth/otp-challenge";
+import {
   loginUser,
   registerUser,
   resendVerificationCodeUser,
@@ -19,6 +23,44 @@ import {
   verifyRegisterUser,
 } from "@/lib/auth/server-auth";
 import { removeMaiSessionToken, setMaiSessionToken } from "@/lib/auth/session";
+import { isProductionEnvironment } from "@/lib/constants";
+
+async function setOtpChallengeCookie(challengeToken: string | undefined) {
+  if (!challengeToken) {
+    return;
+  }
+  const cookieStore = await cookies();
+  cookieStore.set(OTP_CHALLENGE_COOKIE, challengeToken, {
+    httpOnly: true,
+    maxAge: 600,
+    path: "/",
+    sameSite: "lax",
+    secure: isProductionEnvironment,
+  });
+}
+
+async function setTotpChallengeCookie(challengeToken: string | undefined) {
+  if (!challengeToken) {
+    return;
+  }
+  const cookieStore = await cookies();
+  cookieStore.set(TOTP_CHALLENGE_COOKIE, challengeToken, {
+    httpOnly: true,
+    maxAge: 300,
+    path: "/",
+    sameSite: "lax",
+    secure: isProductionEnvironment,
+  });
+}
+
+async function clearOtpChallengeCookie() {
+  try {
+    const cookieStore = await cookies();
+    cookieStore.delete(OTP_CHALLENGE_COOKIE);
+  } catch {
+    // Lecture seule en test ou contexte sans cookies.
+  }
+}
 
 export type AuthResponse = {
   success: boolean;
@@ -103,7 +145,13 @@ export async function loginAction(formData: FormData): Promise<AuthResponse> {
   }
 
   try {
-    const result = await loginUser({ identifier, password });
+    const headerStore = await headers();
+    const result = await loginUser({
+      identifier,
+      ip: await getClientIp(),
+      password,
+      userAgent: headerStore.get("user-agent") || "",
+    });
     if (!result.success) {
       return {
         code: (result.code as ApiErrorCode) || "invalid_credentials",
@@ -111,6 +159,29 @@ export async function loginAction(formData: FormData): Promise<AuthResponse> {
         success: false,
       };
     }
+
+    if (result.status === "totp_required" && result.totpChallengeToken) {
+      await setTotpChallengeCookie(result.totpChallengeToken);
+      return {
+        email: result.email || identifier,
+        status: "totp_required",
+        success: true,
+      };
+    }
+
+    // Réglage administrateur `require_login_verification = false` : un jeton a
+    // été émis sans OTP, il doit être posé en session immédiatement (sinon le
+    // formulaire attendrait un code qui ne viendra jamais).
+    if (result.token) {
+      await setMaiSessionToken(result.token);
+      return {
+        success: true,
+        status: "authenticated",
+        tier: result.tier,
+      };
+    }
+
+    await setOtpChallengeCookie(result.challengeToken);
 
     return {
       email: result.email || identifier,
@@ -171,9 +242,20 @@ export async function verifyLoginAction(
       };
     }
 
+    if (result.status === "totp_required" && result.totpChallengeToken) {
+      await setTotpChallengeCookie(result.totpChallengeToken);
+      await clearOtpChallengeCookie();
+      return {
+        email: result.email || cleanEmail,
+        status: "totp_required",
+        success: true,
+      };
+    }
+
     if (result.token) {
       await setMaiSessionToken(result.token);
     }
+    await clearOtpChallengeCookie();
 
     return { success: true, tier: result.tier };
   } catch (err) {
@@ -238,6 +320,8 @@ export async function registerAction(
         success: false,
       };
     }
+
+    await setOtpChallengeCookie(result.challengeToken);
 
     return {
       email,
@@ -313,8 +397,18 @@ export async function verifyRegisterAction(
     if (result.token) {
       await setMaiSessionToken(result.token);
     }
+    await clearOtpChallengeCookie();
     return { success: true, tier: result.tier };
   } catch (err) {
+    // `23505` : la contrainte d'unicité a tranché entre le contrôle préalable
+    // et l'insertion. C'est un refus métier explicite, jamais un 500 opaque.
+    if ((err as { code?: string })?.code === "23505") {
+      return {
+        code: "conflict",
+        error: "Impossible de créer le compte avec ces informations.",
+        success: false,
+      };
+    }
     console.error("Erreur verifyRegisterAction:", err);
     return {
       code: "service_unavailable",
@@ -327,7 +421,8 @@ export async function verifyRegisterAction(
 // 5. Renvoi du code de vérification
 export async function resendCodeAction(
   email: string,
-  action: "login" | "register" | "verify_new_email" | "delete_account"
+  action: "login" | "register" | "verify_new_email" | "delete_account",
+  challengeToken?: string
 ): Promise<AuthResponse> {
   const guardFailure = await safeGuard({
     action: "resend_code",
@@ -338,7 +433,17 @@ export async function resendCodeAction(
   }
 
   try {
-    const result = await resendVerificationCodeUser({ action, email });
+    let effectiveChallenge = challengeToken;
+    if (!effectiveChallenge) {
+      const cookieStore = await cookies();
+      effectiveChallenge =
+        cookieStore.get(OTP_CHALLENGE_COOKIE)?.value ?? undefined;
+    }
+    const result = await resendVerificationCodeUser({
+      action,
+      challengeToken: effectiveChallenge,
+      email,
+    });
     if (!result.success) {
       return {
         code: (result.code as ApiErrorCode) || "invalid_request",

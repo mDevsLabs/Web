@@ -317,7 +317,7 @@ export const PostShareModal: React.FC<PostShareModalProps> = ({
                     </button>
                   </div>
                   <textarea
-                    className="w-full bg-zinc-50 vibe-dark:bg-transparent border border-zinc-200 vibe-dark:border-zinc-800 rounded-2xl p-3 text-sm text-black vibe-dark:text-white placeholder-zinc-400 focus:outline-none focus:border-zinc-400 vibe-dark:focus:border-zinc-600 resize-none"
+                    className="w-full bg-zinc-50 vibe-dark:bg-transparent border border-zinc-200 vibe-dark:border-zinc-800 rounded-2xl p-3 text-sm text-black vibe-dark:text-white placeholder-zinc-400 rounded-md focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-400 vibe-dark:focus:border-zinc-600 resize-none"
                     onChange={(e) => setDmMessage(e.target.value)}
                     placeholder="Message à envoyer…"
                     rows={4}
@@ -342,7 +342,7 @@ export const PostShareModal: React.FC<PostShareModalProps> = ({
                     <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-black vibe-dark:text-zinc-400" />
                     <input
                       autoFocus
-                      className="w-full bg-zinc-50 vibe-dark:bg-zinc-900 border border-zinc-200 vibe-dark:border-zinc-800 rounded-full pl-10 pr-4 py-2.5 text-sm text-black vibe-dark:text-white placeholder-zinc-400 vibe-dark:placeholder-zinc-500 focus:outline-none focus:border-zinc-400 vibe-dark:focus:border-zinc-600"
+                      className="w-full bg-zinc-50 vibe-dark:bg-zinc-900 border border-zinc-200 vibe-dark:border-zinc-800 rounded-full pl-10 pr-4 py-2.5 text-sm text-black vibe-dark:text-white placeholder-zinc-400 vibe-dark:placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-400 vibe-dark:focus:border-zinc-600"
                       onChange={(e) => setRecipientQuery(e.target.value)}
                       placeholder="Rechercher un compte à qui envoyer…"
                       type="text"

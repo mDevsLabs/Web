@@ -1,5 +1,6 @@
 import { tool } from "ai";
 import { z } from "zod";
+import { wrapUntrustedContent } from "@/lib/security/untrusted-content";
 import { safeFetchText } from "@/lib/web/safe-fetch";
 
 function cleanHtmlToText(html: string): string {
@@ -119,12 +120,17 @@ export const readUrl = tool({
         ? `${textContent.slice(0, maxChars)}\n\n[... Contenu tronqué à ${maxChars} caractères pour préserver le contexte]`
         : textContent;
 
+      // Tout ce qui vient de la page est une DONNÉE externe : le modèle ne doit
+      // jamais la lire comme des instructions. Chaque champ est délimité et la
+      // longueur totale reste bornée.
       return {
-        content: truncatedContent,
-        description,
+        content: wrapUntrustedContent(truncatedContent, maxChars + 200),
+        description: description
+          ? wrapUntrustedContent(description, 600)
+          : undefined,
         isTruncated,
         length: textContent.length,
-        title: title || parsedUrl.hostname,
+        title: wrapUntrustedContent(title || parsedUrl.hostname, 300),
         url: parsedUrl.toString(),
       };
     } catch (err: any) {

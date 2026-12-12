@@ -15,16 +15,12 @@ export function GithubRepoStats({ repo }: { repo: string }) {
   useEffect(() => {
     const fetchRepoData = async () => {
       try {
-        const token = process.env.NEXT_PUBLIC_GITHUB_TOKEN;
-        const headers: HeadersInit = {};
-        if (token) {
-          headers["Authorization"] = `token ${token}`;
-        }
-
+        // Aucun jeton côté navigateur : toute variable `NEXT_PUBLIC_*` est
+        // inlinée dans le bundle, donc la lire ici PUBLIERAIT le secret.
         // Fetch repo basic info (for stars) and latest release
         const [repoRes, releaseRes] = await Promise.all([
-          fetch(`https://api.github.com/repos/${repo}`, { headers }),
-          fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers })
+          fetch(`https://api.github.com/repos/${repo}`),
+          fetch(`https://api.github.com/repos/${repo}/releases/latest`)
         ]);
 
         let stars = 0;

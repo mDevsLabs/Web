@@ -8,7 +8,7 @@ import { SuiteCommandBar } from "@/components/common/suite-command-bar";
  *
  * Placé à la racine (`app/layout.tsx`), il garantit que le raccourci clavier
  * universel `⌘K` / `Ctrl+K` fonctionne sur TOUTES les pages (mAI Chat,
- * Quizzly, Blackline, Coder, Vibe, Pages, Bibliothèque, Paramètres).
+ * Quizzly, Blackline, mAI Code, Vibe, Pages, Bibliothèque, Paramètres).
  */
 export function SuiteCommandBarHost() {
   const [open, setOpen] = useState(false);

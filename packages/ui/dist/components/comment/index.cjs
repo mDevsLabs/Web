@@ -27,17 +27,3 @@ __reExport(comment_exports, require("./comment-timeline.cjs"), module.exports);
 __reExport(comment_exports, require("./comment-stats.cjs"), module.exports);
 __reExport(comment_exports, require("./comment-empty-state.cjs"), module.exports);
 __reExport(comment_exports, require("./comment-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./comment-overview.cjs"),
-  ...require("./comment-card.cjs"),
-  ...require("./comment-list.cjs"),
-  ...require("./comment-table.cjs"),
-  ...require("./comment-form.cjs"),
-  ...require("./comment-filters.cjs"),
-  ...require("./comment-timeline.cjs"),
-  ...require("./comment-stats.cjs"),
-  ...require("./comment-empty-state.cjs"),
-  ...require("./comment-settings.cjs")
-});

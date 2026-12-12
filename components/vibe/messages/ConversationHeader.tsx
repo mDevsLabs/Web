@@ -222,7 +222,7 @@ export const ConversationHeader: React.FC<ConversationHeaderProps> = ({
               <Search className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
               <input
                 autoFocus
-                className="w-28 sm:w-40 bg-transparent text-xs text-black vibe-dark:text-white placeholder-zinc-500 focus:outline-none"
+                className="w-28 sm:w-40 bg-transparent text-xs text-black vibe-dark:text-white placeholder-zinc-500 rounded-md focus-visible:ring-2 focus-visible:ring-zinc-400/60"
                 onChange={(e) => onChangeSearchQuery(e.target.value)}
                 onKeyDown={onSearchKeyDown}
                 placeholder="Filtrer…"

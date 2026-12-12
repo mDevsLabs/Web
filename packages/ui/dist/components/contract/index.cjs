@@ -27,17 +27,3 @@ __reExport(contract_exports, require("./contract-timeline.cjs"), module.exports)
 __reExport(contract_exports, require("./contract-stats.cjs"), module.exports);
 __reExport(contract_exports, require("./contract-empty-state.cjs"), module.exports);
 __reExport(contract_exports, require("./contract-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./contract-overview.cjs"),
-  ...require("./contract-card.cjs"),
-  ...require("./contract-list.cjs"),
-  ...require("./contract-table.cjs"),
-  ...require("./contract-form.cjs"),
-  ...require("./contract-filters.cjs"),
-  ...require("./contract-timeline.cjs"),
-  ...require("./contract-stats.cjs"),
-  ...require("./contract-empty-state.cjs"),
-  ...require("./contract-settings.cjs")
-});

@@ -18,14 +18,14 @@
       "effect": "read",
       "id": "arxivSearchPapers",
       "label": "Rechercher sur arXiv",
-      "systemHint": "Citez l'identifiant arXiv et le lien PDF ou abstract retournés."
+      "systemHint": "À utiliser pour une question de recherche primaire (IA, maths, physique, biologie quantitative), pas pour une actualité ou un consensus établi. Paginer avec start si hasMore. Citer l'identifiant arXiv et le lien abstract ou PDF, en rappelant qu'un préprint n'est pas relu par les pairs."
     },
     {
       "description": "Récupère les métadonnées et le résumé complet d'un article arXiv par son identifiant.",
       "effect": "read",
       "id": "arxivGetPaper",
       "label": "Fiche préprint arXiv",
-      "systemHint": "Accepte les identifiants arXiv récents (ex. 2401.12345) ou anciens (cs/0501001)."
+      "systemHint": "À utiliser quand l'identifiant arXiv est déjà connu, pour éviter une recherche. Accepte les identifiants récents (2401.12345) et anciens (cs/0501001). Citer l'identifiant et le lien PDF ; ne pas présenter le préprint comme un consensus."
     }
   ],
   "version": "1.0.0"

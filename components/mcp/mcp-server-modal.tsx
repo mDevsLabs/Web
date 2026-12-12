@@ -312,19 +312,37 @@ export function McpServerModal({
               />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">Moyen d'appel *</Label>
+              <Label
+                className="text-xs font-semibold"
+                htmlFor="mcp-transport-select"
+              >
+                Moyen d&apos;appel *
+              </Label>
               <select
-                className="w-full rounded-md border border-border bg-background px-3 py-2 text-xs font-medium text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full rounded-md border border-border bg-background px-3 py-2 text-xs font-medium text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                id="mcp-transport-select"
                 onChange={(e) =>
                   setFormTransport(e.target.value as McpTransport)
                 }
                 value={formTransport}
               >
-                <option value="http">Distant HTTP</option>
-                <option value="sse">Distant SSE</option>
-                <option value="websocket">WebSocket</option>
-                <option value="stdio">Local Stdio</option>
+                <option value="http">Distant HTTP (supporté)</option>
+                <option value="sse">Distant SSE (supporté)</option>
+                <option value="websocket">WebSocket (non supporté)</option>
+                <option value="stdio">
+                  Local Stdio (désactivé par défaut)
+                </option>
               </select>
+              {formTransport === "websocket" ? (
+                <p className="text-[11px] text-destructive" role="status">
+                  Le transport WebSocket n&apos;est pas pris en charge par mAI.
+                </p>
+              ) : formTransport === "stdio" ? (
+                <p className="text-[11px] text-warning" role="status">
+                  L&apos;exécution locale stdio est bloquée par défaut par la
+                  politique serveur.
+                </p>
+              ) : null}
             </div>
           </div>
 

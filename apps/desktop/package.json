@@ -1,6 +1,6 @@
 {
   "name": "@mdevs/desktop",
-  "version": "0.9.6",
+  "version": "0.9.7",
   "description": "mAI Desktop – Application Electron pour https://mai-officiel.vercel.app",
   "author": "mAI",
   "private": true,
@@ -12,21 +12,29 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "pnpm run prepare:coder && pnpm run build && electron .",
-    "build": "node scripts/check-version.mjs && tsc && node scripts/build-terminal.mjs",
+    "dev": "pnpm run prepare:code && pnpm run build && electron .",
+    "build": "node scripts/check-version.mjs && tsc && node scripts/build-terminal.mjs && node scripts/build-offline.mjs",
     "start": "pnpm run build && electron .",
     "typecheck": "tsc --noEmit",
-    "pack": "pnpm run prepare:coder && pnpm run build && electron-builder --dir",
-    "dist": "pnpm run prepare:coder && pnpm run build && electron-builder",
-    "dist:win": "pnpm run prepare:coder && pnpm run build && electron-builder --win",
-    "dist:mac": "pnpm run prepare:coder x64 && pnpm run prepare:coder arm64 && pnpm run build && electron-builder --mac",
-    "dist:linux": "pnpm run prepare:coder && pnpm run build && electron-builder --linux",
+    "pack": "pnpm run prepare:code && pnpm run build && electron-builder --dir",
+    "dist": "pnpm run prepare:code && pnpm run build && electron-builder",
+    "dist:win": "pnpm run prepare:code && pnpm run build && electron-builder --win",
+    "dist:mac": "pnpm run prepare:code x64 && pnpm run prepare:code arm64 && pnpm run build && electron-builder --mac",
+    "dist:linux": "pnpm run prepare:code && pnpm run build && electron-builder --linux",
     "generate:icons": "node scripts/generate-icons.mjs",
     "postinstall": "electron-builder install-app-deps",
-    "prepare:coder": "node scripts/prepare-coder.mjs"
+    "prepare:code": "node scripts/prepare-code.mjs"
   },
   "build": {
     "appId": "app.mai.officiel.desktop",
+    "protocols": [
+      {
+        "name": "mAI",
+        "schemes": [
+          "mai"
+        ]
+      }
+    ],
     "productName": "mAI",
     "executableName": "mai",
     "copyright": "Copyright © 2026 mAI",
@@ -149,8 +157,15 @@
     "forceCodeSigning": false,
     "extraResources": [
       {
-        "from": "build/coder-${arch}",
-        "to": "coder",
+        "from": "build/code-${arch}",
+        "to": "code",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "build/cli-${arch}",
+        "to": "cli",
         "filter": [
           "**/*"
         ]
@@ -159,7 +174,7 @@
     "asarUnpack": [
       "**/*.node"
     ],
-    "beforePack": "scripts/check-coder.mjs"
+    "beforePack": "scripts/check-code.mjs"
   },
   "dependencies": {
     "@xterm/addon-fit": "^0.11.0",
@@ -168,9 +183,19 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "electron": "^45.5.0",
+    "electron": "^45.6.1",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "typescript": "~7.0.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "@electron/asar": "^4.3.4",
+      "cross-spawn": "^7.1.1",
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.10",
+      "node-gyp": "^13.2.0",
+      "tar": "^8.1.4"
+    }
   }
 }

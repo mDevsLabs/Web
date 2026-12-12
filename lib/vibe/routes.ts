@@ -6,6 +6,30 @@
 export const VIBE_BASE_PATH = "/vibe";
 
 /**
+ * Vrai si la chaîne est un chemin interne de CE site.
+ *
+ * `//evil.com` et `/\evil.com` sont interprétés par le navigateur comme des
+ * URLs protocol-relative : le premier désigne un autre hôte, le second devient
+ * `//evil.com` une fois le backslash normalisé. Un `href` d'article peut porter
+ * l'un ou l'autre, donc tout saut vers `navigate()` doit passer ici.
+ */
+export function isSafeVibeInternalPath(value: string): boolean {
+  if (!value.startsWith("/")) {
+    return false;
+  }
+  if (value.startsWith("//") || value.includes("\\")) {
+    return false;
+  }
+  for (const character of value) {
+    const code = character.charCodeAt(0);
+    if (code < 32 || code === 127) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
  * Convertit un chemin Vibe (« relatif ») en URL absolue (« /vibe/... »).
  */
 export function toVibePath(to: string): string {

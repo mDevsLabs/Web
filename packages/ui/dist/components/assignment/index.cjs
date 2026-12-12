@@ -27,17 +27,3 @@ __reExport(assignment_exports, require("./assignment-timeline.cjs"), module.expo
 __reExport(assignment_exports, require("./assignment-stats.cjs"), module.exports);
 __reExport(assignment_exports, require("./assignment-empty-state.cjs"), module.exports);
 __reExport(assignment_exports, require("./assignment-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./assignment-overview.cjs"),
-  ...require("./assignment-card.cjs"),
-  ...require("./assignment-list.cjs"),
-  ...require("./assignment-table.cjs"),
-  ...require("./assignment-form.cjs"),
-  ...require("./assignment-filters.cjs"),
-  ...require("./assignment-timeline.cjs"),
-  ...require("./assignment-stats.cjs"),
-  ...require("./assignment-empty-state.cjs"),
-  ...require("./assignment-settings.cjs")
-});

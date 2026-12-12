@@ -2,26 +2,34 @@ import { createHmac } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // La détection de session est le point de bascule de toute l'application :
-// un utilisateur_connecté mais non détecté se retrouve dans une coquille vide
+// un utilisateur connecté mais non détecté se retrouve dans une coquille vide
 // (historique inaccessible, API en 401, aucun moyen de se déconnecter), et un
 // utilisateur non connecté mais détecté le serait.
 //
-// Trois voies de validation existent, par ordre de coût croissant :
-//  1. cache mémoire (positif ET négatif) ;
-//  2. signature HS256 locale — un chemin RAPIDE, pas une autorité ;
-//  3. l'API distante, qui a émis le jeton : seule arbitre d'un refus local.
-//
-// Le cas 2 échoue silencieusement quand MAI_JWT_SECRET (local) diffère de celui
-// du backend déployé — c'est le bug qui rendait l'application inutilisable en
-// dev. La session doit alors être résolue par le backend, jamais par les
-// claims d'un jeton dont la signature n'a pas été vérifiée.
+// Durcissement S-06 :
+//  1. Si `MAI_JWT_SECRET` est configuré, une signature invalide ou un jeton
+//     expiré est refusé LOCALEMENT sur-le-champ (0 appel sortant `/usage`,
+//     0 insertion dans `revokedTokens`) afin qu'un flood de jetons forgés ne
+//     sature ni la RAM ni l'API distante.
+//  2. En l'absence de secret local, la validation délègue à l'API distante
+//     avec cache négatif borné sur refus explicite.
 
-const LOCAL_SECRET = "local-secret-for-tests";
-const BACKEND_SECRET = "backend-secret-for-tests";
+// 32 octets minimum : le secret est désormais refusé en deçà (M-07).
+const LOCAL_SECRET = "local-secret-for-tests-at-least-32-bytes";
+const BACKEND_SECRET = "backend-secret-for-tests-at-least-32-bytes";
 const TOKEN = "header.payload.signature";
 
 const cookieValue = { current: TOKEN as string | undefined };
 const fetchMock = vi.fn();
+
+// L'état du compte est une autorité DISTINCTE (Neon), testée séparément. En
+// VITEST hermétique elle est indisponible, et le fail-closed (M-05) rendrait
+// toute session « unreachable » avant même d'exercer la détection.
+vi.mock("@/lib/auth/account-state", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("@/lib/auth/account-state")>();
+  return { ...actual, evaluateSessionAuthority: async () => "ok" };
+});
 
 vi.mock("next/headers", () => ({
   cookies: vi.fn(async () => ({
@@ -49,12 +57,19 @@ function signJwt(claims: Record<string, unknown>, secret: string) {
 }
 
 function claims(overrides: Record<string, unknown> = {}) {
+  const now = Math.floor(Date.now() / 1000);
   return {
+    aud: ["mai-web"],
     email: "user@example.com",
-    exp: Math.floor(Date.now() / 1000) + 3600,
+    exp: now + 3600,
+    iat: now - 120,
     id: "u-1",
+    iss: "mai",
+    jti: "jti-session-detection",
     tier: "Free",
+    typ: "JWT",
     username: "user",
+    ver: 0,
     ...overrides,
   };
 }
@@ -160,23 +175,22 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
     ).toHaveLength(1);
   });
 
-  it("résout la session via le backend quand la clé locale diverge", async () => {
-    // Le bug dev : jeton émis par le backend, MAI_JWT_SECRET local différent.
-    const { getMaiUser } = await loadSession(BASE_ENV);
+  it("refuse localement sans appel /usage ni cache quand la clé locale diverge (S-06)", async () => {
+    const { getMaiUser, getRevokedTokensCacheSize } =
+      await loadSession(BASE_ENV);
     cookieValue.current = signJwt(claims({ tier: "Max" }), BACKEND_SECRET);
     fetchMock.mockResolvedValue(okResponse(remoteUser({ tier: "Free" })));
 
     const user = await getMaiUser();
 
-    expect(user?.tier).toBe("Free");
-    // Le tier vient du backend, jamais des claims non vérifiés du jeton.
-    expect(user?.tier).not.toBe("Max");
+    expect(user).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(getRevokedTokensCacheSize()).toBe(0);
   });
 
-  it("n'emprunte aucun champ au payload quand la signature est refusée", async () => {
-    const { getMaiUser } = await loadSession(BASE_ENV);
-    // Un jeton forgé qui prétend être « Max » : le backend répond sur SON
-    // identité, l'identifiant retourné doit venir de /usage.
+  it("refuse immédiatement un jeton à signature forgée sans appel /usage ni mise en cache (S-06)", async () => {
+    const { getMaiUser, getRevokedTokensCacheSize } =
+      await loadSession(BASE_ENV);
     cookieValue.current = signJwt(
       claims({ id: "forged-id", tier: "Max", username: "forged" }),
       "signature-bidon"
@@ -185,20 +199,25 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
 
     const user = await getMaiUser();
 
-    expect(user?.id).toBe("u-1");
-    expect(user?.username).toBe("user");
-    expect(user?.tier).toBe("Free");
+    expect(user).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(getRevokedTokensCacheSize()).toBe(0);
   });
 
-  it("délègue à l'API distante quand aucun secret local n'est configuré", async () => {
+  it("délègue à l'API distante quand aucun secret local n'est configuré (sans emprunter les claims du payload)", async () => {
     const { getMaiUser } = await loadSession({
       ...BASE_ENV,
       MAI_JWT_SECRET: undefined,
     });
-    cookieValue.current = signJwt(claims({ tier: "Max" }), BACKEND_SECRET);
+    cookieValue.current = signJwt(
+      claims({ id: "forged-id", tier: "Max", username: "forged" }),
+      BACKEND_SECRET
+    );
 
     const user = await getMaiUser();
 
+    expect(user?.id).toBe("u-1");
+    expect(user?.username).toBe("user");
     expect(user?.tier).toBe("Free");
     expect(fetchMock).toHaveBeenCalledWith(
       "https://mai.test/usage",
@@ -208,8 +227,11 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
     );
   });
 
-  it("refuse un jeton que le backend refuse, et mémorise le refus", async () => {
-    const { getMaiUser } = await loadSession(BASE_ENV);
+  it("refuse un jeton que le backend refuse, et mémorise le refus (mode sans secret local)", async () => {
+    const { getMaiUser } = await loadSession({
+      ...BASE_ENV,
+      MAI_JWT_SECRET: undefined,
+    });
     cookieValue.current = signJwt(claims(), BACKEND_SECRET);
     fetchMock.mockResolvedValue(errorResponse());
 
@@ -221,8 +243,11 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
     expect(fetchMock.mock.calls).toHaveLength(callsAfterFirst);
   });
 
-  it("ne mémorise PAS une panne réseau comme un refus", async () => {
-    const { getMaiUser } = await loadSession(BASE_ENV);
+  it("ne mémorise PAS une panne réseau comme un refus (mode sans secret local)", async () => {
+    const { getMaiUser } = await loadSession({
+      ...BASE_ENV,
+      MAI_JWT_SECRET: undefined,
+    });
     cookieValue.current = signJwt(claims(), BACKEND_SECRET);
     fetchMock.mockRejectedValue(new Error("ECONNREFUSED"));
     vi.spyOn(console, "error").mockImplementation(() => {});
@@ -234,8 +259,9 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
     expect((await getMaiUser())?.email).toBe("user@example.com");
   });
 
-  it("refuse un jeton expiré, le backend tranchant le refus", async () => {
-    const { getMaiUser } = await loadSession(BASE_ENV);
+  it("refuse localement un jeton expiré quand le secret local est configuré", async () => {
+    const { getMaiUser, getRevokedTokensCacheSize } =
+      await loadSession(BASE_ENV);
     cookieValue.current = signJwt(
       claims({ exp: Math.floor(Date.now() / 1000) - 60 }),
       LOCAL_SECRET
@@ -245,7 +271,8 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
     expect(await getMaiUser()).toBeNull();
     expect(
       fetchMock.mock.calls.filter(([url]) => String(url).endsWith("/usage"))
-    ).toHaveLength(1);
+    ).toHaveLength(0);
+    expect(getRevokedTokensCacheSize()).toBe(0);
   });
 
   it("ne renvoie aucun utilisateur sans cookie", async () => {
@@ -256,8 +283,11 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("trace le motif du repli distant en développement", async () => {
-    const { getMaiUser } = await loadSession(BASE_ENV);
+  it("trace le motif du repli distant en développement (sans secret local)", async () => {
+    const { getMaiUser } = await loadSession({
+      ...BASE_ENV,
+      MAI_JWT_SECRET: undefined,
+    });
     cookieValue.current = signJwt(claims(), BACKEND_SECRET);
 
     await getMaiUser();

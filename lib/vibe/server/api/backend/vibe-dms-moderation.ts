@@ -15,11 +15,12 @@
  */
 
 import type { Hono } from "hono";
-import { extractToken, getDb, verifyToken } from "./config";
+import { extractToken, getDb, verifyToken, withTransaction } from "./config";
 import { pushRealtimeEvent } from "./realtime";
 import type { RegisterMultiFn } from "./vibe-common";
 import {
   dmPlainLength,
+  ensureDMTables,
   getDmMessageCharLimit,
   pushToUsers,
 } from "./vibe-dms-core";
@@ -210,7 +211,8 @@ export function registerDMModerationRoutes(
           DO UPDATE SET custom_name = ${trimmed}
         `;
       } else {
-        await sql`DELETE FROM dm_conv_meta WHERE user_id = ${userId} AND partner_id = ${partnerId}`;
+        await sql`UPDATE dm_conv_meta SET custom_name = NULL WHERE user_id = ${userId} AND partner_id = ${partnerId}`;
+        await sql`DELETE FROM dm_conv_meta WHERE user_id = ${userId} AND partner_id = ${partnerId} AND deleted_before IS NULL`;
       }
       return c.json({ custom_name: trimmed || null, success: true });
     } catch (err: any) {
@@ -229,7 +231,8 @@ export function registerDMModerationRoutes(
     handleRenameConversation
   );
 
-  // 4g. DELETE A CONVERSATION (côté compte courant : messages reçus/envoyés + conversation)
+  // 4g. DELETE A CONVERSATION (masquage par participant via deleted_before ;
+  // suppression physique uniquement si les deux participants ont supprimé)
   const handleDeleteConversation = async (c: any) => {
     try {
       const token = extractToken(c.req.raw);
@@ -237,20 +240,92 @@ export function registerDMModerationRoutes(
       const payload = await verifyToken(token);
       const userId = Number(payload.sub || (payload as any).id);
       const partnerId = Number(c.req.param("partnerId"));
-      if (!partnerId) return c.json({ error: "Partenaire invalide." }, 400);
+      if (!partnerId || partnerId === userId) {
+        return c.json({ error: "Partenaire invalide." }, 400);
+      }
 
-      const sql = getDb();
-      await sql`
-        DELETE FROM direct_messages
-        WHERE (sender_id = ${userId} AND recipient_id = ${partnerId})
-           OR (sender_id = ${partnerId} AND recipient_id = ${userId})
-      `;
-      await sql`
-        DELETE FROM dm_conversations
-        WHERE (participant_one_id = ${userId} AND participant_two_id = ${partnerId})
-           OR (participant_one_id = ${partnerId} AND participant_two_id = ${userId})
-      `;
-      await sql`DELETE FROM dm_conv_meta WHERE (user_id = ${userId} AND partner_id = ${partnerId})`;
+      await ensureDMTables().catch(() => {});
+      const p1 = userId < partnerId ? userId : partnerId;
+      const p2 = userId < partnerId ? partnerId : userId;
+
+      await withTransaction(async (tx) => {
+        const cutoffRows = await tx`
+          SELECT COALESCE(GREATEST(NOW(), MAX(created_at)), NOW()) AS cutoff
+          FROM direct_messages
+          WHERE (sender_id = ${userId} AND recipient_id = ${partnerId})
+             OR (sender_id = ${partnerId} AND recipient_id = ${userId})
+        `;
+        const cutoff = cutoffRows[0]?.cutoff || new Date().toISOString();
+
+        await tx`
+          INSERT INTO dm_conv_meta (user_id, partner_id, custom_name, deleted_before)
+          VALUES (${userId}, ${partnerId}, NULL, ${cutoff}::timestamptz)
+          ON CONFLICT (user_id, partner_id)
+          DO UPDATE SET
+            custom_name = NULL,
+            deleted_before = GREATEST(
+              COALESCE(dm_conv_meta.deleted_before, EXCLUDED.deleted_before),
+              EXCLUDED.deleted_before
+            )
+        `;
+
+        // Éviter des badges non lus fantômes pour les messages masqués
+        await tx`
+          UPDATE direct_messages
+          SET is_read = TRUE, read_at = NOW()
+          WHERE recipient_id = ${userId}
+            AND sender_id = ${partnerId}
+            AND is_read = FALSE
+            AND created_at <= ${cutoff}::timestamptz
+        `;
+
+        // Suppression physique uniquement sur la plage supprimée par LES DEUX participants
+        const partnerMeta = await tx`
+          SELECT deleted_before FROM dm_conv_meta
+          WHERE user_id = ${partnerId} AND partner_id = ${userId}
+            AND deleted_before IS NOT NULL
+          LIMIT 1
+        `;
+        if (partnerMeta.length > 0 && partnerMeta[0].deleted_before) {
+          const partnerDeletedBefore = partnerMeta[0].deleted_before;
+          await tx`
+            DELETE FROM dm_reactions
+            WHERE message_id IN (
+              SELECT id FROM direct_messages
+              WHERE ((sender_id = ${userId} AND recipient_id = ${partnerId})
+                  OR (sender_id = ${partnerId} AND recipient_id = ${userId}))
+                AND created_at <= LEAST(${cutoff}::timestamptz, ${partnerDeletedBefore}::timestamptz)
+            )
+          `;
+          await tx`
+            DELETE FROM direct_messages
+            WHERE ((sender_id = ${userId} AND recipient_id = ${partnerId})
+                OR (sender_id = ${partnerId} AND recipient_id = ${userId}))
+              AND created_at <= LEAST(${cutoff}::timestamptz, ${partnerDeletedBefore}::timestamptz)
+          `;
+
+          const remaining = await tx`
+            SELECT 1 FROM direct_messages
+            WHERE (sender_id = ${userId} AND recipient_id = ${partnerId})
+               OR (sender_id = ${partnerId} AND recipient_id = ${userId})
+            LIMIT 1
+          `;
+          if (remaining.length === 0) {
+            await tx`
+              DELETE FROM dm_conversations
+              WHERE COALESCE(is_group, FALSE) = FALSE
+                AND participant_one_id = ${p1}
+                AND participant_two_id = ${p2}
+            `;
+            await tx`
+              DELETE FROM dm_conv_meta
+              WHERE (user_id = ${userId} AND partner_id = ${partnerId})
+                 OR (user_id = ${partnerId} AND partner_id = ${userId})
+            `;
+          }
+        }
+      });
+
       return c.json({ success: true });
     } catch (err: any) {
       console.error("[vibe-dms] Delete conversation error:", err);

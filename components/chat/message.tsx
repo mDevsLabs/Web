@@ -2,6 +2,7 @@
 import type { UseChatHelpers } from "@ai-sdk/react";
 import { useMemo } from "react";
 import type { AgentUserInputSubmit } from "@/components/agent/agent-user-input-card";
+import { isToolMessagePart } from "@/lib/ai/tools/display";
 import type { Vote } from "@/lib/db/schema";
 import type { ChatMessage } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -10,6 +11,7 @@ import { SparklesIcon } from "./icons";
 import { MessageActions } from "./message-actions";
 import { WaitingText } from "./message-helpers";
 import { MessagePartItem } from "./message-part-item";
+import { MessageToolsSummary } from "./message-tools-summary";
 import { PreviewAttachment } from "./preview-attachment";
 
 const PurePreviewMessage = ({
@@ -71,7 +73,7 @@ const PurePreviewMessage = ({
       (part.type === "reasoning" &&
         "text" in part &&
         part.text?.trim().length > 0) ||
-      (typeof part.type === "string" && part.type.startsWith("tool-"))
+      isToolMessagePart(part)
   );
   const isThinking = isAssistant && isLoading && !hasAnyContent;
 
@@ -169,9 +171,12 @@ const PurePreviewMessage = ({
   ) : (
     <>
       {attachments}
+      {isAssistant && (
+        <MessageToolsSummary messageId={message.id} parts={messageParts} />
+      )}
       {parts}
       {interruptedAfterToolCall && !isReadonly && (
-        <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] text-amber-700 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-400">
+        <div className="flex items-center gap-2 rounded-lg border border-warning/35 bg-warning/10 px-3 py-2 text-[12px] text-warning">
           <span className="min-w-0 flex-1">
             La réponse s'est interrompue avant le résultat de l'outil.
           </span>

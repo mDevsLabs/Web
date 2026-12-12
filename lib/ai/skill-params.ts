@@ -60,6 +60,49 @@ export function withSkillDefaults(
   return result;
 }
 
+const SKILL_TEMPLATE_VAR_REGEX = /\{\{\s*([a-zA-Z0-9_-]+)\s*\}\}/g;
+const SKILL_LEGACY_BRACE_REGEX = /(?<!\{)\{\s*([a-zA-Z0-9_-]+)\s*\}(?!\})/g;
+
+/**
+ * Extrait, dans leur ordre d'apparition et sans doublons, les noms de
+ * variables `{{param}}` présentes dans les instructions d'un Skill.
+ */
+export function extractSkillTemplateVars(instructions: string): string[] {
+  if (!instructions) {
+    return [];
+  }
+  const seen = new Set<string>();
+  const vars: string[] = [];
+  for (const match of instructions.matchAll(SKILL_TEMPLATE_VAR_REGEX)) {
+    const name = match[1];
+    if (name && !seen.has(name)) {
+      seen.add(name);
+      vars.push(name);
+    }
+  }
+  return vars;
+}
+
+/**
+ * Détecte d'éventuelles variables écrites par erreur avec une seule accolade
+ * `{param}` (le runtime exige `{{param}}`).
+ */
+export function findSingleBraceSkillVars(instructions: string): string[] {
+  if (!instructions) {
+    return [];
+  }
+  const seen = new Set<string>();
+  const vars: string[] = [];
+  for (const match of instructions.matchAll(SKILL_LEGACY_BRACE_REGEX)) {
+    const name = match[1];
+    if (name && !seen.has(name)) {
+      seen.add(name);
+      vars.push(name);
+    }
+  }
+  return vars;
+}
+
 export function substituteSkillParams(
   instructions: string,
   params: Record<string, string> | null | undefined

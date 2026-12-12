@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -55,7 +54,3 @@ function FieldArray({ label, value, onValueChange, maxItems = 20, disabled, clas
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { ref: addButton, type: "button", className: "md-button md-button-soft", disabled: value.length >= maxItems, onClick: add, children: "Ajouter" })
   ] }) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  FieldArray
-});

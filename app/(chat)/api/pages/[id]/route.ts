@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { z } from "zod";
 import { errorResponse } from "@/lib/api/error-response";
 import {
@@ -82,6 +83,7 @@ export async function GET(_request: Request, { params }: Params) {
         updatedAt: access.page.updatedAt,
         userId: access.page.userId,
         viewer: { email: auth.email, userId: auth.userId },
+        wordCount: access.page.wordCount,
       }),
     });
   } catch (error) {
@@ -193,6 +195,9 @@ export async function PATCH(request: Request, { params }: Params) {
       if (!updated) {
         return errorResponse("not_found", { message: "Page introuvable." });
       }
+      // Une page partagée doit refléter la nouvelle révision sans attendre
+      // l'expiration du cache de la route publique.
+      revalidateTag("page-shares", { expire: 0 });
       current = updated;
     } else if (body.snapshot) {
       await snapshotPage({
@@ -268,6 +273,8 @@ export async function DELETE(_request: Request, { params }: Params) {
       return errorResponse("not_found", { message: "Page introuvable." });
     }
     await deletePage({ id: access.page.id, userId: access.page.userId });
+    // Le lien public disparaît avec la page (cascade), y compris du cache.
+    revalidateTag("page-shares", { expire: 0 });
     return Response.json({ success: true });
   } catch (error) {
     return pageErrorResponse(error);

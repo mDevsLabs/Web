@@ -13,6 +13,7 @@
  */
 
 import * as T from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { circleBlocked, clamp } from '../math.ts';
 import type { Box, Vec3 } from '../types.ts';
 import { PRELAID_ROUNDABOUTS, vehicleFootprint, type CarVariant } from './city-layout.ts';
@@ -135,6 +136,75 @@ const TRAFFIC_COLORS = [
   0xc93b32, 0x2a5b88, 0xe0e6e8, 0x2b3338, 0x3b7256,
   0xdba63a, 0x748590, 0x8f4630, 0x463d68, 0x347682,
 ];
+
+/**
+ * Fusionne par matériau les sous-parties statiques d'un véhicule du trafic (carrosserie,
+ * châssis, chromes, plaques, galerie…) tout en conservant séparés les roues, vitres
+ * destructibles, phares/feux de freinage, gyrophare, clignotants et conducteur.
+ */
+function mergeStaticVehicleMeshes(
+  group: T.Group,
+  preserved: Set<T.Object3D>,
+  hazardMat: T.Material,
+  shadowMat: T.Material,
+  ownedGeos: T.BufferGeometry[]
+): void {
+  const toMerge: T.Mesh[] = [];
+  for (let i = 0; i < group.children.length; i++) {
+    const child = group.children[i];
+    if (!(child instanceof T.Mesh)) continue;
+    if (preserved.has(child)) continue;
+    if (Array.isArray(child.material) || child.material === hazardMat) continue;
+    toMerge.push(child);
+  }
+  const buckets = new Map<T.Material, { list: T.BufferGeometry[]; shadowCaster: boolean }>();
+  const removedGeos = new Set<T.BufferGeometry>();
+  for (let i = 0; i < toMerge.length; i++) {
+    const m = toMerge[i];
+    const mat = m.material as T.Material;
+    m.updateMatrix();
+    const g = m.geometry.clone().applyMatrix4(m.matrix);
+    let bucket = buckets.get(mat);
+    if (!bucket) {
+      bucket = { list: [], shadowCaster: mat !== shadowMat };
+      buckets.set(mat, bucket);
+    }
+    bucket.list.push(g);
+    removedGeos.add(m.geometry);
+    m.geometry.dispose();
+    group.remove(m);
+  }
+  if (removedGeos.size > 0) {
+    let write = 0;
+    for (let i = 0; i < ownedGeos.length; i++) {
+      if (!removedGeos.has(ownedGeos[i])) ownedGeos[write++] = ownedGeos[i];
+    }
+    ownedGeos.length = write;
+  }
+  for (const [mat, bucket] of buckets) {
+    const list = bucket.list;
+    const mixed = list.some((g) => g.index) && list.some((g) => !g.index);
+    if (mixed) {
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].index) {
+          const orig = list[i];
+          list[i] = orig.toNonIndexed();
+          orig.dispose();
+        }
+      }
+    }
+    const merged = mergeGeometries(list, false);
+    for (let i = 0; i < list.length; i++) list[i].dispose();
+    if (!merged) continue;
+    ownedGeos.push(merged);
+    const mesh = new T.Mesh(merged, mat);
+    mesh.castShadow = bucket.shadowCaster;
+    mesh.receiveShadow = bucket.shadowCaster;
+    mesh.updateMatrix();
+    mesh.matrixAutoUpdate = false;
+    group.add(mesh);
+  }
+}
 
 export function buildTrafficVehicleMesh(
   variant: CarVariant,
@@ -343,6 +413,19 @@ export function buildTrafficVehicleMesh(
       box(0.32, 0.24, 0.66, 0, 0.75, 0.2, paint, 0.05);
       box(0.26, 0.16, 0.28, 0, 0.74, -0.62, paint, -0.16);
     }
+    const preserved = new Set<T.Object3D>([
+      brakeMesh,
+      ...parts.windshield,
+      ...parts.rearWindow,
+      ...parts.sideGlassL,
+      ...parts.sideGlassR,
+      ...parts.headlightL,
+      ...parts.headlightR,
+      ...parts.taillightL,
+      ...parts.taillightR,
+      ...parts.lightbar,
+    ]);
+    mergeStaticVehicleMeshes(group, preserved, hazardMat, sm.shadow, ownedGeos);
     return { group, wheels, frontWheels, brakeMesh, brakeMat, riderGroup, kickstandGroup, parts };
   }
 
@@ -408,6 +491,19 @@ export function buildTrafficVehicleMesh(
         addWheel(wx, wheelR, wz, wz > 0, tireGeo, rimGeo);
       }
     }
+    const preserved = new Set<T.Object3D>([
+      brakeMesh,
+      ...parts.windshield,
+      ...parts.rearWindow,
+      ...parts.sideGlassL,
+      ...parts.sideGlassR,
+      ...parts.headlightL,
+      ...parts.headlightR,
+      ...parts.taillightL,
+      ...parts.taillightR,
+      ...parts.lightbar,
+    ]);
+    mergeStaticVehicleMeshes(group, preserved, hazardMat, sm.shadow, ownedGeos);
     return { group, wheels, frontWheels, brakeMesh, brakeMat, hazardMat, driverGroup, parts };
   }
 
@@ -494,6 +590,19 @@ export function buildTrafficVehicleMesh(
         addWheel(wx, wheelR, wz, wz > 0, tireGeo, rimGeo);
       }
     }
+    const preserved = new Set<T.Object3D>([
+      brakeMesh,
+      ...parts.windshield,
+      ...parts.rearWindow,
+      ...parts.sideGlassL,
+      ...parts.sideGlassR,
+      ...parts.headlightL,
+      ...parts.headlightR,
+      ...parts.taillightL,
+      ...parts.taillightR,
+      ...parts.lightbar,
+    ]);
+    mergeStaticVehicleMeshes(group, preserved, hazardMat, sm.shadow, ownedGeos);
     return { group, wheels, frontWheels, brakeMesh, brakeMat, hazardMat, driverGroup, parts };
   }
 
@@ -554,9 +663,29 @@ export function buildTrafficVehicleMesh(
     box(bodyW * 0.52, 0.024, 0.04, 0, deckY + 0.07, -0.18 + cabinL / 2 + 0.36, sm.pole);
     parts.rearWindow.push(box(bodyW - 0.28, cabinH + 0.02, 0.07, 0, deckY + cabinH * 0.46, -0.18 - cabinL / 2 - 0.17, sm.carGlass, 0.5));
     if (isSuv) {
+      // Barres de toit longitudinales + 2 traverses + marchepieds latéraux tubulaires + sabots alu avant/arrière
       for (const side of [-1, 1]) {
-        box(0.055, 0.065, cabinL * 0.82, side * (bodyW * 0.36), deckY + cabinH + 0.04, -0.18, sm.chrome);
+        box(0.055, 0.065, cabinL * 0.84, side * (bodyW * 0.36), deckY + cabinH + 0.045, -0.18, sm.chrome);
+        // Marchepied latéral aluminium antidérapant sous les portières
+        box(0.14, 0.045, bodyL * 0.44, side * (bodyW / 2 + 0.07), 0.28, -0.02, sm.chrome);
       }
+      for (const tz of [-0.68, 0.32]) {
+        box(bodyW * 0.74, 0.04, 0.07, 0, deckY + cabinH + 0.075, tz, sm.pole);
+      }
+      // Sabots de protection tout-terrain avant & arrière + pare-buffle discret
+      box(bodyW * 0.64, 0.14, 0.16, 0, 0.31, bodyL / 2 + 0.06, sm.chrome, 0.25);
+      box(bodyW * 0.64, 0.14, 0.16, 0, 0.31, -bodyL / 2 - 0.06, sm.chrome, -0.25);
+      box(bodyW * 0.52, 0.045, 0.05, 0, 0.78, bodyL / 2 + 0.11, sm.chrome);
+      for (const sx of [-bodyW * 0.24, bodyW * 0.24]) {
+        box(0.045, 0.32, 0.05, sx, 0.62, bodyL / 2 + 0.11, sm.chrome);
+      }
+      // Roue de secours carénée sur le hayon arrière (sauf pick-up à benne)
+      if (personalModelId !== 'titan_pickup') {
+        cyl(0.32, 0.2, 0, 0.84, -bodyL / 2 - 0.11, sm.pole, 0, Math.PI / 2, 12);
+        cyl(0.24, 0.22, 0, 0.84, -bodyL / 2 - 0.12, paint, 0, Math.PI / 2, 10);
+      }
+      // Bandeau LED arrière reliant les feux
+      box(bodyW * 0.66, 0.045, 0.04, 0, 0.72, -bodyL / 2 - 0.035, brakeMat);
     }
     if (isTaxi) {
       box(0.42, 0.14, 0.16, 0, deckY + cabinH + 0.06, -0.02, sm.trafficAmber);
@@ -619,7 +748,24 @@ export function buildTrafficVehicleMesh(
         box(0.08, 0.26, 0.1, side * (bodyW / 2 + 0.015), 0.58, wz + 0.38, sm.pole, -0.34);
       }
     }
-    // Joint vertical de double porte arrière + 3e feu stop haut + marchepied arrière
+    // Rail de porte coulissante latérale (côté droit) + poignée + charnières arrière + feux de gabarit hauts
+    box(0.045, 0.055, rearL * 0.52, bodyW / 2 + 0.025, 0.96, rearZ + 0.12, sm.chrome);
+    box(0.045, 0.16, 0.05, bodyW / 2 + 0.028, 1.02, rearZ + rearL * 0.18, sm.pole);
+    for (const side of [-1, 1]) {
+      // Feux de gabarit de toit (ambre avant, rouge arrière)
+      box(0.11, 0.065, 0.08, side * (bodyW * 0.42), deckY + 0.04, bodyL * 0.16, sm.trafficAmber);
+      box(0.11, 0.065, 0.08, side * (bodyW * 0.42), deckY + 0.04, -bodyL / 2 + 0.06, brakeMat);
+      // Charnières de doubles portes arrière
+      for (const hy of [0.76, 1.42]) {
+        box(0.06, 0.12, 0.06, side * (bodyW * 0.48), hy, -bodyL / 2 - 0.02, sm.pole);
+      }
+      // Vitres rectangulaires hautes sur les portes arrière (fourgons & ambulances)
+      if (!isUtility) {
+        box(bodyW * 0.36, 0.42, 0.05, side * (bodyW * 0.24), deckY - 0.34, -bodyL / 2 - 0.015, sm.carGlass);
+      }
+    }
+    // Joint vertical de double porte arrière + 3e feu stop haut + marchepied arrière + grille capot
+    box(bodyW * 0.56, 0.03, 0.16, 0, 1.05, hoodZ - 0.08, sm.pole, 0.18);
     box(0.03, bodyH * 0.86, 0.04, 0, 0.34 + bodyH * 0.48, -bodyL / 2 - 0.01, sm.pole);
     box(0.32, 0.06, 0.05, 0, deckY - 0.06, -bodyL / 2 - 0.02, brakeMat);
     box(bodyW * 0.78, 0.08, 0.18, 0, 0.32, -bodyL / 2 - 0.1, sm.chrome);
@@ -632,33 +778,51 @@ export function buildTrafficVehicleMesh(
         box(0.04, 0.14, 0.48, side * (bodyW / 2 + 0.02), 1.48, rearZ - 0.2, stripeMat);
       }
     } else if (isUtility) {
+      // Galerie de toit complète avec traverses, rouleau arrière, échelle & tube de chantier
       for (const side of [-1, 1]) {
-        box(0.06, 0.08, rearL * 0.82, side * (bodyW * 0.36), deckY + 0.08, rearZ, sm.chrome);
+        box(0.06, 0.08, rearL * 0.84, side * (bodyW * 0.38), deckY + 0.08, rearZ, sm.chrome);
       }
-      box(0.55, 0.06, rearL * 0.78, -0.15, deckY + 0.14, rearZ, sm.chrome);
+      for (const tz of [-rearL * 0.36, -rearL * 0.1, rearL * 0.16, rearL * 0.38]) {
+        box(bodyW * 0.78, 0.05, 0.06, 0, deckY + 0.11, rearZ + tz, sm.chrome);
+      }
+      box(0.55, 0.06, rearL * 0.78, -0.18, deckY + 0.15, rearZ, sm.chrome);
+      cyl(0.09, rearL * 0.82, 0.38, deckY + 0.18, rearZ, sm.pole, 0, Math.PI / 2, 8);
     }
   }
 
   for (const side of [-1, 1]) {
-    box(0.18, 0.1, 0.13, side * (bodyW / 2 + 0.1), isHighRoof ? 1.32 : deckY + 0.12, bodyL * 0.18, paint);
+    // Rétroviseurs sur bras articulé (double bras sur fourgons)
+    const mirrorY = isHighRoof ? 1.32 : deckY + 0.12;
+    box(0.18, isHighRoof ? 0.16 : 0.1, 0.13, side * (bodyW / 2 + 0.12), mirrorY, bodyL * 0.18, paint);
+    box(0.12, 0.035, 0.04, side * (bodyW / 2 + 0.04), mirrorY - 0.02, bodyL * 0.18, sm.pole);
+    if (isHighRoof) {
+      box(0.12, 0.035, 0.04, side * (bodyW / 2 + 0.04), mirrorY + 0.06, bodyL * 0.18, sm.pole);
+    }
     // Clignotants / feux de détresse ambre avant & arrière
     box(0.14, 0.1, 0.06, side * (bodyW * 0.44), 0.68, bodyL / 2 + 0.04, hazardMat);
     box(0.14, 0.11, 0.06, side * (bodyW * 0.44), 0.7, -bodyL / 2 - 0.04, hazardMat);
   }
 
-  // Pare-chocs, calandre détaillée à lamelles, plaques avant/arrière & double échappement
+  // Pare-chocs, calandre détaillée à lamelles, feux de jour LED, plaques avant/arrière & double échappement
   box(bodyW - 0.04, 0.24, 0.16, 0, 0.42, bodyL / 2 + 0.02, sm.pole);
   box(bodyW - 0.04, 0.24, 0.16, 0, 0.42, -bodyL / 2 - 0.02, sm.pole);
-  box(bodyW * 0.48, 0.2, 0.06, 0, 0.64, bodyL / 2 + 0.04, sm.pole);
-  box(bodyW * 0.48, 0.03, 0.07, 0, 0.73, bodyL / 2 + 0.05, sm.chrome);
-  box(bodyW * 0.48, 0.03, 0.07, 0, 0.55, bodyL / 2 + 0.05, sm.chrome);
+  box(bodyW * 0.48, 0.22, 0.06, 0, 0.64, bodyL / 2 + 0.04, sm.pole);
+  for (const gy of [0.56, 0.64, 0.72]) {
+    box(bodyW * 0.46, 0.025, 0.07, 0, gy, bodyL / 2 + 0.05, sm.chrome);
+  }
   box(0.46, 0.11, 0.04, 0, 0.42, bodyL / 2 + 0.1, sm.plate);
   box(0.46, 0.11, 0.04, 0, 0.52, -bodyL / 2 - 0.1, sm.plate);
   for (const ex of [-bodyW * 0.28, bodyW * 0.28]) {
     cyl(0.042, 0.16, ex, 0.3, -bodyL / 2 - 0.07, sm.chrome, 0, Math.PI / 2, 8);
   }
-  parts.headlightL.push(box(0.32, 0.14, 0.06, -bodyW * 0.32, 0.68, bodyL / 2 + 0.04, sm.headlight));
-  parts.headlightR.push(box(0.32, 0.14, 0.06, bodyW * 0.32, 0.68, bodyL / 2 + 0.04, sm.headlight));
+  parts.headlightL.push(
+    box(0.32, 0.14, 0.06, -bodyW * 0.32, 0.68, bodyL / 2 + 0.04, sm.headlight),
+    box(0.34, 0.032, 0.065, -bodyW * 0.32, 0.76, bodyL / 2 + 0.045, sm.headlight)
+  );
+  parts.headlightR.push(
+    box(0.32, 0.14, 0.06, bodyW * 0.32, 0.68, bodyL / 2 + 0.04, sm.headlight),
+    box(0.34, 0.032, 0.065, bodyW * 0.32, 0.76, bodyL / 2 + 0.045, sm.headlight)
+  );
 
   const brakeMesh = box(0.36, 0.13, 0.06, -bodyW * 0.32, 0.7, -bodyL / 2 - 0.04, brakeMat);
   parts.taillightL.push(brakeMesh);
@@ -725,6 +889,20 @@ export function buildTrafficVehicleMesh(
     box(bodyW * 0.64, 0.38, 0.1, 0, 0.54, bodyL / 2 + 0.09, sm.chrome);
     box(bodyW - 0.38, 0.08, cabinL * 0.78, 0, deckY + cabinH + 0.04, -0.18, sm.pole);
   }
+
+  const preserved = new Set<T.Object3D>([
+    brakeMesh,
+    ...parts.windshield,
+    ...parts.rearWindow,
+    ...parts.sideGlassL,
+    ...parts.sideGlassR,
+    ...parts.headlightL,
+    ...parts.headlightR,
+    ...parts.taillightL,
+    ...parts.taillightR,
+    ...parts.lightbar,
+  ]);
+  mergeStaticVehicleMeshes(group, preserved, hazardMat, sm.shadow, ownedGeos);
 
   return {
     group,

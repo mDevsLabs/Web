@@ -14,20 +14,9 @@ import {
   ZapIcon,
 } from "@mdevs/icons";
 import { Badge, Button } from "@mdevs/ui";
-import {
-  AnimatePresence,
-  animate as animer,
-  motion,
-  useReducedMotion,
-} from "framer-motion";
+import { AnimatePresence, animate as animer, motion } from "framer-motion";
 import Link from "next/link";
-import {
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { ConfettisBonneReponse } from "@/components/quizzly/confetti";
 import {
   poseDuScore,
@@ -46,7 +35,7 @@ import {
   playIncorrectSound,
   setSoundEnabled,
 } from "@/lib/quizzly/sound-effects";
-import { useEconomy } from "@/lib/resources/economy";
+import { useEffetsQuizzly } from "@/lib/quizzly/use-effets-quizzly";
 import { cn } from "@/lib/utils";
 
 type Correction = {
@@ -61,6 +50,12 @@ type Correction = {
 
 type Bilan = {
   correctCount: number;
+  newAchievements?: {
+    description: string;
+    id: string;
+    titre: string;
+    unlockedAt: string;
+  }[];
   gemsAwarded: number;
   hearts: number;
   nextQuizId: string | null;
@@ -114,12 +109,11 @@ function Rangee({
 
 /** Score qui défile de 0 à sa valeur (coupé en économie / mouvement réduit). */
 function CompteurAnime({ valeur }: { valeur: number }) {
-  const { isEconomy } = useEconomy();
-  const reduit = useReducedMotion();
+  const effetsActifs = useEffetsQuizzly();
   const [affiche, setAffiche] = useState(0);
 
   useEffect(() => {
-    if (isEconomy || reduit) {
+    if (!effetsActifs) {
       setAffiche(valeur);
       return;
     }
@@ -129,13 +123,14 @@ function CompteurAnime({ valeur }: { valeur: number }) {
       onUpdate: (courant) => setAffiche(Math.round(courant)),
     });
     return () => controle.stop();
-  }, [valeur, isEconomy, reduit]);
+  }, [valeur, effetsActifs]);
 
   return <span className="tabular-nums">{affiche}</span>;
 }
 
 export function QuizPlayer({ quizId }: { quizId: string }) {
   const resume = useResumeQuizzly();
+  const effetsActifs = useEffetsQuizzly();
   const [quiz, setQuiz] = useState<PublicQuiz | null>(null);
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -146,10 +141,12 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
   const [revelation, setRevelation] = useState<Correction | null>(null);
   const [gameOver, setGameOver] = useState(false);
   const [sonActif, setSonActif] = useState(true);
-
-  const correctionsCacheRef = useRef<
-    Map<string, Correction | Promise<Correction>>
-  >(new Map());
+  const focaliserQuestion = useCallback(
+    (titre: HTMLHeadingElement | null) => {
+      if (index > 0) titre?.focus();
+    },
+    [index]
+  );
 
   useEffect(() => {
     setSonActif(isSoundEnabled());
@@ -160,48 +157,6 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
     setSonActif(nouveau);
     setSoundEnabled(nouveau);
   }
-
-  const prechargerCorrection = useCallback(
-    (qId: string, selectionIndexes: number[]) => {
-      if (selectionIndexes.length === 0) return;
-      const cle = `${qId}:${selectionIndexes.slice().sort().join(",")}`;
-      if (correctionsCacheRef.current.has(cle)) return;
-
-      const promise = poster<Correction>(`/api/quizzly/quiz/${quizId}`, {
-        phase: "reveal",
-        preview: true,
-        questionId: qId,
-        selectedIndexes: selectionIndexes,
-      })
-        .then((res) => {
-          correctionsCacheRef.current.set(cle, res);
-          return res;
-        })
-        .catch(() => {
-          correctionsCacheRef.current.delete(cle);
-          return null;
-        });
-
-      correctionsCacheRef.current.set(cle, promise as Promise<Correction>);
-    },
-    [quizId]
-  );
-
-  useEffect(() => {
-    if (!quiz) return;
-    const qActuelle = quiz.questions[index];
-    if (qActuelle && qActuelle.type === "single_choice") {
-      for (let pos = 0; pos < qActuelle.options.length; pos++) {
-        prechargerCorrection(qActuelle.id, [pos]);
-      }
-    }
-    const qSuivante = quiz.questions[index + 1];
-    if (qSuivante && qSuivante.type === "single_choice") {
-      for (let pos = 0; pos < qSuivante.options.length; pos++) {
-        prechargerCorrection(qSuivante.id, [pos]);
-      }
-    }
-  }, [quiz, index, prechargerCorrection]);
 
   useEffect(() => {
     let ignore = false;
@@ -340,10 +295,16 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
 
     return (
       <section className="mx-auto flex max-w-xl flex-col gap-6 p-6 pb-12">
-        <ConfettisBonneReponse actif={bilan.passed} />
+        {(bilan.passed || (bilan.newAchievements?.length ?? 0) > 0) &&
+          effetsActifs && <ConfettisBonneReponse actif />}
 
         <Rangee pose={poseDuScore(bilan)} taille="score">
-          <div className="surface-quizzly-card fade-up relative overflow-hidden flex flex-col gap-5 p-6 sm:p-8">
+          <div
+            className={cn(
+              "surface-quizzly-card relative overflow-hidden flex flex-col gap-5 p-6 sm:p-8",
+              effetsActifs && "fade-up"
+            )}
+          >
             <div className="flex items-center justify-between">
               <Badge
                 className="px-3 py-1 text-xs uppercase tracking-wide"
@@ -394,6 +355,28 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
               </div>
             </div>
 
+            {(bilan.newAchievements?.length ?? 0) > 0 ? (
+              <div
+                className="rounded-2xl border border-amber-200 bg-amber-50/70 p-3 dark:border-amber-900 dark:bg-amber-950/30"
+                role="status"
+              >
+                <p className="mb-2 text-xs font-semibold text-amber-700 dark:text-amber-300">
+                  Nouveaux succès
+                </p>
+                <ul className="flex flex-col gap-1.5">
+                  {bilan.newAchievements?.map((succes) => (
+                    <li
+                      className="text-xs font-medium text-amber-900 dark:text-amber-100"
+                      key={succes.id}
+                    >
+                      <span aria-hidden="true">★ </span>
+                      {succes.titre} · {succes.description}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
             {fautes.length > 0 && (
               <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
                 <span className="mb-2 block text-xs font-medium text-slate-700 dark:text-slate-300">
@@ -406,7 +389,7 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
                     );
                     return (
                       <li
-                        className="fade-up"
+                        className={effetsActifs ? "fade-up" : undefined}
                         key={ligne.questionId}
                         style={{ animationDelay: `${300 + rang * 70}ms` }}
                       >
@@ -429,7 +412,7 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               {bilan.nextQuizId && (
                 <Link
-                  className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-full bg-blue-600 px-6 py-3 text-center text-sm font-medium text-white hover:bg-blue-500 active:scale-95"
+                  className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-full bg-blue-600 px-6 py-3 text-center text-sm font-medium text-white hover:bg-blue-500"
                   href={`/quizzly/quiz/${bilan.nextQuizId}`}
                 >
                   <span>Quiz suivant</span>
@@ -480,9 +463,6 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
           : [...actuel, position];
 
     setChoix((precedent) => ({ ...precedent, [question.id]: suivant }));
-    if (suivant.length > 0) {
-      prechargerCorrection(question.id, suivant);
-    }
   }
 
   async function continuer() {
@@ -491,96 +471,20 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
     if (!revelation) {
       if (selection.length === 0) return;
       setErreur(null);
-      const cle = `${question.id}:${selection.slice().sort().join(",")}`;
-      const precharge = correctionsCacheRef.current.get(cle);
-
-      // `dejaCommite` : la réponse vient déjà du POST qui a débité le cœur.
-      // Sans ce drapeau, une réponse fausse était postée deux fois
-      // (double perte de cœur) quand la pré-correction avait échoué.
-      const synchroniserReponse = async (
-        reponseCorr: Correction,
-        dejaCommite = false
-      ) => {
-        setRevelation(reponseCorr);
-        if (reponseCorr.correct) {
-          playCorrectSound();
-        } else {
-          playIncorrectSound();
-          if (dejaCommite) {
-            return;
-          }
-          const toutesReponses = quiz.questions
-            .slice(0, index + 1)
-            .map((entree) => ({
-              questionId: entree.id,
-              selectedIndexes:
-                entree.id === question.id
-                  ? selection
-                  : (choix[entree.id] ?? []),
-            }));
-          try {
-            const commitRes = await poster<Correction>(
-              `/api/quizzly/quiz/${quizId}`,
-              {
-                answers: toutesReponses,
-                phase: "reveal",
-                questionId: question.id,
-                selectedIndexes: selection,
-              }
-            );
-            if (typeof commitRes.hearts === "number") {
-              await resume.mutate();
-            }
-            if (
-              commitRes.gameOver ||
-              (commitRes.hearts !== undefined && commitRes.hearts <= 0)
-            ) {
-              setRevelation((actuel) =>
-                actuel
-                  ? {
-                      ...actuel,
-                      gameOver: true,
-                      hearts: commitRes.hearts,
-                    }
-                  : actuel
-              );
-            }
-          } catch (e) {
-            console.error("Échec de synchronisation de la réponse", e);
-          }
-        }
-      };
-
-      if (precharge && !(precharge instanceof Promise)) {
-        // Bouton bloqué pendant le débit du cœur : sinon « Continuer »
-        // pouvait passer avant la détection du game over.
-        setEnvoi(true);
-        try {
-          await synchroniserReponse(precharge);
-        } finally {
-          setEnvoi(false);
-        }
-        return;
-      }
-
+      // Un seul POST de révélation : le serveur corrige ET enregistre la
+      // tentative (débit d'un cœur si la réponse est fausse). Il n'y a plus
+      // de pré-correction `preview` : ce chemin dévoilait la réponse sans
+      // débiter quoique ce soit.
+      const toutesReponses = quiz.questions
+        .slice(0, index + 1)
+        .map((entree) => ({
+          questionId: entree.id,
+          selectedIndexes:
+            entree.id === question.id ? selection : (choix[entree.id] ?? []),
+        }));
       setEnvoi(true);
       try {
-        let ligne: Correction | null = null;
-        if (precharge instanceof Promise) {
-          ligne = await precharge;
-        }
-        if (ligne) {
-          await synchroniserReponse(ligne);
-          return;
-        }
-        const toutesReponses = quiz.questions
-          .slice(0, index + 1)
-          .map((entree) => ({
-            questionId: entree.id,
-            selectedIndexes:
-              entree.id === question.id ? selection : (choix[entree.id] ?? []),
-          }));
-        const directe = await poster<Correction>(
+        const correction = await poster<Correction>(
           `/api/quizzly/quiz/${quizId}`,
           {
             answers: toutesReponses,
@@ -589,8 +493,13 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
             selectedIndexes: selection,
           }
         );
-        await synchroniserReponse(directe, true);
-        if (typeof directe.hearts === "number") {
+        setRevelation(correction);
+        if (correction.correct) {
+          playCorrectSound();
+        } else {
+          playIncorrectSound();
+        }
+        if (typeof correction.hearts === "number") {
           await resume.mutate();
         }
       } catch (raison) {
@@ -649,7 +558,11 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
 
   return (
     <section className="mx-auto flex max-w-xl flex-col gap-5 p-4 sm:p-6 pb-12">
-      <ConfettisBonneReponse actif={Boolean(revelation?.correct)} />
+      <p className="sr-only" role="status">
+        {revelation
+          ? `${revelation.correct ? "Bonne réponse." : "Réponse incorrecte."} ${revelation.explanation}`
+          : ""}
+      </p>
 
       {/* Barre supérieure avec retour, titre, jauge et toggle son */}
       <div className="flex items-center justify-between gap-3">
@@ -678,7 +591,10 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
               }}
               className="h-full rounded-full bg-blue-600"
               initial={false}
-              transition={{ duration: 0.35, ease: "easeInOut" }}
+              transition={{
+                duration: effetsActifs ? 0.35 : 0,
+                ease: "easeInOut",
+              }}
             />
           </div>
         </div>
@@ -719,10 +635,10 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
       <AnimatePresence initial={false} mode="wait">
         <motion.div
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -32 }}
-          initial={{ opacity: 0, x: 32 }}
+          exit={effetsActifs ? { opacity: 0, x: -12 } : undefined}
+          initial={effetsActifs ? { opacity: 0, x: 12 } : false}
           key={question.id}
-          transition={{ duration: 0.22, ease: "easeOut" }}
+          transition={{ duration: effetsActifs ? 0.18 : 0, ease: "easeOut" }}
         >
           <Rangee pose={pose}>
             <div
@@ -732,11 +648,14 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
                   "border-emerald-300 bg-emerald-50/50 dark:border-emerald-800 dark:bg-emerald-950/20",
                 revelation &&
                   !revelation.correct &&
-                  "border-rose-300 bg-rose-50/50 q-shake dark:border-rose-800 dark:bg-rose-950/20"
+                  "border-rose-300 bg-rose-50/50 dark:border-rose-800 dark:bg-rose-950/20"
               )}
-              key={`${question.id}-${revelation ? "vu" : "choix"}`}
             >
-              <h2 className="text-base font-semibold text-slate-900 sm:text-lg dark:text-white">
+              <h2
+                className="text-base font-semibold text-slate-900 sm:text-lg dark:text-white"
+                ref={focaliserQuestion}
+                tabIndex={-1}
+              >
                 {question.question}
               </h2>
 
@@ -748,11 +667,11 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
                   const donnee = revelation?.givenIndexes.includes(position);
 
                   return (
-                    <button
+                    <motion.button
                       aria-pressed={actif}
                       className={cn(
-                        "flex min-h-14 items-center gap-3 rounded-2xl border p-3.5 text-left text-sm font-medium transition-all cursor-pointer touch-manipulation active:scale-[0.99] sm:text-sm",
-                        !revelation && "fade-up",
+                        "flex min-h-14 items-center gap-3 rounded-2xl border p-3.5 text-left text-sm font-medium cursor-pointer touch-manipulation sm:text-sm",
+                        effetsActifs && "transition-colors",
                         !revelation &&
                           !actif &&
                           "border-slate-200/90 bg-white/95 text-slate-800 hover:border-blue-400 hover:bg-blue-50/60 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800",
@@ -760,7 +679,7 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
                           actif &&
                           "border-blue-600 bg-blue-600 text-white shadow-xs",
                         attendue &&
-                          "q-correct-pop border-emerald-500 bg-emerald-100/80 text-emerald-900 ring-2 ring-emerald-500/30 dark:bg-emerald-950 dark:text-emerald-200",
+                          "border-emerald-500 bg-emerald-100/80 text-emerald-900 ring-2 ring-emerald-500/30 dark:bg-emerald-950 dark:text-emerald-200",
                         donnee &&
                           !attendue &&
                           "border-rose-500 bg-rose-100/80 text-rose-900 ring-2 ring-rose-500/30 dark:bg-rose-950 dark:text-rose-200"
@@ -768,8 +687,12 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
                       disabled={Boolean(revelation)}
                       key={`${question.id}-${position}`}
                       onClick={() => basculer(position)}
-                      style={{ animationDelay: `${position * 60}ms` }}
                       type="button"
+                      whileTap={
+                        effetsActifs && !revelation
+                          ? { scale: 0.98 }
+                          : undefined
+                      }
                     >
                       <span
                         className={cn(
@@ -795,7 +718,7 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
                         )}
                       </span>
                       <span className="flex-1">{option}</span>
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -803,15 +726,15 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
               <AnimatePresence>
                 {revelation && (
                   <motion.div
-                    animate={{ height: "auto", opacity: 1 }}
+                    animate={{ opacity: 1 }}
                     className={cn(
                       "overflow-hidden rounded-2xl p-3.5 text-xs font-normal",
                       revelation.correct
                         ? "bg-emerald-100/70 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200"
                         : "bg-rose-100/70 text-rose-900 dark:bg-rose-950/50 dark:text-rose-200"
                     )}
-                    exit={{ height: 0, opacity: 0 }}
-                    initial={{ height: 0, opacity: 0 }}
+                    initial={effetsActifs ? { opacity: 0 } : false}
+                    transition={{ duration: effetsActifs ? 0.18 : 0 }}
                   >
                     <p className="mb-1 flex items-center gap-1.5 font-medium">
                       {revelation.correct ? (
@@ -848,18 +771,16 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
         />
 
         <Button
+          aria-disabled={envoi || undefined}
           className={cn(
-            "min-h-12 touch-manipulation rounded-full px-7 py-3 text-sm font-medium transition-all",
+            "min-h-12 touch-manipulation rounded-full px-7 py-3 text-sm font-medium",
             (!revelation && selection.length === 0) || envoi
               ? "cursor-not-allowed bg-slate-300 text-slate-500 opacity-60 dark:bg-slate-800 dark:text-slate-400"
-              : cn(
-                  "cursor-pointer bg-blue-600 text-white hover:bg-blue-500",
-                  revelation && "q-pulse-blue"
-                )
+              : "cursor-pointer bg-blue-600 text-white hover:bg-blue-500"
           )}
-          disabled={(!revelation && selection.length === 0) || envoi}
+          disabled={!revelation && selection.length === 0}
           onClick={() => {
-            void continuer();
+            if (!envoi) void continuer();
           }}
           size="lg"
           type="button"

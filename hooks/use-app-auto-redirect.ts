@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { detectPlatform } from "@/lib/platform";
 
-export type TargetAppKey = "coder" | "vibe" | "web";
+export type TargetAppKey = "code" | "vibe" | "web";
 
 /**
  * Résout l'application cible selon les paramètres d'URL,
@@ -15,12 +15,12 @@ export function resolveTargetApp(): TargetAppKey | null {
     return null;
   }
 
-  // 1. Paramètre explicite dans l'URL (?app=coder, ?app=vibe, ?app=web)
+  // 1. Paramètre explicite dans l'URL (?app=code, ?app=vibe, ?app=web)
   try {
     const params = new URLSearchParams(window.location.search);
     const appParam = params.get("app")?.toLowerCase().trim();
-    if (appParam === "coder" || appParam === "code") {
-      return "coder";
+    if (appParam === "code" || appParam === "coder") {
+      return "code";
     }
     if (appParam === "vibe") {
       return "vibe";
@@ -39,8 +39,8 @@ export function resolveTargetApp(): TargetAppKey | null {
     ).targetApp
       ?.toLowerCase()
       .trim();
-    if (desktopTarget === "coder" || desktopTarget === "code") {
-      return "coder";
+    if (desktopTarget === "code" || desktopTarget === "coder") {
+      return "code";
     }
     if (desktopTarget === "vibe") {
       return "vibe";
@@ -63,7 +63,7 @@ export function resolveTargetApp(): TargetAppKey | null {
 
 /**
  * Hook de redirection automatique des applications de bureau ou mobile :
- * - Coder redirige automatiquement vers son espace (/coder et openCoder natif sur desktop).
+ * - mAI Code redirige automatiquement vers son espace (/coder et mAI Code natif sur desktop).
  * - Vibe redirige automatiquement vers son espace (/vibe).
  * - Web conserve le comportement classique sans forcer de navigation.
  */
@@ -87,13 +87,13 @@ export function useAppAutoRedirect(): void {
       return;
     }
 
-    if (target === "coder") {
-      // Ne jamais lancer Coder depuis l'écran de connexion : sans cookie de
-      // session, Coder retomberait sur un ancien compte local. On attend
-      // d'être réellement sur /coder, dont l'accès est protégé par la session.
-      const onCoderPage =
+    if (target === "code") {
+      // Ne jamais lancer mAI Code depuis l'écran de connexion : sans cookie de
+      // session valide, l'ouverture est refusée. On attend d'être réellement sur
+      // /coder, dont l'accès est protégé par la session.
+      const onCodePage =
         pathname?.startsWith("/coder") || pathname?.startsWith("/code");
-      if (!onCoderPage) {
+      if (!onCodePage) {
         try {
           router.replace("/coder");
         } catch {
@@ -104,11 +104,11 @@ export function useAppAutoRedirect(): void {
       redirectedRef.current = true;
       if (
         platform === "electron" &&
-        typeof window.maiDesktop?.openCoder === "function"
+        typeof window.maiDesktop?.launchMaiCode === "function"
       ) {
-        void window.maiDesktop.openCoder().then((result) => {
+        void window.maiDesktop.launchMaiCode().then((result) => {
           if (!result?.success && result?.error) {
-            console.warn("[mAI] ouverture de Coder refusée :", result.error);
+            console.warn("[mAI] ouverture de mAI Code refusée :", result.error);
           }
         });
       }

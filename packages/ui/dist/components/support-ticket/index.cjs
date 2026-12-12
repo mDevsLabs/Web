@@ -27,17 +27,3 @@ __reExport(support_ticket_exports, require("./support-ticket-timeline.cjs"), mod
 __reExport(support_ticket_exports, require("./support-ticket-stats.cjs"), module.exports);
 __reExport(support_ticket_exports, require("./support-ticket-empty-state.cjs"), module.exports);
 __reExport(support_ticket_exports, require("./support-ticket-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./support-ticket-overview.cjs"),
-  ...require("./support-ticket-card.cjs"),
-  ...require("./support-ticket-list.cjs"),
-  ...require("./support-ticket-table.cjs"),
-  ...require("./support-ticket-form.cjs"),
-  ...require("./support-ticket-filters.cjs"),
-  ...require("./support-ticket-timeline.cjs"),
-  ...require("./support-ticket-stats.cjs"),
-  ...require("./support-ticket-empty-state.cjs"),
-  ...require("./support-ticket-settings.cjs")
-});

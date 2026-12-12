@@ -56,6 +56,19 @@ declare module "npm:aws4fetch" {
   export * from "aws4fetch";
 }
 
+declare module "npm:zod@4" {
+  export * from "zod";
+}
+
+declare module "npm:redis@6" {
+  export * from "redis";
+}
+
+declare module "*/maiModels.ts" {
+  export type MAIModelDetail = import("../lib/site/mai-models").MAIModelDetail;
+  export const maiModelsList: MAIModelDetail[];
+}
+
 declare module "https://esm.town/v/std/sqlite" {
   /** Résultat d'une requête SQLite Val Town : les lignes sont des tableaux. */
   export interface SQLiteExecuteResult {

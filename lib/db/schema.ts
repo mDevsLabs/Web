@@ -37,6 +37,7 @@ import type {
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { REASONING_LEVELS } from "@/lib/ai/registry/reasoning";
 import type { MaiSearchSourceKey } from "@/lib/search/sources";
+import type { SummarySource } from "@/lib/search/summary-stream";
 
 export const project = pgTable(
   "Project",
@@ -182,6 +183,8 @@ export const page = pgTable(
     title: text("title").notNull().default("Sans titre"),
     updatedAt: timestamp("updatedAt").notNull().defaultNow(),
     userId: text("userId").notNull(),
+    // Migration 0102 : volume affiché dans la liste sans relire le contenu.
+    wordCount: integer("wordCount").notNull().default(0),
   },
   (table) => ({
     projectIdx: index("Page_projectId_idx").on(table.projectId),
@@ -194,6 +197,28 @@ export const page = pgTable(
 );
 
 export type Page = InferSelectModel<typeof page>;
+
+// Migration 0103 : un lien public par page, révocable sans supprimer la page.
+// Le jeton n'est jamais dérivé de l'identifiant : seul le Main le génère.
+export const pageShare = pgTable(
+  "PageShare",
+  {
+    createdAt: timestamp("createdAt").notNull().defaultNow(),
+    enabled: boolean("enabled").notNull().default(true),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    pageId: uuid("pageId")
+      .notNull()
+      .references(() => page.id, { onDelete: "cascade" }),
+    revokedAt: timestamp("revokedAt"),
+    token: varchar("token", { length: 64 }).notNull(),
+  },
+  (table) => ({
+    pageUnique: uniqueIndex("PageShare_pageId_idx").on(table.pageId),
+    tokenUnique: uniqueIndex("PageShare_token_idx").on(table.token),
+  })
+);
+
+export type PageShare = InferSelectModel<typeof pageShare>;
 
 export const pageRevision = pgTable(
   "PageRevision",
@@ -301,6 +326,14 @@ export const skill = pgTable(
   },
   (table) => ({
     shareIdIdx: index("Skill_shareId_idx").on(table.shareId),
+    // Un lien public désigne UN Skill. Index unique PARTIEL : les Skills
+    // privés ont `shareId IS NULL`, et un index complet les refuserait tous
+    // sauf un (deux `NULL` sont distincts pour un index, pas pour une
+    // contrainte). Une collision de génération devient une erreur, jamais
+    // deux Skills servis derrière le même jeton.
+    shareIdUnique: uniqueIndex("Skill_shareId_key")
+      .on(table.shareId)
+      .where(sql`${table.shareId} is not null`),
     userIdIdx: index("Skill_userId_idx").on(table.userId),
     userPinnedIdx: index("Skill_userId_pinned_idx").on(
       table.userId,
@@ -354,6 +387,10 @@ export const skillUsage = pgTable(
   },
   (table) => ({
     skillIdIdx: index("SkillUsage_skillId_idx").on(table.skillId),
+    skillUserUnique: uniqueIndex("SkillUsage_skillId_userId_key").on(
+      table.skillId,
+      table.userId
+    ),
     userIdIdx: index("SkillUsage_userId_idx").on(table.userId),
   })
 );
@@ -417,6 +454,9 @@ export const chat = pgTable(
     projectId: uuid("projectId").references(() => project.id, {
       onDelete: "set null",
     }),
+    publicCreatedAt: timestamp("publicCreatedAt"),
+    publicRevokedAt: timestamp("publicRevokedAt"),
+    publicTokenHash: varchar("publicTokenHash", { length: 64 }),
     skillId: uuid("skillId").references(() => skill.id, {
       onDelete: "set null",
     }),
@@ -470,9 +510,11 @@ export type Chat = InferSelectModel<typeof chat>;
 // supprimée en cascade avec la conversation ; une conversation privée ne doit
 // jamais conserver de ligne ici (voir `updateChatVisibilityById`).
 //
-// Le PIN est stocké en SHA-256 simple, conformément au choix produit. Un code
-// de 4 à 6 chiffres reste une faible entropie : la limitation des tentatives
-// est la protection réelle contre l'attaque en ligne, pas le hash.
+// Le PIN est haché en scrypt salé (`lib/chat/pin-hash.ts`), au format
+// auto-descriptif `scrypt$N$r$p$sel$hash`. Les hashes hérités (SHA-256 nu)
+// restent vérifiables le temps d'être ré-encodés. Un code de 4 à 6 chiffres
+// garde une faible entropie : la limitation des tentatives reste la protection
+// contre l'attaque en ligne.
 export const chatSecurity = pgTable("ChatSecurity", {
   chatId: uuid("chatId")
     .primaryKey()
@@ -480,9 +522,14 @@ export const chatSecurity = pgTable("ChatSecurity", {
     .references(() => chat.id, { onDelete: "cascade" }),
   createdAt: timestamp("createdAt").notNull().defaultNow(),
   pinHash: text("pinHash").notNull(),
-  // Version du PIN : les cookies de déverrouillage portent cette valeur, donc
-  // un changement ou une réinitialisation les invalide immédiatement.
+  // Horodatage informatif (affichage, audit) : il ne sert PLUS à invalider les
+  // cookies de déverrouillage — une horloge qui recule, ou deux mises à jour
+  // dans la même milliseconde, rendaient la comparaison inopérante.
   pinUpdatedAt: timestamp("pinUpdatedAt").notNull().defaultNow(),
+  // Version monotone du PIN, incrémentée à chaque changement ou suppression.
+  // Les jetons de déverrouillage portent cette valeur et la comparent
+  // strictement.
+  pinVersion: integer("pinVersion").notNull().default(1),
   resetAttempts: integer("resetAttempts").notNull().default(0),
   resetCodeExpiresAt: timestamp("resetCodeExpiresAt"),
   resetCodeHash: text("resetCodeHash"),
@@ -591,6 +638,11 @@ export const document = pgTable(
     userId: text("userId").notNull(),
   },
   (table) => ({
+    idUserCreatedIdx: index("Document_id_userId_createdAt_idx").on(
+      table.id,
+      table.userId,
+      table.createdAt
+    ),
     pk: primaryKey({ columns: [table.id, table.createdAt] }),
     projectIdx: index("Document_projectId_idx").on(table.projectId),
   })
@@ -612,6 +664,11 @@ export const suggestion = pgTable(
     userId: text("userId").notNull(),
   },
   (table) => ({
+    docUserCreatedIdx: index("Suggestion_documentId_userId_createdAt_idx").on(
+      table.documentId,
+      table.userId,
+      table.createdAt
+    ),
     documentRef: foreignKey({
       columns: [table.documentId, table.documentCreatedAt],
       foreignColumns: [document.id, document.createdAt],
@@ -740,7 +797,6 @@ export type WeeklySpeechUsage = InferSelectModel<typeof weeklySpeechUsage>;
 export const mprojectsSpeechGenerations = pgTable(
   "mprojects_speech_generations",
   {
-    apiKey: text("api_key"),
     audioUrl: text("audio_url"),
     characterCount: integer("character_count").notNull().default(0),
     createdAt: timestamp("created_at").notNull().defaultNow(),
@@ -775,7 +831,6 @@ export type MprojectsSpeechGenerations = InferSelectModel<
 export const mprojectsImageGenerations = pgTable(
   "mprojects_image_generations",
   {
-    apiKey: text("api_key"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     height: integer("height").notNull().default(1024),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
@@ -814,15 +869,26 @@ export const mprojectsApiKeys = pgTable(
     createdAt: timestamp("created_at").defaultNow(),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
     isActive: boolean("is_active").default(true),
+    // Migration 0106 : partie publique de la clé (référence affichable) et
+    // quatre derniers caractères. `apiKey` ne contient plus le secret mais son
+    // empreinte SHA-256 pour les clés créées après la migration.
+    keyLast4: text("key_last4"),
     keyName: text("key_name"),
+    keyPrefix: text("key_prefix"),
     lastUsedAt: timestamp("last_used_at"),
     maxLimit: integer("max_limit"),
     plan: text("plan"),
     requestCount: integer("request_count").default(0),
+    // Migration 0105 : début de la période hebdomadaire du compteur, pour que
+    // la réservation puisse remettre à zéro un compteur périmé (lundi 00:00 UTC).
+    usagePeriodStart: date("usage_period_start"),
     userId: text("user_id").notNull(),
   },
   (table) => ({
     apiKeyIdx: index("mprojects_api_keys_api_key_idx").on(table.apiKey),
+    keyPrefixIdx: index("mprojects_api_keys_key_prefix_idx").on(
+      table.keyPrefix
+    ),
     userIdIdx: index("mprojects_api_keys_user_id_idx").on(table.userId),
   })
 );
@@ -1021,7 +1087,14 @@ export const userNotificationPrefs = pgTable("user_notification_prefs", {
     .default(true),
   aiResponse: boolean("aiResponse").notNull().default(true),
   createdAt: timestamp("createdAt").notNull().defaultNow(),
+  emailDigestFrequency: varchar("emailDigestFrequency", {
+    enum: ["off", "daily", "weekly"],
+    length: 16,
+  })
+    .notNull()
+    .default("off"),
   enabled: boolean("enabled").notNull().default(false),
+  lastDigestSentAt: timestamp("lastDigestSentAt"),
   mcpAccessRequest: boolean("mcpAccessRequest").notNull().default(true),
   mcpCreated: boolean("mcpCreated").notNull().default(true),
   news: boolean("news").notNull().default(true),
@@ -1029,6 +1102,7 @@ export const userNotificationPrefs = pgTable("user_notification_prefs", {
     .notNull()
     .default(true),
   projectCreated: boolean("projectCreated").notNull().default(true),
+  pushEnabled: boolean("pushEnabled").notNull().default(false),
   quotaWarning: boolean("quotaWarning").notNull().default(true),
   regenerateMode: varchar("regenerateMode", {
     enum: ["truncate", "fork"],
@@ -1042,6 +1116,81 @@ export const userNotificationPrefs = pgTable("user_notification_prefs", {
 export type UserNotificationPrefs = InferSelectModel<
   typeof userNotificationPrefs
 >;
+
+/**
+ * Souscriptions Web Push par navigateur/appareil.
+ * Les clés `p256dh`/`auth` sont chiffrées au repos via `MCP_ENCRYPTION_KEY`.
+ */
+export const pushSubscription = pgTable(
+  "push_subscriptions",
+  {
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    disabledAt: timestamp("disabled_at"),
+    endpoint: text("endpoint").notNull(),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    keysEncrypted: text("keys_encrypted").notNull(),
+    lastSeenAt: timestamp("last_seen_at").notNull().defaultNow(),
+    userAgent: text("user_agent"),
+    userId: text("user_id").notNull(),
+  },
+  (table) => ({
+    endpointUniqueIdx: uniqueIndex("push_subscriptions_endpoint_key").on(
+      table.endpoint
+    ),
+    userIdx: index("push_subscriptions_user_id_idx").on(table.userId),
+  })
+);
+
+export type PushSubscriptionRow = InferSelectModel<typeof pushSubscription>;
+
+/**
+ * Alertes de veille mAI Search (exécution événementielle QStash uniquement).
+ */
+export const maiSearchAlert = pgTable(
+  "mai_search_alerts",
+  {
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    enabled: boolean("enabled").notNull().default(true),
+    frequency: varchar("frequency", {
+      enum: ["daily", "weekly"],
+      length: 16,
+    })
+      .notNull()
+      .default("daily"),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    lang: varchar("lang", { length: 16 }).notNull().default("fr"),
+    lastDigestHashes: jsonb("last_digest_hashes")
+      .$type<string[]>()
+      .notNull()
+      .default([]),
+    lastDigestPreview: jsonb("last_digest_preview")
+      .$type<Array<{ title: string; url: string }>>()
+      .notNull()
+      .default([]),
+    lastRunAt: timestamp("last_run_at"),
+    nextRunAt: timestamp("next_run_at").notNull(),
+    pauseReason: text("pause_reason"),
+    query: text("query").notNull(),
+    resultCount: integer("result_count").notNull().default(10),
+    sources: jsonb("sources")
+      .$type<string[]>()
+      .notNull()
+      .default(["web", "news"]),
+    timezone: varchar("timezone", { length: 64 })
+      .notNull()
+      .default("Europe/Paris"),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+    userId: text("user_id").notNull(),
+  },
+  (table) => ({
+    nextRunEnabledIdx: index("mai_search_alerts_next_run_enabled_idx")
+      .on(table.nextRunAt)
+      .where(sql`${table.enabled} = true`),
+    userIdx: index("mai_search_alerts_user_id_idx").on(table.userId),
+  })
+);
+
+export type MaiSearchAlertRow = InferSelectModel<typeof maiSearchAlert>;
 
 export const userPreferences = pgTable("user_preferences", {
   customInstructions: text("customInstructions").notNull().default(""),
@@ -1122,8 +1271,9 @@ export const userPreferences = pgTable("user_preferences", {
     .notNull()
     .default("medium"),
   // Sources activées dans mAI Search (web, news, images, videos,
-  // wikipedia). Une liste illisible ou vide vaut TOUTES les sources : ne
-  // rien chercher n'est jamais l'intention d'un réglage corrompu.
+  // wikipedia, github, arxiv). Une liste illisible ou vide vaut TOUTES les
+  // sources : ne rien chercher n'est jamais l'intention d'un réglage
+  // corrompu.
   searchSources: jsonb("searchSources")
     .notNull()
     .default([
@@ -1132,6 +1282,8 @@ export const userPreferences = pgTable("user_preferences", {
       "images",
       "videos",
       "wikipedia",
+      "github",
+      "arxiv",
     ] as MaiSearchSourceKey[]),
   // Modèle de synthèse par défaut dans mAI Search (migration 0098).
   // Null signifie « modèle souverain par défaut (mAI-2.5 Omni) ».
@@ -1207,7 +1359,9 @@ export const mcpServerSecret = pgTable(
     encryptedValue: text("encryptedValue").notNull(),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
     key: text("key").notNull(),
-    kind: varchar("kind", { enum: ["env", "auth", "header"] }).notNull(),
+    kind: varchar("kind", {
+      enum: ["env", "auth", "header", "arg"],
+    }).notNull(),
     serverId: uuid("serverId")
       .notNull()
       .references(() => mcpServer.id, { onDelete: "cascade" }),
@@ -1216,7 +1370,7 @@ export const mcpServerSecret = pgTable(
   (table) => ({
     kindIdx: index("mcp_server_secret_kind_idx").on(table.kind),
     serverIdIdx: index("mcp_server_secret_serverId_idx").on(table.serverId),
-    unique: index("mcp_server_secret_unique_idx").on(
+    unique: uniqueIndex("mcp_server_secret_unique_idx").on(
       table.serverId,
       table.kind,
       table.key
@@ -1326,7 +1480,9 @@ export const userPluginSecret = pgTable(
     encryptedValue: text("encryptedValue").notNull(),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
     key: text("key").notNull(),
-    kind: varchar("kind", { enum: ["env", "auth", "header"] }).notNull(),
+    kind: varchar("kind", {
+      enum: ["env", "auth", "header", "arg"],
+    }).notNull(),
     pluginId: uuid("pluginId")
       .notNull()
       .references(() => userPlugin.id, { onDelete: "cascade" }),
@@ -1453,6 +1609,9 @@ export const agent = pgTable(
   },
   (table) => ({
     shareIdIdx: index("Agent_shareId_idx").on(table.shareId),
+    shareIdUnique: uniqueIndex("Agent_shareId_key")
+      .on(table.shareId)
+      .where(sql`${table.shareId} is not null`),
     userCreatedIdx: index("Agent_userId_createdAt_idx").on(
       table.userId,
       table.createdAt
@@ -2233,6 +2392,9 @@ export const maiSearchQuery = pgTable(
     reasoning: text("reasoning"),
     resultsCount: integer("resultsCount").notNull().default(0),
     summary: text("summary"),
+    // Sources réellement citées : sans elles, rouvrir une synthèse historique
+    // afficherait des [Source n] non cliquables.
+    summarySources: jsonb("summarySources").$type<SummarySource[]>(),
     title: text("title"),
     updatedAt: timestamp("updatedAt").notNull().defaultNow(),
     userId: text("userId").notNull(),
@@ -2351,6 +2513,20 @@ export type BlackworldPassProgress = InferSelectModel<
   typeof blackworldPassProgress
 >;
 
+// Portefeuille BW utilisé par le déblocage du BlackWorld Pass (migration 0110).
+//
+// POURQUOI une table dédiée : la progression du jeu (XP, collection, carrière)
+// reste locale par décision produit, mais un débit de 150 BW ne peut pas être
+// laissé au client — sinon un appel direct débloque tous les paliers avec un
+// solde à zéro. Le solde vit donc par compte, hors du cycle mensuel du Pass.
+export const blackworldWallet = pgTable("BlackworldWallet", {
+  balanceBw: integer("balanceBw").notNull().default(0),
+  updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+  userId: text("userId").notNull().primaryKey(),
+});
+
+export type BlackworldWallet = InferSelectModel<typeof blackworldWallet>;
+
 // ─────────────────────────────────────────────
 // QUIZZLY (migration 0073) : parcours, cœurs, série et quêtes
 // ─────────────────────────────────────────────
@@ -2445,7 +2621,119 @@ export const quizzlyQuizProgress = pgTable(
   })
 );
 
+export type QuizzlyUserQuestion = {
+  correctAnswers: number[];
+  explanation: string;
+  id: string;
+  options: string[];
+  prompt: string;
+  type: "multiple_choice" | "single_choice";
+};
+
+export const quizzlyUserQuiz = pgTable(
+  "QuizzlyUserQuiz",
+  {
+    bestScore: integer("bestScore").notNull().default(0),
+    createdAt: timestamp("createdAt").notNull().defaultNow(),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    questions: jsonb("questions")
+      .$type<QuizzlyUserQuestion[]>()
+      .notNull()
+      .default([]),
+    sourceFilename: varchar("sourceFilename", { length: 255 }),
+    sourceKind: varchar("sourceKind", {
+      enum: ["pdf", "docx", "text"],
+      length: 16,
+    })
+      .notNull()
+      .default("text"),
+    subjectLabel: varchar("subjectLabel", { length: 80 })
+      .notNull()
+      .default("Cours personnel"),
+    title: varchar("title", { length: 160 }).notNull(),
+    updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+    userId: text("userId").notNull(),
+    validatedAt: timestamp("validatedAt"),
+  },
+  (table) => ({
+    userIdx: index("QuizzlyUserQuiz_userId_idx").on(table.userId),
+  })
+);
+
+export type QuizzlyUserQuizRow = InferSelectModel<typeof quizzlyUserQuiz>;
+
+export const quizzlyUserSynthese = pgTable(
+  "QuizzlyUserSynthese",
+  {
+    commonMistakes: jsonb("commonMistakes")
+      .$type<string[]>()
+      .notNull()
+      .default([]),
+    createdAt: timestamp("createdAt").notNull().defaultNow(),
+    formulaOrRule: text("formulaOrRule"),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    keyPoints: jsonb("keyPoints").$type<string[]>().notNull().default([]),
+    mnemonic: text("mnemonic"),
+    quizId: uuid("quizId")
+      .notNull()
+      .references(() => quizzlyUserQuiz.id, { onDelete: "cascade" }),
+    summary: text("summary").notNull(),
+    title: varchar("title", { length: 160 }).notNull(),
+    userId: text("userId").notNull(),
+  },
+  (table) => ({
+    userIdx: index("QuizzlyUserSynthese_userId_idx").on(table.userId),
+  })
+);
+
+export type QuizzlyUserSyntheseRow = InferSelectModel<
+  typeof quizzlyUserSynthese
+>;
+
+export const quizzlyCardReview = pgTable(
+  "QuizzlyCardReview",
+  {
+    cardId: varchar("cardId", { length: 160 }).notNull(),
+    dueAt: timestamp("dueAt").notNull().defaultNow(),
+    ease: doublePrecision("ease").notNull().default(2.5),
+    intervalDays: integer("intervalDays").notNull().default(0),
+    lastGrade: smallint("lastGrade").notNull().default(0),
+    repetitions: integer("repetitions").notNull().default(0),
+    updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+    userId: text("userId").notNull(),
+  },
+  (table) => ({
+    dueIdx: index("QuizzlyCardReview_userId_dueAt_idx").on(
+      table.userId,
+      table.dueAt
+    ),
+    pk: primaryKey({ columns: [table.userId, table.cardId] }),
+  })
+);
+
+export type QuizzlyCardReviewRow = InferSelectModel<typeof quizzlyCardReview>;
+
 export type QuizzlyQuizProgress = InferSelectModel<typeof quizzlyQuizProgress>;
+
+// Succès persistés (migration 0101). La clé composite garantit qu'un succès
+// n'est jamais écrit deux fois, même si deux requêtes le détectent ensemble.
+export const quizzlyAchievement = pgTable(
+  "QuizzlyAchievement",
+  {
+    achievementId: varchar("achievementId", { length: 48 }).notNull(),
+    unlockedAt: timestamp("unlockedAt").notNull().defaultNow(),
+    userId: text("userId").notNull(),
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.userId, table.achievementId] }),
+    userUnlockedIdx: index("QuizzlyAchievement_user_unlocked_idx").on(
+      table.userId,
+      table.unlockedAt
+    ),
+  })
+);
+
+export type QuizzlyAchievement = InferSelectModel<typeof quizzlyAchievement>;
 
 export const quizzlyQuest = pgTable(
   "QuizzlyQuest",
@@ -2576,6 +2864,10 @@ export const quizzlyFriendship = pgTable(
     destinataire: index("QuizzlyFriendship_addressee_idx").on(
       table.addresseeId,
       table.status
+    ),
+    paireUnique: uniqueIndex("QuizzlyFriendship_paire_idx").on(
+      sql`LEAST(${table.requesterId}, ${table.addresseeId})`,
+      sql`GREATEST(${table.requesterId}, ${table.addresseeId})`
     ),
   })
 );

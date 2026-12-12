@@ -61,6 +61,5 @@ CREATE TABLE IF NOT EXISTS "Suggestion" (
 CREATE TABLE IF NOT EXISTS "Stream" (
   "id" text PRIMARY KEY NOT NULL,
   "chatId" uuid NOT NULL REFERENCES "Chat"("id") ON DELETE CASCADE,
-  "createdAt" timestamp NOT NULL DEFAULT now(),
-  PRIMARY KEY ("id")
+  "createdAt" timestamp NOT NULL DEFAULT now()
 );

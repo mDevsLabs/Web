@@ -479,7 +479,7 @@ export function AgentUserInputCard({
               : "Agent reprendra après votre réponse."}
         </p>
         {isAnswered ? (
-          <span className="flex items-center gap-1.5 text-emerald-600 text-xs">
+          <span className="flex items-center gap-1.5 text-success text-xs">
             <CheckCircle2Icon className="size-3.5" />
             Envoyé
           </span>

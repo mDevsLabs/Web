@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -31,8 +30,4 @@ const SearchInput = (0, import_react.forwardRef)(function SearchInput2({ onValue
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { "aria-hidden": "true", children: "\u2315" }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { ...props, ref, type: "search", "aria-label": label, className: (0, import_utils.cx)("md-input", className), onChange: (e) => onValueChange?.(e.target.value) })
   ] });
-});
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  SearchInput
 });

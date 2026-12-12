@@ -1,6 +1,6 @@
 import type * as readline from "node:readline/promises";
 import { neon } from "@neondatabase/serverless";
-import { loadLocalEnv } from "./cli-env.ts";
+import { loadLocalEnv } from "./cli-env";
 
 loadLocalEnv();
 

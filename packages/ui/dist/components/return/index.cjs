@@ -27,17 +27,3 @@ __reExport(return_exports, require("./return-timeline.cjs"), module.exports);
 __reExport(return_exports, require("./return-stats.cjs"), module.exports);
 __reExport(return_exports, require("./return-empty-state.cjs"), module.exports);
 __reExport(return_exports, require("./return-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./return-overview.cjs"),
-  ...require("./return-card.cjs"),
-  ...require("./return-list.cjs"),
-  ...require("./return-table.cjs"),
-  ...require("./return-form.cjs"),
-  ...require("./return-filters.cjs"),
-  ...require("./return-timeline.cjs"),
-  ...require("./return-stats.cjs"),
-  ...require("./return-empty-state.cjs"),
-  ...require("./return-settings.cjs")
-});

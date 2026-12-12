@@ -27,7 +27,7 @@ Le projet est en transition finale pour le décommissionnement complet de Val To
 | Authentification | Neon natif (codes OTP `verification_codes`, sessions, blacklist) | `lib/auth/verification.ts`, `lib/auth/server-auth.ts` |
 | Ordonnanceur CRON | **Aucun ordonnanceur automatique** (planificateur `cron-master.yml` supprimé) ; ticks déclenchés manuellement | `scripts/cron/`, `lib/cron/` |
 | Modèles d'IA & LLMs | Fournisseurs directs (OpenRouter GPT, Comet API) | `lib/ai/models.ts`, `models.ts` |
-| Usage & Quotas | Moteur d'usage en % par forfait (Free: 100, Plus: 200, Pro: 400, Max: 1 000) | `lib/plans/usage-engine.ts` |
+| Usage & Quotas | Quotas hebdomadaires en jetons (`weekly_usage.tokens_used`, `TIER_LIMITS.*.chatWeeklyTokens`, `resolveBillableTotal`) ; utilitaire d'affichage en % (`usage-engine.ts`) | `lib/plans/tier-limits.ts`, `lib/plans/usage-engine.ts` |
 | Backend Val Town (legacy) | En décommissionnement — 64 modules racine | Déployé sur `https://mai.val.run` (transition) |
 
 Conséquences pratiques:
@@ -35,7 +35,7 @@ Conséquences pratiques:
 - **Persistance directe sur Neon** : Toutes les écritures et lectures critiques (utilisateurs, OTP, messages, fils de discussion, projets) s'exécutent directement sur PostgreSQL Neon via Drizzle avec transactions sécurisées.
 - **Modèles mAI-2.5** : Les alias souverains `mai-2.5-opal`, `mai-2.5-apex` et `mai-2.5-omni` sont routés vers les backends OpenRouter GPT (`openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-luna`) avec le prompt d'identité souverain injecté via `mai-identity.ts`.
 - **Ordonnancement des 5 ticks cron** (`/api/cron/agent`, `/api/cron/planning`, `/api/cron/vibe`, `/api/cron/notifications`, `/api/cron/quizzly`) : **aucun ordonnanceur automatique périodique n'est actif**. Le planificateur GitHub Actions `cron-master.yml`, `vercel.json` `crons` et les ticks paresseux (`lib/cron/lazy.ts`, `/api/cron/daily`) ont été supprimés. L'ordonnancement de production est **événementiel via Upstash QStash** (`lib/cron/schedule.ts`, activé par `CRON_EVENT_DRIVEN=on`) lors de la création ou du réordonnancement de tâches `/api/planning` et `/api/agent/schedules`, ou déclenché à la demande via `scripts/cron/run-tick.mjs`. **Raison CU** : à 10–15 min, un ping périodique réveillait le compute 96–144×/j ; l'offre gratuite Neon (100 CU-hours/mois, 0,25 CU, auto-suspend 5 min) ne tient pas ce rythme. Le val Val Town `cron.ts` doit être **désactivé**.
-- **Remplacement des tokens par un usage en %** : Le comptage brut de tokens par message est remplacé par une jauge en pourcentage par forfait avec réinitialisation le lundi à 00:00 UTC. Le blocage de quota de requêtes publiques mAI est levé.
+- **Comptabilisation et enforcement des quotas hebdomadaires** : L'enforcement serveur des quotas (Chat, Agent, Planning, Traduction, Titres) repose exclusivement sur les jetons hebdomadaires (`weekly_usage.tokens_used` comparé à `TIER_LIMITS[tier].chatWeeklyTokens`, incluant les jetons de reasoning via `resolveBillableTotal`). Le module `lib/plans/usage-engine.ts` fournit uniquement un utilitaire d'affichage en pourcentage pour l'interface et n'est pas utilisé comme barrière de quota. Le blocage de quota de requêtes publiques mAI est levé.
 - Le détail du backend est documenté dans **`docs/1-web/BACKEND_API.md`** (les 64
   fichiers du graphe d'imports transitif de `main.ts`).
 - Le détail de l'Agent est dans **`docs/1-web/AGENT_ENGINE.md`**.
@@ -226,6 +226,20 @@ Conséquence d'une rotation: les jetons déjà chiffrés deviennent **illisibles
 Les lignes `IntegrationConnection` survivent (l'interface affiche encore
 « Connecté»), mais le porteur est muet — l'utilisateur doit reconnecter.
 
+### 5.4 Priorité des clés IA : BYOK puis instance
+
+`resolveOpenRouterApiKey` (`lib/ai/providers.ts`) applique un ordre unique :
+
+1. la clé OpenRouter de l'**utilisateur** (`sk-or-…`, BYOK) ;
+2. `OPENROUTER_API_KEY` de l'**instance**, uniquement en l'absence de BYOK.
+
+L'ordre inverse facturait le compte de l'opérateur à la place de l'utilisateur
+qui avait fourni sa clé, et faisait de la clé d'instance un repli silencieux.
+Fournir une clé ne donne **aucun** droit de modèle supplémentaire : le `modelId`
+reste validé contre le catalogue et le forfait du compte en amont. Un compte
+sans droit au modèle est refusé, jamais basculé en silence sur la clé d'instance
+payante.
+
 ## 6. Base de données
 
 - Schéma: `lib/db/schema.ts` (un seul fichier, lu par `drizzle-kit`)
@@ -298,6 +312,40 @@ migration a déjà laissé `UserMemory` inutilisable sur une base neuve.
 Le backend Val Town fait exception: il utilise `ensureDMTables()`,
 `ensureMAIAccount()`, `ensureMAIConversations()` et `ensurePostColumns()` au
 chargement, sur sa base SQLite. Ne pas confondre les deux politiques.
+
+### 6.3 Invariant d'identité canonique
+
+Les colonnes `user_id`/`"userId"` historiques contiennent tantôt `users.id`,
+tantôt l'e-mail, tantôt le pseudonyme. **L'écriture n'accepte que `users.id`** ;
+la tolérance e-mail/pseudonyme en lecture est transitoire et n'est active que
+si `CHAT_OWNER_LEGACY_MATCH=true`.
+
+Trois invariants à ne pas rouvrir :
+
+- **`UNIQUE (lower(email))` et `UNIQUE (lower(username))`** sur `users`. Sans
+  eux, une adresse libérée puis réattribuée rouvre conversations, projets,
+  fichiers et quotas de l'ancien titulaire. Le schéma `users` n'étant pas
+  versionné dans Drizzle, la contrainte s'écrit dans une migration manuelle.
+- **Aucun pseudonyme purement numérique** : `^(?=.*[a-z_])[a-z0-9_]{2,30}$`.
+  `"42"` se confondrait avec l'ID 42 dans les colonnes polymorphes.
+- **Aucune sous-requête `IN (SELECT username|email …)`** pour résoudre un
+  propriétaire : elle transforme un pseudonyme en identité.
+
+Le module de frontière est `lib/auth/identity-scope.ts`
+(`readIdentityCandidates`, `resolveCanonicalIdentity`,
+`resolveReadIdentityVariants`). Le backend Deno applique la même règle dans
+`config.ts` (`getUserQuotaBoost`, `verifyToken`).
+
+Audit et migration :
+
+```bash
+# Audit (aucune écriture) : pseudonymes numériques, doublons, valeurs héritées
+pnpm exec tsx scripts/migrate-chat-owner-canonical.ts
+# Réécriture des propriétaires hérités vers users.id
+pnpm exec tsx scripts/migrate-chat-owner-canonical.ts --apply
+# Comptes à pseudonyme numérique
+psql "$DATABASE_URL" -c "SELECT id, username FROM users WHERE username ~ '^[0-9]+$'"
+```
 
 ## 7. Conventions de code
 
@@ -583,9 +631,9 @@ Des pièges déjà payés, à ne pas réintroduire:
 
 ## 10. Ne pas réveiller Neon — règles d'économie CU-hours
 
-Neon `ep-old-fog` fonctionne à **0,25 CU** avec auto-suspend après **5 minutes**
-d'inactivité (quota gratuit : 100 CU-hours/mois). Chaque requête SQL isolée
-prolonge la fenêtre d'activité d'au moins 5 minutes :
+Neon fonctionne à faible CU avec auto-suspend après quelques minutes
+d'inactivité (paramètres exacts, endpoint et quota : `docs/private/OPERATIONS.md`).
+Chaque requête SQL isolée prolonge la fenêtre d'activité d'au moins 5 minutes :
 
 1. **Middleware sans Postgres** : `proxy.ts` exempte `/ping`, BotID (`x-is-human: false`),
    `/api/cron/*`, `/api/app-version` et `/api/health`, et lit la maintenance via
@@ -605,10 +653,87 @@ prolonge la fenêtre d'activité d'au moins 5 minutes :
 4. **CRON événementiels** : aucun CRON périodique (ni Val Town `cron.ts`, ni lazy ticks).
    Les tâches planifiées réveillent l'app uniquement à leur échéance exacte via
    QStash (`lib/cron/schedule.ts`, `CRON_EVENT_DRIVEN=on`).
-5. **Sessions JWT + Redis & caches publics** : `getMaiUser()` / `resolveSessionIdentity()`
-   valident les JWT HS256 localement avec liste de révocation Redis (`auth:revoked:*`),
-   sans interroger Neon sur les lectures ordinaires ; `getMaiUserStrict()` /
-   `requireSensitiveUser()` restent stricts pour les mutations sensibles et la
-   génération IA. Les catalogues publics (`models`, `changelog`, `plugins`)
-   utilisent `"use cache"` (`cacheLife("hours")`, `cacheTag`) avec invalidation via
-   `POST /api/admin/cache/revalidate`.
+5. **Sessions JWT + Redis & caches publics** : `getMaiUser()` / `resolveSessionIdentity()` valident les JWT HS256 localement et vérifient la révocation (`auth:revoked:*`) ainsi que l'état du compte (`auth:account-state:*`, `blocked` + `tokenVersion`) dans Redis avec un **cache mémoire local de 60 s (`ACCOUNT_STATE_TTL_MS = 60_000`)**, sans interroger Neon sur les lectures ordinaires tant que Redis répond (et en maintenant les lectures en ligne lors d'une micro-coupure Neon si l'état est en Redis). Les mutations de compte (`bumpAccountTokenVersion`, connexion, inscription, blocage) publient immédiatement le nouvel état dans Redis. `getMaiUserStrict()` / `requireSensitiveUser()` (et les misses/indisponibilités Redis via `getHttpSql()`) restent stricts et interrogent Neon. Les catalogues publics (`models`, `changelog`, `plugins`) utilisent `"use cache"` (`cacheLife("hours")`, `cacheTag`) avec invalidation via `POST /api/admin/cache/revalidate`.
+
+## 11. Invariants d'infrastructure
+
+Trois hypothèses sont portées par le code mais décidées au déploiement. Les
+casser ne produit aucune erreur visible : les limites de sécurité se relâchent
+ou les sessions cessent d'être révocables.
+
+### 11.1 Topologie proxy : `TRUSTED_PROXY_COUNT`
+
+`getClientIp` (`lib/net/client-ip.ts`) ne lit **jamais** la première entrée de
+`x-forwarded-for` : elle est entièrement contrôlée par le client. Il lit la
+k-ième en partant de la fin, `k = TRUSTED_PROXY_COUNT`. La valeur correcte
+dépend de la topologie de déploiement : voir `docs/private/OPERATIONS.md`.
+
+- Un proxy de confiance de plus ⇒ `TRUSTED_PROXY_COUNT` +1. Derrière Nginx seul,
+  garder `1`. Derrière Cloudflare **puis** Nginx, `2`.
+- Le décalage est **fail-closed** : en-tête dont une entrée n'est pas une IP
+  valide, ou liste plus courte que `k` ⇒ repli sur `x-real-ip`, puis
+  `unknown` (un seau commun, jamais une adresse contrôlée par le client).
+- Vérifier après tout changement d'hébergement : un compteur trop petit fait
+  partager un seau à tous les clients (ou lit l'IP d'un proxy) ; un compteur
+  trop grand lit une entrée forgée.
+
+### 11.2 Unicité des identités
+
+`users` porte **`UNIQUE (lower(email))`** et **`UNIQUE (lower(username))`**.
+Elles ne sont pas dans `lib/db/schema.ts` (table non versionnée par Drizzle) :
+elles vivent dans une migration manuelle. Sans elles, une adresse libérée puis
+réattribuée rouvre conversations, projets, fichiers et quotas de l'ancien
+titulaire. Toute inscription doit en outre traiter `23505` (violation d'unicité)
+comme un refus métier, jamais comme un 500 : le contrôle préalable n'est qu'un
+confort, la contrainte est l'arbitre.
+
+### 11.3 `REDIS_URL` est obligatoire en production
+
+La révocation de session distribuée (`auth:revoked:*`) et le rate-limit partagé
+passent par Redis. Sans `REDIS_URL` en production :
+
+- le chemin rapide HS256 de `resolveMaiSession` ne consulte aucune liste de
+  révocation distribuée — un jeton révoqué reste accepté sur les autres
+  instances jusqu'à son expiration ;
+- les compteurs de sécurité se replient sur la mémoire de chaque isolate, donc
+  la limite réelle est multipliée par le nombre d'instances.
+
+`REDIS_URL` absent est un **défaut de déploiement**, pas un mode dégradé
+acceptable. Le vérifier dans le même environnement que l'application Next.
+
+### 11.4 Fichiers `.env` et bypass cron local
+
+Les fichiers `.env` / `.env.local` portent `DATABASE_URL`,
+`MCP_ENCRYPTION_KEY`, `CRON_SECRET` et les clés des fournisseurs d'IA. Ils
+doivent être en **`600`** :
+
+```bash
+chmod 600 .env .env.local
+```
+
+`pnpm dev` avertit si un `.env*` du dépôt est lisible par le groupe ou les
+autres utilisateurs (`lib/security/env-permissions.ts`, testé). Sur un poste
+partagé, considérer les secrets comme exposés et les **faire tourner**.
+
+Les routes `app/api/cron/**` sont **fail-closed** (`lib/security/cron-auth.ts`) :
+un `CRON_SECRET` configuré est la seule autorité ; sans lui, tout environnement
+déployé (`NODE_ENV=production`, `VERCEL*`, `CI`, `STAGING`) refuse. Le bypass local exige **deux** conditions (valeurs exactes et topologie :
+`docs/private/OPERATIONS.md`). Jamais en production.
+
+### 11.5 Dépendances bêta, doublons et overrides
+
+État constaté (`pnpm audit --audit-level=high` : aucune vulnérabilité connue) :
+
+| Dépendance | État | Décision |
+|---|---|---|
+| `next-auth` `5.0.0-beta.32` | uniquement des imports de **type** (`Session`) | bêta assumée ; aucun flux d'exécution ne dépend de son runtime. Une montée en stable se fera avec les types locaux, pas par un override |
+| `react-data-grid` `7.0.0-beta.64` | utilisé par `projects`, `sheet-editor` | bêta assumée : le remplacer est un chantier UI, pas une mise à jour de version |
+| `mermaid` `11.17.2` + `12.4.1` | doublon **voulu** : 11 vient de `@streamdown/mermaid`, 12 est la dépendance directe | ne pas unifier par override — le rendu amont est épinglé sur son moteur |
+| `dompurify` `3.5.1`, `shiki` `4.6.1` | une seule version chacun | rien à dédupliquer |
+
+Les `pnpm.overrides` restants corrigent des versions **transitives** (sécurité
+ou déduplication) : `@auth/core`, `undici`, `ws`, `nodemailer`, `kysely`, les
+`prosemirror-*`. Les retirer sans vérifier réinstalle la version transitive
+fautive. Avant toute suppression : `pnpm why <paquet>`, puis `pnpm typecheck`
+et `pnpm test:unit`. Ne jamais monter une dépendance directe bêta « pour
+nettoyer » : le build casse sans que l'audit y voie un rapport.

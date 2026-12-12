@@ -155,7 +155,7 @@ export const ShareToDMModal: React.FC<ShareToDMModalProps> = ({
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Rechercher un compte (@nom)…"
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-600"
+                  className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder:text-zinc-600 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-600"
                   autoFocus
                 />
                 {isSearching && (
@@ -215,7 +215,7 @@ export const ShareToDMModal: React.FC<ShareToDMModalProps> = ({
                 onChange={(e) => setMessage(e.target.value)}
                 rows={5}
                 maxLength={5000}
-                className="w-full p-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-600 resize-none"
+                className="w-full p-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder:text-zinc-600 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-600 resize-none"
               />
 
               {error && (

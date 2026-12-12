@@ -21,6 +21,8 @@
  * Aucun n'est donc dans `SENSITIVE_TOOLS`.
  */
 
+import { canViewPost, isUuid } from "./vibe-posts-core";
+
 /** Réponse LLM absente : aucune clé IA n'est configurée sur le serveur. */
 const NO_KEY_ERROR =
   "Génération indisponible : aucune clé IA configurée sur le serveur.";
@@ -94,7 +96,12 @@ export async function executeCreativeTool(
     // ── ANALYSE DE SENTIMENT ────────────────────────────────────────────
     case "analyze_sentiment": {
       const { post_id } = args;
-      if (!post_id) throw new Error("post_id est requis.");
+      if (!post_id || !isUuid(String(post_id))) {
+        throw new Error("post_id UUID valide est requis.");
+      }
+      if (!(await canViewPost(_uid, String(post_id)))) {
+        throw new Error("Publication introuvable.");
+      }
 
       const rows = await sql`
         SELECT c.content, COALESCE(c.likes_count, 0) AS likes
@@ -142,7 +149,12 @@ export async function executeCreativeTool(
     // ── RÉSUMÉ D'UN FIL DE COMMENTAIRES ──────────────────────────────────
     case "summarize_thread": {
       const { post_id } = args;
-      if (!post_id) throw new Error("post_id est requis.");
+      if (!post_id || !isUuid(String(post_id))) {
+        throw new Error("post_id UUID valide est requis.");
+      }
+      if (!(await canViewPost(_uid, String(post_id)))) {
+        throw new Error("Publication introuvable.");
+      }
 
       const rows = await sql`
         SELECT c.content, u.username

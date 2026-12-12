@@ -850,7 +850,7 @@ export function registerVibeBooksRoutes(
         ...r,
         media_assets: byPost[String(r.id)] || [],
       }));
-      await attachQuotedPosts(posts);
+      await attachQuotedPosts(posts, userId);
       await attachBookRefs(posts, userId).catch(() => {});
 
       // Membres visibles uniquement pour les membres/propriétaires du Livre

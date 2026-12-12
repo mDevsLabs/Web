@@ -34,7 +34,11 @@ async function getMermaid() {
         typeof document !== "undefined" &&
         document.documentElement.classList.contains("dark");
       mermaid.initialize({
+        flowchart: { htmlLabels: false },
         fontFamily: "var(--font-sans, ui-sans-serif, system-ui)",
+        // Désactive les labels HTML (`<foreignObject>`) afin que tout le SVG
+        // reste pur (aucun HTML embarqué, aligné sur `sanitizeSvg`).
+        htmlLabels: false,
         // strict bloque <foreignObject>/scripts dans le SVG généré
         securityLevel: "strict",
         startOnLoad: false,
@@ -46,8 +50,9 @@ async function getMermaid() {
   return mermaidModulePromise;
 }
 
-// PlantUML : rendu via Kroki (service public, POST texte brut — pas besoin
-// d'encodage deflate côté client).
+// PlantUML : rendu via Kroki (`https://kroki.io/plantuml/svg`, service tiers
+// externe). La transmission du code PlantUML est bloquée par défaut et requiert
+// un consentement explicite de l'utilisateur (`krokiAuthorized`).
 async function renderPlantUml(code: string): Promise<string> {
   const res = await fetch("https://kroki.io/plantuml/svg", {
     body: code,
@@ -86,12 +91,43 @@ function slugify(value: string) {
 
 // Purifie le SVG (mermaid/kroki) : supprime scripts, event-handlers,
 // foreignObject — indispensable avant dangerouslySetInnerHTML.
+//
+// M-45 : `<style>` et l'attribut `style` sont interdits explicitement. Un SVG
+// injecté inline n'est pas un document isolé : sa feuille de style et ses
+// styles inline s'appliquent à TOUTE la page (un `<style>body{display:none}`
+// suffisait à la masquer). Les diagrammes n'ont pas besoin de styles propres :
+// mermaid et Kroki posent leurs attributs de présentation sur les éléments.
 export function sanitizeSvg(svg: string): string {
   if (!svg) return "";
   return DOMPurify.sanitize(svg, {
-    ADD_TAGS: ["foreignObject"],
-    FORBID_ATTR: ["onerror", "onload", "onclick", "onmouseover", "onfocus"],
-    FORBID_TAGS: ["script", "iframe", "object", "embed", "form", "a"],
+    FORBID_ATTR: [
+      "style",
+      "class",
+      "id",
+      "onerror",
+      "onload",
+      "onclick",
+      "onmouseover",
+      "onfocus",
+    ],
+    FORBID_TAGS: [
+      "foreignObject",
+      "style",
+      "script",
+      "iframe",
+      "object",
+      "embed",
+      "form",
+      "a",
+      // Animation SVG et références externes : `animate`/`set` permettaient de
+      // faire varier un attribut (href, display) après la purification, et
+      // `image`/`use` de charger ou référencer une ressource distante. Mermaid
+      // et Kroki n'en ont pas besoin.
+      "animate",
+      "set",
+      "image",
+      "use",
+    ],
     USE_PROFILES: { svg: true },
   });
 }
@@ -158,6 +194,7 @@ export function DiagramCard({
   const [svg, setSvg] = useState<string | null>(null);
   const [renderError, setRenderError] = useState<string | null>(null);
   const [showCode, setShowCode] = useState(false);
+  const [krokiAuthorized, setKrokiAuthorized] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [fullscreen, setFullscreen] = useState(false);
@@ -171,6 +208,11 @@ export function DiagramCard({
 
   useEffect(() => {
     if (state !== "output-available" || !code) {
+      return;
+    }
+    if (format === "plantuml" && !krokiAuthorized) {
+      setSvg(null);
+      setRenderError(null);
       return;
     }
     let cancelled = false;
@@ -203,7 +245,7 @@ export function DiagramCard({
     return () => {
       cancelled = true;
     };
-  }, [code, format, state]);
+  }, [code, format, krokiAuthorized, state]);
 
   const onWheel = useCallback((e: React.WheelEvent) => {
     e.preventDefault();
@@ -345,9 +387,25 @@ export function DiagramCard({
     <pre className="max-h-72 overflow-auto rounded-lg border border-border/40 bg-muted/40 p-3 font-mono text-[11px] leading-relaxed">
       {code}
     </pre>
+  ) : format === "plantuml" && !krokiAuthorized && !renderError ? (
+    <div className="space-y-2.5 rounded-lg border border-warning/30 bg-warning/10 p-3 text-xs">
+      <p className="text-foreground">
+        Le rendu PlantUML transmet le code du diagramme au service tiers externe{" "}
+        <span className="font-mono font-medium">kroki.io</span>. Vous pouvez
+        consulter le code localement ou autoriser l&apos;envoi pour afficher
+        l&apos;aperçu.
+      </p>
+      <button
+        className="inline-flex items-center gap-1.5 rounded-md border border-border/60 bg-background px-2.5 py-1.5 text-xs font-medium hover:bg-muted"
+        onClick={() => setKrokiAuthorized(true)}
+        type="button"
+      >
+        Autoriser l&apos;envoi vers Kroki et afficher
+      </button>
+    </div>
   ) : renderError ? (
     <div className="space-y-2">
-      <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-2 text-[11.5px] text-amber-700 dark:text-amber-400">
+      <div className="rounded-lg border border-warning/30 bg-warning/10 p-2 text-[11.5px] text-warning">
         Erreur de rendu : {renderError}
       </div>
       <pre className="max-h-40 overflow-auto rounded-lg border border-border/40 bg-muted/40 p-2 font-mono text-[11px]">

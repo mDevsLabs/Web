@@ -1,16 +1,28 @@
 import "server-only";
-import { and, asc, desc, eq, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, sql } from "drizzle-orm";
 import { dedupeAgentTemplatesByName } from "@/lib/agent-templates/dedupe";
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { agent, agentTemplate, chat } from "../schema";
+import { acquireUserScopeLock } from "./advisory-lock";
+import * as connection from "./connection";
 import { getDb } from "./connection";
+
+function getAgentReadDb() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof connection.getHttpDb === "function") {
+    return connection.getHttpDb();
+  }
+  return getDb();
+}
 
 // ==========================================
 // AGENT QUERIES (remplace Mode IA)
 // ==========================================
 
 export async function getAgentsByUserId({ userId }: { userId: string }) {
-  const database = await getDb();
+  const database = getAgentReadDb();
   return database
     .select()
     .from(agent)
@@ -25,7 +37,7 @@ export async function getAgentById({
   id: string;
   userId?: string;
 }) {
-  const database = await getDb();
+  const database = getAgentReadDb();
   const conditions = [eq(agent.id, id)];
   if (userId) {
     conditions.push(eq(agent.userId, userId));
@@ -37,7 +49,7 @@ export async function getAgentById({
   return result ?? null;
 }
 
-export async function createAgent(data: {
+export type CreateAgentInput = {
   userId: string;
   name: string;
   description?: string;
@@ -55,8 +67,11 @@ export async function createAgent(data: {
   welcomeMessage?: string | null;
   pinned?: boolean;
   memoryMode?: "global" | "custom";
-}) {
-  const database = await getDb();
+};
+
+type AgentWriter = Pick<Awaited<ReturnType<typeof getDb>>, "insert">;
+
+async function insertAgent(database: AgentWriter, data: CreateAgentInput) {
   const [created] = await database
     .insert(agent)
     .values({
@@ -80,6 +95,43 @@ export async function createAgent(data: {
     })
     .returning();
   return created;
+}
+
+export async function createAgent(data: CreateAgentInput) {
+  return insertAgent(await getDb(), data);
+}
+
+export type CreateAgentWithinLimitOutcome =
+  | { agent: typeof agent.$inferSelect; status: "created" }
+  | { status: "limit_reached" };
+
+/**
+ * Crée un bot SI le plafond du compte n'est pas atteint, en une transaction.
+ *
+ * Le comptage et l'insertion étaient deux requêtes séparées : deux créations
+ * concurrentes pouvaient lire la même valeur et dépasser le quota. Le verrou
+ * consultatif sérialise uniquement les créations du même compte.
+ */
+export async function createAgentWithinLimit(
+  data: CreateAgentInput,
+  limit: number
+): Promise<CreateAgentWithinLimitOutcome> {
+  const database = await getDb();
+  return database.transaction(async (tx) => {
+    await acquireUserScopeLock(tx, "agents", data.userId);
+    const [row] = await tx
+      .select({ value: count() })
+      .from(agent)
+      .where(eq(agent.userId, data.userId));
+    if (Number(row?.value ?? 0) >= limit) {
+      return { status: "limit_reached" as const };
+    }
+    const created = await insertAgent(tx, data);
+    if (!created) {
+      return { status: "limit_reached" as const };
+    }
+    return { agent: created, status: "created" as const };
+  });
 }
 
 export async function updateAgent({
@@ -167,7 +219,7 @@ export async function duplicateAgent({
 }
 
 export async function getAgentTemplates() {
-  const database = await getDb();
+  const database = getAgentReadDb();
   const rows = await database
     .select()
     .from(agentTemplate)
@@ -181,7 +233,7 @@ export async function getAgentTemplates() {
 }
 
 export async function getAgentStatsByUserId({ userId }: { userId: string }) {
-  const database = await getDb();
+  const database = getAgentReadDb();
 
   // Liste des agents de l'utilisateur
   const userAgents = await database

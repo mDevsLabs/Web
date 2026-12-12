@@ -1,7 +1,9 @@
 /** Inventaire reproductible du backend déployé séparément et des routes Next. */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { stripTypeScriptTypes } from "node:module";
 import { dirname, relative, resolve } from "node:path";
-import ts from "typescript";
+import { parse } from "acorn";
+import { transformSync } from "esbuild";
 
 const root = resolve(import.meta.dirname, "..");
 const rel = (file) => relative(root, file).replaceAll("\\", "/");
@@ -17,139 +19,211 @@ const methods = new Set([
 const graph = new Map();
 const routes = [];
 
+function parseSourceToAst(file, rawText) {
+  if (file.endsWith(".tsx") || file.endsWith(".jsx")) {
+    const { code } = transformSync(rawText, {
+      format: "esm",
+      loader: file.endsWith(".tsx") ? "tsx" : "jsx",
+      sourcefile: file,
+      target: "esnext",
+    });
+    return {
+      ast: parse(code, {
+        ecmaVersion: "latest",
+        locations: true,
+        sourceType: "module",
+      }),
+      text: code,
+    };
+  }
+  const stripped = stripTypeScriptTypes(rawText, { mode: "transform" });
+  return {
+    ast: parse(stripped, {
+      ecmaVersion: "latest",
+      locations: true,
+      sourceType: "module",
+    }),
+    text: stripped,
+  };
+}
+
+function readStaticString(node) {
+  if (!node) return null;
+  if (node.type === "Literal" && typeof node.value === "string") {
+    return node.value;
+  }
+  if (
+    node.type === "TemplateLiteral" &&
+    node.expressions.length === 0 &&
+    node.quasis.length === 1
+  ) {
+    return node.quasis[0].value.cooked ?? node.quasis[0].value.raw ?? "";
+  }
+  return null;
+}
+
+function walkAst(node, visitor) {
+  if (!node || typeof node !== "object") return;
+  if (Array.isArray(node)) {
+    for (const item of node) walkAst(item, visitor);
+    return;
+  }
+  if (typeof node.type === "string") {
+    visitor(node);
+    for (const [key, value] of Object.entries(node)) {
+      if (key === "type" || key === "start" || key === "end" || key === "loc") {
+        continue;
+      }
+      walkAst(value, visitor);
+    }
+    return;
+  }
+  for (const value of Object.values(node)) {
+    walkAst(value, visitor);
+  }
+}
+
 function inspect(file, backend) {
-  const source = ts.createSourceFile(
-    file,
-    readFileSync(file, "utf8"),
-    ts.ScriptTarget.Latest,
-    true
-  );
+  const rawText = readFileSync(file, "utf8");
+  const { ast, text } = parseSourceToAst(file, rawText);
   const imports = [];
   const handlers = [];
   const registrations = [];
-  function visit(node) {
+
+  walkAst(ast, (node) => {
     if (
-      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
-      node.moduleSpecifier &&
-      ts.isStringLiteral(node.moduleSpecifier)
+      (node.type === "ImportDeclaration" ||
+        node.type === "ExportNamedDeclaration" ||
+        node.type === "ExportAllDeclaration") &&
+      node.source &&
+      typeof node.source.value === "string"
     ) {
-      imports.push(node.moduleSpecifier.text);
+      imports.push(node.source.value);
     }
-    if (ts.isCallExpression(node)) {
+
+    if (node.type === "ImportExpression") {
+      const staticSource = readStaticString(node.source);
+      if (staticSource !== null) imports.push(staticSource);
+    }
+
+    if (node.type === "CallExpression") {
       if (
-        node.expression.kind === ts.SyntaxKind.ImportKeyword &&
-        node.arguments[0] &&
-        ts.isStringLiteral(node.arguments[0])
-      )
-        imports.push(node.arguments[0].text);
-      if (backend && ts.isPropertyAccessExpression(node.expression)) {
-        const receiver = node.expression.expression.getText(source);
-        const method = node.expression.name.text;
-        if (receiver === "app" && methods.has(method)) {
+        backend &&
+        node.callee?.type === "MemberExpression" &&
+        !node.callee.computed &&
+        node.callee.object?.type === "Identifier" &&
+        node.callee.object.name === "app" &&
+        node.callee.property?.type === "Identifier"
+      ) {
+        const method = node.callee.property.name;
+        if (methods.has(method)) {
           const argument = node.arguments[0];
-          const literal =
-            argument &&
-            (ts.isStringLiteral(argument) ||
-              ts.isNoSubstitutionTemplateLiteral(argument));
+          const staticPath = readStaticString(argument);
           routes.push({
-            dynamic: !literal,
+            dynamic: staticPath === null,
             file: rel(file),
-            line:
-              source.getLineAndCharacterOfPosition(node.getStart(source)).line +
-              1,
+            line: node.loc?.start.line ?? 1,
             method: method.toUpperCase(),
-            path: literal ? argument.text : (argument?.getText(source) ?? ""),
+            path:
+              staticPath === null
+                ? argument
+                  ? text.slice(argument.start, argument.end)
+                  : ""
+                : staticPath,
           });
         }
       }
+
       if (
         backend &&
-        ts.isIdentifier(node.expression) &&
-        node.expression.text === "registerMulti"
+        node.callee?.type === "Identifier" &&
+        node.callee.name === "registerMulti" &&
+        node.arguments[1]?.type === "ArrayExpression"
       ) {
-        const [method, paths] = node.arguments;
-        if (
-          method &&
-          ts.isStringLiteral(method) &&
-          methods.has(method.text) &&
-          paths &&
-          ts.isArrayLiteralExpression(paths)
-        ) {
-          for (const path of paths.elements) {
-            const literal =
-              ts.isStringLiteral(path) ||
-              ts.isNoSubstitutionTemplateLiteral(path);
+        const [methodArg, pathsArg] = node.arguments;
+        const methodText = readStaticString(methodArg);
+        if (methodText !== null && methods.has(methodText)) {
+          for (const pathNode of pathsArg.elements) {
+            if (!pathNode) continue;
+            const staticPath = readStaticString(pathNode);
             routes.push({
-              dynamic: !literal,
+              dynamic: staticPath === null,
               file: rel(file),
-              line:
-                source.getLineAndCharacterOfPosition(node.getStart(source))
-                  .line + 1,
-              method: method.text.toUpperCase(),
-              path: literal ? path.text : path.getText(source),
+              line: node.loc?.start.line ?? 1,
+              method: methodText.toUpperCase(),
+              path:
+                staticPath === null
+                  ? text.slice(pathNode.start, pathNode.end)
+                  : staticPath,
             });
           }
         }
       }
+
       if (
         backend &&
-        ts.isIdentifier(node.expression) &&
-        /^register.*Routes$/.test(node.expression.text)
-      )
-        registrations.push(node.expression.text);
-    }
-    if (
-      ts.isExportDeclaration(node) &&
-      node.exportClause &&
-      ts.isNamedExports(node.exportClause)
-    ) {
-      for (const entry of node.exportClause.elements) {
-        if (methods.has(entry.name.text.toLowerCase()))
-          handlers.push(entry.name.text);
+        node.callee?.type === "Identifier" &&
+        /^register.*Routes$/.test(node.callee.name)
+      ) {
+        registrations.push(node.callee.name);
       }
     }
-    if (
-      ts.isFunctionDeclaration(node) &&
-      node.name &&
-      methods.has(node.name.text.toLowerCase()) &&
-      node.modifiers?.some(
-        (modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword
-      )
-    )
-      handlers.push(node.name.text);
-    if (
-      ts.isVariableStatement(node) &&
-      node.modifiers?.some(
-        (modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword
-      )
-    ) {
-      for (const declaration of node.declarationList.declarations) {
-        if (
-          ts.isIdentifier(declaration.name) &&
-          methods.has(declaration.name.text.toLowerCase())
-        ) {
-          handlers.push(declaration.name.text);
-        } else if (ts.isObjectBindingPattern(declaration.name)) {
-          for (const entry of declaration.name.elements) {
-            if (
-              ts.isIdentifier(entry.name) &&
-              methods.has(entry.name.text.toLowerCase())
-            )
-              handlers.push(entry.name.text);
+
+    if (node.type === "ExportNamedDeclaration") {
+      if (Array.isArray(node.specifiers)) {
+        for (const specifier of node.specifiers) {
+          const exportedName =
+            specifier.exported?.type === "Identifier"
+              ? specifier.exported.name
+              : specifier.exported?.value;
+          if (exportedName && methods.has(exportedName.toLowerCase())) {
+            handlers.push(exportedName);
+          }
+        }
+      }
+      if (
+        node.declaration?.type === "FunctionDeclaration" &&
+        node.declaration.id &&
+        methods.has(node.declaration.id.name.toLowerCase())
+      ) {
+        handlers.push(node.declaration.id.name);
+      }
+      if (node.declaration?.type === "VariableDeclaration") {
+        for (const declaration of node.declaration.declarations) {
+          if (
+            declaration.id?.type === "Identifier" &&
+            methods.has(declaration.id.name.toLowerCase())
+          ) {
+            handlers.push(declaration.id.name);
+          } else if (declaration.id?.type === "ObjectPattern") {
+            for (const prop of declaration.id.properties) {
+              if (
+                prop.type === "Property" &&
+                prop.value?.type === "Identifier" &&
+                methods.has(prop.value.name.toLowerCase())
+              ) {
+                handlers.push(prop.value.name);
+              }
+            }
           }
         }
       }
     }
-    ts.forEachChild(node, visit);
-  }
-  visit(source);
+  });
+
   return {
     handlers: [...new Set(handlers)].sort(),
     imports: [...new Set(imports)].sort(),
-    lines: source.getLineAndCharacterOfPosition(source.end).line + 1,
+    lines: rawText.split("\n").length,
     registrations: [...new Set(registrations)].sort(),
   };
 }
+
+const IGNORED_LOCAL_ROOT_IMPORTS = new Set([
+  "./aiModels.ts",
+  "./maiModels.ts",
+  "./main-projects.ts",
+]);
 
 function explore(file) {
   if (graph.has(file)) return;
@@ -158,8 +232,21 @@ function explore(file) {
   for (const dependency of item.imports) {
     if (!dependency.startsWith(".")) continue;
     const target = resolve(dirname(file), dependency);
-    if (!existsSync(target))
+    if (!existsSync(target)) {
+      if (IGNORED_LOCAL_ROOT_IMPORTS.has(dependency)) {
+        if (!graph.has(target)) {
+          graph.set(target, {
+            handlers: [],
+            imports: [],
+            lines: 0,
+            missingIgnoredFile: true,
+            registrations: [],
+          });
+        }
+        continue;
+      }
       throw new Error(`Import local absent : ${rel(file)} → ${dependency}`);
+    }
     explore(target);
   }
 }

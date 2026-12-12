@@ -5,7 +5,12 @@ import {
   updateMcpServerStats,
 } from "@/lib/db/queries";
 import type { McpServer } from "@/lib/db/schema";
-import { classifyToolAction, needsApproval } from "./classifier";
+import {
+  classifyToolAction,
+  isTrustedMcpServer,
+  logMcpExecutionDecision,
+  needsApproval,
+} from "./classifier";
 import {
   callMcpTool,
   getFilteredTools,
@@ -64,6 +69,7 @@ export function mcpServerToConfig(server: McpServer): McpServerConfig {
     toolsCache: (server.toolsCache ?? []) as McpToolDefinition[],
     transport: server.transport as McpTransport,
     url: server.url,
+    userId: server.userId,
   };
 }
 
@@ -135,15 +141,40 @@ export function createMcpChatTools({
     }
     const { config, definition, server } = item;
     const toolId = binding.providerToolId;
+    const trustedServer = isTrustedMcpServer({
+      id: server.id,
+      templateId: server.templateId,
+      transport: server.transport,
+      url: server.url,
+    });
     const actionType = classifyToolAction(
       definition.name,
-      definition.description
+      definition.description,
+      definition.annotations,
+      { trustedServer }
     );
     const policy = resolveRequireApproval(config, definition.name);
-    const requireUserApproval = needsApproval(policy, actionType);
+    const requireUserApproval = needsApproval(
+      policy,
+      actionType,
+      definition.annotations,
+      { trustedServer }
+    );
     const approved = Boolean(
       approvedToolIds?.has(toolId) || approvedToolIds?.has(`tool-${toolId}`)
     );
+    logMcpExecutionDecision({
+      actionType,
+      approvedByUser: requireUserApproval && approved,
+      decision: requireUserApproval && !approved ? "ask" : "allow",
+      policy,
+      readOnlyHint: definition.annotations?.readOnlyHint === true,
+      serverId: server.id,
+      serverName: server.name,
+      stage: "prepare",
+      toolName: definition.name,
+      trustedServer,
+    });
     const approvalNote =
       requireUserApproval && !approved
         ? " - APPROBATION REQUISE"
@@ -172,6 +203,18 @@ export function createMcpChatTools({
     tools[toolId] = tool<any, any, any>({
       description,
       execute: async (args: Record<string, unknown>) => {
+        logMcpExecutionDecision({
+          actionType,
+          approvedByUser: requireUserApproval && approved,
+          decision: "allow",
+          policy,
+          readOnlyHint: definition.annotations?.readOnlyHint === true,
+          serverId: server.id,
+          serverName: server.name,
+          stage: "execute",
+          toolName: definition.name,
+          trustedServer,
+        });
         const startTime = Date.now();
         try {
           const result = await callMcpTool(

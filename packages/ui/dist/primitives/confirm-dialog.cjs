@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -24,25 +23,39 @@ __export(confirm_dialog_exports, {
 });
 module.exports = __toCommonJS(confirm_dialog_exports);
 var import_jsx_runtime = require("react/jsx-runtime");
+var import_react = require("react");
 var import_radix_ui = require("radix-ui");
+var import_utils = require("../internal/utils.cjs");
 var import_theme = require("../internal/theme.cjs");
-function ConfirmDialog({ title, description, trigger, onConfirm, confirmLabel = "Confirmer", cancelLabel = "Annuler" }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_radix_ui.Dialog.Root, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Dialog.Trigger, { asChild: true, children: trigger }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Dialog.Portal, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_theme.PortalScope, { children: [
+function ConfirmDialog({ title, description, trigger, onConfirm, confirmLabel = "Confirmer", cancelLabel = "Annuler", tone = "default", loading = false, container, className, ...props }) {
+  const descriptionId = (0, import_react.useId)();
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_radix_ui.Dialog.Root, { ...props, children: [
+    trigger && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Dialog.Trigger, { asChild: true, children: trigger }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Dialog.Portal, { container, children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_theme.PortalScope, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Dialog.Overlay, { className: "md-overlay" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_radix_ui.Dialog.Content, { className: "md-glass md-dialog", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_radix_ui.Dialog.Content, { className: (0, import_utils.cx)("md-glass md-dialog", className), "aria-describedby": descriptionId, children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Dialog.Title, { children: title }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Dialog.Description, { children: description }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Dialog.Description, { id: descriptionId, className: "md-muted", children: description }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "md-cluster", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Dialog.Close, { className: "md-button md-button-outline", children: cancelLabel }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Dialog.Close, { className: "md-button", onClick: onConfirm, children: confirmLabel })
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_radix_ui.Dialog.Close, { type: "button", className: "md-button md-button-outline", disabled: loading, children: cancelLabel }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+            import_radix_ui.Dialog.Close,
+            {
+              type: "button",
+              disabled: loading,
+              "aria-busy": loading || void 0,
+              className: (0, import_utils.cx)("md-button", tone === "destructive" && "md-button-danger"),
+              onClick: () => {
+                void onConfirm();
+              },
+              children: [
+                loading && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "md-spinner", "aria-hidden": "true" }),
+                confirmLabel
+              ]
+            }
+          )
         ] })
       ] })
     ] }) })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ConfirmDialog
-});

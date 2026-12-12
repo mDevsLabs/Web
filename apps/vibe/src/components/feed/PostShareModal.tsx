@@ -261,7 +261,7 @@ export const PostShareModal: React.FC<PostShareModalProps> = ({ post, onClose })
                     value={dmMessage}
                     onChange={(e) => setDmMessage(e.target.value)}
                     rows={4}
-                    className="w-full bg-zinc-50 dark:bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3 text-sm text-black dark:text-white placeholder-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 resize-none"
+                    className="w-full bg-zinc-50 dark:bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3 text-sm text-black dark:text-white placeholder-zinc-400 rounded-md focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-400 dark:focus:border-zinc-600 resize-none"
                     placeholder="Message à envoyer…"
                   />
                   <button
@@ -287,7 +287,7 @@ export const PostShareModal: React.FC<PostShareModalProps> = ({ post, onClose })
                       onChange={(e) => setRecipientQuery(e.target.value)}
                       placeholder="Rechercher un compte à qui envoyer…"
                       autoFocus
-                      className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full pl-10 pr-4 py-2.5 text-sm text-black dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600"
+                      className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full pl-10 pr-4 py-2.5 text-sm text-black dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-400 dark:focus:border-zinc-600"
                     />
                   </div>
                   <div className="max-h-56 overflow-y-auto divide-y divide-zinc-200 dark:divide-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800">

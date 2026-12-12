@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsxs } from "react/jsx-runtime";
 import { useEffect, useRef, useState } from "react";
 import { cx } from "../internal/utils.js";

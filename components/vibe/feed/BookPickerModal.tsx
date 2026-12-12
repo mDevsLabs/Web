@@ -256,7 +256,7 @@ export const BookPickerModal: React.FC<BookPickerModalProps> = ({
               <div className="border border-zinc-800 rounded-2xl p-3 space-y-2.5 bg-zinc-900/40">
                 <input
                   autoFocus
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-600 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
                   maxLength={60}
                   onChange={(e) => setNewTitle(e.target.value)}
                   onKeyDown={(e) => {

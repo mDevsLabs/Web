@@ -27,17 +27,3 @@ __reExport(quote_exports, require("./quote-timeline.cjs"), module.exports);
 __reExport(quote_exports, require("./quote-stats.cjs"), module.exports);
 __reExport(quote_exports, require("./quote-empty-state.cjs"), module.exports);
 __reExport(quote_exports, require("./quote-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./quote-overview.cjs"),
-  ...require("./quote-card.cjs"),
-  ...require("./quote-list.cjs"),
-  ...require("./quote-table.cjs"),
-  ...require("./quote-form.cjs"),
-  ...require("./quote-filters.cjs"),
-  ...require("./quote-timeline.cjs"),
-  ...require("./quote-stats.cjs"),
-  ...require("./quote-empty-state.cjs"),
-  ...require("./quote-settings.cjs")
-});

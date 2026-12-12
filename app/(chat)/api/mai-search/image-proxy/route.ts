@@ -1,5 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
+import { requireUser } from "@/lib/auth/require-user";
 import { sniffImageType } from "@/lib/search/image-sniff";
+import { isAllowedImageHost } from "@/lib/security/image-hosts";
 import { safeFetchBuffer } from "@/lib/web/safe-fetch";
 
 export const maxDuration = 15;
@@ -8,6 +11,22 @@ export const maxDuration = 15;
 // aucune raison de peser davantage.
 const MAX_IMAGE_BYTES = 5_000_000;
 const IMAGE_TIMEOUT_MS = 6000;
+
+/**
+ * Le proxy ne dessert que les hôtes réellement produits par mAI Search et
+ * déjà déclarés dans la CSP (`lib/security/image-hosts.ts`) : le service
+ * d'icônes, les vignettes YouTube, le stockage d'objets, l'API mAI. Les
+ * miniatures Wikipédia sont ajoutées ici car la source les émet effectivement.
+ * Toute autre destination est refusée : la route n'est pas un relais ouvert.
+ */
+const SOURCE_IMAGE_HOSTS = new Set(["upload.wikimedia.org"]);
+
+function hostAutorise(hostname: string): boolean {
+  return (
+    isAllowedImageHost(hostname) ||
+    SOURCE_IMAGE_HOSTS.has(hostname.toLowerCase())
+  );
+}
 
 function responseHeaders(contentType: string): Record<string, string> {
   return {
@@ -21,6 +40,21 @@ function responseHeaders(contentType: string): Record<string, string> {
 }
 
 export async function GET(request: NextRequest) {
+  // Un cookie forgé ne suffit pas : la session est validée côté serveur, et le
+  // compte est limité avant toute requête sortante (relais ouvert + 5 Mo).
+  const session = await requireUser();
+  if (!session) {
+    return new NextResponse("Non authentifié", { status: 401 });
+  }
+  const limited = await enforceApiRateLimit({
+    action: "image_proxy",
+    request,
+    userId: session.userId,
+  });
+  if (limited) {
+    return limited;
+  }
+
   const { searchParams } = new URL(request.url);
   const targetUrl = searchParams.get("url")?.trim();
 
@@ -33,6 +67,9 @@ export async function GET(request: NextRequest) {
     parsed = new URL(targetUrl);
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
       return new NextResponse("Protocole invalide", { status: 400 });
+    }
+    if (!hostAutorise(parsed.hostname)) {
+      return new NextResponse("Hôte d'image non autorisé", { status: 400 });
     }
   } catch {
     return new NextResponse("URL malformée", { status: 400 });

@@ -27,17 +27,3 @@ __reExport(goal_exports, require("./goal-timeline.cjs"), module.exports);
 __reExport(goal_exports, require("./goal-stats.cjs"), module.exports);
 __reExport(goal_exports, require("./goal-empty-state.cjs"), module.exports);
 __reExport(goal_exports, require("./goal-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./goal-overview.cjs"),
-  ...require("./goal-card.cjs"),
-  ...require("./goal-list.cjs"),
-  ...require("./goal-table.cjs"),
-  ...require("./goal-form.cjs"),
-  ...require("./goal-filters.cjs"),
-  ...require("./goal-timeline.cjs"),
-  ...require("./goal-stats.cjs"),
-  ...require("./goal-empty-state.cjs"),
-  ...require("./goal-settings.cjs")
-});

@@ -10,6 +10,7 @@ import {
 import { motion } from "framer-motion";
 import { SearchSafeImage } from "@/components/search/search-safe-image";
 import { formatRelativeAge } from "@/lib/search/text";
+import { sanitizeExternalHttpUrl } from "@/lib/search/url-safety";
 import type { SearchNewsHit } from "@/lib/search/you-client";
 
 export interface SearchNewsViewProps {
@@ -135,7 +136,7 @@ export function SearchNewsView({
 
               <a
                 className="text-base font-semibold text-foreground group-hover:text-primary group-hover:underline flex items-center gap-1.5 transition-colors"
-                href={item.url}
+                href={sanitizeExternalHttpUrl(item.url) ?? undefined}
                 rel="noopener noreferrer"
                 target="_blank"
               >

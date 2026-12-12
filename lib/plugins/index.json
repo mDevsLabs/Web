@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026.11.23",
+  "catalogVersion": "2026.12.06",
   "categories": [
     {
       "id": "dev",
@@ -160,6 +160,12 @@
       "manifest": "./packs/dev/gitlab-public/index.json"
     },
     {
+      "id": "huggingface",
+      "dir": "packs/research/huggingface",
+      "entry": "./packs/research/huggingface",
+      "manifest": "./packs/research/huggingface/index.json"
+    },
+    {
       "id": "google-maps",
       "dir": "packs/mobilite/google-maps",
       "entry": "./packs/mobilite/google-maps",
@@ -250,6 +256,12 @@
       "manifest": "./packs/communication/resend/index.json"
     },
     {
+      "id": "semantic-scholar",
+      "dir": "packs/research/semantic-scholar",
+      "entry": "./packs/research/semantic-scholar",
+      "manifest": "./packs/research/semantic-scholar/index.json"
+    },
+    {
       "id": "sentry",
       "dir": "packs/dev/sentry",
       "entry": "./packs/dev/sentry",
@@ -266,6 +278,12 @@
       "dir": "packs/dev/sonarcloud",
       "entry": "./packs/dev/sonarcloud",
       "manifest": "./packs/dev/sonarcloud/index.json"
+    },
+    {
+      "id": "stack-exchange",
+      "dir": "packs/dev/stack-exchange",
+      "entry": "./packs/dev/stack-exchange",
+      "manifest": "./packs/dev/stack-exchange/index.json"
     },
     {
       "id": "stripe",

@@ -75,8 +75,19 @@ describe("Sécurité — Expiration stricte des tokens JWT (session-auth)", () =
     process.env.MAI_JWT_SECRET = secretKey;
     const secret = new TextEncoder().encode(secretKey);
 
-    const validToken = await new SignJWT({ sub: "user_123", tier: "Plus" })
-      .setProtectedHeader({ alg: "HS256" })
+    // Claims de session complets : le vérificateur exige `iss`/`aud`/`typ`
+    // ainsi que `jti`/`ver` (M-02).
+    const validToken = await new SignJWT({
+      jti: "jti-security-audit",
+      sub: "user_123",
+      tier: "Plus",
+      typ: "JWT",
+      ver: 0,
+    })
+      .setProtectedHeader({ alg: "HS256", typ: "JWT" })
+      .setIssuer("mai")
+      .setAudience(["mai-web"])
+      .setIssuedAt()
       .setExpirationTime(Math.floor(Date.now() / 1000) + 3600) // valide 1h
       .sign(secret);
 

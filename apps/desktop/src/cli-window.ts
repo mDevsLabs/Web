@@ -8,18 +8,21 @@ import { app, BrowserWindow, ipcMain, shell } from "electron";
 import type { Event as ElectronEvent, IpcMainEvent, IpcMainInvokeEvent } from "electron";
 import type { IPty } from "node-pty";
 import type { CliState } from "./cli-protocol";
+import { resolveCodeApiBase, sanitizeCodeChildEnv } from "./code-launcher";
 
-// `node-pty` est un module natif dépaqueté à côté de l'asar. S'il manque
-// (installation interrompue, extraction partielle dans %TEMP%), un `require`
-// au chargement tue le processus principal avant toute fenêtre. Le charger à
-// la demande transforme la panne en message dans la fenêtre du terminal.
 type PtyModule = typeof import("node-pty");
 let ptyModule: Promise<PtyModule> | null = null;
+let cliSessionTokenProvider: (() => Promise<string | null>) | null = null;
+
+export function registerCliSessionTokenProvider(
+  provider: () => Promise<string | null>
+): void {
+  cliSessionTokenProvider = provider;
+}
 
 function loadPty(): Promise<PtyModule> {
   if (!ptyModule) {
     ptyModule = import("node-pty").catch(() => {
-      // Ne pas mémoriser l'échec : une réinstallation peut réparer le module.
       ptyModule = null;
       throw new Error(
         "Le terminal local est indisponible : le module natif node-pty manque dans cette installation. Réinstallez mAI Desktop."
@@ -47,7 +50,43 @@ const windows = process.platform === "win32";
 const shellPath = windows ? (process.env.ComSpec || "cmd.exe") : (process.env.SHELL || "/bin/sh");
 const terminalUrl = () => pathToFileURL(path.join(__dirname, "terminal/index.html")).href;
 
+export function resolveBundledCliCandidates(options?: {
+  appPath?: string;
+  arch?: string;
+  isPackaged?: boolean;
+  platform?: NodeJS.Platform;
+  resourcesPath?: string;
+}): string[] {
+  const platform = options?.platform ?? process.platform;
+  const arch = options?.arch ?? process.arch;
+  const isPackaged = options?.isPackaged ?? app.isPackaged;
+  const exe = platform === "win32" ? "mai.exe" : "mai";
+
+  if (isPackaged) {
+    const resPath = options?.resourcesPath ?? process.resourcesPath;
+    return [path.join(resPath, "cli", "bin", exe)];
+  }
+
+  const appPath = options?.appPath ?? app.getAppPath();
+  return [
+    path.resolve(appPath, `build/cli-${arch}/bin/${exe}`),
+    path.resolve(appPath, `../cli/dist/bin/${exe}`),
+  ];
+}
+
+export function resolveBundledCliExecutable(): string | null {
+  for (const candidate of resolveBundledCliCandidates()) {
+    if (existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
 async function commandPath(command: "mai" | "npm" | "node"): Promise<string | null> {
+  if (command === "mai") {
+    const bundled = resolveBundledCliExecutable();
+    if (bundled) return bundled;
+  }
+
   const home = app.getPath("home");
   const desktopExe = path.resolve(process.execPath).toLowerCase();
   const desktopName = path.basename(desktopExe);
@@ -59,22 +98,19 @@ async function commandPath(command: "mai" | "npm" | "node"): Promise<string | nu
     const rawCandidates = stdout.trim().split(/\r?\n/).map((c) => c.trim()).filter(Boolean);
 
     if (windows) {
-      // Filtrer strictement tout candidat qui correspond à l'application bureau Electron actuelle
       const safeCandidates = rawCandidates.filter((item) => {
         const resolved = path.resolve(item).toLowerCase();
         if (resolved === desktopExe) return false;
         if (path.basename(resolved) === desktopName) return false;
-        // Ignorer tout binaire extrait dans les dossiers temporaires
         if (resolved.includes("appdata\\local\\temp") && resolved.endsWith(".exe")) return false;
         return true;
       });
 
       if (command === "mai") {
-        // Pour mai CLI, privilégier les wrappers npm (.cmd, .bat) ou un binaire CLI distinct
-        const scriptCandidate = safeCandidates.find((item) => /\.(cmd|bat)$/i.test(item));
-        if (scriptCandidate) return scriptCandidate;
         const exeCandidate = safeCandidates.find((item) => /\.exe$/i.test(item));
         if (exeCandidate) return exeCandidate;
+        const scriptCandidate = safeCandidates.find((item) => /\.(cmd|bat)$/i.test(item));
+        if (scriptCandidate) return scriptCandidate;
       }
 
       const match = safeCandidates.find((item) => /\.(cmd|exe|bat)$/i.test(item));
@@ -91,10 +127,13 @@ async function commandPath(command: "mai" | "npm" | "node"): Promise<string | nu
 }
 
 async function detectCommands() {
+  const bundled = resolveBundledCliExecutable();
   const [mai, npm, node] = await Promise.all([
-    commandPath("mai"), commandPath("npm"), commandPath("node"),
+    bundled ? Promise.resolve(bundled) : commandPath("mai"),
+    commandPath("npm"),
+    commandPath("node"),
   ]);
-  return { mai, npm, node };
+  return { bundled: Boolean(bundled), mai, npm, node };
 }
 
 function publish(session: CliSession, patch: Partial<CliState>) {
@@ -129,10 +168,26 @@ async function spawnTerminal(
   args: string[]
 ): Promise<IPty> {
   const pty = await loadPty();
+  const baseEnv = sanitizeCodeChildEnv(process.env);
+  const activeToken = cliSessionTokenProvider
+    ? await cliSessionTokenProvider().catch(() => null)
+    : null;
+  const ptyEnv: Record<string, string> = {};
+  for (const [key, value] of Object.entries(baseEnv)) {
+    if (typeof value === "string") ptyEnv[key] = value;
+  }
+  const apiBase = resolveCodeApiBase(process.env);
+  ptyEnv.TERM = "xterm-256color";
+  ptyEnv.MAI_CODE_API_BASE = apiBase;
+  ptyEnv.MAI_API_BASE = apiBase;
+  if (activeToken) {
+    ptyEnv.MAI_SESSION_TOKEN = activeToken;
+  }
+
   const terminal = pty.spawn(shellPath, args, {
     name: "xterm-256color", cols: 100, rows: 30,
     cwd: app.getPath("home"),
-    env: { ...process.env, TERM: "xterm-256color" },
+    env: ptyEnv,
   });
   session.terminal = terminal;
   terminal.onData((data: string) => {
@@ -143,7 +198,7 @@ async function spawnTerminal(
   return terminal;
 }
 
-async function launchMai(session: CliSession, mai: string) {
+async function launchMai(session: CliSession, mai: string, bundled: boolean) {
   const terminal = await spawnTerminal(
     session,
     windows ? ["/d", "/q"] : ["-l"]
@@ -154,7 +209,12 @@ async function launchMai(session: CliSession, mai: string) {
     publish(session, { running: false, error: exitCode ? "Le terminal s'est fermé avec une erreur." : undefined });
   });
   terminal.write(quoteCommand(mai) + "\r");
-  return publish(session, { running: true, installing: false, error: undefined });
+  return publish(session, {
+    bundledCli: bundled,
+    running: true,
+    installing: false,
+    error: undefined,
+  });
 }
 
 ipcMain.handle("cli:start", async (event: IpcMainInvokeEvent) => {
@@ -165,13 +225,18 @@ ipcMain.handle("cli:start", async (event: IpcMainInvokeEvent) => {
     const commands = await detectCommands();
     if (session.window.isDestroyed()) { return session.state; }
     publish(session, {
-      maiInstalled: Boolean(commands.mai), npmInstalled: Boolean(commands.npm),
-      nodeInstalled: Boolean(commands.node), error: undefined,
+      bundledCli: commands.bundled,
+      maiInstalled: Boolean(commands.mai),
+      npmInstalled: Boolean(commands.npm),
+      nodeInstalled: Boolean(commands.node),
+      error: undefined,
     });
-    if (commands.mai && commands.node) {
-      return await launchMai(session, commands.mai);
+    if (commands.mai && (commands.bundled || commands.node || !commands.mai.endsWith(".cjs"))) {
+      return await launchMai(session, commands.mai, commands.bundled);
     }
-    return session.state;
+    return publish(session, {
+      error: "Binaire mAI CLI introuvable. Exécutez `pnpm --dir apps/desktop run prepare:code` ou réinstallez mAI Desktop.",
+    });
   } catch (error) {
     return publish(session, { error: errorMessage(error) });
   } finally { session.busy = false; }
@@ -179,49 +244,10 @@ ipcMain.handle("cli:start", async (event: IpcMainInvokeEvent) => {
 
 ipcMain.handle("cli:install", async (event: IpcMainInvokeEvent) => {
   const session = localSession(event);
-  if (session.busy || session.terminal) { return session.state; }
-  session.busy = true;
-  try {
-    const commands = await detectCommands();
-    if (session.window.isDestroyed()) { return session.state; }
-    if (commands.mai && commands.node) {
-      return await launchMai(session, commands.mai);
-    }
-    if (!commands.npm || !commands.node) {
-      return publish(session, { npmInstalled: Boolean(commands.npm), nodeInstalled: Boolean(commands.node),
-        error: "Installez Node.js et npm, puis relancez la détection." });
-    }
-    publish(session, { installing: true, error: undefined });
-    const command = quoteCommand(commands.npm) + " install -g @mdevs/mai-cli";
-    const terminal = await spawnTerminal(
-      session,
-      windows ? ["/d", "/s", "/c", command] : ["-lc", command]
-    );
-    terminal.onExit(({ exitCode }: { exitCode: number }) => {
-      if (session.terminal !== terminal || session.window.isDestroyed()) { return; }
-      session.terminal = undefined;
-      void (async () => {
-        try {
-          const installed = await detectCommands();
-          if (session.window.isDestroyed()) { return; }
-          publish(session, { installing: false, maiInstalled: Boolean(installed.mai) });
-          if (exitCode === 0 && installed.mai) {
-            await launchMai(session, installed.mai);
-          } else {
-            publish(session, {
-              error:
-                "Installation incomplète. Consultez le terminal puis réessayez.",
-            });
-          }
-        } catch {
-          publish(session, { installing: false, error: "Impossible de lancer le CLI après l'installation." });
-        }
-      })();
-    });
-    return session.state;
-  } catch (error) {
-    return publish(session, { installing: false, error: errorMessage(error) });
-  } finally { session.busy = false; }
+  return publish(session, {
+    installing: false,
+    error: "Le binaire mAI CLI est directement embarqué dans mAI Desktop (aucun paquet global npm requis).",
+  });
 });
 
 ipcMain.on("cli:write", (event: IpcMainEvent, data: unknown) => {
@@ -244,7 +270,7 @@ ipcMain.on("cli:resize", (event: IpcMainEvent, cols: unknown, rows: unknown) => 
 });
 ipcMain.handle("cli:help", (event: IpcMainInvokeEvent) => {
   localSession(event);
-  return shell.openExternal("https://nodejs.org/fr/download");
+  return shell.openExternal("https://github.com/mDevsLabs/Web/releases");
 });
 
 export async function openCliWindow(): Promise<{ success: boolean; error?: string }> {
@@ -257,7 +283,7 @@ export async function openCliWindow(): Promise<{ success: boolean; error?: strin
         contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true },
     });
     const session: CliSession = { window, busy: false, state: {
-      maiInstalled: false, npmInstalled: false, nodeInstalled: false, running: false, installing: false,
+      maiInstalled: false, bundledCli: false, npmInstalled: false, nodeInstalled: false, running: false, installing: false,
     }};
     sessions.set(window.webContents.id, session);
     const id = window.webContents.id;

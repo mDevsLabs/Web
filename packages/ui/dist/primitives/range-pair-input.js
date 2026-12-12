@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { useId } from "react";
 function RangePairInput({ label, value, onValueChange, min = 0, max = 100, step = 1, disabled, className, ...props }) {

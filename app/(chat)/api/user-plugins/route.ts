@@ -12,6 +12,7 @@ import {
   listUserPlugins,
   UserPluginError,
 } from "@/lib/plugins/core/user-plugin-store";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 export async function GET() {
   const user = await getMaiUser();
@@ -30,6 +31,10 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const user = await getMaiUser();
   if (!user) {
     return errorResponse("auth_required");

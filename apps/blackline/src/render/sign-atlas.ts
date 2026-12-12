@@ -7,25 +7,90 @@ const ATLAS_CAPACITY = ATLAS_COLS * ATLAS_ROWS; // 256 enseignes distinctes
 
 /**
  * Atlas d'enseignes partagé et dédupliqué :
- * - Capacité étendue à 256 cellules (8 × 32) pour la métropole dense Blackowl ;
- * - Déduplication par clé `text|color|bg` afin que le streaming/éviction de chunks
- *   réutilise les cellules existantes sans jamais saturer l'atlas.
+ * - Capacité de 256 cellules (8 × 32) plafonnée à 1024×1024 sur desktop comme sur mobile ;
+ * - Éviction LRU des enseignes hors champ (jamais d'écrasement d'une enseigne affichée) ;
+ * - Upload GPU coalescé : au plus un `texture.needsUpdate = true` par frame via `flushUpload()`.
  */
+interface AtlasSlot {
+  index: number;
+  lastUsed: number;
+  refs: number;
+}
+
 export class SignAtlas {
   canvas: HTMLCanvasElement;
   texture: T.CanvasTexture;
   material: T.MeshStandardMaterial;
   count = 0;
   meshes: T.Mesh[] = [];
-  private readonly slots = new Map<string, number>();
+  private readonly slots = new Map<string, AtlasSlot>();
+  private readonly slotKeys: (string | null)[] = new Array(ATLAS_CAPACITY).fill(null);
+  private tick = 0;
+  private uploadDirty = false;
 
   constructor(readonly mobile: boolean) {
     const c = (this.canvas = document.createElement('canvas'));
-    c.width = mobile ? 1024 : 2048;
-    c.height = c.width;
+    c.width = 1024;
+    c.height = 1024;
     this.texture = new T.CanvasTexture(c);
     this.texture.colorSpace = T.SRGBColorSpace;
     this.material = new T.MeshStandardMaterial({ map: this.texture, roughness: 0.72, metalness: 0.12 });
+  }
+
+  touchChunkSigns(keys: readonly string[]): void {
+    const t = ++this.tick;
+    for (let i = 0; i < keys.length; i++) {
+      const slot = this.slots.get(keys[i]);
+      if (slot) slot.lastUsed = t;
+    }
+  }
+
+  releaseChunkSigns(keys: readonly string[]): void {
+    for (let i = 0; i < keys.length; i++) {
+      const slot = this.slots.get(keys[i]);
+      if (slot && slot.refs > 0) slot.refs--;
+    }
+  }
+
+  flushUpload(): void {
+    if (!this.uploadDirty) return;
+    this.texture.needsUpdate = true;
+    this.uploadDirty = false;
+  }
+
+  private allocSlot(key: string): number {
+    let index: number;
+    if (this.count < ATLAS_CAPACITY) {
+      index = this.count++;
+    } else {
+      let bestIdx = 0;
+      let bestTick = Infinity;
+      let foundUnused = false;
+      for (let i = 0; i < ATLAS_CAPACITY; i++) {
+        const k = this.slotKeys[i];
+        const entry = k ? this.slots.get(k) : undefined;
+        if (!entry) {
+          bestIdx = i;
+          foundUnused = true;
+          break;
+        }
+        const unused = entry.refs <= 0;
+        if (unused && (!foundUnused || entry.lastUsed < bestTick)) {
+          foundUnused = true;
+          bestTick = entry.lastUsed;
+          bestIdx = i;
+        } else if (!foundUnused && entry.lastUsed < bestTick) {
+          bestTick = entry.lastUsed;
+          bestIdx = i;
+        }
+      }
+      const evictedKey = this.slotKeys[bestIdx];
+      if (evictedKey) this.slots.delete(evictedKey);
+      index = bestIdx;
+    }
+    this.slotKeys[index] = key;
+    this.slots.set(key, { index, lastUsed: ++this.tick, refs: 0 });
+    return index;
   }
 
   sign(
@@ -37,16 +102,17 @@ export class SignAtlas {
     z: number,
     ry: number,
     color: number,
-    bg: number
+    bg: number,
+    outKey?: { key: string }
   ) {
     const cellW = this.canvas.width / ATLAS_COLS;
     const cellH = this.canvas.height / ATLAS_ROWS;
     const key = `${text}|${color}|${bg}`;
-    let index = this.slots.get(key);
-    if (index === undefined) {
-      index = this.count % ATLAS_CAPACITY;
-      this.count += 1;
-      this.slots.set(key, index);
+    let slot = this.slots.get(key);
+    let index: number;
+    if (!slot) {
+      index = this.allocSlot(key);
+      slot = this.slots.get(key)!;
       const cx = (index % ATLAS_COLS) * cellW;
       const cy = Math.floor(index / ATLAS_COLS) * cellH;
       const ctx = this.canvas.getContext('2d');
@@ -62,8 +128,13 @@ export class SignAtlas {
         ctx.textBaseline = 'middle';
         ctx.fillText(text, cx + cellW / 2, cy + cellH * 0.53, cellW * 0.9);
       }
-      this.texture.needsUpdate = true;
+      this.uploadDirty = true;
+    } else {
+      index = slot.index;
+      slot.lastUsed = ++this.tick;
     }
+    slot.refs++;
+    if (outKey) outKey.key = key;
 
     const cx = (index % ATLAS_COLS) * cellW;
     const cy = Math.floor(index / ATLAS_COLS) * cellH;

@@ -9,7 +9,6 @@
  * Retour arrière et Échap).
  */
 
-import { syncBlackworldShopAndPassFromServer } from '../blackworld/blackworld-pass.ts';
 import { loadQuestCatalog } from '../quests/quest-catalog.ts';
 import type { UI } from '../ui.ts';
 import type { PhoneAppDef, PhoneAppHandle, PhoneAppId } from './bw-phone-app.tsx';
@@ -51,6 +50,33 @@ const FREE_OUTFIT_LABELS: Readonly<Record<string, string>> = {
 let mountedHandle: PhoneAppHandle | null = null;
 let focusedNavKey: string | null = null;
 let phoneKeyCleanup: (() => void) | null = null;
+let phonePreloadPromise: Promise<unknown> | null = null;
+
+/** Précharge paresseusement le module du téléphone et sa feuille `@mdevs/ui` + police sans bloquer le jeu. */
+export function preloadPhoneApp(idle = true): void {
+  if (phonePreloadPromise || typeof window === 'undefined') return;
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g') return;
+  const trigger = () => {
+    if (!phonePreloadPromise) {
+      phonePreloadPromise = Promise.all([
+        loadQuestCatalog().catch(() => null),
+        import('./bw-phone-app.tsx'),
+      ]).catch(() => {
+        phonePreloadPromise = null;
+      });
+    }
+  };
+  if (!idle) {
+    trigger();
+    return;
+  }
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(trigger, { timeout: 1500 });
+  } else {
+    window.setTimeout(trigger, 350);
+  }
+}
 
 function stopPhoneKeyboard(): void {
   phoneKeyCleanup?.();
@@ -203,7 +229,9 @@ export async function openSmartphone(ui: UI, initialApp: string = 'home', filter
   phoneKeyCleanup = cleanupLoading;
 
   const startApp: PhoneAppId = PHONE_APPS.some((a) => a.id === initialApp) ? (initialApp as PhoneAppId) : 'home';
-  void syncBlackworldShopAndPassFromServer(ui.profile).catch(() => undefined);
+  void import('../blackworld/blackworld-pass.ts')
+    .then((m) => m.syncBlackworldShopAndPassFromServer(ui.profile))
+    .catch(() => undefined);
   try {
     const [questCatalog, phoneModule] = await Promise.all([
       loadQuestCatalog().catch(() => null),

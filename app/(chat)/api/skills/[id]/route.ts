@@ -6,6 +6,7 @@ import { getMaiUser } from "@/lib/auth/session";
 import {
   deleteSkill,
   getSkillById,
+  regenerateSkillShareId,
   togglePinSkill,
   updateSkill,
 } from "@/lib/db/queries";
@@ -87,6 +88,17 @@ export async function PATCH(
     // Cas spécial: bascule rapide d'épinglage
     if (json.togglePin) {
       const updated = await togglePinSkill({ id, userId });
+      return Response.json(updated);
+    }
+
+    // Rotation du lien public : l'ancien jeton cesse immédiatement de servir,
+    // sans avoir à repasser le Skill en privé. `shareId` n'est jamais accepté
+    // depuis le corps de la requête — seul le serveur le génère.
+    if (json.regenerateShareId) {
+      const updated = await regenerateSkillShareId({ id, userId });
+      if (!updated) {
+        return errorResponse("not_found", { message: "Skill introuvable." });
+      }
       return Response.json(updated);
     }
 

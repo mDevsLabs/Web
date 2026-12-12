@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -39,7 +38,3 @@ function FileUpload({ label, onFilesChange, id, className, ...props }) {
     names.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { children: names.map((name, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: name }, `${name}-${i}`)) })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  FileUpload
-});

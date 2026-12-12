@@ -198,7 +198,7 @@ async function readTopPosts(
         `;
 
     await fetchPostMedia(posts);
-    await attachQuotedPosts(posts);
+    await attachQuotedPosts(posts, viewerId);
     await attachBookRefs(posts, viewerId).catch(() => {});
     await attachPollsAndCollabs(posts, viewerId).catch(() => {});
 

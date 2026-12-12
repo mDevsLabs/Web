@@ -73,7 +73,20 @@ export function DomainTable({ config, items, emptyMessage = 'Aucun élément.', 
         key: string;
         ascending: boolean;
     } | null>(null);
-    const ordered = useMemo(() => sort ? [...items].sort((a, b) => { const x = a[sort.key], y = b[sort.key]; const n = typeof x === 'number' && typeof y === 'number' ? x - y : format(x).localeCompare(format(y), undefined, { numeric: true }); return sort.ascending ? n : -n; }) : items, [items, sort]);
+    const ordered = useMemo(() => {
+        if (!sort) return items;
+        return [...items].sort((a, b) => {
+            const x = a[sort.key];
+            const y = b[sort.key];
+            if ((x === undefined || x === null || x === '') && (y === undefined || y === null || y === '')) return 0;
+            if (x === undefined || x === null || x === '') return 1;
+            if (y === undefined || y === null || y === '') return -1;
+            const n = typeof x === 'number' && typeof y === 'number' && Number.isFinite(x) && Number.isFinite(y)
+                ? x - y
+                : format(x).localeCompare(format(y), undefined, { numeric: true });
+            return sort.ascending ? n : -n;
+        });
+    }, [items, sort]);
     return <Frame config={config} {...props}><div className="md-table-scroll" role="region" aria-label={`Tableau : ${props.title ?? config.label}`} tabIndex={0}><table className="md-table"><caption className="md-sr-only">{props.title ?? config.label}</caption><thead><tr>{config.fields.map(f => <th key={f.key} scope="col" aria-sort={sort?.key === f.key ? sort.ascending ? 'ascending' : 'descending' : 'none'}><button type="button" className="md-sort" onClick={() => setSort({ key: f.key, ascending: sort?.key === f.key ? !sort.ascending : true })}>{f.label}<span aria-hidden="true">{sort?.key === f.key ? sort.ascending ? ' ↑' : ' ↓' : ' ↕'}</span></button></th>)}</tr></thead><tbody>{ordered.length ? ordered.map((item, i) => <tr key={item.id ?? i}>{config.fields.map(f => <td key={f.key}>{format(item[f.key])}</td>)}</tr>) : <tr><td colSpan={config.fields.length}>{emptyMessage}</td></tr>}</tbody></table></div></Frame>;
 }
 export function DomainForm({ config, initialValues, onSubmit, submitLabel = 'Enregistrer', pending = false, ...props }: Omit<DomainFrameProps, 'onSubmit'> & {
@@ -90,7 +103,16 @@ export function DomainForm({ config, initialValues, onSubmit, submitLabel = 'Enr
         const values: DomainRecord = {};
         for (const field of config.fields) {
             const raw = String(data.get(field.key) ?? '').trim();
-            values[field.key] = field.kind === 'number' ? raw === '' ? undefined : Number(raw) : raw;
+            if (field.kind === 'number') {
+                if (raw === '') {
+                    values[field.key] = undefined;
+                } else {
+                    const parsed = Number(raw);
+                    values[field.key] = Number.isFinite(parsed) ? parsed : undefined;
+                }
+            } else {
+                values[field.key] = raw;
+            }
         }
         onSubmit(values);
     }

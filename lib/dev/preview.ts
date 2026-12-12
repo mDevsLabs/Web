@@ -15,10 +15,18 @@
  *  - `NODE_ENV` doit être exactement `"development"` ;
  *  - `VERCEL`, `CI`, `VITEST`, `PLAYWRIGHT`, `PLAYWRIGHT_TEST_BASE_URL` et
  *    `CI_PLAYWRIGHT` doivent tous être absents ;
+ *  - `DATABASE_URL`, si elle est définie, doit pointer vers une base locale ;
+ *  - l'hôte de la REQUÊTE doit être une boucle locale (vérifié à chaque
+ *    résolution de session, pas seulement par `proxy.ts`) ;
  *  - désactivable à tout moment via `MAI_DEV_PREVIEW=false` ;
  *  - les appels IA réels peuvent être réactivés séparément via
  *    `MAI_DEV_AI_LIVE=true` si nécessaire.
+ *
+ * `MAI_DEV_PREVIEW=true` ne lève JAMAIS le contrôle d'hôte : `pnpm dev --host`
+ * sur un réseau partagé ne doit pas exposer une instance déverrouillée.
  */
+
+import { getClientIp, normalizeIp } from "@/lib/net/client-ip";
 
 export const DEV_PREVIEW_SESSION_TOKEN = "mai_dev_preview_session_token";
 export const DEV_PREVIEW_USER_ID = "00000000-0000-4000-8000-000000000001";
@@ -26,21 +34,10 @@ export const DEV_PREVIEW_EMAIL = "dev@localhost.mai";
 export const DEV_PREVIEW_USERNAME = "Dev Local";
 export const DEV_PREVIEW_TIER = "Max" as const;
 
-const LOCAL_DEV_HOSTS = new Set([
-  "localhost",
-  "127.0.0.1",
-  "::1",
-  "[::1]",
-  "0.0.0.0",
-]);
+const LOCAL_LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
+const LOCAL_LOOPBACK_IPS = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
 
-function isFalsyEnv(value: string | undefined): boolean {
-  if (!value) {
-    return false;
-  }
-  const normalized = value.trim().toLowerCase();
-  return normalized === "false" || normalized === "0" || normalized === "off";
-}
+let remoteDatabaseWarningEmitted = false;
 
 function isTruthyEnv(value: string | undefined): boolean {
   if (!value) {
@@ -51,16 +48,75 @@ function isTruthyEnv(value: string | undefined): boolean {
 }
 
 /**
- * Retourne `true` uniquement en développement local interactif (`pnpm dev`),
- * jamais en production, sur Vercel, en CI ou dans les suites de tests.
+ * Normalise un hôte HTTP : minuscules, sans port et sans crochets IPv6.
+ * `"[::1]:3000"` → `"::1"`, `"localhost:3000"` → `"localhost"`.
+ */
+export function normalizeHostname(value: string | null | undefined): string {
+  const raw = String(value ?? "")
+    .trim()
+    .toLowerCase();
+  if (!raw) return "";
+  if (raw.startsWith("[")) {
+    const closing = raw.indexOf("]");
+    return closing > 0 ? raw.slice(1, closing) : raw;
+  }
+  const firstColon = raw.indexOf(":");
+  const lastColon = raw.lastIndexOf(":");
+  // Un seul « : » = port ; plusieurs = adresse IPv6 littérale (à conserver).
+  if (firstColon > -1 && firstColon === lastColon) {
+    return raw.slice(0, firstColon);
+  }
+  return raw;
+}
+
+/**
+ * Une base est « locale » si son hôte est une boucle locale. Sans
+ * `DATABASE_URL`, rien n'est exposé : on considère la configuration locale.
+ */
+export function isLocalDatabaseUrl(
+  rawUrl: string | null | undefined = process.env.DATABASE_URL
+): boolean {
+  const url = String(rawUrl ?? "").trim();
+  if (!url) return true;
+  try {
+    const host = normalizeHostname(new URL(url).hostname);
+    return LOCAL_LOOPBACK_HOSTS.has(host) || host.endsWith(".localhost");
+  } catch {
+    // URL illisible : ne pas présumer qu'elle est locale.
+    return false;
+  }
+}
+
+/**
+ * Retourne `true` uniquement en développement local interactif avec activation
+ * explicite (`MAI_DEV_PREVIEW=true`), jamais en production, sur Vercel, en CI,
+ * en conteneur, sur un bind non loopback (`0.0.0.0`), dans les suites de tests
+ * ni avec une base distante.
  */
 export function isDevPreviewEnabled(): boolean {
   if (process.env.NODE_ENV !== "development") {
     return false;
   }
+  // S-09 : opt-in explicite requis (jamais actif par défaut), et refus dès
+  // qu'un marqueur de déploiement, CI ou conteneur est présent.
+  if (process.env.MAI_DEV_PREVIEW?.trim().toLowerCase() !== "true") {
+    return false;
+  }
   if (
     process.env.VERCEL ||
+    process.env.VERCEL_ENV ||
     process.env.CI ||
+    process.env.STAGING ||
+    process.env.RAILWAY_ENVIRONMENT ||
+    process.env.FLY_APP_NAME ||
+    process.env.RENDER ||
+    process.env.HEROKU_APP_NAME ||
+    process.env.K_SERVICE ||
+    process.env.KUBERNETES_SERVICE_HOST ||
+    process.env.ECS_CONTAINER_METADATA_URI ||
+    process.env.ECS_CONTAINER_METADATA_URI_V4 ||
+    process.env.CONTAINER ||
+    process.env.DOCKER_CONTAINER ||
     process.env.VITEST ||
     process.env.PLAYWRIGHT ||
     process.env.PLAYWRIGHT_TEST_BASE_URL ||
@@ -68,7 +124,19 @@ export function isDevPreviewEnabled(): boolean {
   ) {
     return false;
   }
-  if (isFalsyEnv(process.env.MAI_DEV_PREVIEW)) {
+  // Si le serveur dev a été démarré sur 0.0.0.0 ou une IP LAN (`--host`),
+  // l'aperçu sans connexion est strictement désactivé.
+  const bindHost = process.env.MAI_DEV_BIND_HOST?.trim();
+  if (bindHost && !isAllowedDevPreviewHost(bindHost)) {
+    return false;
+  }
+  if (!isLocalDatabaseUrl(process.env.DATABASE_URL)) {
+    if (!remoteDatabaseWarningEmitted) {
+      remoteDatabaseWarningEmitted = true;
+      console.warn(
+        "[dev-preview] Mode aperçu refusé : DATABASE_URL ne pointe pas vers une base locale."
+      );
+    }
     return false;
   }
   return true;
@@ -86,16 +154,76 @@ export function isDevNoAiEnabled(): boolean {
 }
 
 /**
- * Vérifie que l'hôte de la requête correspond bien à une boucle locale
- * (`localhost`, `127.0.0.1`, `::1`, `0.0.0.0`), sauf forçage explicite
- * (`MAI_DEV_PREVIEW=true`, ex. test mobile sur réseau local via `--host`).
+ * Vérifie que l'hôte de la requête est bien une boucle locale. Aucun drapeau
+ * d'environnement ne lève cette vérification : `MAI_DEV_PREVIEW=true` autorise
+ * le mode, jamais un hôte distant.
  */
 export function isAllowedDevPreviewHost(hostname: string): boolean {
-  if (isTruthyEnv(process.env.MAI_DEV_PREVIEW)) {
-    return true;
+  return LOCAL_LOOPBACK_HOSTS.has(normalizeHostname(hostname));
+}
+
+type HeaderReader = { get: (name: string) => string | null };
+
+function constantTimeStringEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) {
+    return false;
   }
-  const normalized = hostname.trim().toLowerCase();
-  return LOCAL_DEV_HOSTS.has(normalized);
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+/**
+ * Vérifie qu'une requête HTTP provient réellement de la boucle locale sans
+ * falsification via `Host` / `x-forwarded-*`.
+ */
+export function isAllowedDevPreviewRequest(params: {
+  headers: HeaderReader;
+  hostname?: string | null;
+}): boolean {
+  if (!isDevPreviewEnabled()) {
+    return false;
+  }
+  const { headers } = params;
+  // Si un secret explicite de prévisualisation est configuré, l'exiger.
+  const previewSecret = process.env.MAI_DEV_PREVIEW_SECRET?.trim();
+  if (previewSecret) {
+    const provided = headers.get("x-mai-dev-preview-secret")?.trim() ?? "";
+    if (!provided || !constantTimeStringEqual(provided, previewSecret)) {
+      return false;
+    }
+  }
+
+  // Rejeter dès qu'un en-tête de proxy désigne un pair ou un hôte non loopback.
+  const forwardedHost = headers.get("x-forwarded-host");
+  if (forwardedHost && !isAllowedDevPreviewHost(forwardedHost)) {
+    return false;
+  }
+  const forwarded = headers.get("forwarded");
+  if (forwarded) {
+    return false;
+  }
+  const xff = headers.get("x-forwarded-for");
+  const xRealIp = headers.get("x-real-ip");
+  if (xff || xRealIp) {
+    const clientIp = getClientIp(headers);
+    const normalized = normalizeIp(clientIp);
+    if (!normalized || !LOCAL_LOOPBACK_IPS.has(normalized)) {
+      return false;
+    }
+  }
+
+  const hostHeader = headers.get("host") ?? "";
+  const effectiveHost = params.hostname || hostHeader;
+  if (!effectiveHost || !isAllowedDevPreviewHost(effectiveHost)) {
+    return false;
+  }
+  if (hostHeader && !isAllowedDevPreviewHost(hostHeader)) {
+    return false;
+  }
+  return true;
 }
 
 export function isDevPreviewToken(token: string | null | undefined): boolean {

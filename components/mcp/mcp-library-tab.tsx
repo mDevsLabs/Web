@@ -9,6 +9,7 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { getMcpTemplateAvailability } from "@/lib/mcp-templates/transport-status";
 import { cn } from "@/lib/utils";
 import type { McpServerItem, McpTemplateRow } from "./mcp-types";
 
@@ -30,12 +31,29 @@ export function McpLibraryTab({
   handleNewServer: (tpl?: McpTemplateRow) => void;
 }) {
   const [query, setQuery] = useState("");
-  const [onlyReady, setOnlyReady] = useState(false);
+  const [transportFilter, setTransportFilter] = useState<
+    "all" | "ready" | "oauth" | "stdio"
+  >("all");
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return templates.filter((tpl) => {
-      if (onlyReady && tpl.activation !== "ready") return false;
+      if (transportFilter === "ready") {
+        if (!getMcpTemplateAvailability(tpl).supported) return false;
+      } else if (transportFilter === "oauth") {
+        if (
+          tpl.activation !== "requires_oauth_flow" &&
+          tpl.authType !== "oauth2"
+        ) {
+          return false;
+        }
+      } else if (
+        transportFilter === "stdio" &&
+        tpl.activation !== "requires_vetted_stdio" &&
+        tpl.transport !== "stdio"
+      ) {
+        return false;
+      }
       if (!q) return true;
       return (
         tpl.name.toLowerCase().includes(q) ||
@@ -44,7 +62,7 @@ export function McpLibraryTab({
         tpl.transport.toLowerCase().includes(q)
       );
     });
-  }, [onlyReady, query, templates]);
+  }, [query, templates, transportFilter]);
 
   return (
     <div className="space-y-4">
@@ -58,15 +76,32 @@ export function McpLibraryTab({
             Installez en 1 clic ou personnalisez un modèle avant connexion.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            className="chip text-xs"
-            data-active={onlyReady}
-            onClick={() => setOnlyReady((v) => !v)}
-            type="button"
-          >
-            Prêts uniquement ({installableTemplates.length})
-          </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {(
+            [
+              {
+                id: "all",
+                label: `Tous (${templates.length})`,
+              },
+              {
+                id: "ready",
+                label: `HTTP distant (${installableTemplates.length})`,
+              },
+              { id: "oauth", label: "OAuth 2.0" },
+              { id: "stdio", label: "stdio désactivé" },
+            ] as const
+          ).map((option) => (
+            <button
+              aria-pressed={transportFilter === option.id}
+              className="chip min-h-11 text-xs sm:min-h-8"
+              data-active={transportFilter === option.id}
+              key={option.id}
+              onClick={() => setTransportFilter(option.id)}
+              type="button"
+            >
+              {option.label}
+            </button>
+          ))}
           <Button onClick={() => mutateTpl()} size="sm" variant="outline">
             Actualiser
           </Button>
@@ -98,10 +133,11 @@ export function McpLibraryTab({
             const installed = servers.find(
               (s) => (s.templateId ?? null) === tpl.id || s.name === tpl.name
             );
+            const availability = getMcpTemplateAvailability(tpl);
             return (
               <div
                 className={cn(
-                  "rounded-2xl border bg-card p-4 flex flex-col",
+                  "surface-card flex flex-col p-4",
                   installed ? "border-success/30" : "border-border/60"
                 )}
                 key={tpl.id}
@@ -120,24 +156,22 @@ export function McpLibraryTab({
                         Installé
                       </Badge>
                     )}
-                    <Badge className="text-[10px] uppercase" variant="outline">
-                      {tpl.transport}
+                    <Badge className="text-[10px]" variant="outline">
+                      {availability.transportLabel}
                     </Badge>
-                    {tpl.activation === "requires_oauth_flow" ? (
+                    {!availability.supported && (
                       <Badge
-                        className="border-warning/30 bg-warning/10 text-[10px] text-warning"
+                        className={cn(
+                          "text-[10px]",
+                          availability.badgeTone === "destructive"
+                            ? "border-destructive/30 bg-destructive/10 text-destructive"
+                            : "border-warning/30 bg-warning/10 text-warning"
+                        )}
                         variant="outline"
                       >
-                        OAuth requise
+                        {availability.badgeLabel}
                       </Badge>
-                    ) : tpl.activation === "requires_vetted_stdio" ? (
-                      <Badge
-                        className="border-warning/30 bg-warning/10 text-[10px] text-warning"
-                        variant="outline"
-                      >
-                        stdio à vérifier
-                      </Badge>
-                    ) : null}
+                    )}
                   </div>
                 </div>
                 <p className="text-[11px] text-muted-foreground line-clamp-2 mb-3">
@@ -146,23 +180,25 @@ export function McpLibraryTab({
                 <div className="flex gap-1.5 mt-auto">
                   <Button
                     className="flex-1 h-7 text-xs"
-                    disabled={tpl.activation !== "ready" || Boolean(installed)}
+                    disabled={!availability.supported || Boolean(installed)}
                     onClick={() => handleInstallTemplate(tpl)}
                     size="sm"
                     title={
                       installed
                         ? "Modèle déjà installé dans vos serveurs"
-                        : tpl.activation === "ready"
-                          ? undefined
-                          : tpl.activation === "requires_vetted_stdio"
-                            ? "Wrapper stdio non vérifié : installation indisponible pour le moment."
-                            : "Flux OAuth interactif non pris en charge : installation indisponible pour le moment."
+                        : (availability.reason ?? undefined)
                     }
                   >
                     <PlusIcon className="size-3 mr-1" />
-                    {installed ? "Installé" : "Installer"}
+                    {installed
+                      ? "Installé"
+                      : availability.supported
+                        ? tpl.authType === "oauth2"
+                          ? "Connecter OAuth"
+                          : "Installer"
+                        : availability.badgeLabel}
                   </Button>
-                  {tpl.activation === "ready" && (
+                  {availability.supported && (
                     <Button
                       className="h-7 text-xs"
                       onClick={() => handleNewServer(tpl)}

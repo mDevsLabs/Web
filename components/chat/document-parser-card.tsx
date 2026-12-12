@@ -90,14 +90,14 @@ export function DocumentParserCard({
             </span>
           )}
           {tableCount > 0 && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10.5px] font-medium text-emerald-600 dark:text-emerald-400">
+            <span className="inline-flex items-center gap-1 rounded-full bg-success/15 px-2 py-0.5 text-[10.5px] font-medium text-success">
               <TableIcon className="size-3" />
               {tableCount} tableau{tableCount > 1 ? "x" : ""} extrait
               {tableCount > 1 ? "s" : ""}
             </span>
           )}
           {output?.isTruncated && (
-            <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10.5px] text-amber-600 dark:text-amber-400">
+            <span className="rounded-full bg-warning/15 px-2 py-0.5 text-[10.5px] text-warning">
               tronqué
             </span>
           )}

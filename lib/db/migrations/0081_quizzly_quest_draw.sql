@@ -21,6 +21,7 @@ BEGIN
     SELECT 1
     FROM pg_constraint
     WHERE conname = 'QuizzlyQuestDraw_quest_ids_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyQuestDraw'))
   ) THEN
     ALTER TABLE "QuizzlyQuestDraw"
       ADD CONSTRAINT "QuizzlyQuestDraw_quest_ids_check"

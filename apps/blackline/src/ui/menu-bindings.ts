@@ -38,6 +38,10 @@ export function bindMenu(this:UI){
     const bwDeploy=this.app.querySelector<HTMLButtonElement>('#bw-deploy');
     if(bwDeploy){
       bwDeploy.disabled=!this.engineReady;
+      const warmBw=()=>this.game?.preloadBlackWorld?.();
+      bwDeploy.addEventListener('pointerenter',warmBw,{once:true});
+      bwDeploy.addEventListener('focus',warmBw,{once:true});
+      bwDeploy.addEventListener('pointerdown',warmBw,{once:true});
       bwDeploy.onclick=()=>{
         if(!this.engineReady)return;
         if(!this.game){this.notice('Le moteur 3D n’est pas disponible. Activez WebGL et rechargez.');return;}
@@ -46,7 +50,15 @@ export function bindMenu(this:UI){
         this.killRows=[];
         this.game.stamina=100;
         this.game.bwBalance=wallet(this.profile);
-        this.game.startBlackWorld(this.profile,this.profile.blackworld);
+        bwDeploy.disabled=true;
+        bwDeploy.textContent='CHARGEMENT BLACKOWL…';
+        void this.game.startBlackWorld(this.profile,this.profile.blackworld,(label,pct)=>{
+          if(this.app.contains(bwDeploy))bwDeploy.textContent=`${label.toUpperCase()} (${Math.round(pct*100)}%)`;
+        }).catch((err)=>{
+          console.error('Impossible de charger Blackowl', err);
+          if(this.app.contains(bwDeploy)){bwDeploy.disabled=false;bwDeploy.textContent='JOUER À BLACKWORLD';}
+          this.notice('Impossible de charger Blackowl.');
+        });
       };
     }
 
@@ -108,7 +120,7 @@ export function bindMenu(this:UI){
         this.config.weapon=this.profile.weapon;
         const itemObj=SHOP_ITEMS.find(s=>s.id===itemId);
         if(itemObj){
-          this.profile.blackworld=this.profile.blackworld??{lastDistrict:'owl',difficulty:'normal',discoveredDistricts:['owl'],visitedBuildings:[],dialoguesCompleted:0,shootoutsWon:0,eventsWon:0,reputation:{owl:20,sylva:0,givremur:0,braise:0,port_aigue:0,apex_chantier:0,foret_est:10,montagnes_ouest:10,lac_nord:10,zoo_sud:10},playSeconds:0,completedMissions:[],completedSideMissions:[],missionGrades:{},contractsCompleted:0,aircraftDowned:0,npcMemory:{},nightSeconds:0,safehouseVisits:0,greenhouseHarvests:0,arcadeBestMs:0,viewpoints:[],codexDistricts:[]};
+          this.profile.blackworld=this.profile.blackworld??{lastDistrict:'owl',difficulty:'normal',discoveredDistricts:['owl'],visitedBuildings:[],dialoguesCompleted:0,shootoutsWon:0,eventsWon:0,reputation:{owl:20,sylva:0,givremur:0,braise:0,port_aigue:0,apex_chantier:0,foret_est:10,montagnes_ouest:10,lac_nord:10,zoo_sud:10},playSeconds:0,completedMissions:[],completedSideMissions:[],missionGrades:{},claimedChapters:[],contractsCompleted:0,aircraftDowned:0,npcMemory:{},nightSeconds:0,safehouseVisits:0,greenhouseHarvests:0,arcadeBestMs:0,viewpoints:[],codexDistricts:[]};
           const prev=this.profile.blackworld.bankHistory??[];
           this.profile.blackworld.bankHistory=[{label:`Achat · ${itemObj.name}`,delta:-(price??itemObj.price),at:Date.now()},...prev].slice(0,30);
         }
@@ -143,7 +155,7 @@ export function bindMenu(this:UI){
       const [id,colStr]=btn.dataset.vehPaint!.split(':');
       const col=Number(colStr);
       if(id&&Number.isFinite(col)){
-        this.profile.blackworld=this.profile.blackworld??{lastDistrict:'owl',difficulty:'normal',discoveredDistricts:['owl'],visitedBuildings:[],dialoguesCompleted:0,shootoutsWon:0,eventsWon:0,reputation:{owl:20,sylva:0,givremur:0,braise:0,port_aigue:0,apex_chantier:0,foret_est:10,montagnes_ouest:10,lac_nord:10,zoo_sud:10},playSeconds:0,completedMissions:[],completedSideMissions:[],missionGrades:{},contractsCompleted:0,aircraftDowned:0,npcMemory:{},nightSeconds:0,safehouseVisits:0,greenhouseHarvests:0,arcadeBestMs:0,viewpoints:[],codexDistricts:[]};
+        this.profile.blackworld=this.profile.blackworld??{lastDistrict:'owl',difficulty:'normal',discoveredDistricts:['owl'],visitedBuildings:[],dialoguesCompleted:0,shootoutsWon:0,eventsWon:0,reputation:{owl:20,sylva:0,givremur:0,braise:0,port_aigue:0,apex_chantier:0,foret_est:10,montagnes_ouest:10,lac_nord:10,zoo_sud:10},playSeconds:0,completedMissions:[],completedSideMissions:[],missionGrades:{},claimedChapters:[],contractsCompleted:0,aircraftDowned:0,npcMemory:{},nightSeconds:0,safehouseVisits:0,greenhouseHarvests:0,arcadeBestMs:0,viewpoints:[],codexDistricts:[]};
         this.profile.blackworld.vehicleColors={...(this.profile.blackworld.vehicleColors??{}),[id]:col};
         saveProfile(this.profile);
         this.menu(true);

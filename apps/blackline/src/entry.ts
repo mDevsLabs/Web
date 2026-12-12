@@ -26,6 +26,7 @@
 import { isTouchDevice } from './input.ts';
 import { installLandscapeGuard } from './landscape.ts';
 import { loadingProgress, nextPaint } from './preload.ts';
+import type { BootMetrics } from './game/perf-telemetry.ts';
 import { clearRoot, setRoot, toggleRootClass } from './root.ts';
 import { disposeArsenalViewer } from './ui/weapon-viewer.ts';
 import { loadProfile, loadSettings, flushProfileSave, saveSettings, normalizeSettings, installStorageFlushListeners } from './storage.ts';
@@ -261,13 +262,51 @@ export async function mountBlackline(
   }) as EventListener;
   window.addEventListener('blackline:profile-updated', onProfileUpdated);
 
+  const baseBatterySaver = settings.batterySaver;
+  const syncHostEconomy = (active: boolean) => {
+    if (!isCurrent()) return;
+    const nextSaver = Boolean(baseBatterySaver || active);
+    if (settings.batterySaver === nextSaver) return;
+    settings.batterySaver = nextSaver;
+    ui.game?.applySettings(settings);
+  };
+  const onHostEconomy = ((event: CustomEvent<{ economy?: boolean }>) => {
+    syncHostEconomy(Boolean(event.detail?.economy));
+  }) as EventListener;
+  window.addEventListener('blackline:host-economy', onHostEconomy);
+  let domObserver: MutationObserver | null = null;
+  if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined') {
+    domObserver = new MutationObserver(() => {
+      syncHostEconomy(document.documentElement.dataset.batterySaver === 'true');
+    });
+    domObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-battery-saver'],
+    });
+  }
+
   const updateOrientation = installLandscapeGuard(mobile, app, () => ui.game);
   const cleanupListeners = () => {
     window.removeEventListener('blackline:profile-updated', onProfileUpdated);
+    window.removeEventListener('blackline:host-economy', onHostEconomy);
+    domObserver?.disconnect();
     updateOrientation.dispose();
+  };
+  const bootStartedAt = performance.now();
+  const bootStages: { value: number; label: string; atMs: number }[] = [];
+  if (typeof window !== 'undefined') {
+    (window as Window & { __BLACKLINE_BOOT_METRICS__?: BootMetrics }).__BLACKLINE_BOOT_METRICS__ = {
+      startedAt: bootStartedAt,
+    };
+  }
+  const recordBootMetric = (key: keyof BootMetrics, ms: number) => {
+    if (typeof window === 'undefined') return;
+    const store = (window as Window & { __BLACKLINE_BOOT_METRICS__?: BootMetrics }).__BLACKLINE_BOOT_METRICS__;
+    if (store) store[key] = Math.round(ms * 10) / 10;
   };
   const status = loadingProgress((value, label) => {
     if (!isCurrent()) return;
+    bootStages.push({ value, label, atMs: Math.round((performance.now() - bootStartedAt) * 10) / 10 });
     // L'écran de chargement est un frère de l'interface, pas un enfant :
     // il est cherché dans le CONTENEUR.
     const boot = conteneur.querySelector<HTMLElement>('#boot');
@@ -289,26 +328,35 @@ export async function mountBlackline(
       cleanupListeners();
       return null;
     }
-    const [{ Game }, { preloadAssets }] = await Promise.all([
+    const tImport = performance.now();
+    const [{ Game }, { preloadCriticalAssets, preloadDeferredAssets }] = await Promise.all([
       import('./game.ts'),
       import('./asset-preload.ts'),
     ]);
+    recordBootMetric('importEngineMs', performance.now() - tImport);
     if (!isCurrent()) {
       cleanupListeners();
       return null;
     }
-    status(20, 'PRÉPARATION DES TEXTURES ULTRA');
+    status(20, 'PRÉPARATION DES TEXTURES CRITIQUES');
     // Appareil peu puissant : palier Performance explicite, ou Auto sur mobile.
     const lowEnd = settings.quality === 'performance' || (settings.quality === 'auto' && mobile);
-    await preloadAssets(profile, (fraction, label) =>
-      status(20 + fraction * 14, label),
+    const tPreload = performance.now();
+    await preloadCriticalAssets(profile, (fraction, label) =>
+      status(20 + fraction * 30, label),
       lowEnd
     );
+    recordBootMetric('preloadAssetsMs', performance.now() - tPreload);
     await nextPaint();
     if (!isCurrent()) {
       cleanupListeners();
       return null;
     }
+    // Garantie stricte : toute instance précédente (et son forceContextLoss())
+    // est entièrement libérée AVANT d'ouvrir un nouveau contexte sur le canvas.
+    mounted?.dispose();
+    mounted = null;
+    const tConstruct = performance.now();
     const game = new Game(
       canvas,
       settings,
@@ -316,11 +364,12 @@ export async function mountBlackline(
         end: (r) => ui.end(r),
         event: (type, data) => ui.event(type, data),
         hud: (data) => ui.hud(data),
-        performance: (fps, resolution) => ui.performance(fps, resolution),
+        performance: (fps, resolution, stats) => ui.performance(fps, resolution, stats),
         state: (s) => ui.stateChanged(s),
       },
       mobile
     );
+    recordBootMetric('gameConstructMs', performance.now() - tConstruct);
     // La page a pu être quittée pendant l'import ou le préchargement : le
     // moteur tout juste créé doit être libéré, jamais conservé.
     if (!isCurrent()) {
@@ -336,10 +385,6 @@ export async function mountBlackline(
     ui.setGame(game);
     game.applySettings(settings);
     updateOrientation.update();
-    // Le moteur est monté : il devient l'instance libérable par l'hôte. Un
-    // montage sans démontage préalable (remontage direct) doit libérer
-    // l'instance précédente, sinon elle fuit (boucle + contexte WebGL).
-    mounted?.dispose();
     mounted = {
       dispose: () => {
         disposeArsenalViewer();
@@ -349,28 +394,45 @@ export async function mountBlackline(
         cleanupListeners();
       },
     };
-    status(35, 'PRÉCHARGEMENT DE L’ARSENAL');
+    status(55, 'PRÉCHAUFFAGE ARME & OPÉRATEUR');
+    const tWarmup = performance.now();
     try {
-      await game.warmup((progress, label) => status(35 + progress * 60, label));
+      await game.warmupCritical((progress, label) => status(55 + progress * 40, label));
     } catch {
       ui.notice(
         'Préparation graphique partielle : les éléments restants seront chargés pendant le jeu.'
       );
     }
-    // Démonté pendant le warmup : `unmountBlackline` a déjà libéré le game
-    // (via `mounted`) et les écouteurs d'orientation.
+    recordBootMetric('warmupCriticalMs', performance.now() - tWarmup);
     if (!isCurrent()) {
       return null;
     }
     ui.engineReady = true;
+    recordBootMetric('menuClickableMs', performance.now() - bootStartedAt);
     status(100, 'PRÊT POUR L’OPÉRATION');
     ui.menu();
-    void preloadMenuPages(() => ui.state === 'menu');
     conteneur.querySelector('#boot')?.classList.add('done');
     window.setTimeout(
       () => conteneur.querySelector('#boot')?.remove(),
       400
     );
+    void preloadMenuPages(() => ui.state === 'menu');
+    const tDeferred = performance.now();
+    void (async () => {
+      try {
+        const deferredTextures = await preloadDeferredAssets(profile, lowEnd, isCurrent);
+        if (!isCurrent()) return;
+        const { calibrationMs } = await game.warmupDeferred(isCurrent, deferredTextures);
+        recordBootMetric('calibrationMs', calibrationMs);
+        recordBootMetric('warmupDeferredMs', performance.now() - tDeferred);
+        if (typeof window !== 'undefined') {
+          const store = (window as Window & { __BLACKLINE_BOOT_METRICS__?: BootMetrics }).__BLACKLINE_BOOT_METRICS__;
+          console.info('[BLACKLINE:boot]', { ...store, stages: bootStages });
+        }
+      } catch {
+        // Warmup différé best-effort : le menu et le jeu restent disponibles.
+      }
+    })();
     return ui;
   } catch (error) {
     cleanupListeners();

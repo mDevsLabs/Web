@@ -21,10 +21,24 @@ export async function fetchOpenRouter(
         "Un corps JSON est requis."
       );
     }
-    const body = JSON.parse(init.body);
+    let body: Record<string, unknown>;
+    try {
+      const parsed: unknown = JSON.parse(init.body);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        throw new SyntaxError("objet attendu");
+      }
+      body = parsed as Record<string, unknown>;
+    } catch {
+      // Une SyntaxError brute remontait en 500 opaques : le client recevait une
+      // erreur de serveur pour un corps qu'il avait mal formé.
+      throw new ModelAccessError(400, "invalid_json", "Corps JSON invalide.");
+    }
     const model = await requireChatModel(sql, body.model, true);
     validateModelRequest(body, model);
-    return await fetch(url, init);
+    // Aucun appel fournisseur ne doit pendre indéfiniment : le signal de
+    // l'appelant est respecté, sinon un timeout technique de 120 s s'applique.
+    const signal = init.signal ?? AbortSignal.timeout(120_000);
+    return await fetch(url, { ...init, signal });
   } catch (error) {
     if (!(error instanceof ModelAccessError)) throw error;
     return Response.json(

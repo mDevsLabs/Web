@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -36,7 +35,3 @@ function PropertyGrid({ groups, className, ...props }) {
     ] }, `${property.label}-${position}`)) })
   ] }, group.id)) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  PropertyGrid
-});

@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx } from "react/jsx-runtime";
 import { DomainFilters } from "../../internal/domain.js";
 import { config } from "./config.js";

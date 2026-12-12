@@ -20,7 +20,7 @@ type Device = {
 };
 
 export function DevicesList() {
-  const { token, logout } = useAuth();
+  const { isAuthenticated, logout } = useAuth();
   const [devices, setDevices] = useState<Device[]>([]);
   const [loading, setLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -31,14 +31,13 @@ export function DevicesList() {
   const [confirmDisconnectOthers, setConfirmDisconnectOthers] = useState(false);
 
   const fetchDevices = useCallback(async (silent = false) => {
-    if (!token) return;
+    // La session est le cookie httpOnly : la requête same-origin l'envoie.
+    if (!isAuthenticated) return;
     if (!silent) setLoading(true);
     setIsRefreshing(true);
     try {
       const res = await fetch("/api/v1/devices", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        credentials: "same-origin",
       });
       if (res.ok) {
         const data = await res.json();
@@ -53,7 +52,7 @@ export function DevicesList() {
       setLoading(false);
       setIsRefreshing(false);
     }
-  }, [token]);
+  }, [isAuthenticated]);
 
   const [showBlocked, setShowBlocked] = useState(false);
 
@@ -66,10 +65,10 @@ export function DevicesList() {
     setActionLoading(`rename-${id}`);
     try {
       const res = await fetch(`/api/v1/devices/${id}`, {
+        credentials: "same-origin",
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token || ""}`,
         },
         body: JSON.stringify({ device_name: editName.trim() }),
       });
@@ -93,10 +92,8 @@ export function DevicesList() {
     setActionLoading(`delete-${device.id}`);
     try {
       const res = await fetch(`/api/v1/devices/${device.id}`, {
+        credentials: "same-origin",
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token || ""}`,
-        },
       });
       if (res.ok) {
         if (device.is_current) {
@@ -120,10 +117,8 @@ export function DevicesList() {
     setActionLoading("disconnect-others");
     try {
       const res = await fetch("/api/v1/devices/others", {
+        credentials: "same-origin",
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token || ""}`,
-        },
       });
       if (res.ok) {
         toast.success("Toutes les autres sessions ont été révoquées Verrou");
@@ -157,10 +152,10 @@ export function DevicesList() {
     try {
       const newStatus = !device.is_blocked;
       const res = await fetch(`/api/v1/devices/${device.id}`, {
+        credentials: "same-origin",
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token || ""}`,
         },
         body: JSON.stringify({ is_blocked: newStatus }),
       });

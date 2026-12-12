@@ -16,10 +16,21 @@ export type BoundedBodyResult =
   | { ok: true; text: string }
   | { ok: false; reason: "too_large" | "read_error" };
 
-export async function readBoundedBody(
+export type BoundedBodyBytesResult =
+  | { ok: true; bytes: Uint8Array<ArrayBuffer> }
+  | { ok: false; reason: "too_large" | "read_error" };
+
+/**
+ * Variante octets, pour les corps binaires et les multiparts : contrairement à
+ * `readBoundedBody`, rien n'est décodé en UTF-8 (un décodage non fatal
+ * corromprait silencieusement les fichiers). Le flux est annulé dès que la
+ * limite réelle est franchie — y compris en `Transfer-Encoding: chunked`, où
+ * aucun `Content-Length` n'est annoncé.
+ */
+export async function readBoundedBodyBytes(
   request: Request,
   maxBytes: number
-): Promise<BoundedBodyResult> {
+): Promise<BoundedBodyBytesResult> {
   const lenHeader = request.headers.get("content-length");
   if (lenHeader !== null) {
     const annonce = Number(lenHeader);
@@ -31,7 +42,7 @@ export async function readBoundedBody(
 
   const body = request.body;
   if (!body) {
-    return { ok: true, text: "" };
+    return { ok: true, bytes: new Uint8Array(0) };
   }
 
   const reader = body.getReader();
@@ -57,6 +68,12 @@ export async function readBoundedBody(
     }
   } catch {
     return { ok: false, reason: "read_error" };
+  } finally {
+    try {
+      reader.releaseLock();
+    } catch {
+      // Lecteur déjà annulé : rien à relâcher.
+    }
   }
 
   const buffer = new Uint8Array(total);
@@ -66,10 +83,57 @@ export async function readBoundedBody(
     offset += morceau.byteLength;
   }
 
+  return { ok: true, bytes: buffer };
+}
+
+export async function readBoundedBody(
+  request: Request,
+  maxBytes: number
+): Promise<BoundedBodyResult> {
+  const lecture = await readBoundedBodyBytes(request, maxBytes);
+  if (!lecture.ok) {
+    return lecture;
+  }
   return {
     ok: true,
-    text: new TextDecoder("utf-8", { fatal: false }).decode(buffer),
+    text: new TextDecoder("utf-8", { fatal: false }).decode(lecture.bytes),
   };
+}
+
+export type BoundedMultipartResult =
+  | { ok: true; formData: FormData }
+  | {
+      ok: false;
+      reason: "too_large" | "read_error" | "invalid_multipart";
+    };
+
+/**
+ * Multipart analysé UNIQUEMENT après bornage du flux. `request.formData()`
+ * materialise tout le corps avant tout contrôle de taille : un envoi chunked
+ * de plusieurs gigaoctets pouvait épuiser la mémoire avant d'être refusé.
+ */
+export async function readBoundedMultipart(
+  request: Request,
+  maxBytes: number
+): Promise<BoundedMultipartResult> {
+  const lecture = await readBoundedBodyBytes(request, maxBytes);
+  if (!lecture.ok) {
+    return lecture;
+  }
+
+  const contentType = request.headers.get("content-type") ?? "";
+  if (!contentType.toLowerCase().includes("multipart/form-data")) {
+    return { ok: false, reason: "invalid_multipart" };
+  }
+
+  try {
+    const formData = await new Response(lecture.bytes, {
+      headers: { "content-type": contentType },
+    }).formData();
+    return { ok: true, formData };
+  } catch {
+    return { ok: false, reason: "invalid_multipart" };
+  }
 }
 
 /** Le `Content-Type` correspond-il à `application/json` (avec paramètres) ? */

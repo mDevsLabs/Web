@@ -18,7 +18,7 @@ export const SUPPORT_CONTENT_CATEGORIES = [
     label: "Modèles & quotas",
   },
   {
-    description: "Vibe, Web, Pulse, CLI et Coder",
+    description: "Vibe, Web, Pulse, mAI CLI et mAI Code",
     id: "apps",
     label: "Applications",
   },
@@ -178,17 +178,17 @@ export const SUPPORT_GUIDES = [
   {
     category: "apps",
     description:
-      "Découvrir les projets de l'écosystème mAI (Web, Pulse, CLI, Coder, Vibe).",
+      "Découvrir les projets de l'écosystème mAI (Web, Pulse, mAI CLI, mAI Code, Vibe).",
     href: "/projects",
     id: "apps-ecosystem",
-    keywords: ["web", "pulse", "coder", "écosystème"],
+    keywords: ["web", "pulse", "code", "cli", "écosystème"],
     readTime: "5 min",
     title: "Découvrir les projets mAI",
   },
   {
     category: "apps",
     description:
-      "Télécharger mAI CLI, Coder, les extensions et les modèles locaux.",
+      "Télécharger mAI Desktop, mAI Code, mAI CLI (@mdevs/mai-cli) et les modèles locaux.",
     href: "/downloads",
     id: "app-downloads",
     keywords: ["cli", "terminal", "installation", "téléchargement"],

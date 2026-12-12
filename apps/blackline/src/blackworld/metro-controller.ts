@@ -1148,6 +1148,16 @@ export class MetroSystem {
     };
   }
 
+  /** Parcourt les caisses et bogies visibles des métros pour l'interpolation 120→affichage Hz. */
+  visitVisuals(cb: (obj: T.Object3D) => void): void {
+    for (let i = 0; i < this.units.length; i++) {
+      const u = this.units[i];
+      if (!u.visual.root.visible) continue;
+      const children = u.visual.root.children;
+      for (let j = 0; j < children.length; j++) cb(children[j]);
+    }
+  }
+
   dispose(): void {
     this.forceExit();
     this.infrastructure.dispose();

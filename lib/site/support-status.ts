@@ -38,7 +38,7 @@ const FALLBACK_SERVICES: readonly Omit<SupportStatusService, "status">[] = [
   {
     description: "État non communiqué par Instatus",
     id: "coder",
-    name: "Coder",
+    name: "mAI Code",
   },
   {
     description: "État non communiqué par Instatus",

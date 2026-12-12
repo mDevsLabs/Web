@@ -106,7 +106,7 @@ export function SidebarUserNav({ user }: { user?: MaiUser | null }) {
                     width={28}
                   />
                 ) : (
-                  <div className="size-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-[12px] font-semibold text-white">
+                  <div className="flex size-full items-center justify-center bg-primary text-[12px] font-semibold text-primary-foreground">
                     {username.charAt(0).toUpperCase()}
                   </div>
                 )}

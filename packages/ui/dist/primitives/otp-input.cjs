@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -35,7 +34,3 @@ function OtpInput({ label, value, onValueChange, length = 6, id: givenId, classN
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { ...props, id, className: (0, import_utils.cx)("md-input md-otp", className), inputMode: "numeric", autoComplete: "one-time-code", pattern: `[0-9]{${count}}`, maxLength: count, value, onChange: (event) => onValueChange(event.target.value.replace(/[^0-9]/g, "").slice(0, count)) })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  OtpInput
-});

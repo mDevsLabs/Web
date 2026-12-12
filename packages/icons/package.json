@@ -1,6 +1,6 @@
 {
   "name": "@mdevs/icons",
-  "version": "0.9.6",
+  "version": "0.9.7",
   "description": "Minimal responsive 24px React SVG icons with Lucide attribution",
   "type": "module",
   "license": "MIT",
@@ -20,6 +20,10 @@
     "mdevslabs"
   ],
   "sideEffects": false,
+  "scripts": {
+    "build": "node ../../scripts/build-mdevs-packages.mjs .",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
   "engines": {
     "node": ">=18"
   },

@@ -11,6 +11,7 @@ import type {
   AgentScheduleRecord,
 } from "@/lib/agent/db-schema";
 import { filterToolsByFlags, getAgentFlags } from "@/lib/agent/flags";
+import { checkAgentModelAccess } from "@/lib/agent/gate";
 import { createAgentStream } from "@/lib/agent/runtime";
 import { scheduleChatId } from "@/lib/agent/scheduler/chat-id";
 import { loadAgentSettings, toToolCategories } from "@/lib/agent/settings";
@@ -27,12 +28,11 @@ import type {
   AgentExecutionBudget,
   RegisteredAgentTool,
 } from "@/lib/agent/types";
-import { FALLBACK_MODELS } from "@/lib/ai/models";
+import { fetchModelsForUser } from "@/lib/ai/models.server";
 import { getLanguageModel } from "@/lib/ai/providers";
 import {
   getModelEntry,
-  isAgentCompatible,
-  isModelAllowedForUser,
+  isModelAllowedForTier,
   pickDefaultAgentModel,
 } from "@/lib/ai/registry";
 import { toAgentToolId } from "@/lib/ai/tools/ids";
@@ -49,6 +49,7 @@ import {
 } from "@/lib/db/agent-queries";
 import { getUserApiKey } from "@/lib/db/api-keys";
 import {
+  createNotification,
   getAgentById,
   getChatById,
   getChatSecurity,
@@ -146,7 +147,7 @@ export type ScheduledRunExecution =
       status: "waiting_for_approval" | "waiting_for_user";
     }
   | { finalStatus: string; outcome: "already_done"; runId: string }
-  | { outcome: "no_tools"; runId: string | null };
+  | { outcome: "no_tools"; reason?: string; runId: string | null };
 
 export async function executeScheduledRun(params: {
   abortSignal?: AbortSignal;
@@ -160,19 +161,33 @@ export async function executeScheduledRun(params: {
   const schedule = params.schedule;
   const userId = schedule.userId;
 
-  // 1. Forfait persisté (source de vérité users.tier) : la limite produit
-  // (Plus 1 h, Pro 3 h, Max aucune) s'applique aux tâches planifiées comme
-  // aux runs interactifs. Un tier illisible garde un budget technique borné.
+  // 1. Forfait persisté et quota hebdomadaire (fail-closed) : si le forfait ou
+  // l'usage est illisible en base, on diffère sans exécuter gratuitement.
   const persisted = await getPersistedTier({ userId });
-  const tier = persisted.ok ? persisted.tier : null;
-  if (!tier || !isPaidTier(tier)) {
-    return { outcome: "no_tools", runId: null };
+  if (!persisted.ok) {
+    console.warn(
+      JSON.stringify({
+        event: "agent_scheduler_tier_unavailable",
+        reason: persisted.reason,
+        userId,
+      })
+    );
+    return {
+      outcome: "no_tools",
+      reason: "Impossible de vérifier votre forfait pour le moment.",
+      runId: null,
+    };
+  }
+  const tier = persisted.tier;
+  if (!isPaidTier(tier)) {
+    return {
+      outcome: "no_tools",
+      reason: "Un forfait payant est requis pour les tâches Agent planifiées.",
+      runId: null,
+    };
   }
   const budget: AgentExecutionBudget = resolveAgentExecutionBudget({ tier });
   const weeklyUsage = await getWeeklyAiTokenUsage({ userId });
-  if (weeklyUsage !== null && weeklyUsage >= getTierChatWeeklyLimit(tier)) {
-    return { outcome: "no_tools", runId: null };
-  }
   if (weeklyUsage === null) {
     console.warn(
       JSON.stringify({
@@ -180,6 +195,18 @@ export async function executeScheduledRun(params: {
         userId,
       })
     );
+    return {
+      outcome: "no_tools",
+      reason: "Impossible de vérifier votre quota hebdomadaire en base.",
+      runId: null,
+    };
+  }
+  if (weeklyUsage >= getTierChatWeeklyLimit(tier)) {
+    return {
+      outcome: "no_tools",
+      reason: "Quota hebdomadaire de tokens atteint.",
+      runId: null,
+    };
   }
 
   // 2. Conversation réelle : source de vérité du chatId, avant tout run.
@@ -220,6 +247,103 @@ export async function executeScheduledRun(params: {
   const resuming = Boolean(activeRun ?? params.occurrence?.runId);
   const isContinuation = resuming || existingMessages.length > 0;
 
+  // 4b. Modèle : résolu sur le catalogue Neon de l'utilisateur (`fetchModelsForUser`),
+  // avec le même refus ferme que la route interactive si le modèle configuré
+  // n'est plus autorisé ou disponible (jamais de repli silencieux).
+  const userApiKey = await getUserApiKey(userId);
+  const [models, settings] = await Promise.all([
+    fetchModelsForUser({ apiKey: userApiKey, userId }),
+    loadAgentSettings({ userId }).catch(() => null),
+  ]);
+
+  const requestedModelId = schedule.modelId?.trim();
+  const matchedCatalogModel = requestedModelId
+    ? models.find(
+        (model) =>
+          model.id === requestedModelId ||
+          model.id.toLowerCase() === requestedModelId.toLowerCase()
+      )
+    : undefined;
+
+  if (requestedModelId && !matchedCatalogModel) {
+    const denyMessage = `Le modèle « ${requestedModelId} » n'est plus disponible dans votre catalogue ou n'est pas autorisé pour votre forfait.`;
+    console.warn(
+      JSON.stringify({
+        event: "agent_scheduler_model_denied",
+        reason: "not_in_user_catalog",
+        requestedModelId,
+        scheduleId: schedule.id,
+        tier,
+        userId,
+      })
+    );
+    await createNotification({
+      body: `La tâche planifiée « ${schedule.title} » n'a pas pu s'exécuter : ${denyMessage}`,
+      link: "/agent",
+      title: "Tâche Agent planifiée refusée",
+      type: "agent_run_failed",
+      userId,
+    }).catch(() => {});
+    return {
+      outcome: "no_tools",
+      reason: denyMessage,
+      runId: activeRun?.id ?? null,
+    };
+  }
+
+  const candidateModelId =
+    matchedCatalogModel?.id ??
+    pickDefaultAgentModel(models, settings?.defaultModel ?? null, tier);
+  const resolvedCatalogModel =
+    matchedCatalogModel ??
+    models.find((model) => model.id === candidateModelId);
+  const resolvedModelEntry = getModelEntry(candidateModelId, models);
+  const modelAccess = checkAgentModelAccess({
+    entry: resolvedModelEntry,
+    flags,
+    modelId: resolvedModelEntry.id,
+    tier,
+  });
+  const tierAllowed = isModelAllowedForTier(resolvedModelEntry.id, tier, {
+    fournisseur: resolvedCatalogModel?.fournisseur,
+    isFree: resolvedCatalogModel?.isFree,
+  });
+
+  if (modelAccess.error || !tierAllowed) {
+    const denyMessage =
+      modelAccess.error ??
+      `Le modèle « ${resolvedModelEntry.name} » n'est pas disponible avec votre forfait.`;
+    console.warn(
+      JSON.stringify({
+        event: "agent_scheduler_model_denied",
+        reason: modelAccess.error ? "agent_model_access" : "tier_denied",
+        requestedModelId: requestedModelId || candidateModelId,
+        scheduleId: schedule.id,
+        tier,
+        userId,
+      })
+    );
+    await createNotification({
+      body: `La tâche planifiée « ${schedule.title} » n'a pas pu s'exécuter : ${denyMessage}`,
+      link: "/agent",
+      title: "Tâche Agent planifiée refusée",
+      type: "agent_run_failed",
+      userId,
+    }).catch(() => {});
+    return {
+      outcome: "no_tools",
+      reason: denyMessage,
+      runId: activeRun?.id ?? null,
+    };
+  }
+
+  const resolvedModelId = resolvedModelEntry.id;
+  const model = getLanguageModel(resolvedModelId, {
+    apiKey: userApiKey,
+    fournisseur: resolvedCatalogModel?.fournisseur ?? null,
+    userId,
+  });
+
   const task = schedule.instructions.trim();
   if (!resuming) {
     const userMessageId = generateUUID();
@@ -241,33 +365,6 @@ export async function executeScheduledRun(params: {
       role: "user",
     });
   }
-
-  // 5. Modèle : le registre serveur (FALLBACK_MODELS) fait foi — aucun
-  // cookie pour fetchUserModels en cron. Un modelId inconnu ou sans outils
-  // retombe sur le défaut Agent : jamais d'échec silencieux du schedule.
-  const settings = await loadAgentSettings({ userId }).catch(() => null);
-  const requestedModel = getModelEntry(schedule.modelId, FALLBACK_MODELS);
-  const requestedModelExists = FALLBACK_MODELS.some(
-    (model) => model.id === schedule.modelId
-  );
-  const resolvedModelId =
-    requestedModelExists &&
-    requestedModel.capabilities.tools &&
-    isAgentCompatible(requestedModel) &&
-    isModelAllowedForUser(requestedModel.id, tier)
-      ? requestedModel.id
-      : pickDefaultAgentModel(
-          FALLBACK_MODELS,
-          settings?.defaultModel ?? null,
-          tier ?? "Free"
-        );
-  const resolvedModelEntry = getModelEntry(resolvedModelId, FALLBACK_MODELS);
-
-  const userApiKey = await getUserApiKey(userId);
-  const model = getLanguageModel(resolvedModelId, {
-    apiKey: userApiKey,
-    userId,
-  });
 
   // 6. Outils : registre complet, sélection par règles, puis permissions.
   // Sans approbations activées, les outils à approbation sont retirés — une

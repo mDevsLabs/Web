@@ -27,17 +27,3 @@ __reExport(milestone_exports, require("./milestone-timeline.cjs"), module.export
 __reExport(milestone_exports, require("./milestone-stats.cjs"), module.exports);
 __reExport(milestone_exports, require("./milestone-empty-state.cjs"), module.exports);
 __reExport(milestone_exports, require("./milestone-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./milestone-overview.cjs"),
-  ...require("./milestone-card.cjs"),
-  ...require("./milestone-list.cjs"),
-  ...require("./milestone-table.cjs"),
-  ...require("./milestone-form.cjs"),
-  ...require("./milestone-filters.cjs"),
-  ...require("./milestone-timeline.cjs"),
-  ...require("./milestone-stats.cjs"),
-  ...require("./milestone-empty-state.cjs"),
-  ...require("./milestone-settings.cjs")
-});

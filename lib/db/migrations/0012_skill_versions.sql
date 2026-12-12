@@ -26,11 +26,11 @@ CREATE INDEX IF NOT EXISTS "SkillVersion_userId_idx" ON "SkillVersion" ("userId"
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name='SkillVersion') THEN
-    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='SkillVersion' AND column_name='mcpServerIds') THEN
+  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name='SkillVersion') THEN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='SkillVersion' AND column_name='mcpServerIds') THEN
       ALTER TABLE "SkillVersion" ADD COLUMN "mcpServerIds" JSONB DEFAULT '[]';
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='SkillVersion' AND column_name='mcpToolFilter') THEN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='SkillVersion' AND column_name='mcpToolFilter') THEN
       ALTER TABLE "SkillVersion" ADD COLUMN "mcpToolFilter" JSONB DEFAULT '{}';
     END IF;
   END IF;
@@ -49,16 +49,16 @@ CREATE INDEX IF NOT EXISTS "SkillUsage_userId_idx" ON "SkillUsage" ("userId");
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Skill' AND column_name='version') THEN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Skill' AND column_name='version') THEN
     ALTER TABLE "Skill" ADD COLUMN "version" VARCHAR(20) DEFAULT 'v1';
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Skill' AND column_name='usageCount') THEN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Skill' AND column_name='usageCount') THEN
     ALTER TABLE "Skill" ADD COLUMN "usageCount" INTEGER DEFAULT 0;
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Skill' AND column_name='lastUsedAt') THEN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Skill' AND column_name='lastUsedAt') THEN
     ALTER TABLE "Skill" ADD COLUMN "lastUsedAt" TIMESTAMP;
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Skill' AND column_name='templateId') THEN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Skill' AND column_name='templateId') THEN
     ALTER TABLE "Skill" ADD COLUMN "templateId" UUID REFERENCES "SkillTemplate" ("id") ON DELETE SET NULL;
   END IF;
 END $$;

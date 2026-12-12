@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -24,12 +23,28 @@ __export(theme_provider_exports, {
 });
 module.exports = __toCommonJS(theme_provider_exports);
 var import_jsx_runtime = require("react/jsx-runtime");
+var import_react = require("react");
 var import_utils = require("../internal/utils.cjs");
 var import_theme = require("../internal/theme.cjs");
-function ThemeProvider({ theme = "system", variant = "liquid-glass", accent, radius, glass = true, className, style, ...props }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_theme.ThemeContext.Provider, { value: { theme, variant, accent, radius, glass, variables: Object.fromEntries(Object.entries(style ?? {}).filter(([key]) => key.startsWith("--"))) }, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { ...props, className: (0, import_utils.cx)("md-root", className), "data-md-theme": theme, "data-md-glass": glass ? "on" : "off", "data-md-variant": variant, style: { ...style, ...accent ? { "--md-accent": accent } : {}, ...radius ? { "--md-radius": radius } : {} } }) });
-}
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ThemeProvider
+const ThemeProvider = (0, import_react.forwardRef)(function ThemeProvider2({ theme = "system", variant = "liquid-glass", accent, radius, glass = true, className, style, ...props }, ref) {
+  const variables = (0, import_react.useMemo)(
+    () => Object.fromEntries(Object.entries(style ?? {}).filter(([key]) => key.startsWith("--"))),
+    [style]
+  );
+  const value = (0, import_react.useMemo)(
+    () => ({ theme, variant, accent, radius, glass, variables }),
+    [theme, variant, accent, radius, glass, variables]
+  );
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_theme.ThemeContext.Provider, { value, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+    "div",
+    {
+      ...props,
+      ref,
+      className: (0, import_utils.cx)("md-root", className),
+      "data-md-theme": theme,
+      "data-md-glass": glass ? "on" : "off",
+      "data-md-variant": variant,
+      style: { ...style, ...accent ? { "--md-accent": accent } : {}, ...radius ? { "--md-radius": radius } : {} }
+    }
+  ) });
 });

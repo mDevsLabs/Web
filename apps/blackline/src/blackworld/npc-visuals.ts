@@ -29,7 +29,7 @@ import { createFarNpc, createMidNpc } from '../render/npc-lod.ts';
 import { material, meshBeveledBox, meshBox, optimizeModel } from '../render/primitives.ts';
 import { aimSoldierArms } from '../render/soldier-pose.ts';
 import { finishMaterial } from '../surfaces.ts';
-import type { SoldierVisual } from '../render/soldiers.ts';
+import { applySoldierLod, type SoldierLod, type SoldierVisual } from '../render/soldiers.ts';
 import { createWeapon } from '../render/weapons.ts';
 import type { DistrictId, WeaponSpec } from '../types.ts';
 import type { NpcRole } from './npc-disposition.ts';
@@ -76,8 +76,9 @@ export function resolveNpcArchetype(
     return 'faction_braise';
   }
   if (role === 'defender') {
-    // Les défenseurs civiques et agents de sécurité ne portent jamais l'armure tactique sombre des ennemis
-    return seed % 3 === 0 ? 'rescue_agent' : 'civic_guard';
+    // Les défenseurs civiques, policiers et agents de sécurité ne portent jamais l'armure tactique sombre des ennemis
+    if (seed % 3 === 0) return 'police_officer';
+    return seed % 3 === 1 ? 'rescue_agent' : 'civic_guard';
   }
   // Les Sentinelles alliées portent leur propre uniforme : sans cette branche,
   // elles tombaient dans la garde-robe civile (costume, blouse, tablier).
@@ -86,13 +87,18 @@ export function resolveNpcArchetype(
     return 'ally_unit';
   }
   // Citoyens : diversité professionnelle adaptée au quartier
-  const roll = seed % 8;
+  const roll = seed % 11;
   if (district === 'apex_chantier' && roll < 3) return 'worker';
   if ((district === 'port_aigue' || district === 'lac_nord') && roll < 3) return 'mariner';
-  if (district === 'foret_est' || district === 'zoo_sud') return roll % 2 === 0 ? 'artisan' : 'casual';
+  if (district === 'foret_est' || district === 'zoo_sud') {
+    return roll % 3 === 0 ? 'park_ranger' : roll % 2 === 0 ? 'artisan' : 'casual';
+  }
   if (roll === 0) return 'executive';
   if (roll === 2) return 'medic';
   if (roll === 4) return 'artisan';
+  if (roll === 6) return 'postal_worker';
+  if (roll === 8) return 'street_vendor';
+  if (roll === 10) return 'market_seller';
   return 'casual';
 }
 
@@ -230,11 +236,45 @@ export function createBlackworldNpcVisual(
       bareForearms = true;
       break;
     case 'postal_worker':
-      topColor = 0x2a4f8a;
-      pantsColor = 0x222c3a;
-      trimColor = 0xf2c94c;
+      topColor = 0x244c8a;
+      pantsColor = 0x1e2938;
+      trimColor = 0xf5c842;
       headwear = 'cap';
-      headwearColor = 0x2a4f8a;
+      headwearColor = 0x1f4178;
+      break;
+    case 'police_officer':
+      // Uniforme de police municipale : bleu nuit, bande bleu ciel, casquette à visière et insigne métallique
+      topColor = 0x162945;
+      pantsColor = 0x121f33;
+      trimColor = 0x4db8ff;
+      bootColor = 0x12161a;
+      headwear = 'cap';
+      headwearColor = 0x122238;
+      browMood = 'alert';
+      break;
+    case 'street_vendor':
+      topColor = 0xe8e2d5;
+      pantsColor = 0x2f353b;
+      trimColor = 0xd9483b;
+      bareForearms = true;
+      headwear = 'cap';
+      headwearColor = 0xb8382c;
+      break;
+    case 'market_seller':
+      topColor = 0x3b6e52;
+      pantsColor = 0x36322c;
+      trimColor = 0xe8b44c;
+      bareForearms = true;
+      headwear = seed % 2 === 0 ? 'cap' : 'none';
+      headwearColor = 0x2b523d;
+      break;
+    case 'park_ranger':
+      topColor = 0x4d6644;
+      pantsColor = 0x3d382c;
+      trimColor = 0xd9b864;
+      bootColor = 0x33261b;
+      headwear = 'cap';
+      headwearColor = 0x384d31;
       break;
     case 'fiber_tech':
       topColor = 0xd98a26;
@@ -560,6 +600,28 @@ export function createBlackworldNpcVisual(
   } else if (archetype === 'medic') {
     meshBox(0.06, 0.06, 0.02, -0.11, 1.26, -0.16, trimColor, body, 0.1, 0.5);
     addWrap('npc-coat', 0.14, -0.14, 0.175, 0.19, 0.21, 0.75, topColor, 0.1, 0.75);
+  } else if (archetype === 'police_officer') {
+    // Gilet léger bleu nuit + bande poitrine police + insigne argenté + radio épaule + ceinturon équipé
+    addWrap('npc-vest', 0.19, -0.17, 0.212, 0.172, 0.182, 1.14, 0x122238, 0.12, 0.68);
+    meshBox(0.28, 0.045, 0.025, 0, 1.24, -0.168, 0x4db8ff, body, 0.12, 0.45);
+    meshBox(0.058, 0.068, 0.022, -0.11, 1.27, -0.176, 0xdce6f0, body, 0.75, 0.25);
+    meshBox(0.045, 0.11, 0.036, 0.15, 1.32, -0.12, 0x181c22, body, 0.3, 0.5);
+    meshBeveledBox(0.09, 0.12, 0.09, -0.21, 0.85, -0.02, 0x161a20, body, 0.2, 0.65);
+  } else if (archetype === 'postal_worker') {
+    // Sacoche postale bandoulière jaune & marine + écusson courrier
+    meshBeveledBox(0.12, 0.26, 0.28, -0.23, 0.9, 0.04, 0xf2c238, body, 0.12, 0.62);
+    meshBox(0.13, 0.06, 0.29, -0.23, 0.99, 0.04, 0x1e4078, body, 0.1, 0.65);
+    meshBox(0.065, 0.055, 0.02, -0.1, 1.25, -0.165, 0xf5c842, body, 0.15, 0.45);
+  } else if (archetype === 'street_vendor' || archetype === 'market_seller') {
+    // Tablier commerçant avec grande poche ventrale + badge boutique
+    const apronColor = archetype === 'street_vendor' ? 0xc43c31 : 0x2f593e;
+    meshBeveledBox(0.33, 0.44, 0.042, 0, 0.96, -0.148, apronColor, body, 0.08, 0.76);
+    meshBox(0.24, 0.12, 0.03, 0, 0.92, -0.172, trimColor, body, 0.08, 0.72);
+    meshBox(0.06, 0.045, 0.02, -0.1, 1.24, -0.166, 0xf2f0e8, body, 0.1, 0.55);
+  } else if (archetype === 'park_ranger') {
+    // Écusson nature doré + sac à dos d'excursion kaki
+    meshBox(0.055, 0.065, 0.02, -0.1, 1.25, -0.166, 0xd9b864, body, 0.45, 0.35);
+    meshBeveledBox(0.26, 0.36, 0.15, 0, 1.16, 0.19, 0x3b4a32, body, 0.1, 0.78);
   } else if (archetype === 'civic_guard' || archetype === 'rescue_agent' || archetype === 'building_security') {
     addWrap('npc-vest', 0.2, -0.18, 0.215, 0.172, 0.182, 1.14, archetype === 'rescue_agent' ? 0x243447 : pantsColor, 0.1, 0.74);
     meshBox(0.22, 0.05, 0.025, 0, 1.27, -0.16, trimColor, body, 0.1, 0.5);
@@ -727,11 +789,7 @@ export function createBlackworldNpcVisual(
     hat: headwear === 'none' ? undefined : headwearColor,
     hair: hairColor,
   };
-  const mid = createMidNpc(palette, role === 'enemy');
-  const far = createFarNpc(palette, role === 'enemy');
-  mid.visible = false;
-  far.visible = false;
-  root.add(mid, far);
+  root.userData.lodGroups = [body];
   root.scale.set(heightScale, heightScale, heightScale);
 
   optimizeModel(body);
@@ -750,12 +808,15 @@ export function createBlackworldNpcVisual(
     body.add(carriedParcel);
   }
 
+  const isHostile = role === 'enemy';
   const visual: SoldierVisual = {
     root,
     full: body,
-    mid,
-    far,
     lod: 'full',
+    lodFactory: {
+      mid: () => createMidNpc(palette, isHostile),
+      far: () => createFarNpc(palette, isHostile),
+    },
     leftLeg,
     rightLeg,
     leftKnee,
@@ -776,6 +837,8 @@ export function createBlackworldNpcVisual(
   aimSoldierArms(visual);
   return visual;
 }
+
+export { applySoldierLod, type SoldierLod };
 
 /** Remplace le groupe d'arme vide d'un civil recruté par un vrai modèle. */
 export function equipNpcWeapon(visual: SoldierVisual, weapon: WeaponSpec): void {

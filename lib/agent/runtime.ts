@@ -584,10 +584,22 @@ export function createAgentStream(params: AgentStreamParams) {
               (total, step) => total + (step.toolCalls?.length ?? 0),
               0
             );
+          // Budget de tokens de l'invocation : chaque étape expose son usage.
+          // Le cumul est vérifié au même point sûr que la durée, sinon un run
+          // très bavard restait sans aucune borne budgétaire.
+          const tokensUsed = steps.reduce(
+            (total, step) =>
+              total +
+              ((step.usage as { totalTokens?: number } | undefined)
+                ?.totalTokens ?? 0),
+            0
+          );
           const stop = shouldStopAtSafePoint({
             checkpoint: duration,
             clock,
             productLimitMs: params.budget.productLimitMs ?? null,
+            tokenLimit: params.budget.maxRunTokens ?? null,
+            tokensUsed,
           });
           if (stop.stop) {
             productLimitReached = true;
@@ -668,12 +680,21 @@ export function createAgentStream(params: AgentStreamParams) {
           const maxSteps = Math.max(1, params.budget.maxSteps);
           const lastStepHasToolCalls =
             (steps.at(-1)?.toolCalls?.length ?? 0) > 0;
+          const tokensUsed = steps.reduce(
+            (total, step) =>
+              total +
+              ((step.usage as { totalTokens?: number } | undefined)
+                ?.totalTokens ?? 0),
+            0
+          );
           const hardLimitReached =
             clock.now() - params.startedAt >= params.budget.maxDurationMs ||
             shouldStopAtSafePoint({
               checkpoint: duration,
               clock,
               productLimitMs: params.budget.productLimitMs ?? null,
+              tokenLimit: params.budget.maxRunTokens ?? null,
+              tokensUsed,
             }).stop;
 
           // Une étape contenant des outils est suivie d'une étape de synthèse,

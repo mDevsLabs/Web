@@ -272,17 +272,7 @@ l'OTP email et le cookie `mai_session_token`.
 
 ## 9. Risques connus
 
-- **Rotation Google** : voir §4. Si l'écriture du nouveau `refresh_token` échoue,
-  la connexion est irrécupérable et l'utilisateur doit reconnecter — le message
-  d'erreur doit donc rester « reconnecter », jamais un jargon interne.
-- **Identité** : `requireUser()` rend `user.id || user.email`. Si le backend
-  rend un `id` là où il n'en rendait pas, le même humain devient deux `userId`,
-  et ses secrets MCP, ses installations de plugins et ses connexions se scindent
-  en silence. Le callback journalise `guard=connection provider=… account=…` :
-  ne jamais fusionner deux lignes automatiquement.
-- **Quotas** : Gmail plafonne agressivement par utilisateur et Drive répond 429
-  sur les recherches larges. Pagination bornée, `Retry-After` honoré, et le
-  vocabulaire des messages reste celui que `legacyPluginFailure` classe
-  transitoire.
-- **Marge de contexte** : les corps de mail et de document sont tronqués
-  (`maxCharacters`), parce qu'une conversation entière avalerait la fenêtre.
+- **Coffre de secrets & rotation** : tous les jetons d'intégrations et tokens OAuth MCP reposent sur `MCP_ENCRYPTION_KEY`. En cas de rotation de clé ou d'absence de la variable d'environnement, les jetons déjà chiffrés deviennent illisibles et l'utilisateur doit se reconnecter.
+- **Identité canonique** : l'appartenance d'une connexion (`IntegrationConnection.userId` et états OAuth) doit toujours être indexée et résolue sur l'identifiant canonique `users.id` (jamais sur l'adresse e-mail ni le pseudonyme hors mode de transition explicite `CHAT_OWNER_LEGACY_MATCH=true`), afin qu'une adresse réattribuée ne puisse jamais hériter d'un jeton tiers.
+- **Quotas fournisseurs** : Gmail plafonne agressivement par utilisateur et Drive répond 429 sur les recherches larges ; Sentry/Linear appliquent également des limites par jeton. Pagination bornée, `Retry-After` honoré, et vocabulaire d'erreur classé transitoire dans `legacyPluginFailure`.
+- **Marge de contexte** : les corps de mail, documents et traces sont tronqués (`maxCharacters`), afin qu'une réponse volumineuse ne sature pas la fenêtre du modèle.

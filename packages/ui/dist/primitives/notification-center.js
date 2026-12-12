@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 function NotificationCenter({ notifications, onMarkRead, label = "Notifications" }) {
   return /* @__PURE__ */ jsxs("section", { className: "md-glass md-card", "aria-label": label, children: [

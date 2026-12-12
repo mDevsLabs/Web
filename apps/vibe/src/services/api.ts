@@ -272,21 +272,12 @@ export class ApiService {
     const endpoint = `/v1/profiles/${encodeURIComponent(cleanUser)}`;
     this.cachedRequest(endpoint, 60000).catch(() => {});
   }
-  public static getToken(): string | null {
-    return AppStorage.getItem('vibe_jwt_token');
-  }
-
-  public static setToken(token: string) {
-    const previousToken = this.getToken();
-    if (previousToken && previousToken !== token) {
-      this.sessionGeneration += 1;
-      this.clearCache();
-      this.clearOfflineData();
-      AppStorage.removeItem('vibe_user_data');
-    }
-    AppStorage.setItem('vibe_jwt_token', token);
-  }
-
+  /**
+   * Purge l'état de session côté client.
+   *
+   * Aucun jeton JWT n'est stocké dans `localStorage` / `AppStorage` :
+   * l'authentification passe par cookie `HttpOnly` (relais BFF).
+   */
   public static removeToken() {
     // Une déconnexion est une frontière de session : ni cache mémoire, ni snapshot
     // hors-ligne, ni réponse GET déjà en vol ne doit conserver l'identité précédente.
@@ -297,19 +288,18 @@ export class ApiService {
     this.clearOfflineData();
   }
 
-  /** Révoque le token courant côté serveur sans bloquer la fermeture locale. */
-  public static async revokeSession(token: string | null = this.getToken()): Promise<void> {
-    if (!token) return;
+  /** Révoque la session courante côté serveur sans bloquer la fermeture locale. */
+  public static async revokeSession(): Promise<void> {
     try {
       await fetch(`${API_BASE}/v1/logout`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
           Accept: 'application/json',
-          Authorization: `Bearer ${token}`,
         },
       });
     } catch {
-      // La purge locale restePrioritaire même si le réseau est indisponible.
+      // La purge locale reste prioritaire même si le réseau est indisponible.
     }
   }
 
@@ -342,16 +332,13 @@ export class ApiService {
 
   /** Un seul essai réseau/HTTP. La politique d'alias est centralisée dans request(). */
   private static async executeRequest<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
-    const token = this.getToken();
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
       ...((options.headers as Record<string, string>) || {}),
     };
 
-    if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
-    }
+    delete headers['Authorization'];
 
     const url = endpoint.startsWith('http') ? endpoint : `${API_BASE}${endpoint}`;
     const method = (options.method || 'GET').toUpperCase();
@@ -361,6 +348,7 @@ export class ApiService {
     try {
       response = await fetch(url, {
         ...options,
+        credentials: 'include',
         headers,
       });
     } catch (networkErr: any) {
@@ -374,6 +362,7 @@ export class ApiService {
         try {
           response = await fetch(endpoint, {
             ...options,
+            credentials: 'include',
             headers,
           });
         } catch {
@@ -463,12 +452,11 @@ export class ApiService {
     const send = async (endpoint: string): Promise<Response> => {
       const formData = new FormData();
       formData.append(field, file);
-      const token = this.getToken();
       const headers: Record<string, string> = { Accept: 'application/json' };
-      if (token) headers.Authorization = `Bearer ${token}`;
       // Une exception réseau est propagée telle quelle : aucune écriture n'est rejouée.
       return fetch(`${API_BASE}${endpoint}`, {
         method: 'POST',
+        credentials: 'include',
         headers,
         body: formData,
       });
@@ -507,14 +495,10 @@ export class ApiService {
   }
 
   public static async verifyRegister(email: string, username: string, password: string, code: string) {
-    const res = await this.request<{ success: boolean; token: string; tier: string }>('/verify-register', {
+    return this.request<{ success: boolean; tier: string }>('/verify-register', {
       method: 'POST',
       body: JSON.stringify({ email, username, password, code }),
     });
-    if (res.token) {
-      this.setToken(res.token);
-    }
-    return res;
   }
 
   public static async login(identifier: string, password: string) {
@@ -525,14 +509,10 @@ export class ApiService {
   }
 
   public static async verifyLogin(email: string, code: string) {
-    const res = await this.request<{ success: boolean; token: string; tier: string }>('/verify-login', {
+    return this.request<{ success: boolean; tier: string }>('/verify-login', {
       method: 'POST',
       body: JSON.stringify({ email, code }),
     });
-    if (res.token) {
-      this.setToken(res.token);
-    }
-    return res;
   }
 
   public static async resendCode(email: string, action: string = 'login') {
@@ -1658,14 +1638,12 @@ export class ApiService {
     tokens: number = 10,
     details?: { inputTokens?: number; outputTokens?: number }
   ): Promise<void> {
-    const token = this.getToken();
-    if (!token) return;
     try {
       await fetch(`${API_BASE}/log-usage`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`,
         },
         body: JSON.stringify({
           action_type: 'api_query',
@@ -1680,9 +1658,9 @@ export class ApiService {
     try {
       await fetch(`${API_BASE}/v1/usage/log`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`,
         },
         body: JSON.stringify({ endpoint, tokens, tokensUsed: tokens, action_type: 'api_query' }),
       });

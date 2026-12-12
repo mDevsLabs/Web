@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getClientIp } from '@/lib/client-ip';
+import { resolveAuthorizationHeader } from '@/lib/session-auth';
 
 export const runtime = 'nodejs';
 
@@ -6,9 +8,10 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   const { id } = await params;
   try {
     const body = await req.json();
-    const authHeader = req.headers.get('authorization') || '';
+    const authHeader = await resolveAuthorizationHeader(req);
     const userAgent = req.headers.get('user-agent') || '';
-    const ip = req.headers.get('x-forwarded-for') || '';
+    const resolvedIp = getClientIp(req.headers);
+    const ip = resolvedIp === 'unknown' ? '' : resolvedIp;
     const res = await fetch(`https://mai.val.run/v1/devices/${id}`, {
       method: 'PUT',
       headers: { 
@@ -29,9 +32,10 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
 export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   try {
-    const authHeader = req.headers.get('authorization') || '';
+    const authHeader = await resolveAuthorizationHeader(req);
     const userAgent = req.headers.get('user-agent') || '';
-    const ip = req.headers.get('x-forwarded-for') || '';
+    const resolvedIp = getClientIp(req.headers);
+    const ip = resolvedIp === 'unknown' ? '' : resolvedIp;
     const res = await fetch(`https://mai.val.run/v1/devices/${id}`, {
       method: 'DELETE',
       headers: { 

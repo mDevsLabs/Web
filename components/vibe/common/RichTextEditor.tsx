@@ -693,6 +693,31 @@ export function RichTextEditor({
     [disabled, maxChars, saveSelection]
   );
 
+  // M-49 : un dépôt HTML arrive en `text/html`, jamais par `onPaste`. Sans
+  // interception, un fragment déposé (`<img src=x onerror=…>`) entrait brut
+  // dans l'éditeur contentEditable. On ne lit que `text/plain` et on l'insère
+  // comme du TEXTE : aucun nœud du document source ne survit au dépôt.
+  const handleDrop = useCallback(
+    (e: React.DragEvent) => {
+      e.preventDefault();
+      if (disabled) return;
+      const dropped = (e.dataTransfer?.getData("text/plain") || "").trim();
+      if (!dropped) return;
+      const remaining =
+        maxChars && Number.isFinite(maxChars)
+          ? Math.max(
+              0,
+              maxChars - (editorRef.current?.textContent || "").length
+            )
+          : dropped.length;
+      const clipped = dropped.slice(0, remaining);
+      if (!clipped) return;
+      document.execCommand("insertText", false, clipped);
+      emitChange();
+    },
+    [disabled, emitChange, maxChars]
+  );
+
   const insertLinkHTML = useCallback(
     (url: string, text: string) => {
       restoreSelection();
@@ -1013,7 +1038,7 @@ export function RichTextEditor({
       {/* biome-ignore lint/a11y/useSemanticElements: éditeur riche contenteditable — un <textarea> ne peut pas porter le HTML (gras, liens, mentions) que cet éditeur produit et relit. */}
       <div
         aria-multiline="true"
-        className={`rte-content w-full bg-transparent text-black vibe-dark:text-white text-sm sm:text-base leading-relaxed focus:outline-none overflow-y-auto ${
+        className={`rte-content w-full bg-transparent text-black vibe-dark:text-white text-sm sm:text-base leading-relaxed rounded-md focus-visible:ring-2 focus-visible:ring-zinc-400/60 overflow-y-auto ${
           fillHeight
             ? "flex-1 min-h-[10rem] sm:min-h-[14rem]"
             : compact
@@ -1026,6 +1051,8 @@ export function RichTextEditor({
           saveSelection();
           closeMention();
         }}
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={handleDrop}
         onInput={handleInput}
         onKeyDown={handleMentionKeyDown}
         onKeyUp={handleSelectionUpdate}
@@ -1064,7 +1091,7 @@ export function RichTextEditor({
           </div>
           <div className="flex gap-2">
             <input
-              className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-50 vibe-dark:bg-black border border-zinc-200 vibe-dark:border-zinc-800 text-sm text-black vibe-dark:text-white placeholder-zinc-400 vibe-dark:placeholder-zinc-500 focus:outline-none focus:border-zinc-400 vibe-dark:focus:border-zinc-500"
+              className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-50 vibe-dark:bg-black border border-zinc-200 vibe-dark:border-zinc-800 text-sm text-black vibe-dark:text-white placeholder-zinc-400 vibe-dark:placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-400 vibe-dark:focus:border-zinc-500"
               onChange={(e) =>
                 setLinkDraft((d) => (d ? { ...d, text: e.target.value } : d))
               }
@@ -1081,7 +1108,7 @@ export function RichTextEditor({
             />
             {!linkDraft.lockedUrl && (
               <input
-                className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-50 vibe-dark:bg-black border border-zinc-200 vibe-dark:border-zinc-800 text-sm text-black vibe-dark:text-white placeholder-zinc-400 vibe-dark:placeholder-zinc-500 focus:outline-none focus:border-zinc-400 vibe-dark:focus:border-zinc-500 font-mono text-xs"
+                className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-50 vibe-dark:bg-black border border-zinc-200 vibe-dark:border-zinc-800 text-sm text-black vibe-dark:text-white placeholder-zinc-400 vibe-dark:placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-400 vibe-dark:focus:border-zinc-500 font-mono text-xs"
                 onChange={(e) =>
                   setLinkDraft((d) => (d ? { ...d, url: e.target.value } : d))
                 }

@@ -85,20 +85,20 @@ export function SettingsAnchorNav({ items }: { items: AnchorItem[] }) {
 
   return (
     <div
-      className="mt-2 border-l border-border/60 pl-3"
+      className="mt-2.5 hidden border-l border-border/60 pl-3 lg:block"
       data-testid="settings-anchor-nav"
     >
       <nav aria-label="Sous-sections" className="flex flex-col gap-0.5">
-        <p className="px-2 pb-1 text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
-          Sous-sections
+        <p className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80">
+          Sur cette page
         </p>
         {items.map((item) => (
           <button
             className={cn(
-              "rounded-lg px-2 py-1 text-left text-[10px] font-medium transition-colors cursor-pointer",
+              "rounded-lg px-2 py-1 text-left text-[11px] transition-colors cursor-pointer",
               activeId === item.id
-                ? "bg-primary/10 text-primary"
-                : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                ? "bg-muted text-foreground font-semibold"
+                : "text-muted-foreground font-medium hover:bg-muted/50 hover:text-foreground"
             )}
             key={item.id}
             onClick={() => handleClick(item.id)}

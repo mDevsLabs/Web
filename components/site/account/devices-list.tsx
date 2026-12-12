@@ -392,7 +392,7 @@ export function DevicesList() {
                         <div className="flex items-center gap-1.5 my-0.5">
                           <input
                             autoFocus
-                            className="px-2.5 py-1 text-xs font-bold border-2 border-purple-400 rounded-lg focus:outline-none bg-white text-slate-900 shadow-2xs"
+                            className="px-2.5 py-1 text-xs font-bold border-2 border-purple-400 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/40 bg-white text-slate-900 shadow-2xs"
                             onChange={(e) => setEditName(e.target.value)}
                             onKeyDown={(e) => {
                               if (e.key === "Enter") handleRename(device.id);

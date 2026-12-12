@@ -24,7 +24,7 @@ test.describe("Pages d'authentification", () => {
     await expect(page.getByLabel("Nom d'utilisateur")).toBeVisible();
     await expect(page.getByLabel("Adresse e-mail")).toBeVisible();
     await expect(
-      page.getByLabel("Mot de passe (6 caractères min.)")
+      page.getByLabel("Mot de passe (8 caractères min.)")
     ).toBeVisible();
     await expect(page.getByRole("button", { name: "Continuer" })).toBeVisible();
     await expect(

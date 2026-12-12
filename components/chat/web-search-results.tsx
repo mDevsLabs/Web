@@ -9,6 +9,7 @@ import {
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { buildFaviconUrlForDomain } from "@/lib/search/favicon";
+import { sanitizeExternalHttpUrl } from "@/lib/search/url-safety";
 
 export interface WebSearchResultItem {
   snippet?: string;
@@ -61,7 +62,7 @@ function HighlightedSnippet({
     return parts.map((part, i) =>
       regex.test(part) ? (
         <mark
-          className="rounded bg-sky-500/25 px-0.5 font-medium text-foreground dark:bg-sky-400/25"
+          className="rounded bg-info/25 px-0.5 font-medium text-foreground"
           key={i}
         >
           {part}
@@ -107,11 +108,11 @@ export function WebSearchResults({ query, results }: WebSearchResultsProps) {
   }
 
   return (
-    <div className="w-[min(100%,560px)] overflow-hidden rounded-2xl border border-sky-500/30 bg-card shadow-sm backdrop-blur-xs transition">
+    <div className="w-[min(100%,560px)] overflow-hidden rounded-2xl border border-info/30 bg-card shadow-sm backdrop-blur-xs transition">
       {/* En-tête enrichi */}
-      <div className="flex items-center justify-between gap-2 border-b border-sky-500/20 bg-sky-500/10 px-3.5 py-2.5">
+      <div className="flex items-center justify-between gap-2 border-b border-info/20 bg-info/10 px-3.5 py-2.5">
         <div className="flex items-center gap-2">
-          <span className="flex size-7 items-center justify-center rounded-lg bg-sky-500/20 text-sky-600 dark:text-sky-400">
+          <span className="flex size-7 items-center justify-center rounded-lg bg-info/20 text-info">
             <GlobeIcon className="size-4" />
           </span>
           <div className="flex flex-col">
@@ -127,7 +128,7 @@ export function WebSearchResults({ query, results }: WebSearchResultsProps) {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-sky-500/15 px-2 py-0.5 text-[10.5px] font-semibold text-sky-700 dark:text-sky-300">
+          <span className="rounded-full bg-info/15 px-2 py-0.5 text-[10.5px] font-semibold text-info">
             {results.length} source{results.length > 1 ? "s" : ""}
           </span>
           <div className="flex items-center rounded-lg border border-border/40 bg-background/60 p-0.5">
@@ -159,42 +160,58 @@ export function WebSearchResults({ query, results }: WebSearchResultsProps) {
       {viewMode === "grid" ? (
         <div className="grid max-h-80 grid-cols-1 gap-2 overflow-y-auto p-2.5 sm:grid-cols-2">
           {results.map((result, idx) => {
-            const domain = extractDomain(result.url);
-            return (
-              <a
-                className="group flex flex-col justify-between rounded-xl border border-border/50 bg-background/50 p-2.5 transition-all hover:border-sky-500/40 hover:bg-muted/30"
-                href={result.url}
-                key={result.url || idx}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
+            const safeUrl = sanitizeExternalHttpUrl(result.url);
+            const domain = safeUrl ? extractDomain(safeUrl) : "";
+            const cardBody = (
+              <>
                 <div>
                   <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                     <FaviconImage domain={domain} />
                     <span className="truncate font-medium">
                       {result.source || domain}
                     </span>
-                    <ExternalLinkIcon className="ml-auto size-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-100 text-sky-500" />
+                    {safeUrl && (
+                      <ExternalLinkIcon className="ml-auto size-3 shrink-0 text-info opacity-0 transition-opacity group-hover:opacity-100" />
+                    )}
                   </div>
-                  <h4 className="mt-1 font-medium text-[12.5px] leading-snug text-foreground transition-colors group-hover:text-sky-600 line-clamp-2 dark:group-hover:text-sky-400">
+                  <h4 className="mt-1 line-clamp-2 font-medium text-[12.5px] leading-snug text-foreground transition-colors group-hover:text-info">
                     {result.title}
                   </h4>
                 </div>
                 {result.snippet && (
                   <HighlightedSnippet query={query} snippet={result.snippet} />
                 )}
+              </>
+            );
+            return safeUrl ? (
+              <a
+                className="group flex flex-col justify-between rounded-xl border border-border/50 bg-background/50 p-2.5 transition-all hover:border-info/40 hover:bg-muted/30"
+                href={safeUrl}
+                key={safeUrl || idx}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {cardBody}
               </a>
+            ) : (
+              <div
+                className="flex flex-col justify-between rounded-xl border border-border/50 bg-background/50 p-2.5"
+                key={idx}
+              >
+                {cardBody}
+              </div>
             );
           })}
         </div>
       ) : (
         <ul className="divide-y divide-border/30 max-h-72 overflow-y-auto">
           {results.map((result, idx) => {
-            const domain = extractDomain(result.url);
+            const safeUrl = sanitizeExternalHttpUrl(result.url);
+            const domain = safeUrl ? extractDomain(safeUrl) : "";
             return (
               <li
                 className="p-3 transition-colors hover:bg-muted/30"
-                key={result.url || idx}
+                key={safeUrl || idx}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
@@ -204,24 +221,32 @@ export function WebSearchResults({ query, results }: WebSearchResultsProps) {
                         {result.source || domain}
                       </span>
                     </div>
+                    {safeUrl ? (
+                      <a
+                        className="line-clamp-1 font-semibold text-[13px] text-foreground transition-colors hover:text-info"
+                        href={safeUrl}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        {result.title}
+                      </a>
+                    ) : (
+                      <span className="font-semibold text-[13px] text-foreground line-clamp-1">
+                        {result.title}
+                      </span>
+                    )}
+                  </div>
+                  {safeUrl && (
                     <a
-                      className="font-semibold text-[13px] text-foreground transition-colors hover:text-sky-600 line-clamp-1 dark:hover:text-sky-400"
-                      href={result.url}
+                      aria-label="Ouvrir le lien"
+                      className="shrink-0 p-1 text-muted-foreground hover:text-foreground"
+                      href={safeUrl}
                       rel="noopener noreferrer"
                       target="_blank"
                     >
-                      {result.title}
+                      <ExternalLinkIcon className="size-3.5" />
                     </a>
-                  </div>
-                  <a
-                    aria-label="Ouvrir le lien"
-                    className="shrink-0 p-1 text-muted-foreground hover:text-foreground"
-                    href={result.url}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <ExternalLinkIcon className="size-3.5" />
-                  </a>
+                  )}
                 </div>
                 {result.snippet && (
                   <HighlightedSnippet query={query} snippet={result.snippet} />

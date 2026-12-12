@@ -50,7 +50,8 @@ function rowOf(
 }
 
 beforeEach(() => {
-  process.env.MCP_ENCRYPTION_KEY = "cle-de-test-chiffrement-oauth";
+  // 32 octets au minimum : le coffre refuse une clé plus courte.
+  process.env.MCP_ENCRYPTION_KEY = "cle-de-test-chiffrement-oauth-32-oct";
   store.getPrimaryConnection.mockReset();
   store.readAccessToken.mockReset();
   store.readAccessToken.mockReturnValue("jeton-deja-valide");

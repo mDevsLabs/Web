@@ -1,4 +1,5 @@
 import type { Hono } from "npm:hono@4";
+import { internalServerErrorJson } from "./api-errors.ts";
 import { clientIp, rateLimitShared } from "./config.ts";
 import {
   clampWebSearchCount,
@@ -211,6 +212,11 @@ async function fallbackWebSearch(
  *
  * La concurrence est bornée par isolate : un pic d'appels anonymes ne peut pas
  * ouvrir un nombre illimité de requêtes fournisseur simultanées.
+ *
+ * En déploiement MULTI-INSTANCE, cette borne est multipliée par le nombre
+ * d'isolates. La protection réellement partagée reste le budget par IP/compte
+ * (`enforceSearchBudget` → `rateLimitShared`, compteur SQLite partagé) ; une
+ * borne globale stricte exigerait un sémaphore distribué (Redis), absent ici.
  */
 type WebSearchResult = {
   success: boolean;
@@ -380,11 +386,17 @@ async function runWebSearch(
     };
   }
 
+  // Le message amont (`HTTP 401: …`, corps You.com) reste dans les journaux :
+  // il révèle l'état de la clé et l'identité du fournisseur, et cette route est
+  // publique. Le client reçoit un message générique.
+  if (lastError) {
+    console.error("[web] échec de la recherche amont:", lastError);
+  }
   return {
     error:
       keys.length === 0
         ? "Aucune clé You.com configurée et les services de fallback sont temporairement inaccessibles."
-        : `Échec de la recherche (${lastError?.message || "Erreur"}).`,
+        : "La recherche Web est temporairement indisponible. Réessayez plus tard.",
     provider: "you.com",
     query: trimmedQuery,
     results: [],
@@ -466,9 +478,62 @@ export function registerWebRoutes(app: Hono) {
     };
   }
 
+  const BODY_MAX_BYTES = 16_384;
+
   function bodyTooLarge(c: any): boolean {
     const length = Number(c.req.header("content-length") || 0);
-    return Number.isFinite(length) && length > 16_384;
+    return Number.isFinite(length) && length > BODY_MAX_BYTES;
+  }
+
+  /**
+   * Lit le corps avec une limite RÉELLE, y compris sans `Content-Length`
+   * (`Transfer-Encoding: chunked`). Copie volontairement autonome de
+   * `lib/net/body-limit.ts` : le backend Val Town n'importe pas le graphe Next.
+   */
+  async function readLimitedJsonBody(
+    c: any
+  ): Promise<{ tooLarge: boolean; body: any }> {
+    const stream = c.req.raw?.body as ReadableStream<Uint8Array> | null;
+    if (!stream) {
+      return { body: {}, tooLarge: false };
+    }
+    const reader = stream.getReader();
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (!value || value.byteLength === 0) continue;
+        total += value.byteLength;
+        if (total > BODY_MAX_BYTES) {
+          // Interruption immédiate : le reste du flux n'est jamais lu.
+          await reader.cancel().catch(() => undefined);
+          return { body: null, tooLarge: true };
+        }
+        chunks.push(value);
+      }
+    } finally {
+      try {
+        reader.releaseLock();
+      } catch {
+        // Lecteur déjà annulé : rien à faire.
+      }
+    }
+    const merged = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) {
+      merged.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    try {
+      return {
+        body: JSON.parse(new TextDecoder().decode(merged)),
+        tooLarge: false,
+      };
+    } catch {
+      return { body: {}, tooLarge: false };
+    }
   }
 
   function rateLimitResponse(c: any, retryAfterSec: number) {
@@ -492,7 +557,11 @@ export function registerWebRoutes(app: Hono) {
         return rateLimitResponse(c, budget.retryAfterSec);
       }
 
-      const body = await c.req.json().catch(() => ({}));
+      const parsed = await readLimitedJsonBody(c);
+      if (parsed.tooLarge) {
+        return c.json({ error: "Corps de requête trop volumineux." }, 413);
+      }
+      const body = parsed.body ?? {};
       const query = normalizeWebSearchQuery(body.query || body.q);
       const count = clampWebSearchCount(body.count);
 
@@ -509,13 +578,7 @@ export function registerWebRoutes(app: Hono) {
       const searchResult = await executeWebSearch(query, count);
       return c.json(searchResult, 200);
     } catch (err: any) {
-      return c.json(
-        {
-          details: err?.message,
-          error: "Erreur serveur lors de la recherche Web.",
-        },
-        500
-      );
+      return internalServerErrorJson(c, "web-search (POST)", err);
     }
   });
 
@@ -545,13 +608,7 @@ export function registerWebRoutes(app: Hono) {
       const searchResult = await executeWebSearch(query, count);
       return c.json(searchResult, 200);
     } catch (err: any) {
-      return c.json(
-        {
-          details: err?.message,
-          error: "Erreur serveur lors de la recherche Web.",
-        },
-        500
-      );
+      return internalServerErrorJson(c, "web-search (GET)", err);
     }
   });
 }

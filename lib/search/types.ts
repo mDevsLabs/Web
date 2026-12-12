@@ -75,7 +75,7 @@ export const SEARCH_SOURCE_LABELS: Record<SearchSourceKey, string> = {
   bot: "Bots",
   chat: "Discussions",
   cli: "mAI CLI & Commandes",
-  coder: "Coder (Espace de code)",
+  coder: "mAI Code (Atelier de code)",
   command: "Commandes",
   doc: "Fichiers de projet",
   file: "Fichiers",

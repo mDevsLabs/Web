@@ -4,6 +4,7 @@ import {
   ArrowRightIcon,
   CheckIcon,
   CopyIcon,
+  GlobeIcon,
   MessageCircleIcon,
   RotateCcwIcon,
   SparklesIcon,
@@ -11,12 +12,16 @@ import {
   ThumbsUpIcon,
 } from "@mdevs/icons";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Streamdown } from "streamdown";
+import { SearchSafeImage } from "@/components/search/search-safe-image";
 import { formatModelName } from "@/lib/ai/models";
+import { buildFaviconUrl } from "@/lib/search/favicon";
 import {
+  collectCitedSourceIndices,
   formatSummarySourceCitations,
+  SUMMARY_ORIGIN_LABELS,
   type SummarySource,
 } from "@/lib/search/summary-stream";
 import { cn } from "@/lib/utils";
@@ -86,39 +91,122 @@ export function AnswerReasoning({
   );
 }
 
-export function SummarySources({ sources }: { sources: SummarySource[] }) {
+function SourceRow({
+  index,
+  source,
+}: {
+  index: number;
+  source: SummarySource;
+}) {
+  const favicon = buildFaviconUrl(source.url);
+  const origin = source.origin ?? "web";
+  return (
+    <li className="flex gap-2 text-[11px] leading-snug">
+      <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-muted text-[9px] font-semibold text-muted-foreground tabular-nums">
+        {index}
+      </span>
+      <a
+        className="min-w-0 text-foreground/85 hover:text-primary hover:underline"
+        href={source.url}
+        rel="noopener noreferrer"
+        target="_blank"
+        title={source.url}
+      >
+        <span className="flex min-w-0 items-center gap-1.5">
+          <SearchSafeImage
+            alt=""
+            className="size-3.5 shrink-0 rounded-sm object-contain"
+            fallback={<GlobeIcon className="size-3.5 shrink-0" />}
+            src={favicon}
+          />
+          <span className="line-clamp-1 font-medium">{source.title}</span>
+          <span
+            className={cn(
+              "chip shrink-0 px-1.5 py-0 text-[9px]",
+              origin === "web"
+                ? "bg-muted/60 text-muted-foreground"
+                : "bg-info/10 text-info"
+            )}
+            data-static="true"
+          >
+            {SUMMARY_ORIGIN_LABELS[origin]}
+          </span>
+        </span>
+        <span className="text-[10px] text-muted-foreground">
+          {source.domain}
+          {source.meta ? <span> · {source.meta}</span> : null}
+        </span>
+      </a>
+    </li>
+  );
+}
+
+/**
+ * Liste des sources d'une synthèse.
+ *
+ * Les sources CITÉES (`[Source n]`) et celles seulement CONSULTÉES ne sont pas
+ * la même chose : les mélanger laissait croire que tout ce qui était listé
+ * avait servi de preuve. Les numéros restent ceux du prompt, y compris quand la
+ * liste est scindée.
+ */
+export function SummarySources({
+  citedIndices,
+  sources,
+}: {
+  citedIndices?: ReadonlySet<number>;
+  sources: SummarySource[];
+}) {
   if (sources.length === 0) {
     return null;
   }
+  const indexed = sources.map((source, index) => ({
+    index: index + 1,
+    source,
+  }));
+  const cited = citedIndices
+    ? indexed.filter((item) => citedIndices.has(item.index))
+    : [];
+  const others = citedIndices
+    ? indexed.filter((item) => !citedIndices.has(item.index))
+    : indexed;
+
   return (
     <div className="mt-4 border-t border-border/40 pt-3">
-      <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-        Sources consultées ({sources.length})
-      </p>
-      <ol className="space-y-1.5">
-        {sources.map((source, index) => (
-          <li className="flex gap-2 text-[11px] leading-snug" key={source.url}>
-            <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-muted text-[9px] font-semibold text-muted-foreground">
-              {index + 1}
-            </span>
-            <a
-              className="min-w-0 text-foreground/85 hover:text-primary hover:underline"
-              href={source.url}
-              rel="noopener noreferrer"
-              target="_blank"
-              title={source.url}
-            >
-              <span className="line-clamp-1 font-medium">{source.title}</span>
-              <span className="text-[10px] text-muted-foreground">
-                {source.domain}
-                {source.origin === "wikipedia" ? (
-                  <span className="text-info"> · Wikipédia</span>
-                ) : null}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ol>
+      {cited.length > 0 ? (
+        <div className="mb-3">
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            Sources citées ({cited.length})
+          </p>
+          <ol className="space-y-1.5">
+            {cited.map(({ index, source }) => (
+              <SourceRow
+                index={index}
+                key={`${source.url}-${index}`}
+                source={source}
+              />
+            ))}
+          </ol>
+        </div>
+      ) : null}
+      {others.length > 0 ? (
+        <div>
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            {cited.length > 0
+              ? "Autres sources consultées"
+              : "Sources consultées"}{" "}
+            ({others.length})
+          </p>
+          <ol className="space-y-1.5">
+            {others.map(({ index, source }) => (
+              <SourceRow
+                index={index}
+                key={`${source.url}-${index}`}
+                source={source}
+              />
+            ))}
+          </ol>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -154,6 +242,10 @@ export function SearchSummaryCard({
   onCopySummary,
   onSendToChat,
 }: SearchSummaryCardProps) {
+  const citedIndices = useMemo(
+    () => collectCitedSourceIndices(summary),
+    [summary]
+  );
   return (
     <motion.section
       animate={{ opacity: 1, y: 0 }}
@@ -237,7 +329,10 @@ export function SearchSummaryCard({
             <Streamdown>
               {formatSummarySourceCitations(summary, summarySources)}
             </Streamdown>
-            <SummarySources sources={summarySources} />
+            <SummarySources
+              citedIndices={citedIndices}
+              sources={summarySources}
+            />
           </div>
         ) : isSummaryLoading ? (
           <div className="space-y-2 py-2">

@@ -72,6 +72,57 @@ export type CatalogSpeechVoice = {
   name: string;
 };
 
+export type CatalogTranscriptionModel = {
+  description: string;
+  fournisseur: "openrouter";
+  id: string;
+  isFree: boolean;
+  name: string;
+  provider: string;
+};
+
+export const TRANSCRIPTION_MODELS_CATALOG: readonly CatalogTranscriptionModel[] =
+  [
+    {
+      description: "Transcription multilingue précise (OpenAI Whisper v3).",
+      fournisseur: "openrouter",
+      id: "openai/whisper-large-v3",
+      isFree: true,
+      name: "Whisper Large v3",
+      provider: "openai",
+    },
+    {
+      description:
+        "Transcription haute fidélité avec détection fine de langue.",
+      fournisseur: "openrouter",
+      id: "openai/gpt-4o-transcribe",
+      isFree: false,
+      name: "GPT-4o Transcribe",
+      provider: "openai",
+    },
+  ];
+
+export function listTranscriptionModelsForTier(
+  tier?: string | null
+): CatalogTranscriptionModel[] {
+  const normalized = (tier || "free").trim().toLowerCase();
+  const isPaid =
+    normalized === "plus" || normalized === "pro" || normalized === "max";
+  return TRANSCRIPTION_MODELS_CATALOG.filter((m) => isPaid || m.isFree);
+}
+
+export function resolveTranscriptionModelForTier(
+  requestedModel: string | null | undefined,
+  tier?: string | null
+): CatalogTranscriptionModel | null {
+  const allowed = listTranscriptionModelsForTier(tier);
+  if (!requestedModel?.trim()) {
+    return allowed[0] ?? null;
+  }
+  const clean = requestedModel.trim();
+  return allowed.find((m) => m.id === clean) ?? null;
+}
+
 const LEGACY_OBSOLETE_IMAGE_IDS = new Set([
   "black-forest-labs/flux-schnell",
   "black-forest-labs/flux-1-schnell",

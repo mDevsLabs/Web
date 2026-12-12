@@ -21,21 +21,21 @@
       "effect": "read",
       "id": "dockerListRepos",
       "label": "Dépôts Docker Hub",
-      "systemHint": "Le nom rendu sert à lister les étiquettes."
+      "systemHint": "Liste les dépôts du COMPTE connecté (privés compris), paginée avec page. Le nom rendu sert à lister les étiquettes ; ne pas le confondre avec une image publique."
     },
     {
       "description": "Liste les étiquettes d'un dépôt Docker Hub du compte.",
       "effect": "read",
       "id": "dockerListTags",
       "label": "Étiquettes d'une image",
-      "systemHint": "Le dépôt est celui du compte connecté, pas une image publique devinée."
+      "systemHint": "Liste les étiquettes d'un dépôt du compte connecté, paginée avec page. Ne pas interroger une image publique devinée."
     },
     {
       "description": "Crée un dépôt Docker Hub privé sur le compte connecté.",
       "effect": "write",
       "id": "dockerCreateRepo",
       "label": "Créer un dépôt privé",
-      "systemHint": "Le dépôt est privé. Montrez le nom avant approbation."
+      "systemHint": "ÉCRITURE : crée un dépôt PRIVÉ. Montrer le nom et la description avant approbation ; ne jamais promettre un dépôt public."
     }
   ],
   "version": "1.0.0"

@@ -22,11 +22,7 @@ __export(gitlab_exports, {
   GitlabIcon: () => GitlabIcon
 });
 module.exports = __toCommonJS(gitlab_exports);
-var import_create_icon = require("../../create-icon.js");
+var import_create_icon = require("../../create-icon.cjs");
 const GitlabIcon = /* @__PURE__ */ (0, import_create_icon.createIcon)("GitlabIcon", [
   ["path", { d: "m22 13.29-1.33-4.14a1.07 1.07 0 0 0-2-.08L17.2 13H6.8l-1.47-3.93a1.07 1.07 0 0 0-2 .08L2 13.29a1.07 1.07 0 0 0 .38 1.15l9.15 6.64a1 1 0 0 0 1.18 0l9.15-6.64a1.07 1.07 0 0 0 .14-1.15z" }]
 ]);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  GitlabIcon
-});

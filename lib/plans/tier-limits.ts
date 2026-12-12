@@ -42,6 +42,12 @@ export type TierLimits = {
    * ouvertes à tous les forfaits, bornées par ce compte.
    */
   pages: number | null;
+  /** Minutes maximales de transcription audio serveur par jour. */
+  transcriptionMinutesPerDay: number;
+  /** Nombre maximum d'alertes de veille mAI Search actives. */
+  searchAlerts: number;
+  /** Budget maximal de tokens pour le preset Briefing quotidien. */
+  briefingMaxTokens: number;
 };
 
 /**
@@ -74,6 +80,9 @@ export const TIER_LIMITS: Record<TierKey, TierLimits> = {
     searchResults: 50,
     speechWeeklyTokens: 30_000_000,
     storageBytes: 10 * GiB,
+    transcriptionMinutesPerDay: 10,
+    searchAlerts: 2,
+    briefingMaxTokens: 1500,
   },
   max: {
     // Forfait Max : nombre d'agents illimité, instructions sans plafond produit.
@@ -87,6 +96,9 @@ export const TIER_LIMITS: Record<TierKey, TierLimits> = {
     searchResults: 200,
     speechWeeklyTokens: 300_000_000,
     storageBytes: 60 * GiB,
+    transcriptionMinutesPerDay: 300,
+    searchAlerts: 50,
+    briefingMaxTokens: 4000,
   },
   plus: {
     agents: 15,
@@ -99,6 +111,9 @@ export const TIER_LIMITS: Record<TierKey, TierLimits> = {
     searchResults: 100,
     speechWeeklyTokens: 75_000_000,
     storageBytes: 20 * GiB,
+    transcriptionMinutesPerDay: 45,
+    searchAlerts: 10,
+    briefingMaxTokens: 2500,
   },
   pro: {
     agents: 25,
@@ -111,6 +126,9 @@ export const TIER_LIMITS: Record<TierKey, TierLimits> = {
     searchResults: 150,
     speechWeeklyTokens: 150_000_000,
     storageBytes: 40 * GiB,
+    transcriptionMinutesPerDay: 120,
+    searchAlerts: 25,
+    briefingMaxTokens: 3200,
   },
 };
 
@@ -134,6 +152,22 @@ export function getTierSpeechWeeklyLimit(tier?: string | null): number {
   return getTierLimits(tier).speechWeeklyTokens;
 }
 
+export function getTierTranscriptionDailyMinutes(tier?: string | null): number {
+  return getTierLimits(tier).transcriptionMinutesPerDay;
+}
+
+/**
+ * Convertit une durée audio en jetons de quota audio (`weekly_speech_usage`)
+ * afin de comptabiliser le coût STT avant tout appel fournisseur, sans jamais
+ * prélever sur le quota d'images.
+ */
+export function estimateTranscriptionSpeechTokens(
+  durationSeconds: number
+): number {
+  const safeSeconds = Math.max(1, Math.ceil(durationSeconds));
+  return Math.max(100, safeSeconds * 25);
+}
+
 export function getTierImageDailyLimit(tier?: string | null): number {
   return getTierLimits(tier).imagesPerDay;
 }
@@ -154,6 +188,14 @@ export function getTierMemoryEntries(tier?: string | null): number {
  */
 export function getTierSearchResultsMax(tier?: string | null): number {
   return getTierLimits(tier).searchResults;
+}
+
+export function getTierSearchAlertLimit(tier?: string | null): number {
+  return getTierLimits(tier).searchAlerts;
+}
+
+export function getTierBriefingMaxTokens(tier?: string | null): number {
+  return getTierLimits(tier).briefingMaxTokens;
 }
 
 /**

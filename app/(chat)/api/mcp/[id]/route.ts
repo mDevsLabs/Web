@@ -29,8 +29,10 @@ import {
 import {
   countInlineSecrets,
   persistInlineMcpSecrets,
+  preserveMaskedArgSecretRefs,
   splitInlineSecrets,
 } from "@/lib/mcp/secrets-write";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const toolOverrideSchema = z.object({
   enabled: z.boolean(),
@@ -86,7 +88,9 @@ const updateMcpSchema = z.object({
       "Nom d'outil MCP invalide"
     )
     .optional(),
-  toolsCache: z.array(z.any()).optional(),
+  // `toolsCache` est alimenté uniquement par la découverte serveur
+  // (`fetchMcpTools`) : un client ne doit pas pouvoir y injecter une fausse
+  // annotation `readOnlyHint` et faire auto-exécuter un outil d'écriture.
   transport: z.enum(["sse", "http", "stdio", "websocket"]).optional(),
   url: z.string().max(4096).nullable().optional(),
 });
@@ -99,7 +103,15 @@ async function serializeMcpServerDto(
   const secretRows = await getMcpServerSecrets({ serverId, userId }).catch(
     () => []
   );
-  return toMcpServerDto(row, extractMcpSecretKeys(secretRows));
+  const dto = toMcpServerDto(row, extractMcpSecretKeys(secretRows));
+  if ((row as { authType?: unknown })?.authType === "oauth2") {
+    const { getMcpOAuthStatus } = await import("@/lib/mcp/oauth");
+    const oauthStatus = await getMcpOAuthStatus({ serverId, userId }).catch(
+      () => null
+    );
+    return { ...dto, oauthStatus };
+  }
+  return dto;
 }
 
 export async function GET(
@@ -129,6 +141,10 @@ export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const user = await getMaiUser();
   if (!user) {
     return errorResponse("auth_required");
@@ -181,6 +197,15 @@ export async function PATCH(
             )
           : undefined;
         if (
+          server.authType === "oauth2" &&
+          !isSecretConfigured(descriptors, "token")
+        ) {
+          return errorResponse("conflict", {
+            message:
+              "Connectez ce serveur via OAuth avant activation (aucun jeton chiffré présent).",
+          });
+        }
+        if (
           template &&
           !template.credentials
             .filter((credential) => credential.required)
@@ -193,6 +218,7 @@ export async function PATCH(
           });
         }
         const effective = mergeMcpSecrets({
+          args: server.args,
           authConfig: server.authConfig,
           authType: server.authType,
           env: server.env,
@@ -202,6 +228,7 @@ export async function PATCH(
         validateMcpConfig(
           mcpServerToConfig({
             ...server,
+            ...(effective.args ? { args: effective.args } : {}),
             authConfig: effective.authConfig,
             env: effective.env,
             headers: effective.headers,
@@ -328,6 +355,7 @@ export async function PATCH(
         userId,
       });
       const effective = mergeMcpSecrets({
+        args: server.args,
         authConfig: server.authConfig,
         authType: server.authType,
         env: server.env,
@@ -335,7 +363,7 @@ export async function PATCH(
         secrets: descriptors,
       });
       const effectiveConfig = {
-        args: server.args as string[],
+        args: (effective.args ?? server.args) as string[],
         authConfig: effective.authConfig as any,
         authType: server.authType as any,
         command: server.command,
@@ -350,6 +378,7 @@ export async function PATCH(
         toolsCache: server.toolsCache as any,
         transport: server.transport as any,
         url: server.url,
+        userId,
       };
       validateMcpConfig(effectiveConfig);
       const tools = await fetchMcpTools(effectiveConfig, prefs);
@@ -376,7 +405,11 @@ export async function PATCH(
     // l'appel. Le secret est chiffré ici (AES-256-GCM) et JAMAIS renvoyé,
     // journalisé ni stocké en clair dans la ligne McpServer.
     if (json.encryptedSecrets) {
-      const { encrypt } = await import("@/lib/mcp/encryption");
+      const { encrypt, mcpSecretContext } = await import(
+        "@/lib/mcp/encryption"
+      );
+      // Le contexte lie le ciphertext à CE serveur et à CE compte (AAD).
+      const secretContext = mcpSecretContext({ serverId: id, userId });
       const { getMcpTemplate } = await import("@/lib/mcp-templates/catalog");
       const current = await getMcpServerById({ id, userId });
       if (!current) {
@@ -420,7 +453,7 @@ export async function PATCH(
           });
         }
         await upsertMcpServerSecret({
-          encryptedValue: encrypt(value),
+          encryptedValue: encrypt(value, secretContext),
           key,
           kind: declared?.kind ?? "env",
           serverId: id,
@@ -473,8 +506,24 @@ export async function PATCH(
         message: "Serveur MCP introuvable.",
       });
     }
+    if (json && typeof json === "object" && Object.hasOwn(json, "toolsCache")) {
+      return errorResponse("invalid_request", {
+        message:
+          "Le cache d'outils est découvert côté serveur et ne peut pas être modifié par le client.",
+      });
+    }
     const parsed = updateMcpSchema.parse(json);
-    const inlineSecretCount = countInlineSecrets(parsed);
+    const normalizedInput = {
+      ...parsed,
+      ...(parsed.args === undefined
+        ? {}
+        : {
+            args: preserveMaskedArgSecretRefs(parsed.args, current.args) as
+              | string[]
+              | undefined,
+          }),
+    };
+    const inlineSecretCount = countInlineSecrets(normalizedInput);
     if (inlineSecretCount > 0 && !isEncryptionConfigured()) {
       return errorResponse("service_unavailable", {
         message:
@@ -483,7 +532,9 @@ export async function PATCH(
     }
     // Les colonnes JSON sensibles sont vidées dans la ligne : les valeurs
     // partent exclusivement dans `mcp_server_secret` (chiffrées).
-    const split = splitInlineSecrets(parsed as Record<string, unknown>);
+    const split = splitInlineSecrets(
+      normalizedInput as Record<string, unknown>
+    );
     const serverRow = { ...split.row };
     delete (serverRow as Record<string, unknown>).removeSecretKeys;
     const removedSet = new Set(
@@ -498,6 +549,7 @@ export async function PATCH(
       (descriptor) => !removedSet.has(`${descriptor.kind}:${descriptor.key}`)
     );
     const effective = mergeMcpSecrets({
+      args: serverRow.args ?? current.args,
       authConfig: parsed.authConfig ?? current.authConfig,
       authType: parsed.authType ?? current.authType,
       env: parsed.env ?? current.env,
@@ -507,6 +559,7 @@ export async function PATCH(
     const candidate = {
       ...current,
       ...serverRow,
+      ...(effective.args ? { args: effective.args } : {}),
       authConfig: effective.authConfig,
       authType: parsed.authType ?? current.authType,
       env: effective.env,
@@ -526,6 +579,15 @@ export async function PATCH(
       });
     }
     validateMcpConfig(effectiveConfig);
+    if (candidate.authType === "oauth2" && candidate.isEnabled) {
+      const oauthDescriptors = [...existingDescriptors, ...split.values];
+      if (!isSecretConfigured(oauthDescriptors, "token")) {
+        return errorResponse("conflict", {
+          message:
+            "Connectez ce serveur via OAuth avant activation (aucun jeton chiffré présent).",
+        });
+      }
+    }
     if (candidate.isEnabled && current.templateId) {
       const { getMcpTemplate } = await import("@/lib/mcp-templates/catalog");
       const template = getMcpTemplate(current.templateId);
@@ -569,6 +631,7 @@ export async function PATCH(
     if (inlineSecretCount > 0) {
       try {
         await persistInlineMcpSecrets({
+          args: normalizedInput.args,
           authConfig: parsed.authConfig,
           env: parsed.env,
           headers: parsed.headers,
@@ -609,15 +672,29 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const user = await getMaiUser();
   if (!user) {
     return errorResponse("auth_required");
   }
   const userId = user.id || user.email;
   const { id } = await params;
+
+  const existing = await getMcpServerById({ id, userId });
+  if (existing?.authType === "oauth2") {
+    const { revokeMcpOAuthConnection } = await import("@/lib/mcp/oauth");
+    await revokeMcpOAuthConnection({
+      disableServer: false,
+      serverId: id,
+      userId,
+    }).catch(() => {});
+  }
 
   const deleted = await deleteMcpServer({ id, userId });
   if (!deleted) {

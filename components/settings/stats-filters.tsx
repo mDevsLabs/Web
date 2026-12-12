@@ -1,5 +1,13 @@
 "use client";
 
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   STATS_KIND_LABELS,
   STATS_KINDS,
@@ -112,67 +120,106 @@ export function StatsFilters({ filterOptions, onChange, query }: Props) {
 
       {/* Mode, modèle, projet */}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
-        <label className="flex min-w-0 flex-col gap-1 text-[10px] font-medium text-muted-foreground">
-          Mode
-          <select
-            className="field-input px-2.5 py-1.5 text-[13px]"
-            onChange={(event) =>
+        <div className="flex min-w-0 flex-col gap-1">
+          <Label
+            className="text-[10px] font-medium text-muted-foreground"
+            htmlFor="stats-filter-mode"
+          >
+            Mode
+          </Label>
+          <Select
+            onValueChange={(value) =>
               onChange({
-                mode: (event.target.value || null) as StatsMode | null,
+                mode: (value === "__all__" ? null : value) as StatsMode | null,
               })
             }
-            value={query.mode ?? ""}
+            value={query.mode ?? "__all__"}
           >
-            <option value="">Tous</option>
-            {STATS_MODES.map((mode) => (
-              <option key={mode} value={mode}>
-                {STATS_MODE_LABELS[mode]}
-              </option>
-            ))}
-          </select>
-        </label>
+            <SelectTrigger
+              className="w-full text-[13px]"
+              id="stats-filter-mode"
+              size="sm"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent position="popper">
+              <SelectItem value="__all__">Tous</SelectItem>
+              {STATS_MODES.map((mode) => (
+                <SelectItem key={mode} value={mode}>
+                  {STATS_MODE_LABELS[mode]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
 
-        <label className="flex min-w-0 flex-col gap-1 text-[10px] font-medium text-muted-foreground">
-          Modèle
-          <select
-            className="field-input px-2.5 py-1.5 text-[13px]"
-            onChange={(event) =>
-              onChange({ model: event.target.value || null })
+        <div className="flex min-w-0 flex-col gap-1">
+          <Label
+            className="text-[10px] font-medium text-muted-foreground"
+            htmlFor="stats-filter-model"
+          >
+            Modèle
+          </Label>
+          <Select
+            onValueChange={(value) =>
+              onChange({ model: value === "__all__" ? null : value })
             }
-            value={query.model ?? ""}
+            value={query.model ?? "__all__"}
           >
-            <option value="">Tous</option>
-            {filterOptions.models.map((model) => (
-              // `value` reste l'identifiant — c'est lui que la route compare à
-              // `UsageEvent.model`. `title` garde l'identifiant lisible au
-              // survol pour lever tout doute sur le modèle réellement filtré.
-              <option key={model.id} title={model.id} value={model.id}>
-                {model.name}
-              </option>
-            ))}
-          </select>
-        </label>
+            <SelectTrigger
+              className="w-full text-[13px]"
+              id="stats-filter-model"
+              size="sm"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent position="popper">
+              <SelectItem value="__all__">Tous</SelectItem>
+              {filterOptions.models.map((model) => (
+                // `value` reste l'identifiant — c'est lui que la route compare à
+                // `UsageEvent.model`. `title` garde l'identifiant lisible au
+                // survol pour lever tout doute sur le modèle réellement filtré.
+                <SelectItem key={model.id} title={model.id} value={model.id}>
+                  {model.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
 
-        <label className="flex min-w-0 flex-col gap-1 text-[10px] font-medium text-muted-foreground">
-          Projet
-          <select
-            className="field-input px-2.5 py-1.5 text-[13px]"
+        <div className="flex min-w-0 flex-col gap-1">
+          <Label
+            className="text-[10px] font-medium text-muted-foreground"
+            htmlFor="stats-filter-project"
+          >
+            Projet
+          </Label>
+          <Select
             disabled={filterOptions.projects.length === 0}
-            onChange={(event) =>
-              onChange({ projectId: event.target.value || null })
+            onValueChange={(value) =>
+              onChange({ projectId: value === "__all__" ? null : value })
             }
-            value={query.projectId ?? ""}
+            value={query.projectId ?? "__all__"}
           >
-            <option value="">
-              {filterOptions.projects.length === 0 ? "Aucun projet" : "Tous"}
-            </option>
-            {filterOptions.projects.map((entry) => (
-              <option key={entry.id} value={entry.id}>
-                {entry.name}
-              </option>
-            ))}
-          </select>
-        </label>
+            <SelectTrigger
+              className="w-full text-[13px]"
+              id="stats-filter-project"
+              size="sm"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent position="popper">
+              <SelectItem value="__all__">
+                {filterOptions.projects.length === 0 ? "Aucun projet" : "Tous"}
+              </SelectItem>
+              {filterOptions.projects.map((entry) => (
+                <SelectItem key={entry.id} value={entry.id}>
+                  {entry.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
     </div>
   );

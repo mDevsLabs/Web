@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 function UploadProgress({ name, progress, status = "uploading", onCancel }) {
   const value = Math.max(0, Math.min(100, progress));

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { validateApiKey } from './api-key-manager';
+import { getClientIp } from './client-ip';
 
 // Rate Limiter basique en mémoire (60 requêtes/minute par IP/clé)
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
@@ -55,7 +56,7 @@ export function checkRateLimit(ip: string): { allowed: boolean; remaining: numbe
  * Helper middleware de sécurité pour vérifier le Bearer token et le rate limit
  */
 export async function authenticateBearer(req: NextRequest) {
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0] || req.headers.get('x-real-ip') || '127.0.0.1';
+  const ip = getClientIp(req.headers);
 
   // 1. Vérification du Rate Limit
   const rateLimit = checkRateLimit(ip);

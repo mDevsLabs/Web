@@ -1,11 +1,16 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { errorResponse } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import {
   getSearchQueryForUser,
   recordSearchQuery,
 } from "@/lib/db/queries/search-history";
 import { getUserPreferences } from "@/lib/db/queries/users";
+import { redactMcpError } from "@/lib/mcp/redaction";
 import {
   MAI_SEARCH_LANGUAGES,
   MAI_SEARCH_RESULT_COUNT_MAX,
@@ -92,6 +97,30 @@ export function resolveSources(params: {
 
 export async function POST(request: Request) {
   try {
+    // S-03 : la recherche Web engage les crédits You.com — session vérifiée et
+    // limitation de débit `web_search` obligatoires avant tout appel externe.
+    const session = await requireUser();
+    if (!session) {
+      return errorResponse("auth_required", {
+        message: "Authentification requise pour effectuer une recherche.",
+      });
+    }
+
+    const limited = await enforceApiRateLimit({
+      action: "web_search",
+      request,
+      userId: session.userId,
+    });
+    if (limited) {
+      return limited;
+    }
+
+    const tierResult = await resolveEffectiveUserTier(session.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const effectiveTier = tierResult.tier;
+
     const body = await request.json().catch(() => ({}));
     const parsed = bodySchema.safeParse(body);
     if (!parsed.success) {
@@ -110,16 +139,10 @@ export async function POST(request: Request) {
       );
     }
 
-    // `userId` vient du point de dérivation canonique : `user.id` seul
-    // refuserait les comptes dont l'identifiant EST l'adresse.
-    const session = await requireUser();
-
-    // Les préférences du compte font autorité : le client propose, le
-    // serveur tranche. Une session absente (visiteur non connecté) utilise
-    // les valeurs par défaut — la recherche reste possible.
-    const preferences = session
-      ? await getUserPreferences(session.userId).catch(() => null)
-      : null;
+    // Les préférences du compte font autorité : le client propose, le serveur tranche.
+    const preferences = await getUserPreferences(session.userId).catch(
+      () => null
+    );
 
     const effectiveSources = resolveSources({
       preferences,
@@ -138,14 +161,11 @@ export async function POST(request: Request) {
      * client, la préférence du compte, et le plafond DU FORFAIT. Un compte
      * gratuit ne peut donc pas obtenir 200 résultats en appelant l'API
      * directement : c'est le serveur qui tranche, jamais l'interface.
-     *
-     * Un visiteur non connecté est traité comme un compte gratuit : c'est le
-     * fail-safe du même principe.
      */
     const effectiveCount = resolveMaiSearchResultCount({
       preferred: preferredCount,
       requested: count,
-      tier: session?.user.tier,
+      tier: effectiveTier,
     });
 
     const debut = Date.now();
@@ -191,8 +211,19 @@ export async function POST(request: Request) {
        * trouvé ». La première invite à réessayer, la seconde invite à
        * reformuler — deux gestes opposés.
        */
+      arxiv: (searchResponse.arxiv || []).map((hit) => ({
+        ...hit,
+        snippet: cleanSearchSnippet(hit.snippet, 400),
+        title: cleanSearchText(hit.title),
+      })),
       deep: searchResponse.deep ?? false,
       durationMs: dureeMs,
+      errors: searchResponse.errors,
+      github: (searchResponse.github || []).map((hit) => ({
+        ...hit,
+        snippet: cleanSearchSnippet(hit.snippet, 400),
+        title: cleanSearchText(hit.title),
+      })),
       images: searchResponse.images,
       // Dernière passe avant le client : quel que soit le fournisseur, ce qui
       // sort d'ici est du texte plan, décodé et borné. Une source qui
@@ -222,6 +253,9 @@ export async function POST(request: Request) {
         title: cleanSearchText(hit.title),
       })),
       searchId,
+      // Le client s'en sert pour masquer un onglet dont la source est
+      // désactivée, au lieu d'afficher « aucun résultat » trompeur.
+      sources: effectiveSources,
       success: searchResponse.success,
       truncated: searchResponse.truncated ?? false,
       videos: (searchResponse.videos || []).map((hit) => ({
@@ -230,12 +264,16 @@ export async function POST(request: Request) {
       })),
       wikiFirst: searchResponse.wikiFirst ?? false,
     });
-  } catch (error: any) {
-    console.error("[mAI-Search-API] Erreur:", error);
+  } catch (error: unknown) {
+    const requestId = randomUUID();
+    console.error(
+      `[mAI-Search-API] requestId=${requestId} Erreur:`,
+      redactMcpError(error)
+    );
     return NextResponse.json(
       {
         error: "Une erreur est survenue lors de la recherche.",
-        message: error.message,
+        requestId,
       },
       { status: 500 }
     );

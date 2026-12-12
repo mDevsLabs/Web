@@ -21,21 +21,21 @@
       "effect": "read",
       "id": "npmWhoami",
       "label": "Compte npm",
-      "systemHint": "Sert à confirmer quel compte est relié."
+      "systemHint": "Sert uniquement à confirmer quel compte npm est relié ; ne révèle pas le jeton."
     },
     {
       "description": "Fiche publique d'un paquet npm : version, licence, description.",
       "effect": "read",
       "id": "npmGetPackage",
       "label": "Fiche d'un paquet",
-      "systemHint": "Le nom peut être scopé, par exemple @scope/nom."
+      "systemHint": "À utiliser quand le nom exact du paquet est connu (scopé possible : @scope/nom). Citer la version et la licence ; ne pas conclure à la sécurité d'un paquet à partir de sa fiche."
     },
     {
       "description": "Cherche des paquets npm par mot-clé.",
       "effect": "read",
       "id": "npmSearch",
       "label": "Chercher un paquet",
-      "systemHint": "Proposez le nom exact avant d'en lire la fiche."
+      "systemHint": "Recherche par mots-clés, paginée avec page ; proposer le nom exact avant de lire la fiche. Ne pas installer ni exécuter de paquet."
     }
   ],
   "version": "1.0.0"

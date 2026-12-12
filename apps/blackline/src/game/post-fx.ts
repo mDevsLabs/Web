@@ -39,9 +39,28 @@ const drawSize = new T.Vector2();
 
 /**
  * Occlusion ambiante (GTAO) réservée à l'Ultra sur ordinateur. La passe n'est créée
- * qu'à l'activation et détruite en quittant l'Ultra : ses tampons pleine définition
- * (normales, profondeur, débruitage) ne restent pas en mémoire en Équilibré / Performance.
+ * qu'à l'activation et détruite en quittant l'Ultra : ses tampons (normales, profondeur,
+ * débruitage) ne restent pas en mémoire en Équilibré / Performance. En mode par défaut
+ * (`gtaoQuality === 'half'`), la passe tourne en demi-résolution (4× moins de texels).
  */
+function aoTargetSize(game: Game): { w: number; h: number; halfRes: boolean } {
+  game.renderer.getDrawingBufferSize(drawSize);
+  const halfRes = game.settings.gtaoQuality !== 'full';
+  const div = halfRes ? 2 : 1;
+  return {
+    w: Math.max(1, Math.floor(Math.max(1, drawSize.x) / div)),
+    h: Math.max(1, Math.floor(Math.max(1, drawSize.y) / div)),
+    halfRes,
+  };
+}
+
+export function resizeAmbientOcclusion(game: Game): void {
+  if (!game.aoPass) return;
+  const { w, h, halfRes } = aoTargetSize(game);
+  game.aoPass.setSize(w, h);
+  (game.aoPass as GTAOPass & { userData?: { aoHalfRes?: boolean } }).userData = { aoHalfRes: halfRes };
+}
+
 export function syncAmbientOcclusion(game: Game, quality: Quality): void {
   const wanted = quality === 'ultra' && !game.mobile;
   if (!wanted) {
@@ -52,13 +71,21 @@ export function syncAmbientOcclusion(game: Game, quality: Quality): void {
     }
     return;
   }
+  const { w, h, halfRes } = aoTargetSize(game);
   if (!game.aoPass) {
-    game.renderer.getDrawingBufferSize(drawSize);
-    const pass = new GTAOPass(game.scene, game.camera, Math.max(1, drawSize.x), Math.max(1, drawSize.y));
+    const pass = new GTAOPass(game.scene, game.camera, w, h);
     pass.blendIntensity = 0.85;
-    pass.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1, thickness: 1, scale: 1, samples: 12, distanceFallOff: 1 });
+    pass.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1, thickness: 1, scale: 1, samples: halfRes ? 10 : 12, distanceFallOff: 1 });
+    (pass as GTAOPass & { userData?: { aoHalfRes?: boolean } }).userData = { aoHalfRes: halfRes };
     game.composer.insertPass(pass, 1);
     game.aoPass = pass;
+  } else {
+    const prevHalf = (game.aoPass as GTAOPass & { userData?: { aoHalfRes?: boolean } }).userData?.aoHalfRes;
+    if (prevHalf !== halfRes) {
+      game.aoPass.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1, thickness: 1, scale: 1, samples: halfRes ? 10 : 12, distanceFallOff: 1 });
+      game.aoPass.setSize(w, h);
+      (game.aoPass as GTAOPass & { userData?: { aoHalfRes?: boolean } }).userData = { aoHalfRes: halfRes };
+    }
   }
   game.aoPass.enabled = true;
 }

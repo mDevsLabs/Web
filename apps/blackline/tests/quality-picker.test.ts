@@ -60,9 +60,11 @@ test('une valeur inconnue retombe sur Auto', () => {
   assert.equal(profileRange(qualityPickerMarkup('nimporte')), '0');
 });
 
-test('renderDimensions vise la hauteur demandée en mode custom', () => {
-  const custom = renderDimensions(1920, 1080, 1, renderBudget('performance', false), 'custom', undefined, 1, .5, 1440);
+test('renderDimensions vise la hauteur demandée en mode custom et respecte le plafond du palier', () => {
+  const custom = renderDimensions(1920, 1080, 1, renderBudget('balanced', false), 'custom', undefined, 1, .5, 1440);
   assert.ok(Math.abs(custom.height - 1440) <= 1, `custom 1440p → ${custom.height}p`);
+  const capped = renderDimensions(1920, 1080, 1, renderBudget('performance', false), 'custom', undefined, 1, .5, 1440);
+  assert.ok(Math.abs(capped.height - 1080) <= 1, `performance custom 1440p → ${capped.height}p`);
 });
 
 test('un ancien profil passe en Auto, un choix explicite récent est conservé', () => {

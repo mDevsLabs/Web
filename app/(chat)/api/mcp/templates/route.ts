@@ -4,6 +4,7 @@ import { getMaiUser } from "@/lib/auth/session";
 import { toMcpServerDto } from "@/lib/mcp/dto";
 import { MCP_TEMPLATE_LIST } from "@/lib/mcp-templates/catalog";
 import { installMcpTemplate } from "@/lib/mcp-templates/install";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 // Catalogue MCP de l'écran /mcp : il expose désormais le catalogue statique
 // (source de vérité unique) et plus les lignes de la table McpTemplate, qui
@@ -44,6 +45,10 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const user = await getMaiUser();
   if (!user) {
     return errorResponse("auth_required");

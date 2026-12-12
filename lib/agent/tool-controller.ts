@@ -626,6 +626,7 @@ export function createAgentToolController(params: {
             ...DEFAULT_TOOL_RETRY_POLICY,
             maxAttempts: params.maxToolAttempts,
           },
+          toolPermissions: tool.permissions,
           ...(remainingMs === undefined ? {} : { remainingMs }),
         });
         if (!decision.retry) {

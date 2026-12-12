@@ -1,84 +1,74 @@
 /**
- * Persistance de la session mAI (localStorage + Cookies sécurisés).
+ * Session du site officiel — plus aucun jeton dans le navigateur.
+ *
+ * AVANT : le JWT (30 jours) était écrit dans `localStorage` (`mai_auth`) et
+ * dans les cookies `mai_user` / `mai_token` via `document.cookie`. Toute XSS
+ * ou extension lisait le bearer et usurpait la session pendant 30 jours.
+ *
+ * DEPUIS : le jeton est posé par `/api/auth/session` dans un cookie
+ * `HttpOnly`, `Secure` en production, `SameSite=Lax`, `Path=/`. Ce module ne
+ * fait plus que :
+ *  - demander au serveur de poser/effacer ce cookie ;
+ *  - lire les métadonnées non sensibles via `/api/auth/me` ;
+ *  - purger les traces héritées (`mai_auth`, `mai_user`, `mai_token`).
  */
 
-export type MaiSession = {
-  token: string;
+export type MaiSessionUser = {
+  avatarUrl?: string;
   email?: string;
-  username?: string;
+  id?: string;
   tier?: string;
+  username?: string;
 };
 
-export const MAI_AUTH_KEY = "mai_auth";
+const LEGACY_LOCAL_KEY = "mai_auth";
+const LEGACY_COOKIES = ["mai_user", "mai_token"] as const;
 
-function getCookie(name: string): string | null {
-  if (typeof document === "undefined") return null;
-  const value = `; ${document.cookie}`;
-  const parts = value.split(`; ${name}=`);
-  if (parts.length === 2) return decodeURIComponent(parts.pop()!.split(';').shift()!);
-  return null;
-}
-
-function setCookie(name: string, value: string, days: number = 30) {
-  if (typeof document === "undefined") return;
-  const expires = new Date(Date.now() + days * 864e5).toUTCString();
-  document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
-}
-
-function deleteCookie(name: string) {
-  if (typeof document === "undefined") return;
-  document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
-}
-
-export function getSession(): MaiSession | null {
-  if (typeof window === "undefined") return null;
+/**
+ * Efface les traces de l'ancien stockage lisible par JavaScript.
+ * N'écrit jamais de valeur : les cookies sont expirés dans le passé.
+ */
+export function purgeLegacyAuthStorage(): void {
+  if (typeof window === "undefined") return;
   try {
-    // 1. Essayer depuis localStorage
-    const raw = localStorage.getItem(MAI_AUTH_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as MaiSession;
-      if (parsed?.token && typeof parsed.token === "string") return parsed;
-    }
-
-    // 2. Sinon essayer depuis les cookies du navigateur
-    const cookieUser = getCookie("mai_user");
-    if (cookieUser) {
-      const parsed = JSON.parse(cookieUser) as MaiSession;
-      if (parsed?.token) {
-        localStorage.setItem(MAI_AUTH_KEY, JSON.stringify(parsed));
-        return parsed;
-      }
-    }
-    return null;
+    localStorage.removeItem(LEGACY_LOCAL_KEY);
   } catch {
-    return null;
+    // localStorage inaccessible (mode privé, quota) : rien à effacer.
+  }
+  if (typeof document === "undefined") return;
+  for (const name of LEGACY_COOKIES) {
+    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
   }
 }
 
-export function setSession(session: MaiSession): void {
-  if (typeof window === "undefined") return;
-  const str = JSON.stringify(session);
-  localStorage.setItem(MAI_AUTH_KEY, str);
-  setCookie("mai_user", str, 30);
-  setCookie("mai_token", session.token, 30);
+/** Supprime le cookie de session. */
+export async function clearSession(): Promise<void> {
+  try {
+    await fetch("/api/auth/session", {
+      credentials: "same-origin",
+      method: "DELETE",
+    });
+  } catch {
+    // Panne réseau : l'état React est purgé par l'appelant quoi qu'il arrive.
+  }
 }
 
-export function clearSession(): void {
-  if (typeof window === "undefined") return;
-  localStorage.removeItem(MAI_AUTH_KEY);
-  deleteCookie("mai_user");
-  deleteCookie("mai_token");
-}
-
-export function updateSession(partial: Partial<Omit<MaiSession, "token">> & { token?: string }): MaiSession | null {
-  const current = getSession();
-  if (!current && !partial.token) return null;
-  const next: MaiSession = {
-    token: partial.token || current!.token,
-    email: partial.email ?? current?.email,
-    username: partial.username ?? current?.username,
-    tier: partial.tier ?? current?.tier,
-  };
-  setSession(next);
-  return next;
+/**
+ * Métadonnées de la session courante (jamais le jeton).
+ * `null` si le cookie est absent, expiré ou révoqué.
+ */
+export async function getSessionUser(): Promise<MaiSessionUser | null> {
+  try {
+    const res = await fetch("/api/auth/me", {
+      cache: "no-store",
+      credentials: "same-origin",
+    });
+    if (!res.ok) return null;
+    const data = (await res.json().catch(() => null)) as
+      | { user?: MaiSessionUser | null }
+      | null;
+    return data?.user ?? null;
+  } catch {
+    return null;
+  }
 }

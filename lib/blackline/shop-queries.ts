@@ -9,7 +9,7 @@ import "server-only";
  * une réinitialisation automatique chaque mois).
  */
 
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, gte, sql } from "drizzle-orm";
 import {
   type BlackworldPassBoostKind,
   type BlackworldPassRewardKind,
@@ -20,6 +20,7 @@ import {
   nextUnlockablePassTier,
   PASS_TIER_COST_BW,
   PASS_TOTAL_TIERS,
+  passRewardBw,
 } from "@/lib/blackline/pass-catalog";
 import { dbReady, getDb } from "@/lib/db/queries";
 import {
@@ -27,6 +28,7 @@ import {
   blackworldPassProgress,
   blackworldPassTier,
   blackworldShopItem,
+  blackworldWallet,
 } from "@/lib/db/schema";
 
 export type BlackworldShopItemDto = {
@@ -71,6 +73,62 @@ const VALID_BOOST_KINDS = new Set<BlackworldPassBoostKind>([
   "vehicle_durability",
 ]);
 
+type BlackworldPassTierRow = typeof blackworldPassTier.$inferSelect;
+
+export type BlackworldPassState = {
+  activeBoosts: BlackworldActiveBoostRecord[];
+  balanceBw: number;
+  claimedTiers: number[];
+  costBw: number;
+  monthKey: string;
+  monthLabel: string;
+  nextTier: number;
+  tiers: BlackworldPassTierDef[];
+  totalTiers: number;
+};
+
+/** Surcharges enregistrées en base, ramenées au contrat du catalogue. */
+function surchargesDepuisLignes(
+  rows: readonly BlackworldPassTierRow[]
+): Partial<BlackworldPassTierDef>[] {
+  return rows.map((row) => ({
+    boostDurationMin: row.boostDurationMin,
+    boostKind: VALID_BOOST_KINDS.has(row.boostKind as BlackworldPassBoostKind)
+      ? (row.boostKind as BlackworldPassBoostKind)
+      : "bw_mult",
+    boostLabel: row.boostLabel,
+    boostValue: row.boostValue,
+    color: row.color,
+    costBw: row.costBw,
+    monthKey: row.monthKey,
+    rewardDescription: row.rewardDescription,
+    rewardKind: VALID_REWARD_KINDS.has(
+      row.rewardKind as BlackworldPassRewardKind
+    )
+      ? (row.rewardKind as BlackworldPassRewardKind)
+      : "bw",
+    rewardName: row.rewardName,
+    rewardTarget: row.rewardTarget,
+    tier: row.tier,
+  }));
+}
+
+/** Paliers revendiqués relus de la base : entiers, bornés, distincts, triés. */
+function normaliserPaliersRevendiques(valeur: unknown): number[] {
+  if (!Array.isArray(valeur)) {
+    return [];
+  }
+  return [...new Set(valeur)]
+    .filter(
+      (tier): tier is number =>
+        typeof tier === "number" &&
+        Number.isInteger(tier) &&
+        tier >= 1 &&
+        tier <= PASS_TOTAL_TIERS
+    )
+    .sort((a, b) => a - b);
+}
+
 export async function listBlackworldShopItems(): Promise<
   BlackworldShopItemDto[]
 > {
@@ -105,21 +163,12 @@ export async function listBlackworldShopItems(): Promise<
 export async function getBlackworldPassState(
   userId: string,
   now: Date = new Date()
-): Promise<{
-  activeBoosts: BlackworldActiveBoostRecord[];
-  claimedTiers: number[];
-  costBw: number;
-  monthKey: string;
-  monthLabel: string;
-  nextTier: number;
-  tiers: BlackworldPassTierDef[];
-  totalTiers: number;
-}> {
+): Promise<BlackworldPassState> {
   await dbReady();
   const db = getDb();
   const monthKey = currentPassMonthKey(now);
 
-  const [overrideRows, progressRows] = await Promise.all([
+  const [overrideRows, progressRows, walletRows] = await Promise.all([
     db
       .select()
       .from(blackworldPassTier)
@@ -135,38 +184,19 @@ export async function getBlackworldPassState(
         )
       )
       .limit(1),
+    db
+      .select({ balanceBw: blackworldWallet.balanceBw })
+      .from(blackworldWallet)
+      .where(eq(blackworldWallet.userId, userId))
+      .limit(1),
   ]);
 
-  const overrides: Partial<BlackworldPassTierDef>[] = overrideRows.map(
-    (row) => ({
-      boostDurationMin: row.boostDurationMin,
-      boostKind: VALID_BOOST_KINDS.has(row.boostKind as BlackworldPassBoostKind)
-        ? (row.boostKind as BlackworldPassBoostKind)
-        : "bw_mult",
-      boostLabel: row.boostLabel,
-      boostValue: row.boostValue,
-      color: row.color,
-      costBw: row.costBw,
-      monthKey: row.monthKey,
-      rewardDescription: row.rewardDescription,
-      rewardKind: VALID_REWARD_KINDS.has(
-        row.rewardKind as BlackworldPassRewardKind
-      )
-        ? (row.rewardKind as BlackworldPassRewardKind)
-        : "bw",
-      rewardName: row.rewardName,
-      rewardTarget: row.rewardTarget,
-      tier: row.tier,
-    })
+  const tiers = buildMonthlyPassTiers(
+    monthKey,
+    surchargesDepuisLignes(overrideRows)
   );
-
-  const tiers = buildMonthlyPassTiers(monthKey, overrides);
   const progress = progressRows[0];
-  const claimedTiers = Array.isArray(progress?.claimedTiers)
-    ? [...new Set(progress.claimedTiers)]
-        .filter((t) => Number.isInteger(t) && t >= 1 && t <= PASS_TOTAL_TIERS)
-        .sort((a, b) => a - b)
-    : [];
+  const claimedTiers = normaliserPaliersRevendiques(progress?.claimedTiers);
 
   const nowMs = now.getTime();
   const activeBoosts = Array.isArray(progress?.activeBoosts)
@@ -175,6 +205,7 @@ export async function getBlackworldPassState(
 
   return {
     activeBoosts,
+    balanceBw: Math.max(0, walletRows[0]?.balanceBw ?? 0),
     claimedTiers,
     costBw: PASS_TIER_COST_BW,
     monthKey,
@@ -185,91 +216,243 @@ export async function getBlackworldPassState(
   };
 }
 
+export type BlackworldPassClaimResult =
+  | (BlackworldPassState & {
+      alreadyClaimed: boolean;
+      creditedBw: number;
+      ok: true;
+      rewardBw: number;
+      tier: BlackworldPassTierDef;
+    })
+  | {
+      balanceBw?: number;
+      code: "insufficient_funds" | "invalid_tier" | "not_found" | "sequence";
+      message: string;
+      ok: false;
+    };
+
+/**
+ * Débloque un palier du Pass dans UNE transaction serveur.
+ *
+ * POURQUOI (BUG-M13) : le serveur validait le palier puis enregistrait la
+ * progression sans jamais débiter le coût catalogue — un appel direct avec un
+ * solde à 0 débloquait tout, et le client, qui débitait localement puis
+ * envoyait le claim en asynchrone sans lire la réponse, affichait un état
+ * « reçu » désynchronisé entre appareils.
+ *
+ * DÉSORMAIS : verrou consultatif par compte et par mois, lecture verrouillée
+ * de la progression, débit conditionnel `balanceBw >= cost` (zéro ligne
+ * affectée = refus), crédit de la récompense BW côté serveur uniquement, puis
+ * écriture du palier. Un rejeu du même palier ne débite rien (idempotence) ;
+ * deux claims concurrents qui passent ensemble ne peuvent pas débiter deux
+ * fois. Aucun crédit déclaratif client n'est accepté.
+ */
 export async function claimBlackworldPassTier(
   userId: string,
   requestedTier: number,
   now: Date = new Date()
-): Promise<
-  | {
-      activeBoosts: BlackworldActiveBoostRecord[];
-      claimedTiers: number[];
-      monthKey: string;
-      monthLabel: string;
-      nextTier: number;
-      ok: true;
-      tier: BlackworldPassTierDef;
-    }
-  | { message: string; ok: false }
-> {
+): Promise<BlackworldPassClaimResult> {
   if (
     !Number.isInteger(requestedTier) ||
     requestedTier < 1 ||
     requestedTier > PASS_TOTAL_TIERS
   ) {
-    return { message: "Numéro de palier invalide (1 à 50).", ok: false };
-  }
-
-  const state = await getBlackworldPassState(userId, now);
-  if (state.claimedTiers.includes(requestedTier)) {
-    return { message: "Ce palier du mois est déjà débloqué.", ok: false };
-  }
-  if (requestedTier !== state.nextTier) {
     return {
-      message: `Déblocage séquentiel requis : débloquez d'abord le palier ${state.nextTier}.`,
+      code: "invalid_tier",
+      message: "Numéro de palier invalide (1 à 50).",
       ok: false,
     };
   }
 
-  const tierDef = state.tiers.find((t) => t.tier === requestedTier);
-  if (!tierDef) {
-    return { message: "Palier introuvable pour le mois en cours.", ok: false };
-  }
-
-  const nextClaimed = [...state.claimedTiers, requestedTier].sort(
-    (a, b) => a - b
-  );
-  const expiresAt = new Date(
-    now.getTime() + tierDef.boostDurationMin * 60_000
-  ).toISOString();
-  const newBoost: BlackworldActiveBoostRecord = {
-    expiresAt,
-    id: `${state.monthKey}-t${tierDef.tier}-${tierDef.boostKind}`,
-    kind: tierDef.boostKind,
-    label: tierDef.boostLabel,
-    value: tierDef.boostValue,
-  };
-  const nextBoosts = [
-    ...state.activeBoosts.filter((b) => b.kind !== tierDef.boostKind),
-    newBoost,
-  ];
-
   await dbReady();
   const db = getDb();
-  await db
-    .insert(blackworldPassProgress)
-    .values({
-      activeBoosts: nextBoosts,
-      claimedTiers: nextClaimed,
-      monthKey: state.monthKey,
-      updatedAt: now,
-      userId,
-    })
-    .onConflictDoUpdate({
-      set: {
-        activeBoosts: nextBoosts,
-        claimedTiers: nextClaimed,
-        updatedAt: now,
-      },
-      target: [blackworldPassProgress.userId, blackworldPassProgress.monthKey],
+  const monthKey = currentPassMonthKey(now);
+  const monthLabel = formatPassMonthLabel(monthKey);
+
+  return db.transaction(async (tx) => {
+    // Sérialise les claims du même compte : le second voit le premier commité.
+    await tx.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtext(${`blackworld-pass:${userId}:${monthKey}`}))`
+    );
+
+    const overrideRows = await tx
+      .select()
+      .from(blackworldPassTier)
+      .where(eq(blackworldPassTier.monthKey, monthKey))
+      .orderBy(asc(blackworldPassTier.tier));
+    const tiers = buildMonthlyPassTiers(
+      monthKey,
+      surchargesDepuisLignes(overrideRows)
+    );
+
+    const [progress] = await tx
+      .select()
+      .from(blackworldPassProgress)
+      .where(
+        and(
+          eq(blackworldPassProgress.userId, userId),
+          eq(blackworldPassProgress.monthKey, monthKey)
+        )
+      )
+      .for("update")
+      .limit(1);
+
+    const claimedTiers = normaliserPaliersRevendiques(progress?.claimedTiers);
+    const nowMs = now.getTime();
+    const activeBoosts = Array.isArray(progress?.activeBoosts)
+      ? progress.activeBoosts.filter((b) => Date.parse(b.expiresAt) > nowMs)
+      : [];
+
+    const tierDef = tiers.find((t) => t.tier === requestedTier);
+    if (!tierDef) {
+      return {
+        code: "not_found" as const,
+        message: "Palier introuvable pour le mois en cours.",
+        ok: false as const,
+      };
+    }
+
+    // Portefeuille : ligne créée à la demande puis verrouillée, comme la
+    // progression — le débit ne peut pas courir avec un autre claim.
+    await tx
+      .insert(blackworldWallet)
+      .values({ userId })
+      .onConflictDoNothing({ target: blackworldWallet.userId });
+    const [walletRow] = await tx
+      .select()
+      .from(blackworldWallet)
+      .where(eq(blackworldWallet.userId, userId))
+      .for("update")
+      .limit(1);
+    let balanceBw = Math.max(0, walletRow?.balanceBw ?? 0);
+
+    const etatComplet = (
+      paliers: readonly number[],
+      boosts: readonly BlackworldActiveBoostRecord[],
+      solde: number
+    ): BlackworldPassState => ({
+      activeBoosts: [...boosts],
+      balanceBw: solde,
+      claimedTiers: [...paliers],
+      costBw: PASS_TIER_COST_BW,
+      monthKey,
+      monthLabel,
+      nextTier: nextUnlockablePassTier(paliers),
+      tiers,
+      totalTiers: PASS_TOTAL_TIERS,
     });
 
-  return {
-    activeBoosts: nextBoosts,
-    claimedTiers: nextClaimed,
-    monthKey: state.monthKey,
-    monthLabel: state.monthLabel,
-    nextTier: nextUnlockablePassTier(nextClaimed),
-    ok: true,
-    tier: tierDef,
-  };
+    // Idempotence : un rejeu ne débite rien et ne crédite rien.
+    if (claimedTiers.includes(requestedTier)) {
+      return {
+        ...etatComplet(claimedTiers, activeBoosts, balanceBw),
+        alreadyClaimed: true as const,
+        creditedBw: 0,
+        ok: true as const,
+        rewardBw: 0,
+        tier: tierDef,
+      };
+    }
+
+    const nextTier = nextUnlockablePassTier(claimedTiers);
+    if (requestedTier !== nextTier) {
+      return {
+        code: "sequence" as const,
+        message: `Déblocage séquentiel requis : débloquez d'abord le palier ${nextTier}.`,
+        ok: false as const,
+      };
+    }
+
+    const creditedBw = 0;
+
+    const costBw =
+      Number.isFinite(tierDef.costBw) && tierDef.costBw > 0
+        ? tierDef.costBw
+        : PASS_TIER_COST_BW;
+
+    // Débit atomique : la condition est dans l'UPDATE, et zéro ligne
+    // affectée vaut refus — jamais un succès implicite.
+    const [debite] = await tx
+      .update(blackworldWallet)
+      .set({
+        balanceBw: sql`${blackworldWallet.balanceBw} - ${costBw}`,
+        updatedAt: now,
+      })
+      .where(
+        and(
+          eq(blackworldWallet.userId, userId),
+          gte(blackworldWallet.balanceBw, costBw)
+        )
+      )
+      .returning({ balanceBw: blackworldWallet.balanceBw });
+    if (!debite) {
+      return {
+        balanceBw,
+        code: "insufficient_funds" as const,
+        message: `BW insuffisants : ${costBw} BW requis pour cette étape (solde ${balanceBw} BW).`,
+        ok: false as const,
+      };
+    }
+    balanceBw = debite.balanceBw;
+
+    // Récompense BW créditée par le serveur dans la même transaction.
+    const rewardBw = passRewardBw(tierDef);
+    if (rewardBw > 0) {
+      const [credite] = await tx
+        .update(blackworldWallet)
+        .set({
+          balanceBw: sql`${blackworldWallet.balanceBw} + ${rewardBw}`,
+          updatedAt: now,
+        })
+        .where(eq(blackworldWallet.userId, userId))
+        .returning({ balanceBw: blackworldWallet.balanceBw });
+      balanceBw = credite?.balanceBw ?? balanceBw + rewardBw;
+    }
+
+    const nextClaimed = [...claimedTiers, requestedTier].sort((a, b) => a - b);
+    const expiresAt = new Date(
+      now.getTime() + tierDef.boostDurationMin * 60_000
+    ).toISOString();
+    const newBoost: BlackworldActiveBoostRecord = {
+      expiresAt,
+      id: `${monthKey}-t${tierDef.tier}-${tierDef.boostKind}`,
+      kind: tierDef.boostKind,
+      label: tierDef.boostLabel,
+      value: tierDef.boostValue,
+    };
+    const nextBoosts = [
+      ...activeBoosts.filter((b) => b.kind !== tierDef.boostKind),
+      newBoost,
+    ];
+
+    await tx
+      .insert(blackworldPassProgress)
+      .values({
+        activeBoosts: nextBoosts,
+        claimedTiers: nextClaimed,
+        monthKey,
+        updatedAt: now,
+        userId,
+      })
+      .onConflictDoUpdate({
+        set: {
+          activeBoosts: nextBoosts,
+          claimedTiers: nextClaimed,
+          updatedAt: now,
+        },
+        target: [
+          blackworldPassProgress.userId,
+          blackworldPassProgress.monthKey,
+        ],
+      });
+
+    return {
+      ...etatComplet(nextClaimed, nextBoosts, balanceBw),
+      alreadyClaimed: false as const,
+      creditedBw,
+      ok: true as const,
+      rewardBw,
+      tier: tierDef,
+    };
+  });
 }

@@ -27,17 +27,3 @@ __reExport(lead_exports, require("./lead-timeline.cjs"), module.exports);
 __reExport(lead_exports, require("./lead-stats.cjs"), module.exports);
 __reExport(lead_exports, require("./lead-empty-state.cjs"), module.exports);
 __reExport(lead_exports, require("./lead-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./lead-overview.cjs"),
-  ...require("./lead-card.cjs"),
-  ...require("./lead-list.cjs"),
-  ...require("./lead-table.cjs"),
-  ...require("./lead-form.cjs"),
-  ...require("./lead-filters.cjs"),
-  ...require("./lead-timeline.cjs"),
-  ...require("./lead-stats.cjs"),
-  ...require("./lead-empty-state.cjs"),
-  ...require("./lead-settings.cjs")
-});

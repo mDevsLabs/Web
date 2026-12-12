@@ -4,8 +4,7 @@ import { defineTool } from "@/lib/agent/tools/define-tool";
 import { type ToolResult, toolFailure, toolSuccess } from "@/lib/agent/types";
 import { memoryLimitForTier } from "@/lib/auth/plan";
 import {
-  countMemories,
-  createMemory,
+  createMemoryWithinLimit,
   deleteMemory,
   getAgentMemories,
   getGlobalMemories,
@@ -78,24 +77,32 @@ export const manageMemoryTool = defineTool({
               `Le contenu dépasse ${MEMORY_CONTENT_MAX} caractères.`
             );
           }
-          const total = await countMemories({
+          // Comptage et insertion dans une seule transaction verrouillée :
+          // deux ajouts concurrents ne peuvent plus dépasser le plafond.
+          const outcome = await createMemoryWithinLimit({
             agentId,
+            content,
+            limit: memoryLimit,
             userId: context.userId,
           });
-          if (total >= memoryLimit) {
+          if (outcome.status === "limit_reached") {
             return toolFailure(
               "memory_limit_reached",
               `Limite de ${memoryLimit} mémoires atteinte pour cette portée. L'utilisateur doit en supprimer avant d'en ajouter.`
             );
           }
-          const created = await createMemory({
-            agentId,
-            content,
-            userId: context.userId,
-          });
+          if (outcome.status === "empty_content") {
+            return toolFailure(
+              "invalid_input",
+              "content requis pour ajouter une mémoire."
+            );
+          }
           return toolSuccess({
             action: "add",
-            memory: { content: created.content, id: created.id },
+            memory: {
+              content: outcome.memory.content,
+              id: outcome.memory.id,
+            },
           });
         }
         case "delete": {

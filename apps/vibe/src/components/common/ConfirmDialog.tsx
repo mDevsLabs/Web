@@ -97,7 +97,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             }}
             maxLength={input.maxLength}
             placeholder={input.placeholder}
-            className="vibe-chat-search-input w-full p-2.5 rounded-xl text-xs focus:outline-none"
+            className="vibe-chat-search-input w-full p-2.5 rounded-xl text-xs focus-visible:ring-2 focus-visible:ring-zinc-400/60"
           />
         )}
         <div className="flex justify-end gap-2">

@@ -27,17 +27,3 @@ __reExport(candidate_exports, require("./candidate-timeline.cjs"), module.export
 __reExport(candidate_exports, require("./candidate-stats.cjs"), module.exports);
 __reExport(candidate_exports, require("./candidate-empty-state.cjs"), module.exports);
 __reExport(candidate_exports, require("./candidate-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./candidate-overview.cjs"),
-  ...require("./candidate-card.cjs"),
-  ...require("./candidate-list.cjs"),
-  ...require("./candidate-table.cjs"),
-  ...require("./candidate-form.cjs"),
-  ...require("./candidate-filters.cjs"),
-  ...require("./candidate-timeline.cjs"),
-  ...require("./candidate-stats.cjs"),
-  ...require("./candidate-empty-state.cjs"),
-  ...require("./candidate-settings.cjs")
-});

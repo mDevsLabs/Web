@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -31,8 +30,3 @@ function PortalScope({ children }) {
   const { theme, glass, variant, accent, radius, variables } = (0, import_react.useContext)(ThemeContext);
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "md-root md-portal-scope", "data-md-theme": theme, "data-md-glass": glass ? "on" : "off", "data-md-variant": variant, style: { ...variables, ...accent ? { "--md-accent": accent } : {}, ...radius ? { "--md-radius": radius } : {} }, children });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  PortalScope,
-  ThemeContext
-});

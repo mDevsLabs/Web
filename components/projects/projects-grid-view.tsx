@@ -142,7 +142,7 @@ export function ProjectsGridView({
                   className="text-[11px] bg-primary/10 text-primary border-primary/20 gap-1 font-normal"
                   variant="secondary"
                 >
-                  <SparklesIcon className="size-3 text-amber-500" />
+                  <SparklesIcon className="size-3 text-warning" />
                   {availableModels.find((m) => m.id === p.defaultModel)?.name ||
                     p.defaultModel}
                 </Badge>

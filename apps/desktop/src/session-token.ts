@@ -1,11 +1,11 @@
-// Sélection du jeton de session mAI remis à Coder.
+// Sélection du jeton de session mAI remis à mAI Code et mAI CLI.
 //
 // Le cookie de session est httpOnly : seul le Main peut le lire. Plusieurs
 // cookies peuvent cohabiter (anciens alias, autre sous-domaine, cookie de
 // mesure), donc on ne prend pas le premier venu : les noms connus passent
 // d'abord, puis on vérifie que la valeur est bien un JWT non expiré. Un cookie
 // quelconque de forme `a.b.c` ne doit jamais être transmis à la place de la
-// session — Coder afficherait alors un compte qui n'existe pas.
+// session — l'application afficherait alors un compte qui n'existe pas.
 
 /** Noms déjà utilisés par le Web, du plus récent au plus ancien. */
 export const SESSION_COOKIE_NAMES = [
@@ -43,7 +43,7 @@ function decodeBase64Url(value: string): string | null {
  * Décode le payload d'un JWT SANS vérifier sa signature.
  *
  * Sert uniquement à écarter un jeton manifestement expiré ou sans identité
- * avant de le confier à Coder. L'autorité reste le backend, qui vérifie la
+ * avant de le confier à mAI Code. L'autorité reste le backend, qui vérifie la
  * signature et tranche via /usage.
  */
 export function decodeJwtPayload(token: string): JwtPayload | null {
@@ -78,7 +78,7 @@ function identityOf(payload: JwtPayload): string {
   return "";
 }
 
-/** Vrai si la valeur peut être remise à Coder comme jeton de session. */
+/** Vrai si la valeur peut être remise à mAI Code comme jeton de session. */
 export function isUsableSessionToken(
   value: string,
   now: number = Date.now()
@@ -164,5 +164,5 @@ export function pickSessionToken(
 }
 
 export function sessionTokenError(): string {
-  return "Connectez-vous à votre compte mAI avant d’ouvrir Coder.";
+  return "Connectez-vous à votre compte mAI avant d’ouvrir mAI Code.";
 }

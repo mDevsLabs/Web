@@ -4,6 +4,7 @@ import {
   ArchiveIcon,
   ArchiveRestoreIcon,
   BrainIcon,
+  Columns2Icon,
   CopyIcon,
   DownloadIcon,
   Edit2Icon,
@@ -15,6 +16,7 @@ import {
   SearchIcon,
   Share2Icon,
   TrashIcon,
+  XIcon,
 } from "@mdevs/icons";
 import Image from "next/image";
 import Link from "next/link";
@@ -41,7 +43,10 @@ import { useChatVisibility } from "@/hooks/use-chat-visibility";
 import { confirmInApp, promptInApp } from "@/lib/ui/app-dialog";
 import { forceUnlockDOMSchedule } from "@/lib/ui/unlock-dom";
 import { cn, fetcher } from "@/lib/utils";
+import { EconomyStatusPill } from "../common/economy-status-pill";
+import { CompareModelsModal } from "./compare-models-modal";
 import { NotificationBell } from "./notification-bell";
+import { PublicChatSharePanel } from "./public-share-dialog";
 import { getChatHistoryPaginationKey } from "./sidebar-history";
 import { VisibilitySelector, type VisibilityType } from "./visibility-selector";
 
@@ -90,6 +95,8 @@ function PureChatHeader({
   const isPinned = (chatData as any)?.pinned ?? false;
 
   const [_isRenaming, _setIsRenaming] = useState(false);
+  const [showPublicShare, setShowPublicShare] = useState(false);
+  const [showCompareModels, setShowCompareModels] = useState(false);
 
   // Préférence « mémoire en mode fantôme » (persistée en base via /api/user/preferences)
   const { data: ghostPrefsData, mutate: mutateGhostPrefs } = useSWR(
@@ -135,12 +142,13 @@ function PureChatHeader({
   );
 
   const handleExport = useCallback(
-    async (format: "md" | "json" | "txt" | "html") => {
+    async (format: "md" | "json" | "txt" | "html" | "pdf") => {
       try {
         if (format === "html") {
           window.open(
             `/api/chats/${chatId}/export?format=html&inline=true`,
-            "_blank"
+            "_blank",
+            "noopener,noreferrer"
           );
           toast.success("Aperçu d'impression / PDF ouvert");
           return;
@@ -167,7 +175,35 @@ function PureChatHeader({
   );
 
   const handleShareConversation = useCallback(
-    (platform: string) => {
+    async (platform: string) => {
+      if (platform === "copy") {
+        try {
+          const res = await fetch(`/api/chats/${chatId}/share`, {
+            credentials: "same-origin",
+            method: "POST",
+          });
+          const json = (await res.json().catch(() => ({}))) as {
+            message?: string;
+            path?: string;
+          };
+          if (!res.ok || !json.path) {
+            toast.error(
+              json.message ||
+                "Impossible de créer un lien public lecture seule."
+            );
+            return;
+          }
+          const publicUrl = `${window.location.origin}${json.path}`;
+          await navigator.clipboard.writeText(publicUrl);
+          toast.success(
+            "Lien public lecture seule créé et copié (affiché une seule fois)."
+          );
+          return;
+        } catch {
+          toast.error("Échec lors de la création du lien public.");
+          return;
+        }
+      }
       if (visibilityType !== "public") {
         toast.error(
           "La conversation doit être publique pour partager. Passez-la en public via le sélecteur de visibilité."
@@ -186,13 +222,6 @@ function PureChatHeader({
         whatsapp: `https://wa.me/?text=${encodedText}%20${encodedUrl}`,
         x: `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`,
       };
-      if (platform === "copy") {
-        navigator.clipboard
-          .writeText(`${text}\n${chatUrl}`)
-          .then(() => toast.success("Lien copié !"))
-          .catch(() => toast.error("Échec copie"));
-        return;
-      }
       if (platform === "native" && navigator.share) {
         navigator
           .share({ text, title: "Partager la conversation mAI", url: chatUrl })
@@ -432,8 +461,11 @@ function PureChatHeader({
                 <span>Exporter</span>
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
+                <DropdownMenuItem onClick={() => handleExport("pdf")}>
+                  PDF (.pdf)
+                </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => handleExport("html")}>
-                  Imprimer / PDF (.html)
+                  Aperçu imprimable (.html)
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => handleExport("md")}>
                   Markdown (.md)
@@ -472,7 +504,7 @@ function PureChatHeader({
             className={cn(
               "h-8 rounded-xl text-xs gap-1.5 px-2.5 transition-all border cursor-pointer",
               isGhostMode
-                ? "bg-purple-500/15 border-purple-500/40 text-purple-400 font-medium shadow-xs ring-1 ring-purple-500/30 hover:bg-purple-500/25"
+                ? "bg-ghost/15 border-ghost/40 text-ghost font-medium shadow-xs ring-1 ring-ghost/30 hover:bg-ghost/25"
                 : "border-border/60 hover:bg-muted text-muted-foreground hover:text-foreground"
             )}
             onClick={toggleGhostMode}
@@ -483,7 +515,7 @@ function PureChatHeader({
               className={cn(
                 "size-3.5 shrink-0",
                 isGhostMode
-                  ? "text-purple-400 animate-pulse"
+                  ? "text-ghost animate-pulse"
                   : "text-muted-foreground"
               )}
             />
@@ -495,7 +527,7 @@ function PureChatHeader({
             onMouseDown={(e) => e.preventDefault()}
           >
             <div className="flex items-center gap-2 mb-2">
-              <GhostIcon className="size-3.5 text-purple-400 shrink-0" />
+              <GhostIcon className="size-3.5 shrink-0 text-ghost" />
               <span className="text-xs font-semibold">Mode fantôme</span>
               <span className="text-[10px] text-muted-foreground ml-auto">
                 Discussion éphémère
@@ -505,20 +537,20 @@ function PureChatHeader({
               className={cn(
                 "flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-colors",
                 ghostMemoryEnabled
-                  ? "border-sky-500/50 bg-sky-500/10"
+                  ? "border-info/50 bg-info/10"
                   : "border-border/50 hover:bg-muted/40"
               )}
             >
               <input
                 checked={ghostMemoryEnabled}
-                className="mt-0.5 size-3.5 accent-sky-600 cursor-pointer"
+                className="mt-0.5 size-3.5 accent-info cursor-pointer"
                 disabled={isGhostMemSaving}
                 onChange={(e) => handleToggleGhostMemory(e.target.checked)}
                 type="checkbox"
               />
               <span className="flex flex-col gap-0.5">
                 <span className="flex items-center gap-1.5 text-xs font-medium text-foreground">
-                  <BrainIcon className="size-3.5 text-sky-600 dark:text-sky-400" />
+                  <BrainIcon className="size-3.5 text-info" />
                   Personnaliser avec la mémoire
                 </span>
                 <span className="text-[11px] text-muted-foreground leading-snug">
@@ -533,6 +565,18 @@ function PureChatHeader({
       )}
 
       <div className="ml-auto flex items-center gap-2">
+        {!isReadonly && !isGhostMode ? (
+          <Button
+            aria-label="Comparer deux modèles"
+            className="rounded-xl text-xs gap-1.5 h-8 border-border/60 hover:bg-muted"
+            onClick={() => setShowCompareModels(true)}
+            size="sm"
+            variant="outline"
+          >
+            <Columns2Icon className="size-3.5" />
+            <span className="hidden md:inline">Comparer</span>
+          </Button>
+        ) : null}
         {!isHome && !isReadonly ? (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -546,7 +590,11 @@ function PureChatHeader({
                 <span className="hidden sm:inline">Partager</span>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-52">
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuItem onClick={() => setShowPublicShare(true)}>
+                Lien public lecture seule…
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => handleShareConversation("copy")}>
                 Copier le lien
               </DropdownMenuItem>
@@ -581,8 +629,40 @@ function PureChatHeader({
             </DropdownMenuContent>
           </DropdownMenu>
         ) : null}
+        <EconomyStatusPill compact />
         <NotificationBell />
       </div>
+      {showPublicShare && !isHome && (
+        <div
+          aria-label="Partage public lecture seule"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm p-4"
+          role="dialog"
+        >
+          <div className="surface-card w-full max-w-md flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-semibold text-foreground">
+                Lien public lecture seule
+              </h2>
+              <button
+                aria-label="Fermer"
+                className="rounded-lg p-1 text-muted-foreground hover:text-foreground cursor-pointer"
+                onClick={() => setShowPublicShare(false)}
+                type="button"
+              >
+                <XIcon className="size-4" />
+              </button>
+            </div>
+            <PublicChatSharePanel chatId={chatId} />
+          </div>
+        </div>
+      )}
+      {showCompareModels && (
+        <CompareModelsModal
+          chatId={chatId}
+          onClose={() => setShowCompareModels(false)}
+        />
+      )}
     </header>
   );
 }

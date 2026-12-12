@@ -1,7 +1,13 @@
 import "server-only";
 
-import { getMcpServerSecrets } from "@/lib/db/queries";
-import { decrypt } from "./encryption";
+import { getMcpServerSecrets, upsertMcpServerSecret } from "@/lib/db/queries";
+import {
+  decrypt,
+  encrypt,
+  mcpSecretContext,
+  needsReencrypt,
+} from "./encryption";
+import { redactMcpError } from "./redaction";
 
 // Injection des secrets MCP au moment de l'appel.
 //
@@ -14,7 +20,7 @@ import { decrypt } from "./encryption";
 // Aucun secret n'est journalisé, renvoyé au client ou écrit dans la ligne
 // `McpServer`.
 
-export type McpSecretKind = "env" | "auth" | "header";
+export type McpSecretKind = "env" | "auth" | "header" | "arg";
 
 export type McpSecretDescriptor = {
   key: string;
@@ -23,10 +29,13 @@ export type McpSecretDescriptor = {
 };
 
 export type McpEffectiveConfig = {
+  args?: string[];
   authConfig: Record<string, string>;
   env: Record<string, string>;
   headers: Record<string, string>;
 };
+
+const SECRET_ARG_REF_GLOBAL = /\$\{secret:arg:([A-Za-z0-9_-]+)\}/g;
 
 function asStringRecord(value: unknown): Record<string, string> {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
@@ -50,7 +59,9 @@ function asStringRecord(value: unknown): Record<string, string> {
 }
 
 function isSecretKind(value: string): value is McpSecretKind {
-  return value === "env" || value === "auth" || value === "header";
+  return (
+    value === "env" || value === "auth" || value === "header" || value === "arg"
+  );
 }
 
 // Lit et déchiffre les secrets d'un serveur. Une valeur indéchiffrable est
@@ -64,12 +75,13 @@ export async function loadMcpSecretDescriptors(params: {
   // de secrets : la propager oblige l'appelant à fail-closed plutôt que de
   // découvrir/appeler un serveur sans son credential.
   const rows = await getMcpServerSecrets(params);
+  const context = mcpSecretContext(params);
   const descriptors: McpSecretDescriptor[] = [];
   for (const row of rows) {
     if (!isSecretKind(row.kind)) {
       continue;
     }
-    const value = decrypt(row.encryptedValue);
+    const value = decrypt(row.encryptedValue, context);
     if (
       !value ||
       typeof row.key !== "string" ||
@@ -79,11 +91,58 @@ export async function loadMcpSecretDescriptors(params: {
       continue;
     }
     descriptors.push({ key: row.key, kind: row.kind, value });
+
+    // Ré-encodage progressif : une valeur encore au format hérité (`mai1.`,
+    // sans AAD) ou chiffrée avec une clé devenue précédente est réécrite en
+    // `v2.` pour SON contexte. Best-effort : une écriture qui échoue ne prive
+    // pas l'appel en cours de son secret.
+    if (needsReencrypt(row.encryptedValue)) {
+      await upsertMcpServerSecret({
+        encryptedValue: encrypt(value, context),
+        key: row.key,
+        kind: row.kind,
+        serverId: params.serverId,
+        userId: params.userId,
+      }).catch((error) => {
+        console.error(
+          "Ré-encodage d'un secret MCP impossible :",
+          redactMcpError(error)
+        );
+      });
+    }
   }
   return descriptors;
 }
 
+/**
+ * Résout les références `${secret:arg:<key>}` présentes dans `args` à partir des
+ * secrets déchiffrés en mémoire. Si un secret manque, la référence reste telle
+ * quelle afin d'être bloquée par `validateMcpConfig` / `callStdioProcess`.
+ */
+export function resolveMcpArgs(
+  rawArgs: unknown,
+  secrets: readonly McpSecretDescriptor[]
+): string[] {
+  if (!Array.isArray(rawArgs)) {
+    return [];
+  }
+  const argSecrets = new Map<string, string>();
+  for (const secret of secrets) {
+    if (secret.kind === "arg") {
+      argSecrets.set(secret.key, secret.value);
+    }
+  }
+  return rawArgs
+    .filter((arg): arg is string => typeof arg === "string")
+    .map((arg) =>
+      arg.replace(SECRET_ARG_REF_GLOBAL, (full, key: string) =>
+        argSecrets.has(key) ? (argSecrets.get(key) as string) : full
+      )
+    );
+}
+
 export function mergeMcpSecrets(params: {
+  args?: unknown;
   authConfig?: unknown;
   authType?: string | null;
   env?: unknown;
@@ -96,6 +155,9 @@ export function mergeMcpSecrets(params: {
   const authType = params.authType ?? "none";
 
   for (const secret of params.secrets) {
+    if (secret.kind === "arg") {
+      continue;
+    }
     if (secret.kind === "env") {
       env[secret.key] = secret.value;
       continue;
@@ -138,7 +200,14 @@ export function mergeMcpSecrets(params: {
     if (authType === "none") continue;
   }
 
-  return { authConfig, env, headers };
+  return {
+    ...(params.args === undefined
+      ? {}
+      : { args: resolveMcpArgs(params.args, params.secrets) }),
+    authConfig,
+    env,
+    headers,
+  };
 }
 
 // Indique si un serveur attend un secret qui n'a pas encore été fourni : aucune

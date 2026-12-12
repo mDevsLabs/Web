@@ -1,4 +1,5 @@
 import type { AgentToolError } from "@/lib/agent/tool-errors";
+import type { AgentToolPermissions } from "@/lib/agent/types";
 
 // Politique de retry des outils : backoff exponentiel borné avec jitter plein
 // (full jitter), nombre maximal de tentatives configurable, et garde-fous —
@@ -43,6 +44,7 @@ export type RetryDecision =
       reason:
         | "max_attempts"
         | "not_retryable"
+        | "non_idempotent"
         | "deadline"
         | "delay_exceeds_budget";
     };
@@ -51,6 +53,12 @@ export function decideToolRetry(params: {
   error: AgentToolError;
   attempt: number;
   policy: RetryPolicy;
+  // Un retry sur une mutation externe ou une suppression rejouerait l'effet
+  // de bord. Seule une clé d'idempotence explicitement transmise l'autorise.
+  toolPermissions?: Pick<
+    AgentToolPermissions,
+    "destructive" | "idempotencyKey" | "impact"
+  >;
   // Budget de temps restant pour le run : un délai de backoff qui dépasserait
   // ce budget n'a pas de sens (l'invocation serait morte avant la tentative).
   remainingMs?: number;
@@ -58,6 +66,16 @@ export function decideToolRetry(params: {
 }): RetryDecision {
   if (!params.error.retryable) {
     return { reason: "not_retryable", retry: false };
+  }
+  const permissions = params.toolPermissions;
+  if (
+    permissions &&
+    (permissions.destructive ||
+      permissions.impact === "external_mutation" ||
+      permissions.impact === "deletion") &&
+    !permissions.idempotencyKey
+  ) {
+    return { reason: "non_idempotent", retry: false };
   }
   if (params.attempt >= params.policy.maxAttempts) {
     return { reason: "max_attempts", retry: false };

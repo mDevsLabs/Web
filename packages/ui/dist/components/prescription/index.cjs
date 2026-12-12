@@ -27,17 +27,3 @@ __reExport(prescription_exports, require("./prescription-timeline.cjs"), module.
 __reExport(prescription_exports, require("./prescription-stats.cjs"), module.exports);
 __reExport(prescription_exports, require("./prescription-empty-state.cjs"), module.exports);
 __reExport(prescription_exports, require("./prescription-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./prescription-overview.cjs"),
-  ...require("./prescription-card.cjs"),
-  ...require("./prescription-list.cjs"),
-  ...require("./prescription-table.cjs"),
-  ...require("./prescription-form.cjs"),
-  ...require("./prescription-filters.cjs"),
-  ...require("./prescription-timeline.cjs"),
-  ...require("./prescription-stats.cjs"),
-  ...require("./prescription-empty-state.cjs"),
-  ...require("./prescription-settings.cjs")
-});

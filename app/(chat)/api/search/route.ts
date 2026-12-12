@@ -1,9 +1,11 @@
 import { and, desc, ilike, or, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { errorResponse } from "@/lib/api/error-response";
+import { readIdentityCandidates } from "@/lib/auth/identity-scope";
 import { getMaiUser } from "@/lib/auth/session";
-import { getDb } from "@/lib/db/queries";
+import * as queries from "@/lib/db/queries";
 import { chat, message, project } from "@/lib/db/schema";
+import { buildPrivateFileDownloadUrl } from "@/lib/storage/private-urls";
 
 /**
  * Liste liée des variantes d'identité : `IN ($1, $2)`.
@@ -26,6 +28,11 @@ function identityList(userIds: string[]) {
   );
 }
 
+/**
+ * @deprecated Alias historique conservé uniquement pour compatibilité arrière
+ * (4 listes : discussions, messages, projets, fichiers). Utiliser `/api/recherche`
+ * (`searchIndex`, index unifié couvrant l'ensemble des sources du compte).
+ */
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const q = searchParams.get("q")?.trim() ?? "";
@@ -43,12 +50,17 @@ export async function GET(request: Request) {
   );
 
   const maiUser = await getMaiUser();
-  if (!maiUser) {
+  if (!maiUser?.id) {
     return errorResponse("auth_required", { message: "Non authentifié." });
   }
-  const userIds = Array.from(
-    new Set([maiUser.id, maiUser.email, maiUser.username].filter(Boolean))
-  ) as string[];
+  // Seule l'identité canonique est retenue par défaut. L'e-mail et le
+  // pseudonyme ne sont des variantes de LECTURE que sous
+  // CHAT_OWNER_LEGACY_MATCH=true, le temps de la migration canonique.
+  const userIds = readIdentityCandidates({
+    email: maiUser.email,
+    userId: maiUser.id,
+    username: maiUser.username,
+  });
   // Une session sans aucune variante d'identité ne peut rien voir : on répond
   // vide plutôt que d'énoncer une liste vide à Postgres (`IN ()` est invalide).
   if (userIds.length === 0) {
@@ -66,7 +78,13 @@ export async function GET(request: Request) {
   const escapedFull = `%${q.replace(/[%_]/g, "\\$&")}%`;
 
   try {
-    const db = getDb();
+    const hasDbUrl = Boolean(
+      process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+    );
+    const db =
+      hasDbUrl && typeof queries.getHttpDb === "function"
+        ? queries.getHttpDb()
+        : queries.getDb();
 
     // Le périmètre d'identité est une liste de valeurs, pas un tableau SQL :
     // voir `identityList`. Une liste vide produirait `IN ()`, qui est une
@@ -210,7 +228,13 @@ export async function GET(request: Request) {
               mime.includes(tok.toLowerCase())
           );
         })
-        .slice(0, limit);
+        .slice(0, limit)
+        // Les objets sont privés : le lien de résultat passe par le proxy
+        // authentifié, jamais par l'URL de stockage brute.
+        .map((f: any) => ({
+          ...f,
+          url: buildPrivateFileDownloadUrl(String(f.id)),
+        }));
     } catch {
       files = [];
     }

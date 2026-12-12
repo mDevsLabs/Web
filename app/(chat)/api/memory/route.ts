@@ -3,8 +3,7 @@ import { memoryLimitForTier } from "@/lib/auth/plan";
 import { requireUser } from "@/lib/auth/require-user";
 import { MEMORY_CONTENT_MAX_LENGTH } from "@/lib/constants";
 import {
-  countMemories,
-  createMemory,
+  createMemoryWithinLimit,
   deleteAllMemoriesByUserId,
   deleteMemory,
   getAgentById,
@@ -24,7 +23,7 @@ const createSchema = z
     isEnabled: z.boolean().optional(),
     isImportant: z.boolean().optional(),
     projectId: z.string().uuid().nullable().optional(),
-    tags: z.array(z.string().max(30)).optional(),
+    tags: z.array(z.string().max(30)).max(20).optional(),
   })
   .refine((data) => !(data.agentId && data.projectId), {
     message: "Un seul scope autorisé (agent ou projet)",
@@ -35,7 +34,7 @@ const updateSchema = z.object({
   id: z.string().uuid(),
   isEnabled: z.boolean().optional(),
   isImportant: z.boolean().optional(),
-  tags: z.array(z.string().max(30)).optional(),
+  tags: z.array(z.string().max(30)).max(20).optional(),
 });
 
 async function resolveScope(
@@ -143,28 +142,32 @@ export async function POST(request: Request) {
     if (!scope) {
       return new ChatbotError("not_found:database").toResponse();
     }
-    const total = await countMemories({
+    const limit = memoryLimitForTier(user.tier);
+    // Comptage et insertion ATOMIQUES (verrou consultatif par portée) : deux
+    // créations concurrentes avec une seule place ne peuvent plus la dépasser.
+    const outcome = await createMemoryWithinLimit({
       agentId: scope.agentId,
+      content,
+      isEnabled: parsed.isEnabled ?? true,
+      isImportant: parsed.isImportant ?? false,
+      limit,
       projectId: scope.projectId,
+      tags: parsed.tags ?? [],
       userId,
     });
-    const limit = memoryLimitForTier(user.tier);
-    if (total >= limit) {
+    if (outcome.status === "limit_reached") {
       return new ChatbotError(
         "bad_request:api",
         `Limite de ${limit} mémoires atteinte pour ce scope`
       ).toResponse();
     }
-    const memory = await createMemory({
-      agentId: scope.agentId,
-      content,
-      isEnabled: parsed.isEnabled ?? true,
-      isImportant: parsed.isImportant ?? false,
-      projectId: scope.projectId,
-      tags: parsed.tags ?? [],
-      userId,
-    });
-    return Response.json({ memory });
+    if (outcome.status === "empty_content") {
+      return new ChatbotError(
+        "bad_request:api",
+        "Contenu de mémoire vide"
+      ).toResponse();
+    }
+    return Response.json({ memory: outcome.memory });
   } catch (e) {
     console.error("POST memory error", e);
     if (e instanceof z.ZodError) {

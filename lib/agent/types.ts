@@ -130,6 +130,9 @@ export type AgentToolSource =
 export type AgentToolPermissions = {
   default: ToolPermission;
   destructive?: boolean;
+  // Présente uniquement si le fournisseur accepte réellement une clé
+  // d'idempotence : condition nécessaire pour retenter une mutation.
+  idempotencyKey?: string;
   impact?: "read" | "local_creation" | "external_mutation" | "deletion";
   readOnly?: boolean;
 };
@@ -372,7 +375,10 @@ export type AgentExecutionBudget = {
   maxRetries: number;
   maxSteps: number;
   maxToolCalls: number;
-  // Limite PRODUIT cumulée du run (Plus 1 h, Pro 3 h, Max null = aucune).
+  // Plafond TECHNIQUE de tokens consommés par invocation. Il n'est jamais
+  // null : même le forfait Max doit s'arrêter sur un budget fini.
+  maxRunTokens?: number | null;
+  // Limite PRODUIT cumulée du run (Plus 1 h, Pro 3 h, Max 12 h).
   // Appliquée sur le temps d'activité checkpointé, pas sur une invocation.
   productLimitMs?: number | null;
 };

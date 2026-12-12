@@ -27,17 +27,3 @@ __reExport(leave_request_exports, require("./leave-request-timeline.cjs"), modul
 __reExport(leave_request_exports, require("./leave-request-stats.cjs"), module.exports);
 __reExport(leave_request_exports, require("./leave-request-empty-state.cjs"), module.exports);
 __reExport(leave_request_exports, require("./leave-request-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./leave-request-overview.cjs"),
-  ...require("./leave-request-card.cjs"),
-  ...require("./leave-request-list.cjs"),
-  ...require("./leave-request-table.cjs"),
-  ...require("./leave-request-form.cjs"),
-  ...require("./leave-request-filters.cjs"),
-  ...require("./leave-request-timeline.cjs"),
-  ...require("./leave-request-stats.cjs"),
-  ...require("./leave-request-empty-state.cjs"),
-  ...require("./leave-request-settings.cjs")
-});

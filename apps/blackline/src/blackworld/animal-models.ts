@@ -28,7 +28,15 @@ export type AnimalSpeciesId =
   | 'dolphin'
   | 'manta_ray'
   | 'squirrel'
-  | 'duck';
+  | 'duck'
+  | 'rhino'
+  | 'hippo'
+  | 'arctic_fox'
+  | 'giant_panda'
+  | 'kangaroo'
+  | 'gorilla'
+  | 'hammerhead_shark'
+  | 'sea_turtle';
 
 export type LocomotionKind = 'quadruped' | 'bird_walk' | 'bird_fly' | 'swim' | 'crawl' | 'waddle';
 
@@ -107,11 +115,20 @@ export class AnimalModelFactory {
   private createPivotLeg(x: number, y: number, z: number, r: number, len: number, mat: T.Material, hoofMat?: T.Material): T.Group {
     const p = new T.Group();
     p.position.set(x, y, z);
-    const seg = this.mesh(this.cyl(r, r * 0.82, len, 7), mat, 0, -len / 2, 0);
-    p.add(seg);
+    // Cuisse / bras supérieur légèrement musclé + articulation + canon inférieur
+    const upperLen = len * 0.54;
+    const lowerLen = len * 0.48;
+    const upper = this.mesh(this.cyl(r * 1.12, r * 0.9, upperLen, 8), mat, 0, -upperLen * 0.5, 0);
+    const knee = this.mesh(this.sph(r * 0.92, 7), mat, 0, -upperLen, 0.01);
+    const lower = this.mesh(this.cyl(r * 0.86, r * 0.74, lowerLen, 8), mat, 0, -upperLen - lowerLen * 0.48, 0);
+    p.add(upper, knee, lower);
     if (hoofMat) {
-      const foot = this.mesh(this.cyl(r * 0.88, r * 0.96, Math.min(0.14, len * 0.2), 7), hoofMat, 0, -len + 0.05, 0);
+      const foot = this.mesh(this.cyl(r * 0.82, r * 0.98, Math.min(0.15, len * 0.2), 8), hoofMat, 0, -len + 0.05, 0.015);
       p.add(foot);
+    } else {
+      const paw = this.mesh(this.sph(r * 0.92, 7), mat, 0, -len + r * 0.55, r * 0.35);
+      paw.scale.set(1.05, 0.65, 1.35);
+      p.add(paw);
     }
     return p;
   }
@@ -148,12 +165,18 @@ export class AnimalModelFactory {
       const underMat = this.mat(bellyHex);
       const hoofMat = hoofHex ? this.mat(hoofHex, 0.85) : undefined;
 
-      // Torse + ventre arrondis
-      const torso = this.mesh(this.sph(0.5, 10), mainMat, 0, legH + bodyH * 0.45, 0);
+      // Torse + épaules + croupe + ventre arrondis (silhouette anatomique organique)
+      const torso = this.mesh(this.sph(0.5, 12), mainMat, 0, legH + bodyH * 0.46, 0);
       torso.scale.set(bodyW, bodyH, bodyLen);
       full.add(torso);
-      const chest = this.mesh(this.sph(0.42, 8), underMat, 0, legH + bodyH * 0.34, bodyLen * 0.22);
-      chest.scale.set(bodyW * 0.88, bodyH * 0.85, bodyLen * 0.45);
+      const shoulders = this.mesh(this.sph(0.45, 10), mainMat, 0, legH + bodyH * 0.52, bodyLen * 0.24);
+      shoulders.scale.set(bodyW * 0.96, bodyH * 0.94, bodyLen * 0.46);
+      full.add(shoulders);
+      const haunches = this.mesh(this.sph(0.44, 10), mainMat, 0, legH + bodyH * 0.48, -bodyLen * 0.25);
+      haunches.scale.set(bodyW * 0.92, bodyH * 0.9, bodyLen * 0.44);
+      full.add(haunches);
+      const chest = this.mesh(this.sph(0.42, 9), underMat, 0, legH + bodyH * 0.28, bodyLen * 0.14);
+      chest.scale.set(bodyW * 0.82, bodyH * 0.7, bodyLen * 0.68);
       full.add(chest);
 
       // 4 membres articulés
@@ -165,24 +188,33 @@ export class AnimalModelFactory {
         }
       }
 
-      // Cou + tête articulés
+      // Cou + tête sculptée (crâne arrondi + museau distinct + truffe + yeux détaillés)
       headGroup = new T.Group();
       headGroup.position.set(0, legH + bodyH * 0.65, bodyLen * 0.42);
-      const neck = this.mesh(this.cyl(headW * 0.56, headW * 0.72, neckLen, 8), mainMat, 0, Math.cos(neckPitch) * neckLen * 0.45, Math.sin(neckPitch) * neckLen * 0.45, neckPitch);
+      const neck = this.mesh(this.cyl(headW * 0.54, headW * 0.76, neckLen, 9), mainMat, 0, Math.cos(neckPitch) * neckLen * 0.45, Math.sin(neckPitch) * neckLen * 0.45, neckPitch);
       headGroup.add(neck);
       const hy = Math.cos(neckPitch) * neckLen * 0.92;
       const hz = Math.sin(neckPitch) * neckLen * 0.92;
-      const skull = this.mesh(this.box(headW, headH, headL), mainMat, 0, hy, hz + headL * 0.35);
-      headGroup.add(skull);
-      for (const sx of [-headW * 0.42, headW * 0.42]) {
-        headGroup.add(this.mesh(this.sph(headW * 0.14, 6), eyeMat, sx, hy + headH * 0.18, hz + headL * 0.55));
+      const cranium = this.mesh(this.sph(0.5, 10), mainMat, 0, hy + headH * 0.06, hz + headL * 0.18);
+      cranium.scale.set(headW * 1.02, headH * 1.02, headL * 0.78);
+      headGroup.add(cranium);
+      const muzzle = this.mesh(this.sph(0.5, 9), underMat, 0, hy - headH * 0.1, hz + headL * 0.52);
+      muzzle.scale.set(headW * 0.68, headH * 0.62, headL * 0.66);
+      headGroup.add(muzzle);
+      const nose = this.mesh(this.sph(headW * 0.16, 7), eyeMat, 0, hy - headH * 0.04, hz + headL * 0.82);
+      nose.scale.set(1.2, 0.85, 0.8);
+      headGroup.add(nose);
+      const glintMat = this.mat(0xffffff, 0.1, 0.3);
+      for (const sx of [-headW * 0.38, headW * 0.38]) {
+        headGroup.add(this.mesh(this.sph(headW * 0.13, 7), eyeMat, sx, hy + headH * 0.18, hz + headL * 0.44));
+        headGroup.add(this.mesh(this.sph(headW * 0.045, 5), glintMat, sx * 1.05, hy + headH * 0.21, hz + headL * 0.52));
       }
       full.add(headGroup);
 
-      // Queue articulée
+      // Queue articulée effilée
       tail = new T.Group();
       tail.position.set(0, legH + bodyH * 0.58, -bodyLen * 0.46);
-      const tailStick = this.mesh(this.cyl(0.03, 0.05, Math.max(0.45, bodyLen * 0.45), 6), mainMat, 0, -0.22, -0.14, -0.55);
+      const tailStick = this.mesh(this.cyl(0.028, 0.055, Math.max(0.45, bodyLen * 0.45), 7), mainMat, 0, -0.22, -0.14, -0.55);
       tail.add(tailStick);
       full.add(tail);
 
@@ -199,56 +231,91 @@ export class AnimalModelFactory {
       case 'lion': {
         const { hy, hz, mainMat } = addQuadrupedBase(0.66, 0.58, 1.55, 0.62, 0.095, 0xd4a455, 0xebd09a, 0.48, 0.75, 0.36, 0.34, 0.45);
         const maneMat = this.mat(0x63391a, 0.9);
-        headGroup!.add(this.mesh(this.sph(0.38, 9), maneMat, 0, hy - 0.02, hz + 0.04));
-        tail!.add(this.mesh(this.sph(0.08, 6), maneMat, 0, -0.42, -0.28));
+        const maneOuter = this.mat(0x7c4821, 0.92);
+        const maneCore = this.mesh(this.sph(0.39, 10), maneMat, 0, hy - 0.03, hz + 0.02);
+        maneCore.scale.set(1.08, 1.12, 0.92);
+        headGroup!.add(maneCore);
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          headGroup!.add(this.mesh(this.sph(0.18, 7), i % 2 === 0 ? maneMat : maneOuter, Math.cos(a) * 0.28, hy + Math.sin(a) * 0.28, hz - 0.04));
+        }
+        for (const sx of [-0.17, 0.17]) {
+          headGroup!.add(this.mesh(this.sph(0.075, 7), mainMat, sx, hy + 0.24, hz + 0.08));
+        }
+        tail!.add(this.mesh(this.sph(0.085, 7), maneMat, 0, -0.44, -0.29));
         break;
       }
 
       case 'tiger': {
-        const { mainMat } = addQuadrupedBase(0.68, 0.58, 1.65, 0.62, 0.1, 0xe37224, 0xf2e4d0, 0.42, 0.85, 0.36, 0.32, 0.44);
-        const stripeMat = this.mat(0x1f1916);
-        for (const sz of [-0.45, -0.15, 0.15, 0.45]) {
-          full.add(this.mesh(this.box(0.69, 0.38, 0.08), stripeMat, 0, 1.0, sz));
+        const { hy, hz, mainMat } = addQuadrupedBase(0.68, 0.58, 1.65, 0.62, 0.1, 0xe37224, 0xf2e4d0, 0.42, 0.85, 0.36, 0.32, 0.44);
+        const stripeMat = this.mat(0x1b1613);
+        for (const sz of [-0.52, -0.28, -0.04, 0.2, 0.44]) {
+          const ring = this.mesh(this.cyl(0.35, 0.35, 0.07, 10), stripeMat, 0, 0.94, sz, Math.PI / 2);
+          ring.scale.set(1.0, 1.0, 0.82);
+          full.add(ring);
         }
-        void mainMat;
+        for (const sx of [-0.16, 0.16]) {
+          headGroup!.add(this.mesh(this.sph(0.07, 7), mainMat, sx, hy + 0.2, hz + 0.06));
+          headGroup!.add(this.mesh(this.box(0.08, 0.04, 0.12), stripeMat, sx * 1.05, hy + 0.06, hz + 0.16));
+        }
+        tail!.add(this.mesh(this.cyl(0.035, 0.042, 0.14, 6), stripeMat, 0, -0.34, -0.22, -0.55));
         break;
       }
 
       case 'giraffe': {
-        const { hy, hz } = addQuadrupedBase(0.75, 0.82, 1.85, 1.48, 0.085, 0xdeb254, 0xf5e8c2, 2.25, 0.34, 0.32, 0.32, 0.54, 0x3b2f26);
+        const { hy, hz, mainMat } = addQuadrupedBase(0.75, 0.82, 1.85, 1.48, 0.085, 0xdeb254, 0xf5e8c2, 2.25, 0.34, 0.32, 0.32, 0.54, 0x3b2f26);
         const patchMat = this.mat(0x7a4722);
-        for (const [px, py, pz] of [[-0.25, 2.1, 0.2], [0.25, 2.0, -0.3], [0, 3.0, 0.95], [0.1, 3.4, 1.15]] as const) {
-          full.add(this.mesh(this.sph(0.14, 6), patchMat, px, py, pz));
+        for (const [px, py, pz, sr] of [
+          [-0.28, 2.08, 0.26, 0.14],
+          [0.28, 2.02, -0.25, 0.15],
+          [-0.24, 1.85, -0.45, 0.13],
+          [0.26, 2.15, 0.48, 0.12],
+          [0, 2.75, 0.88, 0.12],
+          [-0.1, 3.15, 1.04, 0.11],
+          [0.1, 3.55, 1.18, 0.1],
+        ] as const) {
+          full.add(this.mesh(this.sph(sr, 7), patchMat, px, py, pz));
         }
+        // Crinière dorsale courte le long du cou + ossicônes + oreilles latérales
+        headGroup!.add(this.mesh(this.box(0.06, 1.9, 0.12), patchMat, 0, hy * 0.5, hz * 0.46 - 0.12, 0.34));
         for (const sx of [-0.09, 0.09]) {
-          headGroup!.add(this.mesh(this.cyl(0.025, 0.03, 0.22, 6), patchMat, sx, hy + 0.22, hz + 0.08));
+          headGroup!.add(this.mesh(this.cyl(0.025, 0.032, 0.24, 6), patchMat, sx, hy + 0.23, hz + 0.08));
+          headGroup!.add(this.mesh(this.sph(0.035, 6), patchMat, sx, hy + 0.35, hz + 0.08));
+          headGroup!.add(this.mesh(this.cone(0.055, 0.2, 6), mainMat, sx * 2.1, hy + 0.12, hz + 0.02, 0, 0, sx > 0 ? -1.1 : 1.1));
         }
         break;
       }
 
       case 'zebra': {
-        const { hy, hz } = addQuadrupedBase(0.62, 0.68, 1.65, 0.82, 0.075, 0xf2f4f7, 0xe3e7eb, 0.72, 0.55, 0.28, 0.28, 0.48, 0x1d2024);
+        const { hy, hz, mainMat } = addQuadrupedBase(0.62, 0.68, 1.65, 0.82, 0.075, 0xf2f4f7, 0xe3e7eb, 0.72, 0.55, 0.28, 0.28, 0.48, 0x1d2024);
         const stripe = this.mat(0x181b1f);
-        for (const sz of [-0.55, -0.3, -0.05, 0.2, 0.45]) {
-          full.add(this.mesh(this.box(0.64, 0.54, 0.08), stripe, 0, 1.18, sz));
+        for (const sz of [-0.58, -0.38, -0.18, 0.02, 0.22, 0.42]) {
+          const band = this.mesh(this.cyl(0.33, 0.33, 0.065, 10), stripe, 0, 1.15, sz, Math.PI / 2);
+          band.scale.set(0.98, 1.0, 1.02);
+          full.add(band);
         }
-        headGroup!.add(this.mesh(this.box(0.08, 0.65, 0.14), stripe, 0, hy - 0.18, hz - 0.1, -0.45));
+        headGroup!.add(this.mesh(this.box(0.07, 0.68, 0.14), stripe, 0, hy - 0.18, hz - 0.1, -0.45));
+        for (const sx of [-0.11, 0.11]) {
+          headGroup!.add(this.mesh(this.cone(0.045, 0.18, 6), mainMat, sx, hy + 0.22, hz + 0.04));
+        }
         break;
       }
 
       case 'elephant': {
         const { hy, hz, mainMat } = addQuadrupedBase(1.45, 1.25, 2.5, 1.05, 0.24, 0x73777a, 0x626669, 0.5, 0.9, 0.68, 0.72, 0.75, 0x4b4e52);
-        const ivory = this.mat(0xf5f0de, 0.45, 0.1);
-        for (const sx of [-0.46, 0.46]) {
-          const ear = this.mesh(this.box(0.08, 0.86, 0.68), mainMat, sx, hy + 0.05, hz + 0.18, 0, sx > 0 ? -0.35 : 0.35);
+        const ivory = this.mat(0xf5f0de, 0.42, 0.1);
+        for (const sx of [-0.52, 0.52]) {
+          const ear = this.mesh(this.sph(0.46, 9), mainMat, sx, hy + 0.04, hz + 0.14, 0, sx > 0 ? -0.35 : 0.35);
+          ear.scale.set(0.18, 1.05, 0.85);
           headGroup!.add(ear);
         }
-        // Trompe articulée & défenses d'ivoire
-        const trunk1 = this.mesh(this.cyl(0.14, 0.1, 0.92, 8), mainMat, 0, hy - 0.38, hz + 0.58, 0.28);
-        const trunk2 = this.mesh(this.cyl(0.09, 0.06, 0.62, 8), mainMat, 0, hy - 0.92, hz + 0.68, -0.35);
-        headGroup!.add(trunk1, trunk2);
-        for (const sx of [-0.18, 0.18]) {
-          headGroup!.add(this.mesh(this.cone(0.065, 0.72, 7), ivory, sx, hy - 0.28, hz + 0.72, 1.15));
+        // Trompe articulée 3 segments & défenses d'ivoire courbées
+        const trunk1 = this.mesh(this.cyl(0.15, 0.11, 0.76, 9), mainMat, 0, hy - 0.34, hz + 0.56, 0.32);
+        const trunk2 = this.mesh(this.cyl(0.11, 0.08, 0.62, 8), mainMat, 0, hy - 0.82, hz + 0.7, -0.18);
+        const trunk3 = this.mesh(this.cyl(0.075, 0.055, 0.36, 8), mainMat, 0, hy - 1.18, hz + 0.64, -0.62);
+        headGroup!.add(trunk1, trunk2, trunk3);
+        for (const sx of [-0.2, 0.2]) {
+          headGroup!.add(this.mesh(this.cone(0.068, 0.82, 8), ivory, sx, hy - 0.26, hz + 0.76, 1.12, sx > 0 ? 0.14 : -0.14));
         }
         break;
       }
@@ -496,8 +563,14 @@ export class AnimalModelFactory {
         locomotion = 'swim';
         const topMat = this.mat(0x283645, 0.4, 0.15);
         const bellyMat = this.mat(0xdcebf2, 0.45);
-        full.add(this.mesh(this.box(0.9, 0.16, 1.15), topMat, 0, 0, 0));
+        const core = this.mesh(this.sph(0.55, 10), topMat, 0, 0, 0);
+        core.scale.set(0.95, 0.22, 1.15);
+        full.add(core);
         full.add(this.mesh(this.box(0.85, 0.06, 1.05), bellyMat, 0, -0.08, 0));
+        // Lobes céphaliques avant caractéristiques de la raie manta
+        for (const sx of [-0.26, 0.26]) {
+          full.add(this.mesh(this.cone(0.08, 0.38, 6), topMat, sx, -0.02, 0.72, Math.PI / 2, sx > 0 ? -0.15 : 0.15));
+        }
         for (const sx of [-1, 1] as const) {
           const wp = new T.Group();
           wp.position.set(sx * 0.4, 0, 0.05);
@@ -512,6 +585,203 @@ export class AnimalModelFactory {
         tail.add(this.mesh(this.cyl(0.01, 0.035, 1.45, 5), topMat, 0, 0, -0.7, Math.PI / 2));
         full.add(tail);
         mid.add(this.mesh(this.box(2.4, 0.12, 1.2), topMat, 0, 0, 0));
+        break;
+      }
+
+      case 'rhino': {
+        // Rhinocéros blanc : silhouette cuirassée massive, double corne nasale, oreilles tubulaires
+        const { hy, hz, mainMat } = addQuadrupedBase(1.12, 0.96, 2.25, 0.78, 0.19, 0x6e7378, 0x5c6166, 0.46, 0.95, 0.54, 0.48, 0.76, 0x3b3e42);
+        const hornMat = this.mat(0xd8d0bf, 0.52, 0.08);
+        // Plaques d'épaule et de croupe façon cuirasse
+        const armorFront = this.mesh(this.sph(0.55, 10), this.mat(0x63686d), 0, 1.24, 0.46);
+        armorFront.scale.set(1.16, 0.96, 0.75);
+        full.add(armorFront);
+        // Double corne nasale (grande avant + petite arrière)
+        headGroup!.add(this.mesh(this.cone(0.095, 0.68, 8), hornMat, 0, hy + 0.16, hz + 0.66, 0.35));
+        headGroup!.add(this.mesh(this.cone(0.068, 0.34, 7), hornMat, 0, hy + 0.12, hz + 0.42, 0.22));
+        for (const sx of [-0.22, 0.22]) {
+          headGroup!.add(this.mesh(this.cone(0.06, 0.22, 6), mainMat, sx, hy + 0.28, hz + 0.08));
+        }
+        break;
+      }
+
+      case 'hippo': {
+        // Hippopotame : corps massif en tonneau, large museau carré, petites oreilles, pattes courtes
+        const { hy, hz, mainMat } = addQuadrupedBase(1.18, 0.96, 2.15, 0.52, 0.2, 0x6f6770, 0x8c7b82, 0.34, 1.02, 0.64, 0.52, 0.72, 0x453f47);
+        const wideSnout = this.mesh(this.box(0.58, 0.4, 0.46), this.mat(0x7c7079), 0, hy - 0.08, hz + 0.56);
+        headGroup!.add(wideSnout);
+        for (const sx of [-0.22, 0.22]) {
+          headGroup!.add(this.mesh(this.sph(0.065, 6), mainMat, sx, hy + 0.28, hz + 0.1));
+        }
+        break;
+      }
+
+      case 'arctic_fox': {
+        // Renard arctique : pelage blanc polaire, oreilles pointues, queue panache épaisse
+        const { hy, hz, mainMat } = addQuadrupedBase(0.36, 0.34, 0.92, 0.42, 0.052, 0xf2f7fa, 0xe1ebf0, 0.3, 0.66, 0.22, 0.2, 0.36);
+        for (const sx of [-0.085, 0.085]) {
+          headGroup!.add(this.mesh(this.cone(0.052, 0.15, 5), mainMat, sx, hy + 0.15, hz + 0.04));
+        }
+        const plume = this.mesh(this.sph(0.14, 8), mainMat, 0, -0.26, -0.22);
+        plume.scale.set(0.85, 0.85, 1.85);
+        tail!.add(plume);
+        break;
+      }
+
+      case 'giant_panda': {
+        // Panda géant : robe blanche, oreilles/yeux/épaules/membres noirs distinctifs
+        const { hy, hz } = addQuadrupedBase(0.86, 0.82, 1.56, 0.56, 0.15, 0xf2f4f5, 0xe8ecee, 0.36, 0.76, 0.44, 0.42, 0.46);
+        const blackMat = this.mat(0x181b1f, 0.85);
+        // Bande noire des épaules + oreilles rondes + taches oculaires + pattes noires
+        const shoulderBand = this.mesh(this.cyl(0.45, 0.45, 0.34, 10), blackMat, 0, 1.0, 0.32, Math.PI / 2);
+        shoulderBand.scale.set(1.0, 1.0, 0.95);
+        full.add(shoulderBand);
+        for (const leg of legs) {
+          leg.traverse((ch) => {
+            if (ch instanceof T.Mesh) ch.material = blackMat;
+          });
+        }
+        for (const sx of [-0.18, 0.18]) {
+          headGroup!.add(this.mesh(this.sph(0.095, 7), blackMat, sx, hy + 0.24, hz + 0.06));
+          headGroup!.add(this.mesh(this.sph(0.08, 7), blackMat, sx * 0.82, hy + 0.07, hz + 0.22));
+        }
+        break;
+      }
+
+      case 'kangaroo': {
+        // Kangourou roux : posture bipède inclinée, longues pattes arrière, queue balancier épaisse
+        locomotion = 'bird_walk';
+        const fur = this.mat(0xb86a3b);
+        const belly = this.mat(0xe6cfb5);
+        const torso = this.mesh(this.sph(0.42, 10), fur, 0, 0.92, -0.05, 0.32);
+        torso.scale.set(0.75, 1.32, 0.85);
+        full.add(torso);
+        const chest = this.mesh(this.sph(0.32, 8), belly, 0, 0.88, 0.16, 0.25);
+        chest.scale.set(0.65, 1.1, 0.65);
+        full.add(chest);
+        // Grandes pattes arrière + pieds allongés
+        for (const sx of [-0.22, 0.22]) {
+          const leg = this.createPivotLeg(sx, 0.72, -0.04, 0.085, 0.72, fur);
+          leg.add(this.mesh(this.box(0.12, 0.07, 0.44), fur, 0, -0.68, 0.16));
+          full.add(leg);
+          legs.push(leg);
+        }
+        // Petits bras avant repliés
+        for (const sx of [-0.24, 0.24]) {
+          full.add(this.mesh(this.cyl(0.045, 0.035, 0.36, 6), fur, sx, 1.12, 0.24, 0.85));
+        }
+        headGroup = new T.Group();
+        headGroup.position.set(0, 1.38, 0.12);
+        headGroup.add(this.mesh(this.cyl(0.09, 0.14, 0.36, 8), fur, 0, 0.16, 0.06, 0.2));
+        headGroup.add(this.mesh(this.sph(0.14, 8), fur, 0, 0.36, 0.14));
+        headGroup.add(this.mesh(this.box(0.12, 0.1, 0.22), belly, 0, 0.32, 0.28));
+        for (const sx of [-0.08, 0.08]) {
+          headGroup.add(this.mesh(this.cone(0.045, 0.26, 6), fur, sx, 0.54, 0.12, -0.1, 0, sx > 0 ? -0.2 : 0.2));
+          headGroup.add(this.mesh(this.sph(0.025, 5), eyeMat, sx * 1.15, 0.39, 0.22));
+        }
+        full.add(headGroup);
+        tail = new T.Group();
+        tail.position.set(0, 0.58, -0.28);
+        tail.add(this.mesh(this.cone(0.11, 1.22, 8), fur, 0, -0.24, -0.52, -1.15));
+        full.add(tail);
+        mid.add(this.mesh(this.box(0.55, 1.45, 0.9), fur, 0, 0.82, 0));
+        break;
+      }
+
+      case 'gorilla': {
+        // Gorille dos argenté : épaules larges, dos argenté, bras longs puissants, arcade marquée
+        const darkFur = this.mat(0x232528, 0.88);
+        const silverBack = this.mat(0xa8b0b8, 0.84);
+        const faceMat = this.mat(0x302e30, 0.72);
+        const torso = this.mesh(this.sph(0.52, 10), darkFur, 0, 0.96, 0.04, 0.45);
+        torso.scale.set(1.05, 1.18, 0.95);
+        full.add(torso);
+        const saddle = this.mesh(this.sph(0.44, 9), silverBack, 0, 1.02, -0.18, 0.45);
+        saddle.scale.set(0.92, 0.86, 0.65);
+        full.add(saddle);
+        // Bras longs porteurs (avant) + jambes courtes (arrière)
+        for (const sx of [-0.46, 0.46]) {
+          const arm = this.createPivotLeg(sx, 1.18, 0.34, 0.135, 1.16, darkFur);
+          full.add(arm);
+          legs.push(arm);
+        }
+        for (const sx of [-0.32, 0.32]) {
+          const leg = this.createPivotLeg(sx, 0.68, -0.34, 0.13, 0.68, darkFur);
+          full.add(leg);
+          legs.push(leg);
+        }
+        headGroup = new T.Group();
+        headGroup.position.set(0, 1.38, 0.36);
+        headGroup.add(this.mesh(this.sph(0.24, 9), darkFur, 0, 0.08, 0.04));
+        headGroup.add(this.mesh(this.box(0.26, 0.18, 0.2), faceMat, 0, 0.02, 0.18));
+        headGroup.add(this.mesh(this.box(0.28, 0.07, 0.14), darkFur, 0, 0.14, 0.18));
+        for (const sx of [-0.08, 0.08]) {
+          headGroup.add(this.mesh(this.sph(0.028, 6), eyeMat, sx, 0.08, 0.26));
+        }
+        full.add(headGroup);
+        mid.add(this.mesh(this.box(0.95, 1.35, 1.05), darkFur, 0, 0.82, 0));
+        break;
+      }
+
+      case 'hammerhead_shark': {
+        // Requin-marteau : tête céphalofoil en T, haute nageoire dorsale, nageoire caudale asymétrique
+        locomotion = 'swim';
+        const topMat = this.mat(0x4c5d6b, 0.32, 0.18);
+        const bellyMat = this.mat(0xdce4ea, 0.35);
+        full.add(this.mesh(this.cyl(0.18, 0.32, 2.25, 10), topMat, 0, 0, 0, Math.PI / 2));
+        full.add(this.mesh(this.cyl(0.15, 0.25, 1.85, 8), bellyMat, 0, -0.09, 0.04, Math.PI / 2));
+        // Tête en marteau (céphalofoil) + yeux aux extrémités
+        full.add(this.mesh(this.box(1.12, 0.14, 0.28), topMat, 0, -0.02, 1.12));
+        for (const sx of [-0.55, 0.55]) {
+          full.add(this.mesh(this.sph(0.045, 6), eyeMat, sx, -0.01, 1.15));
+        }
+        // Grande nageoire dorsale + nageoires pectorales
+        full.add(this.mesh(this.cone(0.16, 0.72, 5), topMat, 0, 0.42, 0.08, -0.35));
+        for (const sx of [-1, 1] as const) {
+          const wp = new T.Group();
+          wp.position.set(sx * 0.26, -0.08, 0.32);
+          const fin = this.mesh(this.cone(0.18, 0.74, 4), topMat, sx * 0.34, -0.04, -0.08, 0, 0, sx > 0 ? -1.35 : 1.35);
+          fin.scale.set(0.32, 1, 1);
+          wp.add(fin);
+          full.add(wp);
+          wings.push(wp);
+        }
+        tail = new T.Group();
+        tail.position.set(0, 0, -1.12);
+        tail.add(this.mesh(this.cone(0.14, 0.78, 5), topMat, 0, 0.22, -0.26, -0.92));
+        tail.add(this.mesh(this.cone(0.1, 0.42, 5), topMat, 0, -0.14, -0.2, 1.05));
+        full.add(tail);
+        mid.add(this.mesh(this.box(0.8, 0.55, 2.6), topMat, 0, 0, 0));
+        break;
+      }
+
+      case 'sea_turtle': {
+        // Tortue marine : carapace hydrodynamique vert olive, longues nageoires avant battantes
+        locomotion = 'swim';
+        const shellMat = this.mat(0x3c6946, 0.42, 0.12);
+        const rimMat = this.mat(0x7d8a58, 0.5);
+        const skinMat = this.mat(0x52754f, 0.48);
+        const dome = this.mesh(this.sph(0.58, 10), shellMat, 0, 0.06, 0);
+        dome.scale.set(0.95, 0.36, 1.22);
+        full.add(dome);
+        const rim = this.mesh(this.cyl(0.56, 0.58, 0.08, 10), rimMat, 0, -0.02, 0);
+        rim.scale.set(0.96, 1, 1.24);
+        full.add(rim);
+        headGroup = new T.Group();
+        headGroup.position.set(0, 0, 0.7);
+        headGroup.add(this.mesh(this.sph(0.14, 8), skinMat, 0, 0.02, 0.12));
+        headGroup.add(this.mesh(this.sph(0.028, 5), eyeMat, -0.09, 0.05, 0.2));
+        headGroup.add(this.mesh(this.sph(0.028, 5), eyeMat, 0.09, 0.05, 0.2));
+        full.add(headGroup);
+        for (const sx of [-1, 1] as const) {
+          const wp = new T.Group();
+          wp.position.set(sx * 0.45, -0.02, 0.28);
+          wp.add(this.mesh(this.box(0.72, 0.05, 0.24), skinMat, sx * 0.36, 0, -0.08, 0, sx > 0 ? -0.25 : 0.25));
+          full.add(wp);
+          wings.push(wp);
+          full.add(this.mesh(this.box(0.28, 0.04, 0.2), skinMat, sx * 0.34, -0.04, -0.58, 0, sx > 0 ? 0.35 : -0.35));
+        }
+        mid.add(this.mesh(this.box(1.4, 0.28, 1.35), shellMat, 0, 0, 0));
         break;
       }
     }

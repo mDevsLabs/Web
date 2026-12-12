@@ -184,14 +184,19 @@ export function ProjectsChatsDataGrid({
         key: "actions",
         name: "",
         renderCell: ({ row }: { row: ChatGridRow }) => (
-          <div className="flex items-center justify-end gap-1">
+          <div className="flex h-full items-center justify-end gap-0.5">
             <Button
-              className="h-7 w-7"
+              aria-label={
+                row.pinned
+                  ? `Désépingler ${row.title}`
+                  : `Épingler ${row.title}`
+              }
+              aria-pressed={row.pinned}
+              className="size-11"
               onClick={async () => {
                 await onSingleAction(row.id, { pinned: !row.pinned });
               }}
               size="icon"
-              title={row.pinned ? "Désépingler" : "Épingler"}
               variant="ghost"
             >
               {row.pinned ? (
@@ -201,14 +206,19 @@ export function ProjectsChatsDataGrid({
               )}
             </Button>
             <Button
-              className="h-7 w-7"
+              aria-label={
+                row.isArchived
+                  ? `Désarchiver ${row.title}`
+                  : `Archiver ${row.title}`
+              }
+              aria-pressed={row.isArchived}
+              className="size-11"
               onClick={async () => {
                 await onSingleAction(row.id, {
                   isArchived: !row.isArchived,
                 });
               }}
               size="icon"
-              title={row.isArchived ? "Désarchiver" : "Archiver"}
               variant="ghost"
             >
               {row.isArchived ? (
@@ -221,7 +231,7 @@ export function ProjectsChatsDataGrid({
               <DropdownMenuTrigger asChild>
                 <Button
                   aria-label={`Options de ${row.title}`}
-                  className="h-7 w-7"
+                  className="size-11"
                   size="icon"
                   variant="ghost"
                 >
@@ -268,7 +278,7 @@ export function ProjectsChatsDataGrid({
             </DropdownMenu>
           </div>
         ),
-        width: 140,
+        width: 156,
       },
     ],
     [mutateChats, onOpenBulkTagForChat, onSingleAction, projectMap]
@@ -319,6 +329,7 @@ export function ProjectsChatsDataGrid({
             getRowKey={(row: ChatGridRow) => row.id}
             onSelectedRowsChange={onSelectedChatIdsChange}
             renderers={CHAT_GRID_RENDERERS}
+            rowHeight={48}
             rows={chats}
             selectedRows={selectedChatIds}
             style={{ height: 500 }}

@@ -67,6 +67,59 @@ function localUrl(path: string, search: string): string {
   return `http://vibe.local${path}${search}`;
 }
 
+/**
+ * Lit le corps morceau par morceau et s'arrête DÈS le dépassement.
+ *
+ * `Content-Length` est une déclaration du client : absent en chunked, et
+ * falsifiable sinon. L'ancien code appelait `arrayBuffer()` / `formData()`
+ * d'abord et ne comparait la taille qu'ensuite — le corps entier était donc
+ * déjà matérialisé en mémoire quand la limite se déclenchait.
+ */
+async function readBoundedBody(
+  request: NextRequest,
+  maxBytes: number
+): Promise<{ ok: true; bytes: Uint8Array<ArrayBuffer> } | { ok: false }> {
+  const stream = request.body;
+  if (!stream) {
+    return { ok: true, bytes: new Uint8Array(0) };
+  }
+  const reader = stream.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) {
+        break;
+      }
+      if (!value || value.byteLength === 0) {
+        continue;
+      }
+      total += value.byteLength;
+      if (total > maxBytes) {
+        // Le reste n'est ni lu ni conservé.
+        await reader.cancel().catch(() => undefined);
+        return { ok: false };
+      }
+      chunks.push(value);
+    }
+  } finally {
+    try {
+      reader.releaseLock();
+    } catch {
+      // Lecteur déjà annulé ou relâché.
+    }
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return { ok: true, bytes };
+}
+
 async function handle(
   request: NextRequest,
   context: { params: Promise<{ path?: string[] }> }
@@ -132,36 +185,37 @@ async function handle(
 
   let body: BodyInit | undefined;
   if (method !== "GET" && method !== "HEAD") {
-    if (isMultipart) {
-      // `Content-Length` est contrôlé AVANT lecture : `formData()` ne borne
-      // rien et lirait un octet de trop si la déclaration mentait.
-      const declared = Number(request.headers.get("content-length") ?? "0");
-      if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
-        return NextResponse.json(
-          {
-            code: "payload_too_large",
-            error: "Le contenu envoyé est trop volumineux.",
-          },
-          { status: 413 }
-        );
-      }
-      const form = await request.formData();
-      body = form;
-      // FormData impose de NE PAS fixer Content-Type (frontière recalculée).
-      headers.delete("content-type");
-    } else {
-      const buffer = await request.arrayBuffer();
-      if (buffer.byteLength > MAX_BODY_BYTES) {
-        return NextResponse.json(
-          {
-            code: "payload_too_large",
-            error: "Le contenu envoyé est trop volumineux.",
-          },
-          { status: 413 }
-        );
-      }
-      if (buffer.byteLength > 0) {
-        body = buffer;
+    // Lecture bornée, y compris pour le multipart : `request.formData()`
+    // bufferise sans limite et ne rendrait la main qu'une fois tout lu.
+    const read = await readBoundedBody(request, MAX_BODY_BYTES);
+    if (!read.ok) {
+      return NextResponse.json(
+        {
+          code: "payload_too_large",
+          error: "Le contenu envoyé est trop volumineux.",
+        },
+        { status: 413 }
+      );
+    }
+    if (read.bytes.byteLength > 0) {
+      if (isMultipart) {
+        try {
+          body = await new Response(read.bytes, {
+            headers: { "content-type": contentType ?? "" },
+          }).formData();
+        } catch {
+          return NextResponse.json(
+            {
+              code: "invalid_request",
+              error: "Formulaire multipart invalide.",
+            },
+            { status: 400 }
+          );
+        }
+        // FormData impose de NE PAS fixer Content-Type (frontière recalculée).
+        headers.delete("content-type");
+      } else {
+        body = read.bytes;
         headers.set("Content-Type", contentType ?? "application/json");
       }
     }

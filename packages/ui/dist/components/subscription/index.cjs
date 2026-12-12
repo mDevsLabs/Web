@@ -27,17 +27,3 @@ __reExport(subscription_exports, require("./subscription-timeline.cjs"), module.
 __reExport(subscription_exports, require("./subscription-stats.cjs"), module.exports);
 __reExport(subscription_exports, require("./subscription-empty-state.cjs"), module.exports);
 __reExport(subscription_exports, require("./subscription-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./subscription-overview.cjs"),
-  ...require("./subscription-card.cjs"),
-  ...require("./subscription-list.cjs"),
-  ...require("./subscription-table.cjs"),
-  ...require("./subscription-form.cjs"),
-  ...require("./subscription-filters.cjs"),
-  ...require("./subscription-timeline.cjs"),
-  ...require("./subscription-stats.cjs"),
-  ...require("./subscription-empty-state.cjs"),
-  ...require("./subscription-settings.cjs")
-});

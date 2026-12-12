@@ -3,7 +3,8 @@ import { neon } from "@neondatabase/serverless";
 import { AwsClient } from "aws4fetch";
 import {
   SUPPORT_ATTACHMENT_LIMITS,
-  isAllowedSupportMime,
+  buildSupportDownloadUrl,
+  inspectSupportFile,
   isAdminUser,
 } from "@/app/actions/support-utils";
 import { authenticateSession } from "@/lib/session-auth";
@@ -210,7 +211,13 @@ function selectStorageNode(seed: string): StorageNode {
   return nodes[idx];
 }
 
-async function uploadWithFallback(primaryNode: StorageNode, filePath: string, body: ArrayBuffer, contentType: string) {
+async function uploadWithFallback(
+  primaryNode: StorageNode,
+  filePath: string,
+  body: ArrayBuffer,
+  contentType: string,
+  contentDisposition?: "attachment" | "inline"
+) {
   const all = getStorageNodes();
   const ordered = [primaryNode, ...all.filter((n) => n.id !== primaryNode.id)];
   let lastErr = "";
@@ -224,14 +231,18 @@ async function uploadWithFallback(primaryNode: StorageNode, filePath: string, bo
       });
       const payload = new Uint8Array(body);
       const url = `${node.endpoint}/${node.bucket}/${filePath}`;
+      const headers: Record<string, string> = {
+        "Content-Length": String(payload.byteLength),
+        "Content-Type": contentType || "application/octet-stream",
+      };
+      // Pas de `x-amz-acl` : l'objet reste privé (ACL par défaut du bucket).
+      if (contentDisposition) {
+        headers["Content-Disposition"] = contentDisposition;
+      }
       const signed = await client.sign(url, {
         method: "PUT",
         body: payload,
-        headers: {
-          "Content-Length": String(payload.byteLength),
-          "Content-Type": contentType || "application/octet-stream",
-          "x-amz-acl": "public-read",
-        },
+        headers,
       });
       const res = await fetch(signed.url, {
         method: "PUT",
@@ -251,6 +262,55 @@ async function uploadWithFallback(primaryNode: StorageNode, filePath: string, bo
   }
   return { success: false as const, error: lastErr, node: primaryNode, publicUrl: `${primaryNode.publicUrl}/${filePath}` };
 }
+
+// Nettoyage compensatoire : un objet déjà écrit ne doit jamais survivre à
+// l'échec de son rattachement en base.
+async function deleteUploadedObject(storedKey: string, fileUrl: string) {
+  const parsed = (() => {
+    if (storedKey.startsWith("node-")) {
+      const parts = storedKey.split(":");
+      if (parts.length >= 3) {
+        const nodeId = parseInt(parts[0].replace("node-", ""), 10);
+        const node = getStorageNodes().find((n) => n.id === nodeId);
+        if (node) return { node, rawKey: parts.slice(2).join(":") };
+      }
+    }
+    for (const node of getStorageNodes()) {
+      if (storedKey.startsWith(`${node.bucket}/`)) {
+        return { node, rawKey: storedKey.slice(node.bucket.length + 1) };
+      }
+      if (fileUrl.includes(`/${node.bucket}/`)) {
+        return { node, rawKey: storedKey };
+      }
+    }
+    return null;
+  })();
+  if (!parsed) return;
+  try {
+    const client = new AwsClient({
+      accessKeyId: parsed.node.accessKeyId,
+      secretAccessKey: parsed.node.secretAccessKey,
+      region: parsed.node.region,
+      service: "s3",
+    });
+    await client.fetch(
+      `${parsed.node.endpoint}/${parsed.node.bucket}/${parsed.rawKey}`,
+      { method: "DELETE" }
+    );
+  } catch (cleanupError) {
+    console.error("support upload cleanup failed", cleanupError);
+  }
+}
+
+const EXTENSION_BY_CONTENT_TYPE: Record<string, string> = {
+  "application/pdf": "pdf",
+  "image/gif": "gif",
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "text/markdown": "md",
+  "text/plain": "txt",
+};
 
 export async function POST(req: NextRequest) {
   try {
@@ -283,10 +343,19 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: `Fichier trop volumineux (max 8 Mo). Taille reçue : ${(file.size / 1024 / 1024).toFixed(2)} Mo` }, { status: 413 });
     }
 
-    // Validation MIME / extension (allowlist stricte, SVG/HTML refusés)
-    const mime = file.type || "";
-    if (!isAllowedSupportMime(mime, file.name)) {
-      return NextResponse.json({ success: false, error: `Type de fichier non autorisé (${mime || "inconnu"}). Autorisés : images, .txt, .md uniquement.` }, { status: 400 });
+    // Le `type` déclaré ne vaut rien : les octets magiques tranchent. HTML,
+    // SVG et scripts déguisés en image/PDF sont refusés avant tout dépôt.
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const inspection = inspectSupportFile({
+      bytes,
+      declaredType: file.type,
+      fileName: file.name,
+    });
+    if (!inspection.ok) {
+      return NextResponse.json(
+        { success: false, error: inspection.error },
+        { status: 415 }
+      );
     }
 
     const sql = getSql();
@@ -325,19 +394,54 @@ export async function POST(req: NextRequest) {
           throw e;
         }
       }
+    } else {
+      // Upload sans ticket : plafond cumulé (24 h) pour éviter l'accumulation
+      // illimitée d'objets dans `support/pending` sans rattachement.
+      try {
+        const pendingRows = await sql`
+          SELECT COUNT(*)::int AS cnt, COALESCE(SUM(file_size), 0)::bigint AS bytes
+          FROM support_ticket_attachments
+          WHERE ticket_id IS NULL
+            AND uploader_id = ${uploaderId}
+            AND created_at > NOW() - INTERVAL '24 hours'
+        `;
+        const pendingCount = Number(pendingRows[0]?.cnt || 0);
+        const pendingBytes = Number(pendingRows[0]?.bytes || 0);
+        if (
+          pendingCount >= SUPPORT_ATTACHMENT_LIMITS.MAX_PENDING_FILES_PER_USER ||
+          pendingBytes + file.size > SUPPORT_ATTACHMENT_LIMITS.MAX_PENDING_BYTES_PER_USER
+        ) {
+          return NextResponse.json(
+            {
+              success: false,
+              error: "Trop de fichiers en attente de rattachement. Rattachez-les à une conversation ou réessayez plus tard.",
+            },
+            { status: 429 }
+          );
+        }
+      } catch (e: any) {
+        if (!String(e?.message || "").includes("does not exist")) {
+          console.error("pending quota error", e);
+          throw e;
+        }
+      }
     }
 
-    // Nom fichier nettoyage + clé Z1
+    // Nom fichier nettoyage + clé Z1 (extension canonique issue du type détecté)
     const cleanOriginal = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 120) || "fichier";
-    const ext = (cleanOriginal.split(".").pop() || "").toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
+    const safeExt = EXTENSION_BY_CONTENT_TYPE[inspection.contentType] || "bin";
     const uuid = crypto.randomUUID();
-    const safeExt = ext.slice(0, 10);
     const keyFolder = ticketId ? `support/${ticketId}/${uploaderRole}` : `support/pending/${uploaderRole}`;
     const fileKey = `${keyFolder}/${uuid}.${safeExt}`;
-    const arrayBuffer = await file.arrayBuffer();
     const primaryNode = selectStorageNode(`${uploaderId}-${file.name}-${Date.now()}`);
 
-    const uploadRes = await uploadWithFallback(primaryNode, fileKey, arrayBuffer, mime || "application/octet-stream");
+    const uploadRes = await uploadWithFallback(
+      primaryNode,
+      fileKey,
+      bytes.buffer as ArrayBuffer,
+      inspection.contentType,
+      inspection.disposition
+    );
     if (!uploadRes.success) {
       console.error("Z1 upload failed", uploadRes.error);
       return NextResponse.json({ success: false, error: "Échec de l'upload vers le stockage. Réessayez plus tard." }, { status: 500 });
@@ -352,34 +456,37 @@ export async function POST(req: NextRequest) {
       if (ticketId) {
         inserted = await sql`
           INSERT INTO support_ticket_attachments (ticket_id, uploader_id, uploader_email, uploader_role, file_url, file_key, file_name, file_size, mime_type)
-          VALUES (${ticketId}::uuid, ${uploaderId}, ${uploaderEmail}, ${uploaderRole}, ${publicUrl}, ${storedKey}, ${cleanOriginal}, ${file.size}, ${mime || "application/octet-stream"})
+          VALUES (${ticketId}::uuid, ${uploaderId}, ${uploaderEmail}, ${uploaderRole}, ${publicUrl}, ${storedKey}, ${cleanOriginal}, ${file.size}, ${inspection.contentType})
           RETURNING id, ticket_id, file_url, file_key, file_name, file_size, mime_type, created_at
         `;
       } else {
         inserted = await sql`
           INSERT INTO support_ticket_attachments (ticket_id, uploader_id, uploader_email, uploader_role, file_url, file_key, file_name, file_size, mime_type)
-          VALUES (NULL, ${uploaderId}, ${uploaderEmail}, ${uploaderRole}, ${publicUrl}, ${storedKey}, ${cleanOriginal}, ${file.size}, ${mime || "application/octet-stream"})
+          VALUES (NULL, ${uploaderId}, ${uploaderEmail}, ${uploaderRole}, ${publicUrl}, ${storedKey}, ${cleanOriginal}, ${file.size}, ${inspection.contentType})
           RETURNING id, ticket_id, file_url, file_key, file_name, file_size, mime_type, created_at
         `;
       }
       const row = inserted[0];
+      const downloadUrl = buildSupportDownloadUrl(String(row.id));
       return NextResponse.json({
         success: true,
         attachment: {
           id: row.id,
           ticket_id: row.ticket_id,
-          file_url: row.file_url,
+          file_url: downloadUrl,
           file_key: row.file_key,
           file_name: row.file_name,
           file_size: row.file_size,
           mime_type: row.mime_type,
         },
-        url: publicUrl,
+        url: downloadUrl,
         fileKey: storedKey,
       });
     } catch (dbErr: any) {
-      // Rattachage impossible : le fichier ne doit pas rester orphelin en prétendant un succès
+      // Rattachage impossible : supprimer l'objet déjà écrit, sinon il reste
+      // un orphelin privé, invisible et facturé.
       console.error("DB insert attachment failed", dbErr);
+      await deleteUploadedObject(storedKey, publicUrl);
       return NextResponse.json(
         { success: false, error: "Upload stocké mais rattachement impossible. Réessayez ou contactez le support." },
         { status: 500 }

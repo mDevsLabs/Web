@@ -8,8 +8,99 @@
 
 import { streamSSE } from "npm:hono/streaming";
 import type { Hono } from "npm:hono@4";
-import { extractToken, getDb, verifyToken } from "./config.ts";
+import { jwtVerify, SignJWT } from "npm:jose";
+import {
+  extractToken,
+  getDb,
+  getJwtSecret,
+  initSQLite,
+  rateLimitShared,
+  sqlite,
+  verifyToken,
+} from "./config.ts";
 import { createRegisterMulti } from "./vibe-common.ts";
+
+// ─────────────────────────────────────────────
+// Jeton SSE éphémère
+// ─────────────────────────────────────────────
+//
+// `EventSource` ne peut pas envoyer d'en-tête `Authorization` : la version
+// précédente acceptait donc le JWT de session (7 jours) en query string, où il
+// finit dans les journaux d'accès, l'historique navigateur et l'en-tête
+// `Referer`. Le flux n'accepte plus que :
+//   • l'en-tête `Authorization` habituel, ou
+//   • un jeton SSE DÉDIÉ, 60 s, à usage unique, émis par
+//     `POST /v1/realtime/token` avec une session valide.
+const SSE_TOKEN_TTL_SECONDS = 60;
+const SSE_TOKEN_TYPE = "sse_stream";
+
+async function ensureSseTokenTable(): Promise<void> {
+  await initSQLite();
+  await sqlite.execute(
+    `CREATE TABLE IF NOT EXISTS sse_stream_tokens (
+       jti TEXT PRIMARY KEY,
+       expires_at INTEGER NOT NULL
+     )`
+  );
+}
+
+export async function issueSseStreamToken(
+  userId: string
+): Promise<string | null> {
+  // Un JWT de session permet d'émettre des jetons à volonté : borner par
+  // compte évite d'en faire une machine à créer des lignes SQLite.
+  const allowed = await rateLimitShared(`sse-token:${userId}`, 20, 60_000);
+  if (!allowed) return null;
+
+  await ensureSseTokenTable();
+  const jti = crypto.randomUUID();
+  const now = Date.now();
+  await sqlite.execute({
+    args: [jti, now + SSE_TOKEN_TTL_SECONDS * 1000],
+    sql: "INSERT INTO sse_stream_tokens (jti, expires_at) VALUES (?, ?)",
+  });
+  await sqlite.execute({
+    args: [now],
+    sql: "DELETE FROM sse_stream_tokens WHERE expires_at < ?",
+  });
+
+  return await new SignJWT({ typ: SSE_TOKEN_TYPE })
+    .setProtectedHeader({ alg: "HS256" })
+    .setSubject(userId)
+    .setJti(jti)
+    .setIssuedAt()
+    .setExpirationTime(`${SSE_TOKEN_TTL_SECONDS}s`)
+    .sign(getJwtSecret());
+}
+
+/**
+ * Consomme un jeton SSE. Le `DELETE … RETURNING` est atomique : deux flux
+ * concurrents présentant le même jeton ne peuvent pas le consommer deux fois.
+ */
+export async function consumeSseStreamToken(
+  token: string
+): Promise<string | null> {
+  try {
+    const { payload } = await jwtVerify(token, getJwtSecret(), {
+      algorithms: ["HS256"],
+    });
+    if (
+      payload.typ !== SSE_TOKEN_TYPE ||
+      typeof payload.sub !== "string" ||
+      typeof payload.jti !== "string"
+    ) {
+      return null;
+    }
+    await ensureSseTokenTable();
+    const removed = await sqlite.execute({
+      args: [payload.jti, Date.now()],
+      sql: "DELETE FROM sse_stream_tokens WHERE jti = ? AND expires_at > ? RETURNING jti",
+    });
+    return removed.rows && removed.rows.length > 0 ? payload.sub : null;
+  } catch {
+    return null;
+  }
+}
 
 const PURGE_INTERVAL_MS = 60_000;
 let lastPurgeAt = 0;
@@ -18,6 +109,21 @@ function computePollDelayMs(idleDurationMs: number): number {
   if (idleDurationMs < 30_000) return 1000;
   if (idleDurationMs < 120_000) return 5000;
   return 15_000;
+}
+
+/**
+ * Lit l'en-tête standard `Last-Event-ID`. Toute valeur absente, non numérique,
+ * nulle ou démesurée est ignorée : la connexion repart alors du curseur
+ * courant, jamais de zéro (ce qui rejouait les événements des 2 dernières
+ * minutes à chaque reconnexion).
+ */
+export function parseLastEventId(
+  value: string | null | undefined
+): number | null {
+  const raw = String(value ?? "").trim();
+  if (!/^\d{1,15}$/.test(raw)) return null;
+  const id = Number(raw);
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
 }
 
 /**
@@ -52,8 +158,12 @@ export async function pushRealtimeEvent(
 }
 
 // ─────────────────────────────────────────────
-// Limiteur de connexions simultanées par utilisateur (best-effort par isolate)
+// Limiteur de connexions simultanées par utilisateur
+// (Redis multi-instances avec TTL, repli mémoire si Redis est absent)
 // ─────────────────────────────────────────────
+// Un compteur uniquement local se contourne en répartissant les connexions
+// sur plusieurs isolates. Redis partage la limite, et le TTL (réarmé à chaque
+// heartbeat) purge les connexions mortes qu'aucun `finally` n'a libérées.
 const openConnections = new Map<string, number>();
 
 const MAX_CONNECTIONS_PER_USER = 2;
@@ -62,36 +172,207 @@ const HEARTBEAT_INTERVAL_MS = 15_000;
 const UNREAD_INTERVAL_MS = 30_000;
 const NOTIF_MIN_INTERVAL_MS = 2000;
 
+const LIVE_CONNECTIONS_KEY_PREFIX = "vibe:sse:conn:";
+const LIVE_CONNECTIONS_TTL_SECONDS = 360;
+const REDIS_CONNECT_TIMEOUT_MS = 1500;
+const REDIS_RETRY_COOLDOWN_MS = 30_000;
+
+type RealtimeRedisClient = {
+  decr: (key: string) => Promise<number>;
+  del: (key: string) => Promise<number>;
+  expire: (key: string, seconds: number) => Promise<unknown>;
+  incr: (key: string) => Promise<number>;
+  isReady?: boolean;
+};
+
+let realtimeRedisPromise: Promise<RealtimeRedisClient | null> | null = null;
+let realtimeRedisUrl: string | null = null;
+let realtimeRedisCooldownUntil = 0;
+
+function readBackendEnv(name: string): string | null {
+  const denoValue =
+    typeof (globalThis as any).Deno === "undefined"
+      ? null
+      : (globalThis as any).Deno.env?.get(name);
+  const nodeValue = typeof process === "undefined" ? null : process.env?.[name];
+  const value = String(denoValue || nodeValue || "").trim();
+  return value || null;
+}
+
+/**
+ * Client Redis partagé, créé à la première connexion SSE. Sans `REDIS_URL`,
+ * après un échec (refroidissement de 30 s) ou si le client n'est plus prêt,
+ * renvoie `null` : le limiteur retombe alors sur la mémoire locale.
+ */
+async function getRealtimeRedis(): Promise<RealtimeRedisClient | null> {
+  const url = readBackendEnv("REDIS_URL");
+  if (!url || Date.now() < realtimeRedisCooldownUntil) return null;
+
+  if (realtimeRedisPromise && realtimeRedisUrl === url) {
+    const existing = await realtimeRedisPromise;
+    if (existing && existing.isReady !== false) return existing;
+    realtimeRedisPromise = null;
+    return null;
+  }
+
+  realtimeRedisUrl = url;
+  realtimeRedisPromise = (async () => {
+    try {
+      const { createClient } = await import("npm:redis@6");
+      const client = createClient({
+        socket: {
+          connectTimeout: REDIS_CONNECT_TIMEOUT_MS,
+          reconnectStrategy: false,
+        },
+        url,
+      });
+      client.on?.("error", () => {});
+      await client.connect();
+      return client as RealtimeRedisClient;
+    } catch (err) {
+      realtimeRedisCooldownUntil = Date.now() + REDIS_RETRY_COOLDOWN_MS;
+      console.warn(
+        "[realtime] Redis indisponible, compteur de connexions local:",
+        err instanceof Error ? err.message : String(err)
+      );
+      return null;
+    }
+  })();
+
+  return await realtimeRedisPromise;
+}
+
+async function acquireConnectionSlot(
+  userKey: string
+): Promise<{ allowed: boolean; viaRedis: boolean }> {
+  const redis = await getRealtimeRedis();
+  if (redis) {
+    try {
+      const key = `${LIVE_CONNECTIONS_KEY_PREFIX}${userKey}`;
+      const next = await redis.incr(key);
+      await redis.expire(key, LIVE_CONNECTIONS_TTL_SECONDS);
+      if (next > MAX_CONNECTIONS_PER_USER) {
+        await redis.decr(key).catch(() => {});
+        return { allowed: false, viaRedis: true };
+      }
+      return { allowed: true, viaRedis: true };
+    } catch {
+      // Repli mémoire si Redis échoue ponctuellement.
+    }
+  }
+
+  const current = openConnections.get(userKey) || 0;
+  if (current >= MAX_CONNECTIONS_PER_USER) {
+    return { allowed: false, viaRedis: false };
+  }
+  openConnections.set(userKey, current + 1);
+  return { allowed: true, viaRedis: false };
+}
+
+/** Réarme le TTL : une connexion vivante garde son compteur, une morte expire. */
+async function refreshConnectionSlot(
+  userKey: string,
+  viaRedis: boolean
+): Promise<void> {
+  if (!viaRedis) return;
+  const redis = await getRealtimeRedis();
+  if (!redis) return;
+  try {
+    await redis.expire(
+      `${LIVE_CONNECTIONS_KEY_PREFIX}${userKey}`,
+      LIVE_CONNECTIONS_TTL_SECONDS
+    );
+  } catch {}
+}
+
+async function releaseConnectionSlot(
+  userKey: string,
+  viaRedis: boolean
+): Promise<void> {
+  if (viaRedis) {
+    const redis = await getRealtimeRedis();
+    if (redis) {
+      try {
+        const key = `${LIVE_CONNECTIONS_KEY_PREFIX}${userKey}`;
+        const next = await redis.decr(key);
+        if (next <= 0) await redis.del(key);
+        return;
+      } catch {
+        // Le TTL finira par nettoyer le compteur.
+      }
+    }
+  }
+  openConnections.set(
+    userKey,
+    Math.max(0, (openConnections.get(userKey) || 1) - 1)
+  );
+}
+
 export function registerRealtimeRoutes(app: Hono) {
   const registerMulti = createRegisterMulti(app);
   const handleStream = async (c: any) => {
-    const token = extractToken(c.req.raw) || c.req.query("token") || "";
-    if (!token) return c.json({ error: "Non authentifié." }, 401);
+    const headerToken = extractToken(c.req.raw);
+    const queryToken = c.req.query("token") || "";
 
     let userId: number;
-    try {
-      const payload = await verifyToken(token);
-      userId = Number(payload.sub || (payload as any).id);
-      if (!userId || Number.isNaN(userId)) throw new Error("no user");
-    } catch {
-      return c.json({ error: "Token invalide." }, 401);
+    if (queryToken) {
+      // En query, SEUL un jeton SSE éphémère est accepté. Un JWT de session
+      // classique est refusé : il ne doit jamais transiter par une URL.
+      const subject = await consumeSseStreamToken(queryToken);
+      userId = Number(subject);
+      if (!subject || !userId || Number.isNaN(userId)) {
+        return c.json({ error: "Jeton SSE invalide ou expiré." }, 401);
+      }
+    } else if (headerToken) {
+      try {
+        const payload = await verifyToken(headerToken);
+        userId = Number(payload.sub || (payload as any).id);
+        if (!userId || Number.isNaN(userId)) throw new Error("no user");
+      } catch {
+        return c.json({ error: "Token invalide." }, 401);
+      }
+    } else {
+      return c.json({ error: "Non authentifié." }, 401);
     }
 
     const key = String(userId);
-    const current = openConnections.get(key) || 0;
-    if (current >= MAX_CONNECTIONS_PER_USER) {
+    const slot = await acquireConnectionSlot(key);
+    if (!slot.allowed) {
       return c.json(
         { error: "Trop de connexions temps réel pour ce compte." },
         429
       );
     }
-    openConnections.set(key, current + 1);
 
     const sql = getDb();
 
+    // Une reconnexion doit reprendre À PARTIR de `Last-Event-ID`. Sans cet
+    // en-tête, le curseur part du plus grand id déjà émis : le client ne reçoit
+    // que les nouveaux événements au lieu de revoir les 2 dernières minutes.
+    const requestedLastEventId = parseLastEventId(
+      c.req.header("Last-Event-ID")
+    );
+    let initialEventId = requestedLastEventId ?? 0;
+    if (requestedLastEventId === null) {
+      try {
+        const cursorRows = await sql`
+          SELECT COALESCE(MAX(id), 0) AS max_id
+          FROM realtime_events
+          WHERE user_id = ${userId}
+        `;
+        initialEventId = Number(cursorRows[0]?.max_id ?? 0) || 0;
+      } catch (cursorErr) {
+        console.warn(
+          "[realtime] initial cursor error:",
+          (cursorErr as any)?.message
+        );
+        initialEventId = 0;
+      }
+    }
+
     const seenNotificationIds = new Set<string>();
     let notifCursor = new Date(Date.now() - 3000).toISOString();
-    let lastEventId = 0;
+    let lastEventId = initialEventId;
 
     return streamSSE(c, async (sse: any) => {
       let aborted = false;
@@ -236,19 +517,47 @@ export function registerRealtimeRoutes(app: Hono) {
             lastHeartbeatAt = now;
             try {
               await sse.writeSSE({ data: String(Date.now()), event: "ping" });
+              // Le heartbeat réarme aussi le TTL du compteur partagé : une
+              // connexion morte cesse de le rafraîchir et expire d'elle-même.
+              await refreshConnectionSlot(key, slot.viaRedis);
             } catch {
               break;
             }
           }
         }
       } finally {
-        openConnections.set(
-          key,
-          Math.max(0, (openConnections.get(key) || 1) - 1)
-        );
+        await releaseConnectionSlot(key, slot.viaRedis);
       }
     });
   };
+
+  // POST /v1/realtime/token — émet un jeton SSE éphémère (60 s, usage unique)
+  // pour un client `EventSource` authentifié par en-tête.
+  const handleSseToken = async (c: any) => {
+    const token = extractToken(c.req.raw);
+    if (!token) {
+      return c.json({ error: "Non authentifié." }, 401);
+    }
+    let userId = "";
+    try {
+      const payload = await verifyToken(token);
+      userId = String(payload.sub || (payload as any).id || "");
+    } catch {
+      return c.json({ error: "Token invalide." }, 401);
+    }
+    if (!userId) {
+      return c.json({ error: "Non authentifié." }, 401);
+    }
+    const sseToken = await issueSseStreamToken(userId);
+    if (!sseToken) {
+      return c.json({ error: "Trop de demandes de jeton SSE." }, 429);
+    }
+    return c.json({ expires_in: SSE_TOKEN_TTL_SECONDS, token: sseToken });
+  };
+
+  app.post("/v1/realtime/token", handleSseToken);
+  app.post("/api/vibe/realtime/token", handleSseToken);
+  app.post("/realtime/token", handleSseToken);
 
   registerMulti(
     "get",

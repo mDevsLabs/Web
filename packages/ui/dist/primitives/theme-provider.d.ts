@@ -6,4 +6,4 @@ export interface ThemeProviderProps extends HTMLAttributes<HTMLDivElement> {
     radius?: string;
     glass?: boolean;
 }
-export declare function ThemeProvider({ theme, accent, radius, glass, className, style, ...props }: ThemeProviderProps): import("react").JSX.Element;
+export declare const ThemeProvider: import("react").ForwardRefExoticComponent<ThemeProviderProps & import("react").RefAttributes<HTMLDivElement>>;

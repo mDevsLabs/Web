@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -28,7 +27,3 @@ var import_utils = require("../internal/utils.cjs");
 function ScrollArea({ label, maxHeight = "20rem", children, className, style, ...props }) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { ...props, role: "region", "aria-label": label, tabIndex: 0, className: (0, import_utils.cx)("md-scroll-area", className), style: { maxHeight, ...style }, children });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ScrollArea
-});

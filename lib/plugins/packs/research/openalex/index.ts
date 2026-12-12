@@ -179,10 +179,11 @@ const authorIdentifierSchema = z
 export const searchOpenAlexWorks = tool({
   description:
     "Recherche des travaux scientifiques indexés par OpenAlex avec auteurs, année, citations et accès ouvert.",
-  execute: async ({ fromYear, limit = 10, query, toYear }) => {
+  execute: async ({ fromYear, limit = 10, page = 1, query, toYear }) => {
     const url = new URL(`${OPENALEX}/works`);
     url.searchParams.set("search", query.trim());
     url.searchParams.set("per-page", String(limit));
+    url.searchParams.set("page", String(page));
     url.searchParams.set(
       "select",
       "id,title,doi,publication_year,cited_by_count,authorships,primary_location,open_access,type"
@@ -207,15 +208,21 @@ export const searchOpenAlexWorks = tool({
       return { error: "Réponse de recherche OpenAlex invalide." };
     }
 
+    const works = parsed.data.results.slice(0, limit).map(workView);
+    const total = parsed.data.meta?.count ?? null;
     return {
+      hasMore: total === null ? works.length >= limit : page * limit < total,
+      nextPage: page + 1,
+      page,
       source: sourceRef(url.href, "OpenAlex — recherche de travaux"),
-      totalMatches: parsed.data.meta?.count ?? null,
-      works: parsed.data.results.slice(0, limit).map(workView),
+      totalMatches: total,
+      works,
     };
   },
   inputSchema: z.object({
     fromYear: z.number().int().min(1800).max(2200).optional(),
     limit: z.number().int().min(1).max(25).default(10),
+    page: z.number().int().min(1).max(100).default(1),
     query: z.string().trim().min(2).max(200),
     toYear: z.number().int().min(1800).max(2200).optional(),
   }),
@@ -247,10 +254,11 @@ export const getOpenAlexWork = tool({
 export const searchOpenAlexAuthors = tool({
   description:
     "Recherche des auteurs et chercheurs dans OpenAlex par nom, avec institutions et nombre de publications.",
-  execute: async ({ limit = 10, query }) => {
+  execute: async ({ limit = 10, page = 1, query }) => {
     const url = new URL(`${OPENALEX}/authors`);
     url.searchParams.set("search", query.trim());
     url.searchParams.set("per-page", String(limit));
+    url.searchParams.set("page", String(page));
     url.searchParams.set(
       "select",
       "id,display_name,orcid,works_count,cited_by_count,last_known_institutions"
@@ -264,14 +272,20 @@ export const searchOpenAlexAuthors = tool({
       return { error: "Réponse de recherche d’auteurs OpenAlex invalide." };
     }
 
+    const authors = parsed.data.results.slice(0, limit).map(authorView);
+    const total = parsed.data.meta?.count ?? null;
     return {
-      authors: parsed.data.results.slice(0, limit).map(authorView),
+      authors,
+      hasMore: total === null ? authors.length >= limit : page * limit < total,
+      nextPage: page + 1,
+      page,
       source: sourceRef(url.href, "OpenAlex — recherche d’auteurs"),
-      totalMatches: parsed.data.meta?.count ?? null,
+      totalMatches: total,
     };
   },
   inputSchema: z.object({
     limit: z.number().int().min(1).max(25).default(10),
+    page: z.number().int().min(1).max(100).default(1),
     query: z.string().trim().min(2).max(200),
   }),
 });

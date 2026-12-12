@@ -28,20 +28,20 @@ function getAttachmentIcon(contentType?: string, name?: string) {
     n.endsWith(".csv") ||
     n.endsWith(".xlsx")
   ) {
-    return <FileSpreadsheetIcon className="size-6 text-green-500" />;
+    return <FileSpreadsheetIcon className="size-6 text-success" />;
   }
   if (ct.includes("video") || /\.(mp4|webm|mov)$/i.test(n)) {
-    return <VideoIcon className="size-6 text-purple-500" />;
+    return <VideoIcon className="size-6 text-info" />;
   }
   if (ct.includes("audio") || /\.(mp3|wav|ogg)$/i.test(n)) {
-    return <MusicIcon className="size-6 text-pink-500" />;
+    return <MusicIcon className="size-6 text-info" />;
   }
   if (
     ct.includes("zip") ||
     ct.includes("tar") ||
     /\.(zip|rar|7z|tar|gz)$/i.test(n)
   ) {
-    return <ArchiveIcon className="size-6 text-amber-500" />;
+    return <ArchiveIcon className="size-6 text-warning" />;
   }
   if (
     ct.includes("javascript") ||
@@ -49,7 +49,7 @@ function getAttachmentIcon(contentType?: string, name?: string) {
     ct.includes("json") ||
     /\.(ts|tsx|js|jsx|py|json|html|css|sql|sh)$/i.test(n)
   ) {
-    return <CodeIcon className="size-6 text-emerald-500" />;
+    return <CodeIcon className="size-6 text-success" />;
   }
   return <FileIcon className="size-6 text-muted-foreground" />;
 }

@@ -324,7 +324,7 @@ export default function ProjectDetailPage() {
               {project.customInstructions && (
                 <div className="mt-2 text-xs bg-muted/40 rounded-lg p-2.5 border border-border/60">
                   <span className="font-semibold text-foreground inline-flex items-center gap-1.5">
-                    <LightbulbIcon className="size-3 text-amber-500 shrink-0" />{" "}
+                    <LightbulbIcon className="size-3 shrink-0 text-warning" />{" "}
                     Instructions du dossier :{" "}
                   </span>
                   <span className="text-muted-foreground ml-1">
@@ -347,7 +347,7 @@ export default function ProjectDetailPage() {
                     className="bg-primary/10 text-primary border-primary/20 gap-1 font-normal"
                     variant="secondary"
                   >
-                    <SparklesIcon className="size-3 text-amber-500" />
+                    <SparklesIcon className="size-3 text-warning" />
                     Modèle IA :{" "}
                     {availableModels.find((m) => m.id === project.defaultModel)
                       ?.name || project.defaultModel}
@@ -574,7 +574,7 @@ export default function ProjectDetailPage() {
                 <div className="min-w-0">
                   <div className="font-medium text-sm truncate flex items-center gap-2">
                     {c.pinned && (
-                      <PinIcon className="size-3.5 text-amber-500 fill-amber-500 shrink-0" />
+                      <PinIcon className="size-3.5 shrink-0 fill-warning text-warning" />
                     )}
                     {c.title}
                   </div>

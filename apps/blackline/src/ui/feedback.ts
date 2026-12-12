@@ -1,7 +1,8 @@
 import { wallet } from '../../lib/game/shop-catalog.js';
-import { activeBoostBonus } from '../blackworld/blackworld-pass.ts';
+import { activeBoostBonus } from '../blackworld/blackworld-boosts.ts';
 import type { InteractionKind } from '../blackworld/buildings-data.ts';
-import type { HUDData } from '../game.ts';
+import type { HUDData, PerformanceStats } from '../game/contracts.ts';
+import { formatPerfSummary } from '../game/perf-telemetry.ts';
 import { keyLabel } from '../keybindings.ts';
 import { applyBlackWorldDifficulty,bindDifficultyPicker,difficultyPickerMarkup } from './difficulty-picker.ts';
 import { bindQualityPicker,qualityPickerMarkup } from './quality-picker.ts';
@@ -58,7 +59,7 @@ export function showPause(this:UI):void{
   const helpHtml=this.mobile
     ? '<span>JOYSTICK GAUCHE · BOUGER</span><span>SAUT / BAS · SAUTER, ACCROUPIR, GLISSER</span><span>GLISSER À DROITE · REGARDER</span><span>CARTE &amp; INTERAGIR · SUR L’ÉCRAN</span>'
     : `<span><kbd>${escape(moveKeys)} / ${escape(sprintKey)}</kbd> BOUGER / SPRINT</span><span><kbd>${escape(jumpKey)} / ${escape(crouchKeys)}</kbd> SAUTER / ACCROUPIR (GLISSER)</span><span><kbd>${escape(interactKey)}</kbd> INTERAGIR</span><span>${isBW?`<kbd>${escape(missionsKey)} / M</kbd> MISSIONS, QUÊTES &amp; CARTE`:`<kbd>${escape(reloadKey)} / ${escape(grenadeKey)}</kbd> RECHARGER / GRENADE`}</span>`;
-  layer.innerHTML=`<div class="pause-card"><div class="eyebrow"><span class="line"></span> ${isBW?'BLACKWORLD · BLACKOWL':'OPÉRATION SUSPENDUE'}</div><h2>PAUSE<span>.</span></h2><p>${isBW?'Votre progression dans Blackowl, vos missions et vos BW sont sauvegardés automatiquement.':'Le terrain vous attend. La reprise fonctionne aussi sans capture de souris.'}</p><button type="button" class="primary-button" id="resume">REPRENDRE ${icon('play')}</button><button type="button" class="secondary-button" id="pause-respawn">RÉAPPARAÎTRE (DÉBLOQUER)</button>${isBW?difficultyPickerMarkup(this.profile.blackworld?.difficulty,true):''}${qualityPickerMarkup(this.settings.quality,this.mobile,this.settings.renderResolution,this.settings.renderHeight??1080)}${isBW?`<button type="button" class="secondary-button" id="pause-missions">${this.mobile?'MISSIONS & CONTRATS':`MISSIONS & CONTRATS [${escape(missionsKey)}]`}</button><button type="button" class="secondary-button" id="pause-quests">QUÊTES &amp; RÉCOMPENSES</button><button type="button" class="secondary-button" id="pause-map">${this.mobile?'CARTE DE BLACKOWL':'CARTE DE BLACKOWL [M]'}</button>`:''}<button type="button" class="text-button" id="quit">${isBW?'RETOUR AU MENU BLACKWORLD':'QUITTER L’OPÉRATION'} ${icon('arrow')}</button><div class="pause-help">${helpHtml}</div></div>`;
+  layer.innerHTML=`<div class="pause-card"><div class="eyebrow"><span class="line"></span> ${isBW?'BLACKWORLD · BLACKOWL':'OPÉRATION SUSPENDUE'}</div><h2>PAUSE<span>.</span></h2><p>${isBW?'Votre progression dans Blackowl, vos missions et vos BW sont sauvegardés automatiquement.':'Le terrain vous attend. La reprise fonctionne aussi sans capture de souris.'}</p><button type="button" class="primary-button" id="resume">REPRENDRE ${icon('play')}</button><button type="button" class="secondary-button" id="pause-respawn">RÉAPPARAÎTRE (DÉBLOQUER)</button>${isBW?difficultyPickerMarkup(this.profile.blackworld?.difficulty,true):''}${qualityPickerMarkup(this.settings.quality,this.mobile,this.settings.renderResolution,this.settings.renderHeight??1080,this.settings.gtaoQuality??'half')}${isBW?`<button type="button" class="secondary-button" id="pause-missions">${this.mobile?'MISSIONS & CONTRATS':`MISSIONS & CONTRATS [${escape(missionsKey)}]`}</button><button type="button" class="secondary-button" id="pause-quests">QUÊTES &amp; RÉCOMPENSES</button><button type="button" class="secondary-button" id="pause-map">${this.mobile?'CARTE DE BLACKOWL':'CARTE DE BLACKOWL [M]'}</button>`:''}<button type="button" class="text-button" id="quit">${isBW?'RETOUR AU MENU BLACKWORLD':'QUITTER L’OPÉRATION'} ${icon('arrow')}</button><div class="pause-help">${helpHtml}</div></div>`;
   this.app.appendChild(layer);
   layer.querySelector<HTMLButtonElement>('#resume')!.onclick=()=>this.game?.resume();
   layer.querySelector<HTMLButtonElement>('#pause-respawn')?.addEventListener('click',()=>{
@@ -228,6 +229,7 @@ export function event(this:UI,type:string,data:Record<string,unknown>):void{
     if(Array.isArray(data.completedMissions))bw.completedMissions=data.completedMissions as string[];
     if(Array.isArray(data.completedSideMissions))bw.completedSideMissions=data.completedSideMissions as string[];
     if(data.missionGrades&&typeof data.missionGrades==='object')bw.missionGrades=data.missionGrades as Record<string,'bronze'|'silver'|'gold'>;
+    if(Array.isArray(data.claimedChapters))bw.claimedChapters=data.claimedChapters.filter((c):c is string=>typeof c==='string').slice(0,8);
     if(Number.isFinite(data.contractsCompleted))bw.contractsCompleted=Number(data.contractsCompleted);
     const bwGain=Math.max(0,Math.floor(Number(data.bw)||0));
     const xpGain=Math.max(0,Math.floor(Number(data.xp)||0));
@@ -237,6 +239,15 @@ export function event(this:UI,type:string,data:Record<string,unknown>):void{
     if(this.game)this.game.bwBalance=wallet(this.profile);
     this.banner(`MISSION RÉUSSIE · ${String(data.title)}${gradeLabel} (+${bwGain} BW · +${xpGain} XP)`,4600);
     if(typeof data.debrief==='string'&&data.debrief)this.notice(data.debrief);
+    if(data.chapter&&typeof data.chapter==='object'){
+      const chapter=data.chapter as Record<string,unknown>;
+      const number=Math.max(1,Math.floor(Number(chapter.chapterNumber)||0));
+      const chapterGrade=chapter.grade==='gold'?'OR':chapter.grade==='silver'?'ARGENT':'BRONZE';
+      const chapterBw=Math.max(0,Math.floor(Number(chapter.rewardBw)||0));
+      const chapterXp=Math.max(0,Math.floor(Number(chapter.rewardXp)||0));
+      this.banner(`CHAPITRE ${number} TERMINÉ · ${String(chapter.title)} · GRADE ${chapterGrade} (+${chapterBw} BW · +${chapterXp} XP)`,6500);
+      if(typeof chapter.debrief==='string'&&chapter.debrief)this.notice(String(chapter.debrief));
+    }
     bumpQuestsAndAchievements(this,'evenements_reussis',1);
     saveProfile(this.profile);
     return;
@@ -350,4 +361,4 @@ export function end(this:UI,result:MatchResult):void{
   this.app.querySelector<HTMLButtonElement>('#again')!.onclick=()=>{this.killRows=[];if(this.game)this.game.stamina=100;this.game?.start(this.config);};
   this.app.querySelector<HTMLButtonElement>('#result-menu')!.onclick=()=>this.game?.menu();
 }
-export function performance(this:UI,fps:number,resolution:string):void{this.fps=fps;this.resolution=resolution;const e=this.app.querySelector('#perf-label');if(e)e.textContent=this.settings.showFPS?`${fps} FPS / ${resolution}`:'';const r=this.app.querySelector('#render-resolution');if(r)r.textContent=resolution;}
+export function performance(this:UI,fps:number,resolution:string,stats?:PerformanceStats):void{this.fps=fps;this.resolution=resolution;this.perfStats=stats;const e=this.app.querySelector('#perf-label');if(e)e.textContent=this.settings.showFPS?formatPerfSummary(fps,resolution,stats):'';const r=this.app.querySelector('#render-resolution');if(r)r.textContent=resolution;}

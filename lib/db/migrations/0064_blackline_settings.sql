@@ -45,7 +45,9 @@ CREATE TABLE IF NOT EXISTS "BlacklineSettings" (
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'BlacklineSettings_settings_object_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'BlacklineSettings_settings_object_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'BlacklineSettings'))
   ) THEN
     ALTER TABLE "BlacklineSettings"
       ADD CONSTRAINT "BlacklineSettings_settings_object_check"

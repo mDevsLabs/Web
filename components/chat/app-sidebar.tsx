@@ -259,7 +259,7 @@ export function AppSidebar({
   const pathname = usePathname();
   const { setOpenMobile, toggleSidebar } = useSidebar();
 
-  const { isDesktop, openCoder } = useIsDesktopApp();
+  const { isDesktop, launchMaiCode, openCli } = useIsDesktopApp();
   type NavMenuKey = "plus";
   const [openMenu, setOpenMenu] = useState<NavMenuKey | null>(null);
 
@@ -353,10 +353,24 @@ export function AppSidebar({
         return;
       }
 
+      if (path === "/coder#cli") {
+        if (!isDesktop) {
+          toast.error(
+            "mAI CLI nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder."
+          );
+          return;
+        }
+        void openCli().then((result) => {
+          if (!result.success)
+            toast.error(result.error || "Impossible de lancer mAI CLI");
+        });
+        return;
+      }
+
       if (path === "/coder") {
         if (!isDesktop) {
           toast.error(
-            "mAI Coder nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder.",
+            "mAI Code nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder.",
             {
               action: {
                 label: "Télécharger",
@@ -371,10 +385,10 @@ export function AppSidebar({
           );
           return;
         }
-        // Coder : redirection vers son espace, avec déclenchement de la fenêtre native si disponible
-        void openCoder().then((result) => {
+        // mAI Code : redirection vers son espace, avec déclenchement de la fenêtre native si disponible
+        void launchMaiCode().then((result) => {
           if (!result.success)
-            toast.error(result.error || "Impossible de lancer Coder");
+            toast.error(result.error || "Impossible de lancer mAI Code");
         });
         router.push("/coder");
         return;
@@ -387,7 +401,15 @@ export function AppSidebar({
       resetChat();
       router.push("/");
     },
-    [handleNavClick, isDesktop, isUserLoggedIn, openCoder, resetChat, router]
+    [
+      handleNavClick,
+      isDesktop,
+      isUserLoggedIn,
+      launchMaiCode,
+      openCli,
+      resetChat,
+      router,
+    ]
   );
 
   const handleNewChat = useCallback(() => {
@@ -477,7 +499,7 @@ export function AppSidebar({
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button
-                    className="group-data-[collapsible=icon]:hidden flex items-center gap-1.5 cursor-pointer text-left focus:outline-hidden"
+                    className="group-data-[collapsible=icon]:hidden flex items-center gap-1.5 cursor-pointer rounded-md text-left"
                     title="Choisir l'application mAI"
                     type="button"
                   >
@@ -510,11 +532,11 @@ export function AppSidebar({
                   de recherche disparaît donc avec le reste de l'en-tête. */}
               <div className="group-data-[collapsible=icon]:hidden flex items-center">
                 <Button
-                  aria-label="Rechercher"
+                  aria-label="Rechercher dans mon compte"
                   className="text-sidebar-foreground/60 transition-colors duration-150 hover:text-sidebar-foreground"
                   onClick={handleOpenSearch}
                   size="icon-sm"
-                  title="Rechercher dans tout le compte"
+                  title="Rechercher dans mon compte"
                   variant="ghost"
                 >
                   <SearchIcon />
@@ -600,13 +622,13 @@ export function AppSidebar({
                   </SidebarMenuButton>
                 </SidebarMenuItem>
 
-                {/* 4. Search : mAI Search (moteur de recherche You.com & résumé IA) */}
+                {/* 4. Recherche web : mAI Search (moteur de recherche You.com & résumé IA) */}
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
                     className="h-8 rounded-lg text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
                     isActive={isSearchActive}
-                    tooltip="Search"
+                    tooltip="Recherche web (mAI Search)"
                   >
                     <Link
                       data-onboarding="nav-search"
@@ -614,7 +636,7 @@ export function AppSidebar({
                       onClick={handleNavClick}
                     >
                       <SearchIcon className="size-4" />
-                      <span>Search</span>
+                      <span>Recherche web</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

@@ -8,6 +8,7 @@
 // plateau tournant holographique, rotation au glisser, zoom à la molette.
 
 import * as T from 'three';
+import { disposeModel } from '../render/primitives.ts';
 import { createWeapon } from '../render/weapons.ts';
 import type { SkinId } from '../skin-catalog.ts';
 import { weaponById } from '../types.ts';
@@ -16,6 +17,12 @@ import {
   type ArsenalViewer,
   registerArsenalViewer,
 } from './weapon-viewer.ts';
+
+/**
+ * Visionneuse 3D isolée sur un contexte WebGL dédié uniquement tant que la page Arsenal est
+ * affichée : plafonne le DPR à 1,5 et désactive l'anticrénelage sur mobile pour contenir la VRAM,
+ * tout en libérant les modèles remplacés via `disposeModel` et en réutilisant un cache local borné.
+ */
 
 interface ActiveViewer extends ArsenalViewer {
   update(weaponId: string, skinId: SkinId): void;
@@ -76,13 +83,13 @@ export function mountArsenalViewer(ui: UI): void {
     renderer = new T.WebGLRenderer({
       canvas,
       alpha: true,
-      antialias: true,
+      antialias: !ui.mobile,
       powerPreference: 'high-performance'
     });
     renderer.outputColorSpace = T.SRGBColorSpace;
     renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height, false);
   } catch (e) {
     console.warn('WebGL not available for arsenal 3D viewer', e);
@@ -159,21 +166,48 @@ export function mountArsenalViewer(ui: UI): void {
 
   let targetFitDist = 1.6;
   let currentDist = 1.6;
+  const modelCache = new Map<string, { mesh: T.Group; size: T.Vector3 }>();
 
   function loadWeaponModel(id: string, skin: SkinId) {
     while (pivot.children.length > 0) {
-      pivot.remove(pivot.children[0]);
+      const old = pivot.children[0] as T.Group;
+      pivot.remove(old);
+      let cached = false;
+      for (const entry of modelCache.values()) {
+        if (entry.mesh === old) {
+          cached = true;
+          break;
+        }
+      }
+      if (!cached) disposeModel(old);
     }
 
-    const spec = weaponById(id);
-    const mesh = createWeapon(spec, false, skin);
+    const cacheKey = `${id}:${skin}`;
+    let entry = modelCache.get(cacheKey);
+    if (!entry) {
+      if (modelCache.size >= 4) {
+        const oldestKey = modelCache.keys().next().value;
+        if (oldestKey !== undefined) {
+          const oldest = modelCache.get(oldestKey);
+          if (oldest) disposeModel(oldest.mesh);
+          modelCache.delete(oldestKey);
+        }
+      }
+      const spec = weaponById(id);
+      const mesh = createWeapon(spec, false, skin);
+      const box = new T.Box3().setFromObject(mesh);
+      const center = box.getCenter(new T.Vector3());
+      const size = box.getSize(new T.Vector3());
+      mesh.position.set(-center.x, -center.y, -center.z);
+      entry = { mesh, size };
+      modelCache.set(cacheKey, entry);
+    } else {
+      // Déplace en fin de Map (ordre LRU simple)
+      modelCache.delete(cacheKey);
+      modelCache.set(cacheKey, entry);
+    }
 
-    // Compute bounding box and center the model
-    const box = new T.Box3().setFromObject(mesh);
-    const center = box.getCenter(new T.Vector3());
-    const size = box.getSize(new T.Vector3());
-
-    mesh.position.set(-center.x, -center.y, -center.z);
+    const { mesh, size } = entry;
     pivot.add(mesh);
 
     // Position turntable beneath weapon
@@ -345,6 +379,17 @@ export function mountArsenalViewer(ui: UI): void {
       while (pivot.children.length > 0) {
         pivot.remove(pivot.children[0]);
       }
+      for (const entry of modelCache.values()) {
+        disposeModel(entry.mesh);
+      }
+      modelCache.clear();
+      baseGroup.traverse((o) => {
+        if (!(o instanceof T.Mesh)) return;
+        o.geometry.dispose();
+        const m = o.material;
+        if (Array.isArray(m)) m.forEach((x) => x.dispose());
+        else m.dispose();
+      });
       scene.clear();
 
       try {

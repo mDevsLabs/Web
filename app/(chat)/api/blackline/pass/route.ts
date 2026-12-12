@@ -44,9 +44,22 @@ export async function POST(request: Request) {
   try {
     const result = await claimBlackworldPassTier(
       session.userId,
-      parsed.data.tier
+      parsed.data.tier,
+      new Date()
     );
     if (!result.ok) {
+      // Solde insuffisant : 402 (paiement requis), pas un 400 générique —
+      // le client doit pouvoir afficher « BW insuffisants » sans deviner.
+      if (result.code === "insufficient_funds") {
+        return errorResponse("quota_exceeded", {
+          details: { balanceBw: result.balanceBw },
+          message: result.message,
+          status: 402,
+        });
+      }
+      if (result.code === "not_found") {
+        return errorResponse("not_found", { message: result.message });
+      }
       return errorResponse("invalid_request", { message: result.message });
     }
     return Response.json(result, {

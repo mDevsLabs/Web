@@ -7,6 +7,7 @@ import {
   ExternalLinkIcon,
   MonitorIcon,
   PlayIcon,
+  TerminalIcon,
 } from "@mdevs/icons";
 import Image from "next/image";
 import Link from "next/link";
@@ -31,11 +32,12 @@ function CoderGateSkeleton() {
 const GITHUB_RELEASES_URL = "https://github.com/mDevsLabs/Web/releases";
 
 export function CoderExperienceView() {
-  const { isDesktop, isChecking, openCoder } = useIsDesktopApp();
+  const { isDesktop, isChecking, launchMaiCode, openCli } = useIsDesktopApp();
   const [detectedOs, setDetectedOs] = useState<
     "win" | "mac" | "linux" | "mobile"
   >("win");
   const [isLaunching, setIsLaunching] = useState(false);
+  const [isLaunchingCli, setIsLaunchingCli] = useState(false);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -60,26 +62,48 @@ export function CoderExperienceView() {
     return <CoderDesktopRequired />;
   }
 
-  const handleLaunchCoder = async () => {
+  const handleLaunchCode = async () => {
     setIsLaunching(true);
     try {
-      const result = await openCoder();
+      const result = await launchMaiCode();
       if (result.success) {
-        toast.success("mAI Coder est ouvert dans sa fenêtre dédiée !", {
+        toast.success("mAI Code est ouvert dans sa fenêtre dédiée !", {
           description:
-            "Basculez sur la fenêtre de Coder pour travailler sur votre projet.",
+            "Votre session mAI (OTP/2FA) et votre quota hebdomadaire ont été transmis automatiquement.",
         });
       } else {
-        toast.error("Impossible de lancer mAI Coder", {
+        toast.error("Impossible de lancer mAI Code", {
           description:
             result.error ??
-            "Vérifiez que les dépendances de bureau sont bien installées.",
+            "Vérifiez que les paquets embarqués de mAI Code sont présents.",
         });
       }
     } catch {
-      toast.error("Erreur lors du lancement de mAI Coder");
+      toast.error("Erreur lors du lancement de mAI Code");
     } finally {
       setIsLaunching(false);
+    }
+  };
+
+  const handleLaunchCli = async () => {
+    setIsLaunchingCli(true);
+    try {
+      const result = await openCli();
+      if (result.success) {
+        toast.success("mAI CLI est ouvert dans son terminal !", {
+          description:
+            "Le binaire embarqué `mai` démarre avec votre session mAI et la commande `/update`.",
+        });
+      } else {
+        toast.error("Impossible d'ouvrir mAI CLI", {
+          description:
+            result.error ?? "Vérifiez que le binaire `mai` est bien préparé.",
+        });
+      }
+    } catch {
+      toast.error("Erreur lors de l'ouverture de mAI CLI");
+    } finally {
+      setIsLaunchingCli(false);
     }
   };
 
@@ -91,7 +115,7 @@ export function CoderExperienceView() {
         <div className="flex flex-col md:flex-row items-center gap-8 relative z-10">
           <div className="size-24 sm:size-28 shrink-0 rounded-2xl p-2 bg-background border border-border/80 shadow-md flex items-center justify-center">
             <Image
-              alt="mAI Coder Logo"
+              alt="Logo mAI Code"
               className="size-full rounded-xl object-contain"
               height={112}
               priority
@@ -102,12 +126,14 @@ export function CoderExperienceView() {
 
           <div className="flex-1 text-center md:text-left space-y-3">
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-              mAI Coder
+              mAI Code &amp; mAI CLI
             </h1>
             <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-2xl">
-              Un atelier de développement sur votre ordinateur combinant un
-              agent IA autonome, l’éditeur Monaco, des terminaux natifs et une
-              gestion Git intégrée pour construire et tester vos projets.
+              Nouvel atelier de développement complet (v0.9.7) sous interface et
+              terminal dédiés : agent de code autonome, fournisseur mAI unique,
+              connexion obligatoire par compte mAI (OTP/2FA), quota hebdomadaire
+              partagé et mise à jour intégrée (
+              <code className="font-mono text-foreground">/update</code>).
             </p>
           </div>
         </div>
@@ -126,29 +152,41 @@ export function CoderExperienceView() {
                     Environnement de bureau détecté
                   </div>
                   <div className="text-xs text-muted-foreground">
-                    Coder est inclus avec mAI Desktop et s’ouvre dans son
-                    application dédiée, avec ses propres réglages.
+                    mAI Code et mAI CLI sont embarqués dans mAI Desktop et
+                    réutilisent directement votre session active.
                   </div>
                 </div>
               </div>
-              <Button
-                className="w-full sm:w-auto gap-2 font-semibold shadow-md"
-                disabled={isLaunching}
-                onClick={handleLaunchCoder}
-                size="lg"
-              >
-                {isLaunching ? (
-                  <>
-                    <div className="size-4 animate-spin rounded-full border-2 border-background border-t-transparent" />
-                    Lancement en cours...
-                  </>
-                ) : (
-                  <>
-                    <PlayIcon className="size-4 fill-current" />
-                    Ouvrir mAI Coder
-                  </>
-                )}
-              </Button>
+              <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
+                <Button
+                  className="gap-2 font-semibold shadow-md"
+                  disabled={isLaunching}
+                  onClick={handleLaunchCode}
+                  size="lg"
+                >
+                  {isLaunching ? (
+                    <>
+                      <div className="size-4 animate-spin rounded-full border-2 border-background border-t-transparent" />
+                      Ouverture...
+                    </>
+                  ) : (
+                    <>
+                      <PlayIcon className="size-4 fill-current" />
+                      Ouvrir mAI Code
+                    </>
+                  )}
+                </Button>
+                <Button
+                  className="gap-2 font-semibold"
+                  disabled={isLaunchingCli}
+                  onClick={handleLaunchCli}
+                  size="lg"
+                  variant="outline"
+                >
+                  <TerminalIcon className="size-4" />
+                  {isLaunchingCli ? "Ouverture..." : "Ouvrir mAI CLI"}
+                </Button>
+              </div>
             </div>
           ) : (
             /* Mode Web & Mobile : Invitation au téléchargement */
@@ -158,7 +196,7 @@ export function CoderExperienceView() {
                   <AlertCircleIcon className="size-5 shrink-0 text-warning mt-0.5" />
                   <div className="text-xs sm:text-sm">
                     <span className="font-semibold">
-                      mAI Coder requiert un ordinateur de bureau.
+                      mAI Code requiert un ordinateur de bureau.
                     </span>{" "}
                     En raison des besoins en accès terminal natif et compilation
                     de code, l'application est disponible exclusivement sur

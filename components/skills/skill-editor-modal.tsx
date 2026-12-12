@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  CheckIcon,
+  CopyIcon,
   CpuIcon,
   HistoryIcon,
   PlayIcon,
@@ -10,10 +12,13 @@ import {
   ZapIcon,
 } from "@mdevs/icons";
 import type React from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { AGENT_COLORS } from "@/components/agents/agent-presets";
+import { AgentIcon } from "@/components/agents/agent-icon";
+import { AGENT_COLORS, AGENT_ICONS } from "@/components/agents/agent-presets";
 import { ColorPicker } from "@/components/common/color-picker";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
@@ -24,7 +29,19 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  extractSkillTemplateVars,
+  findSingleBraceSkillVars,
+  substituteSkillParams,
+} from "@/lib/ai/skill-params";
 import type { Skill } from "@/lib/db/schema";
 import { cn } from "@/lib/utils";
 import type { SkillParameter } from "./starter-templates";
@@ -38,8 +55,8 @@ export function SkillEditorModal({
   onFormNameChange,
   formColor,
   onFormColorChange,
-  formIcon: _formIcon,
-  onFormIconChange: _onFormIconChange,
+  formIcon,
+  onFormIconChange,
   formDescription,
   onFormDescriptionChange,
   formInstructions,
@@ -89,27 +106,117 @@ export function SkillEditorModal({
   onSaveSkill: (e: React.FormEvent) => void;
   onOpenVersionHistory: () => void;
 }) {
+  const activeIcon = formIcon || "sparkles";
+  const [testValues, setTestValues] = useState<Record<string, string>>({});
+  const [previewPrompt, setPreviewPrompt] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) {
+      setPreviewPrompt(null);
+      setTestValues({});
+    }
+  }, [open]);
+
+  const detectedVars = useMemo(
+    () => extractSkillTemplateVars(formInstructions),
+    [formInstructions]
+  );
+
+  const legacyBraceVars = useMemo(
+    () => findSingleBraceSkillVars(formInstructions),
+    [formInstructions]
+  );
+
+  const undeclaredVars = useMemo(() => {
+    const declared = new Set(
+      formParameters.map((param) => param.name.trim()).filter(Boolean)
+    );
+    return detectedVars.filter((name) => !declared.has(name));
+  }, [detectedVars, formParameters]);
+
+  const testableVars = useMemo(() => {
+    const seen = new Set<string>();
+    const vars: Array<{ defaultValue?: string; name: string }> = [];
+    for (const param of formParameters) {
+      const name = param.name.trim();
+      if (name && !seen.has(name)) {
+        seen.add(name);
+        vars.push({ defaultValue: param.defaultValue, name });
+      }
+    }
+    for (const name of detectedVars) {
+      if (!seen.has(name)) {
+        seen.add(name);
+        vars.push({ name });
+      }
+    }
+    return vars;
+  }, [detectedVars, formParameters]);
+
+  const handleConvertLegacyBraces = () => {
+    const updated = formInstructions.replace(
+      /(?<!\{)\{\s*([a-zA-Z0-9_-]+)\s*\}(?!\})/g,
+      "{{$1}}"
+    );
+    onFormInstructionsChange(updated);
+    toast.success("Variables converties au format {{param}}.");
+  };
+
+  const handleAddDetectedVar = (varName: string) => {
+    onFormParametersChange((prev) => {
+      if (prev.some((param) => param.name.trim() === varName)) {
+        return prev;
+      }
+      return [
+        ...prev,
+        {
+          defaultValue: "",
+          description: "",
+          name: varName,
+          required: true,
+          type: "string",
+        },
+      ];
+    });
+  };
+
+  const handleRunPreview = () => {
+    const resolved: Record<string, string> = {};
+    for (const item of testableVars) {
+      const candidate = testValues[item.name] ?? item.defaultValue ?? "";
+      resolved[item.name] =
+        candidate.trim().length > 0 ? candidate : `[exemple:${item.name}]`;
+    }
+    setPreviewPrompt(substituteSkillParams(formInstructions, resolved));
+  };
+
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle>
-            {editingSkill ? "Modifier le Skill" : "Créer un nouveau Skill"}
-          </DialogTitle>
-          <DialogDescription>
-            Configurez le comportement, le prompt et les outils accessibles pour
-            cette compétence.
-          </DialogDescription>
+        <DialogHeader className="pr-10">
+          <div className="flex items-center gap-3">
+            <AgentIcon color={formColor} icon={activeIcon} size={20} />
+            <div className="min-w-0">
+              <DialogTitle>
+                {editingSkill ? "Modifier le Skill" : "Créer un nouveau Skill"}
+              </DialogTitle>
+              <DialogDescription>
+                Configurez l&apos;identité, le prompt avec variables{" "}
+                {"{{param}}"} et les outils accessibles.
+              </DialogDescription>
+            </div>
+          </div>
         </DialogHeader>
 
         <form className="flex flex-col gap-4 py-2" onSubmit={onSaveSkill}>
           {/* Nom & Couleur */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="sm:col-span-2 space-y-1.5">
-              <Label className="text-xs font-semibold">
+              <Label className="text-xs font-semibold" htmlFor="skill-name">
                 Nom de la compétence *
               </Label>
               <Input
+                id="skill-name"
                 onChange={(e) => onFormNameChange(e.target.value)}
                 placeholder="Ex: Spécialiste SEO & Rédaction"
                 required
@@ -128,10 +235,48 @@ export function SkillEditorModal({
             </div>
           </div>
 
+          {/* Sélecteur d'icône */}
+          {onFormIconChange && (
+            <div className="space-y-1.5">
+              <Label className="text-xs font-semibold">
+                Icône de la compétence
+              </Label>
+              <div className="flex flex-wrap gap-1.5 rounded-xl border border-border/60 bg-muted/20 p-2">
+                {AGENT_ICONS.map((preset) => {
+                  const selected = activeIcon === preset.id;
+                  return (
+                    <button
+                      aria-label={preset.label}
+                      aria-pressed={selected}
+                      className={cn(
+                        "flex size-8 items-center justify-center rounded-lg border transition-colors cursor-pointer",
+                        selected
+                          ? "border-foreground bg-foreground text-background shadow-xs"
+                          : "border-transparent bg-background/70 text-muted-foreground hover:bg-muted hover:text-foreground"
+                      )}
+                      key={preset.id}
+                      onClick={() => onFormIconChange(preset.id)}
+                      title={preset.label}
+                      type="button"
+                    >
+                      <AgentIcon icon={preset.id} size={15} variant="plain" />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {/* Description */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold">Description courte</Label>
+            <Label
+              className="text-xs font-semibold"
+              htmlFor="skill-description"
+            >
+              Description courte
+            </Label>
             <Input
+              id="skill-description"
               onChange={(e) => onFormDescriptionChange(e.target.value)}
               placeholder="Rôle ou cas d'usage résumé..."
               value={formDescription}
@@ -139,69 +284,156 @@ export function SkillEditorModal({
           </div>
 
           {/* Instructions Système */}
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <Label className="text-xs font-semibold">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Label
+                className="text-xs font-semibold"
+                htmlFor="skill-instructions"
+              >
                 Instructions système (Prompt du Skill) *
               </Label>
               <span className="text-[11px] text-muted-foreground">
-                Variables autorisées : {"{sujet}"}, {"{langue}"}, etc.
+                Syntaxe des variables :{" "}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-[10px]">
+                  {"{{sujet}}"}
+                </code>
+                ,{" "}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-[10px]">
+                  {"{{langue}}"}
+                </code>
               </span>
             </div>
             <Textarea
               className="min-h-[140px] font-mono text-xs leading-relaxed"
-              onChange={(e) => onFormInstructionsChange(e.target.value)}
-              placeholder="Tu es un expert en... Tes réponses doivent toujours respecter..."
+              id="skill-instructions"
+              onChange={(e) => {
+                onFormInstructionsChange(e.target.value);
+                setPreviewPrompt(null);
+              }}
+              placeholder="Tu es un expert en {{sujet}}. Réponds toujours en {{langue}}..."
               required
               value={formInstructions}
             />
+
+            {legacyBraceVars.length > 0 && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-warning/40 bg-warning/10 px-3 py-2 text-[11px] text-foreground">
+                <span>
+                  Accolades simples détectées (
+                  {legacyBraceVars.map((v) => `{${v}}`).join(", ")}) : utilisez{" "}
+                  <code className="font-mono">{"{{nom}}"}</code> pour
+                  qu&apos;elles soient injectées.
+                </span>
+                <Button
+                  className="h-6 px-2 text-[11px]"
+                  onClick={handleConvertLegacyBraces}
+                  size="sm"
+                  type="button"
+                  variant="outline"
+                >
+                  Convertir en {"{{...}}"}
+                </Button>
+              </div>
+            )}
+
+            {undeclaredVars.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-border/50 bg-muted/25 px-3 py-2">
+                <span className="text-[11px] text-muted-foreground">
+                  Variables détectées non déclarées :
+                </span>
+                {undeclaredVars.map((varName) => (
+                  <button
+                    className="chip py-0.5 text-[11px]"
+                    key={varName}
+                    onClick={() => handleAddDetectedVar(varName)}
+                    type="button"
+                  >
+                    <PlusIcon className="size-3" />
+                    {`{{${varName}}}`}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          {/* Tester le Skill avec variables dynamiques */}
-          <div className="space-y-3 rounded-xl border border-primary/20 bg-primary/[0.02] p-3.5">
-            <div className="flex items-center justify-between">
+          {/* Tester le Skill (prévisualisation non destructive) */}
+          <div className="space-y-3 rounded-xl border border-border/60 bg-muted/20 p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <Label className="text-xs font-semibold flex items-center gap-1.5">
-                <ZapIcon className="size-3.5 text-amber-500" />
-                Tester le Skill (variables dynamiques)
+                <ZapIcon className="size-3.5 text-warning" />
+                Prévisualiser le prompt rendu
               </Label>
-              <span className="text-[10px] text-muted-foreground">
-                Variables: {"{sujet}"}, {"{langue}"}
-              </span>
-            </div>
-            <div className="flex gap-2">
-              <Input
-                className="h-8 text-xs bg-background"
-                onChange={(e) =>
-                  onFormInstructionsChange(
-                    formInstructions.replace(/{testVar}/g, e.target.value)
-                  )
-                }
-                placeholder="Valeur de test pour {testVar}..."
-                value={"test"}
-              />
               <Button
-                className="h-8 text-xs gap-1.5"
-                onClick={() => {
-                  const preview = formInstructions
-                    .replace(/{sujet}/g, "Intelligence Artificielle")
-                    .replace(/{langue}/g, "Français")
-                    .replace(/{testVar}/g, "test");
-                  toast.info(
-                    `Prévisualisation du prompt :\n${preview.slice(0, 300)}`
-                  );
-                }}
+                className="h-7 text-xs gap-1.5"
+                disabled={!formInstructions.trim()}
+                onClick={handleRunPreview}
+                size="sm"
                 type="button"
                 variant="outline"
               >
-                <PlayIcon className="size-3.5" />
-                Tester
+                <PlayIcon className="size-3" />
+                Tester le rendu
               </Button>
             </div>
-            <p className="text-[11px] text-muted-foreground leading-relaxed">
-              Utilisez des variables entre accolades dans vos instructions. Le
-              bouton "Tester" simule le rendu du prompt avec des valeurs par
-              défaut pour vérifier le comportement.
-            </p>
+
+            {testableVars.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {testableVars.map((item) => (
+                  <div className="space-y-1" key={item.name}>
+                    <Label
+                      className="text-[11px] text-muted-foreground font-mono"
+                      htmlFor={`skill-test-${item.name}`}
+                    >
+                      {`{{${item.name}}}`}
+                    </Label>
+                    <Input
+                      className="h-8 text-xs bg-background"
+                      id={`skill-test-${item.name}`}
+                      onChange={(e) =>
+                        setTestValues((prev) => ({
+                          ...prev,
+                          [item.name]: e.target.value,
+                        }))
+                      }
+                      placeholder={
+                        item.defaultValue || `Valeur test pour ${item.name}...`
+                      }
+                      value={testValues[item.name] ?? ""}
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-[11px] text-muted-foreground leading-relaxed">
+                Ajoutez des variables{" "}
+                <code className="font-mono">{"{{sujet}}"}</code> dans vos
+                instructions ou des paramètres typés ci-dessous pour simuler
+                l&apos;injection avant enregistrement.
+              </p>
+            )}
+
+            {previewPrompt !== null && (
+              <div className="space-y-1.5 rounded-lg border border-border/60 bg-background p-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    Rendu simulé (vos instructions ne sont pas modifiées)
+                  </span>
+                  <button
+                    className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
+                    onClick={async () => {
+                      await navigator.clipboard.writeText(previewPrompt);
+                      toast.success("Rendu copié");
+                    }}
+                    type="button"
+                  >
+                    <CopyIcon className="size-3" />
+                    Copier
+                  </button>
+                </div>
+                <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-foreground">
+                  {previewPrompt}
+                </pre>
+              </div>
+            )}
           </div>
 
           {/* Outils autorisés */}
@@ -213,40 +445,47 @@ export function SkillEditorModal({
               {AVAILABLE_TOOLS.map((tool) => {
                 const isChecked = formTools.includes(tool.id);
                 const Icon = tool.icon;
+                const checkboxId = `skill-tool-${tool.id}`;
                 return (
-                  <label
+                  <div
                     className={cn(
-                      "flex items-center gap-2.5 p-2.5 rounded-xl border transition-colors cursor-pointer",
+                      "flex items-center gap-2.5 p-2.5 rounded-xl border transition-colors",
                       isChecked
-                        ? "border-primary/40 bg-primary/5 text-foreground"
-                        : "border-border/50 hover:bg-muted/30 text-muted-foreground"
+                        ? "border-foreground/30 bg-muted/50 text-foreground"
+                        : "border-border/50 hover:bg-muted/25 text-muted-foreground"
                     )}
                     key={tool.id}
                   >
-                    <input
+                    <Checkbox
                       checked={isChecked}
-                      className="rounded border-border text-primary focus:ring-primary size-4"
-                      onChange={(e) => {
-                        if (e.target.checked) {
-                          onFormToolsChange([...formTools, tool.id]);
+                      id={checkboxId}
+                      onCheckedChange={(checked) => {
+                        if (checked === true) {
+                          if (!formTools.includes(tool.id)) {
+                            onFormToolsChange([...formTools, tool.id]);
+                          }
                         } else {
                           onFormToolsChange(
                             formTools.filter((id) => id !== tool.id)
                           );
                         }
                       }}
-                      type="checkbox"
                     />
-                    <Icon className="size-4 text-primary shrink-0" />
-                    <div className="min-w-0">
-                      <span className="font-semibold text-xs block text-foreground">
-                        {tool.label}
-                      </span>
-                      <span className="text-[11px] text-muted-foreground truncate block">
-                        {tool.description}
-                      </span>
-                    </div>
-                  </label>
+                    <Label
+                      className="flex flex-1 items-center gap-2.5 min-w-0 cursor-pointer font-normal"
+                      htmlFor={checkboxId}
+                    >
+                      <Icon className="size-4 text-foreground shrink-0" />
+                      <div className="min-w-0">
+                        <span className="font-semibold text-xs block text-foreground">
+                          {tool.label}
+                        </span>
+                        <span className="text-[11px] text-muted-foreground truncate block">
+                          {tool.description}
+                        </span>
+                      </div>
+                    </Label>
+                  </div>
                 );
               })}
             </div>
@@ -254,15 +493,15 @@ export function SkillEditorModal({
 
           {/* MCP Whitelist — visible si outil mcp coché */}
           {formTools.includes("mcp") && (
-            <div className="space-y-3 p-3.5 rounded-xl border border-purple-500/20 bg-purple-500/[0.04]">
+            <div className="space-y-3 p-3.5 rounded-xl border border-border/70 bg-muted/25">
               <Label className="text-xs font-semibold flex items-center gap-1.5">
-                <CpuIcon className="size-3.5 text-purple-600" /> Serveurs MCP
+                <CpuIcon className="size-3.5 text-foreground" /> Serveurs MCP
                 autorisés pour ce Skill (whitelist)
               </Label>
               <p className="text-[11px] text-muted-foreground">
                 Cochez les serveurs que ce Skill pourra utiliser. Si aucun
-                coché, le Skill n'aura accès à aucun MCP. Déroulez pour filtrer
-                les outils per-serveur.
+                coché, le Skill n&apos;aura accès à aucun MCP. Déroulez pour
+                filtrer les outils par serveur.
               </p>
               {mcpServers.length === 0 ? (
                 <p className="text-xs text-muted-foreground">
@@ -277,22 +516,23 @@ export function SkillEditorModal({
                     const allowedTools = tools.filter(
                       (t) => overrides[t.name]?.enabled !== false
                     );
+                    const mcpId = `skill-mcp-srv-${srv.id}`;
                     return (
                       <div
                         className={cn(
-                          "rounded-xl border p-2.5",
+                          "rounded-xl border p-2.5 transition-colors",
                           isChecked
-                            ? "border-purple-500/40 bg-purple-500/5"
-                            : "border-border/40"
+                            ? "border-foreground/30 bg-background/80"
+                            : "border-border/50 bg-background/40"
                         )}
                         key={srv.id}
                       >
-                        <label className="flex items-center gap-2 cursor-pointer">
-                          <input
+                        <div className="flex items-center gap-2">
+                          <Checkbox
                             checked={isChecked}
-                            className="size-4 accent-purple-600"
-                            onChange={(e) => {
-                              if (e.target.checked) {
+                            id={mcpId}
+                            onCheckedChange={(checked) => {
+                              if (checked === true) {
                                 onFormMcpServerIdsChange((prev) => [
                                   ...prev,
                                   srv.id,
@@ -306,17 +546,19 @@ export function SkillEditorModal({
                                 onFormMcpToolFilterChange(nf);
                               }
                             }}
-                            type="checkbox"
                           />
-                          <span className="text-xs font-semibold">
-                            {srv.name}
-                          </span>
-                          <span className="text-[10px] text-muted-foreground">
-                            ({allowedTools.length} outils actifs)
-                          </span>
-                        </label>
+                          <Label
+                            className="flex items-center gap-2 cursor-pointer text-xs font-semibold"
+                            htmlFor={mcpId}
+                          >
+                            <span>{srv.name}</span>
+                            <span className="text-[10px] font-normal text-muted-foreground">
+                              ({allowedTools.length} outils actifs)
+                            </span>
+                          </Label>
+                        </div>
                         {isChecked && allowedTools.length > 0 && (
-                          <div className="mt-2 ml-6 flex flex-wrap gap-1.5">
+                          <div className="mt-2 ml-6 flex flex-wrap items-center gap-1.5">
                             {allowedTools.map((t: any) => {
                               const selected =
                                 !formMcpToolFilter[srv.id] ||
@@ -324,49 +566,43 @@ export function SkillEditorModal({
                                   t.name
                                 );
                               return (
-                                <label
-                                  className={cn(
-                                    "inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] border cursor-pointer",
-                                    selected
-                                      ? "bg-purple-600 text-white border-purple-600"
-                                      : "bg-muted text-muted-foreground border-border/40"
-                                  )}
+                                <button
+                                  aria-pressed={selected}
+                                  className="chip py-0.5 text-[11px]"
+                                  data-active={selected ? "true" : undefined}
                                   key={t.name}
-                                >
-                                  <input
-                                    checked={selected}
-                                    className="hidden"
-                                    onChange={(e) => {
-                                      const cur =
-                                        formMcpToolFilter[srv.id] ?? null;
-                                      let next: string[] | null;
-                                      if (cur === null) {
-                                        next = allowedTools
-                                          .map((x: any) => x.name)
-                                          .filter((n: string) => n !== t.name);
-                                      } else {
-                                        next = e.target.checked
-                                          ? [...cur, t.name]
-                                          : cur.filter((n) => n !== t.name);
-                                        if (
-                                          next.length === allowedTools.length
-                                        ) {
-                                          next = null as any;
-                                        }
+                                  onClick={() => {
+                                    const cur =
+                                      formMcpToolFilter[srv.id] ?? null;
+                                    let next: string[] | null;
+                                    if (cur === null) {
+                                      next = allowedTools
+                                        .map((x: any) => x.name)
+                                        .filter((n: string) => n !== t.name);
+                                    } else {
+                                      next = selected
+                                        ? cur.filter((n) => n !== t.name)
+                                        : [...cur, t.name];
+                                      if (next.length === allowedTools.length) {
+                                        next = null;
                                       }
-                                      onFormMcpToolFilterChange({
-                                        ...formMcpToolFilter,
-                                        [srv.id]: next as any,
-                                      });
-                                    }}
-                                    type="checkbox"
-                                  />
+                                    }
+                                    onFormMcpToolFilterChange({
+                                      ...formMcpToolFilter,
+                                      [srv.id]: next,
+                                    });
+                                  }}
+                                  type="button"
+                                >
+                                  {selected && (
+                                    <CheckIcon className="size-3 shrink-0" />
+                                  )}
                                   {t.name}
-                                </label>
+                                </button>
                               );
                             })}
                             <button
-                              className="text-[11px] underline text-muted-foreground"
+                              className="text-[11px] underline text-muted-foreground hover:text-foreground cursor-pointer ml-1"
                               onClick={() => {
                                 const nf = { ...formMcpToolFilter };
                                 delete nf[srv.id];
@@ -377,7 +613,7 @@ export function SkillEditorModal({
                               Tous
                             </button>
                             <button
-                              className="text-[11px] underline text-muted-foreground"
+                              className="text-[11px] underline text-muted-foreground hover:text-foreground cursor-pointer"
                               onClick={() =>
                                 onFormMcpToolFilterChange({
                                   ...formMcpToolFilter,
@@ -430,22 +666,26 @@ export function SkillEditorModal({
                 </div>
                 <div className="col-span-2 space-y-1">
                   <Label className="text-[11px]">Type</Label>
-                  <select
-                    className="h-8 w-full rounded-md border bg-background px-2 text-xs"
-                    onChange={(e) =>
+                  <Select
+                    onValueChange={(value) =>
                       onFormParametersChange((prev) =>
                         prev.map((x, i) =>
-                          i === idx ? { ...x, type: e.target.value } : x
+                          i === idx ? { ...x, type: value } : x
                         )
                       )
                     }
                     value={p.type || "string"}
                   >
-                    <option value="string">string</option>
-                    <option value="number">number</option>
-                    <option value="boolean">boolean</option>
-                    <option value="enum">enum</option>
-                  </select>
+                    <SelectTrigger className="h-8 w-full text-xs" size="sm">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent position="popper">
+                      <SelectItem value="string">string</SelectItem>
+                      <SelectItem value="number">number</SelectItem>
+                      <SelectItem value="boolean">boolean</SelectItem>
+                      <SelectItem value="enum">enum</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
                 <div className="col-span-3 space-y-1">
                   <Label className="text-[11px]">Valeur défaut</Label>
@@ -463,19 +703,23 @@ export function SkillEditorModal({
                   />
                 </div>
                 <div className="col-span-2 flex items-center gap-1.5 pt-6">
-                  <input
+                  <Checkbox
                     checked={!!p.required}
-                    className="size-4 accent-primary"
-                    onChange={(e) =>
+                    id={`skill-param-req-${idx}`}
+                    onCheckedChange={(checked) =>
                       onFormParametersChange((prev) =>
                         prev.map((x, i) =>
-                          i === idx ? { ...x, required: e.target.checked } : x
+                          i === idx ? { ...x, required: checked === true } : x
                         )
                       )
                     }
-                    type="checkbox"
                   />
-                  <span className="text-xs">Requis</span>
+                  <Label
+                    className="text-xs font-normal cursor-pointer"
+                    htmlFor={`skill-param-req-${idx}`}
+                  >
+                    Requis
+                  </Label>
                 </div>
                 <div className="col-span-2 flex gap-1">
                   <Button

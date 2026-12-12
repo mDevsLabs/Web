@@ -25,6 +25,79 @@ export type MissionDifficulty = 'standard' | 'veteran' | 'elite';
 export type MissionGrade = 'bronze' | 'silver' | 'gold';
 export type BonusObjectiveKind = 'no_civilian_harm' | 'fast_clear' | 'precision_headshot';
 
+/** Chapitre narratif regroupant trois opérations de campagne. */
+export interface CampaignChapter {
+  id: string;
+  number: number;
+  title: string;
+  briefing: string;
+  debrief: string;
+  missionIds: readonly string[];
+  rewardBw: number;
+  rewardXp: number;
+}
+
+/**
+ * Saison 1 de la campagne : quatre chapitres de trois opérations.
+ * Les identifiants des missions `camp-*` restent inchangés pour préserver
+ * les sauvegardes existantes ; seuls leur chapitre et leur opération changent.
+ */
+export const CAMPAIGN_CHAPTERS: readonly CampaignChapter[] = [
+  {
+    id: 'chapter-1',
+    number: 1,
+    title: 'PREMIERS CONTACTS',
+    briefing:
+      'Owl vous met à l’épreuve : sécurisez les contacts du quartier, identifiez les intermédiaires et gagnez la confiance du réseau local.',
+    debrief:
+      'Vos premiers contacts tiennent. Owl sait désormais qu’il peut compter sur vous pour les opérations sensibles.',
+    missionIds: ['camp-1-owl', 'camp-2-sylva', 'camp-3-givremur'],
+    rewardBw: 250,
+    rewardXp: 400,
+  },
+  {
+    id: 'chapter-2',
+    number: 2,
+    title: 'ESCALADE',
+    briefing:
+      'Le réseau se défend. Frappez les relais logistiques avant que la contre-offensive ne verrouille les quartiers Est et industriels.',
+    debrief:
+      'L’escalade tourne à votre avantage : les relais adverses tombent et vos alliés reprennent l’initiative.',
+    missionIds: ['camp-4-apex', 'camp-5-port', 'camp-6-braise'],
+    rewardBw: 400,
+    rewardXp: 650,
+  },
+  {
+    id: 'chapter-3',
+    number: 3,
+    title: 'LE RÉSEAU FANTÔME',
+    briefing:
+      'Des signaux fantômes traversent Blackowl. Remontez la piste des agents dormants et coupez leurs communications avant l’aube.',
+    debrief:
+      'Le réseau fantôme est aveugle. Vous tenez désormais une carte complète de ses cellules dormantes.',
+    missionIds: ['camp-7-escort', 'camp-8-clues', 'camp-9-nexus'],
+    rewardBw: 600,
+    rewardXp: 900,
+  },
+  {
+    id: 'chapter-4',
+    number: 4,
+    title: 'SOUVERAINETÉ',
+    briefing:
+      'Dernière ligne droite : protégez les caches de la ville, brisez le blocus et faites tomber le centre de commandement adverse.',
+    debrief:
+      'Blackowl reprend son souffle. La saison 1 s’achève sur une ville libre — et sur un nom que personne n’oubliera.',
+    missionIds: ['camp-10-final', 'camp-11-caches', 'camp-12-blackout'],
+    rewardBw: 900,
+    rewardXp: 1400,
+  },
+];
+
+/** Chapitre contenant une mission donnée (ou `null` hors campagne). */
+export function campaignChapterOf(missionId: string): CampaignChapter | null {
+  return CAMPAIGN_CHAPTERS.find((chapter) => chapter.missionIds.includes(missionId)) ?? null;
+}
+
 export type ObjectiveKind =
   | 'reach_location'
   | 'hold_zone'
@@ -69,7 +142,10 @@ export interface MissionStepSpec {
 export interface MissionDefinition {
   id: string;
   kind: MissionKind;
+  /** Chapitre de campagne (1..4) ; absent sur les missions secondaires et contrats. */
   chapter?: number;
+  /** Opération au sein du chapitre (1..3). */
+  operation?: number;
   difficulty: MissionDifficulty;
   title: string;
   briefing: string;
@@ -102,6 +178,9 @@ export interface MissionHudSnapshot {
   id: string;
   kind: MissionKind;
   chapter?: number;
+  chapterTitle: string | null;
+  operation: number | null;
+  chapterOperations: number | null;
   difficulty: MissionDifficulty;
   title: string;
   stepLabel: string;
@@ -120,6 +199,17 @@ export interface MissionHudSnapshot {
   district: DistrictId;
 }
 
+export interface ChapterCompletion {
+  chapterId: string;
+  chapterNumber: number;
+  title: string;
+  debrief: string;
+  grade: MissionGrade;
+  /** Prime de chapitre effectivement versée (0 si déjà réclamée). */
+  rewardBw: number;
+  rewardXp: number;
+}
+
 export interface MissionEventOutcome {
   kind: 'step_advanced' | 'completed' | 'failed';
   /** Cause d'un échec : délai écoulé, joueur repéré pendant une étape furtive, ou VIP perdu. */
@@ -130,6 +220,8 @@ export interface MissionEventOutcome {
   bonusMet?: boolean;
   totalBw?: number;
   totalXp?: number;
+  /** Présent uniquement lorsque la dernière opération vient de clôturer un chapitre. */
+  chapter?: ChapterCompletion;
 }
 
 const INTERACTIVE_OBJECTIVE_KINDS = new Set<ObjectiveKind>([
@@ -176,7 +268,7 @@ export function buildCampaignMissions(city: BlackowlCityData): MissionDefinition
   const braiseForge = buildingPos(city, 'braise-forge-1', DISTRICTS.braise.fastTravel);
   const braisePlaza = plazaPos(city, 'plaza-braise', DISTRICTS.braise.fastTravel);
 
-  return [
+  const missions: MissionDefinition[] = [
     {
       id: 'camp-1-owl',
       kind: 'campaign',
@@ -661,6 +753,15 @@ export function buildCampaignMissions(city: BlackowlCityData): MissionDefinition
       rewardRep: 50,
     },
   ];
+  return missions.map((mission) => {
+    const chapter = campaignChapterOf(mission.id);
+    if (!chapter) return mission;
+    return {
+      ...mission,
+      chapter: chapter.number,
+      operation: chapter.missionIds.indexOf(mission.id) + 1,
+    };
+  });
 }
 
 /** Construit 6 missions secondaires narratives (1 par quartier) valorisant les décors de Blackowl. */
@@ -1067,6 +1168,7 @@ export class MissionManager {
   readonly sideMissions: MissionDefinition[];
   completedCampaignIds = new Set<string>();
   completedSideIds = new Set<string>();
+  claimedChapters = new Set<string>();
   missionGrades: Record<string, MissionGrade> = {};
   contractsCompleted = 0;
   active: ActiveMissionState | null = null;
@@ -1086,10 +1188,14 @@ export class MissionManager {
     savedContractsCompleted = 0,
     district: DistrictId = 'owl',
     savedSideCompleted?: string[],
-    savedGrades?: Record<string, MissionGrade>
+    savedGrades?: Record<string, MissionGrade>,
+    savedClaimedChapters?: string[]
   ): void {
     this.completedCampaignIds = new Set(savedCompleted ?? []);
     this.completedSideIds = new Set(savedSideCompleted ?? []);
+    this.claimedChapters = new Set(
+      (savedClaimedChapters ?? []).filter((id) => CAMPAIGN_CHAPTERS.some((chapter) => chapter.id === id))
+    );
     this.missionGrades = { ...(savedGrades ?? {}) };
     this.contractsCompleted = Math.max(0, savedContractsCompleted);
     this.contractSeed = 1 + this.contractsCompleted;
@@ -1103,6 +1209,54 @@ export class MissionManager {
 
   nextCampaignMission(): MissionDefinition | null {
     return this.campaign.find((m) => !this.completedCampaignIds.has(m.id)) ?? null;
+  }
+
+  chapterFor(missionId: string): CampaignChapter | null {
+    return campaignChapterOf(missionId);
+  }
+
+  /** Déverrouillage strictement séquentiel : chaque opération exige les précédentes. */
+  isCampaignMissionUnlocked(missionId: string): boolean {
+    const index = this.campaign.findIndex((mission) => mission.id === missionId);
+    if (index < 0) return false;
+    for (let i = 0; i < index; i++) {
+      if (!this.completedCampaignIds.has(this.campaign[i].id)) return false;
+    }
+    return true;
+  }
+
+  chapterMissions(chapterId: string): MissionDefinition[] {
+    const chapter = CAMPAIGN_CHAPTERS.find((entry) => entry.id === chapterId);
+    if (!chapter) return [];
+    return chapter.missionIds
+      .map((id) => this.campaign.find((mission) => mission.id === id))
+      .filter((mission): mission is MissionDefinition => !!mission);
+  }
+
+  chapterProgress(chapterId: string): number {
+    return this.chapterMissions(chapterId).filter((mission) => this.completedCampaignIds.has(mission.id)).length;
+  }
+
+  chapterCompleted(chapterId: string): boolean {
+    const missions = this.chapterMissions(chapterId);
+    return missions.length > 0 && missions.every((mission) => this.completedCampaignIds.has(mission.id));
+  }
+
+  /** Grade agrégé : or seulement si les trois opérations sont en or, etc. */
+  chapterGrade(chapterId: string): MissionGrade | null {
+    if (!this.chapterCompleted(chapterId)) return null;
+    const grades = this.chapterMissions(chapterId).map((mission) => this.missionGrades[mission.id]);
+    if (grades.every((grade) => grade === 'gold')) return 'gold';
+    if (grades.every((grade) => grade === 'gold' || grade === 'silver')) return 'silver';
+    return 'bronze';
+  }
+
+  chapterRewardBwOf(chapter: CampaignChapter): number {
+    return scaleReward(chapter.rewardBw, this.difficulty);
+  }
+
+  chapterRewardXpOf(chapter: CampaignChapter): number {
+    return scaleReward(chapter.rewardXp, this.difficulty, 10);
   }
 
   refreshContracts(district: DistrictId): void {
@@ -1165,6 +1319,7 @@ export class MissionManager {
   selectCampaignMission(missionId: string): MissionDefinition | null {
     const found = this.campaign.find((m) => m.id === missionId);
     if (!found) return null;
+    if (!this.completedCampaignIds.has(found.id) && !this.isCampaignMissionUnlocked(found.id)) return null;
     this.startMission(found);
     return found;
   }
@@ -1342,11 +1497,30 @@ export class MissionManager {
       // PAS de prime : sans cette garde, le bouton « REJOUER » dupliquait BW/XP
       // à l'infini. Les contrats (id unique par graine) restent récompensés.
       const replay = prevRank > 0 && (finished.kind === 'campaign' || finished.kind === 'side');
-      const totalBw = replay ? 0 : Math.round(finished.rewardBw * mul);
-      const totalXp = replay ? 0 : Math.round(finished.rewardXp * mul);
+      let totalBw = replay ? 0 : Math.round(finished.rewardBw * mul);
+      let totalXp = replay ? 0 : Math.round(finished.rewardXp * mul);
 
+      const chapter = finished.kind === 'campaign' ? campaignChapterOf(finished.id) : null;
+      let chapterCompletion: ChapterCompletion | undefined;
       if (finished.kind === 'campaign') {
         this.completedCampaignIds.add(finished.id);
+        if (chapter && !this.claimedChapters.has(chapter.id) && this.chapterCompleted(chapter.id)) {
+          const aggregateGrade = this.chapterGrade(chapter.id) ?? 'bronze';
+          const chapterBw = Math.round(this.chapterRewardBwOf(chapter) * mul);
+          const chapterXp = Math.round(this.chapterRewardXpOf(chapter) * mul);
+          this.claimedChapters.add(chapter.id);
+          totalBw += chapterBw;
+          totalXp += chapterXp;
+          chapterCompletion = {
+            chapterId: chapter.id,
+            chapterNumber: chapter.number,
+            title: chapter.title,
+            debrief: chapter.debrief,
+            grade: aggregateGrade,
+            rewardBw: chapterBw,
+            rewardXp: chapterXp,
+          };
+        }
       } else if (finished.kind === 'side') {
         this.completedSideIds.add(finished.id);
       } else {
@@ -1354,12 +1528,14 @@ export class MissionManager {
         this.refreshContracts(finished.district);
       }
       this.active = null;
-      // Enchaîne automatiquement le chapitre suivant si campagne en cours
-      const nextCamp = this.nextCampaignMission();
-      if (finished.kind === 'campaign' && nextCamp) {
-        this.startMission(nextCamp);
+      // Les opérations s'enchaînent dans un chapitre, jamais entre chapitres :
+      // le joueur doit lire le débrief et lancer lui-même le chapitre suivant.
+      const chapterEnded = !!chapter && chapter.missionIds[chapter.missionIds.length - 1] === finished.id;
+      if (finished.kind === 'campaign' && !chapterEnded) {
+        const nextCamp = this.nextCampaignMission();
+        if (nextCamp) this.startMission(nextCamp);
       }
-      return { kind: 'completed', mission: finished, grade, bonusMet, totalBw, totalXp };
+      return { kind: 'completed', mission: finished, grade, bonusMet, totalBw, totalXp, chapter: chapterCompletion };
     }
     return {
       kind: 'step_advanced',
@@ -1457,10 +1633,14 @@ export class MissionManager {
     const targetPos = this.activeTargetPos();
     const d = targetPos ? Math.round(distance(playerPos, targetPos)) : null;
     const bonusEval = this.evaluateBonus(this.active);
+    const chapter = this.active.def.chapter ? campaignChapterOf(this.active.def.id) : null;
     return {
       id: this.active.def.id,
       kind: this.active.def.kind,
       chapter: this.active.def.chapter,
+      chapterTitle: chapter?.title ?? null,
+      operation: this.active.def.operation ?? null,
+      chapterOperations: chapter?.missionIds.length ?? null,
       difficulty: this.active.def.difficulty,
       title: this.active.def.title,
       stepLabel: st.label,

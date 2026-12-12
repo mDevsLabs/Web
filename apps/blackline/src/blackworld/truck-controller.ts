@@ -82,6 +82,17 @@ export interface TruckPromptOption {
   unitId: string;
 }
 
+export interface TruckQuickContractSummary {
+  id: string;
+  title: string;
+  tierLabel: string;
+  parcelCount: number;
+  rewardBw: number;
+  rewardXp: number;
+  timeLimitSec: number | null;
+  firstDestination: string;
+}
+
 export interface TruckHudSnapshot {
   unitId: string;
   unitCode: string;
@@ -110,6 +121,8 @@ export interface TruckHudSnapshot {
   contractTimeLeftSec: number | null;
   alignedAtDrop: string | null;
   alignedAtDock: boolean;
+  activeContractTitle: string | null;
+  quickContracts: TruckQuickContractSummary[];
 }
 
 export interface TruckMapMarker {
@@ -181,6 +194,8 @@ export class TruckSystem {
 
   private readonly courierGeos: T.BufferGeometry[] = [];
   private readonly courierMats: T.Material[] = [];
+  private readonly colliderCache: Box[] = [];
+  private readonly obstacleCache: { x: number; y: number; z: number }[] = [];
 
   constructor(
     private readonly game: Game,
@@ -1198,26 +1213,38 @@ export class TruckSystem {
 
   /** Boîtes de collision AABB approximatives pour éviter de traverser les camions à pied. */
   getColliders(): Box[] {
-    const boxes: Box[] = [];
-    for (const u of this.units) {
-      if (u === this.drivingUnit) continue;
-      // Si orientation principalement E/O (|sin(yaw)| > 0.7), inverse w et d
-      const eastWest = Math.abs(Math.sin(u.state.yaw)) > 0.7;
-      boxes.push({
-        x: u.state.x,
-        y: 0,
-        z: u.state.z,
-        w: eastWest ? TRUCK_LENGTH : TRUCK_WIDTH,
-        d: eastWest ? TRUCK_WIDTH : TRUCK_LENGTH,
-        h: 3.1,
-        kind: 'truck',
-      });
+    const boxes = this.colliderCache;
+    while (boxes.length < this.units.length) {
+      boxes.push({ x: 0, y: 0, z: 0, w: TRUCK_WIDTH, d: TRUCK_LENGTH, h: 3.1, kind: 'truck' });
     }
+    let k = 0;
+    for (let i = 0; i < this.units.length; i++) {
+      const u = this.units[i];
+      if (u === this.drivingUnit) continue;
+      const eastWest = Math.abs(Math.sin(u.state.yaw)) > 0.7;
+      const box = boxes[k++];
+      box.x = u.state.x;
+      box.y = 0;
+      box.z = u.state.z;
+      box.w = eastWest ? TRUCK_LENGTH : TRUCK_WIDTH;
+      box.d = eastWest ? TRUCK_WIDTH : TRUCK_LENGTH;
+      box.h = 3.1;
+    }
+    boxes.length = k;
     return boxes;
   }
 
   trafficObstacles(): { x: number; y: number; z: number }[] {
-    return this.units.map((u) => ({ x: u.state.x, y: 0, z: u.state.z }));
+    const out = this.obstacleCache;
+    while (out.length < this.units.length) out.push({ x: 0, y: 0, z: 0 });
+    for (let i = 0; i < this.units.length; i++) {
+      const slot = out[i];
+      slot.x = this.units[i].state.x;
+      slot.y = 0;
+      slot.z = this.units[i].state.z;
+    }
+    out.length = this.units.length;
+    return out;
   }
 
   hudSnapshot(): TruckHudSnapshot | null {
@@ -1251,8 +1278,21 @@ export class TruckSystem {
       Math.hypot(WAREHOUSE_HUB.docks[1].parkPose.x - st.x, WAREHOUSE_HUB.docks[1].parkPose.z - st.z) < 6.5;
 
     const c = this.logistics.activeContract;
+    const hasRunningContract = Boolean(c && !c.completed);
     const contractTimeLeftSec =
       c && !c.completed && c.timeLimitSec !== null ? Math.max(0, Math.round(c.timeLimitSec - c.elapsedSec)) : null;
+    const quickContracts: TruckQuickContractSummary[] = hasRunningContract
+      ? []
+      : this.logistics.availableContracts.map((item) => ({
+          id: item.id,
+          title: item.title,
+          tierLabel: item.tierLabel,
+          parcelCount: item.parcels.length,
+          rewardBw: item.rewardBw,
+          rewardXp: item.rewardXp,
+          timeLimitSec: item.timeLimitSec,
+          firstDestination: item.parcels[0]?.destinationName ?? 'Blackowl',
+        }));
 
     return {
       unitId: u.id,
@@ -1282,6 +1322,8 @@ export class TruckSystem {
       contractTimeLeftSec,
       alignedAtDrop,
       alignedAtDock,
+      activeContractTitle: hasRunningContract && c ? c.title : null,
+      quickContracts,
     };
   }
 
@@ -1302,6 +1344,14 @@ export class TruckSystem {
         hasCargo: cargoCount > 0,
       };
     });
+  }
+
+  /** Parcourt les groupes visuels des camions actifs pour l'interpolation 120→affichage Hz. */
+  visitVisuals(cb: (obj: T.Object3D) => void): void {
+    for (let i = 0; i < this.units.length; i++) {
+      const u = this.units[i];
+      if (u.visual.root.visible) cb(u.visual.root);
+    }
   }
 
   dispose(): void {

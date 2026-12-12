@@ -694,6 +694,13 @@ export default function McpClient({
       );
       return;
     }
+    if (tpl.authType === "oauth2") {
+      const returnTo = encodeURIComponent("/mcp");
+      window.location.assign(
+        `/api/mcp/templates/${tpl.id}/oauth/connect?returnTo=${returnTo}`
+      );
+      return;
+    }
     try {
       const res = await fetch("/api/mcp/templates", {
         body: JSON.stringify({ templateId: tpl.id }),

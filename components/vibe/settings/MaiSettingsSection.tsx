@@ -164,7 +164,7 @@ export const MaiSettingsSection: React.FC<MaiSettingsSectionProps> = ({
             </label>
             {models.length > 0 ? (
               <select
-                className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-zinc-500 text-xs"
+                className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500 text-xs"
                 onChange={(e) => setMaiDefaultModel(e.target.value)}
                 value={maiDefaultModel}
               >
@@ -194,7 +194,7 @@ export const MaiSettingsSection: React.FC<MaiSettingsSectionProps> = ({
             </label>
             {voices.length > 0 ? (
               <select
-                className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-zinc-500 text-xs"
+                className="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500 text-xs"
                 onChange={(e) => setMaiTtsVoice(e.target.value)}
                 value={maiTtsVoice}
               >

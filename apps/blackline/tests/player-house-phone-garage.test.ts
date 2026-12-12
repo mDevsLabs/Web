@@ -254,7 +254,8 @@ test('Interactions de la villa, boîte aux lettres & chapitres futurs', () => {
   const lights = defaultHouseLights();
   assert.equal(Object.keys(lights).length, HOUSE_ROOMS.length);
   assert.ok(FUTURE_CHAPTERS.length >= 3);
-  assert.ok(FUTURE_CHAPTERS.every((c) => c.number >= 11 && c.title.length > 0 && c.teaser.length > 0));
+  assert.deepEqual(FUTURE_CHAPTERS.map((c) => c.number), [5, 6, 7, 8]);
+  assert.ok(FUTURE_CHAPTERS.every((c) => c.number > 4 && c.title.length > 0 && c.teaser.length > 0 && c.prerequisite.length > 0));
 });
 
 test('Boutique véhicules (voitures & motos), sélection véhicule personnel et garage 2 places', () => {

@@ -27,17 +27,3 @@ __reExport(certificate_exports, require("./certificate-timeline.cjs"), module.ex
 __reExport(certificate_exports, require("./certificate-stats.cjs"), module.exports);
 __reExport(certificate_exports, require("./certificate-empty-state.cjs"), module.exports);
 __reExport(certificate_exports, require("./certificate-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./certificate-overview.cjs"),
-  ...require("./certificate-card.cjs"),
-  ...require("./certificate-list.cjs"),
-  ...require("./certificate-table.cjs"),
-  ...require("./certificate-form.cjs"),
-  ...require("./certificate-filters.cjs"),
-  ...require("./certificate-timeline.cjs"),
-  ...require("./certificate-stats.cjs"),
-  ...require("./certificate-empty-state.cjs"),
-  ...require("./certificate-settings.cjs")
-});

@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { useId, useRef } from "react";
 function KeyValueEditor({ label, value, onValueChange, disabled, className, ...props }) {
@@ -27,7 +26,7 @@ function KeyValueEditor({ label, value, onValueChange, disabled, className, ...p
           onValueChange(value.filter((other) => other.id !== row.id));
           addButton.current?.focus();
         }, children: "Supprimer" }),
-        duplicate && /* @__PURE__ */ jsx("p", { id: errorId, className: "md-field-error", children: "Cette cl\xE9 est d\xE9j\xE0 utilis\xE9e." })
+        duplicate && /* @__PURE__ */ jsx("p", { id: errorId, role: "alert", className: "md-error", children: "Cette cl\xE9 est d\xE9j\xE0 utilis\xE9e." })
       ] }, row.id);
     }) }),
     /* @__PURE__ */ jsx("button", { ref: addButton, type: "button", className: "md-button md-button-soft", onClick: () => {

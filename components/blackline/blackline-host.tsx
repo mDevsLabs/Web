@@ -115,6 +115,8 @@ export function BlacklineHost({
   settings,
 }: BlacklineHostProps) {
   const { mutate } = useSWRConfig();
+  const { registerHeavyTask, isEconomyRequested, isBatterySaver } =
+    useEconomy();
   // La confirmation d'âge est reposée à CHAQUE lancement par défaut. L'accord
   // n'est retenu — sur cet appareil seulement — que si l'utilisateur a coché
   // « Ne plus demander » : il vit alors dans le `localStorage`, jamais en base
@@ -387,21 +389,28 @@ export function BlacklineHost({
   };
 
   /**
-   * Le jeu est une activité LOURDE : pendant qu'il tourne, l'hôte passe en
-   * VEILLE (animations coupées, rafraîchissements et temps réel suspendus).
-   * Le signal est libéré par la fonction de nettoyage, quoi qu'il arrive.
-   *
-   * Il n'est posé QU'UNE FOIS LE MOTEUR MONTÉ : pendant l'accueil et le
-   * chargement, rien ne tourne encore au rythme du jeu, et mettre mAI en
-   * veille pour un écran de présentation serait une économie imaginaire.
+   * Le jeu est une activité LOURDE dès le lancement du chargement de ses scripts
+   * et pendant toute la session : l'hôte coupe animations et rafraîchissements
+   * concurrents jusqu'au démontage complet.
    */
-  const { registerHeavyTask } = useEconomy();
   useEffect(() => {
-    if (chargement !== "pret") {
+    if (age !== "accepted") {
       return;
     }
     return registerHeavyTask("blackline");
-  }, [chargement, registerHeavyTask]);
+  }, [age, registerHeavyTask]);
+
+  // Pont léger hôte → jeu : propage les bascules d'économie/batterie sans remonter le canvas.
+  useEffect(() => {
+    if (age !== "accepted" || chargement === "inactif") {
+      return;
+    }
+    window.dispatchEvent(
+      new CustomEvent("blackline:host-economy", {
+        detail: { economy: isEconomyRequested || isBatterySaver },
+      })
+    );
+  }, [age, chargement, isBatterySaver, isEconomyRequested]);
 
   // Lecture du profil énergétique au montage de l'hôte. Une API absente vaut
   // « inconnu» : l'accueil l'écrit, et rien n'est dérogé.
@@ -494,6 +503,66 @@ export function BlacklineHost({
     document.body.appendChild(script);
     scriptRef.current = script;
 
+    // Préfetch parallèle en basse priorité dès confirmation PEGI 16 (jamais avant) :
+    // chevauche le téléchargement du graphe moteur avec `preloadCriticalAssets`.
+    const preloadLinks: HTMLLinkElement[] = [];
+    let preloadAborted = false;
+    const conn = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+        deviceMemory?: number;
+      }
+    ).connection;
+    const mem = (navigator as Navigator & { deviceMemory?: number })
+      .deviceMemory;
+    const reseauContraint =
+      Boolean(conn?.saveData) ||
+      conn?.effectiveType === "slow-2g" ||
+      conn?.effectiveType === "2g" ||
+      (typeof mem === "number" && mem <= 2);
+    if (!reseauContraint) {
+      void fetch("/blackline/manifest.json")
+        .then((r) => (r.ok ? r.json() : null))
+        .then(
+          (
+            manifest: {
+              chunks?: string[] | Record<string, string>;
+              chunkMap?: Record<string, string>;
+            } | null
+          ) => {
+            if (preloadAborted || !manifest) return;
+            const resolveChunk = (cle: string): string | undefined => {
+              if (manifest.chunkMap?.[cle]) return manifest.chunkMap[cle];
+              if (Array.isArray(manifest.chunks)) {
+                return manifest.chunks.find(
+                  (nom) => nom === `${cle}.js` || nom.startsWith(`${cle}-`)
+                );
+              }
+              return manifest.chunks?.[cle];
+            };
+            for (const cle of [
+              "interface",
+              "three-core",
+              "three-effects",
+              "weapon-models",
+              "world-terrain",
+              "world-models",
+              "game",
+            ]) {
+              const fichier = resolveChunk(cle);
+              if (!fichier) continue;
+              const link = document.createElement("link");
+              link.rel = "modulepreload";
+              link.crossOrigin = "anonymous";
+              link.href = `/blackline/assets/${fichier}`;
+              document.head.appendChild(link);
+              preloadLinks.push(link);
+            }
+          }
+        )
+        .catch(() => {});
+    }
+
     let demarre = false;
     const demarrer = () => {
       // Garde locale : le script (venu du cache) peut déclencher `load` ET le
@@ -513,6 +582,10 @@ export function BlacklineHost({
     }
 
     return () => {
+      preloadAborted = true;
+      for (const link of preloadLinks) {
+        link.remove();
+      }
       script.removeEventListener("load", demarrer);
       // Le moteur est démonté AVANT le retrait de la balise : c'est lui qui
       // tient la boucle de rendu et le contexte WebGL. Sans cette étape, le
@@ -654,7 +727,7 @@ export function BlacklineHost({
                 Pseudo
               </label>
               <input
-                className="h-10 w-full rounded-xl border border-white/15 bg-black/30 px-3 text-sm text-white placeholder:text-white/40 focus:border-[#c6dd94] focus:outline-none"
+                className="h-10 w-full rounded-xl border border-white/15 bg-black/30 px-3 text-sm text-white placeholder:text-white/40 focus:border-[#c6dd94] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c6dd94]/40"
                 id="blackline-profile-pseudo"
                 maxLength={40}
                 minLength={2}
@@ -730,8 +803,8 @@ export function BlacklineHost({
               onClick={() => {
                 setErreur(null);
                 setChargement("inactif");
-                // Retire la balise et relance le montage via le compteur de
-                // tentative (l'effet est sinon court-circuité par `scriptRef`).
+                // Libère un éventuel montage partiel avant de retirer la balise script.
+                window.blackline?.unmount?.();
                 scriptRef.current?.remove();
                 scriptRef.current = null;
                 setTentative((t) => t + 1);

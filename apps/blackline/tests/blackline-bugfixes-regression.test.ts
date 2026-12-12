@@ -177,11 +177,13 @@ test('GPS : le voyage sort de tous les véhicules et refuse une balise absente',
     sleds: { isRiding: true, toggleInteract: () => calls.push('sled') },
     watercraft: { isRiding: true, toggleInteract: () => calls.push('boat') },
     zooAnimals: { isRidingTrain: true, toggleInteract: () => calls.push('train') },
+    fish: { isFishing: true, cancelFishing: () => calls.push('fish') },
+    minigames: { isPlaying: true, reset: () => calls.push('minigame') },
     seated: { id: 'seat' },
     standUp: () => calls.push('seat'),
   };
   (BlackWorldController.prototype as unknown as { forceExitAllVehicles: (this: typeof fake) => void }).forceExitAllVehicles.call(fake);
-  assert.deepEqual(calls, ['car', 'tram', 'metro', 'bus', 'truck', 'sled', 'boat', 'train', 'seat']);
+  assert.deepEqual(calls, ['car', 'tram', 'metro', 'bus', 'truck', 'sled', 'boat', 'train', 'fish', 'minigame', 'seat']);
 
   const notices: string[] = [];
   const noTarget = {

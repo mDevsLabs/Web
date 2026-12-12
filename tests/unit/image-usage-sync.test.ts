@@ -3,6 +3,13 @@ import path from "node:path";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+// PNG minimal VALIDE : en-tête magique + remplissage pour dépasser le seuil de
+// 64 octets du contrôle binaire appliqué avant persistance.
+const PNG_BASE64 = Buffer.concat([
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+  Buffer.alloc(64),
+]).toString("base64");
+
 const {
   confirmImageMock,
   countTodayImagesMock,
@@ -172,7 +179,7 @@ describe("Synchronisation de la consommation d'images (Site / Paramètres / Cré
     countTodayImagesMock.mockResolvedValue(1);
     globalThis.fetch = vi.fn(
       async () =>
-        new Response(JSON.stringify({ data: [{ b64_json: "AAAA" }] }), {
+        new Response(JSON.stringify({ data: [{ b64_json: PNG_BASE64 }] }), {
           headers: { "content-type": "application/json" },
           status: 200,
         })
@@ -252,7 +259,7 @@ describe("Synchronisation de la consommation d'images (Site / Paramètres / Cré
     countTodayImagesMock.mockResolvedValueOnce(1);
     globalThis.fetch = vi.fn(
       async () =>
-        new Response(JSON.stringify({ data: [{ b64_json: "AAAA" }] }), {
+        new Response(JSON.stringify({ data: [{ b64_json: PNG_BASE64 }] }), {
           headers: { "content-type": "application/json" },
           status: 200,
         })

@@ -17,6 +17,7 @@ import { ProfileAvatar } from "@/components/vibe/common/ProfileAvatar";
 import { RichContent } from "@/components/vibe/common/RichContent";
 import { VerifiedBadge } from "@/components/vibe/common/VerifiedBadge";
 import { ProfileStoryRing } from "@/components/vibe/stories/ProfileStoryRing";
+import { sanitizeVibeMediaUrl } from "@/lib/vibe/media-url";
 import type { Profile } from "@/lib/vibe/types/vibe";
 
 export interface ProfileHeroSectionProps {
@@ -84,6 +85,7 @@ export function ProfileHeroSection(props: ProfileHeroSectionProps) {
     targetUsername,
     user,
   } = props;
+  const safeBannerUrl = sanitizeVibeMediaUrl(profile?.bannerUrl);
   return (
     <>
       {/* Banner */}
@@ -92,11 +94,11 @@ export function ProfileHeroSection(props: ProfileHeroSectionProps) {
           <div className="w-full h-full bg-zinc-950 animate-pulse flex items-center justify-center text-zinc-600 text-xs font-mono">
             Chargement...
           </div>
-        ) : profile?.bannerUrl ? (
+        ) : safeBannerUrl ? (
           <img
             alt="Banner"
             className="w-full h-full object-cover"
-            src={profile.bannerUrl}
+            src={safeBannerUrl}
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-r from-zinc-950 via-zinc-900 to-black" />

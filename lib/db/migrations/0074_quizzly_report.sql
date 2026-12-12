@@ -35,7 +35,9 @@ CREATE TABLE IF NOT EXISTS "QuizzlyReport" (
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyReport_question_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyReport_question_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyReport'))
   ) THEN
     ALTER TABLE "QuizzlyReport"
       ADD CONSTRAINT "QuizzlyReport_question_check"
@@ -51,7 +53,9 @@ END $$;
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyReport_year_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyReport_year_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyReport'))
   ) THEN
     ALTER TABLE "QuizzlyReport"
       ADD CONSTRAINT "QuizzlyReport_year_check"
@@ -63,7 +67,9 @@ END $$;
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyReport_place_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyReport_place_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyReport'))
   ) THEN
     ALTER TABLE "QuizzlyReport"
       ADD CONSTRAINT "QuizzlyReport_place_check"
@@ -78,7 +84,9 @@ END $$;
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyReport_message_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyReport_message_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyReport'))
   ) THEN
     ALTER TABLE "QuizzlyReport"
       ADD CONSTRAINT "QuizzlyReport_message_check"
@@ -90,7 +98,9 @@ END $$;
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyReport_options_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyReport_options_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyReport'))
   ) THEN
     ALTER TABLE "QuizzlyReport"
       ADD CONSTRAINT "QuizzlyReport_options_check"

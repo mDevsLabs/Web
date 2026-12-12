@@ -7,11 +7,12 @@ import {
   markdownToPdf,
   markdownToText,
 } from "@/lib/export/document-export";
+import { markdownToPresentationPdf } from "@/lib/export/presentation-pdf";
 import { getPageAccess } from "@/lib/pages/access";
 import { pageErrorResponse, requirePageSession } from "@/lib/pages/http";
 import { canExportPage } from "@/lib/pages/permissions";
 
-const FORMATS = ["md", "txt", "html", "docx", "pdf"] as const;
+const FORMATS = ["md", "txt", "html", "docx", "pdf", "slides-pdf"] as const;
 type Format = (typeof FORMATS)[number];
 
 type Params = { params: Promise<{ id: string }> };
@@ -43,12 +44,25 @@ export async function GET(request: Request, { params }: Params) {
     const title = access.page.title;
     const markdown = access.page.content;
     const extension =
-      format === "txt" ? "txt" : format === "md" ? "md" : format;
-    const filename = buildExportFilename(title, extension);
+      format === "slides-pdf"
+        ? "pdf"
+        : format === "txt"
+          ? "txt"
+          : format === "md"
+            ? "md"
+            : format;
+    const filename = buildExportFilename(
+      format === "slides-pdf" ? `${title}-presentation` : title,
+      extension
+    );
+    const contentType =
+      format === "slides-pdf"
+        ? DOCUMENT_EXPORT_MIME.pdf
+        : DOCUMENT_EXPORT_MIME[format];
     const headers = {
       "Cache-Control": "private, no-store",
       "Content-Disposition": `attachment; filename="${filename}"`,
-      "Content-Type": DOCUMENT_EXPORT_MIME[format],
+      "Content-Type": contentType,
     };
     if (format === "md") {
       return new Response(markdown, { headers });
@@ -62,7 +76,9 @@ export async function GET(request: Request, { params }: Params) {
     const bytes =
       format === "docx"
         ? await markdownToDocx(markdown, title)
-        : await markdownToPdf(markdown, title);
+        : format === "slides-pdf"
+          ? await markdownToPresentationPdf(markdown, title)
+          : await markdownToPdf(markdown, title);
     return new Response(Buffer.from(bytes), { headers });
   } catch (error) {
     return pageErrorResponse(error);

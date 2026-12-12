@@ -57,6 +57,10 @@ import { useAudioPlayer } from "@/lib/vibe/context/AudioPlayerContext";
 import { useAuth } from "@/lib/vibe/context/AuthContext";
 import { useMotionPrefs } from "@/lib/vibe/hooks/useMotionPrefs";
 import { usePostViewTracking } from "@/lib/vibe/hooks/usePostViewTracking";
+import {
+  isAllowedVibeMediaUrl,
+  resolveVibeMediaHosts,
+} from "@/lib/vibe/media-url";
 import { ApiService, TRANSLATION_LANGUAGES } from "@/lib/vibe/services/api";
 import { haptics } from "@/lib/vibe/services/haptics";
 import { downloadMedia, shareMedia } from "@/lib/vibe/services/mediaActions";
@@ -647,7 +651,7 @@ export const PostCardBase: React.FC<PostCardProps> = ({
     }
   };
 
-  const allMedia: Array<{
+  const rawMedia: Array<{
     url: string;
     media_type?: string;
     alt_text?: string;
@@ -664,6 +668,15 @@ export const PostCardBase: React.FC<PostCardProps> = ({
           ]
         : [];
 
+  // Une URL média n'est rendue que si elle pointe vers notre stockage : une
+  // image unique, une vidéo ou un post cité contournerait le carrousel.
+  const mediaHosts = resolveVibeMediaHosts(
+    process.env.NEXT_PUBLIC_VIBE_MEDIA_HOSTS
+  );
+  const allMedia = rawMedia.filter((media) =>
+    isAllowedVibeMediaUrl(media.url, mediaHosts)
+  );
+
   // Classification fiable : MIME "video/*" ou extension vidéo
   const isVideoMedia = (m: { url: string; media_type?: string }) =>
     String(m.media_type || "").startsWith("video") ||
@@ -673,7 +686,9 @@ export const PostCardBase: React.FC<PostCardProps> = ({
   const videos = allMedia.filter(isVideoMedia);
 
   const quotedPost = post.quoted_post;
-  const quotedImage = quotedPost?.media_assets?.find((m) => !isVideoMedia(m));
+  const quotedImage = quotedPost?.media_assets?.find(
+    (m) => !isVideoMedia(m) && isAllowedVibeMediaUrl(m.url, mediaHosts)
+  );
 
   const isScheduled = post.status === "scheduled";
 

@@ -1,8 +1,11 @@
 "use server";
 
 import { neon } from "@neondatabase/serverless";
-import crypto from "crypto";
-import { isAdminUser } from "@/app/(chat)/site/actions/support-utils";
+import bcrypt from "bcryptjs";
+import { bumpAccountTokenVersion } from "@/lib/auth/account-state";
+import { isAdminUser } from "@/lib/auth/admin-policy";
+import { BCRYPT_ROUNDS } from "@/lib/auth/password-hashing";
+import { invalidatePersistedTierAsync } from "@/lib/db/users";
 import { sendHtmlEmail } from "@/lib/site/email";
 import { getSessionIdentityStrict } from "@/lib/site/session-auth";
 
@@ -112,7 +115,7 @@ function buildAccountUpdateEmailHtml(params: {
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Mise à jour de votre compte mAI</title>
     </head>
-    <body style="margin:0; padding:0; background-color:#080c14; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#f1f5f9; -webkit-font-smoothing:antialiased;">
+    <body style="margin:0; padding:0; background-color:#080c14; font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#f1f5f9; -webkit-font-smoothing:antialiased;">
       <div style="max-width:560px; margin:40px auto; background:#0f172a; border:1px solid #1e293b; border-radius:24px; overflow:hidden; box-shadow:0 25px 50px -12px rgba(0,0,0,0.85);">
 
         <div style="background:linear-gradient(135deg, #1e1b4b 0%, #31104b 50%, #0f172a 100%); padding:36px 24px 28px 24px; text-align:center; border-bottom:1px solid #2e1065;">
@@ -166,7 +169,7 @@ function buildAccountSecurityAlertEmailHtml(params: {
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Alerte de sécurité - Changement d'adresse e-mail mAI</title>
     </head>
-    <body style="margin:0; padding:0; background-color:#080c14; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#f1f5f9;">
+    <body style="margin:0; padding:0; background-color:#080c14; font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#f1f5f9;">
       <div style="max-width:560px; margin:40px auto; background:#0f172a; border:1px solid #1e293b; border-radius:24px; overflow:hidden;">
         <div style="background:linear-gradient(135deg, #7f1d1d 0%, #31104b 100%); padding:28px 24px; text-align:center; border-bottom:1px solid #991b1b;">
           <h1 style="color:#ffffff; font-size:20px; font-weight:800; margin:0;"> Alerte de sécurité mAI</h1>
@@ -186,30 +189,31 @@ function buildAccountSecurityAlertEmailHtml(params: {
   `;
 }
 
+/**
+ * Hache un mot de passe d'administration avec bcrypt (coût partagé
+ * `BCRYPT_ROUNDS`, comme le parcours de connexion `lib/auth/server-auth.ts`).
+ *
+ * POURQUOI plus de repli PBKDF2 : l'ancien repli produisait
+ * `$pbkdf2$<sel>$<hash>` que AUCUN code de vérification du dépôt ne savait
+ * lire (`bcrypt.compare` renvoie `false`). Un utilisateur dont le mot de passe
+ * était réinitialisé par ce chemin restait verrouillé définitivement.
+ *
+ * Échec du hachage = échec explicite : on n'écrit jamais un hash inutilisable.
+ *
+ * Audit des comptes éventuellement touchés par l'ancien repli :
+ *   SELECT id::text, email, username FROM users
+ *   WHERE password_hash LIKE '$pbkdf2$%';
+ * Ces comptes doivent recevoir un nouveau mot de passe (via cette même action
+ * d'administration), qui écrira cette fois un hash bcrypt vérifiable.
+ */
 async function hashPassword(plainText: string): Promise<string> {
-  if (
-    typeof (globalThis as any).Bun !== "undefined" &&
-    (globalThis as any).Bun.password?.hash
-  ) {
-    return await (globalThis as any).Bun.password.hash(plainText, {
-      algorithm: "bcrypt",
-      cost: 10,
-    });
+  const hash = await bcrypt.hash(plainText, BCRYPT_ROUNDS);
+  if (!(typeof hash === "string" && hash.startsWith("$2"))) {
+    throw new Error(
+      "Hachage bcrypt invalide : modification du mot de passe annulée."
+    );
   }
-  try {
-    // Indirection volontaire: dépendance optionnelle, non embarquée par le bundler
-    const importOptional = Function("s", "return import(s)") as (
-      s: string
-    ) => Promise<any>;
-    const bcryptjs = await importOptional("bcryptjs");
-    return await bcryptjs.default.hash(plainText, 10);
-  } catch {
-    const salt = crypto.randomBytes(16).toString("hex");
-    const hash = crypto
-      .pbkdf2Sync(plainText, salt, 1000, 64, "sha512")
-      .toString("hex");
-    return `$pbkdf2$${salt}$${hash}`;
-  }
+  return hash;
 }
 
 export async function updateUserByAdmin(
@@ -231,9 +235,21 @@ export async function updateUserByAdmin(
   if (!identity) {
     return { changes: [], error: "Authentification requise.", success: false };
   }
-  const adminRows =
-    await sql`SELECT email FROM users WHERE id::text = ${identity.userId}::text LIMIT 1`;
-  if (!isAdminUser(String(adminRows[0]?.email || ""))) {
+  // `to_jsonb` tolère l'absence de la colonne `role` (table `users` non
+  // versionnée par Drizzle) : rôle, e-mail et UUID sont évalués par la même
+  // politique fail-closed que le reste de l'administration.
+  const adminRows = await sql`
+    SELECT email, to_jsonb(users)->>'role' AS role
+    FROM users WHERE id::text = ${identity.userId}::text LIMIT 1
+  `;
+  const admin = adminRows[0] as { email?: string | null; role?: string | null };
+  if (
+    !isAdminUser({
+      email: String(admin?.email || ""),
+      role: admin?.role ?? null,
+      userId: identity.userId,
+    })
+  ) {
     return {
       changes: [],
       error: "Accès réservé à l'administrateur.",
@@ -247,6 +263,7 @@ export async function updateUserByAdmin(
     WHERE id::text = ${String(params.userId)}
        OR LOWER(username) = ${String(params.userId).toLowerCase().trim().replace(/^@/, "")}
        OR LOWER(email) = ${String(params.userId).toLowerCase().trim()}
+    ORDER BY (id::text = ${String(params.userId)}) DESC, id
     LIMIT 1;
   `;
 
@@ -370,7 +387,16 @@ export async function updateUserByAdmin(
         success: false,
       };
     }
-    targetHash = await hashPassword(params.password);
+    try {
+      targetHash = await hashPassword(params.password);
+    } catch (err) {
+      console.error("[admin-users] hachage bcrypt impossible:", err);
+      return {
+        changes: [],
+        error: "Impossible de définir ce mot de passe. Réessayez.",
+        success: false,
+      };
+    }
     changes.push({
       icon: "",
       label: "Mot de passe",
@@ -391,6 +417,10 @@ export async function updateUserByAdmin(
   // Application en base de données
   if (targetTier) {
     await sql`UPDATE users SET tier = ${targetTier} WHERE id = ${user.id};`;
+    // F-07 : invalider le cache de forfait local + Redis et incrémenter
+    // `token_version` afin qu'une rétrogradation prenne effet immédiatement.
+    await invalidatePersistedTierAsync(String(user.id));
+    await bumpAccountTokenVersion(String(user.id));
   }
 
   if (targetUsername) {
@@ -412,6 +442,10 @@ export async function updateUserByAdmin(
 
   if (targetHash) {
     await sql`UPDATE users SET password_hash = ${targetHash} WHERE id = ${user.id};`;
+    // Un mot de passe imposé par un administrateur doit fermer les sessions
+    // ouvertes : sans incrément de `token_version` (et publication Redis), le
+    // porteur d'un jeton volé gardait l'accès jusqu'à son expiration.
+    await bumpAccountTokenVersion(String(user.id));
   }
 
   // Journalisation d'audit

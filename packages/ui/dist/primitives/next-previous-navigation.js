@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cx } from "../internal/utils.js";
 function NextPreviousNavigation({ previous, next, label = "Documents voisins", className, ...props }) {

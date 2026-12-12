@@ -22,6 +22,7 @@
  */
 
 import process from "node:process";
+import { masquer } from "../../lib/cron/log-mask.ts";
 
 const TICKS = {
   agent: { budgetMs: 285_000, method: "POST", path: "/api/cron/agent" },
@@ -32,6 +33,11 @@ const TICKS = {
   },
   planning: { budgetMs: 290_000, method: "POST", path: "/api/cron/planning" },
   quizzly: { budgetMs: 60_000, method: "POST", path: "/api/cron/quizzly" },
+  "search-alerts": {
+    budgetMs: 120_000,
+    method: "POST",
+    path: "/api/cron/mai-search-alerts",
+  },
   vibe: { budgetMs: 60_000, method: "GET", path: "/api/cron/vibe" },
 };
 
@@ -67,7 +73,7 @@ async function verifyTarget(base) {
     }
   } catch (err) {
     console.warn(
-      `[cron-runner] Précontrôle non concluant sur ${url} : ${err.message}. Poursuite des ticks.`
+      `[cron-runner] Précontrôle non concluant sur ${masquer(url)} : ${masquer(err instanceof Error ? err.message : String(err))}. Poursuite des ticks.`
     );
   }
 }
@@ -95,7 +101,8 @@ async function executeTick(name, tick, config) {
     });
 
     const durationMs = Date.now() - startedAt;
-    const body = (await response.text().catch(() => "")).slice(0, 300);
+    const rawBody = (await response.text().catch(() => "")).slice(0, 300);
+    const body = masquer(rawBody);
 
     if (response.ok) {
       console.log(
@@ -116,10 +123,11 @@ async function executeTick(name, tick, config) {
     };
   } catch (err) {
     const durationMs = Date.now() - startedAt;
+    const safeMsg = masquer(err instanceof Error ? err.message : String(err));
     console.error(
-      `[cron] ✗ "${name}" -> Erreur (${durationMs} ms) : ${err.message}`
+      `[cron] ✗ "${name}" -> Erreur (${durationMs} ms) : ${safeMsg}`
     );
-    return { durationMs, error: err.message, name, ok: false };
+    return { durationMs, error: safeMsg, name, ok: false };
   }
 }
 
@@ -130,7 +138,9 @@ async function main() {
   await verifyTarget(config.base);
 
   if (target === "all") {
-    console.log("[cron-runner] Lancement des 6 ticks en parallèle...");
+    console.log(
+      `[cron-runner] Lancement des ${Object.keys(TICKS).length} ticks en parallèle...`
+    );
     const promises = Object.entries(TICKS).map(([name, tick]) =>
       executeTick(name, tick, config)
     );
@@ -161,6 +171,9 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error("::error::Erreur fatale du cron-runner :", err);
+  console.error(
+    "::error::Erreur fatale du cron-runner :",
+    masquer(err instanceof Error ? err.message : String(err))
+  );
   process.exit(1);
 });

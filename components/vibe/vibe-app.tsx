@@ -57,7 +57,6 @@ import { PostComposer } from "@/components/vibe/feed/PostComposer";
 import { MAIDrawer } from "@/components/vibe/layout/MAIDrawer";
 import { MobileTabBar } from "@/components/vibe/layout/MobileTabBar";
 import { Sidebar } from "@/components/vibe/layout/Sidebar";
-import { AuthModal } from "@/components/vibe/pages/AuthModal";
 import { useLocation, useNavigate } from "@/components/vibe/router";
 import {
   DEFAULT_IDLE_DELAY_MS,
@@ -68,7 +67,6 @@ import { useEconomy } from "@/lib/resources/economy";
 import { AudioPlayerProvider } from "@/lib/vibe/context/AudioPlayerContext";
 import { AuthProvider, useAuth } from "@/lib/vibe/context/AuthContext";
 import { ThemeProvider } from "@/lib/vibe/context/ThemeContext";
-import { VibeSessionBridge } from "@/lib/vibe/context/VibeSession";
 import { useRealtimeConnected } from "@/lib/vibe/hooks/useRealtimeConnected";
 import { useVisualViewport } from "@/lib/vibe/hooks/useVisualViewport";
 import { applyAnimationsAttribute } from "@/lib/vibe/services/animationPrefs";
@@ -85,17 +83,43 @@ import type { Post, VibeSessionHydration } from "@/lib/vibe/types/vibe";
 /** Durée d'affichage d'un toast en application, en millisecondes. */
 const TOAST_DUREE_MS = 4000;
 
+/**
+ * Renvoie vers la connexion de l'hôte, puis revient sur la page Vibe demandée.
+ *
+ * `redirectUrl` est le paramètre que `/login` lit déjà (`getReturnToFromSearch`) ;
+ * le chemin complet est transmis pour ne pas perdre la conversation ouverte.
+ */
+function VibeAuthRedirect() {
+  useEffect(() => {
+    const target = `${window.location.pathname}${window.location.search}`;
+    window.location.replace(`/login?redirectUrl=${encodeURIComponent(target)}`);
+  }, []);
+
+  return (
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-black p-4 text-white">
+      <div className="flex animate-fadeIn flex-col items-center gap-4">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl">
+          <Loader2 className="h-7 w-7 animate-spin text-white" />
+        </div>
+        <p className="text-sm font-semibold tracking-wide">
+          Redirection vers la connexion…
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export interface VibeAppProps {
   /** Page résolue par l'App Router. */
   children: React.ReactNode;
+  /** Le cookie de session existe côté serveur (aucun jeton transmis). */
+  hasSession?: boolean;
   /**
    * Session pré-hydratée par le layout serveur (répliques de /v1/me,
    * /v1/settings, unread_count). `null`/absent : comportement historique,
    * l'AuthContext recharge tout via l'API.
    */
   initialSession?: VibeSessionHydration | null;
-  /** Jeton de session lu côté serveur dans le cookie `mai_session_token`. */
-  sessionToken: string | null;
 }
 
 /**
@@ -105,13 +129,12 @@ export interface VibeAppProps {
  */
 export function VibeApp({
   children,
+  hasSession,
   initialSession,
-  sessionToken,
 }: VibeAppProps) {
   return (
     <ThemeProvider>
-      <AuthProvider initialSession={initialSession} initialToken={sessionToken}>
-        <VibeSessionBridge sessionToken={sessionToken} />
+      <AuthProvider hasSession={hasSession} initialSession={initialSession}>
         <AudioPlayerProvider>
           <VibeShell initialUnread={initialSession?.unread}>
             {children}
@@ -256,11 +279,11 @@ function VibeShell({
     }
     wasActiveRef.current = !doitSuspendre;
 
-    const token = ApiService.getToken();
     // Un onglet caché ou inactif n'a besoin du flux temps réel de personne :
-    // la connexion est coupée, et rouverte au retour.
-    if (token && !doitSuspendre) {
-      RealtimeService.start(token);
+    // la connexion est coupée, et rouverte au retour. Le cookie httpOnly porte
+    // l'identité, le service n'a plus de jeton à transporter.
+    if (!doitSuspendre) {
+      RealtimeService.start();
     }
     const handleUnread = () => {
       refreshUnreadCounts();
@@ -324,10 +347,7 @@ function VibeShell({
       RealtimeService.stop();
       return;
     }
-    const token = ApiService.getToken();
-    if (token) {
-      RealtimeService.start(token);
-    }
+    RealtimeService.start();
   }, [isAuthenticated, doitSuspendre]);
 
   // Composeur prérempli (« Publier sur Vibe » depuis mAI, « Citer » depuis un post).
@@ -391,11 +411,11 @@ function VibeShell({
   }
 
   if (!isAuthenticated) {
-    return (
-      <div className="flex min-h-dvh items-center justify-center bg-black p-4">
-        <AuthModal isFullScreen isOpen onClose={() => {}} />
-      </div>
-    );
+    // Vibe n'a plus de portail d'authentification : l'hôte détient la session,
+    // et un second écran de connexion ne pouvait produire qu'une session
+    // parallèle (ou une impasse quand le cookie avait expiré). On renvoie vers
+    // la connexion mAI en conservant la page demandée.
+    return <VibeAuthRedirect />;
   }
 
   return (

@@ -27,17 +27,3 @@ __reExport(order_exports, require("./order-timeline.cjs"), module.exports);
 __reExport(order_exports, require("./order-stats.cjs"), module.exports);
 __reExport(order_exports, require("./order-empty-state.cjs"), module.exports);
 __reExport(order_exports, require("./order-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./order-overview.cjs"),
-  ...require("./order-card.cjs"),
-  ...require("./order-list.cjs"),
-  ...require("./order-table.cjs"),
-  ...require("./order-form.cjs"),
-  ...require("./order-filters.cjs"),
-  ...require("./order-timeline.cjs"),
-  ...require("./order-stats.cjs"),
-  ...require("./order-empty-state.cjs"),
-  ...require("./order-settings.cjs")
-});

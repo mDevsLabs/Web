@@ -2,25 +2,16 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { useEconomy } from "@/lib/resources/economy";
+import { useEffetsQuizzly } from "@/lib/quizzly/use-effets-quizzly";
 
 const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
-function useMouvementReduit(): boolean {
-  const [reduit, setReduit] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const appliquer = () => setReduit(media.matches);
-    appliquer();
-    media.addEventListener("change", appliquer);
-    return () => media.removeEventListener("change", appliquer);
-  }, []);
-  return reduit;
+export function ConfettisBonneReponse({ actif }: { actif: boolean }) {
+  const effetsActifs = useEffetsQuizzly();
+  return actif && effetsActifs ? <Celebration /> : null;
 }
 
-export function ConfettisBonneReponse({ actif }: { actif: boolean }) {
-  const { isEconomy } = useEconomy();
-  const reduit = useMouvementReduit();
+function Celebration() {
   const [taille, setTaille] = useState({ hauteur: 0, largeur: 0 });
   const [couleur, setCouleur] = useState("");
 
@@ -41,7 +32,7 @@ export function ConfettisBonneReponse({ actif }: { actif: boolean }) {
     return () => window.removeEventListener("resize", mesurer);
   }, []);
 
-  if (!actif || isEconomy || reduit || taille.largeur === 0 || !couleur) {
+  if (taille.largeur === 0 || !couleur) {
     return null;
   }
 

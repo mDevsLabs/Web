@@ -14,6 +14,7 @@ import {
   agentTierFailureResponse,
   checkAgentAccess,
   checkAgentModelAccess,
+  checkAgentWeeklyQuota,
   resolveAgentReasoning,
 } from "@/lib/agent/gate";
 import { buildAgentOneShotInstructions } from "@/lib/agent/instructions";
@@ -191,10 +192,14 @@ export async function POST(request: Request) {
       }
     }
 
-    // 3. Garde serveur : flag, forfait payant, quota hebdomadaire.
+    // 3. Garde serveur : flag, forfait payant, quota hebdomadaire (S-01 DB).
     const access = checkAgentAccess(auth);
     if (!access.allowed) {
       return access.response;
+    }
+    const agentQuotaResponse = await checkAgentWeeklyQuota(auth);
+    if (agentQuotaResponse) {
+      return agentQuotaResponse;
     }
     const { flags, tier } = access;
 

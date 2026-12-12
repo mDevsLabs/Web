@@ -29,7 +29,6 @@ interface ApiUsageKey {
 export function useAccountDashboard() {
   const {
     user,
-    token,
     usage,
     cloudStorage,
     loading: authLoading,
@@ -105,19 +104,10 @@ export function useAccountDashboard() {
     if (!userId) return;
 
     const defaultLimit = getTierSpeechLimit(userTier);
-    if (!token) {
-      setAudioUsage({
-        tokensUsed: 0,
-        requestsCount: 0,
-        weeklyLimit: defaultLimit,
-        resetAt: "",
-        plan: userTier,
-      });
-      return;
-    }
 
     try {
-      const data = await getAudioUsage(token);
+      // La session httpOnly porte l'authentification : plus de jeton client.
+      const data = await getAudioUsage();
       setAudioUsage({
         tokensUsed: Number(data.tokensUsed ?? 0),
         requestsCount: Number(data.requestsCount ?? 0),
@@ -136,7 +126,7 @@ export function useAccountDashboard() {
         },
       );
     }
-  }, [token, userId, userTier]);
+  }, [userId, userTier]);
 
   const loadResets = useCallback(async () => {
     if (!userId) return;

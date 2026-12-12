@@ -1,7 +1,8 @@
 "use client";
 
-import { CopyIcon, PlusIcon, SparklesIcon } from "@mdevs/icons";
+import { CopyIcon, PlusIcon } from "@mdevs/icons";
 import { toast } from "sonner";
+import { AgentIcon } from "@/components/agents/agent-icon";
 import { Button } from "@/components/ui/button";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
 import { STARTER_TEMPLATES } from "./starter-templates";
@@ -29,7 +30,7 @@ export function SkillStarterGrid({
                 className="size-7 rounded-lg flex items-center justify-center text-white text-xs font-bold"
                 style={{ backgroundColor: tmpl.color }}
               >
-                <SparklesIcon className="size-3.5" />
+                <AgentIcon icon={tmpl.icon} size={14} variant="plain" />
               </div>
               <span className="text-[11px] font-semibold text-primary opacity-0 group-hover:opacity-100 transition-opacity">
                 Utiliser +
@@ -91,7 +92,7 @@ export function SkillLibraryTemplates({
                   className="size-7 rounded-lg flex items-center justify-center text-white"
                   style={{ backgroundColor: tpl.color || "#6366f1" }}
                 >
-                  <SparklesIcon className="size-3.5" />
+                  <AgentIcon icon={tpl.icon} size={14} variant="plain" />
                 </div>
                 <span className="font-semibold text-xs truncate">
                   {tpl.name}

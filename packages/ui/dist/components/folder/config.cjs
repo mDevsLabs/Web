@@ -23,7 +23,3 @@ __export(config_exports, {
 });
 module.exports = __toCommonJS(config_exports);
 const config = { "name": "Folder", "label": "Dossiers", "description": "G\xE9rez vos dossiers depuis une interface claire.", "fields": [{ "key": "name", "label": "Nom", "kind": "text", "required": true }, { "key": "owner", "label": "Propri\xE9taire", "kind": "text", "required": true }, { "key": "fileCount", "label": "Fichiers", "kind": "number", "required": true }, { "key": "updatedOn", "label": "Modification", "kind": "date", "required": true }, { "key": "status", "label": "Statut", "kind": "status", "required": true, "options": ["private", "shared", "archived"] }], "titleKey": "name", "settings": [{ "key": "notifyFolder", "label": "Notifications : dossiers", "description": "Recevoir un signal lors des changements." }, { "key": "archiveFolder", "label": "Archivage automatique", "description": "Archiver les \xE9l\xE9ments termin\xE9s de la section dossiers." }, { "key": "approveFolder", "label": "Validation requise", "description": "Demander une validation avant publication ou activation." }] };
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  config
-});

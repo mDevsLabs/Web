@@ -1,0 +1,39 @@
+{
+  "author": "mAI",
+  "category": "dev",
+  "description": "Cherchez des questions et réponses sur Stack Overflow et les sites Stack Exchange (sans clé, quota anonyme limité) pour résoudre un problème de code.",
+  "icon": { "name": "MessageSquare", "type": "lucide" },
+  "id": "stack-exchange",
+  "name": "Stack Exchange",
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "requiresApproval": false,
+    "writesUserData": false
+  },
+  "tags": [
+    "stack overflow",
+    "questions",
+    "réponses",
+    "développement",
+    "debug",
+    "public"
+  ],
+  "tools": [
+    {
+      "description": "Recherche des questions Stack Exchange par mots-clés et site.",
+      "effect": "read",
+      "id": "searchStackExchange",
+      "label": "Rechercher une question",
+      "systemHint": "searchStackExchange (cherche des questions Stack Overflow/Stack Exchange ; privilégier les réponses acceptées et vérifier la date et la version concernées)"
+    },
+    {
+      "description": "Lit une question Stack Exchange et ses meilleures réponses.",
+      "effect": "read",
+      "id": "getStackExchangeQuestion",
+      "label": "Lire une question",
+      "systemHint": "getStackExchangeQuestion (lit la question et ses meilleures réponses ; signaler la réponse acceptée et le score, et ne jamais recopier de code sans le vérifier)"
+    }
+  ],
+  "version": "1.0.0"
+}

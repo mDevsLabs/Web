@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { errorResponse, logError } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { getMaiUser } from "@/lib/auth/session";
 import {
   createMcpServer,
@@ -33,6 +34,7 @@ import {
   splitInlineSecrets,
 } from "@/lib/mcp/secrets-write";
 import type { McpServerConfig } from "@/lib/mcp/types";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const createMcpSchema = z.object({
   args: z.array(z.string().max(2000)).max(64).optional(),
@@ -107,11 +109,26 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const user = await getMaiUser();
   if (!user) {
     return errorResponse("auth_required");
   }
   const userId = user.id || user.email;
+
+  // La création déclenche une découverte automatique (`fetchMcpTools`) : même
+  // politique que `/api/mcp/test`, appliquée AVANT tout appel sortant.
+  const limited = await enforceApiRateLimit({
+    action: "mcp_create",
+    request,
+    userId,
+  });
+  if (limited) {
+    return limited;
+  }
 
   try {
     const json = await request.json();
@@ -187,6 +204,7 @@ export async function POST(request: Request) {
     if (inlineSecretCount > 0) {
       try {
         await persistInlineMcpSecrets({
+          args: parsed.args,
           authConfig: parsed.authConfig,
           env: parsed.env,
           headers: parsed.headers,
@@ -215,6 +233,7 @@ export async function POST(request: Request) {
           userId,
         });
         const effective = mergeMcpSecrets({
+          args: created.args,
           authConfig: created.authConfig,
           authType: created.authType,
           env: created.env,
@@ -223,10 +242,12 @@ export async function POST(request: Request) {
         });
         const effectiveConfig = {
           ...(created as any),
+          ...(effective.args ? { args: effective.args } : {}),
           authConfig: effective.authConfig,
           env: effective.env,
           headers: effective.headers,
           toolsCache: [],
+          userId,
         };
         validateMcpConfig(effectiveConfig);
         const discoveredTools = await fetchMcpTools(effectiveConfig, prefs);

@@ -8,7 +8,8 @@ import {
   MIN_EXTRACT_CHARS,
 } from "@/lib/agent/tools/internal/extract";
 import { type AgentSource, toolFailure, toolSuccess } from "@/lib/agent/types";
-import { getUserCloudFiles } from "@/lib/db/queries/storage";
+import { getUserCloudFileObject } from "@/lib/db/queries/storage";
+import { readStorageObject } from "@/lib/storage/private-files";
 import {
   isTokenOriginAllowed,
   tokenOriginAllowlist,
@@ -46,35 +47,39 @@ const readFileInputSchema = z
     message: "Fournissez soit 'fileId' (bibliothèque), soit 'url'.",
   });
 
-// Résout un fichier de la bibliothèque cloud en URL lisible côté serveur via Neon.
+// Résout un fichier de la bibliothèque PRIVÉE en mémoire, côté serveur.
+// L'ancienne version renvoyait l'URL de stockage puis la téléchargeait : les
+// objets n'étant plus publics, on lit directement le buffer depuis la clé
+// canonique, après vérification de propriété par la requête SQL.
 async function resolveLibraryFile(params: {
   fileId: string;
   userId: string;
-  sessionToken?: string;
-  signal?: AbortSignal;
-}): Promise<{
-  error?: string;
-  mimeType?: string;
-  name?: string;
-  url?: string;
-}> {
+}): Promise<
+  | { buffer: Buffer; contentType: string; mimeType: string; name: string }
+  | { error: string }
+> {
   try {
-    const files = await getUserCloudFiles(params.userId, 200);
-    const file = files.find(
-      (candidate) =>
-        String(candidate.id ?? "") === params.fileId ||
-        candidate.filename === params.fileId
-    );
-    if (!file?.url) {
+    const file = await getUserCloudFileObject(params.userId, params.fileId);
+    if (!file?.r2_key) {
+      return { error: "Fichier introuvable dans la bibliothèque." };
+    }
+    const object = await readStorageObject({
+      r2Key: file.r2_key,
+      url: file.url,
+    });
+    if (!object.ok) {
       return {
         error:
-          "Fichier introuvable dans la bibliothèque, ou sans URL de contenu exploitable.",
+          object.error === "not_found"
+            ? "Le contenu du fichier est introuvable."
+            : "Le stockage de fichiers est momentanément indisponible.",
       };
     }
     return {
-      mimeType: file.mime_type,
+      buffer: object.buffer,
+      contentType: object.contentType,
+      mimeType: file.mime_type || object.contentType,
       name: file.original_name ?? file.filename ?? "document",
-      url: file.url,
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : "inconnue";
@@ -86,58 +91,71 @@ export const readFileTool = defineTool({
   ...requireAgentToolMetadata("read_file"),
   execute: async (input, context) => {
     const source: { authHeader?: string; name?: string; url?: string } = {};
+    let prefetched: { buffer: Buffer; contentType: string } | null = null;
+    let extractionUrl = "";
 
     if (input.fileId) {
       const resolved = await resolveLibraryFile({
         fileId: input.fileId,
-        sessionToken: context.sessionToken,
-        signal: context.signal,
         userId: context.userId,
       });
-      if (resolved.error || !resolved.url) {
-        return toolFailure(
-          "file_unavailable",
-          resolved.error ?? "Fichier indisponible."
-        );
+      if ("error" in resolved) {
+        return toolFailure("file_unavailable", resolved.error);
       }
-      source.url = resolved.url;
+      prefetched = {
+        buffer: resolved.buffer,
+        contentType: resolved.contentType,
+      };
       source.name = resolved.name;
+      // Le nom porte l'extension : c'est elle qui oriente pdf-parse / mammoth
+      // / Papa lors de l'extraction.
+      extractionUrl = resolved.name;
+    } else if (input.url) {
+      source.url = input.url;
+      extractionUrl = input.url;
       // Le jeton de session mAI ne doit jamais partir vers l'URL qu'un tiers a
       // pu placer dans la bibliothèque : il n'est joint que si l'origine cible
       // fait partie de la liste blanche explicite (et il est de nouveau
       // retiré à chaque redirection par le client HTTP).
       const allowlist = tokenOriginAllowlist();
-      if (isTokenOriginAllowed(resolved.url, allowlist)) {
+      if (isTokenOriginAllowed(input.url, allowlist)) {
         source.authHeader = `Bearer ${context.sessionToken}`;
       }
-    } else if (input.url) {
-      source.url = input.url;
     }
 
-    if (!source.url) {
+    if (!extractionUrl) {
       return toolFailure(
         "invalid_input",
         "Aucune source lisible fournie (ni 'fileId', ni 'url')."
       );
     }
 
-    const fetched = await fetchDocumentBuffer({
-      headers: source.authHeader
-        ? { Authorization: source.authHeader }
-        : undefined,
-      signal: context.signal,
-      url: source.url,
-    });
-    if ("error" in fetched) {
-      return toolFailure("read_failed", fetched.error);
+    let documentBuffer: Buffer;
+    let documentContentType: string;
+    if (prefetched) {
+      documentBuffer = prefetched.buffer;
+      documentContentType = prefetched.contentType;
+    } else {
+      const fetched = await fetchDocumentBuffer({
+        headers: source.authHeader
+          ? { Authorization: source.authHeader }
+          : undefined,
+        signal: context.signal,
+        url: extractionUrl,
+      });
+      if ("error" in fetched) {
+        return toolFailure("read_failed", fetched.error);
+      }
+      documentBuffer = fetched.buffer;
+      documentContentType = fetched.contentType;
     }
 
     const extracted = await extractDocument({
-      buffer: fetched.buffer,
-      contentType: fetched.contentType,
+      buffer: documentBuffer,
+      contentType: documentContentType,
       extractTables: input.extractTables,
       maxChars: input.maxChars,
-      url: source.url,
+      url: extractionUrl,
     });
     if (extracted.error || !extracted.data) {
       return toolFailure(
@@ -147,7 +165,7 @@ export const readFileTool = defineTool({
     }
 
     const document = extracted.data;
-    const name = source.name ?? source.url.split("/").pop() ?? "document";
+    const name = source.name ?? extractionUrl.split("/").pop() ?? "document";
 
     const sources: AgentSource[] = [
       {

@@ -27,17 +27,3 @@ __reExport(webhook_exports, require("./webhook-timeline.cjs"), module.exports);
 __reExport(webhook_exports, require("./webhook-stats.cjs"), module.exports);
 __reExport(webhook_exports, require("./webhook-empty-state.cjs"), module.exports);
 __reExport(webhook_exports, require("./webhook-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./webhook-overview.cjs"),
-  ...require("./webhook-card.cjs"),
-  ...require("./webhook-list.cjs"),
-  ...require("./webhook-table.cjs"),
-  ...require("./webhook-form.cjs"),
-  ...require("./webhook-filters.cjs"),
-  ...require("./webhook-timeline.cjs"),
-  ...require("./webhook-stats.cjs"),
-  ...require("./webhook-empty-state.cjs"),
-  ...require("./webhook-settings.cjs")
-});

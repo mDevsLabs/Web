@@ -1,4 +1,5 @@
 "use client";
+"use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -16,19 +17,50 @@ var __copyProps = (to, from, except, desc) => {
   return to;
 };
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-var stdin_exports = {};
-__export(stdin_exports, {
+var create_icon_exports = {};
+__export(create_icon_exports, {
   createIcon: () => createIcon
 });
-module.exports = __toCommonJS(stdin_exports);
-// Voir `src/create-icon.tsx` : pas de JSX ici, donc pas de `react/jsx-runtime`.
+module.exports = __toCommonJS(create_icon_exports);
 var import_react = require("react");
 function createIcon(displayName, nodes) {
   const Icon = (0, import_react.forwardRef)(function Icon2({ size = 24, title, absoluteStrokeWidth = false, children, strokeWidth = 1.5, color, style, ...props }, ref) {
     const generated = (0, import_react.useId)();
     const titleId = `${generated}-title`;
-    const labelled = Boolean(title || props["aria-label"] || props["aria-labelledby"]);
-    return /* @__PURE__ */ (0, import_react.createElement)("svg", { xmlns: "http://www.w3.org/2000/svg", width: size, height: size, viewBox: "0 0 24 24", fill: "none", color, style, stroke: "currentColor", strokeWidth, strokeLinecap: "round", strokeLinejoin: "round", role: labelled ? "img" : void 0, "aria-hidden": labelled ? void 0 : true, "aria-labelledby": title ? titleId : void 0, focusable: "false", ...props, ref }, title ? /* @__PURE__ */ (0, import_react.createElement)("title", { id: titleId }, title) : null, nodes.map(([tag, attrs], index) => (0, import_react.createElement)(tag, { ...attrs, ...absoluteStrokeWidth ? { vectorEffect: "non-scaling-stroke" } : {}, key: index })), children);
+    const cleanTitle = typeof title === "string" ? title.trim() : void 0;
+    const {
+      role: explicitRole,
+      "aria-hidden": explicitAriaHidden,
+      "aria-label": rawAriaLabel,
+      "aria-labelledby": rawAriaLabelledBy,
+      ...restProps
+    } = props;
+    const cleanAriaLabel = typeof rawAriaLabel === "string" ? rawAriaLabel.trim() || void 0 : rawAriaLabel;
+    const cleanAriaLabelledBy = typeof rawAriaLabelledBy === "string" ? rawAriaLabelledBy.trim() || void 0 : rawAriaLabelledBy;
+    const resolvedAriaLabelledBy = cleanAriaLabelledBy ?? (cleanTitle ? titleId : void 0);
+    const labelled = Boolean(cleanTitle || cleanAriaLabel || cleanAriaLabelledBy);
+    const resolvedRole = explicitRole ?? (labelled ? "img" : void 0);
+    const resolvedAriaHidden = explicitAriaHidden !== void 0 ? explicitAriaHidden : labelled ? void 0 : true;
+    return (0, import_react.createElement)("svg", {
+      xmlns: "http://www.w3.org/2000/svg",
+      width: size,
+      height: size,
+      viewBox: "0 0 24 24",
+      fill: "none",
+      color,
+      style,
+      stroke: "currentColor",
+      strokeWidth,
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      focusable: "false",
+      ...restProps,
+      ...cleanAriaLabel ? { "aria-label": cleanAriaLabel } : {},
+      ...resolvedAriaLabelledBy ? { "aria-labelledby": resolvedAriaLabelledBy } : {},
+      ...resolvedRole ? { role: resolvedRole } : {},
+      ...resolvedAriaHidden !== void 0 ? { "aria-hidden": resolvedAriaHidden } : {},
+      ref
+    }, cleanTitle ? (0, import_react.createElement)("title", { id: titleId }, cleanTitle) : null, nodes.map(([tag, attrs], index) => (0, import_react.createElement)(tag, { ...attrs, ...absoluteStrokeWidth ? { vectorEffect: "non-scaling-stroke" } : {}, key: index })), children);
   });
   Icon.displayName = displayName;
   return Icon;
