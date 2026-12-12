@@ -47,7 +47,7 @@ jobs:
           persist-credentials: false
       - name: Vérifier la nouvelle version stable
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const fs = require('node:fs');
@@ -1126,7 +1126,7 @@ jobs:
           node-version-file: .nvmrc
       - name: Déterminer le tag et créer la release
         id: release
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const fs = require('node:fs');
@@ -1243,7 +1243,7 @@ jobs:
         with:
           path: release-artifacts
       - name: Joindre les fichiers construits à la release
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           RELEASE_ID: ${{ steps.release.outputs.id }}
         with:
