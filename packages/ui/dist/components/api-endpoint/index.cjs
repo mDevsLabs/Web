@@ -27,17 +27,3 @@ __reExport(api_endpoint_exports, require("./api-endpoint-timeline.cjs"), module.
 __reExport(api_endpoint_exports, require("./api-endpoint-stats.cjs"), module.exports);
 __reExport(api_endpoint_exports, require("./api-endpoint-empty-state.cjs"), module.exports);
 __reExport(api_endpoint_exports, require("./api-endpoint-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./api-endpoint-overview.cjs"),
-  ...require("./api-endpoint-card.cjs"),
-  ...require("./api-endpoint-list.cjs"),
-  ...require("./api-endpoint-table.cjs"),
-  ...require("./api-endpoint-form.cjs"),
-  ...require("./api-endpoint-filters.cjs"),
-  ...require("./api-endpoint-timeline.cjs"),
-  ...require("./api-endpoint-stats.cjs"),
-  ...require("./api-endpoint-empty-state.cjs"),
-  ...require("./api-endpoint-settings.cjs")
-});

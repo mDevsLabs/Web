@@ -25,7 +25,6 @@ export default function ConfigClient() {
     setModelsRetry,
     setSelectedKeyRef,
     setSelectedModel,
-    token,
     userKeys,
   } = useConfigCatalog();
 
@@ -51,7 +50,7 @@ export default function ConfigClient() {
   };
 
   const handleVerifyConnection = async () => {
-    if (!token) {
+    if (!isAuthenticated) {
       toast.error('Connectez-vous pour utiliser une clé API.');
       return;
     }
@@ -80,7 +79,6 @@ export default function ConfigClient() {
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
           target: hostTarget === 'ollama' ? 'ollama' : 'mai',

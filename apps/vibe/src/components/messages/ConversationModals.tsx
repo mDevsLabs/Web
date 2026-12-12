@@ -42,7 +42,7 @@ export const RenameConversationModal: React.FC<{
           onChange={(e) => setValue(e.target.value)}
           maxLength={50}
           placeholder={fallbackName}
-          className="vibe-chat-search-input w-full p-2.5 rounded-xl text-xs focus:outline-none"
+          className="vibe-chat-search-input w-full p-2.5 rounded-xl text-xs focus-visible:ring-2 focus-visible:ring-zinc-400/60"
           autoFocus
         />
         <p className="text-[10px] text-zinc-500">Laissez vide pour réafficher le nom d'origine. Ce nom n'est visible que par vous.</p>

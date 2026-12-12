@@ -87,7 +87,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         )}
         {input && (
           <input
-            className="vibe-chat-search-input w-full p-2.5 rounded-xl text-xs focus:outline-none"
+            className="vibe-chat-search-input w-full p-2.5 rounded-xl text-xs focus-visible:ring-2 focus-visible:ring-zinc-400/60"
             maxLength={input.maxLength}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={(e) => {

@@ -15,17 +15,24 @@ import {
   login as apiLogin,
   register as apiRegister,
   verifyCode as apiVerifyCode,
+  verifyLogin as apiVerifyLogin,
+  verifyRegister as apiVerifyRegister,
   updateProfile as apiUpdateProfile,
   uploadAvatar as apiUploadAvatar,
+  MaiApiError,
   type MaiUsage,
   type MaiCloudStorageUsage,
 } from "@/lib/mai-api";
 import {
   clearSession,
-  getSession,
-  setSession,
-  type MaiSession,
+  getSessionUser,
+  purgeLegacyAuthStorage,
+  type MaiSessionUser,
 } from "@/lib/auth-storage";
+
+// Le jeton de session ne quitte jamais le serveur : il vit dans le cookie
+// httpOnly `mai_session_token`. Ce provider ne détient que des métadonnées
+// non sensibles et déclenche les appels via le relais BFF.
 
 export type AuthUser = {
   id?: string | number;
@@ -38,272 +45,280 @@ export type AuthUser = {
 
 type AuthContextValue = {
   user: AuthUser | null;
-  token: string | null;
   usage: MaiUsage | null;
   cloudStorage: MaiCloudStorageUsage | null;
   loading: boolean;
   isAuthenticated: boolean;
   login: (emailOrId: string, password: string) => Promise<any>;
   verifyLogin: (email: string, code: string) => Promise<void>;
-  register: (email: string, username: string, password: string) => Promise<any>;
-  verifyRegister: (email: string, username: string, password: string, code: string) => Promise<void>;
+  register: (
+    email: string,
+    username: string,
+    password: string
+  ) => Promise<any>;
+  verifyRegister: (
+    email: string,
+    username: string,
+    password: string,
+    code: string
+  ) => Promise<void>;
   logout: () => void;
   refreshUsage: () => Promise<MaiUsage | null>;
   refreshCloudStorage: () => Promise<MaiCloudStorageUsage | null>;
   verifyUpgradeCode: (code: string) => Promise<string>;
-  updateProfile: (params: { username?: string; email?: string; phone?: string; password?: string; currentPassword?: string; newsletter?: boolean; notify_limits?: boolean }) => Promise<void>;
+  updateProfile: (params: {
+    username?: string;
+    email?: string;
+    phone?: string;
+    password?: string;
+    currentPassword?: string;
+    newsletter?: boolean;
+    notify_limits?: boolean;
+  }) => Promise<void>;
   uploadAvatar: (file: File) => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-function sessionToUser(session: MaiSession, usage?: MaiUsage | null): AuthUser | null {
-  const email = usage?.email || session.email;
-  const username = usage?.username || session.username;
-  const phone = usage?.phone;
-  const tier = usage?.tier || session.tier || "Free";
-  const avatarUrl = usage?.avatarUrl;
-  if (!email || !username) return null;
-  return { email, username, phone, tier, avatarUrl };
+function sessionToUser(session: MaiSessionUser): AuthUser {
+  return {
+    avatarUrl: session.avatarUrl,
+    email: session.email ?? "",
+    id: session.id,
+    tier: session.tier || "Free",
+    username: session.username ?? "",
+  };
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [token, setToken] = useState<string | null>(null);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [usage, setUsage] = useState<MaiUsage | null>(null);
-  const [cloudStorage, setCloudStorage] = useState<MaiCloudStorageUsage | null>(null);
+  const [cloudStorage, setCloudStorage] =
+    useState<MaiCloudStorageUsage | null>(null);
   const [loading, setLoading] = useState(true);
+  const [authenticated, setAuthenticated] = useState(false);
 
-  const applyUsage = useCallback((tok: string, data: MaiUsage) => {
+  const applyUsage = useCallback((data: MaiUsage) => {
     setUsage(data);
     setUser({
+      avatarUrl: data.avatarUrl,
       email: data.email,
-      username: data.username,
       phone: data.phone,
       tier: data.tier,
-      avatarUrl: data.avatarUrl,
-    });
-    setSession({
-      token: tok,
-      email: data.email,
       username: data.username,
-      tier: data.tier,
     });
+    setAuthenticated(true);
   }, []);
 
-  const refreshCloudStorage = useCallback(async (): Promise<MaiCloudStorageUsage | null> => {
-    const session = getSession();
-    const tok = session?.token || token;
-    if (!tok) {
-      setCloudStorage(null);
-      return null;
-    }
-    try {
-      const storageData = await getCloudStorage(tok);
-      setCloudStorage(storageData);
-      return storageData;
-    } catch {
-      return null;
-    }
-  }, [token]);
+  const dropSession = useCallback(() => {
+    setAuthenticated(false);
+    setUser(null);
+    setUsage(null);
+    setCloudStorage(null);
+  }, []);
+
+  const refreshCloudStorage =
+    useCallback(async (): Promise<MaiCloudStorageUsage | null> => {
+      try {
+        const storageData = await getCloudStorage();
+        setCloudStorage(storageData);
+        return storageData;
+      } catch {
+        return null;
+      }
+    }, []);
 
   const refreshUsage = useCallback(async (): Promise<MaiUsage | null> => {
-    const session = getSession();
-    const tok = session?.token || token;
-    if (!tok) {
-      setUsage(null);
-      setCloudStorage(null);
-      return null;
-    }
     try {
       const [data, storageData] = await Promise.all([
-        getUsage(tok),
-        getCloudStorage(tok).catch(() => null),
+        getUsage(),
+        getCloudStorage().catch(() => null),
       ]);
-      applyUsage(tok, data);
+      applyUsage(data);
       if (storageData) setCloudStorage(storageData);
       return data;
-    } catch {
-      clearSession();
-      setToken(null);
-      setUser(null);
-      setUsage(null);
-      setCloudStorage(null);
+    } catch (error) {
+      // Une coupure réseau conserve la session ; seul un refus
+      // d'authentification la retire (et efface le cookie côté serveur).
+      if (error instanceof MaiApiError && [401, 403].includes(error.status)) {
+        dropSession();
+        void clearSession();
+      }
       return null;
     }
-  }, [applyUsage, token]);
+  }, [applyUsage, dropSession]);
 
   useEffect(() => {
+    // À chaque visite : les anciennes clés lisibles (localStorage + cookies
+    // `mai_user`/`mai_token`) sont effacées.
+    purgeLegacyAuthStorage();
+
     let cancelled = false;
 
     async function hydrate() {
-      const session = getSession();
-      if (!session?.token) {
-        if (!cancelled) setLoading(false);
+      const session = await getSessionUser();
+      if (cancelled) return;
+      if (!session) {
+        setLoading(false);
         return;
       }
 
-      setToken(session.token);
-      const partial = sessionToUser(session);
-      if (partial) setUser(partial);
+      setAuthenticated(true);
+      setUser(sessionToUser(session));
 
       try {
         const [data, storageData] = await Promise.all([
-          getUsage(session.token),
-          getCloudStorage(session.token).catch(() => null),
+          getUsage(),
+          getCloudStorage().catch(() => null),
         ]);
         if (cancelled) return;
-        applyUsage(session.token, data);
+        applyUsage(data);
         if (storageData) setCloudStorage(storageData);
-      } catch {
+      } catch (error) {
         if (cancelled) return;
-        clearSession();
-        setToken(null);
-        setUser(null);
-        setUsage(null);
-        setCloudStorage(null);
+        if (error instanceof MaiApiError && [401, 403].includes(error.status)) {
+          dropSession();
+          void clearSession();
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
     }
 
-    hydrate();
+    void hydrate();
     return () => {
       cancelled = true;
     };
-  }, [applyUsage]);
+  }, [applyUsage, dropSession]);
 
   const login = useCallback(
     async (emailOrId: string, password: string) => {
-      return await apiLogin({ identifier: emailOrId, email: emailOrId, password });
+      return await apiLogin({
+        email: emailOrId,
+        identifier: emailOrId,
+        password,
+      });
     },
     []
   );
 
   const verifyLogin = useCallback(
     async (email: string, code: string) => {
-      const res = await import("@/lib/mai-api").then(m => m.verifyLogin({ email, code }));
-      if (!res.token) throw new Error("Token manquant dans la réponse.");
-      setToken(res.token);
-      setSession({ token: res.token, tier: res.tier });
-      const [data, storageData] = await Promise.all([
-        getUsage(res.token),
-        getCloudStorage(res.token).catch(() => null),
-      ]);
-      applyUsage(res.token, data);
-      if (storageData) setCloudStorage(storageData);
+      const res = await apiVerifyLogin({ code, email });
+      if (!res.success) {
+        throw new Error("Connexion impossible : code invalide ou expiré.");
+      }
+      // Le relais a déjà posé le cookie httpOnly à partir du jeton reçu.
+      setAuthenticated(true);
+      await refreshUsage();
     },
-    [applyUsage]
+    [refreshUsage]
   );
 
   const register = useCallback(
     async (email: string, username: string, password: string) => {
-      return await apiRegister({ email, username, password });
+      return await apiRegister({ email, password, username });
     },
     []
   );
 
   const verifyRegister = useCallback(
     async (email: string, username: string, password: string, code: string) => {
-      const res = await import("@/lib/mai-api").then(m => m.verifyRegister({ email, username, password, code }));
-      if (!res.token) throw new Error("Token manquant dans la réponse.");
-      setToken(res.token);
-      setSession({
-        token: res.token,
-        tier: res.tier,
+      const res = await apiVerifyRegister({
+        code,
         email,
+        password,
         username,
       });
-      const [data, storageData] = await Promise.all([
-        getUsage(res.token),
-        getCloudStorage(res.token).catch(() => null),
-      ]);
-      applyUsage(res.token, data);
-      if (storageData) setCloudStorage(storageData);
+      if (!res.success) {
+        throw new Error("Inscription impossible : code invalide ou expiré.");
+      }
+      setAuthenticated(true);
+      await refreshUsage();
       // ── Onboarding principal : forcer tuto après 1ère inscription (localStorage only) ──
       try {
         const { initMainIfMissing } = await import("@/lib/onboarding-storage");
         initMainIfMissing();
         if (typeof window !== "undefined") {
-          window.dispatchEvent(new CustomEvent("mai:onboarding:open", { detail: { flow: "main" } } as unknown as Event));
+          window.dispatchEvent(
+            new CustomEvent("mai:onboarding:open", {
+              detail: { flow: "main" },
+            } as unknown as Event)
+          );
         }
       } catch {}
     },
-    [applyUsage]
+    [refreshUsage]
   );
 
   const logout = useCallback(() => {
-    clearSession();
-    setToken(null);
-    setUser(null);
-    setUsage(null);
-    setCloudStorage(null);
-  }, []);
+    // Le serveur efface le cookie ; l'état local est purgé quoi qu'il arrive.
+    void clearSession();
+    dropSession();
+  }, [dropSession]);
 
   const verifyUpgradeCode = useCallback(
     async (code: string) => {
-      if (!token) throw new Error("Non authentifié.");
-      const res = await apiVerifyCode(token, code);
-      if (!res.token) throw new Error("Token manquant dans la réponse.");
-      setToken(res.token);
-      const [data, storageData] = await Promise.all([
-        getUsage(res.token),
-        getCloudStorage(res.token).catch(() => null),
-      ]);
-      applyUsage(res.token, data);
-      if (storageData) setCloudStorage(storageData);
+      const res = await apiVerifyCode(code);
+      if (!res.success) {
+        throw new Error("Code d'upgrade invalide.");
+      }
+      await refreshUsage();
       return res.tier || "Free";
     },
-    [applyUsage, token]
+    [refreshUsage]
   );
 
   const updateProfile = useCallback(
-    async (params: { username?: string; email?: string; phone?: string; password?: string; currentPassword?: string; newsletter?: boolean; notify_limits?: boolean }) => {
-      if (!token) throw new Error("Non authentifié.");
-      const res = await apiUpdateProfile(token, params);
+    async (params: {
+      username?: string;
+      email?: string;
+      phone?: string;
+      password?: string;
+      currentPassword?: string;
+      newsletter?: boolean;
+      notify_limits?: boolean;
+    }) => {
+      const res = await apiUpdateProfile(params);
       if (res.error) throw new Error(res.error);
-      const data = await getUsage(token);
-      applyUsage(token, data);
+      await refreshUsage();
     },
-    [applyUsage, token]
+    [refreshUsage]
   );
 
   const uploadAvatar = useCallback(
     async (file: File) => {
-      if (!token) throw new Error("Non authentifié.");
-      const res = await apiUploadAvatar(token, file);
+      const res = await apiUploadAvatar(file);
       if (res.error) throw new Error(res.error);
-      const data = await getUsage(token);
-      applyUsage(token, data);
+      await refreshUsage();
     },
-    [applyUsage, token]
+    [refreshUsage]
   );
 
   const value = useMemo<AuthContextValue>(
     () => ({
-      user,
-      token,
-      usage,
       cloudStorage,
+      isAuthenticated: authenticated && !!user,
       loading,
-      isAuthenticated: !!token && !!user,
       login,
-      verifyLogin,
-      register,
-      verifyRegister,
       logout,
-      refreshUsage,
       refreshCloudStorage,
-      verifyUpgradeCode,
+      refreshUsage,
+      register,
       updateProfile,
       uploadAvatar,
+      usage,
+      user,
+      verifyLogin,
+      verifyRegister,
+      verifyUpgradeCode,
     }),
     [
       user,
-      token,
       usage,
       cloudStorage,
       loading,
+      authenticated,
       login,
       verifyLogin,
       register,

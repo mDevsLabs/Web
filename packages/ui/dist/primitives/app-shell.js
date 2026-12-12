@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cx } from "../internal/utils.js";
 function AppShell({ header, sidebar, footer, children, mainId = "main-content", mainLabel = "Contenu principal", className, ...props }) {

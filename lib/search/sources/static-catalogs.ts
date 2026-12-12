@@ -58,74 +58,74 @@ export const STATIC_AUDIO_MODELS: UpstreamModel[] = [
 export const CODER_STATIC_ENTRIES = [
   {
     description:
-      "Espace de travail desktop agent-first avec éditeur Monaco, terminaux PTY natifs et Git intégré.",
+      "Atelier de développement natif avec agent de code autonome, terminaux PTY et Git intégré.",
     href: "/coder",
     id: "coder-home",
-    meta: "Espace de travail",
-    title: "mAI Coder (IDE Autonome)",
+    meta: "Espace de code",
+    title: "mAI Code (Atelier de code IA)",
   },
   {
     description:
-      "Éditeur de code intégré Monaco avec coloration syntaxique et intelligence de code.",
+      "Revue de diff multi-fichiers, outils LSP/MCP et exécution locale connectée au compte mAI.",
     href: "/coder",
     id: "coder-monaco",
-    meta: "Éditeur",
-    title: "Éditeur Monaco & Navigation de fichiers",
+    meta: "Agent & LSP/MCP",
+    title: "Diff multi-fichiers, LSP & MCP",
   },
   {
     description:
-      "Agents autonomes mAI Coder pour le refactoring, les tests et l'assistance de code.",
+      "Agent autonome mAI Code pour le refactoring, les tests et l'assistance logicielle sous quota mAI.",
     href: "/coder",
     id: "coder-agent",
-    meta: "Agent Coder",
-    title: "Agent Coder & Mode Pair Programming",
+    meta: "Agent mAI Code",
+    title: "Agent autonome mAI Code",
   },
   {
     description:
-      "Téléchargement de l'application desktop mAI Coder pour macOS, Linux et Windows.",
-    href: "/site/projects/coder",
+      "Téléchargement de mAI Code et mAI CLI pour macOS, Linux et Windows via mAI Desktop.",
+    href: "/coder",
     id: "coder-download",
     meta: "Téléchargement",
-    title: "Télécharger l'IDE Coder",
+    title: "Télécharger mAI Code & mAI CLI",
   },
 ];
 
 /**
- * Coder : projets et environnement de développement.
+ * mAI Code : espace de développement et agent terminal.
  */
 
 export const CLI_STATIC_ENTRIES = [
   {
     description:
-      "Outil CLI pour développeurs : analyse de code, scripts automatisés et pipelines CI/CD.",
-    href: "/site/projects/mai-cli",
+      "Agent de code terminal `mai` avec connexion OTP mAI unique et quota hebdomadaire partagé.",
+    href: "/coder#cli",
     id: "cli-intro",
     meta: "Outil Terminal",
-    title: "mAI CLI",
+    title: "mAI CLI (`mai`)",
   },
   {
     description:
-      "Installation via curl -fsSL https://raw.githubusercontent.com/mDevsLabs/mAI-CLI/main/scripts/install-remote.sh | bash",
-    href: "/site/projects/mai-cli",
-    id: "cli-install-curl",
+      "Installation via npm install -g @mdevs/mai-cli ou directement depuis le terminal intégré de mAI Desktop.",
+    href: "/coder#cli",
+    id: "cli-install-npm",
     meta: "Installation",
-    title: "Installation mAI CLI (Bash / Linux / macOS)",
+    title: "Installer mAI CLI (@mdevs/mai-cli)",
   },
   {
     description:
-      "Installation sur Windows via PowerShell : irm https://raw.githubusercontent.com/mDevsLabs/mAI-CLI/main/scripts/install-remote.ps1 | iex",
-    href: "/site/projects/mai-cli",
-    id: "cli-install-ps",
-    meta: "Installation Windows",
-    title: "Installation mAI CLI (PowerShell)",
+      "Authentification unique OTP/2FA via `mai login` ou transmission automatique de session depuis mAI Desktop.",
+    href: "/coder#cli",
+    id: "cli-auth",
+    meta: "Connexion mAI",
+    title: "Connexion OTP & Quota (`mai login` / `mai usage`)",
   },
   {
     description:
-      "Configuration de la clé API MAI_API_KEY et des variables d'environnement dans le terminal.",
-    href: "/site/support?q=cli",
-    id: "cli-env",
-    meta: "Configuration",
-    title: "Variables d'environnement et Clé API CLI",
+      "Mise à jour intégrée vers les releases GitHub mDevsLabs/Web via `mai update` ou `/update`.",
+    href: "/coder#cli",
+    id: "cli-update",
+    meta: "Mise à jour",
+    title: "Mise à jour mAI CLI (`mai update`)",
   },
 ];
 

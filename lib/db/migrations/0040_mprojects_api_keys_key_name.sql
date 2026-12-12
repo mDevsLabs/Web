@@ -8,7 +8,7 @@ ALTER TABLE IF EXISTS "mprojects_api_keys" ADD COLUMN IF NOT EXISTS "key_name" t
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('public."mprojects_api_keys"') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'mprojects_api_keys')) IS NOT NULL THEN
     UPDATE "mprojects_api_keys"
     SET "key_name" = "plan"
     WHERE "key_name" IS NULL AND "plan" IS NOT NULL AND "plan" <> '';

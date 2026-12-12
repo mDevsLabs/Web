@@ -139,12 +139,12 @@ export function Console({ consoleOutputs, setConsoleOutputs }: ConsoleProps) {
             >
               <div
                 className={cn("w-10 shrink-0 tabular-nums", {
-                  "text-emerald-500": consoleOutput.status === "completed",
+                  "text-success": consoleOutput.status === "completed",
                   "text-muted-foreground": [
                     "in_progress",
                     "loading_packages",
                   ].includes(consoleOutput.status),
-                  "text-red-400": consoleOutput.status === "failed",
+                  "text-destructive": consoleOutput.status === "failed",
                 })}
               >
                 [{consoleOutputs.length - index}]

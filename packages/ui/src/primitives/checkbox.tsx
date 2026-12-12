@@ -6,4 +6,4 @@ import { ThemeContext, PortalScope } from '../internal/theme.js';
 export interface CheckboxProps extends ComponentPropsWithoutRef<typeof RCheckbox.Root> {
     label: string;
 }
-export function Checkbox({ label, className, id, ...props }: CheckboxProps) { const generated = useId(); const inputId = id ?? generated; return <div className="md-check-row"><RCheckbox.Root {...props} id={inputId} className={cx('md-checkbox', className)}><RCheckbox.Indicator>✓</RCheckbox.Indicator></RCheckbox.Root><label htmlFor={inputId}>{label}</label></div>; }
+export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(function Checkbox({ label, className, id, ...props }, ref) { const generated = useId(); const inputId = id ?? generated; return <div className="md-check-row"><RCheckbox.Root {...props} ref={ref} id={inputId} className={cx('md-checkbox', className)}><RCheckbox.Indicator>✓</RCheckbox.Indicator></RCheckbox.Root><label htmlFor={inputId}>{label}</label></div>; });

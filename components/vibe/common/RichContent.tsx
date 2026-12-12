@@ -16,7 +16,7 @@ import {
   htmlToPlainText,
   isRichHtml,
 } from "@/components/vibe/common/richTextUtils";
-import { toVibeHref, useNavigate } from "../router";
+import { isSafeVibeInternalPath, toVibeHref, useNavigate } from "../router";
 
 export { htmlToPlainText, isRichHtml };
 
@@ -134,6 +134,9 @@ function linkifyTextNodes(root: HTMLElement) {
 
 function buildSafeHtml(content: string): string {
   if (!content) return "";
+  if (typeof document === "undefined") {
+    return escapeHtml(content).replace(/\n/g, "<br>");
+  }
   try {
     const rendered = renderRichMarkdown(content);
     const clean = sanitizeRichHtml(rendered);
@@ -149,8 +152,13 @@ function buildSafeHtml(content: string): string {
     // résout ici sous /vibe pour les ouvertures natives.
     tpl.querySelectorAll("a[data-book-id]").forEach((a) => {
       const bookId = a.getAttribute("data-book-id");
-      if (bookId) {
-        a.setAttribute("href", toVibeHref(`/books/${bookId}`));
+      const safeBookId =
+        bookId && /^[A-Za-z0-9_-]{1,64}$/.test(bookId) ? bookId : null;
+      if (safeBookId) {
+        a.setAttribute(
+          "href",
+          toVibeHref(`/books/${encodeURIComponent(safeBookId)}`)
+        );
       }
     });
     return tpl.innerHTML;
@@ -192,8 +200,8 @@ export const RichContent: React.FC<RichContentProps> = ({
     const bookId = anchor.getAttribute("data-book-id");
     const mention = anchor.getAttribute("data-mention");
     const hashtag = anchor.getAttribute("data-hashtag");
-    if (bookId) {
-      navigate(`/books/${bookId}`);
+    if (bookId && /^[A-Za-z0-9_-]{1,64}$/.test(bookId)) {
+      navigate(`/books/${encodeURIComponent(bookId)}`);
     } else if (mention) {
       if (onOpenProfile) onOpenProfile(mention);
       else navigate(`/@${mention}`);
@@ -204,7 +212,7 @@ export const RichContent: React.FC<RichContentProps> = ({
       const href = anchor.getAttribute("href") || "";
       if (href.startsWith("http")) {
         window.open(href, "_blank", "noopener,noreferrer");
-      } else if (href) {
+      } else if (isSafeVibeInternalPath(href)) {
         navigate(href);
       }
     }

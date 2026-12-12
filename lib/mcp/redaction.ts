@@ -10,7 +10,7 @@ const SECRET_KEY_PATTERN =
 
 /** Values commonly emitted by providers in errors, URLs, or tool results. */
 const SECRET_VALUE_PATTERNS: RegExp[] = [
-  /\b(?:gh[pousr]_[A-Za-z0-9._-]+|github_pat_[A-Za-z0-9._-]+|glpat-[A-Za-z0-9._-]+|xox[baprs]-[A-Za-z0-9._-]+|sk_(?:live|test)_[A-Za-z0-9._-]+|pat[A-Za-z0-9._-]{6,}|sbp_[A-Za-z0-9._-]+)/gi,
+  /\b(?:gh[pousr]_[A-Za-z0-9._-]+|github_pat_[A-Za-z0-9._-]+|glpat-[A-Za-z0-9._-]+|xox[baprs]-[A-Za-z0-9._-]+|sk_(?:live|test)_[A-Za-z0-9._-]+|(?:sk|pk|rk)-[A-Za-z0-9._-]{8,}|pat[A-Za-z0-9._-]{6,}|sbp_[A-Za-z0-9._-]+)/gi,
   /\bAKIA[0-9A-Z]{16}\b/g,
   /\bBearer\s+[A-Za-z0-9._~+/=-]{8,}/gi,
   /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9._-]{10,}\.[A-Za-z0-9._-]{8,}\b/g,

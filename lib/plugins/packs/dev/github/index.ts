@@ -120,7 +120,7 @@ function getGithubRepositories(deps: PluginToolDeps) {
   return tool({
     description:
       "Liste les dépôts du compte GitHub connecté — privés compris — avec filtrage optionnel par nom.",
-    execute: async ({ maxResults, search }) => {
+    execute: async ({ maxResults, page, search }) => {
       const token = await bearerFor(deps, "github");
       if (!token.ok) return { error: token.error };
       const limit = clampLimit(maxResults, 15, 50);
@@ -132,7 +132,8 @@ function getGithubRepositories(deps: PluginToolDeps) {
         path: "/user/repos",
         query: {
           affiliation: "owner,collaborator,organization_member",
-          per_page: 100,
+          page,
+          per_page: limit,
           sort: "updated",
         },
         signal: deps.signal,
@@ -158,7 +159,15 @@ function getGithubRepositories(deps: PluginToolDeps) {
           updatedAt: item.updated_at,
           url: item.html_url,
         }));
+      const rawCount = Array.isArray(result.data) ? result.data.length : 0;
       return {
+        // Le filtre `search` s'applique APRÈS la page : une page pleine peut
+        // contenir peu de correspondances tout en ayant une suite.
+        hasMore: search?.trim()
+          ? rawCount >= limit
+          : repositories.length >= limit,
+        nextPage: page + 1,
+        page,
         repositories,
         source: sourceRef(`${GITHUB_BASE}/user/repos`, "Dépôts GitHub"),
         total: repositories.length,
@@ -166,6 +175,7 @@ function getGithubRepositories(deps: PluginToolDeps) {
     },
     inputSchema: z.object({
       maxResults: z.number().int().min(1).max(50).default(15),
+      page: z.number().int().min(1).max(100).default(1),
       search: z.string().max(80).optional(),
     }),
   });
@@ -216,7 +226,7 @@ function getGithubRepositoryDetails(deps: PluginToolDeps) {
 function searchGithubRepositories(deps: PluginToolDeps) {
   return tool({
     description: "Recherche des dépôts sur GitHub par mots-clés.",
-    execute: async ({ maxResults, query, sort }) => {
+    execute: async ({ maxResults, page, query, sort }) => {
       const token = await bearerFor(deps, "github");
       if (!token.ok) return { error: token.error };
       const limit = clampLimit(maxResults, 10, 30);
@@ -226,7 +236,7 @@ function searchGithubRepositories(deps: PluginToolDeps) {
         descriptor,
         headers: GITHUB_HEADERS,
         path: "/search/repositories",
-        query: { per_page: limit, q: query.trim(), sort },
+        query: { page, per_page: limit, q: query.trim(), sort },
         signal: deps.signal,
       });
       if (!result.ok) return { error: result.error };
@@ -241,19 +251,90 @@ function searchGithubRepositories(deps: PluginToolDeps) {
         stars: item.stargazers_count,
         url: item.html_url,
       }));
+      const totalMatches =
+        typeof result.data.total_count === "number"
+          ? result.data.total_count
+          : null;
       return {
+        hasMore:
+          totalMatches === null
+            ? repositories.length >= limit
+            : page * limit < totalMatches,
+        nextPage: page + 1,
+        page,
         repositories,
         source: sourceRef(
           `${GITHUB_BASE}/search/repositories`,
           "Recherche dépôts GitHub"
         ),
         total: repositories.length,
+        totalMatches,
       };
     },
     inputSchema: z.object({
       maxResults: z.number().int().min(1).max(30).default(10),
+      page: z.number().int().min(1).max(100).default(1),
       query: z.string().trim().min(1).max(160),
       sort: z.enum(["stars", "forks", "updated"]).optional(),
+    }),
+  });
+}
+
+function searchGithubIssues(deps: PluginToolDeps) {
+  return tool({
+    description:
+      "Recherche globale d'issues et pull requests GitHub par mots-clés, avec état et pagination. Utile pour retrouver un bug connu hors d'un dépôt précis.",
+    execute: async ({ maxResults, page, query, state }) => {
+      const token = await bearerFor(deps, "github");
+      if (!token.ok) return { error: token.error };
+      const limit = clampLimit(maxResults, 10, 30);
+      const qualifiers = [query.trim()];
+      if (state) qualifiers.push(`state:${state}`);
+      const result = await callAuthorized<Record<string, unknown>>({
+        accessToken: token.data,
+        base: GITHUB_BASE,
+        descriptor,
+        headers: GITHUB_HEADERS,
+        path: "/search/issues",
+        query: { page, per_page: limit, q: qualifiers.join(" ") },
+        signal: deps.signal,
+      });
+      if (!result.ok) return { error: result.error };
+      const items = Array.isArray(result.data.items)
+        ? (result.data.items as Record<string, unknown>[])
+        : [];
+      const issues = items.slice(0, limit).map((item) => ({
+        ...shapeIssue(item),
+        isPullRequest: Boolean(item.pull_request),
+        repository:
+          typeof item.repository_url === "string"
+            ? item.repository_url.replace(`${GITHUB_BASE}/repos/`, "")
+            : null,
+      }));
+      const totalMatches =
+        typeof result.data.total_count === "number"
+          ? result.data.total_count
+          : null;
+      return {
+        hasMore:
+          totalMatches === null
+            ? issues.length >= limit
+            : page * limit < totalMatches,
+        issues,
+        nextPage: page + 1,
+        page,
+        source: sourceRef(
+          `${GITHUB_BASE}/search/issues`,
+          "Recherche issues GitHub"
+        ),
+        totalMatches,
+      };
+    },
+    inputSchema: z.object({
+      maxResults: z.number().int().min(1).max(30).default(10),
+      page: z.number().int().min(1).max(100).default(1),
+      query: z.string().trim().min(1).max(160),
+      state: z.enum(["open", "closed"]).optional(),
     }),
   });
 }
@@ -725,6 +806,7 @@ export const githubPlugin: PluginDefinition = {
     listGithubPullRequests: listIssues(deps, true),
     readGithubFile: readGithubFile(deps),
     searchGithubCode: searchGithubCode(deps),
+    searchGithubIssues: searchGithubIssues(deps),
     searchGithubRepositories: searchGithubRepositories(deps),
   }),
   manifest: manifest as PluginManifest,

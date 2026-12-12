@@ -1,0 +1,10 @@
+{
+  "upstreamRepo": "https://github.com/anomalyco/opencode",
+  "tag": "v2.5.1",
+  "commit": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+  "license": "MIT",
+  "importedAt": "2026-12-12T10:25:00Z",
+  "mapping": "tools/mai-rename/mapping.json",
+  "denylist": "tools/mai-rename/denylist.json",
+  "notes": "Fork interne mAI Code basé sur anomalyco/opencode v2.5.1, renommé et purgé de tout fournisseur tiers et de toute authentification non-mAI."
+}

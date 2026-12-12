@@ -1,0 +1,268 @@
+import { afterEach, describe, expect, test } from "bun:test"
+import fs from "node:fs"
+import os from "node:os"
+import path from "node:path"
+import { MaiAuthClient } from "@mdevs/mai-auth"
+import { Layer, Option } from "effect"
+import { HttpRouter } from "effect/http"
+import { ServerAuth } from "../src/auth"
+import { MaiAuthRoutes } from "../src/mai-auth-routes"
+
+function makeJwt(payload: Record<string, unknown>): string {
+  const header = Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url")
+  const body = Buffer.from(JSON.stringify(payload)).toString("base64url")
+  return `${header}.${body}.signature-test`
+}
+
+describe("routes HTTP /mai-auth/*", () => {
+  const tempDirs: string[] = []
+
+  afterEach(() => {
+    for (const dir of tempDirs.splice(0)) {
+      fs.rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  function createHarness(options?: { password?: string }) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mai-auth-routes-"))
+    tempDirs.push(dir)
+    const sessionFilePath = path.join(dir, "session.json")
+    const fakeJwt = makeJwt({
+      sub: "user_42",
+      email: "alice@mai.dev",
+      username: "alice",
+      tier: "pro",
+      exp: Math.floor(Date.now() / 1000) + 3600,
+    })
+
+    const fetchImpl = async (url: string | URL | Request, init?: RequestInit) => {
+      const target = typeof url === "string" ? url : url.toString()
+      if (target.endsWith("/auth/login")) {
+        return new Response(
+          JSON.stringify({ status: "verification_required", email: "alice@mai.dev" }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        )
+      }
+      if (target.endsWith("/auth/verify-login")) {
+        return new Response(
+          JSON.stringify({
+            token: fakeJwt,
+            tier: "pro",
+            email: "alice@mai.dev",
+            username: "alice",
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        )
+      }
+      if (target.endsWith("/usage")) {
+        const auth = new Headers(init?.headers).get("Authorization")
+        if (auth !== `Bearer ${fakeJwt}`) {
+          return new Response(JSON.stringify({ error: "unauthorized" }), { status: 401 })
+        }
+        return new Response(
+          JSON.stringify({
+            email: "alice@mai.dev",
+            username: "alice",
+            tier: "pro",
+            tokensUsed: 12_500,
+            limit: 5_000_000,
+            resetAt: "2026-12-20T00:00:00.000Z",
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        )
+      }
+      if (target.endsWith("/auth/logout")) {
+        return new Response(JSON.stringify({ ok: true }), { status: 200 })
+      }
+      return new Response("Not Found", { status: 404 })
+    }
+
+    const clientFactory = () =>
+      new MaiAuthClient({
+        apiBase: "https://mai-officiel.vercel.app/api/code",
+        sessionFilePath,
+        fetchImpl: fetchImpl as typeof fetch,
+        env: {},
+      })
+
+    const layer = MaiAuthRoutes.layer.pipe(
+      Layer.provide(
+        ServerAuth.Config.configLayer({
+          password: options?.password ? Option.some(options.password) : Option.none(),
+        }),
+      ),
+      Layer.provide(Layer.succeed(MaiAuthRoutes.ClientFactory, clientFactory)),
+    )
+    const web = HttpRouter.toWebHandler(layer, { disableLogger: true })
+    return { web, fakeJwt, sessionFilePath }
+  }
+
+  test("statut initial, login OTP complet, quota et logout sans jamais exposer le JWT", async () => {
+    const { web, fakeJwt, sessionFilePath } = createHarness()
+    try {
+      const statusBefore = await web.handler(new Request("http://mai.local/mai-auth/status"))
+      expect(statusBefore.status).toBe(200)
+      expect(await statusBefore.json()).toMatchObject({
+        authenticated: false,
+        email: null,
+        tier: null,
+        source: "none",
+      })
+
+      const loginRes = await web.handler(
+        new Request("http://mai.local/mai-auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ identifier: "alice@mai.dev", password: "secret" }),
+        }),
+      )
+      expect(loginRes.status).toBe(200)
+      expect(await loginRes.json()).toEqual({
+        ok: true,
+        status: "verification_required",
+        email: "alice@mai.dev",
+      })
+
+      const verifyRes = await web.handler(
+        new Request("http://mai.local/mai-auth/verify-login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: "alice@mai.dev", code: "123456" }),
+        }),
+      )
+      expect(verifyRes.status).toBe(200)
+      const verifyBody = await verifyRes.text()
+      expect(verifyBody).not.toContain(fakeJwt)
+      expect(JSON.parse(verifyBody)).toEqual({
+        ok: true,
+        status: "authenticated",
+        tier: "pro",
+        email: "alice@mai.dev",
+        username: "alice",
+      })
+      expect(fs.existsSync(sessionFilePath)).toBe(true)
+
+      const statusAfter = await web.handler(new Request("http://mai.local/mai-auth/status"))
+      const statusText = await statusAfter.text()
+      expect(statusText).not.toContain(fakeJwt)
+      expect(JSON.parse(statusText)).toMatchObject({
+        authenticated: true,
+        email: "alice@mai.dev",
+        username: "alice",
+        tier: "pro",
+        source: "session",
+      })
+
+      const usageRes = await web.handler(new Request("http://mai.local/mai-auth/usage"))
+      expect(usageRes.status).toBe(200)
+      expect(await usageRes.json()).toMatchObject({
+        ok: true,
+        tier: "pro",
+        tokensUsed: 12_500,
+        limit: 5_000_000,
+      })
+
+      const logoutRes = await web.handler(new Request("http://mai.local/mai-auth/logout", { method: "POST" }))
+      expect(logoutRes.status).toBe(200)
+      expect(fs.existsSync(sessionFilePath)).toBe(false)
+    } finally {
+      await web.dispose()
+    }
+  })
+
+  test("exige l'authentification Basic lorsque le serveur local a un mot de passe", async () => {
+    const { web } = createHarness({ password: "serve-password" })
+    try {
+      const denied = await web.handler(new Request("http://mai.local/mai-auth/status"))
+      expect(denied.status).toBe(401)
+
+      const allowed = await web.handler(
+        new Request("http://mai.local/mai-auth/status", {
+          headers: { Authorization: `Basic ${btoa("mai:serve-password")}` },
+        }),
+      )
+      expect(allowed.status).toBe(200)
+    } finally {
+      await web.dispose()
+    }
+  })
+
+  test("nettoie la session locale si /usage retourne 401 et retourne les erreurs JSON attendues", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mai-auth-err-"))
+    tempDirs.push(dir)
+    const sessionFilePath = path.join(dir, "session.json")
+    const fakeJwt = makeJwt({
+      sub: "user_99",
+      email: "bob@mai.dev",
+      tier: "free",
+      exp: Math.floor(Date.now() / 1000) + 3600,
+    })
+
+    const fetchImpl = async (url: string | URL | Request) => {
+      const target = typeof url === "string" ? url : url.toString()
+      if (target.endsWith("/auth/verify-login")) {
+        return new Response(
+          JSON.stringify({ token: fakeJwt, tier: "free", email: "bob@mai.dev", username: "bob" }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        )
+      }
+      if (target.endsWith("/usage")) {
+        return new Response(JSON.stringify({ code: "invalid_token", message: "Session révoquée." }), {
+          status: 401,
+          headers: { "Content-Type": "application/json" },
+        })
+      }
+      if (target.endsWith("/auth/resend-code")) {
+        return new Response(JSON.stringify({ code: "rate_limited", message: "Patientez avant de renvoyer un code." }), {
+          status: 429,
+          headers: { "Content-Type": "application/json" },
+        })
+      }
+      return new Response("Not Found", { status: 404 })
+    }
+
+    const clientFactory = () =>
+      new MaiAuthClient({
+        apiBase: "https://mai-officiel.vercel.app/api/code",
+        sessionFilePath,
+        fetchImpl: fetchImpl as typeof fetch,
+        env: {},
+      })
+
+    const layer = MaiAuthRoutes.layer.pipe(
+      Layer.provide(ServerAuth.Config.configLayer({ password: Option.none() })),
+      Layer.provide(Layer.succeed(MaiAuthRoutes.ClientFactory, clientFactory)),
+    )
+    const web = HttpRouter.toWebHandler(layer, { disableLogger: true })
+    try {
+      await web.handler(
+        new Request("http://mai.local/mai-auth/verify-login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: "bob@mai.dev", code: "123456" }),
+        }),
+      )
+      expect(fs.existsSync(sessionFilePath)).toBe(true)
+
+      const usageRes = await web.handler(new Request("http://mai.local/mai-auth/usage"))
+      expect(usageRes.status).toBe(401)
+      expect(await usageRes.json()).toMatchObject({ ok: false, status: 401, requiresRelogin: true })
+      expect(fs.existsSync(sessionFilePath)).toBe(false)
+
+      const statusAfter = await web.handler(new Request("http://mai.local/mai-auth/status"))
+      expect(await statusAfter.json()).toMatchObject({ authenticated: false, source: "none" })
+
+      const resendRes = await web.handler(
+        new Request("http://mai.local/mai-auth/resend-code", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: "bob@mai.dev", action: "login" }),
+        }),
+      )
+      expect(resendRes.status).toBe(429)
+      expect(await resendRes.json()).toMatchObject({ ok: false, status: 429, code: "rate_limited" })
+    } finally {
+      await web.dispose()
+    }
+  })
+})

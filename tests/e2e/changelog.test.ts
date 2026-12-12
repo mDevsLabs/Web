@@ -1,18 +1,12 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { expect, test } from "@playwright/test";
+import packageJson from "../../package.json";
 
 // La version attendue est lue dans `package.json`, la source unique de vérité
 // (cf. `lib/version.ts`). La recopier ici ferait diverger le test à chaque
 // publication, et l'échec n'apparaîtrait qu'en local bien plus tard : c'est
 // exactement le mode de défaillance que `lib/version.ts` documente et empêche
 // ailleurs. `tests/unit/app-version.test.ts` verrouille le même invariant.
-const { version } = JSON.parse(
-  readFileSync(
-    path.resolve(import.meta.dirname, "..", "..", "package.json"),
-    "utf8"
-  )
-) as { version: string };
+const { version } = packageJson;
 
 // Le motif est ancré : sans ancres, `/0.9.1/` matcherait aussi « 0.9.10 » et
 // « 0.9.15 », et le test passerait sur un titre qui n'est pas la version

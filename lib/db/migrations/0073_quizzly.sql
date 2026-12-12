@@ -34,7 +34,9 @@ CREATE TABLE IF NOT EXISTS "QuizzlyProfile" (
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyProfile_school_year_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyProfile_school_year_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyProfile'))
   ) THEN
     ALTER TABLE "QuizzlyProfile"
       ADD CONSTRAINT "QuizzlyProfile_school_year_check"
@@ -46,7 +48,9 @@ END $$;
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyProfile_hearts_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyProfile_hearts_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyProfile'))
   ) THEN
     ALTER TABLE "QuizzlyProfile"
       ADD CONSTRAINT "QuizzlyProfile_hearts_check"
@@ -58,7 +62,9 @@ END $$;
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyProfile_balances_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyProfile_balances_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyProfile'))
   ) THEN
     ALTER TABLE "QuizzlyProfile"
       ADD CONSTRAINT "QuizzlyProfile_balances_check"
@@ -75,7 +81,9 @@ END $$;
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyProfile_cosmetics_object_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyProfile_cosmetics_object_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyProfile'))
   ) THEN
     ALTER TABLE "QuizzlyProfile"
       ADD CONSTRAINT "QuizzlyProfile_cosmetics_object_check"
@@ -98,7 +106,9 @@ CREATE TABLE IF NOT EXISTS "QuizzlyQuizProgress" (
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyQuizProgress_score_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyQuizProgress_score_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyQuizProgress'))
   ) THEN
     ALTER TABLE "QuizzlyQuizProgress"
       ADD CONSTRAINT "QuizzlyQuizProgress_score_check"
@@ -123,7 +133,9 @@ CREATE TABLE IF NOT EXISTS "QuizzlyQuest" (
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyQuest_progress_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyQuest_progress_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyQuest'))
   ) THEN
     ALTER TABLE "QuizzlyQuest"
       ADD CONSTRAINT "QuizzlyQuest_progress_check"

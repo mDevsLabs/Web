@@ -27,17 +27,3 @@ __reExport(task_exports, require("./task-timeline.cjs"), module.exports);
 __reExport(task_exports, require("./task-stats.cjs"), module.exports);
 __reExport(task_exports, require("./task-empty-state.cjs"), module.exports);
 __reExport(task_exports, require("./task-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./task-overview.cjs"),
-  ...require("./task-card.cjs"),
-  ...require("./task-list.cjs"),
-  ...require("./task-table.cjs"),
-  ...require("./task-form.cjs"),
-  ...require("./task-filters.cjs"),
-  ...require("./task-timeline.cjs"),
-  ...require("./task-stats.cjs"),
-  ...require("./task-empty-state.cjs"),
-  ...require("./task-settings.cjs")
-});

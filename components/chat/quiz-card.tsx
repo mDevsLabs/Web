@@ -157,12 +157,12 @@ export function QuizCard({ args, output }: QuizCardProps) {
   const percentage = Math.round((totalScore / questions.length) * 100);
 
   return (
-    <div className="my-3 overflow-hidden rounded-2xl border border-amber-500/30 bg-card/95 shadow-md backdrop-blur-xs transition">
+    <div className="my-3 overflow-hidden rounded-2xl border border-warning/30 bg-card/95 shadow-md backdrop-blur-xs transition">
       {/* Header */}
-      <div className="border-b border-border/40 bg-gradient-to-r from-amber-500/10 via-orange-500/5 to-transparent px-4 py-3 sm:px-5">
+      <div className="border-b border-border/40 bg-gradient-to-r from-warning/10 via-warning/5 to-transparent px-4 py-3 sm:px-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-amber-500/20 text-amber-600 dark:text-amber-400">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-warning/20 text-warning">
               <TrophyIcon className="size-4" />
             </span>
             <div>
@@ -191,7 +191,7 @@ export function QuizCard({ args, output }: QuizCardProps) {
         {/* Barre de progression */}
         <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-muted">
           <div
-            className="h-full bg-gradient-to-r from-amber-500 to-orange-500 transition-all duration-300"
+            className="h-full bg-warning transition-all duration-300"
             style={{
               width: `${((currentIndex + (isCurrentAnswered ? 1 : 0)) / questions.length) * 100}%`,
             }}
@@ -203,7 +203,7 @@ export function QuizCard({ args, output }: QuizCardProps) {
       {isFinished ? (
         /* Écran récapitulatif de fin */
         <div className="space-y-5 p-6 text-center sm:p-8">
-          <div className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white shadow-lg">
+          <div className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-warning text-warning-foreground shadow-lg">
             <AwardIcon className="size-8" />
           </div>
 
@@ -243,14 +243,14 @@ export function QuizCard({ args, output }: QuizCardProps) {
                     className={cn(
                       "rounded-xl border p-3 text-xs",
                       isCorrect
-                        ? "border-emerald-500/30 bg-emerald-500/5"
+                        ? "border-success/30 bg-success/5"
                         : "border-destructive/30 bg-destructive/5"
                     )}
                     key={q.id || idx}
                   >
                     <div className="mb-1 flex items-start gap-1.5 font-semibold">
                       {isCorrect ? (
-                        <CheckCircle2Icon className="mt-0.5 size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                        <CheckCircle2Icon className="mt-0.5 size-3.5 shrink-0 text-success" />
                       ) : (
                         <XCircleIcon className="mt-0.5 size-3.5 shrink-0 text-destructive" />
                       )}
@@ -303,7 +303,7 @@ export function QuizCard({ args, output }: QuizCardProps) {
             <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
               <span>Question {currentIndex + 1}</span>
               {isMultiple && (
-                <span className="text-[11px] font-normal text-amber-500">
+                <span className="text-[11px] font-normal text-warning">
                   (Plusieurs réponses possibles)
                 </span>
               )}
@@ -326,9 +326,9 @@ export function QuizCard({ args, output }: QuizCardProps) {
               if (isCurrentAnswered) {
                 if (isCorrectAnswer) {
                   optionStyle =
-                    "border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-medium shadow-2xs";
+                    "border-success bg-success/15 text-success font-medium shadow-2xs";
                   badge = (
-                    <CheckCircle2Icon className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    <CheckCircle2Icon className="size-4 shrink-0 text-success" />
                   );
                 } else if (isSelected && !isCorrectAnswer) {
                   optionStyle =
@@ -387,8 +387,8 @@ export function QuizCard({ args, output }: QuizCardProps) {
                     currentSelections.every((val) =>
                       currentQ.correctAnswers.includes(val)
                     )
-                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"
-                    : "border-destructive/30 bg-destructive/10 text-destructive dark:text-red-300"
+                    ? "border-success/30 bg-success/10 text-success"
+                    : "border-destructive/30 bg-destructive/10 text-destructive"
                 )}
               >
                 <div className="font-semibold mb-1 flex items-center gap-1.5">
@@ -398,7 +398,7 @@ export function QuizCard({ args, output }: QuizCardProps) {
                     currentQ.correctAnswers.includes(val)
                   ) ? (
                     <>
-                      <CheckCircle2Icon className="size-4 text-emerald-600" />
+                      <CheckCircle2Icon className="size-4 text-success" />
                       <span>Excellente réponse !</span>
                     </>
                   ) : (

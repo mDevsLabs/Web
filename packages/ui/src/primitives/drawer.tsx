@@ -14,8 +14,9 @@ export interface DrawerProps {
     side?: 'left' | 'right' | 'bottom';
     closeLabel?: string;
     container?: HTMLElement | null;
+    className?: string;
 }
-export function Drawer({ title, description, trigger, children, side = 'right', closeLabel = 'Fermer', container, ...props }: DrawerProps) {
+export function Drawer({ title, description, trigger, children, side = 'right', closeLabel = 'Fermer', container, className, ...props }: DrawerProps) {
     const descriptionId = useId();
     return (
         <RDialog.Root {...props}>
@@ -23,11 +24,11 @@ export function Drawer({ title, description, trigger, children, side = 'right', 
             <RDialog.Portal container={container}>
                 <PortalScope>
                     <RDialog.Overlay className="md-overlay"/>
-                    <RDialog.Content className="md-glass md-drawer" data-side={side} aria-describedby={description ? descriptionId : undefined}>
+                    <RDialog.Content className={cx('md-glass md-drawer', className)} data-side={side} aria-describedby={description ? descriptionId : undefined}>
                         <RDialog.Title>{title}</RDialog.Title>
                         {description && <RDialog.Description id={descriptionId} className="md-muted">{description}</RDialog.Description>}
                         {children}
-                        <RDialog.Close className="md-close" aria-label={closeLabel}>×</RDialog.Close>
+                        <RDialog.Close type="button" className="md-close" aria-label={closeLabel}>×</RDialog.Close>
                     </RDialog.Content>
                 </PortalScope>
             </RDialog.Portal>

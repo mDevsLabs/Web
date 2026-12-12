@@ -2,8 +2,7 @@ import { tool } from "ai";
 import { z } from "zod";
 import { MEMORY_CONTENT_MAX_LENGTH } from "@/lib/constants";
 import {
-  countMemories,
-  createMemory,
+  createMemoryWithinLimit,
   deleteMemory,
   getAgentMemories,
   getGlobalMemories,
@@ -46,26 +45,25 @@ export const memory = ({
           if (!safe) {
             return { error: "content requis pour add." };
           }
-          const total = await countMemories({
+          // Comptage et insertion dans une seule transaction verrouillée :
+          // deux ajouts concurrents ne peuvent plus dépasser le plafond.
+          const outcome = await createMemoryWithinLimit({
             agentId: agentId ?? null,
+            content: safe,
+            limit: memoryLimit,
             userId,
           });
-          if (total >= memoryLimit) {
+          if (outcome.status === "limit_reached") {
             return {
               error: `Limite de ${memoryLimit} mémoires atteinte pour ce scope. L'utilisateur doit en supprimer avant d'en ajouter.`,
             };
           }
-          const created = await createMemory({
-            agentId: agentId ?? null,
-            content: safe,
-            userId,
-          });
-          if (!created) {
-            return { error: "Impossible d'enregistrer la mémoire." };
+          if (outcome.status === "empty_content") {
+            return { error: "content requis pour add." };
           }
           return {
             action: "add",
-            memory: { content: created.content, id: created.id },
+            memory: { content: outcome.memory.content, id: outcome.memory.id },
             success: true,
           };
         }

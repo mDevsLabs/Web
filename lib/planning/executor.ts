@@ -1,6 +1,7 @@
 import "server-only";
 
 import { generateText } from "ai";
+import { readReasoningTokens, resolveBillableTotal } from "@/lib/agent/usage";
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { fetchModelsForUser } from "@/lib/ai/models.server";
 import { getLanguageModel } from "@/lib/ai/providers";
@@ -10,9 +11,11 @@ import { dateTime } from "@/lib/ai/tools/datetime";
 import { mergeToolHints } from "@/lib/ai/tools/hints";
 import { readUrl } from "@/lib/ai/tools/read-url";
 import { webSearch } from "@/lib/ai/tools/web-search";
+import type { CanonicalTier } from "@/lib/auth/plan";
 import { loadMcpContext } from "@/lib/chat/mcp";
 import { guardNativeChatTools } from "@/lib/chat/native-tool-guard";
 import { planifierReveil } from "@/lib/cron/schedule";
+import { observeWakeScheduleResult } from "@/lib/cron/wake-observer";
 import { getUserApiKey } from "@/lib/db/api-keys";
 import {
   claimScheduledMessage,
@@ -34,6 +37,8 @@ import {
 import { getPersistedTier } from "@/lib/db/users";
 import { createIntegrationSecretResolver } from "@/lib/integrations/tokens";
 import { requireOwnedPlanningChat } from "@/lib/planning/chat-access";
+import { runDailyBriefingForUser } from "@/lib/planning/daily-briefing";
+import { isDailyBriefingSchedule } from "@/lib/planning/daily-briefing-pure";
 import {
   announcePlanningTools,
   createPlanningLoopControls,
@@ -42,6 +47,7 @@ import {
   planningExecutionOutcome,
   planningModelToolParams,
   planningToolsSupported,
+  resolvePlanningModel,
   toPlanningModelMessages,
 } from "@/lib/planning/generation";
 import {
@@ -68,48 +74,84 @@ import { generateUUID } from "@/lib/utils";
 export type { PlanningRecurrence };
 
 /**
- * Le quota hebdomadaire est-il épuisé pour cet utilisateur?
+ * Contrôle du forfait et du quota hebdomadaire en mode fail-closed.
  *
- * `null` = usage illisible (base momentanément indisponible). On ne bloque
- * alors pas l'exécution: c'est l'amont qui applique de toute façon, et un
- * refus sur une lecture ratée empêcherait une tâche légitime de partir.
- * Même choix que `lib/agent/scheduler/execute.ts`.
+ * Si le forfait ou la consommation hebdomadaire est illisible en base,
+ * l'exécution est différée exactement comme lorsque le quota est épuisé :
+ * aucune exécution gratuite n'est autorisée sur une lecture défaillante.
  */
-async function isWeeklyQuotaExhausted(userId: string): Promise<boolean | null> {
+async function checkPlanningWeeklyQuota(
+  userId: string
+): Promise<
+  | { allowed: true; tier: CanonicalTier }
+  | { allowed: false; reason: "quota_exhausted" | "quota_unavailable" }
+> {
   const persisted = await getPersistedTier({ userId });
   if (!persisted.ok) {
-    return null;
+    return { allowed: false, reason: "quota_unavailable" };
   }
   const used = await getWeeklyAiTokenUsage({ userId });
   if (used === null) {
-    return null;
+    return { allowed: false, reason: "quota_unavailable" };
   }
-  return used >= getTierChatWeeklyLimit(persisted.tier);
+  const limit = getTierChatWeeklyLimit(persisted.tier);
+  if (limit > 0 && used >= limit) {
+    return { allowed: false, reason: "quota_exhausted" };
+  }
+  return { allowed: true, tier: persisted.tier };
 }
 
-export async function executeScheduledMessage(scheduledId: string) {
+const PLANNING_TICK_CONCURRENCY = 3;
+const PLANNING_TICK_BUDGET_MS = 285_000;
+const PLANNING_TICK_DEADLINE_BUFFER_MS = 10_000;
+
+function isAbortDeadlineError(
+  error: unknown,
+  abortSignal?: AbortSignal
+): boolean {
+  if (abortSignal?.aborted) {
+    return true;
+  }
+  return error instanceof Error && error.name === "AbortError";
+}
+
+export async function executeScheduledMessage(
+  scheduledId: string,
+  options?: { abortSignal?: AbortSignal }
+) {
+  const abortSignal = options?.abortSignal;
   // La réservation atomique empêche deux workers d'exécuter la même
   // planification. Les exécutions explicites d'un item failed restent possibles.
   const item = await claimScheduledMessage({ id: scheduledId });
   if (!item) {
     return { skipped: true, status: "not_claimable" };
   }
+  if (abortSignal?.aborted) {
+    await releaseScheduledMessageClaim({ id: item.id }).catch(() => {});
+    return {
+      deferred: true,
+      reason: "deadline",
+      status: "deferred",
+      success: false,
+    };
+  }
 
-  // Quota épuisé: on DIFFÈRE au lieu d'échouer. Le scheduler Agent fait la
-  // même chose avant de créer un run. Marquer `failed` ici était le seul
-  // comportement possible jusqu'ici — une tâche récurrente s'arrêtait sur un
-  // quota atteint et ne repartait jamais, alors que rien n'avait échoué.
-  const quotaExhausted = await isWeeklyQuotaExhausted(item.userId);
-  if (quotaExhausted === true) {
+  // Quota épuisé ou base de quotas illisible : on DIFFÈRE en fail-closed.
+  const quotaCheck = await checkPlanningWeeklyQuota(item.userId);
+  if (!quotaCheck.allowed) {
     await releaseScheduledMessageClaim({ id: item.id });
     console.warn(
       JSON.stringify({
-        event: "planning_quota_exhausted",
+        event:
+          quotaCheck.reason === "quota_exhausted"
+            ? "planning_quota_exhausted"
+            : "planning_quota_unavailable",
         userId: item.userId,
       })
     );
-    return { deferred: true, status: "quota_exhausted" };
+    return { deferred: true, status: quotaCheck.reason };
   }
+  const userTier = quotaCheck.tier;
 
   try {
     const userId = item.userId;
@@ -164,6 +206,60 @@ export async function executeScheduledMessage(scheduledId: string) {
           return { skipped: true, status: "secured_chat" };
         }
       }
+    }
+
+    // Preset « Briefing quotidien » (Lot E) : compose une Page dédiée par jour
+    // au lieu d'ouvrir une conversation de chat.
+    if (isDailyBriefingSchedule(item)) {
+      const briefing = await runDailyBriefingForUser({
+        tier: userTier,
+        timezone: item.timezone,
+        userId,
+      });
+      if (!briefing.ok) {
+        await setScheduledMessageStatus({
+          id: item.id,
+          lastError: briefing.message,
+          status: "failed",
+        });
+        return { error: briefing.message, status: "failed", success: false };
+      }
+      await setScheduledMessageStatus({
+        executedAt: new Date(),
+        id: item.id,
+        lastError: null,
+        status: "completed",
+      });
+      const recurrence = (item.recurrence as PlanningRecurrence) || "none";
+      if (recurrence !== "none") {
+        const reference = new Date();
+        const schedule: RecurrenceSchedule = buildScheduleFromRecord(item, {
+          scheduledAt: reference,
+        });
+        const nextDate = computeNextOccurrence(schedule, reference);
+        if (nextDate) {
+          await rescheduleRecurringMessage({
+            id: item.id,
+            nextScheduledAt: nextDate,
+          });
+          const wakeResult = await planifierReveil({
+            deduplicationId: `planning-${item.id}-${nextDate.getTime()}`,
+            echeance: nextDate,
+            payload: { scheduledMessageId: item.id },
+            route: "/api/cron/planning",
+          });
+          observeWakeScheduleResult(wakeResult, {
+            entityId: item.id,
+            kind: "planning",
+            route: "/api/cron/planning",
+          });
+        }
+      }
+      return {
+        chatId: briefing.pageId,
+        status: "completed",
+        success: true,
+      };
     }
 
     // Déterminer ou créer la discussion cible
@@ -307,8 +403,36 @@ export async function executeScheduledMessage(scheduledId: string) {
       }
     }
 
-    const effectiveModel = item.modelId || agentModel || DEFAULT_CHAT_MODEL;
+    const requestedModel = item.modelId || agentModel || DEFAULT_CHAT_MODEL;
     const effectiveTemp = item.temperature ?? agentTemp ?? undefined;
+
+    const catalogModels = await catalogModelsPromise;
+    const modelResolution = resolvePlanningModel({
+      catalogModels,
+      requestedModel,
+      tier: userTier,
+    });
+    const effectiveModel = modelResolution.effectiveModel;
+
+    if (modelResolution.fallbackFromModel) {
+      console.warn(
+        JSON.stringify({
+          event: "planning_model_fallback",
+          fromModel: modelResolution.fallbackFromModel,
+          scheduledMessageId: item.id,
+          tier: userTier,
+          toModel: effectiveModel,
+          userId,
+        })
+      );
+      await createNotification({
+        body: `Le modèle « ${modelResolution.fallbackFromModel} » n'est plus autorisé ou disponible pour votre forfait (${userTier}). La tâche « ${item.title} » a été exécutée avec « ${effectiveModel} ».`,
+        link: `/chat/${targetChatId}`,
+        title: "Modèle de planification remplacé",
+        type: "ai_response",
+        userId,
+      }).catch(() => {});
+    }
 
     // Bloc personnalisé: même contrat que le Chat et l'Agent — le socle vient
     // de lib/prompts/chat.ts, ces consignes arrivent en dernier, délimitées.
@@ -344,6 +468,7 @@ export async function executeScheduledMessage(scheduledId: string) {
 
     const modelInstance = getLanguageModel(effectiveModel, {
       apiKey: userApiKey,
+      fournisseur: modelResolution.entry?.fournisseur ?? null,
       userId,
     });
 
@@ -451,7 +576,6 @@ export async function executeScheduledMessage(scheduledId: string) {
       );
     }
 
-    const catalogModels = await catalogModelsPromise;
     const toolsSupported = planningToolsSupported({
       modelId: effectiveModel,
       models: catalogModels,
@@ -502,9 +626,21 @@ export async function executeScheduledMessage(scheduledId: string) {
       requestHints: null,
     });
 
+    // Avant l'appel modèle coûteux, vérifier qu'on dispose encore de marge.
+    if (abortSignal?.aborted) {
+      await releaseScheduledMessageClaim({ id: item.id }).catch(() => {});
+      return {
+        deferred: true,
+        reason: "deadline",
+        status: "deferred",
+        success: false,
+      };
+    }
+
     // Générer la réponse. Une sélection vide omet `tools` et `activeTools` :
     // `activeTools` absent réactiverait tout le plateau.
     const result = await generateText({
+      ...(abortSignal ? { abortSignal } : {}),
       ...(modelTools as {
         activeTools?: string[];
         tools?: Record<string, any>;
@@ -545,13 +681,32 @@ export async function executeScheduledMessage(scheduledId: string) {
     });
 
     // Décompte tokens, y compris quand la synthèse a échoué : les appels
-    // d'outils ont déjà été consommés.
-    const usage = result.usage;
+    // d'outils ont déjà été consommés. Utilise `resolveBillableTotal` et
+    // `readReasoningTokens` pour inclure le reasoning sans double comptage.
+    const rawUsage = ((result as { totalUsage?: unknown; usage?: unknown })
+      .totalUsage ??
+      result.usage ??
+      {}) as Record<string, unknown>;
     const inputTokens =
-      (usage as any)?.promptTokens ?? (usage as any)?.inputTokens ?? 0;
+      typeof rawUsage.inputTokens === "number"
+        ? rawUsage.inputTokens
+        : typeof rawUsage.promptTokens === "number"
+          ? rawUsage.promptTokens
+          : 0;
     const outputTokens =
-      (usage as any)?.completionTokens ?? (usage as any)?.outputTokens ?? 0;
-    const totalTokens = inputTokens + outputTokens;
+      typeof rawUsage.outputTokens === "number"
+        ? rawUsage.outputTokens
+        : typeof rawUsage.completionTokens === "number"
+          ? rawUsage.completionTokens
+          : 0;
+    const reasoningTokens = readReasoningTokens(rawUsage);
+    const totalTokens = resolveBillableTotal({
+      inputTokens,
+      outputTokens,
+      reasoningTokens,
+      totalTokens:
+        typeof rawUsage.totalTokens === "number" ? rawUsage.totalTokens : 0,
+    });
 
     if (totalTokens > 0) {
       await recordTokenUsage({
@@ -566,6 +721,7 @@ export async function executeScheduledMessage(scheduledId: string) {
         isGhostMode: false,
         model: effectiveModel,
         outputTokens,
+        reasoningTokens,
         totalTokens,
         userId,
       });
@@ -605,6 +761,7 @@ export async function executeScheduledMessage(scheduledId: string) {
     // la prochaine occurrence est reconstruite depuis l'heure murale de la
     // tâche dans SON fuseau — plus de dérive DST ni de débordement de mois.
     const recurrence = (item.recurrence as PlanningRecurrence) || "none";
+    let wakeScheduled: boolean | undefined;
     if (recurrence !== "none") {
       // Si l'exécution a eu lieu à l'heure (ou en léger retard), la suivante
       // part de l'occurrence planifiée pour conserver le rythme, sinon de
@@ -623,12 +780,18 @@ export async function executeScheduledMessage(scheduledId: string) {
           id: item.id,
           nextScheduledAt: nextDate,
         });
-        await planifierReveil({
+        const wakeResult = await planifierReveil({
           deduplicationId: `planning-${item.id}-${nextDate.getTime()}`,
           echeance: nextDate,
           payload: { scheduledMessageId: item.id },
           route: "/api/cron/planning",
         });
+        const wake = observeWakeScheduleResult(wakeResult, {
+          entityId: item.id,
+          kind: "planning",
+          route: "/api/cron/planning",
+        });
+        wakeScheduled = wake.wakeScheduled;
       }
     }
 
@@ -639,12 +802,16 @@ export async function executeScheduledMessage(scheduledId: string) {
       none: "",
       weekly: "hebdomadaire",
     };
+    const recurrenceText =
+      recurrence === "none"
+        ? ""
+        : wakeScheduled === false
+          ? ` Prochaine exécution (${recurrenceLabel[recurrence]}) enregistrée sans réveil automatique QStash.`
+          : ` Prochaine exécution automatique (${recurrenceLabel[recurrence]}) reprogrammée.`;
     await createNotification({
       body:
         `Votre message planifié « ${item.title}» a été exécuté avec succès.` +
-        (recurrence === "none"
-          ? ""
-          : ` Prochaine exécution automatique (${recurrenceLabel[recurrence]}) reprogrammée.`),
+        recurrenceText,
       link: `/chat/${targetChatId}`,
       title: " Message planifié exécuté",
       type: "ai_response",
@@ -653,10 +820,25 @@ export async function executeScheduledMessage(scheduledId: string) {
 
     return {
       chatId: targetChatId,
+      effectiveModel,
+      ...(modelResolution.fallbackFromModel
+        ? { fallbackFromModel: modelResolution.fallbackFromModel }
+        : {}),
       status: "completed",
       success: true,
+      ...(wakeScheduled === undefined ? {} : { wakeScheduled }),
     };
   } catch (error: any) {
+    if (isAbortDeadlineError(error, abortSignal)) {
+      await releaseScheduledMessageClaim({ id: item.id }).catch(() => {});
+      return {
+        deferred: true,
+        reason: "deadline",
+        status: "deferred",
+        success: false,
+      };
+    }
+
     const errorMsg = error?.message || String(error);
     await setScheduledMessageStatus({
       id: item.id,
@@ -674,4 +856,130 @@ export async function executeScheduledMessage(scheduledId: string) {
 
     throw error;
   }
+}
+
+export interface PlanningTickReport {
+  deferredCount: number;
+  executedCount: number;
+  remainingCount: number;
+  results: Array<{ id: string; status: string } & Record<string, unknown>>;
+  stoppedEarly: boolean;
+  timestamp: string;
+  wakeScheduled?: boolean;
+}
+
+/**
+ * Exécute un tick Planning avec deadline globale (avant `maxDuration=300`),
+ * concurrence bornée (3 items max, claims atomiques anti-doublon) et
+ * replanification QStash immédiate s'il reste des items dus ou interrompus.
+ */
+export async function runPlanningTick(options?: {
+  budgetMs?: number;
+  concurrency?: number;
+  deadlineBufferMs?: number;
+}): Promise<PlanningTickReport> {
+  const { getDueScheduledMessages } = await import("@/lib/db/queries");
+  const budgetMs = Math.max(1000, options?.budgetMs ?? PLANNING_TICK_BUDGET_MS);
+  const bufferMs = Math.max(
+    0,
+    options?.deadlineBufferMs ?? PLANNING_TICK_DEADLINE_BUFFER_MS
+  );
+  const deadline = Date.now() + budgetMs;
+  const maxWorkers = Math.max(
+    1,
+    Math.min(10, options?.concurrency ?? PLANNING_TICK_CONCURRENCY)
+  );
+
+  const dueItems = await getDueScheduledMessages();
+  const results: Array<
+    { id: string; status: string } & Record<string, unknown>
+  > = [];
+  let executedCount = 0;
+  let deferredCount = 0;
+  let deadlineDeferredCount = 0;
+  let stoppedEarly = false;
+  let cursor = 0;
+
+  const tickController = new AbortController();
+  const abortAfterMs = Math.max(500, budgetMs - Math.min(5000, bufferMs / 2));
+  const timer = setTimeout(() => {
+    tickController.abort("planning_tick_deadline");
+  }, abortAfterMs);
+
+  try {
+    const workerCount = Math.min(maxWorkers, dueItems.length);
+    const workers = Array.from({ length: workerCount }, async () => {
+      while (cursor < dueItems.length) {
+        if (
+          tickController.signal.aborted ||
+          Date.now() >= deadline - bufferMs
+        ) {
+          stoppedEarly = true;
+          break;
+        }
+        const idx = cursor;
+        cursor += 1;
+        const item = dueItems[idx];
+        if (!item) break;
+        try {
+          const res = await executeScheduledMessage(item.id, {
+            abortSignal: tickController.signal,
+          });
+          results.push({ id: item.id, ...res });
+          if ((res as { deferred?: boolean }).deferred) {
+            deferredCount += 1;
+            if ((res as { reason?: string }).reason === "deadline") {
+              deadlineDeferredCount += 1;
+              stoppedEarly = true;
+            }
+          } else {
+            executedCount += 1;
+          }
+        } catch (err: any) {
+          results.push({
+            error: err?.message || String(err),
+            id: item.id,
+            status: "failed",
+          });
+        }
+      }
+    });
+    await Promise.all(workers);
+  } finally {
+    clearTimeout(timer);
+  }
+
+  let remainingCount =
+    Math.max(0, dueItems.length - cursor) + deadlineDeferredCount;
+  let wakeScheduled: boolean | undefined;
+
+  if (stoppedEarly || dueItems.length >= 20) {
+    const leftover = await getDueScheduledMessages().catch(() => []);
+    remainingCount = Math.max(remainingCount, leftover.length);
+    if (remainingCount > 0 || stoppedEarly) {
+      const nextWake = new Date(Date.now() + 2000);
+      const wakeResult = await planifierReveil({
+        deduplicationId: `planning-overflow-${nextWake.getTime()}`,
+        echeance: nextWake,
+        payload: { reason: "planning_tick_overflow" },
+        route: "/api/cron/planning",
+      });
+      const wake = observeWakeScheduleResult(wakeResult, {
+        entityId: "planning-tick-overflow",
+        kind: "planning",
+        route: "/api/cron/planning",
+      });
+      wakeScheduled = wake.wakeScheduled;
+    }
+  }
+
+  return {
+    deferredCount,
+    executedCount,
+    remainingCount,
+    results,
+    stoppedEarly,
+    timestamp: new Date().toISOString(),
+    ...(wakeScheduled === undefined ? {} : { wakeScheduled }),
+  };
 }

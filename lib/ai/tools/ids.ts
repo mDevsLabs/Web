@@ -22,6 +22,8 @@ export const TOOL_IDS = [
   "audioPodcast",
   "codeExecution",
   "webSearch",
+  "searchGithub",
+  "searchArxiv",
   "webCapture",
   "calculator",
   "dateTime",

@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Dialog as RDialog } from "radix-ui";
 import { useControllable } from "../internal/utils.js";

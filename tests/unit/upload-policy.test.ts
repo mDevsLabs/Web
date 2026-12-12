@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { decidePublicUpload, sniffRasterImageMime } from "../../upload-policy";
+import {
+  decidePublicUpload,
+  extensionForMimeType,
+  sniffMediaFamily,
+  sniffRasterImageMime,
+} from "../../upload-policy";
 
 const PNG = new Uint8Array([
   0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x01, 0x02,
@@ -129,5 +134,78 @@ describe("Uploads publics — types actifs et MIME mensonger", () => {
     );
     expect(sniffRasterImageMime(HTML)).toBeNull();
     expect(sniffRasterImageMime(SVG)).toBeNull();
+  });
+});
+
+describe("Uploads publics — conteneurs audio/vidéo vérifiés par signature", () => {
+  const MP4 = new Uint8Array([
+    0x00, 0x00, 0x00, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d,
+  ]);
+  const OGG = new TextEncoder().encode("OggS\u0000\u0002\u0000...");
+  const WAV = new Uint8Array([
+    0x52, 0x49, 0x46, 0x46, 0x00, 0x00, 0x00, 0x00, 0x57, 0x41, 0x56, 0x45,
+  ]);
+
+  it("accepte un conteneur reconnu dont la famille correspond", () => {
+    expect(sniffMediaFamily(MP4)).toBe("mp4");
+    expect(
+      decidePublicUpload({ bytes: MP4, declaredType: "video/mp4", mode: "any" })
+    ).toMatchObject({ contentType: "video/mp4", ok: true });
+    expect(
+      decidePublicUpload({ bytes: OGG, declaredType: "audio/ogg", mode: "any" })
+    ).toMatchObject({ contentType: "audio/ogg", ok: true });
+    expect(
+      decidePublicUpload({ bytes: WAV, declaredType: "audio/wav", mode: "any" })
+    ).toMatchObject({ contentType: "audio/wav", ok: true });
+  });
+
+  it("refuse un contenu arbitraire déclaré audio ou vidéo", () => {
+    // C'était la faille : SAFE_AUDIO_VIDEO_TYPES acceptait la seule
+    // déclaration MIME, donc un HTML/JS/exécutable passait en audio/mpeg.
+    expect(
+      decidePublicUpload({
+        bytes: HTML,
+        declaredType: "audio/mpeg",
+        mode: "any",
+      }).ok
+    ).toBe(false);
+    expect(
+      decidePublicUpload({
+        bytes: HTML,
+        declaredType: "video/mp4",
+        mode: "any",
+      }).ok
+    ).toBe(false);
+    expect(
+      decidePublicUpload({
+        bytes: SVG,
+        declaredType: "audio/webm",
+        mode: "any",
+      }).ok
+    ).toBe(false);
+  });
+
+  it("refuse une incohérence entre signature et MIME déclaré", () => {
+    // Un MP4 annoncé WebM, un WAV annoncé MP4 : la famille ne correspond pas.
+    expect(
+      decidePublicUpload({
+        bytes: MP4,
+        declaredType: "audio/webm",
+        mode: "any",
+      }).ok
+    ).toBe(false);
+    expect(
+      decidePublicUpload({ bytes: WAV, declaredType: "video/mp4", mode: "any" })
+        .ok
+    ).toBe(false);
+  });
+
+  it("dérive l'extension du type validé, jamais du nom fourni", () => {
+    expect(extensionForMimeType("image/png")).toBe("png");
+    expect(extensionForMimeType("image/jpeg")).toBe("jpg");
+    expect(extensionForMimeType("video/mp4")).toBe("mp4");
+    expect(extensionForMimeType("audio/ogg")).toBe("ogg");
+    // Un type inconnu ne produit jamais `.html` ni `.exe`.
+    expect(extensionForMimeType("application/x-msdownload")).toBe("bin");
   });
 });

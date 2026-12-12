@@ -7,6 +7,7 @@ import {
   getDb,
   updateMcpServer,
 } from "@/lib/db/queries";
+import { acquireUserScopeLock } from "@/lib/db/queries/advisory-lock";
 import {
   type McpServer,
   mcpServer,
@@ -14,11 +15,17 @@ import {
   userPlugin,
   userPluginSecret,
 } from "@/lib/db/schema";
-import { decrypt, encrypt, isEncryptionConfigured } from "@/lib/mcp/encryption";
+import {
+  decryptWithLegacyContextInfo,
+  encrypt,
+  isEncryptionConfigured,
+  needsReencrypt,
+  pluginSecretContext,
+} from "@/lib/mcp/encryption";
+import { redactMcpError } from "@/lib/mcp/redaction";
 import { persistInlineMcpSecrets } from "@/lib/mcp/secrets-write";
+import { safeFetchText } from "@/lib/web/safe-fetch";
 import { validateAndResolveUrl } from "@/lib/web/ssrf";
-import { boundedFetchJson } from "../shared/bounded-fetch";
-import { describeFailure } from "../shared/public-api";
 import { isLucideIconName } from "./icon-allowlist";
 import type {
   UserPluginCreateInput,
@@ -32,6 +39,18 @@ export class UserPluginError extends Error {
   constructor(message: string) {
     super(message);
     this.name = "UserPluginError";
+  }
+}
+
+/**
+ * Activation refusée d'un plugin OAuth sans jeton : sans cette garde, l'UI
+ * afficherait « Activé » alors que `readUserOauthResource` refuserait chaque
+ * appel, un état que rien ne peut satisfaire.
+ */
+export class OAuthConnectionRequiredError extends UserPluginError {
+  constructor(message: string) {
+    super(message);
+    this.name = "OAuthConnectionRequiredError";
   }
 }
 
@@ -86,37 +105,78 @@ async function requireVault(needed: boolean) {
   }
 }
 
-export async function linkMcpServerAsPlugin(server: McpServer) {
+/**
+ * Insère un plugin SI le plafond du compte n'est pas atteint, dans une
+ * transaction verrouillée par `(plugins, userId)`.
+ *
+ * L'ancien `countPlugins` + `insert` laissait deux créations concurrentes lire
+ * le même compteur et dépasser 40 plugins. Le verrou est relâché au commit ou
+ * au rollback. Un `mcpServerId` déjà lié est renvoyé tel quel (idempotence de
+ * `linkMcpServerAsPlugin`).
+ */
+async function insertUserPluginWithinQuota(
+  values: typeof userPlugin.$inferInsert
+) {
   const database = await getDb();
-  const [created] = await database
-    .insert(userPlugin)
-    .values({
-      authType: server.authType,
-      description: server.description ?? "",
-      icon: lucideIcon(server.icon),
-      isEnabled: server.isEnabled,
-      kind: "mcp",
-      mcpServerId: server.id,
-      name: server.name,
-      rateLimitPerMin: server.rateLimitPerMin,
-      requireApproval: server.requireApproval,
-      timeoutMs: server.timeoutMs,
-      transport: server.transport,
-      url: server.url,
-      userId: server.userId,
-      version: "1.0.0",
-    })
-    .onConflictDoNothing({ target: userPlugin.mcpServerId })
-    .returning();
-  if (created) {
-    return created;
-  }
-  const [existing] = await database
-    .select()
-    .from(userPlugin)
-    .where(eq(userPlugin.mcpServerId, server.id))
-    .limit(1);
-  return existing ?? null;
+  return database.transaction(async (tx) => {
+    await acquireUserScopeLock(tx, "plugins", values.userId);
+    const mcpServerId = values.mcpServerId ?? null;
+    if (mcpServerId) {
+      const [existing] = await tx
+        .select()
+        .from(userPlugin)
+        .where(eq(userPlugin.mcpServerId, mcpServerId))
+        .limit(1);
+      if (existing) {
+        return existing;
+      }
+    }
+    const [row] = await tx
+      .select({ total: sql<number>`count(*)::int` })
+      .from(userPlugin)
+      .where(eq(userPlugin.userId, values.userId));
+    if ((row?.total ?? 0) >= MAX_USER_PLUGINS) {
+      throw new UserPluginError(
+        `Vous avez atteint ${MAX_USER_PLUGINS} plugins personnels.`
+      );
+    }
+    const [created] = await tx
+      .insert(userPlugin)
+      .values(values)
+      .onConflictDoNothing({ target: userPlugin.mcpServerId })
+      .returning();
+    if (created) {
+      return created;
+    }
+    if (!mcpServerId) {
+      return null;
+    }
+    const [existing] = await tx
+      .select()
+      .from(userPlugin)
+      .where(eq(userPlugin.mcpServerId, mcpServerId))
+      .limit(1);
+    return existing ?? null;
+  });
+}
+
+export async function linkMcpServerAsPlugin(server: McpServer) {
+  return insertUserPluginWithinQuota({
+    authType: server.authType,
+    description: server.description ?? "",
+    icon: lucideIcon(server.icon),
+    isEnabled: server.isEnabled,
+    kind: "mcp",
+    mcpServerId: server.id,
+    name: server.name,
+    rateLimitPerMin: server.rateLimitPerMin,
+    requireApproval: server.requireApproval,
+    timeoutMs: server.timeoutMs,
+    transport: server.transport,
+    url: server.url,
+    userId: server.userId,
+    version: "1.0.0",
+  });
 }
 
 async function loadViews(userId: string): Promise<UserPluginView[]> {
@@ -214,24 +274,13 @@ export async function getUserPlugin(userId: string, id: string) {
   return views.find((plugin) => plugin.id === id) ?? null;
 }
 
-async function countPlugins(userId: string) {
-  const database = await getDb();
-  const [row] = await database
-    .select({ total: sql<number>`count(*)::int` })
-    .from(userPlugin)
-    .where(eq(userPlugin.userId, userId));
-  return row?.total ?? 0;
-}
-
 export async function createUserPlugin(
   userId: string,
   input: UserPluginCreateInput
 ) {
-  if ((await countPlugins(userId)) >= MAX_USER_PLUGINS) {
-    throw new UserPluginError(
-      `Vous avez atteint ${MAX_USER_PLUGINS} plugins personnels.`
-    );
-  }
+  // Le quota est vérifié DANS la transaction d'insertion (cf.
+  // `insertUserPluginWithinQuota`) : un pré-contrôle séparé n'aurait rien
+  // sérialisé face à deux requêtes concurrentes.
   if (input.kind === "mcp") {
     return createMcpPlugin(userId, input);
   }
@@ -325,24 +374,21 @@ async function createOauthPlugin(
   const apiBase = await assertHttps(input.apiBaseUrl, "L'URL d'API");
   const hosts = hostsFor(apiBase, input.hosts);
   const database = await getDb();
-  const [row] = await database
-    .insert(userPlugin)
-    .values({
-      apiBaseUrl: apiBase.toString().replace(/\/$/, ""),
-      authorizeUrl: authorize.toString(),
-      clientId: input.clientId,
-      description: input.description,
-      hosts,
-      icon: input.icon,
-      isEnabled: false,
-      kind: "oauth",
-      name: input.name,
-      scopes: input.scopes,
-      tokenUrl: tokenUrl.toString(),
-      userId,
-      version: input.version,
-    })
-    .returning();
+  const row = await insertUserPluginWithinQuota({
+    apiBaseUrl: apiBase.toString().replace(/\/$/, ""),
+    authorizeUrl: authorize.toString(),
+    clientId: input.clientId,
+    description: input.description,
+    hosts,
+    icon: input.icon,
+    isEnabled: false,
+    kind: "oauth",
+    name: input.name,
+    scopes: input.scopes,
+    tokenUrl: tokenUrl.toString(),
+    userId,
+    version: input.version,
+  });
   if (!row) {
     throw new UserPluginError("Le plugin n'a pas pu être enregistré.");
   }
@@ -374,17 +420,22 @@ async function upsertPluginSecret(params: {
 }) {
   await requireVault(true);
   const database = await getDb();
+  const context = pluginSecretContext({
+    pluginId: params.pluginId,
+    userId: params.userId,
+  });
+  const encryptedValue = encrypt(params.value, context);
   await database
     .insert(userPluginSecret)
     .values({
-      encryptedValue: encrypt(params.value),
+      encryptedValue,
       key: params.key,
       kind: params.kind,
       pluginId: params.pluginId,
       userId: params.userId,
     })
     .onConflictDoUpdate({
-      set: { encryptedValue: encrypt(params.value) },
+      set: { encryptedValue },
       target: [
         userPluginSecret.pluginId,
         userPluginSecret.kind,
@@ -411,6 +462,19 @@ export async function updateUserPlugin(
     throw new UserPluginError(
       "Ce plugin historique n'utilise pas un transport HTTP. Seuls le nom, l'icône, la version et l'activation peuvent changer."
     );
+  }
+  // Contrat d'activation OAuth : « activé » suppose « connecté ».
+  if (current.kind === "oauth" && input.isEnabled === true) {
+    const token = await readPluginSecret({
+      key: "access_token",
+      pluginId: id,
+      userId,
+    });
+    if (!token) {
+      throw new OAuthConnectionRequiredError(
+        `Le plugin « ${current.name} » n'est pas connecté : lancez la connexion OAuth avant de l'activer.`
+      );
+    }
   }
   const patch: Partial<typeof userPlugin.$inferInsert> = {
     updatedAt: new Date(),
@@ -568,8 +632,43 @@ export async function readPluginSecret(params: {
   if (!row) {
     return null;
   }
-  const value = decrypt(row.encryptedValue);
-  return value || null;
+  const context = pluginSecretContext({
+    pluginId: params.pluginId,
+    userId: params.userId,
+  });
+  const { plain, usedFallbackContext } = decryptWithLegacyContextInfo(
+    row.encryptedValue,
+    context
+  );
+  if (!plain) {
+    return null;
+  }
+  // Migration douce best-effort vers l'AAD contextuel `plugin:<id>:<userId>`
+  if (
+    (usedFallbackContext || needsReencrypt(row.encryptedValue)) &&
+    isEncryptionConfigured()
+  ) {
+    const upgraded = encrypt(plain, context);
+    try {
+      await database
+        .update(userPluginSecret)
+        .set({ encryptedValue: upgraded })
+        .where(
+          and(
+            eq(userPluginSecret.pluginId, params.pluginId),
+            eq(userPluginSecret.userId, params.userId),
+            eq(userPluginSecret.key, params.key),
+            eq(userPluginSecret.encryptedValue, row.encryptedValue)
+          )
+        );
+    } catch (error) {
+      console.error(
+        "[user-plugins] Ré-encodage contextuel du secret impossible :",
+        redactMcpError(error)
+      );
+    }
+  }
+  return plain;
 }
 
 export async function storeOauthAccessToken(params: {
@@ -651,22 +750,31 @@ export async function readUserOauthResource(params: {
   for (const [key, value] of Object.entries(query)) {
     url.searchParams.set(key, value.slice(0, 200));
   }
-  const checked = await validateAndResolveUrl(url.toString());
-  if (checked.error || !checked.host) {
-    return { error: checked.error ?? "Hôte refusé." };
-  }
-  const result = await boundedFetchJson<unknown>(checked.host.url, {
+  // `validateAndResolveUrl` seul ne suffisait pas : son résultat était jeté et
+  // `fetch` re-résolvait le nom à la connexion (DNS rebinding). Le client sûr
+  // refait la validation ET épingle les adresses via `pinnedLookup`.
+  const result = await safeFetchText(url.toString(), {
+    allowedProtocols: ["https:"],
     headers: { Authorization: `Bearer ${token}` },
     maxBytes: 1_000_000,
     timeoutMs: 12_000,
+    tokenOriginAllowlist: [url.origin],
   });
   if (!result.ok) {
-    return { error: describeFailure(result, 12_000) };
+    return {
+      error: `Ressource OAuth inaccessible${result.status ? ` (HTTP ${result.status})` : ""} : ${result.error}`,
+    };
   }
-  const text = JSON.stringify(result.data);
+  let data: unknown;
+  try {
+    data = JSON.parse(result.text);
+  } catch {
+    return { error: "Réponse OAuth invalide (JSON illisible)." };
+  }
+  const text = JSON.stringify(data);
   return {
     plugin: row.name,
-    result: text.length > 12_000 ? `${text.slice(0, 12_000)}…` : result.data,
+    result: text.length > 12_000 ? `${text.slice(0, 12_000)}…` : data,
     source: { title: row.name, url: url.origin + url.pathname },
   };
 }

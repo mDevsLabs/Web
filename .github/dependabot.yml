@@ -1,0 +1,75 @@
+# Mises à jour de dépendances surveillées par Dependabot.
+#
+# Le dépôt n'est pas un simple workspace pnpm : plusieurs applications ont leur
+# propre `pnpm-lock.yaml` et ne sont pas résolues par la racine. Chaque écosystème
+# est donc déclaré séparément — un seul bloc « / » laisserait vieillir les
+# dépendances de Vibe, CLI, Desktop, Mobile, Blackline et Site.
+#
+# Les Actions sont épinglées par SHA : Dependabot propose le commit mis à jour
+# et conserve le commentaire de version, ce qui évite une dérive silencieuse.
+
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+
+  - package-ecosystem: "npm"
+    directory: "/apps/vibe"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps(vibe)"
+
+  - package-ecosystem: "npm"
+    directory: "/apps/cli"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps(cli)"
+
+  - package-ecosystem: "npm"
+    directory: "/apps/desktop"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps(desktop)"
+
+  - package-ecosystem: "npm"
+    directory: "/apps/mobile"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps(mobile)"
+
+  - package-ecosystem: "npm"
+    directory: "/apps/blackline"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps(blackline)"
+
+  - package-ecosystem: "npm"
+    directory: "/apps/site"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps(site)"

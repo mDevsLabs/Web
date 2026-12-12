@@ -10,18 +10,18 @@
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('public.openrouter_models') IS NOT NULL THEN
-    ALTER TABLE public.openrouter_models
+  IF to_regclass(format('%I.%I', current_schema(), 'openrouter_models')) IS NOT NULL THEN
+    ALTER TABLE openrouter_models
       DROP CONSTRAINT IF EXISTS "openrouter_models_fournisseur_check";
 
-    ALTER TABLE public.openrouter_models
+    ALTER TABLE openrouter_models
       ADD CONSTRAINT "openrouter_models_fournisseur_check"
       CHECK ("fournisseur" IN ('openrouter', 'cometapi', 'mai-api'));
   END IF;
 END $$;
 
 --> statement-breakpoint
-CREATE OR REPLACE FUNCTION public.sync_openrouter_models(
+CREATE OR REPLACE FUNCTION sync_openrouter_models(
   payload jsonb,
   started_at timestamp with time zone
 )
@@ -38,7 +38,7 @@ BEGIN
   END IF;
 
   PERFORM pg_advisory_xact_lock(721004, 1);
-  SELECT synced_at INTO previous_sync FROM public.openrouter_model_sync WHERE singleton;
+  SELECT synced_at INTO previous_sync FROM openrouter_model_sync WHERE singleton;
   IF previous_sync IS NOT NULL AND previous_sync >= started_at THEN
     RETURN QUERY SELECT 0, 0, TRUE;
     RETURN;
@@ -50,7 +50,7 @@ BEGIN
     WHERE x.fournisseur = 'mai-api'
   ) INTO has_mai_api;
 
-  INSERT INTO public.openrouter_models (
+  INSERT INTO openrouter_models (
     id, name, description, created, context_length, max_output_tokens,
     architecture, pricing, supported_parameters, upstream, type, provider, fournisseur, last_seen_at
   )
@@ -100,7 +100,7 @@ BEGIN
 
   GET DIAGNOSTICS upserted = ROW_COUNT;
 
-  UPDATE public.openrouter_models
+  UPDATE openrouter_models
   SET is_available = FALSE, updated_at = now()
   WHERE is_available
     AND last_seen_at < started_at
@@ -108,7 +108,7 @@ BEGIN
 
   GET DIAGNOSTICS retired = ROW_COUNT;
 
-  UPDATE public.openrouter_model_sync SET synced_at = started_at WHERE singleton;
+  UPDATE openrouter_model_sync SET synced_at = started_at WHERE singleton;
   skipped := FALSE;
   RETURN NEXT;
 END;
@@ -117,9 +117,9 @@ $function$;
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('public.openrouter_models') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'openrouter_models')) IS NOT NULL THEN
     -- 1. mAI-1.5-Light (Gratuit pour tous)
-    INSERT INTO public.openrouter_models (
+    INSERT INTO openrouter_models (
       id, provider, name, description, created, context_length, max_output_tokens,
       architecture, pricing, supported_parameters, upstream, overrides,
       "isActive", is_available, last_seen_at, updated_at, type, fournisseur
@@ -160,7 +160,7 @@ BEGIN
       fournisseur = 'mai-api';
 
     -- 2. mAI-1.2-Light (Gratuit pour tous)
-    INSERT INTO public.openrouter_models (
+    INSERT INTO openrouter_models (
       id, provider, name, description, created, context_length, max_output_tokens,
       architecture, pricing, supported_parameters, upstream, overrides,
       "isActive", is_available, last_seen_at, updated_at, type, fournisseur
@@ -201,7 +201,7 @@ BEGIN
       fournisseur = 'mai-api';
 
     -- 3. mAI-1-Light (Gratuit pour tous)
-    INSERT INTO public.openrouter_models (
+    INSERT INTO openrouter_models (
       id, provider, name, description, created, context_length, max_output_tokens,
       architecture, pricing, supported_parameters, upstream, overrides,
       "isActive", is_available, last_seen_at, updated_at, type, fournisseur
@@ -242,7 +242,7 @@ BEGIN
       fournisseur = 'mai-api';
 
     -- 4. mAI-1.5-Opal (Plus, Pro, Max)
-    INSERT INTO public.openrouter_models (
+    INSERT INTO openrouter_models (
       id, provider, name, description, created, context_length, max_output_tokens,
       architecture, pricing, supported_parameters, upstream, overrides,
       "isActive", is_available, last_seen_at, updated_at, type, fournisseur
@@ -283,7 +283,7 @@ BEGIN
       fournisseur = 'mai-api';
 
     -- 5. mAI-1.5-Apex (Plus, Pro, Max)
-    INSERT INTO public.openrouter_models (
+    INSERT INTO openrouter_models (
       id, provider, name, description, created, context_length, max_output_tokens,
       architecture, pricing, supported_parameters, upstream, overrides,
       "isActive", is_available, last_seen_at, updated_at, type, fournisseur
@@ -324,7 +324,7 @@ BEGIN
       fournisseur = 'mai-api';
 
     -- 6. mAI-1.2-Opal (Plus, Pro, Max)
-    INSERT INTO public.openrouter_models (
+    INSERT INTO openrouter_models (
       id, provider, name, description, created, context_length, max_output_tokens,
       architecture, pricing, supported_parameters, upstream, overrides,
       "isActive", is_available, last_seen_at, updated_at, type, fournisseur
@@ -365,7 +365,7 @@ BEGIN
       fournisseur = 'mai-api';
 
     -- 7. mAI-1.2-Apex (Plus, Pro, Max)
-    INSERT INTO public.openrouter_models (
+    INSERT INTO openrouter_models (
       id, provider, name, description, created, context_length, max_output_tokens,
       architecture, pricing, supported_parameters, upstream, overrides,
       "isActive", is_available, last_seen_at, updated_at, type, fournisseur
@@ -406,7 +406,7 @@ BEGIN
       fournisseur = 'mai-api';
 
     -- 8. mAI-1 (Plus, Pro, Max)
-    INSERT INTO public.openrouter_models (
+    INSERT INTO openrouter_models (
       id, provider, name, description, created, context_length, max_output_tokens,
       architecture, pricing, supported_parameters, upstream, overrides,
       "isActive", is_available, last_seen_at, updated_at, type, fournisseur

@@ -1,0 +1,297 @@
+diff --git a/dist/index.js b/dist/index.js
+index 0bf00fc8965a8255e47694b450163f9cf6616bd8..7b9f26d99487c63b36ac062a87024cb4ee398584 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -5,7 +5,7 @@
+ import { dirname as a, relative as o, resolve as s, sep as c } from "node:path";
+ import { pathToFileURL as l } from "node:url";
+ //#region src/client.css?raw
+-var u = ":host { all: initial; color-scheme: dark; }\n* { box-sizing: border-box; }\nbutton, textarea { font: inherit; }\n#picker-cursor { display: none; position: fixed; left: -100px; top: -100px; z-index: 2147483647; width: 22px; height: 22px; pointer-events: none; border: 2px solid #f1e8ff; border-radius: 2px 50% 50% 50%; background: #a968ffcc; box-shadow: 0 2px 9px #0009, inset 0 0 0 3px #cda8ff55; transform: translate(3px, 3px) rotate(-8deg); transform-origin: top left; }\n#picker-cursor.active { display: block; animation: opencode-picker-cursor-in 120ms cubic-bezier(.2,.8,.2,1); }\n#picker-cursor::after { content: \"\"; position: absolute; inset: 6px; border-radius: 50%; background: #fff; }\n#outline { display: none; position: fixed; z-index: 2147483645; pointer-events: none; border: 2px solid #b986ff; background: #b986ff18; border-radius: 3px; }\n#dialog { display: none; position: fixed; z-index: 2147483646; width: min(340px, calc(100vw - 20px)); font: 12px/1.4 ui-sans-serif, system-ui, sans-serif; }\n#dialog.open { display: block; }\n#dialog.open[data-placement=\"below\"] { transform-origin: top left; animation: opencode-picker-picker-in-below 160ms cubic-bezier(.2,.8,.2,1); }\n#dialog.open[data-placement=\"above\"] { transform-origin: bottom left; animation: opencode-picker-picker-in-above 160ms cubic-bezier(.2,.8,.2,1); }\nform { position: relative; width: 100%; border: 1px solid #665f72; border-radius: 10px; padding: 6px 7px 7px; color: #eeeaf5; background: #1d1b23; box-shadow: 0 12px 36px #000b; }\n.composer-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 3px; }\n.composer-controls { display: flex; min-width: 0; align-items: center; gap: 5px; }\n#mode-trigger { flex: none; border: 1px solid transparent; border-radius: 5px; padding: 2px 6px; color: #aaa3b0; background: #2a2730; cursor: pointer; font-size: 10px; line-height: 1.4; }\n#mode-trigger[data-mode=\"designs\"] { border-color: #865bb3; color: #ddc9f4; background: #4a315f; }\n#model-trigger { display: flex; min-width: 0; align-items: center; gap: 4px; border: 0; border-radius: 5px; padding: 3px 6px; color: #a9a2af; background: #2a2730; cursor: pointer; font-size: 10px; line-height: 1.4; }\n#model-trigger-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n#model-trigger svg { width: 10px; height: 10px; flex: none; }\n#model-menu { display: none; position: absolute; right: 8px; left: 8px; z-index: 2; overflow: hidden; border: 1px solid #5d5666; border-radius: 9px; padding: 6px; background: #18161c; box-shadow: 0 14px 40px #000d; }\n#model-menu.open { display: block; }\n#model-menu.closing { display: block; pointer-events: none; }\n#model-menu[data-placement=\"above\"] { bottom: 43px; transform-origin: bottom center; }\n#model-menu[data-placement=\"below\"] { top: calc(100% + 6px); transform-origin: top center; }\n#model-menu.open[data-placement=\"above\"] { animation: opencode-picker-model-menu-in-above 140ms cubic-bezier(.2,.8,.2,1); }\n#model-menu.open[data-placement=\"below\"] { animation: opencode-picker-model-menu-in-below 140ms cubic-bezier(.2,.8,.2,1); }\n#model-menu.closing[data-placement=\"above\"] { animation: opencode-picker-model-menu-out-above 100ms ease-in forwards; }\n#model-menu.closing[data-placement=\"below\"] { animation: opencode-picker-model-menu-out-below 100ms ease-in forwards; }\n#model-search { width: 100%; border: 1px solid #494450; border-radius: 6px; padding: 6px 8px; outline: none; color: #eee9f1; background: #242129; font-size: 11px; line-height: 1.4; }\n#model-search:focus { border-color: #9a70c7; }\n#model-options { max-height: 190px; margin-top: 5px; overflow-y: auto; scrollbar-width: thin; }\n.model-provider-header { position: sticky; top: 0; z-index: 1; padding: 5px 7px 3px; color: #8f8797; background: #18161c; font-size: 9px; line-height: 1.3; text-transform: uppercase; letter-spacing: .06em; }\n.model-option { display: flex; width: 100%; align-items: baseline; gap: 6px; border: 0; border-radius: 5px; padding: 6px 7px; color: #dcd6e1; background: transparent; cursor: pointer; text-align: left; }\n.model-option:hover, .model-option.selected { background: #332d3b; }\n.model-option-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.model-option-provider { margin-left: auto; color: #817a87; font-size: 9px; }\ntextarea { display: block; width: 100%; min-width: 0; min-height: 40px; max-height: 140px; resize: none; overflow-y: auto; border: 0; padding: 5px; outline: none; color: #f6f2fa; background: transparent; scrollbar-width: thin; }\ntextarea::placeholder { color: #8e8995; }\n#send, .session-prompt-submit { flex: none; border: 1px solid transparent; border-radius: 5px; padding: 2px 7px; color: #dfccf5; background: #56356f; cursor: pointer; font-size: 9px; line-height: 1.4; }\n#send:hover, .session-prompt-submit:hover { color: #f1e6ff; background: #694184; }\n#send:disabled, .session-prompt-submit:disabled { opacity: .5; cursor: wait; }\n#status { position: absolute; top: calc(100% + 6px); right: 2px; max-width: 100%; color: #c8becf; font-size: 11px; text-shadow: 0 1px 3px #000; }\n#sessions { display: contents; font: 11px/1.3 ui-sans-serif, system-ui, sans-serif; }\n.session { position: fixed; z-index: 2147483644; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; width: min(340px, calc(100vw - 20px)); overflow: hidden; border: 1px solid #665f72; border-radius: 10px; color: #e7e1eb; background: #1d1b23f5; box-shadow: 0 12px 36px #000b; transition: transform 140ms ease, opacity 140ms ease; }\n.session.entering { animation: opencode-picker-picker-in 160ms cubic-bezier(.2,.8,.2,1); }\n.session.morphing > * { opacity: 0; transition: opacity 140ms ease; }\n.session.morphing.morph-visible > * { opacity: 1; }\n.session-copy:hover { background: #292630f5; }\n.session-copy { display: grid; grid-template-columns: 8px minmax(0, 1fr); align-items: center; gap: 10px; min-width: 0; border: 0; padding: 7px 10px; color: inherit; background: transparent; cursor: grab; text-align: left; touch-action: none; user-select: none; }\n.session-copy:active { cursor: grabbing; }\n.session-content { display: block; min-width: 0; overflow: hidden; }\n.session-summary { display: block; overflow: hidden; color: #eee9f1; text-overflow: ellipsis; white-space: nowrap; }\n.session-path { display: flex; min-width: 0; color: #99929f; font-size: 10px; }\n.session-path-prefix { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.session-path-file { max-width: 70%; flex: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.session-dot { position: relative; width: 8px; height: 8px; margin-right: 2px; border-radius: 50%; background: #7d7685; }\n.session-controls { display: flex; align-items: center; gap: 4px; border-top: 1px solid #3f3a45; padding: 5px 7px; }\n.session[data-status=\"running\"] .session-controls { display: none; }\n.session-action, .session-variant, .session-cancel, .session-accept { display: none; border: 1px solid transparent; border-radius: 5px; padding: 2px 7px; color: #aaa3b0; background: #2a2730; cursor: pointer; font-size: 9px; line-height: 1.4; }\n.session-action:hover, .session-variant:hover, .session-cancel:hover, .session-accept:hover { color: #eee9f1; background: #37323e; }\n.session.refining .session-refine { border-color: #865bb3; color: #eadbff; background: #4a315f; }\n.session:not([data-status=\"running\"]) .session-refine, .session:not([data-status=\"running\"]) .session-dismiss { display: block; }\n.session[data-mode=\"designs\"][data-status=\"completed\"] .session-variant, .session[data-mode=\"designs\"][data-status=\"completed\"] .session-cancel, .session[data-mode=\"designs\"][data-status=\"completed\"] .session-accept { display: block; }\n.session-variant.selected { border-color: #865bb3; color: #eadbff; background: #4a315f; }\n.session[data-mode=\"designs\"][data-status=\"completed\"] .session-refine { margin-left: auto; }\n.session-accept { color: #dfccf5; background: #56356f; }\n.session[data-mode=\"direct\"][data-status=\"completed\"] .session-revert, .session[data-mode=\"direct\"][data-status=\"reverted\"] .session-revert { display: block; }\n.session[data-mode=\"designs\"] .session-revert { display: none; }\n.session[data-mode=\"designs\"][data-status=\"completed\"] .session-dismiss { display: none; }\n.session-comment { grid-column: 1 / -1; max-height: 100px; overflow-y: auto; border-top: 1px solid #3f3a45; padding: 7px 9px; color: #dcd6e1; background: #17151b88; white-space: pre-wrap; overflow-wrap: anywhere; scrollbar-width: thin; }\n.session-comment:empty { display: none; }\n.session-comment.accepting { font-style: italic; }\n.session-prompt { display: none; position: relative; border-top: 1px solid #3f3a45; padding: 7px; background: #1d1b23; }\n.session.refining .session-prompt { display: block; }\n.session-prompt textarea { min-height: 54px; padding: 4px; font-size: 11px; line-height: 1.3; }\n.session-prompt-actions { display: flex; justify-content: flex-end; margin-top: 3px; }\n.session-prompt-status { display: block; color: #efb0b5; font-size: 9px; }\n.session[data-status=\"running\"] .session-dot { background: #c8a7ff; animation: opencode-picker-picker-pulse 1s ease-in-out infinite; }\n.session[data-status=\"completed\"] .session-dot, .session[data-status=\"accepted\"] .session-dot { border-radius: 0; background: transparent; }\n.session[data-status=\"completed\"] .session-dot::after, .session[data-status=\"accepted\"] .session-dot::after { content: \"\"; position: absolute; left: 1px; top: -2px; width: 5px; height: 8px; border-right: 2px solid #72d69b; border-bottom: 2px solid #72d69b; transform: rotate(45deg); }\n.session[data-status=\"failed\"] .session-dot { background: #ef7f86; }\n.session[data-status=\"interrupted\"] .session-dot { border-radius: 0; background: transparent; }\n.session[data-status=\"interrupted\"] .session-dot::before, .session[data-status=\"interrupted\"] .session-dot::after { content: \"\"; position: absolute; left: 3px; top: -1px; width: 2px; height: 10px; border-radius: 1px; background: #ef7f86; transform: rotate(45deg); }\n.session[data-status=\"interrupted\"] .session-dot::after { transform: rotate(-45deg); }\n.session[data-status=\"reverted\"] .session-dot { background: #8f8995; }\n@keyframes opencode-picker-picker-in { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }\n@keyframes opencode-picker-picker-in-below { from { opacity: 0; transform: translateY(-4px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }\n@keyframes opencode-picker-picker-in-above { from { opacity: 0; transform: translateY(4px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }\n@keyframes opencode-picker-picker-pulse { 50% { opacity: .35; transform: scale(.7); } }\n@keyframes opencode-picker-cursor-in { from { opacity: 0; transform: translate(3px, 3px) rotate(-8deg) scale(.6); } to { opacity: 1; transform: translate(3px, 3px) rotate(-8deg) scale(1); } }\n@keyframes opencode-picker-model-menu-in-above { from { opacity: 0; transform: translateY(4px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }\n@keyframes opencode-picker-model-menu-in-below { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }\n@keyframes opencode-picker-model-menu-out-above { to { opacity: 0; transform: translateY(3px) scale(.98); } }\n@keyframes opencode-picker-model-menu-out-below { to { opacity: 0; transform: translateY(-3px) scale(.98); } }\n@media (prefers-reduced-motion: reduce) { #dialog.open[data-placement] { animation: none; } }\n@media (max-width: 520px) { #dialog { right: 12px !important; bottom: 12px !important; left: 12px !important; top: auto !important; width: auto; } }\n", d = "<div id=\"picker-cursor\"></div>\n<div id=\"outline\"></div>\n<div id=\"dialog\">\n  <form>\n    <textarea required autofocus placeholder=\"What should change about this element?\"></textarea>\n    <div class=\"composer-actions\"><div class=\"composer-controls\"><button id=\"mode-trigger\" type=\"button\" data-mode=\"direct\" aria-label=\"Request mode\" aria-pressed=\"false\">Direct</button><button id=\"model-trigger\" type=\"button\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span id=\"model-trigger-label\">Default model</span><svg viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><path d=\"m3 4.5 3 3 3-3\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div><button id=\"send\" type=\"submit\" title=\"Send to OpenCode (Cmd/Ctrl+Enter)\">Submit</button></div>\n    <div id=\"model-menu\"><input id=\"model-search\" type=\"search\" placeholder=\"Search models...\" autocomplete=\"off\"/><div id=\"model-options\" role=\"listbox\"></div></div>\n    <span id=\"status\"></span>\n  </form>\n</div>\n<div id=\"sessions\" aria-live=\"polite\"></div>\n", f = "html.vite-opencode-picker-active,\nhtml.vite-opencode-picker-active * {\n  cursor: none !important;\n}\n", p = "virtual:vite-opencode-picker/client", m = `\0${p}`, h = (e) => {
++var u = ":host { all: initial; color-scheme: dark; }\n* { box-sizing: border-box; }\nbutton, textarea { font: inherit; }\n#picker-cursor { display: none; position: fixed; left: -100px; top: -100px; z-index: 2147483647; width: 22px; height: 22px; pointer-events: none; border: 2px solid #f1e8ff; border-radius: 2px 50% 50% 50%; background: #a968ffcc; box-shadow: 0 2px 9px #0009, inset 0 0 0 3px #cda8ff55; transform: translate(3px, 3px) rotate(-8deg); transform-origin: top left; }\n#picker-cursor.active { display: block; animation: mai-picker-cursor-in 120ms cubic-bezier(.2,.8,.2,1); }\n#picker-cursor::after { content: \"\"; position: absolute; inset: 6px; border-radius: 50%; background: #fff; }\n#outline { display: none; position: fixed; z-index: 2147483645; pointer-events: none; border: 2px solid #b986ff; background: #b986ff18; border-radius: 3px; }\n#dialog { display: none; position: fixed; z-index: 2147483646; width: min(340px, calc(100vw - 20px)); font: 12px/1.4 ui-sans-serif, system-ui, sans-serif; }\n#dialog.open { display: block; }\n#dialog.open[data-placement=\"below\"] { transform-origin: top left; animation: mai-picker-picker-in-below 160ms cubic-bezier(.2,.8,.2,1); }\n#dialog.open[data-placement=\"above\"] { transform-origin: bottom left; animation: mai-picker-picker-in-above 160ms cubic-bezier(.2,.8,.2,1); }\nform { position: relative; width: 100%; border: 1px solid #665f72; border-radius: 10px; padding: 6px 7px 7px; color: #eeeaf5; background: #1d1b23; box-shadow: 0 12px 36px #000b; }\n.composer-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 3px; }\n.composer-controls { display: flex; min-width: 0; align-items: center; gap: 5px; }\n#mode-trigger { flex: none; border: 1px solid transparent; border-radius: 5px; padding: 2px 6px; color: #aaa3b0; background: #2a2730; cursor: pointer; font-size: 10px; line-height: 1.4; }\n#mode-trigger[data-mode=\"designs\"] { border-color: #865bb3; color: #ddc9f4; background: #4a315f; }\n#model-trigger { display: flex; min-width: 0; align-items: center; gap: 4px; border: 0; border-radius: 5px; padding: 3px 6px; color: #a9a2af; background: #2a2730; cursor: pointer; font-size: 10px; line-height: 1.4; }\n#model-trigger-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n#model-trigger svg { width: 10px; height: 10px; flex: none; }\n#model-menu { display: none; position: absolute; right: 8px; left: 8px; z-index: 2; overflow: hidden; border: 1px solid #5d5666; border-radius: 9px; padding: 6px; background: #18161c; box-shadow: 0 14px 40px #000d; }\n#model-menu.open { display: block; }\n#model-menu.closing { display: block; pointer-events: none; }\n#model-menu[data-placement=\"above\"] { bottom: 43px; transform-origin: bottom center; }\n#model-menu[data-placement=\"below\"] { top: calc(100% + 6px); transform-origin: top center; }\n#model-menu.open[data-placement=\"above\"] { animation: mai-picker-model-menu-in-above 140ms cubic-bezier(.2,.8,.2,1); }\n#model-menu.open[data-placement=\"below\"] { animation: mai-picker-model-menu-in-below 140ms cubic-bezier(.2,.8,.2,1); }\n#model-menu.closing[data-placement=\"above\"] { animation: mai-picker-model-menu-out-above 100ms ease-in forwards; }\n#model-menu.closing[data-placement=\"below\"] { animation: mai-picker-model-menu-out-below 100ms ease-in forwards; }\n#model-search { width: 100%; border: 1px solid #494450; border-radius: 6px; padding: 6px 8px; outline: none; color: #eee9f1; background: #242129; font-size: 11px; line-height: 1.4; }\n#model-search:focus { border-color: #9a70c7; }\n#model-options { max-height: 190px; margin-top: 5px; overflow-y: auto; scrollbar-width: thin; }\n.model-provider-header { position: sticky; top: 0; z-index: 1; padding: 5px 7px 3px; color: #8f8797; background: #18161c; font-size: 9px; line-height: 1.3; text-transform: uppercase; letter-spacing: .06em; }\n.model-option { display: flex; width: 100%; align-items: baseline; gap: 6px; border: 0; border-radius: 5px; padding: 6px 7px; color: #dcd6e1; background: transparent; cursor: pointer; text-align: left; }\n.model-option:hover, .model-option.selected { background: #332d3b; }\n.model-option-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.model-option-provider { margin-left: auto; color: #817a87; font-size: 9px; }\ntextarea { display: block; width: 100%; min-width: 0; min-height: 40px; max-height: 140px; resize: none; overflow-y: auto; border: 0; padding: 5px; outline: none; color: #f6f2fa; background: transparent; scrollbar-width: thin; }\ntextarea::placeholder { color: #8e8995; }\n#send, .session-prompt-submit { flex: none; border: 1px solid transparent; border-radius: 5px; padding: 2px 7px; color: #dfccf5; background: #56356f; cursor: pointer; font-size: 9px; line-height: 1.4; }\n#send:hover, .session-prompt-submit:hover { color: #f1e6ff; background: #694184; }\n#send:disabled, .session-prompt-submit:disabled { opacity: .5; cursor: wait; }\n#status { position: absolute; top: calc(100% + 6px); right: 2px; max-width: 100%; color: #c8becf; font-size: 11px; text-shadow: 0 1px 3px #000; }\n#sessions { display: contents; font: 11px/1.3 ui-sans-serif, system-ui, sans-serif; }\n.session { position: fixed; z-index: 2147483644; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; width: min(340px, calc(100vw - 20px)); overflow: hidden; border: 1px solid #665f72; border-radius: 10px; color: #e7e1eb; background: #1d1b23f5; box-shadow: 0 12px 36px #000b; transition: transform 140ms ease, opacity 140ms ease; }\n.session.entering { animation: mai-picker-picker-in 160ms cubic-bezier(.2,.8,.2,1); }\n.session.morphing > * { opacity: 0; transition: opacity 140ms ease; }\n.session.morphing.morph-visible > * { opacity: 1; }\n.session-copy:hover { background: #292630f5; }\n.session-copy { display: grid; grid-template-columns: 8px minmax(0, 1fr); align-items: center; gap: 10px; min-width: 0; border: 0; padding: 7px 10px; color: inherit; background: transparent; cursor: grab; text-align: left; touch-action: none; user-select: none; }\n.session-copy:active { cursor: grabbing; }\n.session-content { display: block; min-width: 0; overflow: hidden; }\n.session-summary { display: block; overflow: hidden; color: #eee9f1; text-overflow: ellipsis; white-space: nowrap; }\n.session-path { display: flex; min-width: 0; color: #99929f; font-size: 10px; }\n.session-path-prefix { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.session-path-file { max-width: 70%; flex: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.session-dot { position: relative; width: 8px; height: 8px; margin-right: 2px; border-radius: 50%; background: #7d7685; }\n.session-controls { display: flex; align-items: center; gap: 4px; border-top: 1px solid #3f3a45; padding: 5px 7px; }\n.session[data-status=\"running\"] .session-controls { display: none; }\n.session-action, .session-variant, .session-cancel, .session-accept { display: none; border: 1px solid transparent; border-radius: 5px; padding: 2px 7px; color: #aaa3b0; background: #2a2730; cursor: pointer; font-size: 9px; line-height: 1.4; }\n.session-action:hover, .session-variant:hover, .session-cancel:hover, .session-accept:hover { color: #eee9f1; background: #37323e; }\n.session.refining .session-refine { border-color: #865bb3; color: #eadbff; background: #4a315f; }\n.session:not([data-status=\"running\"]) .session-refine, .session:not([data-status=\"running\"]) .session-dismiss { display: block; }\n.session[data-mode=\"designs\"][data-status=\"completed\"] .session-variant, .session[data-mode=\"designs\"][data-status=\"completed\"] .session-cancel, .session[data-mode=\"designs\"][data-status=\"completed\"] .session-accept { display: block; }\n.session-variant.selected { border-color: #865bb3; color: #eadbff; background: #4a315f; }\n.session[data-mode=\"designs\"][data-status=\"completed\"] .session-refine { margin-left: auto; }\n.session-accept { color: #dfccf5; background: #56356f; }\n.session[data-mode=\"direct\"][data-status=\"completed\"] .session-revert, .session[data-mode=\"direct\"][data-status=\"reverted\"] .session-revert { display: block; }\n.session[data-mode=\"designs\"] .session-revert { display: none; }\n.session[data-mode=\"designs\"][data-status=\"completed\"] .session-dismiss { display: none; }\n.session-comment { grid-column: 1 / -1; max-height: 100px; overflow-y: auto; border-top: 1px solid #3f3a45; padding: 7px 9px; color: #dcd6e1; background: #17151b88; white-space: pre-wrap; overflow-wrap: anywhere; scrollbar-width: thin; }\n.session-comment:empty { display: none; }\n.session-comment.accepting { font-style: italic; }\n.session-prompt { display: none; position: relative; border-top: 1px solid #3f3a45; padding: 7px; background: #1d1b23; }\n.session.refining .session-prompt { display: block; }\n.session-prompt textarea { min-height: 54px; padding: 4px; font-size: 11px; line-height: 1.3; }\n.session-prompt-actions { display: flex; justify-content: flex-end; margin-top: 3px; }\n.session-prompt-status { display: block; color: #efb0b5; font-size: 9px; }\n.session[data-status=\"running\"] .session-dot { background: #c8a7ff; animation: mai-picker-picker-pulse 1s ease-in-out infinite; }\n.session[data-status=\"completed\"] .session-dot, .session[data-status=\"accepted\"] .session-dot { border-radius: 0; background: transparent; }\n.session[data-status=\"completed\"] .session-dot::after, .session[data-status=\"accepted\"] .session-dot::after { content: \"\"; position: absolute; left: 1px; top: -2px; width: 5px; height: 8px; border-right: 2px solid #72d69b; border-bottom: 2px solid #72d69b; transform: rotate(45deg); }\n.session[data-status=\"failed\"] .session-dot { background: #ef7f86; }\n.session[data-status=\"interrupted\"] .session-dot { border-radius: 0; background: transparent; }\n.session[data-status=\"interrupted\"] .session-dot::before, .session[data-status=\"interrupted\"] .session-dot::after { content: \"\"; position: absolute; left: 3px; top: -1px; width: 2px; height: 10px; border-radius: 1px; background: #ef7f86; transform: rotate(45deg); }\n.session[data-status=\"interrupted\"] .session-dot::after { transform: rotate(-45deg); }\n.session[data-status=\"reverted\"] .session-dot { background: #8f8995; }\n@keyframes mai-picker-picker-in { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }\n@keyframes mai-picker-picker-in-below { from { opacity: 0; transform: translateY(-4px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }\n@keyframes mai-picker-picker-in-above { from { opacity: 0; transform: translateY(4px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }\n@keyframes mai-picker-picker-pulse { 50% { opacity: .35; transform: scale(.7); } }\n@keyframes mai-picker-cursor-in { from { opacity: 0; transform: translate(3px, 3px) rotate(-8deg) scale(.6); } to { opacity: 1; transform: translate(3px, 3px) rotate(-8deg) scale(1); } }\n@keyframes mai-picker-model-menu-in-above { from { opacity: 0; transform: translateY(4px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }\n@keyframes mai-picker-model-menu-in-below { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }\n@keyframes mai-picker-model-menu-out-above { to { opacity: 0; transform: translateY(3px) scale(.98); } }\n@keyframes mai-picker-model-menu-out-below { to { opacity: 0; transform: translateY(-3px) scale(.98); } }\n@media (prefers-reduced-motion: reduce) { #dialog.open[data-placement] { animation: none; } }\n@media (max-width: 520px) { #dialog { right: 12px !important; bottom: 12px !important; left: 12px !important; top: auto !important; width: auto; } }\n", d = "<div id=\"picker-cursor\"></div>\n<div id=\"outline\"></div>\n<div id=\"dialog\">\n  <form>\n    <textarea required autofocus placeholder=\"What should change about this element?\"></textarea>\n    <div class=\"composer-actions\"><div class=\"composer-controls\"><button id=\"mode-trigger\" type=\"button\" data-mode=\"direct\" aria-label=\"Request mode\" aria-pressed=\"false\">Direct</button><button id=\"model-trigger\" type=\"button\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span id=\"model-trigger-label\">Default model</span><svg viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><path d=\"m3 4.5 3 3 3-3\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div><button id=\"send\" type=\"submit\" title=\"Send to mAI Code (Cmd/Ctrl+Enter)\">Submit</button></div>\n    <div id=\"model-menu\"><input id=\"model-search\" type=\"search\" placeholder=\"Search models...\" autocomplete=\"off\"/><div id=\"model-options\" role=\"listbox\"></div></div>\n    <span id=\"status\"></span>\n  </form>\n</div>\n<div id=\"sessions\" aria-live=\"polite\"></div>\n", f = "html.vite-mai-picker-active,\nhtml.vite-mai-picker-active * {\n  cursor: none !important;\n}\n", p = "virtual:vite-mai-picker/client", m = `\0${p}`, h = (e) => {
+ 	let t = s(e);
+ 	for (; !i(s(t, ".git"));) {
+ 		let n = a(t);
+@@ -14,12 +14,12 @@
+ 	}
+ 	return t;
+ }, g = (e) => () => ({ visitor: { JSXOpeningElement(n) {
+-	if (!t.isJSXIdentifier(n.node.name) || !/^[a-z]/.test(n.node.name.name) || n.node.attributes.some((e) => t.isJSXAttribute(e) && t.isJSXIdentifier(e.name, { name: "data-opencode-picker-source" }))) return;
++	if (!t.isJSXIdentifier(n.node.name) || !/^[a-z]/.test(n.node.name.name) || n.node.attributes.some((e) => t.isJSXAttribute(e) && t.isJSXIdentifier(e.name, { name: "data-mai-picker-source" }))) return;
+ 	let r = n.node.loc?.start.line ?? 1;
+-	n.node.attributes.push(t.jsxAttribute(t.jsxIdentifier("data-opencode-picker-source"), t.stringLiteral(`${e}:${r}`)));
++	n.node.attributes.push(t.jsxAttribute(t.jsxIdentifier("data-mai-picker-source"), t.stringLiteral(`${e}:${r}`)));
+ } } }), _ = (e) => `
+ const host = document.createElement("div");
+-host.dataset.opencodePickerUi = "";
++host.dataset.maiPickerUi = "";
+ document.documentElement.append(host);
+ const cursorStyle = document.createElement("style");
+ cursorStyle.textContent = ${JSON.stringify(f)};
+@@ -56,13 +56,13 @@
+ let suppressClick = false;
+ let sessions = [];
+ try {
+-  const storedSessions = JSON.parse(localStorage.getItem("vite-opencode-picker:sessions") || "[]");
++  const storedSessions = JSON.parse(localStorage.getItem("vite-mai-picker:sessions") || "[]");
+   if (Array.isArray(storedSessions)) sessions = storedSessions;
+ } catch {}
+ let models = [];
+ let defaultModelName;
+ let selectedModel;
+-let requestMode = localStorage.getItem("vite-opencode-picker:mode") === "designs" ? "designs" : "direct";
++let requestMode = localStorage.getItem("vite-mai-picker:mode") === "designs" ? "designs" : "direct";
+ let activeDesignSessionID;
+ let refiningSessionID;
+ modeTrigger.dataset.mode = requestMode;
+@@ -70,23 +70,23 @@
+ modeTrigger.setAttribute("aria-pressed", String(requestMode === "designs"));
+ modeTrigger.title = "Toggle request mode (Cmd/Ctrl+Shift+D)";
+ try {
+-  const storedModel = JSON.parse(localStorage.getItem("vite-opencode-picker:model") || "null");
++  const storedModel = JSON.parse(localStorage.getItem("vite-mai-picker:model") || "null");
+   if (storedModel && typeof storedModel.id === "string" && typeof storedModel.providerID === "string")
+     selectedModel = storedModel;
+ } catch {}
+ const sessionElements = new Map();
+ const dismissedSessions = new Set();
+ try {
+-  for (const id of JSON.parse(localStorage.getItem("vite-opencode-picker:dismissed") || "[]"))
++  for (const id of JSON.parse(localStorage.getItem("vite-mai-picker:dismissed") || "[]"))
+     dismissedSessions.add(id);
+ } catch {}
+ sessions = sessions.filter((session) => !dismissedSessions.has(session.id));
+ const persistSessions = () =>
+-  localStorage.setItem("vite-opencode-picker:sessions", JSON.stringify(sessions));
++  localStorage.setItem("vite-mai-picker:sessions", JSON.stringify(sessions));
+ 
+ const marker = (element) => {
+-  const marked = element.closest("[data-opencode-picker-source]");
+-  return marked?.getAttribute("data-opencode-picker-source");
++  const marked = element.closest("[data-mai-picker-source]");
++  return marked?.getAttribute("data-mai-picker-source");
+ };
+ const normalizedText = (value, limit = 120) =>
+   (value || "").trim().replace(/\\s+/g, " ").slice(0, limit);
+@@ -139,9 +139,9 @@
+   return undefined;
+ };
+ const elementDescription = (element) => {
+-  const described = element.closest("[data-opencode-picker-description], [data-picker-description]");
++  const described = element.closest("[data-mai-picker-description], [data-picker-description]");
+   const tag = element.tagName.toLowerCase();
+-  return described?.getAttribute("data-opencode-picker-description") ||
++  return described?.getAttribute("data-mai-picker-description") ||
+     described?.getAttribute("data-picker-description") ||
+     element.getAttribute("aria-label") ||
+     element.getAttribute("name") ||
+@@ -160,7 +160,7 @@
+ });
+ const setActive = (value) => {
+   active = value;
+-  document.documentElement.classList.toggle("vite-opencode-picker-active", value);
++  document.documentElement.classList.toggle("vite-mai-picker-active", value);
+   pickerCursor.classList.toggle("active", value);
+   if (!value) outline.style.display = "none";
+ };
+@@ -227,7 +227,7 @@
+       const dismiss = () => {
+         if (refiningSessionID === element.dataset.id) closeRefinement();
+         dismissedSessions.add(element.dataset.id);
+-        localStorage.setItem("vite-opencode-picker:dismissed", JSON.stringify([...dismissedSessions]));
++        localStorage.setItem("vite-mai-picker:dismissed", JSON.stringify([...dismissedSessions]));
+         sessions = sessions.filter((session) => session.id !== element.dataset.id);
+         persistSessions();
+         element.style.transform = "scale(.98)";
+@@ -389,7 +389,7 @@
+           trackedSession.selectedDesign = variantButton.dataset.design;
+           persistSessions();
+           renderSessions();
+-          window.dispatchEvent(new CustomEvent("vite-opencode-picker:design-change", {
++          window.dispatchEvent(new CustomEvent("vite-mai-picker:design-change", {
+             detail: {
+               sessionID: element.dataset.id,
+               design: trackedSession.selectedDesign,
+@@ -639,8 +639,8 @@
+     button.querySelector(".model-option-provider").textContent = isDefault ? "" : model.providerID;
+     button.addEventListener("click", () => {
+       selectedModel = isDefault ? undefined : { id: model.id, providerID: model.providerID };
+-      if (selectedModel === undefined) localStorage.removeItem("vite-opencode-picker:model");
+-      else localStorage.setItem("vite-opencode-picker:model", JSON.stringify(selectedModel));
++      if (selectedModel === undefined) localStorage.removeItem("vite-mai-picker:model");
++      else localStorage.setItem("vite-mai-picker:model", JSON.stringify(selectedModel));
+       modelTriggerLabel.textContent = model.name;
+       closeModelMenu();
+     });
+@@ -685,7 +685,7 @@
+       : models.find((model) => model.id === selectedModel.id && model.providerID === selectedModel.providerID);
+     if (selectedModel !== undefined && restoredModel === undefined) {
+       selectedModel = undefined;
+-      localStorage.removeItem("vite-opencode-picker:model");
++      localStorage.removeItem("vite-mai-picker:model");
+     }
+     if (restoredModel !== undefined) modelTriggerLabel.textContent = restoredModel.name;
+     else
+@@ -696,7 +696,7 @@
+ 
+ const toggleRequestMode = () => {
+   requestMode = requestMode === "direct" ? "designs" : "direct";
+-  localStorage.setItem("vite-opencode-picker:mode", requestMode);
++  localStorage.setItem("vite-mai-picker:mode", requestMode);
+   modeTrigger.dataset.mode = requestMode;
+   modeTrigger.textContent = requestMode === "designs" ? "3 approaches" : "Direct";
+   modeTrigger.setAttribute("aria-pressed", String(requestMode === "designs"));
+@@ -735,6 +735,7 @@
+   textarea.style.height = Math.min(textarea.scrollHeight, 140) + "px";
+ });
+ window.addEventListener("keydown", (event) => {
++  if (event.code === "KeyD" && !active && !event.composedPath().includes(host)) return;
+   if (
+     dialog.classList.contains("open") &&
+     (event.metaKey || event.ctrlKey) &&
+@@ -769,7 +770,7 @@
+     activeDesignSessionID = designSession.id;
+     persistSessions();
+     renderSessions();
+-    window.dispatchEvent(new CustomEvent("vite-opencode-picker:design-change", {
++    window.dispatchEvent(new CustomEvent("vite-mai-picker:design-change", {
+       detail: { sessionID: designSession.id, design: designSession.selectedDesign },
+     }));
+     return;
+@@ -790,7 +791,7 @@
+   }
+ }, true);
+ window.addEventListener("pointermove", (event) => {
+-  if (!active || !(event.target instanceof Element) || event.target.closest("[data-opencode-picker-ui]")) return;
++  if (!active || !(event.target instanceof Element) || event.target.closest("[data-mai-picker-ui]")) return;
+   pickerCursor.style.left = event.clientX + "px";
+   pickerCursor.style.top = event.clientY + "px";
+   highlight(event.target);
+@@ -806,13 +807,13 @@
+ });
+ window.addEventListener("pointerdown", (event) => {
+   suppressClick = false;
+-  if (!active || !(event.target instanceof Element) || event.target.closest("[data-opencode-picker-ui]")) return;
++  if (!active || !(event.target instanceof Element) || event.target.closest("[data-mai-picker-ui]")) return;
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   suppressClick = true;
+   const source = marker(event.target);
+   if (!source) {
+-    console.warn("OpenCode picker: no source marker found for selected element");
++    console.warn("mAI Code picker: no source marker found for selected element");
+     return;
+   }
+   selected = { source, element: describe(event.target) };
+@@ -850,7 +851,7 @@
+       }),
+     });
+     const result = await response.json();
+-    if (!response.ok) throw new Error(result.error || "OpenCode request failed");
++    if (!response.ok) throw new Error(result.error || "mAI Code request failed");
+     sessions = [{
+       id: result.sessionID,
+       source: selected.source,
+@@ -877,13 +878,13 @@
+ void refreshOptions();
+ setInterval(refreshSessions, 1500);
+ `, v = (t = {}) => {
+-	let a = "", u = "/__vite_opencode_picker", d = /* @__PURE__ */ new Map();
++	let a = "", u = "/__vite_mai_picker", d = /* @__PURE__ */ new Map();
+ 	return {
+-		name: "vite-opencode-picker",
++		name: "vite-mai-picker",
+ 		apply: "serve",
+ 		enforce: "pre",
+ 		configResolved(e) {
+-			a = t.workspaceRoot ?? h(e.root), u = `${e.base.replace(/\/$/, "")}/__vite_opencode_picker`;
++			a = t.workspaceRoot ?? h(e.root), u = `${e.base.replace(/\/$/, "")}/__vite_mai_picker`;
+ 		},
+ 		resolveId(e) {
+ 			return e === p ? m : void 0;
+@@ -929,7 +930,7 @@
+ 						(async () => {
+ 							try {
+ 								let e = await r.discover();
+-								if (e === void 0) throw Error("No running OpenCode V2 service could be discovered");
++								if (e === void 0) throw Error("No running mAI Code service could be discovered");
+ 								let t = n.make({
+ 									baseUrl: e.url,
+ 									headers: r.headers(e.auth === void 0 ? { url: e.url } : {
+@@ -961,7 +962,7 @@
+ 								});
+ 								if (i.length > 0) {
+ 									let e = await r.discover();
+-									if (e === void 0) throw Error("No running OpenCode V2 service could be discovered");
++									if (e === void 0) throw Error("No running mAI Code service could be discovered");
+ 									let a = n.make({
+ 										baseUrl: e.url,
+ 										headers: r.headers(e.auth === void 0 ? { url: e.url } : {
+@@ -1008,7 +1009,7 @@
+ 								let e = JSON.parse(t);
+ 								if (typeof e != "object" || !e || !("design" in e) || typeof e.design != "string" || e.design.trim() === "") throw Error("Invalid design selection");
+ 								let i = e.design.trim(), a = d.get(f), s = a?.source ?? ("source" in e && typeof e.source == "string" ? e.source : "Design experiment"), c = a?.summary ?? ("summary" in e && typeof e.summary == "string" ? e.summary : i), l = await r.discover();
+-								if (l === void 0) throw Error("No running OpenCode V2 service could be discovered");
++								if (l === void 0) throw Error("No running mAI Code service could be discovered");
+ 								let u = n.make({
+ 									baseUrl: l.url,
+ 									headers: r.headers(l.auth === void 0 ? { url: l.url } : {
+@@ -1026,7 +1027,7 @@
+ 								try {
+ 									await u.session.prompt({
+ 										sessionID: f,
+-										text: `The user selected this approach: ${i}\n\nKeep and finish only the selected approach. Remove every alternative implementation and the vite-opencode-picker:design-change event listener. Make the selected implementation production-ready and leave no experiment scaffolding behind. This ends the three-approach experiment: treat every subsequent user prompt as a direct modification to the finalized implementation, not as a request to alter or recreate the alternatives.`
++										text: `The user selected this approach: ${i}\n\nKeep and finish only the selected approach. Remove every alternative implementation and the vite-mai-picker:design-change event listener. Make the selected implementation production-ready and leave no experiment scaffolding behind. This ends the three-approach experiment: treat every subsequent user prompt as a direct modification to the finalized implementation, not as a request to alter or recreate the alternatives.`
+ 									}), await u.session.wait({ sessionID: f });
+ 									let e = await u.session.get({ sessionID: f }), t = e.outcome === "succeeded" ? "accepted" : e.outcome === "interrupted" ? "interrupted" : "failed";
+ 									d.set(f, {
+@@ -1080,7 +1081,7 @@
+ 									mode: c,
+ 									status: "completed"
+ 								}, f = await r.discover();
+-								if (f === void 0) throw Error("No running OpenCode V2 service could be discovered");
++								if (f === void 0) throw Error("No running mAI Code service could be discovered");
+ 								let m = n.make({
+ 									baseUrl: f.url,
+ 									headers: r.headers(f.auth === void 0 ? { url: f.url } : f)
+@@ -1092,7 +1093,7 @@
+ 									try {
+ 										await m.session.prompt({
+ 											sessionID: p,
+-											text: c === "designs" ? `Refine the existing three-approach UI experiment based on this follow-up feedback. Preserve the pre-change Original exactly and keep three meaningfully distinct alternatives plus the existing vite-opencode-picker:design-change listener and session filtering. Do not finalize an approach or remove the experiment controls. The currently previewed approach is ${l}. Apply the feedback to the relevant alternatives, keeping all four options usable and switchable.\n\nFollow-up feedback: ${i}\n\nMinimize time to completion: implement first, then run necessary time-consuming verification once at the end.` : `Refine your existing implementation for this UI picker request based on the follow-up feedback below. Modify only the scoped work from this session and preserve unrelated or concurrent changes.\n\nFollow-up feedback: ${i}\n\nMinimize time to completion: implement first, then run necessary time-consuming verification once at the end.`
++											text: c === "designs" ? `Refine the existing three-approach UI experiment based on this follow-up feedback. Preserve the pre-change Original exactly and keep three meaningfully distinct alternatives plus the existing vite-mai-picker:design-change listener and session filtering. Do not finalize an approach or remove the experiment controls. The currently previewed approach is ${l}. Apply the feedback to the relevant alternatives, keeping all four options usable and switchable.\n\nFollow-up feedback: ${i}\n\nMinimize time to completion: implement first, then run necessary time-consuming verification once at the end.` : `Refine your existing implementation for this UI picker request based on the follow-up feedback below. Modify only the scoped work from this session and preserve unrelated or concurrent changes.\n\nFollow-up feedback: ${i}\n\nMinimize time to completion: implement first, then run necessary time-consuming verification once at the end.`
+ 										}), await m.session.wait({ sessionID: p });
+ 										let e = await m.session.get({ sessionID: p }), t = e.outcome === "succeeded" ? "completed" : e.outcome === "interrupted" ? "interrupted" : e.outcome === "failed" ? "failed" : "running";
+ 										d.set(p, {
+@@ -1122,7 +1123,7 @@
+ 							let t = u.searchParams.get("state");
+ 							if (t !== "completed" && t !== "reverted") throw Error("Only completed or reverted picker sessions can be toggled");
+ 							let i = await r.discover();
+-							if (i === void 0) throw Error("No running OpenCode V2 service could be discovered");
++							if (i === void 0) throw Error("No running mAI Code service could be discovered");
+ 							let a = n.make({
+ 								baseUrl: i.url,
+ 								headers: r.headers(i.auth === void 0 ? { url: i.url } : i)
+@@ -1183,7 +1184,7 @@
+ 							let S = x[1], C = s(a, S);
+ 							if (!C.startsWith(`${a}${c}`) || !i(C)) throw Error("The selected source file could not be resolved");
+ 							let w = await r.discover();
+-							if (w === void 0) throw Error("No running OpenCode V2 service could be discovered");
++							if (w === void 0) throw Error("No running mAI Code service could be discovered");
+ 							let T = n.make({
+ 								baseUrl: w.url,
+ 								headers: r.headers(w.auth === void 0 ? { url: w.url } : {
+@@ -1201,7 +1202,7 @@
+ 								skill: e.id,
+ 								resume: !1
+ 							});
+-							let O = "Minimize time to completion: make the focused change first and defer time-consuming verification such as full typechecks, builds, or broad test suites until the implementation is complete. Run the necessary final checks once at the end; use earlier targeted checks only when needed to unblock the implementation.", k = m === "designs" ? `The selected DOM element boundary is the authoritative target. Address the selected element or container as a whole; headings and other descendants listed below are context, not automatically the sole target. If feedback concerns copy in a container, consider all notable copy in that selected container rather than changing only its heading.\n\nPreserve the current implementation exactly as the original option, then address this exact UI feedback in three meaningfully distinct, narrowly scoped ways. Implement three alternatives that are each observably and materially different from the original and from one another; an unchanged or near-identical implementation never counts as an alternative. Match the kind of variation to the request: if the feedback is about copy, provide three genuinely different wording approaches without redesigning unrelated visuals; if it is about behavior, provide three distinct interactions; use visual alternatives only when the feedback is visual. Do not broaden the task beyond the comment. Do not add any switcher, Accept, Apply, or Finalize UI; the Vite plugin provides that UI. Default to original. Add a browser listener for vite-opencode-picker:design-change, ignore events whose detail.sessionID is not ${JSON.stringify(D.id)}, and switch the rendered implementation according to detail.design: original, design-1, design-2, or design-3. The original must reproduce the pre-change behavior and appearance exactly. Keep the listener, original, and all three alternatives until a follow-up message identifies the selected approach. Ensure the app remains usable while the plugin switches among variants.\n\n${O}\n\nFeedback: ${f}\nSelected element: ${v}\nSelected content overview: ${y}\nSource: ${u}\nSelected element metadata: ${b}` : `Implement this UI feedback for the selected DOM element. The selected DOM element boundary is the authoritative target: address the selected element or container as a whole. Headings and other descendants listed below are context, not automatically the sole target. If feedback concerns copy in a container, consider all notable copy in that selected container rather than changing only its heading.\n\n${O}\n\nFeedback: ${f}\nSelected element: ${v}\nSelected content overview: ${y}\nSource: ${u}\nSelected element metadata: ${b}`;
++							let O = "Minimize time to completion: make the focused change first and defer time-consuming verification such as full typechecks, builds, or broad test suites until the implementation is complete. Run the necessary final checks once at the end; use earlier targeted checks only when needed to unblock the implementation.", k = m === "designs" ? `The selected DOM element boundary is the authoritative target. Address the selected element or container as a whole; headings and other descendants listed below are context, not automatically the sole target. If feedback concerns copy in a container, consider all notable copy in that selected container rather than changing only its heading.\n\nPreserve the current implementation exactly as the original option, then address this exact UI feedback in three meaningfully distinct, narrowly scoped ways. Implement three alternatives that are each observably and materially different from the original and from one another; an unchanged or near-identical implementation never counts as an alternative. Match the kind of variation to the request: if the feedback is about copy, provide three genuinely different wording approaches without redesigning unrelated visuals; if it is about behavior, provide three distinct interactions; use visual alternatives only when the feedback is visual. Do not broaden the task beyond the comment. Do not add any switcher, Accept, Apply, or Finalize UI; the Vite plugin provides that UI. Default to original. Add a browser listener for vite-mai-picker:design-change, ignore events whose detail.sessionID is not ${JSON.stringify(D.id)}, and switch the rendered implementation according to detail.design: original, design-1, design-2, or design-3. The original must reproduce the pre-change behavior and appearance exactly. Keep the listener, original, and all three alternatives until a follow-up message identifies the selected approach. Ensure the app remains usable while the plugin switches among variants.\n\n${O}\n\nFeedback: ${f}\nSelected element: ${v}\nSelected content overview: ${y}\nSource: ${u}\nSelected element metadata: ${b}` : `Implement this UI feedback for the selected DOM element. The selected DOM element boundary is the authoritative target: address the selected element or container as a whole. Headings and other descendants listed below are context, not automatically the sole target. If feedback concerns copy in a container, consider all notable copy in that selected container rather than changing only its heading.\n\n${O}\n\nFeedback: ${f}\nSelected element: ${v}\nSelected content overview: ${y}\nSource: ${u}\nSelected element metadata: ${b}`;
+ 							d.set(D.id, {
+ 								id: D.id,
+ 								source: u,
+@@ -1250,4 +1251,4 @@
+ 	};
+ };
+ //#endregion
+-export { v as default, v as viteOpenCodePicker };
++export { v as default, v as viteMaiPicker };

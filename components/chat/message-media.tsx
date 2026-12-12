@@ -40,7 +40,7 @@ export function AgentAudioToolResult({
     <div className="flex w-[min(100%,480px)] flex-col gap-3 rounded-2xl border border-border/60 bg-card/90 p-4 shadow-sm backdrop-blur-xs">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="flex size-7 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+          <span className="flex size-7 items-center justify-center rounded-lg bg-muted text-foreground ring-1 ring-border/60">
             <MicIcon className="size-4" />
           </span>
           <span className="font-semibold text-[13px] text-foreground">
@@ -55,7 +55,7 @@ export function AgentAudioToolResult({
       </div>
 
       <audio
-        className="h-10 w-full rounded-lg outline-hidden"
+        className="h-10 w-full rounded-lg focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
         controls
         src={output.audio_url}
       >

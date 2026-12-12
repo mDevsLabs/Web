@@ -27,17 +27,3 @@ __reExport(incident_exports, require("./incident-timeline.cjs"), module.exports)
 __reExport(incident_exports, require("./incident-stats.cjs"), module.exports);
 __reExport(incident_exports, require("./incident-empty-state.cjs"), module.exports);
 __reExport(incident_exports, require("./incident-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./incident-overview.cjs"),
-  ...require("./incident-card.cjs"),
-  ...require("./incident-list.cjs"),
-  ...require("./incident-table.cjs"),
-  ...require("./incident-form.cjs"),
-  ...require("./incident-filters.cjs"),
-  ...require("./incident-timeline.cjs"),
-  ...require("./incident-stats.cjs"),
-  ...require("./incident-empty-state.cjs"),
-  ...require("./incident-settings.cjs")
-});

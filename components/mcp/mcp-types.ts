@@ -6,7 +6,10 @@ import {
 } from "@mdevs/icons";
 import type React from "react";
 import type { McpLogDto, McpServerDto } from "@/lib/mcp/dto";
-import type { McpTemplateCredential } from "@/lib/mcp-templates/types";
+import type {
+  McpTemplateCredential,
+  McpTemplateTransport,
+} from "@/lib/mcp-templates/types";
 
 // Catalogue MCP servi par /api/mcp/templates : il provient du catalogue statique
 // (lib/mcp-templates), source de vérité unique.
@@ -26,7 +29,7 @@ export type McpTemplateRow = {
   readOnly: boolean;
   requireApproval: string;
   tags: string[];
-  transport: string;
+  transport: McpTemplateTransport;
   url: string;
 };
 

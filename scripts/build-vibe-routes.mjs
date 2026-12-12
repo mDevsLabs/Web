@@ -130,8 +130,11 @@ const ROUTES = [
  * salirait `pnpm check`.
  */
 const MODELE = (adaptateur, titre, cle) => {
+  const bandeau =
+    "// Fichier généré automatiquement par scripts/build-vibe-routes.mjs — ne pas éditer manuellement.";
   if (!cle) {
-    return `/**
+    return `${bandeau}
+/**
  * Route /vibe — ${titre}.
  *
  * Page mince à dessein : la donnée, le thème et la session sont fournis par le
@@ -149,7 +152,8 @@ export default function Page() {
 }
 `;
   }
-  return `/**
+  return `${bandeau}
+/**
  * Route /vibe — ${titre}.
  *
  * Page mince à dessein : elle appelle le lecteur serveur de sa clé

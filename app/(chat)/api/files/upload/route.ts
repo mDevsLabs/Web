@@ -4,8 +4,12 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { auth } from "@/app/(auth)/auth";
+import { readBoundedMultipart } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
-import { syncUploadedImageToLibrary } from "@/lib/files/library-sync";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
+import { reserveCloudUploadQuota } from "@/lib/db/queries/storage";
+import { decideCloudUpload } from "@/lib/storage/cloud-upload-policy";
+import { extensionForMimeType } from "@/lib/vibe/server/api/backend/upload-policy";
 
 const ALLOWED_UPLOAD_TYPES = [
   "image/jpeg",
@@ -20,6 +24,8 @@ const ALLOWED_UPLOAD_TYPES = [
 ];
 
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 Mo / fichier (limite par message imposée côté client)
+// Frontières et en-têtes du multipart, au-dessus de la taille utile du fichier.
+const MULTIPART_OVERHEAD_BYTES = 1024 * 1024;
 
 // Types exécutables par le navigateur — refusés même s'ils passent le filtre text/*|image/*
 const BLOCKED_UPLOAD_TYPES = ["text/html", "text/javascript", "image/svg+xml"];
@@ -55,7 +61,7 @@ const FileSchema = z.object({
 
 // Étapes du téléversement blob, pour nommer la cause exacte d'un échec dans les
 // logs et dans le message rendu — jamais le contenu du fichier.
-type UploadStep = "presignature" | "signature" | "écriture";
+type UploadStep = "presignature" | "signature" | "écriture" | "enregistrement";
 
 /**
  * Vrai si AUCUNE credentiale de stockage n'est présente. `@vercel/blob` accepte
@@ -83,6 +89,16 @@ export async function POST(request: Request) {
     return errorResponse("auth_required");
   }
 
+  // Quota et cadence sont contrôlés AVANT toute lecture du corps.
+  const limited = await enforceApiRateLimit({
+    action: "file_upload",
+    request,
+    userId: session.user.id,
+  });
+  if (limited) {
+    return limited;
+  }
+
   if (request.body === null) {
     return errorResponse("invalid_request", {
       message: "Le corps de la requête est vide.",
@@ -90,7 +106,24 @@ export async function POST(request: Request) {
   }
 
   try {
-    const formData = await request.formData();
+    const lecture = await readBoundedMultipart(
+      request,
+      MAX_FILE_SIZE + MULTIPART_OVERHEAD_BYTES
+    );
+    if (!lecture.ok) {
+      return errorResponse(
+        lecture.reason === "too_large"
+          ? "payload_too_large"
+          : "invalid_request",
+        {
+          message:
+            lecture.reason === "too_large"
+              ? "Fichier trop volumineux."
+              : "Corps multipart invalide.",
+        }
+      );
+    }
+    const formData = lecture.formData;
     const file = formData.get("file") as Blob;
 
     if (!file) {
@@ -115,6 +148,24 @@ export async function POST(request: Request) {
       });
     }
 
+    // F-30 : `file.type` est DÉCLARÉ par le client, donc falsifiable — un HTML
+    // renommé `.png` avec `Content-Type: image/png` passait le filtre de MIME.
+    // Les octets réels font foi : signature binaire des images, refus des
+    // formats actifs, et repli par extension uniquement pour le texte/l'office
+    // inactif. Une incohérence déclaré/réel est un refus (415).
+    const fileBuffer = await file.arrayBuffer();
+    const filename = (formData.get("file") as File).name;
+    const decision = decideCloudUpload({
+      bytes: new Uint8Array(fileBuffer),
+      declaredType: file.type,
+      filename,
+    });
+    if (!decision.ok) {
+      return errorResponse("unsupported_media_type", {
+        message: decision.error,
+      });
+    }
+
     // Stockage absent de l'instance : refus explicite AVANT l'envoi, plutôt
     // qu'un 500 opaque venu du SDK blob. L'échec reste récupérable : le client
     // doit afficher ce message, pas retirer le fichier en silence.
@@ -129,18 +180,39 @@ export async function POST(request: Request) {
       });
     }
 
-    const filename = (formData.get("file") as File).name;
-    const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, "_");
     // Namespace par utilisateur + suffixe unique : deux utilisateurs ne peuvent
-    // pas s'écraser mutuellement les fichiers sur le blob privé.
-    const blobKey = `uploads/${session.user.id}/${nanoid()}-${safeName}`;
-    const fileBuffer = await file.arrayBuffer();
+    // pas s'écraser mutuellement les fichiers sur le blob privé. L'extension
+    // vient EXCLUSIVEMENT du type binaire validé : conserver le nom fourni par
+    // le client laissait déposer `charge.js` ou `page.shtml`, servi tel quel
+    // depuis l'origine Blob.
+    const blobKey = `uploads/${session.user.id}/${nanoid()}.${extensionForMimeType(
+      decision.contentType
+    )}`;
+
+    // La réservation porte la condition de borne dans l'UPDATE : deux envois
+    // concurrents ne peuvent pas tous deux franchir le quota. Elle est libérée
+    // sur tout échec et persistée uniquement si l'objet est bien enregistré.
+    const reservation = await reserveCloudUploadQuota({
+      bytes: file.size,
+      userTier: session.user.tier,
+      userId: session.user.id,
+    });
+    if (!reservation.ok) {
+      return NextResponse.json(reservation.payload, {
+        status: reservation.payload.status,
+      });
+    }
 
     let uploadedUrl: string | null = null;
     let step: UploadStep = "écriture";
     try {
       const data = await put(blobKey, fileBuffer, {
         access: "private",
+        // Le type est forcé par le sniffing binaire, jamais déduit du nom ni du
+        // Content-Type déclaré par le client. `contentDisposition` n'est pas
+        // accepté par PutCommandOptions dans @vercel/blob 2.x : l'objet reste
+        // privé et son extension ne peut plus être active (voir `blobKey`).
+        contentType: decision.contentType,
       });
       uploadedUrl = data.url;
       const validUntil = Date.now() + 10 * 60 * 1000;
@@ -158,30 +230,31 @@ export async function POST(request: Request) {
         validUntil,
       });
 
-      // Toute image importée dans mAI est enregistrée en best-effort dans la
-      // Bibliothèque si le quota disponible le permet (sans jamais bloquer l'envoi).
-      const contentType = file.type || data.contentType || "";
-      const library = contentType.toLowerCase().startsWith("image/")
-        ? await syncUploadedImageToLibrary({
-            buffer: fileBuffer,
-            contentType,
-            filename,
-            size: file.size,
-          }).catch(() => ({
-            reason: "unavailable" as const,
-            saved: false as const,
-          }))
-        : undefined;
-
-      return NextResponse.json({
-        ...data,
-        ...(library ? { library } : {}),
-        url: presignedUrl,
+      // La pièce jointe est désormais imputée au compte et rattachée à une
+      // ligne `cloud_files` : elle est visible et supprimable via la
+      // Bibliothèque. La réservation ne doit PAS être libérée ici.
+      step = "enregistrement";
+      // Le type retenu est celui que la politique d'octets a validé, jamais
+      // celui que le client a déclaré (F-30).
+      const contentType = decision.contentType || data.contentType || "";
+      const committed = await reservation.commit({
+        filename: blobKey.split("/").pop() || "file",
+        mimeType: contentType,
+        originalName: filename,
+        r2Key: `blob:${data.pathname}`,
+        sizeBytes: file.size,
+        url: data.url,
       });
+      if (!committed) {
+        throw new Error("Enregistrement de la pièce jointe impossible");
+      }
+
+      return NextResponse.json({ ...data, url: presignedUrl });
     } catch (error) {
       if (uploadedUrl) {
         await del(uploadedUrl).catch(() => {});
       }
+      await reservation.release();
       // Erreur du stockage (credential, accès, indisponibilité) : échec
       // explicite et récupérable, jamais un 500 opaque ni un succès. La trace
       // nomme l'étape et le type du fichier, sans son contenu.

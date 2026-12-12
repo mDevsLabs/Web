@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -28,8 +27,4 @@ var import_react = require("react");
 var import_utils = require("../internal/utils.cjs");
 const Textarea = (0, import_react.forwardRef)(function Textarea2({ className, rows = 4, ...props }, ref) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", { ...props, rows, ref, className: (0, import_utils.cx)("md-input md-textarea", className) });
-});
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Textarea
 });

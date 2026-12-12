@@ -4,6 +4,8 @@
  * Toute modification des limites doit se faire ici uniquement.
  */
 
+import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
+
 // Limites de tokens hebdomadaires (Input + Output) — utilisées pour weekly_usage
 export const TIER_TOKEN_LIMITS: Record<string, number> = {
   Free: 10_000_000,
@@ -137,7 +139,8 @@ export function formatStorageBytes(bytes: number): string {
 
 /**
  * Calcule l'augmentation temporaire de quota active pour un utilisateur et un type de service.
- * Prend en compte les boosts globaux ('all') et les boosts ciblés par id / email / username.
+ * Seul l'ID canonique (et la cible globale `'all'`) est accepté par défaut ;
+ * les variantes héritées ne sont admises qu'avec `CHAT_OWNER_LEGACY_MATCH=true`.
  */
 export async function getUserQuotaBoost(
   sql: any,
@@ -146,21 +149,30 @@ export async function getUserQuotaBoost(
 ): Promise<number> {
   if (!sql || !userId) return 0;
   try {
+    const ownerIds = new Set<string>([String(userId)]);
+    if (legacyIdentityMatchEnabled()) {
+      const identities = await sql`
+        SELECT id::text AS id, email, username
+        FROM users
+        WHERE id::text = ${userId}::text
+           OR (email IS NOT NULL AND LOWER(email) = LOWER(${userId}::text))
+           OR (username IS NOT NULL AND LOWER(username) = LOWER(${userId}::text))
+        ORDER BY (id::text = ${userId}::text) DESC, id
+        LIMIT 1
+      `;
+      const identity = identities[0];
+      if (identity) {
+        for (const value of [identity.id, identity.email, identity.username]) {
+          if (value) ownerIds.add(String(value));
+        }
+      }
+    }
     const rows = await sql`
       SELECT COALESCE(SUM(boost_amount), 0) as total_boost
       FROM user_quota_boosts
       WHERE (
         user_id = 'all'
-        OR user_id = ${userId}::text
-        OR user_id IN (
-          SELECT id::text FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text
-        )
-        OR user_id IN (
-          SELECT email FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text
-        )
-        OR user_id IN (
-          SELECT username FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text
-        )
+        OR user_id = ANY(${[...ownerIds]}::text[])
       )
         AND quota_type = ${quotaType}
         AND is_active = TRUE

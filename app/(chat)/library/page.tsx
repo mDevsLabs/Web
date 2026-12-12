@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
+import { AsyncState } from "@/components/common/async-state";
 import {
   BulkActionsBar,
   CATEGORY_ICONS,
@@ -51,6 +52,7 @@ export default function LibraryPage() {
   const [files, setFiles] = useState<CloudFile[]>([]);
   const [storage, setStorage] = useState<StorageUsage | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Le modèle actuel (cookie chat-model) accepte-t-il les fichiers ?
@@ -191,6 +193,8 @@ export default function LibraryPage() {
 
   // Charger les données de la bibliothèque
   const fetchLibraryData = useCallback(async () => {
+    setIsLoading(true);
+    setLoadError(null);
     try {
       const res = await fetch("/api/library");
       if (!res.ok) {
@@ -201,7 +205,9 @@ export default function LibraryPage() {
       setStorage(data.storage || null);
     } catch (err) {
       console.error(err);
-      toast.error("Erreur lors de la récupération de votre bibliothèque.");
+      const message = "Erreur lors de la récupération de votre bibliothèque.";
+      setLoadError(message);
+      toast.error(message);
     } finally {
       setIsLoading(false);
     }
@@ -725,39 +731,117 @@ export default function LibraryPage() {
 
       {/* Contenu principal */}
       <div className="mt-4">
-        {isLoading ? (
-          <div className="flex flex-col items-center justify-center gap-3 py-16 text-muted-foreground">
-            <Loader2Icon className="size-6 animate-spin text-primary" />
-            <span className="text-sm">Chargement de votre bibliothèque…</span>
-          </div>
-        ) : activeTab === "dossiers" && folderFilter ? (
-          <div>
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <button
-                  className="flex cursor-pointer items-center gap-1.5 rounded-full border border-border/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                  onClick={() => setFolderFilter(null)}
-                  type="button"
-                >
-                  <ArrowLeftIcon className="size-3.5" />
-                  Tous les dossiers
-                </button>
-                <h2 className="text-base font-semibold text-foreground">
-                  {CATEGORY_LABELS[folderFilter]}
-                </h2>
-                <span className="text-xs text-muted-foreground">
-                  {activeFolder?.count} fichier(s) ·{" "}
-                  {formatBytes(activeFolder?.bytes ?? 0)}
-                </span>
+        <AsyncState
+          error={loadError && files.length === 0 ? loadError : undefined}
+          errorMessage={
+            loadError ??
+            "Impossible de récupérer les fichiers de votre bibliothèque."
+          }
+          errorTitle="Bibliothèque indisponible"
+          isEmpty={false}
+          isLoading={isLoading && files.length === 0}
+          loadingLabel="Chargement de votre bibliothèque…"
+          onRetry={() => void fetchLibraryData()}
+        >
+          {activeTab === "dossiers" && folderFilter ? (
+            <div>
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <button
+                    className="flex cursor-pointer items-center gap-1.5 rounded-full border border-border/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    onClick={() => setFolderFilter(null)}
+                    type="button"
+                  >
+                    <ArrowLeftIcon className="size-3.5" />
+                    Tous les dossiers
+                  </button>
+                  <h2 className="text-base font-semibold text-foreground">
+                    {CATEGORY_LABELS[folderFilter]}
+                  </h2>
+                  <span className="text-xs text-muted-foreground">
+                    {activeFolder?.count} fichier(s) ·{" "}
+                    {formatBytes(activeFolder?.bytes ?? 0)}
+                  </span>
+                </div>
               </div>
+              <FilesArea
+                currentModelSupportsFiles={currentModelSupportsFiles}
+                emptyMessage={
+                  searchQuery
+                    ? "Aucun fichier de ce dossier ne correspond à la recherche."
+                    : "Ce dossier est vide pour l'instant."
+                }
+                files={filteredAndSortedFiles}
+                onAskAI={handleAskAIWithFile}
+                onCopyLink={copyFileLink}
+                onDelete={setFileToDelete}
+                onOpenPreview={setPreviewFile}
+                onRename={openRenameModal}
+                onSelect={toggleSelectFile}
+                onTogglePin={togglePin}
+                pinnedIds={pinnedIds}
+                selectedIds={selectedIds}
+                viewMode={viewMode}
+              />
             </div>
+          ) : activeTab === "dossiers" ? (
+            folders.size === 0 || visibleFolders.length === 0 ? (
+              <EmptyState
+                hint="Importez vos premiers documents pour voir apparaître des dossiers."
+                title="Aucun dossier pour l'instant"
+              />
+            ) : (
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                {visibleFolders.map((cat) => {
+                  const Icon = CATEGORY_ICONS[cat];
+                  const entry = folders.get(cat);
+                  return (
+                    <button
+                      className="surface-card group flex cursor-pointer items-center gap-3.5 bg-card/60 p-4 text-left shadow-none hover:shadow-sm"
+                      data-interactive="true"
+                      key={cat}
+                      onClick={() => setFolderFilter(cat)}
+                      type="button"
+                    >
+                      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-muted/60 ring-1 ring-border/50 text-foreground">
+                        <Icon className="size-5" />
+                      </span>
+                      <span className="flex min-w-0 flex-col">
+                        <span className="truncate text-sm font-medium text-foreground">
+                          {CATEGORY_LABELS[cat]}
+                        </span>
+                        <span className="text-[11px] text-muted-foreground">
+                          {entry?.count} fichier(s) ·{" "}
+                          {formatBytes(entry?.bytes ?? 0)}
+                        </span>
+                      </span>
+                      <ChevronDownIcon className="ml-auto size-4 -rotate-90 text-muted-foreground/50 transition-colors group-hover:text-foreground" />
+                    </button>
+                  );
+                })}
+              </div>
+            )
+          ) : filteredAndSortedFiles.length === 0 ? (
+            <EmptyState
+              hint={
+                searchQuery || hasAdvancedFilters
+                  ? "Essayez de modifier votre recherche ou vos filtres pour afficher vos documents."
+                  : "Importez vos premiers documents et médias pour les organiser et les utiliser dans vos discussions."
+              }
+              title={
+                searchQuery || hasAdvancedFilters
+                  ? "Aucun fichier correspondant aux critères sélectionnés"
+                  : activeTab === "favoris"
+                    ? "Aucun favori pour l'instant"
+                    : activeTab === "suggestions"
+                      ? "Aucune suggestion pour l'instant"
+                      : "Votre bibliothèque est vide"
+              }
+            />
+          ) : (
             <FilesArea
               currentModelSupportsFiles={currentModelSupportsFiles}
-              emptyMessage={
-                searchQuery
-                  ? "Aucun fichier de ce dossier ne correspond à la recherche."
-                  : "Ce dossier est vide pour l'instant."
-              }
+              emptyMessage=""
               files={filteredAndSortedFiles}
               onAskAI={handleAskAIWithFile}
               onCopyLink={copyFileLink}
@@ -770,77 +854,8 @@ export default function LibraryPage() {
               selectedIds={selectedIds}
               viewMode={viewMode}
             />
-          </div>
-        ) : activeTab === "dossiers" ? (
-          folders.size === 0 || visibleFolders.length === 0 ? (
-            <EmptyState
-              hint="Importez vos premiers documents pour voir apparaître des dossiers."
-              title="Aucun dossier pour l'instant"
-            />
-          ) : (
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-              {visibleFolders.map((cat) => {
-                const Icon = CATEGORY_ICONS[cat];
-                const entry = folders.get(cat);
-                return (
-                  <button
-                    className="group flex cursor-pointer items-center gap-3.5 rounded-2xl border border-border/60 bg-card/60 p-4 text-left transition-all hover:border-border hover:shadow-sm"
-                    key={cat}
-                    onClick={() => setFolderFilter(cat)}
-                    type="button"
-                  >
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-muted/60 ring-1 ring-border/50 text-foreground">
-                      <Icon className="size-5" />
-                    </span>
-                    <span className="flex min-w-0 flex-col">
-                      <span className="truncate text-sm font-medium text-foreground">
-                        {CATEGORY_LABELS[cat]}
-                      </span>
-                      <span className="text-[11px] text-muted-foreground">
-                        {entry?.count} fichier(s) ·{" "}
-                        {formatBytes(entry?.bytes ?? 0)}
-                      </span>
-                    </span>
-                    <ChevronDownIcon className="ml-auto size-4 -rotate-90 text-muted-foreground/50 transition-colors group-hover:text-foreground" />
-                  </button>
-                );
-              })}
-            </div>
-          )
-        ) : filteredAndSortedFiles.length === 0 ? (
-          <EmptyState
-            hint={
-              searchQuery || hasAdvancedFilters
-                ? "Essayez de modifier votre recherche ou vos filtres pour afficher vos documents."
-                : "Importez vos premiers documents et médias pour les organiser et les utiliser dans vos discussions."
-            }
-            title={
-              searchQuery || hasAdvancedFilters
-                ? "Aucun fichier correspondant aux critères sélectionnés"
-                : activeTab === "favoris"
-                  ? "Aucun favori pour l'instant"
-                  : activeTab === "suggestions"
-                    ? "Aucune suggestion pour l'instant"
-                    : "Votre bibliothèque est vide"
-            }
-          />
-        ) : (
-          <FilesArea
-            currentModelSupportsFiles={currentModelSupportsFiles}
-            emptyMessage=""
-            files={filteredAndSortedFiles}
-            onAskAI={handleAskAIWithFile}
-            onCopyLink={copyFileLink}
-            onDelete={setFileToDelete}
-            onOpenPreview={setPreviewFile}
-            onRename={openRenameModal}
-            onSelect={toggleSelectFile}
-            onTogglePin={togglePin}
-            pinnedIds={pinnedIds}
-            selectedIds={selectedIds}
-            viewMode={viewMode}
-          />
-        )}
+          )}
+        </AsyncState>
       </div>
 
       {/* Modale de Renommage */}

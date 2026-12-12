@@ -930,7 +930,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
                       onChange={(e) => handleCaptionChange(idx, e.target.value)}
                       placeholder={`Ajouter une légende…`}
                       maxLength={280}
-                      className="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-600"
+                      className="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-600"
                     />
                   </div>
                 ))}
@@ -959,7 +959,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
                   value={scheduledAt}
                   min={minScheduleTime}
                   onChange={(e) => setScheduledAt(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-black border border-zinc-800 text-sm text-white focus:outline-none focus:border-zinc-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-black border border-zinc-800 text-sm text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
                 />
               ) : (
                 <div className="flex items-center gap-2 text-xs text-zinc-400">
@@ -995,7 +995,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
                 onChange={(e) => setPollQuestion(e.target.value)}
                 placeholder="Question (optionnel, 120 car.)"
                 maxLength={120}
-                className="w-full px-3 py-2 rounded-xl bg-black border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
+                className="w-full px-3 py-2 rounded-xl bg-black border border-zinc-800 text-sm text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
               />
               {pollOptions.map((opt, i) => (
                 <div key={i} className="flex items-center gap-2">
@@ -1005,7 +1005,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
                     onChange={(e) => setPollOptions((prev) => prev.map((o, j) => (j === i ? e.target.value : o)))}
                     placeholder={`Option ${i + 1}`}
                     maxLength={80}
-                    className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
+                    className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black border border-zinc-800 text-sm text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
                   />
                   {pollOptions.length > 2 && (
                     <button
@@ -1032,7 +1032,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
                 <select
                   value={pollDuration}
                   onChange={(e) => setPollDuration(Number(e.target.value))}
-                  className="ml-auto px-2 py-1.5 rounded-xl bg-black border border-zinc-800 text-xs text-white focus:outline-none"
+                  className="ml-auto px-2 py-1.5 rounded-xl bg-black border border-zinc-800 text-xs text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60"
                   title="Durée du sondage"
                 >
                   <option value={1}>1 heure</option>
@@ -1083,7 +1083,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
                     value={collabQuery}
                     onChange={(e) => setCollabQuery(e.target.value)}
                     placeholder="Rechercher un utilisateur…"
-                    className="w-full px-3 py-2 rounded-xl bg-black border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
+                    className="w-full px-3 py-2 rounded-xl bg-black border border-zinc-800 text-sm text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
                   />
                   {collabSearching && <p className="text-[11px] text-zinc-500">Recherche…</p>}
                   {collabResults.map((u) => (

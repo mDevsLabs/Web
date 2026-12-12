@@ -27,17 +27,3 @@ __reExport(travel_itinerary_exports, require("./travel-itinerary-timeline.cjs"),
 __reExport(travel_itinerary_exports, require("./travel-itinerary-stats.cjs"), module.exports);
 __reExport(travel_itinerary_exports, require("./travel-itinerary-empty-state.cjs"), module.exports);
 __reExport(travel_itinerary_exports, require("./travel-itinerary-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./travel-itinerary-overview.cjs"),
-  ...require("./travel-itinerary-card.cjs"),
-  ...require("./travel-itinerary-list.cjs"),
-  ...require("./travel-itinerary-table.cjs"),
-  ...require("./travel-itinerary-form.cjs"),
-  ...require("./travel-itinerary-filters.cjs"),
-  ...require("./travel-itinerary-timeline.cjs"),
-  ...require("./travel-itinerary-stats.cjs"),
-  ...require("./travel-itinerary-empty-state.cjs"),
-  ...require("./travel-itinerary-settings.cjs")
-});

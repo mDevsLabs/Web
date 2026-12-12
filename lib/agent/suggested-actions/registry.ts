@@ -299,6 +299,7 @@ export async function executeSuggestedAction(params: {
     }
     const document_ = await getDocumentById({
       id: context.latestDocumentId,
+      userId: params.userId,
     }).catch(() => null);
     if (!document_ || document_.userId !== params.userId) {
       return { ok: false, reason: "not_found" };

@@ -13,6 +13,10 @@ export type ApiErrorCode =
   | "bot_detected"
   | "not_found"
   | "conflict"
+  // Contrat d'activation d'un plugin OAuth : le plugin existe, mais aucun
+  // jeton n'est stocké. Le code reste en majuscules parce que c'est celui que
+  // l'interface et les tests nomment explicitement.
+  | "OAUTH_CONNECTION_REQUIRED"
   | "payload_too_large"
   | "unsupported_media_type"
   | "quota_exceeded"
@@ -33,6 +37,7 @@ export const API_ERROR_CODES = [
   "bot_detected",
   "not_found",
   "conflict",
+  "OAUTH_CONNECTION_REQUIRED",
   "payload_too_large",
   "unsupported_media_type",
   "quota_exceeded",
@@ -48,6 +53,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   auth_required: 401,
   bot_detected: 403,
   conflict: 409,
+  OAUTH_CONNECTION_REQUIRED: 409,
   database_error: 500,
   internal_error: 500,
   invalid_credentials: 401,
@@ -107,6 +113,7 @@ export const API_TO_LEGACY: Record<ApiErrorCode, ErrorCode> = {
   invalid_request: "bad_request:api",
   mcp_required: "bad_request:api",
   model_access_denied: "forbidden:api",
+  OAUTH_CONNECTION_REQUIRED: "bad_request:api",
   not_found: "not_found:chat",
   payload_too_large: "bad_request:api",
   plan_required: "forbidden:api",

@@ -14,24 +14,13 @@ var __copyProps = (to, from, except, desc) => {
 };
 var __reExport = (target, mod, secondTarget) => (__copyProps(target, mod, "default"), secondTarget && __copyProps(secondTarget, mod, "default"));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-var index_exports = {};
-module.exports = __toCommonJS(index_exports);
-__reExport(index_exports, require("./github.js"), module.exports);
-__reExport(index_exports, require("./twitter.js"), module.exports);
-__reExport(index_exports, require("./facebook.js"), module.exports);
-__reExport(index_exports, require("./instagram.js"), module.exports);
-__reExport(index_exports, require("./linkedin.js"), module.exports);
-__reExport(index_exports, require("./youtube.js"), module.exports);
-__reExport(index_exports, require("./chrome.js"), module.exports);
-__reExport(index_exports, require("./gitlab.js"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./github.js"),
-  ...require("./twitter.js"),
-  ...require("./facebook.js"),
-  ...require("./instagram.js"),
-  ...require("./linkedin.js"),
-  ...require("./youtube.js"),
-  ...require("./chrome.js"),
-  ...require("./gitlab.js")
-});
+var brands_exports = {};
+module.exports = __toCommonJS(brands_exports);
+__reExport(brands_exports, require("./github.cjs"), module.exports);
+__reExport(brands_exports, require("./twitter.cjs"), module.exports);
+__reExport(brands_exports, require("./facebook.cjs"), module.exports);
+__reExport(brands_exports, require("./instagram.cjs"), module.exports);
+__reExport(brands_exports, require("./linkedin.cjs"), module.exports);
+__reExport(brands_exports, require("./youtube.cjs"), module.exports);
+__reExport(brands_exports, require("./chrome.cjs"), module.exports);
+__reExport(brands_exports, require("./gitlab.cjs"), module.exports);

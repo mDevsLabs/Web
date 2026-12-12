@@ -42,19 +42,17 @@ describe("Fiches de détail MCP — contrat", () => {
     expect(["free", "plus", "pro", "max"]).toContain(notion!.minTier);
   });
 
-  it("la fiche Sentry est explicite : OAuth requis, installation refusée, pas de faux champ", () => {
-    const sentry = getMcpTemplate("sentry");
-    expect(sentry).toBeDefined();
-    // Le point d'accès officiel n'accepte pas de token personnel : le
-    // manifeste l'assume (requires_oauth_flow) au lieu d'afficher un champ
-    // de token voué à l'échec.
-    expect(sentry!.activation).toBe("requires_oauth_flow");
-    expect(sentry!.authType).toBe("oauth2");
-    // Aucun faux champ de token : l'utilisateur n'est jamais invité à saisir
-    // une valeur que le serveur rejetterait.
-    expect(sentry!.credentials).toHaveLength(0);
-    // L'état est expliqué sur la fiche (instructions server-side).
-    expect(sentry!.setupInstructions.join(" ")).toContain("OAuth");
+  it("les fiches OAuth Linear et Sentry exposent le flux OAuth interactif sans faux champ de token", () => {
+    for (const templateId of ["linear", "sentry"] as const) {
+      const template = getMcpTemplate(templateId);
+      expect(template).toBeDefined();
+      expect(template!.activation).toBe("ready");
+      expect(template!.authType).toBe("oauth2");
+      // Aucun faux champ de token ni CLIENT_ID manuel à saisir :
+      // la connexion passe par le flux OAuth 2.0 + PKCE dédié.
+      expect(template!.credentials).toHaveLength(0);
+      expect(template!.setupInstructions.join(" ")).toContain("OAuth");
+    }
   });
 
   it("un identifiant inconnu ne résout rien (page 404 dédiée, pas de redirection muette)", () => {

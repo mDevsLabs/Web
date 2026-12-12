@@ -25,6 +25,8 @@ export const MAI_SEARCH_SOURCE_KEYS = [
   "videos",
   "web",
   "wikipedia",
+  "github",
+  "arxiv",
 ] as const;
 
 export type MaiSearchSourceKey = (typeof MAI_SEARCH_SOURCE_KEYS)[number];
@@ -59,6 +61,8 @@ export function normalizeMaiSearchSources(
 
 /** Libellés affichés dans les paramètres. */
 export const MAI_SEARCH_SOURCE_LABELS: Record<MaiSearchSourceKey, string> = {
+  arxiv: "Sciences",
+  github: "GitHub",
   images: "Images",
   news: "Actualités",
   videos: "Vidéos",
@@ -78,6 +82,10 @@ export const MAI_SEARCH_SOURCE_DESCRIPTIONS: Record<
   MaiSearchSourceKey,
   string
 > = {
+  arxiv:
+    "Prépublications scientifiques d'arXiv (informatique, mathématiques, physique, biologie quantitative), présentées sous l'onglet Sciences.",
+  github:
+    "Dépôts, issues et pull requests publics de GitHub, sans jeton et sans accès aux dépôts privés.",
   images: "Illustrations et photographies trouvées sur le Web.",
   news: "Actualités récentes, croisées entre You.com, Google News et GDELT.",
   videos: "Vidéos publiées sur les principales plateformes.",

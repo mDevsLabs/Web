@@ -2,12 +2,14 @@ import { type NextRequest, NextResponse } from "next/server";
 import { API_ERROR_STATUS } from "./lib/api/error-codes";
 import { DEFAULT_MESSAGES_FR } from "./lib/api/error-messages";
 import { isLiveSessionToken } from "./lib/auth/token-liveness";
+import { isSignedSessionToken } from "./lib/auth/token-signature";
+import { estChatPublic } from "./lib/chat/public-share-policy";
 import {
   MAI_MAINTENANCE_BYPASS_COOKIE,
-  MAI_SESSION_COOKIE,
+  MAI_SESSION_COOKIE_NAMES,
 } from "./lib/constants";
 import {
-  isAllowedDevPreviewHost,
+  isAllowedDevPreviewRequest,
   isDevPreviewEnabled,
 } from "./lib/dev/preview";
 import { isMaintenanceBypassValid } from "./lib/maintenance/maintenance-bypass";
@@ -18,14 +20,57 @@ import {
   MESSAGE_MAINTENANCE_API,
 } from "./lib/maintenance/maintenance-policy";
 import { getMaintenanceState } from "./lib/maintenance/maintenance-service";
-import { estRouteApiAutonome } from "./lib/security/proxy-policy";
+import { estPagePublique } from "./lib/pages/public-policy";
+import {
+  buildContentSecurityPolicy,
+  generateCspNonce,
+} from "./lib/security/csp";
+import {
+  estCheminStatiquePublic,
+  estRouteApiAutonome,
+} from "./lib/security/proxy-policy";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-  if (pathname.startsWith("/ping")) {
-    return new Response("pong", { status: 200 });
+  // CSP construite par requête : le nonce est unique, et Next.js l'applique
+  // automatiquement à ses scripts dès qu'il le lit dans l'en-tête CSP de la
+  // requête. C'est ce qui permet de retirer `'unsafe-inline'` de `script-src`.
+  const nonce = generateCspNonce();
+  const csp = buildContentSecurityPolicy({ nonce });
+  const cspHeaderKey =
+    process.env.CSP_REPORT_ONLY === "1"
+      ? "Content-Security-Policy-Report-Only"
+      : "Content-Security-Policy";
+
+  // Toute réponse du proxy porte la politique. Les documents rendus y gagnent
+  // aussi le nonce côté REQUÊTE : c'est ce que Next.js lit pour estampiller
+  // ses scripts inline.
+  const continueWithCsp = () => {
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("Content-Security-Policy", csp);
+    requestHeaders.set("x-nonce", nonce);
+    const response = NextResponse.next({
+      request: { headers: requestHeaders },
+    });
+    response.headers.set(cspHeaderKey, csp);
+    return response;
+  };
+
+  const withCsp = <T extends Response>(response: T): T => {
+    response.headers.set(cspHeaderKey, csp);
+    return response;
+  };
+
+  // Correspondance EXACTE (ou slash final) : `startsWith("/ping")` exemptait
+  // aussi `/ping-pong-admin` et toute route future dont le nom commence par
+  // « ping ». Le middleware ne doit jamais s'ouvrir par préfixe approximatif.
+  const estSousChemin = (path: string, prefix: string) =>
+    path === prefix || path.startsWith(`${prefix}/`);
+
+  if (pathname === "/ping" || pathname === "/ping/") {
+    return withCsp(new Response("pong", { status: 200 }));
   }
 
   // Exemptions avant toute lecture de maintenance (NEON) :
@@ -33,7 +78,7 @@ export async function proxy(request: NextRequest) {
   // et assets statiques visuels. Ainsi un appel anonyme ou un cron refusé
   // ne réveille jamais Postgres avant que la route ne vérifie son secret.
   if (estExempteLectureMaintenance(pathname, base)) {
-    return NextResponse.next();
+    return continueWithCsp();
   }
 
   // Robot déjà classifié par BotID en bordure Vercel : refus immédiat sans
@@ -42,13 +87,15 @@ export async function proxy(request: NextRequest) {
     process.env.VERCEL === "1" &&
     request.headers.get("x-is-human") === "false"
   ) {
-    return NextResponse.json(
-      {
-        code: "access_denied",
-        message: DEFAULT_MESSAGES_FR.access_denied,
-        status: API_ERROR_STATUS.access_denied,
-      },
-      { status: API_ERROR_STATUS.access_denied }
+    return withCsp(
+      NextResponse.json(
+        {
+          code: "access_denied",
+          message: DEFAULT_MESSAGES_FR.access_denied,
+          status: API_ERROR_STATUS.access_denied,
+        },
+        { status: API_ERROR_STATUS.access_denied }
+      )
     );
   }
 
@@ -78,34 +125,38 @@ export async function proxy(request: NextRequest) {
             (new Date(activeMaintenance.endAt).getTime() - Date.now()) / 1000
           )
         );
-        return NextResponse.json(
-          {
-            code: "service_unavailable",
-            maintenance: {
-              description: activeMaintenance.description,
-              endAt: activeMaintenance.endAt,
-              name: activeMaintenance.name,
-              startAt: activeMaintenance.startAt,
+        return withCsp(
+          NextResponse.json(
+            {
+              code: "service_unavailable",
+              maintenance: {
+                description: activeMaintenance.description,
+                endAt: activeMaintenance.endAt,
+                name: activeMaintenance.name,
+                startAt: activeMaintenance.startAt,
+              },
+              message: MESSAGE_MAINTENANCE_API,
+              status: 503,
             },
-            message: MESSAGE_MAINTENANCE_API,
-            status: 503,
-          },
-          {
-            headers: {
-              "Retry-After": String(retryAfterSeconds),
-            },
-            status: 503,
-          }
+            {
+              headers: {
+                "Retry-After": String(retryAfterSeconds),
+              },
+              status: 503,
+            }
+          )
         );
       }
 
       // Toute tentative de navigation vers n'importe quelle URL est redirigée vers /maintenance
-      return NextResponse.redirect(new URL(`${base}/maintenance`, request.url));
+      return withCsp(
+        NextResponse.redirect(new URL(`${base}/maintenance`, request.url))
+      );
     }
   } else if (isMaintenancePage) {
     // Si aucune maintenance n'est en cours et que l'utilisateur tente d'aller sur /maintenance,
     // on le redirige vers l'accueil.
-    return NextResponse.redirect(new URL(`${base}/`, request.url));
+    return withCsp(NextResponse.redirect(new URL(`${base}/`, request.url)));
   }
 
   // La page de maintenance est exemptée du blocage ci-dessus : une fois atteinte
@@ -114,11 +165,17 @@ export async function proxy(request: NextRequest) {
   // /site?connexion=1 (non exempté), qui le renvoie aussitôt vers /maintenance —
   // une boucle de redirections (« vous a redirigé à de trop nombreuses reprises »).
   if (isMaintenancePage) {
-    return NextResponse.next();
+    return continueWithCsp();
   }
 
   if (pathname === "/changelog") {
-    return NextResponse.next();
+    return continueWithCsp();
+  }
+
+  // Page partagée ou conversation publique : lisible sans session uniquement
+  // sur `/p/<jeton>` ou `/c/<jeton>`. Toute autre variante retombe dans l'auth.
+  if (estPagePublique(pathname, base) || estChatPublic(pathname, base)) {
+    return continueWithCsp();
   }
 
   // Le site officiel et portail vitrine (/site) est public par défaut.
@@ -127,15 +184,18 @@ export async function proxy(request: NextRequest) {
     pathname === "/site" ||
     (pathname.startsWith("/site/") && !pathname.startsWith("/site/account"))
   ) {
-    return NextResponse.next();
+    return continueWithCsp();
   }
 
   // Rapports de violation CSP. La route est publique par nature — un rapport
   // arrive souvent après une redirection ou une expiration de session, et il ne
   // contient aucune donnée de l'utilisateur. La lui refuser produirait des
   // rapports muets, donc un mode d'observation qui n'observe rien.
-  if (pathname.startsWith("/api/security/csp-report")) {
-    return NextResponse.next();
+  if (
+    pathname === "/api/security/csp-report" ||
+    pathname === "/api/security/csp-report/"
+  ) {
+    return continueWithCsp();
   }
 
   // Routes API autonomes : elles portent leur propre mécanisme d'authentification
@@ -144,96 +204,94 @@ export async function proxy(request: NextRequest) {
   // Elles ne requièrent pas de cookie de session navigateur. La liste et la
   // normalisation du basePath vivent dans lib/security/proxy-policy.ts, module pur
   // dont la frontière d'authentification est testable sans runtime Next.
+  // `/api/site/v1/devices` est explicitement exclu de l'exemption : ce relais
+  // ne sert que la session du porteur, le cookie y est donc requis dès ici.
   if (estRouteApiAutonome(pathname, process.env.NEXT_PUBLIC_BASE_PATH ?? "")) {
-    return NextResponse.next();
+    return continueWithCsp();
   }
 
   // Routes publiques autorisées
+  // Exact ou sous-chemin réel : `/login` et `/login/verify` oui,
+  // `/login-admin` non.
   const isAuthRoute =
-    pathname.startsWith("/login") || pathname.startsWith("/register");
-  // Bypass strictement limité aux assets statiques réels.
-  // (La garde `!pathname.startsWith("/api/")` empêche tout contournement d'API
-  // via une extension d'image fictive).
-  const isStaticAsset =
-    !pathname.startsWith("/api/") &&
-    /\.(?:png|jpg|jpeg|gif|webp|svg|ico|mp3|mp4|webm|woff2?|ttf|eot)$/i.test(
-      pathname
-    );
+    estSousChemin(pathname, "/login") || estSousChemin(pathname, "/register");
 
+  // Bypass limité aux assets réellement statiques, identifiés par leur
+  // RÉPERTOIRE de publication — jamais par l'extension du chemin. L'ancienne
+  // règle exemptait tout chemin hors `/api/` finissant par `.png` : une route
+  // dynamique comme `/chat/mon-id.png` traversait le proxy sans session. Les
+  // artefacts Blackline restent exemptés : ce sont des fichiers servis avec un
+  // cache long, qu'une expiration de cookie rendrait inutilisables.
   const isStaticRoute =
-    isStaticAsset ||
-    pathname.startsWith("/_next") ||
-    pathname.startsWith("/api/auth") ||
-    // Artefacts du jeu Blackline : le bundle et ses chunks. Ce sont des
-    // fichiers STATIQUES, servis avec un cache long : les faire passer par
-    // la vérification de session les rendrait dépendants de l'expiration du
-    // cookie — un jeu déjà téléchargé deviendrait inutilisable.
-    pathname.startsWith("/blackline/assets/") ||
-    pathname.startsWith("/blackline/fonts/") ||
-    pathname === "/api/app-version" ||
-    pathname === "/favicon.ico" ||
-    pathname === "/favicon.png" ||
-    pathname === "/logo.png" ||
-    pathname.startsWith("/images/") ||
-    pathname.startsWith("/icons/") ||
-    pathname.startsWith("/demo-assets/") ||
-    pathname === "/sitemap.xml" ||
-    pathname === "/robots.txt";
+    estCheminStatiquePublic(pathname) || pathname === "/api/app-version";
 
   if (isStaticRoute) {
-    return NextResponse.next();
+    return continueWithCsp();
   }
 
-  const rawToken = request.cookies.get(MAI_SESSION_COOKIE)?.value;
+  const rawToken = MAI_SESSION_COOKIE_NAMES.map(
+    (name) => request.cookies.get(name)?.value
+  ).find((value) => Boolean(value));
   // La PRÉSENCE du cookie ne suffit pas : un jeton expiré n'est pas une
   // session. Le traiter comme absent rend /login accessible et fait répondre
   // 401 les API, au lieu de laisser entrer dans une application où plus rien
   // ne fonctionne et d'où l'on ne peut pas sortir.
-  const token = isLiveSessionToken(rawToken) ? rawToken : null;
+  // Double contrôle : structure + expiration, PUIS signature HS256. Un jeton
+  // forgé avec un `exp` futur était accepté par le seul contrôle structurel.
+  const liveToken = isLiveSessionToken(rawToken) ? rawToken : null;
+  const token =
+    liveToken && (await isSignedSessionToken(liveToken)) ? liveToken : null;
   const isApiRoute = pathname.startsWith("/api/");
 
   // 1. Utilisateur non authentifié tentant d'accéder à une route privée
   if (!token) {
     if (isAuthRoute) {
-      return NextResponse.next();
+      return continueWithCsp();
     }
-    // Mode Aperçu Dev local (localhost uniquement, jamais en prod/CI/tests) :
+    // Mode Aperçu Dev local (boucle locale stricte, jamais en prod/CI/tests/conteneur) :
     // laisse accéder à toutes les pages et API sans connexion pour tester les visuels.
     if (
       isDevPreviewEnabled() &&
-      isAllowedDevPreviewHost(request.nextUrl.hostname)
+      isAllowedDevPreviewRequest({
+        headers: request.headers,
+        hostname: request.nextUrl.hostname,
+      })
     ) {
-      return NextResponse.next();
+      return continueWithCsp();
     }
     // Les API doivent répondre 401 JSON (enveloppe d'erreur unifiée), pas un
     // redirect HTML
     if (isApiRoute) {
-      return NextResponse.json(
-        {
-          code: "auth_required",
-          message: DEFAULT_MESSAGES_FR.auth_required,
-          status: API_ERROR_STATUS.auth_required,
-        },
-        { status: API_ERROR_STATUS.auth_required }
+      return withCsp(
+        NextResponse.json(
+          {
+            code: "auth_required",
+            message: DEFAULT_MESSAGES_FR.auth_required,
+            status: API_ERROR_STATUS.auth_required,
+          },
+          { status: API_ERROR_STATUS.auth_required }
+        )
       );
     }
     // Le visiteur découvre le site public ; l'invitation garde le retour après connexion.
     const nextUrl = request.nextUrl.clone();
     const redirectTarget = `${nextUrl.pathname}${nextUrl.search}`;
-    return NextResponse.redirect(
-      new URL(
-        `${base}/site?connexion=1&redirectUrl=${encodeURIComponent(redirectTarget)}`,
-        request.url
+    return withCsp(
+      NextResponse.redirect(
+        new URL(
+          `${base}/site?connexion=1&redirectUrl=${encodeURIComponent(redirectTarget)}`,
+          request.url
+        )
       )
     );
   }
 
   // 2. Utilisateur déjà authentifié tentant d'aller sur /login ou /register
   if (token && isAuthRoute) {
-    return NextResponse.redirect(new URL(`${base}/`, request.url));
+    return withCsp(NextResponse.redirect(new URL(`${base}/`, request.url)));
   }
 
-  return NextResponse.next();
+  return continueWithCsp();
 }
 
 export const config = {
@@ -245,6 +303,9 @@ export const config = {
     "/api/:path*",
     "/login",
     "/register",
-    "/((?!_next/static|_next/image|favicon\\.ico|favicon\\.png|logo\\.png|preview\\.png|sitemap\\.xml|robots\\.txt|models/|blackline/|images/|icons/|demo-assets/|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico|mp3|mp4|webm|woff2?|ttf|eot)$).*)",
+    // Aucune exemption par EXTENSION : une route applicative nommée
+    // `/chat/mon-id.png` doit traverser le proxy comme n'importe quelle page
+    // privée. Seuls les répertoires d'assets déclarés sont exclus.
+    "/((?!_next/static|_next/image|favicon\\.ico|favicon\\.png|logo\\.png|preview\\.png|sitemap\\.xml|robots\\.txt|models/|blackline/|images/|icons/|demo-assets/).*)",
   ],
 };

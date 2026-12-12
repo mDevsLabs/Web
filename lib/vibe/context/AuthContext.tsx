@@ -1,8 +1,18 @@
 /**
  * ============================================================================
  * VIBE SOCIAL PLATFORM — AUTH CONTEXT (src/context/AuthContext.tsx)
- * User session, JWT lifecycle & Quotas provider
+ * User session & Quotas provider
  * ============================================================================
+ *
+ * Le client Vibe ne détient PLUS de jeton. L'hôte lit son cookie httpOnly et le
+ * relais BFF (`/api/vibe/**`) pose lui-même `Authorization`. Le contexte ne
+ * conserve donc qu'un ÉTAT D'INTERFACE : qui est connecté, quel profil, quels
+ * quotas — hydraté par le layout serveur (`initialSession`) ou, en repli, par
+ * `GET /v1/me` à travers le relais.
+ *
+ * Conséquence : `isAuthenticated` ne dépend plus d'un jeton lisible. Un
+ * `localStorage` vidé ne déconnecte pas, et un ancien `vibe_jwt_token` est purgé
+ * au montage (`purgeLegacyAuthStorage`).
  */
 
 import type React from "react";
@@ -10,6 +20,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { logoutAction } from "@/app/(auth)/actions";
 import { ApiService } from "@/lib/vibe/services/api";
 import { RealtimeService } from "@/lib/vibe/services/realtimeService";
+import { purgeLegacyAuthStorage } from "@/lib/vibe/services/storageAdapter";
 import type {
   MAIQuotas,
   Profile,
@@ -21,7 +32,6 @@ interface AuthContextType {
   dismissOnboarding: () => void;
   isAuthenticated: boolean;
   isLoadingSession: boolean;
-  loginWithToken: (token: string) => Promise<void>;
   logout: (options?: { fullSignOut?: boolean }) => Promise<void>;
   profile: Profile | null;
   quotas: MAIQuotas | null;
@@ -29,7 +39,6 @@ interface AuthContextType {
   refreshQuotas: () => Promise<void>;
   restartOnboarding: () => void;
   showOnboarding: boolean;
-  token: string | null;
   updateUser: (partial: Partial<User>) => void;
   updateUserAvatar: (avatarUrl: string) => Promise<void>;
   user: User | null;
@@ -46,16 +55,16 @@ export const AuthProvider: React.FC<{
    * de rafraîchissement.
    */
   initialSession?: VibeSessionHydration | null;
-  initialToken?: string | null;
-}> = ({ children, initialSession, initialToken }) => {
+  /** Le cookie de session existe côté serveur (aucun jeton transmis). */
+  hasSession?: boolean;
+}> = ({ children, hasSession, initialSession }) => {
   const seedMe = initialSession?.me ?? null;
   const seedSettings = initialSession?.settings ?? null;
-  const [token, setToken] = useState<string | null>(() => {
-    if (initialToken !== undefined) {
-      return initialToken;
-    }
-    return ApiService.getToken();
-  });
+  // `true` dès que le serveur a vu une session valide, même si un compartiment
+  // d'hydratation a échoué : le repli API a alors un sens.
+  const hasServerSessionRef = useRef(
+    hasSession === true || Boolean(initialSession)
+  );
   const [user, setUser] = useState<User | null>(() => seedMe?.user ?? null);
   const [profile, setProfile] = useState<Profile | null>(
     () => seedMe?.profile ?? null
@@ -63,15 +72,9 @@ export const AuthProvider: React.FC<{
   const [quotas, setQuotas] = useState<MAIQuotas | null>(
     () => seedMe?.quotas ?? null
   );
-  const [isLoadingSession, setIsLoadingSession] = useState(() => {
-    if (seedMe) {
-      return false;
-    }
-    if (initialToken !== undefined) {
-      return Boolean(initialToken);
-    }
-    return Boolean(ApiService.getToken());
-  });
+  const [isLoadingSession, setIsLoadingSession] = useState(
+    () => !seedMe && (hasSession === true || Boolean(initialSession))
+  );
   // Un nouvel utilisateur n'a aucune ligne `user_settings` : la comparaison
   // historique `=== false` lui cachait l'onboarding (undefined ≠ false). Le
   // seul état qui le ferme, c'est `true`.
@@ -80,12 +83,15 @@ export const AuthProvider: React.FC<{
   );
   const hydratedRef = useRef(Boolean(seedMe));
   const settingsKnownRef = useRef(Boolean(seedSettings));
+  // Identifie la session courante : une réponse d'une session déjà fermée ne
+  // doit pas réécrire l'UI.
+  const epochRef = useRef(0);
 
   /** Après session établie : ouvre l'onboarding si jamais terminé (getSettings séparé). */
-  const checkOnboarding = async (expectedToken: string) => {
+  const checkOnboarding = async (epoch: number) => {
     try {
       const res = await ApiService.getSettings();
-      if (ApiService.getToken() !== expectedToken) return;
+      if (epochRef.current !== epoch) return;
       settingsKnownRef.current = true;
       if (res?.settings && res.settings.onboarding_completed !== true) {
         setShowOnboarding(true);
@@ -99,16 +105,14 @@ export const AuthProvider: React.FC<{
   const restartOnboarding = () => setShowOnboarding(true);
 
   /**
-   * Frontière de session : ferme SSE avant de supprimer le JWT et purge les
-   * données offline via ApiService.removeToken(). TEST: logout => aucun retry
-   * realtime avec l'ancien token et aucun snapshot de feed lisible ensuite.
+   * Frontière de session : ferme SSE puis purge les données offline via
+   * ApiService.removeToken(). Aucun jeton n'est stocké côté client.
    */
   const clearLocalSession = () => {
-    const token = ApiService.getToken();
+    epochRef.current += 1;
+    hasServerSessionRef.current = false;
     RealtimeService.reset();
-    if (token) void ApiService.revokeSession(token);
     ApiService.removeToken();
-    setToken(null);
     setUser(null);
     setProfile(null);
     setQuotas(null);
@@ -119,36 +123,39 @@ export const AuthProvider: React.FC<{
   };
 
   const fetchSession = async (force = false) => {
-    const currentToken = ApiService.getToken();
-    if (!currentToken) {
-      setIsLoadingSession(false);
-      return;
-    }
-
     if (!force && hydratedRef.current) {
       // Le premier écran vient du serveur : `GET /v1/me` serait exactement la
       // requête qu'on supprime. Il ne reste à vérifier que l'onboarding si le
       // seed de réglages manque.
       if (!settingsKnownRef.current) {
-        void checkOnboarding(currentToken);
+        void checkOnboarding(epochRef.current);
       }
       setIsLoadingSession(false);
       return;
     }
 
+    if (!force && !hasServerSessionRef.current) {
+      // Pas de session constatée côté serveur : inutile de réveiller l'API
+      // pour récolter un 401.
+      setIsLoadingSession(false);
+      return;
+    }
+
+    const epoch = epochRef.current;
     try {
       const data = await ApiService.getCurrentUser();
       // Une réponse de l'ancienne session ne doit pas réécrire l'UI après un logout.
-      if (ApiService.getToken() !== currentToken) return;
+      if (epochRef.current !== epoch) return;
       setUser(data.user);
       setProfile(data.profile);
       setQuotas(data.quotas);
       hydratedRef.current = true;
-      checkOnboarding(currentToken);
+      hasServerSessionRef.current = true;
+      checkOnboarding(epoch);
     } catch (err: any) {
       // On ne déconnecte que sur une vraie invalidation (401) de la session courante.
       // Une erreur réseau ou un 500 ponctuel ne doit pas détruire la session.
-      if (err?.status === 401 && ApiService.getToken() === currentToken) {
+      if (err?.status === 401 && epochRef.current === epoch) {
         console.warn(
           "[AuthContext] Session expirée ou non autorisée:",
           err.message
@@ -179,7 +186,8 @@ export const AuthProvider: React.FC<{
 
   const refreshProfile = async () => {
     try {
-      // Passer par /me (JWT) évite tout problème de username périmé après renommage
+      // Passer par /me (relais cookie) évite tout problème de username périmé
+      // après renommage
       const data = await ApiService.getCurrentUser();
       setUser(data.user);
       setProfile(data.profile);
@@ -199,15 +207,6 @@ export const AuthProvider: React.FC<{
     }
   };
 
-  const loginWithToken = async (newToken: string) => {
-    ApiService.setToken(newToken);
-    setToken(newToken);
-    setIsLoadingSession(true);
-    // Jeton neuf (connexion, reprise après expiration) : le seed du serveur
-    // ne le concerne pas, on recharge la session depuis l'API.
-    await fetchSession(true);
-  };
-
   const logout = async (options?: { fullSignOut?: boolean }) => {
     const fullSignOut = options?.fullSignOut ?? true;
     clearLocalSession();
@@ -225,13 +224,11 @@ export const AuthProvider: React.FC<{
     }
   };
 
-  // Bootstrap de session : un seul chargement au montage. Les changements de
-  // jeton passent par `loginWithToken`, qui rappelle `fetchSession` lui-même.
+  // Bootstrap de session : purge l'ancien JWT de l'appareil puis charge la
+  // session. Un seul chargement au montage, par contrat.
   // biome-ignore lint/correctness/useExhaustiveDependencies: chargement de session au montage, par contrat.
   useEffect(() => {
-    if (initialToken && ApiService.getToken() !== initialToken) {
-      ApiService.setToken(initialToken);
-    }
+    purgeLegacyAuthStorage();
     fetchSession().catch(() => {});
   }, []);
 
@@ -239,9 +236,8 @@ export const AuthProvider: React.FC<{
     <AuthContext.Provider
       value={{
         dismissOnboarding,
-        isAuthenticated: !!user && !!token,
+        isAuthenticated: !!user,
         isLoadingSession,
-        loginWithToken,
         logout,
         profile,
         quotas,
@@ -249,7 +245,6 @@ export const AuthProvider: React.FC<{
         refreshQuotas,
         restartOnboarding,
         showOnboarding,
-        token,
         updateUser,
         updateUserAvatar,
         user,

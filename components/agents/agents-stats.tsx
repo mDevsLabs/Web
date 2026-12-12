@@ -118,7 +118,7 @@ export function AgentsStats() {
             <span className="text-xs font-medium text-muted-foreground">
               Taux d'adoption des agents
             </span>
-            <div className="size-8 rounded-xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center">
+            <div className="flex size-8 items-center justify-center rounded-xl bg-info/10 text-info">
               <TrendingUpIcon className="size-4" />
             </div>
           </div>
@@ -138,7 +138,7 @@ export function AgentsStats() {
             <span className="text-xs font-medium text-muted-foreground">
               Agent le plus utilisé
             </span>
-            <div className="size-8 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
+            <div className="flex size-8 items-center justify-center rounded-xl bg-warning/10 text-warning">
               <SparklesIcon className="size-4" />
             </div>
           </div>
@@ -180,7 +180,7 @@ export function AgentsStats() {
             <span className="text-xs font-medium text-muted-foreground">
               Agents configurés
             </span>
-            <div className="size-8 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+            <div className="flex size-8 items-center justify-center rounded-xl bg-success/10 text-success">
               <BotGlyph className="size-4" />
             </div>
           </div>
@@ -262,7 +262,7 @@ export function AgentsStats() {
         {/* Graphique Donut de Répartition (Agents vs Standard) */}
         <div className="lg:col-span-1 rounded-2xl border border-border/60 bg-card p-5 flex flex-col justify-between shadow-xs">
           <div className="flex items-center gap-2 mb-4">
-            <PieChartIcon className="size-4 text-indigo-500" />
+            <PieChartIcon className="size-4 text-chart-1" />
             <h4 className="text-sm font-semibold text-foreground">
               Répartition des discussions
             </h4>
@@ -285,7 +285,7 @@ export function AgentsStats() {
                   className="transition-all duration-700 ease-out"
                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   fill="none"
-                  stroke="#6366f1"
+                  stroke="var(--chart-1)"
                   strokeDasharray={`${totalChats > 0 ? (totalAgentChats / totalChats) * 100 : 0}, 100`}
                   strokeLinecap="round"
                   strokeWidth="3.8"
@@ -304,7 +304,7 @@ export function AgentsStats() {
             <div className="flex flex-col gap-2 w-full mt-6 text-xs">
               <div className="flex items-center justify-between p-2 rounded-xl bg-muted/20 border border-border/30">
                 <div className="flex items-center gap-2">
-                  <span className="size-2.5 rounded-full bg-indigo-500" />
+                  <span className="size-2.5 rounded-full bg-chart-1" />
                   <span className="text-muted-foreground">Avec bot</span>
                 </div>
                 <span className="font-semibold text-foreground font-mono">

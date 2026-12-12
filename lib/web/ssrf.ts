@@ -16,6 +16,8 @@
 //
 // Testé par tests/unit/ssrf-network.test.ts.
 
+import { redactMcpText } from "@/lib/mcp/redaction";
+
 /** Plages bloquées, en notation CIDR IPv4. */
 const BLOCKED_IPV4_RANGES: [number, number, string][] = [
   [0x00_00_00_00, 0xff_00_00_00, "0.0.0.0/8 (réseau source)"],
@@ -197,6 +199,18 @@ export function blockedIpReason(rawHost: string): string | null {
   if (/^f[cd][0-9a-f]{2}:/.test(host)) {
     return "fc00::/7 (adresse locale unique IPv6)";
   }
+  // Tunnels et traductions : leurs adresses encapsulent une destination IPv4
+  // qui peut être privée (127.0.0.1, 169.254.169.254…). Les refuser en bloc
+  // ferme le contournement par encapsulation.
+  if (/^2001:0{0,4}:/.test(host)) {
+    return "2001::/32 (Teredo)";
+  }
+  if (/^2002:/.test(host)) {
+    return "2002::/16 (6to4)";
+  }
+  if (/^64:ff9b:1:/.test(host)) {
+    return "64:ff9b:1::/48 (NAT64 local)";
+  }
   return null;
 }
 
@@ -209,6 +223,9 @@ export function isPrivateOrBlockedHost(hostname: string): boolean {
   const host = hostname
     .toLowerCase()
     .trim()
+    // Le point final d'un nom absolu (`localhost.`) contournait la comparaison
+    // lexicale : on le retire AVANT tout contrôle.
+    .replace(/\.$/, "")
     .replace(/^\[|\]$/g, "");
   if (!host) {
     return true;
@@ -304,21 +321,40 @@ const THIRD_PARTY_SECRET_PARAMS =
 
 /**
  * Prépare une URL pour un service tiers (capture, aperçu, raccourcisseur) : les
- * paramètres ressemblant à un secret sont masqués. Un service externe ne doit
- * pas recevoir le jeton de session présent dans une URL signée ou un lien de
- * réinitialisation.
+ * identifiants utilisateur (`user:pass@`), les paramètres de requête et les
+ * fragments `#` ressemblant à un secret sont masqués.
  */
 export function redactUrlForThirdParty(raw: string): string {
   try {
     const parsed = new URL(raw);
+    parsed.username = "";
+    parsed.password = "";
     for (const name of [...parsed.searchParams.keys()]) {
-      if (THIRD_PARTY_SECRET_PARAMS.test(name)) {
+      const value = parsed.searchParams.get(name) ?? "";
+      if (
+        THIRD_PARTY_SECRET_PARAMS.test(name) ||
+        redactMcpText(value, 2000) !== value
+      ) {
         parsed.searchParams.set(name, "***");
+      }
+    }
+    if (parsed.hash) {
+      const rawHash = parsed.hash.slice(1);
+      const hasSecretHash =
+        rawHash.split("&").some((part) => {
+          const [k, v] = part.split("=", 2);
+          return (
+            Boolean(k && THIRD_PARTY_SECRET_PARAMS.test(k)) ||
+            Boolean(v && redactMcpText(v, 2000) !== v)
+          );
+        }) || redactMcpText(rawHash, 2000) !== rawHash;
+      if (hasSecretHash) {
+        parsed.hash = "#***";
       }
     }
     return parsed.toString();
   } catch {
-    return raw;
+    return redactMcpText(raw, 2000);
   }
 }
 

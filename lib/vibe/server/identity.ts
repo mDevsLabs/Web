@@ -16,15 +16,15 @@
  */
 import "server-only";
 import { cache } from "react";
+import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
 import {
   DEV_PREVIEW_TIER,
   DEV_PREVIEW_USER_ID,
-  isDevPreviewEnabled,
   isDevPreviewToken,
 } from "@/lib/dev/preview";
+import { isDevPreviewRequestAllowed } from "@/lib/dev/preview-request";
 import { vibeSql } from "./db";
-import { isUserIdForCast, userIdCast } from "./schema";
 
 export type VibeIdentity = {
   tier: string;
@@ -38,7 +38,7 @@ async function resolveVibeIdentityOnce(): Promise<VibeIdentity | null> {
   if (!token) {
     return null;
   }
-  if (isDevPreviewEnabled() && isDevPreviewToken(token)) {
+  if ((await isDevPreviewRequestAllowed()) && isDevPreviewToken(token)) {
     return {
       tier: DEV_PREVIEW_TIER,
       userId: DEV_PREVIEW_USER_ID,
@@ -66,56 +66,26 @@ async function resolveVibeIdentityOnce(): Promise<VibeIdentity | null> {
     return null;
   }
   try {
-    const cast = await userIdCast();
-    if (cast === "bigint" && isUserIdForCast(rawId, "bigint")) {
-      const rows = await sql`
-        SELECT id::text AS id, username, tier FROM users
-        WHERE LOWER(COALESCE(username, '')) NOT IN ('mai', 'bot')
-          AND LOWER(COALESCE(email, '')) <> 'mai@vibe.ai'
-          AND (
-            (LOWER(email) = ${email} AND ${email} <> '')
-            OR (LOWER(username) = ${username} AND ${username} <> '')
-            OR id = ${Number(rawId)}
-          )
-        ORDER BY
-          (LOWER(email) = ${email} AND ${email} <> '') DESC,
-          (LOWER(username) = ${username} AND ${username} <> '') DESC,
-          (id = ${Number(rawId)}) DESC
-        LIMIT 1
-      `;
-      return fromRow(rows[0]);
-    }
-    if (cast === "uuid" && isUserIdForCast(rawId, "uuid")) {
-      const rows = await sql`
-        SELECT id::text AS id, username, tier FROM users
-        WHERE LOWER(COALESCE(username, '')) NOT IN ('mai', 'bot')
-          AND LOWER(COALESCE(email, '')) <> 'mai@vibe.ai'
-          AND (
-            (LOWER(email) = ${email} AND ${email} <> '')
-            OR (LOWER(username) = ${username} AND ${username} <> '')
-            OR id = ${rawId}::uuid
-          )
-        ORDER BY
-          (LOWER(email) = ${email} AND ${email} <> '') DESC,
-          (LOWER(username) = ${username} AND ${username} <> '') DESC,
-          (id = ${rawId}::uuid) DESC
-        LIMIT 1
-      `;
-      return fromRow(rows[0]);
-    }
+    // L'ID canonique GAGNE toujours. Les variantes e-mail / pseudonyme ne sont
+    // interrogées que sous `CHAT_OWNER_LEGACY_MATCH` : sans ce garde-fou, une
+    // adresse réattribuée faisait lire à son nouveau titulaire le profil Vibe
+    // de l'ancien (ordre de tri inverse + absence de drapeau).
+    const legacy = legacyIdentityMatchEnabled();
     const rows = await sql`
       SELECT id::text AS id, username, tier FROM users
       WHERE LOWER(COALESCE(username, '')) NOT IN ('mai', 'bot')
         AND LOWER(COALESCE(email, '')) <> 'mai@vibe.ai'
         AND (
-          (LOWER(email) = ${email} AND ${email} <> '')
-          OR (LOWER(username) = ${username} AND ${username} <> '')
-          OR id::text = ${rawId}
+          id::text = ${rawId}
+          OR (
+            ${legacy}::boolean
+            AND (
+              (LOWER(email) = ${email} AND ${email} <> '')
+              OR (LOWER(username) = ${username} AND ${username} <> '')
+            )
+          )
         )
-      ORDER BY
-        (LOWER(email) = ${email} AND ${email} <> '') DESC,
-        (LOWER(username) = ${username} AND ${username} <> '') DESC,
-        (id::text = ${rawId}) DESC
+      ORDER BY (id::text = ${rawId}) DESC, id
       LIMIT 1
     `;
     return fromRow(rows[0]);

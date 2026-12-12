@@ -185,7 +185,7 @@ export const ShareToDMModal: React.FC<ShareToDMModalProps> = ({
               </div>
 
               <textarea
-                className="w-full p-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-600 resize-none"
+                className="w-full p-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder:text-zinc-600 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-600 resize-none"
                 maxLength={5000}
                 onChange={(e) => setMessage(e.target.value)}
                 rows={5}
@@ -218,7 +218,7 @@ export const ShareToDMModal: React.FC<ShareToDMModalProps> = ({
                 <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   autoFocus
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-600"
+                  className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder:text-zinc-600 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-600"
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Rechercher un compte (@nom)…"
                   type="text"

@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -54,7 +53,3 @@ function FilterChips({ label, filters, onRemove, onClear, className, ...props })
     !filters.length && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "md-muted", children: "Aucun filtre actif." })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  FilterChips
-});

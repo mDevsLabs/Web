@@ -1,30 +1,41 @@
 import { generateText } from "ai";
 import { z } from "zod";
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
-import { getLanguageModel } from "@/lib/ai/providers";
+import { fetchUserModels } from "@/lib/ai/models.server";
+import {
+  getLanguageModel,
+  resolveTierCompatibleModelId,
+} from "@/lib/ai/providers";
+import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
-import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
+import { requireUser } from "@/lib/auth/require-user";
+import { getMaiSessionToken } from "@/lib/auth/session";
+import {
+  enforceWeeklyTokenQuota,
+  resolveEffectiveUserTier,
+} from "@/lib/chat/auth";
 import {
   getAgentMemories,
   getGlobalMemories,
   getProjectMemories,
   getUserMemoriesWithScope,
+  recordTokenUsage,
 } from "@/lib/db/queries";
 
 export const maxDuration = 60;
 
 export async function POST(request: Request) {
-  const [sessionToken, maiUser] = await Promise.all([
+  const [sessionToken, session] = await Promise.all([
     getMaiSessionToken(),
-    getMaiUser(),
+    requireUser(),
   ]);
 
-  if (!sessionToken || !maiUser) {
+  if (!sessionToken || !session) {
     return errorResponse("auth_required", { message: "Non authentifié." });
   }
 
-  const userId = maiUser.id || maiUser.email;
+  const userId = session.userId;
 
   // Résumé généré sur l'ensemble des mémoires: un appel modèle complet.
   const limited = await enforceApiRateLimit({
@@ -34,6 +45,23 @@ export async function POST(request: Request) {
   });
   if (limited) {
     return limited;
+  }
+
+  const tierResult = await resolveEffectiveUserTier(session.user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+  const effectiveTier = tierResult.tier;
+
+  // S-01 : contrôle du quota hebdomadaire sur weekly_usage (fail-closed).
+  const quotaResponse = await enforceWeeklyTokenQuota({
+    resetAt: session.user.resetAt,
+    tier: effectiveTier,
+    tokensUsedHint: session.user.tokensUsed,
+    userId,
+  });
+  if (quotaResponse) {
+    return quotaResponse;
   }
 
   try {
@@ -53,6 +81,50 @@ export async function POST(request: Request) {
       return errorResponse("invalid_request", { message: "Payload invalide." });
     }
     const { agentId, projectId, scope, modelId } = parsed.data;
+
+    // S-02 : validation du modèle contre le catalogue du forfait AVANT tout
+    // appel fournisseur (jamais d'exécution d'un modelId arbitraire ou payant).
+    const catalogue = await fetchUserModels({ tier: effectiveTier });
+    const requestedModel = modelId?.trim();
+    const matchedCatalogModel = requestedModel
+      ? catalogue.find(
+          (candidate) =>
+            candidate.id === requestedModel ||
+            candidate.id.toLowerCase() === requestedModel.toLowerCase()
+        )
+      : undefined;
+
+    if (requestedModel && !matchedCatalogModel) {
+      return errorResponse("model_access_denied", {
+        details: { modelId: requestedModel, tier: effectiveTier },
+        message:
+          "Ce modèle est indisponible dans votre catalogue ou n'est pas autorisé par votre forfait.",
+      });
+    }
+
+    const effectiveModel =
+      matchedCatalogModel?.id ??
+      resolveTierCompatibleModelId(DEFAULT_CHAT_MODEL, effectiveTier);
+    const effectiveCatalogEntry =
+      matchedCatalogModel ??
+      catalogue.find(
+        (candidate) =>
+          candidate.id === effectiveModel ||
+          candidate.id.toLowerCase() === effectiveModel.toLowerCase()
+      );
+
+    if (
+      !isModelAllowedForTier(effectiveModel, effectiveTier, {
+        fournisseur: effectiveCatalogEntry?.fournisseur,
+        isFree: effectiveCatalogEntry?.isFree,
+      })
+    ) {
+      return errorResponse("model_access_denied", {
+        details: { modelId: effectiveModel, tier: effectiveTier },
+        message:
+          "Ce modèle est réservé aux forfaits mAI Plus, Pro et Max. Choisissez un modèle accessible à votre forfait.",
+      });
+    }
 
     // Récupérer les mémoires selon le scope demandé
     let memories: Array<{ content: string; createdAt: Date | string }> = [];
@@ -78,8 +150,11 @@ export async function POST(request: Request) {
       .map((m, idx) => `${idx + 1}. ${m.content}`)
       .join("\n");
 
-    const effectiveModel = modelId || DEFAULT_CHAT_MODEL;
-    const model = getLanguageModel(effectiveModel);
+    const model = getLanguageModel(effectiveModel, {
+      fournisseur: effectiveCatalogEntry?.fournisseur,
+      sessionToken,
+      userId,
+    });
 
     const prompt = `Voici l'ensemble des informations enregistrées dans la mémoire de l'utilisateur (${memories.length} entrées):
 
@@ -106,6 +181,24 @@ Rédige une synthèse fluide, concise et valorisante sans inventer d'information
       prompt,
       temperature: 0.3,
     });
+
+    // S-02 : comptabilisation des tokens consommés dans le quota hebdomadaire.
+    const inputTokens = result.usage?.inputTokens ?? 0;
+    const outputTokens = result.usage?.outputTokens ?? 0;
+    const totalTokens = result.usage?.totalTokens ?? inputTokens + outputTokens;
+    if (totalTokens > 0) {
+      await recordTokenUsage({
+        chatMode: "chat",
+        inputTokens,
+        model: effectiveModel,
+        outputTokens,
+        totalTokens,
+        userEmail: session.user.email,
+        userId,
+      }).catch((usageErr) => {
+        logError("Erreur enregistrement usage résumé mémoire", usageErr);
+      });
+    }
 
     return Response.json({
       count: memories.length,

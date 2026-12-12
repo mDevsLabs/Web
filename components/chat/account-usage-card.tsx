@@ -70,9 +70,9 @@ function UsageGauge({
           className={cn(
             "h-full rounded-full transition-all duration-500",
             percent > 90
-              ? "bg-red-500"
+              ? "bg-destructive"
               : percent > 75
-                ? "bg-amber-500"
+                ? "bg-warning"
                 : gradient
           )}
           style={{ width: `${Math.min(100, percent)}%` }}
@@ -124,10 +124,10 @@ export function AccountUsageCard({ output, state }: AccountUsageCardProps) {
           className={cn(
             "rounded-full px-2 py-0.5 text-[10.5px] font-semibold",
             isError
-              ? "bg-red-500/15 text-red-600"
+              ? "bg-destructive/15 text-destructive"
               : isDone
-                ? "bg-emerald-500/15 text-emerald-600"
-                : "bg-sky-500/20 text-sky-600 dark:text-sky-400 animate-pulse"
+                ? "bg-success/15 text-success"
+                : "bg-info/20 text-info animate-pulse"
           )}
         >
           {isError ? "Erreur" : isDone ? "Terminé" : "Exécution…"}
@@ -184,7 +184,7 @@ export function AccountUsageCard({ output, state }: AccountUsageCardProps) {
 
             {output.ai && (
               <UsageGauge
-                gradient="bg-gradient-to-r from-indigo-500 to-purple-600"
+                gradient="bg-gradient-to-r from-chart-1 to-chart-2"
                 icon={<BotGlyph className="size-3.5" />}
                 label="Utilisation de l'IA"
                 note="Consommation hebdomadaire du forfait"
@@ -197,7 +197,7 @@ export function AccountUsageCard({ output, state }: AccountUsageCardProps) {
 
             {output.images ? (
               <UsageGauge
-                gradient="bg-gradient-to-r from-purple-500 to-pink-600"
+                gradient="bg-gradient-to-r from-chart-2 to-chart-3"
                 icon={<ImageIcon className="size-3.5" />}
                 label="Génération d'images"
                 note="Images générées aujourd'hui"
@@ -212,7 +212,7 @@ export function AccountUsageCard({ output, state }: AccountUsageCardProps) {
 
             {output.speech ? (
               <UsageGauge
-                gradient="bg-gradient-to-r from-emerald-500 to-teal-600"
+                gradient="bg-gradient-to-r from-success to-success/80"
                 icon={<Volume2Icon className="size-3.5" />}
                 label="Création d'audio"
                 note="Consommation hebdomadaire audio"
@@ -227,7 +227,7 @@ export function AccountUsageCard({ output, state }: AccountUsageCardProps) {
 
             {output.storage ? (
               <UsageGauge
-                gradient="bg-gradient-to-r from-sky-500 to-blue-600"
+                gradient="bg-gradient-to-r from-info to-info/80"
                 icon={<HardDriveIcon className="size-3.5" />}
                 label="Stockage cloud mAI"
                 note={`${formatTokensFr(output.storage.filesCount)} fichier(s)${

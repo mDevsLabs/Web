@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@mdevs/mai-schema",
+  "version": "0.9.7",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mDevsLabs/Web.git",
+    "directory": "apps/code/packages/schema"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "build": "bun run script/build.ts",
+    "pack": "bun run script/pack.ts",
+    "test": "bun test --only-failures",
+    "typecheck": "bun check --no-script",
+    "typecheck:tsc": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@standard-schema/spec": "catalog:",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native": "catalog:",
+    "typescript": "catalog:"
+  },
+  "description": "Schémas partagés mAI Code",
+  "author": "mDevsLabs <contact@mdevslabs.com>",
+  "homepage": "https://mai-officiel.vercel.app/coder",
+  "bugs": {
+    "url": "https://github.com/mDevsLabs/Web/issues"
+  },
+  "keywords": [
+    "mai",
+    "mai-code",
+    "schema"
+  ]
+}

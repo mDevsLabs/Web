@@ -143,8 +143,9 @@ export type FormRewardExecutor = {
 /**
  * Applique la réinitialisation immédiate du compteur d'utilisation pour le type de quota choisi.
  *
- * Toutes les identités historiques (id, email, username) sont couvertes par
- * des sous-requêtes paramétrées ; une panne SQL remonte à l'appelant.
+ * L'identité est canonique (`users.id`) : accepter e-mail ou pseudonyme en
+ * écriture rouvrirait le quota d'un autre compte via une valeur recyclée.
+ * Une panne SQL remonte à l'appelant.
  */
 export async function applyQuotaReset(
   userId: string,
@@ -164,12 +165,7 @@ export async function applyQuotaReset(
     case "mai": {
       await executor.execute(sql`
         UPDATE weekly_usage SET tokens_used = 0
-        WHERE user_id IN (
-          SELECT id FROM users
-          WHERE id::text = ${trimmedUserId}
-             OR email = ${trimmedUserId}
-             OR username = ${trimmedUserId}
-        )
+        WHERE user_id = ${trimmedUserId}
           AND week_start = ${weekStartStr}::date
       `);
       return {
@@ -182,24 +178,6 @@ export async function applyQuotaReset(
       await executor.execute(sql`
         UPDATE mprojects_api_keys SET request_count = 0
         WHERE user_id = ${trimmedUserId}
-           OR user_id IN (
-             SELECT id::text FROM users
-             WHERE id::text = ${trimmedUserId}
-                OR email = ${trimmedUserId}
-                OR username = ${trimmedUserId}
-           )
-           OR user_id IN (
-             SELECT email FROM users
-             WHERE id::text = ${trimmedUserId}
-                OR email = ${trimmedUserId}
-                OR username = ${trimmedUserId}
-           )
-           OR user_id IN (
-             SELECT username FROM users
-             WHERE id::text = ${trimmedUserId}
-                OR email = ${trimmedUserId}
-                OR username = ${trimmedUserId}
-           )
       `);
       return {
         details: "Compteur de requêtes API du compte remis à 0.",
@@ -211,27 +189,7 @@ export async function applyQuotaReset(
       await executor.execute(sql`
         UPDATE mprojects_daily_image_usage SET images_generated = 0
         WHERE usage_date = CURRENT_DATE
-          AND (
-            user_id = ${trimmedUserId}
-            OR user_id IN (
-              SELECT id::text FROM users
-              WHERE id::text = ${trimmedUserId}
-                 OR email = ${trimmedUserId}
-                 OR username = ${trimmedUserId}
-            )
-            OR user_id IN (
-              SELECT email FROM users
-              WHERE id::text = ${trimmedUserId}
-                 OR email = ${trimmedUserId}
-                 OR username = ${trimmedUserId}
-            )
-            OR user_id IN (
-              SELECT username FROM users
-              WHERE id::text = ${trimmedUserId}
-                 OR email = ${trimmedUserId}
-                 OR username = ${trimmedUserId}
-            )
-          )
+          AND user_id = ${trimmedUserId}
       `);
       return {
         details: "Compteur journalier d'images remis à 0.",
@@ -244,27 +202,7 @@ export async function applyQuotaReset(
         UPDATE weekly_speech_usage
         SET tokens_used = 0, requests_count = 0
         WHERE week_start = ${weekStartStr}::date
-          AND (
-            user_id = ${trimmedUserId}
-            OR user_id IN (
-              SELECT id::text FROM users
-              WHERE id::text = ${trimmedUserId}
-                 OR email = ${trimmedUserId}
-                 OR username = ${trimmedUserId}
-            )
-            OR user_id IN (
-              SELECT email FROM users
-              WHERE id::text = ${trimmedUserId}
-                 OR email = ${trimmedUserId}
-                 OR username = ${trimmedUserId}
-            )
-            OR user_id IN (
-              SELECT username FROM users
-              WHERE id::text = ${trimmedUserId}
-                 OR email = ${trimmedUserId}
-                 OR username = ${trimmedUserId}
-            )
-          )
+          AND user_id = ${trimmedUserId}
       `);
       return {
         details: "Compteur hebdomadaire audio remis à 0.",

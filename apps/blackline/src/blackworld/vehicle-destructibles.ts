@@ -17,7 +17,7 @@
 import * as T from 'three';
 import { clamp, rayBox } from '../math.ts';
 import type { Box, Vec3 } from '../types.ts';
-import { vehicleFootprint, type CarVariant } from './city-layout.ts';
+import { vehicleFootprint, type CarVariant } from './vehicle-footprint.ts';
 
 export type VehiclePartId =
   | 'windshield'

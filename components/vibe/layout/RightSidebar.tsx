@@ -69,7 +69,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
       <form className="relative" onSubmit={handleSearchSubmit}>
         <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
         <input
-          className="w-full pl-10 pr-4 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition-colors"
+          className="w-full pl-10 pr-4 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500 transition-colors"
           onChange={(e) => setSearchInput(e.target.value)}
           placeholder="Rechercher sur Vibe ou par #tag..."
           type="text"

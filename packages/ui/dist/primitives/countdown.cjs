@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -53,7 +52,3 @@ function Countdown({ seconds, label = "Temps restant", onElapsed, className, ...
     (remaining % 60).toString().padStart(2, "0")
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Countdown
-});

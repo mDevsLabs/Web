@@ -16,7 +16,7 @@ import {
 import { errorResponse } from "@/lib/api/error-response";
 import { isPaidTier } from "@/lib/auth/plan";
 import type { ChatAuth } from "@/lib/chat/auth";
-import { weeklyQuotaExceeded } from "@/lib/chat/auth";
+import { enforceWeeklyTokenQuota, weeklyQuotaExceeded } from "@/lib/chat/auth";
 import { MAI_UPGRADE_URL } from "@/lib/constants";
 
 // Garde d'accès Agent : intégralement côté serveur. Le curseur Chat | Agent est
@@ -99,6 +99,21 @@ export function checkAgentAccess(auth: ChatAuth): AgentAccess {
   }
 
   return { allowed: true, flags, tier: auth.maiUser.tier };
+}
+
+/** Vérification DB du quota hebdomadaire partagé Chat/Agent (S-01, fail-closed). */
+export async function checkAgentWeeklyQuota(
+  auth: ChatAuth
+): Promise<Response | null> {
+  return enforceWeeklyTokenQuota({
+    message:
+      "Votre limite hebdomadaire de tokens est atteinte. Agent réutilise le même quota que le Chat.",
+    resetAt: auth.maiUser.resetAt,
+    tier: auth.maiUser.tier,
+    tokensUsedHint: auth.maiUser.tokensUsed,
+    upgradeUrl: MAI_UPGRADE_URL,
+    userId: auth.userId,
+  });
 }
 
 export type AgentModelAccess = {

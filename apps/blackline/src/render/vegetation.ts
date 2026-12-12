@@ -320,7 +320,12 @@ export type TreeEssence =
   | 'acacia'
   | 'palm'
   | 'fern'
-  | 'reed';
+  | 'reed'
+  | 'maple'
+  | 'giant_spruce'
+  | 'berry_bush'
+  | 'flowering_bush'
+  | 'mossy_stump';
 
 /**
  * Essences botaniques réalistes par biome : bouleau, cyprès, saule, chêne centenaire,
@@ -337,6 +342,9 @@ export function getEssencePrototype(district:DistrictId,essence:TreeEssence):Tre
     : essence === 'snow_pine' ? 0x45382f
     : essence === 'acacia' ? 0x5c442f
     : essence === 'palm' ? 0x7b5e40
+    : essence === 'maple' ? 0x5e4536
+    : essence === 'giant_spruce' ? 0x3f2f24
+    : essence === 'mossy_stump' ? 0x57412e
     : style.bark;
   const resolvedLeaves =
     district === 'braise' || district === 'givremur'
@@ -350,6 +358,11 @@ export function getEssencePrototype(district:DistrictId,essence:TreeEssence):Tre
       : essence === 'palm' ? 0x3f8f43
       : essence === 'fern' ? 0x458e3e
       : essence === 'reed' ? 0x628c45
+      : essence === 'maple' ? 0xc95a2b
+      : essence === 'giant_spruce' ? 0x234d2f
+      : essence === 'berry_bush' ? 0x3a6e38
+      : essence === 'flowering_bush' ? 0x4a8243
+      : essence === 'mossy_stump' ? 0x53873b
       : style.leaves;
   const {bark,leaves}=palette(`${essence}:${district}`,resolvedBark,resolvedLeaves,style.emissive,style.emissiveIntensity);
   const rand=seeded(7717+district.length*131+essence.length*53);
@@ -447,6 +460,76 @@ export function getEssencePrototype(district:DistrictId,essence:TreeEssence):Tre
       tip.translate(.68,0,0);tip.rotateZ(-.68);tip.translate(2.15,-.74,0);tip.rotateY(ang);tip.translate(topX,topY,topZ);
       leafParts.push(colorizePart(tip,.74,.98,.52,.12));
     }
+  }else if(essence==='maple'){
+    // Érable automnal : tronc élancé + houppier flamboyant rouge/ambre/cuivre
+    const trunk=new T.CylinderGeometry(.20,.34,4.8,9);trunk.translate(0,2.4,0);barkParts.push(trunk);
+    for(let i=0;i<6;i++){
+      const a=i*2.399+.4,reach=1.15+rand()*.75,by=3.6+rand()*1.8;
+      const br=new T.CylinderGeometry(.05,.11,reach*1.4,6);br.rotateZ(-.85);br.rotateY(-a);br.translate(Math.cos(a)*reach*.46,by-.2,Math.sin(a)*reach*.46);barkParts.push(br);
+      const lobe=new T.IcosahedronGeometry(1.18+rand()*.32,1);
+      lobe.scale(1.12,.76,1.08);lobe.translate(Math.cos(a)*reach,by+.45,Math.sin(a)*reach);
+      const warmR=.92+rand()*.14,warmG=.42+(i%3)*.18,warmB=.16+rand()*.08;
+      leafParts.push(colorizePart(lobe,warmR,warmG,warmB,.16));
+    }
+    const crown=new T.IcosahedronGeometry(1.85,1);crown.scale(1.12,.78,1.1);crown.translate(0,6.2,0);
+    leafParts.push(colorizePart(crown,.96,.55,.18,.18));
+  }else if(essence==='giant_spruce'){
+    // Épicéa géant forestier : haut tronc conique + 6 couronnes vert profond étagées
+    const trunk=new T.CylinderGeometry(.18,.42,9.4,9);trunk.translate(0,4.7,0);barkParts.push(trunk);
+    for(let tier=0;tier<6;tier++){
+      const ty=2.2+tier*1.55,rad=2.55-tier*.36,ch=2.15-tier*.16;
+      const cone=new T.ConeGeometry(rad,ch,10);cone.rotateY(tier*.65);cone.translate(0,ty,0);
+      leafParts.push(colorizePart(cone,.22+tier*.03,.58+tier*.04,.30+tier*.02,.14));
+    }
+    const spire=new T.ConeGeometry(.58,1.65,8);spire.translate(0,11.2,0);
+    leafParts.push(colorizePart(spire,.28,.66,.34,.12));
+  }else if(essence==='berry_bush'){
+    // Buisson dense de sous-bois parsemé de baies rouges & myrtilles
+    const stem=new T.CylinderGeometry(.06,.11,.28,6);stem.translate(0,.14,0);barkParts.push(stem);
+    for(let i=0;i<5;i++){
+      const a=i*1.26+rand()*.3,r=.32+rand()*.24,rad=.52+rand()*.22;
+      const tuft=new T.IcosahedronGeometry(rad,1);tuft.scale(1.15,.82,1.1);
+      tuft.translate(Math.cos(a)*r,.46+rand()*.22,Math.sin(a)*r);
+      leafParts.push(colorizePart(tuft,.34,.72,.32,.14));
+    }
+    for(let b=0;b<10;b++){
+      const a=b*2.399,rad=.42+rand()*.42,by=.42+rand()*.48;
+      const berry=new T.SphereGeometry(.075,6,5);berry.translate(Math.cos(a)*rad,by,Math.sin(a)*rad);
+      leafParts.push(colorizePart(berry,b%3===0?.24:.96,b%3===0?.34:.2,b%3===0?.85:.24,.08));
+    }
+    customLeavesMat = applyFoliageWind(new T.MeshStandardMaterial({color:0xffffff,roughness:.84,vertexColors:true}),0.14,0.035,0.08,1.2);
+  }else if(essence==='flowering_bush'){
+    // Massif fleuri forestier (feuillage tendre + fleurs blanches, or et lavande)
+    const stem=new T.CylinderGeometry(.06,.1,.24,6);stem.translate(0,.12,0);barkParts.push(stem);
+    for(let i=0;i<4;i++){
+      const a=i*1.57+rand()*.35,r=.3+rand()*.2;
+      const tuft=new T.IcosahedronGeometry(.54+rand()*.16,1);tuft.scale(1.2,.75,1.15);
+      tuft.translate(Math.cos(a)*r,.42+rand()*.18,Math.sin(a)*r);
+      leafParts.push(colorizePart(tuft,.42,.82,.40,.14));
+    }
+    const paletteF:readonly [number,number,number][]=[[0.98,0.95,0.88],[0.96,0.78,0.28],[0.76,0.62,0.96],[0.95,0.52,0.68]];
+    for(let f=0;f<9;f++){
+      const a=f*2.399+.5,rad=.35+rand()*.46,fy=.48+rand()*.38;
+      const [fr,fg,fb]=paletteF[f%paletteF.length];
+      const fl=new T.SphereGeometry(.095,6,5);fl.scale(1.2,.65,1.2);fl.translate(Math.cos(a)*rad,fy,Math.sin(a)*rad);
+      leafParts.push(colorizePart(fl,fr,fg,fb,.06));
+    }
+    customLeavesMat = applyFoliageWind(new T.MeshStandardMaterial({color:0xffffff,roughness:.82,vertexColors:true}),0.15,0.038,0.08,1.2);
+  }else if(essence==='mossy_stump'){
+    // Souche d'arbre coupée avec racines, tapis de mousse et champignons des bois
+    const stump=new T.CylinderGeometry(.42,.56,.78,9);stump.translate(0,.39,0);barkParts.push(stump);
+    for(let i=0;i<4;i++){
+      const a=i*Math.PI/2+.4;
+      const rt=new T.CylinderGeometry(.08,.15,.62,6);rt.rotateZ(1.18);rt.rotateY(-a);rt.translate(Math.cos(a)*.44,.14,Math.sin(a)*.44);barkParts.push(rt);
+    }
+    const moss=new T.CylinderGeometry(.44,.46,.08,9);moss.translate(0,.78,0);
+    leafParts.push(colorizePart(moss,.38,.74,.3,.12));
+    for(let m=0;m<3;m++){
+      const a=m*2.1+.6,mx=Math.cos(a)*.36,mz=Math.sin(a)*.36;
+      const cap=new T.ConeGeometry(.11,.1,7);cap.translate(mx,.22+m*.04,mz);
+      leafParts.push(colorizePart(cap,m===0?.92:.94,m===0?.24:.85,m===0?.2:.68,.08));
+    }
+    customLeavesMat = new T.MeshStandardMaterial({color:0xffffff,roughness:.88,vertexColors:true});
   }else if(essence==='fern'){
     // Fougère de sous-bois (10 frondes rayonnantes, vent doux à ras du sol)
     const stub=new T.CylinderGeometry(.05,.07,.14,5);stub.translate(0,.07,0);barkParts.push(stub);

@@ -27,17 +27,3 @@ __reExport(sprint_exports, require("./sprint-timeline.cjs"), module.exports);
 __reExport(sprint_exports, require("./sprint-stats.cjs"), module.exports);
 __reExport(sprint_exports, require("./sprint-empty-state.cjs"), module.exports);
 __reExport(sprint_exports, require("./sprint-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./sprint-overview.cjs"),
-  ...require("./sprint-card.cjs"),
-  ...require("./sprint-list.cjs"),
-  ...require("./sprint-table.cjs"),
-  ...require("./sprint-form.cjs"),
-  ...require("./sprint-filters.cjs"),
-  ...require("./sprint-timeline.cjs"),
-  ...require("./sprint-stats.cjs"),
-  ...require("./sprint-empty-state.cjs"),
-  ...require("./sprint-settings.cjs")
-});

@@ -217,6 +217,49 @@ describe("téléchargement et ouverture d'installateur", () => {
     expect(openPath).not.toHaveBeenCalled();
   });
 
+  it("supprime le fichier partiel quand le réseau coupe en cours de route", async () => {
+    const dir = downloadsDir();
+    const openPath = vi
+      .spyOn(shell, "openPath")
+      .mockImplementation(async () => "");
+    // Première lecture : un morceau valide déjà écrit sur disque ; deuxième
+    // lecture : la connexion tombe. Le fichier doit disparaître.
+    let reads = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        body: {
+          getReader: () => ({
+            read: async () => {
+              reads += 1;
+              if (reads === 1) {
+                return {
+                  done: false,
+                  value: new Uint8Array(CONTENT.subarray(0, 10)),
+                };
+              }
+              throw new Error("réseau interrompu");
+            },
+          }),
+        },
+        headers: {
+          get: (name: string) =>
+            name === "content-length" ? String(CONTENT.length) : null,
+        },
+        ok: true,
+        status: 200,
+        statusText: "OK",
+      }))
+    );
+
+    const res = await downloadAndInstallUpdate(makeTarget(), () => {});
+    expect(res.success).toBe(false);
+    expect(res.error).toContain("Erreur pendant le téléchargement");
+    expect(openPath).not.toHaveBeenCalled();
+    // Aucun installateur tronqué ne reste dans le dossier de téléchargement.
+    expect(fs.readdirSync(dir)).toEqual([]);
+  });
+
   it("signale une échec de shell.openPath au lieu de l'ignorer", async () => {
     downloadsDir();
     vi.spyOn(shell, "openPath").mockImplementation(

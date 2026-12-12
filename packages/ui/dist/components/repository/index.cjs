@@ -27,17 +27,3 @@ __reExport(repository_exports, require("./repository-timeline.cjs"), module.expo
 __reExport(repository_exports, require("./repository-stats.cjs"), module.exports);
 __reExport(repository_exports, require("./repository-empty-state.cjs"), module.exports);
 __reExport(repository_exports, require("./repository-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./repository-overview.cjs"),
-  ...require("./repository-card.cjs"),
-  ...require("./repository-list.cjs"),
-  ...require("./repository-table.cjs"),
-  ...require("./repository-form.cjs"),
-  ...require("./repository-filters.cjs"),
-  ...require("./repository-timeline.cjs"),
-  ...require("./repository-stats.cjs"),
-  ...require("./repository-empty-state.cjs"),
-  ...require("./repository-settings.cjs")
-});

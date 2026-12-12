@@ -1,19 +1,45 @@
 // Le bureau charge le site officiel à jour et réserve les accès locaux aux ponts IPC.
-import { app, BrowserWindow, Menu, shell, dialog, nativeImage, ipcMain } from "electron";
+import { app, BrowserWindow, Menu, shell, dialog, nativeImage, ipcMain, globalShortcut } from "electron";
 import fs from "node:fs";
 import path from "node:path";
-import { openCliWindow } from "./cli-window";
+import { openCliWindow, registerCliSessionTokenProvider } from "./cli-window";
 import {
-  coderVersionError,
-  launchCoder,
-  readEmbeddedCoderVersion,
-  resolveCoderExecutable,
-} from "./coder-launcher";
+  codeVersionError,
+  launchCode,
+  readEmbeddedCodeVersion,
+  resolveCodeExecutable,
+} from "./code-launcher";
 import { openAboutWindow } from "./about-window";
+import {
+  type AppUrlValidationOptions,
+  getTrustedOrigin,
+  isExplicitDevMode,
+  isTrustedSenderOrigin,
+  isValidAppUrl,
+  normalizeAppOrigin,
+  OFFICIAL_APP_ORIGIN,
+  readAndSanitizeStoredAppUrl,
+  resolveDefaultAppUrl,
+} from "./app-url";
 import { pickSessionToken, sessionTokenError } from "./session-token";
+import { parseDeepLink } from "./deep-link";
+import { notifierBureau } from "./notifications";
+import { createTray, destroyTray } from "./tray";
+import { checkForUpdates } from "./updater";
 
-// L'URL est résolue au démarrage, jamais figée : voir `resolveAppUrl`.
-const DEFAULT_APP_URL = process.env.MAI_DESKTOP_APP_URL || "https://mai-officiel.vercel.app";
+function getUrlValidationOptions(): AppUrlValidationOptions {
+  const isPackaged = Boolean(app.isPackaged);
+  return {
+    allowDevLoopback: isExplicitDevMode(process.env, isPackaged),
+    isPackaged,
+  };
+}
+
+// L'URL par défaut est strictement validée contre l'allowlist HTTPS (ou loopback dev explicite).
+const DEFAULT_APP_URL = resolveDefaultAppUrl(
+  process.env.MAI_DESKTOP_APP_URL,
+  getUrlValidationOptions()
+);
 const DESKTOP_CHANNEL = (process.env.MAI_DESKTOP_CHANNEL || "").toLowerCase().trim();
 const APP_TITLE = DESKTOP_CHANNEL === "beta" ? "mAI (Bêta)" : "mAI";
 const PREFERENCES_FILE = "preferences.json";
@@ -50,42 +76,29 @@ let versionCheckInProgress = false;
 let lastUserActivityAt = Date.now();
 let safePageSince: number | null = null;
 let pendingUpdateTimer: NodeJS.Timeout | null = null;
+let mainLaunchUrl = APP_URL;
+let offlineActive = false;
+let lastNotifiedBuildId: string | null = null;
+let appUpdateDisponible: { version?: string } | null = null;
+let pendingDeepLinkPath: string | null = null;
+let pendingDeepLinkRaw: string | null = null;
 
 const WEB_VERSION_POLL_INTERVAL_MS = 60_000;
 const PENDING_UPDATE_RETRY_INTERVAL_MS = 10_000;
 const USER_IDLE_BEFORE_RELOAD_MS = 30_000;
 const SAFE_PAGE_GRACE_MS = 20_000;
 
-async function readLastAppUrl(): Promise<string | null> {
-  try {
-    const preferencesPath = path.join(app.getPath("userData"), PREFERENCES_FILE);
-    const raw = fs.readFileSync(preferencesPath, "utf8");
-    const parsed = JSON.parse(raw) as { appUrl?: unknown };
-    const value = typeof parsed?.appUrl === "string" ? parsed.appUrl.trim() : "";
-    if (!value) return null;
-    const url = new URL(value);
-    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
-    return url.toString();
-  } catch {
-    return null;
-  }
-}
-
 function persistAppUrl(url: string): void {
   try {
+    const normalized = normalizeAppOrigin(url, getUrlValidationOptions());
+    if (!normalized) {
+      console.warn("[mAI] Refus de persister une appUrl non autorisée :", url);
+      return;
+    }
     const preferencesPath = path.join(app.getPath("userData"), PREFERENCES_FILE);
-    fs.writeFileSync(preferencesPath, JSON.stringify({ appUrl: url }, null, 2), "utf8");
+    fs.writeFileSync(preferencesPath, JSON.stringify({ appUrl: normalized }, null, 2), "utf8");
   } catch (error) {
     console.error("[mAI] persistAppUrl failed:", error);
-  }
-}
-
-function isValidAppUrl(value: string): boolean {
-  try {
-    const url = new URL(value.trim());
-    return url.protocol === "http:" || url.protocol === "https:";
-  } catch {
-    return false;
   }
 }
 
@@ -177,16 +190,23 @@ async function askAppUrl(prefill: string): Promise<string | null> {
 }
 
 async function resolveAppUrl(): Promise<string> {
-  const last = await readLastAppUrl();
-  if (last && isValidAppUrl(last)) {
+  const opts = getUrlValidationOptions();
+  const preferencesPath = path.join(app.getPath("userData"), PREFERENCES_FILE);
+  const { url: last, wasReset } = readAndSanitizeStoredAppUrl(preferencesPath, opts);
+  if (last) {
     return last;
   }
-  const prefill = last || DEFAULT_APP_URL;
+  if (wasReset) {
+    persistAppUrl(DEFAULT_APP_URL);
+    return DEFAULT_APP_URL;
+  }
+  const prefill = DEFAULT_APP_URL;
   const chosen = await askAppUrl(prefill);
   const candidate = chosen && chosen.trim() ? chosen.trim() : prefill;
-  if (isValidAppUrl(candidate)) {
-    persistAppUrl(candidate);
-    return candidate;
+  const normalized = normalizeAppOrigin(candidate, opts);
+  if (normalized) {
+    persistAppUrl(normalized);
+    return normalized;
   }
   persistAppUrl(prefill);
   return prefill;
@@ -345,6 +365,7 @@ async function checkForWebUpdate(): Promise<void> {
 
     if (currentWebBuildId === null) {
       currentWebBuildId = buildId;
+      sendWebUpdate();
       return;
     }
 
@@ -352,11 +373,14 @@ async function checkForWebUpdate(): Promise<void> {
       pendingWebBuildId = null;
       safePageSince = null;
       stopPendingUpdateChecks();
+      sendWebUpdate();
       return;
     }
 
     pendingWebBuildId = buildId;
     schedulePendingUpdateChecks();
+    sendWebUpdate();
+    notifyWebUpdate(buildId);
     await tryReloadForPendingWebUpdate();
   } finally {
     versionCheckInProgress = false;
@@ -371,6 +395,146 @@ function getIconPath(): string | undefined {
     return path.join(__dirname, "../build/icon.icns");
   }
   return path.join(__dirname, "../build/icon.png");
+}
+
+function showMainWindow(): void {
+  if (!mainWindow || mainWindow.isDestroyed()) {
+    createWindow();
+    return;
+  }
+  if (mainWindow.isMinimized()) mainWindow.restore();
+  mainWindow.show();
+  mainWindow.focus();
+}
+
+function showOfflinePage(): void {
+  if (!mainWindow || mainWindow.isDestroyed() || offlineActive) return;
+  offlineActive = true;
+  void mainWindow
+    .loadFile(path.join(__dirname, "offline/index.html"))
+    .catch((error) => console.error("[mAI] page hors-ligne indisponible :", error));
+}
+
+function sendWebUpdate(): void {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  mainWindow.webContents.send("desktop:web-update", {
+    pending: Boolean(pendingWebBuildId),
+  });
+}
+
+function sendAppUpdate(): void {
+  if (!mainWindow || mainWindow.isDestroyed() || !appUpdateDisponible) return;
+  mainWindow.webContents.send("desktop:update-available", appUpdateDisponible);
+}
+
+function notifyWebUpdate(buildId: string): void {
+  if (lastNotifiedBuildId === buildId) return;
+  lastNotifiedBuildId = buildId;
+  if (mainWindow?.isFocused()) return;
+  notifierBureau({
+    body: "La nouvelle version sera appliquée dès que possible.",
+    iconPath: getIconPath(),
+    onClick: showMainWindow,
+    title: "Mise à jour de mAI prête",
+  });
+}
+
+async function verifierMiseAJourBureau(): Promise<void> {
+  try {
+    const resultat = await checkForUpdates();
+    if (!resultat.hasUpdate) return;
+    appUpdateDisponible = { version: resultat.latestVersion };
+    sendAppUpdate();
+    if (mainWindow && !mainWindow.isFocused()) {
+      notifierBureau({
+        body: `Version ${resultat.latestVersion ?? ""} disponible. Ouvrez À propos pour l’installer.`,
+        iconPath: getIconPath(),
+        onClick: openAboutWindow,
+        title: "mise à jour mAI",
+      });
+    }
+  } catch (error) {
+    console.warn("[mAI] vérification de version impossible :", error);
+  }
+}
+
+function navigateDeepLink(chemin: string): void {
+  pendingDeepLinkPath = chemin;
+  showMainWindow();
+  const window = mainWindow;
+  if (!window || window.webContents.isLoadingMainFrame()) return;
+  const cible = pendingDeepLinkPath;
+  pendingDeepLinkPath = null;
+  if (!cible) return;
+  offlineActive = false;
+  void window
+    .loadURL(new URL(cible, APP_URL).toString(), {
+      extraHeaders: "pragma: no-cache\n",
+    })
+    .catch(() => showOfflinePage());
+}
+
+async function lireJetonSessionBureau(): Promise<string | null> {
+  const window = mainWindow;
+  if (!window || window.isDestroyed()) return null;
+  try {
+    const trustedOrigin =
+      getTrustedOrigin(window.webContents.getURL(), getUrlValidationOptions()) ??
+      OFFICIAL_APP_ORIGIN;
+    const cookies = await window.webContents.session.cookies.get({
+      url: trustedOrigin,
+    });
+    return pickSessionToken(cookies);
+  } catch (error) {
+    console.warn("[mAI] lecture du cookie de session impossible :", error);
+    return null;
+  }
+}
+
+async function ouvrirCodeDepuisBureau(opts?: { workspacePath?: string }): Promise<void> {
+  showMainWindow();
+  const sessionToken = await lireJetonSessionBureau();
+  if (!sessionToken) {
+    notifierBureau({
+      body: "Connectez-vous à mAI dans la fenêtre principale avant d’ouvrir mAI Code.",
+      iconPath: getIconPath(),
+      onClick: showMainWindow,
+      title: "mAI Code",
+    });
+    return;
+  }
+  const resultat = await launchCode({ ...(opts ?? {}), sessionToken });
+  if (!resultat.success) {
+    notifierBureau({
+      body: resultat.error ?? "Impossible d’ouvrir mAI Code.",
+      iconPath: getIconPath(),
+      onClick: showMainWindow,
+      title: "mAI Code",
+    });
+  }
+}
+
+async function handleDeepLink(raw: string): Promise<void> {
+  const lien = parseDeepLink(raw);
+  if (!lien) return;
+  if (lien.kind === "code") {
+    await ouvrirCodeDepuisBureau();
+    return;
+  }
+  if (lien.kind === "cli") {
+    showMainWindow();
+    const res = await openCliWindow();
+    if (!res.success) {
+      notifierBureau({
+        body: res.error ?? "Impossible d’ouvrir mAI CLI.",
+        iconPath: getIconPath(),
+        onClick: showMainWindow,
+        title: "mAI CLI",
+      });
+    }
+    return;
+  }
+  navigateDeepLink(lien.path);
 }
 
 function createWindow(): void {
@@ -388,7 +552,13 @@ function createWindow(): void {
     autoHideMenuBar: false,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
-      additionalArguments: [`--mai-version=${app.getVersion()}`],
+      additionalArguments: [
+        `--mai-version=${app.getVersion()}`,
+        ...(getUrlValidationOptions().allowDevLoopback &&
+        getUrlValidationOptions().isPackaged === false
+          ? ["--mai-allow-dev-loopback"]
+          : []),
+      ],
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
@@ -412,6 +582,21 @@ function createWindow(): void {
       stopPendingUpdateChecks();
     }
     webReloadInProgress = false;
+    const adresse = mainWindow?.webContents.getURL() ?? "";
+    if (adresse.startsWith(APP_URL)) {
+      offlineActive = false;
+    }
+    if (pendingDeepLinkPath && adresse.startsWith(APP_URL)) {
+      const chemin = pendingDeepLinkPath;
+      pendingDeepLinkPath = null;
+      void mainWindow
+        ?.loadURL(new URL(chemin, APP_URL).toString(), {
+          extraHeaders: "pragma: no-cache\n",
+        })
+        .catch(() => showOfflinePage());
+      return;
+    }
+    sendWebUpdate();
     void checkForWebUpdate();
   });
 
@@ -428,20 +613,20 @@ function createWindow(): void {
   const launchUrl = targetApp
     ? `${APP_URL}/?app=${encodeURIComponent(targetApp)}`
     : APP_URL;
+  mainLaunchUrl = launchUrl;
 
   mainWindow.loadURL(launchUrl, { extraHeaders: "pragma: no-cache\n" }).catch((err) => {
     console.error("[mAI] loadURL failed:", err);
-    dialog.showErrorBox(
-      "Erreur de chargement",
-      `Impossible de charger ${launchUrl}\n\nVérifiez votre connexion internet.`
-    );
+    showOfflinePage();
   });
 
   // Gestion des liens externes : ouvrir dans le navigateur système
   const handleExternal = (url: string): boolean => {
     try {
       const parsed = new URL(url);
-      const isInternal = parsed.origin === new URL(APP_URL).origin;
+      const isInternal =
+        parsed.origin === new URL(APP_URL).origin &&
+        isValidAppUrl(url, getUrlValidationOptions());
       if (isInternal) return false; // laisse Electron naviguer
       if (["https:", "http:", "mailto:"].includes(parsed.protocol)) {
         void shell.openExternal(url).catch(() => {
@@ -486,23 +671,7 @@ function createWindow(): void {
       validatedURL === APP_URL ||
       validatedURL === `${APP_URL}/`;
     if (mainWindow && echecDuLancement) {
-      // On pourrait afficher une page offline, mais on garde simple : dialogue + retry
-      dialog
-        .showMessageBox(mainWindow, {
-          type: "error",
-          title: "Hors ligne",
-          message: "Connexion impossible",
-          detail: `Impossible de joindre ${APP_URL} (${errorDescription}). Vérifiez votre connexion puis réessayez.`,
-          buttons: ["Réessayer", "Quitter"],
-          defaultId: 0,
-        })
-        .then(({ response }) => {
-          if (response === 0) {
-            mainWindow?.loadURL(launchUrl, { extraHeaders: "pragma: no-cache\n" });
-          } else {
-            app.quit();
-          }
-        });
+      showOfflinePage();
     }
   });
 
@@ -570,6 +739,23 @@ function createMenu(): void {
       ],
     },
     {
+      label: "Applications",
+      submenu: [
+        {
+          label: "Ouvrir mAI Code",
+          click: () => {
+            void ouvrirCodeDepuisBureau();
+          },
+        },
+        {
+          label: "Ouvrir mAI CLI (Terminal)",
+          click: () => {
+            void openCliWindow();
+          },
+        },
+      ],
+    },
+    {
       label: "Fenêtre",
       submenu: [
         { role: "minimize" as const },
@@ -608,10 +794,18 @@ function createMenu(): void {
 }
 
 // Seconde instance : focus la fenêtre existante
-app.on("second-instance", () => {
-  if (mainWindow) {
-    if (mainWindow.isMinimized()) mainWindow.restore();
-    mainWindow.focus();
+app.on("second-instance", (_event, argv) => {
+  showMainWindow();
+  const lien = argv.find((argument) => argument.startsWith("mai://"));
+  if (lien) void handleDeepLink(lien);
+});
+
+app.on("open-url", (event, url) => {
+  event.preventDefault();
+  if (app.isReady()) {
+    void handleDeepLink(url);
+  } else {
+    pendingDeepLinkRaw = url;
   }
 });
 
@@ -634,6 +828,47 @@ app.whenReady().then(async () => {
 
   createWindow();
 
+  try {
+    const defaultApp = (process as NodeJS.Process & { defaultApp?: boolean }).defaultApp;
+    if (defaultApp && process.argv[1]) {
+      app.setAsDefaultProtocolClient("mai", process.execPath, [path.resolve(process.argv[1])]);
+    } else {
+      app.setAsDefaultProtocolClient("mai");
+    }
+  } catch (error) {
+    console.warn("[mAI] enregistrement du protocole mai:// impossible :", error);
+  }
+
+  registerCliSessionTokenProvider(lireJetonSessionBureau);
+
+  createTray({
+    iconPath: getIconPath(),
+    onCheckUpdates: openAboutWindow,
+    onLaunchMaiCode: () => {
+      void ouvrirCodeDepuisBureau();
+    },
+    onOpenCli: () => {
+      void openCliWindow();
+    },
+    onQuit: () => app.quit(),
+    onShow: showMainWindow,
+  });
+  const raccourci = globalShortcut.register("CommandOrControl+Shift+M", showMainWindow);
+  if (!raccourci) {
+    console.warn("[mAI] raccourci global déjà utilisé : CommandOrControl+Shift+M");
+  }
+
+  const lienInitial =
+    pendingDeepLinkRaw ?? process.argv.find((argument) => argument.startsWith("mai://"));
+  pendingDeepLinkRaw = null;
+  if (lienInitial) void handleDeepLink(lienInitial);
+
+  const appUpdatePoll = setInterval(() => {
+    void verifierMiseAJourBureau();
+  }, 6 * 60 * 60 * 1000);
+  appUpdatePoll.unref();
+  setTimeout(() => void verifierMiseAJourBureau(), 4000).unref();
+
   const versionPoll = setInterval(() => {
     void checkForWebUpdate();
   }, WEB_VERSION_POLL_INTERVAL_MS);
@@ -648,6 +883,11 @@ app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();
 });
 
+app.on("will-quit", () => {
+  globalShortcut.unregisterAll();
+  destroyTray();
+});
+
 // Sécurité : désactive la navigation vers file:// etc
 app.on("web-contents-created", (_event, contents) => {
   contents.on("will-attach-webview", (event) => {
@@ -655,14 +895,17 @@ app.on("web-contents-created", (_event, contents) => {
   });
 });
 
-// Les fonctions locales sont réservées au frame principal du site officiel.
+// Les fonctions locales sont réservées au frame principal d'une origine de confiance
+// immuable (séparée de toute préférence utilisateur ou variable modifiable).
 function trustedSender(
   event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent
 ): boolean {
   try {
-    return event.sender === mainWindow?.webContents &&
+    return (
+      event.sender === mainWindow?.webContents &&
       event.senderFrame === event.sender.mainFrame &&
-      new URL(event.senderFrame?.url || "about:blank").origin === new URL(APP_URL).origin;
+      isTrustedSenderOrigin(event.senderFrame?.url, getUrlValidationOptions())
+    );
   } catch {
     return false;
   }
@@ -674,47 +917,115 @@ ipcMain.on("desktop:user-activity", (event) => {
   }
 });
 
+// La page hors-ligne est un document local : elle ne peut pas passer la garde
+// d'origine du site, mais elle doit pouvoir relancer la connexion.
+function trustedOfflineSender(event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent): boolean {
+  try {
+    if (event.sender !== mainWindow?.webContents || event.senderFrame !== event.sender.mainFrame) {
+      return false;
+    }
+    const url = event.senderFrame?.url ?? "";
+    return url.startsWith("file://") && url.includes("/offline/index.html");
+  } catch {
+    return false;
+  }
+}
+
+ipcMain.handle("desktop:retry-connection", (event) => {
+  if (!trustedSender(event) && !trustedOfflineSender(event)) {
+    return { success: false };
+  }
+  if (!mainWindow || mainWindow.isDestroyed()) {
+    return { success: false };
+  }
+  offlineActive = false;
+  void mainWindow
+    .loadURL(mainLaunchUrl, { extraHeaders: "pragma: no-cache\n" })
+    .catch(() => showOfflinePage());
+  return { success: true };
+});
+
+ipcMain.on("desktop:quit", (event) => {
+  if (trustedSender(event) || trustedOfflineSender(event)) {
+    app.quit();
+  }
+});
+
+ipcMain.handle("desktop:get-update-state", (event) => {
+  if (!trustedSender(event)) {
+    return { appUpdate: null, webPending: false };
+  }
+  return {
+    appUpdate: appUpdateDisponible,
+    webPending: Boolean(pendingWebBuildId),
+  };
+});
+
+ipcMain.handle("desktop:apply-web-update", (event) => {
+  if (!trustedSender(event)) {
+    return { error: "Mise à jour refusée depuis cette fenêtre.", success: false };
+  }
+  if (!mainWindow || mainWindow.isDestroyed() || !pendingWebBuildId) {
+    return { error: "Aucune mise à jour en attente.", success: false };
+  }
+  reloadTargetBuildId = pendingWebBuildId;
+  webReloadInProgress = true;
+  mainWindow.webContents.reload();
+  return { success: true };
+});
+
+ipcMain.handle("desktop:open-about", (event) => {
+  if (!trustedSender(event)) return;
+  openAboutWindow();
+});
+
 ipcMain.handle("desktop:open-cli", async (event) => {
   if (!trustedSender(event)) return { success: false, error: "Ouverture du CLI refusée depuis cette fenêtre." };
   return openCliWindow();
 });
 
-ipcMain.handle("desktop:open-coder", async (event, opts) => {
-  if (!trustedSender(event)) return { success: false, error: "Ouverture de Coder refusée depuis cette fenêtre." };
+async function handleLaunchCodeIpc(
+  event: Electron.IpcMainInvokeEvent,
+  opts?: { workspacePath?: string }
+) {
+  if (!trustedSender(event)) {
+    return { success: false, error: "Ouverture de mAI Code refusée depuis cette fenêtre." };
+  }
   // Le cookie de session mAI est httpOnly : seul le Main peut le lire. Il est
-  // transmis à Coder par l environnement du processus enfant, jamais par un
-  // argument de ligne de commande ni par le renderer.
+  // transmis à mAI Code via l environnement et un fichier 0600, jamais par CLI argv ou renderer.
+  const trustedOrigin = getTrustedOrigin(
+    event.senderFrame?.url,
+    getUrlValidationOptions()
+  );
+  if (!trustedOrigin) {
+    return { success: false, error: "Ouverture de mAI Code refusée depuis cette origine." };
+  }
   let sessionToken: string | null = null;
   try {
-    const origin = new URL(event.senderFrame?.url || APP_URL).origin;
-    // 1. Cookies applicables à l'origine affichée : cas normal.
     const originCookies = await event.sender.session.cookies.get({
-      url: origin,
+      url: trustedOrigin,
     });
     sessionToken = pickSessionToken(originCookies);
-    // 2. Repli sur l'ensemble du magasin : le cookie de session peut vivre
-    //    sur un autre sous-domaine mAI (ou avoir été renommé) sans que le
-    //    cookie d'origine soit visible ici.
-    if (!sessionToken) {
-      const allCookies = await event.sender.session.cookies.get({});
-      sessionToken = pickSessionToken(allCookies);
-    }
   } catch (error) {
     console.warn("[mAI] lecture du cookie de session impossible :", error);
   }
   if (!sessionToken) {
     return { success: false, error: sessionTokenError() };
   }
-  return launchCoder({ ...(opts ?? {}), sessionToken });
-});
+  return launchCode({ ...(opts ?? {}), sessionToken });
+}
 
-ipcMain.handle("desktop:get-coder-status", (event) => {
+function handleGetCodeStatusIpc(event: Electron.IpcMainInvokeEvent) {
   if (!trustedSender(event)) return { installed: false };
-  const embedded = readEmbeddedCoderVersion();
-  const error = coderVersionError();
+  const embedded = readEmbeddedCodeVersion();
+  const error = codeVersionError();
   return {
     error: error ?? undefined,
-    installed: Boolean(resolveCoderExecutable()) && !error,
+    installed: Boolean(resolveCodeExecutable()) && !error,
     version: embedded?.version,
   };
-});
+}
+
+ipcMain.handle("desktop:launch-mai-code", (event, opts) => handleLaunchCodeIpc(event, opts));
+ipcMain.handle("desktop:open-code", (event, opts) => handleLaunchCodeIpc(event, opts));
+ipcMain.handle("desktop:get-code-status", (event) => handleGetCodeStatusIpc(event));

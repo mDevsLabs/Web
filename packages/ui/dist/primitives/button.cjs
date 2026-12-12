@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -31,8 +30,4 @@ const Button = (0, import_react.forwardRef)(function Button2({ variant = "solid"
     loading && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "md-spinner", "aria-hidden": "true" }),
     children
   ] });
-});
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Button
 });

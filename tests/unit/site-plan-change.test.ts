@@ -66,11 +66,15 @@ describe("changements de forfait Neon (redeemUpgradeCodeForUser & downgradeUserT
           uses_count: 1,
         },
       ],
-      // 2. SELECT subscription_code_redemptions
+      // 2. SELECT tier FROM users (refus de rétrogradation)
+      [{ tier: "Free" }],
+      // 3. Sonde d'existence de subscription_code_redemptions
       [],
-      // 3. UPDATE subscription_codes RETURNING id
+      // 4. INSERT subscription_code_redemptions RETURNING id
+      [{ id: 1 }],
+      // 5. UPDATE subscription_codes RETURNING id
       [{ id: 7 }],
-      // 4. UPDATE users RETURNING id, email, username, phone, avatar_url
+      // 6. UPDATE users RETURNING id, email, username, phone, avatar_url
       [
         {
           avatar_url: null,
@@ -80,9 +84,7 @@ describe("changements de forfait Neon (redeemUpgradeCodeForUser & downgradeUserT
           username: "alice",
         },
       ],
-      // 5. INSERT subscription_code_redemptions
-      [],
-      // 6. UPDATE mprojects_api_keys
+      // 7. UPDATE mprojects_api_keys
       [],
     ];
 
@@ -102,11 +104,16 @@ describe("changements de forfait Neon (redeemUpgradeCodeForUser & downgradeUserT
       true
     );
     expect(queries.some((q) => q.includes("UPDATE users"))).toBe(true);
-    expect(
-      queries.some((q) =>
-        q.includes("INSERT INTO subscription_code_redemptions")
-      )
-    ).toBe(true);
+    // Le rachat est inséré AVANT l'incrément du compteur : c'est l'ordre qui
+    // départage deux requêtes concurrentes du même compte.
+    const indexRachat = queries.findIndex((q) =>
+      q.includes("INSERT INTO subscription_code_redemptions")
+    );
+    const indexCompteur = queries.findIndex((q) =>
+      q.includes("UPDATE subscription_codes")
+    );
+    expect(indexRachat).toBeGreaterThanOrEqual(0);
+    expect(indexCompteur).toBeGreaterThan(indexRachat);
     expect(sendVerificationEmailMock).toHaveBeenCalledWith(
       "alice@example.com",
       "",
@@ -151,7 +158,12 @@ describe("changements de forfait Neon (redeemUpgradeCodeForUser & downgradeUserT
           uses_count: 1,
         },
       ],
-      [{ id: 1 }],
+      // SELECT tier FROM users
+      [{ tier: "Free" }],
+      // Sonde d'existence de la table de rachats
+      [],
+      // INSERT ... ON CONFLICT DO NOTHING RETURNING id -> aucune ligne
+      [],
     ];
     const alreadyUsed = await redeemUpgradeCodeForUser({
       code: "USED-CODE",
@@ -164,12 +176,41 @@ describe("changements de forfait Neon (redeemUpgradeCodeForUser & downgradeUserT
     expect(alreadyUsed.error).toContain("déjà débloqué");
   });
 
+  it("refuse un code de forfait INFÉRIEUR au forfait actuel", async () => {
+    process.env.MAI_PLUS_CODE = "ENV-PLUS-1";
+    nextRows = [
+      // 1. SELECT subscription_codes -> vide
+      [],
+      // 2. SELECT tier FROM users -> le compte est déjà Max
+      [{ tier: "Max" }],
+    ];
+
+    const res = await redeemUpgradeCodeForUser({
+      code: "env-plus-1",
+      email: "alice@example.com",
+      userId: "42",
+    });
+
+    expect(res.success).toBe(false);
+    if (res.success) {
+      throw new Error("échec attendu");
+    }
+    expect(res.code).toBe("downgrade_refused");
+    expect(res.error).toContain("inférieur");
+    // Aucune écriture : ni compteur, ni forfait, ni clés API.
+    expect(queries.some((q) => q.includes("UPDATE users"))).toBe(false);
+  });
+
   it("bascule sur les codes d'environnement si absent de subscription_codes", async () => {
     process.env.MAI_PRO_CODE = "ENV-PRO-999";
     nextRows = [
       // 1. SELECT subscription_codes -> vide
       [],
-      // 2. UPDATE users
+      // 2. SELECT tier FROM users
+      [{ tier: "Free" }],
+      // 3. INSERT subscription_code_redemptions (code d'environnement)
+      [{ id: 1 }],
+      // 4. UPDATE users
       [
         {
           avatar_url: null,
@@ -179,7 +220,7 @@ describe("changements de forfait Neon (redeemUpgradeCodeForUser & downgradeUserT
           username: "bob",
         },
       ],
-      // 3. UPDATE mprojects_api_keys
+      // 5. UPDATE mprojects_api_keys
       [],
     ];
 

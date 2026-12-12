@@ -47,8 +47,11 @@ vi.mock("electron", () => {
   }
   const mockElectron = {
     app: {
+      isPackaged: false,
+      // Isoler les tests unitaires du binaire réel compilé dans `apps/cli/dist`.
+      getAppPath: () => path.join(process.cwd(), "tests/stubs/missing-desktop"),
       getPath: (_name?: string) => process.cwd(),
-      getVersion: () => "0.9.2",
+      getVersion: () => "0.9.7",
     },
     BrowserWindow,
     ipcMain: {
@@ -173,27 +176,17 @@ describe("fenêtre CLI bureau", () => {
     mocks.windows[0].destroy();
     expect(terminal.kill).toHaveBeenCalledOnce();
   });
-  it("ne propose pas une installation réalisable lorsque npm manque", async () => {
-    await openCliWindow();
-    const state = await mocks.handlers.get("cli:install")!(
-      sender(mocks.windows[0])
-    );
-    expect(state.error).toContain("Node.js");
-    expect(mocks.spawn).not.toHaveBeenCalled();
-  });
-  it("installe uniquement après une demande explicite", async () => {
+  it("ne propose pas d'installer l'ancien paquet global npm gelé @mdevs/mai-cli", async () => {
     for (const command of ["npm", "node"]) {
       mocks.detected.add(command);
     }
-    fakeTerminal();
     await openCliWindow();
     const state = await mocks.handlers.get("cli:install")!(
       sender(mocks.windows[0])
     );
-    expect(state.installing).toBe(true);
-    expect(JSON.stringify(mocks.spawn.mock.calls[0])).toContain(
-      "install -g @mdevs/mai-cli"
-    );
+    expect(state.installing).toBe(false);
+    expect(state.error).toContain("embarqué");
+    expect(mocks.spawn).not.toHaveBeenCalled();
   });
   it("refuse les commandes provenant d'une frame distante", async () => {
     await openCliWindow();

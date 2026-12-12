@@ -40,8 +40,6 @@ describe("Téléphone OWL-OS : thème clair, icônes noires et intégration @mde
     expect(appSrc).toContain("<SegmentedControl");
     expect(appSrc).toContain("<Switch");
 
-    // Le manifeste est un artefact de build (gitignoré) : absent en CI qui
-    // lance les tests unitaires avant `pnpm build`. On ne le vérifie que s'il existe.
     const manifestPath = path.join(ROOT, "public/blackline/manifest.json");
     if (fs.existsSync(manifestPath)) {
       const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8")) as {
@@ -55,18 +53,27 @@ describe("Téléphone OWL-OS : thème clair, icônes noires et intégration @mde
     }
   });
 
-  it("force le thème clair et des icônes noires (#09090b) dans blackline.css isolé", () => {
-    const css = fs.readFileSync(
-      path.join(ROOT, "components/blackline/blackline.css"),
-      "utf8"
+  it("isole le thème clair @mdevs/ui et la police Inter dans la feuille différée du téléphone", () => {
+    const phoneCssPath = path.join(
+      ROOT,
+      "components/blackline/blackline-phone.css"
     );
-    expect(css).toContain("--md-icon-color:#09090b");
-    expect(css).toContain("color-scheme:light");
-    expect(css).toContain("stroke:#09090b");
-    expect(css).toMatch(
+    const criticalCssPath = path.join(
+      ROOT,
+      "components/blackline/blackline.css"
+    );
+    expect(fs.existsSync(phoneCssPath)).toBe(true);
+    const phoneCss = fs.readFileSync(phoneCssPath, "utf8");
+    const criticalCss = fs.readFileSync(criticalCssPath, "utf8");
+    expect(criticalCss).not.toContain("@mdevs/ui");
+    expect(criticalCss).not.toContain("inter-variable");
+    expect(phoneCss).toContain("--md-icon-color:#09090b");
+    expect(phoneCss).toContain("color-scheme:light");
+    expect(phoneCss).toContain("stroke:#09090b");
+    expect(phoneCss).toMatch(
       /url\(["']?\/blackline\/assets\/inter-variable-[^"')]+\.woff2["']?\)/
     );
-    expect(css).toMatch(
+    expect(phoneCss).toMatch(
       /\.blackline-root \.md-root\[data-md-theme=(["']?)dark\1\]/
     );
   });

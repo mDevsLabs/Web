@@ -881,7 +881,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
             saveSelection();
             closeMention();
           }}
-          className={`rte-content w-full bg-transparent text-black dark:text-white text-sm sm:text-base leading-relaxed focus:outline-none overflow-y-auto ${
+          className={`rte-content w-full bg-transparent text-black dark:text-white text-sm sm:text-base leading-relaxed rounded-md focus-visible:ring-2 focus-visible:ring-zinc-400/60 overflow-y-auto ${
             fillHeight
               ? 'flex-1 min-h-[10rem] sm:min-h-[14rem]'
               : compact
@@ -930,7 +930,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
                   }
                 }}
                 placeholder="Nom du lien (ex : ICI)"
-                className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 text-sm text-black dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-500"
+                className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 text-sm text-black dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-400 dark:focus:border-zinc-500"
               />
               {!linkDraft.lockedUrl && (
                 <input
@@ -944,7 +944,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
                     }
                   }}
                   placeholder="https://…"
-                  className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 text-sm text-black dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-500 font-mono text-xs"
+                  className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-50 dark:bg-black border border-zinc-200 dark:border-zinc-800 text-sm text-black dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-400 dark:focus:border-zinc-500 font-mono text-xs"
                 />
               )}
               <button

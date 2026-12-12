@@ -1,4 +1,10 @@
 import { type ReactNode } from 'react';
+export interface TooltipProviderProps {
+    children: ReactNode;
+    delayDuration?: number;
+    skipDelayDuration?: number;
+}
+export declare function TooltipProvider({ children, delayDuration, skipDelayDuration }: TooltipProviderProps): import("react").JSX.Element;
 export interface TooltipProps {
     content: ReactNode;
     children: ReactNode;

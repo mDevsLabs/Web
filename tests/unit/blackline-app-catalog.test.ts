@@ -23,35 +23,38 @@ describe("Blackline dans le catalogue des applications", () => {
     expect(isAppKey("blackline")).toBe(true);
   });
 
-  it("apparaît dans l'ordre d'affichage après Coder et sans CLI", () => {
+  it("apparaît dans l'ordre d'affichage après mAI Code et mAI CLI", () => {
     const cles = APP_ORDER.map((entree) => entree.key);
     expect(cles).toEqual([
       "mai",
       "site",
       "vibe",
       "code",
+      "cli",
       "blackline",
       "quizzly",
     ]);
-    expect(cles).not.toContain("cli");
   });
 
-  it("est affichée après Coder dans le menu des applications", () => {
+  it("est affichée après mAI Code et mAI CLI dans le menu des applications", () => {
     const ordreMenu = APP_MENU_ORDER.map((entree) => entree.entry.key);
     expect(ordreMenu).toEqual([
       "mai",
       "site",
       "vibe",
       "code",
+      "cli",
       "blackline",
       "quizzly",
     ]);
 
     const positionCode = ordreMenu.indexOf("code");
+    const positionCli = ordreMenu.indexOf("cli");
     const positionBlackline = ordreMenu.indexOf("blackline");
     const positionQuizzly = ordreMenu.indexOf("quizzly");
     expect(positionCode).toBeGreaterThan(-1);
-    expect(positionBlackline).toBeGreaterThan(positionCode);
+    expect(positionCli).toBeGreaterThan(positionCode);
+    expect(positionBlackline).toBeGreaterThan(positionCli);
     expect(positionQuizzly).toBeGreaterThan(positionBlackline);
   });
 

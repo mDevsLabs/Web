@@ -5,8 +5,13 @@
 import { useEffect, useState } from "react";
 import useSWR from "swr";
 import { readJson } from "@/lib/client/read-json";
+import type { SearchIndexResponse } from "@/lib/search/types";
 
-export function useQuickSearch<T>(query: string, open: boolean, limit: number) {
+export function useQuickSearch<T = SearchIndexResponse>(
+  query: string,
+  open: boolean,
+  limit: number
+) {
   const normalizedQuery = query.trim();
   const [debouncedQuery, setDebouncedQuery] = useState("");
   useEffect(() => {
@@ -19,7 +24,7 @@ export function useQuickSearch<T>(query: string, open: boolean, limit: number) {
   const current = ready && normalizedQuery === debouncedQuery;
   const { data, error, isLoading, isValidating, mutate } = useSWR<T>(
     current
-      ? `/api/search?q=${encodeURIComponent(normalizedQuery)}&limit=${limit}`
+      ? `/api/recherche?q=${encodeURIComponent(normalizedQuery)}&limit=${limit}`
       : null,
     readJson<T>,
     { revalidateOnFocus: false, shouldRetryOnError: false }

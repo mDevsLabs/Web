@@ -10,15 +10,29 @@ import { getPaidTierRank, type PaidTier } from "@/lib/auth/plan";
 // timeouts techniques de l'hébergement (par appel modèle / outil / réseau) :
 // un run Plus peut durer une heure réelle, quitte à être avancé par plusieurs
 // invocations successives (checkpoints + ticks).
-export const TIER_RUN_LIMIT_MS: Record<PaidTier, number | null> = {
-  max: null, // aucune limite produit globale
+// Le forfait Max n'a plus de limite NULL : il dispose d'un plafond dur de 12 h
+// d'activité cumulée. Un run sans borne temporelle pouvait enchaîner les
+// invocations et facturer un coût non plafonné ; la limite reste très au-dessus
+// de l'usage légitime, mais elle existe.
+export const TIER_RUN_LIMIT_MS: Record<PaidTier, number> = {
+  max: 12 * 60 * 60 * 1000, // 12 heures
   plus: 60 * 60 * 1000, // 1 heure
   pro: 3 * 60 * 60 * 1000, // 3 heures
 };
 
+// Plafond TECHNIQUE de tokens par run, tous forfaits. Il ne remplace pas la
+// limite de durée : il borne un run qui consommerait énormément en peu de
+// temps. Valeurs volontairement hautes (aucun usage légitime ne les atteint),
+// mais finies : un run ne peut plus être budgétairement infini.
+export const TIER_RUN_TOKEN_LIMIT: Record<PaidTier, number> = {
+  max: 20_000_000,
+  plus: 3_000_000,
+  pro: 8_000_000,
+};
+
 // Libellés d'affichage : une seule formulation, lue par l'API et l'interface.
 export const TIER_RUN_LIMIT_LABELS: Record<PaidTier, string> = {
-  max: "Aucune limite globale",
+  max: "12 heures",
   plus: "1 heure",
   pro: "3 heures",
 };
@@ -36,7 +50,8 @@ export const TECHNICAL_TIMEOUTS_MS = {
 } as const;
 
 export type TierRunLimit = {
-  limitMs: number | null;
+  limitMs: number;
+  limitTokens: number;
   tier: PaidTier;
 };
 
@@ -46,13 +61,21 @@ export function tierRunLimit(tier: string | null | undefined): TierRunLimit {
   if (!normalized) {
     // Forfait non payant : Agent est de toute façon refusé par la garde ; on
     // applique le plancher le plus strict pour rester fail-safe.
-    return { limitMs: TIER_RUN_LIMIT_MS.plus, tier: "plus" };
+    return {
+      limitMs: TIER_RUN_LIMIT_MS.plus,
+      limitTokens: TIER_RUN_TOKEN_LIMIT.plus,
+      tier: "plus",
+    };
   }
-  return { limitMs: TIER_RUN_LIMIT_MS[normalized], tier: normalized };
+  return {
+    limitMs: TIER_RUN_LIMIT_MS[normalized],
+    limitTokens: TIER_RUN_TOKEN_LIMIT[normalized],
+    tier: normalized,
+  };
 }
 
 export function hasGlobalRunLimit(tier: string | null | undefined): boolean {
-  return tierRunLimit(tier).limitMs !== null;
+  return tierRunLimit(tier).limitMs > 0;
 }
 
 export function tierNameFromRank(rank: number): PaidTier | null {
@@ -67,7 +90,8 @@ export function tierNameFromRank(rank: number): PaidTier | null {
 export type TierCapabilities = {
   isPaid: boolean;
   productRunLimitLabel: string;
-  productRunLimitMs: number | null;
+  productRunLimitMs: number;
+  productRunTokenLimit: number;
   technicalTimeoutsMs: typeof TECHNICAL_TIMEOUTS_MS;
   tier: PaidTier;
 };
@@ -80,6 +104,7 @@ export function tierCapabilities(
     isPaid: getPaidTierRank(tier) > 0,
     productRunLimitLabel: TIER_RUN_LIMIT_LABELS[limit.tier],
     productRunLimitMs: limit.limitMs,
+    productRunTokenLimit: limit.limitTokens,
     technicalTimeoutsMs: TECHNICAL_TIMEOUTS_MS,
     tier: limit.tier,
   };

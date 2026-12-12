@@ -27,17 +27,3 @@ __reExport(monitor_exports, require("./monitor-timeline.cjs"), module.exports);
 __reExport(monitor_exports, require("./monitor-stats.cjs"), module.exports);
 __reExport(monitor_exports, require("./monitor-empty-state.cjs"), module.exports);
 __reExport(monitor_exports, require("./monitor-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./monitor-overview.cjs"),
-  ...require("./monitor-card.cjs"),
-  ...require("./monitor-list.cjs"),
-  ...require("./monitor-table.cjs"),
-  ...require("./monitor-form.cjs"),
-  ...require("./monitor-filters.cjs"),
-  ...require("./monitor-timeline.cjs"),
-  ...require("./monitor-stats.cjs"),
-  ...require("./monitor-empty-state.cjs"),
-  ...require("./monitor-settings.cjs")
-});

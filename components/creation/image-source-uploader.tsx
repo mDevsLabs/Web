@@ -27,7 +27,7 @@ export function ImageSourceUploader({
           <span>Image de référence / Édition</span>
         </span>
         {supportsImageToImage && (
-          <span className="text-[10px] text-emerald-400 font-medium bg-emerald-500/10 px-1.5 py-0.5 rounded">
+          <span className="rounded bg-success/10 px-1.5 py-0.5 text-[10px] font-medium text-success">
             Édition supportée
           </span>
         )}

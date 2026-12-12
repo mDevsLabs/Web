@@ -163,7 +163,7 @@ export function PostComposerPanels({
                   {m.media_type === "video" ? "VIDÉO" : "IMAGE"} {idx + 1}
                 </span>
                 <input
-                  className="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-600"
+                  className="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-600"
                   maxLength={280}
                   onChange={(e) => handleCaptionChange(idx, e.target.value)}
                   placeholder={"Ajouter une légende…"}
@@ -193,7 +193,7 @@ export function PostComposerPanels({
           </div>
           {canSchedule ? (
             <input
-              className="w-full px-3.5 py-2.5 rounded-xl bg-black border border-zinc-800 text-sm text-white focus:outline-none focus:border-zinc-500"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-black border border-zinc-800 text-sm text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
               min={minScheduleTime}
               onChange={(e) => setScheduledAt(e.target.value)}
               type="datetime-local"
@@ -232,7 +232,7 @@ export function PostComposerPanels({
             </button>
           </div>
           <input
-            className="w-full px-3 py-2 rounded-xl bg-black border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
+            className="w-full px-3 py-2 rounded-xl bg-black border border-zinc-800 text-sm text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
             maxLength={120}
             onChange={(e) => setPollQuestion(e.target.value)}
             placeholder="Question (optionnel, 120 car.)"
@@ -242,7 +242,7 @@ export function PostComposerPanels({
           {pollOptions.map((opt, i) => (
             <div className="flex items-center gap-2" key={i}>
               <input
-                className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
+                className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black border border-zinc-800 text-sm text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
                 maxLength={80}
                 onChange={(e) =>
                   setPollOptions((prev) =>
@@ -278,7 +278,7 @@ export function PostComposerPanels({
               </button>
             )}
             <select
-              className="ml-auto px-2 py-1.5 rounded-xl bg-black border border-zinc-800 text-xs text-white focus:outline-none"
+              className="ml-auto px-2 py-1.5 rounded-xl bg-black border border-zinc-800 text-xs text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60"
               onChange={(e) => setPollDuration(Number(e.target.value))}
               title="Durée du sondage"
               value={pollDuration}
@@ -344,7 +344,7 @@ export function PostComposerPanels({
           ) : (
             <>
               <input
-                className="w-full px-3 py-2 rounded-xl bg-black border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
+                className="w-full px-3 py-2 rounded-xl bg-black border border-zinc-800 text-sm text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
                 onChange={(e) => setCollabQuery(e.target.value)}
                 placeholder="Rechercher un utilisateur…"
                 type="text"

@@ -11,6 +11,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { SearchSafeImage } from "@/components/search/search-safe-image";
+import { sanitizeExternalHttpUrl } from "@/lib/search/url-safety";
 import type { SearchVideoHit } from "@/lib/search/you-client";
 
 /**
@@ -230,6 +231,8 @@ export function SearchVideosView({
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowFullScreen
                         className="w-full h-full border-0"
+                        referrerPolicy="no-referrer"
+                        sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
                         src={embed.embedUrl}
                         title={selectedVideo.title}
                       />
@@ -260,7 +263,10 @@ export function SearchVideosView({
                       </p>
                       <a
                         className="inline-flex items-center gap-2 rounded-xl bg-primary text-primary-foreground px-4 py-2 text-xs font-semibold hover:opacity-90 transition-all shadow-sm cursor-pointer"
-                        href={selectedVideo.page_url}
+                        href={
+                          sanitizeExternalHttpUrl(selectedVideo.page_url) ??
+                          undefined
+                        }
                         rel="noopener noreferrer"
                         target="_blank"
                       >
@@ -318,7 +324,10 @@ export function SearchVideosView({
 
                   <a
                     className="inline-flex items-center gap-2 rounded-xl bg-primary text-primary-foreground px-4 py-2 text-xs font-semibold hover:opacity-90 active:scale-95 transition-all shadow-sm cursor-pointer"
-                    href={selectedVideo.page_url}
+                    href={
+                      sanitizeExternalHttpUrl(selectedVideo.page_url) ??
+                      undefined
+                    }
                     rel="noopener noreferrer"
                     target="_blank"
                   >

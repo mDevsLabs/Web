@@ -8,8 +8,13 @@ import { errorResponse } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
 import { toMcpServerDto } from "@/lib/mcp/dto";
 import { installMcpTemplate } from "@/lib/mcp-templates/install";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 export async function POST(request: Request) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const user = await getMaiUser();
   if (!user) {
     return errorResponse("auth_required");

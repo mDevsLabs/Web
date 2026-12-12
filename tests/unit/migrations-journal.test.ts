@@ -186,5 +186,5 @@ describe("Journal des migrations — concordance avec le disque", () => {
       }
     }
     expect(fautives).toEqual([]);
-  });
+  }, 30_000); // Budget I/O sous exécution parallèle de toute la suite (120+ fichiers SQL).
 });

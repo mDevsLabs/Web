@@ -1,9 +1,31 @@
 import "server-only";
 import { and, count, desc, eq, exists, isNull, or, sql } from "drizzle-orm";
+import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
 import { MEMORY_CONTENT_MAX_LENGTH } from "@/lib/constants";
 import { agent, project, projectMember, userMemory } from "../schema";
 import { getAgentById } from "./agents";
+import * as connection from "./connection";
 import { _rawClient, dbReady, getDb } from "./connection";
+
+function getMemoryReadDb() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof connection.getHttpDb === "function") {
+    return connection.getHttpDb();
+  }
+  return getDb();
+}
+
+function getMemoryReadSql() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof connection.getHttpSql === "function") {
+    return connection.getHttpSql() as unknown as NonNullable<typeof _rawClient>;
+  }
+  return _rawClient;
+}
 
 export async function getGlobalMemories({
   userId,
@@ -14,7 +36,7 @@ export async function getGlobalMemories({
   limit?: number;
   includeDisabled?: boolean;
 }) {
-  const database = await getDb();
+  const database = getMemoryReadDb();
   const conditions = [
     eq(userMemory.userId, userId),
     isNull(userMemory.agentId),
@@ -42,7 +64,7 @@ export async function getAgentMemories({
   limit?: number;
   includeDisabled?: boolean;
 }) {
-  const database = await getDb();
+  const database = getMemoryReadDb();
   const conditions = [
     eq(userMemory.userId, userId),
     eq(userMemory.agentId, agentId),
@@ -69,7 +91,7 @@ export async function getProjectMemories({
   limit?: number;
   includeDisabled?: boolean;
 }) {
-  const database = await getDb();
+  const database = getMemoryReadDb();
   const conditions = [
     eq(userMemory.userId, userId),
     eq(userMemory.projectId, projectId),
@@ -94,16 +116,8 @@ export async function countMemories({
   agentId?: string | null;
   projectId?: string | null;
 }) {
-  const database = await getDb();
-  const conditions = [eq(userMemory.userId, userId)];
-  if (agentId) {
-    conditions.push(eq(userMemory.agentId, agentId));
-  } else if (projectId) {
-    conditions.push(eq(userMemory.projectId, projectId));
-  } else {
-    conditions.push(isNull(userMemory.agentId));
-    conditions.push(isNull(userMemory.projectId));
-  }
+  const database = getMemoryReadDb();
+  const conditions = memoryScopeConditions({ agentId, projectId, userId });
   const [result] = await database
     .select({ value: count() })
     .from(userMemory)
@@ -135,19 +149,149 @@ export async function getUserScopeMemoriesForChat({
 
 export async function getGhostMemoryEnabled(userId: string): Promise<boolean> {
   try {
-    await dbReady();
-    if (!_rawClient) {
+    let rawSql = getMemoryReadSql();
+    if (!rawSql) {
+      await dbReady();
+      rawSql = _rawClient;
+    }
+    if (!rawSql) {
       return false;
     }
-    const rows = await _rawClient`
-      SELECT ghost_memory_enabled FROM users
-      WHERE id::text = ${userId}::text OR username = ${userId}::text OR email = ${userId}::text
-      LIMIT 1`;
+    const legacy = legacyIdentityMatchEnabled();
+    const rows = legacy
+      ? await rawSql`
+          SELECT ghost_memory_enabled FROM users
+          WHERE id::text = ${userId}::text
+             OR (username IS NOT NULL AND LOWER(username) = LOWER(${userId}::text))
+             OR (email IS NOT NULL AND LOWER(email) = LOWER(${userId}::text))
+          ORDER BY (id::text = ${userId}::text) DESC, id
+          LIMIT 1`
+      : await rawSql`
+          SELECT ghost_memory_enabled FROM users
+          WHERE id::text = ${userId}::text
+          LIMIT 1`;
     return Boolean((rows as any[])[0]?.ghost_memory_enabled);
   } catch (e) {
     console.error("getGhostMemoryEnabled error", e);
     return false;
   }
+}
+
+/**
+ * Conditions de portée partagées par le comptage et la création atomique.
+ *
+ * Une portée est exclusive : `agentId` prime, sinon `projectId`, sinon la
+ * mémoire globale. Dupliquer cette règle dans deux requêtes la ferait
+ * diverger silencieusement (le compteur ne verrait plus le même ensemble que
+ * l'insertion).
+ */
+function memoryScopeConditions({
+  userId,
+  agentId,
+  projectId,
+}: {
+  userId: string;
+  agentId?: string | null;
+  projectId?: string | null;
+}) {
+  const conditions = [eq(userMemory.userId, userId)];
+  if (agentId) {
+    conditions.push(eq(userMemory.agentId, agentId));
+  } else if (projectId) {
+    conditions.push(eq(userMemory.projectId, projectId));
+  } else {
+    conditions.push(isNull(userMemory.agentId));
+    conditions.push(isNull(userMemory.projectId));
+  }
+  return conditions;
+}
+
+function memoryScopeLockKey({
+  userId,
+  agentId,
+  projectId,
+}: {
+  userId: string;
+  agentId?: string | null;
+  projectId?: string | null;
+}): string {
+  if (agentId) {
+    return `memory:${userId}:agent:${agentId}`;
+  }
+  if (projectId) {
+    return `memory:${userId}:project:${projectId}`;
+  }
+  return `memory:${userId}:global`;
+}
+
+export type CreateMemoryWithinLimitOutcome =
+  | { memory: typeof userMemory.$inferSelect; status: "created" }
+  | { status: "limit_reached" }
+  | { status: "empty_content" };
+
+/**
+ * Crée une mémoire SI le plafond de sa portée n'est pas atteint, en une seule
+ * transaction.
+ *
+ * Lire le compte puis insérer dans deux requêtes séparées laissait une fenêtre
+ * de course : deux appels simultanés lisaient le même compteur et dépassaient
+ * le plafond (CWE-362). Le verrou consultatif transactionnel sérialise les
+ * créations d'une même portée ; il est libéré automatiquement au commit ou au
+ * rollback, donc un échec ne bloque jamais la portée.
+ */
+export async function createMemoryWithinLimit({
+  userId,
+  content,
+  agentId = null,
+  projectId = null,
+  tags = [],
+  isImportant = false,
+  isEnabled = true,
+  limit,
+}: {
+  userId: string;
+  content: string;
+  agentId?: string | null;
+  projectId?: string | null;
+  tags?: string[];
+  isImportant?: boolean;
+  isEnabled?: boolean;
+  limit: number;
+}): Promise<CreateMemoryWithinLimitOutcome> {
+  const safe = sanitizeMemoryContent(content);
+  if (!safe) {
+    return { status: "empty_content" };
+  }
+  const database = await getDb();
+  const scopeKey = memoryScopeLockKey({ agentId, projectId, userId });
+  return database.transaction(async (tx) => {
+    await tx.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtext(${scopeKey})::bigint)`
+    );
+    const [current] = await tx
+      .select({ value: count() })
+      .from(userMemory)
+      .where(and(...memoryScopeConditions({ agentId, projectId, userId })));
+    if ((current?.value ?? 0) >= limit) {
+      return { status: "limit_reached" as const };
+    }
+    const [created] = await tx
+      .insert(userMemory)
+      .values({
+        agentId: agentId ?? null,
+        content: safe,
+        isEnabled: isEnabled ?? true,
+        isImportant: isImportant ?? false,
+        projectId: projectId ?? null,
+        tags: tags ?? [],
+        userId,
+      })
+      .returning();
+    if (!created) {
+      return { status: "limit_reached" as const };
+    }
+    return { memory: created, status: "created" as const };
+  });
 }
 
 export async function createMemory({

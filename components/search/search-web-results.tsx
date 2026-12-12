@@ -10,6 +10,7 @@ import {
 } from "@mdevs/icons";
 import { motion } from "framer-motion";
 import { SearchSafeImage } from "@/components/search/search-safe-image";
+import { sanitizeExternalHttpUrl } from "@/lib/search/url-safety";
 import type { SearchWebHit } from "@/lib/search/you-client";
 
 export interface SearchWebResultsProps {
@@ -47,6 +48,14 @@ export function SearchWebResults({
   onCopyLink,
   onRequestTargetSummary,
 }: SearchWebResultsProps) {
+  // Défense en profondeur : le serveur filtre déjà les protocoles, mais un
+  // résultat peut venir d'un cache ou d'une autre source. Une URL qui n'est
+  // pas HTTP(S) n'est jamais rendue comme lien.
+  const safeResults = filteredResults.flatMap((item) => {
+    const url = sanitizeExternalHttpUrl(item.url);
+    return url ? [{ ...item, url }] : [];
+  });
+
   return (
     <div className="flex flex-col gap-4">
       {wikiFirst && activeTab === "web" ? (
@@ -61,9 +70,9 @@ export function SearchWebResults({
 
       <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground px-1">
         <span>
-          {filteredResults.length} résultat
-          {filteredResults.length > 1 ? "s" : ""} trouvé
-          {filteredResults.length > 1 ? "s" : ""}
+          {safeResults.length} résultat
+          {safeResults.length > 1 ? "s" : ""} trouvé
+          {safeResults.length > 1 ? "s" : ""}
           {truncated && requestedCount ? (
             <span className="text-warning">
               {" "}
@@ -78,14 +87,14 @@ export function SearchWebResults({
         ) : null}
       </div>
 
-      {filteredResults.length === 0 ? (
+      {safeResults.length === 0 ? (
         <div className="surface-card p-8 text-center text-sm text-muted-foreground">
           {activeTab === "wikipedia"
             ? `Aucun article Wikipédia pour « ${submittedQuery} ».`
             : `Aucun résultat web trouvé pour « ${submittedQuery} ».`}
         </div>
       ) : (
-        filteredResults.map((item, index) => {
+        safeResults.map((item, index) => {
           let hostname = "";
           try {
             hostname = new URL(item.url).hostname;

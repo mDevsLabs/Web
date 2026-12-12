@@ -47,6 +47,19 @@ describe("persistGeneratedImage", () => {
     }
   });
 
+  it("refuse un buffer qui n'est pas une image reconnue (BUG-M26)", async () => {
+    getStorageNodesMock.mockReturnValue([]);
+    const html = new TextEncoder().encode("<html><script>alert(1)</script>");
+    const result = await persistGeneratedImage({
+      buffer: html,
+      contentType: "image/png",
+      userId: "user-1",
+    });
+    expect(result).toEqual({ ok: false, reason: "invalid_image" });
+    expect(putMock).not.toHaveBeenCalled();
+    expect(uploadWithFallbackMock).not.toHaveBeenCalled();
+  });
+
   it("renvoie no_storage si ni S3/Z1 ni Vercel Blob ne sont configurés", async () => {
     getStorageNodesMock.mockReturnValue([]);
     const result = await persistGeneratedImage({

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { tool } from "ai";
 import Papa from "papaparse";
 import { z } from "zod";
+import { checkRegexPatternSafety } from "@/lib/security/regex-guard";
 import type { PluginDefinition, PluginManifest } from "../../../core/types";
 import manifest from "./index.json";
 
@@ -52,8 +53,11 @@ export const webTestRegex = tool({
   description:
     "Teste une expression régulière JavaScript sur un texte (borné à 64 Ko) et retourne les correspondances.",
   execute: async ({ flags, pattern, text }) => {
-    if (pattern.length > 400) {
-      return { error: "Motif regex trop long (maximum 400 caractères)." };
+    // La garde passe AVANT la compilation : un `exec` lancé ne peut plus être
+    // interrompu, même par un délai. Cf. lib/security/regex-guard.ts.
+    const safety = checkRegexPatternSafety(pattern);
+    if (!safety.ok) {
+      return { error: safety.reason };
     }
     if (!/^[gimsuy]*$/.test(flags ?? "")) {
       return {

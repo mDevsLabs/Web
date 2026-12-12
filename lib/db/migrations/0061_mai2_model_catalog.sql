@@ -15,8 +15,8 @@
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('public.openrouter_models') IS NOT NULL THEN
-    INSERT INTO public.openrouter_models (
+  IF to_regclass(format('%I.%I', current_schema(), 'openrouter_models')) IS NOT NULL THEN
+    INSERT INTO openrouter_models (
       id,
       provider,
       name,
@@ -71,7 +71,7 @@ BEGIN
       type = 'chat',
       fournisseur = 'openrouter';
 
-    INSERT INTO public.openrouter_models (
+    INSERT INTO openrouter_models (
       id,
       provider,
       name,

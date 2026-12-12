@@ -3,7 +3,7 @@ import { errorResponse } from "@/lib/api/error-response";
 import { getUserPreferences } from "@/lib/db/queries";
 import {
   countPagesByOwner,
-  createPage,
+  createPageWithinLimit,
   getPageById,
   listPages,
 } from "@/lib/db/queries/pages";
@@ -159,17 +159,27 @@ export async function POST(request: Request) {
       duplicate,
       preferences,
     });
-    const created = await createPage({
+    // Le comptage et l'insertion sont désormais atomiques (verrou consultatif) :
+    // le pré-contrôle ci-dessus reste un refus rapide, mais deux créations
+    // concurrentes avec une seule place ne peuvent plus la dépasser.
+    const outcome = await createPageWithinLimit({
       content,
       customPrompt: defaults.customPrompt,
+      limit,
       modelId: defaults.modelId,
+      ownerIds: auth.ownerIds,
       projectId,
       title,
       userId: auth.userId,
     });
-    if (!created) {
-      return errorResponse("internal_error");
+    if (outcome.status === "limit_reached") {
+      const current = await countPagesByOwner(auth.ownerIds);
+      return errorResponse("quota_exceeded", {
+        details: { limit: limit ?? current, used: current },
+        message: pageQuotaMessage(limit ?? current),
+      });
     }
+    const created = outcome.page;
     return Response.json({
       limit,
       page: presentSummary(

@@ -578,3 +578,19 @@ export function getCargoWeightKg(state: LogisticsState, truckId: string): number
   }
   return total;
 }
+
+/**
+ * Raccourci 1-clic pour les camions BlackFreight : accepte un contrat et
+ * pré-charge immédiatement tous ses colis dans la soute du camion ciblé.
+ */
+export function acceptAndLoadContractForTruck(
+  state: LogisticsState,
+  contractId: string,
+  truckId: string,
+  destinations: readonly DeliveryDestinationSpec[]
+): { contract: DeliveryContract; loadedCount: number } | null {
+  const contract = acceptContract(state, contractId, destinations);
+  if (!contract) return null;
+  const loadedCount = preloadContractIntoTruck(state, truckId);
+  return { contract, loadedCount };
+}

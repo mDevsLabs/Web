@@ -20,6 +20,7 @@ import "server-only";
 
 import { randomUUID } from "node:crypto";
 import { put } from "@vercel/blob";
+import { sniffImageMime } from "@/lib/net/fetch-image";
 import {
   getStorageNodes,
   selectStorageNode,
@@ -36,7 +37,10 @@ const EXTENSIONS: Record<string, string> = {
 
 export type PersistGeneratedImageResult =
   | { ok: true; url: string }
-  | { ok: false; reason: "empty" | "no_storage" | "upload_failed" };
+  | {
+      ok: false;
+      reason: "empty" | "invalid_image" | "no_storage" | "upload_failed";
+    };
 
 // Nombre de tentatives d'envoi vers le stockage objet avant abandon.
 // Une image générée est payante (quota) : on retente brièvement un échec
@@ -103,6 +107,14 @@ export async function persistGeneratedImage(params: {
     return { ok: false, reason: "empty" };
   }
 
+  // Dernière barrière avant l'écriture : un buffer non vide n'est pas une
+  // image. Les octets magiques décident du type ET de l'extension — le
+  // `contentType` de l'appelant n'est plus qu'une indication.
+  const sniffedType = sniffImageMime(params.buffer);
+  if (!sniffedType) {
+    return { ok: false, reason: "invalid_image" };
+  }
+
   const s3Nodes = getStorageNodes();
   const blobAvailable = hasVercelBlobToken();
 
@@ -111,7 +123,7 @@ export async function persistGeneratedImage(params: {
     return { ok: false, reason: "no_storage" };
   }
 
-  const contentType = params.contentType.toLowerCase().trim() || "image/png";
+  const contentType = sniffedType;
   const extension = EXTENSIONS[contentType] ?? "png";
   const key = `generations/${params.userId}/${randomUUID()}.${extension}`;
 

@@ -58,7 +58,7 @@ CREATE INDEX IF NOT EXISTS "Skill_shareId_idx" ON "Skill" USING btree ("shareId"
 
 --> statement-breakpoint
 DO $$ BEGIN
-  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE lower(table_name)='chat' AND lower(column_name)='skillid') THEN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND lower(table_name)='chat' AND lower(column_name)='skillid') THEN
     ALTER TABLE "Chat" ADD COLUMN "skillId" uuid REFERENCES "Skill"("id") ON DELETE SET NULL;
   END IF;
 END $$;

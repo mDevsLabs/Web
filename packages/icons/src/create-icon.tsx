@@ -22,7 +22,20 @@ export function createIcon(displayName: string, nodes: IconNode) {
     const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon({ size = 24, title, absoluteStrokeWidth = false, children, strokeWidth = 1.5, color, style, ...props }, ref) {
         const generated = useId();
         const titleId = `${generated}-title`;
-        const labelled = Boolean(title || props['aria-label'] || props['aria-labelledby']);
+        const cleanTitle = typeof title === 'string' ? title.trim() : undefined;
+        const {
+            role: explicitRole,
+            'aria-hidden': explicitAriaHidden,
+            'aria-label': rawAriaLabel,
+            'aria-labelledby': rawAriaLabelledBy,
+            ...restProps
+        } = props;
+        const cleanAriaLabel = typeof rawAriaLabel === 'string' ? rawAriaLabel.trim() || undefined : rawAriaLabel;
+        const cleanAriaLabelledBy = typeof rawAriaLabelledBy === 'string' ? rawAriaLabelledBy.trim() || undefined : rawAriaLabelledBy;
+        const resolvedAriaLabelledBy = cleanAriaLabelledBy ?? (cleanTitle ? titleId : undefined);
+        const labelled = Boolean(cleanTitle || cleanAriaLabel || cleanAriaLabelledBy);
+        const resolvedRole = explicitRole ?? (labelled ? 'img' : undefined);
+        const resolvedAriaHidden = explicitAriaHidden !== undefined ? explicitAriaHidden : (labelled ? undefined : true);
         return createElement('svg', {
             xmlns: 'http://www.w3.org/2000/svg',
             width: size,
@@ -35,13 +48,14 @@ export function createIcon(displayName: string, nodes: IconNode) {
             strokeWidth,
             strokeLinecap: 'round',
             strokeLinejoin: 'round',
-            role: labelled ? 'img' : undefined,
-            'aria-hidden': labelled ? undefined : true,
-            'aria-labelledby': title ? titleId : undefined,
             focusable: 'false',
-            ...props,
+            ...restProps,
+            ...(cleanAriaLabel ? { 'aria-label': cleanAriaLabel } : {}),
+            ...(resolvedAriaLabelledBy ? { 'aria-labelledby': resolvedAriaLabelledBy } : {}),
+            ...(resolvedRole ? { role: resolvedRole } : {}),
+            ...(resolvedAriaHidden !== undefined ? { 'aria-hidden': resolvedAriaHidden } : {}),
             ref,
-        }, title ? createElement('title', { id: titleId }, title) : null, nodes.map(([tag, attrs], index) => createElement(tag, { ...attrs, ...(absoluteStrokeWidth ? { vectorEffect: 'non-scaling-stroke' } : {}), key: index })), children);
+        }, cleanTitle ? createElement('title', { id: titleId }, cleanTitle) : null, nodes.map(([tag, attrs], index) => createElement(tag, { ...attrs, ...(absoluteStrokeWidth ? { vectorEffect: 'non-scaling-stroke' } : {}), key: index })), children);
     });
     Icon.displayName = displayName;
     return Icon;

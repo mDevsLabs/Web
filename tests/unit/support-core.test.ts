@@ -1,0 +1,317 @@
+// Le support n'a plus qu'UNE implémentation (`lib/support/core.ts`). Ces tests
+// couvrent les décisions qui étaient dupliquées puis divergentes : création,
+// lecture restreinte propriétaire/admin, transitions de statut et suppression.
+import { afterEach, describe, expect, it } from "vitest";
+import {
+  createSupportService,
+  isTicketOwner,
+  mapAttachmentRow,
+  type SupportActor,
+  type SupportSql,
+} from "@/lib/support/core";
+
+const OWNER: SupportActor = {
+  email: "owner@example.com",
+  id: "u-owner",
+  isAdmin: false,
+  name: "Owner",
+  tier: "Free",
+};
+
+const STRANGER: SupportActor = {
+  email: "stranger@example.com",
+  id: "u-stranger",
+  isAdmin: false,
+  name: "Stranger",
+  tier: "Free",
+};
+
+const ADMIN: SupportActor = {
+  email: "admin@example.com",
+  id: "u-admin",
+  isAdmin: true,
+  name: "Admin",
+  tier: "Max",
+};
+
+function ticketRow(overrides: Record<string, unknown> = {}) {
+  return {
+    archived_at: null,
+    category: "Autre",
+    created_at: new Date("2026-01-01T10:00:00Z"),
+    description: "Description",
+    id: "t1",
+    is_archived: false,
+    metadata: {},
+    priority: "medium",
+    project: "mAI Web",
+    resolved_at: null,
+    status: "open",
+    ticket_number: 42,
+    title: "Un titre",
+    updated_at: new Date("2026-01-01T10:00:00Z"),
+    user_email: OWNER.email,
+    user_id: OWNER.id,
+    user_name: OWNER.name,
+    user_tier: OWNER.tier,
+    ...overrides,
+  };
+}
+
+type Handler = (
+  text: string,
+  values: unknown[]
+) => Record<string, any>[] | undefined;
+
+function makeSql(handler: Handler, calls: string[] = []): SupportSql {
+  return async (strings, ...values) => {
+    const text = strings.join("?");
+    calls.push(text);
+    return handler(text, values) ?? [];
+  };
+}
+
+function serviceFor(
+  actor: SupportActor,
+  handler: Handler,
+  calls: string[] = []
+) {
+  return createSupportService({
+    actor,
+    adminEmail: null,
+    appUrl: "https://m-ai.fr",
+    buildAttachmentUrl: (id) => `/api/support/download?id=${id}`,
+    sql: makeSql(handler, calls),
+  });
+}
+
+// `getTicketDetails` refuse tout identifiant qui n'est pas un UUID, avant
+// même d'interroger la base.
+const TICKET_UUID = "11111111-1111-4111-8111-111111111111";
+
+const CREATE_INPUT = {
+  category: "Autre",
+  description: "Ma description",
+  priority: "medium" as const,
+  project: "mAI Web",
+  title: "Mon ticket",
+};
+
+describe("module support partagé — création", () => {
+  it("crée le ticket et son premier message", async () => {
+    const calls: string[] = [];
+    const service = serviceFor(
+      OWNER,
+      (text) => {
+        if (text.includes("INSERT INTO support_tickets")) {
+          return [ticketRow({ title: "Mon ticket" })];
+        }
+        if (text.includes("INSERT INTO support_ticket_messages")) {
+          return [{ id: "m1" }];
+        }
+        return [];
+      },
+      calls
+    );
+
+    const result = await service.createSupportTicket(CREATE_INPUT);
+
+    expect(result.success).toBe(true);
+    expect(result).toMatchObject({ success: true, ticket: { id: "t1" } });
+    expect(calls.some((c) => c.includes("INSERT INTO support_tickets"))).toBe(
+      true
+    );
+    expect(
+      calls.some((c) => c.includes("INSERT INTO support_ticket_messages"))
+    ).toBe(true);
+  });
+
+  it("refuse un titre trop court SANS toucher la base", async () => {
+    const calls: string[] = [];
+    const service = serviceFor(OWNER, () => [], calls);
+
+    const result = await service.createSupportTicket({
+      ...CREATE_INPUT,
+      title: "ab",
+    });
+
+    expect(result).toMatchObject({ success: false });
+    expect(calls).toEqual([]);
+  });
+});
+
+describe("module support partagé — lecture restreinte", () => {
+  const handler: Handler = (text) => {
+    if (text.includes("FROM support_tickets WHERE id")) {
+      return [ticketRow()];
+    }
+    if (text.includes("FROM support_ticket_messages")) return [];
+    if (text.includes("FROM support_ticket_attachments")) return [];
+    return [];
+  };
+
+  it("autorise le propriétaire", async () => {
+    const result: any = await serviceFor(OWNER, handler).getTicketDetails(
+      TICKET_UUID
+    );
+    expect(result.success).toBe(true);
+    expect(result.ticket?.id).toBe("t1");
+  });
+
+  it("autorise l'administrateur", async () => {
+    const result: any = await serviceFor(ADMIN, handler).getTicketDetails(
+      TICKET_UUID
+    );
+    expect(result.success).toBe(true);
+    expect(result.isAdmin).toBe(true);
+  });
+
+  it("refuse un autre utilisateur (fail-closed)", async () => {
+    const result: any = await serviceFor(STRANGER, handler).getTicketDetails(
+      TICKET_UUID
+    );
+    expect(result.success).toBe(false);
+    expect(result.error).toMatch(/autorisation/);
+  });
+
+  it("refuse un identifiant qui n'est pas un UUID", async () => {
+    const result = await serviceFor(OWNER, () => []).getTicketDetails(
+      "pas-un-uuid"
+    );
+    expect(result).toMatchObject({
+      error: "Ticket introuvable.",
+      success: false,
+    });
+  });
+});
+
+describe("module support partagé — transitions et suppression", () => {
+  it("refuse une transition depuis un statut terminal", async () => {
+    const service = serviceFor(OWNER, (text) => {
+      if (text.includes("FROM support_tickets WHERE id")) {
+        return [ticketRow({ status: "resolved" })];
+      }
+      return [];
+    });
+
+    const result: any = await service.addTicketResponse({
+      message: "",
+      newStatus: "in_progress",
+      ticketId: "t1",
+    });
+
+    expect(result.success).toBe(false);
+    // Depuis un statut terminal, le refus est explicite : seule la réouverture
+    // est proposée.
+    expect(result.error).toMatch(/Seule l'option 'Réouvert' est disponible/);
+  });
+
+  it("autorise la réouverture d'un ticket résolu par son propriétaire", async () => {
+    const calls: string[] = [];
+    const service = serviceFor(
+      OWNER,
+      (text) => {
+        if (text.includes("FROM support_tickets WHERE id")) {
+          return [ticketRow({ status: "resolved" })];
+        }
+        return [];
+      },
+      calls
+    );
+
+    const result = await service.addTicketResponse({
+      message: "Toujours bloqué",
+      newStatus: "reopened",
+      ticketId: "t1",
+    });
+
+    expect(result.success).toBe(true);
+    expect(calls.some((c) => c.includes("resolved_at = NULL"))).toBe(true);
+  });
+
+  it("refuse la suppression par un autre utilisateur", async () => {
+    const calls: string[] = [];
+    const service = serviceFor(
+      STRANGER,
+      (text) => {
+        if (text.includes("FROM support_tickets WHERE id"))
+          return [ticketRow()];
+        return [];
+      },
+      calls
+    );
+
+    const result = await service.deleteTicket({ ticketId: "t1" });
+    expect(result.success).toBe(false);
+    expect(calls.some((c) => c.includes("DELETE FROM support_tickets"))).toBe(
+      false
+    );
+  });
+
+  it("supprime pour le propriétaire et remonte les clés de fichiers", async () => {
+    const service = serviceFor(OWNER, (text) => {
+      if (text.includes("FROM support_tickets WHERE id")) return [ticketRow()];
+      if (text.includes("FROM support_ticket_attachments")) {
+        return [{ file_key: "k1", file_url: "u1" }];
+      }
+      return [];
+    });
+
+    const result = await service.deleteTicket({ ticketId: "t1" });
+    expect(result).toMatchObject({ purgedFileKeys: ["k1"], success: true });
+  });
+
+  it("refuse l'archivage par un autre utilisateur", async () => {
+    const service = serviceFor(STRANGER, (text) => {
+      if (text.includes("FROM support_tickets WHERE id")) return [ticketRow()];
+      return [];
+    });
+    const result: any = await service.archiveTicket({
+      archive: true,
+      ticketId: "t1",
+    });
+    expect(result.success).toBe(false);
+    expect(result.error).toMatch(/Non autorisé/);
+  });
+});
+
+describe("module support partagé — helpers", () => {
+  afterEach(() => {
+    delete process.env.CHAT_OWNER_LEGACY_MATCH;
+  });
+
+  it("ne reconnaît par défaut QUE l'identifiant canonique", () => {
+    delete process.env.CHAT_OWNER_LEGACY_MATCH;
+    expect(isTicketOwner({ user_id: OWNER.id }, OWNER)).toBe(true);
+    expect(isTicketOwner({ user_id: OWNER.email }, OWNER)).toBe(false);
+    expect(isTicketOwner({ user_email: OWNER.email }, OWNER)).toBe(false);
+    expect(isTicketOwner({ user_id: "autre" }, OWNER)).toBe(false);
+  });
+
+  it("tolère la forme e-mail sous CHAT_OWNER_LEGACY_MATCH=true", () => {
+    process.env.CHAT_OWNER_LEGACY_MATCH = "true";
+    expect(isTicketOwner({ user_id: OWNER.email }, OWNER)).toBe(true);
+    expect(isTicketOwner({ user_email: OWNER.email }, OWNER)).toBe(true);
+    delete process.env.CHAT_OWNER_LEGACY_MATCH;
+  });
+
+  it("renvoie l'URL proxy, jamais l'URL brute de stockage", () => {
+    const attachment = mapAttachmentRow(
+      {
+        created_at: new Date("2026-01-01T10:00:00Z"),
+        file_key: "cle",
+        file_name: "f.png",
+        file_size: "12",
+        file_url: "https://stockage.example/f.png",
+        id: "a1",
+        mime_type: "image/png",
+        ticket_id: "t1",
+        uploader_id: OWNER.id,
+        uploader_role: "user",
+      },
+      (id) => `/api/support/download?id=${id}`
+    );
+    expect(attachment.file_size).toBe(12);
+    expect(attachment.file_url).toBe("/api/support/download?id=a1");
+  });
+});

@@ -1,10 +1,8 @@
-// @ts-nocheck
 // ---------------------------------------------------------------------------
 // PORTAGE HÔTE — copie fidèle de vibe-posts-crud.ts (backend Val Town).
 // Transformations : imports .ts sans extension, npm:hono -> hono,
 // Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// Ce module est désormais entièrement vérifié par TypeScript.
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================
@@ -24,6 +22,10 @@ import {
   verifyToken,
 } from "./config";
 import { pushRealtimeEvent } from "./realtime";
+import {
+  isAllowedVibeMediaUrlServer,
+  VIBE_MEDIA_URL_REJECTED_MESSAGE,
+} from "@/lib/vibe/server/media-url";
 import { ensureBooksTables } from "./vibe-books";
 import { ensureCircleTable } from "./vibe-circle";
 import { isBlockEitherWay, type RegisterMultiFn } from "./vibe-common";
@@ -32,6 +34,7 @@ import {
   attachBookRefs,
   attachPollsAndCollabs,
   attachQuotedPosts,
+  canInteractWithPost,
   ensurePostColumns,
   extractBookRefIds,
   fetchPostMedia,
@@ -156,31 +159,15 @@ export function registerPostCrudRoutes(registerMulti: RegisterMultiFn) {
       }
       aiGeneratedFlag = Boolean(aiGeneratedFlag);
 
-      // Post cité (quote-post) : validation existence + visibilité
+      // Post cité (quote-post) : validation existence, statut publié, visibilité et blocages
       let quotedId: string | null = null;
       if (
         quoted_post_id &&
         typeof quoted_post_id === "string" &&
-        isUuid(quoted_post_id)
+        isUuid(quoted_post_id) &&
+        (await canInteractWithPost(userId, quoted_post_id))
       ) {
-        const quotedRows =
-          await sql`SELECT id, author_id, visibility FROM posts WHERE id = ${quoted_post_id}::uuid LIMIT 1`;
-        if (quotedRows.length > 0) {
-          const quoted = quotedRows[0];
-          const quotedAuthor = Number(quoted.author_id);
-          let canQuote =
-            quoted.visibility === "public" || quotedAuthor === userId;
-          if (!canQuote && quoted.visibility === "followers") {
-            const followerRows =
-              await sql`SELECT 1 FROM follows WHERE follower_id = ${userId} AND following_id = ${quotedAuthor} LIMIT 1`;
-            canQuote = followerRows.length > 0;
-          } else if (!canQuote && quoted.visibility === "circle") {
-            const memberRows =
-              await sql`SELECT 1 FROM circle_members WHERE user_id = ${quotedAuthor} AND member_user_id = ${userId} LIMIT 1`;
-            canQuote = memberRows.length > 0;
-          }
-          if (canQuote) quotedId = String(quoted.id);
-        }
+        quotedId = quoted_post_id;
       }
 
       const inserted = await sql`
@@ -285,6 +272,14 @@ export function registerPostCrudRoutes(registerMulti: RegisterMultiFn) {
             url: trimmedUrl,
           });
         }
+      }
+
+      // Une URL média devient un `src` chez TOUS les lecteurs : elle doit
+      // pointer vers notre stockage, jamais vers un hôte tiers ni un `data:`.
+      if (
+        normalizedMedia.some((media) => !isAllowedVibeMediaUrlServer(media.url))
+      ) {
+        return c.json({ error: VIBE_MEDIA_URL_REJECTED_MESSAGE }, 400);
       }
 
       const insertedMediaList: any[] = [];
@@ -554,7 +549,7 @@ export function registerPostCrudRoutes(registerMulti: RegisterMultiFn) {
         quoted_post: null,
         username: userRow[0]?.username,
       };
-      await attachQuotedPosts([createdPost]);
+      await attachQuotedPosts([createdPost], userId);
       await attachBookRefs([createdPost], userId).catch(() => {});
 
       return c.json(
@@ -592,6 +587,9 @@ export function registerPostCrudRoutes(registerMulti: RegisterMultiFn) {
       if (!isUuid(optionId)) return c.json({ error: "Option invalide." }, 400);
       const sql = getDb();
       await ensurePostColumns();
+      if (!(await canInteractWithPost(userId, postId))) {
+        return c.json({ error: "Publication introuvable." }, 404);
+      }
       const polls =
         await sql`SELECT * FROM post_polls WHERE post_id = ${postId}::uuid LIMIT 1`;
       if (polls.length === 0) {
@@ -1353,7 +1351,7 @@ export function registerPostCrudRoutes(registerMulti: RegisterMultiFn) {
             await sql`SELECT * FROM media_assets WHERE post_id = ${postId}::uuid`
         );
       const postResult = { ...rows[0], media_assets: media };
-      await attachQuotedPosts([postResult]);
+      await attachQuotedPosts([postResult], currentUserId);
       await attachPollsAndCollabs([postResult], currentUserId);
       await attachBookRefs([postResult], currentUserId).catch(() => {});
       return c.json({ post: postResult });
@@ -1520,6 +1518,16 @@ export function registerPostCrudRoutes(registerMulti: RegisterMultiFn) {
       // Remplacement des médias (légendes incluses) si la liste est fournie
       const insertedMediaList: any[] = [];
       if (Array.isArray(media_assets)) {
+        // Validation AVANT le DELETE : refuser une URL ne doit pas laisser le
+        // post sans médias.
+        if (
+          media_assets.some(
+            (media: any) =>
+              media?.url && !isAllowedVibeMediaUrlServer(String(media.url).trim())
+          )
+        ) {
+          return c.json({ error: VIBE_MEDIA_URL_REJECTED_MESSAGE }, 400);
+        }
         await sql`DELETE FROM media_assets WHERE post_id = ${postId}::uuid AND comment_id IS NULL`;
         const inferMediaType = (
           url: string,
@@ -1610,7 +1618,7 @@ export function registerPostCrudRoutes(registerMulti: RegisterMultiFn) {
         quoted_post: null,
         username: userRow[0]?.username,
       };
-      await attachQuotedPosts([updatedPost]);
+      await attachQuotedPosts([updatedPost], userId);
       await attachBookRefs([updatedPost], userId).catch(() => {});
 
       return c.json({ post: updatedPost, success: true });

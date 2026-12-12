@@ -10,11 +10,15 @@ export type ChatLockState = {
   isOwner: boolean;
   locked: boolean;
   pinUpdatedAt: number | null;
+  pinVersion: number | null;
 };
 
 // État de verrouillage d'une conversation pour un spectateur donné. Le
 // propriétaire n'est PAS exempté : le PIN protège la conversation à chaque
 // nouvelle session navigateur, y compris pour lui.
+//
+// Le contrôle du cookie porte sur `pinVersion` (entier monotone), jamais sur
+// l'horodatage : une horloge qui recule ne réouvre pas une conversation.
 export async function getChatLockState(params: {
   chat: { id: string; userId: string };
   email?: string | null;
@@ -29,13 +33,18 @@ export async function getChatLockState(params: {
   });
   const security = await getChatSecurity({ chatId: params.chat.id });
   if (!security) {
-    return { isOwner, isSecure: false, locked: false, pinUpdatedAt: null };
+    return {
+      isOwner,
+      isSecure: false,
+      locked: false,
+      pinUpdatedAt: null,
+      pinVersion: null,
+    };
   }
 
-  const pinUpdatedAt = security.pinUpdatedAt.getTime();
   const unlocked = await isChatUnlockCookieValid({
     chatId: params.chat.id,
-    pinUpdatedAt,
+    pinVersion: security.pinVersion,
     userId: params.userId,
   });
 
@@ -43,7 +52,8 @@ export async function getChatLockState(params: {
     isOwner,
     isSecure: true,
     locked: !unlocked,
-    pinUpdatedAt,
+    pinUpdatedAt: security.pinUpdatedAt.getTime(),
+    pinVersion: security.pinVersion,
   };
 }
 
@@ -64,7 +74,7 @@ export async function isChatUnlockedForUser({
   }
   return isChatUnlockCookieValid({
     chatId,
-    pinUpdatedAt: security.pinUpdatedAt.getTime(),
+    pinVersion: security.pinVersion,
     userId,
   });
 }

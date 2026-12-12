@@ -1,9 +1,11 @@
+import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { chatOwnerMatches } from "@/lib/agent/channel";
 import { errorResponse } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
 import { isChatUnlockedForUser } from "@/lib/chat/security";
 import { getChatById, getMessagesByChatId } from "@/lib/db/queries";
+import { markdownToPdf } from "@/lib/export/document-export";
 import { getTextFromMessage } from "@/lib/utils";
 
 function toMarkdown(chat: any, messages: any[]) {
@@ -85,7 +87,8 @@ function formatContent(text: string): string {
 function toPrintableHtml(
   chat: any,
   messages: any[],
-  autoPrint = false
+  autoPrint = false,
+  nonce = ""
 ): string {
   const dateStr = new Date().toLocaleDateString("fr-FR", {
     day: "numeric",
@@ -135,9 +138,9 @@ function toPrintableHtml(
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(chat.title)} — Export mAI</title>
-  <style>
+  <style nonce="${nonce}">
 :root {
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --bg: #ffffff;
       --text: #111827;
       --muted: #6b7280;
@@ -289,7 +292,7 @@ function toPrintableHtml(
       <div class="meta">Exporté le ${dateStr} • ${messages.length} messages</div>
     </div>
     <div class="actions-bar">
-      <button class="btn-print" onclick="window.print()"> Imprimer / Enregistrer en PDF</button>
+      <button class="btn-print" id="print-btn" type="button"> Imprimer / Enregistrer en PDF</button>
     </div>
   </header>
 
@@ -301,7 +304,24 @@ function toPrintableHtml(
     Généré par mAI Web • Document confidentiel
   </footer>
 
-  ${autoPrint ? "<script>window.addEventListener('load', () => window.print());</script>" : ""}
+  <!-- F-50 : aucun gestionnaire inline. Le bouton et l'impression
+       automatique sont branchés par un script porteur du nonce du document,
+       déclaré dans l'en-tête CSP de la réponse. -->
+  <script nonce="${nonce}">
+    (function () {
+      var printBtn = document.getElementById('print-btn');
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+      ${
+        autoPrint
+          ? "window.addEventListener('load', function () { window.print(); });"
+          : ""
+      }
+    })();
+  </script>
 </body>
 </html>`;
 }
@@ -351,15 +371,45 @@ export async function GET(
 
   const messages = await getMessagesByChatId({ id });
 
-  if (format === "html" || format === "pdf") {
-    const html = toPrintableHtml(chat, messages, inline);
+  if (format === "html") {
+    // F-50 : le document exporté possède SA propre CSP, à nonce. Il ne
+    // dépend donc pas de `unsafe-inline`, et l'application n'a pas à
+    // relâcher la sienne pour que « Imprimer » fonctionne.
+    const nonce = randomBytes(16).toString("base64");
+    const html = toPrintableHtml(chat, messages, inline, nonce);
     const headers: Record<string, string> = {
+      "Content-Security-Policy": [
+        "default-src 'none'",
+        `style-src 'nonce-${nonce}'`,
+        `script-src 'nonce-${nonce}'`,
+        "img-src data: https:",
+        "font-src data:",
+        "base-uri 'none'",
+      ].join("; "),
       "Content-Type": "text/html; charset=utf-8",
+      "X-Content-Type-Options": "nosniff",
     };
     if (!inline) {
       headers["Content-Disposition"] = `attachment; filename="chat-${id}.html"`;
     }
     return new NextResponse(html, { headers });
+  }
+
+  // Un export `pdf` doit produire un VRAI document PDF : il partageait la
+  // branche HTML, donc l'utilisateur recevait du `text/html` déguisé en `.pdf`.
+  // La conversion passe par le pipeline pdfkit déjà utilisé par l'export des
+  // pages (`lib/export/document-export`).
+  if (format === "pdf") {
+    const markdown = toMarkdown(chat, messages);
+    const bytes = await markdownToPdf(markdown, chat.title);
+    const headers: Record<string, string> = {
+      "Cache-Control": "private, no-store",
+      "Content-Type": "application/pdf",
+    };
+    if (!inline) {
+      headers["Content-Disposition"] = `attachment; filename="chat-${id}.pdf"`;
+    }
+    return new NextResponse(Buffer.from(bytes), { headers });
   }
 
   if (format === "json") {

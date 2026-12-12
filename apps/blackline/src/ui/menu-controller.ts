@@ -1,5 +1,6 @@
 import { wallet } from '../../lib/game/shop-catalog.js';
-import type { HUDData } from '../game.ts';
+import type { HUDData } from '../game/contracts.ts';
+import { formatPerfSummary } from '../game/perf-telemetry.ts';
 import { visible } from '../math.ts';
 import { rankFor } from '../types.ts';
 import { icon } from '../ui/icons.ts';
@@ -44,7 +45,7 @@ export function menu(this:UI,preserveScroll=false):void{
       <aside class="sidebar">${navItems.map(([id,ico,label],i)=>`<button type="button" data-nav="${id}" class="nav-item ${this.screen===id?'active':''}">${icon(ico)}<span>${label}</span><i>0${i+1}</i></button>`).join('')}<div class="sidebar-bottom"><span class="tiny-overline">${sideLabel}</span><div class="side-coordinates">${sideCoords}</div><span class="vertical-line"></span></div></aside>
       <main class="menu-main" id="menu-content">${this.content()}</main>
     </div>
-    <footer class="footer"><div><span class="live-dot"></span> ${footerLine}</div><div class="footer-actions"><span id="perf-label" class="perf-label">${this.fps?this.fps+' FPS':''}</span><button id="audio-toggle" class="icon-button" aria-label="Activer ou couper le son">${icon(this.settings.volume>0?'audio':'mute')}</button><button id="fullscreen" class="icon-button" aria-label="Plein écran">${icon('expand')}</button></div></footer>
+    <footer class="footer"><div><span class="live-dot"></span> ${footerLine}</div><div class="footer-actions"><span id="perf-label" class="perf-label">${this.fps?formatPerfSummary(this.fps,this.resolution,this.perfStats):''}</span><button id="audio-toggle" class="icon-button" aria-label="Activer ou couper le son">${icon(this.settings.volume>0?'audio':'mute')}</button><button id="fullscreen" class="icon-button" aria-label="Plein écran">${icon('expand')}</button></div></footer>
     <div id="notice" class="notice" role="status"></div>`;
   this.bindMenu();
   if(preserveScroll&&prevScroll>0){const nextScroller=this.app.querySelector<HTMLElement>('#menu-scroll')??this.app;nextScroller.scrollTop=prevScroll;}

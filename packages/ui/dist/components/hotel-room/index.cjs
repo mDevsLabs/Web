@@ -27,17 +27,3 @@ __reExport(hotel_room_exports, require("./hotel-room-timeline.cjs"), module.expo
 __reExport(hotel_room_exports, require("./hotel-room-stats.cjs"), module.exports);
 __reExport(hotel_room_exports, require("./hotel-room-empty-state.cjs"), module.exports);
 __reExport(hotel_room_exports, require("./hotel-room-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./hotel-room-overview.cjs"),
-  ...require("./hotel-room-card.cjs"),
-  ...require("./hotel-room-list.cjs"),
-  ...require("./hotel-room-table.cjs"),
-  ...require("./hotel-room-form.cjs"),
-  ...require("./hotel-room-filters.cjs"),
-  ...require("./hotel-room-timeline.cjs"),
-  ...require("./hotel-room-stats.cjs"),
-  ...require("./hotel-room-empty-state.cjs"),
-  ...require("./hotel-room-settings.cjs")
-});

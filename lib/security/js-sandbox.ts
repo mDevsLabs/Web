@@ -8,6 +8,16 @@
  * le retrait des propriétés de la realm, complété par la terminaison du worker
  * au-delà du délai et le plafond de sortie.
  *
+ * Pourquoi la chaîne de prototypes : `fetch`, `importScripts` ou `postMessage`
+ * NE SONT PAS des propriétés propres de `self` — elles vivent sur
+ * `DedicatedWorkerGlobalScope.prototype` puis `WorkerGlobalScope.prototype`.
+ * Les masquer sur `self` seulement laissait `Object.getPrototypeOf(self).fetch`
+ * pleinement fonctionnel. La neutralisation parcourt donc toute la chaîne,
+ * supprime chaque propriété, puis vérifie qu'aucune n'est encore joignable ;
+ * en dernier recours, la chaîne est sectionnée (`setPrototypeOf(self, null)`).
+ * Ce sectionnement retire aussi `setTimeout`, assumé : mieux vaut un bac à
+ * sable sans minuterie qu'un bac à sable qui exfiltre.
+ *
  * Limites assumées : un worker partage l'origine de la page. Ce module ne
  * prétend pas isoler des données déjà présentes dans la même origine ; il
  * retire les API qui permettraient d'y accéder ou d'exfiltrer.
@@ -61,13 +71,46 @@ const __console = {
   warn: (...args) => __append(args.map(String).join(" ") + "\\n"),
   error: (...args) => __append(args.map(String).join(" ") + "\\n"),
 };
-for (const name of ${JSON.stringify(REMOVED_CAPABILITIES)}) {
+const __capabilities = ${JSON.stringify(REMOVED_CAPABILITIES)};
+const __targets = [];
+try {
+  let __cursor = self;
+  while (__cursor && __cursor !== Object.prototype) {
+    __targets.push(__cursor);
+    __cursor = Object.getPrototypeOf(__cursor);
+  }
+} catch {}
+for (const name of __capabilities) {
+  for (const target of __targets) {
+    try {
+      delete target[name];
+    } catch {}
+    try {
+      Object.defineProperty(target, name, {
+        configurable: false,
+        value: undefined,
+        writable: false,
+      });
+    } catch {}
+  }
+}
+// Filet de sécurité : si une propriété non configurable rend une capacité
+// encore joignable par la chaîne, on sectionne la chaîne elle-même.
+let __leaked = false;
+try {
+  const __proto = Object.getPrototypeOf(self);
+  for (const name of __capabilities) {
+    if (self[name] !== undefined || (__proto && __proto[name] !== undefined)) {
+      __leaked = true;
+      break;
+    }
+  }
+} catch {
+  __leaked = true;
+}
+if (__leaked) {
   try {
-    Object.defineProperty(self, name, {
-      configurable: false,
-      value: undefined,
-      writable: false,
-    });
+    Object.setPrototypeOf(self, null);
   } catch {}
 }
 try {

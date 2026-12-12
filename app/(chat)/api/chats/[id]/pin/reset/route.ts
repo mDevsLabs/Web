@@ -208,7 +208,7 @@ export async function PUT(
         code: parsed.data.code,
       }),
       now,
-      pinHash: hashChatPin(parsed.data.pin),
+      pinHash: await hashChatPin(parsed.data.pin),
     });
 
     if (!result.ok) {
@@ -236,7 +236,7 @@ export async function PUT(
 
     const cookieSet = await setChatUnlockCookie({
       chatId: id,
-      pinUpdatedAt: result.pinUpdatedAt.getTime(),
+      pinVersion: result.pinVersion,
       userId,
     });
     if (!cookieSet) {

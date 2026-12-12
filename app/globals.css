@@ -55,6 +55,16 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-info: var(--info);
+  --color-ghost: var(--ghost);
+  --color-tier-plus-from: var(--tier-plus-from);
+  --color-tier-plus-to: var(--tier-plus-to);
+  --color-tier-pro-from: var(--tier-pro-from);
+  --color-tier-pro-to: var(--tier-pro-to);
+  --color-tier-max-from: var(--tier-max-from);
+  --color-tier-max-to: var(--tier-max-to);
+  --color-studio-cta-from: var(--studio-cta-from);
+  --color-studio-cta-via: var(--studio-cta-via);
+  --color-studio-cta-to: var(--studio-cta-to);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -97,22 +107,36 @@
   --secondary: oklch(0.965 0 0);
   --secondary-foreground: oklch(0.38 0 0);
   --muted: oklch(0.94 0 0);
-  --muted-foreground: oklch(0.58 0 0);
+  --muted-foreground: oklch(0.51 0 0);
   --accent: oklch(0.965 0 0);
   --accent-foreground: oklch(0.12 0 0);
-  --destructive: oklch(0.55 0.15 25);
+  --destructive: oklch(0.53 0.15 25);
   --border: oklch(0.9 0 0);
   --input: oklch(0.9 0 0);
   --ring: oklch(0.5 0 0);
+  --focus-ring: var(--ring);
 
   /* Accents sémantiques — les trois SEULES teintes d'état de l'application.
      Tout le reste est achromatique : une couleur n'apparaît que lorsqu'elle
      porte une information (succès, avertissement, information). Ces variables
      sont la source unique, donc le mode sombre est correct sans une seule
-     classe conditionnelle `dark:*` dans les composants. */
-  --success: oklch(0.52 0.13 152);
-  --warning: oklch(0.58 0.13 70);
+     classe conditionnelle `dark:*` dans les composants.
+     --muted-foreground et --warning garantissent ≥ 4,5:1 en thème clair. */
+  --success: oklch(0.49 0.13 152);
+  --warning: oklch(0.51 0.11 68);
   --info: oklch(0.52 0.13 250);
+
+  /* Tokens dédiés : identité payante (forfaits, CTA création) et mode fantôme */
+  --ghost: oklch(0.5 0.18 300);
+  --tier-plus-from: oklch(0.53 0.11 235);
+  --tier-plus-to: oklch(0.48 0.14 255);
+  --tier-pro-from: oklch(0.5 0.2 290);
+  --tier-pro-to: oklch(0.44 0.2 305);
+  --tier-max-from: oklch(0.52 0.11 65);
+  --tier-max-to: oklch(0.49 0.14 42);
+  --studio-cta-from: oklch(0.45 0.2 270);
+  --studio-cta-via: oklch(0.45 0.21 305);
+  --studio-cta-to: oklch(0.47 0.19 345);
 
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -177,13 +201,23 @@
   --destructive: oklch(0.7 0.15 25);
   --border: oklch(0.28 0 0);
   --input: oklch(0.28 0 0);
-  --ring: oklch(0.5 0 0);
+  --ring: oklch(0.6 0 0);
 
   /* Accents sémantiques : éclaircis pour rester lisibles sur fond sombre.
      Même concept que le mode clair — une seule variable par état. */
   --success: oklch(0.72 0.14 152);
   --warning: oklch(0.75 0.13 75);
   --info: oklch(0.7 0.12 250);
+  --ghost: oklch(0.72 0.16 300);
+  --tier-plus-from: oklch(0.53 0.11 235);
+  --tier-plus-to: oklch(0.48 0.14 255);
+  --tier-pro-from: oklch(0.5 0.2 290);
+  --tier-pro-to: oklch(0.44 0.2 305);
+  --tier-max-from: oklch(0.52 0.11 65);
+  --tier-max-to: oklch(0.49 0.14 42);
+  --studio-cta-from: oklch(0.45 0.2 270);
+  --studio-cta-via: oklch(0.45 0.21 305);
+  --studio-cta-to: oklch(0.47 0.19 345);
 
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
@@ -197,7 +231,7 @@
   --sidebar-accent: oklch(0.94 0 0 / 0.07);
   --sidebar-accent-foreground: oklch(0.94 0 0);
   --sidebar-border: oklch(0.24 0 0);
-  --sidebar-ring: oklch(0.5 0 0);
+  --sidebar-ring: oklch(0.6 0 0);
 
   --shadow-card:
     inset 0 1px 0 oklch(1 0 0 / 0.035), 0 1px 2px oklch(0 0 0 / 0.22),
@@ -350,21 +384,6 @@
   }
 }
 
-@keyframes q-shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  20%,
-  60% {
-    transform: translateX(-5px);
-  }
-  40%,
-  80% {
-    transform: translateX(5px);
-  }
-}
-
 @keyframes q-pop {
   0% {
     transform: scale(0.95);
@@ -379,22 +398,8 @@
   }
 }
 
-@keyframes q-pulse-blue {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(37, 99, 235, 0);
-  }
-}
-
 @utility q-float {
   animation: q-float 2.4s ease-in-out infinite;
-}
-
-@utility q-shake {
-  animation: q-shake 0.35s ease-in-out;
 }
 
 @utility q-pop {
@@ -435,18 +440,6 @@
   }
 }
 
-@keyframes q-correct-pop {
-  0% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(1.04);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
 /* `animate-wiggle` était utilisé sans keyframe : il ne faisait rien. */
 @utility animate-wiggle {
   transform-origin: 70% 70%;
@@ -455,14 +448,6 @@
 
 @utility q-heart-lost {
   animation: q-heart-lost 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@utility q-correct-pop {
-  animation: q-correct-pop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@utility q-pulse-blue {
-  animation: q-pulse-blue 2s infinite;
 }
 
 @utility surface-quizzly-card {
@@ -482,11 +467,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .quizzly-root .q-float,
-  .quizzly-root .q-shake,
   .quizzly-root .q-pop,
-  .quizzly-root .q-pulse-blue,
   .quizzly-root .q-heart-lost,
-  .quizzly-root .q-correct-pop,
   .quizzly-root .animate-wiggle {
     animation: none;
   }
@@ -566,12 +548,16 @@ html.dark .md-root {
   }
 }
 
+a:focus-visible,
 button:focus-visible,
 select:focus-visible,
 [role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible,
+summary:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--focus-ring, hsl(var(--ring)));
+  outline: 2px solid var(--focus-ring, var(--ring));
   outline-offset: 2px;
 }
 
@@ -733,15 +719,21 @@ textarea:focus-visible {
 }
 
 @utility quizzy-pop {
-  animation: quizzy-pop 0.35s var(--ease-spring) both;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: quizzy-pop 0.35s var(--ease-spring) both;
+  }
 }
 
 @utility fade-up {
-  animation: fade-up 0.25s var(--ease-spring) both;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fade-up 0.25s var(--ease-spring) both;
+  }
 }
 
 @utility fade-in {
-  animation: fade-in 0.2s ease both;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fade-in 0.2s ease both;
+  }
 }
 
 @utility shimmer {
@@ -752,23 +744,57 @@ textarea:focus-visible {
     transparent
   );
   background-size: 200% 100%;
-  animation: shimmer 2s linear infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: shimmer 2s linear infinite;
+  }
 }
 
 @utility dot-pulse {
-  animation: dot-pulse 1.4s ease-in-out infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: dot-pulse 1.4s ease-in-out infinite;
+  }
 }
 
 @utility message-fade-in {
-  animation: message-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: message-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
 }
 
 @utility thinking-dot {
-  animation: thinking-dot 1.4s ease-in-out infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: thinking-dot 1.4s ease-in-out infinite;
+  }
 }
 
 @utility composer-glow {
-  animation: glow-pulse 2s ease-in-out infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .fade-in,
+  .shimmer,
+  .dot-pulse,
+  .message-fade-in,
+  .thinking-dot,
+  .composer-glow,
+  .quizzy-pop,
+  .skeleton *[class^="text-"],
+  .skeleton .skeleton-div {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -793,7 +819,24 @@ textarea:focus-visible {
  */
 @utility surface-card {
   box-shadow: var(--md-shadow);
-  @apply rounded-xl border border-border/65 bg-card/90 p-4 sm:p-5 backdrop-blur-sm;
+  @apply rounded-xl border border-border/65 bg-card/90 backdrop-blur-sm;
+  :where(&) {
+    padding: 1rem;
+  }
+
+  @media (width >= 40rem) {
+    :where(&) {
+      padding: 1.25rem;
+    }
+  }
+
+  &[data-interactive="true"] {
+    @apply transition-all hover:border-border hover:shadow-md;
+  }
+
+  &[data-flush="true"] {
+    @apply overflow-hidden p-0;
+  }
 }
 
 /**

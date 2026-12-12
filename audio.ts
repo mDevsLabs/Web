@@ -6,6 +6,8 @@ import {
   getUserQuotaBoost,
   getWeekData,
   isPaidTier,
+  legacyIdentityMatchEnabled,
+  resolveReadOwnerIds,
   verifyToken,
 } from "./config.ts";
 import {
@@ -191,13 +193,16 @@ export function registerAudioRoutes(app: Hono, database: typeof getDb = getDb) {
 
       const sql = database();
 
+      const legacyMatch = legacyIdentityMatchEnabled();
+
       // Résolution du user_id réel via mprojects_api_keys si token ou userId transmis
       if (token) {
         try {
           const keyRows = await sql`
             SELECT k.user_id, u.tier, u.email, u.username
             FROM mprojects_api_keys k
-            LEFT JOIN users u ON k.user_id = u.id::text OR k.user_id = u.username OR k.user_id = u.email
+            LEFT JOIN users u ON k.user_id = u.id::text
+              OR (${legacyMatch}::boolean AND (k.user_id = u.username OR k.user_id = u.email))
             WHERE k.api_key = ${token}::text
             LIMIT 1
           `;
@@ -213,18 +218,22 @@ export function registerAudioRoutes(app: Hono, database: typeof getDb = getDb) {
       }
 
       const { weekStartStr, nextResetIso } = getWeekData();
+      const ownerIds = await resolveReadOwnerIds(sql, userId);
 
       const [uRows, usageRows] = await Promise.all([
-        sql`SELECT id, email, username, tier FROM users WHERE id::text = ${userId}::text OR username = ${userId}::text OR email = ${userId}::text LIMIT 1`,
+        sql`
+          SELECT id, email, username, tier
+          FROM users
+          WHERE id::text = ${userId}::text
+             OR (${legacyMatch}::boolean AND (username = ${userId}::text OR email = ${userId}::text))
+          ORDER BY (id::text = ${userId}::text) DESC, id
+          LIMIT 1
+        `,
         sql`
           SELECT COALESCE(SUM(tokens_used::numeric), 0) as tokens_used, COALESCE(SUM(requests_count::numeric), 0) as requests_count
           FROM weekly_speech_usage
-          WHERE (
-            user_id = ${userId}::text
-            OR user_id IN (SELECT id::text FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-            OR user_id IN (SELECT email FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-            OR user_id IN (SELECT username FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-          ) AND week_start = ${weekStartStr}::date
+          WHERE user_id = ANY(${ownerIds}::text[])
+            AND week_start = ${weekStartStr}::date
         `.catch(() => []),
       ]);
 
@@ -570,10 +579,14 @@ export function registerAudioRoutes(app: Hono, database: typeof getDb = getDb) {
       }
       const { weekStartStr, nextResetIso } = getWeekData();
 
-      // Vérifier le forfait réel de l'utilisateur
+      // Vérifier le forfait réel de l'utilisateur (ID canonique uniquement sauf
+      // si CHAT_OWNER_LEGACY_MATCH=true).
+      const legacyMatch = legacyIdentityMatchEnabled();
       const uRows = await sql`
         SELECT tier FROM users
-        WHERE id::text = ${userId}::text OR username = ${userId}::text
+        WHERE id::text = ${userId}::text
+           OR (${legacyMatch}::boolean AND username = ${userId}::text)
+        ORDER BY (id::text = ${userId}::text) DESC, id
         LIMIT 1
       `.catch(() => []);
       // Forfait actuel du compte uniquement (pas de privilège de préfixe).

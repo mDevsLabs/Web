@@ -8,11 +8,12 @@
 
 import "server-only";
 
-import { and, count, desc, eq, isNotNull, sql } from "drizzle-orm";
+import { and, count, desc, eq, gte, isNotNull, sql } from "drizzle-orm";
 import type { MaiUser } from "@/lib/auth/session";
 import { dbReady, getDb } from "@/lib/db/queries";
 import {
   type QuizzlyProfile,
+  quizzlyAchievement,
   quizzlyLeagueSeat,
   quizzlyProfile,
   quizzlyQuest,
@@ -21,6 +22,14 @@ import {
   quizzlyReport,
   quizzlyShopItem,
 } from "@/lib/db/schema";
+import {
+  type ContexteSucces,
+  etatsSucces,
+  evaluerSucces,
+  type SuccesDebloque,
+  type SuccesVue,
+  succesParId,
+} from "@/lib/quizzly/achievements";
 import {
   COACH_TENTATIVES_MAX,
   construireTentative,
@@ -38,6 +47,7 @@ import {
   analyserIdentifiantQuiz,
   type CurriculumIndex,
   type LoadedQuiz,
+  obtenirIndex,
   precedentQuiz,
   suivantQuiz,
 } from "@/lib/quizzly/load";
@@ -82,6 +92,12 @@ import {
   type QuizzlyGift,
   type ShopItem,
 } from "@/lib/quizzly/shop";
+import {
+  calculerStatistiques,
+  contexteDepuisStatistiques,
+  type LigneProgression,
+  type StatistiquesQuizzly,
+} from "@/lib/quizzly/statistics";
 import { matiereSuivie, normaliserMatieres } from "@/lib/quizzly/subjects";
 
 export type ResumeQuizzly = {
@@ -137,6 +153,8 @@ export type ResultatQuiz = {
   streakFreezeUsed: boolean;
   totalCount: number;
   xpAwarded: number;
+  /** Succès débloqués par cette tentative, déjà horodatés en base. */
+  newAchievements: SuccesDebloque[];
 };
 
 export type QueteVue = {
@@ -311,6 +329,181 @@ export async function progressionPasse(userId: string): Promise<Set<string>> {
   return new Set(
     lignes.filter((ligne) => ligne.passed).map((ligne) => ligne.quizId)
   );
+}
+
+function contexteDepuisProfil(
+  profil: QuizzlyProfile,
+  lignes: readonly LigneProgression[]
+): ContexteSucces {
+  const annee = estAnneeScolaire(profil.schoolYear) ? profil.schoolYear : "6e";
+  return contexteDepuisStatistiques(
+    {
+      ligue: ligueOuBronze(profil.league),
+      niveau: niveauDepuisXp(profil.xp).niveau,
+      serieRecord: Math.max(profil.streakBest, profil.streakCount),
+      sujets: normaliserMatieres(annee, profil.subjects),
+      xp: profil.xp,
+    },
+    lignes
+  );
+}
+
+/**
+ * Contexte minimal des succès, sans charger le curriculum. Utilisé après un
+ * quiz pour ne pas payer la résolution des matières à chaque correction.
+ */
+export async function chargerContexteSucces(
+  userId: string
+): Promise<ContexteSucces> {
+  await dbReady();
+  const [profil, lignes] = await Promise.all([
+    assurerProfil(userId),
+    getDb()
+      .select({
+        completedAt: quizzlyQuizProgress.completedAt,
+        correctCount: quizzlyQuizProgress.correctCount,
+        passed: quizzlyQuizProgress.passed,
+        quizId: quizzlyQuizProgress.quizId,
+        totalCount: quizzlyQuizProgress.totalCount,
+      })
+      .from(quizzlyQuizProgress)
+      .where(eq(quizzlyQuizProgress.userId, userId)),
+  ]);
+  const enveloppes: LigneProgression[] = lignes.map((ligne) => ({
+    ...ligne,
+    jour: jourParis(ligne.completedAt),
+    matiereId: "",
+    matiereLabel: "",
+    titre: "",
+  }));
+  return contexteDepuisProfil(profil, enveloppes);
+}
+
+/**
+ * Attribue les succès satisfaits et renvoie uniquement ceux réellement
+ * insérés. La clé composite et `onConflictDoNothing` rendent l'opération
+ * idempotente : un double appel ou un backfill ne crée jamais de doublon.
+ */
+export async function attribuerSucces(
+  userId: string,
+  contexte?: ContexteSucces
+): Promise<SuccesDebloque[]> {
+  const ctx = contexte ?? (await chargerContexteSucces(userId));
+  const existants = await getDb()
+    .select({ achievementId: quizzlyAchievement.achievementId })
+    .from(quizzlyAchievement)
+    .where(eq(quizzlyAchievement.userId, userId));
+  const connus = new Set(existants.map((ligne) => ligne.achievementId));
+  const aCreer = evaluerSucces(ctx).filter((id) => !connus.has(id));
+  if (aCreer.length === 0) {
+    return [];
+  }
+  const inseres = await getDb()
+    .insert(quizzlyAchievement)
+    .values(aCreer.map((achievementId) => ({ achievementId, userId })))
+    .onConflictDoNothing()
+    .returning({
+      achievementId: quizzlyAchievement.achievementId,
+      unlockedAt: quizzlyAchievement.unlockedAt,
+    });
+  return inseres.flatMap((ligne) => {
+    const definition = succesParId(ligne.achievementId);
+    return definition
+      ? [
+          {
+            description: definition.description,
+            id: definition.id,
+            titre: definition.titre,
+            unlockedAt: ligne.unlockedAt.toISOString(),
+          },
+        ]
+      : [];
+  });
+}
+
+async function lignesProgression(
+  userId: string,
+  index: CurriculumIndex
+): Promise<LigneProgression[]> {
+  const lignes = await getDb()
+    .select({
+      completedAt: quizzlyQuizProgress.completedAt,
+      correctCount: quizzlyQuizProgress.correctCount,
+      passed: quizzlyQuizProgress.passed,
+      quizId: quizzlyQuizProgress.quizId,
+      totalCount: quizzlyQuizProgress.totalCount,
+    })
+    .from(quizzlyQuizProgress)
+    .where(eq(quizzlyQuizProgress.userId, userId))
+    .orderBy(desc(quizzlyQuizProgress.completedAt));
+  return lignes.map((ligne) => {
+    const analyse = analyserIdentifiantQuiz(ligne.quizId);
+    const quiz = index.quizzes.get(ligne.quizId);
+    const labels = analyse
+      ? index.parAnnee
+          .get(analyse.year)
+          ?.find((matiere) => matiere.id === analyse.matiereId)
+      : undefined;
+    return {
+      ...ligne,
+      jour: jourParis(ligne.completedAt),
+      matiereId: analyse?.matiereId ?? "autres",
+      matiereLabel: labels?.label ?? quiz?.subjectLabel ?? "Autres",
+      titre: quiz?.title ?? "Quiz Quizzly",
+    };
+  });
+}
+
+export type DonneesStatistiquesQuizzly = {
+  statistiques: StatistiquesQuizzly;
+  succes: SuccesVue[];
+};
+
+/**
+ * Charge les statistiques et les succès, puis effectue le backfill idempotent
+ * des succès déjà satisfaits. Appelé uniquement à l'ouverture de l'onglet ou
+ * de la carte de partage, jamais par `resumeQuizzly`.
+ */
+export async function chargerStatistiquesQuizzly(
+  userId: string,
+  resume: ResumeQuizzly
+): Promise<DonneesStatistiquesQuizzly> {
+  await dbReady();
+  const index = await obtenirIndex();
+  const lignes = await lignesProgression(userId, index);
+  const contexte = contexteDepuisStatistiques(
+    {
+      ligue: resume.league,
+      niveau: resume.niveau,
+      serieRecord: Math.max(resume.streakBest, resume.streakCount),
+      sujets: resume.subjects,
+      xp: resume.xp,
+    },
+    lignes
+  );
+  await attribuerSucces(userId, contexte);
+  const dates = await getDb()
+    .select({
+      achievementId: quizzlyAchievement.achievementId,
+      unlockedAt: quizzlyAchievement.unlockedAt,
+    })
+    .from(quizzlyAchievement)
+    .where(eq(quizzlyAchievement.userId, userId));
+  const debloques = new Map(
+    dates.map((ligne) => [ligne.achievementId, ligne.unlockedAt])
+  );
+  return {
+    statistiques: calculerStatistiques({
+      aujourdhui: jourParis(new Date()),
+      lignes,
+      ligue: resume.league,
+      niveau: resume.niveau,
+      serieRecord: Math.max(resume.streakBest, resume.streakCount),
+      sujets: resume.subjects,
+      xp: resume.xp,
+    }),
+    succes: etatsSucces(contexte, debloques),
+  };
 }
 
 export async function choisirAnnee(
@@ -491,7 +684,7 @@ export async function soumettreQuiz(
   await assurerProfil(userId);
   await assurerSiege(userId, maintenant);
   const db = getDb();
-  return db.transaction(async (tx) => {
+  const resultat = await db.transaction(async (tx) => {
     const [profil] = await tx
       .select()
       .from(quizzlyProfile)
@@ -514,7 +707,7 @@ export async function soumettreQuiz(
         )
         .limit(1);
       if (!dejaPrecedent?.passed) {
-        return { code: "locked", ok: false as const };
+        return { code: "locked", ok: false } as const;
       }
     }
     const regen = regeneratedHearts(
@@ -534,10 +727,10 @@ export async function soumettreQuiz(
         analyseQuiz.matiereId
       )
     ) {
-      return { code: "subject", ok: false as const };
+      return { code: "subject", ok: false } as const;
     }
     if (regen.hearts <= 0) {
-      return { code: "no_hearts", ok: false as const };
+      return { code: "no_hearts", ok: false } as const;
     }
     const [existant] = await tx
       .select()
@@ -684,9 +877,25 @@ export async function soumettreQuiz(
         streakFreezeUsed: serie.streakFreezes < profil.streakFreezes,
         totalCount: note.totalCount,
         xpAwarded: gain.xp,
+        newAchievements: [],
       },
     };
   });
+  if (!resultat.ok) {
+    return resultat;
+  }
+  let nouveaux: SuccesDebloque[] = [];
+  try {
+    nouveaux = await attribuerSucces(userId);
+  } catch (error) {
+    // Le quiz est déjà enregistré : un échec du décor de succès ne doit pas
+    // transformer une validation réussie en erreur 500.
+    console.error("attribuerSucces", error);
+  }
+  return {
+    ok: true,
+    resultat: { ...resultat.resultat, newAchievements: nouveaux },
+  };
 }
 
 export async function traiterReponseQuestion(params: {
@@ -1188,9 +1397,35 @@ export async function enregistrerSignalement(ligne: {
   userId: string;
   username: string | null;
   year: SchoolYear;
-}): Promise<void> {
+}): Promise<{ doublon: boolean }> {
   await dbReady();
-  await getDb().insert(quizzlyReport).values(ligne);
+  const db = getDb();
+  const depuis = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  // Verrou transactionnel : deux envois simultanés du même compte sur la même
+  // question ne peuvent pas créer deux lignes (fenêtre de 24 h).
+  const cle = `quizzly-report:${ligne.userId}:${ligne.quizId}:${ligne.questionId}`;
+  return db.transaction(async (tx) => {
+    await tx.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtext(${cle})::bigint)`
+    );
+    const [existant] = await tx
+      .select({ id: quizzlyReport.id })
+      .from(quizzlyReport)
+      .where(
+        and(
+          eq(quizzlyReport.userId, ligne.userId),
+          eq(quizzlyReport.quizId, ligne.quizId),
+          eq(quizzlyReport.questionId, ligne.questionId),
+          gte(quizzlyReport.createdAt, depuis)
+        )
+      )
+      .limit(1);
+    if (existant) {
+      return { doublon: true };
+    }
+    await tx.insert(quizzlyReport).values(ligne);
+    return { doublon: false };
+  });
 }
 
 export function idsOuverts(

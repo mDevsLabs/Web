@@ -33,15 +33,22 @@ export const updateDocument = ({
       kind,
       dryRun,
     }) => {
-      const document = await getDocumentById({ id });
+      const sessionUserId =
+        session.user?.id ||
+        (session.user as unknown as { email?: string })?.email;
+      if (!sessionUserId) {
+        return { error: "Forbidden" };
+      }
+
+      const document = await getDocumentById({
+        id,
+        userId: String(sessionUserId),
+      });
 
       if (!document) {
         return { error: "Document introuvable" };
       }
 
-      const sessionUserId =
-        session.user?.id ||
-        (session.user as unknown as { email?: string })?.email;
       if (
         document.userId !== sessionUserId &&
         document.userId !== session.user?.id
@@ -164,7 +171,10 @@ export const updateDocument = ({
         (kind && kind !== document.kind)
       ) {
         try {
-          const latest = await getDocumentById({ id: document.id });
+          const latest = await getDocumentById({
+            id: document.id,
+            userId: String(sessionUserId),
+          });
           const latestContent = latest?.content ?? "";
           const userId = (session.user?.id as string) || document.userId;
           if (latestContent && userId) {

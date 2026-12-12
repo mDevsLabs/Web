@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS "user_preferences" (
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('public.users') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'users')) IS NOT NULL THEN
     INSERT INTO "user_preferences" (
       "customInstructions",
       "customInstructionsEnabled",
@@ -78,7 +78,8 @@ BEGIN
   IF EXISTS (
     SELECT 1
     FROM information_schema.table_constraints
-    WHERE constraint_name = 'Notification_type_check'
+    WHERE table_schema = current_schema()
+      AND constraint_name = 'Notification_type_check'
       AND table_name = 'Notification'
   ) THEN
     ALTER TABLE "Notification" DROP CONSTRAINT "Notification_type_check";
@@ -108,6 +109,36 @@ CREATE TABLE IF NOT EXISTS "UsageEvent" (
 );
 CREATE INDEX IF NOT EXISTS "UsageEvent_userId_createdAt_idx"
   ON "UsageEvent" ("userId", "createdAt");
+
+--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS "ScheduledMessage" (
+  "id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+  "userId" text NOT NULL,
+  "title" text DEFAULT 'Envoi planifié' NOT NULL,
+  "prompt" text NOT NULL,
+  "scheduledAt" timestamp NOT NULL,
+  "status" varchar(20) DEFAULT 'pending' NOT NULL,
+  "createMode" varchar(20) DEFAULT 'new_chat' NOT NULL,
+  "chatId" uuid REFERENCES "Chat"("id") ON DELETE SET NULL,
+  "resultChatId" uuid,
+  "agentId" uuid REFERENCES "Agent"("id") ON DELETE SET NULL,
+  "recurrence" varchar(20) DEFAULT 'none' NOT NULL,
+  "modelId" text DEFAULT 'google/gemini-2.5-flash' NOT NULL,
+  "enabledTools" json DEFAULT '[]'::json NOT NULL,
+  "cloudFileUrls" json DEFAULT '[]'::json NOT NULL,
+  "customInstructions" text,
+  "temperature" double precision,
+  "lastError" text,
+  "executedAt" timestamp,
+  "createdAt" timestamp DEFAULT now() NOT NULL,
+  "updatedAt" timestamp DEFAULT now() NOT NULL
+);
+CREATE INDEX IF NOT EXISTS "ScheduledMessage_userId_idx"
+  ON "ScheduledMessage" ("userId");
+CREATE INDEX IF NOT EXISTS "ScheduledMessage_scheduledAt_idx"
+  ON "ScheduledMessage" ("scheduledAt");
+CREATE INDEX IF NOT EXISTS "ScheduledMessage_status_idx"
+  ON "ScheduledMessage" ("status");
 
 --> statement-breakpoint
 CREATE INDEX IF NOT EXISTS "Message_v2_chatId_createdAt_id_idx"

@@ -14,8 +14,8 @@ export function isTouchDevice(){return typeof window!=='undefined'&&touchDevice(
  * Ordinateur : Performance 720p · Équilibré 1080p · Ultra natif jusqu'à 4K.
  */
 export function renderBudget(quality:Quality,mobile:boolean){
-  if(mobile)return quality==='ultra'?{pixels:1920*1080,ratio:1.75,shadows:1024,bloom:true,label:'1080p'}:quality==='balanced'?{pixels:1280*720,ratio:1.5,shadows:0,bloom:false,label:'720p'}:{pixels:960*540,ratio:1,shadows:0,bloom:false,label:'540p'};
-  return quality==='ultra'?{pixels:3840*2160,ratio:4,shadows:4096,bloom:true,label:'4K'}:quality==='balanced'?{pixels:1920*1080,ratio:1,shadows:2048,bloom:true,label:'1080p'}:{pixels:1280*720,ratio:1,shadows:0,bloom:false,label:'720p'};
+  if(mobile)return quality==='ultra'?{pixels:1920*1080,explicitMaxPixels:1920*1080,mobile:true,ratio:1.75,shadows:1024,bloom:true,label:'1080p'}:quality==='balanced'?{pixels:1280*720,explicitMaxPixels:1280*720,mobile:true,ratio:1.5,shadows:0,bloom:false,label:'720p'}:{pixels:960*540,explicitMaxPixels:960*540,mobile:true,ratio:1,shadows:0,bloom:false,label:'540p'};
+  return quality==='ultra'?{pixels:3840*2160,explicitMaxPixels:7680*4320,mobile:false,ratio:4,shadows:4096,bloom:true,label:'4K'}:quality==='balanced'?{pixels:1920*1080,explicitMaxPixels:2560*1440,mobile:false,ratio:1,shadows:2048,bloom:true,label:'1080p'}:{pixels:1280*720,explicitMaxPixels:1920*1080,mobile:false,ratio:1,shadows:0,bloom:false,label:'720p'};
 }
 export function joystick(dx:number,dy:number,radius=48,deadzone=.09){
   const length=Math.hypot(dx,dy),dead=clamp(deadzone,.04,.25);

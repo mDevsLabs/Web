@@ -11,5 +11,8 @@ export interface ComboboxProps extends HTMLAttributes<HTMLDivElement> {
     disabled?: boolean;
     placeholder?: string;
     emptyMessage?: string;
+    invalid?: boolean;
+    error?: string;
+    clearable?: boolean;
 }
-export declare function Combobox({ label, options, value, onValueChange, disabled, placeholder, emptyMessage, className, ...props }: ComboboxProps): import("react").JSX.Element;
+export declare function Combobox({ label, options, value, onValueChange, disabled, placeholder, emptyMessage, invalid, error, clearable, className, ...props }: ComboboxProps): import("react").JSX.Element;

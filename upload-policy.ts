@@ -121,6 +121,124 @@ export function sniffRasterImageMime(bytes: Uint8Array): string | null {
 }
 
 /**
+ * Conteneurs audio/vidéo reconnus par signature binaire.
+ *
+ * L'ancienne politique acceptait `SAFE_AUDIO_VIDEO_TYPES` sur la seule
+ * déclaration MIME : n'importe quel fichier (HTML, exécutable, SVG actif)
+ * passait à condition de mentir sur son type. Un conteneur doit désormais
+ * prouver ce qu'il est.
+ */
+export type MediaFamily =
+  | "aac"
+  | "flac"
+  | "mp3"
+  | "mp4"
+  | "ogg"
+  | "wav"
+  | "webm";
+
+const MEDIA_FAMILY_BY_TYPE: Record<string, MediaFamily> = {
+  "audio/aac": "aac",
+  "audio/flac": "flac",
+  "audio/m4a": "mp4",
+  "audio/mp3": "mp3",
+  "audio/mp4": "mp4",
+  "audio/mpeg": "mp3",
+  "audio/ogg": "ogg",
+  "audio/opus": "ogg",
+  "audio/wav": "wav",
+  "audio/webm": "webm",
+  "video/mp4": "mp4",
+  "video/ogg": "ogg",
+  "video/quicktime": "mp4",
+  "video/webm": "webm",
+};
+
+/**
+ * Extension de stockage STRICTEMENT dérivée du type décidé par la politique.
+ * Le nom fourni par le client n'est jamais réutilisé : `.html` ou `.exe`
+ * collés à une image servaient de vecteur de contenu actif.
+ */
+export function extensionForMimeType(contentType: string): string {
+  const map: Record<string, string> = {
+    "application/json": "json",
+    "application/msword": "doc",
+    "application/pdf": "pdf",
+    "application/vnd.ms-excel": "xls",
+    "application/vnd.ms-powerpoint": "ppt",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation":
+      "pptx",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+      "docx",
+    "audio/aac": "aac",
+    "audio/flac": "flac",
+    "audio/m4a": "m4a",
+    "audio/mp3": "mp3",
+    "audio/mp4": "m4a",
+    "audio/mpeg": "mp3",
+    "audio/ogg": "ogg",
+    "audio/opus": "opus",
+    "audio/wav": "wav",
+    "audio/webm": "weba",
+    "image/avif": "avif",
+    "image/bmp": "bmp",
+    "image/gif": "gif",
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/tiff": "tiff",
+    "image/webp": "webp",
+    "image/x-icon": "ico",
+    "text/csv": "csv",
+    "text/markdown": "md",
+    "text/plain": "txt",
+    "video/mp4": "mp4",
+    "video/ogg": "ogv",
+    "video/quicktime": "mov",
+    "video/webm": "webm",
+  };
+  return map[contentType] ?? "bin";
+}
+
+function asciiAt(bytes: Uint8Array, offset: number, length: number): string {
+  if (bytes.length < offset + length) return "";
+  return String.fromCharCode(...bytes.subarray(offset, offset + length));
+}
+
+/** Famille de conteneur détectée, ou `null` si la signature est inconnue. */
+export function sniffMediaFamily(bytes: Uint8Array): MediaFamily | null {
+  if (bytes.length < 4) return null;
+
+  // MP4 / QuickTime : boîte `ftyp` à l'offset 4.
+  if (asciiAt(bytes, 4, 4) === "ftyp") return "mp4";
+  // Matroska / WebM : signature EBML.
+  if (
+    bytes[0] === 0x1a &&
+    bytes[1] === 0x45 &&
+    bytes[2] === 0xdf &&
+    bytes[3] === 0xa3
+  ) {
+    return "webm";
+  }
+  // OGG / Opus.
+  if (asciiAt(bytes, 0, 4) === "OggS") return "ogg";
+  // WAV : RIFF....WAVE
+  if (asciiAt(bytes, 0, 4) === "RIFF" && asciiAt(bytes, 8, 4) === "WAVE") {
+    return "wav";
+  }
+  // FLAC : fLaC
+  if (asciiAt(bytes, 0, 4) === "fLaC") return "flac";
+  // MP3 : balise ID3.
+  if (asciiAt(bytes, 0, 3) === "ID3") return "mp3";
+  // AAC ADTS : 0xFFF suivi de layer 00. Testé AVANT la synchronisation MP3
+  // générique, qui accepterait aussi un en-tête ADTS.
+  if (bytes[0] === 0xff && (bytes[1] & 0xf6) === 0xf0) return "aac";
+  // MP3 : synchronisation de trame (11 bits à 1).
+  if (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0) return "mp3";
+  return null;
+}
+
+/**
  * Décide du type réellement servi, ou refuse. Le mode `image` n'autorise que
  * les images raster (avatars), jamais un document ou un SVG.
  */
@@ -181,6 +299,16 @@ export function decidePublicUpload(params: {
   }
 
   if (SAFE_AUDIO_VIDEO_TYPES.has(declared)) {
+    // Le MIME déclaré ne suffit pas : le conteneur doit être reconnu par sa
+    // signature ET appartenir à la même famille (un MP4 déclaré `audio/webm`
+    // est refusé). Un fichier sans signature connue est refusé.
+    const family = sniffMediaFamily(params.bytes);
+    if (!family || MEDIA_FAMILY_BY_TYPE[declared] !== family) {
+      return {
+        error: "Le contenu ne correspond pas à un média valide.",
+        ok: false,
+      };
+    }
     return { contentType: declared, disposition: "inline", ok: true };
   }
 

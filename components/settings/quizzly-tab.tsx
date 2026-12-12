@@ -16,6 +16,8 @@ import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
 import { IconeClasse } from "@/components/quizzly/icones";
 import { useResumeQuizzly } from "@/components/quizzly/shell";
 import { IconeMatiere } from "@/components/quizzly/subject-icon";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import {
   libelleAnnee,
   PROGRAM,
@@ -493,9 +495,12 @@ export function QuizzlyTab() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {/* Sons Web Audio */}
-          <div className="surface-card flex items-center justify-between p-4 rounded-3xl">
-            <div className="flex items-center gap-3">
-              <span className="flex size-9 items-center justify-center rounded-2xl bg-q-level/10 text-q-level">
+          <div className="surface-card flex items-center justify-between gap-3 p-4 rounded-2xl">
+            <Label
+              className="flex flex-1 items-center gap-3 cursor-pointer font-normal"
+              htmlFor="quizzly-sound-switch"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground ring-1 ring-border/60">
                 {sonActif ? (
                   <Volume2Icon className="size-4" />
                 ) : (
@@ -510,25 +515,21 @@ export function QuizzlyTab() {
                   Retours audio à chaque réponse et victoire.
                 </span>
               </div>
-            </div>
-            <button
-              className={cn(
-                "rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer",
-                sonActif
-                  ? "bg-q-level text-q-on"
-                  : "bg-muted text-muted-foreground"
-              )}
-              onClick={toggleSon}
-              type="button"
-            >
-              {sonActif ? "Activé" : "Muet"}
-            </button>
+            </Label>
+            <Switch
+              checked={sonActif}
+              id="quizzly-sound-switch"
+              onCheckedChange={toggleSon}
+            />
           </div>
 
           {/* Animations & Confettis */}
-          <div className="surface-card flex items-center justify-between p-4 rounded-3xl">
-            <div className="flex items-center gap-3">
-              <span className="flex size-9 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500">
+          <div className="surface-card flex items-center justify-between gap-3 p-4 rounded-2xl">
+            <Label
+              className="flex flex-1 items-center gap-3 cursor-pointer font-normal"
+              htmlFor="quizzly-animations-switch"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground ring-1 ring-border/60">
                 <SparklesIcon className="size-4" />
               </span>
               <div>
@@ -539,26 +540,19 @@ export function QuizzlyTab() {
                   Confettis de réussite et effets visuels doux.
                 </span>
               </div>
-            </div>
-            <button
-              className={cn(
-                "rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer",
-                animationsActives
-                  ? "bg-amber-500 text-white"
-                  : "bg-muted text-muted-foreground"
-              )}
-              onClick={toggleAnimations}
-              type="button"
-            >
-              {animationsActives ? "Activé" : "Désactivé"}
-            </button>
+            </Label>
+            <Switch
+              checked={animationsActives}
+              id="quizzly-animations-switch"
+              onCheckedChange={toggleAnimations}
+            />
           </div>
         </div>
 
         {/* Objectif quotidien */}
-        <div className="surface-card flex flex-col gap-3 p-5 rounded-3xl">
+        <div className="surface-card flex flex-col gap-3 p-5 rounded-2xl">
           <div className="flex items-center gap-2">
-            <FlameIcon className="size-4 text-orange-500" />
+            <FlameIcon className="size-4 text-foreground" />
             <h4 className="text-xs font-bold text-foreground">
               Objectif quotidien de révision
             </h4>
@@ -571,7 +565,7 @@ export function QuizzlyTab() {
                   className={cn(
                     "flex flex-col gap-1 rounded-2xl border p-3 text-center transition-all cursor-pointer",
                     actif
-                      ? "border-orange-500 bg-orange-500/10 ring-1 ring-orange-500/30 text-foreground"
+                      ? "border-q-level bg-q-level/10 ring-1 ring-q-level/30 text-foreground"
                       : "border-border/60 bg-card text-muted-foreground hover:bg-muted/40"
                   )}
                   key={target.id}
@@ -601,9 +595,12 @@ export function QuizzlyTab() {
           </p>
         </div>
 
-        <div className="surface-card flex items-center justify-between p-4 rounded-3xl">
-          <div className="flex items-center gap-3">
-            <span className="flex size-9 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-500">
+        <div className="surface-card flex items-center justify-between gap-3 p-4 rounded-2xl">
+          <Label
+            className="flex flex-1 items-center gap-3 cursor-pointer font-normal"
+            htmlFor="quizzly-reminders-switch"
+          >
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground ring-1 ring-border/60">
               <BellIcon className="size-4" />
             </span>
             <div>
@@ -611,23 +608,16 @@ export function QuizzlyTab() {
                 Rappel de série quotidienne
               </span>
               <span className="text-[11px] text-muted-foreground">
-                Recevez une notification avant 20h si vous n'avez pas encore
-                validé de quiz aujourd'hui.
+                Recevez une notification avant 20h si vous n&apos;avez pas
+                encore validé de quiz aujourd&apos;hui.
               </span>
             </div>
-          </div>
-          <button
-            className={cn(
-              "rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer",
-              rappelsActifs
-                ? "bg-blue-600 text-white"
-                : "bg-muted text-muted-foreground"
-            )}
-            onClick={toggleRappels}
-            type="button"
-          >
-            {rappelsActifs ? "Activé" : "Désactivé"}
-          </button>
+          </Label>
+          <Switch
+            checked={rappelsActifs}
+            id="quizzly-reminders-switch"
+            onCheckedChange={toggleRappels}
+          />
         </div>
       </section>
 
@@ -644,9 +634,12 @@ export function QuizzlyTab() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div className="surface-card flex items-center justify-between p-4 rounded-3xl">
-            <div className="flex items-center gap-3">
-              <span className="flex size-9 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500">
+          <div className="surface-card flex items-center justify-between gap-3 p-4 rounded-2xl">
+            <Label
+              className="flex flex-1 items-center gap-3 cursor-pointer font-normal"
+              htmlFor="quizzly-league-zones-switch"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground ring-1 ring-border/60">
                 <TrophyIcon className="size-4" />
               </span>
               <div>
@@ -657,24 +650,20 @@ export function QuizzlyTab() {
                   Badges verdict sur le classement.
                 </span>
               </div>
-            </div>
-            <button
-              className={cn(
-                "rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer",
-                zonesLigue
-                  ? "bg-amber-500 text-white"
-                  : "bg-muted text-muted-foreground"
-              )}
-              onClick={toggleZonesLigue}
-              type="button"
-            >
-              {zonesLigue ? "Activé" : "Désactivé"}
-            </button>
+            </Label>
+            <Switch
+              checked={zonesLigue}
+              id="quizzly-league-zones-switch"
+              onCheckedChange={toggleZonesLigue}
+            />
           </div>
 
-          <div className="surface-card flex items-center justify-between p-4 rounded-3xl">
-            <div className="flex items-center gap-3">
-              <span className="flex size-9 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-500">
+          <div className="surface-card flex items-center justify-between gap-3 p-4 rounded-2xl">
+            <Label
+              className="flex flex-1 items-center gap-3 cursor-pointer font-normal"
+              htmlFor="quizzly-league-alerts-switch"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground ring-1 ring-border/60">
                 <BellIcon className="size-4" />
               </span>
               <div>
@@ -685,19 +674,12 @@ export function QuizzlyTab() {
                   Clôture, montée et bouclier.
                 </span>
               </div>
-            </div>
-            <button
-              className={cn(
-                "rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer",
-                alertesLigue
-                  ? "bg-blue-600 text-white"
-                  : "bg-muted text-muted-foreground"
-              )}
-              onClick={toggleAlertesLigue}
-              type="button"
-            >
-              {alertesLigue ? "Activé" : "Désactivé"}
-            </button>
+            </Label>
+            <Switch
+              checked={alertesLigue}
+              id="quizzly-league-alerts-switch"
+              onCheckedChange={toggleAlertesLigue}
+            />
           </div>
         </div>
 

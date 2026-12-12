@@ -51,6 +51,10 @@ export const TOOL_SYSTEM_HINTS = {
     "qrCodeGenerator (génère un QR code vectoriel SVG/PNG scannable pour un lien, texte, contact ou Wi-Fi)",
   readUrl:
     "readUrl (extrait et lit le texte propre et structuré d'une page Web ou d'une documentation en ligne via son URL. À enchaîner après webSearch pour lire la page retenue avant de répondre)",
+  searchArxiv:
+    "searchArxiv (recherche de prépublications scientifiques arXiv : titre, auteurs, catégories, date, résumé, abstract et PDF. Source primaire non relue par les pairs : le dire explicitement, ne pas la présenter comme un consensus)",
+  searchGithub:
+    "searchGithub (recherche publique GitHub : dépôts, issues, pull requests. Aucun jeton, aucun dépôt privé. Pour le compte connecté ou une écriture, utiliser le plugin GitHub)",
   requestSuggestions:
     "requestSuggestions (propose des améliorations sur un artefact existant : structure, clarté, style)",
   updateAccountProfile:

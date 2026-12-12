@@ -12,7 +12,18 @@ import {
   sql,
 } from "drizzle-orm";
 import { FALLBACK_MODELS, normalizeModelDisplayName } from "@/lib/ai/models";
-import { dbReady, getDb } from "@/lib/db/queries";
+import * as queries from "@/lib/db/queries";
+
+function getUsageStatsReadDb() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof queries.getHttpDb === "function") {
+    return queries.getHttpDb();
+  }
+  return queries.getDb();
+}
+
 import {
   chat,
   mprojectsImageGenerations,
@@ -199,7 +210,7 @@ async function aggregateModels(
   query: StatsQuery,
   scope: ResolvedScope
 ): Promise<{ models: StatsModelUsage[]; totalTokens: number }> {
-  const database = getDb();
+  const database = getUsageStatsReadDb();
 
   const conditions = [
     inArray(usageEvent.userId, scope.userIds),
@@ -249,7 +260,7 @@ async function countUnattributedTokens(
   if (!query.mode && !query.projectId) {
     return 0;
   }
-  const database = getDb();
+  const database = getUsageStatsReadDb();
   const rows = await database
     .select({
       tokens: sql<string>`coalesce(sum(${usageEvent.totalTokens}), 0)::text`,
@@ -286,7 +297,7 @@ async function aggregateSeries(
   consumption: StatsConsumptionPoint[];
   conversations: StatsConversationsPoint[];
 }> {
-  const database = getDb();
+  const database = getUsageStatsReadDb();
   const consumptionTrunc =
     scope.consumptionGranularity === "week"
       ? sql`date_trunc('week', ${usageEvent.createdAt})`
@@ -440,7 +451,7 @@ async function aggregateSeries(
 async function getFilterOptions(
   scope: ResolvedScope
 ): Promise<StatsFilterOptions> {
-  const database = getDb();
+  const database = getUsageStatsReadDb();
 
   const modelRows = await database
     .selectDistinct({ model: usageEvent.model })
@@ -494,14 +505,14 @@ async function getEarliestDate(userIds: string[]): Promise<Date | null> {
   if (userIds.length === 0) {
     return null;
   }
-  const database = getDb();
+  const database = getUsageStatsReadDb();
   // `inArray` construit exactement cette liste, mais sur une colonne Drizzle ;
   // ici les colonnes sont citées en SQL brut, d'où le `sql.join` explicite.
   const userIdList = sql.join(
     userIds.map((userId) => sql`${userId}`),
     sql`, `
   );
-  const rows = await database.execute<{ earliest: string | null }>(sql`
+  const result = await database.execute<{ earliest: string | null }>(sql`
     SELECT min(earliest_at) AS earliest FROM (
       SELECT min("createdAt") AS earliest_at FROM "UsageEvent"
         WHERE "userId" IN (${userIdList}) AND "isGhostMode" = false
@@ -513,6 +524,7 @@ async function getEarliestDate(userIds: string[]): Promise<Date | null> {
         WHERE "user_id" IN (${userIdList})
     ) AS sources
   `);
+  const rows = Array.isArray(result) ? result : result.rows;
   const value = rows[0]?.earliest;
   if (!value) {
     return null;
@@ -579,7 +591,12 @@ export async function getUsageStats(
   query: StatsQuery,
   now: Date = new Date()
 ): Promise<UsageStats> {
-  await dbReady();
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (!(hasDbUrl && typeof queries.getHttpDb === "function")) {
+    await queries.dbReady();
+  }
 
   const userIds = resolveUserIdScope(user);
   if (userIds.length === 0) {
@@ -640,7 +657,7 @@ export async function getUsageStats(
     );
   }
 
-  const database = getDb();
+  const database = getUsageStatsReadDb();
   const today = now.toISOString().slice(0, 10);
   // La carte de chaleur est ancrée sur une fenêtre FIXE de 12 mois finissant
   // aujourd'hui, indépendante de `from` : c'est ce qui permet de lire une série

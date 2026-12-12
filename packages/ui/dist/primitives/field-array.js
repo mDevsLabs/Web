@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { useEffect, useId, useRef } from "react";
 function FieldArray({ label, value, onValueChange, maxItems = 20, disabled, className, ...props }) {

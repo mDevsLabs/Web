@@ -19,9 +19,20 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { useAutosaveSection } from "@/hooks/use-autosave-section";
 import { ApiService } from "@/lib/vibe/services/api";
 import type { UserSettings } from "@/lib/vibe/types/vibe";
+
+const SYSTEM_VOICE_SENTINEL = "__system__";
 
 const VIBE_SETTINGS_KEY = "vibe_settings_cache";
 const VIBE_CIRCLE_KEY = "vibe_circle_cache";
@@ -412,7 +423,7 @@ export function VibeSettingsSection({
   const handleSaveVibeIdentity = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanUser = vibeUsernameDraft.trim().toLowerCase().replace(/^@/, "");
-    if (!/^[a-z0-9_]{2,30}$/.test(cleanUser)) {
+    if (!/^(?=.*[a-z_])[a-z0-9_]{2,30}$/.test(cleanUser)) {
       toast.error(
         "Le pseudonyme Vibe doit comporter entre 2 et 30 caractères (lettres minuscules, chiffres, _)."
       );
@@ -611,22 +622,39 @@ export function VibeSettingsSection({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
+                <Label
+                  className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5"
+                  htmlFor="vibe-unified-voice"
+                >
                   <Volume2Icon className="size-3 text-primary" /> Voix de
                   lecture mAI
-                </label>
-                <select
-                  className="field-input text-xs w-full py-1.5 px-2.5 rounded-lg border border-border/70 bg-card text-foreground"
-                  onChange={(e) => setUnifiedVoice(e.target.value)}
-                  value={unifiedVoice}
+                </Label>
+                <Select
+                  onValueChange={(value) =>
+                    setUnifiedVoice(
+                      value === SYSTEM_VOICE_SENTINEL ? "" : value
+                    )
+                  }
+                  value={unifiedVoice || SYSTEM_VOICE_SENTINEL}
                 >
-                  <option value="">Voix système automatique</option>
-                  {availableVoices.map((v) => (
-                    <option key={v.id} value={v.id}>
-                      {v.name}
-                    </option>
-                  ))}
-                </select>
+                  <SelectTrigger
+                    className="w-full text-xs"
+                    id="vibe-unified-voice"
+                    size="sm"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent position="popper">
+                    <SelectItem value={SYSTEM_VOICE_SENTINEL}>
+                      Voix système automatique
+                    </SelectItem>
+                    {availableVoices.map((v) => (
+                      <SelectItem key={v.id} value={v.id}>
+                        {v.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
                 <span className="text-[10px] text-muted-foreground">
                   Utilisée pour les lectures audio dans Vibe et le chat mAI.
                 </span>
@@ -634,41 +662,43 @@ export function VibeSettingsSection({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-border/40">
-              <label className="flex items-center justify-between p-3 rounded-xl border border-border/50 bg-muted/20 cursor-pointer">
-                <div className="pr-3">
+              <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-border/50 bg-muted/20">
+                <Label
+                  className="flex flex-1 flex-col items-start pr-2 cursor-pointer font-normal"
+                  htmlFor="vibe-auto-approve-switch"
+                >
                   <span className="text-xs font-semibold text-foreground">
                     Approbation auto des outils
                   </span>
-                  <p className="text-[11px] text-muted-foreground">
+                  <span className="text-[11px] text-muted-foreground">
                     Exécuter les outils dans Vibe sans confirmation manuelle
-                  </p>
-                </div>
-                <input
+                  </span>
+                </Label>
+                <Switch
                   checked={maiAutoApproveTools}
-                  className="size-4 accent-primary cursor-pointer shrink-0"
-                  onChange={(e) => setMaiAutoApproveTools(e.target.checked)}
-                  type="checkbox"
+                  id="vibe-auto-approve-switch"
+                  onCheckedChange={setMaiAutoApproveTools}
                 />
-              </label>
+              </div>
 
-              <label className="flex items-center justify-between p-3 rounded-xl border border-border/50 bg-muted/20 cursor-pointer">
-                <div className="pr-3">
+              <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-border/50 bg-muted/20">
+                <Label
+                  className="flex flex-1 flex-col items-start pr-2 cursor-pointer font-normal"
+                  htmlFor="vibe-ai-badge-switch"
+                >
                   <span className="text-xs font-semibold text-foreground">
                     Badge IA par défaut
                   </span>
-                  <p className="text-[11px] text-muted-foreground">
-                    Activer automatiquement le badge « Créé avec l'IA»
-                  </p>
-                </div>
-                <input
+                  <span className="text-[11px] text-muted-foreground">
+                    Activer automatiquement le badge « Créé avec l&apos;IA»
+                  </span>
+                </Label>
+                <Switch
                   checked={postsAIGeneratedByDefault}
-                  className="size-4 accent-primary cursor-pointer shrink-0"
-                  onChange={(e) =>
-                    setPostsAIGeneratedByDefault(e.target.checked)
-                  }
-                  type="checkbox"
+                  id="vibe-ai-badge-switch"
+                  onCheckedChange={setPostsAIGeneratedByDefault}
                 />
-              </label>
+              </div>
             </div>
 
             <div className="flex flex-col gap-2 pt-3 border-t border-border/40">
@@ -676,39 +706,49 @@ export function VibeSettingsSection({
                 Partage de contexte mAI (Opt-in)
               </span>
               <p className="text-[11px] text-muted-foreground">
-                Permettre à mAI d'adapter ses suggestions en analysant vos
+                Permettre à mAI d&apos;adapter ses suggestions en analysant vos
                 contenus Vibe.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <label className="flex items-center justify-between p-2.5 rounded-lg border border-border/50 bg-muted/20 cursor-pointer">
-                  <span className="text-xs text-foreground">Publications</span>
-                  <input
+                <div className="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-border/50 bg-muted/20">
+                  <Label
+                    className="flex-1 text-xs font-normal text-foreground cursor-pointer"
+                    htmlFor="vibe-context-posts-switch"
+                  >
+                    Publications
+                  </Label>
+                  <Switch
                     checked={maiContextPosts}
-                    className="size-3.5 accent-primary cursor-pointer"
-                    onChange={(e) => setMaiContextPosts(e.target.checked)}
-                    type="checkbox"
+                    id="vibe-context-posts-switch"
+                    onCheckedChange={setMaiContextPosts}
                   />
-                </label>
-                <label className="flex items-center justify-between p-2.5 rounded-lg border border-border/50 bg-muted/20 cursor-pointer">
-                  <span className="text-xs text-foreground">
+                </div>
+                <div className="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-border/50 bg-muted/20">
+                  <Label
+                    className="flex-1 text-xs font-normal text-foreground cursor-pointer"
+                    htmlFor="vibe-context-dms-switch"
+                  >
                     Messages privés
-                  </span>
-                  <input
+                  </Label>
+                  <Switch
                     checked={maiContextDms}
-                    className="size-3.5 accent-primary cursor-pointer"
-                    onChange={(e) => setMaiContextDms(e.target.checked)}
-                    type="checkbox"
+                    id="vibe-context-dms-switch"
+                    onCheckedChange={setMaiContextDms}
                   />
-                </label>
-                <label className="flex items-center justify-between p-2.5 rounded-lg border border-border/50 bg-muted/20 cursor-pointer">
-                  <span className="text-xs text-foreground">Vibe Books</span>
-                  <input
+                </div>
+                <div className="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-border/50 bg-muted/20">
+                  <Label
+                    className="flex-1 text-xs font-normal text-foreground cursor-pointer"
+                    htmlFor="vibe-context-books-switch"
+                  >
+                    Vibe Books
+                  </Label>
+                  <Switch
                     checked={maiContextBooks}
-                    className="size-3.5 accent-primary cursor-pointer"
-                    onChange={(e) => setMaiContextBooks(e.target.checked)}
-                    type="checkbox"
+                    id="vibe-context-books-switch"
+                    onCheckedChange={setMaiContextBooks}
                   />
-                </label>
+                </div>
               </div>
             </div>
           </div>
@@ -719,55 +759,87 @@ export function VibeSettingsSection({
           >
             <div className="flex items-center gap-2 text-xs font-bold text-foreground">
               <MessageSquareIcon className="size-4 text-primary" />
-              <span>Fil d'actualité & Modération</span>
+              <span>Fil d&apos;actualité & Modération</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
-                  Mode d'affichage par défaut
-                </label>
-                <select
-                  className="field-input text-xs w-full py-1.5 px-2.5 rounded-lg border border-border/70 bg-card text-foreground"
-                  onChange={(e) =>
+                <Label
+                  className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider"
+                  htmlFor="vibe-feed-default-mode"
+                >
+                  Mode d&apos;affichage par défaut
+                </Label>
+                <Select
+                  onValueChange={(value) =>
                     setFeedDefaultMode(
-                      e.target.value as "for_you" | "stream" | "trending"
+                      value as "for_you" | "stream" | "trending"
                     )
                   }
                   value={feedDefaultMode}
                 >
-                  <option value="for_you">Pour vous (Algorithme mAI)</option>
-                  <option value="stream">Flux continu (Chronologique)</option>
-                  <option value="trending">Tendances</option>
-                </select>
+                  <SelectTrigger
+                    className="w-full text-xs"
+                    id="vibe-feed-default-mode"
+                    size="sm"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent position="popper">
+                    <SelectItem value="for_you">
+                      Pour vous (Algorithme mAI)
+                    </SelectItem>
+                    <SelectItem value="stream">
+                      Flux continu (Chronologique)
+                    </SelectItem>
+                    <SelectItem value="trending">Tendances</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+                <Label
+                  className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider"
+                  htmlFor="vibe-content-filter"
+                >
                   Filtrage du contenu
-                </label>
-                <select
-                  className="field-input text-xs w-full py-1.5 px-2.5 rounded-lg border border-border/70 bg-card text-foreground"
-                  onChange={(e) =>
-                    setContentFilter(
-                      e.target.value as "low" | "medium" | "strict"
-                    )
+                </Label>
+                <Select
+                  onValueChange={(value) =>
+                    setContentFilter(value as "low" | "medium" | "strict")
                   }
                   value={contentFilter}
                 >
-                  <option value="low">Faible (Moins de restrictions)</option>
-                  <option value="medium">Moyen (Recommandé)</option>
-                  <option value="strict">Strict (Protection maximale)</option>
-                </select>
+                  <SelectTrigger
+                    className="w-full text-xs"
+                    id="vibe-content-filter"
+                    size="sm"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent position="popper">
+                    <SelectItem value="low">
+                      Faible (Moins de restrictions)
+                    </SelectItem>
+                    <SelectItem value="medium">Moyen (Recommandé)</SelectItem>
+                    <SelectItem value="strict">
+                      Strict (Protection maximale)
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+              <Label
+                className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider"
+                htmlFor="vibe-blocked-keywords"
+              >
                 Mots-clés masqués (séparés par des virgules)
-              </label>
+              </Label>
               <input
                 className="field-input text-xs w-full py-1.5 px-2.5 rounded-lg border border-border/70 bg-card text-foreground placeholder:text-muted-foreground"
+                id="vibe-blocked-keywords"
                 onChange={(e) => setBlockedKeywords(e.target.value)}
                 placeholder="spoiler, politique, sport…"
                 type="text"
@@ -776,24 +848,32 @@ export function VibeSettingsSection({
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-foreground">
-                <input
+              <div className="flex items-center gap-2.5">
+                <Switch
                   checked={hideReposts}
-                  className="size-4 accent-primary"
-                  onChange={(e) => setHideReposts(e.target.checked)}
-                  type="checkbox"
+                  id="vibe-hide-reposts-switch"
+                  onCheckedChange={setHideReposts}
                 />
-                Masquer les partages (reposts) dans mon fil
-              </label>
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-foreground">
-                <input
+                <Label
+                  className="cursor-pointer text-xs font-normal text-foreground"
+                  htmlFor="vibe-hide-reposts-switch"
+                >
+                  Masquer les partages (reposts) dans mon fil
+                </Label>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Switch
                   checked={blurSensitive}
-                  className="size-4 accent-primary"
-                  onChange={(e) => setBlurSensitive(e.target.checked)}
-                  type="checkbox"
+                  id="vibe-blur-sensitive-switch"
+                  onCheckedChange={setBlurSensitive}
                 />
-                Flouter les médias sensibles
-              </label>
+                <Label
+                  className="cursor-pointer text-xs font-normal text-foreground"
+                  htmlFor="vibe-blur-sensitive-switch"
+                >
+                  Flouter les médias sensibles
+                </Label>
+              </div>
             </div>
           </div>
 
@@ -808,73 +888,105 @@ export function VibeSettingsSection({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+                <Label
+                  className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider"
+                  htmlFor="vibe-allow-dms"
+                >
                   Messages privés (DMs)
-                </label>
-                <select
-                  className="field-input text-xs w-full py-1.5 px-2.5 rounded-lg border border-border/70 bg-card text-foreground"
-                  onChange={(e) =>
-                    setAllowDms(
-                      e.target.value as "everyone" | "following" | "nobody"
-                    )
+                </Label>
+                <Select
+                  onValueChange={(value) =>
+                    setAllowDms(value as "everyone" | "following" | "nobody")
                   }
                   value={allowDms}
                 >
-                  <option value="everyone">Tout le monde</option>
-                  <option value="following">
-                    Personnes que je suis uniquement
-                  </option>
-                  <option value="nobody">Personne</option>
-                </select>
+                  <SelectTrigger
+                    className="w-full text-xs"
+                    id="vibe-allow-dms"
+                    size="sm"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent position="popper">
+                    <SelectItem value="everyone">Tout le monde</SelectItem>
+                    <SelectItem value="following">
+                      Personnes que je suis uniquement
+                    </SelectItem>
+                    <SelectItem value="nobody">Personne</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+                <Label
+                  className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider"
+                  htmlFor="vibe-allow-mentions"
+                >
                   Autoriser les mentions (@vous)
-                </label>
-                <select
-                  className="field-input text-xs w-full py-1.5 px-2.5 rounded-lg border border-border/70 bg-card text-foreground"
-                  onChange={(e) =>
+                </Label>
+                <Select
+                  onValueChange={(value) =>
                     setAllowMentions(
-                      e.target.value as "everyone" | "following" | "nobody"
+                      value as "everyone" | "following" | "nobody"
                     )
                   }
                   value={allowMentions}
                 >
-                  <option value="everyone">Tout le monde</option>
-                  <option value="following">Mes abonnés uniquement</option>
-                  <option value="nobody">Personne</option>
-                </select>
+                  <SelectTrigger
+                    className="w-full text-xs"
+                    id="vibe-allow-mentions"
+                    size="sm"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent position="popper">
+                    <SelectItem value="everyone">Tout le monde</SelectItem>
+                    <SelectItem value="following">
+                      Mes abonnés uniquement
+                    </SelectItem>
+                    <SelectItem value="nobody">Personne</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
 
-            <div className="flex items-center justify-between p-3 rounded-xl border border-border/50 bg-muted/20">
-              <div>
+            <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-border/50 bg-muted/20">
+              <Label
+                className="flex flex-1 flex-col items-start cursor-pointer font-normal"
+                htmlFor="vibe-dm-translate-switch"
+              >
                 <span className="text-xs font-semibold text-foreground">
                   Traduction automatique des messages
                 </span>
-                <p className="text-[11px] text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   Traduire les messages reçus dans votre langue préférée
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <input
+                </span>
+              </Label>
+              <div className="flex items-center gap-2.5 shrink-0">
+                <Switch
                   checked={dmAutoTranslate}
-                  className="size-4 accent-primary cursor-pointer"
-                  onChange={(e) => setDmAutoTranslate(e.target.checked)}
-                  type="checkbox"
+                  id="vibe-dm-translate-switch"
+                  onCheckedChange={setDmAutoTranslate}
                 />
                 {dmAutoTranslate && (
-                  <select
-                    className="field-input text-xs py-1 px-2 rounded-lg border border-border/70 bg-card text-foreground"
-                    onChange={(e) => setDmTranslateLang(e.target.value)}
+                  <Select
+                    onValueChange={setDmTranslateLang}
                     value={dmTranslateLang}
                   >
-                    <option value="FR">Français</option>
-                    <option value="EN-US">Anglais</option>
-                    <option value="ES">Espagnol</option>
-                    <option value="DE">Allemand</option>
-                  </select>
+                    <SelectTrigger
+                      aria-label="Langue de traduction des messages"
+                      className="w-28 text-xs"
+                      size="sm"
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent position="popper">
+                      <SelectItem value="FR">Français</SelectItem>
+                      <SelectItem value="EN-US">Anglais</SelectItem>
+                      <SelectItem value="ES">Espagnol</SelectItem>
+                      <SelectItem value="DE">Allemand</SelectItem>
+                    </SelectContent>
+                  </Select>
                 )}
               </div>
             </div>
@@ -900,22 +1012,37 @@ export function VibeSettingsSection({
             </p>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+              <Label
+                className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider"
+                htmlFor="vibe-default-audience"
+              >
                 Audience par défaut des nouvelles publications
-              </label>
-              <select
-                className="field-input text-xs w-full py-1.5 px-2.5 rounded-lg border border-border/70 bg-card text-foreground"
-                onChange={(e) =>
+              </Label>
+              <Select
+                onValueChange={(value) =>
                   setDefaultVibeAudience(
-                    e.target.value as "public" | "followers" | "circle"
+                    value as "public" | "followers" | "circle"
                   )
                 }
                 value={defaultVibeAudience}
               >
-                <option value="public">Publique (Tout le monde)</option>
-                <option value="followers">Abonnés uniquement</option>
-                <option value="circle">Cercle Privé uniquement</option>
-              </select>
+                <SelectTrigger
+                  className="w-full text-xs"
+                  id="vibe-default-audience"
+                  size="sm"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent position="popper">
+                  <SelectItem value="public">
+                    Publique (Tout le monde)
+                  </SelectItem>
+                  <SelectItem value="followers">Abonnés uniquement</SelectItem>
+                  <SelectItem value="circle">
+                    Cercle Privé uniquement
+                  </SelectItem>
+                </SelectContent>
+              </Select>
             </div>
 
             <div className="flex flex-col gap-2 pt-2">

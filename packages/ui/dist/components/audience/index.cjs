@@ -27,17 +27,3 @@ __reExport(audience_exports, require("./audience-timeline.cjs"), module.exports)
 __reExport(audience_exports, require("./audience-stats.cjs"), module.exports);
 __reExport(audience_exports, require("./audience-empty-state.cjs"), module.exports);
 __reExport(audience_exports, require("./audience-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./audience-overview.cjs"),
-  ...require("./audience-card.cjs"),
-  ...require("./audience-list.cjs"),
-  ...require("./audience-table.cjs"),
-  ...require("./audience-form.cjs"),
-  ...require("./audience-filters.cjs"),
-  ...require("./audience-timeline.cjs"),
-  ...require("./audience-stats.cjs"),
-  ...require("./audience-empty-state.cjs"),
-  ...require("./audience-settings.cjs")
-});

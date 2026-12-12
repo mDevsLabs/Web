@@ -154,7 +154,7 @@ export function ReasoningEffortPicker({
             aria-valuemin={0}
             aria-valuenow={activeIndex}
             aria-valuetext={REASONING_LEVEL_LABELS[current]}
-            className="absolute inset-0 cursor-pointer focus:outline-none"
+            className="absolute inset-0 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
             // Un clic dans la piste saute au niveau le plus proche, sans inverse :
             // `ratioToLevel` raisonne sur la position, pas sur l'index.
             onClick={(event) => {

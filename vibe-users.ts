@@ -774,7 +774,7 @@ export function registerVibeUsersRoutes(
         const rawUser = String(username).trim();
         if (rawUser) {
           const cleanUser = rawUser.toLowerCase().replace(/^@/, "").trim();
-          if (!/^[a-z0-9_]{2,30}$/.test(cleanUser)) {
+          if (!/^(?=.*[a-z_])[a-z0-9_]{2,30}$/.test(cleanUser)) {
             return c.json(
               {
                 error:

@@ -1,3 +1,4 @@
+// Fichier généré automatiquement par scripts/build-vibe-routes.mjs — ne pas éditer manuellement.
 /**
  * Route /vibe — Studio mAI.
  *

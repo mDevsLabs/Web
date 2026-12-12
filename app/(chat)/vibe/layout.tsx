@@ -14,11 +14,11 @@
  *    sidebar et les réglages de mAI. Le scope n'est pas une précaution
  *    esthétique : c'est ce qui rend l'intégration sans effet de bord.
  *
- * 2. IL REMONTE LE JETON DE SESSION DE L'HÔTE.
+ * 2. IL LIT LA SESSION DE L'HÔTE, SANS LA REMONTER AU CLIENT.
  *    Le cookie `mai_session_token` est httpOnly : aucun composant client ne peut
- *    le lire. C'est ici, côté serveur, qu'on le récupère pour que Vibe
- *    n'impose pas une seconde connexion. Un `null` (session expirée) laisse
- *    Vibe afficher son propre écran de connexion.
+ *    le lire — et il ne doit pas le recevoir. Le layout s'en sert uniquement
+ *    côté serveur pour dériver `initialSession` ; le navigateur n'obtient aucun
+ *    jeton, et les appels Vibe passent par le relais BFF.
  *
  * 3. IL NE DÉCIDE RIEN DE L'AFFICHAGE.
  *    Aucune logique de données : la page vient de l'App Router, la coquille
@@ -54,9 +54,13 @@ export default async function VibeLayout({
   // celui qu'empruntait le navigateur vers l'API. `readVibeSession` dégrade
   // chaque compartiment à `null` indépendamment — jamais il ne bloque la page.
   const initialSession = sessionToken ? await readVibeSession() : null;
+  // Seul un BOOLÉEN traverse la frontière : le client sait qu'une session
+  // existe sans jamais recevoir le jeton. Il peut ainsi retenter un `GET /v1/me`
+  // si l'hydratation a échoué, au lieu d'afficher son écran de connexion.
+  const hasSession = Boolean(sessionToken);
 
   return (
-    <VibeApp initialSession={initialSession} sessionToken={sessionToken}>
+    <VibeApp hasSession={hasSession} initialSession={initialSession}>
       {children}
     </VibeApp>
   );

@@ -673,6 +673,84 @@ export const DIALOGUE_SCRIPTS: readonly DialogueScript[] = [
     ],
   },
   {
+    id: 'dlg-police-patrol',
+    district: 'any',
+    roleHint: 'defender',
+    speakerTitle: 'Officier de Police en Patrouille',
+    greeting:
+      'Bonjour citoyen ! Notre brigade patrouille dans le secteur pour prévenir les incidents. Tout est calme par ici ?',
+    choices: [
+      {
+        label: 'Rejoignez-moi quelques instants, j’ai besoin d’un renfort.',
+        reply: 'Compris, je vous accompagne et je couvre vos arrières en cas de provocation hostile.',
+        reputationDelta: 10,
+        bwReward: 25,
+        xpReward: 80,
+        effect: 'recruit_defender',
+      },
+      {
+        label: 'Tout est calme, merci pour votre présence sur les avenues.',
+        reply: 'Merci à vous ! N’hésitez pas à signaler tout mouvement suspect autour des commerces.',
+        reputationDelta: 12,
+        bwReward: 25,
+        xpReward: 70,
+        effect: 'none',
+      },
+    ],
+  },
+  {
+    id: 'dlg-postal-carrier',
+    district: 'any',
+    roleHint: 'citizen',
+    speakerTitle: 'Facteur de Blackowl',
+    greeting:
+      'Belle journée pour la tournée ! J’ai encore une dizaine de recommandés à déposer dans le quartier.',
+    choices: [
+      {
+        label: 'Bon courage pour la tournée, je vous laisse la priorité.',
+        reply: 'Merci beaucoup ! Ça fait plaisir de croiser des habitants attentifs. Tenez pour le coup de main.',
+        reputationDelta: 10,
+        bwReward: 25,
+        xpReward: 70,
+        effect: 'none',
+      },
+      {
+        label: 'Des nouvelles des livraisons au port BlackFreight ?',
+        reply: 'Le hub de Port-Aigue tourne à plein régime ! Montez dans un camion BF-01 pour choisir une tournée directe.',
+        reputationDelta: 8,
+        bwReward: 20,
+        xpReward: 65,
+        effect: 'none',
+      },
+    ],
+  },
+  {
+    id: 'dlg-street-vendor',
+    district: 'any',
+    roleHint: 'citizen',
+    speakerTitle: 'Vendeur Ambulant',
+    greeting:
+      'Boissons fraîches, en-cas chauds et spécialités locales ! Besoin de reprendre des forces entre deux quartiers ?',
+    choices: [
+      {
+        label: 'Volontiers, je prends un ravitaillement rapide !',
+        reply: 'Et voilà pour vous ! De quoi tenir toute la journée sur les boulevards.',
+        reputationDelta: 8,
+        bwReward: 15,
+        xpReward: 60,
+        effect: 'heal_ammo',
+      },
+      {
+        label: 'Où se trouve la boutique la plus proche ?',
+        reply: 'Je vous indique l’adresse sur le radar, ils viennent tout juste de recevoir de nouveaux articles.',
+        reputationDelta: 8,
+        bwReward: 20,
+        xpReward: 60,
+        effect: 'mark_shop',
+      },
+    ],
+  },
+  {
     id: 'dlg-zoo-soigneur',
     district: 'zoo_sud',
     roleHint: 'any',

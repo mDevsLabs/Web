@@ -3,7 +3,7 @@
 import { ImageIcon, LayersIcon, SparklesIcon, Wand2Icon } from "@mdevs/icons";
 import Link from "next/link";
 import type React from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { PageBackButton } from "@/components/chat/page-back-button";
@@ -33,7 +33,12 @@ export type { ImageWorkspaceProps };
 
 export function ImageWorkspace({ modeSwitcher }: ImageWorkspaceProps = {}) {
   // 1. Modèles d'images disponibles via /api/models/images
-  const { data: modelsData, isLoading: isLoadingModels } = useSWR<{
+  const {
+    data: modelsData,
+    error: modelsError,
+    isLoading: isLoadingModels,
+    mutate: mutateModels,
+  } = useSWR<{
     data: ImageModel[];
   }>("/api/models/images", fetcher, {
     dedupingInterval: 60_000,
@@ -53,6 +58,7 @@ export function ImageWorkspace({ modeSwitcher }: ImageWorkspaceProps = {}) {
   // 3. Historique des générations via /api/images/history
   const {
     data: historyData,
+    error: historyError,
     mutate: mutateHistory,
     isLoading: isLoadingHistory,
   } = useSWR<{
@@ -79,6 +85,9 @@ export function ImageWorkspace({ modeSwitcher }: ImageWorkspaceProps = {}) {
     null
   );
   const [activeTab, setActiveTab] = useState<"create" | "history">("create");
+  const tabsId = useId();
+  const createTabRef = useRef<HTMLButtonElement>(null);
+  const historyTabRef = useRef<HTMLButtonElement>(null);
 
   // Modales
   const [previewImage, setPreviewImage] = useState<string | null>(null);
@@ -416,15 +425,36 @@ export function ImageWorkspace({ modeSwitcher }: ImageWorkspaceProps = {}) {
 
       {/* Onglets Navigation (Créer / Galerie) */}
       <div className="border-b border-border/40 bg-muted/20 px-4 py-2 sm:px-6">
-        <div className="flex items-center gap-2 overflow-x-auto">
+        <div
+          aria-label="Vues du studio d'images"
+          className="flex items-center gap-2 overflow-x-auto"
+          role="tablist"
+        >
           <button
+            aria-controls={`${tabsId}-panel-create`}
+            aria-selected={activeTab === "create"}
             className={cn(
-              "flex shrink-0 items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all",
+              "flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all",
               activeTab === "create"
                 ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
             )}
+            id={`${tabsId}-tab-create`}
             onClick={() => setActiveTab("create")}
+            onKeyDown={(e) => {
+              if (
+                e.key === "ArrowRight" ||
+                e.key === "ArrowLeft" ||
+                e.key === "End"
+              ) {
+                e.preventDefault();
+                setActiveTab("history");
+                historyTabRef.current?.focus();
+              }
+            }}
+            ref={createTabRef}
+            role="tab"
+            tabIndex={activeTab === "create" ? 0 : -1}
             type="button"
           >
             <Wand2Icon className="size-3.5" />
@@ -432,13 +462,30 @@ export function ImageWorkspace({ modeSwitcher }: ImageWorkspaceProps = {}) {
           </button>
 
           <button
+            aria-controls={`${tabsId}-panel-history`}
+            aria-selected={activeTab === "history"}
             className={cn(
-              "flex shrink-0 items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all",
+              "flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all",
               activeTab === "history"
                 ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
             )}
+            id={`${tabsId}-tab-history`}
             onClick={() => setActiveTab("history")}
+            onKeyDown={(e) => {
+              if (
+                e.key === "ArrowRight" ||
+                e.key === "ArrowLeft" ||
+                e.key === "Home"
+              ) {
+                e.preventDefault();
+                setActiveTab("create");
+                createTabRef.current?.focus();
+              }
+            }}
+            ref={historyTabRef}
+            role="tab"
+            tabIndex={activeTab === "history" ? 0 : -1}
             type="button"
           >
             <LayersIcon className="size-3.5" />
@@ -448,7 +495,12 @@ export function ImageWorkspace({ modeSwitcher }: ImageWorkspaceProps = {}) {
       </div>
 
       {/* Contenu Principal */}
-      <main className="flex-1 p-4 sm:p-6">
+      <main
+        aria-labelledby={`${tabsId}-tab-${activeTab}`}
+        className="flex-1 p-4 sm:p-6"
+        id={`${tabsId}-panel-${activeTab}`}
+        role="tabpanel"
+      >
         {activeTab === "create" ? (
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-12">
             <ImagePromptControls
@@ -457,12 +509,14 @@ export function ImageWorkspace({ modeSwitcher }: ImageWorkspaceProps = {}) {
               isLoadingModels={isLoadingModels}
               isQuotaExhausted={isQuotaExhausted}
               models={models}
+              modelsError={modelsError}
               negativePrompt={negativePrompt}
               onAspectRatioChange={setAspectRatio}
               onGenerate={handleGenerate}
               onModelChange={setSelectedModelId}
               onNegativePromptChange={setNegativePrompt}
               onPromptChange={setPrompt}
+              onRetryModels={() => void mutateModels()}
               onToggleAdvanced={() => setShowAdvanced(!showAdvanced)}
               prompt={prompt}
               quotaRemaining={quotaRemaining}
@@ -491,6 +545,7 @@ export function ImageWorkspace({ modeSwitcher }: ImageWorkspaceProps = {}) {
         ) : (
           <ImageGalleryGrid
             history={history}
+            historyError={historyError}
             isLoadingHistory={isLoadingHistory}
             onDelete={handleDeleteFromHistory}
             onEditAsSource={handleEditAsSource}

@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -31,7 +30,3 @@ function Breadcrumbs({ items, label = "Fil d\u2019Ariane", className, ...props }
     i === items.length - 1 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { "aria-current": "page", children: item.label }) : item.href ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: item.href, children: item.label }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })
   ] }, i)) }) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Breadcrumbs
-});

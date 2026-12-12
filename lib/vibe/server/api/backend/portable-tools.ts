@@ -1,10 +1,8 @@
-// @ts-nocheck
 // ---------------------------------------------------------------------------
 // PORTAGE HÔTE — copie fidèle de portable-tools.ts (backend Val Town).
 // Transformations : imports .ts sans extension, npm:hono -> hono,
 // Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// Ce module est désormais entièrement vérifié par TypeScript.
 // ---------------------------------------------------------------------------
 // ─────────────────────────────────────────────
 // Outils portables communs aux surfaces mAI.
@@ -15,9 +13,15 @@
 // lecture d'URL. Il ne dépend ni de Deno, ni de Hono, ni de la base : il est
 // importable partout et testable seul.
 //
+// `readUrl` passe par le client HTTP sûr partagé : DNS résolu puis épinglé,
+// redirections revalidées, corps plafonné. Un `fetch` nu ici rouvrirait le SSRF
+// vers 127.0.0.1 / 169.254.169.254 malgré le contrôle de préfixe `http(s)`.
+//
 // La liste `PORTABLE_TOOL_IDS` est le contrat : une surface qui ajoute un outil
 // ici doit l'ajouter aux trois autres, et inversement.
 // ─────────────────────────────────────────────
+
+import { safeFetchText } from "@/lib/web/safe-fetch";
 
 export const PORTABLE_TOOL_IDS = ["calculator", "dateTime", "readUrl"] as const;
 
@@ -84,25 +88,27 @@ export async function executePortableTool(
       if (!/^https?:\/\//i.test(url)) {
         throw new Error("URL http(s) requise.");
       }
-      const controleur = new AbortController();
-      const minuteur = setTimeout(() => controleur.abort(), 15_000);
-      try {
-        const reponse = await fetch(url, { signal: controleur.signal });
-        if (!reponse.ok) {
-          throw new Error(`HTTP ${reponse.status}`);
-        }
-        const brut = await reponse.text();
-        return {
-          content: texteDepuisHtml(brut).slice(0, 20_000),
-          title: /<title[^>]*>([\s\S]*?)<\/title>/i
-            .exec(brut)?.[1]
-            ?.trim()
-            ?.slice(0, 200),
-          url,
-        };
-      } finally {
-        clearTimeout(minuteur);
+      const reponse = await safeFetchText(url, {
+        allowedContentTypes: ["html", "xml", "text/", "json"],
+        headers: {
+          Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*",
+          "User-Agent": "mAI-Vibe/1.0",
+        },
+        maxBytes: 500_000,
+        timeoutMs: 12_000,
+      });
+      if (!reponse.ok) {
+        throw new Error(reponse.error || `HTTP ${reponse.status ?? "inconnu"}`);
       }
+      const brut = reponse.text;
+      return {
+        content: texteDepuisHtml(brut).slice(0, 20_000),
+        title: /<title[^>]*>([\s\S]*?)<\/title>/i
+          .exec(brut)?.[1]
+          ?.trim()
+          ?.slice(0, 200),
+        url: reponse.finalUrl,
+      };
     }
     default:
       throw new Error(`Outil portable inconnu : ${id}`);

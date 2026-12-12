@@ -1,3 +1,4 @@
+import '../styles/phone.css';
 import {
   Badge,
   Button,
@@ -41,12 +42,12 @@ import {
   claimedTiersForMonth,
   currentPassMonthKey,
   formatPassMonthLabel,
+  applyPassClaimToProfile,
+  claimPassTierOnServer,
   getActiveBoosts,
   nextPassTier,
   PASS_TIER_COST_BW,
   PASS_TOTAL_TIERS,
-  persistPassTierClaimToServer,
-  unlockPassTierLocal,
 } from '../blackworld/blackworld-pass.ts';
 import {
   BLACKWORLD_DIFFICULTIES,
@@ -54,6 +55,7 @@ import {
   scaleShopPrice,
 } from '../blackworld/difficulty.ts';
 import { DISTRICT_IDS, DISTRICTS } from '../blackworld/districts.ts';
+import { CAMPAIGN_CHAPTERS } from '../blackworld/missions.ts';
 import {
   FUTURE_CHAPTERS,
   PHONE_CONTACTS,
@@ -350,6 +352,7 @@ export function PhoneAppShell({
   const [settingsTab, setSettingsTab] = useState<'audio' | 'visual' | 'controls'>('audio');
   const [guideTab, setGuideTab] = useState<'house' | 'blackworld' | 'blackline'>('house');
   const [now, setNow] = useState(() => new Date());
+  const [claimingTier, setClaimingTier] = useState<number | null>(null);
   const [, setVersion] = useState(0);
   const bodyRef = useRef<HTMLDivElement | null>(null);
 
@@ -1015,7 +1018,10 @@ export function PhoneAppShell({
             {tiers.map((t) => {
               const unlocked = passClaimed.includes(t.tier);
               const isNext = t.tier === nextTier;
-              const canBuy = isNext && credits >= t.costBw;
+              // Le solde qui fait foi est celui du serveur : le bouton n'est
+              // pas bloqué par le portefeuille local, le refus (402) est
+              // affiché explicitement après le claim.
+              const canBuy = isNext;
               return (
                 <GlassCard key={t.tier} className={`bw-pass-tier ${unlocked ? 'claimed' : isNext ? 'next' : 'locked'}`}>
                   <div className="bw-phone-row-item">
@@ -1033,29 +1039,46 @@ export function PhoneAppShell({
                         <Button
                           variant="solid"
                           size="sm"
-                          disabled={!canBuy}
+                          disabled={!canBuy || claimingTier !== null}
                           data-pass-unlock={String(t.tier)}
                           onClick={() => {
-                            const res = unlockPassTierLocal(ui.profile, t.tier);
-                            if (res.ok && res.tier) {
-                              if (res.armorBonus && ui.game) {
-                                ui.game.player.armor = Math.min(100, (ui.game.player.armor ?? 0) + res.armorBonus);
+                            void (async () => {
+                              if (claimingTier !== null) return;
+                              setClaimingTier(t.tier);
+                              try {
+                                // Le serveur tranche : séquence, solde, débit atomique.
+                                // Aucune écriture locale avant sa réponse.
+                                // M-51 : delta borné, jamais un solde absolu.
+                                // Le serveur plafonne et crédite au plus une
+                                // fois par jour ; c'est lui qui débite.
+                                const state = await claimPassTierOnServer(t.tier);
+                                const applied = applyPassClaimToProfile(ui.profile, state);
+                                if (applied.armorBonus && ui.game) {
+                                  ui.game.player.armor = Math.min(100, (ui.game.player.armor ?? 0) + applied.armorBonus);
+                                }
+                                if (!state.alreadyClaimed) {
+                                  bw?.recordBankEntry(`Pass BW #${t.tier} · ${state.tier?.rewardName ?? t.rewardName}`, -(state.costBw ?? t.costBw), ui.profile);
+                                  evaluateAchievements(ui.profile);
+                                }
+                                bw?.syncGarageFromProfile(ui.profile);
+                                saveProfile(ui.profile);
+                                if (ui.game) {
+                                  ui.game.bwBalance = wallet(ui.profile);
+                                  ui.game.syncEquipment(ui.profile);
+                                }
+                                ui.notice(applied.message);
+                              } catch (error) {
+                                // Solde insuffisant, séquence ou panne réseau :
+                                // un message explicite, et aucun débit local.
+                                ui.notice(error instanceof Error ? error.message : 'Le déblocage a échoué.');
+                              } finally {
+                                setClaimingTier(null);
+                                refresh();
                               }
-                              bw?.recordBankEntry(`Pass BW #${t.tier} · ${res.tier.rewardName}`, -res.tier.costBw, ui.profile);
-                              bw?.syncGarageFromProfile(ui.profile);
-                              evaluateAchievements(ui.profile);
-                              saveProfile(ui.profile);
-                              if (ui.game) {
-                                ui.game.bwBalance = wallet(ui.profile);
-                                ui.game.syncEquipment(ui.profile);
-                              }
-                              void persistPassTierClaimToServer(t.tier);
-                            }
-                            ui.notice(res.message);
-                            refresh();
+                            })();
                           }}
                         >
-                          {t.costBw} BW
+                          {claimingTier === t.tier ? '…' : `${t.costBw} BW`}
                         </Button>
                       ) : (
                         <Badge tone="neutral">VERROUILLÉ</Badge>
@@ -1311,17 +1334,30 @@ export function PhoneAppShell({
                         +{c.rewardBw} BW · +{c.rewardXp} XP{c.timeLimitSec ? ` · ${c.timeLimitSec}s` : ''} — {destSummary}
                       </small>
                     </div>
-                    <Button
-                      variant="solid"
-                      size="sm"
-                      disabled={Boolean(active && !active.completed)}
-                      data-log-accept={c.id}
-                      onClick={() => {
-                        if (bw.acceptLogisticsContract(c.id)) refresh();
-                      }}
-                    >
-                      Accepter
-                    </Button>
+                    <div className="bw-phone-btn-row">
+                      <Button
+                        variant="solid"
+                        size="sm"
+                        disabled={Boolean(active && !active.completed)}
+                        data-log-quickstart={c.id}
+                        onClick={() => {
+                          if (bw.quickStartTruckDelivery(c.id)) refresh();
+                        }}
+                      >
+                        Lancer &amp; Charger
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={Boolean(active && !active.completed)}
+                        data-log-accept={c.id}
+                        onClick={() => {
+                          if (bw.acceptLogisticsContract(c.id)) refresh();
+                        }}
+                      >
+                        Manuel
+                      </Button>
+                    </div>
                   </div>
                 );
               })}
@@ -1368,34 +1404,52 @@ export function PhoneAppShell({
 
           <GlassCard
             className="bw-phone-mdevs-card"
-            title={`Campagne Principale (${mm.completedCampaignIds.size}/${mm.campaign.length})`}
+            title={`Campagne Principale (${mm.completedCampaignIds.size}/${mm.campaign.length} opérations)`}
           >
             <div className="bw-phone-list">
-              {mm.campaign.map((m, idx) => {
-                const done = mm.completedCampaignIds.has(m.id);
-                const isAct = active?.def.id === m.id;
+              {CAMPAIGN_CHAPTERS.map((chapter) => {
+                const chapterMissions = mm.chapterMissions(chapter.id);
+                const doneCount = mm.chapterProgress(chapter.id);
+                const grade = mm.chapterGrade(chapter.id);
                 return (
-                  <div key={m.id} className="bw-phone-row-item">
-                    <div>
-                      <strong>Ch.{idx + 1} · {m.title}</strong>
-                      <small>+{mm.rewardBwOf(m)} BW · +{mm.rewardXpOf(m)} XP</small>
+                  <div key={chapter.id} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, paddingTop: 8 }}>
+                      <strong style={{ fontSize: 11, letterSpacing: '0.12em' }}>
+                        CHAPITRE {chapter.number} · {chapter.title}
+                      </strong>
+                      <small style={{ fontSize: 9, opacity: 0.75 }}>
+                        {doneCount}/{chapterMissions.length}{grade ? ` · ${grade.toUpperCase()}` : ''}
+                      </small>
                     </div>
-                    <Button
-                      variant={isAct ? 'outline' : 'solid'}
-                      size="sm"
-                      disabled={isAct}
-                      data-phone-camp={m.id}
-                      onClick={() => {
-                        const sel = bw.missions.selectCampaignMission(m.id);
-                        if (sel) {
-                          bw.syncMissionBeacon();
-                          ui.notice(`Mission activée : ${sel.title}`);
-                          onClose(true);
-                        }
-                      }}
-                    >
-                      {isAct ? 'EN COURS' : done ? 'REJOUER' : 'LANCER'}
-                    </Button>
+                    {chapterMissions.map((m) => {
+                      const done = mm.completedCampaignIds.has(m.id);
+                      const isAct = active?.def.id === m.id;
+                      const unlocked = done || mm.isCampaignMissionUnlocked(m.id);
+                      return (
+                        <div key={m.id} className="bw-phone-row-item" style={{ opacity: unlocked ? 1 : 0.55 }}>
+                          <div>
+                            <strong>Op.{m.operation} · {m.title}</strong>
+                            <small>+{mm.rewardBwOf(m)} BW · +{mm.rewardXpOf(m)} XP</small>
+                          </div>
+                          <Button
+                            variant={isAct ? 'outline' : 'solid'}
+                            size="sm"
+                            disabled={isAct || !unlocked}
+                            data-phone-camp={m.id}
+                            onClick={() => {
+                              const sel = bw.missions.selectCampaignMission(m.id);
+                              if (sel) {
+                                bw.syncMissionBeacon();
+                                ui.notice(`Mission activée : ${sel.title}`);
+                                onClose(true);
+                              }
+                            }}
+                          >
+                            {isAct ? 'EN COURS' : !unlocked ? 'VERROUILLÉ' : done ? 'REJOUER' : 'LANCER'}
+                          </Button>
+                        </div>
+                      );
+                    })}
                   </div>
                 );
               })}
@@ -1519,7 +1573,7 @@ export function PhoneAppShell({
         <div className="bw-phone-stack">
           <GlassCard
             className="bw-phone-mdevs-card"
-            title="Chapitres Futurs de BlackWorld (11+)"
+            title="Saison 2 · Chapitres Futurs (5–8)"
             description={`Progression actuelle : ${doneCount} / 10 chapitres principaux accomplis.`}
           />
           {FUTURE_CHAPTERS.map((ch) => (
@@ -1618,7 +1672,7 @@ export function PhoneAppShell({
                     data-pset-str="renderResolution"
                     aria-label="Résolution de rendu"
                     value={s.renderResolution ?? 'auto'}
-                    options={(['auto', 'native', '1080p', '1440p', '4k', '8k'] as const).map((r) => ({
+                    options={(ui.mobile ? (['auto', 'native', '1080p', '1440p'] as const) : (['auto', 'native', '1080p', '1440p', '4k', '8k'] as const)).map((r) => ({
                       value: r,
                       label: r.toUpperCase(),
                     }))}
@@ -1627,6 +1681,23 @@ export function PhoneAppShell({
                     }
                   />
                 </div>
+                {!ui.mobile && (
+                  <div className="bw-pset-row">
+                    <span>Occlusion ambiante (Ultra)</span>
+                    <Select
+                      data-pset-str="gtaoQuality"
+                      aria-label="Occlusion ambiante (Ultra)"
+                      value={s.gtaoQuality ?? 'half'}
+                      options={[
+                        { value: 'half', label: 'Demi-réso (rapide)' },
+                        { value: 'full', label: 'Pleine réso' },
+                      ]}
+                      onChange={(e) =>
+                        applySettingsPatch({ gtaoQuality: e.target.value as Settings['gtaoQuality'] })
+                      }
+                    />
+                  </div>
+                )}
                 <RangeSlider
                   label={`Champ de vision FOV (${s.fov}°)`}
                   min={65}

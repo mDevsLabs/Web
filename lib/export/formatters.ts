@@ -1,12 +1,20 @@
 export type ExportFormat = "json" | "csv" | "md" | "txt";
 
-function escapeCsv(val: unknown): string {
-  const s = String(val ?? "");
-  if (s.includes('"') || s.includes(",") || s.includes("\n")) {
-    return `"${s.replace(/"/g, '""')}"`;
-  }
-  return s;
+/**
+ * Cellule CSV neutralisée contre l'injection de formules.
+ *
+ * Excel/LibreOffice interprètent une cellule commençant par `=`, `+`, `-`, `@`
+ * (ou un contrôle `\t`/`\r`) comme une formule : un nom d'outil ou un message
+ * d'erreur contrôlé par un serveur MCP pouvait exécuter une commande à
+ * l'ouverture du fichier. Le `'` ascii force le texte, dans TOUS les exports.
+ */
+export function csvCell(val: unknown): string {
+  const text = val === null || val === undefined ? "" : String(val);
+  const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+  return /[",;\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
+
+const escapeCsv = csvCell;
 
 export function toJson(data: unknown): string {
   return JSON.stringify(data, null, 2);

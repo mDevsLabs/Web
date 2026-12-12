@@ -6,6 +6,7 @@ import {
   getPrimaryConnection,
   markConnectionRevoked,
 } from "@/lib/integrations/repository";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 /**
  * Déconnexion : la ligne survit, marquée `revokedAt`, sans jeton exploitable.
@@ -14,9 +15,13 @@ import {
  * la révocation finale côté fournisseur reste à sa main depuis son portail.
  */
 export async function POST(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ provider: string }> }
 ) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const auth = await requireUser();
   if (!auth) {
     return errorResponse("auth_required", {

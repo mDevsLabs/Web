@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { useId } from "react";
 function ChoiceCards({ label, options, value, onValueChange, disabled, className, ...props }) {

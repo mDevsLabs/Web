@@ -142,6 +142,27 @@ describe("SSRF — URL et redirections", () => {
     expect(metadata.error).toBeDefined();
   });
 
+  it("refuse le DNS rebinding entre deux résolutions successives", async () => {
+    // Première résolution publique (celle qui a servi à valider l'URL), seconde
+    // privée : c'est exactement la fenêtre que l'épinglage doit fermer. Le
+    // client HTTP ne relance jamais de résolution, mais si une couche le
+    // faisait, chaque saut repasserait par cette validation.
+    const answers = [["93.184.216.34"], ["127.0.0.1"]];
+    let call = 0;
+    const resolver = async () => answers[call++] ?? ["127.0.0.1"];
+
+    const first = await validateAndResolveUrl("https://rebind.example/x", {
+      resolver,
+    });
+    expect(first.error).toBeUndefined();
+
+    const second = await validateAndResolveUrl("https://rebind.example/x", {
+      resolver,
+    });
+    expect(second.error).toBeDefined();
+    expect(second.error).toContain("adresse interdite");
+  });
+
   it("accepte un hôte résolu uniquement vers des adresses publiques", async () => {
     const ok = await validateAndResolveUrl("https://api.example.com/v1", {
       resolver: async () => ["93.184.216.34", "2606:4700::1"],

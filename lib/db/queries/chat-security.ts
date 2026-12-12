@@ -1,6 +1,6 @@
 import "server-only";
 
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { ChatbotError } from "@/lib/errors";
 import { timingSafeCompare } from "@/lib/security/timing";
 import { chat, chatSecurity } from "../schema";
@@ -26,6 +26,10 @@ export async function getChatSecurity({ chatId }: { chatId: string }) {
   }
 }
 
+// Création ou remplacement du PIN. `pinVersion` est incrémentée à chaque
+// écriture : c'est elle, et non `pinUpdatedAt`, qui invalide les jetons de
+// déverrouillage (une horloge qui recule, ou deux écritures dans la même
+// milliseconde, ne doivent jamais laisser un ancien cookie valide).
 export async function upsertChatSecurity({
   chatId,
   pinHash,
@@ -62,6 +66,7 @@ export async function upsertChatSecurity({
           set: {
             pinHash,
             pinUpdatedAt: now,
+            pinVersion: sql`${chatSecurity.pinVersion} + 1`,
             resetAttempts: 0,
             resetCodeExpiresAt: null,
             resetCodeHash: null,
@@ -72,6 +77,26 @@ export async function upsertChatSecurity({
         .returning();
       return row ?? null;
     });
+  } catch (error) {
+    throw new ChatbotError("bad_request:database", { cause: error });
+  }
+}
+
+// Ré-encodage du hash sans toucher au reste : migrer un hash hérité
+// (SHA-256 → scrypt) ne doit PAS invalider le déverrouillage en cours.
+export async function refreshChatPinHash({
+  chatId,
+  pinHash,
+}: {
+  chatId: string;
+  pinHash: string;
+}) {
+  try {
+    const db = await dbReady();
+    await db
+      .update(chatSecurity)
+      .set({ pinHash })
+      .where(eq(chatSecurity.chatId, chatId));
   } catch (error) {
     throw new ChatbotError("bad_request:database", { cause: error });
   }
@@ -135,7 +160,7 @@ export async function clearChatPinResetCode({ chatId }: { chatId: string }) {
 }
 
 export type ChatPinResetResult =
-  | { ok: true; pinUpdatedAt: Date }
+  | { ok: true; pinUpdatedAt: Date; pinVersion: number }
   | { ok: false; reason: "expired" | "invalid" | "missing" | "too_many" };
 
 // Vérification et remplacement du PIN dans une seule transaction : deux
@@ -192,15 +217,23 @@ export async function resetChatPinWithCode({
         .set({
           pinHash,
           pinUpdatedAt: now,
+          pinVersion: row.pinVersion + 1,
           resetAttempts: 0,
           resetCodeExpiresAt: null,
           resetCodeHash: null,
           resetLastSentAt: null,
         })
         .where(eq(chatSecurity.chatId, chatId))
-        .returning({ pinUpdatedAt: chatSecurity.pinUpdatedAt });
+        .returning({
+          pinUpdatedAt: chatSecurity.pinUpdatedAt,
+          pinVersion: chatSecurity.pinVersion,
+        });
 
-      return { ok: true, pinUpdatedAt: updated?.pinUpdatedAt ?? now } as const;
+      return {
+        ok: true,
+        pinUpdatedAt: updated?.pinUpdatedAt ?? now,
+        pinVersion: updated?.pinVersion ?? row.pinVersion + 1,
+      } as const;
     });
   } catch (error) {
     throw new ChatbotError("bad_request:database", { cause: error });

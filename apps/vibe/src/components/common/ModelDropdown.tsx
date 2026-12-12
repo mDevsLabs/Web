@@ -73,7 +73,7 @@ export const ModelDropdown: React.FC<ModelDropdownProps> = ({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-700/80 hover:border-zinc-500 text-white text-xs font-semibold shadow-md transition-all hover:bg-zinc-800 focus:outline-none"
+        className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-700/80 hover:border-zinc-500 text-white text-xs font-semibold shadow-md transition-all hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-zinc-400/60"
         title="Changer de modèle d'intelligence artificielle"
       >
         <div className="w-5 h-5 rounded-full bg-white text-black flex items-center justify-center shrink-0">
@@ -114,7 +114,7 @@ export const ModelDropdown: React.FC<ModelDropdownProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Rechercher un modèle..."
-                className="w-full pl-8 pr-7 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 font-sans"
+                className="w-full pl-8 pr-7 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-400 dark:focus:border-zinc-600 font-sans"
               />
               {searchQuery && (
                 <button

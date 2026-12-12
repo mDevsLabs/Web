@@ -18,7 +18,11 @@ import { resolveReasoningProviderOptions } from "@/lib/ai/registry/reasoning";
 import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
 import { errorResponse } from "@/lib/api/error-response";
 import { getMaiSessionToken } from "@/lib/auth/session";
-import { enforceChatRateLimit, weeklyQuotaExceeded } from "@/lib/chat/auth";
+import {
+  enforceChatRateLimit,
+  enforceWeeklyTokenQuota,
+  resolveEffectiveUserTier,
+} from "@/lib/chat/auth";
 import { replacePageMessages } from "@/lib/db/queries/pages";
 import { getUserPreferences } from "@/lib/db/queries/users";
 import { getPageAccess } from "@/lib/pages/access";
@@ -63,7 +67,7 @@ async function resolveModel(params: {
   userId: string;
 }) {
   const [catalogue, prefs] = await Promise.all([
-    fetchUserModels().catch(() => []),
+    fetchUserModels({ tier: params.tier }).catch(() => []),
     getUserPreferences(params.userId).catch(() => null),
   ]);
   const preferred = prefs?.defaultChatModel;
@@ -90,16 +94,18 @@ export async function POST(request: Request, { params }: Params) {
     if ("error" in auth) {
       return auth.error;
     }
-    if (weeklyQuotaExceeded(auth.session.user)) {
-      return errorResponse("quota_exceeded", {
-        details: {
-          limit: auth.session.user.limit,
-          resetAt: auth.session.user.resetAt,
-          used: auth.session.user.tokensUsed,
-        },
-        message:
-          "Votre limite hebdomadaire de tokens est atteinte. Consultez la page des forfaits mAI pour continuer.",
-      });
+    const tierResult = await resolveEffectiveUserTier(auth.session.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const quotaResponse = await enforceWeeklyTokenQuota({
+      resetAt: auth.session.user.resetAt,
+      tier: tierResult.tier,
+      tokensUsedHint: auth.session.user.tokensUsed,
+      userId: auth.userId,
+    });
+    if (quotaResponse) {
+      return quotaResponse;
     }
     await enforceChatRateLimit(request, auth.userId);
     const { id } = await params;
@@ -122,7 +128,7 @@ export async function POST(request: Request, { params }: Params) {
     const requestedModel = body.modelId || access.page.modelId || undefined;
     const { catalogue, modelId, prefs } = await resolveModel({
       requested: requestedModel,
-      tier: auth.session.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     const capabilities = getModelCapabilitiesFor(
@@ -138,7 +144,7 @@ export async function POST(request: Request, { params }: Params) {
       : undefined;
     const memoryBlock = await memoryBlockForPage({
       projectId: access.page.projectId ?? null,
-      tier: auth.session.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     const system = buildPageSystemPrompt({

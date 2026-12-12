@@ -88,6 +88,31 @@ export const SANDBOX_REACT_CDN = `
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>`;
 
+/**
+ * Estampille TOUS les `<script>` du document avec le nonce de la requête.
+ *
+ * Un `srcDoc` hérite de la CSP de la page hôte : depuis que `script-src` ne
+ * contient plus `'unsafe-inline'` ni les CDN des aperçus, seuls les scripts
+ * portant le nonce s'exécutent. L'iframe garde une origine opaque
+ * (`allow-scripts` seul) : le nonce ne donne aucun accès à l'hôte, il autorise
+ * seulement le code de l'aperçu à tourner dans son propre bac à sable.
+ *
+ * Un tag déjà estampillé n'est pas retouché (idempotent).
+ */
+export function applySandboxNonce(html: string, nonce?: string): string {
+  if (!nonce) {
+    return html;
+  }
+  const escaped = nonce.replace(/[^A-Za-z0-9+/=_-]/g, "");
+  if (!escaped) {
+    return html;
+  }
+  return html.replace(
+    /<script(?![^>]*\bnonce=)/gi,
+    `<script nonce="${escaped}"`
+  );
+}
+
 export type SandboxLogLevel = "error" | "info" | "log" | "warn";
 
 export type SandboxLogMessage = {
@@ -139,6 +164,8 @@ export function buildSandboxDocument(params: {
   content: string;
   reactMode: boolean;
   tailwindEnabled: boolean;
+  /** Nonce CSP de la requête : sans lui, aucun script ne s'exécute. */
+  nonce?: string;
 }): string {
   const content =
     params.content.length > MAX_SANDBOX_DOC_CHARS
@@ -152,7 +179,10 @@ export function buildSandboxDocument(params: {
   if (params.reactMode) {
     doc = injectIntoHead(doc, SANDBOX_REACT_CDN);
   }
-  return injectIntoHead(doc, SANDBOX_CSP_META);
+  // Le nonce est appliqué au document ENTIER, contenu fourni compris : c'est
+  // la seule façon de faire tourner un aperçu sous `script-src` sans
+  // `'unsafe-inline'`. L'origine reste opaque, l'isolation est inchangée.
+  return injectIntoHead(applySandboxNonce(doc, params.nonce), SANDBOX_CSP_META);
 }
 
 /**

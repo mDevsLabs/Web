@@ -1,0 +1,20 @@
+# Fichiers dont la modification engage la sécurité ou la reproductibilité du
+# build. Une revue explicite est requise avant fusion.
+#
+# Remplacer `@mDevsLabs/maintainers` par l'équipe ou les comptes réellement
+# responsables ; un motif CODEOWNERS qui ne correspond à aucun compte GitHub
+# n'est pas une protection.
+
+/.github/            @mDevsLabs/maintainers
+/AGENTS.md           @mDevsLabs/maintainers
+/package.json        @mDevsLabs/maintainers
+/pnpm-lock.yaml      @mDevsLabs/maintainers
+/pnpm-workspace.yaml @mDevsLabs/maintainers
+/next.config.ts      @mDevsLabs/maintainers
+/proxy.ts            @mDevsLabs/maintainers
+/lib/db/schema.ts    @mDevsLabs/maintainers
+/lib/db/migrations/  @mDevsLabs/maintainers
+/lib/auth/           @mDevsLabs/maintainers
+/lib/security/       @mDevsLabs/maintainers
+/lib/web/ssrf.ts     @mDevsLabs/maintainers
+/lib/web/safe-fetch.ts @mDevsLabs/maintainers

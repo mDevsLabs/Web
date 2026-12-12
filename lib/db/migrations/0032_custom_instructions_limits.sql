@@ -41,11 +41,11 @@
 -- user_preferences (table principale)
 DO $$
 BEGIN
-  IF to_regclass('public.user_preferences') IS NOT NULL
-     AND to_regclass('public.users') IS NOT NULL
+  IF to_regclass(format('%I.%I', current_schema(), 'user_preferences')) IS NOT NULL
+     AND to_regclass(format('%I.%I', current_schema(), 'users')) IS NOT NULL
      AND EXISTS (
        SELECT 1 FROM information_schema.columns
-       WHERE table_schema = 'public' AND table_name = 'users' AND column_name = 'tier'
+       WHERE table_schema = current_schema() AND table_name = 'users' AND column_name = 'tier'
      )
   THEN
     UPDATE "user_preferences" p
@@ -69,14 +69,14 @@ END $$;
 -- users (colonne historique)
 DO $$
 BEGIN
-  IF to_regclass('public.users') IS NOT NULL
+  IF to_regclass(format('%I.%I', current_schema(), 'users')) IS NOT NULL
      AND EXISTS (
        SELECT 1 FROM information_schema.columns
-       WHERE table_schema = 'public' AND table_name = 'users' AND column_name = 'tier'
+       WHERE table_schema = current_schema() AND table_name = 'users' AND column_name = 'tier'
      )
      AND EXISTS (
        SELECT 1 FROM information_schema.columns
-       WHERE table_schema = 'public'
+       WHERE table_schema = current_schema()
          AND table_name = 'users'
          AND column_name = 'custom_instructions'
      )

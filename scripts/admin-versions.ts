@@ -7,7 +7,7 @@ import type { Dirent } from "node:fs";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import type * as readline from "node:readline/promises";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { c, isBackOrCancel, waitEnter } from "./admin-shared.ts";
 
 const monorepoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -38,24 +38,52 @@ export function isValidVersion(version: string): boolean {
   );
 }
 
-async function discoverPackageFiles(): Promise<string[]> {
-  const files = [join(monorepoRoot, "package.json")];
-  for (const group of ["apps", "packages"]) {
-    let entries: Dirent[];
+const IGNORED_DIRS = new Set([
+  ".git",
+  ".next",
+  ".turbo",
+  ".venv",
+  "build",
+  "dist",
+  "node_modules",
+  "out",
+  "patches",
+  "public",
+  "resources",
+  "vendor",
+]);
+
+async function collectGroupPackages(baseDir: string, files: string[]) {
+  let entries: Dirent[];
+  try {
+    entries = await readdir(baseDir, { withFileTypes: true });
+  } catch {
+    return;
+  }
+  for (const entry of entries) {
+    if (!entry.isDirectory() || IGNORED_DIRS.has(entry.name)) continue;
+    const pkgDir = join(baseDir, entry.name);
+    files.push(join(pkgDir, "package.json"));
+    // Découvrir également les sous-paquets imbriqués (ex. apps/code/packages/*).
+    const nestedPackagesDir = join(pkgDir, "packages");
+    let nestedEntries: Dirent[];
     try {
-      entries = await readdir(join(monorepoRoot, group), {
-        withFileTypes: true,
-      });
+      nestedEntries = await readdir(nestedPackagesDir, { withFileTypes: true });
     } catch {
-      // Un groupe absent n'empêche pas de gérer les autres paquets.
       continue;
     }
-    for (const entry of entries) {
-      if (!entry.isDirectory()) continue;
-      files.push(join(monorepoRoot, group, entry.name, "package.json"));
+    for (const nested of nestedEntries) {
+      if (!nested.isDirectory() || IGNORED_DIRS.has(nested.name)) continue;
+      files.push(join(nestedPackagesDir, nested.name, "package.json"));
     }
   }
-  return files;
+}
+
+async function discoverPackageFiles(): Promise<string[]> {
+  const files = [join(monorepoRoot, "package.json")];
+  await collectGroupPackages(join(monorepoRoot, "apps"), files);
+  await collectGroupPackages(join(monorepoRoot, "packages"), files);
+  return [...new Set(files)];
 }
 
 /** Liste les paquets du monorepo avec la version actuellement déclarée. */
@@ -251,4 +279,60 @@ export async function runVersionManager(rl: readline.Interface) {
 
     console.log(` ${c.red}⚠️  Choix invalide : « ${choice} ».${c.reset}`);
   }
+}
+
+async function runCli() {
+  const args = process.argv.slice(2);
+  if (args.includes("--list") || args.length === 0) {
+    await printVersions();
+    return;
+  }
+  if (args.includes("--check")) {
+    const packages = await listPackageVersions();
+    const withVersion = packages.filter((pkg) => pkg.version !== null);
+    const codeRoot = withVersion.find(
+      (pkg) => pkg.label === "apps/code/package.json"
+    );
+    const rootPkg = withVersion.find(
+      (pkg) =>
+        pkg.label === "package.json" || pkg.label === "package.json (racine)"
+    );
+    const codePkgs = withVersion.filter((pkg) =>
+      pkg.label.startsWith("apps/code/")
+    );
+    const mismatched = codeRoot
+      ? codePkgs.filter((pkg) => pkg.version !== codeRoot.version)
+      : [];
+    console.log(
+      `Paquets découverts : ${packages.length} (racine: ${rootPkg?.version ?? "?"}, apps/code: ${codeRoot?.version ?? "?"})`
+    );
+    if (mismatched.length > 0) {
+      console.error("Désalignement détecté dans apps/code :");
+      for (const pkg of mismatched) {
+        console.error(
+          `  - ${pkg.label} : ${pkg.version} (attendu ${codeRoot?.version})`
+        );
+      }
+      process.exitCode = 1;
+    }
+    return;
+  }
+  if (args[0] === "--set" && args[1]) {
+    printResult(args[1], await applyVersionToAll(args[1]));
+    return;
+  }
+  console.error(
+    "Usage : tsx scripts/admin-versions.ts [--list | --check | --set <x.y.z>]"
+  );
+  process.exitCode = 1;
+}
+
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  void runCli().catch((error) => {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+  });
 }

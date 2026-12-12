@@ -23,7 +23,9 @@ ALTER TABLE "user_preferences" DROP CONSTRAINT IF EXISTS "user_preferences_searc
 --> statement-breakpoint
 DO $$ BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'user_preferences_searchResultCount_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'user_preferences_searchResultCount_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'user_preferences'))
   ) THEN
     ALTER TABLE "user_preferences" ADD CONSTRAINT "user_preferences_searchResultCount_check"
       CHECK ("searchResultCount" BETWEEN 1 AND 200);

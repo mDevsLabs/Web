@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { streamText } from "ai";
 import { formatModelName, resolveModelMaxOutput } from "@/lib/ai/models";
 import { fetchUserModels } from "@/lib/ai/models.server";
@@ -9,12 +10,19 @@ import {
   resolveReasoningProviderOptions,
 } from "@/lib/ai/registry";
 import { webSearch } from "@/lib/ai/tools/web-search";
+import { errorResponse } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
+import {
+  enforceWeeklyTokenQuota,
+  resolveEffectiveUserTier,
+} from "@/lib/chat/auth";
 import { buildMemoryContext, joinMemoryBlocks } from "@/lib/chat/memory";
 import { recordTokenUsage } from "@/lib/db/queries/chats";
 import { updateSearchQuerySummary } from "@/lib/db/queries/search-history";
 import { getUserPreferences } from "@/lib/db/queries/users";
+import { redactMcpError } from "@/lib/mcp/redaction";
 import {
   extractSummarySearchResults,
   resolveSummaryModelId,
@@ -28,30 +36,39 @@ import {
   createThinkSplitter,
   encodeSummaryEvent,
   MAI_SEARCH_SUMMARY_MODEL_ID,
+  mergeSummarySources,
+  type SummarySource,
+  selectSummarySources,
   stripThinkTags,
 } from "@/lib/search/summary-stream";
+import {
+  UNTRUSTED_SYSTEM_NOTICE,
+  wrapUntrustedContent,
+} from "@/lib/security/untrusted-content";
 
 export const maxDuration = 300;
 
 const EMPTY_SUMMARY =
   "Les résultats ne contiennent aucune source à synthétiser.";
 
-function sourcesForSummary(results: unknown[]): Record<string, unknown>[] {
-  return results
-    .filter((item): item is Record<string, unknown> => {
-      if (!item || typeof item !== "object") {
-        return false;
-      }
-      return (item as { isDisambiguation?: unknown }).isDisambiguation !== true;
-    })
-    .slice(0, 8);
+function sourceNature(source: SummarySource): string {
+  if (source.origin === "wikipedia") {
+    return "Article d'encyclopédie (Wikipédia)";
+  }
+  if (source.origin === "github") {
+    return "Résultat GitHub (dépôt, issue ou pull request) — source primaire du code";
+  }
+  if (source.origin === "arxiv") {
+    return "Prépublication arXiv (Sciences) — source scientifique, non relue par les pairs";
+  }
+  return "Page web";
 }
 
 export interface SummaryTarget {
   snippet?: string;
   source?: string;
   title: string;
-  type: "web" | "news" | "image" | "video";
+  type: "web" | "news" | "image" | "video" | "github" | "arxiv";
   url: string;
 }
 
@@ -62,6 +79,46 @@ export type SummaryMessage = {
 
 export async function POST(request: Request) {
   try {
+    // S-03 : toute synthèse (et outil webSearch sous-jacent) exige une session
+    // vérifiée et un contrôle de quota/débit avant tout appel modèle ou outil.
+    const session = await requireUser();
+    if (!session) {
+      return errorResponse("auth_required", {
+        message: "Authentification requise pour lancer une synthèse.",
+      });
+    }
+    const sessionToken = await getMaiSessionToken();
+    if (!sessionToken) {
+      return errorResponse("auth_required", {
+        message: "Session invalide ou expirée.",
+      });
+    }
+
+    const limited = await enforceApiRateLimit({
+      action: "web_search",
+      request,
+      userId: session.userId,
+    });
+    if (limited) {
+      return limited;
+    }
+
+    const tierResult = await resolveEffectiveUserTier(session.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const effectiveTier = tierResult.tier;
+
+    const quotaResponse = await enforceWeeklyTokenQuota({
+      resetAt: session.user.resetAt,
+      tier: effectiveTier,
+      tokensUsedHint: session.user.tokensUsed,
+      userId: session.userId,
+    });
+    if (quotaResponse) {
+      return quotaResponse;
+    }
+
     const body = await request.json().catch(() => ({}));
     const query = typeof body.query === "string" ? body.query.trim() : "";
     const searchId =
@@ -86,22 +143,16 @@ export async function POST(request: Request) {
       return new Response("Requête manquante", { status: 400 });
     }
 
-    // Résolution de l'utilisateur et du modèle souverain imposé pour mAI Search
-    const session = await requireUser();
     const [preferences, memoryContext, catalogue] = await Promise.all([
-      session
-        ? getUserPreferences(session.userId).catch(() => null)
-        : Promise.resolve(null),
-      session
-        ? buildMemoryContext({
-            effectiveAgentId: null,
-            effectiveProjectId: null,
-            isGhostMode: false,
-            tier: session.user.tier,
-            userId: session.userId,
-          })
-        : Promise.resolve(null),
-      fetchUserModels().catch(() => []),
+      getUserPreferences(session.userId).catch(() => null),
+      buildMemoryContext({
+        effectiveAgentId: null,
+        effectiveProjectId: null,
+        isGhostMode: false,
+        tier: effectiveTier,
+        userId: session.userId,
+      }),
+      fetchUserModels({ tier: effectiveTier }).catch(() => []),
     ]);
 
     const requestedSummaryModelId =
@@ -109,8 +160,13 @@ export async function POST(request: Request) {
     const modelId = resolveSummaryModelId({
       catalogue,
       preferredModelId: preferences?.searchSummaryModel ?? null,
-      tier: session?.user.tier ?? "free",
+      tier: effectiveTier,
     });
+    const matchedCatalogModel = catalogue.find(
+      (candidate) =>
+        candidate.id === modelId ||
+        candidate.id.toLowerCase() === modelId.toLowerCase()
+    );
     const capabilities = getModelCapabilitiesFor(
       modelId,
       catalogue.length > 0 ? catalogue : undefined
@@ -124,7 +180,12 @@ export async function POST(request: Request) {
       : undefined;
 
     const followUp = Boolean(target) || incomingMessages.length > 0;
-    const summarySources = sourcesForSummary(searchResults);
+    // Les sources sont collectées puis SÉLECTIONNÉES par diversité : un moteur
+    // web remplit sinon les huit places et évince Wikipédia, GitHub ou arXiv.
+    const initialSources = selectSummarySources(
+      collectSummarySources({ initial: searchResults, target })
+    );
+    const summarySources = initialSources;
     if (!followUp && summarySources.length === 0) {
       const encoder = new TextEncoder();
       const stream = new ReadableStream<Uint8Array>({
@@ -148,14 +209,14 @@ export async function POST(request: Request) {
       });
     }
 
-    const sessionToken = await getMaiSessionToken();
     // Le provider n'expose pas la réflexion au SDK : on la lit sur le flux
     // brut, à part du texte de la réponse.
     const reasoningSink = createReasoningDetailsSink();
     const model = getLanguageModel(modelId, {
+      fournisseur: matchedCatalogModel?.fournisseur,
       reasoningSink,
       sessionToken,
-      userId: session?.userId,
+      userId: session.userId,
     });
 
     let lengthInstruction =
@@ -179,16 +240,16 @@ export async function POST(request: Request) {
             ? "l'image et son contexte"
             : target.type === "news"
               ? "l'article d'actualité"
-              : "le site web";
+              : target.type === "github"
+                ? "le résultat GitHub"
+                : target.type === "arxiv"
+                  ? "la prépublication arXiv"
+                  : "le site web";
 
       systemPrompt = `Tu es mAI Search Assistant, l'intelligence artificielle conversationnelle d'exploration et d'analyse documentaire.
-Tu accompagnes l'utilisateur au sujet de ${typeLabel} suivant :
-- Titre : ${target.title}
-- Type : ${target.type}
-- Source : ${target.source || target.url}
-- Adresse web : ${target.url}
-${target.snippet ? `- Extrait / Contenu : ${target.snippet}` : ""}
-${query ? `- Recherche d'origine : "${query}"` : ""}
+Tu accompagnes l'utilisateur au sujet d'une ressource (${typeLabel}) fournie dans le message utilisateur.
+
+${UNTRUSTED_SYSTEM_NOTICE}
 
 Consignes de réponse et d'outils :
 1. Langue : Français soigné, clair et professionnel.
@@ -198,16 +259,18 @@ Consignes de réponse et d'outils :
 3. Si tu utilises "webSearch", cite expressément les sources trouvées avec leurs liens cliquables en Markdown.
 4. Structure toujours tes réponses avec élégance (titres, puces, emphase).`;
 
-      userPrompt = `Élément à résumer :
-Type : ${target.type}
-Titre : ${target.title}
-Source : ${target.source || target.url}
-Adresse web : ${target.url}
-${target.snippet ? `Contenu / Extrait : ${target.snippet}` : ""}
-${query ? `Contexte de recherche initial : "${query}"` : ""}
-${lengthInstruction}
+      const untrustedResource = [
+        `Type : ${target.type}`,
+        `Titre : ${target.title}`,
+        `Source : ${target.source || target.url}`,
+        `Adresse web : ${target.url}`,
+        target.snippet ? `Contenu / Extrait : ${target.snippet}` : "",
+        query ? `Contexte de recherche initial : "${query}"` : "",
+      ]
+        .filter(Boolean)
+        .join("\n");
 
-Rédige un résumé complet, fluide et bien structuré de cette source en français.`;
+      userPrompt = `Élément externe à résumer :\n${wrapUntrustedContent(untrustedResource)}\n\n${lengthInstruction}\n\nRédige un résumé complet, fluide et bien structuré de cette source en français.`;
     } else {
       // Synthèse générale des résultats de recherche
       //
@@ -220,15 +283,13 @@ Rédige un résumé complet, fluide et bien structuré de cette source en franç
       // il obtient une liste plus longue.
       const formattedResults = summarySources
         .map((r, idx) => {
-          // L'origine est annoncée au modèle : un article d'encyclopédie est
-          // une source de référence, pas une page qui en parle. Sans cette
-          // distinction, la synthèse dit « d'après fr.wikipedia.org » comme
-          // elle dirait « d'après un blog ».
-          const nature =
-            r.origin === "wikipedia"
-              ? "Article d'encyclopédie (Wikipédia)"
-              : "Page web";
-          return `[Source ${idx + 1}] ${r.title}\nType : ${nature}\nURL: ${r.url}\nExtrait: ${r.snippet}`;
+          // L'origine et les métadonnées sont annoncées au modèle : une
+          // prépublication arXiv n'est pas une page web, et un dépôt GitHub
+          // n'est pas un article d'actualité. Sans cette distinction, la
+          // synthèse cite une source primaire comme elle citerait un blog.
+          const details = r.meta ? `\nMétadonnées : ${r.meta}` : "";
+          const block = `${r.title}\nType : ${sourceNature(r)}${details}\nURL: ${r.url}\nExtrait: ${r.snippet ?? ""}`;
+          return `[Source ${idx + 1}]\n${wrapUntrustedContent(block)}`;
         })
         .join("\n\n");
 
@@ -237,10 +298,12 @@ Ton rôle est de fournir un résumé clair, objectif et sourcé à partir des ex
 Langue : Français.
 ${lengthInstruction}
 Chaque affirmation doit s'appuyer sur un extrait numéroté, cité comme [Source n]. Si les extraits ne permettent pas de l'affirmer, dis-le au lieu d'inventer.
-Chaque source est précédée de sa nature (page web ou article d'encyclopédie) : cite-la en conséquence, et signale explicitement quand une affirmation vient de Wikipédia.
-N'utilise aucune connaissance extérieure aux extraits.`;
+Chaque source est précédée de sa nature : article d'encyclopédie, page web, résultat GitHub (dépôt, issue, pull request) ou prépublication arXiv (Sciences). Cite-la en conséquence : un article Wikipédia est une synthèse encyclopédique, un dépôt GitHub est une source primaire de code, un préprint arXiv n'est pas relu par les pairs.
+N'utilise aucune connaissance extérieure aux extraits.
 
-      userPrompt = `Recherche : "${query}"\n\nInformations trouvées :\n${formattedResults}\n\nRédige la synthèse de ces informations en français.`;
+${UNTRUSTED_SYSTEM_NOTICE}`;
+
+      userPrompt = `Recherche : ${wrapUntrustedContent(query)}\n\nInformations trouvées :\n${formattedResults}\n\nRédige la synthèse de ces informations en français.`;
     }
 
     const personal = blocsCompteSynthese({
@@ -250,11 +313,9 @@ N'utilise aucune connaissance extérieure aux extraits.`;
     });
     systemPrompt = promptSyntheseAvecCompte(systemPrompt, personal);
 
-    // Préparation des messages pour streamText
-    const initialSources = collectSummarySources({
-      initial: searchResults,
-      target,
-    });
+    // `initialSources` est DÉJÀ la sélection envoyée au modèle : la liste
+    // affichée et les numéros `[Source n]` désignent exactement les mêmes
+    // lignes.
     const streamOptions: any = {
       maxOutputTokens: resolveModelMaxOutput(modelId),
       model,
@@ -373,29 +434,37 @@ N'utilise aucune connaissance extérieure aux extraits.`;
           }
           emitPieces(splitter.flush());
           const answer = stripThinkTags(answerText);
+          const steps = await Promise.resolve(result.steps).catch(() => []);
+          // Les résultats des outils `webSearch` du tour s'AJOUTENT à la
+          // sélection initiale : la renuméroter casserait les citations déjà
+          // écrites dans la réponse.
+          const discovered = collectSummarySources({
+            initial: [],
+            target: null,
+            toolResults: steps.flatMap((step: any) => step.toolResults ?? []),
+          });
+          const finalSources = mergeSummarySources(initialSources, discovered);
+          // Les sources sont écrites AVEC le texte : une synthèse historique
+          // doit pouvoir résoudre ses [Source n].
           if (!target && searchId && answer && session?.userId) {
             await updateSearchQuerySummary(
               searchId,
               session.userId,
               answer,
-              reasoningText
+              reasoningText,
+              finalSources
             );
           }
-          const steps = await Promise.resolve(result.steps).catch(() => []);
-          const finalSources = collectSummarySources({
-            initial: searchResults,
-            target,
-            toolResults: steps.flatMap((step: any) => step.toolResults ?? []),
-          });
           send({ sources: finalSources, type: "sources" });
           send({ type: "done" });
         } catch (streamError) {
-          console.error("[mAI-Search-Summary] Erreur de flux:", streamError);
+          const requestId = randomUUID();
+          console.error(
+            `[mAI-Search-Summary] requestId=${requestId} Erreur de flux:`,
+            redactMcpError(streamError)
+          );
           send({
-            message:
-              streamError instanceof Error
-                ? streamError.message
-                : "Erreur de génération du résumé",
+            message: `Erreur de génération du résumé (référence : ${requestId}).`,
             type: "error",
           });
         } finally {
@@ -416,10 +485,18 @@ N'utilise aucune connaissance extérieure aux extraits.`;
           : { "X-Model-Substituted": "1" }),
       },
     });
-  } catch (error: any) {
-    console.error("[mAI-Search-Summary] Erreur:", error);
-    return new Response(error.message || "Erreur de génération du résumé", {
-      status: 500,
-    });
+  } catch (error: unknown) {
+    const requestId = randomUUID();
+    console.error(
+      `[mAI-Search-Summary] requestId=${requestId} Erreur:`,
+      redactMcpError(error)
+    );
+    return Response.json(
+      {
+        error: "Erreur de génération du résumé.",
+        requestId,
+      },
+      { status: 500 }
+    );
   }
 }

@@ -247,7 +247,7 @@ export async function POST(req: NextRequest) {
         user_id, api_key, model, prompt, negative_prompt, width, height, image_url, status
       ) VALUES (
         ${userId}::text,
-        ${auth.apiKeyToken}::text,
+        ${auth.keyRef}::text,
         ${model}::text,
         ${prompt}::text,
         ${negativePrompt || null},
@@ -259,11 +259,13 @@ export async function POST(req: NextRequest) {
     `;
 
     // 6. Incrémentation du compteur de requêtes de la clé API
-    if (auth.apiKeyToken) {
+    if (auth.keyRef) {
+      // La table ne stocke plus le secret : la clé est identifiée par sa
+      // référence publique, seule projection autorisée.
       await sql`
         UPDATE mprojects_api_keys
         SET request_count = request_count + ${requestCost}, last_used_at = NOW()
-        WHERE api_key = ${auth.apiKeyToken}
+        WHERE key_prefix = ${auth.keyRef}
       `;
     }
 

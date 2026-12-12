@@ -23,7 +23,3 @@ __export(config_exports, {
 });
 module.exports = __toCommonJS(config_exports);
 const config = { "name": "Inventory", "label": "Inventaire", "description": "G\xE9rez vos inventaire depuis une interface claire.", "fields": [{ "key": "itemName", "label": "Article", "kind": "text", "required": true }, { "key": "location", "label": "Emplacement", "kind": "text", "required": true }, { "key": "quantity", "label": "Quantit\xE9", "kind": "number", "required": true }, { "key": "reorderAt", "label": "Seuil de commande", "kind": "number", "required": true }, { "key": "status", "label": "Statut", "kind": "status", "required": true, "options": ["available", "low", "out-of-stock"] }], "titleKey": "itemName", "settings": [{ "key": "notifyInventory", "label": "Notifications : inventaire", "description": "Recevoir un signal lors des changements." }, { "key": "archiveInventory", "label": "Archivage automatique", "description": "Archiver les \xE9l\xE9ments termin\xE9s de la section inventaire." }, { "key": "approveInventory", "label": "Validation requise", "description": "Demander une validation avant publication ou activation." }] };
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  config
-});

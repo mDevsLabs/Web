@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { createPreserveSignal } from "@/hooks/use-shared-draft";
 import { resolveUserIdScope } from "@/lib/stats/sql-helpers";
 
@@ -53,10 +53,21 @@ describe("Signal de conservation du brouillon", () => {
 });
 
 describe("Périmètre d'identité des statistiques", () => {
-  it("retient les deux formes d'identifiant du compte", () => {
-    // `userId` est un `text` libre et `recordTokenUsage` y écrit
-    // `userId || userEmail` : filtrer sur le seul identifiant courant ferait
-    // disparaître silencieusement l'historique écrit sous la forme email.
+  afterEach(() => {
+    delete process.env.CHAT_OWNER_LEGACY_MATCH;
+  });
+
+  it("ne retient QUE l'ID canonique par défaut", () => {
+    // L'e-mail n'est plus une forme de propriété : une adresse réattribuée
+    // ferait lire les lignes de l'ancien titulaire.
+    delete process.env.CHAT_OWNER_LEGACY_MATCH;
+    expect(resolveUserIdScope({ email: "marie@exemple.fr", id: "42" })).toEqual(
+      ["42"]
+    );
+  });
+
+  it("retient les deux formes sous CHAT_OWNER_LEGACY_MATCH=true", () => {
+    process.env.CHAT_OWNER_LEGACY_MATCH = "true";
     expect(resolveUserIdScope({ email: "marie@exemple.fr", id: "42" })).toEqual(
       ["42", "marie@exemple.fr"]
     );

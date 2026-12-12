@@ -27,17 +27,3 @@ __reExport(review_exports, require("./review-timeline.cjs"), module.exports);
 __reExport(review_exports, require("./review-stats.cjs"), module.exports);
 __reExport(review_exports, require("./review-empty-state.cjs"), module.exports);
 __reExport(review_exports, require("./review-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./review-overview.cjs"),
-  ...require("./review-card.cjs"),
-  ...require("./review-list.cjs"),
-  ...require("./review-table.cjs"),
-  ...require("./review-form.cjs"),
-  ...require("./review-filters.cjs"),
-  ...require("./review-timeline.cjs"),
-  ...require("./review-stats.cjs"),
-  ...require("./review-empty-state.cjs"),
-  ...require("./review-settings.cjs")
-});

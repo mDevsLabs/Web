@@ -1,7 +1,24 @@
 import "server-only";
 
 import { setMcpServerSecrets, upsertMcpServerSecret } from "@/lib/db/queries";
-import { encrypt, isEncryptionConfigured } from "./encryption";
+import {
+  extractArgSecrets,
+  preserveMaskedArgSecretRefs,
+  SECRET_ARG_REF_PATTERN,
+  SECRET_ARG_REF_PREFIX,
+} from "./arg-secrets";
+import {
+  encrypt,
+  isEncryptionConfigured,
+  mcpSecretContext,
+} from "./encryption";
+
+export {
+  extractArgSecrets,
+  preserveMaskedArgSecretRefs,
+  SECRET_ARG_REF_PATTERN,
+  SECRET_ARG_REF_PREFIX,
+};
 
 // Écriture des secrets MCP.
 //
@@ -9,13 +26,14 @@ import { encrypt, isEncryptionConfigured } from "./encryption";
 // dans `mcp_server_secret`, MAIS inséraient aussi la charge utile brute
 // (`authConfig`, `env`, `headers`) dans la ligne `McpServer` — ces colonnes JSON
 // restaient donc en clair en base et repartaient telles quelles dans les
-// réponses API.
+// réponses API. De même, `args` pouvait conserver des drapeaux sensibles
+// (`--token=...`) en clair.
 //
 // Désormais : les valeurs ne sont écrites QUE chiffrées, et les colonnes JSON de
-// la ligne sont vidées. Si aucune clé de chiffrement n'est configurée, on refuse
-// l'opération (jamais de repli en clair).
+// la ligne sont vidées (`args` ne garde que des références `${secret:arg:<key>}`).
+// Si aucune clé de chiffrement n'est configurée, on refuse l'opération.
 
-export type McpSecretKind = "env" | "auth" | "header";
+export type McpSecretKind = "env" | "auth" | "header" | "arg";
 
 const INLINE_SECRET_COLUMNS = ["authConfig", "env", "headers"] as const;
 
@@ -43,6 +61,7 @@ function asStringRecord(value: unknown): Record<string, string> {
 
 /** Nombre de valeurs secrètes portées par une charge utile de route. */
 export function countInlineSecrets(payload: {
+  args?: unknown;
   authConfig?: unknown;
   env?: unknown;
   headers?: unknown;
@@ -50,7 +69,8 @@ export function countInlineSecrets(payload: {
   return (
     Object.keys(asStringRecord(payload.env)).length +
     Object.keys(asStringRecord(payload.headers)).length +
-    Object.keys(asStringRecord(payload.authConfig)).length
+    Object.keys(asStringRecord(payload.authConfig)).length +
+    extractArgSecrets(payload.args).values.length
   );
 }
 
@@ -90,6 +110,12 @@ export function splitInlineSecrets<T extends Record<string, unknown>>(
     }
   }
 
+  if ("args" in record && Array.isArray(record.args)) {
+    const extracted = extractArgSecrets(record.args);
+    record.args = extracted.args;
+    values.push(...extracted.values);
+  }
+
   return {
     row: record as ReturnType<typeof splitInlineSecrets<T>>["row"],
     values,
@@ -103,6 +129,7 @@ export function splitInlineSecrets<T extends Record<string, unknown>>(
  * dégrader (les appelants répondent alors une erreur explicite).
  */
 export async function persistInlineMcpSecrets(params: {
+  args?: unknown;
   authConfig?: unknown;
   env?: unknown;
   headers?: unknown;
@@ -112,6 +139,7 @@ export async function persistInlineMcpSecrets(params: {
   preserveExisting?: boolean;
 }): Promise<number> {
   const payload = splitInlineSecrets({
+    args: params.args,
     authConfig: params.authConfig,
     env: params.env,
     headers: params.headers,
@@ -124,6 +152,13 @@ export async function persistInlineMcpSecrets(params: {
     const { McpEncryptionConfigError } = await import("./encryption");
     throw new McpEncryptionConfigError();
   }
+  // Chaque valeur est chiffrée avec le contexte de SON serveur et de SON
+  // compte : le ciphertext est authentifié contre cette paire (AAD), donc
+  // impossible à rejouer sur une autre ligne.
+  const context = mcpSecretContext({
+    serverId: params.serverId,
+    userId: params.userId,
+  });
   if (params.preserveExisting) {
     // Upsert champ par champ : une édition partielle ne doit pas supprimer les
     // autres secrets du serveur (le formulaire autorise explicitement un champ
@@ -131,7 +166,7 @@ export async function persistInlineMcpSecrets(params: {
     // chiffrées sont stockées dans mcp_server_secret.
     for (const entry of payload.values) {
       await upsertMcpServerSecret({
-        encryptedValue: encrypt(entry.value),
+        encryptedValue: encrypt(entry.value, context),
         key: entry.key,
         kind: entry.kind,
         serverId: params.serverId,
@@ -143,7 +178,7 @@ export async function persistInlineMcpSecrets(params: {
     // historique de l'appelant.
     await setMcpServerSecrets({
       secrets: payload.values.map((entry) => ({
-        encryptedValue: encrypt(entry.value),
+        encryptedValue: encrypt(entry.value, context),
         key: entry.key,
         kind: entry.kind,
       })),

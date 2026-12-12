@@ -6,20 +6,20 @@ import "./models-cron.ts";
 
 import { cors } from "npm:hono/cors";
 import { Hono } from "npm:hono@4";
-import { registerAuthRoutes } from "./auth.ts";
+import { registerMiddleware } from "./api-middleware.ts";
 import { registerAudioRoutes } from "./audio.ts";
+import { registerAuthRoutes } from "./auth.ts";
 import { initSQLite } from "./config.ts";
 import { registerDeviceRoutes } from "./devices.ts";
 import { registerImageRoutes } from "./images.ts";
 import { registerMaiTranslateRoutes } from "./mai-translate.ts";
-import { registerMiddleware } from "./api-middleware.ts";
 import { registerModelRoutes } from "./models.ts";
 import { registerProjectRoutes } from "./projects.ts";
 import { registerRealtimeRoutes } from "./realtime.ts";
 import { registerStorageRoutes } from "./storage.ts";
 import { registerTranslateRoutes } from "./translate.ts";
-import { registerVibeAIRoutes } from "./vibe-ai.ts";
 import { registerVibeRoutes } from "./vibe.ts";
+import { registerVibeAIRoutes } from "./vibe-ai.ts";
 import { registerWebRoutes } from "./web.ts";
 
 // ─────────────────────────────────────────────
@@ -89,11 +89,15 @@ app.use(
       "apikey",
       "x-client-version",
       "x-app-version",
-      "X-Stripe-Signature",
+      // `X-Stripe-Signature` n'est PAS autorisé : les webhooks Stripe sont des
+      // appels serveur-à-serveur signés, jamais initiés par un navigateur. Le
+      // laisser dans `allowHeaders` ouvrait le préflight à n'importe quelle
+      // origine pour un en-tête de confiance.
     ],
     exposeHeaders: [
       "Content-Type",
-      "Authorization",
+      // `Authorization` n'est pas exposé : un en-tête de REQUÊTE n'a aucune
+      // raison d'être lisible par le JavaScript d'une autre origine.
       "x-user-id",
       "x-audio-id",
       "x-speech-limit",
@@ -115,7 +119,10 @@ app.use("*", async (c, next) => {
   c.header("X-Content-Type-Options", "nosniff");
   c.header("Referrer-Policy", "strict-origin-when-cross-origin");
   c.header("X-Frame-Options", "DENY");
-  c.header("Permissions-Policy", "camera=(), geolocation=(), microphone=(self)");
+  c.header(
+    "Permissions-Policy",
+    "camera=(), geolocation=(), microphone=(self)"
+  );
 });
 
 // ─────────────────────────────────────────────

@@ -566,7 +566,7 @@ export default function SkillsClient({
                   onClick={() => setActiveTab("library")}
                   type="button"
                 >
-                  <BookOpenIcon className="size-3 text-amber-500" />
+                  <BookOpenIcon className="size-3 text-warning" />
                   <span>Bibliothèque</span>
                 </button>
                 <button
@@ -591,7 +591,7 @@ export default function SkillsClient({
                   onClick={() => setActiveTab("pinned")}
                   type="button"
                 >
-                  <PinIcon className="size-3 text-amber-500" />
+                  <PinIcon className="size-3 text-warning" />
                   <span>
                     Épinglés ({skills.filter((s) => s.pinned).length})
                   </span>

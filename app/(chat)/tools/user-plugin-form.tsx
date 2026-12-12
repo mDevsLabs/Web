@@ -60,6 +60,10 @@ export function UserPluginForm({
   const legacyTransport = Boolean(
     initial?.transport && !["http", "sse"].includes(initial.transport)
   );
+  // Un plugin OAuth ne s'active qu'une fois connecté : le serveur refuse
+  // l'activation sans jeton (OAUTH_CONNECTION_REQUIRED), l'interface l'annonce.
+  const oauthNotConnected =
+    initial?.kind === "oauth" && initial.connected === false;
 
   async function save() {
     setSaving(true);
@@ -460,10 +464,16 @@ export function UserPluginForm({
         <label className="flex min-h-11 items-center gap-2 text-sm">
           <input
             checked={enabled}
+            disabled={oauthNotConnected}
             onChange={(event) => setEnabled(event.target.checked)}
             type="checkbox"
           />
           Activé
+          {oauthNotConnected ? (
+            <span className="text-xs text-muted-foreground">
+              Connectez le plugin pour l’activer.
+            </span>
+          ) : null}
         </label>
       ) : null}
 

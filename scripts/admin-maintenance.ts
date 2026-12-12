@@ -281,7 +281,10 @@ export async function handleStartMaintenanceNow(
     console.log(`\n${c.dim}↩️  Opération annulée.${c.reset}`);
     return;
   }
-  const accessCode = (codeInput || suggestedCode).toUpperCase();
+  // Pas de `toUpperCase` : les codes sont des chaînes base64url sensibles à
+  // la casse (128 bits). Les anciens codes `MAI-MAINT-…` restent normalisés à
+  // la comparaison.
+  const accessCode = codeInput?.trim() || suggestedCode;
 
   // Confirmation
   console.log(
@@ -405,7 +408,7 @@ export async function handleScheduleMaintenance(
     console.log(`\n${c.dim}↩️  Planification annulée.${c.reset}`);
     return;
   }
-  const accessCode = (codePrompt || suggestedCode).toUpperCase();
+  const accessCode = codePrompt?.trim() || suggestedCode;
 
   console.log(`\n${c.bold}📋 RÉCAPITULATIF DE LA PLANIFICATION :${c.reset}`);
   console.log(`  • Nom           : ${nameInput}`);
@@ -664,7 +667,7 @@ export async function handleExtendOrEditMaintenance(
           ` 🔑 Nouveau code d'accès (défaut: "${suggested}", actuel: "${current.accessCode || "aucun"}") : `
         )
       ).trim();
-      newAccessCode = (codeIn || suggested).toUpperCase();
+      newAccessCode = codeIn?.trim() || suggested;
     }
 
     const updatedRows = (await sql`

@@ -19,7 +19,7 @@ BEGIN
     IF NOT EXISTS (
         SELECT 1
         FROM information_schema.columns
-        WHERE table_name = 'ScheduledMessage' AND column_name = 'timezone'
+        WHERE table_schema = current_schema() AND table_name = 'ScheduledMessage' AND column_name = 'timezone'
     ) THEN
         ALTER TABLE "ScheduledMessage"
             ADD COLUMN "timezone" varchar(64) NOT NULL DEFAULT 'Europe/Paris';
@@ -32,7 +32,7 @@ BEGIN
     IF NOT EXISTS (
         SELECT 1
         FROM information_schema.columns
-        WHERE table_name = 'ScheduledMessage' AND column_name = 'hour'
+        WHERE table_schema = current_schema() AND table_name = 'ScheduledMessage' AND column_name = 'hour'
     ) THEN
         ALTER TABLE "ScheduledMessage"
             ADD COLUMN "hour" smallint;
@@ -45,7 +45,7 @@ BEGIN
     IF NOT EXISTS (
         SELECT 1
         FROM information_schema.columns
-        WHERE table_name = 'ScheduledMessage' AND column_name = 'minute'
+        WHERE table_schema = current_schema() AND table_name = 'ScheduledMessage' AND column_name = 'minute'
     ) THEN
         ALTER TABLE "ScheduledMessage"
             ADD COLUMN "minute" smallint;
@@ -58,7 +58,7 @@ BEGIN
     IF NOT EXISTS (
         SELECT 1
         FROM information_schema.columns
-        WHERE table_name = 'ScheduledMessage' AND column_name = 'dayOfMonth'
+        WHERE table_schema = current_schema() AND table_name = 'ScheduledMessage' AND column_name = 'dayOfMonth'
     ) THEN
         ALTER TABLE "ScheduledMessage"
             ADD COLUMN "dayOfMonth" smallint;
@@ -71,7 +71,7 @@ BEGIN
     IF NOT EXISTS (
         SELECT 1
         FROM information_schema.columns
-        WHERE table_name = 'ScheduledMessage' AND column_name = 'monthlyPolicy'
+        WHERE table_schema = current_schema() AND table_name = 'ScheduledMessage' AND column_name = 'monthlyPolicy'
     ) THEN
         ALTER TABLE "ScheduledMessage"
             ADD COLUMN "monthlyPolicy" varchar(12) NOT NULL DEFAULT 'clamp';

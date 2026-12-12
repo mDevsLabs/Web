@@ -27,17 +27,3 @@ __reExport(payment_exports, require("./payment-timeline.cjs"), module.exports);
 __reExport(payment_exports, require("./payment-stats.cjs"), module.exports);
 __reExport(payment_exports, require("./payment-empty-state.cjs"), module.exports);
 __reExport(payment_exports, require("./payment-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./payment-overview.cjs"),
-  ...require("./payment-card.cjs"),
-  ...require("./payment-list.cjs"),
-  ...require("./payment-table.cjs"),
-  ...require("./payment-form.cjs"),
-  ...require("./payment-filters.cjs"),
-  ...require("./payment-timeline.cjs"),
-  ...require("./payment-stats.cjs"),
-  ...require("./payment-empty-state.cjs"),
-  ...require("./payment-settings.cjs")
-});

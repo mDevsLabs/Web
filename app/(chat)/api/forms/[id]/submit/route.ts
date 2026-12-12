@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse } from "@/lib/api/error-response";
@@ -5,6 +6,7 @@ import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
 import { ChatbotError } from "@/lib/errors";
 import { submitFormResponse } from "@/lib/forms/queries";
 import { REWARD_TYPES } from "@/lib/forms/types";
+import { redactMcpError } from "@/lib/mcp/redaction";
 
 const submitSchema = z.object({
   answers: z.record(z.string(), z.unknown()),
@@ -62,9 +64,14 @@ export async function POST(
     if (error instanceof ChatbotError) {
       return error.toResponse();
     }
-    console.error("[api/forms/submit] Erreur soumission :", error);
-    const message =
-      error instanceof Error ? error.message : "Erreur lors de la soumission.";
-    return errorResponse("internal_error", { message });
+    const requestId = randomUUID();
+    console.error(
+      `[api/forms/submit] requestId=${requestId} Erreur soumission :`,
+      redactMcpError(error)
+    );
+    return errorResponse("internal_error", {
+      details: { requestId },
+      message: "Une erreur interne est survenue lors de la soumission.",
+    });
   }
 }

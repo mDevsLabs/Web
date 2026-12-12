@@ -1,52 +1,207 @@
-import { readdirSync, statSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
-// Contrôle du bundle de BLACKLINE.
+// Contrôle strict du bundle et des budgets de chunks de BLACKLINE.
 //
 // Ce que ce script GARDE :
 //
-//  1. le découpage en chunks (le moteur ne doit pas être noyé dans un chunk
-//     monolithique). Il n'y a PLUS de plafond de taille : la taille est
-//     seulement rapportée, le chargement différé (point 4) protège l'accueil ;
-//  2. l'absence de chaîne de connexion dans le bundle (elle ne doit JAMAIS
-//     atteindre le navigateur) ;
-//  3. la cascade CSS (un seul point d'entrée, sinon l'ordre des feuilles
-//     change et les overlays de gameplay s'empilent dans le désordre) ;
-//  4. le LAZY LOADING DU MOTEUR : l'interface doit s'afficher SANS le moteur,
-//     qui n'arrive qu'au lancement d'une opération ;
-//  5. le CONTRAT D'INTÉGRATION : le chunk d'entrée doit publier
-//     `window.blackline`.
-//
-// Le POINT 5 est aussi important que les quatre autres : l'hôte mAI
-// monte le jeu par ce contrat. S'il disparaît, le jeu ne se monte pas — et
-// l'échec est SILENCIEUX, puisque le chargement du module réussit.
-const assets=join(process.cwd(),'dist/assets'),files=readdirSync(assets).filter(f=>f.endsWith('.js'));
-const largest=Math.max(...files.map(f=>statSync(join(assets,f)).size));
-if(files.length<4)throw new Error('JavaScript chunk splitting missing');
-for(const file of files){const content=readFileSync(join(assets,file),'utf8');if(/postgres(?:ql)?:\/\/[^\s]+:[^\s]+@/.test(content))throw new Error('Database connection leaked into browser bundle');}
+//  1. le découpage par audience et par moment d'usage avec plafonds bloquants ;
+//  2. l'absence stricte des marqueurs data-ville dans le bundle statique initial ;
+//  3. l'absence de chaîne de connexion PostgreSQL dans le bundle navigateur ;
+//  4. la cascade CSS critique / différée (mount-*.css < budget) ;
+//  5. le LAZY LOADING DU MOTEUR : ni blackline.js, ni interface, ni index.html
+//     ne tirent trois/moteur/monde ouvert, et la visionneuse/overlay restent bornés ;
+//  6. le CONTRAT D'INTÉGRATION : `window.blackline.mount` et `unmount` dans blackline.js.
 
-// La cascade CSS : un SEUL point d'entrée, `src/mount.ts`.
-const entry=readFileSync(join(process.cwd(),'src/mount.ts'),'utf8');
-if(!entry.includes("import './theme.css'"))throw new Error('CSS cascade must use the single theme entry');
+const assets = join(process.cwd(), 'dist/assets');
+const entries = readdirSync(assets);
+const files = entries.filter((f) => f.endsWith('.js'));
+const cssFiles = entries.filter((f) => f.endsWith('.css'));
 
-// Le contrat d'intégration : `window.blackline` est publié par le chunk
-// d'entrée. Un export nommé pourrait être élagué — le contrat, lui, ne peut
-// pas l'être.
-const entryChunk=readFileSync(join(assets,'blackline.js'),'utf8');
-if(!/window\.blackline/.test(entryChunk))throw new Error('The entry chunk does not publish window.blackline');
-if(!/mount:/.test(entryChunk))throw new Error('The entry chunk does not expose a mount() contract');
-// `unmount` est le pendant de `mount` : sans lui, l'hôte ne peut que
-// retirer la balise <script>, et le moteur continue de tourner — boucle de
-// rendu active, contexte WebGL jamais relâché.
-if(!/unmount:/.test(entryChunk))throw new Error('The entry chunk does not expose an unmount() contract');
-// L'hôte mAI ne charge PAS `dist/index.html` : il insère directement
-// `blackline.js`. On vérifie donc que ce chunk d'entrée n'importe pas
-// STATIQUEMENT le moteur (three-core / game- / mondes) — sinon le moteur
-// serait préchargé avec l'interface, et le menu attendrait le GPU.
-const staticImports=[...entryChunk.matchAll(/import\s+(?:[^'"]*?\s+from\s+)?["']([^"']+)["']/g)].map(m=>m[1]);
-if(staticImports.some(p=>/three-core|game-|blackworld-world|world-models|three-effects/.test(p)))throw new Error('The host entry chunk statically imports the engine');
+if (files.length < 10) {
+  throw new Error(`JavaScript chunk splitting incomplete (${files.length} chunks)`);
+}
 
-const html=readFileSync(join(process.cwd(),'dist/index.html'),'utf8');
-const preloads=[...html.matchAll(/rel="modulepreload"[^>]+href="([^"]+)"/g)].map(m=>m[1]);
-if(preloads.some(p=>/three-core|three-effects|world-models|blackworld-world|quests-catalog|game-|page-arsenal|page-shop|page-quests|page-classic|page-guide/.test(p)))throw new Error('The engine is loaded before the interface');
-console.log(JSON.stringify({javascriptChunks:files.length,largestChunkBytes:largest,engineLoadedLazily:true,hostEntryLazy:true,contractPublished:true}));
+for (const file of files) {
+  const content = readFileSync(join(assets, file), 'utf8');
+  if (/postgres(?:ql)?:\/\/[^\s]+:[^\s]+@/.test(content)) {
+    throw new Error(`Database connection leaked into browser bundle (${file})`);
+  }
+}
+
+function findSingleChunk(prefix, ext = '.js') {
+  const list = ext === '.js' ? files : cssFiles;
+  const matches = list.filter((f) => (prefix.endsWith('.js') ? f === prefix : f.startsWith(prefix)));
+  if (matches.length !== 1) {
+    throw new Error(`Expected exactly 1 ${prefix}*${ext} asset, found ${matches.length}: ${matches.join(', ')}`);
+  }
+  const name = matches[0];
+  const fullPath = join(assets, name);
+  const raw = readFileSync(fullPath);
+  const text = raw.toString('utf8');
+  const size = statSync(fullPath).size;
+  const gzipSize = gzipSync(raw, { level: 9 }).length;
+  return { name, size, gzipSize, text };
+}
+
+function extractStaticImports(source) {
+  const imports = new Set();
+  for (const match of source.matchAll(/(?:^|;)\s*import\s*(?:\{[^}]*\}|\*\s*as\s+\w+)?\s*(?:from\s*)?["'](\.[^"']+)["']/gm)) {
+    imports.add(match[1]);
+  }
+  return [...imports];
+}
+
+// Plafonds stricts en octets bruts par chunk nommé.
+const CHUNK_BUDGETS = [
+  { prefix: 'blackline.js', maxBytes: 24 * 1024 },
+  { prefix: 'interface-', maxBytes: 260 * 1024 },
+  { prefix: 'weapon-models-', maxBytes: 64 * 1024 },
+  { prefix: 'world-terrain-', maxBytes: 24 * 1024 },
+  { prefix: 'world-models-', maxBytes: 160 * 1024 },
+  { prefix: 'game-', maxBytes: 240 * 1024 },
+  { prefix: 'three-effects-', maxBytes: 85 * 1024 },
+  { prefix: 'three-core-', maxBytes: 640 * 1024 },
+  { prefix: 'blackworld-data-', maxBytes: 440 * 1024 },
+  { prefix: 'blackworld-transit-', maxBytes: 330 * 1024 },
+  { prefix: 'blackworld-world-', maxBytes: 490 * 1024 },
+  { prefix: 'bw-phone-app-', maxBytes: 360 * 1024 },
+];
+
+const report = {};
+const budgetViolations = [];
+for (const { prefix, maxBytes } of CHUNK_BUDGETS) {
+  const chunk = findSingleChunk(prefix, '.js');
+  report[prefix.replace(/-$/, '')] = {
+    file: chunk.name,
+    bytes: chunk.size,
+    gzipBytes: chunk.gzipSize,
+    maxBytes,
+  };
+  if (chunk.size > maxBytes) {
+    budgetViolations.push(`${chunk.name}: ${chunk.size} B > budget ${maxBytes} B`);
+  }
+}
+
+const mountCss = findSingleChunk('mount-', '.css');
+const phoneCss = findSingleChunk('bw-phone-app-', '.css');
+const sessionCss = findSingleChunk('bw-session-style-', '.css');
+const MOUNT_CSS_MAX_BYTES = 140 * 1024;
+if (mountCss.size > MOUNT_CSS_MAX_BYTES) {
+  budgetViolations.push(`${mountCss.name}: ${mountCss.size} B > budget ${MOUNT_CSS_MAX_BYTES} B`);
+}
+if (/Inter|\.md-root/.test(mountCss.text)) {
+  throw new Error(`Critical CSS (${mountCss.name}) must not include deferred @mdevs/ui / Inter rules`);
+}
+if (budgetViolations.length > 0) {
+  throw new Error(`Chunk budget exceeded:\n  - ${budgetViolations.join('\n  - ')}`);
+}
+
+// Cascade CSS : un SEUL point d'entrée critique.
+const entrySource = readFileSync(join(process.cwd(), 'src/mount.ts'), 'utf8');
+if (!entrySource.includes("import './theme.css'")) {
+  throw new Error('CSS cascade must use the single theme entry');
+}
+
+// Marqueurs des 17+ modules data-ville strictement interdits dans l'entrée statique et interface.
+const FORBIDDEN_CITY_MARKERS = [
+  'getBlackowlCity',
+  'buildBlackowlCityAsync',
+  'HOUSE_ROOMS',
+  'HOUSE_WALL_SWITCHES',
+  'ZOO_ENCLOSURES',
+  'TRAM_LINES',
+  'METRO_STATIONS',
+  'BUS_LINES',
+  'WAREHOUSE_HUB',
+  'CAMPAIGN_CHAPTERS',
+  'PERSONAL_VEHICLES',
+  'ARCHETYPE_LABELS',
+];
+
+const entryChunk = findSingleChunk('blackline.js', '.js');
+const interfaceChunk = findSingleChunk('interface-', '.js');
+for (const marker of FORBIDDEN_CITY_MARKERS) {
+  if (entryChunk.text.includes(marker)) {
+    throw new Error(`Static entry blackline.js leaked city data marker: ${marker}`);
+  }
+  if (interfaceChunk.text.includes(marker)) {
+    throw new Error(`Static interface chunk ${interfaceChunk.name} leaked city data marker: ${marker}`);
+  }
+}
+
+// Contrat d'intégration : window.blackline.mount et unmount dans blackline.js.
+if (!/window\.blackline/.test(entryChunk.text)) {
+  throw new Error('The entry chunk does not publish window.blackline');
+}
+if (!/mount:/.test(entryChunk.text)) {
+  throw new Error('The entry chunk does not expose a mount() contract');
+}
+if (!/unmount:/.test(entryChunk.text)) {
+  throw new Error('The entry chunk does not expose an unmount() contract');
+}
+
+// Frontières de chargement paresseux.
+const ENGINE_OR_WORLD_CHUNK = /three-core|three-effects|weapon-models|world-models|world-terrain|game-|blackworld-data|blackworld-transit|blackworld-world/;
+for (const imp of extractStaticImports(entryChunk.text)) {
+  if (ENGINE_OR_WORLD_CHUNK.test(imp)) {
+    throw new Error(`The host entry chunk statically imports heavy module: ${imp}`);
+  }
+}
+for (const imp of extractStaticImports(interfaceChunk.text)) {
+  if (ENGINE_OR_WORLD_CHUNK.test(imp)) {
+    throw new Error(`The interface chunk statically imports heavy module: ${imp}`);
+  }
+}
+
+const weaponViewerChunk = findSingleChunk('weapon-viewer-impl-', '.js');
+for (const imp of extractStaticImports(weaponViewerChunk.text)) {
+  if (/world-models|game-|blackworld-/.test(imp)) {
+    throw new Error(`Weapon viewer (${weaponViewerChunk.name}) statically imports open-world/game module: ${imp}`);
+  }
+}
+
+const bwOverlayChunk = findSingleChunk('bw-overlay-', '.js');
+for (const imp of extractStaticImports(bwOverlayChunk.text)) {
+  if (/three-core|three-effects|world-models|game-|blackworld-transit|blackworld-world/.test(imp)) {
+    throw new Error(`BlackWorld overlay (${bwOverlayChunk.name}) statically imports 3D engine/transit module: ${imp}`);
+  }
+}
+
+const html = readFileSync(join(process.cwd(), 'dist/index.html'), 'utf8');
+const preloads = [...html.matchAll(/rel="modulepreload"[^>]+href="([^"]+)"/g)].map((m) => m[1]);
+if (
+  preloads.some((p) =>
+    /three-core|three-effects|weapon-models|world-models|world-terrain|blackworld-data|blackworld-transit|blackworld-world|quests-catalog|game-|page-arsenal|page-shop|page-quests|page-classic|page-guide/.test(
+      p
+    )
+  )
+) {
+  throw new Error(`The engine or lazy data chunk is preloaded before interface: ${preloads.join(', ')}`);
+}
+
+const largest = Math.max(...files.map((f) => statSync(join(assets, f)).size));
+const totalJsBytes = files.reduce((sum, f) => sum + statSync(join(assets, f)).size, 0);
+const criticalJsBytes = entryChunk.size + interfaceChunk.size;
+const criticalJsGzipBytes = entryChunk.gzipSize + interfaceChunk.gzipSize;
+
+console.log(
+  JSON.stringify({
+    javascriptChunks: files.length,
+    totalJsBytes,
+    largestChunkBytes: largest,
+    criticalJsBytes,
+    criticalJsGzipBytes,
+    criticalCssBytes: mountCss.size,
+    criticalCssGzipBytes: mountCss.gzipSize,
+    deferredCss: {
+      phone: { file: phoneCss.name, bytes: phoneCss.size, gzipBytes: phoneCss.gzipSize },
+      session: { file: sessionCss.name, bytes: sessionCss.size, gzipBytes: sessionCss.gzipSize },
+    },
+    engineLoadedLazily: true,
+    hostEntryLazy: true,
+    contractPublished: true,
+    chunks: report,
+  })
+);

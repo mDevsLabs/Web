@@ -1,11 +1,22 @@
 import { type NextRequest, NextResponse } from "next/server";
+import {
+  readBoundedBodyBytes,
+  readBoundedMultipart,
+} from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
+import {
+  createOtpChallengeToken,
+  OTP_CHALLENGE_COOKIE,
+  verifyOtpChallengeToken,
+} from "@/lib/auth/otp-challenge";
 import {
   getMaiSessionToken,
   removeMaiSessionToken,
   setMaiSessionToken,
 } from "@/lib/auth/session";
-import { MAI_API_URL } from "@/lib/constants";
+import { isProductionEnvironment, MAI_API_URL } from "@/lib/constants";
+import { getClientIp } from "@/lib/net/client-ip";
+import { checkAuthRateLimit } from "@/lib/ratelimit";
 import {
   resolveSiteBackendPath,
   stripSessionToken,
@@ -94,29 +105,91 @@ async function relay(
   }
 
   let body: BodyInit | null = null;
+  let parsedJsonBody: Record<string, unknown> | null = null;
   if (method === "POST") {
     const contentType = request.headers.get("content-type") ?? "";
     if (contentType.includes("multipart/form-data")) {
-      const declared = Number(request.headers.get("content-length") ?? "0");
-      if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
-        return errorResponse("payload_too_large", {
-          message: "Le contenu envoyé est trop volumineux.",
-        });
-      }
       // `FormData` impose de NE PAS fixer `Content-Type` : le runtime ajoute
       // la frontière multipart avec ses propres paramètres.
-      body = await request.formData();
-    } else {
-      const buffer = await request.arrayBuffer();
-      if (buffer.byteLength > MAX_BODY_BYTES) {
-        return errorResponse("payload_too_large", {
-          message: "Le contenu envoyé est trop volumineux.",
+      const lecture = await readBoundedMultipart(request, MAX_BODY_BYTES);
+      if (!lecture.ok) {
+        if (lecture.reason === "too_large") {
+          return errorResponse("payload_too_large", {
+            message: "Le contenu envoyé est trop volumineux.",
+          });
+        }
+        return errorResponse("invalid_request", {
+          message: "Le corps multipart de la requête est invalide.",
         });
       }
+      body = lecture.formData;
+    } else {
+      const lecture = await readBoundedBodyBytes(request, MAX_BODY_BYTES);
+      if (!lecture.ok) {
+        if (lecture.reason === "too_large") {
+          return errorResponse("payload_too_large", {
+            message: "Le contenu envoyé est trop volumineux.",
+          });
+        }
+        return errorResponse("invalid_request", {
+          message: "Impossible de lire le corps de la requête.",
+        });
+      }
+      const buffer = lecture.bytes;
       if (buffer.byteLength > 0) {
         body = buffer;
         headers.set("Content-Type", contentType || "application/json");
+        if (
+          decision.path === "/resend-code" ||
+          decision.path === "/login" ||
+          decision.path === "/register"
+        ) {
+          try {
+            parsedJsonBody = JSON.parse(
+              new TextDecoder().decode(buffer)
+            ) as Record<string, unknown>;
+          } catch {
+            parsedJsonBody = null;
+          }
+        }
       }
+    }
+  }
+
+  // F-19 : le renvoi d'OTP via le relais Site exige le cookie de challenge
+  // signé émis lors du 1er facteur + un rate-limit strict.
+  if (decision.path === "/resend-code") {
+    const email =
+      typeof parsedJsonBody?.email === "string"
+        ? parsedJsonBody.email.trim().toLowerCase()
+        : "";
+    const action =
+      typeof parsedJsonBody?.action === "string"
+        ? parsedJsonBody.action.trim().toLowerCase()
+        : "";
+    const rate = await checkAuthRateLimit({
+      action: "resend_code",
+      identifier: email || undefined,
+      ip: getClientIp(request.headers),
+    });
+    if (!rate.allowed) {
+      return errorResponse("rate_limited", {
+        headers: { "Retry-After": String(rate.retryAfterSeconds) },
+        message: "Trop de tentatives. Veuillez réessayer plus tard.",
+      });
+    }
+    const challengeCookie =
+      request.cookies.get(OTP_CHALLENGE_COOKIE)?.value ?? "";
+    const valid = await verifyOtpChallengeToken({
+      action,
+      email,
+      token: challengeCookie,
+    });
+    if (!valid) {
+      return errorResponse("access_denied", {
+        message:
+          "Session de vérification expirée ou invalide. Veuillez recommencer.",
+      });
     }
   }
 
@@ -162,9 +235,42 @@ async function relay(
     await setMaiSessionToken(rawToken);
   }
 
-  return NextResponse.json(stripSessionToken(payload), {
+  const response = NextResponse.json(stripSessionToken(payload), {
     status: upstream.status,
   });
+
+  if (
+    upstream.ok &&
+    (decision.path === "/login" || decision.path === "/register") &&
+    (payload as { status?: unknown }).status === "verification_required"
+  ) {
+    const targetEmail =
+      typeof (payload as { email?: unknown }).email === "string"
+        ? ((payload as { email: string }).email ?? "")
+        : typeof parsedJsonBody?.email === "string"
+          ? parsedJsonBody.email
+          : "";
+    const challenge = await createOtpChallengeToken({
+      action: decision.path === "/login" ? "login" : "register",
+      email: targetEmail,
+    });
+    if (challenge) {
+      response.cookies.set(OTP_CHALLENGE_COOKIE, challenge, {
+        httpOnly: true,
+        maxAge: 600,
+        path: "/",
+        sameSite: "lax",
+        secure: isProductionEnvironment,
+      });
+    }
+  } else if (
+    upstream.ok &&
+    (decision.path === "/verify-login" || decision.path === "/verify-register")
+  ) {
+    response.cookies.delete(OTP_CHALLENGE_COOKIE);
+  }
+
+  return response;
 }
 
 export async function GET(

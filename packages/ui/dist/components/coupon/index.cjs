@@ -27,17 +27,3 @@ __reExport(coupon_exports, require("./coupon-timeline.cjs"), module.exports);
 __reExport(coupon_exports, require("./coupon-stats.cjs"), module.exports);
 __reExport(coupon_exports, require("./coupon-empty-state.cjs"), module.exports);
 __reExport(coupon_exports, require("./coupon-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./coupon-overview.cjs"),
-  ...require("./coupon-card.cjs"),
-  ...require("./coupon-list.cjs"),
-  ...require("./coupon-table.cjs"),
-  ...require("./coupon-form.cjs"),
-  ...require("./coupon-filters.cjs"),
-  ...require("./coupon-timeline.cjs"),
-  ...require("./coupon-stats.cjs"),
-  ...require("./coupon-empty-state.cjs"),
-  ...require("./coupon-settings.cjs")
-});

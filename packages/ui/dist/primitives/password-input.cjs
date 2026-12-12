@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -32,8 +31,4 @@ const PasswordInput = (0, import_react.forwardRef)(function PasswordInput2({ sho
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { ...props, ref, type: visible ? "text" : "password", className: (0, import_utils.cx)("md-input", className) }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "md-button md-button-ghost", "aria-label": visible ? hideLabel : showLabel, "aria-pressed": visible, onClick: () => setVisible(!visible), children: visible ? "Masquer" : "Afficher" })
   ] });
-});
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  PasswordInput
 });

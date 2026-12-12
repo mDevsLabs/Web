@@ -96,9 +96,13 @@ export async function ensureDMTables() {
         user_id BIGINT NOT NULL,
         partner_id BIGINT NOT NULL,
         custom_name TEXT,
+        deleted_before TIMESTAMPTZ,
         UNIQUE (user_id, partner_id)
       )
     `;
+    await sql`ALTER TABLE dm_conv_meta ADD COLUMN IF NOT EXISTS deleted_before TIMESTAMPTZ`.catch(
+      () => {}
+    );
     await sql`
       CREATE TABLE IF NOT EXISTS dm_reactions (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -582,6 +586,13 @@ export async function fetchPinnedMessages(
       JOIN users u ON u.id = m.sender_id
       WHERE pm.conversation_id = ${conversationId}::uuid
         AND NOT EXISTS (SELECT 1 FROM dm_hidden_messages h WHERE h.message_id = m.id AND h.user_id = ${userId})
+        AND NOT EXISTS (
+          SELECT 1 FROM dm_conv_meta meta
+          WHERE meta.user_id = ${userId}
+            AND meta.partner_id = CASE WHEN m.sender_id = ${userId} THEN m.recipient_id ELSE m.sender_id END
+            AND meta.deleted_before IS NOT NULL
+            AND m.created_at <= meta.deleted_before
+        )
       ORDER BY pm.pinned_at ASC
       LIMIT 3
     `;

@@ -2,7 +2,18 @@ import "server-only";
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { ChatbotError } from "@/lib/errors";
 import { customCommand } from "../schema";
+import * as connection from "./connection";
 import { getDb } from "./connection";
+
+function getCommandReadDb() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof connection.getHttpDb === "function") {
+    return connection.getHttpDb();
+  }
+  return getDb();
+}
 
 // ==========================================
 // CUSTOM COMMANDS (section Configuration)
@@ -56,7 +67,7 @@ export async function getCustomCommandsByUserId({
   kind?: "slash" | "mention";
 }) {
   try {
-    const database = await getDb();
+    const database = getCommandReadDb();
     const conditions = kind
       ? and(eq(customCommand.userId, userId), eq(customCommand.kind, kind))
       : eq(customCommand.userId, userId);
@@ -78,7 +89,7 @@ export async function getCustomCommandById({
   userId: string;
 }) {
   try {
-    const database = await getDb();
+    const database = getCommandReadDb();
     const [found] = await database
       .select()
       .from(customCommand)

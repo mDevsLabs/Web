@@ -48,16 +48,28 @@ CREATE TABLE IF NOT EXISTS "ProjectFile" (
 );
 
 --> statement-breakpoint
-ALTER TABLE "ProjectMember" ADD CONSTRAINT "ProjectMember_projectId_Project_id_fk"
-  FOREIGN KEY ("projectId") REFERENCES "Project" ("id") ON DELETE CASCADE;
+DO $$ BEGIN
+  ALTER TABLE "ProjectMember" ADD CONSTRAINT "ProjectMember_projectId_Project_id_fk"
+    FOREIGN KEY ("projectId") REFERENCES "Project" ("id") ON DELETE CASCADE;
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
+END $$;
 
 --> statement-breakpoint
-ALTER TABLE "ProjectInvite" ADD CONSTRAINT "ProjectInvite_projectId_Project_id_fk"
-  FOREIGN KEY ("projectId") REFERENCES "Project" ("id") ON DELETE CASCADE;
+DO $$ BEGIN
+  ALTER TABLE "ProjectInvite" ADD CONSTRAINT "ProjectInvite_projectId_Project_id_fk"
+    FOREIGN KEY ("projectId") REFERENCES "Project" ("id") ON DELETE CASCADE;
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
+END $$;
 
 --> statement-breakpoint
-ALTER TABLE "ProjectFile" ADD CONSTRAINT "ProjectFile_projectId_Project_id_fk"
-  FOREIGN KEY ("projectId") REFERENCES "Project" ("id") ON DELETE CASCADE;
+DO $$ BEGIN
+  ALTER TABLE "ProjectFile" ADD CONSTRAINT "ProjectFile_projectId_Project_id_fk"
+    FOREIGN KEY ("projectId") REFERENCES "Project" ("id") ON DELETE CASCADE;
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
+END $$;
 
 --> statement-breakpoint
 CREATE UNIQUE INDEX IF NOT EXISTS "ProjectMember_projectId_userId_key"

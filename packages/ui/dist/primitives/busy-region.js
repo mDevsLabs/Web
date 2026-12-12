@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cx } from "../internal/utils.js";
 function BusyRegion({ label, busy, busyMessage = "Chargement en cours\u2026", children, className, ...props }) {

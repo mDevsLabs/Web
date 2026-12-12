@@ -1,0 +1,39 @@
+{
+  "name": "@mdevs/mai-cli",
+  "version": "0.9.7",
+  "description": "Interface en ligne de commande officielle de mAI (connexion mAI unique OTP/2FA, quota hebdomadaire et fournisseur mAI)",
+  "license": "MIT",
+  "author": "mDevsLabs <contact@mdevslabs.com>",
+  "homepage": "https://mai-officiel.vercel.app/coder",
+  "bugs": {
+    "url": "https://github.com/mDevsLabs/Web/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mDevsLabs/Web.git",
+    "directory": "apps/cli"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "mai": "./bin/mai.cjs"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "LICENSE",
+    "NOTICE.md",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:ci": "node scripts/build.mjs --skip-install --skip-web-ui",
+    "smoke": "node scripts/build.mjs --smoke-only",
+    "test": "node --test test/wrapper.test.mjs",
+    "typecheck": "node --check bin/mai.cjs && node --check scripts/build.mjs && node --check test/wrapper.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

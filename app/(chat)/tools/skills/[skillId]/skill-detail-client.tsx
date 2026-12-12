@@ -144,12 +144,12 @@ export default function SkillDetailClient({
         className={cn(
           "flex items-center gap-3 rounded-2xl border p-4",
           state.installed
-            ? "border-emerald-500/30 bg-emerald-500/[0.04]"
+            ? "border-success/30 bg-success/[0.04]"
             : "border-border/60 bg-card"
         )}
       >
         {state.installed ? (
-          <CheckCircle2Icon className="size-5 shrink-0 text-emerald-500" />
+          <CheckCircle2Icon className="size-5 shrink-0 text-success" />
         ) : (
           <PlusIcon className="size-5 shrink-0 text-muted-foreground" />
         )}
@@ -164,7 +164,7 @@ export default function SkillDetailClient({
           </span>
         </div>
         {locked ? (
-          <span className="flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+          <span className="flex items-center gap-1 rounded-full bg-warning/10 px-2.5 py-1 text-[11px] font-semibold text-warning">
             <LockIcon className="size-3" />
             {tierLabel}
           </span>
@@ -226,7 +226,7 @@ export default function SkillDetailClient({
           ))}
           {manifest.mcpServerNames.map((name) => (
             <span
-              className="inline-flex items-center rounded-md bg-violet-500/10 px-1.5 py-0.5 text-[10.5px] font-medium text-violet-600 dark:text-violet-400"
+              className="inline-flex items-center rounded-md bg-info/10 px-1.5 py-0.5 text-[10.5px] font-medium text-info"
               key={name}
             >
               MCP : {name}
@@ -258,7 +258,7 @@ export default function SkillDetailClient({
                   {parameter.name}
                 </code>
                 {parameter.required ? (
-                  <span className="ml-1 text-[10px] font-semibold text-amber-600">
+                  <span className="ml-1 text-[10px] font-semibold text-warning">
                     requis
                   </span>
                 ) : null}

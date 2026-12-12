@@ -12,7 +12,18 @@ import {
   sql,
 } from "drizzle-orm";
 import { REASONING_LEVEL_LABELS } from "@/lib/ai/registry/reasoning";
-import { getDb } from "@/lib/db/queries";
+import * as queries from "@/lib/db/queries";
+
+function getActivityReadDb() {
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (hasDbUrl && typeof queries.getHttpDb === "function") {
+    return queries.getHttpDb();
+  }
+  return queries.getDb();
+}
+
 import {
   agentRun,
   chat,
@@ -98,7 +109,7 @@ export async function getDailyActivity(
   from: Date,
   to: Date
 ): Promise<StatsDailyActivity[]> {
-  const database = getDb();
+  const database = getActivityReadDb();
 
   const [textRows, audioRows, imageRows, deletedChatRows, chatRows, runRows] =
     await Promise.all([
@@ -316,7 +327,7 @@ async function getPeakWeek(
   from: Date,
   to: Date
 ): Promise<{ tokens: number; weekStart: string | null }> {
-  const database = getDb();
+  const database = getActivityReadDb();
   const rows = await database
     .select({
       tokens: sql<string>`coalesce(sum(${usageEvent.totalTokens}), 0)::text`,
@@ -359,7 +370,7 @@ async function getLongestAgentTaskMs(
   from: Date,
   to: Date
 ): Promise<number> {
-  const database = getDb();
+  const database = getActivityReadDb();
   const rows = await database
     .select({
       durationMs: sql<string>`max(extract(epoch from (${agentRun.completedAt} - ${agentRun.startedAt})) * 1000)::text`,
@@ -392,7 +403,7 @@ async function getTopReasoning(
   from: Date,
   to: Date
 ): Promise<StatsActivity["topReasoning"]> {
-  const database = getDb();
+  const database = getActivityReadDb();
   const rows = await database
     .select({
       level: agentRun.reasoningLevel,
@@ -439,7 +450,7 @@ async function getTopReasoning(
  *   l'annonce comme tel au lieu de laisser croire à un total complet.
  */
 async function getTotals(userIds: string[]) {
-  const database = getDb();
+  const database = getActivityReadDb();
   const [chatCount, deletedChatCount, messageCount, skillRows] =
     await Promise.all([
       database
@@ -518,7 +529,7 @@ async function getModeSplit(
   from: Date,
   to: Date
 ): Promise<{ agentShare: number; chatShare: number }> {
-  const database = getDb();
+  const database = getActivityReadDb();
   const [rows, deletedRows] = await Promise.all([
     database
       .select({
@@ -588,7 +599,7 @@ async function getTopTools(
   from: Date,
   to: Date
 ): Promise<{ tools: StatsToolUsage[] }> {
-  const database = getDb();
+  const database = getActivityReadDb();
 
   const [agentRows, chatPluginRows, chatMcpRows] = await Promise.all([
     // `ToolExecution` n'a de `userId` que pour le chemin Chat : l'identité d'un

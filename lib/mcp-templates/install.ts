@@ -12,6 +12,7 @@ import {
 } from "@/lib/mcp/policy";
 import { linkMcpServerAsPlugin } from "@/lib/plugins/core/user-plugin-store";
 import { getMcpTemplate } from "./catalog";
+import { isSupportedMcpOAuthTemplateId } from "./oauth-allowlist";
 import type { McpTemplateManifest } from "./types";
 
 // Installation d'un modèle MCP : une seule implémentation pour la route
@@ -52,7 +53,10 @@ export function splitTemplateArgs(args?: string): string[] {
 export function templateRequiresConfiguration(
   template: McpTemplateManifest
 ): boolean {
-  return template.credentials.some((credential) => credential.required);
+  return (
+    template.authType === "oauth2" ||
+    template.credentials.some((credential) => credential.required)
+  );
 }
 
 async function rememberAsPlugin(
@@ -99,9 +103,13 @@ export async function installMcpTemplate(params: {
     };
   }
 
-  // Intégration réelle mais non installable (OAuth interactif non implémenté) :
-  // on refuse explicitement au lieu de créer un serveur inerte.
-  if (template.activation === "requires_oauth_flow") {
+  // Intégration OAuth non encore câblée dans le registre serveur :
+  // on maintient un refus explicite au lieu de créer un serveur inerte.
+  if (
+    template.activation === "requires_oauth_flow" ||
+    (template.authType === "oauth2" &&
+      !isSupportedMcpOAuthTemplateId(template.id))
+  ) {
     return {
       code: "conflict",
       message: `« ${template.name} » utilise un flux OAuth 2.0 interactif qui n'est pas encore pris en charge par mAI Web. Consultez la fiche du modèle pour l'alternative recommandée.`,
@@ -241,12 +249,14 @@ export async function installMcpTemplate(params: {
   return {
     alreadyInstalled: false,
     message: requiresConfiguration
-      ? `Serveur « ${template.name} » installé (désactivé). Renseignez ${
-          template.credentials.filter((credential) => credential.required)
-            .length > 1
-            ? "les tokens"
-            : "le token"
-        } dans la fiche du serveur, puis activez-le.`
+      ? template.authType === "oauth2"
+        ? `Serveur « ${template.name} » préparé (en attente d'autorisation OAuth). Finalisez la connexion via le bouton OAuth.`
+        : `Serveur « ${template.name} » installé (désactivé). Renseignez ${
+            template.credentials.filter((credential) => credential.required)
+              .length > 1
+              ? "les tokens"
+              : "le token"
+          } dans la fiche du serveur, puis activez-le.`
       : `Serveur « ${template.name} » installé et activé.`,
     ok: true,
     requiresConfiguration,

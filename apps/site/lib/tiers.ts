@@ -193,7 +193,8 @@ export function formatStorageBytes(bytes: number): string {
 
 /**
  * Calcule l'augmentation temporaire de quota active pour un utilisateur et un type de service.
- * Prend en compte les boosts globaux ('all') et les boosts ciblés par id / email / username.
+ * Prend en compte les boosts globaux ('all') et les boosts ciblés par identifiant canonique `users.id`
+ * (les variantes héritées email/username ne sont admises que sous `CHAT_OWNER_LEGACY_MATCH=true`).
  */
 export async function getUserQuotaBoost(
   sql: any,
@@ -202,21 +203,30 @@ export async function getUserQuotaBoost(
 ): Promise<number> {
   if (!sql || !userId) return 0;
   try {
+    const ownerIds = new Set<string>([String(userId)]);
+    if (process.env.CHAT_OWNER_LEGACY_MATCH === "true") {
+      const identities = await sql`
+        SELECT id::text AS id, email, username
+        FROM users
+        WHERE id::text = ${userId}::text
+           OR email = ${userId}::text
+           OR username = ${userId}::text
+        ORDER BY (id::text = ${userId}::text) DESC
+        LIMIT 1
+      `;
+      const row = identities[0];
+      if (row) {
+        for (const value of [row.id, row.email, row.username]) {
+          if (value) ownerIds.add(String(value));
+        }
+      }
+    }
     const rows = await sql`
       SELECT COALESCE(SUM(boost_amount), 0) as total_boost
       FROM user_quota_boosts
       WHERE (
         user_id = 'all'
-        OR user_id = ${userId}::text
-        OR user_id IN (
-          SELECT id::text FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text
-        )
-        OR user_id IN (
-          SELECT email FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text
-        )
-        OR user_id IN (
-          SELECT username FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text
-        )
+        OR user_id = ANY(${[...ownerIds]}::text[])
       )
         AND quota_type = ${quotaType}
         AND is_active = TRUE

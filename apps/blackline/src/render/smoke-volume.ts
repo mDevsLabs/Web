@@ -37,6 +37,7 @@ export class SmokeVolumeSystem {
   private readonly capacity: number;
   private readonly perCloud: number;
   private readonly layouts = new Map<SmokeCloud, CloudLayout>();
+  private hasUploadedActive = false;
   private readonly positions: Float32Array;
   private readonly sizes: Float32Array;
   private readonly alphas: Float32Array;
@@ -111,9 +112,13 @@ export class SmokeVolumeSystem {
     this.points.material.uniforms.pointScale.value = Math.max(220, height * 0.9);
   }
 
-  /** Reconstruit les sprites depuis l'état pur des nuages. */
+  /** Reconstruit les sprites depuis l'état pur des nuages (upload GPU uniquement si actif). */
   update(clouds: SmokeCloud[], time: number): void {
     this.points.material.uniforms.time.value = time;
+    if (clouds.length === 0 && this.layouts.size === 0 && !this.hasUploadedActive) {
+      this.points.visible = false;
+      return;
+    }
     for (const cloud of clouds) if (!this.layouts.has(cloud)) this.layouts.set(cloud, this.layout(cloud));
     let cursor = 0;
     for (const [cloud, layout] of this.layouts) {
@@ -122,7 +127,7 @@ export class SmokeVolumeSystem {
         continue;
       }
       const radius = smokeRadius(cloud, time);
-      const strength = smokeStrength(cloud, time);
+      smokeStrength(cloud, time);
       const age = Math.max(0, smokeAge(cloud, time));
       const deploy = Math.min(1, age / SMOKE_DEPLOY);
       for (const seed of layout.seeds) {
@@ -145,11 +150,14 @@ export class SmokeVolumeSystem {
         this.tints[index * 3 + 2] = tint * 0.97;
       }
     }
-    for (let index = cursor; index < this.capacity; index++) this.alphas[index] = 0;
-    const geometry = this.points.geometry;
-    for (const name of ['position', 'aSize', 'aAlpha', 'aTint'] as const) {
-      const attribute = geometry.getAttribute(name) as T.BufferAttribute;
-      attribute.needsUpdate = true;
+    if (cursor > 0 || this.hasUploadedActive) {
+      for (let index = cursor; index < this.capacity; index++) this.alphas[index] = 0;
+      const geometry = this.points.geometry;
+      (geometry.getAttribute('position') as T.BufferAttribute).needsUpdate = true;
+      (geometry.getAttribute('aSize') as T.BufferAttribute).needsUpdate = true;
+      (geometry.getAttribute('aAlpha') as T.BufferAttribute).needsUpdate = true;
+      (geometry.getAttribute('aTint') as T.BufferAttribute).needsUpdate = true;
+      this.hasUploadedActive = cursor > 0;
     }
     this.points.visible = cursor > 0 && strengthVisible(this.layouts, clouds, time);
   }
@@ -158,6 +166,7 @@ export class SmokeVolumeSystem {
     this.layouts.clear();
     this.alphas.fill(0);
     (this.points.geometry.getAttribute('aAlpha') as T.BufferAttribute).needsUpdate = true;
+    this.hasUploadedActive = false;
     this.points.visible = false;
   }
 

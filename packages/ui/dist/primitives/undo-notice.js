@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cx } from "../internal/utils.js";
 function UndoNotice({ message, onUndo, onDismiss, pending = false, className, ...props }) {

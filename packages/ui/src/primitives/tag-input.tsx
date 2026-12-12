@@ -8,11 +8,55 @@ export interface TagInputProps {
     onValueChange: (tags: string[]) => void;
     label: string;
     placeholder?: string;
+    disabled?: boolean;
+    maxTags?: number;
+    className?: string;
 }
-export function TagInput({ value, onValueChange, label, placeholder = 'Ajouter une étiquette' }: TagInputProps) { const [input, setInput] = useState(''); const id = useId(); return <div className="md-field"><label htmlFor={id}>{label}</label><div className="md-tags">{value.map(tag => <span className="md-badge" key={tag}>{tag}<button type="button" aria-label={`Supprimer ${tag}`} onClick={() => onValueChange(value.filter(t => t !== tag))}>×</button></span>)}<input id={id} className="md-input" value={input} placeholder={placeholder} onChange={e => setInput(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
-    e.preventDefault();
-    const tag = input.trim();
-    if (tag && !value.includes(tag))
-        onValueChange([...value, tag]);
-    setInput('');
-} }}/></div><p className="md-muted">Appuyez sur Entrée pour ajouter.</p></div>; }
+export function TagInput({ value, onValueChange, label, placeholder = 'Ajouter une étiquette', disabled, maxTags, className }: TagInputProps) {
+    const [input, setInput] = useState('');
+    const id = useId();
+    const atLimit = maxTags !== undefined && value.length >= maxTags;
+    return (
+        <div className={cx('md-field', className)}>
+            <label htmlFor={id}>{label}</label>
+            <div className="md-tags">
+                {value.map(tag => (
+                    <span className="md-badge" key={tag}>
+                        {tag}
+                        <button
+                            type="button"
+                            disabled={disabled}
+                            aria-label={`Supprimer ${tag}`}
+                            onClick={() => onValueChange(value.filter(t => t !== tag))}
+                        >
+                            ×
+                        </button>
+                    </span>
+                ))}
+                <input
+                    id={id}
+                    className="md-input"
+                    disabled={disabled || atLimit}
+                    value={input}
+                    placeholder={placeholder}
+                    onChange={e => setInput(e.target.value)}
+                    onKeyDown={e => {
+                        if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+                            e.preventDefault();
+                            if (disabled || atLimit) return;
+                            const tag = input.trim();
+                            if (tag && !value.includes(tag)) {
+                                onValueChange([...value, tag]);
+                            }
+                            setInput('');
+                        } else if (e.key === 'Backspace' && input === '' && value.length > 0 && !disabled) {
+                            e.preventDefault();
+                            onValueChange(value.slice(0, -1));
+                        }
+                    }}
+                />
+            </div>
+            <p className="md-muted">Appuyez sur Entrée pour ajouter.</p>
+        </div>
+    );
+}

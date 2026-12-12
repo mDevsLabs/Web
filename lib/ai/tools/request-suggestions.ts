@@ -22,7 +22,15 @@ export const requestSuggestions = ({
     description:
       "Request writing suggestions for an existing document artifact. Only use this when the user explicitly asks to improve or get suggestions for a document they have already created. Never use for general questions. Provide 'category' if the user wants suggestions of a specific type (topic, style, clarity, action).",
     execute: async ({ documentId, category }) => {
-      const document = await getDocumentById({ id: documentId });
+      const sessionUserId = session.user?.id || (session.user as any)?.email;
+      if (!sessionUserId) {
+        return { error: "Forbidden" };
+      }
+
+      const document = await getDocumentById({
+        id: documentId,
+        userId: String(sessionUserId),
+      });
 
       if (!document?.content) {
         return {
@@ -30,7 +38,6 @@ export const requestSuggestions = ({
         };
       }
 
-      const sessionUserId = session.user?.id || (session.user as any)?.email;
       if (
         document.userId !== sessionUserId &&
         document.userId !== session.user?.id

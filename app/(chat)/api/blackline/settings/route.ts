@@ -12,6 +12,7 @@ import {
   BLACKLINE_SETTINGS_MAX_BYTES,
   isValidBlacklineSettingsBody,
 } from "@/lib/blackline/settings";
+import { getClientIp } from "@/lib/net/client-ip";
 import { lireNomAffiche } from "@/lib/quizzly/display-name";
 import { superposerIndicatif } from "@/lib/quizzly/name";
 import { checkApiRateLimit } from "@/lib/ratelimit";
@@ -88,7 +89,9 @@ export async function PUT(request: Request) {
   const rate = await checkApiRateLimit({
     action: "blackline_settings",
     userId: session.userId,
-    ip: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null,
+    // Jamais la première entrée de XFF : elle est contrôlée par le client et
+    // permettrait de changer de seau de rate-limit à chaque requête.
+    ip: getClientIp(request.headers),
   });
   if (!rate.allowed) {
     return errorResponse("rate_limited", {

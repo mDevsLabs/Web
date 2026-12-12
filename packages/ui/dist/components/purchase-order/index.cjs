@@ -27,17 +27,3 @@ __reExport(purchase_order_exports, require("./purchase-order-timeline.cjs"), mod
 __reExport(purchase_order_exports, require("./purchase-order-stats.cjs"), module.exports);
 __reExport(purchase_order_exports, require("./purchase-order-empty-state.cjs"), module.exports);
 __reExport(purchase_order_exports, require("./purchase-order-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./purchase-order-overview.cjs"),
-  ...require("./purchase-order-card.cjs"),
-  ...require("./purchase-order-list.cjs"),
-  ...require("./purchase-order-table.cjs"),
-  ...require("./purchase-order-form.cjs"),
-  ...require("./purchase-order-filters.cjs"),
-  ...require("./purchase-order-timeline.cjs"),
-  ...require("./purchase-order-stats.cjs"),
-  ...require("./purchase-order-empty-state.cjs"),
-  ...require("./purchase-order-settings.cjs")
-});

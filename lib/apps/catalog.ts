@@ -16,6 +16,7 @@ export const APP_KEYS = [
   "site",
   "vibe",
   "code",
+  "cli",
   "blackline",
   "quizzly",
 ] as const;
@@ -50,10 +51,17 @@ export const APP_CATALOG: Record<AppKey, AppCatalogEntry> = {
     path: "/blackline",
     pathPrefix: "/blackline",
   },
+  cli: {
+    description: "Terminal CLI agentique mAI Code",
+    key: "cli",
+    label: "mAI CLI",
+    path: "/coder#cli",
+    pathPrefix: "/cli",
+  },
   code: {
     description: "L'outil de codage pour IA",
     key: "code",
-    label: "Coder",
+    label: "mAI Code",
     // La route réelle est /coder ; l'alias /code est réécrit par
     // next.config.ts. Le menu pointe vers la route canonique.
     path: "/coder",
@@ -96,6 +104,7 @@ export const APP_ORDER: AppCatalogEntry[] = [
   APP_CATALOG.site,
   APP_CATALOG.vibe,
   APP_CATALOG.code,
+  APP_CATALOG.cli,
   APP_CATALOG.blackline,
   APP_CATALOG.quizzly,
 ];
@@ -110,7 +119,7 @@ export const APP_ORDER: AppCatalogEntry[] = [
 export type AppMenuEntry = { entry: AppCatalogEntry; kind: "app" };
 
 /**
- * Ordre d'affichage du MENU des applications : mAI, Site, Vibe, Coder,
+ * Ordre d'affichage du MENU des applications : mAI, Site, Vibe, mAI Code, mAI CLI,
  * Blackline, Quizzly.
  */
 export const APP_MENU_ORDER: AppMenuEntry[] = [
@@ -118,6 +127,7 @@ export const APP_MENU_ORDER: AppMenuEntry[] = [
   { entry: APP_CATALOG.site, kind: "app" },
   { entry: APP_CATALOG.vibe, kind: "app" },
   { entry: APP_CATALOG.code, kind: "app" },
+  { entry: APP_CATALOG.cli, kind: "app" },
   { entry: APP_CATALOG.blackline, kind: "app" },
   { entry: APP_CATALOG.quizzly, kind: "app" },
 ];

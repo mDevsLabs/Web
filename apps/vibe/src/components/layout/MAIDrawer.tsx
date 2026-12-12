@@ -798,7 +798,7 @@ export const MAIDrawer: React.FC<MAIDrawerProps> = ({
                   value={postPickerQuery}
                   onChange={(e) => setPostPickerQuery(e.target.value)}
                   placeholder="Rechercher une publication à mentionner…"
-                  className="flex-1 bg-transparent text-xs text-white placeholder-zinc-500 focus:outline-none"
+                  className="flex-1 bg-transparent text-xs text-white placeholder-zinc-500 rounded-md focus-visible:ring-2 focus-visible:ring-zinc-400/60"
                 />
                 <button
                   type="button"
@@ -904,7 +904,7 @@ export const MAIDrawer: React.FC<MAIDrawerProps> = ({
               value={inputValue}
               onChange={handleInputChange}
               placeholder="Tapez @ ou / pour un outil ou écrivez..."
-              className="flex-1 p-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-600"
+              className="flex-1 p-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-600"
             />
 
             <button

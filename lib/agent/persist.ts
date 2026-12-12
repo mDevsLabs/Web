@@ -81,8 +81,10 @@ export async function persistAgentRunMessages(params: {
         );
         if (existing) {
           await updateMessage({
+            chatId: params.chatId,
             id: finishedMessage.id,
             parts: finishedMessage.parts,
+            userId: params.userId,
           });
           return;
         }

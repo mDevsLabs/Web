@@ -83,6 +83,15 @@ describe("Routage et normalisation OpenRouter (lib/ai/providers.ts)", () => {
     );
   });
 
+  it("la clé de l'utilisateur (BYOK) prime sur la clé d'instance", () => {
+    process.env.OPENROUTER_API_KEY = "sk-or-v1-instance-key";
+    expect(resolveOpenRouterApiKey({ apiKey: " sk-or-v1-user-key " })).toBe(
+      "sk-or-v1-user-key"
+    );
+    // Sans clé utilisateur, l'instance reste le repli explicite.
+    expect(resolveOpenRouterApiKey()).toBe("sk-or-v1-instance-key");
+  });
+
   it("résout les alias souverains mAI vers leurs modèles OpenRouter réels", () => {
     expect(resolveOpenRouterModelId("mai-2-mini")).toBe("minimax/minimax-m3");
     expect(resolveOpenRouterModelId("mai-2")).toBe(

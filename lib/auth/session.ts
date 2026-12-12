@@ -1,12 +1,38 @@
 import { jwtVerify } from "jose";
 import { cookies } from "next/headers";
-import { MAI_API_URL, MAI_SESSION_COOKIE } from "@/lib/constants";
+import {
+  evaluateSessionAuthority,
+  invalidateAccountState,
+  SESSION_TOKEN_MAX_LIFETIME_SECONDS,
+  syncAccountState,
+} from "@/lib/auth/account-state";
+import { readMaiJwtSecret } from "@/lib/auth/jwt-secret";
+import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
+import {
+  MAI_SESSION_AUDIENCES,
+  MAI_SESSION_ISSUER,
+  MAI_SESSION_REQUIRED_CLAIMS,
+  MAI_SESSION_TOKEN_TYPE,
+} from "@/lib/auth/session-claims";
+import {
+  hashSessionToken,
+  type RedisRevocationStatus,
+  revokeUserSessionsInRedis,
+} from "@/lib/auth/session-revocation";
+import {
+  isProductionEnvironment,
+  MAI_API_URL,
+  MAI_SESSION_COOKIE,
+  MAI_SESSION_COOKIE_LEGACY,
+  MAI_SESSION_COOKIE_NAMES,
+} from "@/lib/constants";
 import {
   DEV_PREVIEW_SESSION_TOKEN,
   getDevPreviewUser,
   isDevPreviewEnabled,
   isDevPreviewToken,
 } from "@/lib/dev/preview";
+import { isDevPreviewRequestAllowed } from "@/lib/dev/preview-request";
 import { getTierChatWeeklyLimit } from "@/lib/plans/tier-limits";
 
 export { MAI_SESSION_COOKIE } from "@/lib/constants";
@@ -22,12 +48,35 @@ export type MaiUser = {
   limit: number;
   resetAt?: string;
   weekStart?: string;
+  /**
+   * Version de session portée par le JWT (`ver`). Sert uniquement à comparer à
+   * `users.token_version` : elle n'accorde aucun privilège.
+   */
+  tokenVersion?: number;
 };
+
+// Une seule durée de vie de session pour tout le produit. Le backend
+// historique signait 7 j et le signataire Next 30 j : un jeton émis par le
+// second survivait 23 jours à une révocation « définitive ». Le cookie suit.
+export const MAI_SESSION_MAX_AGE_SECONDS = SESSION_TOKEN_MAX_LIFETIME_SECONDS;
+
+/** Lit le jeton sous le nom courant, puis sous l'ancien nom (transition). */
+export function readMaiSessionCookie(cookieStore: {
+  get: (name: string) => { value: string } | undefined;
+}): string | null {
+  for (const name of MAI_SESSION_COOKIE_NAMES) {
+    const value = cookieStore.get(name)?.value;
+    if (value) {
+      return value;
+    }
+  }
+  return null;
+}
 
 export async function getMaiSessionToken(): Promise<string | null> {
   try {
     const cookieStore = await cookies();
-    const token = cookieStore.get(MAI_SESSION_COOKIE)?.value;
+    const token = readMaiSessionCookie(cookieStore);
     if (token) {
       return token;
     }
@@ -41,11 +90,18 @@ export async function setMaiSessionToken(token: string) {
   const cookieStore = await cookies();
   cookieStore.set(MAI_SESSION_COOKIE, token, {
     httpOnly: true,
-    maxAge: 30 * 24 * 60 * 60, // 30 jours
+    maxAge: MAI_SESSION_MAX_AGE_SECONDS, // 7 jours, comme le JWT
     path: "/",
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    // `__Host-` EXIGE `Secure` : un cookie non sécurisé portant ce préfixe est
+    // rejeté par le navigateur. En dev HTTP, le nom sans préfixe est utilisé.
+    secure: isProductionEnvironment,
   });
+  // Ancien nom : supprimé dès qu'une session neuve est posée, pour que le
+  // cookie résiduel ne soit pas relu après une déconnexion ou une rotation.
+  if (MAI_SESSION_COOKIE !== MAI_SESSION_COOKIE_LEGACY) {
+    cookieStore.delete(MAI_SESSION_COOKIE_LEGACY);
+  }
 }
 
 // Cache de sessions indexé par JETON. Trois garanties :
@@ -57,26 +113,36 @@ export async function setMaiSessionToken(token: string) {
 //    requête. Un simple échec réseau, lui, n'est jamais mis en cache : il ne
 //    doit pas faire croire à une déconnexion.
 // Le jeton complet n'est jamais journalisé (aucun log ne le contient).
-type SessionCacheEntry = { user: MaiUser | null; expiresAt: number };
+type SessionCacheEntry = {
+  user: MaiUser | null;
+  expiresAt: number;
+  iat?: number;
+  jti?: string;
+  tokenExp?: number;
+  userId?: string;
+  tokenVersion?: number;
+};
 
 const userCache = new Map<string, SessionCacheEntry>();
-// 15 minutes, pas 5 : chaque expiration force une requête Neon (CTE combinée
-// révocation+compte+usage). À 5 min, un jeton actif réveillait le compute toutes
-// les 5 min — exactement le seuil d'auto-suspend de Neon, donc le compute ne
-// s'endormait jamais pendant une session active. À 15 min, il reste ~10 min de
-// sommeil par cycle. Compromis : la détection de révocation est retardée (l'API
-// distante reste l'autorité ; le cache n'est qu'un fast-path local).
-const CACHE_TTL_MS = 900_000; // 15 minutes de cache en mémoire
+// Cache local 60 s aligné sur `ACCOUNT_STATE_TTL_MS` (`lib/auth/account-state.ts`).
+// Le cache était à 15 min pour épargner le compute Neon : c'était 15 min
+// pendant lesquelles un blocage, une suppression de compte ou un changement de
+// mot de passe restaient sans effet côté Next. L'état du compte est désormais
+// publié dans Redis (`auth:account-state:*`) et vérifié par `account-state.ts`
+// (cache local ≤ 60 s, sans requête Neon sur les lectures ordinaires) : le
+// fast-path local ne prolonge jamais une session révoquée au-delà d'une minute.
+const CACHE_TTL_MS = 60_000; // 60 secondes de cache en mémoire
 const CACHE_DENIED_TTL_MS = 30_000; // refus : fenêtre courte, le temps qu'une
 //                                    reconnexion (cookie neuf) prenne effet
-const CACHE_LOCAL_FALLBACK_TTL_MS = 15_000; // panne réseau : on réessaie vite
 const CACHE_MAX_ENTRIES = 500;
+const REVOKED_MAX_ENTRIES = 5000;
 const REVOKED_MAX_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
-// Jetons explicitement refusés par le backend. Cette liste survit à l'expiration
+// Jetons valides explicitement révoqués. Cette liste survit à l'expiration
 // du cache négatif : une signature locale valide ne doit JAMAIS ressusciter un
-// jeton que l'autorité a refusé. Entrée bornée par l'expiration du JWT (7 jours
-// au plus) et par la taille LRU du cache.
+// jeton que l'autorité a refusé. Plafonnée en RAM (éviction des plus anciens
+// uniquement au-delà du plafond dur ; Redis/token_blacklist restent autoritaires).
+// Les jetons à signature HS256 invalide n'entrent JAMAIS dans cette Map (S-06).
 const revokedTokens = new Map<string, number>();
 
 function pruneRevoked() {
@@ -93,14 +159,24 @@ export function markMaiSessionRevoked(token: string, ttlMs?: number): void {
     Math.max(ttlMs ?? CACHE_DENIED_TTL_MS, CACHE_DENIED_TTL_MS),
     REVOKED_MAX_TTL_MS
   );
-  if (revokedTokens.size >= CACHE_MAX_ENTRIES) {
-    pruneRevoked();
-    const oldest = revokedTokens.keys().next().value as string | undefined;
-    if (oldest) {
+  pruneRevoked();
+  if (revokedTokens.has(token)) {
+    revokedTokens.delete(token);
+  } else {
+    while (revokedTokens.size >= REVOKED_MAX_ENTRIES) {
+      const oldest = revokedTokens.keys().next().value;
+      if (oldest === undefined) {
+        break;
+      }
       revokedTokens.delete(oldest);
     }
   }
   revokedTokens.set(token, Date.now() + ttl);
+}
+
+export function getRevokedTokensCacheSize(): number {
+  pruneRevoked();
+  return revokedTokens.size;
 }
 
 export function isMaiSessionRevoked(token: string): boolean {
@@ -130,13 +206,32 @@ function readCachedEntry(token: string) {
   return cached;
 }
 
-function cacheUser(token: string, user: MaiUser | null, expiresAt: number) {
+function cacheUser(
+  token: string,
+  user: MaiUser | null,
+  expiresAt: number,
+  meta?: {
+    iat?: number;
+    jti?: string;
+    tokenExp?: number;
+    tokenVersion?: number;
+    userId?: string;
+  }
+) {
   if (userCache.size >= CACHE_MAX_ENTRIES) {
     const oldest = userCache.keys().next().value as string;
     userCache.delete(oldest);
     remoteFallbackNotices.delete(oldest);
   }
-  userCache.set(token, { expiresAt, user });
+  userCache.set(token, {
+    expiresAt,
+    iat: meta?.iat,
+    jti: meta?.jti,
+    tokenExp: meta?.tokenExp,
+    tokenVersion: meta?.tokenVersion,
+    user,
+    userId: meta?.userId,
+  });
 }
 
 // Diagnostic « repli distant » : une seule ligne par jeton, et uniquement
@@ -171,13 +266,12 @@ let _jwtSecret: Uint8Array | null | undefined;
 
 function getJwtSecret(): Uint8Array | null {
   if (_jwtSecret === undefined) {
-    const secret = process.env.MAI_JWT_SECRET || process.env.JWT_SECRET || "";
-    _jwtSecret = secret ? new TextEncoder().encode(secret) : null;
+    _jwtSecret = readMaiJwtSecret();
     if (!_jwtSecret && process.env.NODE_ENV === "production") {
       // Signal fort : sans clé locale, la vérification est déléguée à l'API
       // distante (ligne suivante du flux d'authentification).
       console.warn(
-        "[auth] MAI_JWT_SECRET absent : vérification des sessions déléguée à l'API distante."
+        "[auth] MAI_JWT_SECRET absent ou trop court : vérification des sessions déléguée à l'API distante."
       );
     }
   }
@@ -186,7 +280,7 @@ function getJwtSecret(): Uint8Array | null {
 
 // Vérifie la signature HS256 du JWT — un payload décodé sans vérification
 // serait forgeable par n'importe quel client (élévation de tier, IDOR).
-async function verifyJwtPayload(token: string): Promise<any | null> {
+export async function verifyJwtPayload(token: string): Promise<any | null> {
   const secret = getJwtSecret();
   if (!secret) {
     return null;
@@ -194,18 +288,42 @@ async function verifyJwtPayload(token: string): Promise<any | null> {
   try {
     const { payload } = await jwtVerify(token, secret, {
       algorithms: ["HS256"],
-      // Contrôles appliqués dès qu'ils sont configurés (aucun défaut imposé
-      // pour ne pas casser des jetons émis par un autre service) :
-      ...(process.env.MAI_JWT_ISSUER
-        ? { issuer: process.env.MAI_JWT_ISSUER }
-        : {}),
-      ...(process.env.MAI_JWT_AUDIENCE
-        ? { audience: process.env.MAI_JWT_AUDIENCE }
-        : {}),
-      // L'expiration est obligatoire : un jeton sans `exp` serait valable à
-      // vie, ce qui rend toute révocation impossible.
-      requiredClaims: ["exp"],
+      audience: [...MAI_SESSION_AUDIENCES],
+      issuer: MAI_SESSION_ISSUER,
+      // Un jeton d'un autre usage (SSE `sse_stream`, Vibe local, PIN) est signé
+      // avec le MÊME secret : le `typ` et les claims de session sont le seul
+      // discriminant. `jti` permet la révocation d'une session, `ver` la
+      // révocation du compte entier.
+      requiredClaims: [...MAI_SESSION_REQUIRED_CLAIMS],
     });
+    // Contrôle redondant mais explicite : le chemin décide de l'accès.
+    if (
+      payload.iss !== MAI_SESSION_ISSUER ||
+      payload.typ !== MAI_SESSION_TOKEN_TYPE
+    ) {
+      return null;
+    }
+    // Borne de durée de vie INCONDITIONNELLE : un jeton de 30 j signé par un
+    // autre émetteur est refusé même si sa signature correspond. La révocation
+    // globale et la version de session n'ont de sens que si aucun jeton ne vit
+    // plus de 7 j.
+    if (
+      typeof payload.iat !== "number" ||
+      typeof payload.exp !== "number" ||
+      payload.exp - payload.iat > SESSION_TOKEN_MAX_LIFETIME_SECONDS + 60
+    ) {
+      return null;
+    }
+    // Un claim `ver` présent mais non numérique/entier/négatif est rejeté
+    // immédiatement (fail-closed) afin d'éviter tout contournement de révocation.
+    if (
+      payload.ver !== undefined &&
+      (typeof payload.ver !== "number" ||
+        !Number.isInteger(payload.ver) ||
+        payload.ver < 0)
+    ) {
+      return null;
+    }
     return payload;
   } catch {
     return null;
@@ -215,20 +333,23 @@ async function verifyJwtPayload(token: string): Promise<any | null> {
 async function checkRevokedInRedis(
   token: string,
   payload?: Record<string, unknown> | null
-): Promise<boolean> {
+): Promise<RedisRevocationStatus> {
   if (!process.env.REDIS_URL?.trim()) {
-    return false;
+    return "active";
   }
   try {
-    const { isTokenRevokedInRedis } = await import("./session-revocation");
+    const { checkTokenRevocationInRedis } = await import(
+      "./session-revocation"
+    );
     const rawUserId = payload?.sub || payload?.id || payload?.email;
-    return await isTokenRevokedInRedis(token, {
+    return await checkTokenRevocationInRedis(token, {
       issuedAtSeconds:
         typeof payload?.iat === "number" ? payload.iat : undefined,
+      jti: typeof payload?.jti === "string" ? payload.jti : undefined,
       userId: rawUserId ? String(rawUserId) : undefined,
     });
   } catch {
-    return false;
+    return "unavailable";
   }
 }
 
@@ -246,14 +367,16 @@ async function revokeSessionInRedis(token: string): Promise<void> {
 
 export async function removeMaiSessionToken() {
   const cookieStore = await cookies();
-  const token = cookieStore.get(MAI_SESSION_COOKIE)?.value;
+  const token = readMaiSessionCookie(cookieStore);
   if (token) {
     userCache.delete(token);
     remoteFallbackNotices.delete(token);
     markMaiSessionRevoked(token);
     await revokeSessionInRedis(token);
   }
-  cookieStore.delete(MAI_SESSION_COOKIE);
+  for (const name of MAI_SESSION_COOKIE_NAMES) {
+    cookieStore.delete(name);
+  }
 }
 
 // Invalidation ciblée du cache utilisateur après une mutation de profil
@@ -261,6 +384,30 @@ export async function removeMaiSessionToken() {
 // mémoire est jetée pour que la prochaine requête relise l'amont.
 export function invalidateMaiUserCache(token: string): void {
   userCache.delete(token);
+}
+
+/**
+ * Invalide TOUTES les sessions d'un compte dans cette instance et publie la
+ * révocation pour les autres (Redis). À appeler dès qu'un blocage, un
+ * changement de mot de passe, une déconnexion globale ou une suppression doit
+ * prendre effet sans attendre l'expiration du JWT.
+ */
+export async function invalidateMaiUserSessions(
+  userId: string,
+  options?: { keepToken?: string | null }
+): Promise<void> {
+  if (!userId) return;
+  invalidateAccountState(userId);
+
+  for (const [token, entry] of userCache) {
+    if (entry.userId === userId) {
+      userCache.delete(token);
+      if (token !== options?.keepToken) {
+        markMaiSessionRevoked(token);
+      }
+    }
+  }
+  await revokeUserSessionsInRedis(userId);
 }
 
 // Retire le cookie de session UNIQUEMENT s'il porte encore le jeton refusé.
@@ -271,8 +418,10 @@ export function invalidateMaiUserCache(token: string): void {
 async function clearSessionCookieIfMatches(token: string): Promise<void> {
   try {
     const cookieStore = await cookies();
-    if (cookieStore.get(MAI_SESSION_COOKIE)?.value === token) {
-      cookieStore.delete(MAI_SESSION_COOKIE);
+    for (const name of MAI_SESSION_COOKIE_NAMES) {
+      if (cookieStore.get(name)?.value === token) {
+        cookieStore.delete(name);
+      }
     }
   } catch {
     // Contexte en lecture seule (RSC), test ou CLI : rien à effacer ici.
@@ -291,6 +440,14 @@ function userFromVerifiedPayload(payload: any): MaiUser | null {
   if (!payload.exp || payload.exp * 1000 <= Date.now()) {
     return null;
   }
+  if (
+    payload.ver !== undefined &&
+    (typeof payload.ver !== "number" ||
+      !Number.isInteger(payload.ver) ||
+      payload.ver < 0)
+  ) {
+    return null;
+  }
   return {
     avatarUrl: payload.avatarUrl || null,
     email: payload.email || "",
@@ -304,6 +461,7 @@ function userFromVerifiedPayload(payload: any): MaiUser | null {
     resetAt: payload.resetAt,
     tier: payload.tier || "Free",
     tokensUsed: Number(payload.tokensUsed || 0),
+    tokenVersion: payload.ver ?? 0,
     username: payload.username || payload.name || "Utilisateur",
     weekStart: payload.weekStart,
   };
@@ -335,10 +493,30 @@ async function resolveUserFromDb(
   }
 
   try {
-    const { dbReady, getRawClient } = await import("@/lib/db/queries");
-    await dbReady();
-    const sql = getRawClient();
-    if (!sql) return null;
+    const queriesMod = (await import("@/lib/db/queries")) as unknown as {
+      dbReady: () => Promise<unknown>;
+      getHttpSql?: () => unknown;
+      getRawClient: () => unknown;
+    };
+    const hasDbUrl = Boolean(
+      process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+    );
+    let rawSql: unknown;
+    if (
+      hasDbUrl &&
+      Object.hasOwn(queriesMod, "getHttpSql") &&
+      typeof queriesMod.getHttpSql === "function"
+    ) {
+      rawSql = queriesMod.getHttpSql();
+    } else {
+      await queriesMod.dbReady();
+      rawSql = queriesMod.getRawClient();
+    }
+    if (!rawSql) return null;
+    const sql = rawSql as <T = Record<string, unknown>>(
+      strings: TemplateStringsArray,
+      ...values: unknown[]
+    ) => Promise<T[]>;
 
     const userId =
       verifiedPayload?.sub || verifiedPayload?.id || verifiedPayload?.email;
@@ -360,6 +538,24 @@ async function resolveUserFromDb(
     const weekStartStr = monday.toISOString().split("T")[0];
     const nextMonday = new Date(monday.getTime() + 7 * 24 * 60 * 60 * 1000);
 
+    // La liste noire ne contient plus de JWT en clair pour les nouvelles
+    // entrées : elle porte l'empreinte SHA-256 du jeton, ou son `jti`. Les
+    // jetons antérieurs restent couverts par la forme brute.
+    const jtiValue =
+      typeof verifiedPayload?.jti === "string" && verifiedPayload.jti
+        ? verifiedPayload.jti
+        : "";
+    const tokenHash = hashSessionToken(token);
+    const revocationLabels = {
+      jti: `jti:${jtiValue}`,
+      token: `sha256:${tokenHash}`,
+    };
+    // La tolérance e-mail / pseudonyme est une décision d'exploitation. Sans
+    // elle, SEUL l'ID canonique résout le porteur : une adresse libérée puis
+    // réattribuée ne peut plus détourner le jeton de l'ancien titulaire.
+    const legacy = legacyIdentityMatchEnabled();
+    const exactId = String(userId);
+
     /**
      * UNE requête, trois lectures : révocation, compte, consommation.
      *
@@ -373,21 +569,27 @@ async function resolveUserFromDb(
      * `numeric_id` ne caste que les identifiants numériques : un uuid ou un
      * e-mail ne doit pas faire échouer l'expression.
      */
-    const rows = await sql<
-      {
-        avatar_url: string | null;
-        email: string | null;
-        id: string | null;
-        is_blocked: boolean | null;
-        phone: string | null;
-        revoked: boolean;
-        tier: string | null;
-        tokens_used: number | string;
-        username: string | null;
-      }[]
-    >`
+    const rows = await sql<{
+      avatar_url: string | null;
+      email: string | null;
+      id: string | null;
+      is_blocked: boolean | null;
+      phone: string | null;
+      revoked: boolean;
+      tier: string | null;
+      token_version: number | string | null;
+      tokens_used: number | string;
+      username: string | null;
+    }>`
       WITH revoked AS (
-        SELECT 1 AS hit FROM token_blacklist WHERE token = ${token} LIMIT 1
+        SELECT 1 AS hit FROM token_blacklist
+        WHERE token IN (${revocationLabels.token}, ${revocationLabels.jti})
+           OR (
+             token NOT LIKE 'sha256:%'
+             AND token NOT LIKE 'jti:%'
+             AND encode(sha256(convert_to(token, 'UTF8')), 'hex') = ${tokenHash}
+           )
+        LIMIT 1
       ), candidate AS (
         SELECT
           id::text AS id,
@@ -397,22 +599,28 @@ async function resolveUserFromDb(
           phone,
           avatar_url,
           is_blocked,
+          COALESCE(token_version, 0) AS token_version,
           CASE WHEN id::text ~ '^[0-9]+$' THEN id::text::bigint END AS numeric_id
         FROM users
         WHERE LOWER(COALESCE(username, '')) NOT IN ('mai', 'bot')
           AND LOWER(COALESCE(email, '')) <> 'mai@vibe.ai'
           AND (
-            (${payloadEmail} <> '' AND email IS NOT NULL AND LOWER(email) = ${payloadEmail})
-            OR (${payloadUsername} <> '' AND username IS NOT NULL AND LOWER(username) = ${payloadUsername})
-            OR id::text = ${String(userId)}::text
-            OR (email IS NOT NULL AND LOWER(email) = LOWER(${String(userId)}))
-            OR (username IS NOT NULL AND LOWER(username) = LOWER(${String(userId)}))
+            id::text = ${exactId}::text
+            OR (
+              ${legacy}::boolean
+              AND (
+                (${payloadEmail} <> '' AND email IS NOT NULL AND LOWER(email) = ${payloadEmail})
+                OR (${payloadUsername} <> '' AND username IS NOT NULL AND LOWER(username) = ${payloadUsername})
+                OR (email IS NOT NULL AND LOWER(email) = LOWER(${exactId}))
+                OR (username IS NOT NULL AND LOWER(username) = LOWER(${exactId}))
+              )
+            )
           )
         ORDER BY
-          (${payloadEmail} <> '' AND email IS NOT NULL AND LOWER(email) = ${payloadEmail}) DESC,
-          (email IS NOT NULL AND LOWER(email) = LOWER(${String(userId)})) DESC,
-          (${payloadUsername} <> '' AND username IS NOT NULL AND LOWER(username) = ${payloadUsername}) DESC,
-          (id::text = ${String(userId)}::text) DESC
+          (id::text = ${exactId}::text) DESC,
+          (${legacy}::boolean AND ${payloadEmail} <> '' AND email IS NOT NULL AND LOWER(email) = ${payloadEmail}) DESC,
+          (${legacy}::boolean AND ${payloadUsername} <> '' AND username IS NOT NULL AND LOWER(username) = ${payloadUsername}) DESC,
+          id
         LIMIT 1
       )
       SELECT
@@ -424,6 +632,7 @@ async function resolveUserFromDb(
         candidate.phone,
         candidate.avatar_url,
         candidate.is_blocked,
+        candidate.token_version,
         COALESCE((
           SELECT wu.tokens_used
           FROM weekly_usage wu
@@ -440,11 +649,37 @@ async function resolveUserFromDb(
       return { status: "refused" };
     }
     if (!row.id) {
-      // Non trouvé dans la base locale Neon : déléguer à l'API distante / repli
-      return null;
+      // La base a répondu et ne connaît aucun porteur pour ce jeton : le compte
+      // a été supprimé. Un `sub` orphelin ne doit plus ouvrir `/cloud/upload`,
+      // `/request-delete-account` ni le temps réel pendant 7 jours — c'est un
+      // refus définitif, pas une délégation à l'API distante.
+      return { status: "refused" };
     }
     if (row.is_blocked === true) {
       return { status: "refused" };
+    }
+
+    // Version de session : un jeton émis avant un changement de mot de passe,
+    // un blocage ou une déconnexion globale porte une version périmée.
+    // Un claim `ver` présent mais non numérique/entier/négatif est refusé
+    // explicitement (fail-closed) au lieu d'être ignoré via `Number.isFinite`.
+    const rawVer = (verifiedPayload as { ver?: unknown } | null)?.ver;
+    if (
+      rawVer !== undefined &&
+      (typeof rawVer !== "number" || !Number.isInteger(rawVer) || rawVer < 0)
+    ) {
+      return { status: "refused" };
+    }
+    const payloadVersion = rawVer ?? 0;
+    if (payloadVersion !== Number(row.token_version || 0)) {
+      return { status: "refused" };
+    }
+
+    if (typeof syncAccountState === "function") {
+      await syncAccountState(row.id, {
+        blocked: false,
+        tokenVersion: Number(row.token_version || 0),
+      });
     }
 
     const tier = row.tier || "Free";
@@ -555,26 +790,56 @@ async function resolveUserFromApi(
   return resolutionPromise;
 }
 
+// Refus définitif d'un jeton : mémorisé (négatif court) et propagé au cookie
+// quand le contexte le permet.
+async function refuseToken(
+  token: string,
+  payload?: { exp?: number } | null
+): Promise<MaiSessionResolution> {
+  const ttlMs =
+    payload?.exp && Number.isFinite(payload.exp)
+      ? payload.exp * 1000 - Date.now()
+      : REVOKED_MAX_TTL_MS;
+  markMaiSessionRevoked(token, ttlMs);
+  cacheUser(token, null, Date.now() + CACHE_DENIED_TTL_MS);
+  await clearSessionCookieIfMatches(token);
+  return { status: "refused" };
+}
+
 /**
  * Résolution complète d'une session mAI, avec la distinction
  * refus définitif / indisponibilité.
  *
- * Optimisation CU Neon :
- * - Par défaut (lectures ordinaires), un jeton HS256 vérifié localement et non
- *   révoqué (mémoire + Redis) est accepté sans réveiller Neon ni `/usage`.
- * - En mode strict (`strict: true`, utilisé pour les mutations sensibles), la
- *   base Neon / API émettrice est toujours consultée pour trancher `token_blacklist`
- *   et `is_blocked`.
+ * Optimisation CU Neon (I-01) :
+ * - Par défaut (`getMaiUser()`, lectures ordinaires), un jeton HS256 vérifié
+ *   localement est validé via Redis (`auth:revoked:*` + `auth:account-state:*`,
+ *   cache mémoire local ≤ 60 s) **sans interroger Neon** tant que Redis répond.
+ * - Neon n'est interrogé (via `getHttpSql()` serverless) que sur miss Redis,
+ *   en repli si Redis est indisponible, ou en mode strict (`getMaiUserStrict` /
+ *   `requireSensitiveUser` avec `strict: true`) pour trancher `token_blacklist`,
+ *   `is_blocked` et `token_version`.
  */
 export async function resolveMaiSession(
   tokenInput?: string | null,
   options?: { strict?: boolean }
 ): Promise<MaiSessionResolution> {
   const token = tokenInput || (await getMaiSessionToken());
-  if (isDevPreviewEnabled() && (!token || isDevPreviewToken(token))) {
+  // Le mode aperçu est confiné à la boucle locale ICI AUSSI : `proxy.ts` n'est
+  // pas le seul point d'entrée (routes, Server Actions, appels directs).
+  if (
+    (await isDevPreviewRequestAllowed()) &&
+    (!token || isDevPreviewToken(token))
+  ) {
     return { status: "ok", user: getDevPreviewUser() };
   }
   if (!token) {
+    return { status: "refused" };
+  }
+  // Le jeton d'aperçu n'a de valeur que sur la boucle locale. Hors de cet hôte,
+  // il ne doit jamais être délégué à l'API émettrice : celle-ci le refuserait
+  // (ou serait injoignable), et l'utilisateur verrait « indisponible » au lieu
+  // du refus explicite.
+  if (isDevPreviewToken(token)) {
     return { status: "refused" };
   }
 
@@ -589,32 +854,127 @@ export async function resolveMaiSession(
   if (!strict) {
     const cached = readCachedEntry(token);
     if (cached) {
-      return cached.user
-        ? { status: "ok", user: cached.user }
-        : { status: "refused" };
+      if (!cached.user) {
+        return { status: "refused" };
+      }
+      // F-11 : Redis est interrogé AVANT le cache positif (60 s), afin qu'une
+      // révocation publiée sur une autre instance rejette le jeton sans délai.
+      const cachedRedisStatus = await checkRevokedInRedis(token, {
+        email: cached.user.email,
+        iat: cached.iat,
+        id: cached.userId || cached.user.id,
+        jti: cached.jti,
+        sub: cached.userId || cached.user.id,
+      });
+      if (cachedRedisStatus === "revoked") {
+        userCache.delete(token);
+        return refuseToken(
+          token,
+          cached.tokenExp ? { exp: cached.tokenExp } : null
+        );
+      }
+      if (cachedRedisStatus === "unavailable") {
+        // Fail-closed : Redis configuré mais muet. On consulte Neon
+        // (`token_blacklist` + `users`), sans jamais valider sur le cache local.
+        const dbFallback = await resolveUserFromDb(token, {
+          email: cached.user.email,
+          id: cached.userId || cached.user.id,
+          jti: cached.jti,
+          sub: cached.userId || cached.user.id,
+          username: cached.user.username,
+          ver: cached.tokenVersion,
+        });
+        if (dbFallback?.status === "refused") {
+          userCache.delete(token);
+          return refuseToken(
+            token,
+            cached.tokenExp ? { exp: cached.tokenExp } : null
+          );
+        }
+        if (dbFallback?.status === "ok") {
+          return dbFallback;
+        }
+        userCache.delete(token);
+        return { status: "unreachable" };
+      }
+      // Le cache n'est jamais une autorisation : `is_blocked` et
+      // `token_version` sont revérifiés via Redis `auth:account-state:*`
+      // (cache mémoire local ≤ 60 s, sans requête Neon sur lectures ordinaires).
+      // Un compte banni reçoit donc un refus dans la fenêtre du TTL ou
+      // immédiatement via `auth:revoked-user:*`.
+      const verdict = await evaluateSessionAuthority({
+        tokenVersion: cached.tokenVersion,
+        userId: cached.userId || cached.user.id || cached.user.email,
+      });
+      if (verdict === "refused") {
+        return refuseToken(
+          token,
+          cached.tokenExp ? { exp: cached.tokenExp } : null
+        );
+      }
+      if (verdict === "unavailable") {
+        // Fail-closed : une autorité muette n'est pas une autorisation. Le
+        // refus reste INCONCLUSIF (`unreachable`) : marquer le jeton révoqué
+        // transformerait une panne de base en déconnexion de 7 jours.
+        return { status: "unreachable" };
+      }
+      return { status: "ok", user: cached.user };
     }
   }
 
   const hasSecret = getJwtSecret() !== null;
   const payload = hasSecret ? await verifyJwtPayload(token) : null;
+  // S-06 : si MAI_JWT_SECRET est configuré et que la signature/structure HS256
+  // est invalide, refus local IMMÉDIAT sans appel sortant vers MAI_API_URL et
+  // sans mémorisation en `revokedTokens` (empêche le remplissage RAM + DoS).
+  if (hasSecret && !payload) {
+    return { status: "refused" };
+  }
   const localUser = payload ? userFromVerifiedPayload(payload) : null;
 
   // Vérification Redis distribuée avant toute décision optimiste ou distante.
-  if (await checkRevokedInRedis(token, payload)) {
-    const ttlMs =
-      payload?.exp && Number.isFinite(payload.exp)
-        ? payload.exp * 1000 - Date.now()
-        : REVOKED_MAX_TTL_MS;
-    markMaiSessionRevoked(token, ttlMs);
-    cacheUser(token, null, Date.now() + CACHE_DENIED_TTL_MS);
-    await clearSessionCookieIfMatches(token);
-    return { status: "refused" };
+  const redisRevocation = await checkRevokedInRedis(token, payload);
+  if (redisRevocation === "revoked") {
+    return refuseToken(token, payload);
+  }
+  if (redisRevocation === "unavailable") {
+    // Redis configuré mais en panne : on consulte Neon (`token_blacklist`)
+    // sans jamais utiliser le fast-path HS256 ni le repli `localUser`.
+    const dbFallback = await resolveUserFromDb(token, payload);
+    if (dbFallback?.status === "refused") {
+      return refuseToken(token, payload);
+    }
+    if (dbFallback?.status === "ok") {
+      return dbFallback;
+    }
+    return { status: "unreachable" };
   }
 
-  // Fast-path sans Neon pour les lectures ordinaires dès lors que la signature
-  // HS256 et l'expiration du jeton sont valides localement.
+  // Fast-path pour les lectures ordinaires dès lors que la signature HS256 et
+  // l'expiration du jeton sont valides localement. Le forfait du payload n'est
+  // JAMAIS une autorisation : `requirePaidPlan` relit `users.tier` par
+  // `getPersistedTier`, et la version de session est comparée à la base.
   if (!strict && localUser) {
-    cacheUser(token, localUser, Date.now() + CACHE_TTL_MS);
+    const verdict = await evaluateSessionAuthority({
+      tokenVersion: localUser.tokenVersion,
+      userId: localUser.id || localUser.email,
+    });
+    if (verdict === "refused") {
+      return refuseToken(token, payload);
+    }
+    if (verdict === "unavailable") {
+      // Un compte banni gardait l'accès pendant toute une panne Neon. On ne
+      // répond ni « ok » ni « révoqué » : inconclusif, l'appelant affiche une
+      // indisponibilité et réessaie.
+      return { status: "unreachable" };
+    }
+    cacheUser(token, localUser, Date.now() + CACHE_TTL_MS, {
+      iat: typeof payload?.iat === "number" ? payload.iat : undefined,
+      jti: typeof payload?.jti === "string" ? payload.jti : undefined,
+      tokenExp: typeof payload?.exp === "number" ? payload.exp : undefined,
+      tokenVersion: localUser.tokenVersion,
+      userId: localUser.id || localUser.email,
+    });
     return { status: "ok", user: localUser };
   }
 
@@ -626,28 +986,20 @@ export async function resolveMaiSession(
 
   const resolution = await resolveUserFromApi(token, payload);
   if (resolution.status === "ok") {
-    cacheUser(token, resolution.user, Date.now() + CACHE_TTL_MS);
+    cacheUser(token, resolution.user, Date.now() + CACHE_TTL_MS, {
+      iat: typeof payload?.iat === "number" ? payload.iat : undefined,
+      jti: typeof payload?.jti === "string" ? payload.jti : undefined,
+      tokenExp: typeof payload?.exp === "number" ? payload.exp : undefined,
+      tokenVersion: localUser?.tokenVersion,
+      userId: resolution.user.id || resolution.user.email,
+    });
     return resolution;
   }
   if (resolution.status === "refused") {
     // Un refus explicite est définitif pour CE jeton. Sans payload vérifiable,
     // on applique la borne maximale (7 jours) : une panne ultérieure ne doit
     // pas réhabiliter un jeton que l'autorité a refusé.
-    const ttlMs =
-      payload?.exp && Number.isFinite(payload.exp)
-        ? payload.exp * 1000 - Date.now()
-        : REVOKED_MAX_TTL_MS;
-    markMaiSessionRevoked(token, ttlMs);
-    cacheUser(token, null, Date.now() + CACHE_DENIED_TTL_MS);
-    await clearSessionCookieIfMatches(token);
-    return { status: "refused" };
-  }
-
-  // API injoignable : repli local uniquement sur signature vérifiée en mode non strict.
-  if (!strict && localUser) {
-    noteRemoteValidation(token, "unreachable");
-    cacheUser(token, localUser, Date.now() + CACHE_LOCAL_FALLBACK_TTL_MS);
-    return { status: "ok", user: localUser };
+    return refuseToken(token, payload);
   }
 
   return { status: "unreachable" };

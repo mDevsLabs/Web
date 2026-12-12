@@ -20,6 +20,10 @@ HTTPS GET vers les domaines fixes déclarés dans `lib/plugins/shared/public-api
 | GitLab public | `gitlab.com` | Aucune clé ni jeton; seuls les projets dont la visibilité est `public` sont lus. |
 | Eurostat | `ec.europa.eu` | Aucune clé; les sorties JSON-stat sont filtrées et bornées. |
 | OpenAlex | `api.openalex.org` | Aucune clé; `PUBLIC_API_CONTACT_EMAIL` facultatif pour le pool poli. |
+| arXiv | `export.arxiv.org` | Aucune clé; l'étiquette arXiv demande environ 3 secondes entre deux requêtes, d'où un seul appel par recherche et le cache partagé. |
+| Hugging Face | `huggingface.co` | Aucune clé; seuls les modèles et jeux de données publics sont lus. |
+| Semantic Scholar | `api.semanticscholar.org` | Aucune clé; le quota anonyme est partagé et limité, d'où un cache de 5 minutes. |
+| Stack Exchange | `api.stackexchange.com` | Aucune clé; quota anonyme journalier, sites limités à une liste blanche technique. |
 
 `PUBLIC_API_CONTACT_EMAIL` est une coordonnée non secrète, par exemple
 `support@example.com`; elle ne doit pas contenir de clé. Aucun secret n'est
@@ -29,3 +33,10 @@ des données ouvertes et ne reçoit jamais de jeton de compte.
 Les outils bornent leurs entrées, la pagination et les réponses, appliquent un
 délai réseau commun et refusent les redirections. Les réponses incluent des
 références vers leur source.
+
+Les lectures publiques passent par un cache mémoire de 5 minutes (200 entrées
+maximum, clé URL + en-têtes). Il absorbe les répétitions d'une conversation et
+protège les quotas anonymes ; il ne s'applique jamais aux connecteurs
+autorisés par utilisateur, qui passent par `authorized-api.ts`. Les outils de
+recherche exposent `hasMore` et `nextPage` (ou `nextStart`/`nextOffset`) quand
+la source annonce un total.

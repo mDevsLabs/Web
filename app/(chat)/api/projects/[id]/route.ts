@@ -12,6 +12,7 @@ import {
   getProjectAccess,
   hasProjectManageAccess,
 } from "@/lib/projects/access";
+import { sanitizePublicOwnerId } from "@/lib/projects/owner-display";
 
 // customInstructions est borné par le forfait de l'utilisateur : le schéma
 // est construit après résolution de la session (voir PATCH).
@@ -61,7 +62,7 @@ export async function GET(
     members: members.map((m) => ({
       joinedAt: m.joinedAt,
       role: m.role,
-      userId: m.userId,
+      userId: sanitizePublicOwnerId(m.userId),
     })),
     project: {
       ...access.project,

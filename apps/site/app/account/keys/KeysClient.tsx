@@ -11,7 +11,7 @@ import { useAuth } from '@/components/auth-provider';
 import { formatDisplayDateTime } from '@/lib/date-format';
 
 export default function KeysClient() {
-  const { token, isAuthenticated, loading: authLoading } = useAuth();
+  const { isAuthenticated, loading: authLoading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -48,14 +48,13 @@ export default function KeysClient() {
   const [revoking, setRevoking] = useState(false);
 
   const fetchKeys = useCallback(async () => {
-    if (!token) return;
+    // La session est le cookie httpOnly : rien à joindre à la requête.
+    if (!isAuthenticated) return;
     setLoading(true);
     try {
       const res = await fetch('/api/dev-keys', {
         cache: 'no-store',
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        credentials: 'same-origin',
       });
       const data = await res.json();
       if (data.success && data.keys) {
@@ -67,11 +66,11 @@ export default function KeysClient() {
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, [isAuthenticated]);
 
   useEffect(() => {
     void fetchKeys();
-  }, [token, fetchKeys]);
+  }, [isAuthenticated, fetchKeys]);
 
   // Deep-link onboarding : auto-ouvrir la création après tuto (sans useSearchParams pour éviter Suspense)
   useEffect(() => {
@@ -93,9 +92,9 @@ export default function KeysClient() {
     try {
       const res = await fetch('/api/dev-keys', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ name: newKeyName.trim(), maxLimit: newKeyLimit }),
       });
@@ -127,9 +126,9 @@ export default function KeysClient() {
     try {
       const res = await fetch(`/api/dev-keys/${encodeURIComponent(keyToEdit.keyRef)}`, {
         method: 'PUT',
+        credentials: 'same-origin',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ 
           maxLimit: editLimit,
@@ -172,10 +171,8 @@ export default function KeysClient() {
     setRevoking(true);
     try {
       const res = await fetch(`/api/dev-keys/${encodeURIComponent(targetId)}`, {
+        credentials: 'same-origin',
         method: 'DELETE',
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
       });
 
       const data = await res.json();

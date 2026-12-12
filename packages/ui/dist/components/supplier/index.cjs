@@ -27,17 +27,3 @@ __reExport(supplier_exports, require("./supplier-timeline.cjs"), module.exports)
 __reExport(supplier_exports, require("./supplier-stats.cjs"), module.exports);
 __reExport(supplier_exports, require("./supplier-empty-state.cjs"), module.exports);
 __reExport(supplier_exports, require("./supplier-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./supplier-overview.cjs"),
-  ...require("./supplier-card.cjs"),
-  ...require("./supplier-list.cjs"),
-  ...require("./supplier-table.cjs"),
-  ...require("./supplier-form.cjs"),
-  ...require("./supplier-filters.cjs"),
-  ...require("./supplier-timeline.cjs"),
-  ...require("./supplier-stats.cjs"),
-  ...require("./supplier-empty-state.cjs"),
-  ...require("./supplier-settings.cjs")
-});

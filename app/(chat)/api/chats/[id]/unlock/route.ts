@@ -2,10 +2,18 @@ import { z } from "zod";
 import { chatOwnerMatches } from "@/lib/agent/channel";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
-import { verifyChatPin } from "@/lib/chat/pin-hash";
+import {
+  hashChatPin,
+  isLegacyChatPinHash,
+  verifyChatPin,
+} from "@/lib/chat/pin-hash";
 import { setChatUnlockCookie } from "@/lib/chat/unlock-cookie";
 import { isChatUnlockConfigured } from "@/lib/chat/unlock-token";
-import { getChatById, getChatSecurity } from "@/lib/db/queries";
+import {
+  getChatById,
+  getChatSecurity,
+  refreshChatPinHash,
+} from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
 import { getProjectAccess } from "@/lib/projects/access";
 import { checkChatPinAttempt, resetChatPinAttempt } from "@/lib/ratelimit";
@@ -93,16 +101,29 @@ export async function POST(
       });
     }
 
-    if (!verifyChatPin(parsed.data.pin, security.pinHash)) {
+    if (!(await verifyChatPin(parsed.data.pin, security.pinHash))) {
       return errorResponse("access_denied", {
         message: "Code PIN incorrect.",
       });
     }
     await resetChatPinAttempt({ chatId: id, userId });
 
+    // Migration douce : un hash hérité (SHA-256 nu) encore valide est ré-encodé
+    // en scrypt salé, sans invalider le cookie qu'on vient d'émettre
+    // (`refreshChatPinHash` ne touche pas `pinVersion`). Best-effort : un
+    // échec d'écriture ne doit pas refuser un PIN correct.
+    if (isLegacyChatPinHash(security.pinHash)) {
+      await refreshChatPinHash({
+        chatId: id,
+        pinHash: await hashChatPin(parsed.data.pin),
+      }).catch((error) => {
+        console.error("Ré-encodage du PIN impossible :", error);
+      });
+    }
+
     const cookieSet = await setChatUnlockCookie({
       chatId: id,
-      pinUpdatedAt: security.pinUpdatedAt.getTime(),
+      pinVersion: security.pinVersion,
       userId,
     });
     if (!cookieSet) {

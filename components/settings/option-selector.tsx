@@ -34,6 +34,7 @@ type OptionSelectorProps = {
   disabled?: boolean;
   /** Regroupe les options par ce champ (les groupes sont titrés). */
   groupBy?: (item: OptionSelectorItem) => string;
+  id?: string;
   items: OptionSelectorItem[];
   onChange: (id: string) => void;
   /** Libellé affiché quand aucune option n'est sélectionnable. */
@@ -54,6 +55,7 @@ function PureOptionSelector({
   allowEmpty,
   disabled,
   groupBy,
+  id,
 }: OptionSelectorProps) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -117,9 +119,10 @@ function PureOptionSelector({
     <ModelSelector modal onOpenChange={handleOpenChange} open={open}>
       <ModelSelectorTrigger asChild>
         <button
-          className="flex h-10 w-full items-center justify-between gap-2 rounded-xl border border-border/60 bg-muted/30 px-3 text-sm font-normal text-foreground transition hover:bg-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-10 w-full items-center justify-between gap-2 rounded-xl border border-border/60 bg-muted/30 px-3 text-sm font-normal text-foreground transition hover:bg-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/20 focus-visible:ring-2 focus-visible:ring-ring cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
           data-testid="option-selector"
           disabled={disabled}
+          id={id}
           type="button"
         >
           <span className="flex min-w-0 items-center gap-2">

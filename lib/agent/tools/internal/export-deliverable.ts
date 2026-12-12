@@ -3,6 +3,8 @@ import { requireAgentToolMetadata } from "@/lib/agent/tools/catalog";
 import { defineTool } from "@/lib/agent/tools/define-tool";
 import { toolFailure, toolSuccess } from "@/lib/agent/types";
 import { saveDocument } from "@/lib/db/queries";
+// Neutralisation centralisée : tous les exports CSV passent par le même helper.
+import { csvCell } from "@/lib/export/formatters";
 import { generateUUID } from "@/lib/utils";
 
 const EXPORT_FORMATS = ["csv", "markdown", "html"] as const;
@@ -55,15 +57,6 @@ const exportDeliverableInputSchema = z
       });
     }
   });
-
-function csvCell(value: unknown): string {
-  const text =
-    value === null || value === undefined ? "" : String(value as string);
-  const safeText = /^[=+\-@]/.test(text) ? `'${text}` : text;
-  return /[",;\n\r]/.test(safeText)
-    ? `"${safeText.replace(/"/g, '""')}"`
-    : safeText;
-}
 
 function markdownCell(value: unknown): string {
   const text =

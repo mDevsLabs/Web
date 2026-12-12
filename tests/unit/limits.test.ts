@@ -8,10 +8,10 @@ import {
 import { tierRunLimit } from "@/lib/plans/tier-capabilities";
 
 describe("Limites de durée par forfait", () => {
-  it("applique 1 h à Plus, 3 h à Pro, aucune limite à Max", () => {
+  it("applique 1 h à Plus, 3 h à Pro, 12 h à Max", () => {
     expect(tierRunLimit("plus").limitMs).toBe(60 * 60 * 1000);
     expect(tierRunLimit("pro").limitMs).toBe(3 * 60 * 60 * 1000);
-    expect(tierRunLimit("max").limitMs).toBeNull();
+    expect(tierRunLimit("max").limitMs).toBe(12 * 60 * 60 * 1000);
     expect(tierRunLimit("free").limitMs).not.toBeNull();
   });
 
@@ -46,15 +46,26 @@ describe("Limites de durée par forfait", () => {
     expect(decision.remainingMs).toBe(30 * 60 * 1000);
   });
 
-  it("ne dépasse jamais pour Max (limite nulle)", () => {
-    const decision = evaluateDurationLimit({
+  it("ne dépasse pas sous 12 h pour Max, mais borne au-delà", () => {
+    const clock = { now: () => Number.MAX_SAFE_INTEGER };
+    const under = evaluateDurationLimit({
       checkpoint: emptyDurationCheckpoint(),
-      clock: { now: () => Number.MAX_SAFE_INTEGER },
+      clock,
       tier: "max",
     });
-    expect(decision.exceeded).toBe(false);
-    expect(decision.limitMs).toBeNull();
-    expect(decision.remainingMs).toBeNull();
+    expect(under.exceeded).toBe(false);
+    expect(under.limitMs).toBe(12 * 60 * 60 * 1000);
+    expect(under.remainingMs).toBe(12 * 60 * 60 * 1000);
+
+    const over = evaluateDurationLimit({
+      checkpoint: {
+        activeMs: 12 * 60 * 60 * 1000,
+        activeSince: null,
+      },
+      clock,
+      tier: "max",
+    });
+    expect(over.exceeded).toBe(true);
   });
 
   it("ne compte pas le temps d'inactivité entre deux tranches actives", () => {

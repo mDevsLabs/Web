@@ -31,12 +31,11 @@ const diffSchema = new Schema({
 
         switch (mark.attrs.type) {
           case DiffType.Inserted:
-            className =
-              "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 rounded-sm px-0.5 -mx-0.5";
+            className = "rounded-sm bg-success/15 px-0.5 -mx-0.5 text-success";
             break;
           case DiffType.Deleted:
             className =
-              "bg-red-500/15 line-through text-red-600 dark:text-red-400 rounded-sm px-0.5 -mx-0.5 opacity-70";
+              "rounded-sm bg-destructive/15 px-0.5 -mx-0.5 line-through text-destructive opacity-70";
             break;
           default:
             className = "";
@@ -79,6 +78,11 @@ type DiffEditorProps = {
 
 type ViewMode = "inline" | "split";
 
+export const DIFF_SANITIZE_CONFIG = {
+  FORBID_ATTR: ["onerror", "onload", "onclick", "onmouseover", "onfocus"],
+  FORBID_TAGS: ["style", "script", "iframe", "object", "embed", "form"],
+};
+
 export const DiffView = ({ oldContent, newContent }: DiffEditorProps) => {
   const [mode, setMode] = useState<ViewMode>("split");
   const inlineRef = useRef<HTMLDivElement>(null);
@@ -91,17 +95,11 @@ export const DiffView = ({ oldContent, newContent }: DiffEditorProps) => {
 
     const oldHtmlContent = DOMPurify.sanitize(
       renderToString(<MessageResponse>{oldContent}</MessageResponse>),
-      {
-        FORBID_ATTR: ["onerror", "onload", "onclick", "onmouseover", "onfocus"],
-        FORBID_TAGS: ["script", "iframe", "object", "embed", "form"],
-      }
+      DIFF_SANITIZE_CONFIG
     );
     const newHtmlContent = DOMPurify.sanitize(
       renderToString(<MessageResponse>{newContent}</MessageResponse>),
-      {
-        FORBID_ATTR: ["onerror", "onload", "onclick", "onmouseover", "onfocus"],
-        FORBID_TAGS: ["script", "iframe", "object", "embed", "form"],
-      }
+      DIFF_SANITIZE_CONFIG
     );
 
     const oldContainer = document.createElement("div");
@@ -229,8 +227,8 @@ export const DiffView = ({ oldContent, newContent }: DiffEditorProps) => {
         />
       ) : (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-lg border border-red-500/20 bg-background">
-            <div className="border-b border-border/40 bg-red-500/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-red-600 dark:text-red-400">
+          <div className="overflow-hidden rounded-lg border border-destructive/20 bg-background">
+            <div className="border-b border-border/40 bg-destructive/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-destructive">
               Ancienne version
             </div>
             <div
@@ -238,8 +236,8 @@ export const DiffView = ({ oldContent, newContent }: DiffEditorProps) => {
               ref={leftRef}
             />
           </div>
-          <div className="overflow-hidden rounded-lg border border-emerald-500/20 bg-background">
-            <div className="border-b border-border/40 bg-emerald-500/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          <div className="overflow-hidden rounded-lg border border-success/20 bg-background">
+            <div className="border-b border-border/40 bg-success/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-success">
               Nouvelle version
             </div>
             <div

@@ -12,6 +12,7 @@
 import "server-only";
 import { vibeSql } from "../db";
 import type { VibeIdentity } from "../identity";
+import { columnExists } from "../schema";
 import { isoDeep } from "../shape";
 
 export type VibeUnreadCounts = {
@@ -73,21 +74,40 @@ export async function readUnreadCounts(
     return null;
   }
 
+  const hasDeletedBefore = await columnExists("dm_conv_meta", "deleted_before");
   const piped = await sql.transaction([
     sql`
       SELECT COUNT(*)::int AS unread_notifications FROM notifications
       WHERE recipient_id = ${userId} AND NOT is_read
     `,
-    sql`
-      SELECT (
-        (SELECT COUNT(*) FROM direct_messages
-          WHERE recipient_id = ${userId} AND is_read = FALSE) +
-        (SELECT COUNT(*) FROM direct_messages m
-          JOIN dm_group_members gm ON gm.conversation_id = m.conversation_id AND gm.user_id = ${userId}
-          WHERE m.sender_id <> ${userId}
-            AND NOT COALESCE((m.read_by ? ${String(userId)}::text), FALSE))
-      )::int AS unread_messages
-    `,
+    hasDeletedBefore
+      ? sql`
+          SELECT (
+            (SELECT COUNT(*) FROM direct_messages m
+              WHERE m.recipient_id = ${userId} AND m.is_read = FALSE
+                AND NOT EXISTS (
+                  SELECT 1 FROM dm_conv_meta meta
+                  WHERE meta.user_id = ${userId}
+                    AND meta.partner_id = m.sender_id
+                    AND meta.deleted_before IS NOT NULL
+                    AND m.created_at <= meta.deleted_before
+                )) +
+            (SELECT COUNT(*) FROM direct_messages m
+              JOIN dm_group_members gm ON gm.conversation_id = m.conversation_id AND gm.user_id = ${userId}
+              WHERE m.sender_id <> ${userId}
+                AND NOT COALESCE((m.read_by ? ${String(userId)}::text), FALSE))
+          )::int AS unread_messages
+        `
+      : sql`
+          SELECT (
+            (SELECT COUNT(*) FROM direct_messages
+              WHERE recipient_id = ${userId} AND is_read = FALSE) +
+            (SELECT COUNT(*) FROM direct_messages m
+              JOIN dm_group_members gm ON gm.conversation_id = m.conversation_id AND gm.user_id = ${userId}
+              WHERE m.sender_id <> ${userId}
+                AND NOT COALESCE((m.read_by ? ${String(userId)}::text), FALSE))
+          )::int AS unread_messages
+        `,
   ]);
 
   const notifRow = piped[0][0];

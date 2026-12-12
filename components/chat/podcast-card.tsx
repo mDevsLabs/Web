@@ -141,7 +141,7 @@ export function PodcastCard({
       />
 
       {/* En-tête rétro */}
-      <div className="flex items-center gap-3 border-b border-border/40 bg-gradient-to-r from-amber-500/10 via-transparent to-rose-500/10 px-4 py-3">
+      <div className="flex items-center gap-3 border-b border-border/40 bg-gradient-to-r from-warning/10 via-transparent to-info/10 px-4 py-3">
         <div
           className={cn(
             "flex size-9 items-center justify-center rounded-full bg-foreground text-background",
@@ -171,7 +171,7 @@ export function PodcastCard({
               className={cn(
                 "w-1 rounded-full transition-all duration-300",
                 isPlaying
-                  ? "animate-pulse bg-gradient-to-t from-amber-500 to-rose-500"
+                  ? "animate-pulse bg-gradient-to-t from-warning to-info"
                   : "bg-muted-foreground/30"
               )}
               key={i}
@@ -186,7 +186,7 @@ export function PodcastCard({
         </div>
         <div className="h-1 overflow-hidden rounded-full bg-muted">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-amber-500 to-rose-500 transition-all"
+            className="h-full rounded-full bg-gradient-to-r from-warning to-info transition-all"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -199,8 +199,8 @@ export function PodcastCard({
                 className={cn(
                   "rounded-full px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wide",
                   current.speaker === "host"
-                    ? "bg-sky-500/15 text-sky-600 dark:text-sky-400"
-                    : "bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400"
+                    ? "bg-info/15 text-info"
+                    : "bg-warning/15 text-warning"
                 )}
               >
                 {SPEAKER_LABEL[current.speaker]}
@@ -274,9 +274,7 @@ export function PodcastCard({
               <span
                 className={cn(
                   "mr-1.5 font-bold",
-                  seg.speaker === "host"
-                    ? "text-sky-600 dark:text-sky-400"
-                    : "text-fuchsia-600 dark:text-fuchsia-400"
+                  seg.speaker === "host" ? "text-info" : "text-warning"
                 )}
               >
                 {SPEAKER_LABEL[seg.speaker]} :

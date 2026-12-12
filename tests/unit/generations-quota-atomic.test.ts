@@ -2,6 +2,13 @@ import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { PersistGeneratedImageResult } from "@/lib/images/storage";
 
+// PNG minimal VALIDE : en-tête magique + remplissage pour dépasser le seuil de
+// 64 octets du contrôle binaire appliqué avant persistance.
+const PNG_BASE64 = Buffer.concat([
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+  Buffer.alloc(64),
+]).toString("base64");
+
 const {
   confirmImageMock,
   persistImageMock,
@@ -212,7 +219,7 @@ describe("Quotas atomiques et MIME audio (BUG-001, BUG-002, BUG-003)", () => {
       callOrder.push("fetch");
       return new Response(
         JSON.stringify({
-          data: [{ b64_json: Buffer.from("image-octets").toString("base64") }],
+          data: [{ b64_json: PNG_BASE64 }],
         }),
         { headers: { "content-type": "application/json" }, status: 200 }
       );
@@ -266,9 +273,7 @@ describe("Quotas atomiques et MIME audio (BUG-001, BUG-002, BUG-003)", () => {
       async () =>
         new Response(
           JSON.stringify({
-            data: [
-              { b64_json: Buffer.from("image-octets").toString("base64") },
-            ],
+            data: [{ b64_json: PNG_BASE64 }],
           }),
           { headers: { "content-type": "application/json" }, status: 200 }
         )

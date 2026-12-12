@@ -6,7 +6,14 @@ import {
   type IntegrationConnection,
   integrationConnection,
 } from "@/lib/db/schema";
-import { decrypt, encrypt } from "@/lib/mcp/encryption";
+import {
+  decryptWithLegacyContextInfo,
+  encrypt,
+  integrationSecretContext,
+  isEncryptionConfigured,
+  needsReencrypt,
+} from "@/lib/mcp/encryption";
+import { redactMcpError } from "@/lib/mcp/redaction";
 import type { IntegrationProviderId } from "./providers";
 
 /**
@@ -39,10 +46,16 @@ export async function storeConnection(
 ): Promise<IntegrationConnection | undefined> {
   const database = await getDb();
   const now = new Date();
+  // L'AAD lie le jeton à SON fournisseur ET à SON compte : un ciphertext
+  // déplacé vers une autre ligne échoue à l'authentification GCM.
+  const context = integrationSecretContext({
+    provider: params.provider,
+    userId: params.userId,
+  });
   const [row] = await database
     .insert(integrationConnection)
     .values({
-      accessToken: encrypt(params.accessToken),
+      accessToken: encrypt(params.accessToken, context),
       accountEmail: params.accountEmail,
       accountLabel: params.accountLabel,
       createdAt: now,
@@ -51,7 +64,9 @@ export async function storeConnection(
       lastRefreshedAt: null,
       provider: params.provider,
       providerAccountId: params.providerAccountId,
-      refreshToken: params.refreshToken ? encrypt(params.refreshToken) : null,
+      refreshToken: params.refreshToken
+        ? encrypt(params.refreshToken, context)
+        : null,
       // Reconnecter un compte précédemment déconnecté le réactive : l'histoire
       // de la ligne reste, son drapeau de révocation repart.
       revokedAt: null,
@@ -61,12 +76,14 @@ export async function storeConnection(
     })
     .onConflictDoUpdate({
       set: {
-        accessToken: encrypt(params.accessToken),
+        accessToken: encrypt(params.accessToken, context),
         accountEmail: params.accountEmail,
         accountLabel: params.accountLabel,
         expiresAt: params.expiresAt,
         isPrimary: true,
-        refreshToken: params.refreshToken ? encrypt(params.refreshToken) : null,
+        refreshToken: params.refreshToken
+          ? encrypt(params.refreshToken, context)
+          : null,
         revokedAt: null,
         scopes: params.scopes,
         updatedAt: now,
@@ -126,15 +143,84 @@ export async function listActiveConnections(params: {
 }
 
 /** Le porteur en clair, ou `null` si la ligne n'est plus utilisable. */
-export function readAccessToken(row: IntegrationConnection): string | null {
-  return decrypt(row.accessToken) || null;
-}
-
-export function readRefreshToken(row: IntegrationConnection): string | null {
-  if (!row.refreshToken) {
+async function readAndMigrateIntegrationSecret(params: {
+  column: "accessToken" | "refreshToken";
+  rawValue: string | null | undefined;
+  row: IntegrationConnection;
+}): Promise<string | null> {
+  const { column, rawValue, row } = params;
+  if (!rawValue) {
     return null;
   }
-  return decrypt(row.refreshToken) || null;
+  const context = integrationSecretContext({
+    provider: row.provider,
+    userId: row.userId,
+  });
+  const { plain, usedFallbackContext } = decryptWithLegacyContextInfo(
+    rawValue,
+    context
+  );
+  if (!plain) {
+    return null;
+  }
+  if (
+    (usedFallbackContext || needsReencrypt(rawValue)) &&
+    isEncryptionConfigured()
+  ) {
+    const upgraded = encrypt(plain, context);
+    try {
+      const db = await getDb();
+      const targetColumn =
+        column === "accessToken"
+          ? integrationConnection.accessToken
+          : integrationConnection.refreshToken;
+      const updated = await db
+        .update(integrationConnection)
+        .set({
+          [column]: upgraded,
+          updatedAt: new Date(),
+        })
+        .where(
+          and(
+            eq(integrationConnection.id, row.id),
+            eq(integrationConnection.userId, row.userId),
+            eq(targetColumn, rawValue)
+          )
+        )
+        .returning({ id: integrationConnection.id });
+      if (updated.length > 0) {
+        console.info(
+          `[integrations] Migration AAD contextuelle (${column}) effectuée pour connexion=${row.id} provider=${row.provider}`
+        );
+      }
+    } catch (error) {
+      console.error(
+        `[integrations] Ré-encodage contextuel (${column}) impossible :`,
+        redactMcpError(error)
+      );
+    }
+  }
+  return plain;
+}
+
+export async function readAccessToken(
+  row: IntegrationConnection
+): Promise<string | null> {
+  return readAndMigrateIntegrationSecret({
+    column: "accessToken",
+    rawValue: row.accessToken,
+    row,
+  });
+}
+
+export async function readRefreshToken(
+  row: IntegrationConnection
+): Promise<string | null> {
+  return readAndMigrateIntegrationSecret({
+    column: "refreshToken",
+    rawValue: row.refreshToken,
+    row,
+  });
 }
 
 /**
@@ -148,18 +234,44 @@ export async function persistRefreshedTokens(params: {
   connectionId: string;
   expectedAccessToken: string;
   expiresAt: Date | null;
+  provider?: IntegrationProviderId;
   refreshToken: string | null;
   scopes: string;
+  userId?: string;
 }): Promise<boolean> {
   const database = await getDb();
   const now = new Date();
+  let context: string | undefined;
+  if (params.provider && params.userId) {
+    context = integrationSecretContext({
+      provider: params.provider,
+      userId: params.userId,
+    });
+  } else {
+    const [existing] = await database
+      .select({
+        provider: integrationConnection.provider,
+        userId: integrationConnection.userId,
+      })
+      .from(integrationConnection)
+      .where(eq(integrationConnection.id, params.connectionId))
+      .limit(1);
+    if (existing) {
+      context = integrationSecretContext({
+        provider: existing.provider,
+        userId: existing.userId,
+      });
+    }
+  }
   const rows = await database
     .update(integrationConnection)
     .set({
-      accessToken: encrypt(params.accessToken),
+      accessToken: encrypt(params.accessToken, context),
       expiresAt: params.expiresAt,
       lastRefreshedAt: now,
-      refreshToken: params.refreshToken ? encrypt(params.refreshToken) : null,
+      refreshToken: params.refreshToken
+        ? encrypt(params.refreshToken, context)
+        : null,
       scopes: params.scopes,
       updatedAt: now,
     })

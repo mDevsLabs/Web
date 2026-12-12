@@ -1,0 +1,85 @@
+import { NextResponse } from "next/server";
+import {
+  INSTABOX_FOURNISSEUR,
+  isInstaboxFamilyModelId,
+} from "@/lib/ai/instabox-access";
+import { hasInstaboxApiKey } from "@/lib/ai/instabox-client";
+import { sortModelsForDisplay } from "@/lib/ai/model-selector/order";
+import type { ChatModel } from "@/lib/ai/models";
+import { fetchModelsForUser } from "@/lib/ai/models.server";
+import { MAI_BACKING_MODELS } from "@/lib/ai/providers";
+import { filterModelsForTier } from "@/lib/ai/registry/tiers";
+import { errorResponse, logError } from "@/lib/api/error-response";
+import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
+
+function isRoutableCodeModel(model: ChatModel): boolean {
+  const normalized = model.id.toLowerCase().trim();
+  if (MAI_BACKING_MODELS[normalized]) {
+    return true;
+  }
+  const isInstabox =
+    model.fournisseur === INSTABOX_FOURNISSEUR ||
+    isInstaboxFamilyModelId(model.id);
+  if (isInstabox) {
+    return hasInstaboxApiKey();
+  }
+  return true;
+}
+
+export async function GET(request: Request) {
+  const auth = await requireCodeBearerUser(request);
+  if (!auth.ok) {
+    return auth.response;
+  }
+
+  try {
+    const fetched = await fetchModelsForUser({
+      apiKey: null,
+      userId: auth.userId,
+    });
+    const tierFiltered = filterModelsForTier(fetched, auth.user.tier).filter(
+      isRoutableCodeModel
+    );
+    const ordered = sortModelsForDisplay(tierFiltered as any[]) as ChatModel[];
+    const created = Math.floor(Date.now() / 1000);
+
+    return NextResponse.json(
+      {
+        data: ordered.map((model) => ({
+          architecture: model.architecture ?? {
+            input_modalities: ["text"],
+            modality: "text->text",
+            output_modalities: ["text"],
+          },
+          created,
+          description: model.description || "",
+          id: model.id,
+          isFree: Boolean(model.isFree),
+          maxContext: model.maxContext ?? 128_000,
+          maxOutput: model.maxOutput ?? 16_384,
+          name: model.name || model.id,
+          object: "model",
+          owned_by: "mAI",
+          provider: model.provider || "mdevslabs",
+          reasoning: model.reasoning ?? null,
+          supported_parameters: model.supported_parameters ?? [
+            "temperature",
+            "top_p",
+            "max_tokens",
+            "stream",
+            "stop",
+            "tools",
+            "tool_choice",
+          ],
+        })),
+        object: "list",
+      },
+      { headers: { "Cache-Control": "private, no-store" } }
+    );
+  } catch (error) {
+    logError("GET /api/code/v1/models", error);
+    return errorResponse("service_unavailable", {
+      message: "Le catalogue des modèles mAI est temporairement indisponible.",
+    });
+  }
+}

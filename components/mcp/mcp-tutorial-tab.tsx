@@ -5,7 +5,7 @@ export function McpTutorialTab() {
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="rounded-2xl border border-border/60 bg-card p-6">
         <div className="flex items-center gap-3 mb-3">
-          <div className="size-10 rounded-xl bg-sky-500/10 text-sky-600 flex items-center justify-center">
+          <div className="flex size-10 items-center justify-center rounded-xl bg-info/10 text-info">
             <BookOpenIcon className="size-5" />
           </div>
           <div>
@@ -38,8 +38,8 @@ export function McpTutorialTab() {
           </p>
         </div>
         <div className="rounded-2xl border border-border/50 bg-card p-4">
-          <div className="flex items-center gap-2 mb-2 text-sky-500 font-semibold text-xs">
-            <span className="size-5 rounded-full bg-sky-500/10 flex items-center justify-center text-xs">
+          <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-info">
+            <span className="flex size-5 items-center justify-center rounded-full bg-info/10 text-xs">
               2
             </span>
             <span>Autorisez per-tool</span>
@@ -49,8 +49,8 @@ export function McpTutorialTab() {
           </p>
         </div>
         <div className="rounded-2xl border border-border/50 bg-card p-4">
-          <div className="flex items-center gap-2 mb-2 text-purple-500 font-semibold text-xs">
-            <span className="size-5 rounded-full bg-purple-500/10 flex items-center justify-center text-xs">
+          <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-warning">
+            <span className="flex size-5 items-center justify-center rounded-full bg-warning/10 text-xs">
               3
             </span>
             <span>Liez à un Skill</span>
@@ -62,7 +62,7 @@ export function McpTutorialTab() {
       </div>
       <div className="rounded-2xl border border-border/60 bg-card p-6">
         <h3 className="font-bold text-sm mb-3 flex items-center gap-2">
-          <TerminalIcon className="size-4 text-purple-500" />
+          <TerminalIcon className="size-4 text-info" />
           <span>Exemples</span>
         </h3>
         <div className="space-y-4 text-xs">

@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsxs } from "react/jsx-runtime";
 import { cx } from "../internal/utils.js";
 function ResultSummary({ total, page, pageSize, label = "r\xE9sultats", className, ...props }) {

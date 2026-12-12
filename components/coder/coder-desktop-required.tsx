@@ -72,12 +72,14 @@ export function CoderDesktopRequired() {
 
         <div className="flex flex-col gap-2">
           <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-            mAI Coder nécessite l&apos;application de bureau
+            mAI Code et mAI CLI requièrent un poste de travail
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            L&apos;outil de codage pour IA s&apos;exécute sur votre machine :
-            terminaux natifs, accès Git et fichiers locaux. Cette version
-            navigateur ne peut pas l&apos;ouvrir.
+            mAI Code (application bureau) et le CLI{" "}
+            <code className="font-mono text-foreground">mai</code>{" "}
+            s&apos;exécutent localement avec vos terminaux PTY natifs, Git et
+            vos fichiers. Authentification unique mAI (OTP/2FA) et quota
+            hebdomadaire partagés.
           </p>
         </div>
 
@@ -86,8 +88,8 @@ export function CoderDesktopRequired() {
             <MonitorIcon className="mt-0.5 size-4 shrink-0 text-warning" />
             <span>
               {detectedOs === "mobile"
-                ? "Vous êtes sur mobile ou tablette : ouvrez cette page depuis un ordinateur (Windows, macOS ou Linux) pour télécharger l'application."
-                : "Téléchargez l'application de bureau mAI : Coder y est inclus et un terminal permet d'installer et d'utiliser le CLI. Ouvrez ensuite Coder depuis le menu de l'application."}
+                ? "Vous êtes sur mobile ou tablette : ouvrez cette page depuis un ordinateur (Windows, macOS ou Linux) pour télécharger mAI Desktop ou mAI Code."
+                : "Téléchargez mAI Desktop (qui embarque mAI Code et le binaire `mai`) ou l'installateur dédié mAI Code. Depuis le menu mAI Desktop, lancez directement mAI Code ou mAI CLI avec votre session déjà connectée."}
             </span>
           </div>
         </div>

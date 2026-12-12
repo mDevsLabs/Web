@@ -21,6 +21,7 @@ import {
   GraduationCapIcon,
   LockIcon,
   MessageCircleIcon,
+  TerminalIcon,
 } from "@mdevs/icons";
 import Image from "next/image";
 import type React from "react";
@@ -48,6 +49,7 @@ export const APP_MENU_ICONS: Record<
   React.ComponentType<{ className?: string }>
 > = {
   blackline: CrosshairIcon,
+  cli: TerminalIcon,
   code: Code2Icon,
   mai: MessageCircleIcon,
   quizzly: GraduationCapIcon,
@@ -84,10 +86,12 @@ export function AppMenuItems({
   return (
     <>
       {APP_MENU_ORDER.filter((item) => {
-        // Hors de l'application de bureau, Coder n'existe pas : il ouvre une
-        // fenêtre Electron. Le masquer plutôt que de le griser évite de
-        // proposer un accès impossible.
-        if (!isDesktop && item.entry.key === "code") {
+        // Hors de l'application de bureau mAI Desktop, mAI Code et mAI CLI ne
+        // sont pas disponibles en fenêtre native / PTY local : on les masque.
+        if (
+          !isDesktop &&
+          (item.entry.key === "code" || item.entry.key === "cli")
+        ) {
           return false;
         }
         return true;

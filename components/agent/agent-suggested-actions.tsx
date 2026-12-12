@@ -4,6 +4,8 @@ import { ArrowRightIcon, SparklesIcon } from "@mdevs/icons";
 import { useState } from "react";
 import { toast } from "sonner";
 import { apiEndpoints } from "@/lib/client/api-endpoints";
+import { sanitizeNotificationLink } from "@/lib/notifications/link";
+import { sanitizeExternalHttpUrl } from "@/lib/search/url-safety";
 
 // Actions suggérées d'un run Agent : strictement pilotées par le registre
 // serveur. Le composant reçoit des actions déjà validées (identifiant connu,
@@ -60,8 +62,14 @@ export function AgentSuggestedActions({
       }
       setDoneIds((current) => new Set(current).add(action.id));
       toast.success("Action effectuée.");
-      if (data.link) {
-        window.open(data.link, "_blank", "noopener,noreferrer");
+      // F-42 : le lien vient des données d'un run Agent, pas d'une constante.
+      // `window.open` exécute `javascript:` et ouvre n'importe quel hôte : on
+      // n'ouvre qu'une URL HTTP(S) normalisée, sans référence à l'ouvreur.
+      const safeLink =
+        sanitizeExternalHttpUrl(data.link) ??
+        sanitizeNotificationLink(data.link);
+      if (safeLink) {
+        window.open(safeLink, "_blank", "noopener,noreferrer");
       }
     } catch {
       toast.error("Impossible d'effectuer cette action pour le moment.");

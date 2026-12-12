@@ -7,6 +7,10 @@ import { getMaiUser } from "@/lib/auth/session";
 import { enforceChatRateLimit } from "@/lib/chat/auth";
 import { planifierReveil } from "@/lib/cron/schedule";
 import {
+  observeWakeScheduleResult,
+  type WakeObservation,
+} from "@/lib/cron/wake-observer";
+import {
   getAgentScheduleById,
   listOccurrencesByScheduleId,
   mutateAgentSchedule,
@@ -124,14 +128,20 @@ export async function PATCH(
   }
 
   const updated = await getAgentScheduleById({ id, userId });
+  let wake: WakeObservation = { wakeScheduled: false };
   if (updated && updated.status === "active" && updated.nextDueAt) {
     const dueDate = new Date(updated.nextDueAt);
-    await planifierReveil({
+    const wakeResult = await planifierReveil({
       deduplicationId: `agent-${updated.id}-${dueDate.getTime()}`,
       echeance: dueDate,
       payload: { scheduleId: updated.id },
       route: "/api/cron/agent",
     });
+    wake = observeWakeScheduleResult(wakeResult, {
+      entityId: updated.id,
+      kind: "agent_schedule",
+      route: "/api/cron/agent",
+    });
   }
-  return Response.json({ schedule: updated });
+  return Response.json({ schedule: updated, ...wake });
 }

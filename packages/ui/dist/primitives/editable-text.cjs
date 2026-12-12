@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -64,7 +63,3 @@ function EditableText({ label, value, onCommit, disabled, emptyLabel = "Ajouter 
     setEditing(true);
   }, children: value || emptyLabel }) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  EditableText
-});

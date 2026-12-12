@@ -27,17 +27,3 @@ __reExport(tag_exports, require("./tag-timeline.cjs"), module.exports);
 __reExport(tag_exports, require("./tag-stats.cjs"), module.exports);
 __reExport(tag_exports, require("./tag-empty-state.cjs"), module.exports);
 __reExport(tag_exports, require("./tag-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./tag-overview.cjs"),
-  ...require("./tag-card.cjs"),
-  ...require("./tag-list.cjs"),
-  ...require("./tag-table.cjs"),
-  ...require("./tag-form.cjs"),
-  ...require("./tag-filters.cjs"),
-  ...require("./tag-timeline.cjs"),
-  ...require("./tag-stats.cjs"),
-  ...require("./tag-empty-state.cjs"),
-  ...require("./tag-settings.cjs")
-});

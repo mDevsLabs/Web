@@ -3,6 +3,7 @@ import "server-only";
 import { and, desc, eq, sql } from "drizzle-orm";
 import { getDb } from "@/lib/db/queries";
 import { maiSearchQuery } from "@/lib/db/schema";
+import type { SummarySource } from "@/lib/search/summary-stream";
 
 /**
  * Enregistre une requête de recherche mAI Search dans la base.
@@ -46,19 +47,28 @@ export async function updateSearchQuerySummary(
   id: string,
   userId: string,
   summary: string,
-  reasoning?: string | null
+  reasoning?: string | null,
+  sources?: SummarySource[]
 ): Promise<boolean> {
   try {
     const db = getDb();
-    await db
+    // `.returning()` est la seule preuve qu'une ligne a changé : un identifiant
+    // inexistant (ou appartenant à un autre compte) ne lève aucune erreur et
+    // renvoyait pourtant `true`. Le résultat est donc lu, pas supposé.
+    const updated = await db
       .update(maiSearchQuery)
       .set({
         reasoning: reasoning?.trim() ? reasoning : null,
         summary,
+        // Sans extraits : ils sont longs et ne servent pas à la relecture.
+        summarySources: sources
+          ? sources.map(({ snippet: _snippet, ...source }) => source)
+          : null,
         updatedAt: new Date(),
       })
-      .where(and(eq(maiSearchQuery.id, id), eq(maiSearchQuery.userId, userId)));
-    return true;
+      .where(and(eq(maiSearchQuery.id, id), eq(maiSearchQuery.userId, userId)))
+      .returning({ id: maiSearchQuery.id });
+    return updated.length > 0;
   } catch (error) {
     console.error("[SearchHistory] Échec de mise à jour du résumé:", error);
     return false;
@@ -167,6 +177,7 @@ export async function getSearchQueryForUser(
   query: string;
   reasoning: string | null;
   summary: string | null;
+  summarySources: SummarySource[] | null;
   title: string | null;
   vote: string | null;
 } | null> {
@@ -180,6 +191,7 @@ export async function getSearchQueryForUser(
         query: maiSearchQuery.query,
         reasoning: maiSearchQuery.reasoning,
         summary: maiSearchQuery.summary,
+        summarySources: maiSearchQuery.summarySources,
         title: maiSearchQuery.title,
         vote: maiSearchQuery.vote,
       })

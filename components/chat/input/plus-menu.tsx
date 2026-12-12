@@ -198,12 +198,12 @@ function PurePlusMenuButton({
           }}
           type="button"
         >
-          <ImageIcon className="size-4 shrink-0 text-cyan-500" />
+          <ImageIcon className="size-4 shrink-0 text-info" />
           <span className="text-[13px] font-medium truncate flex-1">
             Créer une image
           </span>
           {isGhostMode ? (
-            <span className="text-[9px] bg-purple-500/20 text-purple-400 font-semibold px-1.5 py-0.5 rounded-full shrink-0">
+            <span className="shrink-0 rounded-full bg-ghost/20 px-1.5 py-0.5 text-[9px] font-semibold text-ghost">
               FANTÔME
             </span>
           ) : supportsTools ? (
@@ -247,12 +247,12 @@ function PurePlusMenuButton({
           }}
           type="button"
         >
-          <Volume2Icon className="size-4 shrink-0 text-emerald-500" />
+          <Volume2Icon className="size-4 shrink-0 text-success" />
           <span className="text-[13px] font-medium truncate flex-1">
             Créer un audio
           </span>
           {isGhostMode ? (
-            <span className="text-[9px] bg-purple-500/20 text-purple-400 font-semibold px-1.5 py-0.5 rounded-full shrink-0">
+            <span className="shrink-0 rounded-full bg-ghost/20 px-1.5 py-0.5 text-[9px] font-semibold text-ghost">
               FANTÔME
             </span>
           ) : supportsTools ? (
@@ -290,7 +290,7 @@ function PurePlusMenuButton({
           }}
           type="button"
         >
-          <GlobeIcon className="size-4 shrink-0 text-sky-500" />
+          <GlobeIcon className="size-4 shrink-0 text-info" />
           <span className="text-[13px] font-medium truncate flex-1">
             Recherche sur le Web
           </span>

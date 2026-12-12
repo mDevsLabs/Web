@@ -17,6 +17,7 @@ import { frHolidaysPlugin } from "./packs/productivite/fr-holidays";
 import { githubPlugin } from "./packs/dev/github";
 import { gitlabPublicPlugin } from "./packs/dev/gitlab-public";
 import { googleMapsPlugin } from "./packs/mobilite/google-maps";
+import { huggingfacePlugin } from "./packs/research/huggingface";
 import { jiraPlugin } from "./packs/productivite/jira";
 import { jsonToolboxPlugin } from "./packs/dev/json-toolbox";
 import { linearPlugin } from "./packs/dev/linear";
@@ -31,9 +32,11 @@ import { openLibraryPlugin } from "./packs/culture/open-library";
 import { openalexPlugin } from "./packs/research/openalex";
 import { posthogPlugin } from "./packs/data/posthog";
 import { resendPlugin } from "./packs/communication/resend";
+import { semanticScholarPlugin } from "./packs/research/semantic-scholar";
 import { sentryPlugin } from "./packs/dev/sentry";
 import { slackPlugin } from "./packs/communication/slack";
 import { sonarcloudPlugin } from "./packs/dev/sonarcloud";
+import { stackExchangePlugin } from "./packs/dev/stack-exchange";
 import { stripePlugin } from "./packs/finance/stripe";
 import { supabasePlugin } from "./packs/infra/supabase";
 import { tvmazePlugin } from "./packs/culture/tvmaze";
@@ -66,6 +69,7 @@ export const PLUGIN_DEFINITIONS: PluginDefinition[] = [
   githubPlugin,
   gitlabPublicPlugin,
   googleMapsPlugin,
+  huggingfacePlugin,
   jiraPlugin,
   jsonToolboxPlugin,
   linearPlugin,
@@ -80,9 +84,11 @@ export const PLUGIN_DEFINITIONS: PluginDefinition[] = [
   openalexPlugin,
   posthogPlugin,
   resendPlugin,
+  semanticScholarPlugin,
   sentryPlugin,
   slackPlugin,
   sonarcloudPlugin,
+  stackExchangePlugin,
   stripePlugin,
   supabasePlugin,
   tvmazePlugin,

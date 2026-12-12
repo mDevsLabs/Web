@@ -6,12 +6,15 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 // jamais présenté comme un succès. HTML, SVG et JavaScript restent refusés.
 
 const {
+  commitQuotaMock,
   delMock,
   issueSignedTokenMock,
   presignUrlMock,
   putMock,
-  syncUploadedImageToLibraryMock,
+  releaseQuotaMock,
+  reserveCloudUploadQuotaMock,
 } = vi.hoisted(() => ({
+  commitQuotaMock: vi.fn(async () => true),
   delMock: vi.fn(async () => undefined),
   issueSignedTokenMock: vi.fn(async () => ({
     clientSigningToken: "signature-test",
@@ -25,28 +28,15 @@ const {
     pathname: "uploads/utilisateur-test/fichier",
     url: "https://blob.test/uploads/utilisateur-test/fichier",
   })),
-  syncUploadedImageToLibraryMock: vi.fn(
-    async (): Promise<
-      | { fileId: string | null; saved: true; url: string | null }
-      | {
-          reason:
-            | "file_too_large"
-            | "not_image"
-            | "quota_exceeded"
-            | "unauthenticated"
-            | "unavailable";
-          saved: false;
-        }
-    > => ({
-      fileId: "cloud-file-1",
-      saved: true,
-      url: "https://cdn.test/cloud/photo.png",
-    })
-  ),
+  releaseQuotaMock: vi.fn(async () => undefined),
+  reserveCloudUploadQuotaMock: vi.fn(),
 }));
 
 vi.mock("@/app/(auth)/auth", () => ({
-  auth: async () => ({ user: { id: "utilisateur-test" } }),
+  auth: async () => ({ user: { id: "utilisateur-test", tier: "Free" } }),
+}));
+vi.mock("@/lib/api/rate-limit", () => ({
+  enforceApiRateLimit: vi.fn(async () => null),
 }));
 vi.mock("@vercel/blob", () => ({
   del: delMock,
@@ -54,8 +44,9 @@ vi.mock("@vercel/blob", () => ({
   presignUrl: presignUrlMock,
   put: putMock,
 }));
-vi.mock("@/lib/files/library-sync", () => ({
-  syncUploadedImageToLibrary: syncUploadedImageToLibraryMock,
+vi.mock("@/lib/db/queries/storage", () => ({
+  reserveCloudUploadQuota: (...args: unknown[]) =>
+    reserveCloudUploadQuotaMock(...args),
 }));
 
 import { POST } from "@/app/(chat)/api/files/upload/route";
@@ -94,7 +85,17 @@ describe("Import de fichiers — /api/files/upload (issue #47)", () => {
     issueSignedTokenMock.mockClear();
     presignUrlMock.mockClear();
     delMock.mockClear();
-    syncUploadedImageToLibraryMock.mockClear();
+    commitQuotaMock.mockReset();
+    commitQuotaMock.mockResolvedValue(true);
+    releaseQuotaMock.mockReset();
+    releaseQuotaMock.mockResolvedValue(undefined);
+    reserveCloudUploadQuotaMock.mockReset();
+    reserveCloudUploadQuotaMock.mockResolvedValue({
+      bytesLimit: 100 * 1024 * 1024,
+      commit: commitQuotaMock,
+      ok: true,
+      release: releaseQuotaMock,
+    });
     configureStorage();
   });
 
@@ -177,38 +178,41 @@ describe("Import de fichiers — /api/files/upload (issue #47)", () => {
     expect(putMock).not.toHaveBeenCalled();
   });
 
-  it("synchronise les images importées vers la Bibliothèque en best-effort sans bloquer si le quota est plein", async () => {
+  it("réserve le quota avant écriture, enregistre dans cloud_files et libère en cas d'échec ou de quota plein", async () => {
     const imgResponse = await POST(
       uploadRequest("photo.png", "image/png", PNG)
     );
     expect(imgResponse.status).toBe(200);
-    const imgBody = (await imgResponse.json()) as {
-      library?: { fileId?: string; saved?: boolean };
-    };
-    expect(syncUploadedImageToLibraryMock).toHaveBeenCalledTimes(1);
-    expect(imgBody.library?.saved).toBe(true);
+    expect(reserveCloudUploadQuotaMock).toHaveBeenCalledTimes(1);
+    expect(commitQuotaMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        mimeType: "image/png",
+        originalName: "photo.png",
+        sizeBytes: PNG.byteLength,
+      })
+    );
+    expect(releaseQuotaMock).not.toHaveBeenCalled();
 
-    syncUploadedImageToLibraryMock.mockResolvedValueOnce({
-      reason: "quota_exceeded",
-      saved: false,
+    reserveCloudUploadQuotaMock.mockResolvedValueOnce({
+      ok: false,
+      payload: {
+        code: "quota_exceeded",
+        message: "Le quota de la Bibliothèque est atteint.",
+        status: 413,
+      },
     });
+    putMock.mockClear();
     const fullResponse = await POST(
       uploadRequest("photo2.jpg", "image/jpeg", JPEG)
     );
-    expect(fullResponse.status).toBe(200);
-    const fullBody = (await fullResponse.json()) as {
-      library?: { reason?: string; saved?: boolean };
-    };
-    expect(fullBody.library).toEqual({
-      reason: "quota_exceeded",
-      saved: false,
-    });
+    expect(fullResponse.status).toBe(413);
+    expect(putMock).not.toHaveBeenCalled();
 
-    syncUploadedImageToLibraryMock.mockClear();
-    const txtResponse = await POST(
+    putMock.mockRejectedValueOnce(new Error("écriture échouée"));
+    const failedResponse = await POST(
       uploadRequest("notes.txt", "text/plain", new TextEncoder().encode("ok"))
     );
-    expect(txtResponse.status).toBe(200);
-    expect(syncUploadedImageToLibraryMock).not.toHaveBeenCalled();
+    expect(failedResponse.status).toBe(API_ERROR_STATUS.service_unavailable);
+    expect(releaseQuotaMock).toHaveBeenCalledTimes(1);
   });
 });

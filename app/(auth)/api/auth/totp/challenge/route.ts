@@ -1,0 +1,138 @@
+import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { readBoundedBody } from "@/lib/api/bounded-body";
+import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
+import {
+  TOTP_CHALLENGE_COOKIE,
+  verifyTotpChallengeToken,
+} from "@/lib/auth/otp-challenge";
+import { completeTotpLoginSession } from "@/lib/auth/server-auth";
+import { setMaiSessionToken } from "@/lib/auth/session";
+import { verifyUserTotpOrBackupCode } from "@/lib/auth/totp";
+import { getClientIp } from "@/lib/net/client-ip";
+import { checkAuthRateLimit } from "@/lib/ratelimit";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
+
+const challengeSchema = z
+  .object({
+    code: z.string().trim().min(6).max(32),
+  })
+  .strict();
+
+const GENERIC_CHALLENGE_ERROR = "Code de vérification invalide ou expiré.";
+
+/**
+ * Valide le challenge TOTP (code 6 chiffres ou code de secours à usage unique)
+ * entre l'authentification initiale et l'émission du cookie de session final.
+ * Ne journalise jamais le code soumis et répond de manière uniforme pour éviter
+ * tout oracle sur l'état du compte.
+ */
+export async function POST(request: Request) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
+
+  const cookieStore = await cookies();
+  const rawChallenge = cookieStore.get(TOTP_CHALLENGE_COOKIE)?.value;
+  const challenge = await verifyTotpChallengeToken(rawChallenge);
+  if (!challenge) {
+    return errorResponse("invalid_credentials", {
+      message: GENERIC_CHALLENGE_ERROR,
+      status: 401,
+    });
+  }
+
+  const ip = getClientIp(request.headers);
+  const rateCheck = await checkAuthRateLimit({
+    action: "verify_totp",
+    identifier: challenge.userId,
+    ip,
+  });
+  if (!rateCheck.allowed) {
+    return errorResponse("rate_limited", {
+      details: { retryAfterSeconds: rateCheck.retryAfterSeconds },
+      headers: { "Retry-After": String(rateCheck.retryAfterSeconds) },
+      message:
+        "Trop de tentatives de vérification. Veuillez réessayer dans quelques minutes.",
+    });
+  }
+
+  const bodyResult = await readBoundedBody(request, 2048);
+  if (!bodyResult.ok) {
+    return errorResponse("invalid_request", {
+      message:
+        bodyResult.reason === "too_large"
+          ? "Requête trop volumineuse."
+          : "Impossible de lire la requête.",
+      status: bodyResult.reason === "too_large" ? 413 : 400,
+    });
+  }
+
+  let parsedJson: unknown;
+  try {
+    parsedJson = JSON.parse(bodyResult.text);
+  } catch {
+    return errorResponse("invalid_request", {
+      message: "Corps JSON invalide.",
+    });
+  }
+
+  const parsed = challengeSchema.safeParse(parsedJson);
+  if (!parsed.success) {
+    return errorResponse("invalid_request", {
+      message: zodIssuesMessage(parsed.error),
+    });
+  }
+
+  const verification = await verifyUserTotpOrBackupCode({
+    code: parsed.data.code,
+    requireVerified: true,
+    userId: challenge.userId,
+  });
+
+  if (!verification.valid) {
+    console.info("[totp] Échec de vérification du challenge de connexion", {
+      userId: challenge.userId,
+    });
+    return errorResponse("invalid_credentials", {
+      message: GENERIC_CHALLENGE_ERROR,
+      status: 401,
+    });
+  }
+
+  const sessionResult = await completeTotpLoginSession({
+    ip,
+    userAgent: request.headers.get("user-agent") || "",
+    userId: challenge.userId,
+  });
+
+  if (!sessionResult.success || !sessionResult.token) {
+    return errorResponse("invalid_credentials", {
+      message: GENERIC_CHALLENGE_ERROR,
+      status: 401,
+    });
+  }
+
+  await setMaiSessionToken(sessionResult.token);
+  try {
+    cookieStore.delete(TOTP_CHALLENGE_COOKIE);
+  } catch {
+    // Contexte de test sans écriture cookies.
+  }
+
+  console.info("[totp] Challenge de connexion validé", {
+    method: verification.method,
+    userId: challenge.userId,
+  });
+
+  return NextResponse.json(
+    {
+      status: "authenticated",
+      success: true,
+      tier: sessionResult.tier,
+    },
+    { headers: { "Cache-Control": "no-store" } }
+  );
+}

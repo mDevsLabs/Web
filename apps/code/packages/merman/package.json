@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@mdevs/mai-merman",
+  "version": "0.9.7",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./markdown": "./src/markdown.ts",
+    "./palette": "./src/palette.ts",
+    "./plugin": "./src/plugin.ts"
+  },
+  "scripts": {
+    "audit:layouts": "bun run script/layout-audit.ts",
+    "test": "bun test --timeout 30000 --only-failures",
+    "typecheck": "bun check --no-script",
+    "typecheck:tsc": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mdevs/mai-plugin": "workspace:*",
+    "@opentui/core": "catalog:",
+    "entities": "7.0.1",
+    "string-width": "catalog:"
+  },
+  "devDependencies": {
+    "@tsconfig/bun": "catalog:",
+    "@types/bun": "catalog:",
+    "@typescript/native": "catalog:"
+  },
+  "description": "Rendu de diagrammes Mermaid pour mAI Code",
+  "author": "mDevsLabs <contact@mdevslabs.com>",
+  "homepage": "https://mai-officiel.vercel.app/coder",
+  "bugs": {
+    "url": "https://github.com/mDevsLabs/Web/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mDevsLabs/Web.git",
+    "directory": "apps/code/packages/merman"
+  },
+  "keywords": [
+    "mai",
+    "mai-code",
+    "merman"
+  ]
+}

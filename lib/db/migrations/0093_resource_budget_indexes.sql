@@ -7,7 +7,7 @@
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('"users"') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'users')) IS NOT NULL THEN
     CREATE INDEX IF NOT EXISTS "users_lower_email_idx"
       ON "users" (LOWER("email"));
     CREATE INDEX IF NOT EXISTS "users_lower_username_idx"
@@ -19,7 +19,7 @@ $$;
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('"Notification"') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'Notification')) IS NOT NULL THEN
     CREATE INDEX IF NOT EXISTS "Notification_userId_createdAt_idx"
       ON "Notification" ("userId", "createdAt" DESC);
   END IF;
@@ -29,7 +29,7 @@ $$;
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('token_blacklist') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'token_blacklist')) IS NOT NULL THEN
     CREATE INDEX IF NOT EXISTS "token_blacklist_token_idx"
       ON token_blacklist (token);
   END IF;

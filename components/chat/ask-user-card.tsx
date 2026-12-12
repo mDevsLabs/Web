@@ -343,7 +343,7 @@ export function AskUserCard({
       {/* Footer / Bouton de soumission */}
       {isCompleted ? (
         <div className="flex items-center justify-between border-t border-border/40 bg-muted/20 px-4 py-2.5 text-xs text-muted-foreground sm:px-5">
-          <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
+          <div className="flex items-center gap-1.5 font-medium text-success">
             <CheckCircle2Icon className="size-3.5" />
             <span>Réponses transmises à l'assistant</span>
           </div>

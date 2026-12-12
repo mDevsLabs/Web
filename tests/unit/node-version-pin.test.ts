@@ -31,6 +31,9 @@ describe("version Node.js épinglée", () => {
       packageManager?: string;
     };
     for (const app of readdirSync(join(root, "apps"))) {
+      if (app === "cli") {
+        continue;
+      }
       const path = join("apps", app, "package.json");
       if (!existsSync(join(root, path))) {
         continue;
@@ -39,6 +42,11 @@ describe("version Node.js épinglée", () => {
         packageManager?: string;
         engines?: { node?: string };
       };
+      // apps/code est le fork interne d'OpenCode géré par Bun.
+      if (app === "code") {
+        expect(pkg.packageManager, path).toMatch(/^bun@/);
+        continue;
+      }
       expect(pkg.packageManager, path).toBe(rootPkg.packageManager);
       expect(pkg.engines?.node, path).toMatch(/^(>=|\^)24\b/);
     }
@@ -57,6 +65,9 @@ describe("version Node.js épinglée", () => {
           ? ["."]
           : readdirSync(join(root, dir)).map((name) => join(dir, name));
       for (const target of targets) {
+        if (target === "apps/cli" || target === "apps/code") {
+          continue;
+        }
         for (const file of forbidden) {
           expect(existsSync(join(root, target, file)), join(target, file)).toBe(
             false

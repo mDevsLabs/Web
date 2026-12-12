@@ -55,110 +55,108 @@ export { SlashSquareIcon as SquareSlashIcon } from './icons/misc/slash-square.js
 export { LayoutGridIcon as GridIcon } from './icons/interface/layout-grid.js';
 
 // Alias directs sans suffixe Icon pour compatibilité fluide avec l'écosystème existant
-export {
-  SearchIcon as Search,
-  ArrowRightIcon as ArrowRight,
-  ArrowLeftIcon as ArrowLeft,
-  ArrowUpIcon as ArrowUp,
-  ArrowDownIcon as ArrowDown,
-  CheckIcon as Check,
-  XIcon as X,
-  ClockIcon as Clock,
-  SparklesIcon as Sparkles,
-  ShieldCheckIcon as ShieldCheck,
-  ShieldAlertIcon as ShieldAlert,
-  ShieldIcon as Shield,
-  TerminalIcon as Terminal,
-  CpuIcon as Cpu,
-  DatabaseIcon as Database,
-  LayersIcon as Layers,
-  Layers2Icon as Layers2,
-  TrashIcon as Trash,
-  Trash2Icon as Trash2,
-  HelpCircleIcon as HelpCircle,
-  CircleHelpIcon as CircleHelp,
-  AlertTriangleIcon as AlertTriangle,
-  TriangleAlertIcon as TriangleAlert,
-  MoreHorizontalIcon as MoreHorizontal,
-  MoreVerticalIcon as MoreVertical,
-  PlusIcon as Plus,
-  MinusIcon as Minus,
-  PlusCircleIcon as PlusCircle,
-  MinusCircleIcon as MinusCircle,
-  CirclePlusIcon as CirclePlus,
-  CircleMinusIcon as CircleMinus,
-  XCircleIcon as XCircle,
-  CircleXIcon as CircleX,
-  SlidersIcon as Sliders,
-  SlidersHorizontalIcon as SlidersHorizontal,
-  FileTextIcon as FileText,
-  FileIcon as File,
-  FileJsonIcon as FileJson,
-  FolderIcon as Folder,
-  GithubIcon as Github,
-  TwitterIcon as Twitter,
-  LinkedinIcon as Linkedin,
-  InstagramIcon as Instagram,
-  FacebookIcon as Facebook,
-  YoutubeIcon as Youtube,
-  ChromeIcon as Chrome,
-  GitlabIcon as Gitlab,
-  UserIcon as User,
-  UsersIcon as Users,
-  UserRoundIcon as UserRound,
-  BotIcon as Bot,
-  SettingsIcon as Settings,
-  CopyIcon as Copy,
-  EyeIcon as Eye,
-  EyeOffIcon as EyeOff,
-  LockIcon as Lock,
-  UnlockIcon as Unlock,
-  LockOpenIcon as LockOpen,
-  KeyIcon as Key,
-  ExternalLinkIcon as ExternalLink,
-  ChevronDownIcon as ChevronDown,
-  ChevronUpIcon as ChevronUp,
-  ChevronRightIcon as ChevronRight,
-  ChevronLeftIcon as ChevronLeft,
-  ChevronsUpDownIcon as ChevronsUpDown,
-  SendIcon as Send,
-  RefreshCwIcon as RefreshCw,
-  Loader2Icon as Loader2,
-  LoaderCircleIcon as LoaderCircle,
-  InfoIcon as Info,
-  Share2Icon as Share2,
-  DownloadIcon as Download,
-  UploadIcon as Upload,
-  UploadCloudIcon as UploadCloud,
-  CloudUploadIcon as CloudUpload,
-  CalendarIcon as Calendar,
-  GlobeIcon as Globe,
-  Globe2Icon as Globe2,
-  MailIcon as Mail,
-  MessageSquareIcon as MessageSquare,
-  MessageCircleIcon as MessageCircle,
-  MessageCircleQuestionIcon as MessageCircleQuestion,
-  PenSquareIcon as PenSquare,
-  SquarePenIcon as SquarePen,
-  PenLineIcon as PenLine,
-  PencilIcon as Pencil,
-  Maximize2Icon as Maximize2,
-  Minimize2Icon as Minimize2,
-  PieChartIcon as PieChart,
-  LineChartIcon as LineChart,
-  CodeIcon as Code,
-  LaptopIcon as Laptop,
-  SmartphoneIcon as Smartphone,
-  MonitorIcon as Monitor,
-  SunIcon as Sun,
-  MoonIcon as Moon,
-  Volume2Icon as Volume2,
-  VolumeXIcon as VolumeX,
-  PlayIcon as Play,
-  PauseIcon as Pause,
-  SquareStopIcon as Square,
-  BookOpenIcon as BookOpen,
-  BookMarkedIcon as BookMarked,
-  PanelsTopLeftIcon as PanelsTopLeft,
-  SquareCheckIcon as SquareCheck
-};
+export { SearchIcon as Search } from './icons/controls/search.js';
+export { ArrowRightIcon as ArrowRight } from './icons/arrows/arrow-right.js';
+export { ArrowLeftIcon as ArrowLeft } from './icons/arrows/arrow-left.js';
+export { ArrowUpIcon as ArrowUp } from './icons/arrows/arrow-up.js';
+export { ArrowDownIcon as ArrowDown } from './icons/arrows/arrow-down.js';
+export { CheckIcon as Check } from './icons/controls/check.js';
+export { XIcon as X } from './icons/controls/x.js';
+export { ClockIcon as Clock } from './icons/time/clock.js';
+export { SparklesIcon as Sparkles } from './icons/misc/sparkles.js';
+export { ShieldCheckIcon as ShieldCheck } from './icons/security/shield-check.js';
+export { ShieldAlertIcon as ShieldAlert } from './icons/security/shield-alert.js';
+export { ShieldIcon as Shield } from './icons/security/shield.js';
+export { TerminalIcon as Terminal } from './icons/development/terminal.js';
+export { CpuIcon as Cpu } from './icons/devices/cpu.js';
+export { DatabaseIcon as Database } from './icons/cloud/database.js';
+export { Layers2Icon as Layers } from './icons/misc/layers-2.js';
+export { Layers2Icon as Layers2 } from './icons/misc/layers-2.js';
+export { Trash2Icon as Trash } from './icons/objects/trash-2.js';
+export { Trash2Icon as Trash2 } from './icons/objects/trash-2.js';
+export { CircleHelpIcon as HelpCircle } from './icons/interface/circle-help.js';
+export { CircleHelpIcon as CircleHelp } from './icons/interface/circle-help.js';
+export { AlertTriangleIcon as AlertTriangle } from './icons/misc/alert-triangle.js';
+export { AlertTriangleIcon as TriangleAlert } from './icons/misc/alert-triangle.js';
+export { MoreHorizontalIcon as MoreHorizontal } from './icons/interface/more-horizontal.js';
+export { MoreVerticalIcon as MoreVertical } from './icons/interface/more-vertical.js';
+export { PlusIcon as Plus } from './icons/controls/plus.js';
+export { MinusIcon as Minus } from './icons/controls/minus.js';
+export { CirclePlusIcon as PlusCircle } from './icons/interface/circle-plus.js';
+export { CircleMinusIcon as MinusCircle } from './icons/interface/circle-minus.js';
+export { CirclePlusIcon as CirclePlus } from './icons/interface/circle-plus.js';
+export { CircleMinusIcon as CircleMinus } from './icons/interface/circle-minus.js';
+export { CircleXIcon as XCircle } from './icons/interface/circle-x.js';
+export { CircleXIcon as CircleX } from './icons/interface/circle-x.js';
+export { SlidersHorizontalIcon as Sliders } from './icons/controls/sliders-horizontal.js';
+export { SlidersHorizontalIcon as SlidersHorizontal } from './icons/controls/sliders-horizontal.js';
+export { FileTextIcon as FileText } from './icons/files/file-text.js';
+export { FileIcon as File } from './icons/files/file.js';
+export { FileJsonIcon as FileJson } from './icons/files/file-json.js';
+export { FolderIcon as Folder } from './icons/files/folder.js';
+export { GithubIcon as Github } from './icons/brands/github.js';
+export { TwitterIcon as Twitter } from './icons/brands/twitter.js';
+export { LinkedinIcon as Linkedin } from './icons/brands/linkedin.js';
+export { InstagramIcon as Instagram } from './icons/brands/instagram.js';
+export { FacebookIcon as Facebook } from './icons/brands/facebook.js';
+export { YoutubeIcon as Youtube } from './icons/brands/youtube.js';
+export { ChromeIcon as Chrome } from './icons/brands/chrome.js';
+export { GitlabIcon as Gitlab } from './icons/brands/gitlab.js';
+export { UserIcon as User } from './icons/people/user.js';
+export { UsersIcon as Users } from './icons/misc/users.js';
+export { CircleUserRoundIcon as UserRound } from './icons/interface/circle-user-round.js';
+export { BotIcon as Bot } from './icons/misc/bot.js';
+export { SettingsIcon as Settings } from './icons/controls/settings.js';
+export { CopyIcon as Copy } from './icons/misc/copy.js';
+export { EyeIcon as Eye } from './icons/misc/eye.js';
+export { EyeOffIcon as EyeOff } from './icons/misc/eye-off.js';
+export { LockIcon as Lock } from './icons/security/lock.js';
+export { LockOpenIcon as Unlock } from './icons/security/lock-open.js';
+export { LockOpenIcon as LockOpen } from './icons/security/lock-open.js';
+export { KeyIcon as Key } from './icons/security/key.js';
+export { ExternalLinkIcon as ExternalLink } from './icons/misc/external-link.js';
+export { ChevronDownIcon as ChevronDown } from './icons/arrows/chevron-down.js';
+export { ChevronUpIcon as ChevronUp } from './icons/arrows/chevron-up.js';
+export { ChevronRightIcon as ChevronRight } from './icons/arrows/chevron-right.js';
+export { ChevronLeftIcon as ChevronLeft } from './icons/arrows/chevron-left.js';
+export { ChevronsUpDownIcon as ChevronsUpDown } from './icons/misc/chevrons-up-down.js';
+export { SendIcon as Send } from './icons/communication/send.js';
+export { RefreshCwIcon as RefreshCw } from './icons/misc/refresh-cw.js';
+export { Loader2Icon as Loader2 } from './icons/misc/loader-2.js';
+export { Loader2Icon as LoaderCircle } from './icons/misc/loader-2.js';
+export { InfoIcon as Info } from './icons/misc/info.js';
+export { Share2Icon as Share2 } from './icons/misc/share-2.js';
+export { DownloadIcon as Download } from './icons/misc/download.js';
+export { UploadIcon as Upload } from './icons/misc/upload.js';
+export { CloudUploadIcon as UploadCloud } from './icons/cloud/cloud-upload.js';
+export { CloudUploadIcon as CloudUpload } from './icons/cloud/cloud-upload.js';
+export { CalendarIcon as Calendar } from './icons/time/calendar.js';
+export { GlobeIcon as Globe } from './icons/nature/globe.js';
+export { GlobeIcon as Globe2 } from './icons/nature/globe.js';
+export { MailIcon as Mail } from './icons/communication/mail.js';
+export { MessageSquareIcon as MessageSquare } from './icons/communication/message-square.js';
+export { MessageCircleIcon as MessageCircle } from './icons/communication/message-circle.js';
+export { MessageCircleQuestionIcon as MessageCircleQuestion } from './icons/communication/message-circle-question.js';
+export { SquarePenIcon as PenSquare } from './icons/editing/square-pen.js';
+export { SquarePenIcon as SquarePen } from './icons/editing/square-pen.js';
+export { FilePenLineIcon as PenLine } from './icons/files/file-pen-line.js';
+export { PencilIcon as Pencil } from './icons/editing/pencil.js';
+export { Maximize2Icon as Maximize2 } from './icons/interface/maximize-2.js';
+export { Minimize2Icon as Minimize2 } from './icons/interface/minimize-2.js';
+export { ChartPieIcon as PieChart } from './icons/charts/chart-pie.js';
+export { ChartLineIcon as LineChart } from './icons/charts/chart-line.js';
+export { CodeIcon as Code } from './icons/development/code.js';
+export { LaptopIcon as Laptop } from './icons/devices/laptop.js';
+export { SmartphoneIcon as Smartphone } from './icons/devices/smartphone.js';
+export { MonitorIcon as Monitor } from './icons/devices/monitor.js';
+export { SunIcon as Sun } from './icons/nature/sun.js';
+export { MoonIcon as Moon } from './icons/nature/moon.js';
+export { Volume2Icon as Volume2 } from './icons/media/volume-2.js';
+export { VolumeXIcon as VolumeX } from './icons/media/volume-x.js';
+export { PlayIcon as Play } from './icons/media/play.js';
+export { PauseIcon as Pause } from './icons/media/pause.js';
+export { SquareStopIcon as Square } from './icons/interface/square-stop.js';
+export { BookOpenIcon as BookOpen } from './icons/files/book-open.js';
+export { BookMarkedIcon as BookMarked } from './icons/files/book-marked.js';
+export { PanelsTopLeftIcon as PanelsTopLeft } from './icons/interface/panels-top-left.js';
+export { SquareCheckIcon as SquareCheck } from './icons/controls/square-check.js';

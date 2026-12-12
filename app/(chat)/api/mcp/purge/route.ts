@@ -1,8 +1,13 @@
 import { getMaiUser } from "@/lib/auth/session";
 import { purgeMcpLogs } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 export async function POST(request: Request) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const user = await getMaiUser();
   if (!user) {
     return new ChatbotError("unauthorized:chat").toResponse();

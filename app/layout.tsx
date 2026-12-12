@@ -1,27 +1,45 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { Suspense } from "react";
+import { headers } from "next/headers";
+import { type CSSProperties, Suspense } from "react";
 import { AppDialogHost } from "@/components/common/app-dialog-host";
 import { PlatformBridge } from "@/components/common/platform-bridge";
+import { PwaHost } from "@/components/common/pwa-host";
 import { SuiteCommandBarHost } from "@/components/common/suite-command-bar-host";
 import { SWRProvider } from "@/components/common/swr-provider";
 import { ThemePreferenceSync } from "@/components/common/theme-preference-sync";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { resolveCanonicalOrigin } from "@/lib/seo/canonical-origin";
 
 import "./globals.css";
 import "@mdevs/ui/styles.css";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "mAI",
+  },
   description:
     "mAI Web — Votre assistant d'intelligence artificielle tout-en-un.",
   icons: {
-    apple: [{ type: "image/png", url: "/logo.png" }],
-    icon: [{ type: "image/png", url: "/logo.png" }],
+    apple: [
+      {
+        sizes: "180x180",
+        type: "image/png",
+        url: "/icons/apple-touch-icon.png",
+      },
+    ],
+    icon: [
+      { sizes: "192x192", type: "image/png", url: "/icons/icon-192.png" },
+      { sizes: "512x512", type: "image/png", url: "/icons/icon-512.png" },
+    ],
     shortcut: { type: "image/png", url: "/logo.png" },
   },
-  metadataBase: new URL("https://mai.val.run"),
+  // Plus jamais l'ancien backend Val Town : voir `lib/seo/canonical-origin.ts`.
+  metadataBase: new URL(resolveCanonicalOrigin()),
   openGraph: {
     description:
       "mAI Web — Votre assistant d'intelligence artificielle tout-en-un.",
@@ -92,6 +110,27 @@ const THEME_COLOR_SCRIPT = `\
   updateThemeColor();
 })();`;
 
+/**
+ * Injecte le script inline de couleur de thème avec le nonce CSP de la requête.
+ * Isolé dans un composant asynchrone sous `<Suspense fallback={null}>` afin que
+ * `RootLayout` prérende son coquillage HTML/body statique (`cacheComponents: true`,
+ * indispensable pour `/_not-found` et les routes statiques) tout en conservant
+ * le nonce par requête posé par `proxy.ts` et le mode PPR pour les scripts Next.js.
+ */
+async function ThemeColorScript() {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
+  return (
+    <script
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: "Script inline bloquant indispensable pour synchroniser la theme-color et la classe de thème avant le premier rendu du DOM, éliminant tout clignotement ou FOUC (Flash of Unstyled Content)."
+      dangerouslySetInnerHTML={{
+        __html: THEME_COLOR_SCRIPT,
+      }}
+      nonce={nonce}
+    />
+  );
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -101,17 +140,13 @@ export default function RootLayout({
     <html
       className={`${fontSans.variable} ${fontMono.variable} font-sans`}
       lang="fr"
+      style={{ "--font-inter": fontSans.style.fontFamily } as CSSProperties}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: "Script inline bloquant indispensable pour synchroniser la theme-color et la classe de thème avant le premier rendu du DOM, éliminant tout clignotement ou FOUC (Flash of Unstyled Content)."
-          dangerouslySetInnerHTML={{
-            __html: THEME_COLOR_SCRIPT,
-          }}
-        />
-      </head>
       <body className="antialiased md-root">
+        <Suspense fallback={null}>
+          <ThemeColorScript />
+        </Suspense>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -123,6 +158,7 @@ export default function RootLayout({
               <Suspense fallback={null}>
                 <PlatformBridge />
               </Suspense>
+              <PwaHost />
               {/* Le thème est partagé par la suite : au montage, la préférence du
                   compte aligne next-themes (voir le composant pour le contrat). */}
               <ThemePreferenceSync />

@@ -13,7 +13,7 @@ vi.mock("@neondatabase/serverless", () => ({
   neon: neonFactoryMock,
 }));
 
-vi.mock("@vercel/edge-config", () => ({
+vi.mock("@vercel/global-config", () => ({
   get: edgeConfigGetMock,
 }));
 

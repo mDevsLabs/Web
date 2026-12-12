@@ -26,7 +26,7 @@
 -- `AgentTemplate.defaultModelId`
 DO $$
 BEGIN
-  IF to_regclass('public."AgentTemplate"') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'AgentTemplate')) IS NOT NULL THEN
     ALTER TABLE "AgentTemplate"
       ALTER COLUMN "defaultModelId" SET DEFAULT 'mai-2-mini';
     -- Les lignes qui portent encore l'ANCIEN modèle par défaut sont
@@ -43,7 +43,7 @@ END $$;
 -- `Agent.defaultModelId`
 DO $$
 BEGIN
-  IF to_regclass('public."Agent"') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'Agent')) IS NOT NULL THEN
     ALTER TABLE "Agent"
       ALTER COLUMN "defaultModelId" SET DEFAULT 'mai-2-mini';
     UPDATE "Agent"
@@ -58,7 +58,7 @@ END $$;
 -- `ScheduledMessage.modelId`
 DO $$
 BEGIN
-  IF to_regclass('public."ScheduledMessage"') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'ScheduledMessage')) IS NOT NULL THEN
     ALTER TABLE "ScheduledMessage"
       ALTER COLUMN "modelId" SET DEFAULT 'mai-2-mini';
     UPDATE "ScheduledMessage"

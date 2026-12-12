@@ -1,0 +1,704 @@
+/* ============================================================================
+ * BLACKWORLD 2.0 — STYLES MENU UNIFIÉ, QUÊTES 200+200, HUD MONDE OUVERT & DIALOGUES
+ * ============================================================================ */
+
+.bw-play-cta {
+  padding-inline: 1.5rem;
+  letter-spacing: 0.14em;
+}
+
+.bw-session-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.65rem;
+  margin: 0.9rem 0 1.25rem;
+}
+
+.bw-stat-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(198, 221, 148, 0.18);
+  background: rgba(15, 25, 22, 0.76);
+  backdrop-filter: blur(8px);
+}
+
+.bw-stat-pill small {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: rgba(215, 228, 209, 0.65);
+}
+
+.bw-stat-pill strong {
+  font-size: 0.98rem;
+  letter-spacing: 0.05em;
+  color: #eef5e6;
+}
+
+.bw-districts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.2rem;
+}
+
+.bw-district-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top: 3px solid var(--district-accent, #c6dd94);
+  background: linear-gradient(160deg, rgba(20, 31, 29, 0.88), rgba(12, 19, 18, 0.92));
+}
+
+.bw-district-card.discovered {
+  border-color: rgba(198, 221, 148, 0.28);
+}
+
+.bw-district-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+}
+
+.bw-district-num {
+  color: var(--district-accent, #c6dd94);
+  font-weight: 700;
+}
+
+.bw-district-badge {
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e6efe0;
+}
+
+.bw-district-card h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  letter-spacing: 0.08em;
+  color: #f4f8ee;
+}
+
+.bw-district-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: var(--district-accent, #c6dd94);
+}
+
+.bw-district-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.42;
+  color: rgba(226, 236, 222, 0.78);
+  flex: 1;
+}
+
+.bw-district-faction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: rgba(215, 228, 209, 0.68);
+  padding-top: 0.35rem;
+}
+
+.bw-district-faction strong {
+  color: var(--district-accent, #c6dd94);
+  font-weight: 700;
+  text-align: right;
+}
+
+.bw-district-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: rgba(215, 228, 209, 0.72);
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ── Onglets du Guide (BlackWorld / BlackLine) ── */
+.guide-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.guide-tab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  text-align: left;
+  border-radius: 10px;
+  border: 1px solid rgba(167, 183, 154, 0.24);
+  background: rgba(16, 28, 23, 0.78);
+  color: #b7c4b0;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.guide-tab:hover {
+  border-color: rgba(198, 221, 148, 0.5);
+  color: #edf0e7;
+}
+
+.guide-tab > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guide-tab b {
+  font: 700 15px Blackline, Impact, 'Arial Narrow', sans-serif;
+  letter-spacing: 1.4px;
+}
+
+.guide-tab small {
+  font: 9px 'Courier New', monospace;
+  letter-spacing: 1.1px;
+  color: rgba(205, 220, 198, 0.7);
+}
+
+.guide-tab-bw.active {
+  border-color: #d4b464;
+  background: linear-gradient(135deg, rgba(212, 180, 100, 0.18), rgba(16, 28, 25, 0.92));
+  color: #f3dc9a;
+  box-shadow: 0 0 24px rgba(212, 180, 100, 0.14);
+}
+
+.guide-tab-bl.active {
+  border-color: #c6dd94;
+  background: linear-gradient(135deg, rgba(198, 221, 148, 0.18), rgba(16, 28, 22, 0.92));
+  color: #d9ebb2;
+  box-shadow: 0 0 24px rgba(198, 221, 148, 0.14);
+}
+
+.guide-districts {
+  margin-top: 28px;
+}
+
+@media (max-width: 640px) {
+  .guide-tabs {
+    grid-template-columns: 1fr;
+  }
+  .guide-steps.cols-4,
+  .guide-steps.cols-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── Aperçu Tenues dans la Boutique BW ── */
+.outfit-preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  height: 132px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08), rgba(11, 18, 17, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.outfit-preview .outfit-badge {
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  color: var(--outfit-accent, #c6dd94);
+  font-weight: 700;
+}
+
+.outfit-silhouette {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.outfit-silhouette i {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--outfit-accent, #c6dd94);
+  opacity: 0.9;
+}
+
+.outfit-silhouette b {
+  display: block;
+  width: 44px;
+  height: 34px;
+  border-radius: 10px 10px 6px 6px;
+  background: linear-gradient(180deg, var(--outfit-accent, #c6dd94), #1c2725);
+}
+
+.outfit-silhouette em {
+  display: block;
+  width: 34px;
+  height: 10px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.outfit-preview > span:last-child {
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: rgba(226, 236, 222, 0.62);
+}
+
+.skin-card.locked-shop {
+  border-style: dashed;
+  border-color: rgba(230, 193, 92, 0.45);
+}
+
+/* ── Page Quêtes 200+200 & Succès ── */
+.bw-quest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.bw-quest-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(16, 26, 24, 0.86);
+}
+
+.bw-quest-card.ready {
+  border-color: rgba(198, 221, 148, 0.6);
+  box-shadow: 0 0 24px rgba(198, 221, 148, 0.12);
+}
+
+.bw-quest-card.claimed {
+  opacity: 0.66;
+}
+
+.bw-quest-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+}
+
+.bw-quest-tag {
+  color: rgba(215, 228, 209, 0.65);
+}
+
+.bw-quest-reward {
+  color: #e6c15c;
+  font-weight: 700;
+}
+
+.bw-quest-card h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: #f3f7ee;
+}
+
+.bw-quest-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: rgba(224, 234, 220, 0.78);
+  flex: 1;
+}
+
+.bw-quest-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  font-family: monospace;
+}
+
+.bw-quest-bar i {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  display: block;
+}
+
+.bw-quest-bar b {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #9ad47b, #e6c15c);
+}
+
+.bw-quest-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 0.25rem;
+}
+
+.bw-quest-done {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: #8ee89a;
+  font-weight: 700;
+}
+
+.bw-quest-pending {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: rgba(215, 228, 209, 0.6);
+}
+
+.bw-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1.5rem;
+}
+
+.bw-ach-card {
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(14, 22, 20, 0.72);
+  opacity: 0.72;
+}
+
+.bw-ach-card.unlocked {
+  opacity: 1;
+  border-color: rgba(230, 193, 92, 0.55);
+  background: linear-gradient(145deg, rgba(36, 36, 22, 0.82), rgba(16, 25, 22, 0.9));
+}
+
+.bw-ach-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.bw-ach-head strong {
+  font-size: 0.7rem;
+  color: #e6c15c;
+  letter-spacing: 0.1em;
+}
+
+.bw-ach-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  color: #f3f7ee;
+}
+
+.bw-ach-card p {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: rgba(220, 232, 218, 0.75);
+}
+
+.classic-preview-card {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1.2rem;
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(15, 25, 23, 0.8);
+}
+
+
+/* Sélecteur de difficulté BlackWorld (accueil + menu pause) */
+.bw-difficulty {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  max-width: 420px;
+}
+
+.bw-difficulty-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: 10px;
+  border: 1px solid rgba(198, 221, 148, 0.18);
+  background: rgba(15, 25, 22, 0.76);
+}
+
+.bw-difficulty-option {
+  height: 34px;
+  border-radius: 7px;
+  background: transparent;
+  color: #aebfa1;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  transition: background 0.15s, color 0.15s;
+}
+
+.bw-difficulty-option:hover {
+  color: #e4e8dc;
+}
+
+.bw-difficulty-option.active {
+  background: var(--lime);
+  color: #0b160f;
+}
+
+.bw-difficulty-option:focus-visible {
+  outline: 1px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.bw-difficulty-hint {
+  font-size: 0.66rem;
+  color: #9bad8b;
+}
+
+.pause-card .bw-difficulty.compact {
+  margin: 0 0 12px;
+  max-width: none;
+}
+
+.pause-card .quality-picker select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: #101b17;
+  color: #e4ecdf;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.pause-card .quality-picker select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.pause-card .quality-picker input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 28px;
+  margin: 0.15rem 0 0.35rem;
+  accent-color: #d4b464;
+  cursor: pointer;
+}
+
+.pause-card .quality-picker input[type="range"]:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pause-card .quality-picker input[type="range"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.pause-card .quality-picker .quality-auto {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #e4ecdf;
+  margin: 0.1rem 0 0.25rem;
+  cursor: pointer;
+}
+
+.pause-card .quality-picker .quality-auto input {
+  width: auto;
+  min-height: 0;
+  accent-color: #d4b464;
+}
+
+
+/* ── Garage personnel & cartes véhicules (Boutique / Overlay / Téléphone) ── */
+.bw-garage-panel {
+  margin-bottom: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(82, 230, 200, 0.28);
+  background: linear-gradient(155deg, rgba(18, 32, 30, 0.94), rgba(14, 23, 22, 0.96));
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.bw-garage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.bw-garage-head h3 {
+  margin: 0.2rem 0 0;
+  font-size: 1rem;
+  color: #edf7ea;
+}
+
+.bw-personal-badge {
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--veh-color, #52e6c8);
+  background: rgba(16, 26, 25, 0.85);
+  font-size: 0.76rem;
+  color: #d6ebe2;
+}
+
+.bw-garage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.bw-garage-bay {
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.bw-bay-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+}
+
+.bw-bay-head span {
+  color: #8eb3a7;
+  font-family: monospace;
+}
+
+.bw-bay-head b {
+  color: #eff5e8;
+}
+
+.bw-bay-select-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  color: #a9bdb3;
+}
+
+.bw-garage-select {
+  width: 100%;
+  padding: 0.42rem 0.55rem;
+  border-radius: 8px;
+  border: 1px solid rgba(198, 221, 148, 0.28);
+  background: #101b19;
+  color: #edf4e7;
+  font-size: 0.78rem;
+}
+
+.bw-garage-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.76rem;
+  color: #b7c9be;
+}
+
+.bw-color-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.bw-color-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.bw-color-dot.active {
+  border-color: #ffffff;
+  transform: scale(1.16);
+  box-shadow: 0 0 0 2px rgba(82, 230, 200, 0.45);
+}
+
+.bw-personal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bw-personal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.bw-personal-chips button.active {
+  border-color: #52e6c8;
+  color: #52e6c8;
+}
+
+.veh-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(11, 18, 17, 0.75);
+  border-left: 3px solid var(--veh-color, #52e6c8);
+}
+
+.veh-preview.empty {
+  justify-content: center;
+  min-height: 56px;
+  color: #7c9188;
+  font-size: 0.76rem;
+  border-left-color: rgba(255, 255, 255, 0.15);
+}
+
+.veh-preview-svg {
+  width: 96px;
+  height: 46px;
+  flex-shrink: 0;
+}
+
+.veh-preview-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  font-family: monospace;
+  font-size: 0.72rem;
+  color: #a9bfb5;
+}
+
+.veh-preview-stats b {
+  color: #f3f7eb;
+  font-size: 0.82rem;
+}
+

@@ -10,5 +10,6 @@ export interface TabsProps {
     defaultValue?: string;
     onValueChange?: (value: string) => void;
     label: string;
+    className?: string;
 }
-export declare function Tabs({ items, label, defaultValue, ...props }: TabsProps): import("react").JSX.Element;
+export declare function Tabs({ items, label, defaultValue, className, ...props }: TabsProps): import("react").JSX.Element;

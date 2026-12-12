@@ -89,7 +89,7 @@ export function MemoryEntryRow({
             <div className="flex items-center gap-2">
               <input
                 aria-label="Modifier les tags de la mémoire"
-                className="h-7 w-32 rounded-lg border border-border/60 bg-background px-2 text-[11px] outline-none"
+                className="h-7 w-32 rounded-lg border border-border/60 bg-background px-2 text-[11px] outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
                 onChange={(e) => onChangeTags(e.target.value)}
                 placeholder="Tags séparés par virgule"
                 value={editTagsInput}

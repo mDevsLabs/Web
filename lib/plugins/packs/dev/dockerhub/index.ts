@@ -103,7 +103,7 @@ async function dockerRequest(
 function dockerListRepos(deps: PluginToolDeps) {
   return tool({
     description: "Liste les dépôts Docker Hub du compte connecté.",
-    execute: async ({ maxResults }) => {
+    execute: async ({ maxResults, page }) => {
       const opened = await session(deps);
       if (!opened.ok) {
         return { error: opened.error };
@@ -114,7 +114,7 @@ function dockerListRepos(deps: PluginToolDeps) {
         base: BASE,
         descriptor,
         path,
-        query: { page_size: maxResults },
+        query: { page, page_size: maxResults },
         signal: deps.signal,
         token: opened.data.jwt,
       });
@@ -129,6 +129,9 @@ function dockerListRepos(deps: PluginToolDeps) {
           private: row.is_private === true,
         }));
       return {
+        hasMore: repos.length >= maxResults,
+        nextPage: page + 1,
+        page,
         repos,
         source: sourceRef(`${BASE}${path}`, "Dépôts Docker Hub"),
         total: repos.length,
@@ -136,6 +139,7 @@ function dockerListRepos(deps: PluginToolDeps) {
     },
     inputSchema: z.object({
       maxResults: z.number().int().min(1).max(20).default(10),
+      page: z.number().int().min(1).max(1000).default(1),
     }),
   });
 }
@@ -143,7 +147,7 @@ function dockerListRepos(deps: PluginToolDeps) {
 function dockerListTags(deps: PluginToolDeps) {
   return tool({
     description: "Liste les étiquettes d'un dépôt Docker Hub du compte.",
-    execute: async ({ maxResults, repository }) => {
+    execute: async ({ maxResults, page, repository }) => {
       const name = repoName(repository.trim());
       if (!name) {
         return { error: "Nom de dépôt Docker Hub invalide." };
@@ -158,7 +162,7 @@ function dockerListTags(deps: PluginToolDeps) {
         base: BASE,
         descriptor,
         path,
-        query: { page_size: maxResults },
+        query: { page, page_size: maxResults },
         signal: deps.signal,
         token: opened.data.jwt,
       });
@@ -172,6 +176,9 @@ function dockerListTags(deps: PluginToolDeps) {
           name: textField(row.name, 80),
         }));
       return {
+        hasMore: tags.length >= maxResults,
+        nextPage: page + 1,
+        page,
         source: sourceRef(`${BASE}${path}`, "Étiquettes Docker Hub"),
         tags,
         total: tags.length,
@@ -179,6 +186,7 @@ function dockerListTags(deps: PluginToolDeps) {
     },
     inputSchema: z.object({
       maxResults: z.number().int().min(1).max(20).default(10),
+      page: z.number().int().min(1).max(1000).default(1),
       repository: z.string().trim().min(1).max(80),
     }),
   });

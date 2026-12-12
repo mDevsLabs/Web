@@ -12,15 +12,16 @@ function skipTo(mm:MissionManager,id:string){
   mm.init(done,0,'owl');assert.equal(mm.active?.def.id,id);
 }
 
-test('la campagne compte 12 chapitres consécutifs aux identifiants uniques et aux récompenses croissantes',()=>{
+test('la campagne compte 4 chapitres de 3 opérations aux identifiants uniques et aux récompenses croissantes',()=>{
   const mm=manager();
   assert.equal(mm.campaign.length,12);
-  assert.deepEqual(mm.campaign.map(m=>m.chapter),[1,2,3,4,5,6,7,8,9,10,11,12]);
+  assert.deepEqual(mm.campaign.map(m=>m.chapter),[1,1,1,2,2,2,3,3,3,4,4,4]);
+  assert.deepEqual(mm.campaign.map(m=>m.operation),[1,2,3,1,2,3,1,2,3,1,2,3]);
   assert.equal(new Set(mm.campaign.map(m=>m.id)).size,12);
   assert.ok(mm.campaign[10].rewardBw>mm.campaign[9].rewardBw&&mm.campaign[11].rewardBw>mm.campaign[10].rewardBw);
 });
 
-test('chaque étape des chapitres 11 et 12 a une cible valide dans la carte et des effectifs jouables',()=>{
+test('chaque étape des opérations 3 des chapitres 3 et 4 a une cible valide dans la carte et des effectifs jouables',()=>{
   const mm=manager(),half=city.map.width/2,halfD=city.map.depth/2;
   for(const m of mm.campaign.slice(10)){
     assert.ok(m.steps.length>=3);assert.ok(m.timeLimitSec&&m.timeLimitSec>=240);
@@ -54,7 +55,8 @@ test('chapitre 11 : les caches ne tombent que sous un souffle assez proche, puis
   assert.equal(mm.recordEvent('eliminate_hostiles',2),null);
   const done=mm.recordEvent('eliminate_hostiles',1);
   assert.equal(done?.kind,'completed');assert.equal(done?.mission.id,'camp-11-caches');
-  assert.equal(mm.active?.def.id,'camp-12-blackout','le chapitre 12 s’enchaîne');
+  assert.equal(mm.active?.def.id,'camp-12-blackout','l’opération suivante du même chapitre s’enchaîne');
+  assert.equal(mm.claimedChapters.has('chapter-4'),false,'le chapitre 4 reste ouvert');
 });
 
 test('un souffle ne détruit pas de cache hors de l’étape concernée',()=>{

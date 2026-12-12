@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 function TreeView({ nodes, onSelect, label }) {
   function branch(items) {

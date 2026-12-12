@@ -12,9 +12,11 @@ import {
 } from "@/lib/search/sources";
 
 describe("vocabulaire des sources de recherche", () => {
-  it("expose les cinq sources attendues, Wikipédia comprise", () => {
+  it("expose les sept sources attendues, Wikipédia, GitHub et Sciences comprises", () => {
     expect(MAI_SEARCH_SOURCE_KEYS).toContain("wikipedia");
-    expect(MAI_SEARCH_SOURCE_KEYS).toHaveLength(5);
+    expect(MAI_SEARCH_SOURCE_KEYS).toContain("github");
+    expect(MAI_SEARCH_SOURCE_KEYS).toContain("arxiv");
+    expect(MAI_SEARCH_SOURCE_KEYS).toHaveLength(7);
   });
 
   it("retombe sur toutes les sources quand la liste est illisible", () => {

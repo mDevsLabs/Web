@@ -27,17 +27,3 @@ __reExport(knowledge_article_exports, require("./knowledge-article-timeline.cjs"
 __reExport(knowledge_article_exports, require("./knowledge-article-stats.cjs"), module.exports);
 __reExport(knowledge_article_exports, require("./knowledge-article-empty-state.cjs"), module.exports);
 __reExport(knowledge_article_exports, require("./knowledge-article-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./knowledge-article-overview.cjs"),
-  ...require("./knowledge-article-card.cjs"),
-  ...require("./knowledge-article-list.cjs"),
-  ...require("./knowledge-article-table.cjs"),
-  ...require("./knowledge-article-form.cjs"),
-  ...require("./knowledge-article-filters.cjs"),
-  ...require("./knowledge-article-timeline.cjs"),
-  ...require("./knowledge-article-stats.cjs"),
-  ...require("./knowledge-article-empty-state.cjs"),
-  ...require("./knowledge-article-settings.cjs")
-});

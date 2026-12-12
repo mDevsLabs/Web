@@ -1,12 +1,54 @@
 import { randomUUID } from "node:crypto";
 import { withBotId } from "botid/next/config";
 import type { NextConfig } from "next";
+import { buildSecurityHeaders } from "./lib/security/headers";
+import { buildImageRemotePatterns } from "./lib/security/image-hosts";
 
 const basePath = process.env.IS_DEMO === "1" ? "/demo" : "";
-const isDev = process.env.NODE_ENV === "development";
 const isProd = process.env.NODE_ENV === "production";
 // Identifiant commun au bundle client et au serveur, même sans numéro de release.
 const webBuildId = process.env.VERCEL_DEPLOYMENT_ID || randomUUID();
+
+/**
+ * HÔTES MÉDIA VIBE EXPOSÉS AU CLIENT.
+ *
+ * Le navigateur ne peut pas lire `S3_PUBLIC_URL` (ni aucun secret de
+ * stockage). `MediaCarousel` et `PostCard` doivent pourtant refuser une URL
+ * étrangère : la liste des hôtes autorisés est donc inlinée au build sous
+ * `NEXT_PUBLIC_VIBE_MEDIA_HOSTS`. Elle ne contient que des noms d'hôte, et
+ * `lib/vibe/media-url.ts` y ajoute toujours les valeurs par défaut.
+ */
+const vibeMediaHosts = (() => {
+  const hosts = new Set<string>([
+    "s3.z1storage.com",
+    "*.r2.dev",
+    ...(process.env.VIBE_MEDIA_ALLOWED_HOSTS ?? "")
+      .split(",")
+      .map((entry: string) => entry.trim().toLowerCase())
+      .filter(Boolean),
+  ]);
+  const addUrl = (raw?: string) => {
+    if (!raw) return;
+    try {
+      const host = new URL(raw).hostname.toLowerCase();
+      if (host) hosts.add(host);
+    } catch {
+      // Une valeur illisible est ignorée : la liste se resserre.
+    }
+  };
+  addUrl(process.env.VIBE_CDN_URL);
+  addUrl(process.env.S3_PUBLIC_URL);
+  addUrl(process.env.Z1_PUBLIC_URL);
+  addUrl(process.env.S3_ENDPOINT);
+  addUrl(process.env.Z1_ENDPOINT);
+  for (let index = 1; index <= 10; index += 1) {
+    addUrl(process.env[`S3_PUBLIC_URL_${index}`]);
+    addUrl(process.env[`S3_PUBLIC_URL${index}`]);
+    addUrl(process.env[`Z1_PUBLIC_URL_${index}`]);
+    addUrl(process.env[`Z1_PUBLIC_URL${index}`]);
+  }
+  return [...hosts].join(",");
+})();
 
 /**
  * NOMBRE DE TRAVAILLEURS DE COMPILATION — PLAFOND DE MÉMOIRE.
@@ -40,153 +82,9 @@ const buildWorkers = (() => {
   return nombre;
 })();
 
-// CSP pragmatique : pas de nonce (incompatible avec cacheComponents/PPR, qui
-// sert du HTML statique partagé). Les hôtes externes reflètent les usages
-// réels du code (Pyodide jsdelivr, sandbox srcDoc tailwind/unpkg, kroki.io,
-// uploads Vercel Blob, stockage S3/R2 des fichiers cloud & avatars,
-// images de secours picsum). BotID et le streaming passent par 'self'.
-function buildContentSecurityPolicy(): string {
-  // Origine de l'API mAI, telle que configurée pour le backend. Elle doit être
-  // déclarée explicitement dans connect-src : les navigateurs refusent de la
-  // déduire, et une politique trop étroite coupe le réseau en silence (des
-  // erreurs de console, pas une page d'explication).
-  const apiOrigin = (() => {
-    try {
-      return new URL(
-        process.env.NEXT_PUBLIC_MAI_API_URL || "https://mai.val.run"
-      ).origin;
-    } catch {
-      return "https://mai.val.run";
-    }
-  })();
-
-  // Fichiers cloud et avatars servis directement depuis le stockage S3/R2
-  // (S3_PUBLIC_URL / S3_PUBLIC_URL_* côté backend Val Town).
-  const storageHosts = ["https://s3.z1storage.com", "https://*.r2.dev"];
-  const directives: Record<string, string[]> = {
-    "base-uri": ["'self'"],
-    "connect-src": [
-      "'self'",
-      "https://cdn.jsdelivr.net",
-      "https://kroki.io",
-      // Le relais BFF de Vibe (`app/(chat)/api/vibe/**`) porte désormais le
-      // trafic Vibe : le fil, les messages et le temps réel de `/vibe` passent
-      // par `'self'`, déjà présent ci-dessus. L'origine de l'API mAI reste
-      // déclarée pour les appels qui lui échappent encore — l'authentification
-      // Vibe et la révocation de session (cf. docs/2-vibe/INTEGRATION.md § 7).
-      apiOrigin,
-      ...(isDev ? ["ws:", "wss:", "http://localhost:*"] : []),
-    ],
-    "default-src": ["'self'"],
-    "font-src": ["'self'", "data:"],
-    "form-action": ["'self'"],
-    // `'none'` et non `'self'` : l'application ne doit pas être intégrable dans
-    // une iframe tierce. C'est la protection contre le clickjacking que
-    // `X-Frame-Options` apporte, mais en moderne — et il est ajouté en doublon
-    // plus bas pour les navigateurs anciens.
-    "frame-ancestors": ["'none'"],
-    "frame-src": [
-      "'self'",
-      "blob:",
-      "data:",
-      "https://*.public.blob.vercel-storage.com",
-      // Les vidéos de présentation des modèles et la carte d'actualité mAI-2
-      // sont des embeds YouTube : sans ces origines, l'iframe restérait blanche.
-      "https://www.youtube.com",
-      "https://www.youtube-nocookie.com",
-      ...storageHosts,
-    ],
-    "img-src": [
-      "'self'",
-      "data:",
-      "blob:",
-      "https://*.public.blob.vercel-storage.com",
-      "https://avatar.vercel.sh",
-      "https://models.dev",
-      // Icônes des sites dans les résultats de recherche (mAI Search et
-      // résultats web du chat). Le service S2 de Google est déprécié : il
-      // renvoie des 404 et fait échouer l'affichage de l'icône.
-      "https://favicon.im",
-      "https://picsum.photos",
-      "https://api.dicebear.com",
-      // Hébergeur historique des visuels du Site (apps/site/docs/news) :
-      // sans lui, les couvertures d'actualités restaient cassées (alt visible).
-      "https://upload.fs.fr",
-      // Vignettes de couverture des vidéos YouTube (cartes d'actualité).
-      "https://i.ytimg.com",
-      apiOrigin,
-      ...storageHosts,
-    ],
-    "manifest-src": ["'self'"],
-    "media-src": [
-      "'self'",
-      "data:",
-      "blob:",
-      "https://*.public.blob.vercel-storage.com",
-      // Même hébergeur pour les éventuelles vidéos d'actualité en lecteur HTML5.
-      "https://upload.fs.fr",
-      apiOrigin,
-      ...storageHosts,
-    ],
-    "object-src": ["'none'"],
-    // Doit être déclarée à part : `report-uri` est une directive propre, pas un
-    // mot-clé acceptant une liste de sources.
-    "report-uri": ["/api/security/csp-report"],
-    "script-src": [
-      "'self'",
-      "'unsafe-inline'",
-      "https://cdn.jsdelivr.net",
-      "https://cdn.tailwindcss.com",
-      "https://unpkg.com",
-      // Blackline compile le WebAssembly de sa physique (Rapier). N'autorise
-      // QUE la compilation Wasm, pas `eval` sur du JavaScript.
-      "'wasm-unsafe-eval'",
-      ...(isDev ? ["'unsafe-eval'"] : []),
-    ],
-    "style-src": ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net"],
-    "worker-src": ["'self'", "blob:"],
-  };
-
-  // Point de rapport CSP : report-uri /api/security/csp-report
-  return Object.entries(directives)
-    .map(([directive, values]) => `${directive} ${values.join(" ")}`)
-    .join("; ");
-}
-
-const securityHeaders = [
-  {
-    key: "X-Content-Type-Options",
-    value: "nosniff",
-  },
-  {
-    // Redondance assumée avec `frame-ancestors 'none'` pour les navigateurs
-    // qui ne comprennent pas CSP. Ni le framework ni le backend ne
-    // positionnaient cet en-tête sur l'application.
-    key: "X-Frame-Options",
-    value: "DENY",
-  },
-  {
-    key: "Referrer-Policy",
-    value: "strict-origin-when-cross-origin",
-  },
-  {
-    key: "Permissions-Policy",
-    value:
-      "camera=(self), microphone=(self), geolocation=(), payment=(), usb=()",
-  },
-  {
-    key: "X-DNS-Prefetch-Control",
-    value: "on",
-  },
-  ...(isProd
-    ? [
-        {
-          key: "Strict-Transport-Security",
-          value: "max-age=63072000; includeSubDomains",
-        },
-      ]
-    : []),
-];
+// En-têtes statiques testables, définis une seule fois dans
+// `lib/security/headers.ts` (COOP, CORP, HSTS preload, Permissions-Policy).
+const securityHeaders = buildSecurityHeaders({ isProd });
 
 const nextConfig: NextConfig = {
   // pdfkit lit ses métriques de police sur le disque. Le bundler les perd :
@@ -211,6 +109,8 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
     NEXT_PUBLIC_MAI_WEB_BUILD_ID: webBuildId,
+    // Hôtes média acceptés par le rendu Vibe (voir `lib/vibe/media-url.ts`).
+    NEXT_PUBLIC_VIBE_MEDIA_HOSTS: vibeMediaHosts,
   },
   experimental: {
     cachedNavigations: true,
@@ -265,21 +165,34 @@ const nextConfig: NextConfig = {
     turbopackFileSystemCacheForDev: false,
   },
   async headers() {
-    // CSP_REPORT_ONLY=1 permet un premier déploiement en observation seule.
-    const cspHeaderKey =
-      process.env.CSP_REPORT_ONLY === "1"
-        ? "Content-Security-Policy-Report-Only"
-        : "Content-Security-Policy";
+    // La CSP n'est PLUS déclarée ici : elle est construite par requête dans
+    // `proxy.ts` (`lib/security/csp.ts`), seule façon de poser un nonce unique
+    // et donc de retirer `'unsafe-inline'` de `script-src`. Deux en-têtes CSP
+    // pour la même réponse seraient intersectés par le navigateur, et le
+    // second — sans nonce — bloquerait les scripts de Next.js.
     return [
+      {
+        headers: [...securityHeaders],
+        source: "/(.*)",
+      },
+      // Service worker hôte : jamais mis en cache HTTP afin de déployer toute
+      // mise à jour immédiatement et d'appliquer une CSP dédiée stricte.
       {
         headers: [
           {
-            key: cspHeaderKey,
-            value: buildContentSecurityPolicy(),
+            key: "Content-Type",
+            value: "application/javascript; charset=utf-8",
           },
-          ...securityHeaders,
+          {
+            key: "Cache-Control",
+            value: "no-cache, no-store, must-revalidate",
+          },
+          {
+            key: "Service-Worker-Allowed",
+            value: "/",
+          },
         ],
-        source: "/(.*)",
+        source: "/sw.js",
       },
       // Artefacts du jeu Blackline. Les chunks À NOM HACHÉ peuvent être mis en
       // cache indéfiniment. L'entrée `blackline.js` porte un nom FIXE : son
@@ -309,7 +222,16 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=604800",
+            value: "no-cache, must-revalidate",
+          },
+        ],
+        source: "/blackline/manifest.json",
+      },
+      {
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
           },
         ],
         source: "/blackline/fonts/:path*",
@@ -339,55 +261,11 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     imageSizes: [16, 24, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,
-    // Aligné sur l'`img-src` de la CSP ci-dessus : les deux listes doivent
-    // accepter les mêmes sources, sinon une URL d'avatar autorisée par la CSP
-    // échoue à l'optimisation et l'image ne s'affiche pas.
-    qualities: [60, 75, 90],
-    remotePatterns: [
-      {
-        hostname: "avatar.vercel.sh",
-      },
-      {
-        hostname: "*.public.blob.vercel-storage.com",
-        protocol: "https",
-      },
-      {
-        hostname: "models.dev",
-        protocol: "https",
-      },
-      // Stockage des fichiers cloud (S3/R2), déjà autorisé par la CSP.
-      {
-        hostname: "s3.z1storage.com",
-        protocol: "https",
-      },
-      {
-        hostname: "*.r2.dev",
-        protocol: "https",
-      },
-      // Les trois hôtes suivants figuraient dans l'`img-src` de la CSP sans être
-      // dans cette liste : la politique les admettait, l'optimiseur les refusait.
-      // Un `<Image>` pointant sur l'un d'eux renvoyait une erreur au lieu d'une
-      // image — et en `next/image` non optimisé, le contraste entre les deux
-      // listes passait inaperçu jusqu'à l'affichage.
-      {
-        hostname: "api.dicebear.com",
-        protocol: "https",
-      },
-      {
-        hostname: "picsum.photos",
-        protocol: "https",
-      },
-      // Icônes des sites dans les résultats de recherche. Aligné sur
-      // l'`img-src` de la CSP ci-dessus : les deux listes doivent accepter les
-      // mêmes sources, sinon l'icône est refusée par le navigateur.
-      //
-      // `www.google.com` n'est plus dans cette liste : il n'y servait qu'aux
-      // favicons, via le service S2 — déprécié et remplacé par `favicon.im`.
-      {
-        hostname: "favicon.im",
-        protocol: "https",
-      },
-    ],
+    // Aligné sur l'`img-src` de la CSP : les deux listes sont construites par
+    // `lib/security/image-hosts.ts`, avec un `pathname` borné pour chaque hôte.
+    remotePatterns: buildImageRemotePatterns(
+      process.env.NEXT_PUBLIC_MAI_API_URL
+    ),
   },
   logging: {
     fetches: {
@@ -405,11 +283,13 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
     "/*": [
       "./.github/**",
-      "./apps/coder/**",
+      "./apps/cli/**",
+      "./apps/code/**",
       "./apps/desktop/**",
       "./apps/mobile/**",
       "./docs/**",
       "./tests/**",
+      "./tools/mai-rename/**",
     ],
     "/site": ["./lib/quizzly/curriculum/**"],
   },

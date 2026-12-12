@@ -1,6 +1,7 @@
 import { Loader2Icon as Loader2, UserIcon as User } from "@mdevs/icons";
 import type React from "react";
 import { useState } from "react";
+import { sanitizeVibeAvatarUrl } from "@/lib/vibe/media-url";
 
 export interface ProfileAvatarProps {
   alt?: string;
@@ -34,7 +35,7 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   const [imageLoaded, setImageLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
 
-  const cleanSrc = src && !src.includes("unsplash.com") ? src.trim() : null;
+  const cleanSrc = sanitizeVibeAvatarUrl(src);
   const isCompact = size === "xs" || size === "sm";
   const sizeClass = size === "custom" ? "" : SIZE_CLASSES[size];
 

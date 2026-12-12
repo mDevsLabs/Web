@@ -12,10 +12,10 @@
 -- 1. Préférence de mode d'écran. Alignée sur Chat.mode (VARCHAR(10) : la même
 --    contrainte de longueur doit accueillir 'chat' comme 'agent').
 DO $$ BEGIN
-  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = 'AgentSettings') THEN
+  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'AgentSettings') THEN
     IF NOT EXISTS (
       SELECT 1 FROM information_schema.columns
-      WHERE table_name = 'AgentSettings' AND column_name = 'defaultMode'
+      WHERE table_schema = current_schema() AND table_name = 'AgentSettings' AND column_name = 'defaultMode'
     ) THEN
       ALTER TABLE "AgentSettings"
         ADD COLUMN "defaultMode" VARCHAR(10) DEFAULT 'chat' NOT NULL;
@@ -33,10 +33,10 @@ DO $$
 DECLARE
   constraint_name TEXT;
 BEGIN
-  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = 'AgentSettings') THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'AgentSettings')) IS NOT NULL THEN
     FOR constraint_name IN
       SELECT conname FROM pg_constraint
-      WHERE conrelid = '"AgentSettings"'::regclass
+      WHERE conrelid = to_regclass(format('%I.%I', current_schema(), 'AgentSettings'))
         AND contype = 'c'
         AND pg_get_constraintdef(oid) ILIKE '%reasoningLevel%'
     LOOP
@@ -47,11 +47,13 @@ END $$;
 
 -- statement-breakpoint
 DO $$ BEGIN
-  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = 'AgentSettings') THEN
+  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'AgentSettings') THEN
     ALTER TABLE "AgentSettings"
       ADD CONSTRAINT "AgentSettings_reasoningLevel_check"
       CHECK ("reasoningLevel" IN ('max', 'xhigh', 'high', 'medium', 'low', 'minimal', 'none'));
   END IF;
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
 END $$;
 
 -- statement-breakpoint
@@ -59,10 +61,10 @@ DO $$
 DECLARE
   constraint_name TEXT;
 BEGIN
-  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = 'AgentRun') THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'AgentRun')) IS NOT NULL THEN
     FOR constraint_name IN
       SELECT conname FROM pg_constraint
-      WHERE conrelid = '"AgentRun"'::regclass
+      WHERE conrelid = to_regclass(format('%I.%I', current_schema(), 'AgentRun'))
         AND contype = 'c'
         AND pg_get_constraintdef(oid) ILIKE '%reasoningLevel%'
     LOOP
@@ -73,11 +75,13 @@ END $$;
 
 -- statement-breakpoint
 DO $$ BEGIN
-  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = 'AgentRun') THEN
+  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'AgentRun') THEN
     ALTER TABLE "AgentRun"
       ADD CONSTRAINT "AgentRun_reasoningLevel_check"
       CHECK ("reasoningLevel" IN ('max', 'xhigh', 'high', 'medium', 'low', 'minimal', 'none'));
   END IF;
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
 END $$;
 
 -- statement-breakpoint

@@ -11,6 +11,7 @@
  */
 
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { BlacklineHost } from "@/components/blackline/blackline-host";
 import { requireUser } from "@/lib/auth/require-user";
 import { getBlacklineSettings } from "@/lib/blackline/queries";
@@ -24,35 +25,35 @@ export const metadata: Metadata = {
 };
 
 export default async function BlacklinePage() {
-  // Les réglages sont lus CÔTÉ SERVEUR : le client ne fait que les refléter.
-  // Un échec de lecture ne doit pas empêcher le jeu de s'ouvrir — le jeu
-  // tombera alors sur ses réglages locaux.
-  //
-  // Sans session, il n'y a pas de compte : le jeu part alors sur ses seuls
-  // réglages locaux, ce qui reste jouable.
+  // L'accès est protégé côté serveur : si le jeton échoue au contrôle complet
+  // (signature, révocation, version), on redirige vers la connexion. Les
+  // réglages sont lus côté serveur ; un échec DB ponctuel n'empêche pas le jeu
+  // de s'ouvrir sur ses réglages locaux.
   const session = await requireUser();
+  if (!session) {
+    redirect("/site?connexion=1&redirectUrl=%2Fblackline");
+  }
+
   let settings: Record<string, unknown> | null = null;
   let initialProfile: {
     avatarUrl: string | null;
     displayName: string;
     username: string;
   } | null = null;
-  if (session) {
-    try {
-      settings = await getBlacklineSettings(session.userId);
-      const nom = await lireNomAffiche(session.user);
-      initialProfile = {
-        avatarUrl: nom.avatarUrl,
-        displayName: nom.displayName,
-        username: nom.username,
-      };
-      settings = {
-        ...superposerIndicatif(settings, nom.displayName),
-        ...(nom.avatarUrl ? { avatarUrl: nom.avatarUrl } : {}),
-      };
-    } catch (error) {
-      console.error("GET /blackline : réglages illisibles", error);
-    }
+  try {
+    settings = await getBlacklineSettings(session.userId);
+    const nom = await lireNomAffiche(session.user);
+    initialProfile = {
+      avatarUrl: nom.avatarUrl,
+      displayName: nom.displayName,
+      username: nom.username,
+    };
+    settings = {
+      ...superposerIndicatif(settings, nom.displayName),
+      ...(nom.avatarUrl ? { avatarUrl: nom.avatarUrl } : {}),
+    };
+  } catch (error) {
+    console.error("GET /blackline : réglages illisibles", error);
   }
 
   return <BlacklineHost initialProfile={initialProfile} settings={settings} />;

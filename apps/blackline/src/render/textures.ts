@@ -3,7 +3,7 @@ import { seeded } from '../math.ts';
 
 const cache=new Map<string,T.CanvasTexture>();
 export function noiseTexture(kind:'concrete'|'metal'|'sand',seed:number):T.CanvasTexture {
-  const key=kind+'-'+seed,cached=cache.get(key);if(cached)return cached.clone();
+  const key=kind+'-'+seed,cached=cache.get(key);if(cached)return cached;
   const canvas=document.createElement('canvas');canvas.width=canvas.height=512;const ctx=canvas.getContext('2d')!,rand=seeded(seed),im=ctx.createImageData(512,512);
   const base=kind==='concrete'?[118,122,119]:kind==='metal'?[176,178,171]:[153,136,106];
   for(let y=0;y<512;y++)for(let x=0;x<512;x++){
@@ -29,13 +29,12 @@ export function noiseTexture(kind:'concrete'|'metal'|'sand',seed:number):T.Canva
       ctx.fillStyle='#ffffff14';for(let y=16;y<512;y+=64)ctx.fillRect(x+3,y,2,2);
     }
   }
-  const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;texture.wrapS=texture.wrapT=T.RepeatWrapping;texture.anisotropy=8;cache.set(key,texture);return texture.clone();
+  const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;texture.wrapS=texture.wrapT=T.RepeatWrapping;texture.anisotropy=8;cache.set(key,texture);return texture;
 }
 
 /**
  * Libère les textures de bruit procédural mises en cache et vide le cache.
- * Appelé au démontage du renderer BlackWorld (les clones rendus aux appelants
- * restent la propriété de ceux qui les détiennent).
+ * Appelé au démontage complet du moteur pour rendre la VRAM à 0.
  */
 export function clearNoiseTextureCaches(): void {
   for (const texture of cache.values()) texture.dispose();

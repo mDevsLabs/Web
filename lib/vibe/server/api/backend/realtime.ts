@@ -16,9 +16,118 @@
 
 import type { Hono } from "hono";
 import { streamSSE } from "hono/streaming";
+import { SignJWT, jwtVerify } from "jose";
 import { getRedisClient, subscribeRedisChannel } from "@/lib/cache/redis-client";
-import { extractToken, getDb, verifyToken } from "./config";
+import {
+  extractToken,
+  getDb,
+  getJwtSecret,
+  rateLimitShared,
+  verifyToken,
+} from "./config";
 import { createRegisterMulti } from "./vibe-common";
+
+// ─────────────────────────────────────────────
+// Jeton SSE éphémère
+// ─────────────────────────────────────────────
+//
+// `EventSource` ne peut pas envoyer d'en-tête `Authorization` : accepter le
+// JWT de session en query string l'expose dans les journaux d'accès, l'URL et
+// l'en-tête `Referer`. Le flux n'accepte donc que l'en-tête habituel ou un
+// jeton dédié, 60 s, à usage unique, émis par `POST /v1/realtime/token`.
+const SSE_TOKEN_TTL_SECONDS = 60;
+const SSE_TOKEN_TYPE = "sse_stream";
+const SSE_TOKEN_KEY_PREFIX = "sse:stream:token:";
+
+// Repli par isolate quand Redis est absent : le jeton reste à usage unique et
+// expire après 60 s, mais la garantie n'est plus partagée entre instances.
+const memorySseTokens = new Map<string, number>();
+
+async function storeSseJti(jti: string, expiresAt: number): Promise<void> {
+  try {
+    const redis = await getRedisClient();
+    if (redis?.isReady) {
+      await redis.set(
+        `${SSE_TOKEN_KEY_PREFIX}${jti}`,
+        "1",
+        "PX",
+        SSE_TOKEN_TTL_SECONDS * 1000
+      );
+      return;
+    }
+  } catch {
+    // Repli mémoire ci-dessous.
+  }
+  memorySseTokens.set(jti, expiresAt);
+}
+
+async function consumeSseJti(jti: string): Promise<boolean> {
+  try {
+    const redis = await getRedisClient();
+    if (redis?.isReady) {
+      const removed = await redis.del(`${SSE_TOKEN_KEY_PREFIX}${jti}`);
+      return removed === 1;
+    }
+  } catch {
+    // Repli mémoire ci-dessous.
+  }
+  const expiresAt = memorySseTokens.get(jti);
+  memorySseTokens.delete(jti);
+  return expiresAt !== undefined && expiresAt > Date.now();
+}
+
+export async function issueSseStreamToken(
+  userId: string
+): Promise<string | null> {
+  const allowed = await rateLimitShared(`sse-token:${userId}`, 20, 60_000);
+  if (!allowed) return null;
+
+  const jti = crypto.randomUUID();
+  await storeSseJti(jti, Date.now() + SSE_TOKEN_TTL_SECONDS * 1000);
+
+  return await new SignJWT({ typ: SSE_TOKEN_TYPE })
+    .setProtectedHeader({ alg: "HS256" })
+    .setSubject(userId)
+    .setJti(jti)
+    .setIssuedAt()
+    .setExpirationTime(`${SSE_TOKEN_TTL_SECONDS}s`)
+    .sign(getJwtSecret());
+}
+
+export async function consumeSseStreamToken(
+  token: string
+): Promise<string | null> {
+  try {
+    const { payload } = await jwtVerify(token, getJwtSecret(), {
+      algorithms: ["HS256"],
+      requiredClaims: ["exp", "iat"],
+    });
+    if (
+      payload.typ !== SSE_TOKEN_TYPE ||
+      typeof payload.sub !== "string" ||
+      typeof payload.jti !== "string"
+    ) {
+      return null;
+    }
+    // Le jeton SSE ne vaut que 60 s. Vérifier la signature ne suffit pas : un
+    // jeton signé avec un TTL plus long (ou sans TTL, donc retombé sur la
+    // valeur par défaut du signataire) ne doit jamais ouvrir le flux.
+    const issuedAt = Number(payload.iat);
+    const expiresAt = Number(payload.exp);
+    if (
+      !Number.isFinite(issuedAt) ||
+      !Number.isFinite(expiresAt) ||
+      expiresAt <= issuedAt ||
+      expiresAt - issuedAt > SSE_TOKEN_TTL_SECONDS
+    ) {
+      return null;
+    }
+    const consumed = await consumeSseJti(payload.jti);
+    return consumed ? payload.sub : null;
+  } catch {
+    return null;
+  }
+}
 
 const PURGE_INTERVAL_MS = 60_000;
 let lastPurgeAt = 0;
@@ -178,16 +287,28 @@ async function releaseConnectionSlot(
 export function registerRealtimeRoutes(app: Hono) {
   const registerMulti = createRegisterMulti(app);
   const handleStream = async (c: any) => {
-    const token = extractToken(c.req.raw) || c.req.query("token") || "";
-    if (!token) return c.json({ error: "Non authentifié." }, 401);
+    const headerToken = extractToken(c.req.raw);
+    const queryToken = c.req.query("token") || "";
 
     let userId: number;
-    try {
-      const payload = await verifyToken(token);
-      userId = Number(payload.sub || (payload as any).id);
-      if (!userId || Number.isNaN(userId)) throw new Error("no user");
-    } catch {
-      return c.json({ error: "Token invalide." }, 401);
+    if (queryToken) {
+      // En query, SEUL un jeton SSE éphémère est accepté. Un JWT de session
+      // classique est refusé : il ne doit jamais transiter par une URL.
+      const subject = await consumeSseStreamToken(queryToken);
+      userId = Number(subject);
+      if (!subject || !userId || Number.isNaN(userId)) {
+        return c.json({ error: "Jeton SSE invalide ou expiré." }, 401);
+      }
+    } else if (headerToken) {
+      try {
+        const payload = await verifyToken(headerToken);
+        userId = Number(payload.sub || (payload as any).id);
+        if (!userId || Number.isNaN(userId)) throw new Error("no user");
+      } catch {
+        return c.json({ error: "Token invalide." }, 401);
+      }
+    } else {
+      return c.json({ error: "Non authentifié." }, 401);
     }
 
     const key = String(userId);
@@ -224,7 +345,15 @@ export function registerRealtimeRoutes(app: Hono) {
             SELECT
               (SELECT COUNT(*) FROM notifications WHERE recipient_id = ${userId} AND is_read = FALSE) AS unread_notifications,
               (
-                (SELECT COUNT(*) FROM direct_messages WHERE recipient_id = ${userId} AND is_read = FALSE) +
+                (SELECT COUNT(*) FROM direct_messages m
+                  WHERE m.recipient_id = ${userId} AND m.is_read = FALSE
+                    AND NOT EXISTS (
+                      SELECT 1 FROM dm_conv_meta meta
+                      WHERE meta.user_id = ${userId}
+                        AND meta.partner_id = m.sender_id
+                        AND meta.deleted_before IS NOT NULL
+                        AND m.created_at <= meta.deleted_before
+                    )) +
                 (SELECT COUNT(*) FROM direct_messages m
                   JOIN dm_group_members gm ON gm.conversation_id = m.conversation_id AND gm.user_id = ${userId}
                   WHERE m.sender_id <> ${userId}
@@ -383,6 +512,34 @@ export function registerRealtimeRoutes(app: Hono) {
     });
   };
 
+  // POST /v1/realtime/token — jeton SSE éphémère (60 s, usage unique) pour un
+  // client `EventSource` authentifié par en-tête.
+  const handleSseToken = async (c: any) => {
+    const token = extractToken(c.req.raw);
+    if (!token) {
+      return c.json({ error: "Non authentifié." }, 401);
+    }
+    let userId = "";
+    try {
+      const payload = await verifyToken(token);
+      userId = String(payload.sub || (payload as any).id || "");
+    } catch {
+      return c.json({ error: "Token invalide." }, 401);
+    }
+    if (!userId) {
+      return c.json({ error: "Non authentifié." }, 401);
+    }
+    const sseToken = await issueSseStreamToken(userId);
+    if (!sseToken) {
+      return c.json({ error: "Trop de demandes de jeton SSE." }, 429);
+    }
+    return c.json({ expires_in: SSE_TOKEN_TTL_SECONDS, token: sseToken });
+  };
+
+  app.post("/v1/realtime/token", handleSseToken);
+  app.post("/api/vibe/realtime/token", handleSseToken);
+  app.post("/realtime/token", handleSseToken);
+
   registerMulti(
     "get",
     [
@@ -401,6 +558,15 @@ export function registerRealtimeRoutes(app: Hono) {
       if (!token) return c.json({ error: "Non authentifié." }, 401);
       const payload = await verifyToken(token);
       const userId = Number(payload.sub || (payload as any).id);
+      if (!userId || Number.isNaN(userId)) {
+        return c.json({ error: "Non authentifié." }, 401);
+      }
+
+      // Fréquence : le client émet au plus toutes les 2,5 s ; ce seau borne un
+      // client modifié qui martèlerait le flux d'un tiers.
+      if (!(await rateLimitShared(`typing:${userId}`, 60, 60_000))) {
+        return c.json({ error: "Trop d'événements de frappe." }, 429);
+      }
 
       // Si Redis n'est pas configuré, on ignore immédiatement sans réveiller Neon.
       if (!process.env.REDIS_URL?.trim()) {
@@ -435,8 +601,26 @@ export function registerRealtimeRoutes(app: Hono) {
         ) {
           return c.json({ error: "Conversation introuvable." }, 404);
         }
+        // L'émetteur doit être MEMBRE du groupe : sans ce contrôle, n'importe
+        // quel compte connaissant un UUID diffusait vers tous les participants.
+        const membership = await sql`
+          SELECT 1 FROM dm_group_members
+          WHERE conversation_id = ${groupId}::uuid AND user_id = ${userId}
+          LIMIT 1
+        `;
+        if (membership.length === 0) {
+          return c.json({ error: "Conversation introuvable." }, 403);
+        }
+        // Destinataires filtrés : un bloqueur (dans un sens ou l'autre) ne
+        // reçoit pas non plus l'indicateur de frappe.
         const memberRows = await sql`
-          SELECT user_id FROM dm_group_members WHERE conversation_id = ${groupId}::uuid
+          SELECT m.user_id FROM dm_group_members m
+          WHERE m.conversation_id = ${groupId}::uuid
+            AND NOT EXISTS (
+              SELECT 1 FROM blocked_users b
+              WHERE (b.user_id = ${userId} AND b.blocked_user_id = m.user_id)
+                 OR (b.user_id = m.user_id AND b.blocked_user_id = ${userId})
+            )
         `;
         const recipients = memberRows
           .map((r: any) => Number(r.user_id))
@@ -456,6 +640,45 @@ export function registerRealtimeRoutes(app: Hono) {
       // ── 1-à-1 : partenaire unique ──
       if (!partnerId || Number.isNaN(partnerId) || partnerId === userId) {
         return c.json({ error: "Partenaire requis." }, 400);
+      }
+
+      // Un blocage, dans un sens ou l'autre, interdit l'événement : sinon un
+      // compte bloqué continuerait à « voir » son bloqueur écrire.
+      const blocked = await sql`
+        SELECT 1 FROM blocked_users
+        WHERE (user_id = ${userId} AND blocked_user_id = ${partnerId})
+           OR (user_id = ${partnerId} AND blocked_user_id = ${userId})
+        LIMIT 1
+      `;
+      if (blocked.length > 0) {
+        return c.json({ error: "Conversation non autorisée." }, 403);
+      }
+
+      // Les préférences de réception du partenaire s'appliquent aussi à
+      // l'indicateur de frappe : DM désactivés ou « abonnements seulement »
+      // ferment le canal, exactement comme pour l'envoi d'un message.
+      let partnerSettings: any[] = [];
+      try {
+        partnerSettings = await sql`
+          SELECT allow_dms, dms_enabled FROM user_settings
+          WHERE user_id = ${partnerId} LIMIT 1
+        `;
+      } catch {}
+      if (partnerSettings.length > 0) {
+        const policy = partnerSettings[0].allow_dms || "everyone";
+        if (partnerSettings[0].dms_enabled === false || policy === "nobody") {
+          return c.json({ error: "Conversation non autorisée." }, 403);
+        }
+        if (policy === "following") {
+          const follows = await sql`
+            SELECT 1 FROM follows
+            WHERE follower_id = ${partnerId} AND following_id = ${userId}
+            LIMIT 1
+          `;
+          if (follows.length === 0) {
+            return c.json({ error: "Conversation non autorisée." }, 403);
+          }
+        }
       }
 
       await pushRealtimeEvent(partnerId, "dm_typing", {

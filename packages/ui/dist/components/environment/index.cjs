@@ -27,17 +27,3 @@ __reExport(environment_exports, require("./environment-timeline.cjs"), module.ex
 __reExport(environment_exports, require("./environment-stats.cjs"), module.exports);
 __reExport(environment_exports, require("./environment-empty-state.cjs"), module.exports);
 __reExport(environment_exports, require("./environment-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./environment-overview.cjs"),
-  ...require("./environment-card.cjs"),
-  ...require("./environment-list.cjs"),
-  ...require("./environment-table.cjs"),
-  ...require("./environment-form.cjs"),
-  ...require("./environment-filters.cjs"),
-  ...require("./environment-timeline.cjs"),
-  ...require("./environment-stats.cjs"),
-  ...require("./environment-empty-state.cjs"),
-  ...require("./environment-settings.cjs")
-});

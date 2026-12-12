@@ -54,7 +54,7 @@ export function Navbar({ changelogs, news }: NavbarProps) {
             side="bottom"
           >
             <button
-              className="flex items-center gap-1 cursor-pointer rounded-xl p-1 hover:bg-black/5 transition-colors focus:outline-hidden"
+              className="flex items-center gap-1 cursor-pointer rounded-xl p-1 hover:bg-black/5 transition-colors"
               title="Changer d'application mAI"
               type="button"
             >

@@ -22,13 +22,9 @@ __export(more_horizontal_exports, {
   MoreHorizontalIcon: () => MoreHorizontalIcon
 });
 module.exports = __toCommonJS(more_horizontal_exports);
-var import_create_icon = require("../../create-icon.js");
+var import_create_icon = require("../../create-icon.cjs");
 const MoreHorizontalIcon = /* @__PURE__ */ (0, import_create_icon.createIcon)("MoreHorizontalIcon", [
   ["circle", { cx: "12", cy: "12", r: "1" }],
   ["circle", { cx: "19", cy: "12", r: "1" }],
   ["circle", { cx: "5", cy: "12", r: "1" }]
 ]);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  MoreHorizontalIcon
-});

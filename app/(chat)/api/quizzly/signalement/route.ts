@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
 import { origineConfiance } from "@/lib/quizzly/http";
 import { analyserIdentifiantQuiz, obtenirQuiz } from "@/lib/quizzly/load";
@@ -36,6 +37,17 @@ export async function POST(request: Request) {
       message: "Le signalement doit contenir entre 1 et 1000 caractères.",
     });
   }
+  // Avant toute lecture de curriculum : une rafale ne doit pas saturer la
+  // file de modération ni déclencher les lectures de JSON.
+  const limited = await enforceApiRateLimit({
+    action: "quizzly_report",
+    request,
+    userId: session.userId,
+  });
+  if (limited) {
+    return limited;
+  }
+
   const lieu = analyserIdentifiantQuiz(parsed.data.quizId);
   if (!lieu) {
     return errorResponse("invalid_request", {
@@ -56,7 +68,7 @@ export async function POST(request: Request) {
         message: "Cette question n'existe pas.",
       });
     }
-    await enregistrerSignalement({
+    const resultat = await enregistrerSignalement({
       chapterFile: lieu.fichier,
       chapterTitle: quiz.chapterTitle,
       email: session.user.email || null,
@@ -75,6 +87,14 @@ export async function POST(request: Request) {
       username: session.user.username || null,
       year: quiz.year,
     });
+    if (resultat.doublon) {
+      // Idempotent plutôt que bruyant : le second envoi identique ne crée
+      // aucune ligne et ne notifie personne.
+      return errorResponse("conflict", {
+        message:
+          "Vous avez déjà signalé cette question récemment. Notre équipe l'examine déjà.",
+      });
+    }
     return Response.json(
       { ok: true },
       { headers: { "Cache-Control": "private, no-store" }, status: 201 }

@@ -11,6 +11,8 @@ import {
   getUserQuotaBoost,
   getWeekData,
   isPaidTier,
+  legacyIdentityMatchEnabled,
+  resolveReadOwnerIds,
   verifyToken,
 } from "./config.ts";
 import { classifyMidjourneyPath } from "./image-route-policy.ts";
@@ -1076,11 +1078,12 @@ export function registerImageRoutes(app: Hono) {
     const rawUserId = (c as any).get?.("userId");
     if (!rawUserId) return { error: "unauthenticated" };
     const sql = getDb();
+    const legacy = legacyIdentityMatchEnabled();
     const rows = await sql`
       SELECT id, tier, is_blocked FROM users
       WHERE id::text = ${rawUserId}::text
-         OR username = ${rawUserId}::text
-         OR email = ${rawUserId}::text
+         OR (${legacy}::boolean AND (username = ${rawUserId}::text OR email = ${rawUserId}::text))
+      ORDER BY (id::text = ${rawUserId}::text) DESC, id
       LIMIT 1
     `;
     if (rows.length === 0) return { error: "not_found" };
@@ -1314,13 +1317,15 @@ export function registerImageRoutes(app: Hono) {
       }
 
       const sql = getDb();
+      const legacyMatch = legacyIdentityMatchEnabled();
 
       if (token) {
         try {
           const keyRows = await sql`
             SELECT k.user_id, u.tier, u.email, u.username
             FROM mprojects_api_keys k
-            LEFT JOIN users u ON k.user_id = u.id::text OR k.user_id = u.username OR k.user_id = u.email
+            LEFT JOIN users u ON k.user_id = u.id::text
+              OR (${legacyMatch}::boolean AND (k.user_id = u.username OR k.user_id = u.email))
             WHERE k.api_key = ${token}::text
             LIMIT 1
           `;
@@ -1337,17 +1342,20 @@ export function registerImageRoutes(app: Hono) {
         return c.json({ error: "Non authentifié." }, 401);
       }
 
+      const ownerIds = await resolveReadOwnerIds(sql, userId);
       const [uRows, countRows] = await Promise.all([
-        sql`SELECT tier FROM users WHERE id::text = ${userId}::text OR username = ${userId}::text OR email = ${userId}::text LIMIT 1`,
+        sql`
+          SELECT tier FROM users
+          WHERE id::text = ${userId}::text
+             OR (${legacyMatch}::boolean AND (username = ${userId}::text OR email = ${userId}::text))
+          ORDER BY (id::text = ${userId}::text) DESC, id
+          LIMIT 1
+        `,
         sql`
           SELECT COALESCE(SUM(images_generated::numeric), 0) as images_generated
           FROM mprojects_daily_image_usage
-          WHERE (
-            user_id = ${userId}::text
-            OR user_id IN (SELECT id::text FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-            OR user_id IN (SELECT email FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-            OR user_id IN (SELECT username FROM users WHERE id::text = ${userId}::text OR email = ${userId}::text OR username = ${userId}::text)
-          ) AND usage_date = CURRENT_DATE
+          WHERE user_id = ANY(${ownerIds}::text[])
+            AND usage_date = CURRENT_DATE
           LIMIT 1
         `.catch(() => []),
       ]);
@@ -1701,10 +1709,14 @@ export function registerImageRoutes(app: Hono) {
 
       const sql = getDb();
 
-      // Vérifier le forfait utilisateur réel
+      // Vérifier le forfait utilisateur réel (ID canonique uniquement sauf si
+      // CHAT_OWNER_LEGACY_MATCH=true).
+      const legacyMatch = legacyIdentityMatchEnabled();
       const uRows = await sql`
         SELECT tier FROM users
-        WHERE id::text = ${userId}::text OR username = ${userId}::text
+        WHERE id::text = ${userId}::text
+           OR (${legacyMatch}::boolean AND username = ${userId}::text)
+        ORDER BY (id::text = ${userId}::text) DESC, id
         LIMIT 1
       `;
       // Forfait actuel du compte uniquement (pas de privilège de préfixe).

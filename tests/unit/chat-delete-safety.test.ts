@@ -102,4 +102,42 @@ describe("Sécurité et robustesse de la suppression de discussion", () => {
     expect(queryCode).toContain("delete(message)");
     expect(queryCode).toContain("delete(stream)");
   });
+
+  it("refuse la correspondance par e-mail quand le verrou legacy est fermé", () => {
+    delete process.env.CHAT_OWNER_LEGACY_MATCH;
+    expect(
+      chatOwnerMatches({
+        chatUserId: "victime@x.fr",
+        email: "victime@x.fr",
+        userId: "1000",
+      })
+    ).toBe(false);
+  });
+
+  it("les DELETE de chat ne rouvrent pas la correspondance e-mail/id hors helper", () => {
+    // BUG-H02 : ces deux clauses contournaient CHAT_OWNER_LEGACY_MATCH.
+    for (const file of [
+      "app/(chat)/api/chat/route.ts",
+      "app/(chat)/api/chats/[id]/route.ts",
+    ]) {
+      const routeCode = codeOnly(file);
+      expect(routeCode, file).not.toContain("chat.userId === user.email");
+      expect(routeCode, file).not.toContain("chat.userId === user.id");
+      expect(routeCode, file).toContain("const isOwner = chatOwnerMatches({");
+    }
+  });
+
+  it("bulkUpdateChats ne touche aux tables enfants que des chats possédés", () => {
+    const queryCode = codeOnly("lib/db/queries/chats.ts");
+    const bulk = queryCode.slice(
+      queryCode.indexOf("export async function bulkUpdateChats")
+    );
+    // BUG-H01 : la liste fournie par le client ne doit jamais servir aux
+    // suppressions enfants avant d'être confrontée au propriétaire.
+    expect(bulk).toContain("const owned = await tx");
+    expect(bulk).toContain("const ownedChatIds = owned.map((row) => row.id)");
+    expect(bulk).toContain("if (ownedChatIds.length === 0)");
+    expect(bulk).toContain("inArray(chatSecurity.chatId, ownedChatIds)");
+    expect(bulk).not.toContain("inArray(chatSecurity.chatId, chatIds)");
+  });
 });

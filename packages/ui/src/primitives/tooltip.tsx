@@ -3,6 +3,21 @@ import { Fragment as ReactFragment, createContext, forwardRef, useContext, useEf
 import { Accordion as RAccordion, Dialog as RDialog, DropdownMenu as RDropdown, Popover as RPopover, Tabs as RTabs, Tooltip as RTooltip, Checkbox as RCheckbox, Switch as RSwitch } from 'radix-ui';
 import { cx, useControllable } from '../internal/utils.js';
 import { ThemeContext, PortalScope } from '../internal/theme.js';
+export interface TooltipProviderProps {
+    children: ReactNode;
+    delayDuration?: number;
+    skipDelayDuration?: number;
+}
+const TooltipGroupContext = createContext(false);
+export function TooltipProvider({ children, delayDuration = 350, skipDelayDuration = 250 }: TooltipProviderProps) {
+    return (
+        <TooltipGroupContext.Provider value={true}>
+            <RTooltip.Provider delayDuration={delayDuration} skipDelayDuration={skipDelayDuration}>
+                {children}
+            </RTooltip.Provider>
+        </TooltipGroupContext.Provider>
+    );
+}
 export interface TooltipProps {
     content: ReactNode;
     children: ReactNode;
@@ -12,19 +27,19 @@ export interface TooltipProps {
 }
 // Seule la flèche reçoit un remplissage ; les icônes du contenu gardent leur contour.
 export function Tooltip({ content, children, delayDuration = 350, side = 'top', container }: TooltipProps) {
-    return (
-        <RTooltip.Provider delayDuration={delayDuration}>
-            <RTooltip.Root>
-                <RTooltip.Trigger asChild>{children}</RTooltip.Trigger>
-                <RTooltip.Portal container={container}>
-                    <PortalScope>
-                        <RTooltip.Content className="md-tooltip" side={side} sideOffset={8}>
-                            {content}
-                            <RTooltip.Arrow className="md-tooltip-arrow" />
-                        </RTooltip.Content>
-                    </PortalScope>
-                </RTooltip.Portal>
-            </RTooltip.Root>
-        </RTooltip.Provider>
+    const inGroup = useContext(TooltipGroupContext);
+    const root = (
+        <RTooltip.Root delayDuration={delayDuration}>
+            <RTooltip.Trigger asChild>{children}</RTooltip.Trigger>
+            <RTooltip.Portal container={container}>
+                <PortalScope>
+                    <RTooltip.Content className="md-tooltip" side={side} sideOffset={8}>
+                        {content}
+                        <RTooltip.Arrow className="md-tooltip-arrow" />
+                    </RTooltip.Content>
+                </PortalScope>
+            </RTooltip.Portal>
+        </RTooltip.Root>
     );
+    return inGroup ? root : <RTooltip.Provider delayDuration={delayDuration}>{root}</RTooltip.Provider>;
 }

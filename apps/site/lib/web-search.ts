@@ -1,3 +1,5 @@
+import { sanitizeExternalHttpUrl } from "./url-safety";
+
 export interface YouSearchHit {
   title?: string;
   url?: string;
@@ -70,11 +72,14 @@ async function fallbackWebSearch(query: string, count = 5): Promise<Array<{ titl
         let title = titleMatch ? titleMatch[1].replace(/<!\[CDATA\[(.*?)\]\]>/gi, "$1").replace(/<[^>]+>/g, "").trim() : "";
         let link = linkMatch ? linkMatch[1].replace(/<!\[CDATA\[(.*?)\]\]>/gi, "$1").trim() : "";
         let snippet = descMatch ? descMatch[1].replace(/<!\[CDATA\[(.*?)\]\]>/gi, "$1").replace(/<[^>]+>/g, "").trim() : title;
+        // Un flux RSS peut annoncer un lien non HTTP : il est écarté ici,
+        // avant d'atteindre le navigateur.
+        const safeUrl = sanitizeExternalHttpUrl(link);
 
-        if (title && link) {
+        if (title && safeUrl) {
           results.push({
             title,
-            url: link,
+            url: safeUrl,
             snippet: snippet || title,
           });
         }
@@ -108,11 +113,12 @@ async function fallbackWebSearch(query: string, count = 5): Promise<Array<{ titl
         const title = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, "").trim() : "";
         const link = linkMatch ? linkMatch[1].trim() : "";
         const snippet = descMatch ? descMatch[1].replace(/<[^>]+>/g, "").trim() : title;
+        const safeUrl = sanitizeExternalHttpUrl(link);
 
-        if (title && link) {
+        if (title && safeUrl) {
           results.push({
             title,
-            url: link,
+            url: safeUrl,
             snippet: snippet || title,
           });
         }
@@ -139,10 +145,11 @@ async function fallbackWebSearch(query: string, count = 5): Promise<Array<{ titl
       const descriptions = data[2] || [];
       const urls = data[3] || [];
       for (let i = 0; i < titles.length && results.length < count; i++) {
-        if (urls[i]) {
+        const safeUrl = sanitizeExternalHttpUrl(urls[i]);
+        if (safeUrl) {
           results.push({
             title: titles[i],
-            url: urls[i],
+            url: safeUrl,
             snippet: descriptions[i] || `Article Wikipedia sur ${titles[i]}`,
           });
         }
@@ -194,12 +201,13 @@ async function fallbackDuckDuckGoSearch(query: string, count = 5): Promise<Array
         if (!url.startsWith("http")) url = `https:${url}`;
 
         const title = clean(linkMatch[2]);
-        if (!title || !url.startsWith("http")) continue;
+        const safeUrl = sanitizeExternalHttpUrl(url);
+        if (!title || !safeUrl) continue;
 
         const snippetMatch = block.match(/class="[^"]*result__snippet[^"]*"[^>]*>([\s\S]*?)<\/a>/i);
         const snippet = snippetMatch ? clean(snippetMatch[1]) : title;
 
-        results.push({ title, url, snippet });
+        results.push({ title, url: safeUrl, snippet });
       }
     }
   } catch (err) {
@@ -276,7 +284,7 @@ export async function executeWebSearch(query: string, count: number = 5): Promis
                 rawHits = data.web.results;
               }
 
-              const formattedResults = rawHits.map((hit: any) => {
+              const formattedResults = rawHits.flatMap((hit: any) => {
                 let snippet = "";
                 if (hit.contents?.markdown) {
                   snippet = hit.contents.markdown.slice(0, 300);
@@ -286,11 +294,16 @@ export async function executeWebSearch(query: string, count: number = 5): Promis
                   snippet = hit.description || hit.snippet || hit.text || "";
                 }
 
-                return {
+                // Seules les URL HTTP(S) sortent du serveur : `javascript:`
+                // et `data:` ne doivent jamais devenir un `href`.
+                const safeUrl = sanitizeExternalHttpUrl(hit.url || hit.link);
+                if (!safeUrl) return [];
+
+                return [{
                   snippet: snippet.trim(),
                   title: hit.title || hit.name || "Sans titre",
-                  url: hit.url || hit.link || "",
-                };
+                  url: safeUrl,
+                }];
               }).filter((item: any) => item.title && item.url);
 
               if (formattedResults.length > 0) {

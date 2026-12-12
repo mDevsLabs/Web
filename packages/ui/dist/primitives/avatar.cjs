@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -31,7 +30,3 @@ function Avatar({ src, name, size = 40, style, className, ...props }) {
   (0, import_react.useEffect)(() => setFailed(false), [src]);
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { ...props, role: "img", "aria-label": name, className: (0, import_utils.cx)("md-avatar", className), style: { width: size, height: size, ...style }, children: src && !failed ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src, alt: "", onError: () => setFailed(true) }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { "aria-hidden": "true", children: name.trim().split(/\s+/).slice(0, 2).map((n) => n[0]).join("").toUpperCase() }) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Avatar
-});

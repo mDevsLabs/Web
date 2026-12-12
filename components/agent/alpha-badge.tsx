@@ -8,11 +8,9 @@ import { cn } from "@/lib/utils";
 // l'interface) : la valeur vient de la constante AGENT_CHANNEL.
 
 const CHANNEL_STYLES: Record<AgentChannel, string> = {
-  alpha:
-    "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  beta: "border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  stable:
-    "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+  alpha: "border-warning/40 bg-warning/10 text-warning",
+  beta: "border-info/40 bg-info/10 text-info",
+  stable: "border-success/40 bg-success/10 text-success",
 };
 
 const CHANNEL_ICONS: Record<AgentChannel, typeof FlaskConicalIcon> = {

@@ -64,6 +64,7 @@ import {
   formatQuotaBytes,
   getStorageNodes,
 } from "./storage";
+import { isBlobPathnameOwnedBy } from "@/lib/files/blob-path";
 import { decideStoryInteraction } from "./vibe-access-policy";
 import {
   isBlockEitherWay,
@@ -94,10 +95,11 @@ export const STORY_TIME_ZONE = "Europe/Paris";
 
 /**
  * Namespace d'objet qu'une story peut revendiquer. `upload-file` écrit sous
- * `uploads/` : s'y limiter empêche de publier l'avatar ou le fichier cloud d'un
- * autre compte en le désignant par son chemin.
+ * `uploads/<userId>/<fichier>` : la forme réelle a DEUX segments, et le premier
+ * doit être le compte courant. L'ancien motif à un seul segment rejetait tout
+ * média réellement produit par l'upload.
  */
-const STORY_PATHNAME_PATTERN = /^uploads\/[A-Za-z0-9._-]+$/;
+const STORY_PATHNAME_PATTERN = /^uploads\/([A-Za-z0-9._-]+)\/[A-Za-z0-9._-]+$/;
 
 let storiesSchemaReady = false;
 
@@ -280,10 +282,13 @@ function allowedMediaOrigins(): Set<string> {
  */
 export function resolveStoryMediaLocation(
   rawUrl: unknown,
-  rawPathname: unknown
+  rawPathname: unknown,
+  ownerUserId: number | string
 ): { node: any; pathname: string; url: string } | null {
   const pathname = String(rawPathname || "").trim();
+  // Forme ET propriété : un chemin valide d'un autre compte reste refusé.
   if (!STORY_PATHNAME_PATTERN.test(pathname)) return null;
+  if (!isBlobPathnameOwnedBy(pathname, String(ownerUserId || ""))) return null;
 
   let url: URL;
   try {
@@ -900,7 +905,11 @@ export function registerVibeStoriesRoutes(
           return c.json({ error: "Type de média non supporté." }, 400);
         }
 
-        const location = resolveStoryMediaLocation(item?.url, item?.pathname);
+        const location = resolveStoryMediaLocation(
+          item?.url,
+          item?.pathname,
+          userId
+        );
         if (!location) {
           return c.json(
             {

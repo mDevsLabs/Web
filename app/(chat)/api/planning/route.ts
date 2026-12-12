@@ -4,8 +4,10 @@ import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { planifierReveil } from "@/lib/cron/schedule";
+import { observeWakeScheduleResult } from "@/lib/cron/wake-observer";
 import {
   createScheduledMessage,
+  getAgentById,
   getScheduledMessagesByUserId,
 } from "@/lib/db/queries";
 import { requireOwnedPlanningChat } from "@/lib/planning/chat-access";
@@ -99,6 +101,16 @@ export async function POST(request: Request) {
       });
     }
 
+    if (parsed.agentId) {
+      const ownedAgent = await getAgentById({
+        id: parsed.agentId,
+        userId,
+      });
+      if (!ownedAgent) {
+        return errorResponse("not_found", { message: "Bot introuvable." });
+      }
+    }
+
     const scheduledDate = new Date(parsed.scheduledAt);
     if (Number.isNaN(scheduledDate.getTime())) {
       return errorResponse("invalid_request", {
@@ -150,14 +162,19 @@ export async function POST(request: Request) {
       userId,
     });
 
-    await planifierReveil({
+    const wakeResult = await planifierReveil({
       deduplicationId: `planning-${created.id}-${scheduledDate.getTime()}`,
       echeance: scheduledDate,
       payload: { scheduledMessageId: created.id },
       route: "/api/cron/planning",
     });
+    const wake = observeWakeScheduleResult(wakeResult, {
+      entityId: created.id,
+      kind: "planning",
+      route: "/api/cron/planning",
+    });
 
-    return NextResponse.json(created, { status: 201 });
+    return NextResponse.json({ ...created, ...wake }, { status: 201 });
   } catch (error: unknown) {
     if (error instanceof z.ZodError) {
       const issues = error.issues

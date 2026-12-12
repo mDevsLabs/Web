@@ -27,17 +27,3 @@ __reExport(workspace_exports, require("./workspace-timeline.cjs"), module.export
 __reExport(workspace_exports, require("./workspace-stats.cjs"), module.exports);
 __reExport(workspace_exports, require("./workspace-empty-state.cjs"), module.exports);
 __reExport(workspace_exports, require("./workspace-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./workspace-overview.cjs"),
-  ...require("./workspace-card.cjs"),
-  ...require("./workspace-list.cjs"),
-  ...require("./workspace-table.cjs"),
-  ...require("./workspace-form.cjs"),
-  ...require("./workspace-filters.cjs"),
-  ...require("./workspace-timeline.cjs"),
-  ...require("./workspace-stats.cjs"),
-  ...require("./workspace-empty-state.cjs"),
-  ...require("./workspace-settings.cjs")
-});

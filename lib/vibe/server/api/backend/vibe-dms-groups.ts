@@ -15,7 +15,8 @@
  */
 
 import type { Hono } from "hono";
-import { extractToken, getDb, verifyToken } from "./config";
+import { isAllowedVibeMediaUrlServer } from "@/lib/vibe/server/media-url";
+import { extractToken, getDb, verifyToken, withTransaction } from "./config";
 import { pushRealtimeEvent } from "./realtime";
 import type { RegisterMultiFn } from "./vibe-common";
 import {
@@ -23,6 +24,15 @@ import {
   ensureDMTables,
   pushToUsers,
 } from "./vibe-dms-core";
+import { isUuid } from "./vibe-posts-core";
+
+class TxHttpError extends Error {
+  status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
 
 export function registerDMGroupRoutes(
   _app: Hono,
@@ -427,10 +437,25 @@ export function registerDMGroupRoutes(
         await sql`UPDATE dm_conversations SET group_name = ${groupName} WHERE id = ${groupId}::uuid`;
       }
       if (avatar_url !== undefined) {
-        const url =
-          avatar_url === null
-            ? null
-            : String(avatar_url).trim().slice(0, 1000) || null;
+        let url: string | null = null;
+        if (
+          avatar_url !== null &&
+          !(typeof avatar_url === "string" && avatar_url.trim() === "")
+        ) {
+          if (
+            typeof avatar_url !== "string" ||
+            !isAllowedVibeMediaUrlServer(avatar_url)
+          ) {
+            return c.json(
+              {
+                error:
+                  "URL d'avatar de groupe refusée : seuls les fichiers du stockage Vibe sont autorisés.",
+              },
+              400
+            );
+          }
+          url = avatar_url.trim();
+        }
         await sql`UPDATE dm_conversations SET group_avatar_url = ${url} WHERE id = ${groupId}::uuid`;
       }
 
@@ -510,7 +535,7 @@ export function registerDMGroupRoutes(
     handleDeleteGroup
   );
 
-  // 10. TRANSFERT D'ADMINISTRATION DU GROUPE (admin → membre)
+  // 10. TRANSFERT D'ADMINISTRATION DU GROUPE (admin → membre, transaction atomique)
   const handleTransferGroupAdmin = async (c: any) => {
     try {
       const token = extractToken(c.req.raw);
@@ -518,47 +543,107 @@ export function registerDMGroupRoutes(
       const payload = await verifyToken(token);
       const userId = Number(payload.sub || (payload as any).id);
       const groupId = c.req.param("groupId");
+      if (!isUuid(groupId)) {
+        return c.json({ error: "Groupe introuvable." }, 404);
+      }
       const targetId = Number(c.req.param("userId"));
       if (!targetId || targetId === userId) {
         return c.json({ error: "Cible invalide." }, 400);
       }
 
-      const sql = getDb();
       await ensureDMTables().catch(() => {});
-      const convRows =
-        await sql`SELECT created_by FROM dm_conversations WHERE id = ${groupId}::uuid AND is_group = TRUE LIMIT 1`;
-      if (convRows.length === 0) {
-        return c.json({ error: "Groupe introuvable." }, 404);
-      }
-      if (Number(convRows[0].created_by) !== userId) {
-        return c.json(
-          { error: "Seul l'administrateur peut transférer son rôle." },
-          403
-        );
-      }
-      const targetMember = await sql`
-        SELECT 1 FROM dm_group_members WHERE conversation_id = ${groupId}::uuid AND user_id = ${targetId} LIMIT 1
-      `;
-      if (targetMember.length === 0) {
-        return c.json(
-          { error: "Ce membre ne fait pas partie du groupe." },
-          404
-        );
-      }
 
-      await sql`UPDATE dm_group_members SET role = 'member' WHERE conversation_id = ${groupId}::uuid AND user_id = ${userId}`;
-      await sql`UPDATE dm_group_members SET role = 'admin' WHERE conversation_id = ${groupId}::uuid AND user_id = ${targetId}`;
-      await sql`UPDATE dm_conversations SET created_by = ${targetId} WHERE id = ${groupId}::uuid`;
+      const memberIds = await withTransaction(async (tx) => {
+        const convRows = await tx`
+          SELECT created_by FROM dm_conversations
+          WHERE id = ${groupId}::uuid AND is_group = TRUE
+          FOR UPDATE
+        `;
+        if (convRows.length === 0) {
+          throw new TxHttpError(404, "Groupe introuvable.");
+        }
+        if (Number(convRows[0].created_by) !== userId) {
+          throw new TxHttpError(
+            403,
+            "Seul l'administrateur peut transférer son rôle."
+          );
+        }
 
-      const memberRows =
-        await sql`SELECT user_id FROM dm_group_members WHERE conversation_id = ${groupId}::uuid`;
-      await pushToUsers(
-        (memberRows as any[]).map((r) => Number(r.user_id)),
-        "group_updated",
-        { action: "admin_transferred", conversation_id: groupId }
-      );
+        const lockedMembers = await tx`
+          SELECT user_id, role FROM dm_group_members
+          WHERE conversation_id = ${groupId}::uuid
+            AND user_id IN (${userId}, ${targetId})
+          ORDER BY user_id ASC
+          FOR UPDATE
+        `;
+        const callerMember = lockedMembers.find(
+          (r: any) => Number(r.user_id) === userId
+        );
+        const targetMember = lockedMembers.find(
+          (r: any) => Number(r.user_id) === targetId
+        );
+        if (
+          !callerMember ||
+          (callerMember.role && String(callerMember.role) !== "admin")
+        ) {
+          throw new TxHttpError(
+            403,
+            "Seul l'administrateur peut transférer son rôle."
+          );
+        }
+        if (!targetMember) {
+          throw new TxHttpError(404, "Ce membre ne fait pas partie du groupe.");
+        }
+
+        const demoted = await tx`
+          UPDATE dm_group_members SET role = 'member'
+          WHERE conversation_id = ${groupId}::uuid AND user_id = ${userId}
+          RETURNING user_id
+        `;
+        if (demoted.length === 0) {
+          throw new TxHttpError(
+            409,
+            "Conflit lors du transfert d'administration."
+          );
+        }
+        const promoted = await tx`
+          UPDATE dm_group_members SET role = 'admin'
+          WHERE conversation_id = ${groupId}::uuid AND user_id = ${targetId}
+          RETURNING user_id
+        `;
+        if (promoted.length === 0) {
+          throw new TxHttpError(
+            409,
+            "Conflit lors du transfert d'administration."
+          );
+        }
+        const updatedConv = await tx`
+          UPDATE dm_conversations SET created_by = ${targetId}
+          WHERE id = ${groupId}::uuid AND created_by = ${userId}
+          RETURNING id
+        `;
+        if (updatedConv.length === 0) {
+          throw new TxHttpError(
+            409,
+            "Conflit lors du transfert d'administration."
+          );
+        }
+
+        const memberRows = await tx`
+          SELECT user_id FROM dm_group_members WHERE conversation_id = ${groupId}::uuid
+        `;
+        return (memberRows as any[]).map((r) => Number(r.user_id));
+      });
+
+      await pushToUsers(memberIds, "group_updated", {
+        action: "admin_transferred",
+        conversation_id: groupId,
+      });
       return c.json({ new_admin: targetId, success: true });
     } catch (err: any) {
+      if (err instanceof TxHttpError) {
+        return c.json({ error: err.message }, err.status);
+      }
       console.error("[vibe-dms] transferGroupAdmin error:", err);
       return c.json({ error: "Erreur transfert administration." }, 500);
     }

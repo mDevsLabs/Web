@@ -39,6 +39,10 @@ import type {
 } from "@/lib/plugins/core/types";
 import { searchWorldBankIndicators } from "@/lib/plugins/packs/data/world-bank";
 import { jsonToolbox } from "@/lib/plugins/packs/dev/json-toolbox";
+import {
+  getStackExchangeQuestion,
+  searchStackExchange,
+} from "@/lib/plugins/packs/dev/stack-exchange";
 import { getFoodProduct } from "@/lib/plugins/packs/food/open-food-facts";
 import { getAirQuality } from "@/lib/plugins/packs/meteo/air-quality";
 import {
@@ -47,6 +51,11 @@ import {
   isPublicHoliday,
 } from "@/lib/plugins/packs/productivite/fr-holidays";
 import { arxivSearchPapers } from "@/lib/plugins/packs/research/arxiv";
+import {
+  getHuggingFaceModel,
+  searchHuggingFaceModels,
+} from "@/lib/plugins/packs/research/huggingface";
+import { searchSemanticScholarPapers } from "@/lib/plugins/packs/research/semantic-scholar";
 import { wikipediaSearch } from "@/lib/plugins/packs/research/wikipedia";
 import { webParseUrl } from "@/lib/plugins/packs/web/web-toolbox";
 import {
@@ -105,6 +114,7 @@ describe("Catalogue de plugins", () => {
       "github",
       "gitlab-public",
       "google-maps",
+      "huggingface",
       "jira",
       "json-toolbox",
       "linear",
@@ -119,9 +129,11 @@ describe("Catalogue de plugins", () => {
       "openalex",
       "posthog",
       "resend",
+      "semantic-scholar",
       "sentry",
       "slack",
       "sonarcloud",
+      "stack-exchange",
       "stripe",
       "supabase",
       "tvmaze",
@@ -451,12 +463,12 @@ describe("Catalogue de plugins", () => {
         kind === "auth" ? "jeton-de-test" : undefined,
       userId: "user",
     });
-    // Quinze outils, dont trois écritures : l'Agent est le seul canal qui les
+    // Seize outils, dont trois écritures : l'Agent est le seul canal qui les
     // serve, et chacun de ces trois doit être marqué à approuver.
-    expect(githubTools).toHaveLength(15);
+    expect(githubTools).toHaveLength(16);
     expect(
       githubTools.filter((agentTool) => agentTool.permissions.readOnly)
-    ).toHaveLength(12);
+    ).toHaveLength(13);
     expect(
       githubTools
         .filter((agentTool) => agentTool.permissions.default === "ask")
@@ -481,13 +493,13 @@ describe("Catalogue de plugins", () => {
       narrowPluginAgentToolsForTask("@GitHub inspecte ce dépôt", githubTools, [
         "github",
       ])
-    ).toHaveLength(15);
+    ).toHaveLength(16);
     expect(listPluginAgentTools([])).toEqual([]);
   });
 
   it("ne sert que la lecture d'un connecteur sur un canal non-Agent", () => {
-    // GitHub : 15 outils, 12 en lecture. Maps et YouTube sont entièrement en lecture.
-    expect(getReadToolIdsForPluginIds(["github"])).toHaveLength(12);
+    // GitHub : 16 outils, 13 en lecture. Maps et YouTube sont entièrement en lecture.
+    expect(getReadToolIdsForPluginIds(["github"])).toHaveLength(13);
     expect(getReadToolIdsForPluginIds(["google-maps"])).toHaveLength(4);
     expect(getReadToolIdsForPluginIds(["youtube"])).toHaveLength(3);
     const chatTools = createPluginTools({ channel: "chat", userId: "user" }, [
@@ -495,7 +507,7 @@ describe("Catalogue de plugins", () => {
       "google-maps",
       "youtube",
     ]);
-    expect(Object.keys(chatTools)).toHaveLength(19);
+    expect(Object.keys(chatTools)).toHaveLength(20);
     expect(chatTools.createGithubIssue).toBeUndefined();
     expect(chatTools.mapsGeocode).toBeDefined();
     expect(chatTools.youtubeSearchVideos).toBeDefined();
@@ -1127,6 +1139,147 @@ describe("Nouveaux plugins et connecteurs enrichis", () => {
         id: "2501.00001",
         title: "Test Paper",
       },
+    ]);
+  });
+
+  it("lit les modèles publics de Hugging Face avec un cache de lecture", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      const body = url.includes("/api/models/")
+        ? {
+            cardData: { license: "apache-2.0" },
+            downloads: 42,
+            id: "owner/modele",
+            likes: 7,
+            pipeline_tag: "text-generation",
+            siblings: [{ rfilename: "config.json" }],
+            tags: ["transformers"],
+          }
+        : [
+            {
+              downloads: 42,
+              id: "owner/modele",
+              likes: 7,
+              pipeline_tag: "text-generation",
+              tags: ["transformers"],
+            },
+          ];
+      return new Response(JSON.stringify(body), { status: 200 });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const result = await runTool(searchHuggingFaceModels, {
+      limit: 5,
+      query: "modele",
+      sort: "downloads",
+    });
+    expect(result.models).toMatchObject([
+      {
+        downloads: 42,
+        id: "owner/modele",
+        likes: 7,
+        pipelineTag: "text-generation",
+        url: "https://huggingface.co/owner/modele",
+      },
+    ]);
+    expect(result.hasMore).toBe(false);
+
+    const detail = await runTool(getHuggingFaceModel, {
+      modelId: "owner/modele",
+    });
+    expect(detail.id).toBe("owner/modele");
+    // Le slash de owner/model doit rester littéral : `owner%2Fmodel` rend un
+    // HTTP 400 côté Hugging Face.
+    expect(fetchMock.mock.calls.map(([input]) => String(input))).toContain(
+      "https://huggingface.co/api/models/owner/modele"
+    );
+  });
+
+  it("interroge Semantic Scholar et Stack Exchange sans clé", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("semanticscholar")) {
+          return new Response(
+            JSON.stringify({
+              data: [
+                {
+                  authors: [{ name: "Ada Lovelace" }],
+                  citationCount: 12,
+                  paperId: "abc123",
+                  title: "Sur les moteurs analytiques",
+                  year: 1843,
+                },
+              ],
+              total: 1,
+            }),
+            { status: 200 }
+          );
+        }
+        if (url.includes("/answers")) {
+          return new Response(
+            JSON.stringify({
+              items: [
+                {
+                  answer_id: 9,
+                  body: "<p>Utilisez un type union.</p>",
+                  score: 4,
+                },
+              ],
+            }),
+            { status: 200 }
+          );
+        }
+        return new Response(
+          JSON.stringify({
+            items: [
+              {
+                accepted_answer_id: 9,
+                answer_count: 1,
+                is_answered: true,
+                link: "https://stackoverflow.com/q/1",
+                question_id: 1,
+                score: 3,
+                tags: ["typescript"],
+                title: "Comment typer une union ?",
+              },
+            ],
+          }),
+          { status: 200 }
+        );
+      })
+    );
+
+    const papers = await runTool(searchSemanticScholarPapers, {
+      limit: 5,
+      offset: 0,
+      query: "analytical engine",
+    });
+    expect(papers.papers).toMatchObject([
+      {
+        authors: ["Ada Lovelace"],
+        citationCount: 12,
+        paperId: "abc123",
+      },
+    ]);
+    expect(papers.hasMore).toBe(false);
+
+    const questions = await runTool(searchStackExchange, {
+      limit: 5,
+      query: "union typescript",
+      site: "stackoverflow",
+      sort: "relevance",
+    });
+    expect(questions.questions).toMatchObject([
+      { isAnswered: true, questionId: 1, tags: ["typescript"] },
+    ]);
+
+    const question = await runTool(getStackExchangeQuestion, {
+      questionId: 1,
+      site: "stackoverflow",
+    });
+    expect(question.answers).toMatchObject([
+      { answerId: 9, isAccepted: true, score: 4 },
     ]);
   });
 

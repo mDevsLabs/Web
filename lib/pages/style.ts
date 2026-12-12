@@ -118,7 +118,7 @@ export const PAGE_TONE_HEX: Record<PageTone, string> = {
 
 const PAGE_FONT_FAMILY: Record<PageFont, string> = {
   mono: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-  sans: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+  sans: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
   serif: "Georgia, 'Times New Roman', Times, serif",
 };
 

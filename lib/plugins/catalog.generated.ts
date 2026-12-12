@@ -16,6 +16,7 @@ import frHolidaysPluginManifest from "./packs/productivite/fr-holidays/index.jso
 import githubPluginManifest from "./packs/dev/github/index.json";
 import gitlabPublicPluginManifest from "./packs/dev/gitlab-public/index.json";
 import googleMapsPluginManifest from "./packs/mobilite/google-maps/index.json";
+import huggingfacePluginManifest from "./packs/research/huggingface/index.json";
 import jiraPluginManifest from "./packs/productivite/jira/index.json";
 import jsonToolboxPluginManifest from "./packs/dev/json-toolbox/index.json";
 import linearPluginManifest from "./packs/dev/linear/index.json";
@@ -30,9 +31,11 @@ import openLibraryPluginManifest from "./packs/culture/open-library/index.json";
 import openalexPluginManifest from "./packs/research/openalex/index.json";
 import posthogPluginManifest from "./packs/data/posthog/index.json";
 import resendPluginManifest from "./packs/communication/resend/index.json";
+import semanticScholarPluginManifest from "./packs/research/semantic-scholar/index.json";
 import sentryPluginManifest from "./packs/dev/sentry/index.json";
 import slackPluginManifest from "./packs/communication/slack/index.json";
 import sonarcloudPluginManifest from "./packs/dev/sonarcloud/index.json";
+import stackExchangePluginManifest from "./packs/dev/stack-exchange/index.json";
 import stripePluginManifest from "./packs/finance/stripe/index.json";
 import supabasePluginManifest from "./packs/infra/supabase/index.json";
 import tvmazePluginManifest from "./packs/culture/tvmaze/index.json";
@@ -68,6 +71,7 @@ export const PLUGIN_MANIFESTS = [
   githubPluginManifest,
   gitlabPublicPluginManifest,
   googleMapsPluginManifest,
+  huggingfacePluginManifest,
   jiraPluginManifest,
   jsonToolboxPluginManifest,
   linearPluginManifest,
@@ -82,9 +86,11 @@ export const PLUGIN_MANIFESTS = [
   openalexPluginManifest,
   posthogPluginManifest,
   resendPluginManifest,
+  semanticScholarPluginManifest,
   sentryPluginManifest,
   slackPluginManifest,
   sonarcloudPluginManifest,
+  stackExchangePluginManifest,
   stripePluginManifest,
   supabasePluginManifest,
   tvmazePluginManifest,

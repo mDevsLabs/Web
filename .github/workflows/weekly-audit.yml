@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   weekly-deps-audit:
@@ -16,17 +17,17 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout du code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
           run_install: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -34,8 +35,55 @@ jobs:
       - name: Installer les dépendances
         run: pnpm install --frozen-lockfile
 
-      - name: Audit de sécurité des paquets
+      - name: Audit de sécurité — application hôte
         run: pnpm audit --audit-level=high
+
+      # Les sous-applications ont leur propre `pnpm-lock.yaml` : l'audit racine
+      # ne les voyait pas. La liste est découverte par le script, donc une
+      # nouvelle sous-application est couverte automatiquement.
+      - name: Sous-applications couvertes
+        run: node scripts/audit-sub-apps.mjs --dry-run
+
+      - name: Audit de sécurité — sous-applications
+        run: node scripts/audit-sub-apps.mjs
 
       - name: Rapport d'obsolescence des dépendances
         run: pnpm outdated || true
+
+      # Un audit qui échoue dans un onglet Actions que personne ne regarde ne
+      # protège rien. L'issue est créée une seule fois : une exécution suivante
+      # retrouve l'issue ouverte et la complète au lieu d'en empiler une par
+      # semaine.
+      - name: Ouvrir une issue en cas d'échec
+        if: failure()
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const title = 'Audit hebdomadaire des dépendances en échec';
+            const body = [
+              `L'audit du ${new Date().toISOString()} a échoué.`,
+              '',
+              `Exécution : ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              '',
+              'Vérifier les vulnérabilités signalées par `pnpm audit --audit-level=high` et le script `scripts/audit-sub-apps.mjs`.',
+            ].join('\n');
+            const existing = await github.rest.issues.listForRepo({
+              ...context.repo,
+              state: 'open',
+              labels: 'security-audit',
+            });
+            const already = existing.data.find((issue) => issue.title === title);
+            if (already) {
+              await github.rest.issues.createComment({
+                ...context.repo,
+                issue_number: already.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                ...context.repo,
+                title,
+                body,
+                labels: ['security-audit'],
+              });
+            }

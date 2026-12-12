@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { StatsQuery } from "@/lib/stats/stats-types";
 import { getUsageStats } from "@/lib/stats/usage-stats";
 
@@ -60,17 +60,27 @@ describe("Ancrage de « tout l'historique »", () => {
     captured.calls.length = 0;
   });
 
+  afterEach(() => {
+    delete process.env.CHAT_OWNER_LEGACY_MATCH;
+  });
+
   it("lie les identifiants un par un, jamais en tableau", async () => {
+    // Par défaut (sans CHAT_OWNER_LEGACY_MATCH), seul l'ID canonique est interrogé.
+    await getUsageStats({ email: "moi@exemple.fr", id: "1" }, allTime);
+    const canonical = lastQuery();
+    expect(canonical.sql).not.toContain("ANY(");
+    expect(inPredicates(canonical.sql)).toEqual(["$1", "$2", "$3"]);
+    expect(canonical.params).toEqual(["1", "1", "1"]);
+
+    // Sous tolérance legacy explicite : liste de placeholders, un par valeur
+    // — six paramètres pour trois branches, jamais un tableau sérialisé.
+    captured.calls.length = 0;
+    process.env.CHAT_OWNER_LEGACY_MATCH = "true";
     await getUsageStats({ email: "moi@exemple.fr", id: "1" }, allTime);
 
     const { params, sql } = lastQuery();
-    // Le piège récurrent : un tableau passé à ANY. La forme correcte est une
-    // liste de placeholders, un par valeur — donc six paramètres pour trois
-    // branches, jamais un tableau sérialisé.
     expect(sql).not.toContain("ANY(");
     expect(inPredicates(sql)).toEqual(["$1, $2", "$3, $4", "$5, $6"]);
-    // Les trois branches du UNION ALL filtrent sur le même périmètre : l'id puis
-    // l'email, trois fois.
     expect(params).toEqual([
       "1",
       "moi@exemple.fr",

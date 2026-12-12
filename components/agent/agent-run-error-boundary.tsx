@@ -47,7 +47,7 @@ export class AgentRunErrorBoundary extends Component<Props, State> {
     }
     return (
       <div
-        className="flex items-start gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs leading-5 text-amber-900 dark:text-amber-200"
+        className="flex items-start gap-2 rounded-2xl border border-warning/30 bg-warning/10 px-3 py-2 text-xs leading-5 text-warning"
         role="status"
       >
         <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" />

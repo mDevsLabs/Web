@@ -7,9 +7,9 @@ import { isDevPreviewEnabled, isDevPreviewUserId } from "@/lib/dev/preview";
 // l'abonnement. Aucune décision d'accès (Agent, quotas, limites de durée) ne
 // doit reposer sur un tier déduit du JWT, d'un cookie ou d'une valeur client.
 //
-// users.id est l'identifiant canonique (uuid). Les colonnes username/email ne
-// servent qu'aux jetons legacy dont le `sub` n'est pas un uuid : un users.id
-// correspondant reste prioritaire et n'est jamais confondu avec un email.
+// users.id est l'identifiant canonique (uuid). Le forfait se résout
+// EXCLUSIVEMENT par `id::text` : accepter un e-mail ou un pseudonyme permettait
+// à qui recevait une adresse libérée d'hériter du forfait de l'ancien titulaire.
 
 export type PersistedTierResult =
   | { ok: true; tier: CanonicalTier }
@@ -17,20 +17,89 @@ export type PersistedTierResult =
 
 // users.id (texte tel que porté par la session) -> tier canonique persisté.
 type TierCacheEntry = {
+  cachedAt: number;
   expiresAt: number;
   tier: CanonicalTier;
 };
 
 const tierCache = new Map<string, TierCacheEntry>();
-const TIER_CACHE_TTL_MS = 180_000; // 3 minutes : équilibre fraîcheur / charge SQL
+// Borne résiduelle maximale en cas de panne Redis : 60 s. En fonctionnement
+// nominal, toute mutation de forfait publie un marqueur d'invalidation dans
+// Redis et prend donc effet immédiatement sur toutes les instances.
+export const TIER_CACHE_TTL_MS = 60_000;
 const TIER_CACHE_MAX_ENTRIES = 10_000; // garde-fou mémoire par instance
+const TIER_INVALIDATION_PREFIX = "tier:invalidated:";
+const TIER_INVALIDATION_TTL_SECONDS = Math.ceil(TIER_CACHE_TTL_MS / 1000) + 5;
 
 function cacheKey(userId: string): string {
   return userId.trim().toLowerCase();
 }
 
+async function publishTierInvalidationInRedis(key: string): Promise<void> {
+  if (!process.env.REDIS_URL?.trim()) {
+    return;
+  }
+  try {
+    const { getRedisClient } = await import("@/lib/cache/redis-client");
+    const redis = await getRedisClient();
+    if (!redis?.isReady) {
+      return;
+    }
+    await redis.set(`${TIER_INVALIDATION_PREFIX}${key}`, String(Date.now()), {
+      EX: TIER_INVALIDATION_TTL_SECONDS,
+    });
+  } catch {
+    // Non bloquant : l'instance courante est déjà purgée et la borne résiduelle
+    // sur les autres instances reste limitée à TIER_CACHE_TTL_MS (60 s).
+  }
+}
+
+async function isTierCacheInvalidatedInRedis(
+  key: string,
+  cachedAt: number
+): Promise<boolean> {
+  if (!process.env.REDIS_URL?.trim()) {
+    return false;
+  }
+  try {
+    const { getRedisClient } = await import("@/lib/cache/redis-client");
+    const redis = await getRedisClient();
+    if (!redis?.isReady) {
+      return false;
+    }
+    const raw = await redis.get(`${TIER_INVALIDATION_PREFIX}${key}`);
+    if (!raw) {
+      return false;
+    }
+    const invalidatedAt = Number.parseInt(raw, 10);
+    return Number.isFinite(invalidatedAt) && invalidatedAt >= cachedAt;
+  } catch {
+    return false;
+  }
+}
+
 export function invalidatePersistedTier(userId: string): void {
-  tierCache.delete(cacheKey(userId));
+  const key = cacheKey(userId);
+  if (!key) {
+    return;
+  }
+  tierCache.delete(key);
+  void publishTierInvalidationInRedis(key);
+}
+
+/**
+ * Variante asynchrone à utiliser après une mutation de `users.tier` afin que
+ * l'invalidation Redis soit écrite avant de répondre au client.
+ */
+export async function invalidatePersistedTierAsync(
+  userId: string
+): Promise<void> {
+  const key = cacheKey(userId);
+  if (!key) {
+    return;
+  }
+  tierCache.delete(key);
+  await publishTierInvalidationInRedis(key);
 }
 
 // Invalidation globale : mutation de forfait échappant au cache (admin, script).
@@ -40,30 +109,48 @@ export function clearPersistedTierCache(): void {
 
 type TierRow = { id: string | null; tier: string | null };
 
-// Une seule lecture SQL, ordonnée par priorité d'identité (id d'abord). Les
-// alias email/username ne sont consultés que si aucun users.id ne correspond.
-// La comparaison email/username est insensible à la casse : le backend mAI
-// normalise les siennes en minuscules, mais les jetons legacy peuvent porter
-// l'identité avec une casse différente.
+// Une seule lecture SQL, par ID CANONIQUE uniquement. Le forfait ne doit
+// jamais se résoudre par e-mail ou pseudonyme : une adresse réattribuée
+// accordait le forfait (et donc les quotas) de l'ancien titulaire. Les jetons
+// dont le `sub` n'est pas un `users.id` sont refusés — fail-closed.
 const TIER_LOOKUP_SQL = `
   SELECT id::text AS id, tier
   FROM users
   WHERE id::text = $1::text
-     OR (email IS NOT NULL AND LOWER(email) = LOWER($1::text))
-     OR (username IS NOT NULL AND LOWER(username) = LOWER($1::text))
-  ORDER BY
-    (id::text = $1::text) DESC,
-    (email IS NOT NULL AND LOWER(email) = LOWER($1::text)) DESC,
-    (username IS NOT NULL AND LOWER(username) = LOWER($1::text)) DESC
   LIMIT 1
 `;
 
 async function queryPersistedTier(userId: string): Promise<TierRow | null> {
   // Import paresseux : réutilise l'init paresseux et l'attente de migrations du
   // module de requêtes existant (même pattern que lib/db/agent-queries.ts).
-  const { dbReady, getRawClient } = await import("./queries");
-  await dbReady();
-  const client = getRawClient();
+  // Lecture pure sans transaction (I-06) : préfère le driver HTTP serverless
+  // `getHttpSql()` dès qu'une URL Postgres est configurée, tout en conservant
+  // `getRawClient()` pour les tests hermétiques qui mockent `getRawClient`.
+  const queriesMod = (await import("./queries")) as unknown as {
+    dbReady: () => Promise<unknown>;
+    getHttpSql?: () => ReturnType<
+      typeof import("./queries/connection").getHttpSql
+    >;
+    getRawClient: () => ReturnType<
+      typeof import("./queries/connection").getRawClient
+    >;
+  };
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  if (
+    hasDbUrl &&
+    Object.hasOwn(queriesMod, "getHttpSql") &&
+    typeof queriesMod.getHttpSql === "function"
+  ) {
+    const httpClient = queriesMod.getHttpSql();
+    const rows = (await httpClient.query(TIER_LOOKUP_SQL, [
+      userId,
+    ])) as TierRow[];
+    return rows[0] ?? null;
+  }
+  await queriesMod.dbReady();
+  const client = queriesMod.getRawClient();
   if (!client) {
     throw new Error("Postgres client indisponible.");
   }
@@ -76,48 +163,18 @@ async function queryPersistedTier(userId: string): Promise<TierRow | null> {
 /**
  * Résout l'identifiant CANONIQUE d'un compte à partir de son email.
  *
- * Pourquoi c'est nécessaire : la table `users` de l'hôte identifie un compte
- * par `id::text` (un uuid), tandis que Vibe l'identifie par un email. Le
- * tick de réplication des notifications part de Vibe, donc de l'email — et
- * il doit écrire dans la table de l'hôte avec le BONNE `userId`, celle que
- * la session produit (`user.id || user.email`).
- *
- * Sans cette résolution, une notification répliquée irait dans une ligne
- * `userId = email` alors que la session lit `userId = id` : la cloche
- * mAI ne l'afficherait jamais.
- *
- * L'ordre de priorité est celui de `TIER_LOOKUP_SQL` : l'identifiant d'abord,
- * puis l'email, puis le pseudo. Ici on ne connaît QUE l'email, donc la
- * recherche porte sur `email` et sur `id::text` au cas où la table ait
- * été peuplée avec l'email comme identifiant (ce que fait le backend pour
- * les jetons legacy).
+ * Délègue à `lib/auth/identity-scope.ts` (`resolveCanonicalUserIdByEmail`) :
+ * la recherche est strictement bornée à `LOWER(email)`, sans polymorphisme
+ * sur `id::text` ou `username`.
  */
 export async function resolveUserIdByEmail(
   email: string | null | undefined
 ): Promise<string | null> {
-  const valeur = email?.trim();
-  if (!valeur) {
-    return null;
-  }
   try {
-    const { dbReady, getRawClient } = await import("./queries");
-    await dbReady();
-    const client = getRawClient();
-    if (!client) {
-      return null;
-    }
-    const rows = (await client.unsafe(
-      `SELECT id::text AS id
-       FROM users
-       WHERE (email IS NOT NULL AND LOWER(email) = LOWER($1::text))
-          OR id::text = $1::text
-       ORDER BY
-         (id::text = $1::text) DESC,
-         (email IS NOT NULL AND LOWER(email) = LOWER($1::text)) DESC
-       LIMIT 1`,
-      [valeur]
-    )) as Array<{ id: string | null }>;
-    return rows[0]?.id ?? null;
+    const { resolveCanonicalUserIdByEmail } = await import(
+      "@/lib/auth/identity-scope"
+    );
+    return await resolveCanonicalUserIdByEmail(email);
   } catch (error) {
     console.error(
       "[resolve-user-id] résolution par email impossible :",
@@ -144,7 +201,11 @@ export async function getPersistedTier(params: {
   const key = cacheKey(userId);
   const cached = tierCache.get(key);
   const now = Date.now();
-  if (cached && now < cached.expiresAt) {
+  if (
+    cached &&
+    now < cached.expiresAt &&
+    !(await isTierCacheInvalidatedInRedis(key, cached.cachedAt))
+  ) {
     return { ok: true, tier: cached.tier };
   }
 
@@ -174,6 +235,11 @@ export async function getPersistedTier(params: {
   if (tierCache.size >= TIER_CACHE_MAX_ENTRIES) {
     tierCache.clear();
   }
-  tierCache.set(key, { expiresAt: now + TIER_CACHE_TTL_MS, tier });
+  const cachedAt = Date.now();
+  tierCache.set(key, {
+    cachedAt,
+    expiresAt: cachedAt + TIER_CACHE_TTL_MS,
+    tier,
+  });
   return { ok: true, tier };
 }

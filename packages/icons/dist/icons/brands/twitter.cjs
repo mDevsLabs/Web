@@ -23,7 +23,7 @@ __export(twitter_exports, {
   XBrandIcon: () => XBrandIcon
 });
 module.exports = __toCommonJS(twitter_exports);
-var import_create_icon = require("../../create-icon.js");
+var import_create_icon = require("../../create-icon.cjs");
 const TwitterIcon = /* @__PURE__ */ (0, import_create_icon.createIcon)("TwitterIcon", [
   ["path", { d: "M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" }]
 ]);
@@ -31,8 +31,3 @@ const XBrandIcon = /* @__PURE__ */ (0, import_create_icon.createIcon)("XBrandIco
   ["path", { d: "m4 4 11.733 16h4.267l-11.733-16z" }],
   ["path", { d: "m4 20 6.768-6.768m2.46-2.46L20 4" }]
 ]);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  TwitterIcon,
-  XBrandIcon
-});

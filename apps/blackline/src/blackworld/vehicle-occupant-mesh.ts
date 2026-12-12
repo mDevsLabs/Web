@@ -481,17 +481,7 @@ export function buildDetailedVehiclePassengerMesh(
   return g;
 }
 
-/** Libère toutes les géométries et matériaux d'un groupe conducteur/passager retiré dynamiquement. */
-export function disposeOccupantGroup(group: T.Group): void {
-  group.traverse((obj) => {
-    if (obj instanceof T.Mesh) {
-      obj.geometry.dispose();
-      const m = obj.material;
-      if (Array.isArray(m)) m.forEach((item) => item.dispose());
-      else m.dispose();
-    }
-  });
-}
+export { disposeOwnedGroup as disposeOccupantGroup } from '../render/primitives.ts';
 
 /** Anime légèrement les passagers à bord selon la cadence de marche/roulage du véhicule. */
 export function animateOnboardPassengers(

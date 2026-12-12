@@ -1,7 +1,7 @@
 "use client";
 
-import { MicIcon, MicOffIcon } from "@mdevs/icons";
-import { type RefObject, useCallback, useRef } from "react";
+import { Loader2Icon, MicIcon, MicOffIcon } from "@mdevs/icons";
+import { type RefObject, useCallback, useRef, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { Button } from "@/components/ui/button";
@@ -29,6 +29,10 @@ export function VoiceRecorderButton({
   textareaRef,
 }: VoiceRecorderButtonProps) {
   const speechBaseRef = useRef<string>("");
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const mediaChunksRef = useRef<Blob[]>([]);
+  const [isRecordingServer, setIsRecordingServer] = useState(false);
+  const [isTranscribingServer, setIsTranscribingServer] = useState(false);
 
   // Langue de dictée choisie dans les paramètres. Elle n'est lue qu'au montage
   // puis à chaque démarrage de la dictée : changer le réglage ne doit pas
@@ -77,9 +81,113 @@ export function VoiceRecorderButton({
     language: dictationLanguage,
   });
 
+  const canUseMediaRecorder =
+    typeof window !== "undefined" &&
+    "MediaRecorder" in window &&
+    Boolean(navigator.mediaDevices?.getUserMedia);
+
+  // Repli serveur (ex. Firefox où Web Speech est absent) : enregistre via
+  // MediaRecorder puis envoie à POST /api/audio/transcriptions.
+  const toggleServerRecording = useCallback(async () => {
+    if (isRecordingServer) {
+      mediaRecorderRef.current?.stop();
+      setIsRecordingServer(false);
+      return;
+    }
+
+    if (!canUseMediaRecorder) {
+      toast.error("Enregistrement audio non supporté par ce navigateur.");
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mimeType = MediaRecorder.isTypeSupported("audio/webm")
+        ? "audio/webm"
+        : MediaRecorder.isTypeSupported("audio/ogg")
+          ? "audio/ogg"
+          : "";
+      const recorder = mimeType
+        ? new MediaRecorder(stream, { mimeType })
+        : new MediaRecorder(stream);
+
+      speechBaseRef.current = input;
+      mediaChunksRef.current = [];
+      mediaRecorderRef.current = recorder;
+
+      recorder.ondataavailable = (ev) => {
+        if (ev.data.size > 0) {
+          mediaChunksRef.current.push(ev.data);
+        }
+      };
+
+      recorder.onstop = async () => {
+        for (const track of stream.getTracks()) {
+          track.stop();
+        }
+        const blob = new Blob(mediaChunksRef.current, {
+          type: recorder.mimeType || "audio/webm",
+        });
+        if (blob.size === 0) {
+          return;
+        }
+        setIsTranscribingServer(true);
+        try {
+          const ext = blob.type.includes("ogg") ? "ogg" : "webm";
+          const file = new File([blob], `dictee.${ext}`, { type: blob.type });
+          const formData = new FormData();
+          formData.append("file", file);
+          if (dictationLanguage !== AUTO_DICTATION_LANGUAGE) {
+            formData.append("language", dictationLanguage.slice(0, 2));
+          }
+
+          const res = await fetch("/api/audio/transcriptions", {
+            body: formData,
+            credentials: "same-origin",
+            method: "POST",
+          });
+          const json = (await res.json().catch(() => ({}))) as {
+            message?: string;
+            texte?: string;
+          };
+          if (!res.ok) {
+            toast.error(
+              json.message ||
+                "Transcription serveur indisponible (configuration absente)."
+            );
+            return;
+          }
+          if (json.texte?.trim()) {
+            handleSpeechTranscript(json.texte.trim(), true);
+          } else {
+            toast.info("Aucune parole détectée.");
+          }
+        } catch {
+          toast.error("Impossible de transcrire l'enregistrement audio.");
+        } finally {
+          setIsTranscribingServer(false);
+        }
+      };
+
+      recorder.start();
+      setIsRecordingServer(true);
+    } catch {
+      toast.error("Accès au microphone refusé ou indisponible.");
+    }
+  }, [
+    canUseMediaRecorder,
+    dictationLanguage,
+    handleSpeechTranscript,
+    input,
+    isRecordingServer,
+  ]);
+
   const handleMicClick = useCallback(() => {
+    if (isTranscribingServer) {
+      return;
+    }
     if (!isSpeechSupported) {
-      toast.error("Reconnaissance vocale non supportée par ce navigateur.");
+      void toggleServerRecording();
       return;
     }
     if (!isListening) {
@@ -89,30 +197,46 @@ export function VoiceRecorderButton({
       speechBaseRef.current = input;
     }
     toggleListening();
-  }, [isListening, isSpeechSupported, input, toggleListening]);
+  }, [
+    isListening,
+    isSpeechSupported,
+    isTranscribingServer,
+    input,
+    toggleListening,
+    toggleServerRecording,
+  ]);
+
+  const active = isListening || isRecordingServer;
 
   return (
     <Button
       className={cn(
         "h-11 w-11 rounded-full border p-1.5 sm:h-8 sm:w-8",
-        isListening
+        active
           ? "animate-pulse border-destructive/30 bg-destructive/10 text-destructive"
           : "border-border/40 text-foreground hover:bg-muted",
-        !isSpeechSupported && "opacity-40"
+        !(isSpeechSupported || canUseMediaRecorder) && "opacity-40"
       )}
       data-testid="voice-recorder"
+      disabled={isTranscribingServer}
       onClick={handleMicClick}
       title={
-        isListening
-          ? "Arrêter la dictée"
-          : dictationLanguage === AUTO_DICTATION_LANGUAGE
-            ? "Dictée vocale (langue du navigateur)"
-            : "Dictée vocale"
+        isTranscribingServer
+          ? "Transcription en cours..."
+          : active
+            ? "Arrêter la dictée"
+            : isSpeechSupported
+              ? dictationLanguage === AUTO_DICTATION_LANGUAGE
+                ? "Dictée vocale (langue du navigateur)"
+                : "Dictée vocale"
+              : "Dictée vocale (transcription serveur)"
       }
       type="button"
       variant="ghost"
     >
-      {isListening ? (
+      {isTranscribingServer ? (
+        <Loader2Icon className="size-4 animate-spin" />
+      ) : active ? (
         <MicOffIcon className="size-4" />
       ) : (
         <MicIcon className="size-4" />

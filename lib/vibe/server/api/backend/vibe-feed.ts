@@ -199,7 +199,7 @@ export function registerVibeFeedRoutes(
         }
 
         await fetchPostMedia(posts);
-        await attachQuotedPosts(posts);
+        await attachQuotedPosts(posts, currentUserId);
         await attachBookRefs(posts, currentUserId).catch(() => {});
         await attachPollsAndCollabs(posts, currentUserId).catch(() => {});
 
@@ -260,7 +260,7 @@ export function registerVibeFeedRoutes(
         }
 
         await fetchPostMedia(posts);
-        await attachQuotedPosts(posts);
+        await attachQuotedPosts(posts, currentUserId);
         await attachBookRefs(posts, currentUserId).catch(() => {});
         await attachPollsAndCollabs(posts, currentUserId).catch(() => {});
 
@@ -553,7 +553,7 @@ export function registerVibeFeedRoutes(
 
       const rankOffset = rawCursor ? (parseRank(rawCursor) ?? 0) : 0;
       const page = ranked.slice(rankOffset, rankOffset + PAGE_SIZE);
-      await attachQuotedPosts(page);
+      await attachQuotedPosts(page, currentUserId);
       await attachBookRefs(page, currentUserId).catch(() => {});
       await attachPollsAndCollabs(page, currentUserId).catch(() => {});
 
@@ -754,7 +754,7 @@ export function registerVibeFeedRoutes(
       `;
 
       await fetchPostMedia(posts);
-      await attachQuotedPosts(posts);
+      await attachQuotedPosts(posts, currentUserId);
       await attachBookRefs(posts, currentUserId).catch(() => {});
       await attachPollsAndCollabs(posts, currentUserId).catch(() => {});
 
@@ -841,7 +841,7 @@ export function registerVibeFeedRoutes(
       `;
 
       await fetchPostMedia(posts);
-      await attachQuotedPosts(posts);
+      await attachQuotedPosts(posts, currentUserId);
       await attachBookRefs(posts, currentUserId).catch(() => {});
       await attachPollsAndCollabs(posts, currentUserId).catch(() => {});
 
@@ -952,6 +952,13 @@ export function registerVibeFeedRoutes(
             SELECT dm.id FROM dm_conversations dm
             WHERE dm.participant_one_id = ${currentUserId} OR dm.participant_two_id = ${currentUserId}
           )
+          AND NOT EXISTS (
+            SELECT 1 FROM dm_conv_meta meta
+            WHERE meta.user_id = ${currentUserId}
+              AND meta.partner_id = CASE WHEN m.sender_id = ${currentUserId} THEN m.recipient_id ELSE m.sender_id END
+              AND meta.deleted_before IS NOT NULL
+              AND m.created_at <= meta.deleted_before
+          )
           AND (m.status IS NULL OR m.status = 'sent')
         ORDER BY m.created_at DESC
         LIMIT ${limit}
@@ -968,7 +975,7 @@ export function registerVibeFeedRoutes(
         await fetchPostMedia(posts);
       } catch {}
       try {
-        await attachQuotedPosts(posts);
+        await attachQuotedPosts(posts, currentUserId);
       } catch {}
       try {
         await attachBookRefs(posts, currentUserId);

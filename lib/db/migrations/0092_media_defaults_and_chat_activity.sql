@@ -9,7 +9,7 @@ ALTER TABLE "Chat"
 --> statement-breakpoint
 DO $$
 BEGIN
-  IF to_regclass('public."Message_v2"') IS NOT NULL THEN
+  IF to_regclass(format('%I.%I', current_schema(), 'Message_v2')) IS NOT NULL THEN
     UPDATE "Chat" c
     SET "lastMessageAt" = GREATEST(
       c."createdAt",

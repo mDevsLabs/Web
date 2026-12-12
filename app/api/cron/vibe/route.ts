@@ -26,17 +26,21 @@
  * `CRON_SECRET` par en-tête uniquement, fail-closed en production.
  */
 import { errorResponse } from "@/lib/api/error-response";
-import { verifyCronAuth } from "@/lib/security/timing";
+import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 import { vibeSql } from "@/lib/vibe/server/db";
 
 export const maxDuration = 60;
 
 async function isAuthorized(request: Request): Promise<boolean> {
-  if (process.env.CRON_SECRET) {
-    return verifyCronAuth(request);
-  }
-  if (process.env.NODE_ENV === "production") {
-    console.error("[cron/vibe] CRON_SECRET manquant en production — refusé");
+  // Fail-closed dans tout environnement déployé (voir
+  // `lib/security/cron-auth.ts`), pas seulement en production.
+  const decision = await authorizeCronRequestAsync(request);
+  if (!decision.ok) {
+    if (decision.reason === "missing_secret") {
+      console.error(
+        "[cron/vibe] CRON_SECRET manquant dans un environnement déployé — refusé"
+      );
+    }
     return false;
   }
   return true;

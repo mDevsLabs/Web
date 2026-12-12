@@ -38,7 +38,9 @@ WHERE "streakBest" < "streakCount";
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyProfile_league_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyProfile_league_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyProfile'))
   ) THEN
     ALTER TABLE "QuizzlyProfile"
       ADD CONSTRAINT "QuizzlyProfile_league_check"
@@ -54,7 +56,9 @@ END $$;
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyProfile_subjects_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyProfile_subjects_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyProfile'))
   ) THEN
     ALTER TABLE "QuizzlyProfile"
       ADD CONSTRAINT "QuizzlyProfile_subjects_check"
@@ -66,7 +70,9 @@ END $$;
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyProfile_streak_best_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyProfile_streak_best_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyProfile'))
   ) THEN
     ALTER TABLE "QuizzlyProfile"
       ADD CONSTRAINT "QuizzlyProfile_streak_best_check"
@@ -156,7 +162,9 @@ CREATE TABLE IF NOT EXISTS "QuizzlyFollowMirror" (
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyFollowMirror_friendship_fk'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyFollowMirror_friendship_fk'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyFollowMirror'))
   ) THEN
     ALTER TABLE "QuizzlyFollowMirror"
       ADD CONSTRAINT "QuizzlyFollowMirror_friendship_fk"

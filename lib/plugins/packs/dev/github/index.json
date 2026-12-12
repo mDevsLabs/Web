@@ -25,11 +25,11 @@
   ],
   "tools": [
     {
-      "description": "Liste les dépôts de votre compte, privés inclus, filtrables par nom.",
+      "description": "Liste les dépôts de votre compte, privés inclus, filtrables par nom et paginés.",
       "effect": "read",
       "id": "getGithubRepositories",
       "label": "Mes dépôts GitHub",
-      "systemHint": "Commencez ici quand un dépôt est désigné par un mot du titre plutôt que par owner/repository."
+      "systemHint": "Commencez ici quand un dépôt est désigné par un mot du titre plutôt que par owner/repository. Paginer avec page si hasMore ; signaler explicitement qu'un dépôt est privé."
     },
     {
       "description": "Détail d'un dépôt : description, étoiles, forks, licence, branche par défaut.",
@@ -44,6 +44,13 @@
       "id": "searchGithubRepositories",
       "label": "Rechercher des dépôts GitHub",
       "systemHint": "Utile pour trouver un dépôt externe ou open source par sujet ou nom."
+    },
+    {
+      "description": "Recherche globale d'issues et pull requests GitHub par mots-clés, avec état et pagination.",
+      "effect": "read",
+      "id": "searchGithubIssues",
+      "label": "Rechercher des issues GitHub",
+      "systemHint": "Utilisez-la pour retrouver un bug connu dans un autre dépôt ; précisez owner/repo dans la requête pour cibler."
     },
     {
       "description": "Recherche des occurrences de code sur GitHub (dans un dépôt ou globalement).",
@@ -130,5 +137,5 @@
       "systemHint": "Vérifiez les branches base et head avec l'utilisateur avant de proposer la création."
     }
   ],
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

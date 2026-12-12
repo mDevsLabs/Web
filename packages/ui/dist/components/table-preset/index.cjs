@@ -27,17 +27,3 @@ __reExport(table_preset_exports, require("./table-preset-timeline.cjs"), module.
 __reExport(table_preset_exports, require("./table-preset-stats.cjs"), module.exports);
 __reExport(table_preset_exports, require("./table-preset-empty-state.cjs"), module.exports);
 __reExport(table_preset_exports, require("./table-preset-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./table-preset-overview.cjs"),
-  ...require("./table-preset-card.cjs"),
-  ...require("./table-preset-list.cjs"),
-  ...require("./table-preset-table.cjs"),
-  ...require("./table-preset-form.cjs"),
-  ...require("./table-preset-filters.cjs"),
-  ...require("./table-preset-timeline.cjs"),
-  ...require("./table-preset-stats.cjs"),
-  ...require("./table-preset-empty-state.cjs"),
-  ...require("./table-preset-settings.cjs")
-});

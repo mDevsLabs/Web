@@ -1,7 +1,5 @@
-import {
-  extractDocument,
-  fetchDocumentBuffer,
-} from "@/lib/agent/tools/internal/extract";
+import { extractDocument } from "@/lib/agent/tools/internal/extract";
+import { readBoundedMultipart } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import {
@@ -21,12 +19,15 @@ import {
   canUploadProjectFile,
 } from "@/lib/projects/permissions";
 import { parseProjectUploadResponse } from "@/lib/projects/upload-contract";
+import { buildPrivateFileDownloadUrl } from "@/lib/storage/private-urls";
 
 // Fichiers d'un Projet partagé : stockage cloud mAI (backend Z1 Storage via
 // MAI_API_URL, même chemin que /api/library) — jamais Vercel Blob ici. Le
 // texte est extrait à l'upload (pdf-parse/mammoth/Papa déjà présents) pour
 // une injection bornée dans les conversations du projet.
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 Mo
+// Frontières et en-têtes du multipart, au-dessus de la taille utile du fichier.
+const MULTIPART_OVERHEAD_BYTES = 1024 * 1024;
 
 const ALLOWED_CONTENT_TYPES = [
   "application/json",
@@ -111,8 +112,26 @@ export async function POST(
   }
 
   try {
-    const formData = await request.formData();
-    const file = formData.get("file");
+    // Le flux est borné avant parsing : `formData()` matérialisait tout le
+    // corps, y compris en `Transfer-Encoding: chunked`.
+    const lecture = await readBoundedMultipart(
+      request,
+      MAX_FILE_SIZE + MULTIPART_OVERHEAD_BYTES
+    );
+    if (!lecture.ok) {
+      return errorResponse(
+        lecture.reason === "too_large"
+          ? "payload_too_large"
+          : "invalid_request",
+        {
+          message:
+            lecture.reason === "too_large"
+              ? `Le fichier dépasse la limite de ${Math.round(MAX_FILE_SIZE / 1024 / 1024)} Mo.`
+              : "Corps multipart invalide.",
+        }
+      );
+    }
+    const file = lecture.formData.get("file");
     if (!file || !(file instanceof File)) {
       return errorResponse("invalid_request", {
         message: "Aucun fichier fourni.",
@@ -133,9 +152,14 @@ export async function POST(
       });
     }
 
+    // Les octets restent en mémoire : l'objet déposé est PRIVÉ, donc
+    // l'extraction ne peut plus le relire par URL publique. On analyse le
+    // buffer local, déjà borné par `MAX_FILE_SIZE`.
+    const bytes = new Uint8Array(await file.arrayBuffer());
+
     // Upload direct vers le stockage cloud mAI (Z1/S3 + Neon, compte du membre).
     const upload = await uploadUserCloudFile({
-      bytes: new Uint8Array(await file.arrayBuffer()),
+      bytes,
       declaredType: file.type,
       filename: file.name,
       maxFileBytes: MAX_FILE_SIZE,
@@ -169,20 +193,15 @@ export async function POST(
     let extractedText: string | null = null;
     if (isExtractable(contentType, file.name)) {
       try {
-        const bufferResult = await fetchDocumentBuffer({ url: storageUrl });
-        if ("buffer" in bufferResult) {
-          const extracted = await extractDocument({
-            buffer: bufferResult.buffer,
-            contentType,
-            maxChars: 100_000,
-            url: file.name,
-          });
-          if (extracted.data?.text) {
-            extractionStatus = "ready";
-            extractedText = extracted.data.text;
-          } else {
-            extractionStatus = "failed";
-          }
+        const extracted = await extractDocument({
+          buffer: Buffer.from(bytes),
+          contentType,
+          maxChars: 100_000,
+          url: file.name,
+        });
+        if (extracted.data?.text) {
+          extractionStatus = "ready";
+          extractedText = extracted.data.text;
         } else {
           extractionStatus = "failed";
         }
@@ -219,7 +238,14 @@ export async function POST(
         message: "La pièce jointe n'a pas pu être enregistrée.",
       });
     }
-    return Response.json({ file: created });
+    return Response.json({
+      file: {
+        ...created,
+        storageUrl: created.fileRef
+          ? buildPrivateFileDownloadUrl(created.fileRef)
+          : created.storageUrl,
+      },
+    });
   } catch (error) {
     logError("Project file upload error", error);
     return errorResponse("internal_error", {
@@ -282,11 +308,18 @@ export async function DELETE(
   }
 
   try {
-    // Suppression du stockage cloud (best effort) : le fichier appartient au
-    // compte du membre qui l'a téléversé.
+    // Le fichier appartient au compte de son UPLOADER, pas à celui qui le
+    // supprime : le propriétaire du projet peut retirer le fichier d'un membre.
+    // Utiliser l'identité du demandeur ne trouvait rien (`cloud_files.user_id`
+    // différent), laissait l'objet distant orphelin et ne restituait pas le
+    // quota de stockage au bon compte.
+    const storageOwnerId = file.uploadedBy?.trim() || userId;
     if (file.fileRef) {
       // 404 / introuvable = déjà supprimé : c'est l'état voulu, pas une erreur.
-      const remoteDelete = await deleteUserCloudFile(file.fileRef, userId);
+      const remoteDelete = await deleteUserCloudFile(
+        file.fileRef,
+        storageOwnerId
+      );
       if (!remoteDelete.success && !remoteDelete.notFound) {
         throw new Error(
           `Suppression cloud refusée : ${remoteDelete.error ?? "erreur inconnue"}`

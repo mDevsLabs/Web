@@ -5,7 +5,7 @@ export const PROJECT_OPTIONS = [
   "Web",
   "Pulse",
   "CLI",
-  "Coder",
+  "mAI Code",
   "Modèles IA",
   "Autre",
 ] as const;

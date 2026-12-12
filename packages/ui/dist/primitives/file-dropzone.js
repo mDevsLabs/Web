@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { useId, useState } from "react";
 import { cx } from "../internal/utils.js";
@@ -33,11 +32,11 @@ function FileDropzone({ label, onFiles, onRejected, accept, multiple = false, ma
   }, children: [
     /* @__PURE__ */ jsx("label", { htmlFor: id, children: label }),
     /* @__PURE__ */ jsx("p", { className: "md-muted", children: "D\xE9posez ici ou utilisez le s\xE9lecteur de fichiers." }),
-    /* @__PURE__ */ jsx("input", { id, type: "file", accept, multiple, disabled, "aria-describedby": error ? `${id}-error` : void 0, onChange: (event) => {
+    /* @__PURE__ */ jsx("input", { id, type: "file", accept, multiple, disabled, "aria-invalid": error ? true : void 0, "aria-describedby": error ? `${id}-error` : void 0, onChange: (event) => {
       select(Array.from(event.target.files ?? []));
       event.target.value = "";
     } }),
-    error && /* @__PURE__ */ jsx("p", { id: `${id}-error`, role: "alert", className: "md-field-error", children: error })
+    error && /* @__PURE__ */ jsx("p", { id: `${id}-error`, role: "alert", className: "md-error", children: error })
   ] });
 }
 export {

@@ -586,7 +586,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
     try {
       const cleanUser = editUsername.trim().toLowerCase().replace(/^@/, "");
 
-      if (cleanUser && !/^[a-z0-9_]{2,30}$/.test(cleanUser)) {
+      if (cleanUser && !/^(?=.*[a-z_])[a-z0-9_]{2,30}$/.test(cleanUser)) {
         setEditError(
           "Le nom d'utilisateur doit comporter entre 2 et 30 caractères (lettres minuscules, chiffres, _)."
         );

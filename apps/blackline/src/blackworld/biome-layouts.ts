@@ -24,6 +24,7 @@ import {
   ALPINE_POND_CENTER,
   FOREST_STREAM_WATER_Y,
   forestStreamCenterX,
+  LAKE_ISLANDS,
   LAKE_WATER_Y,
   MOUNTAIN_SUMMIT_POS,
   OBSERVATION_TOWER_POS,
@@ -63,7 +64,11 @@ export type BiomePropKind =
   | 'gazebo'
   | 'lighthouse'
   | 'trail_sign'
-  | 'brazier';
+  | 'brazier'
+  | 'snowman'
+  | 'snow_groomer'
+  | 'parked_snowmobile'
+  | 'parked_alpine_4x4';
 
 export interface BiomePropSpec {
   kind: BiomePropKind;
@@ -671,11 +676,23 @@ function buildForestFeatures(
     }
   }
 
-  // 3. Plantation dense & stratifiée (Chênes, Hêtres, Bouleaux, Saules de berge, Sapins, Fougères)
-  const speciesPool: TreeKind[] = ['oak', 'beech', 'birch', 'pine', 'oak', 'beech', 'cypress', 'bush'];
+  // 3. Plantation dense & stratifiée (Chênes, Hêtres, Bouleaux, Érables automnaux, Épicéas géants, Saules, Buissons à baies/fleuris, Souches moussues)
+  const speciesPool: TreeKind[] = [
+    'oak',
+    'beech',
+    'birch',
+    'pine',
+    'maple',
+    'giant_spruce',
+    'oak',
+    'beech',
+    'maple',
+    'cypress',
+    'giant_spruce',
+  ];
   let placed = 0;
   let attempts = 0;
-  while (placed < 1420 && attempts < 4200) {
+  while (placed < 1650 && attempts < 4800) {
     attempts++;
     const x = 514 + rand() * 326;
     const z = -478 + rand() * 956;
@@ -692,22 +709,35 @@ function buildForestFeatures(
     const surf = terrainSurfaceAt(x, z);
     const y = terrainHeightAt(x, z);
     let kind: TreeKind;
+    const rKind = rand();
     if (dStream < 13.5) {
-      kind = rand() < 0.42 ? 'reed' : rand() < 0.75 ? 'willow' : 'fern';
-    } else if (rand() < 0.28) {
+      kind = rKind < 0.36 ? 'reed' : rKind < 0.68 ? 'willow' : rKind < 0.85 ? 'fern' : 'flowering_bush';
+    } else if (rKind < 0.18) {
       kind = 'fern';
-    } else if (rand() < 0.42) {
+    } else if (rKind < 0.28) {
+      kind = 'berry_bush';
+    } else if (rKind < 0.37) {
+      kind = 'flowering_bush';
+    } else if (rKind < 0.43) {
       kind = 'bush';
+    } else if (rKind < 0.48) {
+      kind = 'mossy_stump';
     } else {
       kind = speciesPool[Math.floor(rand() * speciesPool.length)];
     }
     if (surf === 'gravel_path') continue;
     const scale =
-      kind === 'fern' || kind === 'reed'
-        ? 0.85 + rand() * 0.6
-        : kind === 'oak'
-          ? 0.92 + rand() * 0.52
-          : 0.85 + rand() * 0.48;
+      kind === 'fern' || kind === 'reed' || kind === 'mossy_stump'
+        ? 0.85 + rand() * 0.55
+        : kind === 'berry_bush' || kind === 'flowering_bush'
+          ? 0.85 + rand() * 0.48
+          : kind === 'giant_spruce'
+            ? 0.95 + rand() * 0.45
+            : kind === 'oak' || kind === 'maple'
+              ? 0.92 + rand() * 0.52
+              : 0.85 + rand() * 0.48;
+    const isNonBlockingPlant =
+      kind === 'fern' || kind === 'reed' || kind === 'berry_bush' || kind === 'flowering_bush' || kind === 'mossy_stump';
     trees.push({
       x,
       y,
@@ -716,7 +746,7 @@ function buildForestFeatures(
       rotY: rand() * Math.PI * 2,
       district: 'foret_est',
       kind,
-      solid: kind !== 'fern' && kind !== 'reed',
+      solid: !isNonBlockingPlant,
     });
     placed++;
   }
@@ -901,6 +931,128 @@ function buildMountainFeatures(
     pushBox(colliders, 'brazier', bx, by, bz, 0.9, 1.2, 0.9, 'montagnes_ouest');
   }
 
+  // 3b. Véhicules alpins statiques (non conduisibles : dameuses, motoneiges, 4×4 chasse-neige) & bonhommes de neige
+  const canPlaceAlpineProp = (px: number, pz: number): boolean => {
+    const surf = terrainSurfaceAt(px, pz);
+    if (surf === 'sled_track' || surf === 'ice_pond') return false;
+    if (isInsideTransitClearance(px, pz)) return false;
+    if (buildings.some((b) => Math.abs(px - b.x) < b.w * 0.58 + 2.2 && Math.abs(pz - b.z) < b.d * 0.58 + 2.2)) {
+      return false;
+    }
+    return terrainNormalAt(px, pz).y >= 0.78;
+  };
+
+  // Dameuses / chenillettes statiques près de l'esplanade et du sommet
+  const groomerSpots: readonly [number, number, number][] = [
+    [-556, 36, 0.35],
+    [-564, -46, -0.52],
+    [-788, -36, 1.1],
+  ];
+  for (const [gx, gz, gRot] of groomerSpots) {
+    if (!canPlaceAlpineProp(gx, gz)) continue;
+    const gy = terrainHeightAt(gx, gz);
+    props.push({
+      kind: 'snow_groomer',
+      x: gx,
+      y: gy,
+      z: gz,
+      w: 3.4,
+      h: 2.8,
+      d: 5.4,
+      rotY: gRot,
+      district: 'montagnes_ouest',
+      accent: 0xd93b2b,
+    });
+    pushBox(colliders, 'vehicle', gx, gy, gz, 3.3, 2.7, 5.0, 'montagnes_ouest');
+  }
+
+  // 4×4 alpins de secours (non conduisibles) garés à la station de base
+  const alpine4x4Spots: readonly [number, number, number][] = [
+    [-518, -28, Math.PI / 2],
+    [-518, 32, Math.PI / 2 - 0.18],
+    [-546, 52, 0.25],
+  ];
+  for (const [vx, vz, vRot] of alpine4x4Spots) {
+    if (!canPlaceAlpineProp(vx, vz)) continue;
+    const vy = terrainHeightAt(vx, vz);
+    props.push({
+      kind: 'parked_alpine_4x4',
+      x: vx,
+      y: vy,
+      z: vz,
+      w: 2.15,
+      h: 2.05,
+      d: 4.75,
+      rotY: vRot,
+      district: 'montagnes_ouest',
+      accent: 0xe8edf2,
+    });
+    pushBox(colliders, 'vehicle', vx, vy, vz, 2.2, 2.0, 4.6, 'montagnes_ouest');
+  }
+
+  // Motoneiges statiques garées près des chalets et du lac gelé
+  const snowmobileSpots: readonly [number, number, number][] = [
+    [-532, 24, -0.6],
+    [-528, 28, -0.45],
+    [-548, -22, 0.8],
+    [-612, 256, 2.2],
+    [-798, -2, 1.4],
+    [-802, -32, 0.9],
+  ];
+  for (const [sx, sz, sRot] of snowmobileSpots) {
+    if (!canPlaceAlpineProp(sx, sz)) continue;
+    const sy = terrainHeightAt(sx, sz);
+    props.push({
+      kind: 'parked_snowmobile',
+      x: sx,
+      y: sy,
+      z: sz,
+      w: 1.15,
+      h: 1.2,
+      d: 2.7,
+      rotY: sRot,
+      district: 'montagnes_ouest',
+      accent: sRot > 0 ? 0x2a78c9 : 0xe3542b,
+    });
+    pushBox(colliders, 'vehicle', sx, sy, sz, 1.25, 1.15, 2.5, 'montagnes_ouest');
+  }
+
+  // Bonhommes de neige autour des chalets, du lac gelé et des clairières alpines
+  const snowmanSpots: readonly [number, number, number][] = [
+    [-526, 10, 0.5],
+    [-544, 18, -0.4],
+    [-552, -16, 0.9],
+    [-572, 24, 1.2],
+    [-592, -32, -0.8],
+    [-604, 248, 2.5],
+    [-656, 260, -1.7],
+    [-644, 304, 0.2],
+    [-786, -6, 1.8],
+    [-812, -26, 0.4],
+    [-796, -42, -0.5],
+    [-678, -68, 1.1],
+    [-622, 68, -1.2],
+    [-718, 118, 0.7],
+  ];
+  const scarfColors = [0xd93b32, 0x2b7ec9, 0x3b8f52, 0xe69f28, 0x8a42a8];
+  snowmanSpots.forEach(([smx, smz, smRot], idx) => {
+    if (!canPlaceAlpineProp(smx, smz)) return;
+    const smy = terrainHeightAt(smx, smz);
+    props.push({
+      kind: 'snowman',
+      x: smx,
+      y: smy,
+      z: smz,
+      w: 1.1,
+      h: 2.05,
+      d: 1.1,
+      rotY: smRot,
+      district: 'montagnes_ouest',
+      accent: scarfColors[idx % scarfColors.length],
+    });
+    pushBox(colliders, 'snowman', smx, smy, smz, 1.0, 1.9, 1.0, 'montagnes_ouest');
+  });
+
   // 4. Sapins alpins enneigés & rochers granitiques hors pistes
   let treeCount = 0;
   let attempts = 0;
@@ -1052,13 +1204,17 @@ function buildNorthLakeFeatures(
     }
   }
 
-  // 3. Deux Îles Visitables (Phare Pierre à l'Ouest + Pavillon Kiosque à l'Est)
-  const lhY = terrainHeightAt(-214, -708);
+  // 3. Trois Îles Visitables alignées sur LAKE_ISLANDS (Phare Ouest, Kiosque Est & Mini-Île aux Pins centrale)
+  const westIsl = LAKE_ISLANDS[0];
+  const eastIsl = LAKE_ISLANDS[1];
+  const miniIsl = LAKE_ISLANDS[2];
+
+  const lhY = terrainHeightAt(westIsl.x, westIsl.z);
   props.push({
     kind: 'lighthouse',
-    x: -214,
+    x: westIsl.x,
     y: lhY,
-    z: -708,
+    z: westIsl.z,
     w: 5.2,
     h: 15.5,
     d: 5.2,
@@ -1066,14 +1222,14 @@ function buildNorthLakeFeatures(
     district: 'lac_nord',
     label: 'PHARE DU LAC BORÉAL',
   });
-  pushBox(colliders, 'wall', -214, lhY, -708, 4.8, 12, 4.8, 'lac_nord');
+  pushBox(colliders, 'wall', westIsl.x, lhY, westIsl.z, 4.8, 12, 4.8, 'lac_nord');
 
-  const gazY = terrainHeightAt(218, -692);
+  const gazY = terrainHeightAt(eastIsl.x, eastIsl.z);
   props.push({
     kind: 'gazebo',
-    x: 218,
+    x: eastIsl.x,
     y: gazY,
-    z: -692,
+    z: eastIsl.z,
     w: 7.4,
     h: 4.5,
     d: 7.4,
@@ -1081,23 +1237,72 @@ function buildNorthLakeFeatures(
     district: 'lac_nord',
     label: 'KIOSQUE DE L’ÎLE ORIENTALE',
   });
-  // Mini-pontons de débarquement sur les deux îles
-  for (const [ix, iz] of [
-    [-210, -662],
-    [215, -650],
-  ]) {
+
+  // Aménagement de la nouvelle Mini-Île aux Pins (brasero, banc panoramique, lanterne & rochers côtiers)
+  const miniY = terrainHeightAt(miniIsl.x, miniIsl.z);
+  props.push({
+    kind: 'brazier',
+    x: miniIsl.x,
+    y: miniY,
+    z: miniIsl.z,
+    w: 0.95,
+    h: 1.2,
+    d: 0.95,
+    rotY: 0,
+    district: 'lac_nord',
+    label: 'FEU DE CAMP · MINI-ÎLE AUX PINS',
+  });
+  pushBox(colliders, 'brazier', miniIsl.x, miniY, miniIsl.z, 0.95, 1.2, 0.95, 'lac_nord');
+  const miniBenchY = terrainHeightAt(miniIsl.x - 4.2, miniIsl.z + 3.4);
+  props.push({
+    kind: 'park_bench',
+    x: miniIsl.x - 4.2,
+    y: miniBenchY,
+    z: miniIsl.z + 3.4,
+    w: 2.0,
+    h: 0.9,
+    d: 0.7,
+    rotY: 0.65,
+    district: 'lac_nord',
+  });
+  pushBox(colliders, 'bench', miniIsl.x - 4.2, miniBenchY, miniIsl.z + 3.4, 1.8, 0.85, 0.7, 'lac_nord');
+  props.push({
+    kind: 'lantern_post',
+    x: miniIsl.x + 4.4,
+    y: terrainHeightAt(miniIsl.x + 4.4, miniIsl.z + 4.2),
+    z: miniIsl.z + 4.2,
+    w: 0.4,
+    h: 2.8,
+    d: 0.4,
+    rotY: 0,
+    district: 'lac_nord',
+  });
+  for (const [rxOff, rzOff, rs] of [
+    [-9.5, -5.5, 1.8],
+    [8.8, -6.2, 1.6],
+    [10.2, 3.8, 1.4],
+  ] as const) {
+    const rx = miniIsl.x + rxOff;
+    const rz = miniIsl.z + rzOff;
+    const ry = terrainHeightAt(rx, rz);
+    props.push({ kind: 'boulder', x: rx, y: ry, z: rz, w: rs, h: rs * 0.7, d: rs, rotY: rxOff, district: 'lac_nord' });
+  }
+
+  // Mini-pontons de débarquement sur les 3 îles
+  for (const isl of LAKE_ISLANDS) {
+    const pierLen = isl.id === 'center_mini' ? 11 : 14;
     props.push({
       kind: 'pier',
-      x: ix,
+      x: isl.x,
       y: LAKE_WATER_Y + 0.75,
-      z: iz,
-      w: 5.0,
+      z: isl.pierZ,
+      w: 4.8,
       h: 0.24,
-      d: 14,
+      d: pierLen,
       rotY: 0,
       district: 'lac_nord',
     });
-    pushBox(colliders, 'pier', ix, LAKE_WATER_Y + 0.59, iz, 5.0, 0.24, 14, 'lac_nord', { topWalkable: true });
+    pushBox(colliders, 'pier', isl.x, LAKE_WATER_Y + 0.59, isl.pierZ, 4.8, 0.24, pierLen, 'lac_nord', { topWalkable: true });
   }
 
   // 4. Bouées de navigation & nénuphars aquatiques
@@ -1138,19 +1343,19 @@ function buildNorthLakeFeatures(
     }
   }
 
-  // 5. Saules pleureurs, bouleaux, roseaux le long de la rive Sud et des 2 îles
-  for (let i = 0; i < 290; i++) {
-    const onIsland = i < 48;
+  // 5. Saules pleureurs, bouleaux, pins & roseaux le long de la rive Sud et des 3 îles
+  for (let i = 0; i < 312; i++) {
+    const onIsland = i < 66;
     let tx: number;
     let tz: number;
     if (onIsland) {
-      const west = i < 24;
-      const cx = west ? -210 : 215;
-      const cz = west ? -705 : -690;
+      const isl = i < 24 ? westIsl : i < 48 ? eastIsl : miniIsl;
       const a = rand() * Math.PI * 2;
-      const r = 7 + rand() * 34;
-      tx = cx + Math.cos(a) * r;
-      tz = cz + Math.sin(a) * r;
+      const minR = isl.id === 'center_mini' ? 5.2 : 8.5;
+      const maxR = isl.id === 'center_mini' ? 12.5 : 22.5;
+      const r = minR + rand() * (maxR - minR);
+      tx = isl.x + Math.cos(a) * r;
+      tz = isl.z + Math.sin(a) * r;
     } else {
       tx = -475 + rand() * 950;
       tz = -542 + rand() * 38;
@@ -1508,14 +1713,53 @@ function buildSouthZooFeatures(
     {
       id: 'plaque-raie',
       enclosureId: 'lagon',
-      title: 'CONSERVATION MARINE BIO-ZOO',
-      species: 'Programme Récifs Blackowl',
-      habitat: 'Écosystème lagunaire protégé',
-      diet: 'Plancton & petits poissons',
-      status: 'PROGRAMME ACTIF',
-      description: 'Les deux plus vastes bassins du Bio-Zoo préservent les espèces pélagiques menacées grâce à une eau filtrée en circuit fermé naturel.',
+      title: 'REQUIN-MARTEAU & TORTUE MARINE',
+      species: 'Sphyrna mokarran · Chelonia mydas',
+      habitat: 'Lagon corallien & récifs protégés',
+      diet: 'Piscivore / Herbivore marin',
+      status: 'EN DANGER',
+      description: 'Le céphalofoil en T du requin-marteau offre un champ visuel à 360° tandis que la tortue verte parcourt des milliers de kilomètres entre herbiers et plages.',
       x: 315,
       z: 724,
+      rotY: 0,
+    },
+    {
+      id: 'plaque-rhino-hippo',
+      enclosureId: 'savane',
+      title: 'RHINOCÉROS BLANC & HIPPOPOTAME',
+      species: 'Ceratotherium simum · Hippopotamus amphibius',
+      habitat: 'Plaines herbeuses & points d’eau',
+      diet: 'Herbivore massif',
+      status: 'VULNÉRABLE',
+      description: 'Deux géants d’Afrique : le rhinocéros arbore une double corne de kératine pure et l’hippopotame régule sa température en passant la journée dans les bassins.',
+      x: -290,
+      z: 554,
+      rotY: 0,
+    },
+    {
+      id: 'plaque-panda-kangourou',
+      enclosureId: 'canyon',
+      title: 'PANDA GÉANT & KANGOUROU ROUX',
+      species: 'Ailuropoda melanoleuca · Osphranter rufus',
+      habitat: 'Forêts de bambous & canyons tempérés',
+      diet: 'Herbivore',
+      status: 'VULNÉRABLE / PROTÉGÉ',
+      description: 'Le panda géant consomme jusqu’à 20 kg de bambou par jour, tandis que le kangourou utilise sa longue queue comme balancier lors de ses bonds.',
+      x: 192,
+      z: 554,
+      rotY: 0,
+    },
+    {
+      id: 'plaque-gorille',
+      enclosureId: 'marais',
+      title: 'GORILLE DOS ARGENTÉ',
+      species: 'Gorilla gorilla',
+      habitat: 'Forêts équatoriales & canopées denses',
+      diet: 'Frugivore & folivore',
+      status: 'EN DANGER CRITIQUE',
+      description: 'Le mâle dominant reconnaissable à son pelage dorsal argenté protège son groupe familial avec calme et intelligence.',
+      x: 452,
+      z: 554,
       rotY: 0,
     },
   ];

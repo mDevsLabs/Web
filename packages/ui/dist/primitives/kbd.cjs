@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -28,7 +27,3 @@ var import_utils = require("../internal/utils.cjs");
 function Kbd({ className, ...props }) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", { ...props, className: (0, import_utils.cx)("md-kbd", className) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Kbd
-});

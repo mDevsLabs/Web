@@ -94,10 +94,18 @@ describe("Permissions des pages", () => {
     );
   });
 
-  it("reconnaît l'auteur par identifiant ou email", () => {
+  it("ne reconnaît par défaut QUE l'identifiant canonique", () => {
+    delete process.env.CHAT_OWNER_LEGACY_MATCH;
+    expect(pageOwnerIds("42", "a@b.c")).toEqual(["42"]);
+    expect(isPageAuthor("a@b.c", "42", "a@b.c")).toBe(false);
+    expect(isPageAuthor("autre", "42", "a@b.c")).toBe(false);
+  });
+
+  it("tolère l'e-mail uniquement sous CHAT_OWNER_LEGACY_MATCH=true", () => {
+    process.env.CHAT_OWNER_LEGACY_MATCH = "true";
     expect(pageOwnerIds("42", "a@b.c")).toEqual(["42", "a@b.c"]);
     expect(isPageAuthor("a@b.c", "42", "a@b.c")).toBe(true);
-    expect(isPageAuthor("autre", "42", "a@b.c")).toBe(false);
+    delete process.env.CHAT_OWNER_LEGACY_MATCH;
   });
 });
 

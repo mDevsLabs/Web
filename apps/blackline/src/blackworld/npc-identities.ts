@@ -53,6 +53,10 @@ export type NpcWardrobeArchetype =
   | 'port_inspector'
   | 'civic_mediator'
   | 'building_security'
+  | 'police_officer'
+  | 'street_vendor'
+  | 'market_seller'
+  | 'park_ranger'
   | 'civic_guard'
   | 'rescue_agent'
   | 'faction_owl'
@@ -866,8 +870,136 @@ const BASE_CITIZENS: readonly NpcIdentity[] = [
   homeDistrict: homeDistrict as DistrictId,
 }));
 
+/** Nouveaux PNJ métiers de proximité : policiers municipaux, facteurs, vendeurs ambulants & gardes nature. */
+export const CIVIC_PROFESSION_NPCS: readonly NpcIdentity[] = [
+  {
+    id: 'npc-lucas-moreau-police',
+    firstName: 'Lucas',
+    lastName: 'Moreau',
+    displayName: 'BRIGADIER LUCAS MOREAU',
+    profession: 'Policier municipal',
+    bio: 'Patrouille sur les boulevards d’Owl et assure la tranquillité autour des places.',
+    role: 'defender',
+    wardrobe: 'police_officer',
+    homeDistrict: 'owl',
+    weaponId: 'pistol',
+    featured: true,
+  },
+  {
+    id: 'npc-samira-kaci-police',
+    firstName: 'Samira',
+    lastName: 'Kaci',
+    displayName: 'AGENTE SAMIRA KACI',
+    profession: 'Policière de secteur',
+    bio: 'Veille sur les quais de Port-Aigue et régule les abords du centre commercial.',
+    role: 'defender',
+    wardrobe: 'police_officer',
+    homeDistrict: 'port_aigue',
+    weaponId: 'pistol',
+    featured: true,
+  },
+  {
+    id: 'npc-thomas-lefort-police',
+    firstName: 'Thomas',
+    lastName: 'Lefort',
+    displayName: 'OFFICIER THOMAS LEFORT',
+    profession: 'Policier patrouilleur',
+    bio: 'Sécurise les avenues de Braise et intervient dès qu’un citoyen est menacé.',
+    role: 'defender',
+    wardrobe: 'police_officer',
+    homeDistrict: 'braise',
+    weaponId: 'pistol',
+    featured: true,
+  },
+  {
+    id: 'npc-pauline-renard-poste',
+    firstName: 'Pauline',
+    lastName: 'Renard',
+    displayName: 'PAULINE RENARD',
+    profession: 'Factrice de tournée',
+    bio: 'Relie chaque matin les boîtes aux lettres de Sylva et des allées résidentielles.',
+    role: 'citizen',
+    wardrobe: 'postal_worker',
+    homeDistrict: 'sylva',
+    featured: true,
+  },
+  {
+    id: 'npc-bilal-mansour-poste',
+    firstName: 'Bilal',
+    lastName: 'Mansour',
+    displayName: 'BILAL MANSOUR',
+    profession: 'Facteur express',
+    bio: 'Achemine les plis urgents et recommandés entre Givremur et la Tour Owl.',
+    role: 'citizen',
+    wardrobe: 'postal_worker',
+    homeDistrict: 'givremur',
+    featured: true,
+  },
+  {
+    id: 'npc-julien-fabre-poste',
+    firstName: 'Julien',
+    lastName: 'Fabre',
+    displayName: 'JULIEN FABRE',
+    profession: 'Facteur portuaire',
+    bio: 'Distribue les manifestes et courriers aux commerces de Port-Aigue.',
+    role: 'citizen',
+    wardrobe: 'postal_worker',
+    homeDistrict: 'port_aigue',
+    featured: true,
+  },
+  {
+    id: 'npc-farah-bennani-vendor',
+    firstName: 'Farah',
+    lastName: 'Bennani',
+    displayName: 'FARAH BENNANI',
+    profession: 'Vendeuse de rue · Crêpes & Café',
+    bio: 'Tient son étal mobile près des places d’Owl et renseigne volontiers les passants.',
+    role: 'citizen',
+    wardrobe: 'street_vendor',
+    homeDistrict: 'owl',
+    featured: true,
+  },
+  {
+    id: 'npc-matteo-rossi-vendor',
+    firstName: 'Mattéo',
+    lastName: 'Rossi',
+    displayName: 'MATTÉO ROSSI',
+    profession: 'Marchand primeur',
+    bio: 'Propose fruits frais et spécialités locales entre Sylva et les boulevards centraux.',
+    role: 'citizen',
+    wardrobe: 'market_seller',
+    homeDistrict: 'sylva',
+    featured: true,
+  },
+  {
+    id: 'npc-zoe-delcourt-vendor',
+    firstName: 'Zoé',
+    lastName: 'Delcourt',
+    displayName: 'ZOÉ DELCOURT',
+    profession: 'Vendeuse de glaces & souvenirs',
+    bio: 'Anime la promenade du Lac Boréal et les abords du Bio-Zoo Sud.',
+    role: 'citizen',
+    wardrobe: 'street_vendor',
+    homeDistrict: 'lac_nord',
+    featured: true,
+  },
+  {
+    id: 'npc-arthur-blanchard-ranger',
+    firstName: 'Arthur',
+    lastName: 'Blanchard',
+    displayName: 'ARTHUR BLANCHARD',
+    profession: 'Garde forestier & nature',
+    bio: 'Veille sur les sentiers de la Forêt Est, les animaux du Bio-Zoo et les berges du lac.',
+    role: 'citizen',
+    wardrobe: 'park_ranger',
+    homeDistrict: 'foret_est',
+    featured: true,
+  },
+];
+
 /** Agents de sécurité de bâtiments & défenseurs civiques nommés (prénom + nom + rôle). */
 export const SECURITY_AND_DEFENDER_IDENTITIES: readonly NpcIdentity[] = [
+  ...CIVIC_PROFESSION_NPCS.filter((n) => n.role === 'defender'),
   NEW_FEATURED_NPCS.find((n) => n.id === 'npc-farid-haddad')!,
   ...NEW_FEATURED_NPCS_V2.filter((n) => n.role === 'defender'),
   ...[
@@ -1201,6 +1333,7 @@ export const NEW_FEATURED_NPCS_V3: readonly NpcIdentity[] = [
 ];
 
 export const ALL_CITIZEN_IDENTITIES: readonly NpcIdentity[] = [
+  ...CIVIC_PROFESSION_NPCS.filter((n) => n.role === 'citizen'),
   ...TRAM_NETWORK_NPCS.filter((n) => n.role === 'citizen'),
   ...NEW_FEATURED_NPCS_V3.filter((n) => n.role === 'citizen'),
   ...NEW_FEATURED_NPCS_V2.filter((n) => n.role === 'citizen'),

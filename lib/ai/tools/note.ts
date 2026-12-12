@@ -1,6 +1,7 @@
 import { tool, type UIMessageStreamWriter } from "ai";
 import type { Session } from "next-auth";
 import { z } from "zod";
+import { csvCell } from "@/lib/export/formatters";
 import type { ChatMessage } from "@/lib/types";
 
 type NoteProps = {
@@ -103,16 +104,12 @@ function buildNote(
       );
     }
     case "csv": {
-      const lines = content.split(/\r?\n/);
-      const escaped = lines
-        .map((line) => {
-          if (line.includes(",") || line.includes('"') || line.includes("\n")) {
-            return `"${line.replace(/"/g, '""')}"`;
-          }
-          return line;
-        })
-        .join("\n");
-      return `title,created_at,content\n"${title.replace(/"/g, '""')}",${new Date().toISOString()},"${escaped.replace(/"/g, '""')}"\n`;
+      // Neutralisation des formules dans TOUTES les cellules, y compris le titre.
+      const rows = [
+        ["title", "created_at", "content"],
+        [title, new Date().toISOString(), content],
+      ];
+      return `${rows.map((row) => row.map(csvCell).join(",")).join("\n")}\n`;
     }
     case "code": {
       const lang = language || "text";

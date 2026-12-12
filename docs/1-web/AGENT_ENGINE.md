@@ -282,13 +282,13 @@ Elles sont désactivées par défaut et peuvent être ouvertes par `AGENT_FLAGS`
 
 ## 14. Réflexion — contrat établi
 
-Le point ouvert n°1 est résolu. Le contrat est le suivant.
+Ce contrat régit l'effort de réflexion exposé par les modèles mAI :
 
 **Ce qui est transmis.** Le provider AI SDK valide `reasoningEffort` contre un
 enum contenant exactement les sept niveaux de l'API unifiée d'OpenRouter
 (`max`, `xhigh`, `high`, `medium`, `low`, `minimal`, `none`) et le sérialise
-sous la clé historique `reasoning_effort`. Le proxy (`models.ts`) traduit en
-`reasoning: { effort }` au moment du relais, pour ses trois routes de génération.
+sous la clé historique `reasoning_effort` (traduite vers `reasoning: { effort }`
+dans `lib/ai/providers.ts` côté Next et dans le proxy legacy `models.ts`).
 Aucune table de correspondance n'existe, et aucun kill switch : le contrat est
 dans le schéma du provider.
 

@@ -25,6 +25,22 @@ export class AuthAuthorityUnavailableError extends Error {
   }
 }
 
+/**
+ * Le compte porté par le jeton n'existe plus : refus définitif (401).
+ *
+ * `verifyToken` laissait passer un `sub` orphelin : un compte supprimé gardait
+ * l'accès à `/cloud/upload`, `/upload-avatar`, `/request-delete-account` et au
+ * temps réel jusqu'à l'expiration du jeton.
+ */
+export class AccountNotFoundError extends Error {
+  readonly code = "account_not_found";
+
+  constructor(message = "Compte introuvable.") {
+    super(message);
+    this.name = "AccountNotFoundError";
+  }
+}
+
 /** Le compte porté par le jeton est bloqué : refus définitif de la session. */
 export class AccountBlockedError extends Error {
   readonly code = "account_blocked";

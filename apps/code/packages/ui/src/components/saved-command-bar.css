@@ -1,0 +1,106 @@
+[data-component="saved-command-bar"] {
+  width: 100%;
+
+  [data-slot="saved-command-bar-list"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  [data-slot="saved-command-bar-empty"] {
+    font-size: var(--font-size-small);
+    color: var(--text-weak, var(--v2-text-text-muted));
+  }
+
+  [data-slot="saved-command-chip"] {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--v2-border-border-base);
+    background: var(--v2-background-bg-layer-02);
+    overflow: hidden;
+    transition: border-color 150ms ease, background 150ms ease;
+
+    &[data-pinned="true"] {
+      border-color: color-mix(in srgb, #38bdf8 45%, var(--v2-border-border-base));
+    }
+
+    &[data-running="true"] [data-slot="saved-command-dot"] {
+      background: #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+      animation: mai-brand-pulse 1.6s ease-out infinite;
+    }
+  }
+
+  [data-slot="saved-command-run"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    font-size: var(--font-size-small);
+    color: var(--v2-text-text-base);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--v2-overlay-simple-overlay-hover);
+    }
+
+    &:disabled {
+      opacity: 0.65;
+      cursor: progress;
+    }
+  }
+
+  [data-slot="saved-command-dot"] {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--v2-icon-icon-faint);
+    flex-shrink: 0;
+  }
+
+  [data-slot="saved-command-label"] {
+    font-weight: 550;
+    white-space: nowrap;
+  }
+
+  [data-slot="saved-command-code"] {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-family-mono);
+    font-size: 11px;
+    color: var(--text-weak, var(--v2-text-text-muted));
+  }
+
+  [data-slot="saved-command-action"] {
+    padding: 4px 6px;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--text-weak, var(--v2-text-text-muted));
+    border-left: 1px solid var(--v2-border-border-muted);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--v2-text-text-base);
+      background: var(--v2-overlay-simple-overlay-hover);
+    }
+  }
+
+  [data-slot="saved-command-add"] {
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px dashed var(--v2-border-border-base);
+    font-size: var(--font-size-small);
+    color: var(--text-weak, var(--v2-text-text-muted));
+    cursor: pointer;
+
+    &:hover {
+      color: var(--v2-text-text-base);
+      border-color: var(--v2-border-border-strong);
+    }
+  }
+}

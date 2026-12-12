@@ -1,3 +1,5 @@
+import { sanitizeExternalHttpUrl } from "@/lib/search/url-safety";
+
 export interface YouSearchHit {
   description?: string;
   page_age?: string;
@@ -90,11 +92,14 @@ async function fallbackWebSearch(
               .trim()
           : title;
 
-        if (title && link) {
+        // Un flux RSS peut annoncer un lien non HTTP : il est écarté ici,
+        // avant d'atteindre le navigateur.
+        const safeUrl = sanitizeExternalHttpUrl(link);
+        if (title && safeUrl) {
           results.push({
             snippet: snippet || title,
             title,
-            url: link,
+            url: safeUrl,
           });
         }
       }
@@ -135,11 +140,12 @@ async function fallbackWebSearch(
           ? descMatch[1].replace(/<[^>]+>/g, "").trim()
           : title;
 
-        if (title && link) {
+        const safeUrl = sanitizeExternalHttpUrl(link);
+        if (title && safeUrl) {
           results.push({
             snippet: snippet || title,
             title,
-            url: link,
+            url: safeUrl,
           });
         }
       }
@@ -166,11 +172,12 @@ async function fallbackWebSearch(
       const descriptions = data[2] || [];
       const urls = data[3] || [];
       for (let i = 0; i < titles.length && results.length < count; i++) {
-        if (urls[i]) {
+        const safeUrl = sanitizeExternalHttpUrl(urls[i]);
+        if (safeUrl) {
           results.push({
             snippet: descriptions[i] || `Article Wikipedia sur ${titles[i]}`,
             title: titles[i],
-            url: urls[i],
+            url: safeUrl,
           });
         }
       }
@@ -239,14 +246,15 @@ async function fallbackDuckDuckGoSearch(
         if (!url.startsWith("http")) url = `https:${url}`;
 
         const title = clean(linkMatch[2]);
-        if (!title || !url.startsWith("http")) continue;
+        const safeUrl = sanitizeExternalHttpUrl(url);
+        if (!title || !safeUrl) continue;
 
         const snippetMatch = block.match(
           /class="[^"]*result__snippet[^"]*"[^>]*>([\s\S]*?)<\/a>/i
         );
         const snippet = snippetMatch ? clean(snippetMatch[1]) : title;
 
-        results.push({ snippet, title, url });
+        results.push({ snippet, title, url: safeUrl });
       }
     }
   } catch (err) {
@@ -329,7 +337,7 @@ export async function executeWebSearch(
               }
 
               const formattedResults = rawHits
-                .map((hit: any) => {
+                .flatMap((hit: any) => {
                   let snippet = "";
                   if (hit.contents?.markdown) {
                     snippet = hit.contents.markdown.slice(0, 300);
@@ -343,11 +351,18 @@ export async function executeWebSearch(
                     snippet = hit.description || hit.snippet || hit.text || "";
                   }
 
-                  return {
-                    snippet: snippet.trim(),
-                    title: hit.title || hit.name || "Sans titre",
-                    url: hit.url || hit.link || "",
-                  };
+                  // Seules les URL HTTP(S) sortent du serveur : `javascript:`
+                  // et `data:` ne doivent jamais devenir un `href`.
+                  const safeUrl = sanitizeExternalHttpUrl(hit.url || hit.link);
+                  if (!safeUrl) return [];
+
+                  return [
+                    {
+                      snippet: snippet.trim(),
+                      title: hit.title || hit.name || "Sans titre",
+                      url: safeUrl,
+                    },
+                  ];
                 })
                 .filter((item: any) => item.title && item.url);
 

@@ -468,7 +468,7 @@ function AgentShellInner() {
   const modelCompatibilityWarning =
     currentEntry && !currentModelIsAgentCompatible ? (
       <div
-        className="mb-2 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs leading-5 text-amber-900 dark:text-amber-200"
+        className="mb-2 flex items-start gap-2 rounded-xl border border-warning/30 bg-warning/10 px-3 py-2 text-xs leading-5 text-warning"
         role="status"
       >
         <AlertTriangleIcon className="mt-0.5 size-3.5 shrink-0" />
@@ -620,7 +620,7 @@ function AgentShellInner() {
                 {flags["agent.guidedResume"] &&
                 !isRunning &&
                 state.run?.status === "timed_out" ? (
-                  <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm">
+                  <div className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-sm">
                     <p>
                       Le délai est dépassé. Vous pouvez poursuivre dans un
                       nouveau run lié à celui-ci.

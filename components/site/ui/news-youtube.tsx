@@ -36,6 +36,7 @@ export function NewsYouTube({
           allowFullScreen
           className={`absolute inset-0 h-full w-full ${className}`}
           referrerPolicy="strict-origin-when-cross-origin"
+          sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
           src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
           title={alt}
         />

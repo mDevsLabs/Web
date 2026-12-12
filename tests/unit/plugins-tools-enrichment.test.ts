@@ -13,7 +13,10 @@ import {
   getWikidataEntities,
   getWikidataEntity,
 } from "@/lib/plugins/packs/research/wikidata";
-import { fetchPublicJson } from "@/lib/plugins/shared/public-api";
+import {
+  clearPublicApiCache,
+  fetchPublicJson,
+} from "@/lib/plugins/shared/public-api";
 
 const TOOL_CALL_OPTIONS = {
   abortSignal: new AbortController().signal,
@@ -39,6 +42,9 @@ async function runTool<TInput>(
 }
 
 afterEach(() => {
+  // Les lectures publiques sont mises en cache : sans ce nettoyage, une
+  // réponse simulée d'un cas servirait de cache au suivant.
+  clearPublicApiCache();
   vi.unstubAllGlobals();
 });
 
@@ -711,6 +717,43 @@ describe("Lecture HTTP bornée commune aux plugins", () => {
       expect(result.error).toContain("HTTP 429");
       expect(result.error).toContain("réessayez dans 42 secondes");
     }
+  });
+
+  it("un TTL nul force une nouvelle requête au lieu de relire le cache", async () => {
+    let calls = 0;
+    const fetchMock = vi.fn(async () => {
+      calls += 1;
+      return new Response(JSON.stringify({ n: calls }), {
+        headers: { "content-type": "application/json" },
+        status: 200,
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await fetchPublicJson(
+      "https://api.github.com/repos/a/b",
+      {},
+      {
+        cacheTtlMs: 5000,
+      }
+    );
+    await fetchPublicJson(
+      "https://api.github.com/repos/a/b",
+      {},
+      {
+        cacheTtlMs: 5000,
+      }
+    );
+    expect(calls).toBe(1);
+
+    await fetchPublicJson(
+      "https://api.github.com/repos/a/b",
+      {},
+      {
+        cacheTtlMs: 0,
+      }
+    );
+    expect(calls).toBe(2);
   });
 
   it("distingue un refus d'accès d'une panne, sans mot transitoire", async () => {

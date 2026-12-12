@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { BlackWorldController } from '../blackworld/blackworld-controller.ts';
+import type { BlackWorldController } from '../blackworld/blackworld-controller.ts';
 import { NPC_LOD, NPC_LOD_MOBILE, visualTier } from '../blackworld/visual-lod.ts';
 import {freshMatchStats} from '../match-stats.ts';
 import {normalizeMatchConfig,teamCounts} from '../match-config.ts';
@@ -27,6 +27,7 @@ import type { BlackWorldSave,MatchConfig,MatchResult,Team } from '../types.ts';
 import { MODES,WEAPONS,weaponById } from '../types.ts';
 import { animateWeaponParts } from '../viewmodel.ts';
 import { fallPose } from './death-fall.ts';
+import { publishBootMetric } from './perf-telemetry.ts';
 import { World,createSoldier,disposeModel } from '../world.ts';
 
 import type { Game } from '../game.ts';
@@ -93,15 +94,21 @@ export function clearActors(this:Game):void{
   }
   for(const v of this.visuals.values()){this.scene.remove(v.root);disposeModel(v.root);}this.visuals.clear();this.actors=[];this.brains=[];for(const g of this.grenades){this.scene.remove(g.mesh);disposeEquipment(g.mesh);}this.grenades=[];this.smokeClouds=[];this.smokeVolume?.clear();this.cancelGrenadeThrow();this.supplyVisuals?.dispose();this.supplyVisuals=null;this.supplies=[];this.orders.clear();this.effects.clear();
 }
-export function start(this:Game,config:MatchConfig,bwSaved?:BlackWorldSave):void{
+export function start(this:Game,config:MatchConfig,bwSaved?:BlackWorldSave,BlackWorldCtor?:typeof BlackWorldController):void{
     if(landscapeBlocked(this.mobile)){this.hooks.event('notice',{text:'Tournez votre téléphone en paysage pour jouer.'});return;}
+    if(config.mode==='blackworld'&&(!this.world.openWorld||!BlackWorldCtor)){
+      void this.startBlackWorld({weapon:config.weapon,collection:this.collection,weaponProgress:this.progress,career:this.career,xp:0,kills:0,bestStreak:0,wins:0,matches:0,blackworld:bwSaved} as Parameters<Game['startBlackWorld']>[0],bwSaved);
+      return;
+    }
     try{this.audio.init();}catch{this.hooks.event('notice',{text:'Audio indisponible : la partie continue sans son.'});}this.touch.reset();this.clearActors();this.weaponXP={};this.collection=normalizeCollection(this.collection,10_000_000,10_000_000);this.career=normalizeCareer(this.career,this.collection);this.config={...normalizeMatchConfig(config),weapon:this.career.loadout.includes(config.weapon)&&ownsWeapon(this.collection,config.weapon)?config.weapon:this.career.loadout.find(id=>WEAPONS.some(w=>w.id===id))!};config=this.config;this.setMap(config.map);this.stats=freshMatchStats();this.time=0;this.matchTime=0;this.score=[0,0];this.wave=1;this.waveNext=0;this.streak=0;this.bestStreak=0;this.shots=0;this.hits=0;this.playerScore=0;this.scoreTick=0;this.respawns=0;this.noises=[];this.intel=[new Map(),new Map()];this.stamina=100;this.adaptiveScale=1;this.resize();
     this.player=createActor(0,this.settings.callsign||'OPÉRATEUR',0,weaponById(config.weapon),true);this.actors=[this.player];this.inventory.clear();for(const w of WEAPONS.filter(w=>this.career.loadout.includes(w.id)))this.inventory.set(w.id,{ammo:w.mag,reserve:w.reserve});this.spawn(this.player);this.switchWeapon(config.weapon);const self=createSoldier(0,this.player.weapon,this.career.appearance.self,this.progress?.[this.player.weapon.id]?.skin??'factory');this.visuals.set(0,self);this.scene.add(self.root);this.grenadeCount=this.career.loadout.includes('grenade')?2:0;this.smokeCount=this.career.loadout.includes('smoke')?2:0;this.flashCount=this.career.loadout.includes('flash')?2:0;this.armorCount=this.career.loadout.includes('armor')?2:0;this.medkitCount=this.career.loadout.includes('medkit')?1:0;this.uavUntil=0;this.overchargeUntil=0;this.flashBlind=0;this.inspectTime=0;this.meleeTime=0;this.playerOrder='assault';this.velocityY=0;this.grounded=true;this.isSwimming=false;this.swimStrokeTime=0;this.eyeHeight=1.63;this.keys.clear();this.mouseDown=false;this.aimDown=false;this.hitTime=0;this.damageFlash=0;this.waveNext=0;
-    if(config.mode==='blackworld'){
+    if(config.mode==='blackworld'&&BlackWorldCtor){
       this.objectives=[];this.supplies=[];this.pointIndex=-1;this.holdTime=0;this.nextSquad=0;this.orders=new Map();
-      this.blackworld=new BlackWorldController(this);
+      this.blackworld=new BlackWorldCtor(this);
       this.blackworld.start(bwSaved);
+      const tChunks=performance.now();
       this.world.openWorld?.streamAround(this.player,9);
+      publishBootMetric('initialChunksMs',performance.now()-tChunks);
       this.setState('playing');
       this.hooks.event('start',{mode:'BLACKWORLD',map:'BLACKOWL'});
       if(!this.mobile)this.lockMouse();
@@ -187,38 +194,28 @@ export function updateVisuals(this:Game,dt:number):void{
       // Ordre YXZ : l'inclinaison reste dans le repère du personnage (voir death-fall.ts).
       if(v.root.rotation.order!=='YXZ')v.root.rotation.order='YXZ';
       const bwNpc=this.blackworld?.npcs?.get?.(a.id);
-      const speed=Math.hypot(a.vx,a.vz);
-      const forwardVel=-a.vx*Math.sin(a.yaw)-a.vz*Math.cos(a.yaw);
-      const strafeVel=a.vx*Math.cos(a.yaw)-a.vz*Math.sin(a.yaw);
-      const posture=bwNpc?.posture??'defending';
-      const gaitStyle=resolveGaitStyle(bwNpc?.wardrobe??v.gaitArchetype,posture);
-      v.walkPhase=advanceWalkPhase(v.walkPhase??(a.id*1.37),speed,dt,gaitStyle);
-      const gait=computeGaitPose(v.walkPhase,speed,gaitStyle,a.crouch,a.id,this.time,a.tacticalState==='search',forwardVel,strafeVel);
       const baseScale=v.heightScale??1;
+      const dPlayer=canMark&&!a.player&&a.alive?distance(this.player,a):Infinity;
       // Marqueur tactique 3D léger au-dessus des ennemis proches visibles (jamais sur les civils)
       if(canMark&&this.enemyMarkers&&markerCount<MAX_ENEMY_MARKERS&&!a.player&&a.alive&&staticProps){
         const isEnemy=bwNpc?bwNpc.role==='enemy':a.team!==this.player.team;
-        if(isEnemy){
-          const dPlayer=distance(this.player,a);
-          if(dPlayer<52&&visible(this.eye(this.player),{x:a.x,y:a.y+1.82*baseScale,z:a.z},staticProps,dynProps)){
-            const markerY=a.y+(a.crouch?1.64:2.05)*baseScale+Math.sin(this.time*3.2+a.id)*.035;
-            MARKER_OBJECT.position.set(a.x,markerY,a.z);
-            MARKER_OBJECT.rotation.set(0,this.time*1.6+a.id,0);
-            const scale=clamp(.85+dPlayer*.016,.85,1.55);
-            MARKER_OBJECT.scale.setScalar(scale);
-            MARKER_OBJECT.updateMatrix();
-            this.enemyMarkers.setMatrixAt(markerCount,MARKER_OBJECT.matrix);
-            const activeHostile=!bwNpc||bwNpc.posture==='hostile'||bwNpc.posture==='flanking'||bwNpc.posture==='taking_cover'||bwNpc.posture==='defending';
-            MARKER_COLOR.setHex(activeHostile?0xff3d30:0xf5a63d);
-            this.enemyMarkers.setColorAt(markerCount,MARKER_COLOR);
-            markerCount++;
-          }
+        if(isEnemy&&dPlayer<52&&visible(this.eye(this.player),{x:a.x,y:a.y+1.82*baseScale,z:a.z},staticProps,dynProps)){
+          const markerY=a.y+(a.crouch?1.64:2.05)*baseScale+Math.sin(this.time*3.2+a.id)*.035;
+          MARKER_OBJECT.position.set(a.x,markerY,a.z);
+          MARKER_OBJECT.rotation.set(0,this.time*1.6+a.id,0);
+          const scale=clamp(.85+dPlayer*.016,.85,1.55);
+          MARKER_OBJECT.scale.setScalar(scale);
+          MARKER_OBJECT.updateMatrix();
+          this.enemyMarkers.setMatrixAt(markerCount,MARKER_OBJECT.matrix);
+          const activeHostile=!bwNpc||bwNpc.posture==='hostile'||bwNpc.posture==='flanking'||bwNpc.posture==='taking_cover'||bwNpc.posture==='defending';
+          MARKER_COLOR.setHex(activeHostile?0xff3d30:0xf5a63d);
+          this.enemyMarkers.setColorAt(markerCount,MARKER_COLOR);
+          markerCount++;
         }
       }
-      // LOD PNJ : le corps complet est articulé sous 20 m. Entre 20 et 60 m
-      // le modèle sculpté garde un cycle de marche léger (bob + balancement).
-      if(bwNpc&&v.full&&v.mid&&v.far){
-        const distanceToPlayer=distance(this.player,a);
+      // LOD PNJ évalué AVANT `computeGaitPose` : les PNJ hors champ (`cull`) ou lointains (`far`) n'exécutent jamais le calcul de démarche.
+      if(bwNpc&&(v.lodFactory||(v.full&&v.mid&&v.far))){
+        const distanceToPlayer=Number.isFinite(dPlayer)?dPlayer:distance(this.player,a);
         const tier=visualTier(distanceToPlayer,v.lod==='cull'?undefined:v.lod,this.mobile?NPC_LOD_MOBILE:NPC_LOD);
         if(tier!==v.lod)applySoldierLod(v,tier);
         v.root.position.set(a.x,a.y,a.z);v.root.rotation.y=a.yaw;
@@ -234,14 +231,20 @@ export function updateVisuals(this:Game,dt:number):void{
             const fall=fallPose(a.fallX===undefined?null:{x:a.fallX,z:a.fallZ??0},a.yaw);
             v.root.rotation.x=damp(v.root.rotation.x,fall.x,10,dt);
             v.root.rotation.z=damp(v.root.rotation.z,fall.z,10,dt);
-            v.mid.position.y=0;v.mid.rotation.set(0,0,0);
+            if(v.mid){v.mid.position.y=0;v.mid.rotation.set(0,0,0);}
             const fadeLin=clamp(a.respawnTime/1.8,0,1);
             applyCorpseOpacity(v,fadeLin*fadeLin*(3-2*fadeLin));
           }else{
             if(v.deathTime){v.deathTime=0;applyCorpseOpacity(v,1);}
             if(Math.abs(v.root.rotation.x)>.04)v.root.rotation.x=damp(v.root.rotation.x,0,14,dt);
             if(Math.abs(v.root.rotation.z)>.04)v.root.rotation.z=damp(v.root.rotation.z,0,14,dt);
-            if(tier==='mid'){
+            if(tier==='mid'&&v.mid){
+              const speed=Math.hypot(a.vx,a.vz);
+              const forwardVel=-a.vx*Math.sin(a.yaw)-a.vz*Math.cos(a.yaw);
+              const strafeVel=a.vx*Math.cos(a.yaw)-a.vz*Math.sin(a.yaw);
+              const gaitStyle=resolveGaitStyle(bwNpc.wardrobe??v.gaitArchetype,bwNpc.posture??'defending');
+              v.walkPhase=advanceWalkPhase(v.walkPhase??(a.id*1.37),speed,dt,gaitStyle);
+              const gait=computeGaitPose(v.walkPhase,speed,gaitStyle,a.crouch,a.id,this.time,a.tacticalState==='search',forwardVel,strafeVel);
               v.mid.position.y=gait.midBobY;
               v.mid.rotation.set(gait.midPitchX,gait.torsoYaw*.85,gait.midRollZ);
             }
@@ -250,6 +253,13 @@ export function updateVisuals(this:Game,dt:number):void{
         }
       }
       v.root.visible=!a.player&&(a.alive||a.respawnTime>(bwNpc?0.05:1));if(!v.root.visible)continue;v.root.position.set(a.x,a.y,a.z);v.root.rotation.y=a.yaw;
+      const speed=Math.hypot(a.vx,a.vz);
+      const forwardVel=-a.vx*Math.sin(a.yaw)-a.vz*Math.cos(a.yaw);
+      const strafeVel=a.vx*Math.cos(a.yaw)-a.vz*Math.sin(a.yaw);
+      const posture=bwNpc?.posture??'defending';
+      const gaitStyle=resolveGaitStyle(bwNpc?.wardrobe??v.gaitArchetype,posture);
+      v.walkPhase=advanceWalkPhase(v.walkPhase??(a.id*1.37),speed,dt,gaitStyle);
+      const gait=computeGaitPose(v.walkPhase,speed,gaitStyle,a.crouch,a.id,this.time,a.tacticalState==='search',forwardVel,strafeVel);
       if(!a.alive){
         // Chute articulée réaliste (échelle strictement constante : zéro effet de dégonflement)
         // + arme posée à plat au sol + fondu d'opacité progressif lors des dernières 1,8 s.

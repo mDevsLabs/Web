@@ -16,7 +16,7 @@
  */
 
 import type { Hono } from "hono";
-import { extractToken, getDb, verifyToken } from "./config";
+import { extractToken, getDb, rateLimitShared, verifyToken } from "./config";
 import { pushRealtimeEvent } from "./realtime";
 import { ensureBooksTables } from "./vibe-books";
 import type { RegisterMultiFn } from "./vibe-common";
@@ -42,17 +42,50 @@ export function registerDMDirectRoutes(
   // 1. SEARCH USERS FOR DM
   const handleDMUsers = async (c: any) => {
     try {
+      // Annuaire de comptes : jamais lisible sans identité. Sans jeton, une
+      // recherche vide renvoyait les dix premiers comptes de la base.
+      const token = extractToken(c.req.raw);
+      if (!token) return c.json({ error: "Non authentifié." }, 401);
+      const payload = await verifyToken(token);
+      const currentUserId = Number(payload.sub || (payload as any).id);
+      if (!currentUserId || Number.isNaN(currentUserId)) {
+        return c.json({ error: "Non authentifié." }, 401);
+      }
+
+      if (!(await rateLimitShared(`dm-users:${currentUserId}`, 30, 60_000))) {
+        return c.json({ error: "Trop de recherches. Patientez un instant." }, 429);
+      }
+
       const q = (c.req.query("q") || "").trim().toLowerCase();
       if (!q) return c.json({ users: [] });
+      if (q.length > 60) {
+        return c.json({ error: "Requête de recherche trop longue." }, 400);
+      }
 
       const sql = getDb();
+      // Comptes bloqués (dans les deux sens) et comptes masqués exclus, soi-même
+      // compris. Le plafond est strict : dix résultats, jamais plus.
       const users = await sql`
         SELECT u.id, u.username, u.tier,
                (COALESCE(u.is_verified, FALSE) OR LOWER(COALESCE(u.tier, '')) IN ('plus', 'pro', 'max')) as is_verified,
                pr.display_name, pr.avatar_url
         FROM users u
         LEFT JOIN profiles pr ON pr.user_id = u.id
-        WHERE LOWER(u.username) LIKE ('%' || ${q} || '%') OR LOWER(pr.display_name) LIKE ('%' || ${q} || '%')
+        WHERE u.id <> ${currentUserId}
+          AND (
+            LOWER(u.username) LIKE ('%' || ${q} || '%')
+            OR LOWER(pr.display_name) LIKE ('%' || ${q} || '%')
+          )
+          AND NOT EXISTS (
+            SELECT 1 FROM blocked_users b
+            WHERE (b.user_id = ${currentUserId} AND b.blocked_user_id = u.id)
+               OR (b.user_id = u.id AND b.blocked_user_id = ${currentUserId})
+          )
+          AND NOT EXISTS (
+            SELECT 1 FROM muted_users m
+            WHERE m.user_id = ${currentUserId} AND m.muted_user_id = u.id
+          )
+        ORDER BY LOWER(u.username) ASC
         LIMIT 10
       `;
       return c.json({ users });
@@ -101,10 +134,23 @@ export function registerDMDirectRoutes(
                 AND blk.blocked_user_id = CASE WHEN dm.participant_one_id = ${userId} THEN dm.participant_two_id ELSE dm.participant_one_id END
           LEFT JOIN LATERAL (
             SELECT COUNT(*)::int AS count FROM direct_messages m
-            WHERE m.conversation_id = dm.id AND m.recipient_id = ${userId} AND m.is_read = FALSE
+            WHERE m.conversation_id = dm.id
+              AND m.recipient_id = ${userId}
+              AND m.is_read = FALSE
+              AND (meta.deleted_before IS NULL OR m.created_at > meta.deleted_before)
+              AND NOT EXISTS (SELECT 1 FROM dm_hidden_messages h WHERE h.message_id = m.id AND h.user_id = ${userId})
           ) unread ON TRUE
           WHERE COALESCE(dm.is_group, FALSE) = FALSE
             AND (dm.participant_one_id = ${userId} OR dm.participant_two_id = ${userId})
+            AND (
+              meta.deleted_before IS NULL
+              OR EXISTS (
+                SELECT 1 FROM direct_messages m
+                WHERE m.conversation_id = dm.id
+                  AND m.created_at > meta.deleted_before
+                  AND NOT EXISTS (SELECT 1 FROM dm_hidden_messages h WHERE h.message_id = m.id AND h.user_id = ${userId})
+              )
+            )
           ORDER BY dm.last_message_at DESC
         `,
         sql`
@@ -340,6 +386,13 @@ export function registerDMDirectRoutes(
         WHERE ((m.sender_id = ${userId} AND m.recipient_id = ${partnerId})
            OR (m.sender_id = ${partnerId} AND m.recipient_id = ${userId}))
           AND NOT EXISTS (SELECT 1 FROM dm_hidden_messages h WHERE h.message_id = m.id AND h.user_id = ${userId})
+          AND NOT EXISTS (
+            SELECT 1 FROM dm_conv_meta meta
+            WHERE meta.user_id = ${userId}
+              AND meta.partner_id = ${partnerId}
+              AND meta.deleted_before IS NOT NULL
+              AND m.created_at <= meta.deleted_before
+          )
           AND (${beforeParam}::timestamptz IS NULL OR m.created_at < ${beforeParam}::timestamptz)
         ORDER BY m.created_at DESC
         LIMIT ${limit}
@@ -738,6 +791,13 @@ export function registerDMDirectRoutes(
             AND NOT EXISTS (
               SELECT 1 FROM dm_hidden_messages h
               WHERE h.message_id = r.id AND h.user_id = ${userId}
+            )
+            AND NOT EXISTS (
+              SELECT 1 FROM dm_conv_meta meta
+              WHERE meta.user_id = ${userId}
+                AND meta.partner_id = ${recId}
+                AND meta.deleted_before IS NOT NULL
+                AND r.created_at <= meta.deleted_before
             )
           LIMIT 1
         `;

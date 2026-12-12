@@ -562,7 +562,7 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ postId }) => {
                     }
                     placeholder={`Légende ${m.media_type === 'video' ? 'de la vidéo' : 'de l’image'} ${idx + 1}…`}
                     maxLength={280}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-black border border-zinc-800 text-[11px] text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-600"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-black border border-zinc-800 text-[11px] text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-600"
                   />
                 ))}
               </div>

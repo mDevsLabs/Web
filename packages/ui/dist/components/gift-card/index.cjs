@@ -27,17 +27,3 @@ __reExport(gift_card_exports, require("./gift-card-timeline.cjs"), module.export
 __reExport(gift_card_exports, require("./gift-card-stats.cjs"), module.exports);
 __reExport(gift_card_exports, require("./gift-card-empty-state.cjs"), module.exports);
 __reExport(gift_card_exports, require("./gift-card-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./gift-card-overview.cjs"),
-  ...require("./gift-card-card.cjs"),
-  ...require("./gift-card-list.cjs"),
-  ...require("./gift-card-table.cjs"),
-  ...require("./gift-card-form.cjs"),
-  ...require("./gift-card-filters.cjs"),
-  ...require("./gift-card-timeline.cjs"),
-  ...require("./gift-card-stats.cjs"),
-  ...require("./gift-card-empty-state.cjs"),
-  ...require("./gift-card-settings.cjs")
-});

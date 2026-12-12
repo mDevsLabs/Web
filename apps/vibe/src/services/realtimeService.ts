@@ -25,12 +25,12 @@ class RealtimeClient {
   private currentToken: string | null = null;
   private manuallyStopped = false;
 
-  /** Ouvre (ou réutilise) la connexion SSE pour ce token JWT. Idempotent. */
-  start(token: string) {
-    if (!token || typeof window === 'undefined' || typeof EventSource === 'undefined') return;
-    if (this.es && this.currentToken === token) return;
+  /** Ouvre (ou réutilise) la connexion SSE via cookie HttpOnly. Idempotent. */
+  start(sessionKey: string = 'cookie-session') {
+    if (!sessionKey || typeof window === 'undefined' || typeof EventSource === 'undefined') return;
+    if (this.es && this.currentToken === sessionKey) return;
     if (this.es || this.reconnectTimer) this.stop();
-    this.currentToken = token;
+    this.currentToken = sessionKey;
     this.manuallyStopped = false;
     this.reconnectDelay = 1_000;
     this.connect();
@@ -76,9 +76,9 @@ class RealtimeClient {
   private connect() {
     if (this.es || !this.currentToken) return;
     try {
-      // EventSource ne peut pas définir d'en-têtes : JWT en query (?token=)
-      const url = `${API_BASE}/v1/realtime/stream?token=${encodeURIComponent(this.currentToken)}`;
-      const es = new EventSource(url);
+      // Authentification par cookie HttpOnly (jamais de JWT en query string).
+      const url = `${API_BASE}/v1/realtime/stream`;
+      const es = new EventSource(url, { withCredentials: true });
       this.es = es;
 
       for (const type of EVENT_TYPES) {

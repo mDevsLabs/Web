@@ -16,7 +16,11 @@ import { MAI_SERVER_DIFFICULTIES_MESSAGE } from "@/lib/ai/server-error-message";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
-import { enforceChatRateLimit, weeklyQuotaExceeded } from "@/lib/chat/auth";
+import {
+  enforceChatRateLimit,
+  enforceWeeklyTokenQuota,
+  resolveEffectiveUserTier,
+} from "@/lib/chat/auth";
 import { buildMemoryContext, joinMemoryBlocks } from "@/lib/chat/memory";
 import { getUserPreferences } from "@/lib/db/queries/users";
 import { ChatbotError } from "@/lib/errors";
@@ -157,16 +161,18 @@ export async function POST(request: Request) {
   if (!session) {
     return errorResponse("auth_required");
   }
-  if (weeklyQuotaExceeded(session.user)) {
-    return errorResponse("quota_exceeded", {
-      details: {
-        limit: session.user.limit,
-        resetAt: session.user.resetAt,
-        used: session.user.tokensUsed,
-      },
-      message:
-        "Votre limite hebdomadaire de tokens est atteinte. Consultez la page des forfaits mAI pour continuer.",
-    });
+  const tierResult = await resolveEffectiveUserTier(session.user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+  const quotaResponse = await enforceWeeklyTokenQuota({
+    resetAt: session.user.resetAt,
+    tier: tierResult.tier,
+    tokensUsedHint: session.user.tokensUsed,
+    userId: session.userId,
+  });
+  if (quotaResponse) {
+    return quotaResponse;
   }
   try {
     await enforceChatRateLimit(request, session.userId);
@@ -183,18 +189,18 @@ export async function POST(request: Request) {
           sheetId: parsed.data.sheetId,
           sheetTitle: parsed.data.sheetTitle,
         }),
-        fetchUserModels().catch(() => []),
+        fetchUserModels({ tier: tierResult.tier }).catch(() => []),
         getUserPreferences(session.userId).catch(() => null),
         buildMemoryContext({
           effectiveAgentId: null,
           effectiveProjectId: null,
           isGhostMode: false,
-          tier: session.user.tier,
+          tier: tierResult.tier,
           userId: session.userId,
         }).catch(() => null),
       ]);
     const modelId = resoudreModeleCoach({
-      autorise: (id) => isModelAllowedForTier(id, session.user.tier),
+      autorise: (id) => isModelAllowedForTier(id, tierResult.tier),
       catalogueIds: catalogue.map((modele) => modele.id),
       fallback: DEFAULT_CHAT_MODEL,
       preferred: prefs?.defaultChatModel,

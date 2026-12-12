@@ -1,6 +1,10 @@
+// Codes de vérification OTP : la base ne contient JAMAIS le code en clair,
+// seulement son empreinte HMAC (email + action + code). Un dump de la base
+// n'expose donc aucun OTP actif.
 import "server-only";
 
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
+import { hashVerificationCode } from "./verification-code-hash";
 
 export const MAX_VERIFICATION_ATTEMPTS = 5;
 
@@ -14,13 +18,13 @@ export async function generateVerificationCode(
 ): Promise<string> {
   const isDeletion = action === "delete_account";
   const length = isDeletion ? 8 : 6;
-  const min = 10 ** (length - 1);
-  const max = 10 ** length - 1;
-  const range = max - min;
-
+  // Plage COMPLÈTE [0, 10^length - 1] : l'ancien tirage partait de
+  // `10^(length-1)` et excluait tous les codes à zéro initial (10 % de
+  // l'espace pour 6 chiffres), réduisant l'entropie et la variété des codes.
+  // Le diviseur est 2^32 (et non 0xffffffff) pour que la borne 1.0 soit exclue.
   const randomValue =
-    crypto.getRandomValues(new Uint32Array(1))[0] / 0xff_ff_ff_ff;
-  const code = Math.floor(min + randomValue * range)
+    crypto.getRandomValues(new Uint32Array(1))[0] / 4_294_967_296;
+  const code = Math.floor(randomValue * 10 ** length)
     .toString()
     .padStart(length, "0");
   // Le client `postgres` partagé avec Drizzle a ses sérialiseurs de `Date`
@@ -35,7 +39,7 @@ export async function generateVerificationCode(
   const cleanEmail = email.trim().toLowerCase();
   await sql`
     INSERT INTO verification_codes (email, action, code, expires_at, attempts)
-    VALUES (${cleanEmail}, ${action}, ${code}, ${expiresAtIso}::timestamptz, 0)
+    VALUES (${cleanEmail}, ${action}, ${hashVerificationCode(cleanEmail, action, code)}, ${expiresAtIso}::timestamptz, 0)
     ON CONFLICT (email, action)
     DO UPDATE SET
       code = EXCLUDED.code,
@@ -77,11 +81,9 @@ export async function regenerateVerificationCode(
   }
 
   const length = action === "delete_account" ? 8 : 6;
-  const min = 10 ** (length - 1);
-  const max = 10 ** length - 1;
   const randomValue =
-    crypto.getRandomValues(new Uint32Array(1))[0] / 0xff_ff_ff_ff;
-  const code = Math.floor(min + randomValue * (max - min))
+    crypto.getRandomValues(new Uint32Array(1))[0] / 4_294_967_296;
+  const code = Math.floor(randomValue * 10 ** length)
     .toString()
     .padStart(length, "0");
   const expiresAt = new Date(Date.now() + 10 * 60_000);
@@ -89,7 +91,7 @@ export async function regenerateVerificationCode(
 
   const updated = await sql<{ email: string }[]>`
     UPDATE verification_codes
-    SET code = ${code}, expires_at = ${expiresAtIso}::timestamptz
+    SET code = ${hashVerificationCode(cleanEmail, action, code)}, expires_at = ${expiresAtIso}::timestamptz
     WHERE email = ${cleanEmail} AND action = ${action} AND attempts = ${attempts}
     RETURNING email
   `;
@@ -111,14 +113,15 @@ export async function verifyVerificationCode(
   if (!sql) throw new Error("Base de données indisponible.");
 
   const cleanEmail = email.trim().toLowerCase();
-  const normalizedCode = String(code).trim();
+  const codeDigest = hashVerificationCode(cleanEmail, action, code);
   const nowIso = new Date().toISOString();
 
-  // Consommation atomique si code valide et non expiré
+  // Consommation atomique : la comparaison porte sur l'EMPREINTE, et le
+  // `DELETE ... RETURNING` garantit qu'un code valide ne sert qu'une fois.
   const accepted = await sql<{ email: string }[]>`
     DELETE FROM verification_codes
     WHERE email = ${cleanEmail}
-      AND code = ${normalizedCode}
+      AND code = ${codeDigest}
       AND action = ${action}
       AND expires_at >= ${nowIso}::timestamptz
       AND attempts < ${MAX_VERIFICATION_ATTEMPTS}
@@ -135,7 +138,7 @@ export async function verifyVerificationCode(
     SET attempts = attempts + 1
     WHERE email = ${cleanEmail}
       AND action = ${action}
-      AND code != ${normalizedCode}
+      AND code != ${codeDigest}
       AND expires_at >= ${nowIso}::timestamptz
       AND attempts < ${MAX_VERIFICATION_ATTEMPTS}
     RETURNING attempts

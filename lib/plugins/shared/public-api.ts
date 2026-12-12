@@ -38,6 +38,9 @@ const ALLOWED_HOSTS = new Set([
   "gitlab.com",
   "ec.europa.eu",
   "api.openalex.org",
+  "api.semanticscholar.org",
+  "api.stackexchange.com",
+  "huggingface.co",
   "export.arxiv.org",
   "fr.wikipedia.org",
   "en.wikipedia.org",
@@ -105,7 +108,93 @@ export function describeFailure(
 export type PublicApiOptions = Pick<
   BoundedFetchOptions,
   "maxBytes" | "retries" | "signal" | "timeoutMs"
->;
+> & {
+  /**
+   * Durée de mise en cache mémoire du résultat, en millisecondes.
+   * `0` désactive le cache. Défaut : 5 minutes.
+   *
+   * Le cache ne s'applique QU'aux lectures publiques : les connecteurs
+   * autorisés par utilisateur (`authorized-api`) ne passent pas par ici, sinon
+   * on servirait la réponse d'un compte à un autre.
+   */
+  cacheTtlMs?: number;
+};
+
+const PUBLIC_CACHE_DEFAULT_TTL_MS = 5 * 60 * 1000;
+const PUBLIC_CACHE_MAX_ENTRIES = 200;
+// Un plafond en OCTETS, pas seulement en entrées : Eurostat et la Banque
+// mondiale autorisent des réponses de plusieurs mégaoctets, et 200 entrées de
+// 4 Mo retiendraient ~800 Mo par processus.
+const PUBLIC_CACHE_MAX_BYTES = 16 * 1024 * 1024;
+const PUBLIC_CACHE = new Map<
+  string,
+  { expiresAt: number; size: number; value: unknown }
+>();
+let publicCacheBytes = 0;
+
+function removeCacheEntry(key: string): void {
+  const entry = PUBLIC_CACHE.get(key);
+  if (!entry) return;
+  publicCacheBytes -= entry.size;
+  PUBLIC_CACHE.delete(key);
+}
+
+function estimateCacheSize(value: unknown): number {
+  if (typeof value === "string") {
+    return value.length * 2;
+  }
+  try {
+    return (JSON.stringify(value)?.length ?? 0) * 2;
+  } catch {
+    return 1024;
+  }
+}
+
+function cacheKey(rawUrl: string, headers: Record<string, string>): string {
+  const headerKey = Object.entries(headers)
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([name, value]) => `${name.toLowerCase()}:${value}`)
+    .join("|");
+  return `${rawUrl}||${headerKey}`;
+}
+
+function readCache<T>(key: string): T | undefined {
+  const entry = PUBLIC_CACHE.get(key);
+  if (!entry) return;
+  if (entry.expiresAt <= Date.now()) {
+    removeCacheEntry(key);
+    return;
+  }
+  return entry.value as T;
+}
+
+function writeCache(key: string, value: unknown, ttlMs: number): void {
+  if (ttlMs <= 0) return;
+  const size = estimateCacheSize(value);
+  // Une seule réponse plus grosse que le budget ne doit pas vider le cache
+  // des autres sources : elle vit sa vie hors cache.
+  if (size > PUBLIC_CACHE_MAX_BYTES) return;
+  removeCacheEntry(key);
+  // Une carte garde son ordre d'insertion : la première clé est la plus
+  // ancienne. On évince jusqu'à tenir dans les DEUX budgets.
+  while (
+    PUBLIC_CACHE.size > 0 &&
+    (PUBLIC_CACHE.size >= PUBLIC_CACHE_MAX_ENTRIES ||
+      publicCacheBytes + size > PUBLIC_CACHE_MAX_BYTES)
+  ) {
+    const oldest = PUBLIC_CACHE.keys().next().value;
+    if (oldest === undefined) break;
+    removeCacheEntry(oldest);
+  }
+  PUBLIC_CACHE.set(key, { expiresAt: Date.now() + ttlMs, size, value });
+  publicCacheBytes += size;
+}
+
+/** Vide le cache des lectures publiques (tests, rafraîchissement manuel). */
+export function clearPublicApiCache(): void {
+  PUBLIC_CACHE.clear();
+  publicCacheBytes = 0;
+}
 
 function validatePublicUrl(
   rawUrl: string
@@ -133,6 +222,13 @@ export async function fetchPublicJson<T>(
   }
 
   const timeoutMs = options.timeoutMs ?? PUBLIC_API_TIMEOUT_MS;
+  const ttlMs = options.cacheTtlMs ?? PUBLIC_CACHE_DEFAULT_TTL_MS;
+  const key = cacheKey(checked.url.href, headers);
+  const cached = ttlMs > 0 ? readCache<T>(key) : undefined;
+  if (cached !== undefined) {
+    return { data: cached, ok: true, url: checked.url.href };
+  }
+
   const result = await boundedFetchJson<T>(checked.url, {
     ...options,
     headers,
@@ -145,6 +241,7 @@ export async function fetchPublicJson<T>(
       url: checked.url.href,
     };
   }
+  writeCache(key, result.data, ttlMs);
   return { data: result.data, ok: true, url: checked.url.href };
 }
 
@@ -159,12 +256,20 @@ export async function fetchPublicText(
   }
 
   const timeoutMs = options.timeoutMs ?? PUBLIC_API_TIMEOUT_MS;
+  const ttlMs = options.cacheTtlMs ?? PUBLIC_CACHE_DEFAULT_TTL_MS;
+  const textHeaders = {
+    Accept: "application/atom+xml, application/xml, text/plain",
+    ...headers,
+  };
+  const key = cacheKey(checked.url.href, textHeaders);
+  const cached = ttlMs > 0 ? readCache<string>(key) : undefined;
+  if (cached !== undefined) {
+    return { data: cached, ok: true, url: checked.url.href };
+  }
+
   const result = await boundedFetch(checked.url, {
     ...options,
-    headers: {
-      Accept: "application/atom+xml, application/xml, text/plain",
-      ...headers,
-    },
+    headers: textHeaders,
     timeoutMs,
   });
   if (!result.ok) {
@@ -174,8 +279,10 @@ export async function fetchPublicText(
       url: checked.url.href,
     };
   }
+  const text = new TextDecoder("utf-8").decode(result.bytes);
+  writeCache(key, text, ttlMs);
   return {
-    data: new TextDecoder("utf-8").decode(result.bytes),
+    data: text,
     ok: true,
     url: checked.url.href,
   };

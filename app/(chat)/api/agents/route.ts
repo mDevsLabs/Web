@@ -4,7 +4,11 @@ import {
   planGuardResponse,
   requireAuthenticatedTier,
 } from "@/lib/auth/plan-guard";
-import { createAgent, getAgentsByUserId } from "@/lib/db/queries";
+import {
+  createAgent,
+  createAgentWithinLimit,
+  getAgentsByUserId,
+} from "@/lib/db/queries";
 import { agentQuotaMessage, getTierAgentLimit } from "@/lib/plans/tier-limits";
 
 const createAgentSchema = z.object({
@@ -58,25 +62,34 @@ export async function POST(request: Request) {
   const userId = user.id || user.email;
 
   // Quota d'agents : Free 8 / Plus 15 / Pro 25 / Max illimité (null = pas de contrôle).
-  const existing = await getAgentsByUserId({ userId });
+  // Le comptage et l'insertion sont ATOMIQUES : deux créations concurrentes
+  // avec une seule place restante ne peuvent pas la dépasser.
   const agentLimit = getTierAgentLimit(user.tier);
-  if (agentLimit !== null && existing.length >= agentLimit) {
-    return errorResponse("quota_exceeded", {
-      details: { limit: agentLimit, used: existing.length },
-      message: agentQuotaMessage(agentLimit),
-      status: 403,
-    });
-  }
 
   try {
     const json = await request.json();
     const parsed = createAgentSchema.parse(json);
-    const created = await createAgent({
+    const input = {
       ...parsed,
       instructions: parsed.instructions.slice(0, 5000),
       userId,
-    });
-    return Response.json(created, { status: 201 });
+    };
+
+    if (agentLimit === null) {
+      const created = await createAgent(input);
+      return Response.json(created, { status: 201 });
+    }
+
+    const outcome = await createAgentWithinLimit(input, agentLimit);
+    if (outcome.status === "limit_reached") {
+      const used = (await getAgentsByUserId({ userId })).length;
+      return errorResponse("quota_exceeded", {
+        details: { limit: agentLimit, used },
+        message: agentQuotaMessage(agentLimit),
+        status: 403,
+      });
+    }
+    return Response.json(outcome.agent, { status: 201 });
   } catch (err: any) {
     if (err instanceof z.ZodError) {
       const issues = err.issues

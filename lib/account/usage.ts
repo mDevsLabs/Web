@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { MaiUser } from "@/lib/auth/session";
+import { getWeeklyAiTokenUsage } from "@/lib/db/queries/chats";
 import {
   countTodayImageGenerations,
   getUtcWeekStart,
@@ -84,10 +85,11 @@ export async function fetchUsageBundle({
   let usedImagesToday = 0;
   let speechTokens = 0;
   let speechRequests = 0;
+  let weeklyAiTokens: number | null = null;
 
   if (userId) {
     try {
-      const [storage, imagesCount, speech] = await Promise.all([
+      const [storage, imagesCount, speech, aiTokens] = await Promise.all([
         getUserCloudStorage(userId, userTier),
         countTodayImageGenerations([userId, fallbackUser?.email]).catch(() => {
           warnings.push("images");
@@ -99,9 +101,11 @@ export async function fetchUsageBundle({
           fallbackUser?.email,
           fallbackUser?.username,
         ]).catch(() => null),
+        getWeeklyAiTokenUsage({ userId }).catch(() => null),
       ]);
       cloudData = storage;
       usedImagesToday = imagesCount;
+      weeklyAiTokens = aiTokens;
       if (speech) {
         speechTokens = speech.tokensUsed;
         speechRequests = speech.requestsCount;
@@ -118,7 +122,7 @@ export async function fetchUsageBundle({
       limit: Number(fallbackUser?.limit || getTierChatWeeklyLimit(userTier)),
       resetAt: fallbackUser?.resetAt || nextMonday.toISOString(),
       tier: userTier,
-      tokensUsed: Number(fallbackUser?.tokensUsed ?? 0),
+      tokensUsed: Number(weeklyAiTokens ?? fallbackUser?.tokensUsed ?? 0),
     },
     cloudUsage: cloudData
       ? {

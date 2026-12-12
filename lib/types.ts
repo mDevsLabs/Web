@@ -12,6 +12,7 @@ import type {
   AgentStepEvent,
   AgentToolActivity,
 } from "./agent/types";
+import type { searchArxiv } from "./ai/tools/arxiv-search";
 import type { askUser } from "./ai/tools/ask-user";
 import type { audioGenerate } from "./ai/tools/audio-generate";
 import type { audioPodcast } from "./ai/tools/audio-podcast";
@@ -29,6 +30,7 @@ import type { generateDiagram } from "./ai/tools/generate-diagram";
 import type { getAccountUsage } from "./ai/tools/get-account-usage";
 import type { getUsageStatsTool } from "./ai/tools/get-usage-stats";
 import type { getWeather } from "./ai/tools/get-weather";
+import type { searchGithub } from "./ai/tools/github-search";
 import type { imageGenerate } from "./ai/tools/image-generate";
 import type { memory } from "./ai/tools/memory";
 import type { note } from "./ai/tools/note";
@@ -82,6 +84,8 @@ type dateTimeTool = InferUITool<typeof dateTime>;
 type noteTool = InferUITool<ReturnType<typeof note>>;
 type memoryTool = InferUITool<ReturnType<typeof memory>>;
 type webSearchTool = InferUITool<typeof webSearch>;
+type searchGithubTool = InferUITool<typeof searchGithub>;
+type searchArxivTool = InferUITool<typeof searchArxiv>;
 type webCaptureTool = InferUITool<typeof webCapture>;
 type readUrlTool = InferUITool<typeof readUrl>;
 type documentParserTool = InferUITool<typeof documentParser>;
@@ -135,6 +139,8 @@ export type ChatTools = {
   note: noteTool;
   memory: memoryTool;
   webSearch: webSearchTool;
+  searchGithub: searchGithubTool;
+  searchArxiv: searchArxivTool;
   webCapture: webCaptureTool;
   readUrl: readUrlTool;
   documentParser: documentParserTool;

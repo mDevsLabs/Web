@@ -75,8 +75,8 @@ export function CalendarReminderCard({
 
   return (
     <div className="w-[min(100%,460px)] overflow-hidden rounded-xl border border-border/50 bg-card/60 shadow-xs">
-      <div className="flex items-center gap-2 border-b border-border/40 bg-gradient-to-r from-emerald-500/10 to-transparent px-3 py-2.5">
-        <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+      <div className="flex items-center gap-2 border-b border-border/40 bg-gradient-to-r from-success/10 to-transparent px-3 py-2.5">
+        <span className="flex size-8 items-center justify-center rounded-lg bg-success/15 text-success">
           <CalendarPlusIcon className="size-4" />
         </span>
         <div className="min-w-0">

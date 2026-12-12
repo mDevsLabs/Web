@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { jsx } from "react/jsx-runtime";
 import { createContext, useContext } from "react";
 const ThemeContext = createContext({ theme: "system", glass: true, variant: "liquid-glass" });

@@ -18,14 +18,16 @@
 import { createActor, type Actor } from '../ai.ts';
 import { moveCharacter, resolveActorSeparation, unstickActorFromProps } from '../character-physics.ts';
 import type { Game } from '../game.ts';
+import { pruneInterpolationActor } from '../game/runtime.ts';
 import { angleDiff, circleBlocked, clamp, damp, distance, seeded, visible } from '../math.ts';
+import type { Object3D } from 'three';
 import { keyLabel, pressed } from '../keybindings.ts';
 import { clampSeatedYaw, findNearestSeat, type SeatSpot } from './seating.ts';
 import { steerCrowd } from '../npc-steering.ts';
-import { combineCollisionBoxes } from '../spatial.ts';
+import { combineCollisionBoxes, SpatialActorGrid } from '../spatial.ts';
 import { friendlyInLine } from '../tactics.ts';
 import { supportHeight, verticalStep } from '../traversal.ts';
-import type { BankTransactionEntry, BlackWorldSave, DistrictId, Profile, Quality, Vec2, Vec3 } from '../types.ts';
+import type { BankTransactionEntry, BlackWorldSave, Box, DistrictId, Profile, Quality, Vec2, Vec3 } from '../types.ts';
 import { WEAPONS, weaponById } from '../types.ts';
 import { disposeModel, type SoldierVisual } from '../world.ts';
 import {
@@ -65,18 +67,26 @@ import {
   type PersonalVehicleModelId,
 } from './vehicle-catalog.ts';
 import { ownedVehicles, ownsVehicle, wallet } from '../../lib/game/shop-catalog.js';
-import { VehicleController, type VehicleHud } from './vehicle-controller.ts';
-import {
+import type { VehicleController, VehicleHud } from './vehicle-controller.ts';
+import type {
   TramSystem,
-  type TramHudSnapshot,
-  type TramMapMarker,
+  TramHudSnapshot,
+  TramMapMarker,
 } from './tram-controller.ts';
-import {
+import type {
   BusSystem,
-  type BusHudSnapshot,
-  type BusMapMarker,
+  BusHudSnapshot,
+  BusMapMarker,
 } from './bus-controller.ts';
 import {
+  createBusStub,
+  createMetroStub,
+  createTramStub,
+  createTruckStub,
+  createVehicleStub,
+} from './transit-stubs.ts';
+import {
+  acceptAndLoadContractForTruck,
   acceptContract,
   cancelActiveContract,
   createLogisticsState,
@@ -94,13 +104,13 @@ import {
 } from './logistics-contracts.ts';
 import { ParcelCarryVisualSystem } from './parcel-carry.ts';
 import { WAREHOUSE_HUB } from './truck-layout.ts';
-import {
+import type {
   TruckSystem,
-  type TruckHudSnapshot,
-  type TruckMapMarker,
+  TruckHudSnapshot,
+  TruckMapMarker,
 } from './truck-controller.ts';
 import { WarehouseLogisticsVisual } from './warehouse-logistics.ts';
-import { MetroSystem, type MetroMapMarker } from './metro-controller.ts';
+import type { MetroSystem, MetroMapMarker } from './metro-controller.ts';
 import type { WorldPhase } from './world-time.ts';
 import { realTimeHours } from './world-time.ts';
 import { pickDialogueForNpc, type DialogueChoice, type DialogueScript } from './dialogue-catalog.ts';
@@ -145,11 +155,13 @@ import {
   type RoutinePeer,
 } from './npc-routines.ts';
 import {
+  applySoldierLod,
   createBlackworldNpcVisual,
   equipNpcWeapon,
   resolveNpcArchetype,
   type NpcWardrobeArchetype,
 } from './npc-visuals.ts';
+import { NPC_LOD, NPC_LOD_MOBILE, visualTier } from './visual-lod.ts';
 import {
   BUS_LINE_ENEMIES,
   BUS_NETWORK_NPCS,
@@ -217,6 +229,8 @@ export interface OpenWorldNpc {
   progressAnchorX: number;
   progressAnchorZ: number;
   progressTimer: number;
+  /** Accumulateur de cadence adaptative (>58 m → 60 Hz, >170 m/cull → 30 Hz). */
+  simAccum?: number;
   /** Ennemi posté aux abords d'un arrêt de tramway. */
   tramStopId?: string;
   /** PNJ voyageur ou ennemi rattaché à un arrêt de bus B1/B2. */
@@ -389,14 +403,17 @@ export class BlackWorldController {
   readonly nav: WorldNavigation;
   readonly director = new ShootoutDirector();
   readonly missions: MissionManager;
-  readonly vehicles: VehicleController;
-  readonly trams: TramSystem;
-  readonly metro: MetroSystem;
-  readonly buses: BusSystem;
+  vehicles: VehicleController = createVehicleStub();
+  trams: TramSystem = createTramStub();
+  metro: MetroSystem = createMetroStub();
+  buses: BusSystem = createBusStub();
   readonly logistics: LogisticsState;
   readonly warehouseVisual: WarehouseLogisticsVisual;
   readonly parcelCarryVisuals: ParcelCarryVisualSystem;
-  readonly trucks: TruckSystem;
+  trucks: TruckSystem = createTruckStub();
+  private transitLoaded = false;
+  private transitPromise: Promise<void> | null = null;
+  private disposed = false;
   readonly housePhysics: PlayerHousePhysicsWorld;
   readonly sleds: SledController;
   readonly watercraft: WatercraftController;
@@ -477,6 +494,33 @@ export class BlackWorldController {
   private cachedHomeRoute: Vec2[] = [];
   private lastHomeRouteOrigin: Vec2 | null = null;
   private houseStaminaBoostUntil = 0;
+
+  // Tampons réutilisables sans allocation GC sur le pas fixe 120 Hz
+  private readonly actorGrid = new SpatialActorGrid<Actor>(8);
+  private readonly nearbyActorsBuf: Actor[] = [];
+  private readonly nearColsBuf: Box[] = [];
+  private readonly dynPropsBuf: Box[] = [];
+  private readonly movingBodiesBuf: ReturnType<VehicleController['movingBodies']>[number][] = [];
+  private readonly tramObstaclesBuf: Box[] = [];
+  private readonly dynamicVehicleBoxesBuf: Box[] = [];
+  private readonly busObstaclesBuf: Box[] = [];
+  private readonly truckObstaclesBuf: Box[] = [];
+  private readonly npcPeersBuf: RoutinePeer[] = [];
+  private readonly npcPeerPool: RoutinePeer[] = [];
+  private readonly npcGoalsBuf: Vec2[] = [];
+  private readonly npcGoalPool: Vec2[] = [];
+  private readonly activeHostilePosBuf: Vec2[] = [];
+  private readonly activeHostilePosPool: Vec2[] = [];
+  private readonly doorActorPosBuf: Vec2[] = [];
+  private readonly doorActorPosPool: Vec2[] = [];
+  private readonly eyeABuf: Vec3 = { x: 0, y: 0, z: 0 };
+  private readonly eyePBuf: Vec3 = { x: 0, y: 0, z: 0 };
+  private readonly eyeOtherBuf: Vec3 = { x: 0, y: 0, z: 0 };
+  private readonly probeBufB: Vec2 = { x: 0, z: 0 };
+  private readonly probeBufC: Vec2 = { x: 0, z: 0 };
+  private readonly fanEven = [0.32, -0.32, 0.66, -0.66, 1.02, -1.02, 1.42, -1.42, 1.9, -1.9, 2.5];
+  private readonly fanOdd = [-0.32, 0.32, -0.66, 0.66, -1.02, 1.02, -1.42, 1.42, -1.9, 1.9, -2.5];
+  private auxAccum = 0;
 
   /** Facteur d'endurance actif (boosts du BlackWorld Pass + cuisine/sport de la Villa). */
   staminaBoostFactor(): number {
@@ -746,14 +790,42 @@ export class BlackWorldController {
   }
 
   preloadWarehouseParcelsToTruck(): number {
-    const moved = preloadContractIntoTruck(this.logistics, 'truck-dock-1');
+    const truckId = this.trucks.activeTruckId ?? 'truck-dock-1';
+    const moved = preloadContractIntoTruck(this.logistics, truckId);
     if (moved > 0) {
       this.game.audio.tone(420, 0.1, 'triangle', 0.1);
       this.game.hooks.event('notice', {
-        text: `${moved} colis pré-chargé${moved > 1 ? 's' : ''} dans le camion BF-01 (Quai 01).`,
+        text: `${moved} colis pré-chargé${moved > 1 ? 's' : ''} dans le camion ${truckId === 'truck-dock-2' ? 'BF-02 (Quai 02)' : 'BF-01 (Quai 01)'}.`,
       });
     }
     return moved;
+  }
+
+  /**
+   * Sélection simplifiée 1-clic d'une tournée de livraison : accepte le contrat,
+   * charge automatiquement les colis dans la soute du camion actif et règle le GPS.
+   */
+  quickStartTruckDelivery(contractId: string): boolean {
+    const truckId = this.trucks.activeTruckId ?? 'truck-dock-1';
+    const res = acceptAndLoadContractForTruck(
+      this.logistics,
+      contractId,
+      truckId,
+      this.city.logisticsNetwork.destinations
+    );
+    if (!res) {
+      this.game.hooks.event('notice', { text: 'Terminez ou annulez votre tournée en cours avant d’en choisir une autre.' });
+      return false;
+    }
+    const first = res.contract.parcels[0];
+    if (first) {
+      this.setGpsTarget({ x: first.truckParkPose.x, z: first.truckParkPose.z });
+    }
+    this.game.audio.tone(520, 0.1, 'triangle', 0.11);
+    this.game.hooks.event('notice', {
+      text: `Tournée lancée : ${res.contract.title} · ${res.loadedCount} colis chargés · GPS actif vers ${first?.destinationName ?? 'destination'}.`,
+    });
+    return true;
   }
 
   getLogisticsOverview() {
@@ -915,19 +987,11 @@ export class BlackWorldController {
     this.missions = new MissionManager(this.city);
     this.missions.difficulty = game.bwDifficulty;
     this.director.difficulty = game.bwDifficulty;
-    this.vehicles = new VehicleController(game, this.city, {
-      onCarjack: (pos) => this.onCarjack(pos),
-      onReaction: (event, pos) => this.reactAround(event, pos),
-    });
-    this.trams = new TramSystem(game, this.city);
-    this.metro = new MetroSystem(game, this.city);
-    this.buses = new BusSystem(game, this.city);
     this.logistics = createLogisticsState(this.city.logisticsNetwork.destinations);
     this.warehouseVisual = new WarehouseLogisticsVisual();
     this.parcelCarryVisuals = new ParcelCarryVisualSystem();
     this.game.scene.add(this.warehouseVisual.root);
     this.game.scene.add(this.parcelCarryVisuals.root);
-    this.trucks = new TruckSystem(game, this.city, this.logistics);
     this.housePhysics = new PlayerHousePhysicsWorld(
       (pos, intensity) => {
         const d = Math.hypot(pos.x - this.game.player.x, pos.z - this.game.player.z);
@@ -967,9 +1031,38 @@ export class BlackWorldController {
     this.game.hooks.event('notice', { text: `${label} (+${cleanBw} BW)` });
   }
 
+  /** Charge à la demande les contrôleurs 3D de transit & trafic (Chunk `blackworld-transit`). */
+  async ensureTransitRuntime(): Promise<void> {
+    if (this.transitLoaded || this.disposed) return;
+    if (this.transitPromise) return this.transitPromise;
+    this.transitPromise = import('./transit-runtime.ts')
+      .then((rt) => {
+        if (this.disposed || this.transitLoaded) return;
+        this.transitLoaded = true;
+        this.vehicles = new rt.VehicleController(this.game, this.city, {
+          onCarjack: (pos) => this.onCarjack(pos),
+          onReaction: (event, pos) => this.reactAround(event, pos),
+        });
+        this.trams = new rt.TramSystem(this.game, this.city);
+        this.metro = new rt.MetroSystem(this.game, this.city);
+        this.buses = new rt.BusSystem(this.game, this.city);
+        this.trucks = new rt.TruckSystem(this.game, this.city, this.logistics);
+        this.game.world?.openWorld?.attachTransit?.(rt.AerialTrafficSystem, rt.RoadTrafficSystem);
+        this.game.world?.openWorld?.setVehicleHeadlightHook((pos) => this.vehicles.headlightSources(pos));
+        this.syncGarageFromProfile(this.game.profileRef);
+        this.vehicles.step(0);
+      })
+      .finally(() => {
+        this.transitPromise = null;
+      });
+    return this.transitPromise;
+  }
+
   /** Initialise une session BlackWorld à partir de la sauvegarde locale. */
   start(saved?: Partial<BlackWorldSave>): void {
     this.clear();
+    if (typeof document !== 'undefined' && typeof HTMLElement !== 'undefined') void import('../ui/bw-session-style.ts');
+    void this.ensureTransitRuntime();
     this.director.reset();
     this.housePhysics.resetAll();
     this.combatQuietUntil = this.game.time + 60;
@@ -1033,7 +1126,8 @@ export class BlackWorldController {
       saved?.contractsCompleted ?? 0,
       this.currentDistrict,
       saved?.completedSideMissions,
-      saved?.missionGrades
+      saved?.missionGrades,
+      saved?.claimedChapters
     );
     this.syncMissionBeacon();
 
@@ -1166,6 +1260,8 @@ export class BlackWorldController {
         completedSideMissions: [...this.missions.completedSideIds],
         missionGrades: { ...this.missions.missionGrades },
         contractsCompleted: this.missions.contractsCompleted,
+        claimedChapters: [...this.missions.claimedChapters],
+        chapter: outcome.chapter ?? null,
       });
       this.escortVipId = null;
       this.syncMissionBeacon();
@@ -2423,6 +2519,15 @@ export class BlackWorldController {
     return true;
   }
 
+  /** Visite tous les visuels de transport déplacés à 120 Hz pour interpolation visuelle fluide. */
+  visitTransportVisuals(cb: (obj: Object3D) => void): void {
+    this.vehicles.visitVisuals(cb);
+    this.trams.visitVisuals(cb);
+    this.buses.visitVisuals(cb);
+    this.metro.visitVisuals(cb);
+    this.trucks.visitVisuals(cb);
+  }
+
   private resolveDialogueDecision(dlg: ActiveDialogueState, index: 0 | 1, npc: OpenWorldNpc | undefined): void {
     const choice: DialogueChoice = dlg.script.choices[index];
     this.npcMemory[dlg.script.id] = (this.npcMemory[dlg.script.id] ?? 0) + 1;
@@ -2518,34 +2623,52 @@ export class BlackWorldController {
     this.vehicles.step(dt);
     this.sleds.update(dt);
     this.watercraft.update(dt);
-    this.fish.update(dt);
-    this.zooAnimals.update(dt);
+    this.auxAccum += dt;
+    const stepAux = this.auxAccum >= 1 / 60;
+    const auxDt = stepAux ? Math.min(0.05, this.auxAccum) : 0;
+    if (stepAux) {
+      this.auxAccum = 0;
+      this.fish.update(auxDt);
+      this.zooAnimals.update(auxDt);
+    }
     this.minigames.update(dt);
     const dayF = this.game.world.openWorld?.dayFactor() ?? 0.8;
     const tramEvening = clamp(1 - (dayF - 0.16) / 0.72, 0, 1);
-    const tramObstacles = [
-      ...(this.game.world.openWorld?.roadTraffic.getColliders() ?? []),
-      ...this.vehicles.vehicleBoxes(),
-      ...this.buses.getColliders(),
-      ...this.trucks.getColliders(),
-    ];
+    const roadColliders = this.game.world.openWorld?.roadTraffic?.getColliders();
+    const vehicleColliders = this.vehicles.vehicleBoxes();
+    const busColliders = this.buses.getColliders();
+    const truckColliders = this.trucks.getColliders();
+    const tramColliders = this.trams.getAllColliders();
+
+    const tramObstacles = this.tramObstaclesBuf;
+    tramObstacles.length = 0;
+    if (roadColliders) for (let i = 0; i < roadColliders.length; i++) tramObstacles.push(roadColliders[i]);
+    for (let i = 0; i < vehicleColliders.length; i++) tramObstacles.push(vehicleColliders[i]);
+    for (let i = 0; i < busColliders.length; i++) tramObstacles.push(busColliders[i]);
+    for (let i = 0; i < truckColliders.length; i++) tramObstacles.push(truckColliders[i]);
     this.trams.step(dt, tramEvening, tramObstacles);
     this.metro.step(dt);
     tickLogisticsState(this.logistics, dt);
-    this.warehouseVisual.sync(this.logistics, this.trucks.isNpcDockBusy(), dt);
-    const dynamicVehicleBoxes = [
-      ...(this.game.world.openWorld?.roadTraffic.getColliders() ?? []),
-      ...this.vehicles.vehicleBoxes(),
-      ...this.trams.getAllColliders(),
-    ];
-    this.buses.update(dt, p, tramEvening, this.trams.activeCrossings(), [
-      ...dynamicVehicleBoxes,
-      ...this.trucks.getColliders(),
-    ]);
-    this.trucks.update(dt, p, tramEvening, this.trams.activeCrossings(), [
-      ...dynamicVehicleBoxes,
-      ...this.buses.getColliders(),
-    ]);
+    if (stepAux) {
+      this.warehouseVisual.sync(this.logistics, this.trucks.isNpcDockBusy(), auxDt);
+    }
+    const dynamicVehicleBoxes = this.dynamicVehicleBoxesBuf;
+    dynamicVehicleBoxes.length = 0;
+    if (roadColliders) for (let i = 0; i < roadColliders.length; i++) dynamicVehicleBoxes.push(roadColliders[i]);
+    for (let i = 0; i < vehicleColliders.length; i++) dynamicVehicleBoxes.push(vehicleColliders[i]);
+    for (let i = 0; i < tramColliders.length; i++) dynamicVehicleBoxes.push(tramColliders[i]);
+
+    const busObstacles = this.busObstaclesBuf;
+    busObstacles.length = 0;
+    for (let i = 0; i < dynamicVehicleBoxes.length; i++) busObstacles.push(dynamicVehicleBoxes[i]);
+    for (let i = 0; i < truckColliders.length; i++) busObstacles.push(truckColliders[i]);
+    this.buses.update(dt, p, tramEvening, this.trams.activeCrossings(), busObstacles);
+
+    const truckObstacles = this.truckObstaclesBuf;
+    truckObstacles.length = 0;
+    for (let i = 0; i < dynamicVehicleBoxes.length; i++) truckObstacles.push(dynamicVehicleBoxes[i]);
+    for (let i = 0; i < busColliders.length; i++) truckObstacles.push(busColliders[i]);
+    this.trucks.update(dt, p, tramEvening, this.trams.activeCrossings(), truckObstacles);
     this.parcelCarryVisuals.sync(
       this.logistics,
       {
@@ -2572,9 +2695,23 @@ export class BlackWorldController {
     // Portes interactives [E] + portiques de sécurité et caméras CCTV
     const doors = this.game.world.openWorld?.doors;
     if (doors) {
-      const npcPosList: Vec2[] = [...this.trucks.getActiveCourierPositions()];
+      const npcPosList = this.doorActorPosBuf;
+      npcPosList.length = 0;
+      let dpIdx = 0;
+      const courierPos = this.trucks.getActiveCourierPositions();
+      for (let i = 0; i < courierPos.length; i++) npcPosList.push(courierPos[i]);
       for (const n of this.npcs.values()) {
-        if (n.actor.alive) npcPosList.push({ x: n.actor.x, z: n.actor.z });
+        if (!n.actor.alive) continue;
+        let slot = this.doorActorPosPool[dpIdx];
+        if (!slot) {
+          slot = { x: n.actor.x, z: n.actor.z };
+          this.doorActorPosPool[dpIdx] = slot;
+        } else {
+          slot.x = n.actor.x;
+          slot.z = n.actor.z;
+        }
+        dpIdx++;
+        npcPosList.push(slot);
       }
       doors.update(dt, p, npcPosList, this.alertScore, (ev) => {
         this.game.audio.tone(880, 0.22, 'sawtooth', 0.14);
@@ -2667,11 +2804,26 @@ export class BlackWorldController {
       this.game.audio.ui();
       this.game.hooks.event('notice', { text: 'GPS : Destination atteinte.' });
     }
-    const activeHostilePositions =
-      this.director.active?.targetIds
-        .map((eid) => this.npcs.get(eid))
-        .filter((n): n is OpenWorldNpc => Boolean(n && n.actor.alive))
-        .map((n) => ({ x: n.actor.x, z: n.actor.z })) ?? [];
+    const activeHostilePositions = this.activeHostilePosBuf;
+    activeHostilePositions.length = 0;
+    if (this.director.active) {
+      let hpIdx = 0;
+      const tIds = this.director.active.targetIds;
+      for (let i = 0; i < tIds.length; i++) {
+        const n = this.npcs.get(tIds[i]);
+        if (!n || !n.actor.alive) continue;
+        let pos = this.activeHostilePosPool[hpIdx];
+        if (!pos) {
+          pos = { x: n.actor.x, z: n.actor.z };
+          this.activeHostilePosPool[hpIdx] = pos;
+        } else {
+          pos.x = n.actor.x;
+          pos.z = n.actor.z;
+        }
+        hpIdx++;
+        activeHostilePositions.push(pos);
+      }
+    }
     if (this.director.active?.kind === 'protect_citizens') {
       const aliveProtected = this.director.active.protectedIds.filter((pid) => this.npcs.get(pid)?.actor.alive).length;
       const protOutcome = this.director.recordProtectedCitizenState(aliveProtected);
@@ -3452,6 +3604,13 @@ export class BlackWorldController {
         : fallbackWardrobe;
 
     const visual: SoldierVisual = createBlackworldNpcVisual(role, district, id, weapon, wardrobe);
+    const initialTier = visualTier(
+      distance(this.game.player, actor),
+      undefined,
+      this.game.mobile ? NPC_LOD_MOBILE : NPC_LOD
+    );
+    applySoldierLod(visual, initialTier);
+    visual.root.visible = initialTier !== 'cull';
 
     this.game.visuals.set(id, visual);
     this.game.scene.add(visual.root);
@@ -3516,6 +3675,7 @@ export class BlackWorldController {
       this.game.visuals.delete(id);
     }
     this.npcs.delete(id);
+    pruneInterpolationActor(this.game, id);
     const idx = this.game.actors.indexOf(npc.actor);
     if (idx >= 0) this.game.actors.splice(idx, 1);
   }
@@ -3587,31 +3747,57 @@ export class BlackWorldController {
     const playerFiredRecently = now - this.lastPlayerShot < 4.5;
     const recentlyWonShootout = now - this.lastShootoutWonAt < 10;
     const diff = this.difficulty;
-    const movingBodies = [...this.vehicles.movingBodies(), ...this.trams.movingBodies()];
+    const movingBodies = this.movingBodiesBuf;
+    movingBodies.length = 0;
+    const vBodies = this.vehicles.movingBodies();
+    const tBodies = this.trams.movingBodies();
+    for (let i = 0; i < vBodies.length; i++) movingBodies.push(vBodies[i]);
+    for (let i = 0; i < tBodies.length; i++) movingBodies.push(tBodies[i]);
+
     const playerTramBoxes = this.trams.getPlayerUnitColliders();
-    // Reconstruit les colliders dynamiques UNE fois par pas, pas une fois par PNJ
-    // (c'était ~68 reconstructions de tableaux par pas, ×12 pas/frame à bas FPS).
+    // Reconstruit les colliders dynamiques UNE fois par pas dans un tampon réutilisé.
     const baseDynProps = this.game.dynamicCollisionBoxes();
-    const dynProps = playerTramBoxes.length > 0 ? [...baseDynProps, ...playerTramBoxes] : baseDynProps;
+    let dynProps: Box[];
+    if (playerTramBoxes.length > 0) {
+      dynProps = this.dynPropsBuf;
+      dynProps.length = 0;
+      for (let i = 0; i < baseDynProps.length; i++) dynProps.push(baseDynProps[i]);
+      for (let i = 0; i < playerTramBoxes.length; i++) dynProps.push(playerTramBoxes[i]);
+    } else {
+      dynProps = baseDynProps;
+    }
+
+    this.actorGrid.rebuild(this.game.actors);
 
     const lookX = -Math.sin(p.yaw);
     const lookZ = -Math.cos(p.yaw);
 
-    // Vue synthétique des pairs pour les discussions sociales inter-PNJ
-    const peers: RoutinePeer[] = [];
+    // Vue synthétique des pairs (pool sans allocation) pour les discussions sociales inter-PNJ
+    const peers = this.npcPeersBuf;
+    peers.length = 0;
+    let peerIdx = 0;
     for (const n of this.npcs.values()) {
       if (!n.actor.alive) continue;
-      peers.push({
-        id: n.actor.id,
-        x: n.actor.x,
-        z: n.actor.z,
-        role: n.role,
-        busy: n.posture !== 'calm' || n.routine?.activity === 'social_chat',
-      });
+      let peer = this.npcPeerPool[peerIdx];
+      const busy = n.posture !== 'calm' || n.routine?.activity === 'social_chat';
+      if (!peer) {
+        peer = { id: n.actor.id, x: n.actor.x, z: n.actor.z, role: n.role, busy };
+        this.npcPeerPool[peerIdx] = peer;
+      } else {
+        peer.id = n.actor.id;
+        peer.x = n.actor.x;
+        peer.z = n.actor.z;
+        peer.role = n.role;
+        peer.busy = busy;
+      }
+      peerIdx++;
+      peers.push(peer);
     }
 
-    // Positions déjà réservées par les combattants pour empêcher tout regroupement sur un même couvert
-    const occupiedCombatGoals: Vec2[] = [];
+    // Positions déjà réservées par les combattants (pool sans allocation)
+    const occupiedCombatGoals = this.npcGoalsBuf;
+    occupiedCombatGoals.length = 0;
+    let goalIdx = 0;
     for (const n of this.npcs.values()) {
       if (!n.actor.alive || n.role === 'citizen') continue;
       if (
@@ -3620,7 +3806,20 @@ export class BlackWorldController {
         n.posture === 'taking_cover' ||
         n.posture === 'defending'
       ) {
-        occupiedCombatGoals.push(n.goal ?? { x: n.actor.x, z: n.actor.z });
+        if (n.goal) {
+          occupiedCombatGoals.push(n.goal);
+        } else {
+          let fallback = this.npcGoalPool[goalIdx];
+          if (!fallback) {
+            fallback = { x: n.actor.x, z: n.actor.z };
+            this.npcGoalPool[goalIdx] = fallback;
+          } else {
+            fallback.x = n.actor.x;
+            fallback.z = n.actor.z;
+          }
+          goalIdx++;
+          occupiedCombatGoals.push(fallback);
+        }
       }
     }
 
@@ -3636,15 +3835,6 @@ export class BlackWorldController {
         }
         continue;
       }
-      a.shotAge += dt;
-      a.fireTime = Math.max(0, a.fireTime - dt);
-      a.protectedTime = Math.max(0, a.protectedTime - dt);
-      npc.burstPause = Math.max(0, npc.burstPause - dt);
-      if (a.reloadTime > 0) {
-        a.reloadTime = Math.max(0, a.reloadTime - dt);
-        if (a.reloadTime === 0) a.ammo = a.weapon.mag;
-      }
-      if (a.ammo <= 0 && a.reloadTime <= 0) a.reloadTime = a.weapon.reload;
 
       if (this.activeDialogue?.npcId === a.id) {
         a.vx = 0;
@@ -3653,13 +3843,54 @@ export class BlackWorldController {
       }
 
       const dPlayer = distance(a, p);
+      const visEntry = this.game.visuals.get(a.id);
+      const lodTier = visEntry?.lod;
+      const inActiveCombat =
+        Boolean(npc.target?.alive) ||
+        now < npc.provokedUntil ||
+        npc.posture === 'hostile' ||
+        npc.posture === 'flanking' ||
+        npc.posture === 'taking_cover' ||
+        npc.posture === 'defending' ||
+        npc.posture === 'fleeing' ||
+        Boolean(this.director.active?.targetIds.includes(a.id));
+
+      // Cadence 120 Hz stricte sous 58 m et en combat actif ; au-delà de 58 m,
+      // abaissement à 60 Hz (58-170 m) puis 30 Hz (LOD far/cull ou >= 170 m).
+      let simDt = dt;
+      if (dPlayer >= 58 && !inActiveCombat) {
+        const targetStep = lodTier === 'far' || lodTier === 'cull' || dPlayer >= 170 ? 1 / 30 : 1 / 60;
+        npc.simAccum = (npc.simAccum ?? 0) + dt;
+        if (npc.simAccum + 1e-6 < targetStep) continue;
+        simDt = Math.min(0.05, npc.simAccum);
+        npc.simAccum = 0;
+      } else {
+        npc.simAccum = 0;
+      }
+
+      a.shotAge += simDt;
+      a.fireTime = Math.max(0, a.fireTime - simDt);
+      a.protectedTime = Math.max(0, a.protectedTime - simDt);
+      npc.burstPause = Math.max(0, npc.burstPause - simDt);
+      if (a.reloadTime > 0) {
+        a.reloadTime = Math.max(0, a.reloadTime - simDt);
+        if (a.reloadTime === 0) a.ammo = a.weapon.mag;
+      }
+      if (a.ammo <= 0 && a.reloadTime <= 0) a.reloadTime = a.weapon.reload;
+
       const thinkInterval = dPlayer < 85 ? 0.16 : 0.55;
 
       if (now >= npc.nextThink) {
         npc.nextThink = now + thinkInterval + this.rand() * 0.08;
         const distSpec = DISTRICTS[districtAt(a.x, a.z)];
-        const eyeA = { x: a.x, y: a.y + 1.55, z: a.z };
-        const eyeP = { x: p.x, y: p.y + 1.55, z: p.z };
+        const eyeA = this.eyeABuf;
+        eyeA.x = a.x;
+        eyeA.y = a.y + 1.55;
+        eyeA.z = a.z;
+        const eyeP = this.eyePBuf;
+        eyeP.x = p.x;
+        eyeP.y = p.y + 1.55;
+        eyeP.z = p.z;
         const sightRange = npc.role === 'enemy' ? 58 * diff.sightMult : 58;
         // Règle absolue transports : lorsque le joueur conduit un tramway ou un bus, AUCUN ennemi ne détecte,
         // ne provoque ni n'attaque le véhicule ou le conducteur.
@@ -3698,8 +3929,10 @@ export class BlackWorldController {
             if (!other.actor.alive || other.role === 'enemy' || other.role === 'citizen') continue;
             const d = distance(a, other.actor);
             if (d < 54) {
-              const otherEye = { x: other.actor.x, y: other.actor.y + 1.5, z: other.actor.z };
-              if (visible(eyeA, otherEye, this.city.map.props)) {
+              this.eyeOtherBuf.x = other.actor.x;
+              this.eyeOtherBuf.y = other.actor.y + 1.5;
+              this.eyeOtherBuf.z = other.actor.z;
+              if (visible(eyeA, this.eyeOtherBuf, this.city.map.props)) {
                 nearbyOpponents++;
                 if (d < nearestOpponentD) {
                   nearestOpponentD = d;
@@ -3717,9 +3950,12 @@ export class BlackWorldController {
             const d = distance(a, other.actor);
             if (d < 54) {
               nearbyHostiles++;
+              this.eyeOtherBuf.x = other.actor.x;
+              this.eyeOtherBuf.y = other.actor.y + 1.5;
+              this.eyeOtherBuf.z = other.actor.z;
               if (
                 d < nearestEnemyD &&
-                visible(eyeA, { x: other.actor.x, y: other.actor.y + 1.5, z: other.actor.z }, this.city.map.props)
+                visible(eyeA, this.eyeOtherBuf, this.city.map.props)
               ) {
                 nearestEnemyD = d;
                 nearestEnemy = other.actor;
@@ -3902,7 +4138,13 @@ export class BlackWorldController {
           npc.routine = null;
           npc.target = null;
           if (npc.protectEventId && this.director.active?.id === npc.protectEventId) {
-            const guard = [...this.npcs.values()].find((d) => d.actor.alive && d.role === 'defender' && distance(d.actor, a) < 34);
+            let guard: OpenWorldNpc | undefined;
+            for (const d of this.npcs.values()) {
+              if (d.actor.alive && d.role === 'defender' && distance(d.actor, a) < 34) {
+                guard = d;
+                break;
+              }
+            }
             npc.goal = guard ? { x: guard.actor.x, z: guard.actor.z } : findNearestShelter(a, this.city.buildings, 95, a.id, (x, z) => circleBlocked({ x, z }, 0.4, this.city.map.props, a.y, 1.63));
           } else {
             const shelter = findNearestShelter(a, this.city.buildings, 95, a.id, (x, z) => circleBlocked({ x, z }, 0.4, this.city.map.props, a.y, 1.63));
@@ -3949,7 +4191,7 @@ export class BlackWorldController {
             npc.pathGoal = null;
             // S'oriente vers le joueur s'il approche, sinon surveille l'avenue (+Z -> yaw = Math.PI)
             const targetYaw = dPlayer < 6.5 ? Math.atan2(-(p.x - a.x), -(p.z - a.z)) : Math.PI;
-            a.yaw += angleDiff(targetYaw, a.yaw) * Math.min(1, dt * 3.5);
+            a.yaw += angleDiff(targetYaw, a.yaw) * Math.min(1, simDt * 3.5);
           }
         } else {
           // ── Vie quotidienne réaliste via `npc-routines.ts` ──
@@ -3997,7 +4239,7 @@ export class BlackWorldController {
         npc.pathGoal = { x: npc.goal.x, z: npc.goal.z };
       }
 
-      const nearCols = combineCollisionBoxes(this.city.map.props, dynProps, a, 12);
+      const nearCols = combineCollisionBoxes(this.city.map.props, dynProps, a, 12, this.nearColsBuf);
       let mx = 0;
       let mz = 0;
       if (npc.goal && npc.path.length) {
@@ -4016,11 +4258,13 @@ export class BlackWorldController {
             const blend = Math.max(0, Math.min(0.5, (3.4 - d) / 3.4));
             const candX = wp.x + (wpNext.x - wp.x) * blend;
             const candZ = wp.z + (wpNext.z - wp.z) * blend;
-            const midX = (a.x + candX) * 0.5;
-            const midZ = (a.z + candZ) * 0.5;
+            this.probeBufB.x = (a.x + candX) * 0.5;
+            this.probeBufB.z = (a.z + candZ) * 0.5;
+            this.probeBufC.x = candX;
+            this.probeBufC.z = candZ;
             if (
-              !circleBlocked({ x: midX, z: midZ }, 0.44, nearCols, a.y, 1.63) &&
-              !circleBlocked({ x: candX, z: candZ }, 0.44, nearCols, a.y, 1.63)
+              !circleBlocked(this.probeBufB, 0.44, nearCols, a.y, 1.63) &&
+              !circleBlocked(this.probeBufC, 0.44, nearCols, a.y, 1.63)
             ) {
               aimX = candX;
               aimZ = candZ;
@@ -4032,38 +4276,32 @@ export class BlackWorldController {
         }
       }
 
+      const probeBlocked = (ox: number, oz: number, r = 0.44) => {
+        this.probeBufB.x = ox;
+        this.probeBufB.z = oz;
+        return circleBlocked(this.probeBufB, r, nearCols, a.y, 1.63);
+      };
+
       if (
         Math.hypot(mx, mz) > 0.1 &&
-        (circleBlocked({ x: a.x + mx * 1.0, z: a.z + mz * 1.0 }, 0.44, nearCols, a.y, 1.63) ||
-          circleBlocked({ x: a.x + mx * 1.9, z: a.z + mz * 1.9 }, 0.44, nearCols, a.y, 1.63) ||
-          circleBlocked({ x: a.x + mx * 2.8, z: a.z + mz * 2.8 }, 0.44, nearCols, a.y, 1.63))
+        (probeBlocked(a.x + mx * 1.0, a.z + mz * 1.0) ||
+          probeBlocked(a.x + mx * 1.9, a.z + mz * 1.9) ||
+          probeBlocked(a.x + mx * 2.8, a.z + mz * 2.8))
       ) {
         // Évitement multi-rayons en éventail (11 directions, 3 sondes) : anticipe
         // les obstacles plus tôt et trouve une issue plus douce qu'un simple recul.
         const baseAng = Math.atan2(mz, mx);
         const preferredSign = a.id % 2 === 0 ? 1 : -1;
-        const offsets = [
-          preferredSign * 0.32,
-          -preferredSign * 0.32,
-          preferredSign * 0.66,
-          -preferredSign * 0.66,
-          preferredSign * 1.02,
-          -preferredSign * 1.02,
-          preferredSign * 1.42,
-          -preferredSign * 1.42,
-          preferredSign * 1.9,
-          -preferredSign * 1.9,
-          preferredSign * 2.5,
-        ];
+        const offsets = preferredSign > 0 ? this.fanEven : this.fanOdd;
         let foundDir = false;
-        for (const off of offsets) {
-          const ang = baseAng + off;
+        for (let oi = 0; oi < offsets.length; oi++) {
+          const ang = baseAng + offsets[oi];
           const cx = Math.cos(ang);
           const cz = Math.sin(ang);
           if (
-            !circleBlocked({ x: a.x + cx * 1.0, z: a.z + cz * 1.0 }, 0.43, nearCols, a.y, 1.63) &&
-            !circleBlocked({ x: a.x + cx * 1.9, z: a.z + cz * 1.9 }, 0.42, nearCols, a.y, 1.63) &&
-            !circleBlocked({ x: a.x + cx * 2.7, z: a.z + cz * 2.7 }, 0.42, nearCols, a.y, 1.63)
+            !probeBlocked(a.x + cx * 1.0, a.z + cz * 1.0, 0.43) &&
+            !probeBlocked(a.x + cx * 1.9, a.z + cz * 1.9, 0.42) &&
+            !probeBlocked(a.x + cx * 2.7, a.z + cz * 2.7, 0.42)
           ) {
             mx = cx;
             mz = cz;
@@ -4086,7 +4324,7 @@ export class BlackWorldController {
         const d = Math.hypot(dx, dz);
         const desired = Math.atan2(-dx, -dz);
         const turnRate = npc.role === 'enemy' ? 8.5 / diff.reactionMult : 8.5;
-        a.yaw += angleDiff(desired, a.yaw) * Math.min(1, dt * turnRate);
+        a.yaw += angleDiff(desired, a.yaw) * Math.min(1, simDt * turnRate);
         a.pitch = Math.atan2(dy, Math.max(1, d));
 
         if (d < 20 && npc.posture !== 'taking_cover') {
@@ -4096,13 +4334,24 @@ export class BlackWorldController {
           }
           const sx = (dz / Math.max(1, d)) * npc.strafe;
           const sz = (-dx / Math.max(1, d)) * npc.strafe;
-          if (circleBlocked({ x: a.x + sx * 1.25, z: a.z + sz * 1.25 }, 0.44, nearCols, a.y, 1.55)) {
+          this.probeBufB.x = a.x + sx * 1.25;
+          this.probeBufB.z = a.z + sz * 1.25;
+          if (circleBlocked(this.probeBufB, 0.44, nearCols, a.y, 1.55)) {
             npc.strafe = (npc.strafe * -1) as 1 | -1;
             npc.strafeUntil = now + 0.9;
           }
           mx = (dz / Math.max(1, d)) * npc.strafe * 0.68;
           mz = (-dx / Math.max(1, d)) * npc.strafe * 0.68;
         }
+
+        const eyeSelf = this.eyeABuf;
+        eyeSelf.x = a.x;
+        eyeSelf.y = a.y + 1.55;
+        eyeSelf.z = a.z;
+        const eyeTgt = this.eyeOtherBuf;
+        eyeTgt.x = t.x;
+        eyeTgt.y = t.y + 1.45;
+        eyeTgt.z = t.z;
 
         if (
           npc.burstPause <= 0 &&
@@ -4111,7 +4360,7 @@ export class BlackWorldController {
           a.ammo > 0 &&
           d < (npc.role === 'enemy' ? 54 * diff.sightMult : 54) &&
           Math.abs(angleDiff(desired, a.yaw)) < 0.22 &&
-          visible({ x: a.x, y: a.y + 1.55, z: a.z }, { x: t.x, y: t.y + 1.45, z: t.z }, this.city.map.props, dynProps) &&
+          visible(eyeSelf, eyeTgt, this.city.map.props, dynProps) &&
           !friendlyInLine(a, t, this.game.actors)
         ) {
           const acc = npc.role === 'enemy' ? 0.052 * diff.enemySpreadMult : 0.04;
@@ -4127,17 +4376,18 @@ export class BlackWorldController {
           }
         }
       } else if (Math.hypot(mx, mz) > 0.1) {
-        a.yaw += angleDiff(Math.atan2(-mx, -mz), a.yaw) * Math.min(1, dt * 5.2);
+        a.yaw += angleDiff(Math.atan2(-mx, -mz), a.yaw) * Math.min(1, simDt * 5.2);
         a.pitch = 0;
       } else if (npc.routine?.arrived && npc.routine.lookAt) {
         // Regarde la vitrine, le comptoir, la fontaine ou l'interlocuteur pendant la pause
         const desired = Math.atan2(-(npc.routine.lookAt.x - a.x), -(npc.routine.lookAt.z - a.z));
-        a.yaw += angleDiff(desired, a.yaw) * Math.min(1, dt * 3.5);
+        a.yaw += angleDiff(desired, a.yaw) * Math.min(1, simDt * 3.5);
         a.pitch = 0;
       }
 
       // Esquive des véhicules lancés vers le PNJ (le conducteur a moins de 2 s pour freiner).
-      for (const body of movingBodies) {
+      for (let bi = 0; bi < movingBodies.length; bi++) {
+        const body = movingBodies[bi];
         const dodge = vehicleDodge(a.x, a.z, body);
         if (!dodge) continue;
         mx = mx * (1 - dodge.urgency) + dodge.x * 2.4 * dodge.urgency;
@@ -4146,8 +4396,10 @@ export class BlackWorldController {
         if (dodge.urgency > 0.6 && now - npc.barkedAt > 8) this.bark(npc, 'near_miss');
       }
 
-      // Séparation ferme entre acteurs proches pour éviter tout chevauchement de modèles 3D
-      for (const other of this.game.actors) {
+      // Séparation ferme entre acteurs proches via la grille spatiale 8 m (O(1) au lieu de O(N))
+      const nearbyActors = this.actorGrid.query(a.x, a.z, 2.6, this.nearbyActorsBuf);
+      for (let i = 0; i < nearbyActors.length; i++) {
+        const other = nearbyActors[i];
         if (other === a || !other.alive || Math.abs(other.y - a.y) > 1.4) continue;
         const dOther = distance(a, other);
         if (dOther < 1.35 && dOther > 0.02) {
@@ -4158,7 +4410,7 @@ export class BlackWorldController {
       }
 
       if (Math.hypot(mx, mz) > 0.05) {
-        const steering = steerCrowd(a, mx, mz, this.game.actors);
+        const steering = steerCrowd(a, mx, mz, nearbyActors);
         mx = steering.x;
         mz = steering.z;
       }
@@ -4178,22 +4430,22 @@ export class BlackWorldController {
       const actorH = a.crouch ? 1.02 : 1.63;
       const moved = moveCharacter(
         a,
-        (mx / len) * speed * dt,
-        (mz / len) * speed * dt,
+        (mx / len) * speed * simDt,
+        (mz / len) * speed * simDt,
         0.4,
         nearCols,
         this.city.map.width,
         this.city.map.depth,
         actorH,
         npc.grounded,
-        this.game.actors,
+        nearbyActors,
         a,
         0.38,
         terrainHeightAt
       );
       const sep = resolveActorSeparation(
         moved,
-        this.game.actors,
+        nearbyActors,
         a,
         nearCols,
         this.city.map.width,
@@ -4228,15 +4480,15 @@ export class BlackWorldController {
           { x: unstuck.x, y: a.y, z: unstuck.z },
           npc.vy,
           npc.grounded,
-          dt,
+          simDt,
           nearCols,
           actorH,
           terrainHeightAt
         );
         npc.vy = vert.velocity;
         npc.grounded = vert.grounded;
-        a.vx = (unstuck.x - a.x) / Math.max(0.0001, dt);
-        a.vz = (unstuck.z - a.z) / Math.max(0.0001, dt);
+        a.vx = (unstuck.x - a.x) / Math.max(0.0001, simDt);
+        a.vz = (unstuck.z - a.z) / Math.max(0.0001, simDt);
         a.x = unstuck.x;
         a.y = vert.y;
         a.z = unstuck.z;
@@ -4252,15 +4504,15 @@ export class BlackWorldController {
       npc.lastZ = a.z;
       const shouldProgress = !!npc.goal && distance(a, npc.goal) > 2.4 && npc.posture !== 'taking_cover';
       if (shouldProgress) {
-        npc.progressTimer += dt;
+        npc.progressTimer += simDt;
         const netMoved = Math.hypot(a.x - npc.progressAnchorX, a.z - npc.progressAnchorZ);
         if (netMoved >= 1.1) {
           npc.progressAnchorX = a.x;
           npc.progressAnchorZ = a.z;
           npc.progressTimer = 0;
           npc.stuckTime = 0;
-        } else if (stepDist < 0.28 * dt) {
-          npc.stuckTime += dt;
+        } else if (stepDist < 0.28 * simDt) {
+          npc.stuckTime += simDt;
         }
         if (npc.stuckTime > 1.0 || (npc.progressTimer > 1.45 && netMoved < 0.65)) {
           const freed = unstickActorFromProps(
@@ -4302,7 +4554,7 @@ export class BlackWorldController {
       }
 
       if (a.hp < 100 && now - a.lastDamaged > 8) {
-        a.hp = Math.min(100, a.hp + dt * 8);
+        a.hp = Math.min(100, a.hp + simDt * 8);
       }
     }
   }
@@ -4440,6 +4692,7 @@ export class BlackWorldController {
   }
 
   dispose(): void {
+    this.disposed = true;
     this.clear();
     this.vehicles.dispose();
     this.sleds.root.parent?.remove(this.sleds.root);

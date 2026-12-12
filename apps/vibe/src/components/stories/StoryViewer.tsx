@@ -53,6 +53,10 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
   const [maReaction, setMaReaction] = useState<string | null>(null);
   const [brouillon, setBrouillon] = useState("");
   const [envoi, setEnvoi] = useState<"erreur" | "envoye" | "envoi">("envoye");
+  const [suppressionEnCours, setSuppressionEnCours] = useState(false);
+  const [erreurSuppression, setErreurSuppression] = useState<string | null>(
+    null
+  );
   const [vues, setVues] = useState<StoryViewerType[] | null>(null);
   const [compteurVues, setCompteurVues] = useState(0);
   const [votes, setVotes] = useState<
@@ -124,6 +128,7 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
     setVues(null);
     setBrouillon("");
     setEnvoi("envoye");
+    setErreurSuppression(null);
     if (!courant) return;
 
     const story = courant.story;
@@ -152,13 +157,34 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      else if (e.key === "ArrowRight") avancer();
-      else if (e.key === "ArrowLeft") reculer();
+      const target = e.target as HTMLElement | null;
+      const inInput =
+        target?.tagName === "INPUT" ||
+        target?.tagName === "TEXTAREA" ||
+        Boolean(target?.isContentEditable);
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (inInput) {
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        avancer();
+      } else if (e.key === "ArrowLeft") {
+        reculer();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [avancer, reculer, onClose]);
+
+  useEffect(() => {
+    const previousFocus = document.activeElement as HTMLElement | null;
+    return () => {
+      previousFocus?.focus?.();
+    };
+  }, []);
 
   const reagir = useCallback(
     async (emoji: string) => {
@@ -217,13 +243,24 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
   }, [auteur?.isMine, courant]);
 
   const supprimer = useCallback(async () => {
-    if (!courant) return;
+    if (!courant || suppressionEnCours) return;
+    setSuppressionEnCours(true);
+    setErreurSuppression(null);
     try {
       await ApiService.deleteStory(courant.story.id);
       haptics.medium();
-    } catch {}
-    avancer();
-  }, [avancer, courant]);
+      avancer();
+    } catch (err) {
+      haptics.error();
+      setErreurSuppression(
+        err instanceof Error && err.message
+          ? err.message
+          : "Impossible de supprimer cette story. Veuillez réessayer."
+      );
+    } finally {
+      setSuppressionEnCours(false);
+    }
+  }, [avancer, courant, suppressionEnCours]);
 
   if (!courant) {
     return null;
@@ -244,9 +281,14 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
 
   return createPortal(
     <div
+      aria-label={`Stories de ${auteur?.displayName || "l'auteur"}`}
+      aria-modal="true"
       className="vibe-story-viewer fixed inset-0 z-[90] flex flex-col bg-zinc-950"
       onPointerCancel={() => setPaused(false)}
       onPointerDown={(e) => {
+        if ((e.target as HTMLElement).closest("button, a, input, textarea, select")) {
+          return;
+        }
         pointerRef.current = { x: e.clientX, y: e.clientY };
         setPaused(true);
       }}
@@ -255,6 +297,9 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
         pointerRef.current = null;
         setPaused(false);
         if (!depart) return;
+        if ((e.target as HTMLElement).closest("button, a, input, textarea, select")) {
+          return;
+        }
         const dx = e.clientX - depart.x;
         const dy = e.clientY - depart.y;
         if (Math.abs(dy) > SWIPE_THRESHOLD_PX && Math.abs(dy) > Math.abs(dx)) {
@@ -270,6 +315,7 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
         if (moitieDroite) avancer();
         else reculer();
       }}
+      role="dialog"
     >
       {/* Barres de progression */}
       <div className="flex gap-1 px-3 pt-3 shrink-0">
@@ -314,17 +360,23 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
         </div>
         {auteur?.isMine? (
           <button
-            className="rounded-full px-2 py-1 text-[11px] text-white/80 hover:bg-white/10"
-            onClick={afficherVues}
+            className="min-h-11 min-w-11 rounded-full px-3 py-2 text-[11px] text-white/80 hover:bg-white/10"
+            onClick={(e) => {
+              e.stopPropagation();
+              afficherVues();
+            }}
             type="button"
           >
             Vues
           </button>
         ): null}
         <button
-          aria-label="Fermer"
-          className="rounded-full p-2 text-white/80 hover:bg-white/10"
-          onClick={onClose}
+          aria-label="Fermer le lecteur de stories"
+          className="flex size-11 items-center justify-center rounded-full text-white/80 hover:bg-white/10"
+          onClick={(e) => {
+            e.stopPropagation();
+            onClose();
+          }}
           type="button"
         >
           ✕
@@ -333,6 +385,28 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
 
       {/* Média / Canevas */}
       <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-zinc-100 vibe-dark:bg-black">
+        <button
+          aria-label="Story précédente"
+          className="absolute left-3 top-1/2 z-30 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-sm transition hover:bg-black/75 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-white"
+          onClick={(e) => {
+            e.stopPropagation();
+            reculer();
+          }}
+          type="button"
+        >
+          ‹
+        </button>
+        <button
+          aria-label="Story suivante"
+          className="absolute right-3 top-1/2 z-30 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-sm transition hover:bg-black/75 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-white"
+          onClick={(e) => {
+            e.stopPropagation();
+            avancer();
+          }}
+          type="button"
+        >
+          ›
+        </button>
         {estVideo? (
           <video
             autoPlay
@@ -486,7 +560,7 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
           {REACTIONS.map((emoji) => (
             <button
               aria-label={`Réagir ${emoji}`}
-              className={`rounded-full px-3 py-1.5 text-base transition ${
+              className={`flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 py-2 text-base transition ${
                 maReaction === emoji
 ? "bg-white/20 scale-110"
 : "hover:bg-white/10"
@@ -500,11 +574,12 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
           ))}
           {auteur?.isMine? (
             <button
-              className="ml-auto rounded-full px-3 py-1.5 text-[11px] text-red-600 hover:bg-white/10 vibe-dark:text-red-300"
+              className="ml-auto min-h-11 rounded-full px-3 py-2 text-[11px] text-red-600 hover:bg-white/10 disabled:opacity-50 vibe-dark:text-red-300"
+              disabled={suppressionEnCours}
               onClick={supprimer}
               type="button"
             >
-              Supprimer
+              {suppressionEnCours ? "Suppression…" : "Supprimer"}
             </button>
           ): null}
         </div>
@@ -512,7 +587,8 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
         {auteur?.isMine? null: (
           <div className="flex items-center gap-2">
             <input
-              className="flex-1 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-white placeholder:text-white/40 focus:border-white/40 focus:outline-none"
+              aria-label={`Répondre à @${auteur?.username}`}
+              className="min-h-11 flex-1 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-white placeholder:text-white/40 focus:border-white/40 focus-visible:ring-2 focus-visible:ring-white/60"
               onChange={(e) => setBrouillon(e.target.value)}
               onClick={(e) => e.stopPropagation()}
               onPointerDown={(e) => e.stopPropagation()}
@@ -520,7 +596,7 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
               value={brouillon}
             />
             <button
-              className="shrink-0 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black disabled:opacity-40"
+              className="min-h-11 shrink-0 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black disabled:opacity-40"
               disabled={!brouillon.trim() || envoi === "envoi"}
               onClick={(e) => {
                 e.stopPropagation();
@@ -533,8 +609,19 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
             </button>
           </div>
         )}
+        {erreurSuppression ? (
+          <p
+            className="text-[11px] text-red-600 vibe-dark:text-red-300"
+            role="alert"
+          >
+            {erreurSuppression}
+          </p>
+        ) : null}
         {envoi === "erreur"? (
-          <p className="text-[11px] text-red-600 vibe-dark:text-red-300">
+          <p
+            className="text-[11px] text-red-600 vibe-dark:text-red-300"
+            role="alert"
+          >
             Réponse non envoyée. Vérifiez votre connexion et réessayez.
           </p>
         ): null}

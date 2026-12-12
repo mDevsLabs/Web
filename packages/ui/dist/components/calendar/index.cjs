@@ -27,17 +27,3 @@ __reExport(calendar_exports, require("./calendar-timeline.cjs"), module.exports)
 __reExport(calendar_exports, require("./calendar-stats.cjs"), module.exports);
 __reExport(calendar_exports, require("./calendar-empty-state.cjs"), module.exports);
 __reExport(calendar_exports, require("./calendar-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./calendar-overview.cjs"),
-  ...require("./calendar-card.cjs"),
-  ...require("./calendar-list.cjs"),
-  ...require("./calendar-table.cjs"),
-  ...require("./calendar-form.cjs"),
-  ...require("./calendar-filters.cjs"),
-  ...require("./calendar-timeline.cjs"),
-  ...require("./calendar-stats.cjs"),
-  ...require("./calendar-empty-state.cjs"),
-  ...require("./calendar-settings.cjs")
-});

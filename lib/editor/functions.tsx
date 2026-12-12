@@ -11,14 +11,19 @@ import type { UISuggestion } from "./suggestions";
 
 const md = new MarkdownIt({ html: true, linkify: true });
 
+export const EDITOR_HTML_SANITIZE_CONFIG = {
+  FORBID_ATTR: ["onerror", "onload", "onclick", "onmouseover", "onfocus"],
+  FORBID_TAGS: ["style", "script", "iframe", "object", "embed", "form"],
+};
+
 export const buildDocumentFromContent = (content: string) => {
   const parser = DOMParser.fromSchema(documentSchema);
   const stringFromMarkdown = md.render(content);
   // Purifie le HTML issu du markdown LLM avant parsing ProseMirror
-  const clean = DOMPurify.sanitize(stringFromMarkdown, {
-    FORBID_ATTR: ["onerror", "onload", "onclick", "onmouseover", "onfocus"],
-    FORBID_TAGS: ["script", "iframe", "object", "embed", "form"],
-  });
+  const clean = DOMPurify.sanitize(
+    stringFromMarkdown,
+    EDITOR_HTML_SANITIZE_CONFIG
+  );
   const tempContainer = document.createElement("div");
   tempContainer.innerHTML = clean;
   return parser.parse(tempContainer);

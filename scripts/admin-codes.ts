@@ -30,8 +30,33 @@ export async function initSubscriptionTables() {
       code_id INTEGER REFERENCES subscription_codes(id) ON DELETE CASCADE,
       user_id VARCHAR(100) NOT NULL,
       redeemed_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+      code_label VARCHAR(50),
       CONSTRAINT uq_user_code UNIQUE(code_id, user_id)
     );
+  `;
+
+  // Tables créées AVANT la migration 0111 : `CREATE TABLE IF NOT EXISTS`
+  // n'ajoute ni colonne ni contrainte à une table existante. Sans ces
+  // réparations, l'insertion du rachat AVANT le compteur n'aurait aucun moyen
+  // de détecter un doublon concurrent.
+  await sql`
+    ALTER TABLE subscription_code_redemptions
+      ADD COLUMN IF NOT EXISTS code_label VARCHAR(50);
+  `;
+  await sql`
+    DO $$
+    BEGIN
+      ALTER TABLE subscription_code_redemptions
+        ADD CONSTRAINT uq_user_code UNIQUE (code_id, user_id);
+    EXCEPTION
+      WHEN duplicate_object THEN NULL;
+      WHEN duplicate_table THEN NULL;
+    END $$;
+  `;
+  await sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS uq_redemption_code_label_user
+      ON subscription_code_redemptions (code_label, user_id)
+      WHERE code_id IS NULL AND code_label IS NOT NULL;
   `;
 }
 

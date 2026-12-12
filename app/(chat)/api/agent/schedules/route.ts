@@ -11,9 +11,15 @@ import { getMaiUser } from "@/lib/auth/session";
 import { authenticateChatRequest, enforceChatRateLimit } from "@/lib/chat/auth";
 import { planifierReveil } from "@/lib/cron/schedule";
 import {
+  observeWakeScheduleResult,
+  type WakeObservation,
+} from "@/lib/cron/wake-observer";
+import {
   createAgentSchedule,
   listAgentSchedules,
 } from "@/lib/db/agent-foundation-queries";
+import { getAgentById } from "@/lib/db/queries";
+import { getProjectAccess } from "@/lib/projects/access";
 
 // CRUD des tâches planifiées Agent. Le serveur fait autorité : l'intention
 // (issue du modèle ou du client) est validée par le contrat ScheduleIntent,
@@ -81,6 +87,29 @@ export async function POST(request: Request) {
     return access.response;
   }
 
+  // Les références sont validées DÈS la création, pas à la première exécution :
+  // un `agentId` ou un `projectId` d'un tiers était accepté puis échouait à
+  // l'exécution, hors du contrôle du compte (fail-closed attendu).
+  if (intent.agentId) {
+    const ownedAgent = await getAgentById({
+      id: intent.agentId,
+      userId: auth.userId,
+    });
+    if (!ownedAgent) {
+      return errorResponse("not_found", { message: "Bot introuvable." });
+    }
+  }
+  if (intent.projectId) {
+    const projectAccess = await getProjectAccess({
+      projectId: intent.projectId,
+      userEmail: auth.maiUser.email,
+      userId: auth.userId,
+    });
+    if (!projectAccess) {
+      return errorResponse("not_found", { message: "Projet introuvable." });
+    }
+  }
+
   if (!isValidIanaTimezone(intent.timezone)) {
     return errorResponse("invalid_request", {
       message: "Fuseau horaire IANA invalide.",
@@ -133,15 +162,21 @@ export async function POST(request: Request) {
   // démarre — un événement avec runId = schedule.id fabriquait des
   // notifications mensongères (lien vers un run qui n'existe pas).
 
+  let wake: WakeObservation = { wakeScheduled: false };
   if (schedule.status === "active" && schedule.nextDueAt) {
     const dueDate = new Date(schedule.nextDueAt);
-    await planifierReveil({
+    const wakeResult = await planifierReveil({
       deduplicationId: `agent-${schedule.id}-${dueDate.getTime()}`,
       echeance: dueDate,
       payload: { scheduleId: schedule.id },
       route: "/api/cron/agent",
     });
+    wake = observeWakeScheduleResult(wakeResult, {
+      entityId: schedule.id,
+      kind: "agent_schedule",
+      route: "/api/cron/agent",
+    });
   }
 
-  return Response.json({ schedule }, { status: 201 });
+  return Response.json({ schedule, ...wake }, { status: 201 });
 }

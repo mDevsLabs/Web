@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getClientIp } from "@/lib/client-ip";
 import { executeWebSearch } from "@/lib/web-search";
 
 export const runtime = "nodejs";
@@ -48,11 +49,7 @@ function clampCount(value: unknown): number {
 }
 
 function getClientIdentifier(req: NextRequest): string {
-  return (
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    req.headers.get("x-real-ip") ||
-    "anonymous"
-  );
+  return getClientIp(req.headers);
 }
 
 function rateLimitResponse(resetInSec: number): NextResponse {

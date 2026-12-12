@@ -21,25 +21,25 @@
       "id": "getGitlabProjectSummary",
       "label": "Résumé d’un projet",
       "description": "Résumé public d’un projet GitLab.",
-      "systemHint": "getGitlabProjectSummary (résumé public d’un projet GitLab)"
+      "systemHint": "getGitlabProjectSummary (résumé d'un projet PUBLIC uniquement ; ne pas l'utiliser pour un projet privé ou pour écrire. Citer l'URL du projet)"
     },
     {
       "id": "listGitlabIssues",
       "label": "Issues",
       "description": "Issues publiques récentes d’un projet GitLab.",
-      "systemHint": "listGitlabIssues (liste les issues publiques récentes d’un projet GitLab)"
+      "systemHint": "listGitlabIssues (issues publiques récentes ; filtrer par état et paginer avec page. Citer le numéro iid et l'URL, sans prétendre que la liste est exhaustive)"
     },
     {
       "id": "listGitlabReleases",
       "label": "Releases",
       "description": "Releases publiques d’un projet GitLab.",
-      "systemHint": "listGitlabReleases (liste les dernières releases publiques d’un projet GitLab)"
+      "systemHint": "listGitlabReleases (releases publiques ; paginer avec page. Citer le tag et la date de publication)"
     },
     {
       "id": "readGitlabFile",
       "label": "Lire un fichier",
       "description": "Lit un fichier texte d’un projet GitLab public.",
-      "systemHint": "readGitlabFile (lit un fichier texte public d’un projet GitLab sur une branche ou un tag)"
+      "systemHint": "readGitlabFile (lit un fichier texte d'un projet public à une référence précise ; ne pas deviner un chemin. Citer le projet, la référence et le chemin)"
     }
   ]
 }

@@ -87,7 +87,7 @@ const MemberSearchBlock: React.FC<{
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder={placeholder}
           autoFocus={autoFocus}
-          className="vibe-chat-search-input w-full p-2.5 pl-9 rounded-xl text-xs focus:outline-none"
+          className="vibe-chat-search-input w-full p-2.5 pl-9 rounded-xl text-xs focus-visible:ring-2 focus-visible:ring-zinc-400/60"
         />
         {busy && (
           <Loader2 className="w-3.5 h-3.5 text-zinc-400 absolute right-3 top-1/2 -translate-y-1/2 animate-spin" />
@@ -157,7 +157,7 @@ export const CreateGroupModal: React.FC<{
           onChange={(e) => onNameChange(e.target.value)}
           maxLength={50}
           placeholder="Nom du groupe"
-          className="vibe-chat-search-input w-full p-2.5 rounded-xl text-xs focus:outline-none"
+          className="vibe-chat-search-input w-full p-2.5 rounded-xl text-xs focus-visible:ring-2 focus-visible:ring-zinc-400/60"
           autoFocus
         />
         <p className="text-[10px] text-zinc-500">Sélectionnez au moins un membre. Vous serez l'administrateur du groupe.</p>

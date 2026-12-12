@@ -247,6 +247,28 @@ export function MessageRichInput({
     },
     [emitChange, maxChars, onUserInput, restoreSelection]
   );
+
+  // M-49 : même trou que dans `RichTextEditor` — un dépôt n'est pas un
+  // collage. On interdit le dépôt natif et on n'insère que `text/plain` en
+  // texte, plafonné par `maxChars` : aucun balisage de la source n'est monté.
+  const handleDrop = useCallback(
+    (e: React.DragEvent<HTMLDivElement>) => {
+      e.preventDefault();
+      if (disabled) return;
+      const el = editorRef.current;
+      if (!el) return;
+      const text = e.dataTransfer?.getData("text/plain") || "";
+      if (!text) return;
+      const remaining = Math.max(0, maxChars - (el.textContent || "").length);
+      const clipped = text.slice(0, remaining);
+      if (!clipped) return;
+      restoreSelection();
+      document.execCommand("insertText", false, clipped);
+      emitChange();
+      onUserInput?.();
+    },
+    [disabled, emitChange, maxChars, onUserInput, restoreSelection]
+  );
   return (
     // biome-ignore lint/a11y/useSemanticElements: saisie riche contenteditable (gras, italique, liens) — un <textarea> ne peut pas la porter.
     <div
@@ -255,6 +277,8 @@ export function MessageRichInput({
       className={`rte-content vibe-chat-input ${disabled ? "opacity-50 pointer-events-none" : ""} ${className}`}
       contentEditable={!disabled}
       data-placeholder={placeholder}
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={handleDrop}
       onInput={handleInput}
       onKeyDown={handleKeyDown}
       onPaste={handlePaste}

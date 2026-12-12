@@ -11,3 +11,8 @@ export function surfaceMaps(kind:Finish){
 export function finishMaterial(material:T.MeshStandardMaterial,kind:Finish){
   const maps=surfaceMaps(kind);material.map=maps.color;material.normalMap=maps.normal;material.normalScale.setScalar(kind==='metal'?.25:.4);material.roughnessMap=maps.roughness;return material;
 }
+/** Libère les textures PBR de surface au démontage du jeu (0 VRAM conservée). */
+export function disposeSurfaceCaches():void{
+  for(const entry of cache.values()){entry.color.dispose();entry.roughness.dispose();entry.normal.dispose();}
+  cache.clear();
+}

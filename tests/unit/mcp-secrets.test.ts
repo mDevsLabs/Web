@@ -13,6 +13,8 @@ import {
   encrypt,
   isEncrypted,
   isEncryptionConfigured,
+  mcpSecretContext,
+  needsReencrypt,
   reencrypt,
 } from "@/lib/mcp/encryption";
 
@@ -54,15 +56,40 @@ function legacyEncrypt(plain: string, material: string): string {
   return Buffer.concat([iv, cipher.getAuthTag(), enc]).toString("base64");
 }
 
+/** Reproduit le format versionné `mai1.` (SHA-256 de la clé, sans AAD). */
+function legacyVersionedEncrypt(
+  plain: string,
+  material: string,
+  keyId = "v1"
+): string {
+  const key = createHash("sha256").update(material, "utf8").digest();
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", key, iv);
+  const enc = Buffer.concat([cipher.update(plain, "utf8"), cipher.final()]);
+  const payload = Buffer.concat([iv, cipher.getAuthTag(), enc]).toString(
+    "base64"
+  );
+  return `mai1.${keyId}.${payload}`;
+}
+
+// 36 octets : au-dessus du minimum de 32 exigé de la clé maîtresse.
+const MASTER_KEY = "cle-de-test-de-chiffrement-mcp-32-octets!";
+const SERVER_A = "6f1f2a3c-0000-4000-8000-00000000000a";
+const SERVER_B = "6f1f2a3c-0000-4000-8000-00000000000b";
+const USER_1 = "user-1";
+const USER_2 = "user-2";
+const CONTEXT_A1 = mcpSecretContext({ serverId: SERVER_A, userId: USER_1 });
+
 describe("Chiffrement MCP — clé dédiée obligatoire", () => {
-  it("chiffre et déchiffre en format versionné (keyId inclus)", () => {
-    process.env.MCP_ENCRYPTION_KEY = "clé-de-test-1";
-    const stored = encrypt("s3cr3t-token");
-    expect(stored.startsWith("mai1.")).toBe(true);
+  it("chiffre et déchiffre en format versionné v2 (HKDF + AAD)", () => {
+    process.env.MCP_ENCRYPTION_KEY = MASTER_KEY;
+    const stored = encrypt("s3cr3t-token", CONTEXT_A1);
+    expect(stored.startsWith("v2.")).toBe(true);
     expect(stored.split(".")[1].length).toBeGreaterThan(0);
     expect(stored).not.toContain("s3cr3t-token");
-    expect(decrypt(stored)).toBe("s3cr3t-token");
+    expect(decrypt(stored, CONTEXT_A1)).toBe("s3cr3t-token");
     expect(isEncrypted(stored)).toBe(true);
+    expect(needsReencrypt(stored)).toBe(false);
   });
 
   it("refuse de chiffrer SANS clé dédiée au lieu de dériver de DATABASE_URL", () => {
@@ -72,50 +99,92 @@ describe("Chiffrement MCP — clé dédiée obligatoire", () => {
     process.env.DATABASE_URL = "postgres://user:pass@localhost:5432/mai";
     process.env.POSTGRES_URL = "postgres://user:pass@localhost:5432/mai";
     expect(isEncryptionConfigured()).toBe(false);
-    expect(() => encrypt("secret")).toThrow(/MCP_ENCRYPTION_KEY/);
+    expect(() => encrypt("secret", CONTEXT_A1)).toThrow(/MCP_ENCRYPTION_KEY/);
+  });
+
+  it("rejette une clé maîtresse trop courte", () => {
+    process.env.MCP_ENCRYPTION_KEY = "clé-courte";
+    expect(isEncryptionConfigured()).toBe(false);
+    expect(() => encrypt("secret", CONTEXT_A1)).toThrow(/octets/);
+  });
+
+  it("lie le ciphertext à SON serveur et à SON compte (AAD)", () => {
+    process.env.MCP_ENCRYPTION_KEY = MASTER_KEY;
+    const stored = encrypt("secret-du-serveur-A", CONTEXT_A1);
+
+    // Autre serveur, même compte.
+    expect(
+      decrypt(stored, mcpSecretContext({ serverId: SERVER_B, userId: USER_1 }))
+    ).toBe("");
+    // Même serveur, autre compte.
+    expect(
+      decrypt(stored, mcpSecretContext({ serverId: SERVER_A, userId: USER_2 }))
+    ).toBe("");
+    // Sans contexte explicite (contexte par défaut), aucun déchiffrement.
+    expect(decrypt(stored)).toBe("");
   });
 
   it("ne déchiffre plus une valeur legacy sans opt-in explicite", () => {
     const legacy = legacyEncrypt("ancien-secret", "postgres://prod:5432/mai");
     process.env.DATABASE_URL = "postgres://prod:5432/mai";
-    process.env.MCP_ENCRYPTION_KEY = "clé-de-test-1";
-    expect(decrypt(legacy)).toBe("");
+    process.env.MCP_ENCRYPTION_KEY = MASTER_KEY;
+    expect(decrypt(legacy, CONTEXT_A1)).toBe("");
 
     process.env.MCP_ENCRYPTION_ALLOW_LEGACY_DERIVED_KEY = "true";
-    expect(decrypt(legacy)).toBe("ancien-secret");
+    expect(decrypt(legacy, CONTEXT_A1)).toBe("ancien-secret");
+  });
+
+  it("déchiffre un secret v1 (mai1) et le ré-encode en v2", () => {
+    process.env.MCP_ENCRYPTION_KEY = MASTER_KEY;
+    const ancien = legacyVersionedEncrypt("jeton-v1", MASTER_KEY, "v1");
+
+    expect(decrypt(ancien, CONTEXT_A1)).toBe("jeton-v1");
+    expect(needsReencrypt(ancien)).toBe(true);
+
+    const migrated = reencrypt(ancien, CONTEXT_A1);
+    expect(migrated.status).toBe("reencrypted");
+    expect(migrated.value.startsWith("v2.")).toBe(true);
+    expect(decrypt(migrated.value, CONTEXT_A1)).toBe("jeton-v1");
+    expect(reencrypt(migrated.value, CONTEXT_A1).status).toBe(
+      "already_current"
+    );
   });
 
   it("ne déchiffre jamais une valeur avec la mauvaise clé", () => {
-    process.env.MCP_ENCRYPTION_KEY = "clé-A";
-    const stored = encrypt("valeur");
-    process.env.MCP_ENCRYPTION_KEY = "clé-B";
-    expect(decrypt(stored)).toBe("");
+    process.env.MCP_ENCRYPTION_KEY = "cle-de-test-de-chiffrement-mcp-clef-A";
+    const stored = encrypt("valeur", CONTEXT_A1);
+    process.env.MCP_ENCRYPTION_KEY = "cle-de-test-de-chiffrement-mcp-clef-B";
+    expect(decrypt(stored, CONTEXT_A1)).toBe("");
   });
 
   it("gère la rotation via le trousseau de clés précédentes", () => {
-    process.env.MCP_ENCRYPTION_KEY = "clé-v1";
+    process.env.MCP_ENCRYPTION_KEY = "cle-de-test-de-chiffrement-mcp-v1----";
     process.env.MCP_ENCRYPTION_KEY_ID = "v1";
-    const ancien = encrypt("jeton-à-migrer");
+    const ancien = encrypt("jeton-à-migrer", CONTEXT_A1);
     expect(ancien.split(".")[1]).toBe("v1");
 
     // Rotation : nouvelle clé courante, ancienne clé conservée pour déchiffrer.
-    process.env.MCP_ENCRYPTION_KEY = "clé-v2";
+    process.env.MCP_ENCRYPTION_KEY = "cle-de-test-de-chiffrement-mcp-v2----";
     process.env.MCP_ENCRYPTION_KEY_ID = "v2";
-    process.env.MCP_ENCRYPTION_PREVIOUS_KEYS = JSON.stringify({ v1: "clé-v1" });
+    process.env.MCP_ENCRYPTION_PREVIOUS_KEYS = JSON.stringify({
+      v1: "cle-de-test-de-chiffrement-mcp-v1----",
+    });
 
-    expect(decrypt(ancien)).toBe("jeton-à-migrer");
+    expect(decrypt(ancien, CONTEXT_A1)).toBe("jeton-à-migrer");
 
-    const migrated = reencrypt(ancien);
+    const migrated = reencrypt(ancien, CONTEXT_A1);
     expect(migrated.status).toBe("reencrypted");
     expect(migrated.value.split(".")[1]).toBe("v2");
-    expect(decrypt(migrated.value)).toBe("jeton-à-migrer");
-    expect(reencrypt(migrated.value).status).toBe("already_current");
+    expect(decrypt(migrated.value, CONTEXT_A1)).toBe("jeton-à-migrer");
+    expect(reencrypt(migrated.value, CONTEXT_A1).status).toBe(
+      "already_current"
+    );
   });
 
   it("signale une valeur indéchiffrable sans la remplacer", () => {
-    process.env.MCP_ENCRYPTION_KEY = "clé-A";
+    process.env.MCP_ENCRYPTION_KEY = MASTER_KEY;
     const legacy = legacyEncrypt("orphelin", "postgres://autre");
-    expect(reencrypt(legacy)).toEqual({
+    expect(reencrypt(legacy, CONTEXT_A1)).toEqual({
       status: "undecryptable",
       value: legacy,
     });

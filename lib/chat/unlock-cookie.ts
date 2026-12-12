@@ -1,13 +1,15 @@
 import "server-only";
 
 import { cookies } from "next/headers";
+import {
+  chatUnlockCookieAttributes,
+  chatUnlockCookieName,
+  isProductionCookieEnvironment,
+  legacyChatUnlockCookieName,
+} from "./unlock-cookie-name";
 import { createChatUnlockToken, verifyChatUnlockToken } from "./unlock-token";
 
-const UNLOCK_COOKIE_PREFIX = "mai_chat_unlock_";
-
-export function chatUnlockCookieName(chatId: string): string {
-  return `${UNLOCK_COOKIE_PREFIX}${chatId}`;
-}
+export { chatUnlockCookieName } from "./unlock-cookie-name";
 
 export async function readChatUnlockToken(
   chatId: string
@@ -26,23 +28,22 @@ export async function readChatUnlockToken(
 export async function setChatUnlockCookie({
   chatId,
   userId,
-  pinUpdatedAt,
+  pinVersion,
 }: {
   chatId: string;
   userId: string;
-  pinUpdatedAt: number;
+  pinVersion: number;
 }): Promise<boolean> {
-  const token = await createChatUnlockToken({ chatId, pinUpdatedAt, userId });
+  const token = await createChatUnlockToken({ chatId, pinVersion, userId });
   if (!token) {
     return false;
   }
   const store = await cookies();
-  store.set(chatUnlockCookieName(chatId), token, {
-    httpOnly: true,
-    path: "/",
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-  });
+  store.set(
+    chatUnlockCookieName(chatId),
+    token,
+    chatUnlockCookieAttributes(isProductionCookieEnvironment())
+  );
   return true;
 }
 
@@ -50,6 +51,13 @@ export async function clearChatUnlockCookie(chatId: string): Promise<void> {
   try {
     const store = await cookies();
     store.delete(chatUnlockCookieName(chatId));
+    // Cookie hérité d'un déploiement antérieur au préfixe `__Host-` : sa
+    // présence ne donne plus aucun accès (le nom lu n'est plus le sien), mais
+    // autant ne pas le laisser traîner.
+    const legacyName = legacyChatUnlockCookieName(chatId);
+    if (legacyName !== chatUnlockCookieName(chatId)) {
+      store.delete(legacyName);
+    }
   } catch {
     // Hors Route Handler / Server Action, l'écriture de cookie n'est pas
     // permise. La lecture reste protégée : le jeton expirera de lui-même.
@@ -59,12 +67,12 @@ export async function clearChatUnlockCookie(chatId: string): Promise<void> {
 export async function isChatUnlockCookieValid({
   chatId,
   userId,
-  pinUpdatedAt,
+  pinVersion,
 }: {
   chatId: string;
   userId: string;
-  pinUpdatedAt: number;
+  pinVersion: number;
 }): Promise<boolean> {
   const token = await readChatUnlockToken(chatId);
-  return verifyChatUnlockToken({ chatId, pinUpdatedAt, token, userId });
+  return verifyChatUnlockToken({ chatId, pinVersion, token, userId });
 }

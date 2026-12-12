@@ -15,49 +15,49 @@ CREATE TABLE IF NOT EXISTS "Project" (
 );
 --> statement-breakpoint
 DO $$ BEGIN
-  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Chat' AND column_name='projectId') THEN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Chat' AND column_name='projectId') THEN
     ALTER TABLE "Chat" ADD COLUMN "projectId" uuid REFERENCES "Project"("id") ON DELETE SET NULL;
   END IF;
 END $$;
 --> statement-breakpoint
 DO $$ BEGIN
-  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Chat' AND column_name='isArchived') THEN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Chat' AND column_name='isArchived') THEN
     ALTER TABLE "Chat" ADD COLUMN "isArchived" boolean DEFAULT false NOT NULL;
   END IF;
 END $$;
 --> statement-breakpoint
 DO $$ BEGIN
-  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Chat' AND column_name='archivedAt') THEN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Chat' AND column_name='archivedAt') THEN
     ALTER TABLE "Chat" ADD COLUMN "archivedAt" timestamp;
   END IF;
 END $$;
 --> statement-breakpoint
 DO $$ BEGIN
-  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Chat' AND column_name='pinned') THEN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Chat' AND column_name='pinned') THEN
     ALTER TABLE "Chat" ADD COLUMN "pinned" boolean DEFAULT false NOT NULL;
   END IF;
 END $$;
 --> statement-breakpoint
 DO $$ BEGIN
-  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Chat' AND column_name='tags') THEN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Chat' AND column_name='tags') THEN
     ALTER TABLE "Chat" ADD COLUMN "tags" text[] DEFAULT '{}' NOT NULL;
   END IF;
 END $$;
 --> statement-breakpoint
 DO $$ BEGIN
-  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Chat' AND column_name='customInstructions') THEN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Chat' AND column_name='customInstructions') THEN
     ALTER TABLE "Chat" ADD COLUMN "customInstructions" text;
   END IF;
 END $$;
 --> statement-breakpoint
 DO $$ BEGIN
-  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Chat' AND column_name='temperatureOverride') THEN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Chat' AND column_name='temperatureOverride') THEN
     ALTER TABLE "Chat" ADD COLUMN "temperatureOverride" double precision;
   END IF;
 END $$;
 --> statement-breakpoint
 DO $$ BEGIN
-  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Chat' AND column_name='modeId') THEN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='Chat' AND column_name='modeId') THEN
     ALTER TABLE "Chat" ADD COLUMN "modeId" varchar(20) DEFAULT 'standard';
   END IF;
 END $$;
@@ -65,7 +65,7 @@ END $$;
 -- Document: ensure kind supports html (varchar text column). No enum type, just check constraint if exists.
 DO $$ BEGIN
   -- Drop old check if exists (name varies between drizzle versions)
-  IF EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'Document_text_check' AND conrelid = '"Document"'::regclass) THEN
+  IF EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'Document_text_check' AND conrelid = to_regclass(format('%I.%I', current_schema(), 'Document'))) THEN
     ALTER TABLE "Document" DROP CONSTRAINT "Document_text_check";
   END IF;
   -- Also try generic constraint that drizzle may have named differently
@@ -77,7 +77,7 @@ END $$;
 --> statement-breakpoint
 -- Recreate check with html included (idempotent: drop if exists then add)
 DO $$ BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'Document_text_check' AND conrelid = '"Document"'::regclass) THEN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'Document_text_check' AND conrelid = to_regclass(format('%I.%I', current_schema(), 'Document'))) THEN
     ALTER TABLE "Document" ADD CONSTRAINT "Document_text_check" CHECK ("text" IN ('text','code','image','sheet','html'));
   END IF;
 END $$;
@@ -87,6 +87,10 @@ CREATE TABLE IF NOT EXISTS "token_blacklist" (
   "revoked_at" timestamp DEFAULT now() NOT NULL,
   "token" text PRIMARY KEY NOT NULL
 );
+--> statement-breakpoint
+ALTER TABLE "token_blacklist" ADD COLUMN IF NOT EXISTS "revoked_at" timestamp DEFAULT now() NOT NULL;
+--> statement-breakpoint
+ALTER TABLE "token_blacklist" ADD COLUMN IF NOT EXISTS "expires_at" timestamp DEFAULT now() NOT NULL;
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "user_totp" (
   "backup_codes" text[] DEFAULT '{}' NOT NULL,
@@ -99,17 +103,17 @@ CREATE TABLE IF NOT EXISTS "user_totp" (
 --> statement-breakpoint
 -- Users extensions (Val Town users table lives in same Neon DB)
 DO $$ BEGIN
-  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name='users') THEN
-    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='users' AND column_name='custom_instructions') THEN
+  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name='users') THEN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='users' AND column_name='custom_instructions') THEN
       ALTER TABLE "users" ADD COLUMN "custom_instructions" text DEFAULT '';
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='users' AND column_name='custom_instructions_enabled') THEN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='users' AND column_name='custom_instructions_enabled') THEN
       ALTER TABLE "users" ADD COLUMN "custom_instructions_enabled" boolean DEFAULT false NOT NULL;
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='users' AND column_name='default_temperature') THEN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='users' AND column_name='default_temperature') THEN
       ALTER TABLE "users" ADD COLUMN "default_temperature" double precision DEFAULT 0.7;
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='users' AND column_name='default_top_p') THEN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name='users' AND column_name='default_top_p') THEN
       ALTER TABLE "users" ADD COLUMN "default_top_p" double precision DEFAULT 0.9;
     END IF;
   END IF;

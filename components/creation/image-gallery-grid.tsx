@@ -4,7 +4,6 @@ import {
   DownloadIcon,
   EyeIcon,
   ImageIcon,
-  Loader2Icon,
   PencilIcon,
   PinIcon,
   PinOffIcon,
@@ -14,6 +13,7 @@ import {
   Wand2Icon,
 } from "@mdevs/icons";
 import { useState } from "react";
+import { AsyncState } from "@/components/common/async-state";
 import { toDisplayImageSrc } from "@/lib/images/display-src";
 import {
   cn,
@@ -25,6 +25,7 @@ import type { GeneratedImage } from "./types";
 
 export function ImageGalleryGrid({
   history,
+  historyError,
   isLoadingHistory,
   onRefresh,
   onSwitchToCreate,
@@ -35,6 +36,7 @@ export function ImageGalleryGrid({
   onDelete,
 }: {
   history: GeneratedImage[];
+  historyError?: unknown;
   isLoadingHistory: boolean;
   onRefresh: () => void;
   onSwitchToCreate: () => void;
@@ -70,43 +72,37 @@ export function ImageGalleryGrid({
         </button>
       </div>
 
-      {isLoadingHistory ? (
-        <div className="flex flex-col items-center justify-center py-20 gap-3 text-muted-foreground">
-          <Loader2Icon className="size-8 animate-spin text-primary" />
-          <span className="text-xs">Chargement de votre galerie...</span>
-        </div>
-      ) : history.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-24 gap-3 text-center border border-dashed border-border/60 rounded-2xl bg-card/40">
-          <div className="flex size-12 items-center justify-center rounded-xl bg-muted/50 text-muted-foreground">
-            <ImageIcon className="size-6" />
-          </div>
-          <div>
-            <h3 className="text-sm font-bold text-foreground">
-              Votre galerie est vide
-            </h3>
-            <p className="text-xs text-muted-foreground mt-1">
-              Générez des images depuis la page Images pour les retrouver
-              sauvegardées ici.
-            </p>
-          </div>
+      <AsyncState
+        emptyAction={
           <button
-            className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-sm transition hover:opacity-90"
+            className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-sm transition hover:opacity-90"
             onClick={onSwitchToCreate}
             type="button"
           >
             <PlusIcon className="size-4" /> Créer une image
           </button>
-        </div>
-      ) : (
+        }
+        emptyDescription="Générez des images depuis la page Images pour les retrouver sauvegardées ici."
+        emptyIcon={ImageIcon}
+        emptyTitle="Votre galerie est vide"
+        error={historyError && history.length === 0 ? historyError : undefined}
+        errorMessage="Impossible de charger l'historique de vos images. Vérifiez votre connexion et réessayez."
+        errorTitle="Erreur lors du chargement de la galerie"
+        isEmpty={history.length === 0}
+        isLoading={isLoadingHistory && history.length === 0}
+        loadingLabel="Chargement de votre galerie..."
+        onRetry={onRefresh}
+      >
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {history.map((item) => (
             <div
               className={cn(
-                "group relative flex flex-col rounded-2xl border bg-card/60 overflow-hidden shadow-sm hover:shadow-md transition backdrop-blur-md",
-                item.pinned
-                  ? "border-warning/50 bg-warning/5 dark:bg-warning/10 shadow-amber-500/5"
-                  : "border-border/60"
+                "surface-card group relative flex flex-col",
+                item.pinned &&
+                  "border-warning/50 bg-warning/5 dark:bg-warning/10"
               )}
+              data-flush="true"
+              data-interactive="true"
               key={item.id}
             >
               {/* Badge épinglé */}
@@ -117,16 +113,7 @@ export function ImageGalleryGrid({
                 </div>
               )}
 
-              <div
-                className={cn(
-                  "relative aspect-square overflow-hidden bg-black/10",
-                  failedImages[item.id] ? "cursor-default" : "cursor-pointer"
-                )}
-                onClick={() => {
-                  if (failedImages[item.id]) return;
-                  onPreviewImage(formatImageSrc(item.image_url));
-                }}
-              >
+              <div className="relative aspect-square overflow-hidden bg-black/10">
                 {failedImages[item.id] ? (
                   <div className="flex size-full flex-col items-center justify-center gap-2 bg-muted/40 p-4 text-center text-muted-foreground">
                     <ImageIcon className="size-7" />
@@ -135,10 +122,17 @@ export function ImageGalleryGrid({
                     </p>
                   </div>
                 ) : (
-                  <>
+                  <button
+                    aria-label={`Afficher l'aperçu de ${item.title || item.prompt}`}
+                    className="group/preview relative block size-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-[-2px]"
+                    onClick={() =>
+                      onPreviewImage(formatImageSrc(item.image_url))
+                    }
+                    type="button"
+                  >
                     <img
                       alt={item.prompt}
-                      className="size-full object-cover transition duration-300 group-hover:scale-105"
+                      className="size-full object-cover transition duration-300 group-hover/preview:scale-105"
                       onError={() =>
                         setFailedImages((current) => ({
                           ...current,
@@ -147,10 +141,13 @@ export function ImageGalleryGrid({
                       }
                       src={toDisplayImageSrc(item.image_url)}
                     />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition group-hover/preview:opacity-100 group-focus-visible/preview:opacity-100"
+                    >
                       <EyeIcon className="size-6 text-white" />
-                    </div>
-                  </>
+                    </span>
+                  </button>
                 )}
               </div>
 
@@ -174,28 +171,29 @@ export function ImageGalleryGrid({
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-border/40 text-[11px] text-muted-foreground">
+                <div className="flex flex-wrap items-center justify-between gap-1 pt-2 border-t border-border/40 text-[11px] text-muted-foreground">
                   <span
-                    className="truncate max-w-[100px] font-medium text-foreground/80"
+                    className="truncate max-w-[140px] font-medium text-foreground/80"
                     title={formatImageModelName(item.model)}
                   >
                     {formatImageModelName(item.model)}
                   </span>
-                  <div className="flex items-center gap-0.5">
+                  <div className="-mr-2 flex flex-wrap items-center">
                     {/* Bouton Épingler */}
                     <button
-                      className={cn(
-                        "p-1.5 rounded-lg transition",
+                      aria-label={
                         item.pinned
-                          ? "text-warning hover:text-warning bg-warning/10"
+                          ? `Désépingler ${item.title || "l'image"}`
+                          : `Épingler ${item.title || "l'image"}`
+                      }
+                      aria-pressed={Boolean(item.pinned)}
+                      className={cn(
+                        "flex size-11 items-center justify-center rounded-lg transition",
+                        item.pinned
+                          ? "text-warning hover:text-warning hover:bg-warning/10"
                           : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
                       )}
                       onClick={() => onTogglePin(item.id, Boolean(item.pinned))}
-                      title={
-                        item.pinned
-                          ? "Désépingler de la galerie"
-                          : "Épingler en haut de la galerie"
-                      }
                       type="button"
                     >
                       {item.pinned ? (
@@ -207,21 +205,22 @@ export function ImageGalleryGrid({
 
                     {/* Bouton Renommer */}
                     <button
-                      className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition"
+                      aria-label={`Renommer ${item.title || "l'image"}`}
+                      className="flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition"
                       onClick={() =>
                         onStartRename({
                           id: item.id,
                           title: item.title || item.prompt,
                         })
                       }
-                      title="Renommer l'image"
                       type="button"
                     >
                       <PencilIcon className="size-3.5" />
                     </button>
 
                     <button
-                      className="p-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-muted/40 transition disabled:opacity-40 disabled:pointer-events-none"
+                      aria-label={`Utiliser ${item.title || "l'image"} comme source`}
+                      className="flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:text-primary hover:bg-muted/40 transition disabled:opacity-40 disabled:pointer-events-none"
                       disabled={Boolean(failedImages[item.id])}
                       onClick={() =>
                         onEditAsSource(
@@ -229,13 +228,13 @@ export function ImageGalleryGrid({
                           item.prompt
                         )
                       }
-                      title="Utiliser comme source"
                       type="button"
                     >
                       <Wand2Icon className="size-3.5" />
                     </button>
                     <button
-                      className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition disabled:opacity-40 disabled:pointer-events-none"
+                      aria-label={`Télécharger ${item.title || "l'image"}`}
+                      className="flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition disabled:opacity-40 disabled:pointer-events-none"
                       disabled={Boolean(failedImages[item.id])}
                       onClick={() =>
                         downloadImage(
@@ -243,15 +242,14 @@ export function ImageGalleryGrid({
                           `mai-image-${item.id}.png`
                         )
                       }
-                      title="Télécharger"
                       type="button"
                     >
                       <DownloadIcon className="size-3.5" />
                     </button>
                     <button
-                      className="p-1.5 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition"
+                      aria-label={`Supprimer ${item.title || "l'image"}`}
+                      className="flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition"
                       onClick={() => onDelete(item.id)}
-                      title="Supprimer"
                       type="button"
                     >
                       <Trash2Icon className="size-3.5" />
@@ -262,7 +260,7 @@ export function ImageGalleryGrid({
             </div>
           ))}
         </div>
-      )}
+      </AsyncState>
     </div>
   );
 }

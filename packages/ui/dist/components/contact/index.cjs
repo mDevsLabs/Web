@@ -27,17 +27,3 @@ __reExport(contact_exports, require("./contact-timeline.cjs"), module.exports);
 __reExport(contact_exports, require("./contact-stats.cjs"), module.exports);
 __reExport(contact_exports, require("./contact-empty-state.cjs"), module.exports);
 __reExport(contact_exports, require("./contact-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./contact-overview.cjs"),
-  ...require("./contact-card.cjs"),
-  ...require("./contact-list.cjs"),
-  ...require("./contact-table.cjs"),
-  ...require("./contact-form.cjs"),
-  ...require("./contact-filters.cjs"),
-  ...require("./contact-timeline.cjs"),
-  ...require("./contact-stats.cjs"),
-  ...require("./contact-empty-state.cjs"),
-  ...require("./contact-settings.cjs")
-});

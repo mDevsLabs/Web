@@ -4,105 +4,52 @@ import { fileURLToPath } from "node:url";
 
 /**
  * ============================================================================
- * cron.ts — les ticks planifiés de l'hôte Next, déclenchés par Val Town
+ * cron.ts — référence du contrat HTTP des ticks (val Val Town DÉSACTIVÉ)
  * ============================================================================
  *
  * STATUT : DÉSACTIVÉ — NE PAS ACTIVER EN PRODUCTION
  *
- * Ce val Val Town ne doit plus tourner périodiquement : des appels réguliers
- * réveillent Neon même en l'absence d'utilisateurs actifs. L'ordonnancement
- * de production est événementiel via QStash (`lib/cron/schedule.ts`,
- * activé par `CRON_EVENT_DRIVEN=on`) ou exécuté manuellement (`scripts/cron/run-tick.mjs`).
- * Le fichier est conservé uniquement comme référence du contrat HTTP et secours manuel.
+ * Ce val Val Town ne doit plus être déclenché périodiquement : des appels
+ * réguliers réveillent le compute Neon (auto-suspend 5 min, 0,25 CU) même en
+ * l'absence d'activité et consomment les CU-hours mensuelles.
  *
- * POURQUOI UN VAL PLUTÔT QUE LE WORKFLOW GITHUB
+ * L'ordonnancement de production repose exclusivement sur :
+ *   1. Upstash QStash en mode événementiel (`lib/cron/schedule.ts`, activé par
+ *      `CRON_EVENT_DRIVEN=on`) lors de la création ou du réordonnancement de
+ *      tâches (`/api/planning` et `/api/agent/schedules`) ;
+ *   2. le déclenchement manuel à la demande via `scripts/cron/run-tick.mjs`
+ *      (`node scripts/cron/run-tick.mjs [all|agent|planning|vibe|notifications|quizzly]`).
  *
- * `.github/workflows/cron-tasks.yml` — supprimé — ne faisait qu'une chose :
- * appeler quatre routes cron de l'application Next à intervalles réguliers,
- * avec `CRON_SECRET` en en-tête. Ce val reprend exactement ce contrat, pour
- * trois raisons :
+ * Ce module est conservé uniquement comme documentation exécutable du contrat
+ * HTTP des 5 routes cron et secours manuel ponctuel (`pnpm exec tsx cron.ts`).
  *
- *   1. UN SEUL ORDONNANCEUR. La synchronisation du catalogue de modèles est
- *      déjà portée par un val CRON du même runtime (`models-cron.ts`,
- *      `updateModels.ts`). Les deux planifications de mAI partagent désormais
- *      le même déclencheur, les mêmes journaux et les mêmes reprises.
- *   2. LES RUNNERS GITHUB SONT UNE FILE D'ATTENTE. Un quota, une organisation
- *      en maintenance ou une publication qui s'éternise retardent un tick de
- *      plusieurs minutes sans rien signaler : le tick n'est plus dû à son
- *      échéance, il est dû « quand la file se vide ».
- *   3. LE DÉCLENCHEMENT EST VISIBLE OÙ IL EST DÉPLOYÉ. Les logs du val
- *      montrent la réponse JSON de chaque route, tick par tick, au lieu d'un
- *      `::error::` dans un run de workflow.
+ * LES CINQ TICKS HÔTES
  *
- * LES CINQ TICKS (identiques à ceux de `cron-master.yml`)
+ *   • /api/cron/agent         — scheduler Agent          POST  maxDuration 300 s
+ *   • /api/cron/planning      — messages planifiés       POST  maxDuration 300 s
+ *   • /api/cron/vibe          — publication Vibe & DM    GET   maxDuration  60 s
+ *   • /api/cron/notifications — réplication notifications POST  maxDuration 120 s
+ *   • /api/cron/quizzly       — clôture des ligues       POST  maxDuration  60 s
  *
- *   • /api/cron/agent    — scheduler Agent       POST  maxDuration 300 s
- *   • /api/cron/planning — messages planifiés    POST  maxDuration 300 s
- *   • /api/cron/vibe     — publication Vibe & DM  GET   maxDuration  60 s
- *   • /api/cron/notifications — réplication des    POST  maxDuration 120 s
- *     notifications Vibe
- *   • /api/cron/quizzly      — clôture des ligues POST  maxDuration  60 s
+ * INVARIANTS CONTRACTUELS DES APPELS MANUELS
  *
- * Le cinquième tick est arrivé APRÈS les quatre autres : il réplique dans
- * la table `Notification` de l'hôte les événements produits par Vibe, pour
- * que la cloche mAI soit l'unique point d'entrée. Il est
- * idempotent — un rejeu ne duplique rien — donc son retard de cinq minutes
- * est le seul coût.
- *
- * PAR CONCURRENCE, ET NON DANS L'ORDRE DU WORKFLOW
- *
- * Val Town plafonne une exécution de val à 10 minutes (1 minute en gratuit) et
- * l'intervalle minimal d'un cron à 1 minute (15 minutes en gratuit) : une
- * cadence de 5 minutes suppose le plan Pro, et le plafond de 10 minutes est la
- * vraie contrainte de conception ici. Enchaîner les cinq appels — le plus
- * long, 290 s, borne déjà la run — le dépasserait. Les cinq appels partent
- * donc en parallèle, ce qui borne la run au tick le plus long (≈ 5 min) au
- * lieu de la somme.
- *
- * Le parallélisme ne perd rien du contrat du workflow, qui le disait déjà dans
- * son en-tête : les quatre routes reserving leurs lignes de façon atomique
- * (bail transactionnel côté Agent, `FOR UPDATE SKIP LOCKED` côté Vibe),
- * deux ticks concurrents se neutralisent sur l'occurrence au lieu de lancer
- * une seconde exécution. L'ordre n'était donc pas un contrat, il n'était
- * qu'un enchaînement de commandes shell. Le cinquième tick, de réplication des
- * notifications, est idempotent par construction : un rejeu ne duplique rien.
- *
- * CE QUE LE WORKFLOW GARDAIT, ET QUE CE VAL GARDE
- *
- *   1. L'ÉCHEC D'UN TICK N'ARRÊTE PAS LES AUTRES (`continue-on-error` par
- *      étape) : chaque appel est encapsulé, aucun ne rejette.
- *   2. LE SECRET VOYAGE EN EN-TÊTE `Authorization`, jamais en query : une query
- *      atterrit dans les journaux du proxy et l'historique du navigateur. Les
- *      routes lisent `CRON_SECRET` en fail-closed.
- *   3. LA CADENCE RESTE DE 5 MINUTES, borne de la relance des occurrences Agent
- *      (une occurrence peut attendre une approbation jusqu'à 24 h).
- *   4. TOUT EST VISIBLE. Le workflow masquait trois échecs sur quatre derrière
- *      `continue-on-error` : ici les quatre ticks tournent toujours, et la run
- *      du val finit en échec si AU MOINS UN tick a échoué. Un tick Vibe cassé
- *      depuis une semaine ne peut plus ressembler à une semaine calme.
- *
- * INSTALLATION CÔTÉ VAL TOWN (le fichier ne peut pas le faire à la place)
- *
- *   - Déclencheur `CRON` sur ce fichier, expression `CRON_HOTE_SEQUENCE`
- *     ci-dessous (les crons y sont évalués en UTC, comme sur GitHub Actions) ;
- *   - variables d'environnement du val : `APP_URL` (base de l'application,
- *     sans slash final) et `CRON_SECRET` (la même valeur que celle de
- *     l'application — sans elle, les quatre routes refusent l'appel en
- *     production) ;
- *   - `APP_URL` doit pointer vers l'APPLICATION NEXT, pas vers le backend
- *     Val Town : le backend répond « 404 Not Found » sur toutes ses routes,
- *     et les ticks y sont muets. Le précontrôle (voir `verifierCible`) refuse
- *     de partir et nomme la cause ;
- *   - déclenchement manuel : le bouton Run du val remplace
- *     `workflow_dispatch`, et `pnpm exec tsx cron.ts` rejoue un tick depuis le
- *     poste de travail avec le `.env.local`.
- *
- * Le `Deno.cron` n'est volontairement PAS enregistré ici, contrairement à
- * `models-cron.ts` : sur Val Town l'ordonnanceur est le déclencheur CRON du
- * val, et s'y inscrire aussi ferait tourner les mêmes ticks deux fois.
+ *   1. EXÉCUTION PARALLÈLE BORNÉE : chaque route réserve atomiquement ses
+ *      occurrences (bail transactionnel côté Agent, claim atomique côté
+ *      planning, `FOR UPDATE SKIP LOCKED` côté Vibe) et le tick notifications
+ *      est idempotent ; les cinq appels peuvent donc partir en parallèle.
+ *   2. SECRET EN EN-TÊTE UNIQUEMENT : `Authorization: Bearer ${CRON_SECRET}`,
+ *      jamais en paramètre de requête. Les routes échouent en fail-closed si
+ *      `CRON_SECRET` manque.
+ *   3. CIBLE NEXT EXPLICITE : `APP_URL` doit viser l'application Next.js (le
+ *      précontrôle `verifierCible` refuse de partir si la cible répond en 404).
+ *   4. AUCUN CRON PÉRIODIQUE : le planificateur GitHub Actions (`cron-master.yml`),
+ *      Vercel `crons` et le val Val Town doivent rester supprimés/désactivés.
  */
 
-/** Cadence de référence, en UTC : un tick toutes les 5 minutes. */
+/**
+ * Référence historique conservée pour compatibilité d'export : NE PAS
+ * enregistrer de déclencheur périodique avec cette séquence en production.
+ */
 export const CRON_HOTE_SEQUENCE = "*/5 * * * *";
 
 interface CronTick {

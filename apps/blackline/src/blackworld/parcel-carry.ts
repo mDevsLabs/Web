@@ -10,7 +10,7 @@
 
 import * as T from 'three';
 import type { LogisticsState, ParcelItem } from './logistics-contracts.ts';
-import { disposeOccupantGroup } from './vehicle-occupant-mesh.ts';
+import { disposeOwnedGroup } from '../render/primitives.ts';
 import { TRUCK_LENGTH, TRUCK_WIDTH, WAREHOUSE_HUB, type ParcelKind } from './truck-layout.ts';
 
 function buildParcelVisualMesh(
@@ -183,7 +183,7 @@ export class ParcelCarryVisualSystem {
         // tournée accumulait des groupes/Matériaux jusqu'au démontage (fuite).
         grp.visible = false;
         grp.removeFromParent();
-        disposeOccupantGroup(grp);
+        disposeOwnedGroup(grp);
         this.groundSlots.delete(id);
       }
     }

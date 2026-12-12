@@ -7,7 +7,7 @@
 import { clamp, damp } from '../math.ts';
 import { supportHeight } from '../traversal.ts';
 import type { Box, Vec3 } from '../types.ts';
-import { BLACKOWL_HALF } from './districts.ts';
+import { BLACKOWL_HALF } from './district-meta.ts';
 import { terrainHeightAt, waterLevelAt } from './terrain.ts';
 
 /** Profondeur d'eau (m) déclenchant les éclaboussures de pas en eau peu profonde. */

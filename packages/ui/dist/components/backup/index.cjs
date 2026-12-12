@@ -27,17 +27,3 @@ __reExport(backup_exports, require("./backup-timeline.cjs"), module.exports);
 __reExport(backup_exports, require("./backup-stats.cjs"), module.exports);
 __reExport(backup_exports, require("./backup-empty-state.cjs"), module.exports);
 __reExport(backup_exports, require("./backup-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./backup-overview.cjs"),
-  ...require("./backup-card.cjs"),
-  ...require("./backup-list.cjs"),
-  ...require("./backup-table.cjs"),
-  ...require("./backup-form.cjs"),
-  ...require("./backup-filters.cjs"),
-  ...require("./backup-timeline.cjs"),
-  ...require("./backup-stats.cjs"),
-  ...require("./backup-empty-state.cjs"),
-  ...require("./backup-settings.cjs")
-});

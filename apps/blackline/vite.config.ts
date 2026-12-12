@@ -26,142 +26,301 @@ import { defineConfig } from 'vite';
 // `onlyExplicitManualChunks` : un module qui n'est explicitement affecté
 // reste dans le découpage naturel de Rollup — c'est ce qui permet aux
 // imports dynamiques de garder leur propre chunk.
+function normalizeModuleId(id: string): string {
+  return id.replace(/\\/g, '/');
+}
+
+const LAZY_UI_MODULES = [
+  '/src/ui/weapon-viewer-impl.ts',
+  '/src/ui/bw-overlay.ts',
+  '/src/ui/bw-phone.ts',
+  '/src/ui/bw-phone-app.tsx',
+  '/src/ui/phone-icons.ts',
+  '/src/ui/bw-session-style.ts',
+  '/src/ui/minimap-bw.ts',
+  '/src/ui/vehicle-card.ts',
+  '/src/ui/arsenal.ts',
+  '/src/ui/pages/shop.ts',
+  '/src/ui/pages/quests.ts',
+  '/src/ui/pages/classic.ts',
+  '/src/ui/pages/guide.ts',
+];
+
+const INTERFACE_CORE_MODULES = [
+  '/src/blackworld/difficulty.ts',
+  '/src/blackworld/house-room-ids.ts',
+  '/src/blackworld/blackworld-boosts.ts',
+  '/src/blackworld/district-meta.ts',
+  '/src/blackworld/garage-slots.ts',
+  '/src/game/perf-telemetry.ts',
+  '/src/storage.ts',
+  '/src/ui.ts',
+  '/src/input.ts',
+  '/src/landscape.ts',
+  '/src/preload.ts',
+  '/src/root.ts',
+  '/src/math.ts',
+  '/src/types.ts',
+  '/src/keybindings.ts',
+  '/src/progression.ts',
+  '/src/save-vault.ts',
+  '/src/settings-normalize.ts',
+  '/src/skin-catalog.ts',
+  '/src/graphics-policy.ts',
+  '/src/touch-controls.ts',
+  '/src/aim-optics.ts',
+  '/src/combat-motion.ts',
+  '/src/tactical-hud.ts',
+  '/src/traversal.ts',
+  '/src/spatial.ts',
+  '/src/interiors.ts',
+  '/src/maps.ts',
+  '/src/maps/catalog.ts',
+  '/src/maps/classic.ts',
+  '/src/maps/expansion.ts',
+  '/src/maps/props.ts',
+  '/src/squad.ts',
+  '/src/match-stats.ts',
+  '/src/quests/achievements.ts',
+  '/src/quests/quest-types.ts',
+];
+
+const WEAPON_MODEL_MODULES = [
+  '/src/skins.ts',
+  '/src/surfaces.ts',
+  '/src/viewmodel.ts',
+  '/src/equipment.ts',
+  '/src/render/primitives.ts',
+  '/src/render/surface-generator.ts',
+  '/src/render/weapon-common.ts',
+  '/src/render/weapon-detail.ts',
+  '/src/render/weapons-heavy.ts',
+  '/src/render/weapons.ts',
+  '/src/render/pistol.ts',
+  '/src/render/rifles.ts',
+  '/src/render/special-weapons.ts',
+  '/src/render/optic-detail.ts',
+];
+
+const WORLD_TERRAIN_MODULES = [
+  '/src/blackworld/terrain.ts',
+  '/src/blackworld/water-physics.ts',
+  '/src/blackworld/vehicle-footprint.ts',
+];
+
+const WORLD_MODEL_MODULES = [
+  '/src/architecture.ts',
+  '/src/world.ts',
+  '/src/scenery.ts',
+  '/src/blackworld/vehicle-destructibles.ts',
+  '/src/blackworld/visual-lod.ts',
+  '/src/blackworld/npc-disposition.ts',
+];
+
+const BLACKWORLD_DATA_MODULES = [
+  '/src/blackworld/districts.ts',
+  '/src/blackworld/buildings-data.ts',
+  '/src/blackworld/city-layout.ts',
+  '/src/blackworld/city-generator.ts',
+  '/src/blackworld/missions.ts',
+  '/src/blackworld/player-house-layout.ts',
+  '/src/blackworld/player-house-interactions.ts',
+  '/src/blackworld/vehicle-catalog.ts',
+  '/src/blackworld/world-time.ts',
+  '/src/blackworld/blackworld-pass.ts',
+  '/src/blackworld/biome-layouts.ts',
+  '/src/blackworld/landscape-layout.ts',
+  '/src/blackworld/flavor-layout.ts',
+  '/src/blackworld/seating.ts',
+  '/src/blackworld/dialogue-catalog.ts',
+  '/src/blackworld/dialogue-tree.ts',
+  '/src/blackworld/npc-identities.ts',
+  '/src/blackworld/npc-reactions.ts',
+  '/src/blackworld/npc-routines.ts',
+  '/src/blackworld/provocation.ts',
+  '/src/blackworld/shootout-director.ts',
+  '/src/blackworld/squad-balancer.ts',
+  '/src/blackworld/world-navigation.ts',
+  '/src/blackworld/building-activities.ts',
+  '/src/blackworld/metro-entrance-siting.ts',
+  '/src/blackworld/safe-travel.ts',
+  '/src/blackworld/logistics-contracts.ts',
+  '/src/blackworld/wind-physics.ts',
+  '/src/blackworld/portal-cutout.ts',
+  '/src/blackworld/tram-layout.ts',
+  '/src/blackworld/tram-physics.ts',
+  '/src/blackworld/tram-physics-types.ts',
+  '/src/blackworld/tram-switches.ts',
+  '/src/blackworld/rail-interlocking.ts',
+  '/src/blackworld/vehicle-collision-3d.ts',
+  '/src/blackworld/metro-layout.ts',
+  '/src/blackworld/bus-layout.ts',
+  '/src/blackworld/bus-physics.ts',
+  '/src/blackworld/truck-layout.ts',
+  '/src/blackworld/truck-physics.ts',
+];
+
+const BLACKWORLD_TRANSIT_MODULES = [
+  '/src/blackworld/transit-runtime.ts',
+  '/src/blackworld/transit-surfaces.ts',
+  '/src/blackworld/road-traffic.ts',
+  '/src/blackworld/aerial-traffic.ts',
+  '/src/blackworld/vehicle-controller.ts',
+  '/src/blackworld/vehicle-occupant-mesh.ts',
+  '/src/blackworld/vehicle-physics.ts',
+  '/src/blackworld/vehicle-health.ts',
+  '/src/blackworld/tram-controller.ts',
+  '/src/blackworld/tram-mesh.ts',
+  '/src/blackworld/tram-rails.ts',
+  '/src/blackworld/metro-controller.ts',
+  '/src/blackworld/metro-mesh.ts',
+  '/src/blackworld/metro-stations.ts',
+  '/src/blackworld/bus-controller.ts',
+  '/src/blackworld/bus-mesh.ts',
+  '/src/blackworld/bus-stops.ts',
+  '/src/blackworld/truck-controller.ts',
+  '/src/blackworld/truck-mesh.ts',
+];
+
 export default defineConfig({
   base: './',
   build: {
-    // UN SEUL point d'entrée : `src/mount.ts`.
-    //
-    // C'est lui que l'hôte mAI importe, par un chemin FIXE
-    // (`/blackline/assets/blackline.js`), et c'est lui que charge
-    // l'application autonome (`index.html`). Les deux appellent le même
-    // `mountBlackline` — seul le conteneur et la racine diffèrent.
-    //
-    // UN point d'entrée, et non deux : Rollup fusionnerait de toute façon
-    // les points d'entrée qui partagent leur code, et le chunk fusionné
-    // n'exposerait qu'un seul jeu d'exports — celui que l'hôte cherche.
     target: 'es2022',
     sourcemap: false,
-    // Plus de budget de taille : le moteur (Rapier, rendu avancé) est chargé
-    // à la demande, seul l'écran d'accueil doit rester léger (cf. check-bundle).
-    chunkSizeWarningLimit: 8192,
-    // Les NOMS de fonction et de classe sont conservés : ils apparaissent
-    // dans les traces d'erreur et dans le débogueur, où un nom minifié est
-    // illisible. Le contrat d'intégration, lui, passe par un OBJET (voir
-    // `src/mount.ts`) : ses PROPRIÉTÉS ne sont jamais renommées.
+    chunkSizeWarningLimit: 650,
     esbuild: { keepNames: true },
-    rollupOptions: {
-      // DEUX points d'entrée, deux mondes.
-      //
-      // - `index.html` : l'application AUTONOME (Electron, Capacitor, le
-      //   `index.html` du dépôt). Elle charge le jeu et le monte sur le
-      //   document qu'elle possède.
-      //
-      // - `src/mount.ts` : le point d'entrée PUBLIC, importé par l'hôte mAI
-      //   par un chemin fixe (`/blackline/assets/blackline.js`).
-      //
-      // Les deux partagent le même code de montage (`src/entry.ts`) :
-      // l'application autonome et l'hôte ne font QUE la même chose, avec un
-      // conteneur et une racine différents.
+    rolldownOptions: {
+      preserveEntrySignatures: 'allow-extension',
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         mount: resolve(import.meta.dirname, 'src/mount.ts'),
       },
       output: {
-        onlyExplicitManualChunks: true,
-        // Le contrat d'intégration doit SURVIVRE au build.
-        //
-        // Rollup renomme les exports d'un chunk d'entrée, et `strict` expose
-        // le chunk tel quel — SANS les exports du point d'entrée, c'est-à-dire
-        // sans le contrat. `allow-extension` les conserve.
-        //
-        // L'hôte mAI cherche `window.blackline.mount` : sans cela, le jeu ne
-        // se monterait pas — et sans le moindre message, puisque le
-        // chargement du module réussit.
-        preserveEntrySignatures: 'allow-extension',
-        // Le chunk d'ENTRÉE PUBLIC porte un nom FIXE. L'hôte mAI l'insère
-        // sans lire de manifeste : un nom changeant à chaque build
-        // l'obligerait à faire un aller-retour avant de charger le jeu, et le
-        // navigateur ne pourrait pas le mettre en cache.
-        //
-        // L'entrée de l'APPLICATION AUTONOME (`main.js`) garde son HACHAGE :
-        // elle est servie en `immutable` (vercel.json), et un nom stable sur
-        // un contenu changeant serait un cache trompeur — l'ancienne version
-        // serait servie indéfiniment.
-        //
-        // Les AUTRES chunks gardent leur hachage : ils sont chargés à la
-        // demande (moteur, pages arsenal/boutique/guide), et un nom immuable
-        // sur un contenu changeant serait un cache trompeur.
         entryFileNames: (chunk) =>
           chunk.name === 'mount' ? 'assets/blackline.js' : 'assets/[name]-[hash].js',
         chunkFileNames: 'assets/[name]-[hash].js',
         assetFileNames: 'assets/[name]-[hash][extname]',
-        manualChunks(id) {
-          // Modules chargés à la demande : jamais dans un chunk statique.
-          //
-          // `src/ui/weapon-viewer-impl.ts` est la visionneuse 3D de l'arsenal :
-          // elle n'est chargée qu'à l'ouverture de l'arsenal. Capturée par la
-          // règle « tout `src/ui/` va dans `interface` », elle tirait le
-          // moteur dans le chunk d'entrée — et le contrôle du bundle
-          // échouait.
-          if (id.endsWith('/src/ui/weapon-viewer-impl.ts')) return undefined;
-          if (id.endsWith('/src/ui/bw-overlay.ts')) return undefined;
-          if (id.endsWith('/src/ui/bw-phone.ts')) return undefined;
-          if (id.endsWith('/src/ui/bw-phone-app.tsx')) return undefined;
-          if (id.endsWith('/src/ui/phone-icons.ts')) return undefined;
-          if (id.includes('node_modules/three/examples')) return 'three-effects';
-          if (id.includes('node_modules/three')) return 'three-core';
-          if (
-            id.includes('/src/quests/quotidiennes.json') ||
-            id.includes('/src/quests/hebdomadaires.json') ||
-            id.endsWith('/src/quests/quest-catalog.ts')
-          )
-            return 'quests-catalog';
-          if (
-            id.includes('/src/world/') ||
-            id.endsWith('/src/architecture.ts') ||
-            (id.includes('/src/blackworld/') &&
-              !id.endsWith('/src/blackworld/districts.ts') &&
-              !id.endsWith('/src/blackworld/buildings-data.ts') &&
-              !id.endsWith('/src/blackworld/city-layout.ts') &&
-              !id.endsWith('/src/blackworld/city-generator.ts') &&
-              !id.endsWith('/src/blackworld/missions.ts') &&
-              !id.endsWith('/src/blackworld/player-house-layout.ts') &&
-              !id.endsWith('/src/blackworld/player-house-interactions.ts') &&
-              !id.endsWith('/src/blackworld/vehicle-catalog.ts') &&
-              !id.endsWith('/src/blackworld/world-time.ts') &&
-              !id.endsWith('/src/blackworld/blackworld-pass.ts') &&
-              !id.endsWith('/src/blackworld/tram-layout.ts') &&
-              !id.endsWith('/src/blackworld/tram-physics.ts') &&
-              !id.endsWith('/src/blackworld/tram-physics-types.ts') &&
-              !id.endsWith('/src/blackworld/tram-switches.ts') &&
-              !id.endsWith('/src/blackworld/rail-interlocking.ts') &&
-              !id.endsWith('/src/blackworld/vehicle-collision-3d.ts') &&
-              !id.endsWith('/src/blackworld/metro-layout.ts') &&
-              !id.endsWith('/src/blackworld/bus-layout.ts') &&
-              !id.endsWith('/src/blackworld/bus-physics.ts') &&
-              !id.endsWith('/src/blackworld/truck-layout.ts') &&
-              !id.endsWith('/src/blackworld/truck-physics.ts') &&
-              !id.endsWith('/src/blackworld/logistics-contracts.ts'))
-          )
-            return 'world-models';
-          if (
-            id.endsWith('/src/skins.ts') ||
-            id.endsWith('/src/surfaces.ts') ||
-            id.endsWith('/src/viewmodel.ts')
-          )
-            return 'world-models';
-          if (
-            id.includes('/src/render/') ||
-            id.endsWith('/src/world.ts') ||
-            id.endsWith('/src/scenery.ts')
-          )
-            return 'world-models';
-          if (id.endsWith('/src/ui/arsenal.ts')) return 'page-arsenal';
-          if (id.endsWith('/src/ui/pages/shop.ts')) return 'page-shop';
-          if (id.endsWith('/src/ui/pages/quests.ts')) return 'page-quests';
-          if (id.endsWith('/src/ui/pages/classic.ts')) return 'page-classic';
-          if (id.endsWith('/src/ui/pages/guide.ts')) return 'page-guide';
-          if (id.includes('/src/ui/')) return 'interface';
+        codeSplitting: {
+          includeDependenciesRecursively: false,
+          groups: [
+            {
+              name: 'rolldown-runtime',
+              priority: 40,
+              test: (id) => normalizeModuleId(id).includes('rolldown/runtime'),
+            },
+            {
+              name: 'three-effects',
+              priority: 30,
+              test: (id) => normalizeModuleId(id).includes('node_modules/three/examples'),
+            },
+            {
+              name: 'three-core',
+              priority: 25,
+              test: (id) => {
+                const p = normalizeModuleId(id);
+                return p.includes('node_modules/three') && !p.includes('node_modules/three/examples');
+              },
+            },
+            {
+              name: 'quests-catalog',
+              priority: 22,
+              test: (id) => {
+                const p = normalizeModuleId(id);
+                return (
+                  p.includes('/src/quests/quotidiennes.json') ||
+                  p.includes('/src/quests/hebdomadaires.json') ||
+                  p.endsWith('/src/quests/quest-catalog.ts')
+                );
+              },
+            },
+            {
+              name: 'weapon-models',
+              priority: 20,
+              test: (id) => {
+                const p = normalizeModuleId(id);
+                return WEAPON_MODEL_MODULES.some((suffix) => p.endsWith(suffix));
+              },
+            },
+            {
+              name: 'page-arsenal',
+              priority: 19,
+              test: (id) => normalizeModuleId(id).endsWith('/src/ui/arsenal.ts'),
+            },
+            {
+              name: 'page-shop',
+              priority: 19,
+              test: (id) => normalizeModuleId(id).endsWith('/src/ui/pages/shop.ts'),
+            },
+            {
+              name: 'page-quests',
+              priority: 19,
+              test: (id) => normalizeModuleId(id).endsWith('/src/ui/pages/quests.ts'),
+            },
+            {
+              name: 'page-classic',
+              priority: 19,
+              test: (id) => normalizeModuleId(id).endsWith('/src/ui/pages/classic.ts'),
+            },
+            {
+              name: 'page-guide',
+              priority: 19,
+              test: (id) => normalizeModuleId(id).endsWith('/src/ui/pages/guide.ts'),
+            },
+            {
+              name: 'interface',
+              priority: 18,
+              test: (id) => {
+                const p = normalizeModuleId(id);
+                if (LAZY_UI_MODULES.some((suffix) => p.endsWith(suffix))) return false;
+                return (
+                  INTERFACE_CORE_MODULES.some((suffix) => p.endsWith(suffix)) ||
+                  p.includes('/lib/game/') ||
+                  p.includes('/src/ui/')
+                );
+              },
+            },
+            {
+              name: 'world-terrain',
+              priority: 16,
+              test: (id) => {
+                const p = normalizeModuleId(id);
+                return WORLD_TERRAIN_MODULES.some((suffix) => p.endsWith(suffix));
+              },
+            },
+            {
+              name: 'world-models',
+              priority: 15,
+              test: (id) => {
+                const p = normalizeModuleId(id);
+                return (
+                  p.includes('/src/world/') ||
+                  p.includes('/src/render/') ||
+                  WORLD_MODEL_MODULES.some((suffix) => p.endsWith(suffix))
+                );
+              },
+            },
+            {
+              name: 'blackworld-data',
+              priority: 12,
+              test: (id) => {
+                const p = normalizeModuleId(id);
+                return BLACKWORLD_DATA_MODULES.some((suffix) => p.endsWith(suffix));
+              },
+            },
+            {
+              name: 'blackworld-transit',
+              priority: 10,
+              test: (id) => {
+                const p = normalizeModuleId(id);
+                return BLACKWORLD_TRANSIT_MODULES.some((suffix) => p.endsWith(suffix));
+              },
+            },
+            {
+              name: 'blackworld-world',
+              priority: 5,
+              test: (id) => normalizeModuleId(id).includes('/src/blackworld/'),
+            },
+          ],
         },
       },
     },

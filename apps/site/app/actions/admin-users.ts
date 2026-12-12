@@ -1,8 +1,8 @@
 "use server";
 
 import { neon } from "@neondatabase/serverless";
+import bcrypt from "bcryptjs";
 import { sendHtmlEmail } from "@/lib/email";
-import crypto from "crypto";
 import { getSessionIdentity } from "@/lib/session-auth";
 import { isAdminUser } from "@/app/actions/support-utils";
 
@@ -186,20 +186,21 @@ function buildAccountSecurityAlertEmailHtml(params: {
   `;
 }
 
+/**
+ * Hachage bcrypt (coût 10). Aucun repli PBKDF2 : l'ancien `$pbkdf2$…` n'était
+ * vérifiable par aucun flux de connexion, verrouillant les comptes réinitialisés.
+ *
+ * Audit des comptes éventuellement touchés :
+ *   SELECT id::text, email FROM users WHERE password_hash LIKE '$pbkdf2$%';
+ */
 async function hashPassword(plainText: string): Promise<string> {
-  if (typeof (globalThis as any).Bun!== 'undefined' && (globalThis as any).Bun.password?.hash) {
-    return await (globalThis as any).Bun.password.hash(plainText, { algorithm: 'bcrypt', cost: 10 });
+  const hash = await bcrypt.hash(plainText, 10);
+  if (!(typeof hash === "string" && hash.startsWith("$2"))) {
+    throw new Error(
+      "Hachage bcrypt invalide : modification du mot de passe annulée."
+    );
   }
-  try {
-    // Indirection volontaire: dépendance optionnelle, non embarquée par le bundler
-    const importOptional = Function('s', 'return import(s)') as (s: string) => Promise<any>;
-    const bcryptjs = await importOptional('bcryptjs');
-    return await bcryptjs.default.hash(plainText, 10);
-  } catch {
-    const salt = crypto.randomBytes(16).toString('hex');
-    const hash = crypto.pbkdf2Sync(plainText, salt, 1000, 64, 'sha512').toString('hex');
-    return `$pbkdf2$${salt}$${hash}`;
-  }
+  return hash;
 }
 
 export async function updateUserByAdmin(params: UpdateUserAdminParams): Promise<UpdateUserAdminResult> {
@@ -314,7 +315,16 @@ export async function updateUserByAdmin(params: UpdateUserAdminParams): Promise<
     if (params.password.length < 6) {
       return { success: false, changes: [], error: "Le mot de passe doit comporter au moins 6 caractères." };
     }
-    targetHash = await hashPassword(params.password);
+    try {
+      targetHash = await hashPassword(params.password);
+    } catch (err) {
+      console.error("[admin-users] hachage bcrypt impossible:", err);
+      return {
+        success: false,
+        changes: [],
+        error: "Impossible de définir ce mot de passe. Réessayez.",
+      };
+    }
     changes.push({
       label: "Mot de passe",
       oldValue: "••••••••",

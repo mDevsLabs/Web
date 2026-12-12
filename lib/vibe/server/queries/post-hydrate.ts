@@ -57,7 +57,10 @@ export async function fetchPostMedia(posts: any[]): Promise<void> {
   }
 }
 
-export async function attachQuotedPosts(posts: any[]): Promise<void> {
+export async function attachQuotedPosts(
+  posts: any[],
+  viewerId: number | null = null
+): Promise<void> {
   const sql = vibeSql();
   if (!sql || !posts?.length) {
     return;
@@ -70,19 +73,54 @@ export async function attachQuotedPosts(posts: any[]): Promise<void> {
     return;
   }
   try {
-    const rows = await sql`
-      SELECT q.id, q.author_id, q.content, q.format, q.likes_count, q.replies_count, q.published_at, q.created_via, q.ai_generated,
-             u.username, pr.display_name, pr.avatar_url,
-             (COALESCE(u.is_verified, FALSE) OR LOWER(COALESCE(u.tier, '')) IN ('plus', 'pro', 'max')) as is_verified
-      FROM posts q
-      JOIN users u ON u.id = q.author_id
-      LEFT JOIN profiles pr ON pr.user_id = u.id
-      WHERE q.id = ANY(${quoteIds}::uuid[])
-    `;
-    const mediaRows = await sql`
-      SELECT post_id, url, media_type, alt_text FROM media_assets
-      WHERE post_id = ANY(${quoteIds}::uuid[])
-    `;
+    const rows =
+      viewerId === null
+        ? await sql`
+            SELECT p.id, p.author_id, p.content, p.format, p.likes_count, p.replies_count, p.published_at, p.created_via, p.ai_generated,
+                   u.username, pr.display_name, pr.avatar_url,
+                   (COALESCE(u.is_verified, FALSE) OR LOWER(COALESCE(u.tier, '')) IN ('plus', 'pro', 'max')) as is_verified
+            FROM posts p
+            JOIN users u ON u.id = p.author_id
+            LEFT JOIN profiles pr ON pr.user_id = u.id
+            WHERE p.id = ANY(${quoteIds}::uuid[])
+              AND COALESCE(p.status, 'published') = 'published'
+              AND (p.scheduled_at IS NULL OR p.scheduled_at <= NOW())
+              AND p.visibility = 'public'
+          `
+        : await sql`
+            SELECT p.id, p.author_id, p.content, p.format, p.likes_count, p.replies_count, p.published_at, p.created_via, p.ai_generated,
+                   u.username, pr.display_name, pr.avatar_url,
+                   (COALESCE(u.is_verified, FALSE) OR LOWER(COALESCE(u.tier, '')) IN ('plus', 'pro', 'max')) as is_verified
+            FROM posts p
+            JOIN users u ON u.id = p.author_id
+            LEFT JOIN profiles pr ON pr.user_id = u.id
+            WHERE p.id = ANY(${quoteIds}::uuid[])
+              AND COALESCE(p.status, 'published') = 'published'
+              AND (p.scheduled_at IS NULL OR p.scheduled_at <= NOW())
+              AND (
+                p.author_id = ${viewerId}
+                OR (
+                  NOT EXISTS (
+                    SELECT 1 FROM blocked_users b
+                    WHERE (b.user_id = ${viewerId} AND b.blocked_user_id = p.author_id)
+                       OR (b.user_id = p.author_id AND b.blocked_user_id = ${viewerId})
+                  )
+                  AND (
+                    p.visibility = 'public'
+                    OR (p.visibility = 'followers' AND EXISTS (SELECT 1 FROM follows f WHERE f.follower_id = ${viewerId} AND f.following_id = p.author_id))
+                    OR (p.visibility = 'circle' AND EXISTS (SELECT 1 FROM circle_members cm WHERE cm.user_id = p.author_id AND cm.member_user_id = ${viewerId}))
+                  )
+                )
+              )
+          `;
+    const visibleIds = rows.map((r: any) => String(r.id));
+    const mediaRows =
+      visibleIds.length > 0
+        ? await sql`
+            SELECT post_id, url, media_type, alt_text FROM media_assets
+            WHERE post_id = ANY(${visibleIds}::uuid[])
+          `
+        : [];
     const mediaByPost: Record<string, any[]> = {};
     for (const m of mediaRows) {
       (mediaByPost[String(m.post_id)] ||= []).push({

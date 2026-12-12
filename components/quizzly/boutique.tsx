@@ -126,12 +126,6 @@ export function BoutiqueQuizzly() {
     }
   }
 
-  function offrir(article: ShopItem) {
-    toast.info(
-      `Fonctionnalité d'envoi de cadeau : ${article.label} bientôt disponible pour vos amis !`
-    );
-  }
-
   if (isLoading) {
     return (
       <div className="flex h-64 items-center justify-center p-8 text-sm text-slate-500">
@@ -368,15 +362,26 @@ export function BoutiqueQuizzly() {
                 </Button>
 
                 {article.kind !== "daily" && (
-                  <Button
-                    className="min-h-11 touch-manipulation rounded-full border border-blue-200 bg-blue-50/60 px-4 text-xs font-medium text-blue-700 hover:bg-blue-100 sm:min-h-9 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-900/60"
-                    onClick={() => offrir(article)}
-                    size="sm"
-                    type="button"
-                    variant="outline"
-                  >
-                    Offrir
-                  </Button>
+                  <div className="flex flex-col items-end gap-0.5">
+                    <Button
+                      aria-describedby={`gift-unavailable-${article.id}`}
+                      aria-label={`Offrir ${article.label} — envoi de cadeaux entre amis indisponible`}
+                      className="min-h-11 cursor-not-allowed touch-manipulation rounded-full border border-slate-200 bg-slate-100/80 px-4 text-xs font-medium text-slate-500 sm:min-h-9 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400"
+                      disabled
+                      size="sm"
+                      title="L'envoi de cadeaux entre amis est temporairement désactivé."
+                      type="button"
+                      variant="outline"
+                    >
+                      Offrir
+                    </Button>
+                    <span
+                      className="text-[10px] text-slate-500 dark:text-slate-400"
+                      id={`gift-unavailable-${article.id}`}
+                    >
+                      Cadeaux désactivés
+                    </span>
+                  </div>
                 )}
               </div>
             </motion.div>

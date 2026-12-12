@@ -19,9 +19,10 @@ const attachToProjectInputSchema = z.object({
 export const attachToProjectTool = defineTool({
   ...requireAgentToolMetadata("attach_to_project"),
   execute: async (input, context) => {
-    const document_ = await getDocumentById({ id: input.documentId }).catch(
-      () => null
-    );
+    const document_ = await getDocumentById({
+      id: input.documentId,
+      userId: context.userId,
+    }).catch(() => null);
     if (!document_ || document_.userId !== context.userId) {
       return toolFailure(
         "document_unavailable",

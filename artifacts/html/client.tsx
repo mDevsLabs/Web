@@ -52,7 +52,7 @@ export const htmlArtifact = new Artifact<"html">({
       onClick: ({ handleVersionChange }) => handleVersionChange("next"),
     },
   ],
-  content(props) {
+  content: function HtmlArtifactContent(props) {
     const {
       content,
       mode,

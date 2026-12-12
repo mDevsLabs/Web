@@ -7,5 +7,6 @@ export interface PopoverProps {
     onOpenChange?: (open: boolean) => void;
     side?: 'top' | 'right' | 'bottom' | 'left';
     container?: HTMLElement | null;
+    className?: string;
 }
-export declare function Popover({ trigger, children, label, side, container, ...props }: PopoverProps): import("react").JSX.Element;
+export declare function Popover({ trigger, children, label, side, container, className, ...props }: PopoverProps): import("react").JSX.Element;

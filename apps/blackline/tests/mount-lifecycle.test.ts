@@ -4,6 +4,9 @@ import { readFileSync } from 'node:fs';
 import { portraitViewport } from '../src/landscape.ts';
 
 const entry = readFileSync(new URL('../src/entry.ts', import.meta.url), 'utf8');
+const gameSrc = readFileSync(new URL('../src/game.ts', import.meta.url), 'utf8');
+const uiSrc = readFileSync(new URL('../src/ui.ts', import.meta.url), 'utf8');
+const cityGenSrc = readFileSync(new URL('../src/blackworld/city-generator.ts', import.meta.url), 'utf8');
 const landscape = readFileSync(
   new URL('../src/landscape.ts', import.meta.url),
   'utf8'
@@ -32,4 +35,24 @@ test('le viewport portrait est reconnu uniquement en mode tactile', () => {
   assert.equal(portraitViewport(true, 844, 390), false);
   assert.equal(portraitViewport(false, 390, 844), false);
   assert.equal(portraitViewport(true, Number.NaN, 844), false);
+});
+
+test('politique hybride maîtrisée (Option A) : caches GPU purgés au démontage, topologie ville CPU conservée et TouchControls nettoyés', () => {
+  for (const disposer of [
+    'disposePrimitiveCaches()',
+    'disposeSurfaceCaches()',
+    'disposeSkinCaches()',
+    'clearEnvironmentTextureCaches()',
+    'clearNoiseTextureCaches()',
+    'disposeSimplifiedMaterials()',
+  ]) {
+    assert.ok(gameSrc.includes(disposer), `Game.dispose() doit appeler ${disposer}`);
+  }
+  assert.ok(
+    gameSrc.indexOf('disposePrimitiveCaches()') < gameSrc.indexOf('forceContextLoss'),
+    'les caches GPU doivent être purgés avant forceContextLoss()'
+  );
+  assert.ok(cityGenSrc.includes('let cachedCity'), 'la topologie pure CPU Blackowl reste réutilisée entre montages');
+  assert.ok(!cityGenSrc.includes('clearCityCache'), 'pas de purge CPU inutile de la ville entre montages');
+  assert.ok(uiSrc.includes('this.touchControls?.dispose()'), 'UI.dispose() doit retirer les écouteurs window TouchControls');
 });

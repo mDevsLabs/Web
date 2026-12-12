@@ -501,8 +501,10 @@ export async function persistStreamEnd(
         const existingMsg = ctx.uiMessages.find((m) => m.id === finishedMsg.id);
         if (existingMsg) {
           await updateMessage({
+            chatId: ctx.id,
             id: finishedMsg.id,
             parts: finishedMsg.parts,
+            userId: ctx.userId,
           });
           return;
         }

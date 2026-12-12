@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -26,13 +25,9 @@ module.exports = __toCommonJS(select_exports);
 var import_jsx_runtime = require("react/jsx-runtime");
 var import_react = require("react");
 var import_utils = require("../internal/utils.cjs");
-const Select = (0, import_react.forwardRef)(function Select2({ options, placeholder, className, ...props }, ref) {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", { ...props, ref, className: (0, import_utils.cx)("md-input md-select", className), children: [
+const Select = (0, import_react.forwardRef)(function Select2({ options, placeholder, invalid, className, ...props }, ref) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", { ...props, ref, "aria-invalid": props["aria-invalid"] ?? (invalid || void 0), className: (0, import_utils.cx)("md-input md-select", className), children: [
     placeholder && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", { value: "", children: placeholder }),
     options.map((o) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", { value: o.value, disabled: o.disabled, children: o.label }, o.value))
   ] });
-});
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  Select
 });

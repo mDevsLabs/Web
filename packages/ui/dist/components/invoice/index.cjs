@@ -27,17 +27,3 @@ __reExport(invoice_exports, require("./invoice-timeline.cjs"), module.exports);
 __reExport(invoice_exports, require("./invoice-stats.cjs"), module.exports);
 __reExport(invoice_exports, require("./invoice-empty-state.cjs"), module.exports);
 __reExport(invoice_exports, require("./invoice-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./invoice-overview.cjs"),
-  ...require("./invoice-card.cjs"),
-  ...require("./invoice-list.cjs"),
-  ...require("./invoice-table.cjs"),
-  ...require("./invoice-form.cjs"),
-  ...require("./invoice-filters.cjs"),
-  ...require("./invoice-timeline.cjs"),
-  ...require("./invoice-stats.cjs"),
-  ...require("./invoice-empty-state.cjs"),
-  ...require("./invoice-settings.cjs")
-});

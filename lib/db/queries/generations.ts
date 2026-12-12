@@ -30,9 +30,8 @@ function resolvePagination(params: { page?: number; limit?: number }) {
   return { limit, offset: (page - 1) * limit };
 }
 
-// La colonne `api_key` ne doit jamais quitter le serveur : les lignes sont
-// sérialisées ici, sans elle, avant d'être renvoyées aux routes.
-function toPublicImage({ apiKey: _apiKey, ...row }: MprojectsImageGenerations) {
+// Les lignes de génération sont sérialisées ici vers le contrat public snake_case.
+function toPublicImage(row: MprojectsImageGenerations) {
   return {
     ...row,
     created_at: row.createdAt?.toISOString(),
@@ -42,10 +41,7 @@ function toPublicImage({ apiKey: _apiKey, ...row }: MprojectsImageGenerations) {
   };
 }
 
-function toPublicSpeech({
-  apiKey: _apiKey,
-  ...row
-}: MprojectsSpeechGenerations) {
+function toPublicSpeech(row: MprojectsSpeechGenerations) {
   return {
     ...row,
     audio_url: row.audioUrl,

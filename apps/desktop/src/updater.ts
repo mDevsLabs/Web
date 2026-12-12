@@ -161,6 +161,13 @@ export function resolveRequestedChannel(
   return "stable";
 }
 
+// Exclure les anciens installateurs Coder et les paquets dédiés mAI Code
+// publiés sur la même release GitHub.
+function isOtherAppInstaller(name: string): boolean {
+  const lower = name.toLowerCase();
+  return lower.includes("coder") || lower.includes("mai-code");
+}
+
 export function selectAssetForCurrentPlatform(
   assets: ReleaseAsset[]
 ): ReleaseAsset | null {
@@ -174,7 +181,7 @@ export function selectAssetForCurrentPlatform(
     const winExe = assets.filter(
       (a) =>
         a.name.endsWith(".exe") &&
-        !a.name.toLowerCase().includes("coder") &&
+        !isOtherAppInstaller(a.name) &&
         !a.name.toLowerCase().includes("debug") &&
         !a.name.toLowerCase().includes("portable") &&
         !a.name.toLowerCase().includes("uninstall")
@@ -191,8 +198,7 @@ export function selectAssetForCurrentPlatform(
   if (platform === "darwin") {
     // macOS : .dmg (ou .zip)
     const dmgs = assets.filter(
-      (a) =>
-        a.name.endsWith(".dmg") && !a.name.toLowerCase().includes("coder")
+      (a) => a.name.endsWith(".dmg") && !isOtherAppInstaller(a.name)
     );
     if (arch === "arm64") {
       const armDmg = dmgs.find((a) => a.name.toLowerCase().includes("arm64"));
@@ -207,7 +213,7 @@ export function selectAssetForCurrentPlatform(
       (a) =>
         a.name.endsWith(".zip") &&
         a.name.toLowerCase().includes("mac") &&
-        !a.name.toLowerCase().includes("coder")
+        !isOtherAppInstaller(a.name)
     );
     return zips[0] ?? null;
   }
@@ -215,21 +221,17 @@ export function selectAssetForCurrentPlatform(
   if (platform === "linux") {
     // Linux : AppImage en priorité, sinon deb ou rpm
     const appImages = assets.filter(
-      (a) =>
-        a.name.endsWith(".AppImage") &&
-        !a.name.toLowerCase().includes("coder")
+      (a) => a.name.endsWith(".AppImage") && !isOtherAppInstaller(a.name)
     );
     if (appImages.length > 0) return appImages[0];
 
     const debs = assets.filter(
-      (a) =>
-        a.name.endsWith(".deb") && !a.name.toLowerCase().includes("coder")
+      (a) => a.name.endsWith(".deb") && !isOtherAppInstaller(a.name)
     );
     if (debs.length > 0) return debs[0];
 
     const rpms = assets.filter(
-      (a) =>
-        a.name.endsWith(".rpm") && !a.name.toLowerCase().includes("coder")
+      (a) => a.name.endsWith(".rpm") && !isOtherAppInstaller(a.name)
     );
     return rpms[0] ?? null;
   }
@@ -569,9 +571,17 @@ export async function downloadAndInstallUpdate(
     return { success: false, error: "Manifeste d'intégrité invalide." };
   }
 
+  // Le fichier partiel et le flux restent sous surveillance jusqu'au bout :
+  // une coupure réseau en cours de transfert ne doit laisser ni descripteur
+  // ouvert ni installateur tronqué dans « Téléchargements ».
+  let targetPath: string | null = null;
+  let fileStream: ReturnType<typeof fs.createWriteStream> | null = null;
+  let reader: ReadableStreamDefaultReader<Uint8Array> | null = null;
+  let keepFile = false;
+
   try {
     const downloadsDir = app.getPath("downloads");
-    const targetPath = path.join(downloadsDir, path.basename(target.fileName));
+    targetPath = path.join(downloadsDir, path.basename(target.fileName));
 
     const response = await fetch(target.url, {
       headers: { "User-Agent": "mAI-Desktop" },
@@ -595,11 +605,46 @@ export async function downloadAndInstallUpdate(
       };
     }
 
-    const fileStream = fs.createWriteStream(targetPath);
+    fileStream = fs.createWriteStream(targetPath);
+    const stream = fileStream;
+    // L'écouteur est posé AVANT le premier octet : une erreur du flux fichier
+    // (disque plein, descripteur invalide) ne devient jamais une exception non
+    // gérée, et `end` n'attend pas un « drain » qui ne viendra jamais.
+    const streamState: { error: Error | null } = { error: null };
+    stream.on("error", (error: Error) => {
+      streamState.error = error;
+    });
+
     const hasher = crypto.createHash("sha256");
     let received = 0;
+    reader = body.getReader();
 
-    const reader = body.getReader();
+    const writeChunk = async (chunk: Buffer) => {
+      if (streamState.error) {
+        throw streamState.error;
+      }
+      // `write` renvoie false quand le tampon est plein : attendre « drain »
+      // évite de gonfler la mémoire du processus principal sur un gros
+      // installateur.
+      if (!stream.write(chunk)) {
+        await new Promise<void>((resolve, reject) => {
+          const detach = () => {
+            stream.off("drain", onDrain);
+            stream.off("error", onError);
+          };
+          const onDrain = () => {
+            detach();
+            resolve();
+          };
+          const onError = (error: Error) => {
+            detach();
+            reject(error);
+          };
+          stream.on("drain", onDrain);
+          stream.on("error", onError);
+        });
+      }
+    };
 
     while (true) {
       const { done, value } = await reader.read();
@@ -609,7 +654,7 @@ export async function downloadAndInstallUpdate(
         const chunk = Buffer.from(value);
         received += chunk.length;
         hasher.update(chunk);
-        fileStream.write(chunk);
+        await writeChunk(chunk);
         const percent =
           contentLength > 0
             ? Math.min(100, Math.round((received / contentLength) * 100))
@@ -618,19 +663,35 @@ export async function downloadAndInstallUpdate(
       }
     }
 
+    if (streamState.error) {
+      throw streamState.error;
+    }
+
+    // Attendre « close » (et non « finish ») : le descripteur est alors
+    // libéré, ce qui permet de vérifier puis d'ouvrir le fichier sans
+    // partage conflictuel sous Windows.
     await new Promise<void>((resolve, reject) => {
-      fileStream.end(() => resolve());
-      fileStream.on("error", reject);
+      const onClose = () => {
+        stream.off("error", onError);
+        resolve();
+      };
+      const onError = (error: Error) => {
+        stream.off("close", onClose);
+        reject(error);
+      };
+      stream.once("close", onClose);
+      stream.once("error", onError);
+      stream.end();
     });
 
     // Contrôle d'intégrité AVANT toute ouverture : taille et SHA-256 doivent
-    // correspondre au manifeste de la release. Le fichier écarté est supprimé.
+    // correspondre au manifeste de la release. Un fichier écarté est supprimé
+    // par le `finally`.
     const digest = hasher.digest("hex");
     if (
       received !== target.size ||
       digest.toLowerCase() !== target.sha256.toLowerCase()
     ) {
-      fs.rmSync(targetPath, { force: true });
       return {
         success: false,
         error:
@@ -645,6 +706,7 @@ export async function downloadAndInstallUpdate(
       } catch {}
     }
 
+    keepFile = true;
     managedInstallerPath = targetPath;
 
     // Le retour de shell.openPath n'est JAMAIS ignoré : une erreur d'ouverture
@@ -659,9 +721,34 @@ export async function downloadAndInstallUpdate(
 
     return { success: true, filePath: targetPath };
   } catch (err) {
+    // Couper la lecture réseau : sans cela la réponse continue d'être
+    // consommée alors que plus personne ne l'écrit sur disque.
+    try {
+      await reader?.cancel();
+    } catch {
+      /* flux déjà rompu par l'erreur */
+    }
     return {
       success: false,
       error: `Erreur pendant le téléchargement : ${String(err)}`,
     };
+  } finally {
+    // Fermer le descripteur puis effacer tout fichier partiel : aucun
+    // installateur corrompu ne reste dans « Téléchargements ».
+    if (fileStream && !fileStream.closed) {
+      // Attendre « close » avant d'effacer : sur Windows, supprimer un fichier
+      // dont le descripteur est encore ouvert échoue silencieusement.
+      await new Promise<void>((resolve) => {
+        if (fileStream?.closed) {
+          resolve();
+          return;
+        }
+        fileStream?.once("close", () => resolve());
+        fileStream?.destroy();
+      });
+    }
+    if (!keepFile && targetPath) {
+      await fs.promises.rm(targetPath, { force: true }).catch(() => undefined);
+    }
   }
 }

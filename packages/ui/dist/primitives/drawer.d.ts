@@ -10,5 +10,6 @@ export interface DrawerProps {
     side?: 'left' | 'right' | 'bottom';
     closeLabel?: string;
     container?: HTMLElement | null;
+    className?: string;
 }
-export declare function Drawer({ title, description, trigger, children, side, closeLabel, container, ...props }: DrawerProps): import("react").JSX.Element;
+export declare function Drawer({ title, description, trigger, children, side, closeLabel, container, className, ...props }: DrawerProps): import("react").JSX.Element;

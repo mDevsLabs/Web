@@ -7,6 +7,10 @@
 // exécuté tel quel par Next, sans réécriture métier.
 // ---------------------------------------------------------------------------
 import type { Hono } from "hono";
+import {
+  readBodyWithLimit,
+  WEB_SEARCH_BODY_MAX_BYTES,
+} from "@/lib/net/body-limit";
 import { clientIp, rateLimitShared } from "./config";
 import {
   clampWebSearchCount,
@@ -219,6 +223,11 @@ async function fallbackWebSearch(
  *
  * La concurrence est bornée par isolate : un pic d'appels anonymes ne peut pas
  * ouvrir un nombre illimité de requêtes fournisseur simultanées.
+ *
+ * En déploiement MULTI-INSTANCE, cette borne est multipliée par le nombre
+ * d'isolates. La protection réellement partagée reste le budget par IP/compte
+ * (`enforceSearchBudget` → `rateLimitShared`) ; une borne globale stricte
+ * exigerait un sémaphore distribué (Redis), absent ici.
  */
 type WebSearchResult = {
   success: boolean;
@@ -476,7 +485,31 @@ export function registerWebRoutes(app: Hono) {
 
   function bodyTooLarge(c: any): boolean {
     const length = Number(c.req.header("content-length") || 0);
-    return Number.isFinite(length) && length > 16_384;
+    return Number.isFinite(length) && length > WEB_SEARCH_BODY_MAX_BYTES;
+  }
+
+  /**
+   * Lit le corps avec une limite RÉELLE, y compris sans `Content-Length`
+   * (`Transfer-Encoding: chunked`). La lecture est interrompue au-delà de la
+   * borne : un corps surdimensionné n'est jamais bufferisé en entier.
+   */
+  async function readLimitedJsonBody(
+    c: any
+  ): Promise<{ tooLarge: boolean; body: any }> {
+    const limited = await readBodyWithLimit(
+      c.req.raw?.body,
+      WEB_SEARCH_BODY_MAX_BYTES
+    );
+    if (!limited.ok) {
+      return { body: null, tooLarge: true };
+    }
+    try {
+      return { body: JSON.parse(limited.text), tooLarge: false };
+    } catch {
+      // JSON invalide : comportement historique (corps vide), la validation
+      // du champ `query` produira le 400.
+      return { body: {}, tooLarge: false };
+    }
   }
 
   function rateLimitResponse(c: any, retryAfterSec: number) {
@@ -500,7 +533,11 @@ export function registerWebRoutes(app: Hono) {
         return rateLimitResponse(c, budget.retryAfterSec);
       }
 
-      const body = await c.req.json().catch(() => ({}));
+      const parsed = await readLimitedJsonBody(c);
+      if (parsed.tooLarge) {
+        return c.json({ error: "Corps de requête trop volumineux." }, 413);
+      }
+      const body = parsed.body ?? {};
       const query = normalizeWebSearchQuery(body.query || body.q);
       const count = clampWebSearchCount(body.count);
 

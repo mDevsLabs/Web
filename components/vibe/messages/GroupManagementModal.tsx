@@ -133,7 +133,7 @@ export const GroupManagementModal: React.FC<GroupManagementModalProps> = ({
         {groupIsAdmin ? (
           <div className="flex items-center gap-2">
             <input
-              className="flex-1 px-3 py-2 rounded-xl bg-zinc-50 vibe-dark:bg-zinc-900 border border-zinc-200 vibe-dark:border-zinc-800 text-xs outline-none focus:border-zinc-500"
+              className="flex-1 px-3 py-2 rounded-xl bg-zinc-50 vibe-dark:bg-zinc-900 border border-zinc-200 vibe-dark:border-zinc-800 text-xs focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
               maxLength={100}
               onChange={(e) => onChangeGroupNameDraft(e.target.value)}
               placeholder="Nom du groupe"

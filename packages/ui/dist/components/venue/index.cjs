@@ -27,17 +27,3 @@ __reExport(venue_exports, require("./venue-timeline.cjs"), module.exports);
 __reExport(venue_exports, require("./venue-stats.cjs"), module.exports);
 __reExport(venue_exports, require("./venue-empty-state.cjs"), module.exports);
 __reExport(venue_exports, require("./venue-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./venue-overview.cjs"),
-  ...require("./venue-card.cjs"),
-  ...require("./venue-list.cjs"),
-  ...require("./venue-table.cjs"),
-  ...require("./venue-form.cjs"),
-  ...require("./venue-filters.cjs"),
-  ...require("./venue-timeline.cjs"),
-  ...require("./venue-stats.cjs"),
-  ...require("./venue-empty-state.cjs"),
-  ...require("./venue-settings.cjs")
-});

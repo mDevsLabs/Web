@@ -19,6 +19,8 @@ export const DEFAULT_MESSAGES_FR: Record<ApiErrorCode, string> = {
   model_access_denied:
     "Ce modèle n'est pas disponible avec votre forfait actuel.",
   not_found: "La ressource demandée est introuvable.",
+  OAUTH_CONNECTION_REQUIRED:
+    "Ce plugin doit être connecté à son service avant d'être activé.",
   payload_too_large:
     "Le fichier est trop volumineux. La taille maximale autorisée est de 50 Mo.",
   plan_required: "Cette fonctionnalité nécessite un forfait Plus, Pro ou Max.",

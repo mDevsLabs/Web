@@ -27,17 +27,3 @@ __reExport(access_token_exports, require("./access-token-timeline.cjs"), module.
 __reExport(access_token_exports, require("./access-token-stats.cjs"), module.exports);
 __reExport(access_token_exports, require("./access-token-empty-state.cjs"), module.exports);
 __reExport(access_token_exports, require("./access-token-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./access-token-overview.cjs"),
-  ...require("./access-token-card.cjs"),
-  ...require("./access-token-list.cjs"),
-  ...require("./access-token-table.cjs"),
-  ...require("./access-token-form.cjs"),
-  ...require("./access-token-filters.cjs"),
-  ...require("./access-token-timeline.cjs"),
-  ...require("./access-token-stats.cjs"),
-  ...require("./access-token-empty-state.cjs"),
-  ...require("./access-token-settings.cjs")
-});

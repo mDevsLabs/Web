@@ -1,6 +1,7 @@
 import { normalizeCareer } from '../lib/game/career.js';
 import { normalizeCollection,wallet } from '../lib/game/shop-catalog.js';
 import type { Game,GameState,HUDData } from './game.ts';
+import type { PerformanceStats } from './game/perf-telemetry.ts';
 import { visible } from './math.ts';
 import { normalizeProgress } from './progression.ts';
 import { TouchControls } from './touch-controls.ts';
@@ -17,7 +18,7 @@ export { icon } from './ui/icons.ts';
 
 export class UI {
   game:Game|null=null;screen='play';config:MatchConfig;state:GameState='menu';lastResult:MatchResult|null=null;
-  shopFilter='all';guideTab:'blackworld'|'blackline'='blackworld';guideSteps:{blackworld:number;blackline:number}={blackworld:0,blackline:0};engineReady=true;loadProgress=0;killRows:{html:string;time:number}[]=[];toastTimer=0;noticeTimer=0;hudRefs:Record<string,HTMLElement>={};minimap:HTMLCanvasElement|null=null;lastMini=0;fps=0;resolution='';
+  shopFilter='all';guideTab:'blackworld'|'blackline'='blackworld';guideSteps:{blackworld:number;blackline:number}={blackworld:0,blackline:0};engineReady=true;loadProgress=0;killRows:{html:string;time:number}[]=[];toastTimer=0;noticeTimer=0;hudRefs:Record<string,HTMLElement>={};minimap:HTMLCanvasElement|null=null;lastMini=0;fps=0;resolution='';perfStats:PerformanceStats|undefined;
   touchControls:TouchControls|null=null;
   damageTimer=0;bannerTimer=0;bindingCapture:AbortController|null=null;arsenalRotation?:{yaw:number;pitch:number;zoomFactor:number;};
   constructor(readonly app:HTMLElement,readonly settings:Settings,readonly profile:Profile,readonly mobile=false){this.config={mode:'tdm',map:'harbor',difficulty:'regular',bots:7,allies:3,enemies:4,weapon:profile.weapon,duration:300};this.guideSteps={blackworld:Math.max(0,Math.min(3,profile.guideStep??0)),blackline:0};this.menu();}
@@ -53,6 +54,7 @@ export class UI {
     window.clearTimeout(this.bannerTimer);this.bannerTimer=0;
     window.clearTimeout(this.damageTimer);this.damageTimer=0;
     this.bindingCapture?.abort();this.bindingCapture=null;
+    this.touchControls?.dispose();this.touchControls=null;
   }
 }
 function visibleForRadar(a:{x:number;y?:number;z:number},player:{x:number;y?:number;z:number},data:HUDData){return visible({x:player.x,y:(player.y??0)+1.6,z:player.z},{x:a.x,y:(a.y??0)+1.6,z:a.z},data.map.props);}

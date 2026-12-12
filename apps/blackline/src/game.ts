@@ -10,7 +10,7 @@ import { normalizeCollection } from '../lib/game/shop-catalog.js';
 import type { Actor,Noise } from './ai.ts';
 import type { SmokeCloud } from './ai.ts';
 import { BotBrain,createActor } from './ai.ts';
-import { BlackWorldController } from './blackworld/blackworld-controller.ts';
+import type { BlackWorldController } from './blackworld/blackworld-controller.ts';
 import { type BlackWorldDifficulty,difficultyProfile,normalizeBlackWorldDifficulty } from './blackworld/difficulty.ts';
 import { GameAudio } from './audio.ts';
 import { Effects } from './effects.ts';
@@ -25,7 +25,8 @@ import { invalidateFrame, suspendFrame } from './game/frame-control.ts';
 import { FramePacer } from './game/frame-pacer.ts';
 import * as match from './game/match.ts';
 import * as player from './game/player.ts';
-import { warmup } from './game/preparation.ts';
+import { warmup, warmupCritical, warmupDeferred } from './game/preparation.ts';
+import { PerfTelemetry, publishBootMetric, type PerformanceStats } from './game/perf-telemetry.ts';
 import * as render_settings from './game/render-settings.ts';
 import { renderFrame,resetInterpolation } from './game/runtime.ts';
 import { AutoQualityGovernor,hintQuality,isSoftwareRenderer,readDeviceHints,type DeviceHints } from './game/auto-quality.ts';
@@ -38,7 +39,13 @@ import { Navigation } from './navigation.ts';
 import { aimFov } from './optics.ts';
 import type { ProgressBook } from './progression.ts';
 import { awardWeaponXP,normalizeProgress } from './progression.ts';
+import { clearEnvironmentTextureCaches } from './render/environment-surfaces.ts';
+import { disposeSimplifiedMaterials } from './render/material-simplify.ts';
+import { disposePrimitiveCaches } from './render/primitives.ts';
 import { SmokeVolumeSystem } from './render/smoke-volume.ts';
+import { clearNoiseTextureCaches } from './render/textures.ts';
+import { disposeSkinCaches } from './skins.ts';
+import { disposeSurfaceCaches } from './surfaces.ts';
 import { UltraBloomPass } from './render/ultra-bloom.ts';
 import type { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import type { RenderLimits } from './graphics-policy.ts';
@@ -78,7 +85,7 @@ export class Game {
   keys=new Set<string>();mouseDown=false;aimDown=false;locked=false;silentPause=false;dialogueClosedAt=0;time=0;matchTime=0;menuTime=0;
   preparing=true;pacer=new FramePacer();renderDirty=true;frameRequest:number|undefined;
   suspended=false;frameTimer:ReturnType<typeof setTimeout>|undefined;
-  renderLimits:RenderLimits|undefined;deviceHints!:DeviceHints;autoQuality!:AutoQualityGovernor;lastShadowFrame=0;lastFrame=0;fps=60;frames=0;fpsTime=0;hudTime=0;resolution='';baseRatio=1;adaptiveScale=1;slowTime=0;displayHz=60;software=false;slowFallbackCount=0;private refreshRequest:number|undefined;private envTarget:T.WebGLRenderTarget|null=null;
+  renderLimits:RenderLimits|undefined;deviceHints!:DeviceHints;autoQuality!:AutoQualityGovernor;lastShadowFrame=0;lastFrame=0;fps=60;frames=0;fpsTime=0;hudTime=0;resolution='';telemetry=new PerfTelemetry();perfStats:PerformanceStats|undefined;firstPlayableRecorded=false;baseRatio=1;adaptiveScale=1;slowTime=0;displayHz=60;software=false;slowFallbackCount=0;private refreshRequest:number|undefined;private envTarget:T.WebGLRenderTarget|null=null;
   velocityY=0;grounded=true;isSwimming=false;swimStrokeTime=0;eyeHeight=1.63;walkTime=0;stepTime=0;recoil=0;hitTime=0;headshot=false;damageFlash=0;
   aimAmount=0;slideTime=0;slideCooldown=0;slideDir={x:0,z:0};moveVx=0;moveVz=0;landingDip=0;crouchToggled=false;crouchHoldStart:number|null=null;crouchBlockedNoticeAt=-10;wave=1;waveNext=0;streak=0;bestStreak=0;
   intel:[Map<number,{position:{x:number;z:number};time:number}>,Map<number,{position:{x:number;z:number};time:number}>]=[new Map(),new Map()];
@@ -104,15 +111,25 @@ export class Game {
     // qui pèsent lourd sur un rasteriseur CPU.
     this.software=isSoftwareRenderer(this.deviceHints);
     if(this.software){this.adaptiveScale=.5;this.renderer.toneMapping=T.NoToneMapping;}
+    const tPmrem=performance.now();
     if(!this.software){const env=outdoorEnvironment(this.renderer);this.envTarget=env;this.scene.environment=env.texture;this.scene.environmentIntensity=.85;}
+    publishBootMetric('pmremMs',performance.now()-tPmrem);
+    const tWorld=performance.now();
     const world=new World(this.scene,createMap('blackowl'),this.mobile,this.software);this.world=world;this.nav=new Navigation(this.world.map.width,this.world.map.depth,this.world.map.props);this.effects=new Effects(this.scene,this.mobile?140:240);this.smokeVolume=new SmokeVolumeSystem(this.scene,this.mobile);this.camera.far=this.mobile?420:620;this.camera.updateProjectionMatrix();
-    const rt=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType});
-    rt.depthTexture=new T.DepthTexture(1,1);
+    publishBootMetric('worldInitMs',performance.now()-tWorld);
+    const tComposer=performance.now();
+    // WebGL2 MSAA (samples = 4) non activé ici : `SceneDepthPass` exploite `DepthTexture`
+    // pour le flou lointain depth-aware (`ultra-output.ts` + `ApplyFXAA`) sans triple VRAM.
+    const vp=typeof window!=='undefined'?window.visualViewport:undefined;
+    const initW=Math.max(1,Math.round(vp?.width??(typeof innerWidth==='number'?innerWidth:1)));
+    const initH=Math.max(1,Math.round(vp?.height??(typeof innerHeight==='number'?innerHeight:1)));
+    const rt=new T.WebGLRenderTarget(initW,initH,{type:T.HalfFloatType});
+    rt.depthTexture=new T.DepthTexture(initW,initH);
     rt.depthTexture.format=T.DepthFormat;
     rt.depthTexture.type=T.UnsignedIntType;
     this.composer=new EffectComposer(this.renderer,rt);
     if(!this.composer.renderTarget2.depthTexture){
-      const dt2=new T.DepthTexture(1,1);
+      const dt2=new T.DepthTexture(initW,initH);
       dt2.format=T.DepthFormat;
       dt2.type=T.UnsignedIntType;
       this.composer.renderTarget2.depthTexture=dt2;
@@ -126,16 +143,44 @@ export class Game {
       this.film.uniforms.tDepth.value = available ? depth : null;
       this.film.uniforms.hasDepth.value = available ? 1 : 0;
     };
+    publishBootMetric('composerMs',performance.now()-tComposer);
+    const tPlayer=performance.now();
     this.gun=createWeapon(WEAPONS[0],true);this.grenadeHand=createGrenadeHand();this.grenadeHand.visible=false;this.gunScene.environment=this.scene.environment;this.gunScene.add(this.gun);this.gunScene.add(this.grenadeHand);this.gunScene.add(new T.HemisphereLight(0xc4d9de,0x5e6e59,2.8));const keyLight=new T.DirectionalLight(0xffdfad,3.5);keyLight.position.set(-2,3,-2);this.gunScene.add(keyLight);const rimLight=new T.DirectionalLight(0x91c9eb,1.4);rimLight.position.set(3,1,2);this.gunScene.add(rimLight);
     this.player=createActor(0,settings.callsign,0,WEAPONS[0],true);this.bindInput(canvas);this.applySettings(settings);this.world.setObjectivesVisible(false);
-    this.lastFrame=performance.now();this.invalidate();this.sampleDisplayRefresh();
+    publishBootMetric('playerSetupMs',performance.now()-tPlayer);
+    this.lastFrame=performance.now();this.invalidate();this.sampleDisplayRefresh();this.bindRefreshListeners();
+  }
+  private bindRefreshListeners(){
+    if(typeof window==='undefined'||typeof document==='undefined')return;
+    const onVisibility=()=>{if(!document.hidden&&!this.disposed)this.sampleDisplayRefresh();};
+    document.addEventListener('visibilitychange',onVisibility);
+    this.callbacks.push(()=>document.removeEventListener('visibilitychange',onVisibility));
+    let resizeTimer:ReturnType<typeof setTimeout>|undefined;
+    const onResize=()=>{
+      if(resizeTimer!==undefined)clearTimeout(resizeTimer);
+      resizeTimer=setTimeout(()=>{resizeTimer=undefined;if(!this.disposed&&!document.hidden)this.sampleDisplayRefresh();},240);
+    };
+    window.addEventListener('resize',onResize,{passive:true});
+    this.callbacks.push(()=>{window.removeEventListener('resize',onResize);if(resizeTimer!==undefined){clearTimeout(resizeTimer);resizeTimer=undefined;}});
+    let dprQuery:MediaQueryList|null=null;
+    const watchDpr=()=>{
+      if(typeof window.matchMedia!=='function'||this.disposed)return;
+      dprQuery=window.matchMedia(`(resolution: ${window.devicePixelRatio||1}dppx)`);
+      const onDprChange=()=>{
+        dprQuery?.removeEventListener('change',onDprChange);
+        if(!this.disposed){this.sampleDisplayRefresh();watchDpr();}
+      };
+      dprQuery.addEventListener('change',onDprChange);
+    };
+    watchDpr();
+    this.callbacks.push(()=>{if(dprQuery){/* nettoyé via disposed / gc */dprQuery=null;}});
   }
   /**
-   * Mesure la fréquence réelle de l'écran au démarrage : la cible de rendu
-   * est plafonnée à cette valeur, jamais à 140 FPS sur un écran 60 Hz.
+   * Mesure la fréquence réelle de l'écran (démarrage, visibilité, changement d'écran) :
+   * la cible de rendu est plafonnée à cette valeur, jamais à 140 FPS sur un écran 60 Hz.
    */
   private sampleDisplayRefresh(){
-    if(typeof requestAnimationFrame!=='function')return;
+    if(typeof requestAnimationFrame!=='function'||this.refreshRequest!==undefined||this.disposed)return;
     const samples:number[]=[];let previous=0;
     const tick=(now:number)=>{
       if(this.disposed)return;
@@ -156,6 +201,8 @@ export class Game {
     this.refreshRequest=requestAnimationFrame(tick);
   }
   async warmup(...args:Parameters<typeof warmup>){this.preparing=true;try{return await warmup.apply(this,args);}finally{this.preparing=false;this.lastFrame=performance.now();this.invalidate();}}
+  async warmupCritical(...args:Parameters<typeof warmupCritical>){this.preparing=true;try{return await warmupCritical.apply(this,args);}finally{this.preparing=false;this.lastFrame=performance.now();this.invalidate();}}
+  async warmupDeferred(...args:Parameters<typeof warmupDeferred>){return await warmupDeferred.apply(this,args);}
   listen(...args:Parameters<typeof controls.listen>):ReturnType<typeof controls.listen>{return controls.listen.apply(this,args);}
   bindInput(...args:Parameters<typeof controls.bindInput>):ReturnType<typeof controls.bindInput>{return controls.bindInput.apply(this,args);}
   invalidate(){invalidateFrame.call(this);}
@@ -166,12 +213,37 @@ export class Game {
   menuMap(...args:Parameters<typeof match.menuMap>):ReturnType<typeof match.menuMap>{return match.menuMap.apply(this,args);}
   clearActors(...args:Parameters<typeof match.clearActors>):ReturnType<typeof match.clearActors>{return match.clearActors.apply(this,args);}
   start(...args:Parameters<typeof match.start>):ReturnType<typeof match.start>{return match.start.apply(this,args);}
-  startBlackWorld(profile:Profile,saved?:BlackWorldSave){
+  private blackWorldLoadPromise:Promise<void>|null=null;
+  preloadBlackWorld(){
+    void import('./blackworld/city-generator.ts');
+    void import('./blackworld/chunk-streamer.ts');
+    void import('./blackworld/blackworld-controller.ts');
+    void import('./ui/minimap-bw.ts');
+  }
+  async startBlackWorld(profile:Profile,saved?:BlackWorldSave,onProgress?:(label:string,pct:number)=>void):Promise<void>{
+    if(this.blackWorldLoadPromise)return this.blackWorldLoadPromise;
     this.collection=normalizeCollection(profile.collection,profile.xp,profile.bwBonus??0);
     this.progress=normalizeProgress(profile.weaponProgress,this.collection);
     this.career=normalizeCareer(profile.career,this.collection,profile.weapon);
     this.bwDifficulty=normalizeBlackWorldDifficulty(saved?.difficulty??profile.blackworld?.difficulty);
-    this.start({mode:'blackworld',map:'blackowl',difficulty:difficultyProfile(this.bwDifficulty).ai,bots:0,weapon:profile.weapon,duration:0},saved);
+    this.blackWorldLoadPromise=(async()=>{
+      if(this.world.map.id!=='blackowl')this.setMap('blackowl');
+      onProgress?.('Chargement de Blackowl…',.15);
+      const [ow,{BlackWorldController:Controller}]=await Promise.all([
+        this.world.initOpenWorld((label,f)=>onProgress?.(label,f)),
+        import('./blackworld/blackworld-controller.ts'),
+      ]);
+      void ow;
+      if(this.disposed)return;
+      if(this.world.map.props.length>0){
+        this.nav=new Navigation(this.world.map.width,this.world.map.depth,this.world.map.props);
+      }
+      this.start({mode:'blackworld',map:'blackowl',difficulty:difficultyProfile(this.bwDifficulty).ai,bots:0,weapon:profile.weapon,duration:0},saved,Controller);
+      this.applySettings(this.settings);
+    })().finally(()=>{
+      this.blackWorldLoadPromise=null;
+    });
+    return this.blackWorldLoadPromise;
   }
   /** Change la difficulté BlackWorld à chaud (accueil ou menu pause), sans recharger la partie. */
   setBlackWorldDifficulty(value:BlackWorldDifficulty){
@@ -360,6 +432,13 @@ export class Game {
     this.composer?.renderTarget2?.depthTexture?.dispose?.();
     this.composer?.dispose?.();
     this.aoPass?.dispose();this.aoPass=null;
+    // Purge de tous les caches GPU/WebGL avant perte de contexte (0 VRAM hors session).
+    disposePrimitiveCaches();
+    disposeSurfaceCaches();
+    disposeSkinCaches();
+    clearEnvironmentTextureCaches();
+    clearNoiseTextureCaches();
+    disposeSimplifiedMaterials();
     this.renderer?.dispose?.();
     // 5. Le contexte WebGL : c'est lui qui retient le tampon GPU.
     this.renderer?.forceContextLoss?.();

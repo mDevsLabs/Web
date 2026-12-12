@@ -19,15 +19,19 @@ const help = document.getElementById("help") as HTMLButtonElement;
 terminal.open(container);
 const bridge = window.maiTerminal;
 function update(state: CliState) {
-  status.textContent = state.error || (state.installing ? "Installation du CLI en cours…"
-    : state.running ? "mAI CLI · terminal local"
-    : state.maiInstalled && state.nodeInstalled ? "CLI détecté"
-    : state.nodeInstalled && state.npmInstalled ? "CLI absent. Installez-le pour démarrer."
-    : "Node.js et npm sont nécessaires. Installez-les puis relancez la détection.");
-  install.hidden = state.running || state.maiInstalled || !state.nodeInstalled || !state.npmInstalled;
-  install.disabled = state.installing;
+  status.textContent =
+    state.error ||
+    (state.running
+      ? state.bundledCli
+        ? "mAI CLI · binaire embarqué"
+        : "mAI CLI · terminal local"
+      : state.maiInstalled
+        ? "mAI CLI détecté"
+        : "Binaire mAI CLI introuvable dans cette installation.");
+  install.hidden = true;
+  install.disabled = true;
   retry.hidden = state.running || state.installing;
-  help.hidden = state.nodeInstalled && state.npmInstalled;
+  help.hidden = state.running || state.maiInstalled;
   if (state.running) { terminal.focus(); }
 }
 const disposeData = bridge.onData((data) => terminal.write(data));
@@ -40,13 +44,6 @@ async function start() {
   try { update(await bridge.start()); fit.fit(); bridge.resize(terminal.cols, terminal.rows); }
   catch { status.textContent = "Impossible de démarrer le terminal. Fermez cette fenêtre puis réessayez."; }
 }
-install.addEventListener("click", () => {
-  install.disabled = true;
-  void bridge.install().then(update).catch(() => {
-    status.textContent = "Impossible de lancer l'installation.";
-    install.disabled = false;
-  });
-});
 retry.addEventListener("click", () => { void start(); });
 help.addEventListener("click", () => { void bridge.openHelp(); });
 window.addEventListener("beforeunload", () => {

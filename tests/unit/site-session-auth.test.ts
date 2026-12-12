@@ -31,8 +31,14 @@ describe("Authentification Site — resolveSessionIdentity et authenticateSessio
   });
 
   async function makeToken(sub: string, tier = "Pro"): Promise<string> {
-    return new SignJWT({ sub, tier })
-      .setProtectedHeader({ alg: "HS256" })
+    // Claims de session EXIGÉS par le vérificateur : sans `iss`/`aud`/`typ`,
+    // un jeton d'un autre usage (SSE signé avec le même secret) passait pour
+    // une session.
+    return new SignJWT({ jti: `jti-${sub}`, sub, tier, typ: "JWT", ver: 0 })
+      .setProtectedHeader({ alg: "HS256", typ: "JWT" })
+      .setIssuer("mai")
+      .setAudience(["mai-web", "apps/site"])
+      .setIssuedAt()
       .setExpirationTime(Math.floor(Date.now() / 1000) + 3600)
       .sign(secretBytes);
   }

@@ -17,7 +17,7 @@ export type ConfigModelOption = {
 };
 
 export function useConfigCatalog() {
-  const { token, isAuthenticated, loading: authLoading } = useAuth();
+  const { isAuthenticated, loading: authLoading } = useAuth();
   const [selectedModel, setSelectedModel] = useState(DEFAULT_CLOUD_MODEL);
   const [hostTarget, setHostTarget] = useState<ConfigHostTarget>("cloud");
   const [userKeys, setUserKeys] = useState<ApiKeyMetadata[]>([]);
@@ -31,7 +31,7 @@ export function useConfigCatalog() {
 
   useEffect(() => {
     if (authLoading) return;
-    if (!isAuthenticated || !token) {
+    if (!isAuthenticated) {
       setUserKeys([]);
       setSelectedKeyRef("");
       return;
@@ -43,8 +43,7 @@ export function useConfigCatalog() {
       setKeysError(null);
       try {
         const res = await fetch("/api/dev-keys", {
-          credentials: "include",
-          headers: { Authorization: `Bearer ${token}` },
+          credentials: "same-origin",
           cache: "no-store",
         });
         const data = await res.json();
@@ -71,7 +70,7 @@ export function useConfigCatalog() {
     return () => {
       cancelled = true;
     };
-  }, [authLoading, isAuthenticated, token]);
+  }, [authLoading, isAuthenticated]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -82,9 +81,9 @@ export function useConfigCatalog() {
       try {
         const headers: Record<string, string> = {};
         if (selectedKeyRef) {
-          if (!token) throw new Error("Session expirée. Reconnectez-vous pour utiliser une clé.");
+          // La session httpOnly authentifie l'appel ; seule la référence
+          // publique de la clé est transmise.
           headers["x-mai-key-ref"] = selectedKeyRef;
-          headers.Authorization = `Bearer ${token}`;
         }
         const res = await fetch("/api/v1/models", {
           headers,
@@ -126,7 +125,7 @@ export function useConfigCatalog() {
     return () => {
       cancelled = true;
     };
-  }, [authLoading, isAuthenticated, modelsRetry, selectedKeyRef, token]);
+  }, [authLoading, isAuthenticated, modelsRetry, selectedKeyRef]);
 
   useEffect(() => {
     const isLocalModel = Boolean(maiModelsList.find((model) => model.ollamaTag === selectedModel)?.ollamaTag);
@@ -166,7 +165,6 @@ export function useConfigCatalog() {
     setModelsRetry,
     setSelectedKeyRef,
     setSelectedModel,
-    token,
     userKeys,
   };
 }

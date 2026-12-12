@@ -22,7 +22,7 @@ __export(chrome_exports, {
   ChromeIcon: () => ChromeIcon
 });
 module.exports = __toCommonJS(chrome_exports);
-var import_create_icon = require("../../create-icon.js");
+var import_create_icon = require("../../create-icon.cjs");
 const ChromeIcon = /* @__PURE__ */ (0, import_create_icon.createIcon)("ChromeIcon", [
   ["circle", { cx: "12", cy: "12", r: "10" }],
   ["circle", { cx: "12", cy: "12", r: "4" }],
@@ -30,7 +30,3 @@ const ChromeIcon = /* @__PURE__ */ (0, import_create_icon.createIcon)("ChromeIco
   ["line", { x1: "3.95", x2: "8.54", y1: "6.06", y2: "14" }],
   ["line", { x1: "10.88", x2: "15.46", y1: "21.94", y2: "14" }]
 ]);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ChromeIcon
-});

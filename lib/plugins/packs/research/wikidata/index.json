@@ -21,19 +21,19 @@
       "id": "searchWikidataEntities",
       "label": "Rechercher une entité",
       "description": "Recherche des entités publiques de Wikidata.",
-      "systemHint": "searchWikidataEntities (recherche une entité Wikidata par son nom ou son libellé)"
+      "systemHint": "searchWikidataEntities (trouve un Q-id à partir d'un nom ; Wikidata est une base de connaissances, pas une source d'actualité. Citer le Q-id et vérifier les références de l'entité avant d'affirmer un fait)"
     },
     {
       "id": "getWikidataEntity",
       "label": "Lire une entité",
       "description": "Libellés, alias, propriétés et liens d’une entité Wikidata, identifiants traduits.",
-      "systemHint": "getWikidataEntity (lit une entité Wikidata à partir de son identifiant Q ou P, avec le libellé de chaque propriété et de chaque entité liée)"
+      "systemHint": "getWikidataEntity (lit une entité par Q-id ou P-id déjà connu, avec libellés et liens ; les déclarations peuvent être incomplètes ou sans source. Citer le Q-id et ne pas présenter Wikidata comme une preuve primaire)"
     },
     {
       "id": "getWikidataEntities",
       "label": "Comparer des entités",
       "description": "Lit jusqu’à dix entités Wikidata en une requête pour les comparer.",
-      "systemHint": "getWikidataEntities (lit plusieurs entités Wikidata Q d'un coup pour les comparer, avec le nombre de propriétés et de sitelinks)"
+      "systemHint": "getWikidataEntities (compare plusieurs Q-id en un appel ; utile pour un tableau, pas pour une recherche par mots-clés. Citer chaque Q-id)"
     }
   ]
 }

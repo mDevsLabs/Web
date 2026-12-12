@@ -27,17 +27,3 @@ __reExport(sleep_session_exports, require("./sleep-session-timeline.cjs"), modul
 __reExport(sleep_session_exports, require("./sleep-session-stats.cjs"), module.exports);
 __reExport(sleep_session_exports, require("./sleep-session-empty-state.cjs"), module.exports);
 __reExport(sleep_session_exports, require("./sleep-session-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./sleep-session-overview.cjs"),
-  ...require("./sleep-session-card.cjs"),
-  ...require("./sleep-session-list.cjs"),
-  ...require("./sleep-session-table.cjs"),
-  ...require("./sleep-session-form.cjs"),
-  ...require("./sleep-session-filters.cjs"),
-  ...require("./sleep-session-timeline.cjs"),
-  ...require("./sleep-session-stats.cjs"),
-  ...require("./sleep-session-empty-state.cjs"),
-  ...require("./sleep-session-settings.cjs")
-});

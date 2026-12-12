@@ -41,6 +41,7 @@ export function IntroVideoSection({
           allowFullScreen
           className="w-full h-full"
           referrerPolicy="strict-origin-when-cross-origin"
+          sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
           src={`https://www.youtube.com/embed/${videoId}`}
           title={videoTitle}
         />
@@ -50,7 +51,7 @@ export function IntroVideoSection({
         <a
           className="text-blue-600 hover:text-blue-800 underline font-medium transition-colors"
           href={`https://www.youtube.com/watch?v=${videoId}`}
-          rel="noreferrer"
+          rel="noopener noreferrer"
           target="_blank"
         >
           Regarder sur YouTube

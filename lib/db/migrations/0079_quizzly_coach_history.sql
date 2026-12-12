@@ -38,7 +38,9 @@ CREATE TABLE IF NOT EXISTS "QuizzlyCoachMessage" (
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyCoachMessage_conversation_fkey'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyCoachMessage_conversation_fkey'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyCoachMessage'))
   ) THEN
     ALTER TABLE "QuizzlyCoachMessage"
       ADD CONSTRAINT "QuizzlyCoachMessage_conversation_fkey"
@@ -52,7 +54,9 @@ END $$;
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyCoachConversation_intent_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyCoachConversation_intent_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyCoachConversation'))
   ) THEN
     ALTER TABLE "QuizzlyCoachConversation"
       ADD CONSTRAINT "QuizzlyCoachConversation_intent_check"
@@ -64,7 +68,9 @@ END $$;
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyCoachConversation_title_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyCoachConversation_title_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyCoachConversation'))
   ) THEN
     ALTER TABLE "QuizzlyCoachConversation"
       ADD CONSTRAINT "QuizzlyCoachConversation_title_check"
@@ -76,7 +82,9 @@ END $$;
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyCoachMessage_role_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyCoachMessage_role_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyCoachMessage'))
   ) THEN
     ALTER TABLE "QuizzlyCoachMessage"
       ADD CONSTRAINT "QuizzlyCoachMessage_role_check"
@@ -88,7 +96,9 @@ END $$;
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'QuizzlyCoachMessage_text_check'
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'QuizzlyCoachMessage_text_check'
+      AND conrelid = to_regclass(format('%I.%I', current_schema(), 'QuizzlyCoachMessage'))
   ) THEN
     ALTER TABLE "QuizzlyCoachMessage"
       ADD CONSTRAINT "QuizzlyCoachMessage_text_check"

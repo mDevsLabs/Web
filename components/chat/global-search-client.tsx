@@ -449,15 +449,21 @@ export function GlobalSearchClient() {
         <div className="border-b border-border/50 pb-6">
           <div className="flex items-center gap-3">
             <PageBackButton />
-            <h1 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              Rechercher
-            </h1>
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+                Rechercher dans mon compte
+              </h1>
+              <p className="text-xs text-muted-foreground">
+                Discussions, messages, projets, fichiers, skills, bots et outils
+                de votre espace mAI
+              </p>
+            </div>
           </div>
 
           <div className="relative mt-5">
             <SearchIcon className="pointer-events-none absolute top-1/2 left-3 z-10 size-4 -translate-y-1/2 text-muted-foreground" />
             <input
-              aria-label="Rechercher"
+              aria-label="Rechercher dans mon compte"
               className="field-input h-11 pl-9"
               onChange={(event) => setRawQuery(event.target.value)}
               placeholder="Un mot-clé, un modèle, une skill, un souvenir…"

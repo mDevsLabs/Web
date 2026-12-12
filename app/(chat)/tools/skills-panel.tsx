@@ -391,7 +391,7 @@ export default function SkillsPanel({
                   ))}
                   {details.mcpServerNames.map((name) => (
                     <span
-                      className="inline-flex items-center rounded-md bg-violet-500/10 px-1.5 py-0.5 text-[10.5px] font-medium text-violet-600 dark:text-violet-400"
+                      className="inline-flex items-center rounded-md bg-info/10 px-1.5 py-0.5 text-[10.5px] font-medium text-info"
                       key={name}
                     >
                       MCP : {name}

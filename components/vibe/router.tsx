@@ -44,12 +44,18 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from "react";
 
 import {
+  isSafeVibeInternalPath,
   stripVibeBasePath,
   toVibePath,
   VIBE_BASE_PATH,
 } from "@/lib/vibe/routes";
 
-export { stripVibeBasePath, toVibePath, VIBE_BASE_PATH };
+export {
+  isSafeVibeInternalPath,
+  stripVibeBasePath,
+  toVibePath,
+  VIBE_BASE_PATH,
+};
 
 /**
  * Base publique de l'hôte (mode démo sous `/demo`), posée par `env` dans
@@ -147,6 +153,12 @@ export function useNavigate() {
       return;
     }
     const url = toVibePath(to);
+    // Seuls les chemins internes sont navigables. `toVibePath` laisse passer
+    // tels quels les protocoles et `//hôte` : router.push("//evil.com")
+    // sortirait du site. Une URL externe se rend par un `<a>`, jamais ici.
+    if (!isSafeVibeInternalPath(url)) {
+      return;
+    }
     if (options?.replace) {
       router.replace(url);
     } else {

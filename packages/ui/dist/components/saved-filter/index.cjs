@@ -27,17 +27,3 @@ __reExport(saved_filter_exports, require("./saved-filter-timeline.cjs"), module.
 __reExport(saved_filter_exports, require("./saved-filter-stats.cjs"), module.exports);
 __reExport(saved_filter_exports, require("./saved-filter-empty-state.cjs"), module.exports);
 __reExport(saved_filter_exports, require("./saved-filter-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./saved-filter-overview.cjs"),
-  ...require("./saved-filter-card.cjs"),
-  ...require("./saved-filter-list.cjs"),
-  ...require("./saved-filter-table.cjs"),
-  ...require("./saved-filter-form.cjs"),
-  ...require("./saved-filter-filters.cjs"),
-  ...require("./saved-filter-timeline.cjs"),
-  ...require("./saved-filter-stats.cjs"),
-  ...require("./saved-filter-empty-state.cjs"),
-  ...require("./saved-filter-settings.cjs")
-});

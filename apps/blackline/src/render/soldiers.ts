@@ -45,18 +45,48 @@ export interface SoldierVisual {
   deathTime?: number;
   /** Matériaux clonés localement pour le fondu d'opacité final (jamais partagés). */
   fadeMaterials?: T.Material[];
+  /** Constructeurs paresseux pour mid/far : un seul niveau LOD monté à la fois dans la scène. */
+  lodFactory?: { mid: () => T.Group; far: () => T.Group };
   /** Maillage de colis porté à deux mains devant le torse (livreurs PNJ). */
   carriedParcel?: T.Group;
   /** Indique si le personnage porte actuellement un colis devant lui. */
   carryingParcel?: boolean;
 }
 
-/** Bascule les trois représentations d'un PNJ sans reconstruire son matériel. */
+/** Instancie à la demande le niveau LOD actif et n'en garde qu'un seul monté dans `root`. */
 export function applySoldierLod(visual: SoldierVisual, tier: SoldierLod): void {
   visual.lod = tier;
-  if (visual.full) visual.full.visible = tier === 'full';
-  if (visual.mid) visual.mid.visible = tier === 'mid';
-  if (visual.far) visual.far.visible = tier === 'far';
+  if (tier === 'mid' && !visual.mid && visual.lodFactory) {
+    visual.mid = visual.lodFactory.mid();
+    const groups = (visual.root.userData.lodGroups as T.Object3D[] | undefined) ?? [];
+    groups.push(visual.mid);
+    visual.root.userData.lodGroups = groups;
+    if (visual.fadeMaterials) visual.fadeMaterials = undefined;
+  } else if (tier === 'far' && !visual.far && visual.lodFactory) {
+    visual.far = visual.lodFactory.far();
+    const groups = (visual.root.userData.lodGroups as T.Object3D[] | undefined) ?? [];
+    groups.push(visual.far);
+    visual.root.userData.lodGroups = groups;
+    if (visual.fadeMaterials) visual.fadeMaterials = undefined;
+  }
+  const syncAttach = (grp: T.Group | undefined, active: boolean) => {
+    if (!grp) return;
+    grp.visible = active;
+    if (active) {
+      if (grp.parent !== visual.root) visual.root.add(grp);
+    } else if (grp.parent === visual.root) {
+      visual.root.remove(grp);
+    }
+  };
+  if (visual.lodFactory) {
+    syncAttach(visual.full, tier === 'full');
+    syncAttach(visual.mid, tier === 'mid');
+    syncAttach(visual.far, tier === 'far');
+  } else {
+    if (visual.full) visual.full.visible = tier === 'full';
+    if (visual.mid) visual.mid.visible = tier === 'mid';
+    if (visual.far) visual.far.visible = tier === 'far';
+  }
 }
 
 const OUTFIT_PALETTES: Record<string, [number, number]> = {

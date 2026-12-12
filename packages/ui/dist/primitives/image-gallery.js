@@ -1,5 +1,4 @@
 "use client";
-"use client";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { useEffect, useState } from "react";
 import { cx } from "../internal/utils.js";

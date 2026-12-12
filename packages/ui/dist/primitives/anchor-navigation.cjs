@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -28,7 +27,3 @@ var import_utils = require("../internal/utils.cjs");
 function AnchorNavigation({ label, items, activeId, className, ...props }) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { ...props, "aria-label": label, className: (0, import_utils.cx)("md-anchor-navigation", className), children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", { children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: `#${encodeURIComponent(item.id)}`, "aria-current": activeId === item.id ? "location" : void 0, children: item.label }) }, item.id)) }) });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  AnchorNavigation
-});

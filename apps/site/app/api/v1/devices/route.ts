@@ -1,12 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getClientIp } from '@/lib/client-ip';
+import { resolveAuthorizationHeader } from '@/lib/session-auth';
 
 export const runtime = 'nodejs';
 
 export async function GET(req: NextRequest) {
   try {
-    const authHeader = req.headers.get('authorization') || '';
+    // Le jeton vit dans le cookie httpOnly : le relais le lit côté serveur.
+    const authHeader = await resolveAuthorizationHeader(req);
     const userAgent = req.headers.get('user-agent') || '';
-    const ip = req.headers.get('x-forwarded-for') || '';
+    const resolvedIp = getClientIp(req.headers);
+    const ip = resolvedIp === 'unknown' ? '' : resolvedIp;
     const res = await fetch('https://mai.val.run/v1/devices', {
       headers: { 
         Authorization: authHeader,

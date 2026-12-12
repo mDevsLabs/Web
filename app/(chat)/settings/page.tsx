@@ -55,23 +55,53 @@ type SettingsTab =
   | "quizzly"
   | "usage";
 
-const SETTINGS_TABS: {
-  id: SettingsTab;
+const SETTINGS_GROUPS: {
+  id: string;
   label: string;
-  icon: ComponentType<{ className?: string }>;
+  tabs: {
+    id: SettingsTab;
+    label: string;
+    icon: ComponentType<{ className?: string }>;
+  }[];
 }[] = [
-  { icon: UserIcon, id: "profile", label: "Mon Profil" },
-  { icon: SparklesIcon, id: "preferences", label: "Préférences IA" },
-  { icon: LayersIcon, id: "applications", label: "Applications" },
-  { icon: GraduationCapIcon, id: "quizzly", label: "Quizzly" },
-  { icon: BotIcon, id: "agent", label: "Agent" },
-  { icon: BrainIcon, id: "memory", label: "Mémoire" },
-  { icon: ZapIcon, id: "usage", label: "Consommation & Forfait" },
-  { icon: ClipboardListIcon, id: "forms", label: "Formulaires" },
-  { icon: BellIcon, id: "notifications", label: "Notifications" },
-  { icon: DatabaseIcon, id: "data", label: "Données" },
-  { icon: WrenchIcon, id: "configuration", label: "Outils" },
+  {
+    id: "account",
+    label: "Compte",
+    tabs: [
+      { icon: UserIcon, id: "profile", label: "Mon Profil" },
+      { icon: ZapIcon, id: "usage", label: "Consommation & Forfait" },
+      { icon: BellIcon, id: "notifications", label: "Notifications" },
+    ],
+  },
+  {
+    id: "ai",
+    label: "IA & Automatisation",
+    tabs: [
+      { icon: SparklesIcon, id: "preferences", label: "Préférences IA" },
+      { icon: BotIcon, id: "agent", label: "Agent" },
+      { icon: BrainIcon, id: "memory", label: "Mémoire" },
+    ],
+  },
+  {
+    id: "apps",
+    label: "Applications & Modules",
+    tabs: [
+      { icon: LayersIcon, id: "applications", label: "Applications" },
+      { icon: GraduationCapIcon, id: "quizzly", label: "Quizzly" },
+      { icon: WrenchIcon, id: "configuration", label: "Outils" },
+    ],
+  },
+  {
+    id: "data",
+    label: "Données & Contenus",
+    tabs: [
+      { icon: DatabaseIcon, id: "data", label: "Données" },
+      { icon: ClipboardListIcon, id: "forms", label: "Formulaires" },
+    ],
+  },
 ];
+
+const SETTINGS_TABS = SETTINGS_GROUPS.flatMap((group) => group.tabs);
 
 export default function SettingsPage() {
   return (
@@ -114,6 +144,8 @@ function SettingsPageInner() {
       if (
         event.key !== "ArrowDown" &&
         event.key !== "ArrowUp" &&
+        event.key !== "ArrowLeft" &&
+        event.key !== "ArrowRight" &&
         event.key !== "Home" &&
         event.key !== "End"
       ) {
@@ -125,7 +157,7 @@ function SettingsPageInner() {
           ? 0
           : event.key === "End"
             ? SETTINGS_TABS.length - 1
-            : event.key === "ArrowDown"
+            : event.key === "ArrowDown" || event.key === "ArrowRight"
               ? (index + 1) % SETTINGS_TABS.length
               : (index - 1 + SETTINGS_TABS.length) % SETTINGS_TABS.length;
       const nextTab = SETTINGS_TABS[nextIndex];
@@ -135,6 +167,18 @@ function SettingsPageInner() {
       }, 0);
     },
     [handleTabChange]
+  );
+
+  const activeGroup = useMemo(
+    () =>
+      SETTINGS_GROUPS.find((group) =>
+        group.tabs.some((tab) => tab.id === activeTab)
+      ) ?? SETTINGS_GROUPS[0],
+    [activeTab]
+  );
+  const activeTabMeta = useMemo(
+    () => SETTINGS_TABS.find((tab) => tab.id === activeTab) ?? SETTINGS_TABS[0],
+    [activeTab]
   );
 
   useEffect(() => {
@@ -276,17 +320,20 @@ function SettingsPageInner() {
           <div className="flex items-start gap-3">
             <PageBackButton />
             <div className="min-w-0">
-              <div className="flex items-center gap-2 text-primary font-semibold text-xs tracking-wider uppercase mb-1">
-                <span className="flex size-2 rounded-full bg-primary animate-pulse" />
-                <SettingsIcon className="size-4" />
-                Compte & Préférences mAI
+              <div className="flex items-center gap-2 text-muted-foreground font-semibold text-xs tracking-wider uppercase mb-1">
+                <SettingsIcon className="size-3.5 text-foreground" />
+                <span>{activeGroup.label}</span>
+                <span aria-hidden="true" className="text-border">
+                  /
+                </span>
+                <span className="text-foreground">{activeTabMeta.label}</span>
               </div>
               <h1 className="text-2xl truncate md:text-3xl font-bold tracking-tight text-foreground">
                 Paramètres du compte
               </h1>
               <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-                Gérez votre profil, vos informations personnelles et visualisez
-                votre consommation IA.
+                Gérez votre profil, vos préférences IA, vos applications et
+                votre consommation.
               </p>
             </div>
           </div>
@@ -295,35 +342,58 @@ function SettingsPageInner() {
 
       <div className="max-w-7xl mx-auto w-full p-4 sm:p-6 md:p-10 md:pt-6 flex flex-col lg:min-h-0 lg:flex-1 lg:flex-row gap-6 lg:gap-8 items-start lg:items-stretch">
         <aside
-          className="w-full shrink-0 lg:w-56 lg:min-h-0 lg:overflow-y-auto"
+          className="w-full shrink-0 lg:w-60 lg:min-h-0 lg:overflow-y-auto"
           data-onboarding="settings-tabs"
         >
           <div
             aria-label="Sections des paramètres"
-            className="surface-card flex flex-col gap-1 p-2"
+            className="surface-card flex flex-col gap-3 p-2.5"
             role="tablist"
           >
-            {SETTINGS_TABS.map((tab, index) => (
-              <button
-                aria-controls={`settings-panel-${tab.id}`}
-                aria-selected={activeTab === tab.id}
+            {SETTINGS_GROUPS.map((group, groupIndex) => (
+              <div
                 className={cn(
-                  "flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer text-left",
-                  activeTab === tab.id
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                  "flex flex-col gap-1",
+                  groupIndex > 0 && "border-t border-border/45 pt-2.5"
                 )}
-                id={`settings-tab-${tab.id}`}
-                key={tab.id}
-                onClick={() => handleTabChange(tab.id)}
-                onKeyDown={(event) => handleTabKeyDown(event, index)}
-                role="tab"
-                tabIndex={activeTab === tab.id ? 0 : -1}
-                type="button"
+                key={group.id}
               >
-                <tab.icon className="size-3.5 shrink-0" />
-                <span>{tab.label}</span>
-              </button>
+                <p className="px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80">
+                  {group.label}
+                </p>
+                <div className="flex flex-wrap gap-1 lg:flex-col lg:gap-0.5">
+                  {group.tabs.map((tab) => {
+                    const flatIndex = SETTINGS_TABS.findIndex(
+                      (candidate) => candidate.id === tab.id
+                    );
+                    const isSelected = activeTab === tab.id;
+                    return (
+                      <button
+                        aria-controls={`settings-panel-${tab.id}`}
+                        aria-selected={isSelected}
+                        className={cn(
+                          "flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition-colors cursor-pointer text-left lg:w-full",
+                          isSelected
+                            ? "bg-foreground text-background font-semibold shadow-xs"
+                            : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                        )}
+                        id={`settings-tab-${tab.id}`}
+                        key={tab.id}
+                        onClick={() => handleTabChange(tab.id)}
+                        onKeyDown={(event) =>
+                          handleTabKeyDown(event, flatIndex)
+                        }
+                        role="tab"
+                        tabIndex={isSelected ? 0 : -1}
+                        type="button"
+                      >
+                        <tab.icon className="size-3.5 shrink-0" />
+                        <span>{tab.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             ))}
           </div>
           <SettingsAnchorNav items={anchorItems} />

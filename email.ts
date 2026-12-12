@@ -60,6 +60,17 @@ export async function sendVerificationEmail(
       textContent =
         "Vous avez demandé la suppression de votre compte. Voici votre code à 8 chiffres :";
       break;
+    case "account_exists": {
+      // Envoyé au titulaire LÉGITIME quand quelqu'un tente de réinscrire son
+      // adresse : la route `/register` reste neutre pour l'appelant, mais le
+      // propriétaire du compte est informé.
+      subject = "Tentative de création de compte - mAI";
+      title = "Compte déjà existant";
+      showCode = false;
+      textContent = `Une tentative de création de compte a été effectuée avec cette adresse e-mail, mais un compte <strong>mAI</strong> existe déjà.<br><br>
+        Si vous êtes à l'origine de cette demande, connectez-vous ou réinitialisez votre mot de passe. Dans le cas contraire, aucune action n'est requise : aucune information sur votre compte n'a été communiquée à l'auteur de la tentative.`;
+      break;
+    }
     case "subscription_unlocked": {
       const tierUnlocked = escapeHtml(extraInfo?.tier || "Pro");
       subject = `Merci d'avoir souscrit au forfait ${tierUnlocked} ! - mAI`;
@@ -305,7 +316,15 @@ export async function sendSupportTicketCreatedEmail({
   ticket: SupportTicketEmailPayload;
   appUrl?: string;
 }) {
-  const adminEmail = "mathias.tss2012@gmail.com";
+  // Fail-safe : sans boîte d'administration configurée, la copie est sautée.
+  // Aucune adresse personnelle n'est devinée en dur.
+  const adminEmail = getEnv("SUPPORT_ADMIN_EMAIL");
+  if (!adminEmail) {
+    console.warn(
+      "[Support] SUPPORT_ADMIN_EMAIL absent : notification d'administration sautée."
+    );
+    return false;
+  }
   const ticketRef = ticket.ticket_number
     ? `#TICK-${ticket.ticket_number}`
     : `#${ticket.id.slice(0, 8)}`;

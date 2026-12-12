@@ -2,6 +2,10 @@ import "server-only";
 import { and, count, desc, eq, lt } from "drizzle-orm";
 import type { ToolCategory } from "@/lib/agent/types";
 import {
+  MCP_LOG_EXPORT_LIMIT_DEFAULT,
+  normalizeMcpLogExportLimit,
+} from "@/lib/mcp/log-export-limit";
+import {
   redactMcpError,
   redactMcpText,
   redactMcpValue,
@@ -253,8 +257,14 @@ export async function logMcpExecution(data: {
         chatId: data.chatId ?? null,
         durationMs: data.durationMs ?? 0,
         error: data.error ? redactMcpText(data.error, 1000) : null,
-        inputPayload: redactMcpValue(data.inputPayload),
-        outputPayload: redactMcpValue(data.outputPayload),
+        // F-24 : les payloads complets ne sont PLUS persistés. `redactMcpValue`
+        // est heuristique : une PII ou un jeton qu'aucune expression ne
+        // reconnaît restait en clair, et un journal n'est pas un coffre. Seules
+        // les métadonnées (outil, serveur, statut, latence, type d'action)
+        // sont conservées. Les lignes historiques gardent leur payload, mais
+        // aucune nouvelle ligne n'en contient.
+        inputPayload: null,
+        outputPayload: null,
         serverId: data.serverId ?? null,
         serverName: redactMcpText(data.serverName, 160),
         toolName: redactMcpText(data.toolName, 160),
@@ -510,28 +520,29 @@ export async function setMcpServerSecrets({
   serverId: string;
   userId: string;
   secrets: Array<{
-    kind: "env" | "auth" | "header";
+    kind: "env" | "auth" | "header" | "arg";
     key: string;
     encryptedValue: string;
   }>;
 }) {
   const db = await dbReady();
-  await db
-    .delete(mcpServerSecret)
-    .where(
-      and(
-        eq(mcpServerSecret.serverId, serverId),
-        eq(mcpServerSecret.userId, userId)
-      )
-    );
-  if (secrets.length === 0) {
-    return [];
-  }
-  const rows = await db
-    .insert(mcpServerSecret)
-    .values(secrets.map((s) => ({ ...s, serverId, userId })))
-    .returning();
-  return rows;
+  return db.transaction(async (tx) => {
+    await tx
+      .delete(mcpServerSecret)
+      .where(
+        and(
+          eq(mcpServerSecret.serverId, serverId),
+          eq(mcpServerSecret.userId, userId)
+        )
+      );
+    if (secrets.length === 0) {
+      return [];
+    }
+    return tx
+      .insert(mcpServerSecret)
+      .values(secrets.map((s) => ({ ...s, serverId, userId })))
+      .returning();
+  });
 }
 
 export async function upsertMcpServerSecret({
@@ -543,42 +554,25 @@ export async function upsertMcpServerSecret({
 }: {
   serverId: string;
   userId: string;
-  kind: "env" | "auth" | "header";
+  kind: "env" | "auth" | "header" | "arg";
   key: string;
   encryptedValue: string;
 }) {
   const db = await dbReady();
-  const existing = await db
-    .select()
-    .from(mcpServerSecret)
-    .where(
-      and(
-        eq(mcpServerSecret.serverId, serverId),
-        eq(mcpServerSecret.userId, userId),
-        eq(mcpServerSecret.kind, kind),
-        eq(mcpServerSecret.key, key)
-      )
-    )
-    .limit(1);
-  if (existing.length > 0) {
-    const [updated] = await db
-      .update(mcpServerSecret)
-      .set({ encryptedValue })
-      .where(
-        and(
-          eq(mcpServerSecret.id, existing[0].id),
-          eq(mcpServerSecret.serverId, serverId),
-          eq(mcpServerSecret.userId, userId)
-        )
-      )
-      .returning();
-    return updated;
-  }
-  const [created] = await db
+  const [saved] = await db
     .insert(mcpServerSecret)
     .values({ encryptedValue, key, kind, serverId, userId })
+    .onConflictDoUpdate({
+      set: { encryptedValue },
+      setWhere: eq(mcpServerSecret.userId, userId),
+      target: [
+        mcpServerSecret.serverId,
+        mcpServerSecret.kind,
+        mcpServerSecret.key,
+      ],
+    })
     .returning();
-  return created;
+  return saved;
 }
 
 // ==========================================
@@ -620,32 +614,38 @@ export async function upsertUserMcpPrefs(
   }>
 ) {
   const db = await dbReady();
-  const existing = await db
-    .select()
-    .from(userMcpPrefs)
-    .where(eq(userMcpPrefs.userId, userId))
-    .limit(1);
-  if (existing.length === 0) {
-    const [created] = await db
-      .insert(userMcpPrefs)
-      .values({
-        allowStdio: data.allowStdio ?? false,
-        defaultRateLimitPerMin: data.defaultRateLimitPerMin ?? 60,
-        defaultRequireApproval: data.defaultRequireApproval ?? "write_only",
-        defaultTimeoutMs: data.defaultTimeoutMs ?? 15_000,
-        globalKillSwitch: data.globalKillSwitch ?? false,
-        retentionDays: data.retentionDays ?? 30,
-        userId,
-      })
-      .returning();
-    return created;
-  }
-  const [updated] = await db
-    .update(userMcpPrefs)
-    .set({ ...data, updatedAt: new Date() } as any)
-    .where(eq(userMcpPrefs.userId, userId))
+  const updateSet: Partial<typeof userMcpPrefs.$inferInsert> = {
+    updatedAt: new Date(),
+  };
+  if (data.allowStdio !== undefined) updateSet.allowStdio = data.allowStdio;
+  if (data.defaultRateLimitPerMin !== undefined)
+    updateSet.defaultRateLimitPerMin = data.defaultRateLimitPerMin;
+  if (data.defaultRequireApproval !== undefined)
+    updateSet.defaultRequireApproval = data.defaultRequireApproval;
+  if (data.defaultTimeoutMs !== undefined)
+    updateSet.defaultTimeoutMs = data.defaultTimeoutMs;
+  if (data.globalKillSwitch !== undefined)
+    updateSet.globalKillSwitch = data.globalKillSwitch;
+  if (data.retentionDays !== undefined)
+    updateSet.retentionDays = data.retentionDays;
+
+  const [saved] = await db
+    .insert(userMcpPrefs)
+    .values({
+      allowStdio: data.allowStdio ?? false,
+      defaultRateLimitPerMin: data.defaultRateLimitPerMin ?? 60,
+      defaultRequireApproval: data.defaultRequireApproval ?? "write_only",
+      defaultTimeoutMs: data.defaultTimeoutMs ?? 15_000,
+      globalKillSwitch: data.globalKillSwitch ?? false,
+      retentionDays: data.retentionDays ?? 30,
+      userId,
+    })
+    .onConflictDoUpdate({
+      set: updateSet,
+      target: userMcpPrefs.userId,
+    })
     .returning();
-  return updated;
+  return saved;
 }
 
 export async function getFilteredMcpLogs({
@@ -653,7 +653,7 @@ export async function getFilteredMcpLogs({
   serverId,
   toolName,
   actionType,
-  limit = 50,
+  limit = MCP_LOG_EXPORT_LIMIT_DEFAULT,
 }: {
   userId: string;
   serverId?: string;
@@ -672,12 +672,14 @@ export async function getFilteredMcpLogs({
   if (actionType) {
     conditions.push(eq(mcpLog.actionType, actionType as any));
   }
+  // Défense en profondeur : un appelant qui oublierait la validation de la
+  // route ne doit jamais envoyer `NaN`, `0` ou un négatif à Drizzle.
   return db
     .select()
     .from(mcpLog)
     .where(and(...conditions))
     .orderBy(desc(mcpLog.createdAt))
-    .limit(Math.min(limit, 200));
+    .limit(normalizeMcpLogExportLimit(limit));
 }
 
 export async function purgeMcpLogs({

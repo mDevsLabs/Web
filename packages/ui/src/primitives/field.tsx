@@ -10,25 +10,29 @@ export interface FieldProps extends HTMLAttributes<HTMLDivElement> {
     error?: string;
 }
 export function Field({ label, htmlFor, hint, error, className, children, ...props }: FieldProps) {
-    const describedBy = [
-        hint ? `${htmlFor}-hint` : null,
-        error ? `${htmlFor}-error` : null,
-    ].filter(Boolean).join(' ') || undefined;
+    const childProps = isValidElement(children) ? (children.props as Record<string, unknown>) : undefined;
+    const resolvedId = (typeof childProps?.id === 'string' && childProps.id) ? childProps.id : htmlFor;
+    const ownDescribedBy = [
+        hint ? `${resolvedId}-hint` : null,
+        error ? `${resolvedId}-error` : null,
+    ].filter(Boolean);
+    const existingDescribedBy = typeof childProps?.['aria-describedby'] === 'string' ? childProps['aria-describedby'] : undefined;
+    const mergedDescribedBy = [existingDescribedBy, ...ownDescribedBy].filter(Boolean).join(' ') || undefined;
 
     const content = isValidElement(children)
         ? cloneElement(children as React.ReactElement<any>, {
-            id: (children.props as any)?.id || htmlFor,
-            'aria-describedby': (children.props as any)?.['aria-describedby'] || describedBy,
-            'aria-invalid': (children.props as any)?.['aria-invalid'] ?? (error ? true : undefined),
+            id: resolvedId,
+            'aria-describedby': mergedDescribedBy,
+            'aria-invalid': childProps?.['aria-invalid'] ?? (error ? true : undefined),
         })
         : children;
 
     return (
         <div {...props} className={cx('md-field', className)}>
-            <label htmlFor={htmlFor}>{label}</label>
+            <label htmlFor={resolvedId}>{label}</label>
             {content}
-            {hint && <p id={`${htmlFor}-hint`} className="md-muted">{hint}</p>}
-            {error && <p id={`${htmlFor}-error`} className="md-error" role="alert">{error}</p>}
+            {hint && <p id={`${resolvedId}-hint`} className="md-muted">{hint}</p>}
+            {error && <p id={`${resolvedId}-error`} className="md-error" role="alert">{error}</p>}
         </div>
     );
 }

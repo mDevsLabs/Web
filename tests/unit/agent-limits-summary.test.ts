@@ -1,7 +1,11 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { canonicalParamsKey } from "@/lib/agent/db-schema";
-import { evaluateDurationLimit } from "@/lib/agent/limits";
+import {
+  closeActivity,
+  evaluateDurationLimit,
+  openActivity,
+} from "@/lib/agent/limits";
 import { DEFAULT_TOOL_RETRY_POLICY, decideToolRetry } from "@/lib/agent/retry";
 import { validateSuggestedProposals } from "@/lib/agent/suggested-actions/registry";
 import { AgentToolError } from "@/lib/agent/tool-errors";
@@ -33,18 +37,21 @@ describe("Invalidation d'approbation par hash de paramètres", () => {
 describe("Limites de durée — limites Plus/Pro/Max avec horloge factice", () => {
   it("un run Plus est stoppé à 1 h d'activité cumulée", () => {
     let now = 1000;
-    const checkpoint = { activeMs: 0, activeSince: now };
-    now += 59 * 60 * 1000;
-    const before = evaluateDurationLimit({
-      checkpoint: { ...checkpoint, activeSince: now },
-      clock: { now: () => now },
-      tier: "plus",
-    });
-    expect(before.exceeded).toBe(false);
+    const clock = { now: () => now };
+    // 59 min déjà comptabilisées, puis une tranche de 2 min correctement
+    // fermée : seule l'activité cumulée épuise la limite, pas le temps mort.
+    const opened = openActivity(
+      { activeMs: 59 * 60 * 1000, activeSince: null },
+      clock
+    );
     now += 2 * 60 * 1000;
+    const closed = closeActivity(opened, clock);
+    expect(closed.activeMs).toBe(61 * 60 * 1000);
+    expect(closed.activeSince).toBeNull();
+
     const after = evaluateDurationLimit({
-      checkpoint,
-      clock: { now: () => now },
+      checkpoint: closed,
+      clock,
       tier: "plus",
     });
     expect(after.exceeded).toBe(true);

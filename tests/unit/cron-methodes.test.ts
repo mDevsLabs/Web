@@ -71,15 +71,12 @@ describe("Cron — le val appelle bien des routes qui l'écoutent", () => {
     }
   );
 
-  it("n'est doublement déclenché par aucun workflow résiduel", () => {
-    // Plusieurs déclencheurs ne cassent rien (chaque route réserve atomiquement
-    // son occurrence, et les ticks partagent le bail `cron_ticks`), mais un
-    // workflow qui appelle les routes en plus de l'ordonnanceur prévu paie deux
-    // fois le même tick. Politique : `cron-master.yml` est le seul workflow
-    // autorisé à appeler `/api/cron/` ; le val `cron.ts` doit être désactivé
-    // côté Val Town tant que GitHub Actions et les ticks paresseux sont actifs.
+  it("n'est déclenché par aucun workflow périodique (ni cron-master.yml ni vercel.json crons)", () => {
+    // Aucun workflow GitHub Actions ni vercel.json ne doit déclencher `/api/cron/`:
+    // l'ordonnancement de production est exclusivement événementiel via QStash
+    // (`lib/cron/schedule.ts`) ou manuel (`scripts/cron/run-tick.mjs`).
     const dossiers = [".github/workflows"];
-    const autorises = new Set(["cron-master.yml"]);
+    const autorises = new Set<string>();
     const residuels: string[] = [];
     for (const dossier of dossiers) {
       for (const fichier of readdirSync(resolve(ROOT, dossier))) {
@@ -93,6 +90,20 @@ describe("Cron — le val appelle bien des routes qui l'écoutent", () => {
       }
     }
     expect(residuels).toEqual([]);
+
+    const vercelConfig = JSON.parse(
+      readFileSync(resolve(ROOT, "vercel.json"), "utf8")
+    ) as { crons?: unknown };
+    expect(vercelConfig.crons).toBeUndefined();
+  });
+
+  it("cron.ts documente l'architecture QStash/manuelle et n'incite pas au cron périodique", () => {
+    const source = readFileSync(VAL, "utf8");
+    expect(source).toContain("STATUT : DÉSACTIVÉ");
+    expect(source).toContain("lib/cron/schedule.ts");
+    expect(source).toContain("scripts/cron/run-tick.mjs");
+    expect(source).not.toContain("INSTALLATION CÔTÉ VAL TOWN");
+    expect(source).not.toContain("LA CADENCE RESTE DE 5 MINUTES");
   });
 
   it("expose les deux entrées attendues par un déclencheur CRON Val Town", () => {

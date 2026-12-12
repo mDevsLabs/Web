@@ -55,9 +55,10 @@ describe("limites PRODUIT par forfait (source unique tier-capabilities)", () => 
     expect(tierRunLimit("pro").limitMs).toBe(3 * 60 * 60 * 1000);
   });
 
-  it("Max n'a aucune limite produit globale", () => {
-    expect(TIER_RUN_LIMIT_MS.max).toBeNull();
-    expect(tierRunLimit("max").limitMs).toBeNull();
+  it("Max dispose d'un plafond dur de 12 heures", () => {
+    expect(TIER_RUN_LIMIT_MS.max).toBe(12 * 60 * 60 * 1000);
+    expect(tierRunLimit("max").limitMs).toBe(12 * 60 * 60 * 1000);
+    expect(tierRunLimit("max").limitTokens).toBeGreaterThan(0);
   });
 
   it("la table des limites couvre exactement les forfaits payants", () => {
@@ -74,13 +75,14 @@ describe("budget d'exécution (plafond technique vs limite produit)", () => {
     expect(budget.maxDurationMs).toBe(TECHNICAL_TIMEOUTS_MS.invocation);
   });
 
-  it("Pro reçoit 3 h, Max aucune limite produit", () => {
+  it("Pro reçoit 3 h, Max 12 h avec un budget de tokens fini", () => {
     expect(resolveAgentExecutionBudget({ tier: "pro" }).productLimitMs).toBe(
       3 * 60 * 60 * 1000
     );
-    expect(
-      resolveAgentExecutionBudget({ tier: "max" }).productLimitMs
-    ).toBeNull();
+    const maxBudget = resolveAgentExecutionBudget({ tier: "max" });
+    expect(maxBudget.productLimitMs).toBe(12 * 60 * 60 * 1000);
+    expect(maxBudget.maxRunTokens).toBeGreaterThan(0);
+    expect(Number.isFinite(maxBudget.maxRunTokens)).toBe(true);
   });
 
   it("le plafond technique d'invocation ne dépend pas du forfait", () => {

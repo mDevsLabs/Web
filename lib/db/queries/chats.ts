@@ -13,8 +13,10 @@ import {
   sql,
 } from "drizzle-orm";
 import { resolveBillableTotal } from "@/lib/agent/usage";
+import { legacyIdentityMatchEnabled } from "@/lib/auth/identity-scope";
 import type { VisibilityType } from "@/lib/chat/visibility";
 import { ChatbotError } from "@/lib/errors";
+import { sanitizePublicOwnerId } from "@/lib/projects/owner-display";
 import {
   agent,
   agentRun,
@@ -29,6 +31,7 @@ import {
   vote,
 } from "../schema";
 import { chatHistoryCursorCondition, chatHistoryOrder } from "./chat-cursor";
+import * as connection from "./connection";
 import { _rawClient, dbReady, getRawClient } from "./connection";
 
 export async function saveChat({
@@ -39,7 +42,6 @@ export async function saveChat({
   projectId,
   tags,
   customInstructions,
-  modeId: _modeId,
   agentId,
   skillId,
   temperatureOverride,
@@ -52,7 +54,6 @@ export async function saveChat({
   projectId?: string | null;
   tags?: string[];
   customInstructions?: string | null;
-  modeId?: string;
   agentId?: string | null;
   skillId?: string | null;
   temperatureOverride?: number | null;
@@ -128,17 +129,17 @@ export async function deleteAllChatsByUserId({
   try {
     const db = await dbReady();
     const ownerFilter = chatUserFilter(userId, userEmail);
-    const userChats = await db
-      .select({ id: chat.id })
-      .from(chat)
-      .where(ownerFilter);
-
-    if (userChats.length === 0) {
-      return { deletedCount: 0 };
-    }
-
-    const chatIds = userChats.map((c) => c.id);
     return await db.transaction(async (tx) => {
+      const userChats = await tx
+        .select({ id: chat.id })
+        .from(chat)
+        .where(ownerFilter);
+
+      if (userChats.length === 0) {
+        return { deletedCount: 0 };
+      }
+
+      const chatIds = userChats.map((c) => c.id);
       await tx
         .delete(chatSecurity)
         .where(inArray(chatSecurity.chatId, chatIds));
@@ -162,7 +163,10 @@ export async function deleteAllChatsByUserId({
         .set({ chatId: null })
         .where(inArray(documentProposal.chatId, chatIds));
 
-      const deletedChats = await tx.delete(chat).where(ownerFilter).returning();
+      const deletedChats = await tx
+        .delete(chat)
+        .where(inArray(chat.id, chatIds))
+        .returning();
 
       return { deletedCount: deletedChats.length };
     });
@@ -234,7 +238,10 @@ function chatHistoryFilterConditions({
     conditions.push(sql`${tag} = ANY(${chat.tags})`);
   }
   if (search) {
-    const escaped = `%${search.replace(/[%_]/g, "\\$&")}%`;
+    // Le backslash est lui-même un caractère d'échappement ILIKE : sans être
+    // échappé en premier, il transformait `a\%` en motif valide au lieu d'un
+    // littéral, et la recherche divergeait du texte saisi.
+    const escaped = `%${search.replace(/[\\%_]/g, "\\$&")}%`;
     conditions.push(sql`${chat.title} ILIKE ${escaped}`);
   }
   return conditions;
@@ -313,8 +320,10 @@ export async function getChatsByUserId({
       }
     }
 
+    // L'e-mail n'est une variante de LECTURE que sous CHAT_OWNER_LEGACY_MATCH.
+    // Sans le drapeau, seule l'identité canonique ouvre l'historique.
     const scope =
-      userEmail && userEmail !== id
+      userEmail && userEmail !== id && legacyIdentityMatchEnabled()
         ? sql`(${chat.userId}::text = ${id}::text OR ${chat.userId}::text = ${userEmail}::text)`
         : sql`${chat.userId}::text = ${id}::text`;
 
@@ -342,13 +351,20 @@ export async function getProjectChatHistory({
   ...filters
 }: ChatHistoryFilters & ChatHistoryPageParams & { projectId: string }) {
   try {
-    return await listChatHistoryPage({
+    const page = await listChatHistoryPage({
       conditions: chatHistoryFilterConditions(filters),
       endingBefore,
       limit,
       scope: eq(chat.projectId, projectId),
       startingAfter,
     });
+    return {
+      ...page,
+      chats: page.chats.map((row) => ({
+        ...row,
+        userId: sanitizePublicOwnerId(row.userId),
+      })),
+    };
   } catch (error) {
     throw new ChatbotError("bad_request:database", { cause: error });
   }
@@ -378,9 +394,11 @@ export async function getChatById({ id }: { id: string }) {
 // Chat extended: pin / archive / tags / project / bulk
 // ─────────────────────────────────────────────
 // chat.userId peut contenir indifféremment user.id, user.email ou username
-// selon la création : le filtre doit couvrir les variantes (fallback email).
+// sur les lignes HISTORIQUES. La tolérance est en lecture uniquement et doit
+// être activée explicitement (`CHAT_OWNER_LEGACY_MATCH=true`) : le défaut est
+// l'ID canonique, seul identifiant immuable et non recyclable.
 function chatUserFilter(userId: string, email?: string | null) {
-  if (email && email !== userId) {
+  if (email && email !== userId && legacyIdentityMatchEnabled()) {
     return sql`(${chat.userId}::text = ${userId}::text OR ${chat.userId}::text = ${email}::text)`;
   }
   return sql`${chat.userId}::text = ${userId}::text`;
@@ -492,30 +510,31 @@ export async function updateChatCustomInstructionsById({
   userId,
   email,
   customInstructions,
-  modeId,
   temperatureOverride,
 }: {
   chatId: string;
   userId: string;
   email?: string | null;
   customInstructions?: string | null;
-  modeId?: string | null;
   temperatureOverride?: number | null;
 }) {
   const db = await dbReady();
-  const data: Record<string, unknown> = {};
+  const data: {
+    customInstructions?: string | null;
+    temperatureOverride?: number | null;
+  } = {};
   if (customInstructions !== undefined) {
     data.customInstructions = customInstructions;
-  }
-  if (modeId !== undefined) {
-    data.modeId = modeId;
   }
   if (temperatureOverride !== undefined) {
     data.temperatureOverride = temperatureOverride;
   }
+  if (Object.keys(data).length === 0) {
+    return [];
+  }
   return db
     .update(chat)
-    .set(data as any)
+    .set(data)
     .where(and(eq(chat.id, chatId), chatUserFilter(userId, email)))
     .returning();
 }
@@ -544,30 +563,45 @@ export async function bulkUpdateChats({
   const where = and(inArray(chat.id, chatIds), chatUserFilter(userId, email));
   if (action === "delete") {
     return await db.transaction(async (tx) => {
+      // Les tables enfants n'ont pas de propriétaire : un UUID fourni par le
+      // client ne prouve rien. On établit d'abord, DANS la transaction, la
+      // liste des conversations réellement possédées par l'appelant, puis on
+      // n'utilise QUE cette liste. Sans ce filtre, glisser l'UUID d'un chat
+      // tiers dans `chatIds` vidait ses messages, votes, streams et runs avant
+      // que la suppression parente (déjà filtrée) ne les ignore.
+      const owned = await tx.select({ id: chat.id }).from(chat).where(where);
+      const ownedChatIds = owned.map((row) => row.id);
+      if (ownedChatIds.length === 0) {
+        return { updated: 0 };
+      }
+
       await tx
         .delete(chatSecurity)
-        .where(inArray(chatSecurity.chatId, chatIds));
-      await tx.delete(vote).where(inArray(vote.chatId, chatIds));
-      await tx.delete(message).where(inArray(message.chatId, chatIds));
-      await tx.delete(stream).where(inArray(stream.chatId, chatIds));
+        .where(inArray(chatSecurity.chatId, ownedChatIds));
+      await tx.delete(vote).where(inArray(vote.chatId, ownedChatIds));
+      await tx.delete(message).where(inArray(message.chatId, ownedChatIds));
+      await tx.delete(stream).where(inArray(stream.chatId, ownedChatIds));
       await tx
         .delete(agentUserInputRequest)
-        .where(inArray(agentUserInputRequest.chatId, chatIds));
-      await tx.delete(agentRun).where(inArray(agentRun.chatId, chatIds));
+        .where(inArray(agentUserInputRequest.chatId, ownedChatIds));
+      await tx.delete(agentRun).where(inArray(agentRun.chatId, ownedChatIds));
       await tx
         .update(scheduledMessage)
         .set({ chatId: null })
-        .where(inArray(scheduledMessage.chatId, chatIds));
+        .where(inArray(scheduledMessage.chatId, ownedChatIds));
       await tx
         .update(scheduledMessage)
         .set({ resultChatId: null })
-        .where(inArray(scheduledMessage.resultChatId, chatIds));
+        .where(inArray(scheduledMessage.resultChatId, ownedChatIds));
       await tx
         .update(documentProposal)
         .set({ chatId: null })
-        .where(inArray(documentProposal.chatId, chatIds));
+        .where(inArray(documentProposal.chatId, ownedChatIds));
 
-      const deleted = await tx.delete(chat).where(where).returning();
+      const deleted = await tx
+        .delete(chat)
+        .where(inArray(chat.id, ownedChatIds))
+        .returning();
       return { updated: deleted.length };
     });
   }
@@ -584,38 +618,53 @@ export async function bulkUpdateChats({
         throw new ChatbotError("not_found:database", "Projet introuvable");
       }
     }
-    await db
+    const updated = await db
       .update(chat)
       .set({ projectId: projectId ?? null })
-      .where(where);
-    return { updated: chatIds.length };
+      .where(where)
+      .returning({ id: chat.id });
+    return { updated: updated.length };
   }
   if (action === "archive") {
-    await db
+    const updated = await db
       .update(chat)
       .set({ archivedAt: new Date(), isArchived: true })
-      .where(where);
-    return { updated: chatIds.length };
+      .where(where)
+      .returning({ id: chat.id });
+    return { updated: updated.length };
   }
   if (action === "unarchive") {
-    await db
+    const updated = await db
       .update(chat)
       .set({ archivedAt: null, isArchived: false })
-      .where(where);
-    return { updated: chatIds.length };
+      .where(where)
+      .returning({ id: chat.id });
+    return { updated: updated.length };
   }
   if (action === "pin") {
-    await db.update(chat).set({ pinned: true }).where(where);
-    return { updated: chatIds.length };
+    const updated = await db
+      .update(chat)
+      .set({ pinned: true })
+      .where(where)
+      .returning({ id: chat.id });
+    return { updated: updated.length };
   }
   if (action === "unpin") {
-    await db.update(chat).set({ pinned: false }).where(where);
-    return { updated: chatIds.length };
+    const updated = await db
+      .update(chat)
+      .set({ pinned: false })
+      .where(where)
+      .returning({ id: chat.id });
+    return { updated: updated.length };
   }
   if (action === "tag" && tags) {
     if (tags.length === 0) {
-      await db.update(chat).set({ tags: [] }).where(where);
-      return { updated: chatIds.length };
+      const updated = await db
+        .update(chat)
+        .set({ tags: [] })
+        .where(where)
+        .returning({ id: chat.id });
+      return { updated: updated.length };
     }
     const sanitized = [
       ...new Set(tags.map((t) => t.trim().slice(0, 30)).filter(Boolean)),
@@ -636,40 +685,50 @@ export async function bulkUpdateChats({
 }
 
 export async function saveMessages({ messages }: { messages: DBMessage[] }) {
+  if (messages.length === 0) {
+    return [];
+  }
   try {
     const db = await dbReady();
-    const result = await db.insert(message).values(messages);
+    return await db.transaction(async (tx) => {
+      const result = await tx
+        .insert(message)
+        .values(messages)
+        .onConflictDoNothing({ target: message.id });
 
-    // Met à jour `lastMessageAt` avec l'horodatage le plus récent des messages
-    // enregistrés afin que le tri de l'historique reflète le dernier message.
-    // Une seule requête groupée (UPDATE ... FROM VALUES) au lieu d'un UPDATE par
-    // conversation : le lot touchait N chats, donc N allers-retours Neon.
-    const latestByChat = new Map<string, number>();
-    for (const msg of messages) {
-      const ts = msg.createdAt ? new Date(msg.createdAt).getTime() : Date.now();
-      const prev = latestByChat.get(msg.chatId) ?? 0;
-      if (ts > prev) {
-        latestByChat.set(msg.chatId, ts);
+      // Met à jour `lastMessageAt` avec l'horodatage le plus récent des messages
+      // enregistrés afin que le tri de l'historique reflète le dernier message.
+      // Une seule requête groupée (UPDATE ... FROM VALUES) au lieu d'un UPDATE par
+      // conversation : le lot touchait N chats, donc N allers-retours Neon.
+      const latestByChat = new Map<string, number>();
+      for (const msg of messages) {
+        const ts = msg.createdAt
+          ? new Date(msg.createdAt).getTime()
+          : Date.now();
+        const prev = latestByChat.get(msg.chatId) ?? 0;
+        if (ts > prev) {
+          latestByChat.set(msg.chatId, ts);
+        }
       }
-    }
-    const latestEntries = [...latestByChat.entries()];
-    if (latestEntries.length > 0) {
-      const values = sql.join(
-        latestEntries.map(
-          ([targetChatId, maxMs]) =>
-            sql`(${targetChatId}::uuid, ${new Date(maxMs).toISOString()}::timestamp)`
-        ),
-        sql`, `
-      );
-      await db.execute(sql`
-        UPDATE "Chat" AS c
-        SET "lastMessageAt" = GREATEST(c."lastMessageAt", v.ts)
-        FROM (VALUES ${values}) AS v(id, ts)
-        WHERE c.id = v.id
-      `);
-    }
+      const latestEntries = [...latestByChat.entries()];
+      if (latestEntries.length > 0) {
+        const values = sql.join(
+          latestEntries.map(
+            ([targetChatId, maxMs]) =>
+              sql`(${targetChatId}::uuid, ${new Date(maxMs).toISOString()}::timestamp)`
+          ),
+          sql`, `
+        );
+        await tx.execute(sql`
+          UPDATE "Chat" AS c
+          SET "lastMessageAt" = GREATEST(c."lastMessageAt", v.ts)
+          FROM (VALUES ${values}) AS v(id, ts)
+          WHERE c.id = v.id
+        `);
+      }
 
-    return result;
+      return result;
+    });
   } catch (error) {
     throw new ChatbotError("bad_request:database", { cause: error });
   }
@@ -677,14 +736,43 @@ export async function saveMessages({ messages }: { messages: DBMessage[] }) {
 
 export async function updateMessage({
   id,
+  chatId,
+  userId,
   parts,
 }: {
   id: string;
+  /** Conversation attendue : un identifiant de message seul n'est pas une
+   *  autorisation. Une écriture qui ne matche pas la conversation modifie
+   *  0 ligne au lieu d'écrire dans le fil d'un autre. */
+  chatId: string;
   parts: DBMessage["parts"];
+  /** Défense en profondeur : si fourni, la conversation doit appartenir au
+   *  compte. Les appelants qui la tiennent d'une session le fournissent. */
+  userId?: string;
 }) {
   try {
     const db = await dbReady();
-    return await db.update(message).set({ parts }).where(eq(message.id, id));
+    const conditions = [eq(message.id, id), eq(message.chatId, chatId)];
+    if (userId) {
+      conditions.push(
+        inArray(
+          message.chatId,
+          db
+            .select({ id: chat.id })
+            .from(chat)
+            .where(
+              and(
+                eq(chat.id, chatId),
+                sql`${chat.userId}::text = ${userId}::text`
+              )
+            )
+        )
+      );
+    }
+    return await db
+      .update(message)
+      .set({ parts })
+      .where(and(...conditions));
   } catch (error) {
     throw new ChatbotError("bad_request:database", { cause: error });
   }
@@ -824,24 +912,18 @@ export async function voteMessage({
 }) {
   try {
     const db = await dbReady();
-    // Le vote existant doit être recherché par (chatId, messageId) — la
-    // recherche par messageId seul peut remonter une ligne d'un autre chat.
-    const [existingVote] = await db
-      .select()
-      .from(vote)
-      .where(and(eq(vote.messageId, messageId), eq(vote.chatId, chatId)));
-
-    if (existingVote) {
-      return await db
-        .update(vote)
-        .set({ isUpvoted: type === "up" })
-        .where(and(eq(vote.messageId, messageId), eq(vote.chatId, chatId)));
-    }
-    return await db.insert(vote).values({
-      chatId,
-      isUpvoted: type === "up",
-      messageId,
-    });
+    const isUpvoted = type === "up";
+    return await db
+      .insert(vote)
+      .values({
+        chatId,
+        isUpvoted,
+        messageId,
+      })
+      .onConflictDoUpdate({
+        set: { isUpvoted },
+        target: [vote.chatId, vote.messageId],
+      });
   } catch (error) {
     throw new ChatbotError("bad_request:database", { cause: error });
   }
@@ -1309,16 +1391,27 @@ export async function getWeeklyAiTokenUsage({
 }: {
   userId: string;
 }): Promise<number | null> {
+  const query = `SELECT COALESCE(tokens_used, 0)::bigint AS tokens_used
+       FROM weekly_usage
+       WHERE user_id::text = $1
+         AND week_start = date_trunc('week', now() AT TIME ZONE 'UTC')::date
+       LIMIT 1`;
   try {
+    const hasDbUrl = Boolean(
+      process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+    );
+    if (hasDbUrl && typeof connection.getHttpSql === "function") {
+      const httpSql = connection.getHttpSql();
+      const rows = (await httpSql.query(query, [userId])) as {
+        tokens_used: number | string;
+      }[];
+      return rows[0] ? Number(rows[0].tokens_used) : 0;
+    }
     await dbReady();
     const client = getRawClient();
     if (!client) return null;
     const rows = await client.unsafe<{ tokens_used: number | string }[]>(
-      `SELECT COALESCE(tokens_used, 0)::bigint AS tokens_used
-       FROM weekly_usage
-       WHERE user_id::text = $1
-         AND week_start = date_trunc('week', now() AT TIME ZONE 'UTC')::date
-       LIMIT 1`,
+      query,
       [userId]
     );
     return rows[0] ? Number(rows[0].tokens_used) : 0;

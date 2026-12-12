@@ -27,17 +27,3 @@ __reExport(database_exports, require("./database-timeline.cjs"), module.exports)
 __reExport(database_exports, require("./database-stats.cjs"), module.exports);
 __reExport(database_exports, require("./database-empty-state.cjs"), module.exports);
 __reExport(database_exports, require("./database-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./database-overview.cjs"),
-  ...require("./database-card.cjs"),
-  ...require("./database-list.cjs"),
-  ...require("./database-table.cjs"),
-  ...require("./database-form.cjs"),
-  ...require("./database-filters.cjs"),
-  ...require("./database-timeline.cjs"),
-  ...require("./database-stats.cjs"),
-  ...require("./database-empty-state.cjs"),
-  ...require("./database-settings.cjs")
-});

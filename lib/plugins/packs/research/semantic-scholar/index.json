@@ -1,0 +1,46 @@
+{
+  "author": "mAI",
+  "category": "research",
+  "description": "Recherchez des articles scientifiques, lisez leur fiche et leurs citations via Semantic Scholar (sans clé, quota anonyme limité).",
+  "icon": { "name": "GraduationCap", "type": "lucide" },
+  "id": "semantic-scholar",
+  "name": "Semantic Scholar",
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "requiresApproval": false,
+    "writesUserData": false
+  },
+  "tags": [
+    "semantic scholar",
+    "articles",
+    "citations",
+    "recherche",
+    "sciences",
+    "public"
+  ],
+  "tools": [
+    {
+      "description": "Recherche des articles scientifiques avec année, auteurs, citations et identifiants.",
+      "effect": "read",
+      "id": "searchSemanticScholarPapers",
+      "label": "Rechercher des articles",
+      "systemHint": "searchSemanticScholarPapers (cherche des articles scientifiques ; citer le titre, les auteurs, l'année et le DOI quand il existe)"
+    },
+    {
+      "description": "Fiche d'un article Semantic Scholar par DOI, arXiv ou identifiant CorpusId.",
+      "effect": "read",
+      "id": "getSemanticScholarPaper",
+      "label": "Fiche d'un article",
+      "systemHint": "getSemanticScholarPaper (lit un article par DOI, arXiv:ID ou CorpusId ; le résumé peut être absent selon les droits de l'éditeur)"
+    },
+    {
+      "description": "Liste les articles qui citent un article donné.",
+      "effect": "read",
+      "id": "getSemanticScholarCitations",
+      "label": "Articles citants",
+      "systemHint": "getSemanticScholarCitations (liste les travaux qui citent un article ; utiliser les identifiants renvoyés pour les citer précisément)"
+    }
+  ],
+  "version": "1.0.0"
+}

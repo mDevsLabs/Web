@@ -27,17 +27,3 @@ __reExport(build_job_exports, require("./build-job-timeline.cjs"), module.export
 __reExport(build_job_exports, require("./build-job-stats.cjs"), module.exports);
 __reExport(build_job_exports, require("./build-job-empty-state.cjs"), module.exports);
 __reExport(build_job_exports, require("./build-job-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./build-job-overview.cjs"),
-  ...require("./build-job-card.cjs"),
-  ...require("./build-job-list.cjs"),
-  ...require("./build-job-table.cjs"),
-  ...require("./build-job-form.cjs"),
-  ...require("./build-job-filters.cjs"),
-  ...require("./build-job-timeline.cjs"),
-  ...require("./build-job-stats.cjs"),
-  ...require("./build-job-empty-state.cjs"),
-  ...require("./build-job-settings.cjs")
-});

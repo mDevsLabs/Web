@@ -76,7 +76,7 @@ const runMigrate = async () => {
     process.exit(0);
   }
 
-  const connection = postgres(dbUrl, { max: 1 });
+  const connection = postgres(dbUrl, { max: 1, prepare: false });
   const db = drizzle(connection);
 
   // Le schéma d'abord : sans lui, un `search_path` vide transforme chaque
@@ -523,8 +523,8 @@ const runMigrate = async () => {
     await connection`
       DO $$
       BEGIN
-        IF to_regclass('public."UsageEvent"') IS NOT NULL
-           AND to_regclass('public."AgentRun"') IS NOT NULL
+        IF to_regclass(format('%I.%I', current_schema(), 'UsageEvent')) IS NOT NULL
+           AND to_regclass(format('%I.%I', current_schema(), 'AgentRun')) IS NOT NULL
         THEN
           UPDATE "UsageEvent" u
              SET "chatId" = r."chatId"
@@ -567,8 +567,8 @@ const runMigrate = async () => {
     await connection`
       DO $$
       BEGIN
-        IF to_regclass('public."UsageEvent"') IS NOT NULL
-           AND to_regclass('public."Chat"') IS NOT NULL
+        IF to_regclass(format('%I.%I', current_schema(), 'UsageEvent')) IS NOT NULL
+           AND to_regclass(format('%I.%I', current_schema(), 'Chat')) IS NOT NULL
         THEN
           UPDATE "UsageEvent" u
              SET "chatMode" = c."mode",
@@ -634,7 +634,7 @@ const runMigrate = async () => {
     await connection`
       DO $$
       BEGIN
-        IF to_regclass('public."mprojects_api_keys"') IS NOT NULL THEN
+        IF to_regclass(format('%I.%I', current_schema(), 'mprojects_api_keys')) IS NOT NULL THEN
           UPDATE "mprojects_api_keys"
           SET "key_name" = "plan"
           WHERE "key_name" IS NULL AND "plan" IS NOT NULL AND "plan" <> '';
@@ -677,7 +677,7 @@ const runMigrate = async () => {
         "searchLanguage" varchar(10) DEFAULT 'fr' NOT NULL,
         "searchResultCount" integer DEFAULT 10 NOT NULL,
         "searchSafetyLevel" varchar(20) DEFAULT 'medium' NOT NULL,
-        "searchSources" jsonb DEFAULT '["web","news","images","videos","wikipedia"]'::jsonb NOT NULL,
+        "searchSources" jsonb DEFAULT '["web","news","images","videos","wikipedia","github","arxiv"]'::jsonb NOT NULL,
         "showAgentChatIcons" boolean DEFAULT true NOT NULL,
         "theme" varchar(10) DEFAULT 'system' NOT NULL,
         "updatedAt" timestamp DEFAULT now() NOT NULL,
@@ -720,9 +720,9 @@ const runMigrate = async () => {
   try {
     await connection`
       DO $$ BEGIN
-        IF to_regclass('public.openrouter_models') IS NOT NULL THEN
-          ALTER TABLE public.openrouter_models DROP CONSTRAINT IF EXISTS "openrouter_models_fournisseur_check";
-          ALTER TABLE public.openrouter_models ADD CONSTRAINT "openrouter_models_fournisseur_check"
+        IF to_regclass(format('%I.%I', current_schema(), 'openrouter_models')) IS NOT NULL THEN
+          ALTER TABLE "openrouter_models" DROP CONSTRAINT IF EXISTS "openrouter_models_fournisseur_check";
+          ALTER TABLE "openrouter_models" ADD CONSTRAINT "openrouter_models_fournisseur_check"
             CHECK ("fournisseur" IN ('openrouter', 'cometapi', 'mai-api'));
         END IF;
       END $$
@@ -750,7 +750,7 @@ const runMigrate = async () => {
     noteIgnoredStep(error);
   }
   try {
-    await connection`ALTER TABLE IF EXISTS "user_preferences" ADD COLUMN IF NOT EXISTS "searchSources" jsonb DEFAULT '["web","news","images","videos","wikipedia"]'::jsonb NOT NULL`;
+    await connection`ALTER TABLE IF EXISTS "user_preferences" ADD COLUMN IF NOT EXISTS "searchSources" jsonb DEFAULT '["web","news","images","videos","wikipedia","github","arxiv"]'::jsonb NOT NULL`;
   } catch (error) {
     noteIgnoredStep(error);
   }

@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -35,7 +34,3 @@ function WorkspaceSwitcher({ label, workspaces, value, onValueChange, disabled, 
     current?.description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { id: `${id}-description`, className: "md-muted", children: current.description })
   ] });
 }
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  WorkspaceSwitcher
-});

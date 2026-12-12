@@ -4,6 +4,14 @@ import { FileTextIcon } from "@mdevs/icons/files/file-text";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import useSWR from "swr";
 import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useAutosaveSection } from "@/hooks/use-autosave-section";
 import {
   normalizePageFont,
@@ -110,25 +118,33 @@ export function PagesSettingsSection() {
           page déjà écrite les garde. La police s'applique tout de suite au
           texte qui n'a pas la sienne.
         </p>
-        <label className="flex flex-col gap-1.5" htmlFor="pages-default-font">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <div className="flex flex-col gap-1.5">
+          <Label
+            className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"
+            htmlFor="pages-default-font"
+          >
             Police
-          </span>
-          <select
-            className="field-input w-full rounded-lg border border-border/70 bg-card px-2.5 py-2 text-xs text-foreground"
-            id="pages-default-font"
-            onChange={(evenement) =>
-              setFont(normalizePageFont(evenement.target.value))
-            }
+          </Label>
+          <Select
+            onValueChange={(value) => setFont(normalizePageFont(value))}
             value={font}
           >
-            {PAGE_FONTS.map((value) => (
-              <option key={value} value={value}>
-                {PAGE_FONT_LABELS[value]}
-              </option>
-            ))}
-          </select>
-        </label>
+            <SelectTrigger
+              className="w-full text-xs"
+              id="pages-default-font"
+              size="sm"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent position="popper">
+              {PAGE_FONTS.map((value) => (
+                <SelectItem key={value} value={value}>
+                  {PAGE_FONT_LABELS[value]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
         <div className="flex flex-col gap-1.5">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Modèle

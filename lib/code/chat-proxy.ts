@@ -1,0 +1,257 @@
+import "server-only";
+
+import { randomUUID } from "node:crypto";
+import { readReasoningTokens } from "@/lib/agent/usage";
+import { normalizeOpenRouterSseResponse } from "@/lib/ai/providers";
+import { recordTokenUsage } from "@/lib/db/queries/chats";
+
+export type OpenAiUsageBreakdown = {
+  inputTokens: number;
+  outputTokens: number;
+  reasoningTokens: number;
+  totalTokens: number;
+};
+
+function readNonNegativeInt(value: unknown): number {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+    return 0;
+  }
+  return Math.floor(value);
+}
+
+/**
+ * Extrait le détail de consommation depuis un objet JSON OpenAI/OpenRouter.
+ */
+export function extractOpenAiUsage(
+  payload: unknown
+): OpenAiUsageBreakdown | null {
+  if (!payload || typeof payload !== "object") {
+    return null;
+  }
+  const usage = (payload as { usage?: unknown }).usage;
+  if (!usage || typeof usage !== "object") {
+    return null;
+  }
+  const u = usage as Record<string, unknown>;
+  const inputTokens = readNonNegativeInt(u.prompt_tokens ?? u.input_tokens);
+  const outputTokens = readNonNegativeInt(
+    u.completion_tokens ?? u.output_tokens
+  );
+  const reasoningTokens = readReasoningTokens(u);
+  const reportedTotal = readNonNegativeInt(u.total_tokens ?? u.totalTokens);
+  const totalTokens =
+    reportedTotal > 0 ? reportedTotal : inputTokens + outputTokens;
+
+  if (totalTokens <= 0 && inputTokens <= 0 && outputTokens <= 0) {
+    return null;
+  }
+
+  return {
+    inputTokens,
+    outputTokens,
+    reasoningTokens,
+    totalTokens,
+  };
+}
+
+/**
+ * Extrait la dernière entrée `usage` présente dans un tampon texte SSE.
+ */
+export function extractOpenAiUsageFromSseText(
+  sseText: string
+): OpenAiUsageBreakdown | null {
+  let latest: OpenAiUsageBreakdown | null = null;
+  for (const line of sseText.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("data:")) {
+      continue;
+    }
+    const raw = trimmed.slice(5).trim();
+    if (!raw || raw === "[DONE]") {
+      continue;
+    }
+    try {
+      const parsed = JSON.parse(raw) as unknown;
+      const usage = extractOpenAiUsage(parsed);
+      if (usage) {
+        latest = usage;
+      }
+    } catch {
+      // Ligne tronquée en fin de tampon : ignorée jusqu'au prochain chunk.
+    }
+  }
+  return latest;
+}
+
+export function estimateTextTokens(text: string): number {
+  if (!text) {
+    return 0;
+  }
+  return Math.max(1, Math.ceil(text.length / 4));
+}
+
+function createSingleUsageRecorder(params: {
+  model: string;
+  userEmail: string;
+  userId: string;
+}) {
+  let charged = false;
+  const idempotencyKey = `code:${randomUUID()}`;
+
+  return async (usage: OpenAiUsageBreakdown): Promise<void> => {
+    if (charged) {
+      return;
+    }
+    charged = true;
+    await recordTokenUsage({
+      idempotencyKey,
+      inputTokens: usage.inputTokens,
+      model: params.model,
+      outputTokens: usage.outputTokens,
+      reasoningTokens: usage.reasoningTokens,
+      totalTokens: usage.totalTokens,
+      userEmail: params.userEmail,
+      userId: params.userId,
+    });
+  };
+}
+
+/**
+ * Relaie la réponse fournisseur (JSON ou flux SSE normalisé) en garantissant
+ * un débit unique dans `weekly_usage` / `UsageEvent` via `recordTokenUsage`.
+ */
+export async function forwardOpenAiCompatibleResponse(params: {
+  model: string;
+  requestBody: Record<string, unknown>;
+  upstream: Response;
+  userEmail: string;
+  userId: string;
+}): Promise<Response> {
+  const { model, requestBody, upstream, userEmail, userId } = params;
+  const contentType =
+    upstream.headers.get("content-type") || "application/json";
+
+  // Une erreur fournisseur (>= 400) ne consomme jamais le quota utilisateur.
+  if (!upstream.ok) {
+    const errText = await upstream.text().catch(() => "");
+    return new Response(errText, {
+      headers: { "Content-Type": contentType },
+      status: upstream.status,
+      statusText: upstream.statusText,
+    });
+  }
+
+  const chargeOnce = createSingleUsageRecorder({ model, userEmail, userId });
+  const inputEstimate = estimateTextTokens(
+    JSON.stringify(requestBody.messages ?? requestBody)
+  );
+
+  if (!upstream.body) {
+    await chargeOnce({
+      inputTokens: inputEstimate,
+      outputTokens: 0,
+      reasoningTokens: 0,
+      totalTokens: inputEstimate,
+    });
+    return new Response(null, {
+      headers: { "Content-Type": contentType },
+      status: upstream.status,
+    });
+  }
+
+  const isStream =
+    contentType.toLowerCase().includes("text/event-stream") ||
+    requestBody.stream === true;
+
+  if (!isStream) {
+    const text = await upstream.text();
+    let usage: OpenAiUsageBreakdown | null = null;
+    try {
+      usage = extractOpenAiUsage(JSON.parse(text));
+    } catch {
+      usage = null;
+    }
+    await chargeOnce(
+      usage ?? {
+        inputTokens: inputEstimate,
+        outputTokens: estimateTextTokens(text),
+        reasoningTokens: 0,
+        totalTokens: inputEstimate + estimateTextTokens(text),
+      }
+    );
+    return new Response(text, {
+      headers: { "Content-Type": contentType },
+      status: upstream.status,
+    });
+  }
+
+  const normalized = normalizeOpenRouterSseResponse(upstream);
+  const reader = normalized.body?.getReader();
+  if (!reader) {
+    return normalized;
+  }
+
+  const decoder = new TextDecoder();
+  let tail = "";
+  let streamedChars = 0;
+  let observedUsage: OpenAiUsageBreakdown | null = null;
+  let finished = false;
+
+  const fallbackUsage = (): OpenAiUsageBreakdown => {
+    const outputEstimate = Math.ceil(streamedChars / 4);
+    return {
+      inputTokens: inputEstimate,
+      outputTokens: outputEstimate,
+      reasoningTokens: 0,
+      totalTokens: inputEstimate + outputEstimate,
+    };
+  };
+
+  const stream = new ReadableStream<Uint8Array>({
+    async cancel(reason) {
+      try {
+        await reader.cancel(reason);
+      } catch {
+        // Flux amont déjà fermé.
+      }
+      if (!finished) {
+        finished = true;
+        await chargeOnce(observedUsage ?? fallbackUsage());
+      }
+    },
+    async pull(controller) {
+      try {
+        const { done, value } = await reader.read();
+        if (done) {
+          finished = true;
+          controller.close();
+          await chargeOnce(observedUsage ?? fallbackUsage());
+          return;
+        }
+        const chunkText = decoder.decode(value, { stream: true });
+        streamedChars += chunkText.length;
+        tail = (tail + chunkText).slice(-200_000);
+        const found = extractOpenAiUsageFromSseText(tail);
+        if (found) {
+          observedUsage = found;
+        }
+        controller.enqueue(value);
+      } catch (error) {
+        if (!finished) {
+          finished = true;
+          await chargeOnce(observedUsage ?? fallbackUsage());
+        }
+        controller.error(error);
+      }
+    },
+  });
+
+  return new Response(stream, {
+    headers: {
+      "Cache-Control": "no-cache, no-transform",
+      Connection: "keep-alive",
+      "Content-Type": "text/event-stream; charset=utf-8",
+    },
+    status: upstream.status,
+  });
+}

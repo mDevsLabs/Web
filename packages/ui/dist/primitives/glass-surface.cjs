@@ -1,6 +1,5 @@
 "use client";
 "use strict";
-"use client";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -28,8 +27,4 @@ var import_react = require("react");
 var import_utils = require("../internal/utils.cjs");
 const GlassSurface = (0, import_react.forwardRef)(function GlassSurface2({ padding = "md", className, ...props }, ref) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { ...props, ref, className: (0, import_utils.cx)("md-glass", `md-pad-${padding}`, className) });
-});
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  GlassSurface
 });

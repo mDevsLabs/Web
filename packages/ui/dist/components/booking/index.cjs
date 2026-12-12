@@ -27,17 +27,3 @@ __reExport(booking_exports, require("./booking-timeline.cjs"), module.exports);
 __reExport(booking_exports, require("./booking-stats.cjs"), module.exports);
 __reExport(booking_exports, require("./booking-empty-state.cjs"), module.exports);
 __reExport(booking_exports, require("./booking-settings.cjs"), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
-  ...require("./types.cjs"),
-  ...require("./booking-overview.cjs"),
-  ...require("./booking-card.cjs"),
-  ...require("./booking-list.cjs"),
-  ...require("./booking-table.cjs"),
-  ...require("./booking-form.cjs"),
-  ...require("./booking-filters.cjs"),
-  ...require("./booking-timeline.cjs"),
-  ...require("./booking-stats.cjs"),
-  ...require("./booking-empty-state.cjs"),
-  ...require("./booking-settings.cjs")
-});

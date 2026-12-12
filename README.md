@@ -6,7 +6,7 @@ planifiées — plus quatre applications portées sous son propre domaine
 (`/vibe`, `/site`, `/blackline`) et une application de révision
 (`/quizzly`).
 
-Version : **0.9.5**.
+Version : **0.9.7**.
 
 ## Architecture & Runtimes
 
@@ -41,10 +41,12 @@ pnpm dev
 ```
 
 L'application est servie sur `http://localhost:3000`. Les variables
-indispensables sont `DATABASE_URL`, `MAI_JWT_SECRET`, `MAI_API_URL` (défaut
-`https://mai.val.run`) et `MCP_ENCRYPTION_KEY` — sans cette dernière, le coffre
-de secrets des intégrations et des serveurs MCP est inutilisable. `.env.example`
-fait foi pour la liste complète.
+indispensables en production sont `DATABASE_URL`, `MAI_JWT_SECRET`, `REDIS_URL`
+et `MCP_ENCRYPTION_KEY` — sans cette dernière, le coffre de secrets des
+intégrations et des serveurs MCP est inutilisable. `MAI_API_URL` (défaut
+`https://mai.val.run`) sert uniquement au relais legacy Site
+(`app/(chat)/api/site/backend/[...path]`) et aux replis de transition.
+`.env.example` fait foi pour la liste complète.
 
 ## Commandes racine
 
