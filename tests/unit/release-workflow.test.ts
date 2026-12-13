@@ -1,10 +1,14 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const WORKFLOW_PATH = path.resolve(
   import.meta.dirname,
   "../../.github/workflows/build.yml"
+);
+const GRADLE_MIRROR_SCRIPT_PATH = path.resolve(
+  import.meta.dirname,
+  "../../.github/gradle/maven-mirror.init.gradle"
 );
 
 const REQUIRED_PUBLISH_NEEDS = [
@@ -183,5 +187,32 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
         ref: "refs/heads/main",
       })
     ).toBe(true);
+  });
+
+  it("configure le cache Gradle et le miroir Maven Central sur les builds Android", () => {
+    expect(existsSync(GRADLE_MIRROR_SCRIPT_PATH)).toBe(true);
+    const initScript = readFileSync(GRADLE_MIRROR_SCRIPT_PATH, "utf8");
+    expect(initScript).toContain("repo.maven.apache.org/maven2");
+    expect(initScript).toContain(
+      "https://maven-central.storage-download.googleapis.com/maven2/"
+    );
+    expect(initScript).toContain("beforeSettings");
+    expect(initScript).toContain("settingsEvaluated");
+    expect(initScript).toContain("allprojects");
+
+    for (const [jobName, nextJob] of [
+      ["mobile-android", "mobile-ios"],
+      ["build-android", "build-ios"],
+    ] as const) {
+      const start = yaml.indexOf(`\n  ${jobName}:`);
+      const end = yaml.indexOf(`\n  ${nextJob}:`);
+      expect(start).toBeGreaterThan(-1);
+      expect(end).toBeGreaterThan(start);
+      const section = yaml.slice(start, end);
+      expect(section).toContain("gradle/actions/setup-gradle@");
+      expect(section).toMatch(
+        /--init-script "\$\{\{ github\.workspace \}\}\/\.github\/gradle\/maven-mirror\.init\.gradle"/
+      );
+    }
   });
 });

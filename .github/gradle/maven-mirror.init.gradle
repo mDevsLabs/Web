@@ -1,0 +1,34 @@
+import org.gradle.api.Action
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+import org.gradle.api.artifacts.repositories.RepositoryHandler
+
+// Redirige Maven Central (repo.maven.apache.org / repo1.maven.org) vers le
+// miroir public Google Cloud Storage afin d'éviter les erreurs HTTP 429
+// (« Too Many Requests ») rencontrées sur les runners partagés GitHub Actions.
+Action<RepositoryHandler> applyMavenMirror = { RepositoryHandler handler ->
+    handler.withType(MavenArtifactRepository).configureEach { MavenArtifactRepository repo ->
+        def current = repo.url?.toString() ?: ""
+        if (
+            current.startsWith("https://repo.maven.apache.org/maven2") ||
+            current.startsWith("http://repo.maven.apache.org/maven2") ||
+            current.startsWith("https://repo1.maven.org/maven2") ||
+            current.startsWith("http://repo1.maven.org/maven2")
+        ) {
+            repo.setUrl("https://maven-central.storage-download.googleapis.com/maven2/")
+        }
+    }
+} as Action<RepositoryHandler>
+
+gradle.beforeSettings { settings ->
+    applyMavenMirror.execute(settings.buildscript.repositories)
+    applyMavenMirror.execute(settings.pluginManagement.repositories)
+}
+
+gradle.settingsEvaluated { settings ->
+    applyMavenMirror.execute(settings.dependencyResolutionManagement.repositories)
+}
+
+allprojects {
+    applyMavenMirror.execute(buildscript.repositories)
+    applyMavenMirror.execute(repositories)
+}

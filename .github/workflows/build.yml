@@ -492,6 +492,10 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/canary' }}
       - name: Accepter licences Android SDK
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses < <(yes)'
       - name: Installer les dépendances (workspace unifié)
@@ -516,7 +520,7 @@ jobs:
         working-directory: apps/mobile/android
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleDebug --init-script "${{ github.workspace }}/.github/gradle/maven-mirror.init.gradle" --no-daemon --stacktrace
       - name: Upload APK – Debug
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -630,6 +634,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/canary' }}
       - name: Accepter les licences Android SDK
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses < <(yes)'
       - name: Installer les dépendances
@@ -649,7 +657,7 @@ jobs:
       - name: Rendre gradlew exécutable
         run: chmod +x android/gradlew
       - name: Compiler l'APK Android de développement
-        run: cd android && ./gradlew assembleDebug --no-daemon --stacktrace
+        run: cd android && ./gradlew assembleDebug --init-script "${{ github.workspace }}/.github/gradle/maven-mirror.init.gradle" --no-daemon --stacktrace
       - name: Uploader l'artefact APK
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
