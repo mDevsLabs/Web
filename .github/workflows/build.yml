@@ -481,7 +481,7 @@ jobs:
         run: pnpm exec electron-builder --win --x64 --publish never
       - name: Upload artefact – Linux
         if: matrix.target == 'linux'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mai-desktop-linux-x64
           path: |
@@ -492,7 +492,7 @@ jobs:
           if-no-files-found: error
       - name: Upload artefact – macOS
         if: matrix.target == 'mac'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mai-desktop-macos
           path: |
@@ -501,7 +501,7 @@ jobs:
           if-no-files-found: error
       - name: Upload artefact – Windows
         if: matrix.target == 'win'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mai-desktop-windows-x64
           path: |
@@ -561,7 +561,7 @@ jobs:
           chmod +x ./gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
       - name: Upload APK – Debug
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mai-mobile-android-debug
           path: |
@@ -640,7 +640,7 @@ jobs:
           cd ios/App/build
           zip -r mAI-unsigned.ipa Payload
       - name: Upload IPA – unsigned
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mai-mobile-ios-unsigned
           path: |
@@ -701,7 +701,7 @@ jobs:
       - name: Compiler l'APK Android de développement
         run: cd android && ./gradlew assembleDebug --no-daemon --stacktrace
       - name: Uploader l'artefact APK
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: vibe-android-apk
           path: apps/vibe/android/app/build/outputs/apk/**/*.apk
@@ -776,7 +776,7 @@ jobs:
           cp -R ios/App/build/App.xcarchive/Products/Applications/*.app Payload/
           zip -r vibe-ios-unsigned.ipa Payload
       - name: Uploader l'artefact IPA
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: vibe-ios-ipa
           path: apps/vibe/vibe-ios-unsigned.ipa
@@ -897,7 +897,7 @@ jobs:
             tar -czf "dist-cli-artifact/mai-cli-${{ matrix.cli_target }}.tar.gz" -C apps/cli/dist/bin mai
           fi
       - name: Uploader l'artefact mAI CLI
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-mai-cli-${{ matrix.cli_target }}
           path: dist-cli-artifact/*
@@ -956,7 +956,7 @@ jobs:
           bun run build
           bunx electron-builder --win nsis msi --x64 --publish never --config electron-builder.config.ts
       - name: Uploader les artefacts mAI Code Windows
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-mai-code-windows
           path: |
@@ -1005,7 +1005,7 @@ jobs:
           bun run build
           bunx electron-builder --mac dmg zip --arm64 --publish never --config electron-builder.config.ts -c.mac.identity=null
       - name: Uploader les artefacts mAI Code macOS
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-mai-code-macos
           path: |
@@ -1059,7 +1059,7 @@ jobs:
           bun run build
           bunx electron-builder --linux AppImage deb --x64 --publish never --config electron-builder.config.ts
       - name: Uploader les artefacts mAI Code Linux
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-mai-code-linux
           path: |
@@ -1470,7 +1470,7 @@ jobs:
         run: node scripts/update-mai-from-opencode.mjs --target "$UPSTREAM_TARGET" --dry-run --json --report-file upstream-sync-report.json
       - name: Publier le rapport de synchronisation en artefact
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: upstream-sync-report
           path: upstream-sync-report.json
