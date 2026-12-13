@@ -436,13 +436,7 @@ const agentModels = [
 const goAndAgent = {
   models: [...agentModels, ...goModels],
   current: "claude-agent:opus",
-  recent: [
-    "claude-agent:opus",
-    "mai-go:kimi-k3",
-    "claude-agent:fable",
-    "mai-go:deepseek-v4.1-flash",
-    "mai-go:glm-5.3",
-  ],
+  recent: ["claude-agent:opus", "mai-go:kimi-k3", "claude-agent:fable", "mai-go:deepseek-v4.1-flash", "mai-go:glm-5.3"],
 }
 
 const favorites = {

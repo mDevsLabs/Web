@@ -1,10 +1,12 @@
 import { expect, test } from "bun:test"
 import { matchSites } from "./site-search"
 
-const sites = ["github.com", "linear.app", "xn--mnchen-3ya.de", "alice.github.io", "127.0.0.1", "[::1]"].map((site) => ({
-  site,
-  cookies: 1,
-}))
+const sites = ["github.com", "linear.app", "xn--mnchen-3ya.de", "alice.github.io", "127.0.0.1", "[::1]"].map(
+  (site) => ({
+    site,
+    cookies: 1,
+  }),
+)
 
 const search = (query: string) => matchSites(sites, query).map((item) => item.site)
 

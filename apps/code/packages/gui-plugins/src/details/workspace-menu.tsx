@@ -59,8 +59,7 @@ export function SessionWorkspaceMenu(props: {
     if (open) move.dispatch({ type: "menu.opened", projectID: props.project.id })
   }
 
-  const request = (target: WorkspaceMoveTarget) =>
-    move.dispatch({ type: "move.requested", target, running: running() })
+  const request = (target: WorkspaceMoveTarget) => move.dispatch({ type: "move.requested", target, running: running() })
 
   const items = () => (
     <Menu.Group>
@@ -222,7 +221,9 @@ function createWorkspaceMoveController(
       // One effect that throws must not skip the others.
       next.effects.forEach(
         (effect) =>
-          void Promise.try(() => run(effect)).catch((cause: unknown) => console.error("[details] workspace move", cause)),
+          void Promise.try(() => run(effect)).catch((cause: unknown) =>
+            console.error("[details] workspace move", cause),
+          ),
       )
     } finally {
       queue.shift()
@@ -380,7 +381,9 @@ function createWorkspaceMoveController(
       () => server.data,
       (data) =>
         onCleanup(
-          data.on("worktree.updated", (event) => dispatch({ type: "worktree.updated", projectID: event.data.projectID })),
+          data.on("worktree.updated", (event) =>
+            dispatch({ type: "worktree.updated", projectID: event.data.projectID }),
+          ),
         ),
     )
     createKeyed(

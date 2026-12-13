@@ -25,12 +25,16 @@ export const ensureMachineClient = Effect.fn("cli.machine.client")(function* () 
   const standalone = yield* Effect.serviceOption(Standalone)
   if (Option.getOrElse(standalone, () => false))
     return yield* Effect.fail(
-      new Error("--standalone starts a server for this command only; a machine needs one that keeps running."),
+      new Error(
+        "--standalone démarre un serveur pour cette commande uniquement ; une machine nécessite un serveur persistant.",
+      ),
     )
   const serverFlag = yield* Effect.serviceOption(Server).pipe(Effect.map(Option.flatten))
   if (Option.isNone(serverFlag) && (yield* ServiceConfig.read()).disabled === true)
     return yield* Effect.fail(
-      new Error("Managing machines requires the background service; run `mai service unset disabled` first."),
+      new Error(
+        "La gestion des machines requiert le service d’arrière-plan ; exécutez d’abord « mai service unset disabled ».",
+      ),
     )
   const server = yield* ServerConnection.resolve()
   return MaiCode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) })
@@ -57,28 +61,28 @@ export function formatMachineAdd(input: {
   if (!input.tty) return input.join + EOL
   const addresses = input.reach.length
     ? input.reach.map((entry) => `  ${entry.type === "iroh" ? "iroh" : entry.url}`)
-    : ["  (none)"]
+    : ["  (aucune)"]
   const access = input.reach.some((entry) => entry.type === "iroh")
-    ? "Works from any network."
+    ? "Fonctionne depuis n’importe quel réseau."
     : input.reach.some((entry) => entry.type === "url" && !isLoopback(new URL(entry.url).hostname))
-      ? "Works from computers that can reach one of these addresses."
-      : "Only works on this computer. Pass --url with an address other computers can reach."
+      ? "Fonctionne depuis les ordinateurs pouvant joindre l’une de ces adresses."
+      : "Fonctionne uniquement sur cet ordinateur. Passez --url avec une adresse joignable depuis d’autres ordinateurs."
   return (
     [
-      `Machine: ${input.name}`,
+      `Machine : ${input.name}`,
       formatExpiry(input.expires, input.now),
       "",
       input.join,
       "",
       access,
-      "Addresses:",
+      "Adresses :",
       ...addresses,
     ].join(EOL) + EOL
   )
 }
 
 export function formatMachineList(machines: ReadonlyArray<MachineInfo>) {
-  if (machines.length === 0) return "No machines added."
+  if (machines.length === 0) return "Aucune machine ajoutée."
   const nameWidth = Math.max(...machines.map((machine) => machine.id.length))
   const statusWidth = Math.max(...machines.map((machine) => machine.status.type.length))
   return machines
@@ -104,25 +108,27 @@ export function formatMachineDetails(status: MachineStatus) {
   if (status.type !== "incompatible") return undefined
   const reason = status.reason
   if (reason.type === "protocol-error")
-    return "worker sent a first message this server can't read; update mai-worker on that machine"
+    return "le worker a envoyé un premier message illisible par ce serveur ; mettez à jour mai-worker sur cette machine"
   const update =
-    reason.worker < reason.server ? "update mai-worker on that machine" : "update mAI Code on this server"
-  return `worker speaks protocol ${reason.worker}, this server needs ${reason.server}; ${update}`
+    reason.worker < reason.server
+      ? "mettez à jour mai-worker sur cette machine"
+      : "mettez à jour mAI Code sur ce serveur"
+  return `le worker utilise le protocole ${reason.worker}, ce serveur requiert ${reason.server} ; ${update}`
 }
 
 export function formatMachineError(error: unknown, name?: string) {
   if (isForbiddenError(error)) {
-    return "Machines are experimental and disabled on this server. Turn them on with MAI_CODE_FLAGS=machines or experimental.machines: true in your config."
+    return "Les machines sont expérimentales et désactivées sur ce serveur. Activez-les avec MAI_CODE_FLAGS=machines ou experimental.machines: true dans votre configuration."
   }
   if (isInvalidRequestError(error) && error.kind === "invalid_name") {
-    const label = name === undefined ? "That name" : JSON.stringify(name)
-    return `${label} is not a valid machine name. Use lowercase letters, digits, and hyphens, starting with a letter, 2 to 63 characters, and not "local".`
+    const label = name === undefined ? "Ce nom" : JSON.stringify(name)
+    return `${label} n’est pas un nom de machine valide. Utilisez des lettres minuscules, des chiffres et des tirets, en commençant par une lettre, de 2 à 63 caractères, et pas « local ».`
   }
-  if (isMachineNotFoundError(error)) return `No machine named ${JSON.stringify(name ?? error.machine)}.`
+  if (isMachineNotFoundError(error)) return `Aucune machine nommée ${JSON.stringify(name ?? error.machine)}.`
   if (isConflictError(error)) {
     const target = name ?? error.resource
-    const label = target === undefined ? "This machine" : `Machine ${JSON.stringify(target)}`
-    return `${label} is already paired. Pass --replace to issue a new join string; once the new computer joins, the computer currently paired stops being able to connect.`
+    const label = target === undefined ? "Cette machine" : `La machine ${JSON.stringify(target)}`
+    return `${label} est déjà appairée. Passez --replace pour générer une nouvelle chaîne de connexion ; dès que le nouvel ordinateur rejoint, l’ordinateur actuellement appairé ne pourra plus se connecter.`
   }
   return errorMessage(error)
 }
@@ -130,13 +136,13 @@ export function formatMachineError(error: unknown, name?: string) {
 export function formatMachineUpdate(result: MachineUpdateResult) {
   switch (result.state) {
     case "up-to-date":
-      return `${result.machine} already runs worker ${result.version}.`
+      return `${result.machine} exécute déjà le worker ${result.version}.`
     case "downloading":
-      return `${result.machine} is downloading worker ${result.version}.`
+      return `${result.machine} télécharge le worker ${result.version}.`
     case "draining":
-      return `${result.machine} has worker ${result.version} ready and restarts once ${plural(result.runningProcesses ?? 0, "running command")} and ${plural(result.activeForwards ?? 0, "port forward")} finish.`
+      return `${result.machine} a le worker ${result.version} prêt et redémarrera une fois ${plural(result.runningProcesses ?? 0, "commande en cours", "commandes en cours")} et ${plural(result.activeForwards ?? 0, "redirection de port", "redirections de port")} terminés.`
     case "restarting":
-      return `${result.machine} is restarting on worker ${result.version}.`
+      return `${result.machine} redémarre sur le worker ${result.version}.`
   }
 }
 
@@ -154,14 +160,14 @@ export function reportMachineError(error: unknown, name?: string) {
   })
 }
 
-function plural(count: number, noun: string) {
-  return `${count} ${noun}${count === 1 ? "" : "s"}`
+function plural(count: number, noun: string, pluralNoun = `${noun}s`) {
+  return `${count} ${count === 1 ? noun : pluralNoun}`
 }
 
 function formatExpiry(expires: number, now = Date.now()) {
   const remaining = Math.max(0, expires - now)
   const minutes = Math.round(remaining / 60_000)
   const at = new Date(expires).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-  if (minutes === 0) return `Expires in less than a minute (at ${at}).`
-  return `Expires in ${minutes} ${minutes === 1 ? "minute" : "minutes"} (at ${at}).`
+  if (minutes === 0) return `Expire dans moins d’une minute (à ${at}).`
+  return `Expire dans ${minutes} ${minutes === 1 ? "minute" : "minutes"} (à ${at}).`
 }

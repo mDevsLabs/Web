@@ -6,8 +6,7 @@ const server: ServerConnection.HttpBase = {
   url: "http://localhost:4096",
 }
 
-const info = (version = "1.2.3") =>
-  Response.json({ version, pid: 1, urls: [server.url], paths: { tmp: "/tmp/mai" } })
+const info = (version = "1.2.3") => Response.json({ version, pid: 1, urls: [server.url], paths: { tmp: "/tmp/mai" } })
 
 // SAFETY: `checkServerHealth` only calls `fetch(input, init)`, which these fakes implement; none reads `preconnect`.
 const fakeFetch = (handler: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>) =>

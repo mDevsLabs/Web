@@ -78,13 +78,13 @@ export function MediaPip(props: { pip: MediaPipRequest }) {
   )
 
   const commands = [
-    { id: "media.pip.toggle", title: "Picture-in-picture: play or pause", run: transport.toggle },
-    { id: "media.pip.expand", title: "Picture-in-picture: open in viewer", run: expand },
-    { id: "media.pip.close", title: "Picture-in-picture: close", run: media.closePip },
+    { id: "media.pip.toggle", title: "Image dans l’image : lecture ou pause", run: transport.toggle },
+    { id: "media.pip.expand", title: "Image dans l’image : ouvrir dans la visionneuse", run: expand },
+    { id: "media.pip.close", title: "Image dans l’image : fermer", run: media.closePip },
   ]
   Keymap.createLayer(() => ({
     mode: "global",
-    commands: commands.map((command) => ({ ...command, group: "Media", palette: true, bind: false })),
+    commands: commands.map((command) => ({ ...command, group: "Média", palette: true, bind: false })),
   }))
   Keymap.createLayer(() => ({ bindings: commands.map((command) => command.id) }))
 
@@ -141,7 +141,7 @@ export function MediaPip(props: { pip: MediaPipRequest }) {
         <Switch>
           <Match when={failed() || file().failed}>
             <box width="100%" height="100%" alignItems="center" justifyContent="center">
-              <text fg={theme.text.feedback.error.base}>Can't play this video</text>
+              <text fg={theme.text.feedback.error.base}>Impossible de lire cette vidéo</text>
             </box>
           </Match>
           <Match when={file().path}>

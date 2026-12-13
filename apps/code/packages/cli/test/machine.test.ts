@@ -113,32 +113,33 @@ describe("machine output formatting", () => {
 
     const tty = formatMachineAdd({ name: "gpu", join: "ocjoin_example", expires, reach, tty: true, now })
     const lines = tty.trimEnd().split(EOL)
-    expect(lines[0]).toBe("Machine: gpu")
-    expect(lines[1]).toContain("Expires in 5 minutes")
+    expect(lines[0]).toBe("Machine : gpu")
+    expect(lines[1]).toContain("Expire dans 5 minutes")
     expect(lines).toContain("ocjoin_example")
     expect(lines).toContain("  wss://example.com/api/experimental/machine/link")
-    expect(lines).toContain("Works from computers that can reach one of these addresses.")
+    expect(lines).toContain("Fonctionne depuis les ordinateurs pouvant joindre l’une de ces adresses.")
   })
 
   test.each([
     {
       reach: [{ type: "url", url: "ws://localhost:4096" }, { type: "iroh" }],
-      sentence: "Works from any network.",
+      sentence: "Fonctionne depuis n’importe quel réseau.",
     },
     {
       reach: [{ type: "url", url: "wss://example.com" }],
-      sentence: "Works from computers that can reach one of these addresses.",
+      sentence: "Fonctionne depuis les ordinateurs pouvant joindre l’une de ces adresses.",
     },
     {
       reach: ["localhost", "127.0.0.1", "[::1]"].map((host) => ({ type: "url", url: `ws://${host}:4096` })),
-      sentence: "Only works on this computer. Pass --url with an address other computers can reach.",
+      sentence:
+        "Fonctionne uniquement sur cet ordinateur. Passez --url avec une adresse joignable depuis d’autres ordinateurs.",
     },
   ] satisfies Array<{ reach: MachineInvite["reach"]; sentence: string }>)(
     "explains invite reach: $sentence",
     ({ reach, sentence }) => {
       const input = { name: "gpu", join: "ocjoin_example", expires: 300_000, now: 0, reach }
       const output = formatMachineAdd({ ...input, tty: true })
-      expect(output).toContain(`${sentence}${EOL}Addresses:${EOL}`)
+      expect(output).toContain(`${sentence}${EOL}Adresses :${EOL}`)
       for (const entry of reach) expect(output).toContain(`  ${entry.type === "iroh" ? "iroh" : entry.url}${EOL}`)
       expect(formatMachineAdd({ ...input, tty: false })).toBe(`ocjoin_example${EOL}`)
     },
@@ -160,7 +161,7 @@ describe("machine output formatting", () => {
   )
 
   test("formats empty and populated machine lists", () => {
-    expect(formatMachineList([])).toBe("No machines added.")
+    expect(formatMachineList([])).toBe("Aucune machine ajoutée.")
     expect(
       formatMachineList([
         { id: "gpu", status: { type: "online", os: "linux", arch: "x64" } },
@@ -173,7 +174,7 @@ describe("machine output formatting", () => {
         "gpu     online        linux/x64",
         "laptop  offline",
         "worker  unpaired",
-        "pro     incompatible  worker speaks protocol 2, this server needs 3; update mai-worker on that machine",
+        "pro     incompatible  le worker utilise le protocole 2, ce serveur requiert 3 ; mettez à jour mai-worker sur cette machine",
       ].join(EOL),
     )
   })
@@ -196,16 +197,16 @@ describe("machine output formatting", () => {
   })
 
   test.each([
-    [{ state: "up-to-date" }, "gpu already runs worker 0.3.0."],
-    [{ state: "downloading" }, "gpu is downloading worker 0.3.0."],
-    [{ state: "restarting" }, "gpu is restarting on worker 0.3.0."],
+    [{ state: "up-to-date" }, "gpu exécute déjà le worker 0.3.0."],
+    [{ state: "downloading" }, "gpu télécharge le worker 0.3.0."],
+    [{ state: "restarting" }, "gpu redémarre sur le worker 0.3.0."],
     [
       { state: "draining", runningProcesses: 1, activeForwards: 2 },
-      "gpu has worker 0.3.0 ready and restarts once 1 running command and 2 port forwards finish.",
+      "gpu a le worker 0.3.0 prêt et redémarrera une fois 1 commande en cours et 2 redirections de port terminés.",
     ],
     [
       { state: "draining" },
-      "gpu has worker 0.3.0 ready and restarts once 0 running commands and 0 port forwards finish.",
+      "gpu a le worker 0.3.0 prêt et redémarrera une fois 0 commandes en cours et 0 redirections de port terminés.",
     ],
   ] satisfies Array<[Omit<MachineUpdateResult, "machine" | "version">, string]>)(
     "describes update %j",
@@ -229,7 +230,7 @@ describe("machine output formatting", () => {
       formatMachineUpdateError({ _tag: "InvalidRequestError", kind: "invalid_version", message: "not a version" }),
     ).toBe("not a version")
     expect(formatMachineUpdateError({ _tag: "MachineNotFoundError", machine: "x", message: "missing" }, "x")).toBe(
-      'No machine named "x".',
+      'Aucune machine nommée "x".',
     )
     expect(formatMachineUpdateError({ _tag: "ForbiddenError", message: "disabled" })).toContain(
       "MAI_CODE_FLAGS=machines",
@@ -240,13 +241,13 @@ describe("machine output formatting", () => {
     expect(formatMachineError({ _tag: "ForbiddenError", message: "disabled" })).toContain("MAI_CODE_FLAGS=machines")
     expect(formatMachineError({ _tag: "ForbiddenError", message: "disabled" })).toContain("experimental.machines: true")
     expect(formatMachineError({ _tag: "InvalidRequestError", kind: "invalid_name", message: "bad" }, "Bad")).toContain(
-      "2 to 63",
+      "2 à 63",
     )
     const conflict = formatMachineError({ _tag: "ConflictError", resource: "gpu", message: "paired" }, "gpu")
     expect(conflict).toContain("--replace")
-    expect(conflict).toContain("stops being able to connect")
+    expect(conflict).toContain("ne pourra plus se connecter")
     expect(formatMachineError({ _tag: "MachineNotFoundError", machine: "x", message: "missing" }, "x")).toBe(
-      'No machine named "x".',
+      'Aucune machine nommée "x".',
     )
   })
 })
@@ -255,7 +256,7 @@ describe("machine update", () => {
   test("updates one machine, draining by default", async () => {
     const result = await update({ name: "gpu" }, { update: () => ({ version: "0.2.0", state: "downloading" }) })
     expect(result.updates).toEqual([{ name: "gpu", mode: "drain" }])
-    expect(result.stdout).toEqual(["gpu is downloading worker 0.2.0."])
+    expect(result.stdout).toEqual(["gpu télécharge le worker 0.2.0."])
     expect(result.stderr).toEqual([])
     expect(result.failed).toBe(false)
   })
@@ -266,7 +267,7 @@ describe("machine update", () => {
       { update: () => ({ version: "0.3.0", state: "restarting" }) },
     )
     expect(result.updates).toEqual([{ name: "gpu", version: "0.3.0", mode: "force" }])
-    expect(result.stdout).toEqual(["gpu is restarting on worker 0.3.0."])
+    expect(result.stdout).toEqual(["gpu redémarre sur le worker 0.3.0."])
   })
 
   test("reports a refusal and fails", async () => {
@@ -284,8 +285,10 @@ describe("machine update", () => {
   })
 
   test("needs exactly one of a name and --all", async () => {
-    expect(await failure({})).toBe("Pass a machine name, or --all to update every online machine.")
-    expect(await failure({ name: "gpu", all: true })).toBe("Pass a machine name or --all, not both.")
+    expect(await failure({})).toBe(
+      "Indiquez un nom de machine, ou --all pour mettre à jour toutes les machines en ligne.",
+    )
+    expect(await failure({ name: "gpu", all: true })).toBe("Indiquez un nom de machine ou --all, pas les deux.")
   })
 
   test("--all updates every online machine, notes the rest, and fails when any update fails", async () => {
@@ -313,10 +316,10 @@ describe("machine update", () => {
     )
     expect(result.updates.map((input) => input.name).sort()).toEqual(["cpu", "gpu"])
     expect(result.stdout).toEqual([
-      "Skipping laptop: offline.",
-      "Skipping fresh: unpaired.",
-      "Skipping pro: incompatible, worker speaks protocol 2, this server needs 3; update mai-worker on that machine.",
-      "gpu has worker 0.2.0 ready and restarts once 2 running commands and 0 port forwards finish.",
+      "Ignoré laptop : offline.",
+      "Ignoré fresh : unpaired.",
+      "Ignoré pro : incompatible, le worker utilise le protocole 2, ce serveur requiert 3 ; mettez à jour mai-worker sur cette machine.",
+      "gpu a le worker 0.2.0 prêt et redémarrera une fois 2 commandes en cours et 0 redirections de port terminés.",
     ])
     expect(result.stderr).toEqual(["cpu did not answer"])
     expect(result.failed).toBe(true)
@@ -325,7 +328,7 @@ describe("machine update", () => {
   test("--all with no online machine updates nothing", async () => {
     const result = await update({ all: true }, { lists: [[{ id: "laptop", status: { type: "offline" } }]] })
     expect(result.updates).toEqual([])
-    expect(result.stdout).toEqual(["Skipping laptop: offline.", "No online machines to update."])
+    expect(result.stdout).toEqual(["Ignoré laptop : offline.", "Aucune machine en ligne à mettre à jour."])
     expect(result.failed).toBe(false)
   })
 
@@ -338,7 +341,7 @@ describe("machine update", () => {
       },
     )
     expect(result.lists).toBe(3)
-    expect(result.stdout).toEqual(["gpu is downloading worker 0.3.0.", "gpu is online on worker 0.3.0."])
+    expect(result.stdout).toEqual(["gpu télécharge le worker 0.3.0.", "gpu est en ligne sur le worker 0.3.0."])
     expect(result.failed).toBe(false)
   })
 
@@ -348,7 +351,7 @@ describe("machine update", () => {
       { lists: [], update: () => ({ version: "0.2.0", state: "up-to-date" }) },
     )
     expect(result.lists).toBe(0)
-    expect(result.stdout).toEqual(["gpu already runs worker 0.2.0."])
+    expect(result.stdout).toEqual(["gpu exécute déjà le worker 0.2.0."])
     expect(result.failed).toBe(false)
   })
 
@@ -358,7 +361,9 @@ describe("machine update", () => {
       { lists: [[online("gpu", "0.2.0")]], update: () => ({ version: "0.3.0", state: "downloading" }) },
     )
     expect(result.lists).toBe(3)
-    expect(result.stderr).toEqual(["Timed out after 0s waiting for gpu to come back on worker 0.3.0; it runs 0.2.0."])
+    expect(result.stderr).toEqual([
+      "Délai dépassé après 0s en attendant le retour de gpu sur le worker 0.3.0 ; exécute 0.2.0.",
+    ])
     expect(result.failed).toBe(true)
   })
 
@@ -372,7 +377,7 @@ describe("machine update", () => {
     )
     expect(result.lists).toBe(1)
     expect(result.stderr).toEqual([
-      "gpu came back incompatible: worker sent a first message this server can't read; update mai-worker on that machine.",
+      "gpu est revenu incompatible : le worker a envoyé un premier message illisible par ce serveur ; mettez à jour mai-worker sur cette machine.",
     ])
     expect(result.failed).toBe(true)
   })

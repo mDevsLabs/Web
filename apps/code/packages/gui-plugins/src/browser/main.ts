@@ -143,7 +143,12 @@ const setup: Plugin.MainSetup = (ctx) => {
 
   // The history of the other browser comes with its sign-ins. It never fails an import that brought cookies: history
   // that cannot be read or stored is no pages.
-  const importHistory = async (current: Profile, source: string, profile: string, sites: readonly string[] | undefined) => {
+  const importHistory = async (
+    current: Profile,
+    source: string,
+    profile: string,
+    sites: readonly string[] | undefined,
+  ) => {
     const pages = await current.readHistory(source, profile, sites)
 
     return pages.length > 0 ? (await history()).add(pages) : 0
@@ -245,7 +250,8 @@ const setup: Plugin.MainSetup = (ctx) => {
     createTab: async (input, caller) => (await pane()).createTab(caller.window, input.binding, input.owner, input.url),
     closeTab: async (input, caller) => (await pane()).closeTab(caller.window, input.binding, input.owner, input.id),
     find: async (input, caller) => (await pane()).find(caller.window, input.binding, input.tabID, input.action),
-    notice: async (input, caller) => (await pane()).notice(caller.window, input.binding, input.tabID, input.token, input.dismiss, input.copy),
+    notice: async (input, caller) =>
+      (await pane()).notice(caller.window, input.binding, input.tabID, input.token, input.dismiss, input.copy),
     reviewLink: async (input, caller) => (await pane()).reviewLink(caller.window, input.binding, input.url),
     answer: async (input, caller) =>
       (await pane()).answer(caller.window, input.binding, input.tabID, input.id, input.answer),
@@ -256,11 +262,13 @@ const setup: Plugin.MainSetup = (ctx) => {
       (await pane()).setViewport(caller.window, input.binding, input.tabID, input.viewport),
     site: async (input, caller) => (await pane()).site(caller.window, input.binding, input.tabID),
     clearSite: async (input, caller) => (await pane()).clearSite(caller.window, input.binding, input.tabID),
-    clearCache: async (input, caller) => (await pane()).clearCache(caller.window, input.binding, input.tabID, input.address),
+    clearCache: async (input, caller) =>
+      (await pane()).clearCache(caller.window, input.binding, input.tabID, input.address),
     reveal: async (input, caller) => (await pane()).reveal(caller.window, input.binding, input.tabID),
-    openPage: async (input, caller) => (await pane()).openPage(caller.window, input.binding, input.tabID, input.expected),
+    openPage: async (input, caller) =>
+      (await pane()).openPage(caller.window, input.binding, input.tabID, input.expected),
     close: async (input, caller) => (await pane()).close(caller.window, input.binding),
-    forget: async (input) => (await load()).forget(input.server,input.session),
+    forget: async (input) => (await load()).forget(input.server, input.session),
   })
 
   // Jobs that write the profile run one after another, whichever window or surface started them: each surface runs
@@ -288,12 +296,16 @@ const setup: Plugin.MainSetup = (ctx) => {
         const current = await profile()
         // Without sign-ins no cookie is read or written, so the other browser's cookie key is never asked for either:
         // no Keychain or key-store prompt. Without history its pages are not read and the history store is not opened.
-        const result = input.cookies === false ? NO_COOKIES : await current.importBrowser(input.source, input.profile, input.sites)
+        const result =
+          input.cookies === false ? NO_COOKIES : await current.importBrowser(input.source, input.profile, input.sites)
 
         if (result.type !== "imported" || !input.history) return result
 
         const pages = await importHistory(current, input.source, input.profile, input.sites).catch((cause: unknown) => {
-          ctx.log.write("warn", "another browser's history was not imported", { source: input.source, cause: String(cause) })
+          ctx.log.write("warn", "another browser's history was not imported", {
+            source: input.source,
+            cause: String(cause),
+          })
 
           return 0
         })

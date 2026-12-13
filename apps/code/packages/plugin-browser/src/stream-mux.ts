@@ -321,7 +321,10 @@ export function createServerMux(socket: BrowserTunnelHost.BinarySocket, options:
     shutdown(1001, "heartbeat timeout", true)
   })
 
-  const cleanupStream = (stream: ServerStream, sendReset?: { readonly code: StreamWire.ResetCodeValue; readonly reason: string }) => {
+  const cleanupStream = (
+    stream: ServerStream,
+    sendReset?: { readonly code: StreamWire.ResetCodeValue; readonly reason: string },
+  ) => {
     if (stream.status === "closed") return
     const wasConnecting = stream.status === "connecting"
     stream.status = "closed"
@@ -452,11 +455,10 @@ export function createServerMux(socket: BrowserTunnelHost.BinarySocket, options:
     }
     streams.set(stream.id, stream)
 
-    void connectTarget(
-      { host: frame.host, port: frame.port },
-      options.policy,
-      { signal: stream.connectAbort.signal, timeoutMs: options.connectTimeoutMs ?? 10_000 },
-    ).then(
+    void connectTarget({ host: frame.host, port: frame.port }, options.policy, {
+      signal: stream.connectAbort.signal,
+      timeoutMs: options.connectTimeoutMs ?? 10_000,
+    }).then(
       (targetSocket) => {
         if (closed || stream.status !== "connecting") {
           targetSocket.destroy()
@@ -506,7 +508,10 @@ export function createServerMux(socket: BrowserTunnelHost.BinarySocket, options:
         targetSocket.once("close", (hadError: boolean) => {
           if (closed || stream.status !== "open") return
           if (hadError) {
-            cleanupStream(stream, { code: StreamWire.ResetCode.INTERNAL_ERROR, reason: "Target socket closed with error." })
+            cleanupStream(stream, {
+              code: StreamWire.ResetCode.INTERNAL_ERROR,
+              reason: "Target socket closed with error.",
+            })
             return
           }
           if (!stream.outboundFinPending && !stream.outboundFinSent) {
@@ -540,7 +545,10 @@ export function createServerMux(socket: BrowserTunnelHost.BinarySocket, options:
       return
     }
     if (!reserveBytes(len)) {
-      cleanupStream(stream, { code: StreamWire.ResetCode.LIMIT_EXCEEDED, reason: "Attachment inbound buffer limit exceeded." })
+      cleanupStream(stream, {
+        code: StreamWire.ResetCode.LIMIT_EXCEEDED,
+        reason: "Attachment inbound buffer limit exceeded.",
+      })
       return
     }
     stream.recvWindow -= len

@@ -554,6 +554,7 @@ export function ComposerEditor(props: ComposerEditorProps) {
                 commandsLabel={i18n.t("ui.promptInput.commands")}
                 contextLabel={i18n.t("ui.promptInput.context")}
                 shellLabel={i18n.t("ui.promptInput.shell")}
+                showShell={view.shellEnabled?.() !== false}
                 onAttach={props.controller.attach}
                 onAddSecret={props.onAddSecret}
                 onCommands={props.controller.openCommands}
@@ -606,10 +607,7 @@ export function ComposerEditor(props: ComposerEditorProps) {
                     // Hidden at the standard speed, so it adds nothing to the composer until a speed is chosen with
                     // the speed command.
                     <Show when={control.options().length > 1 && control.current() !== "standard"}>
-                      <ComposerEditorConfiguredSelect
-                        title={i18n.t("ui.promptInput.chooseSpeed")}
-                        control={control}
-                      />
+                      <ComposerEditorConfiguredSelect title={i18n.t("ui.promptInput.chooseSpeed")} control={control} />
                     </Show>
                   )}
                 </Show>
@@ -1188,6 +1186,7 @@ function ComposerEditorAddMenu(props: {
   commandsLabel: string
   contextLabel: string
   shellLabel: string
+  showShell?: boolean
   onAttach: () => void
   onAddSecret?: () => void
   onCommands: () => void
@@ -1228,9 +1227,7 @@ function ComposerEditorAddMenu(props: {
               {props.attachLabel}
             </Menu.Item>
             <Show when={props.onAddSecret}>
-              <Menu.Item onSelect={() => props.onAddSecret?.()}>
-                {props.secretLabel}
-              </Menu.Item>
+              <Menu.Item onSelect={() => props.onAddSecret?.()}>{props.secretLabel}</Menu.Item>
             </Show>
             <Menu.Separator />
             <Menu.Item onSelect={props.onCommands} shortcut="/">
@@ -1239,9 +1236,11 @@ function ComposerEditorAddMenu(props: {
             <Menu.Item onSelect={props.onContext} shortcut="@">
               {props.contextLabel}
             </Menu.Item>
-            <Menu.Item onSelect={props.onShell} shortcut="!">
-              {props.shellLabel}
-            </Menu.Item>
+            <Show when={props.showShell !== false}>
+              <Menu.Item onSelect={props.onShell} shortcut="!">
+                {props.shellLabel}
+              </Menu.Item>
+            </Show>
           </Menu.Content>
         </Menu.Portal>
       </Menu>
@@ -1838,13 +1837,13 @@ function ComposerEditorTouchBar(props: { controller: ComposerEditorModel; docked
           onClick={props.controller.attach}
         />
         <For
-          each={
+          each={(
             [
               { action: "composer-commands", glyph: "/", label: "ui.promptInput.commands", run: "openCommands" },
               { action: "composer-context", glyph: "@", label: "ui.promptInput.context", run: "openContext" },
               { action: "composer-shell", glyph: "!", label: "ui.promptInput.shell", run: "openShell" },
             ] as const
-          }
+          ).filter((key) => key.action !== "composer-shell" || view.shellEnabled?.() !== false)}
         >
           {(key) => (
             <IconButton

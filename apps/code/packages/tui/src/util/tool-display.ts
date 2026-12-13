@@ -53,7 +53,7 @@ export function webSearchProviderName(provider: unknown) {
 
 export function webSearchProviderLabel(provider: unknown) {
   const name = webSearchProviderName(provider)
-  return name ? `Web Search via ${name}` : "Web Search"
+  return name ? `Recherche Web via ${name}` : "Recherche Web"
 }
 
 export function toolDisplayMetadata(state: unknown): Record<string, unknown> {

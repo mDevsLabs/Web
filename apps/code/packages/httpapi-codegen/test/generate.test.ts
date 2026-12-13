@@ -580,7 +580,9 @@ describe("HttpApiCodegen.generate", () => {
       endpoint.path.startsWith("/experimental/") ? "experimental" : undefined
 
     expect(() => compileContract(source, { namespace })).not.toThrow()
-    expect(() => compileContract(source, { namespace, aliases: new Set(["session.stats"]) })).toThrow("Client alias collision: session.stats")
+    expect(() => compileContract(source, { namespace, aliases: new Set(["session.stats"]) })).toThrow(
+      "Client alias collision: session.stats",
+    )
   })
 
   test("derives nested paths from OpenAPI operation IDs", () => {

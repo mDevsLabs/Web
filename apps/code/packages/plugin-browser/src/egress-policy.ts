@@ -61,19 +61,7 @@ export class EgressDeniedError extends Error {
  * page cannot reach local SSH, mail, SMB, Docker, or Kubernetes control planes.
  */
 export const BLOCKED_MANAGEMENT_PORTS: ReadonlySet<number> = new Set([
-  22,
-  23,
-  25,
-  111,
-  135,
-  137,
-  138,
-  139,
-  445,
-  2375,
-  2376,
-  6443,
-  10250,
+  22, 23, 25, 111, 135, 137, 138, 139, 445, 2375, 2376, 6443, 10250,
 ])
 
 const METADATA_HOSTS: ReadonlySet<string> = new Set([
@@ -369,7 +357,11 @@ async function defaultResolve(host: string): Promise<readonly ResolvedAddress[]>
 }
 
 export function normalizeHost(host: string) {
-  return host.trim().replace(/^\[|\]$/g, "").replace(/\.+$/, "").toLowerCase()
+  return host
+    .trim()
+    .replace(/^\[|\]$/g, "")
+    .replace(/\.+$/, "")
+    .toLowerCase()
 }
 
 export function isMetadataHost(host: string) {
@@ -398,7 +390,7 @@ export function isDirectLoopbackAddress(input: string): boolean {
   const trimmed = input.trim().toLowerCase()
   if (!trimmed || trimmed.includes("%")) return false
   const kind = isIP(trimmed)
-  if (kind === 4) return (parseIpv4(trimmed) >>> 24) === 127
+  if (kind === 4) return parseIpv4(trimmed) >>> 24 === 127
   if (kind === 6) {
     const groups = parseIpv6(trimmed)
     if (!groups) return false
@@ -412,7 +404,7 @@ export function isDirectLoopbackAddress(input: string): boolean {
       groups[4] === 0 &&
       groups[5] === 0xffff
     ) {
-      return (groups[6] >>> 8) === 127
+      return groups[6] >>> 8 === 127
     }
   }
   return false

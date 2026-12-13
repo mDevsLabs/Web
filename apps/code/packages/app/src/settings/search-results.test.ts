@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test"
-import { dict } from "@mdevs/mai-ui/i18n/en"
-import en from "@/runtime/i18n/en"
+import { dict } from "@mdevs/mai-ui/i18n/fr"
+import fr from "@/runtime/i18n/fr"
 import { settingsSearchIndex, type SettingsSearchServer } from "./search-index"
 import { rankSettings } from "./search-results"
 
-const strings = new Map(Object.entries({ ...dict, ...en }))
+const strings = new Map(Object.entries({ ...dict, ...fr }))
 
 const project = { id: "proj_mai", name: "mAI", worktree: "/projects/mai" }
 
@@ -46,7 +46,7 @@ describe("settings search index", () => {
       target: undefined,
       subtab: undefined,
     })
-    expect(rankSettings("font", items)).toHaveLength(3)
+    expect(rankSettings("police", items)).toHaveLength(3)
   })
 
   test("only advertises settings supported by this platform", () => {
@@ -76,10 +76,10 @@ describe("settings search index", () => {
       rankSettings("agent", items)
         .filter((item) => item.title === "Agent")
         .map((item) => item.page),
-    ).toEqual(["Desktop notifications", "Sound effects"])
-    expect(rankSettings("follow-up behavior", items)[0].page).toBe("Preferences / General")
-    expect(rankSettings("fold long messages", items)[0]).toMatchObject({
-      page: "Preferences / Timeline",
+    ).toEqual(["Notifications système", "Effets sonores"])
+    expect(rankSettings("relances", items)[0].page).toBe("Préférences / Général")
+    expect(rankSettings("replier longs messages", items)[0]).toMatchObject({
+      page: "Préférences / Chronologie",
       view: { tab: "general", target: "settings-fold-user-messages" },
     })
     expect(rankSettings("new timeline", items)).toEqual([])
@@ -101,22 +101,20 @@ describe("settings search index", () => {
 
 describe("settings search ranking", () => {
   test("prioritizes top-level pages and omits generic project-setting copies", () => {
-    expect(rankSettings("work", index({ servers: [servers[0]] })).map((item) => item.title)).toEqual([
-      "Worktrees",
-      "Default environment",
+    expect(rankSettings("travail", index({ servers: [servers[0]] })).map((item) => item.title)).toEqual([
+      "Espaces de travail",
+      "Environnement par défaut",
     ])
     expect(rankSettings("mcps", index()).map((item) => item.view)).toEqual([
       { type: "root", server: "local", tab: "extensions", target: undefined, subtab: "mcps" },
     ])
-    expect(rankSettings("project name", index())).toEqual([])
+    expect(rankSettings("nom du projet", index())).toEqual([])
     expect(rankSettings("startup", index())).toEqual([])
   })
 
   test("qualifies project settings by project name on the selected server", () => {
-    expect(rankSettings("mai name", index()).map((item) => item.view.target)).toEqual(["settings-project-name"])
-    expect(rankSettings("mai name", index({ selected: "remote" })).map((item) => item.server)).toEqual([
-      "remote",
-    ])
+    expect(rankSettings("mai nom", index()).map((item) => item.view.target)).toEqual(["settings-project-name"])
+    expect(rankSettings("mai nom", index({ selected: "remote" })).map((item) => item.server)).toEqual(["remote"])
     expect(rankSettings("mai skills", index()).map((item) => item.view.subtab)).toEqual(["skills"])
   })
 
@@ -132,20 +130,20 @@ describe("settings search ranking", () => {
 
   test("normalizes whitespace, case, and Unicode in qualified names", () => {
     const items = index({ servers: [{ ...servers[0], projects: [{ ...project, name: "mAI Code" }] }] })
-    expect(rankSettings("  ＭＡＩ   ＣＯＤＥ   name  ", items).map((item) => item.view.target)).toEqual([
+    expect(rankSettings("  ＭＡＩ   ＣＯＤＥ   nom  ", items).map((item) => item.view.target)).toEqual([
       "settings-project-name",
     ])
   })
 
   test("does not search paths or use the Projects category to match unrelated names", () => {
     const items = index({ servers: [{ ...servers[0], projects: [{ ...project, name: "codename" }] }] })
-    expect(rankSettings("project name", items).some((item) => item.project)).toBe(false)
+    expect(rankSettings("nom du projet", items).some((item) => item.project)).toBe(false)
     expect(rankSettings("/projects/mai", items)).toEqual([])
   })
 
   test("supports synonyms and fuzzy title matches while rejecting unrelated queries", () => {
-    expect(rankSettings("dark mode", index())[0].view.target).toBe("settings-color-scheme")
-    expect(rankSettings("termfont", index())[0].title).toBe("Terminal Font")
+    expect(rankSettings("mode sombre", index())[0].view.target).toBe("settings-color-scheme")
+    expect(rankSettings("police terminal", index())[0].title).toBe("Police du terminal")
     expect(rankSettings("  ", index())).toEqual([])
     expect(rankSettings("zzzzzzzzz", index())).toEqual([])
   })

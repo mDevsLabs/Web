@@ -48,10 +48,7 @@ function SessionListLab(props: {
   createEffect(() => setState("expanded", props.workingExpanded))
   createEffect(() => setState("recentExpanded", props.recentExpanded))
 
-  const sessions = (
-    section: "current" | "pinned" | "needs" | "recent" | "working" | "archived",
-    count: number,
-  ) =>
+  const sessions = (section: "current" | "pinned" | "needs" | "recent" | "working" | "archived", count: number) =>
     Array.from({ length: count }, (_, index) => {
       const status = (): InboxStatus => {
         if (section === "current") return "ready"
@@ -85,7 +82,6 @@ function SessionListLab(props: {
 
   const recent = createMemo(() => sessions("recent", props.recentCount))
 
-
   const working = createMemo(() => sessions("working", props.workingCount))
 
   const pinned = createMemo(() => sessions("pinned", props.pinnedCount))
@@ -114,9 +110,7 @@ function SessionListLab(props: {
           title={session.title}
           status={session.status}
           selected={state.selected === session.id}
-          archived={
-            session.id.startsWith("archived-") || (props.currentArchived && session.id.startsWith("current-"))
-          }
+          archived={session.id.startsWith("archived-") || (props.currentArchived && session.id.startsWith("current-"))}
           pinned={session.id.startsWith("pinned-")}
           server={session.index % 3 === 2 ? "Build server · build.example.internal" : undefined}
           branch={session.index % 4 === 3 ? undefined : "dev"}
@@ -230,7 +224,8 @@ function SessionListLab(props: {
         <span aria-live="polite">{state.action}</span>
       </div>
       <span class="max-w-[360px] text-[12px] leading-4 text-v2-text-text-muted">
-        Click to select; right-click to archive or delete. Working and Archived collapse. All actions stay local to this page.
+        Click to select; right-click to archive or delete. Working and Archived collapse. All actions stay local to this
+        page.
       </span>
     </div>
   )

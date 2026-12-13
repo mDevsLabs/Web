@@ -97,7 +97,9 @@ function BlueReview(props: ReviewArgs & { section: Section }) {
 
       <Show when={show("accent")}>
         <section style={section}>
-          <h2 id="accent" style={heading}>Accent</h2>
+          <h2 id="accent" style={heading}>
+            Accent
+          </h2>
           <div style={{ display: "flex", gap: "16px", "align-items": "center", "flex-wrap": "wrap" }}>
             <Badge variant="accent">Accent badge</Badge>
             <Switch defaultChecked>Enabled switch</Switch>

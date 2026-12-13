@@ -189,6 +189,13 @@ const runMigrate = async () => {
   } catch (error) {
     noteIgnoredStep(error);
   }
+  // État d'activation des Skills (migration 0123) : répété de façon idempotente
+  // pour les bases dont le journal a un décalage.
+  try {
+    await connection`ALTER TABLE "Skill" ADD COLUMN IF NOT EXISTS "isEnabled" boolean DEFAULT true NOT NULL`;
+  } catch (error) {
+    noteIgnoredStep(error);
+  }
   try {
     await connection`ALTER TABLE "McpServer" ADD COLUMN IF NOT EXISTS "templateId" text`;
   } catch (error) {

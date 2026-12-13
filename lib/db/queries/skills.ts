@@ -103,6 +103,7 @@ export async function createSkill(data: {
     enumValues?: string[];
   }>;
   pinned?: boolean;
+  isEnabled?: boolean;
   isPublic?: boolean;
   tags?: string[];
   mcpServerIds?: string[];
@@ -117,6 +118,7 @@ export async function createSkill(data: {
       description: data.description ?? "",
       icon: data.icon ?? "sparkles",
       instructions: data.instructions,
+      isEnabled: data.isEnabled ?? true,
       isPublic: data.isPublic ?? false,
       mcpServerIds: (data.mcpServerIds as any) ?? [],
       mcpToolFilter: (data.mcpToolFilter as any) ?? {},
@@ -175,6 +177,7 @@ export async function updateSkill({
     tools: string[];
     parameters: any[];
     pinned: boolean;
+    isEnabled: boolean;
     isPublic: boolean;
     shareId: string | null;
     tags: string[];
@@ -347,6 +350,27 @@ export async function regenerateSkillShareId({
     .update(skill)
     .set({
       shareId: generateSkillShareId(),
+      updatedAt: new Date(),
+    })
+    .where(and(eq(skill.id, id), eq(skill.userId, userId)))
+    .returning();
+  return updated ?? null;
+}
+
+export async function setSkillEnabled({
+  id,
+  isEnabled,
+  userId,
+}: {
+  id: string;
+  isEnabled: boolean;
+  userId: string;
+}) {
+  const database = await getDb();
+  const [updated] = await database
+    .update(skill)
+    .set({
+      isEnabled,
       updatedAt: new Date(),
     })
     .where(and(eq(skill.id, id), eq(skill.userId, userId)))

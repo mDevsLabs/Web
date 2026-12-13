@@ -454,7 +454,9 @@ describe("CodeModeInstructions.update", () => {
     // An arriving namespace takes the room the tool was shown in, in the same step its signature changes.
     const arriving = Array.from({ length: 40 }, (_, index) => entry(`aa.tool${index}`, "Tool"))
     const after = [...arriving, ...before.map((tool) => (tool.name === last ? { ...tool, signature } : tool))]
-    const current = CodeModeCatalog.summarize({ tools: after }, { budget: 2_000 }).namespaces.find((namespace) => namespace.name === "ns")
+    const current = CodeModeCatalog.summarize({ tools: after }, { budget: 2_000 }).namespaces.find(
+      (namespace) => namespace.name === "ns",
+    )
     expect(current?.entries.map((item) => item.path)).not.toContain(last)
     expect(update(before, after, 2_000)).toContain(
       `Changed tool listings supersede the previously listed ones:\n  - ${signature} // Tool`,

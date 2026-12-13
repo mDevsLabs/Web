@@ -71,7 +71,8 @@ export const DialogSelectModelUnpaid: Component<{ model?: ModelState }> = (props
               when={maiModels().length > 0}
               fallback={
                 <div class="px-2 py-2 text-xs text-v2-text-text-muted">
-                  Aucun modèle disponible hors connexion. Connectez votre compte mAI pour accéder aux modèles et envoyer des messages.
+                  Aucun modèle disponible hors connexion. Connectez votre compte mAI pour accéder aux modèles et envoyer
+                  des messages.
                 </div>
               }
             >

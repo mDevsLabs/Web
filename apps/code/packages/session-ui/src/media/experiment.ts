@@ -14,68 +14,68 @@ export type MediaLimit = "2" | "3" | "4" | "6" | "all"
 const [enabled, setEnabled] = createSignal(false)
 
 const placement = motionTuning.choice<MediaPlacement>("media.placement", {
-  label: "Placement",
-  group: "Experiments",
-  subsection: "Media",
+  label: "Emplacement",
+  group: "Expérimentations",
+  subsection: "Médias",
   // The feature's description too, so its page says where it is switched on while the knobs are hidden.
-  description: "Images, video and audio a reply names. Switched on in Settings > Experimental",
+  description: "Images, vidéos et fichiers audio cités dans une réponse. Activé dans Paramètres > Expérimental",
   when: enabled,
   value: "line",
-  labels: { line: "Under its line", reply: "End of the reply" },
+  labels: { line: "Sous sa ligne", reply: "Fin de la réponse" },
 })
 
 // Beside the reply's own placement: everything the turn named, once more, above its footer.
 const turn = motionTuning.toggle("media.turn", {
-  label: "Gallery at the end of the turn",
-  group: "Experiments",
-  subsection: "Media",
+  label: "Galerie en fin de tour",
+  group: "Expérimentations",
+  subsection: "Médias",
   when: enabled,
   value: true,
 })
 
 // The rest of a longer gallery waits behind a "+N" on its last tile.
 const limit = motionTuning.choice<MediaLimit>("media.limit", {
-  label: "Files shown",
-  group: "Experiments",
-  subsection: "Media",
+  label: "Fichiers affichés",
+  group: "Expérimentations",
+  subsection: "Médias",
   when: enabled,
   value: "4",
-  labels: { "2": "2", "3": "3", "4": "4", "6": "6", all: "All" },
+  labels: { "2": "2", "3": "3", "4": "4", "6": "6", all: "Tous" },
 })
 
 // A tool's thumbnail and the reply that names its file would show one file twice. Either keeps it: the tool call, where
 // it shows first and never moves, or the reply. The turn's gallery then only gathers what is not already in view.
 const dedupe = motionTuning.choice<MediaDedupe>("media.dedupe", {
-  label: "A file shown twice",
-  group: "Experiments",
-  subsection: "Media",
+  label: "Fichier affiché en double",
+  group: "Expérimentations",
+  subsection: "Médias",
   when: enabled,
   value: "tools",
-  labels: { tools: "Stays with the tool call", reply: "Stays with the reply", off: "Shows twice" },
+  labels: { tools: "Reste avec l’appel d’outil", reply: "Reste avec la réponse", off: "Afficher deux fois" },
 })
 
 const strip = motionTuning.choice<MediaStrip>("media.strip", {
-  label: "Tool call images",
-  group: "Experiments",
-  subsection: "Media",
+  label: "Images d’appel d’outil",
+  group: "Expérimentations",
+  subsection: "Médias",
   when: enabled,
   value: "small",
-  labels: { small: "Small", large: "Large", named: "Large when a reply names them" },
+  labels: { small: "Petites", large: "Grandes", named: "Grandes si une réponse les cite" },
 })
 
 // A path with no file is also tried under the project, since agents re-root and repeat folders.
 const lookup = motionTuning.toggle("media.lookup", {
-  label: "Look in the project",
-  group: "Experiments",
-  subsection: "Media",
+  label: "Chercher dans le projet",
+  group: "Expérimentations",
+  subsection: "Médias",
   when: enabled,
   value: true,
 })
 
 const gap = motionTuning.number("media.gap", {
-  label: "Gutter",
-  group: "Experiments",
-  subsection: "Media",
+  label: "Espacement",
+  group: "Expérimentations",
+  subsection: "Médias",
   when: enabled,
   value: 4,
   min: 0,
@@ -85,9 +85,9 @@ const gap = motionTuning.number("media.gap", {
 })
 
 const loneHeight = motionTuning.number("media.loneHeight", {
-  label: "Single file height",
-  group: "Experiments",
-  subsection: "Media",
+  label: "Hauteur fichier unique",
+  group: "Expérimentations",
+  subsection: "Médias",
   when: enabled,
   value: 360,
   min: 160,

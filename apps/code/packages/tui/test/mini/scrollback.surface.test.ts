@@ -796,7 +796,7 @@ test("inserts spacers for new visible groups", async () => {
     try {
       expect(commits).toHaveLength(2)
       expect(renderCommit(commits[0]!).trim()).toBe("")
-      expect(renderCommit(commits[1]!).replace(/ +/g, " ").trim()).toBe('✱ Glob "**/run.ts"')
+      expect(renderCommit(commits[1]!).replace(/ +/g, " ").trim()).toBe("✱ Glob « **/run.ts »")
     } finally {
       destroy(commits)
     }
@@ -979,8 +979,8 @@ test("does not double-space before completed shell output when inline tool heade
     take()
 
     const output = lines.join("\n")
-    expect(output).toContain('✱ Grep "tool" in src/cli/cmd/run\n\ndemo.ts')
-    expect(output).not.toContain('✱ Grep "tool" in src/cli/cmd/run\n\n\ndemo.ts')
+    expect(output).toContain("✱ Grep « tool » dans src/cli/cmd/run\n\ndemo.ts")
+    expect(output).not.toContain("✱ Grep « tool » dans src/cli/cmd/run\n\n\ndemo.ts")
   } finally {
     out.scrollback.destroy()
   }
@@ -1066,7 +1066,7 @@ test("renders structured write finals once as code blocks", async () => {
     try {
       expect(commits).toHaveLength(1)
       const output = render(commits[0] ? [commits[0]] : [])
-      expect(output).toContain("# Wrote src/a.ts")
+      expect(output).toContain("# Écrit src/a.ts")
       expect(output).toMatch(/1\s+const x = 1/)
       expect(output).toMatch(/2\s+const y = 2/)
     } finally {

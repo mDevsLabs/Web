@@ -36,7 +36,7 @@ export default Runtime.handler(
       Effect.promise(() => connection.closed).pipe(
         Effect.map(() =>
           connection.signal.reason instanceof MessageTooLargeError
-            ? `incoming message exceeded the ${connection.signal.reason.maxMessageBytes / 1024 / 1024} MiB limit`
+            ? `le message entrant dépasse la limite de ${connection.signal.reason.maxMessageBytes / 1024 / 1024} Mio`
             : undefined,
         ),
       ),
@@ -46,7 +46,7 @@ export default Runtime.handler(
           onFailure: (error) =>
             error.cause instanceof CrossSpawnSpawner.KilledBySignal ? `signal ${error.cause.signal}` : error.message,
         }),
-        Effect.map((reason) => `server exited unexpectedly (${reason})`),
+        Effect.map((reason) => `le serveur s’est arrêté de façon inattendue (${reason})`),
       ),
     )
     // Exit directly: closing the scope would wait on the server's graceful shutdown, and its lease pipe ends it anyway.

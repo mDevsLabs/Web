@@ -110,6 +110,7 @@ const Legacy = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Any)],
 )
+// biome-ignore lint/correctness/noUnusedVariables: alias de type compagnon du schéma
 type Legacy = typeof Legacy.Type
 const decode = Schema.decodeUnknownSync(Legacy)
 

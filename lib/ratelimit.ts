@@ -267,8 +267,7 @@ const AUTH_RATE_LIMITS: Record<
 };
 
 export type AuthRateLimitResult =
-  | { allowed: true }
-  | { allowed: false; retryAfterSeconds: number };
+  { allowed: true } | { allowed: false; retryAfterSeconds: number };
 
 // Repli mémoire (fenêtre fixe) : actif quand Redis est absent/indisponible,
 // pour ne jamais laisser les actions d'auth sans aucune protection.
@@ -545,8 +544,7 @@ export type ApiRateLimitAction =
   | "totp_manage";
 
 type ApiRateLimitResult =
-  | { allowed: true }
-  | { allowed: false; retryAfterSeconds: number };
+  { allowed: true } | { allowed: false; retryAfterSeconds: number };
 
 // Actions qui dépensent réellement (appel modèle payant, image) : pendant un
 // incident Redis, elles refusent plutôt que de servir un budget élargi par le

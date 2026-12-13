@@ -27,7 +27,7 @@ export default Runtime.handler(
     const headers = new Headers(Service.headers(endpoint))
     for (const header of input.header) {
       const index = header.indexOf(":")
-      if (index < 1) return yield* Effect.fail(new Error(`Invalid header, expected name:value: ${header}`))
+      if (index < 1) return yield* Effect.fail(new Error(`En-tête invalide, format attendu nom:valeur : ${header}`))
       headers.set(header.slice(0, index).trim(), header.slice(index + 1).trim())
     }
     const body = Option.getOrUndefined(input.data)
@@ -74,7 +74,7 @@ export function resolveOperation(spec: OpenApi, operationID: string, params: Rec
       return { method: method.toUpperCase(), path: interpolate(path, params) }
     }
   }
-  throw new Error(`Operation not found: ${operationID}`)
+  throw new Error(`Opération introuvable : ${operationID}`)
 }
 
 export function rawRequest(input: readonly string[]) {
@@ -85,10 +85,10 @@ export function rawRequest(input: readonly string[]) {
 function resolveRequest(endpoint: Endpoint, input: readonly string[], params: Record<string, string>) {
   const raw = rawRequest(input)
   if (raw) return Effect.succeed(raw)
-  if (input.length !== 1) return Effect.fail(new Error("Expected an operation name or an HTTP method and path"))
+  if (input.length !== 1) return Effect.fail(new Error("Nom d’opération ou méthode HTTP et chemin attendus"))
   return Effect.tryPromise(async () => {
     const response = await fetch(new URL("/openapi.json", endpoint.url), { headers: Service.headers(endpoint) })
-    if (!response.ok) throw new Error(`Failed to load OpenAPI document: HTTP ${response.status}`)
+    if (!response.ok) throw new Error(`Échec du chargement du document OpenAPI : HTTP ${response.status}`)
     return resolveOperation((await response.json()) as OpenApi, input[0], params)
   })
 }
@@ -97,7 +97,7 @@ function interpolate(path: string, params: Record<string, string>) {
   const used = new Set<string>()
   const pathname = path.replaceAll(/\{([^}]+)\}/g, (_, name: string) => {
     const value = params[name]
-    if (value === undefined) throw new Error(`Missing path parameter: ${name}`)
+    if (value === undefined) throw new Error(`Paramètre de chemin manquant : ${name}`)
     used.add(name)
     return encodeURIComponent(value)
   })

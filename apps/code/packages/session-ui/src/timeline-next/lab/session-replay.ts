@@ -6,12 +6,7 @@ import type {
 } from "@mdevs/mai-client/promise"
 import { createTwoFilesPatch, diffLines } from "diff"
 import type { SessionDocument } from "../../document"
-import {
-  CURRENT_SESSION_ID,
-  LAB_MODEL,
-  subagentReport,
-  type SubagentReport,
-} from "../../lab/current-session-fixtures"
+import { CURRENT_SESSION_ID, LAB_MODEL, subagentReport, type SubagentReport } from "../../lab/current-session-fixtures"
 
 /**
  * A scripted session is a list of beats. Each beat takes one or more steps of the playhead: a tool call starts and then

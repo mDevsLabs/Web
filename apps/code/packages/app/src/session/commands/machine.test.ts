@@ -195,7 +195,10 @@ describe("transitionCloseTabGuard", () => {
     ])
 
     expect(armed?.state).toEqual({ status: "armed", attempt: 1, tabKey: "alpha", settling: true })
-    expect(armed?.effects).toEqual([{ type: "settle.schedule", attempt: 1 }, { type: "quiet.schedule", attempt: 1, timeoutMs: CLOSE_TAB_GUARD_QUIET_MS }])
+    expect(armed?.effects).toEqual([
+      { type: "settle.schedule", attempt: 1 },
+      { type: "quiet.schedule", attempt: 1, timeoutMs: CLOSE_TAB_GUARD_QUIET_MS },
+    ])
     expect(focused?.state).toBe(armed!.state)
     expect(selectCloseTabSwallowed(focused!.state)).toBe(true)
     expect(settled?.state).toEqual({ status: "armed", attempt: 1, tabKey: "alpha", settling: false })

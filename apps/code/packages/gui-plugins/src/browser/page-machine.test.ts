@@ -33,13 +33,34 @@ const types = (effects: DocumentTransition["effects"]) => effects.map((effect) =
 test("a redraw after the capture request must still belong to its document and route", () => {
   const page = replay(visit("https://site.test/a")).state
   expect(frameStillCurrent(page, transitionDocument(page, { type: "title.updated", title: "Ready" }).state)).toBe(true)
-  const next = transitionDocument(page, { type: "navigation.started", url: "https://site.test/b", isMainFrame: true, isSameDocument: false }).state
+  const next = transitionDocument(page, {
+    type: "navigation.started",
+    url: "https://site.test/b",
+    isMainFrame: true,
+    isSameDocument: false,
+  }).state
   expect(frameStillCurrent(page, next)).toBe(false)
   expect(frameStillCurrent(next, next)).toBe(false)
   expect(frameStillCurrent(page, replay(visit("https://site.test/a"), page).state)).toBe(false)
-  expect(frameStillCurrent(page, transitionDocument(page, { type: "navigation.in-page", isMainFrame: true, url: "https://site.test/b", title: "B" }).state)).toBe(false)
+  expect(
+    frameStillCurrent(
+      page,
+      transitionDocument(page, {
+        type: "navigation.in-page",
+        isMainFrame: true,
+        url: "https://site.test/b",
+        title: "B",
+      }).state,
+    ),
+  ).toBe(false)
   expect(frameStillCurrent(page, transitionDocument(page, { type: "disposed" }).state)).toBe(false)
-  const failed = transitionDocument(page, { type: "navigation.failed", url: "https://site.test/a", isMainFrame: true, code: -2, description: "ERR_FAILED" }).state
+  const failed = transitionDocument(page, {
+    type: "navigation.failed",
+    url: "https://site.test/a",
+    isMainFrame: true,
+    code: -2,
+    description: "ERR_FAILED",
+  }).state
   expect(frameStillCurrent(page, failed)).toBe(false)
   const restoring = createDocumentState({ generation: 1, title: "A", url: "https://site.test/a" })
   expect(frameStillCurrent(restoring, restoring)).toBe(false)
@@ -75,15 +96,26 @@ test("Stop before issue publishes the restore address without inventing a commit
   const address = "https://next.test/report"
   const restore = createDocumentState({ url: address, title: "Report", generation: 4 })
 
-  for (const before of [restore, replay(visit("https://previous.test/")).state, replay(visit("file:///workspace/report.html")).state]) {
-    const cancelled = replay([
-      { type: "navigation.started", isMainFrame: true, isSameDocument: false, url: address },
-      { type: "loading.started" },
-      { type: "navigation.held-stopped", address },
-    ], before).state
+  for (const before of [
+    restore,
+    replay(visit("https://previous.test/")).state,
+    replay(visit("file:///workspace/report.html")).state,
+  ]) {
+    const cancelled = replay(
+      [
+        { type: "navigation.started", isMainFrame: true, isSameDocument: false, url: address },
+        { type: "loading.started" },
+        { type: "navigation.held-stopped", address },
+      ],
+      before,
+    ).state
 
     const saved = documentTab(cancelled, history)
-    expect(saved).toMatchObject({ id: history.id, url: before.status === "loaded" ? before.url : address, loading: false })
+    expect(saved).toMatchObject({
+      id: history.id,
+      url: before.status === "loaded" ? before.url : address,
+      loading: false,
+    })
     expect(saved).not.toHaveProperty("loadError")
     expect(documentVisible(cancelled)).toBe(documentVisible(before))
     expect(documentTab(cancelled, history, false)).toEqual(documentTab(before, history, false))
@@ -109,13 +141,28 @@ const shown = () =>
   ]).state
 
 test("a failed local history entry has no address to open, not the previous HTTP document", () => {
-  const event = { type: "navigation.failed", url: "oc-preview://host/virtual", code: -2, description: "ERR_FAILED", isMainFrame: true } as const
-  expect(documentTab(replay([event], shown()).state, history)).toMatchObject({ url: "about:blank", loadError: "ERR_FAILED" })
+  const event = {
+    type: "navigation.failed",
+    url: "oc-preview://host/virtual",
+    code: -2,
+    description: "ERR_FAILED",
+    isMainFrame: true,
+  } as const
+  expect(documentTab(replay([event], shown()).state, history)).toMatchObject({
+    url: "about:blank",
+    loadError: "ERR_FAILED",
+  })
 })
 
 test("site controls are unavailable for a failed page showing a retry address until that address loads", () => {
   const url = "https://retry.test/"
-  const failed = transitionDocument(shown(), { type: "navigation.failed", code: -324, description: "ERR_EMPTY_RESPONSE", url: "https://failed.test/", isMainFrame: true }).state
+  const failed = transitionDocument(shown(), {
+    type: "navigation.failed",
+    code: -324,
+    description: "ERR_EMPTY_RESPONSE",
+    url: "https://failed.test/",
+    isMainFrame: true,
+  }).state
   const stopped = transitionDocument(failed, { type: "navigation.held-stopped", address: url })
   expect(documentTab(stopped.state, history).url).toBe(url)
   expect(retryOnly(stopped.state)).toBe(true)
@@ -125,11 +172,23 @@ test("site controls are unavailable for a failed page showing a retry address un
   expect(types(loaded.all)).toContain("detail")
 })
 
-test.each(["workspace://ses_a/report.html", "file:///work/report.html", "artifact://art_a/"])("a failed restore retains its verified retry address %s", (url) => {
-  const event = { type: "navigation.failed", code: -2, description: "ERR_FAILED", url: "oc-preview://grant/report.html", preview: url, isMainFrame: true } as const
-  expect(documentTab(replay([event], createDocumentState({ url, generation: 1, title: "Report" })).state, history)).toMatchObject({ url, loadError: "ERR_FAILED" })
-  expect(documentTab(replay([event], shown()).state, history).url).toBe("about:blank")
-})
+test.each(["workspace://ses_a/report.html", "file:///work/report.html", "artifact://art_a/"])(
+  "a failed restore retains its verified retry address %s",
+  (url) => {
+    const event = {
+      type: "navigation.failed",
+      code: -2,
+      description: "ERR_FAILED",
+      url: "oc-preview://grant/report.html",
+      preview: url,
+      isMainFrame: true,
+    } as const
+    expect(
+      documentTab(replay([event], createDocumentState({ url, generation: 1, title: "Report" })).state, history),
+    ).toMatchObject({ url, loadError: "ERR_FAILED" })
+    expect(documentTab(replay([event], shown()).state, history).url).toBe("about:blank")
+  },
+)
 
 describe("uncommitted navigations keep the document", () => {
   test("a download keeps the generation, refs and the shown page", () => {
@@ -371,9 +430,13 @@ describe("restored tabs", () => {
     ).state
 
     expect(documentTab(committed, history)).toMatchObject({ title, loading: true })
-    expect(documentTab(transitionDocument(committed, { type: "title.updated", title: "Real" }).state, history).title).toBe("Real")
+    expect(
+      documentTab(transitionDocument(committed, { type: "title.updated", title: "Real" }).state, history).title,
+    ).toBe("Real")
     // A document that never names itself takes Chromium's name once, when it stops loading.
-    expect(documentTab(transitionDocument(committed, { type: "loading.stopped", title: "alpha.example" }).state, history)).toMatchObject({ title: "alpha.example", loading: false })
+    expect(
+      documentTab(transitionDocument(committed, { type: "loading.stopped", title: "alpha.example" }).state, history),
+    ).toMatchObject({ title: "alpha.example", loading: false })
   })
 
   test("a failed first load consumes it too", () => {

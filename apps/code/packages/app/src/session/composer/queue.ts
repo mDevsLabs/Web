@@ -255,8 +255,9 @@ export function createSessionQueue(input: {
       return
     }
 
-    const settled = await (
-      operation.type === "reorder" ? rewrite(attempt, progress, [...operation.inboxIDs]) : sendEdit(operation, progress)
+    const settled = await (operation.type === "reorder"
+      ? rewrite(attempt, progress, [...operation.inboxIDs])
+      : sendEdit(operation, progress)
     ).then(
       () => true,
       () => false,

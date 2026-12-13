@@ -70,8 +70,8 @@ export function permissionInfo(request: MiniPermissionRequest, directory?: strin
   }
 }
 
-export function permissionLabel(option: PermissionOption): string {
-  return permissionOptionLabel(option)
+export function permissionLabel(option: PermissionOption, compact = false): string {
+  return permissionOptionLabel(option, compact)
 }
 
 export { permissionAlwaysLines }

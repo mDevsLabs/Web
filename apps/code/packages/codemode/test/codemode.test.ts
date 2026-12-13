@@ -102,7 +102,8 @@ describe("CodeMode host failure boundary", () => {
 
     expect(result.ok ? undefined : result.error).toStrictEqual({
       kind: "InvalidToolOutput",
-      message: "Error: Invalid output from tool 'host.call': SchemaError(Expected string\n  at [\"value\"])\n    at <program>:1:14",
+      message:
+        "Error: Invalid output from tool 'host.call': SchemaError(Expected string\n  at [\"value\"])\n    at <program>:1:14",
       location: { line: 1, column: 14 },
     })
   })

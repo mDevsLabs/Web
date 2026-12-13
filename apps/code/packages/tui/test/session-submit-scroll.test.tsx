@@ -62,7 +62,7 @@ test.each([
   const scroll = find(app.renderer.root)
   if (!scroll) throw new Error("Session scrollbox not found")
   for (let tick = 0; tick < 3; tick++) await app.mockMouse.scroll(scroll.viewport.x + 2, scroll.viewport.y + 2, "up")
-  await app.waitForFrame((frame) => frame.includes("Jump to latest"))
+  await app.waitForFrame((frame) => frame.includes("Aller au dernier"))
   await app.waitForVisualIdle({ quietFrames: 3 })
   const before = scroll.scrollTop
   expect(before).toBeLessThan(scroll.scrollHeight - scroll.viewport.height)
@@ -76,10 +76,10 @@ test.each([
 
   if (kept) {
     expect(scroll.scrollTop).toBe(before)
-    expect(app.captureCharFrame()).toContain("Jump to latest")
+    expect(app.captureCharFrame()).toContain("Aller au dernier")
     return
   }
   expect(scroll.scrollTop).toBe(Math.max(0, scroll.scrollHeight - scroll.viewport.height))
   expect(app.captureCharFrame()).toContain("Follow-up prompt")
-  expect(app.captureCharFrame()).not.toContain("Jump to latest")
+  expect(app.captureCharFrame()).not.toContain("Aller au dernier")
 })

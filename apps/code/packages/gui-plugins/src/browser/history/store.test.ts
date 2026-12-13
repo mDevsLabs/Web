@@ -64,7 +64,13 @@ afterEach(async () => {
   setSystemTime()
   opened.forEach((item) => item.store.close())
   // Bun's node:sqlite shim can keep the write-ahead log open on Windows after close(); the leftover is only here.
-  await Promise.all(opened.splice(0).map((item) => (item.directory ? rm(item.directory, { recursive: true, force: true }).catch(() => undefined) : undefined)))
+  await Promise.all(
+    opened
+      .splice(0)
+      .map((item) =>
+        item.directory ? rm(item.directory, { recursive: true, force: true }).catch(() => undefined) : undefined,
+      ),
+  )
 })
 
 describe("what the address field finds", () => {
@@ -97,7 +103,11 @@ describe("what the address field finds", () => {
 
   test("a limit keeps the best, and a typed visit counts more than a plain one", async () => {
     const store = await open()
-    store.add([page("https://a.test/docs", "Docs", 3, 0), page("https://b.test/docs", "Docs", 3, 0, 3), page("https://c.test/docs", "Docs", 2, 0)])
+    store.add([
+      page("https://a.test/docs", "Docs", 3, 0),
+      page("https://b.test/docs", "Docs", 3, 0, 3),
+      page("https://c.test/docs", "Docs", 2, 0),
+    ])
 
     expect(addresses(store, "docs", 2)).toEqual(["https://b.test/docs", "https://a.test/docs"])
 
@@ -127,7 +137,9 @@ test("the addresses of one page are one row, with the visits of all and the late
     ]),
   ).toBe(1)
   expect(store.size()).toBe(1)
-  expect(store.search("docs", 8)).toEqual([{ url: "https://example.org/docs/", title: "Docs", score: Math.log2(1 + 8 + 1) }])
+  expect(store.search("docs", 8)).toEqual([
+    { url: "https://example.org/docs/", title: "Docs", score: Math.log2(1 + 8 + 1) },
+  ])
 
   // Importing the same profile again changes nothing.
   store.add([page("https://example.org/docs", "Docs", 5, 1, 1)])
@@ -164,7 +176,10 @@ test("the pages a window kept before the store existed come over once, web pages
   expect(store.search("test", 8).map((found) => found.title)).toEqual(["Visited here", "Newest", "Oldest"])
 
   store.remove("https://newest.test/")
-  store.adopt(() => [{ url: "https://newest.test/", title: "Newest" }, { url: "https://later.test/", title: "Later" }])
+  store.adopt(() => [
+    { url: "https://newest.test/", title: "Newest" },
+    { url: "https://later.test/", title: "Later" },
+  ])
   expect(addresses(store, "test")).toEqual(["https://kept.test/", "https://oldest.test/"])
 })
 
@@ -179,9 +194,12 @@ test.each([
   const storage = {
     // As main storage answers: the first older home that holds a value, else the initial one.
     store: (_key: string, options: { initial: typeof listed; from?: MainStoreFrom | readonly MainStoreFrom[] }) => ({
-      value: [options.from ?? []].flat().some((from) => "state" in from && from.state.join("\n") === home) ? listed : options.initial,
+      value: [options.from ?? []].flat().some((from) => "state" in from && from.state.join("\n") === home)
+        ? listed
+        : options.initial,
     }),
-    remove: (key: string, options?: { from?: MainStoreFrom | readonly MainStoreFrom[] }) => void removed.push([key, options?.from !== undefined]),
+    remove: (key: string, options?: { from?: MainStoreFrom | readonly MainStoreFrom[] }) =>
+      void removed.push([key, options?.from !== undefined]),
   }
 
   // SAFETY: `earlierVisits` calls only `store`, reading its value, and `remove`, which the object above implements.
@@ -213,7 +231,11 @@ test("removing a page forgets it, and clearing forgets every page and leaves non
   store.add([...seeded, page("https://zebra-marker.test/stripes", "Zebra marker stripes", 4, 0)])
 
   const stored = async () => {
-    const files = await Promise.all(["history.sqlite", "history.sqlite-wal"].map((name) => readFile(path.join(directory, name)).catch(() => Buffer.alloc(0))))
+    const files = await Promise.all(
+      ["history.sqlite", "history.sqlite-wal"].map((name) =>
+        readFile(path.join(directory, name)).catch(() => Buffer.alloc(0)),
+      ),
+    )
 
     return Buffer.concat(files).toString("latin1")
   }
@@ -231,43 +253,41 @@ test("removing a page forgets it, and clearing forgets every page and leaves non
   expect(after).not.toContain("Zebra marker")
 })
 
-test(
-  "keeps at most 50,000 pages: the ones visited least and longest ago go",
-  async () => {
-    const directory = await mkdtemp(path.join(tmpdir(), "browser-history-"))
-    const store = await open(directory)
-    const extra = 5
+test("keeps at most 50,000 pages: the ones visited least and longest ago go", async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), "browser-history-"))
+  const store = await open(directory)
+  const extra = 5
 
-    const many = Array.from({ length: MAX_PAGES + extra }, (_, position) =>
-      page(`https://site-${position}.test/page`, `Page ${position}`, 1, position / 1000),
-    )
+  const many = Array.from({ length: MAX_PAGES + extra }, (_, position) =>
+    page(`https://site-${position}.test/page`, `Page ${position}`, 1, position / 1000),
+  )
 
-    // An old page visited often outlasts newer pages visited once.
-    expect(store.add([...many, page("https://often.test/", "Often", 400, 300)])).toBe(MAX_PAGES + extra + 1)
-    expect(store.size()).toBe(MAX_PAGES)
-    expect(addresses(store, "often.test")).toEqual(["https://often.test/"])
-    expect(addresses(store, "site-0.test")).toEqual(["https://site-0.test/", "https://site-0.test/page"])
-    expect(addresses(store, `site-${MAX_PAGES + extra - 1}.test`)).toEqual([])
-    expect(addresses(store, `site-${MAX_PAGES - 2}.test`)).toEqual([`https://site-${MAX_PAGES - 2}.test/`, `https://site-${MAX_PAGES - 2}.test/page`])
+  // An old page visited often outlasts newer pages visited once.
+  expect(store.add([...many, page("https://often.test/", "Often", 400, 300)])).toBe(MAX_PAGES + extra + 1)
+  expect(store.size()).toBe(MAX_PAGES)
+  expect(addresses(store, "often.test")).toEqual(["https://often.test/"])
+  expect(addresses(store, "site-0.test")).toEqual(["https://site-0.test/", "https://site-0.test/page"])
+  expect(addresses(store, `site-${MAX_PAGES + extra - 1}.test`)).toEqual([])
+  expect(addresses(store, `site-${MAX_PAGES - 2}.test`)).toEqual([
+    `https://site-${MAX_PAGES - 2}.test/`,
+    `https://site-${MAX_PAGES - 2}.test/page`,
+  ])
 
-    // A visit to a full history makes room and is kept.
-    store.visit("https://fresh.test/", "Fresh")
-    expect(store.size()).toBeLessThanOrEqual(MAX_PAGES)
-    expect(addresses(store, "fresh")).toEqual(["https://fresh.test/"])
-    store.add(Array.from({ length: 600 }, (_, position) => page(`https://refill-${position}.test/`, "Refill", 2, 0)))
-    expect(store.size()).toBe(MAX_PAGES)
-    store.close()
-    opened.pop()
+  // A visit to a full history makes room and is kept.
+  store.visit("https://fresh.test/", "Fresh")
+  expect(store.size()).toBeLessThanOrEqual(MAX_PAGES)
+  expect(addresses(store, "fresh")).toEqual(["https://fresh.test/"])
+  store.add(Array.from({ length: 600 }, (_, position) => page(`https://refill-${position}.test/`, "Refill", 2, 0)))
+  expect(store.size()).toBe(MAX_PAGES)
+  store.close()
+  opened.pop()
 
-    // After a start, a visit only writes its row: the full history is not read to make room until the address field
-    // is about to search it.
-    const again = await open(directory)
-    again.visit("https://startup.test/", "Startup")
-    expect(again.size()).toBe(MAX_PAGES + 1)
-    again.prepare()
-    expect(again.size()).toBeLessThanOrEqual(MAX_PAGES)
-    expect(addresses(again, "startup")).toEqual(["https://startup.test/"])
-  },
-  // Writes 50,000 rows.
-  30_000,
-)
+  // After a start, a visit only writes its row: the full history is not read to make room until the address field
+  // is about to search it.
+  const again = await open(directory)
+  again.visit("https://startup.test/", "Startup")
+  expect(again.size()).toBe(MAX_PAGES + 1)
+  again.prepare()
+  expect(again.size()).toBeLessThanOrEqual(MAX_PAGES)
+  expect(addresses(again, "startup")).toEqual(["https://startup.test/"])
+}, 30_000) // Writes 50,000 rows.

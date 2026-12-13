@@ -95,7 +95,10 @@ test("stores a project's generated icon once and keeps drawing the stored one", 
   first.dispose()
 
   // A stored icon is used as is, even when today's generator would produce something else.
-  const stored = { ...generateProjectIcon("other-seed"), params: { ...generateProjectIcon("other-seed").params, scale: 2 } }
+  const stored = {
+    ...generateProjectIcon("other-seed"),
+    params: { ...generateProjectIcon("other-seed").params, scale: 2 },
+  }
   const kept = memoryStore({ "atlas-web": stored })
   mount(kept.store, ["a"]).dispose()
   expect(kept.remembered).toEqual([])

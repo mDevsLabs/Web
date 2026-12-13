@@ -5,11 +5,7 @@ import type { HandlePath } from "../disk"
 import { Readable } from "node:stream"
 import { previewRange } from "./range"
 
-export async function servePreview(
-  request: Request,
-  grants: ReadonlyMap<string, PreviewSource>,
-  verifier: HandlePath,
-) {
+export async function servePreview(request: Request, grants: ReadonlyMap<string, PreviewSource>, verifier: HandlePath) {
   const host = new URL(request.url).host
   // Electron adds the Chromium initiator (not a renderer-supplied HTTP header) to protocol Requests.
   // SAFETY: Electron's Protocol.handle assigns ProtocolRequest.initiatorOrigin (string or undefined).
@@ -108,7 +104,9 @@ async function readLocal(target: { file: FileHandle }, slice: ReturnType<typeof 
   const stream = target.file.createReadStream({ start, end: start + slice.length - 1, signal })
 
   // SAFETY: toWeb adapts this byte-only file stream to a WHATWG stream. Node and DOM disagree on the BYOB overload.
-  const body = Readable.toWeb(stream, { strategy: { highWaterMark: 64 * 1024, size: (chunk: Uint8Array) => chunk.byteLength } })
+  const body = Readable.toWeb(stream, {
+    strategy: { highWaterMark: 64 * 1024, size: (chunk: Uint8Array) => chunk.byteLength },
+  })
 
   if (body instanceof ReadableStream) return new Response(body)
   await body.cancel()

@@ -36,18 +36,23 @@ if (href.startsWith("chrome-extension://")) {
 
   const bridge = {
     invoke: (name, args) => request("browser-extension:call", [name, args]),
-    subscribe: (name, listen) => void request("browser-extension:subscribe", [name, listen]).then((install) => {
-      // The reply works while a worker is still starting; a pushed event can be dropped before it is running.
-      if (name === "runtime.onInstalled" && install) receiver.dispatch?.(name, [install])
-    }).catch(() => undefined),
+    subscribe: (name, listen) =>
+      void request("browser-extension:subscribe", [name, listen])
+        .then((install) => {
+          // The reply works while a worker is still starting; a pushed event can be dropped before it is running.
+          if (name === "runtime.onInstalled" && install) receiver.dispatch?.(name, [install])
+        })
+        .catch(() => undefined),
     listen: (dispatch) => {
       receiver.dispatch = dispatch
     },
   }
 
   // Child frames newly receiving the CSS preload get only the guarded stylesheet calls, not the other shims.
-  const api = process.type === "renderer" && process.isMainFrame === false
-    ? namespaces.filter(entry => entry.methods.includes("insertCSS")) : namespaces
+  const api =
+    process.type === "renderer" && process.isMainFrame === false
+      ? namespaces.filter((entry) => entry.methods.includes("insertCSS"))
+      : namespaces
   if (isolated) contextBridge.executeInMainWorld({ func: install, args: [api, bridge] })
   else install(api, bridge)
 }
@@ -148,8 +153,16 @@ function install(namespaces, bridge) {
           const runtime = chrome.runtime
           const previous = Object.getOwnPropertyDescriptor(runtime, "lastError")
           let read = false
-          Object.defineProperty(runtime, "lastError", { configurable: true, get() { read = true; return last } })
-          try { callback() } finally {
+          Object.defineProperty(runtime, "lastError", {
+            configurable: true,
+            get() {
+              read = true
+              return last
+            },
+          })
+          try {
+            callback()
+          } finally {
             if (previous) Object.defineProperty(runtime, "lastError", previous)
             else delete runtime.lastError
             if (!read) console.error(`Unchecked runtime.lastError: ${last.message}`)
@@ -184,11 +197,13 @@ function install(namespaces, bridge) {
       ...Object.entries(namespace.constants ?? {}),
     ])
 
-    const targets = roots.map((root) => namespace.path.split(".").reduce((parent, key) => {
+    const targets = roots.map((root) =>
+      namespace.path.split(".").reduce((parent, key) => {
         if (!parent[key]) define(parent, key, {})
 
         return parent[key]
-      }, root))
+      }, root),
+    )
 
     for (const target of new Set(targets)) {
       for (const [name, value] of Object.entries(members)) define(target, name, value)

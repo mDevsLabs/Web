@@ -3,11 +3,11 @@
 SDK de greffons : serveur (Effect et Promise), TUI, et fenêtre (GUI). Il porte
 aussi le protocole d'hôte des greffons d'interface.
 
-| | |
-| --- | --- |
-| Dossier | `packages/plugin` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
+|                |                                                |
+| -------------- | ---------------------------------------------- |
+| Dossier        | `packages/plugin`                              |
+| Typecheck      | `bun run typecheck`                            |
+| Tests          | `bun run test`                                 |
 | Règles locales | [`AGENTS.md`](../../packages/plugin/AGENTS.md) |
 
 ## Structure

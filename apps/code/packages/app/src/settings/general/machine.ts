@@ -47,7 +47,13 @@ export type OptimisticSettingEvent<T, M, S> =
 
 export type OptimisticSettingEffect<T, S> =
   | { readonly type: "load"; readonly attempt: number; readonly source: S }
-  | { readonly type: "write"; readonly attempt: number; readonly source: S; readonly value: T; readonly timeoutMs: number }
+  | {
+      readonly type: "write"
+      readonly attempt: number
+      readonly source: S
+      readonly value: T
+      readonly timeoutMs: number
+    }
   | { readonly type: "notify.error"; readonly failure: SettingWriteFailure }
 
 export type OptimisticSettingTransition<T, M, S> = {
@@ -112,10 +118,7 @@ function synced<T, M, S>(
   }
 }
 
-function requested<T, M, S>(
-  state: OptimisticSettingState<T, M, S>,
-  value: T,
-): OptimisticSettingTransition<T, M, S> {
+function requested<T, M, S>(state: OptimisticSettingState<T, M, S>, value: T): OptimisticSettingTransition<T, M, S> {
   if (state.status === "disabled" || Object.is(value, selectSettingValue(state))) return { state, effects: [] }
 
   if (state.status === "writing") {

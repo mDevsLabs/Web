@@ -12,8 +12,7 @@ export type BlockerState = { readonly status: "released" } | { readonly status: 
 
 /** A remote access read, or a change, which sets the setting and then starts the service again. */
 export type ServiceRequest =
-  | { readonly kind: "get-remote" }
-  | { readonly kind: "set-remote"; readonly enabled: boolean }
+  { readonly kind: "get-remote" } | { readonly kind: "set-remote"; readonly enabled: boolean }
 
 /** The command that runs; `attempt` fences its result. */
 export type ActiveServiceJob = {

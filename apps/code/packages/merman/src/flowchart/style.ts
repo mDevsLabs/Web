@@ -11,14 +11,7 @@ import {
 } from "../core/color/style.js"
 
 export type FlowchartBaseCellStyle =
-  | "node"
-  | "nodeBorder"
-  | "database"
-  | "databaseBorder"
-  | "edge"
-  | "label"
-  | "group"
-  | "groupLabel"
+  "node" | "nodeBorder" | "database" | "databaseBorder" | "edge" | "label" | "group" | "groupLabel"
 export type FlowchartNodeEdgeFadeStyle = `nodeEdgeFade${DiagramFadeStep}`
 export type FlowchartDatabaseEdgeFadeStyle = `databaseEdgeFade${DiagramFadeStep}`
 export type FlowchartEdgeFadeStyle = FlowchartNodeEdgeFadeStyle | FlowchartDatabaseEdgeFadeStyle

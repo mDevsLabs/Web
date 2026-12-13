@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@mdevs/mai-simulation",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -10,7 +10,33 @@
     "directory": "apps/code/packages/simulation"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      "./backend": {
+        "types": "./dist/backend/index.d.ts",
+        "import": "./dist/backend/index.js"
+      },
+      "./backend/*": {
+        "types": "./dist/backend/*.d.ts",
+        "import": "./dist/backend/*.js"
+      },
+      "./frontend": {
+        "types": "./dist/frontend/simulation.d.ts",
+        "import": "./dist/frontend/simulation.js"
+      },
+      "./frontend/*": {
+        "types": "./dist/frontend/*.d.ts",
+        "import": "./dist/frontend/*.js"
+      },
+      "./protocol": {
+        "types": "./dist/protocol/index.d.ts",
+        "import": "./dist/protocol/index.js"
+      },
+      "./recording": {
+        "types": "./dist/recording.d.ts",
+        "import": "./dist/recording.js"
+      }
+    }
   },
   "files": [
     "dist"
@@ -25,7 +51,7 @@
   },
   "scripts": {
     "build": "bun run script/build.ts",
-    "pack": "bun run script/pack.ts",
+    "pack": "bun run ../script/src/pack-cli.ts",
     "test": "bun test --timeout 30000 --only-failures",
     "typecheck": "bun check --no-script -b",
     "typecheck:tsc": "tsc -b"
@@ -38,12 +64,12 @@
     "@mdevs/mai-util": "workspace:*",
     "@opentui/core": "catalog:",
     "effect": "catalog:",
-    "ws": "8.21.0"
+    "ws": "8.23.2"
   },
   "devDependencies": {
     "@tsconfig/bun": "catalog:",
     "@types/bun": "catalog:",
-    "@types/ws": "8.18.1",
+    "@types/ws": "8.18.2",
     "@typescript/native": "catalog:"
   },
   "description": "Environnement de simulation et tests de session mAI Code",

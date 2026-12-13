@@ -134,10 +134,7 @@ export const authorizationLayer = Layer.effect(
         if (route.route.path === MACHINE_LINK_PATH && isWebSocketUpgrade(request)) return yield* effect
         // Media elements cannot send credentials, so a machine file read may carry a signed ticket instead. Verify the
         // ticket against the router's parsed path here so authorization and handler see the exact same parameters.
-        if (
-          route.route.path === MACHINE_FILE_READ_PATH &&
-          (request.method === "GET" || request.method === "HEAD")
-        ) {
+        if (route.route.path === MACHINE_FILE_READ_PATH && (request.method === "GET" || request.method === "HEAD")) {
           const ticket = singleSearchParam(params, MACHINE_FILE_TICKET_QUERY)
           const path = singleSearchParam(params, "path")
           if (ticket !== undefined && path !== undefined && ServerAuth.verifyFileTicket(ticket, path, config))

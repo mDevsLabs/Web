@@ -108,7 +108,7 @@ async function packDistribution(input: {
 
 async function pack(directory: string) {
   if (process.platform !== "win32") await $`chmod -R 755 .`.cwd(directory)
-  await $`bun pm pack --destination ${npmDir}`.cwd(directory)
+  await $`pnpm pack --pack-destination ${npmDir}`.cwd(directory)
 }
 
 async function archive(bin: string, target: string, binary: string) {

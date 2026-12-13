@@ -8,9 +8,14 @@ import { icoSample, pngSample, svgSample, type Pixel } from "./icon-samples"
 // an SVG's text.
 
 // A site's page lists its icons; the files beside it are what its server answers.
-type Site = { links: readonly string[]; files?: Readonly<Record<string, { type: string; body: Buffer | string; status?: number; location?: string }>> }
+type Site = {
+  links: readonly string[]
+  files?: Readonly<Record<string, { type: string; body: Buffer | string; status?: number; location?: string }>>
+}
 
-const solid = (...color: readonly [number, number, number]) => (): Pixel => [...color, 255]
+const solid =
+  (...color: readonly [number, number, number]) =>
+  (): Pixel => [...color, 255]
 
 // Pixels no encoder can shrink: at 32px, the longest data URL an icon can have.
 const noise = (x: number, y: number): Pixel => {
@@ -39,46 +44,59 @@ void electron.app.whenReady().then(async () => {
   const other = elsewhere.address()
   const host = `http://127.0.0.1:${other instanceof Object ? other.port : 0}`
 
-  const sites = new Map(Object.entries<Site>({
-    // 16, 32 and 48px bitmaps in one 15,086-byte file, the commonest favicon.ico. The 32px one is green.
-    ico: {
-      links: ["site.ico"],
-      files: {
-        "site.ico": {
-          type: "image/x-icon",
-          body: icoSample([
-            { size: 16, bits: 32, paint: solid(255, 0, 0) },
-            { size: 32, bits: 32, paint: solid(10, 200, 60) },
-            { size: 48, bits: 32, paint: solid(0, 0, 255) },
-          ]),
+  const sites = new Map(
+    Object.entries<Site>({
+      // 16, 32 and 48px bitmaps in one 15,086-byte file, the commonest favicon.ico. The 32px one is green.
+      ico: {
+        links: ["site.ico"],
+        files: {
+          "site.ico": {
+            type: "image/x-icon",
+            body: icoSample([
+              { size: 16, bits: 32, paint: solid(255, 0, 0) },
+              { size: 32, bits: 32, paint: solid(10, 200, 60) },
+              { size: 48, bits: 32, paint: solid(0, 0, 255) },
+            ]),
+          },
         },
       },
-    },
-    png: { links: ["icon-180.png"], files: { "icon-180.png": { type: "image/png", body: pngSample(180, solid(240, 90, 30)) } } },
-    // Only SVG icons, as a Vite app has: one too long to report, then a short one.
-    svg: {
-      links: ["b.svg", "a.svg"],
-      files: {
-        "a.svg": { type: "image/svg+xml", body: svgSample.replace("</svg>", `<!--${"x".repeat(30_000)}--></svg>`) },
-        "b.svg": { type: "image/svg+xml", body: svgSample },
+      png: {
+        links: ["icon-180.png"],
+        files: { "icon-180.png": { type: "image/png", body: pngSample(180, solid(240, 90, 30)) } },
       },
-    },
-    // No <link>: Chromium asks for /favicon.ico, which this server has.
-    unlisted: { links: [] },
-    // A redirect to the other origin.
-    moved: { links: ["icon"], files: { icon: { type: "text/plain", body: "", status: 302, location: `${host}/icon.jpg` } } },
-    // Nothing to draw: a page in the icon's place, a missing file and a picture past the size limit.
-    refused: {
-      links: ["a", "b.png", "c.png"],
-      files: { a: { type: "text/html", body: page("Not an icon", []) }, "c.png": { type: "image/png", body: pngSample(300, noise) } },
-    },
-  }))
+      // Only SVG icons, as a Vite app has: one too long to report, then a short one.
+      svg: {
+        links: ["b.svg", "a.svg"],
+        files: {
+          "a.svg": { type: "image/svg+xml", body: svgSample.replace("</svg>", `<!--${"x".repeat(30_000)}--></svg>`) },
+          "b.svg": { type: "image/svg+xml", body: svgSample },
+        },
+      },
+      // No <link>: Chromium asks for /favicon.ico, which this server has.
+      unlisted: { links: [] },
+      // A redirect to the other origin.
+      moved: {
+        links: ["icon"],
+        files: { icon: { type: "text/plain", body: "", status: 302, location: `${host}/icon.jpg` } },
+      },
+      // Nothing to draw: a page in the icon's place, a missing file and a picture past the size limit.
+      refused: {
+        links: ["a", "b.png", "c.png"],
+        files: {
+          a: { type: "text/html", body: page("Not an icon", []) },
+          "c.png": { type: "image/png", body: pngSample(300, noise) },
+        },
+      },
+    }),
+  )
 
   const server = createServer((request, response) => {
     const [, site = "", file = ""] = (request.url ?? "").split("/")
 
     if (site === "favicon.ico")
-      return void response.writeHead(200, { "content-type": "image/x-icon" }).end(icoSample([{ size: 32, bits: 32, paint: noise }]))
+      return void response
+        .writeHead(200, { "content-type": "image/x-icon" })
+        .end(icoSample([{ size: 32, bits: 32, paint: noise }]))
     const found = sites.get(site)
 
     if (!found) return void response.writeHead(404).end()
@@ -87,7 +105,10 @@ void electron.app.whenReady().then(async () => {
     const answer = found.files?.[file]
 
     if (!answer) return void response.writeHead(404).end()
-    response.writeHead(answer.status ?? 200, { "content-type": answer.type, ...(answer.location && { location: answer.location }) })
+    response.writeHead(answer.status ?? 200, {
+      "content-type": answer.type,
+      ...(answer.location && { location: answer.location }),
+    })
     response.end(answer.body)
   })
 
@@ -110,7 +131,13 @@ void electron.app.whenReady().then(async () => {
     // Chromium's bitmaps hold blue first.
     const [blue = 0, green = 0, red = 0] = image.toBitmap().subarray(middle, middle + 3)
 
-    return { type, width: size.width, height: size.height, length: icon.length, color: "#" + [red, green, blue].map((value) => value.toString(16).padStart(2, "0")).join("") }
+    return {
+      type,
+      width: size.width,
+      height: size.height,
+      length: icon.length,
+      color: "#" + [red, green, blue].map((value) => value.toString(16).padStart(2, "0")).join(""),
+    }
   }
 
   // Loads a site's page and returns the icons Chromium listed for it, as the pane's page hears them, and their icon.
@@ -136,7 +163,9 @@ void electron.app.whenReady().then(async () => {
     Promise.resolve([]),
   )
 
-  process.stdout.write(`${JSON.stringify(Object.fromEntries(results)).replaceAll(origin, "").replaceAll(host, "//elsewhere")}\n`)
+  process.stdout.write(
+    `${JSON.stringify(Object.fromEntries(results)).replaceAll(origin, "").replaceAll(host, "//elsewhere")}\n`,
+  )
   server.closeAllConnections()
   server.close()
   elsewhere.closeAllConnections()

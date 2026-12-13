@@ -162,9 +162,7 @@ describe("main plugin storage", () => {
     const store = createStorage(stateOf(writer.db), settings, "example", true).store("value", options)
     store.set(next)
 
-    expect(createStorage(stateOf(reader.db), settings, "example", true).store("value", options).value).toBe(
-      next,
-    )
+    expect(createStorage(stateOf(reader.db), settings, "example", true).store("value", options).value).toBe(next)
     close(writer, reader)
   })
 

@@ -186,26 +186,28 @@ export const { use: useEditorContext, provider: EditorContextProvider } = create
           return
         }
 
-        zedSelection ??= editor
-          .selection(directory)
-          .then((result) => {
-            if (closed || socket) return
-            if (!isRecord(result) || result.type === "unavailable") return
-            const decoded = result.type === "selection" ? decodeEditorSelection(result.selection) : Option.none()
-            const selection = Option.getOrUndefined(decoded)
-            const key = editorSelectionKey(selection)
-            if (key !== lastZedSelectionKey) {
-              lastZedSelectionKey = key
-              setSelection(selection)
-              setStore("status", selection ? "connected" : "disabled")
-            }
-          })
-          .catch(() => {
-            // Keep the last known Zed selection for transient polling failures.
-          })
-          .finally(() => {
-            zedSelection = undefined
-          })
+        if (!zedSelection) {
+          zedSelection = editor
+            .selection(directory)
+            .then((result) => {
+              if (closed || socket) return
+              if (!isRecord(result) || result.type === "unavailable") return
+              const decoded = result.type === "selection" ? decodeEditorSelection(result.selection) : Option.none()
+              const selection = Option.getOrUndefined(decoded)
+              const key = editorSelectionKey(selection)
+              if (key !== lastZedSelectionKey) {
+                lastZedSelectionKey = key
+                setSelection(selection)
+                setStore("status", selection ? "connected" : "disabled")
+              }
+            })
+            .catch(() => {
+              // Keep the last known Zed selection for transient polling failures.
+            })
+            .finally(() => {
+              zedSelection = undefined
+            })
+        }
         scheduleZedPoll()
         return
       }

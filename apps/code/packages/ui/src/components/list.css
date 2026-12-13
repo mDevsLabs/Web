@@ -251,7 +251,7 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            aspect-ratio: 1/1;
+            aspect-ratio: 1 / 1;
             [data-slot="icon-svg"] {
               color: var(--icon-strong-base);
             }
@@ -261,7 +261,7 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            aspect-ratio: 1/1;
+            aspect-ratio: 1 / 1;
             [data-slot="icon-svg"] {
               color: var(--icon-strong-base);
             }

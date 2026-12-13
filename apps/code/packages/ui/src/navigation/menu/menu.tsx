@@ -158,7 +158,9 @@ function MenuItemRow(props: ParentProps<MenuItemRowProps>) {
   const onKeyDown: JSX.EventHandler<HTMLSpanElement, KeyboardEvent> = (event) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return
 
-    const items = [...event.currentTarget.querySelectorAll<HTMLElement>('[data-component="menu-v2-item"]:not([data-disabled])')]
+    const items = [
+      ...event.currentTarget.querySelectorAll<HTMLElement>('[data-component="menu-v2-item"]:not([data-disabled])'),
+    ]
     const forward = (event.key === "ArrowRight") !== event.currentTarget.matches(":dir(rtl)")
     const next = items[items.findIndex((item) => item === document.activeElement) + (forward ? 1 : -1)]
 

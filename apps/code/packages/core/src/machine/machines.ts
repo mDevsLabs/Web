@@ -111,12 +111,7 @@ export const relayPolicy = (relayed: boolean, mode: RelayMode): RelayPolicy => {
 export type PeerError = NotFound | Machine.PeerFailed | Machine.NotSent | Machine.Unknown
 
 export type UpdateError =
-  | NotFound
-  | Machine.InvalidVersion
-  | Machine.UpdateFailed
-  | Machine.UpdateTimeout
-  | Machine.NotSent
-  | Machine.Unknown
+  NotFound | Machine.InvalidVersion | Machine.UpdateFailed | Machine.UpdateTimeout | Machine.NotSent | Machine.Unknown
 
 export interface Interface {
   /** Makes the machine known for good, returning its validated ID. Its live state is whatever its next connection reports. */
@@ -544,7 +539,11 @@ const layer = Layer.effect(
               ? effect
               : Effect.suspend(() => {
                   const semaphore = isRelayed(id) ? gates[relayMode] : undefined
-                  return semaphore ? semaphore.withPermits(1)(effect).pipe(Effect.tap(() => Effect.yieldNow)) : effect
+                  return semaphore
+                    ? semaphore
+                        .withPermits(1)(effect)
+                        .pipe(Effect.tap(() => Effect.yieldNow))
+                    : effect
                 })
         const relayed = () => [input.source, input.target].some((id) => id !== undefined && isRelayed(id))
         return {

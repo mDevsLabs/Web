@@ -35,7 +35,11 @@ export type Hop = {
   readonly resourceType: Browser.ResourceType
   readonly timestampMs: number
   readonly statusCode: number | undefined
-  readonly request: { readonly headers: Protocol.Network.Headers; readonly postData?: string; readonly hasPostData?: boolean }
+  readonly request: {
+    readonly headers: Protocol.Network.Headers
+    readonly postData?: string
+    readonly hasPostData?: boolean
+  }
   readonly response: { readonly headers: Protocol.Network.Headers; readonly mimeType: string } | undefined
   readonly headersTruncated: boolean
   readonly postDataTruncated: boolean
@@ -98,37 +102,49 @@ export function transitionChain(chain: Chain | undefined, event: ChainEvent): Ch
           ? replaceLast(current.hops, redirected(latest, redirect, event.event))
           : supersede(current.hops, event.event.timestamp)
 
-      return append({ ...current, hops }, {
-        extension: (!!redirect && !!latest?.extension) || Browser.extensionOrigin(event.event.documentURL) || extensionSource(event.event.initiator.url, event.event.initiator.stack) || Browser.extensionOrigin(event.event.request.url),
-        id: event.id,
-        nativeID: event.event.requestId,
-        sessionID: event.sessionID,
-        url: event.event.request.url.slice(0, 16_384),
-        method: event.event.request.method,
-        resourceType: resourceType((event.event.type ?? "other").toLowerCase()),
-        timestampMs: event.event.wallTime * 1000,
-        request: {
-          headers: event.event.request.headers,
-          hasPostData: event.event.request.hasPostData,
-          postData: event.event.request.postData,
+      return append(
+        { ...current, hops },
+        {
+          extension:
+            (!!redirect && !!latest?.extension) ||
+            Browser.extensionOrigin(event.event.documentURL) ||
+            extensionSource(event.event.initiator.url, event.event.initiator.stack) ||
+            Browser.extensionOrigin(event.event.request.url),
+          id: event.id,
+          nativeID: event.event.requestId,
+          sessionID: event.sessionID,
+          url: event.event.request.url.slice(0, 16_384),
+          method: event.event.request.method,
+          resourceType: resourceType((event.event.type ?? "other").toLowerCase()),
+          timestampMs: event.event.wallTime * 1000,
+          request: {
+            headers: event.event.request.headers,
+            hasPostData: event.event.request.hasPostData,
+            postData: event.event.request.postData,
+          },
+          started: event.event.timestamp,
         },
-        started: event.event.timestamp,
-      })
+      )
     }
 
     case "ws.created":
-      return append({ ...current, hops: supersede(current.hops, undefined) }, {
-        extension: extensionSource(event.event.initiator?.url, event.event.initiator?.stack) || Browser.extensionOrigin(event.event.url),
-        id: event.id,
-        nativeID: event.event.requestId,
-        sessionID: event.sessionID,
-        url: event.event.url.slice(0, 16_384),
-        method: "GET",
-        resourceType: "websocket",
-        timestampMs: event.wallTime * 1000,
-        request: { headers: {}, hasPostData: false },
-        started: undefined,
-      })
+      return append(
+        { ...current, hops: supersede(current.hops, undefined) },
+        {
+          extension:
+            extensionSource(event.event.initiator?.url, event.event.initiator?.stack) ||
+            Browser.extensionOrigin(event.event.url),
+          id: event.id,
+          nativeID: event.event.requestId,
+          sessionID: event.sessionID,
+          url: event.event.url.slice(0, 16_384),
+          method: "GET",
+          resourceType: "websocket",
+          timestampMs: event.wallTime * 1000,
+          request: { headers: {}, hasPostData: false },
+          started: undefined,
+        },
+      )
     case "request.extra": {
       const index = current.hops.findIndex((hop) => hop.wire === "both" || hop.wire === "request")
 
@@ -325,7 +341,9 @@ function responseExtra(chain: Chain | undefined, current: Chain, wire: WireRespo
     return { ...current, responseWire: [...current.responseWire, wire] }
   }
 
-  const later = current.hops.findIndex((hop, at) => at > index && hop.phase.status !== "redirected" && awaitsResponse(hop))
+  const later = current.hops.findIndex(
+    (hop, at) => at > index && hop.phase.status !== "redirected" && awaitsResponse(hop),
+  )
 
   // A redirect hop that never sent its response ExtraInfo cannot take a final status; give it to the
   // live hop and stop the redirect hops in between from waiting.
@@ -353,7 +371,10 @@ export function extensionSource(url?: string, stack?: Protocol.Runtime.StackTrac
 
 function append(
   chain: Chain,
-  input: Pick<Hop, "extension" | "id" | "nativeID" | "sessionID" | "url" | "method" | "resourceType" | "timestampMs" | "request"> & {
+  input: Pick<
+    Hop,
+    "extension" | "id" | "nativeID" | "sessionID" | "url" | "method" | "resourceType" | "timestampMs" | "request"
+  > & {
     started: number | undefined
   },
 ): Chain {

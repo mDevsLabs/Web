@@ -92,9 +92,7 @@ test("affiche uniquement le Compte mAI sans integrationID (sans fournisseurs tie
 
   app.renderer.start()
   try {
-    const frame = await app.waitForFrame(
-      (value) => value.includes("Compte mAI") && value.includes("bob@mai.dev"),
-    )
+    const frame = await app.waitForFrame((value) => value.includes("Compte mAI") && value.includes("bob@mai.dev"))
     expect(usageCount).toBeGreaterThanOrEqual(1)
     expect(frame).toContain("Forfait : Pro")
     expect(frame).not.toContain("OPENAI_API_KEY")
@@ -111,7 +109,7 @@ test("affiche uniquement le Compte mAI sans integrationID (sans fournisseurs tie
 
 test("leaves a blank row between the OAuth title and its instructions under new designs", async () => {
   await using fixture = await renderOAuth({ paste: true, newDesigns: true })
-  const frame = await fixture.app.waitForFrame((frame) => frame.includes("Redirect URL"))
+  const frame = await fixture.app.waitForFrame((frame) => frame.includes("URL de redirection"))
   const lines = frame.split("\n")
   const title = lines.findIndex((line) => line.includes("opensend") && line.includes("esc"))
 
@@ -121,7 +119,7 @@ test("leaves a blank row between the OAuth title and its instructions under new 
 
 test("keeps the OAuth paste prompt layout without new designs", async () => {
   await using fixture = await renderOAuth({ paste: true, newDesigns: false })
-  const frame = await fixture.app.waitForFrame((frame) => frame.includes("Redirect URL"))
+  const frame = await fixture.app.waitForFrame((frame) => frame.includes("URL de redirection"))
   const lines = frame.split("\n")
   const title = lines.findIndex((line) => line.includes("opensend") && line.includes("esc"))
 

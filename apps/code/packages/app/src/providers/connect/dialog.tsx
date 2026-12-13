@@ -7,13 +7,8 @@ import { type Component, createSignal, Match, onMount, Show, Switch } from "soli
 import { createStore } from "solid-js/store"
 import type { ModelSelection } from "@/providers/models/selection"
 import { showToast } from "@/shell/notifications/toast"
-import {
-  formatMaiResetDate,
-  formatMaiTokens,
-  type MaiAuthStatus,
-  type MaiAuthUsageSnapshot,
-  useMaiAccountApi,
-} from "./mai-auth-client"
+import { type MaiAuthStatus, type MaiAuthUsageSnapshot, useMaiAccountApi } from "./mai-auth-client"
+import { formatMaiTierLabel, MaiQuotaSections } from "./mai-quota"
 
 export function useProviderConnectController() {
   const [store, setStore] = createStore<{ selected?: string }>({})
@@ -196,9 +191,7 @@ export const DialogConnectProvider: Component<{
     const code = otpCode().trim()
     if (!code) {
       setError(
-        step() === "totp"
-          ? "Veuillez saisir votre code 2FA (TOTP)."
-          : "Veuillez saisir le code OTP envoyé par e-mail.",
+        step() === "totp" ? "Veuillez saisir votre code 2FA (TOTP)." : "Veuillez saisir le code OTP envoyé par e-mail.",
       )
       return
     }
@@ -286,12 +279,6 @@ export const DialogConnectProvider: Component<{
     setOtpCode("")
   }
 
-  const ratio = () => {
-    const u = usage()
-    if (!u || u.limit <= 0) return 0
-    return Math.min(100, Math.round((u.tokensUsed / u.limit) * 100))
-  }
-
   return (
     <Dialog size="normal" fit class="[font-family:var(--v2-font-family-sans)]">
       <DialogHeader closeLabel="Fermer">
@@ -346,6 +333,7 @@ export const DialogConnectProvider: Component<{
                             <label class="flex flex-col gap-1">
                               <span class="text-xs text-v2-text-text-muted">Adresse e-mail</span>
                               <TextInput
+                                class="w-full"
                                 type="email"
                                 appearance="large"
                                 required
@@ -358,6 +346,7 @@ export const DialogConnectProvider: Component<{
                             <label class="flex flex-col gap-1">
                               <span class="text-xs text-v2-text-text-muted">Nom d'utilisateur</span>
                               <TextInput
+                                class="w-full"
                                 type="text"
                                 appearance="large"
                                 required
@@ -372,6 +361,7 @@ export const DialogConnectProvider: Component<{
                         <label class="flex flex-col gap-1">
                           <span class="text-xs text-v2-text-text-muted">E-mail ou nom d'utilisateur</span>
                           <TextInput
+                            class="w-full"
                             type="text"
                             appearance="large"
                             required
@@ -386,6 +376,7 @@ export const DialogConnectProvider: Component<{
                       <label class="flex flex-col gap-1">
                         <span class="text-xs text-v2-text-text-muted">Mot de passe</span>
                         <TextInput
+                          class="w-full"
                           type="password"
                           appearance="large"
                           required
@@ -395,19 +386,11 @@ export const DialogConnectProvider: Component<{
                         />
                       </label>
 
-                      <Show when={error()}>
-                        {(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}
-                      </Show>
+                      <Show when={error()}>{(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}</Show>
 
-                      <Show when={usageError()}>
-                {(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}
-              </Show>
+                      <Show when={usageError()}>{(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}</Show>
 
-              <Show when={error()}>
-                {(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}
-              </Show>
-
-              <DialogFooter>
+                      <DialogFooter>
                         <Button type="submit" variant="submit" size="large" class="w-full" disabled={busy()}>
                           {busy()
                             ? "Envoi du code OTP…"
@@ -427,15 +410,14 @@ export const DialogConnectProvider: Component<{
                           : `Saisissez le code de vérification envoyé à ${email()}.`}
                       </p>
 
-                      <Show when={info()}>
-                        {(msg) => <p class="text-xs text-v2-text-text-muted">{msg()}</p>}
-                      </Show>
+                      <Show when={info()}>{(msg) => <p class="text-xs text-v2-text-text-muted">{msg()}</p>}</Show>
 
                       <label class="flex flex-col gap-1">
                         <span class="text-xs text-v2-text-text-muted">
                           {step() === "totp" ? "Code 2FA (TOTP)" : "Code OTP par e-mail"}
                         </span>
                         <TextInput
+                          class="w-full"
                           type="text"
                           appearance="large"
                           numeric
@@ -447,9 +429,7 @@ export const DialogConnectProvider: Component<{
                         />
                       </label>
 
-                      <Show when={error()}>
-                        {(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}
-                      </Show>
+                      <Show when={error()}>{(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}</Show>
 
                       <div class="flex items-center justify-between gap-2 pt-1">
                         <Button
@@ -477,15 +457,9 @@ export const DialogConnectProvider: Component<{
                         </Show>
                       </div>
 
-                      <Show when={usageError()}>
-                {(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}
-              </Show>
+                      <Show when={usageError()}>{(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}</Show>
 
-              <Show when={error()}>
-                {(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}
-              </Show>
-
-              <DialogFooter>
+                      <DialogFooter>
                         <Button type="submit" variant="submit" size="large" class="w-full" disabled={busy()}>
                           {busy() ? "Vérification…" : "Vérifier et se connecter"}
                         </Button>
@@ -498,52 +472,25 @@ export const DialogConnectProvider: Component<{
           >
             <div class="flex flex-col gap-4">
               <div class="flex items-center justify-between gap-3 rounded-lg border border-v2-border-border-muted p-3">
-                <div class="flex min-w-0 flex-col gap-0.5">
-                  <span class="truncate font-[530]">{status()?.email ?? status()?.username ?? "Compte mAI"}</span>
-                  <span class="text-xs text-v2-text-text-muted">
-                    {status()?.source === "handoff"
-                      ? "Session transmise automatiquement depuis mAI Desktop"
-                      : "Connecté via la session mAI locale"}
-                  </span>
-                </div>
-                <Badge>{status()?.tier ?? usage()?.tier ?? "Free"}</Badge>
+                <span class="min-w-0 truncate font-[530]">{status()?.email ?? status()?.username ?? "Compte mAI"}</span>
+                <Badge>{formatMaiTierLabel(status()?.tier ?? usage()?.tier)}</Badge>
               </div>
 
-              <Show when={usage()}>
-                {(u) => (
-                  <div class="flex flex-col gap-2 rounded-lg border border-v2-border-border-muted p-3">
-                    <div class="flex items-center justify-between text-xs">
-                      <span class="text-v2-text-text-muted">Quota hebdomadaire mAI</span>
-                      <span class="tabular-nums font-[530]">
-                        {formatMaiTokens(u().tokensUsed)} / {formatMaiTokens(u().limit)} jetons ({ratio()}%)
-                      </span>
-                    </div>
-                    <div class="h-1.5 w-full overflow-hidden rounded-full bg-v2-overlay-simple-overlay-hover">
-                      <div
-                        class="h-full rounded-full bg-v2-text-text-base transition-[width]"
-                        style={{ width: `${ratio()}%` }}
-                      />
-                    </div>
-                    <Show when={formatMaiResetDate(u().resetAt)}>
-                      {(resetLabel) => (
-                        <span class="text-xs text-v2-text-text-muted">Réinitialisation le {resetLabel()}</span>
-                      )}
-                    </Show>
-                  </div>
-                )}
-              </Show>
+              <Show when={usage()}>{(u) => <MaiQuotaSections usage={u()} compact />}</Show>
 
-              <Show when={usageError()}>
-                {(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}
-              </Show>
+              <Show when={usageError()}>{(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}</Show>
 
-              <Show when={error()}>
-                {(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}
-              </Show>
+              <Show when={error()}>{(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}</Show>
 
               <DialogFooter>
                 <Show when={status()?.source !== "handoff"}>
-                  <Button type="button" variant="danger" size="normal" disabled={busy()} onClick={() => void handleLogout()}>
+                  <Button
+                    type="button"
+                    variant="danger"
+                    size="normal"
+                    disabled={busy()}
+                    onClick={() => void handleLogout()}
+                  >
                     Se déconnecter
                   </Button>
                 </Show>

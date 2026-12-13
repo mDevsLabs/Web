@@ -311,9 +311,9 @@ it.live("isUpgrade matches only same-site GET upgrades to the machine link path"
       ),
     ).toBe(false)
     expect(WorkerdMachineLink.isUpgrade(req("http://mai.local/api/experimental/machine/link"))).toBe(false)
-    expect(
-      WorkerdMachineLink.isUpgrade(req("http://mai.local/api/other", { headers: { upgrade: "websocket" } })),
-    ).toBe(false)
+    expect(WorkerdMachineLink.isUpgrade(req("http://mai.local/api/other", { headers: { upgrade: "websocket" } }))).toBe(
+      false,
+    )
   }),
 )
 

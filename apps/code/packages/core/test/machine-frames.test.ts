@@ -848,9 +848,8 @@ it.effect("sends prioritized messages ahead of queued normal messages while keep
     link.send("normal:3")
     link.send("high:2")
     yield* Deferred.succeed(unblockFirst, undefined)
-    const received = yield* Effect.forEach(
-      Array.from({ length: 5 }),
-      () => Effect.map(Frames.read(carrier.worker, plain.receive), (bytes) => new TextDecoder().decode(bytes)),
+    const received = yield* Effect.forEach(Array.from({ length: 5 }), () =>
+      Effect.map(Frames.read(carrier.worker, plain.receive), (bytes) => new TextDecoder().decode(bytes)),
     )
     expect(received).toEqual(["normal:1", "high:1", "high:2", "normal:2", "normal:3"])
   }),

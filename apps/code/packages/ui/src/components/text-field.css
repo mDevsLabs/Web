@@ -13,7 +13,10 @@
     line-height: var(--line-height-large); /* 142.857% */
     letter-spacing: var(--letter-spacing-normal);
 
-    &:focus {
+    outline: none;
+
+    &:focus,
+    &:focus-visible {
       outline: none;
     }
 
@@ -84,6 +87,7 @@
 
       background: transparent;
       border: none;
+      outline: none;
 
       /* text-14-regular */
       font-family: var(--font-family-sans);
@@ -93,7 +97,8 @@
       line-height: var(--line-height-large); /* 142.857% */
       letter-spacing: var(--letter-spacing-normal);
 
-      &:focus {
+      &:focus,
+      &:focus-visible {
         outline: none;
       }
 

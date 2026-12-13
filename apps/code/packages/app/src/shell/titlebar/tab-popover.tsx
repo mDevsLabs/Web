@@ -83,12 +83,7 @@ export function TabPreviewPopover(props: {
       placement={placement()}
       gutter={6}
     >
-      <HoverCard.Trigger
-        ref={triggerEl}
-        as="div"
-        data-component="session-tab-popover-trigger"
-        tabIndex={-1}
-      >
+      <HoverCard.Trigger ref={triggerEl} as="div" data-component="session-tab-popover-trigger" tabIndex={-1}>
         {props.trigger}
       </HoverCard.Trigger>
       <HoverCard.Portal>

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "name": "@mdevs/mai-sdk",
   "type": "module",
   "license": "MIT",
@@ -10,7 +10,33 @@
     "directory": "apps/code/packages/sdk"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./effect": {
+        "types": "./dist/effect/index.d.ts",
+        "import": "./dist/effect/index.js"
+      },
+      "./environment": {
+        "types": "./dist/environment/index.d.ts",
+        "import": "./dist/environment/index.js"
+      },
+      "./environment/effect": {
+        "types": "./dist/environment/effect.d.ts",
+        "import": "./dist/environment/effect.js"
+      },
+      "./workerd": {
+        "types": "./dist/workerd.d.ts",
+        "import": "./dist/workerd.js"
+      },
+      "./workerd/effect": {
+        "types": "./dist/effect/workerd.d.ts",
+        "import": "./dist/effect/workerd.js"
+      }
+    }
   },
   "files": [
     "dist"
@@ -25,7 +51,7 @@
   },
   "scripts": {
     "build": "bun run script/build.ts",
-    "pack": "bun run script/pack.ts",
+    "pack": "bun run ../script/src/pack-cli.ts",
     "test": "bun run ../core/script/test.ts --timeout=5000",
     "typecheck": "bun check --no-script -b",
     "typecheck:tsc": "tsc -b",

@@ -74,12 +74,18 @@ describe("PowerShell practical syntax", () => {
       ['$ExecutionContext.InvokeCommand.InvokeScript("Remove-Item victim")'],
     ],
     ["Write-Output $proc.Kill()", ["Write-Output $proc.Kill()", "$proc.Kill()"]],
-    ["$proc.'Kill'(); $proc.('Ki' + 'll')(); $proc?.Dispose()", ["$proc.'Kill'()", "$proc.('Ki' + 'll')()", "$proc?.Dispose()"]],
+    [
+      "$proc.'Kill'(); $proc.('Ki' + 'll')(); $proc?.Dispose()",
+      ["$proc.'Kill'()", "$proc.('Ki' + 'll')()", "$proc?.Dispose()"],
+    ],
     [
       "[IO.File]::De`lete('x'); [IO.File]:: Delete('y'); $proc.\nKill()",
       ["[IO.File]::De`lete('x')", "[IO.File]:: Delete('y')", "$proc.\nKill()"],
     ],
-    ['"payload" >> ~/.bashrc; (git status) > out.txt', ['"payload" >> ~/.bashrc', "(git status) > out.txt", "git status"]],
+    [
+      '"payload" >> ~/.bashrc; (git status) > out.txt',
+      ['"payload" >> ~/.bashrc', "(git status) > out.txt", "git status"],
+    ],
   ] as const)("extracts command resources from %s", (source, resources) => {
     const result = ShellScan.scanPowerShell(source)
     expect(result.kind).toBe("scanned")

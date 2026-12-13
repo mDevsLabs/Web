@@ -113,7 +113,7 @@ test.each([
       await waitForHighlightedFrame(setup, (frame) => frame.includes("Final marker"))
       expect(setup.captureCharFrame()).not.toContain("Second thought body")
       setup.mockInput.pressKey("u", { ctrl: true, shift: true })
-      await waitForHighlightedFrame(setup, (frame) => frame.includes("Thought:"))
+      await waitForHighlightedFrame(setup, (frame) => frame.includes("Réflexion :"))
       await setup.waitForVisualIdle({ quietFrames: 3 })
       const find = (node: Renderable): ScrollBoxRenderable | undefined =>
         node instanceof ScrollBoxRenderable && node.getRenderable("msg_b")
@@ -124,14 +124,14 @@ test.each([
       const summaryLine = setup
         .captureCharFrame()
         .split("\n")
-        .findIndex((line) => line.includes("Thought:"))
+        .findIndex((line) => line.includes("Réflexion :"))
       initial.scrollTo(initial.scrollTop + summaryLine - initial.viewport.y)
       await setup.waitForVisualIdle({ quietFrames: 3 })
       const summaryOffset =
         setup
           .captureCharFrame()
           .split("\n")
-          .findIndex((line) => line.includes("Thought:")) - initial.viewport.y
+          .findIndex((line) => line.includes("Réflexion :")) - initial.viewport.y
       if (lines > 0) expect(summaryOffset).toBe(0)
       setup.mockInput.pressKey("2", { ctrl: true })
       await waitForHighlightedFrame(setup, (frame) => frame.includes("Other session content"))
@@ -140,7 +140,7 @@ test.each([
         const viewport = find(setup.renderer.root)
         return (
           !!viewport &&
-          frame.split("\n").findIndex((line) => line.includes("Thought:")) - viewport.viewport.y === summaryOffset
+          frame.split("\n").findIndex((line) => line.includes("Réflexion :")) - viewport.viewport.y === summaryOffset
         )
       })
       await setup.waitForVisualIdle({ quietFrames: 3 })
@@ -151,7 +151,7 @@ test.each([
         setup
           .captureCharFrame()
           .split("\n")
-          .findIndex((line) => line.includes("Thought:")) - summary.viewport.y,
+          .findIndex((line) => line.includes("Réflexion :")) - summary.viewport.y,
       ).toBe(summaryOffset)
       setup.mockInput.pressKey("u", { ctrl: true, shift: true })
       await setup.waitForVisualIdle({ quietFrames: 3 })
@@ -162,12 +162,12 @@ test.each([
       await setup.waitForVisualIdle({ quietFrames: 3 })
       expect(setup.captureCharFrame()).not.toContain("Second thought body")
       setup.mockInput.pressKey("u", { ctrl: true, shift: true })
-      await waitForHighlightedFrame(setup, (frame) => frame.includes("Thought:"))
+      await waitForHighlightedFrame(setup, (frame) => frame.includes("Réflexion :"))
       await setup.waitForVisualIdle({ quietFrames: 3 })
       const header = setup
         .captureCharFrame()
         .split("\n")
-        .findIndex((line) => line.includes("Thought:"))
+        .findIndex((line) => line.includes("Réflexion :"))
       await setup.mockMouse.click(8, header)
       await waitForHighlightedFrame(setup, (frame) => frame.includes("First thought body"))
       setup.mockInput.pressKey("u", { ctrl: true, shift: true })

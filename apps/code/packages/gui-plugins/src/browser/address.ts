@@ -82,7 +82,11 @@ export function loopback(hostname: string) {
   const host = hostname.toLowerCase().replace(/\.$/, "")
 
   // URL.hostname canonicalizes IPv4-mapped IPv6 into hex groups, including mapped 0.0.0.0.
-  return /^(?:localhost|127(?:\.\d{1,3}){3}|0\.0\.0\.0|\[::1?\]|::1|\[::ffff:(?:7f[\da-f]{2}:[\da-f]{1,4}|0:0)\])$/.test(host) || host.endsWith(".localhost")
+  return (
+    /^(?:localhost|127(?:\.\d{1,3}){3}|0\.0\.0\.0|\[::1?\]|::1|\[::ffff:(?:7f[\da-f]{2}:[\da-f]{1,4}|0:0)\])$/.test(
+      host,
+    ) || host.endsWith(".localhost")
+  )
 }
 
 /** A file never goes to the default application. Main resolves the tab's workspace again before revealing it. */
@@ -104,8 +108,15 @@ export function externalPage(url: string, local: boolean) {
 
 /** `shown` is main's committed address or the URL Chromium reported failing, never a renderer-supplied target. */
 export function pageHandoff(actual: string, display: string, shown: string, failed: boolean, local: boolean) {
-  if (externalAction(shown, local) === "browser" && (failed || actual === shown)) return { kind: "web" as const, url: shown }
+  if (externalAction(shown, local) === "browser" && (failed || actual === shown))
+    return { kind: "web" as const, url: shown }
 
-  if (!failed && actual.startsWith("oc-preview://") && display === shown && shown.startsWith("file:") && externalPage(shown, local))
+  if (
+    !failed &&
+    actual.startsWith("oc-preview://") &&
+    display === shown &&
+    shown.startsWith("file:") &&
+    externalPage(shown, local)
+  )
     return { kind: "preview" as const, url: shown }
 }

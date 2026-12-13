@@ -57,10 +57,10 @@ describe("run entry body", () => {
       toolError: "Shell → exited · code 7",
       shell: { command: "false" },
     })
-    expect(entryBody(failed)).toEqual({ type: "text", content: "✖ shell failed: Shell → exited · code 7" })
+    expect(entryBody(failed)).toEqual({ type: "text", content: "✖ échec de shell : Shell → exited · code 7" })
     expect(entryBody(failed, { mono: true })).toEqual({
       type: "text",
-      content: "! shell failed: Shell → exited · code 7",
+      content: "! échec de shell : Shell → exited · code 7",
     })
   })
 
@@ -148,7 +148,7 @@ describe("run entry body", () => {
       }),
       snapshot: {
         kind: "code",
-        title: "# Wrote src/a.ts",
+        title: "# Écrit src/a.ts",
         content: "const x = 1\n",
         file: "src/a.ts",
       },
@@ -172,7 +172,7 @@ describe("run entry body", () => {
         kind: "diff",
         items: [
           {
-            title: "# Edited src/a.ts",
+            title: "# Modifié src/a.ts",
             diff: "@@ -1 +1 @@\n-old\n+new\n",
             file: "src/a.ts",
           },
@@ -202,7 +202,7 @@ describe("run entry body", () => {
         kind: "diff",
         items: [
           {
-            title: "# Patched src/a.ts",
+            title: "# Modifié src/a.ts",
             diff: "@@ -1 +1 @@\n-old\n+new\n",
             file: "src/a.ts",
             deletions: 0,
@@ -251,7 +251,7 @@ describe("run entry body", () => {
     })
     expect(entryBody(launch)).toEqual({
       type: "structured",
-      snapshot: { kind: "task", title: "# Explore Subagent", rows: ["Inspect reducer"], tail: "" },
+      snapshot: { kind: "task", title: "# Sous-agent Explore", rows: ["Inspect reducer"], tail: "" },
     })
   })
 
@@ -300,7 +300,7 @@ describe("run entry body", () => {
       ),
     ).toEqual({
       kind: "task",
-      title: "# Explore Subagent",
+      title: "# Sous-agent Explore",
       rows: ["Inspect reducer"],
       tail: "",
     })
@@ -517,7 +517,7 @@ describe("run entry body", () => {
       ),
     ).toEqual({
       type: "text",
-      content: "~ Patched src/a.ts",
+      content: "~ Modifié src/a.ts",
     })
   })
 
@@ -549,7 +549,7 @@ describe("run entry body", () => {
       ),
     ).toEqual({
       type: "text",
-      content: "+ Created README-demo.md",
+      content: "+ Créé README-demo.md",
     })
   })
 
@@ -616,7 +616,7 @@ describe("run entry body", () => {
       ),
     ).toEqual({
       type: "text",
-      content: "assistant interrupted",
+      content: "assistant interrompu",
     })
   })
 })

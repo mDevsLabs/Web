@@ -54,13 +54,17 @@ afterEach(async () => {
     .filter((key) => !(key in saved))
     .forEach((key) => delete process.env[key])
   Object.assign(process.env, saved)
-  await Promise.all(made.splice(0).map((directory) => rm(directory, { recursive: true, force: true }).catch(() => undefined)))
+  await Promise.all(
+    made.splice(0).map((directory) => rm(directory, { recursive: true, force: true }).catch(() => undefined)),
+  )
 })
 
 test("reads a Chromium history: visited web pages, most used and most recent first, and leaves no copy behind", async () => {
   const source = await database("History", (db) => {
     db.exec(CHROMIUM_URLS)
-    const insert = db.prepare("INSERT INTO urls (url, title, visit_count, typed_count, last_visit_time, hidden) VALUES (?, ?, ?, ?, ?, ?)")
+    const insert = db.prepare(
+      "INSERT INTO urls (url, title, visit_count, typed_count, last_visit_time, hidden) VALUES (?, ?, ?, ?, ?, ?)",
+    )
     insert.run("https://github.com/anomalyco/rune-desktop", "anomalyco/rune-desktop", 40, 2, chromiumTime(1), 0)
     insert.run("https://old.test/guide", "Guide", 40, 2, chromiumTime(300), 0)
     insert.run("http://localhost:3000/", "Local app", 1, 0, chromiumTime(0), 0)
@@ -78,12 +82,20 @@ test("reads a Chromium history: visited web pages, most used and most recent fir
   })
 
   expect(await readChromiumHistory(source.file, source.scratch, { now: NOW })).toEqual([
-    { url: "https://github.com/anomalyco/rune-desktop", title: "anomalyco/rune-desktop", visits: 40, typed: 2, visited: NOW - DAY },
+    {
+      url: "https://github.com/anomalyco/rune-desktop",
+      title: "anomalyco/rune-desktop",
+      visits: 40,
+      typed: 2,
+      visited: NOW - DAY,
+    },
     { url: "https://old.test/guide", title: "Guide", visits: 40, typed: 2, visited: NOW - 300 * DAY },
     { url: "https://damaged.test/title", title: "", visits: 2, typed: 0, visited: NOW - 5 * DAY },
     { url: "http://localhost:3000/", title: "Local app", visits: 1, typed: 0, visited: NOW },
   ])
-  expect((await readdir(source.scratch.directory)).filter((entry) => entry.startsWith("mai-browser-import-"))).toEqual([])
+  expect((await readdir(source.scratch.directory)).filter((entry) => entry.startsWith("mai-browser-import-"))).toEqual(
+    [],
+  )
 })
 
 test("reads a Chromium history that lacks the optional columns, and nothing from one without addresses", async () => {
@@ -100,42 +112,34 @@ test("reads a Chromium history that lacks the optional columns, and nothing from
   expect(await readChromiumHistory(renamed.file, renamed.scratch, { now: NOW })).toEqual([])
 })
 
-test(
-  "an import brings at most 50,000 pages, the most used and most recent",
-  async () => {
-    const source = await database("History", (db) => {
-      db.exec(CHROMIUM_URLS)
-      // Ten more than the limit, each visited once a minute apart; the first is the oldest.
-      db.exec(`
+test("an import brings at most 50,000 pages, the most used and most recent", async () => {
+  const source = await database("History", (db) => {
+    db.exec(CHROMIUM_URLS)
+    // Ten more than the limit, each visited once a minute apart; the first is the oldest.
+    db.exec(`
         WITH RECURSIVE numbers(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM numbers WHERE n < ${MAX_PAGES + 10})
         INSERT INTO urls (url, title, visit_count, typed_count, last_visit_time, hidden)
         SELECT 'https://site.test/page/' || n, 'Page ' || n, 1, 0, ${chromiumTime(40)} + n * 60000000, 0 FROM numbers`)
-      db.prepare("INSERT INTO urls (url, title, visit_count, typed_count, last_visit_time, hidden) VALUES (?, ?, ?, ?, ?, ?)").run(
-        "https://often.test/",
-        "Often",
-        500,
-        0,
-        chromiumTime(300),
-        0,
-      )
-    })
+    db.prepare(
+      "INSERT INTO urls (url, title, visit_count, typed_count, last_visit_time, hidden) VALUES (?, ?, ?, ?, ?, ?)",
+    ).run("https://often.test/", "Often", 500, 0, chromiumTime(300), 0)
+  })
 
-    const pages = await readChromiumHistory(source.file, source.scratch, { now: NOW })
+  const pages = await readChromiumHistory(source.file, source.scratch, { now: NOW })
 
-    expect(pages).toHaveLength(MAX_PAGES)
-    expect(pages[0]?.url).toBe("https://often.test/")
-    // The eleven oldest single visits stay behind.
-    expect(pages.some((page) => page.url === "https://site.test/page/11")).toBe(false)
-    expect(pages.some((page) => page.url === "https://site.test/page/12")).toBe(true)
-  },
-  // Writes and reads 50,000 rows.
-  30_000,
-)
+  expect(pages).toHaveLength(MAX_PAGES)
+  expect(pages[0]?.url).toBe("https://often.test/")
+  // The eleven oldest single visits stay behind.
+  expect(pages.some((page) => page.url === "https://site.test/page/11")).toBe(false)
+  expect(pages.some((page) => page.url === "https://site.test/page/12")).toBe(true)
+}, 30_000) // Writes and reads 50,000 rows.
 
 test("reads a Safari history: each page with its latest visit's title and time", async () => {
   const source = await database("History.db", (db) => {
     db.exec(SAFARI_TABLES)
-    const item = db.prepare("INSERT INTO history_items (id, url, visit_count, daily_visit_counts, should_recompute_derived_visit_counts, visit_count_score) VALUES (?, ?, ?, x'', 0, 0)")
+    const item = db.prepare(
+      "INSERT INTO history_items (id, url, visit_count, daily_visit_counts, should_recompute_derived_visit_counts, visit_count_score) VALUES (?, ?, ?, x'', 0, 0)",
+    )
     const visit = db.prepare("INSERT INTO history_visits (history_item, visit_time, title) VALUES (?, ?, ?)")
     item.run(1, "https://github.com/anomalyco/rune-desktop", 3)
     visit.run(1, safariTime(9), "Loading…")
@@ -150,7 +154,13 @@ test("reads a Safari history: each page with its latest visit's title and time",
   })
 
   expect(await readSafariHistory(source.file, source.scratch, { now: NOW })).toEqual([
-    { url: "https://github.com/anomalyco/rune-desktop", title: "anomalyco/rune-desktop", visits: 3, typed: 0, visited: NOW - DAY },
+    {
+      url: "https://github.com/anomalyco/rune-desktop",
+      title: "anomalyco/rune-desktop",
+      visits: 3,
+      typed: 0,
+      visited: NOW - DAY,
+    },
     { url: "https://www.apple.com/", title: "Apple", visits: 1, typed: 0, visited: NOW - 20 * DAY },
   ])
 })

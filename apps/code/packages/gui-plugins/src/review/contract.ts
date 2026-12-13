@@ -3,8 +3,7 @@ import { Contract, type SessionRef } from "@mdevs/mai-plugin/gui"
 
 /** Why the session directory's uncommitted changes did not load: the request failed, or took too long. */
 export type ReviewDetailsFailure =
-  | { readonly type: "rejected"; readonly message: string }
-  | { readonly type: "timeout" }
+  { readonly type: "rejected"; readonly message: string } | { readonly type: "timeout" }
 
 /** What the session details' changes row shows. */
 export type ReviewDetailsView =

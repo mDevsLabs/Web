@@ -6,10 +6,7 @@ import { which } from "./which.js"
 const darwinShim = "/usr/bin/git"
 const xcodeSelectLink = "/var/db/xcode_select_link"
 
-const defaultDeveloperDirs = [
-  "/Applications/Xcode.app/Contents/Developer",
-  "/Library/Developer/CommandLineTools",
-]
+const defaultDeveloperDirs = ["/Applications/Xcode.app/Contents/Developer", "/Library/Developer/CommandLineTools"]
 
 function readXcodeSelectLink(link: string) {
   if (!existsSync(link)) return null

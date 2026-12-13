@@ -4,7 +4,7 @@ import { createStore, produce } from "solid-js/store"
 import { render } from "solid-js/web"
 import { liveAccessor, PluginContext } from "@mdevs/mai-plugin/gui/host"
 import type { ConfirmOptions, Context, SetupContext, Ui } from "@mdevs/mai-plugin/gui"
-import browserEn from "./i18n/en"
+import browserFr from "./i18n/fr"
 import type definition from "./index"
 import type { ExtensionAccess, ExtensionCompatibility, ImportResult, InstallResult, ProfileSource } from "./profile/ipc"
 import BrowserSettings from "./settings"
@@ -42,7 +42,11 @@ const sampleExtensionEntries: readonly (readonly [string, readonly SampleExtensi
         id: "hdokiejnpimakedhajhdlcegeplioahd",
         name: "LastPass: Free Password Manager",
         version: "4.138.0",
-        icon: badge("#d32d27", "#ffffff", '<circle cx="6" cy="10" r="1.5" fill="FG"/><circle cx="10" cy="10" r="1.5" fill="FG"/><circle cx="14" cy="10" r="1.5" fill="FG"/>'),
+        icon: badge(
+          "#d32d27",
+          "#ffffff",
+          '<circle cx="6" cy="10" r="1.5" fill="FG"/><circle cx="10" cy="10" r="1.5" fill="FG"/><circle cx="14" cy="10" r="1.5" fill="FG"/>',
+        ),
         compatibility: { level: "partial", missing: ["native", "shortcuts"] },
         access: ["allSites", "cookies"],
       },
@@ -50,7 +54,11 @@ const sampleExtensionEntries: readonly (readonly [string, readonly SampleExtensi
         id: "maibrowseextension000000000",
         name: "MaiCode Browse",
         version: "1.0.2",
-        icon: badge("#1f2328", "#ffffff", '<rect x="5" y="5" width="10" height="10" rx="2" fill="none" stroke="FG" stroke-width="1.8"/>'),
+        icon: badge(
+          "#1f2328",
+          "#ffffff",
+          '<rect x="5" y="5" width="10" height="10" rx="2" fill="none" stroke="FG" stroke-width="1.8"/>',
+        ),
         compatibility: { level: "unsupported", cause: "startup", missing: ["native", "sidePanel"] },
         access: ["allSites"],
       },
@@ -58,7 +66,11 @@ const sampleExtensionEntries: readonly (readonly [string, readonly SampleExtensi
         id: "cjpalhdlnbpafiamejdnhcphjbkeiagm",
         name: "uBlock Origin",
         version: "1.62.0",
-        icon: badge("#8b1e24", "#ffffff", '<path d="M10 4L15 6V10.5C15 13.3 12.8 15.4 10 16.5C7.2 15.4 5 13.3 5 10.5V6L10 4Z" fill="none" stroke="FG" stroke-width="1.6"/>'),
+        icon: badge(
+          "#8b1e24",
+          "#ffffff",
+          '<path d="M10 4L15 6V10.5C15 13.3 12.8 15.4 10 16.5C7.2 15.4 5 13.3 5 10.5V6L10 4Z" fill="none" stroke="FG" stroke-width="1.6"/>',
+        ),
         compatibility: { level: "supported", missing: [] },
         access: ["allSites"],
       },
@@ -71,7 +83,11 @@ const sampleExtensionEntries: readonly (readonly [string, readonly SampleExtensi
         id: "cjpalhdlnbpafiamejdnhcphjbkeiagm",
         name: "uBlock Origin",
         version: "1.62.0",
-        icon: badge("#8b1e24", "#ffffff", '<path d="M10 4L15 6V10.5C15 13.3 12.8 15.4 10 16.5C7.2 15.4 5 13.3 5 10.5V6L10 4Z" fill="none" stroke="FG" stroke-width="1.6"/>'),
+        icon: badge(
+          "#8b1e24",
+          "#ffffff",
+          '<path d="M10 4L15 6V10.5C15 13.3 12.8 15.4 10 16.5C7.2 15.4 5 13.3 5 10.5V6L10 4Z" fill="none" stroke="FG" stroke-width="1.6"/>',
+        ),
         compatibility: { level: "supported", missing: [] },
         access: ["allSites"],
       },
@@ -102,7 +118,7 @@ export function mountBrowserSettings(input: {
   document.body.appendChild(host)
 
   const messages = new Map<string, string>([
-    ...Object.entries(browserEn),
+    ...Object.entries(browserFr),
     ["common.cancel", "Cancel"],
     ["common.close", "Close"],
   ])
@@ -110,7 +126,12 @@ export function mountBrowserSettings(input: {
   const t = (key: string, params?: Readonly<Partial<Record<string, string | number>>>) =>
     (messages.get(key) ?? key).replace(/\{\{(\w+)\}\}/g, (_, name: string) => String(params?.[name] ?? ""))
 
-  const [preferences, setPreferences] = createStore<{ links: boolean; welcomed: boolean; advanced?: boolean; agentPages?: boolean }>({
+  const [preferences, setPreferences] = createStore<{
+    links: boolean
+    welcomed: boolean
+    advanced?: boolean
+    agentPages?: boolean
+  }>({
     links: true,
     welcomed: true,
   })
@@ -157,7 +178,13 @@ export function mountBrowserSettings(input: {
     importFile: async (): Promise<ImportResult> => {
       if (input.file === "unreadable") return { type: "failed", reason: "read" }
 
-      return { type: "imported", imported: input.file?.imported ?? 0, skipped: 0, protected: 0, failed: input.file?.failed ?? 0 }
+      return {
+        type: "imported",
+        imported: input.file?.imported ?? 0,
+        skipped: 0,
+        protected: 0,
+        failed: input.file?.failed ?? 0,
+      }
     },
     browserExtensions: async (request: { source: string; profile: string }) =>
       input.extensions

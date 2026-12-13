@@ -23,11 +23,9 @@ export const check = Effect.fnUntraced(function* (trigger: Automation.Event) {
 export const follow = Effect.fnUntraced(function* (trigger: Automation.Event, position?: Mcp.EventPosition) {
   const mcp = yield* Mcp.Service
   const lifecycle = yield* LocationLifecycle.Service
-  return mcp.follow(trigger.server, { name: trigger.event, arguments: trigger.args, position }).pipe(
-    Stream.onStart(lifecycle.retain),
-    Stream.scoped,
-    Stream.interruptWhen(lifecycle.awaitShutdown),
-  )
+  return mcp
+    .follow(trigger.server, { name: trigger.event, arguments: trigger.args, position })
+    .pipe(Stream.onStart(lifecycle.retain), Stream.scoped, Stream.interruptWhen(lifecycle.awaitShutdown))
 })
 
 /** JSON on one indented line: even backticks or Unicode separators cannot escape the quoted data block. */

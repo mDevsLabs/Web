@@ -21,7 +21,9 @@
     border: 1px solid var(--v2-border-border-base);
     background: var(--v2-background-bg-layer-02);
     overflow: hidden;
-    transition: border-color 150ms ease, background 150ms ease;
+    transition:
+      border-color 150ms ease,
+      background 150ms ease;
 
     &[data-pinned="true"] {
       border-color: color-mix(in srgb, #38bdf8 45%, var(--v2-border-border-base));

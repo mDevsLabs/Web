@@ -32,7 +32,9 @@ const texts = [
 const generated = Array.from({ length: 40 }, (_, seed) => {
   let state = seed + 1
   const next = () => (state = (state * 1103515245 + 12345) % 2147483648)
-  const lines = Array.from({ length: next() % 30 }, (_, index) => (next() % 4 === 0 ? `changed ${next() % 5}` : `line ${index}`))
+  const lines = Array.from({ length: next() % 30 }, (_, index) =>
+    next() % 4 === 0 ? `changed ${next() % 5}` : `line ${index}`,
+  )
   return lines.join("\n") + (next() % 2 === 0 ? "\n" : "")
 })
 

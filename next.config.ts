@@ -283,7 +283,6 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
     "/*": [
       "./.github/**",
-      "./apps/cli/**",
       "./apps/code/**",
       "./apps/desktop/**",
       "./apps/mobile/**",

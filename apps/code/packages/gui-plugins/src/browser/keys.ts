@@ -12,10 +12,13 @@ export function agentKeyRefusal(key: string, modifiers: number, virtualCode?: nu
   const shortcuts = (modifiers & 6) !== 0
   const shift = (modifiers & 8) !== 0
 
-  if ((shortcuts && (/^[cvx]$/i.test(key) || [67, 86, 88].includes(virtualCode ?? 0))) ||
+  if (
+    (shortcuts && (/^[cvx]$/i.test(key) || [67, 86, 88].includes(virtualCode ?? 0))) ||
     ((key === "Insert" || virtualCode === 45) && (shift || (modifiers & 2) !== 0)) ||
     (shift && (key === "Delete" || virtualCode === 46 || key === "F10" || virtualCode === 121)) ||
-    key === "ContextMenu" || virtualCode === 93)
+    key === "ContextMenu" ||
+    virtualCode === 93
+  )
     return "Agent input cannot use clipboard or context-menu shortcuts. Use fill/type to enter text and evaluate to read page text."
 }
 

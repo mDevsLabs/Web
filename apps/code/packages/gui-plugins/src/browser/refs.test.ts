@@ -5,7 +5,7 @@ import { createRefs, documentRefs, RefsStore } from "./refs"
 test("a long-lived document evicts its oldest refs from both lookups", () => {
   const refs = documentRefs()
   refs.add("first", undefined, new Map([["e1", 10]]))
-  refs.add("second", "session", new Map(Array.from({length:10_000}, (_, i) => [`e${i+2}`, i+1])))
+  refs.add("second", "session", new Map(Array.from({ length: 10_000 }, (_, i) => [`e${i + 2}`, i + 1])))
   expect(refs.get("e1")).toBeUndefined()
   expect(refs.previous("first").size).toBe(0)
   expect(refs.previous("second", "session").size).toBe(10_000)

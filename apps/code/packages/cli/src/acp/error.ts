@@ -61,7 +61,7 @@ export class CatalogNotReadyError extends Schema.TaggedError<CatalogNotReadyErro
   reason: Schema.Literals(["models", "agents"]),
 }) {
   override get message() {
-    return this.reason === "models" ? "No models are available" : "No primary agents are available"
+    return this.reason === "models" ? "Aucun modèle disponible" : "Aucun agent principal disponible"
   }
 }
 
@@ -90,32 +90,38 @@ export type Failure = Error | RequestError | CatalogError
 export function toRequestError(error: Error): RequestError {
   switch (error._tag) {
     case "ACPSessionNotFoundError":
-      return RequestError.invalidParams({ sessionId: error.sessionId }, `session not found: ${error.sessionId}`)
+      return RequestError.invalidParams({ sessionId: error.sessionId }, `session introuvable : ${error.sessionId}`)
     case "ACPSessionDirectoryMismatchError":
       return RequestError.invalidParams(
         { sessionId: error.sessionId, cwd: error.cwd, directory: error.directory },
-        `session ${error.sessionId} does not belong to cwd: ${error.cwd}`,
+        `la session ${error.sessionId} n’appartient pas à cwd : ${error.cwd}`,
       )
     case "ACPInvalidConfigOptionError":
-      return RequestError.invalidParams({ configId: error.configId }, `unknown config option: ${error.configId}`)
+      return RequestError.invalidParams(
+        { configId: error.configId },
+        `option de configuration inconnue : ${error.configId}`,
+      )
     case "ACPInvalidModelError":
       return RequestError.invalidParams(
         { providerId: error.providerId, modelId: error.modelId },
-        `model not found: ${error.modelId}`,
+        `modèle introuvable : ${error.modelId}`,
       )
     case "ACPInvalidEffortError":
-      return RequestError.invalidParams({ effort: error.effort }, `effort not found: ${error.effort}`)
+      return RequestError.invalidParams({ effort: error.effort }, `effort introuvable : ${error.effort}`)
     case "ACPInvalidModeError":
-      return RequestError.invalidParams({ mode: error.mode }, `mode not found: ${error.mode}`)
+      return RequestError.invalidParams({ mode: error.mode }, `mode introuvable : ${error.mode}`)
     case "ACPInvalidAdditionalDirectoryError":
       return RequestError.invalidParams(
         { additionalDirectory: error.directory },
-        `additional directory must be an absolute path without glob characters: ${error.directory}`,
+        `le répertoire supplémentaire doit être un chemin absolu sans caractères génériques : ${error.directory}`,
       )
     case "ACPAuthRequiredError":
-      return RequestError.authRequired({}, "provider authentication required")
+      return RequestError.authRequired({}, "authentification fournisseur requise")
     case "ACPUnknownAuthMethodError":
-      return RequestError.invalidParams({ methodId: error.methodId }, `unknown auth method: ${error.methodId}`)
+      return RequestError.invalidParams(
+        { methodId: error.methodId },
+        `méthode d’authentification inconnue : ${error.methodId}`,
+      )
     case "ACPInvalidRequestError":
       return RequestError.invalidParams(error.field ? { field: error.field } : {}, error.message)
     case "ACPServiceFailureError":
@@ -129,7 +135,7 @@ export function toRequestError(error: Error): RequestError {
         error.safeMessage,
       )
     case "ACPServerUnavailableError":
-      return RequestError.internalError({ errorName: "ServerUnavailable" }, "mAI Code server is unavailable")
+      return RequestError.internalError({ errorName: "ServerUnavailable" }, "Le serveur mAI Code est indisponible")
   }
   const exhaustive: never = error
   return exhaustive
@@ -137,7 +143,7 @@ export function toRequestError(error: Error): RequestError {
 
 export function fromUnknown(error: unknown) {
   const errorName = error instanceof Error ? error.name : undefined
-  return new ServiceFailureError({ safeMessage: "Internal service failure", errorName })
+  return new ServiceFailureError({ safeMessage: "Défaillance interne du service", errorName })
 }
 
 export * as ACPError from "./error"

@@ -12,8 +12,7 @@ export const MCP_LOG_EXPORT_LIMIT_DEFAULT = 100;
 export const MCP_LOG_EXPORT_LIMIT_MAX = 500;
 
 export type McpLogExportLimit =
-  | { ok: true; limit: number }
-  | { ok: false; reason: string };
+  { ok: true; limit: number } | { ok: false; reason: string };
 
 /**
  * Analyse stricte du paramètre `limit` d'une requête d'export.

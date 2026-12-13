@@ -42,7 +42,11 @@ export function workspacePages(
       const identity =
         source.type === "remote"
           ? undefined
-          : (prior ?? (await previewRoot(root).then((pin) => pin.id, () => undefined)))
+          : (prior ??
+            (await previewRoot(root).then(
+              (pin) => pin.id,
+              () => undefined,
+            )))
 
       if (lifetime.aborted || disposed) return
 
@@ -119,7 +123,14 @@ export function workspacePages(
       const file = display && path(display)
 
       if (source.type !== "local" || !grant || !file || !/\.html?$/i.test(file)) return false
-      const opened = await openPreviewFile(verifier, root, grant.document, file, file === grant.document, grant.identity)
+      const opened = await openPreviewFile(
+        verifier,
+        root,
+        grant.document,
+        file,
+        file === grant.document,
+        grant.identity,
+      )
 
       if (!opened || opened === "denied") return false
       await using _handle = opened.file
@@ -140,7 +151,9 @@ export function workspacePages(
       const doc = grant.document
 
       if (source.type === "remote") return Number.isSafeInteger(await source.stat(file, signal))
-      const opened = await openPreviewFile(verifier, root, doc, file, file === doc, grant.identity).catch(FileVerificationError.orMissing)
+      const opened = await openPreviewFile(verifier, root, doc, file, file === doc, grant.identity).catch(
+        FileVerificationError.orMissing,
+      )
 
       if (!opened || opened === "denied") return false
       await opened.file.close()

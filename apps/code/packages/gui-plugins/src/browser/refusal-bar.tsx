@@ -9,7 +9,15 @@ import { displayHost, hostDisplay } from "./host-display"
 import type definition from "./index"
 
 export function RefusalBar(props: {
-  notice: { token: string; origin: string; text: string; target?: string; label?: string; title?: string; opensApp?: boolean }
+  notice: {
+    token: string
+    origin: string
+    text: string
+    target?: string
+    label?: string
+    title?: string
+    opensApp?: boolean
+  }
   answer: (dismiss: boolean, copy?: boolean) => Promise<void>
   /** While true neither control answers: an agent's show request has just put the notice's tab in front of the person. */
   held?: boolean

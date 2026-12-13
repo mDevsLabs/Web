@@ -102,13 +102,20 @@ export function CopyPathButton(props: { path: string }) {
   const { copied, copy } = createCopy(() => props.path)
 
   return (
-    <Tooltip placement="top" value={language.t(copied() ? "automations.copied" : "automations.copy")} class="max-w-full">
+    <Tooltip
+      placement="top"
+      value={language.t(copied() ? "automations.copied" : "automations.copy")}
+      class="max-w-full"
+    >
       <button
         type="button"
         onClick={() => void copy()}
         class="group/path -ms-1.5 inline-flex max-w-full items-center gap-1.5 rounded-[5px] px-1.5 py-0.5 text-start transition-colors hover:bg-v2-overlay-simple-overlay-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-v2-border-border-focus"
       >
-        <bdi dir="ltr" class="min-w-0 break-words font-mono text-[12px] leading-5 text-v2-text-text-muted group-hover/path:text-v2-text-text-base">
+        <bdi
+          dir="ltr"
+          class="min-w-0 break-words font-mono text-[12px] leading-5 text-v2-text-text-muted group-hover/path:text-v2-text-text-base"
+        >
           {props.path}
         </bdi>
         <span

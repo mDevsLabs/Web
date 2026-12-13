@@ -75,7 +75,9 @@ test("budgets whole lines, not traversal: find reaches the last item of a trunca
 test("links that fill the budget leave a quarter for headings, opening text and status, which return unused", async () => {
   const links = Array.from({ length: 1000 }, (_, i) => node(i + 10, "link", `Sidebar entry ${i}`))
   const rows = Array.from({ length: 200 }, (_, i) => node(i + 2000, "row", `Row ${i}`))
-  const prose = Array.from({ length: 400 }, (_, i) => node(i + 3000, "StaticText", `Paragraph ${i} explains one more detail of arrays.`))
+  const prose = Array.from({ length: 400 }, (_, i) =>
+    node(i + 3000, "StaticText", `Paragraph ${i} explains one more detail of arrays.`),
+  )
 
   const article = [
     node(1, "generic", "", ...links.map((_, i) => i + 10), 2, 3, 4, 5, 6, ...prose.map((_, i) => i + 3000)),
@@ -93,16 +95,30 @@ test("links that fill the budget leave a quarter for headings, opening text and 
 
   const page = (await accessibilitySnapshot(article, options())).content
 
-  for (const text of ['[heading] "Array reference"', "The Array object", '[columnheader] "Method"', '"Saved"', '"Paragraph 0 ']) expect(page).toContain(text)
+  for (const text of [
+    '[heading] "Array reference"',
+    "The Array object",
+    '[columnheader] "Method"',
+    '"Saved"',
+    '"Paragraph 0 ',
+  ])
+    expect(page).toContain(text)
 
   // Cells and rows do not spend the share on a table's first rows.
   expect(page).not.toContain('"Row 199"')
-  const linkChars = page.split("\n").filter((line) => line.includes("[link]")).join("\n").length
+  const linkChars = page
+    .split("\n")
+    .filter((line) => line.includes("[link]"))
+    .join("\n").length
   expect(linkChars).toBeGreaterThan(14_000)
   expect(linkChars).toBeLessThan(15_500)
-  const controls = (await accessibilitySnapshot([node(1, "generic", "", ...links.map((_, i) => i + 10)), ...links], options())).content
+  const controls = (
+    await accessibilitySnapshot([node(1, "generic", "", ...links.map((_, i) => i + 10)), ...links], options())
+  ).content
   expect(controls.length).toBeGreaterThan(19_500)
-  expect((await accessibilitySnapshot(article, { ...options(), interactive: true })).content).not.toContain("The Array object")
+  expect((await accessibilitySnapshot(article, { ...options(), interactive: true })).content).not.toContain(
+    "The Array object",
+  )
 })
 
 test("orders landmarks across empty branching wrappers, follows aria-owns cycles once, and never enters an editor", async () => {
@@ -187,17 +203,29 @@ test("headings inside collapsed card wrappers distinguish identical controls", a
 })
 
 test("an invalid input in the last table row survives truncation", async () => {
-  const rows = Array.from({length:40}, (_, i) => node(i+2,"row","",i+42))
-  const fields = rows.map((_, i) => node(i+42,"textbox",`Field ${i}`))
-  fields[39].properties = [{name:"invalid",value:{type:"token",value:"true"}}]
-  const root = node(1,"table","Form",...rows.map(row=>Number(row.nodeId)))
-  const result = await accessibilitySnapshot([root,...rows,...fields],{...options(),interactive:true,maxLines:3})
+  const rows = Array.from({ length: 40 }, (_, i) => node(i + 2, "row", "", i + 42))
+  const fields = rows.map((_, i) => node(i + 42, "textbox", `Field ${i}`))
+  fields[39].properties = [{ name: "invalid", value: { type: "token", value: "true" } }]
+  const root = node(1, "table", "Form", ...rows.map((row) => Number(row.nodeId)))
+  const result = await accessibilitySnapshot([root, ...rows, ...fields], {
+    ...options(),
+    interactive: true,
+    maxLines: 3,
+  })
   expect(result.content).toContain('[textbox] "Field 39" invalid=true')
   expect(result.content).not.toContain('"Field 38"')
 })
 
 test("an unnamed list item uses its text inside a wrapper as context", async () => {
-  const result = await accessibilitySnapshot([node(1,"listitem","",2,4),node(2,"generic","",3),node(3,"StaticText","Project Fox"),node(4,"button","Edit")],{...options(),interactive:true})
+  const result = await accessibilitySnapshot(
+    [
+      node(1, "listitem", "", 2, 4),
+      node(2, "generic", "", 3),
+      node(3, "StaticText", "Project Fox"),
+      node(4, "button", "Edit"),
+    ],
+    { ...options(), interactive: true },
+  )
   expect(result.content).toContain('[button] "Edit" in listitem "Project Fox"')
 })
 

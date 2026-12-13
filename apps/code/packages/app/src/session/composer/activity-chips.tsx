@@ -102,9 +102,7 @@ function sameActivityModel(a: SessionActivityModel | undefined, b: SessionActivi
 }
 
 type DurationKey =
-  | "ui.message.duration.seconds"
-  | "ui.message.duration.minutesSeconds"
-  | "ui.message.duration.hoursMinutes"
+  "ui.message.duration.seconds" | "ui.message.duration.minutesSeconds" | "ui.message.duration.hoursMinutes"
 
 // 12s, 1m 05s, 1h 02m: the trailing unit is padded so ticking keeps the same digit count.
 export function formatElapsed(ms: number, t: (key: DurationKey, params: Record<string, string>) => string) {

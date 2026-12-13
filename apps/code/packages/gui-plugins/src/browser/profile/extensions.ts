@@ -8,7 +8,10 @@ import { extensionLabel } from "./extension-api/label"
 
 // A toolbar button's icon: one file, or files by size. Kept as given, so an unusual value never makes a manifest
 // unreadable; `declaredIcon` reads it.
-const Button = Schema.Struct({ default_popup: Schema.optional(Schema.String), default_icon: Schema.optional(Schema.Unknown) })
+const Button = Schema.Struct({
+  default_popup: Schema.optional(Schema.String),
+  default_icon: Schema.optional(Schema.Unknown),
+})
 
 const IconSet = Schema.Union([Schema.String, Schema.Record(Schema.String, Schema.String)])
 
@@ -111,7 +114,8 @@ export async function displayName(directory: string, manifest: Manifest) {
 
   // A locale is a code such as `en` or `pt_BR`, never a path; its file must stay inside the package.
   const locale = manifest.default_locale
-  const file = locale && /^[A-Za-z0-9_-]{1,16}$/.test(locale) ? within(directory, `_locales/${locale}/messages.json`) : undefined
+  const file =
+    locale && /^[A-Za-z0-9_-]{1,16}$/.test(locale) ? within(directory, `_locales/${locale}/messages.json`) : undefined
 
   if (!match?.[1] || !file) return extensionLabel(manifest.name)
   const text = await readFile(file, "utf8").catch(() => undefined)
@@ -179,7 +183,12 @@ export function closestIcon<T>(sizes: Readonly<Record<string, T>>, target = ICON
  * `browser_action` or `page_action`, which is one file or files by size. Some extensions declare only the latter.
  */
 export function declaredIcon(manifest: Pick<Manifest, "icons" | "action" | "browser_action" | "page_action">) {
-  return [manifest.icons, manifest.action?.default_icon, manifest.browser_action?.default_icon, manifest.page_action?.default_icon]
+  return [
+    manifest.icons,
+    manifest.action?.default_icon,
+    manifest.browser_action?.default_icon,
+    manifest.page_action?.default_icon,
+  ]
     .map((value) => {
       const set = Option.getOrUndefined(Schema.decodeUnknownOption(IconSet)(value))
 
@@ -200,7 +209,12 @@ const ICON_BYTES = 65_536
 /** An icon file of the package: its bytes, when it is inside `root` and within `ICON_BYTES`; read only then. */
 export async function readIcon(root: string, file: string) {
   const target = within(root, file)
-  const size = target ? await stat(target).then((info) => (info.isFile() ? info.size : Infinity), () => Infinity) : Infinity
+  const size = target
+    ? await stat(target).then(
+        (info) => (info.isFile() ? info.size : Infinity),
+        () => Infinity,
+      )
+    : Infinity
 
   return target && size <= ICON_BYTES ? readFile(target).catch(() => undefined) : undefined
 }
@@ -240,8 +254,10 @@ export function storeTarget(input: string) {
   if (url.hostname === "microsoftedge.microsoft.com" && url.pathname.startsWith("/addons/detail/"))
     return { id, store: "edge" as const }
 
-  if ((url.hostname === "chromewebstore.google.com" && url.pathname.startsWith("/detail/")) ||
-      (url.hostname === "chrome.google.com" && url.pathname.startsWith("/webstore/detail/")))
+  if (
+    (url.hostname === "chromewebstore.google.com" && url.pathname.startsWith("/detail/")) ||
+    (url.hostname === "chrome.google.com" && url.pathname.startsWith("/webstore/detail/"))
+  )
     return { id, store: "chrome" as const }
 }
 
@@ -288,10 +304,22 @@ export function parseCrx(bytes: Uint8Array, expected: string) {
 
       if (!publicKey.export({ format: "der", type: "spki" }).equals(key)) return
 
-      if (proof.number === 2 ? publicKey.asymmetricKeyType !== "rsa" :
-        publicKey.asymmetricKeyType !== "ec" || publicKey.asymmetricKeyDetails?.namedCurve !== "prime256v1") return
+      if (
+        proof.number === 2
+          ? publicKey.asymmetricKeyType !== "rsa"
+          : publicKey.asymmetricKeyType !== "ec" || publicKey.asymmetricKeyDetails?.namedCurve !== "prime256v1"
+      )
+        return
 
-      if (!createVerify("sha256").update("CRX3 SignedData\0").update(size).update(signed).update(zip).verify(publicKey, signature)) return
+      if (
+        !createVerify("sha256")
+          .update("CRX3 SignedData\0")
+          .update(size)
+          .update(signed)
+          .update(zip)
+          .verify(publicKey, signature)
+      )
+        return
     } catch {
       // OpenSSL rejects malformed SubjectPublicKeyInfo and malformed signature encodings by throwing.
       return

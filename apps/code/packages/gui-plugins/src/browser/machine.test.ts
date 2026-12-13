@@ -105,8 +105,18 @@ const types = (effects: readonly MachineEffect[]) => effects.map((effect) => eff
 
 describe("browser pane machine", () => {
   // A preview of tab A for the routed session, in a window with room, with the pane closed.
-  const activity = (state: State) => ({ type: "pane.activity" as const, sessionKey: key, attempt: attempt(state),
-    tabID: tabA, reveal: "tab" as const, room: true, enabled: true, onScreen: true, opened: false, visible: false })
+  const activity = (state: State) => ({
+    type: "pane.activity" as const,
+    sessionKey: key,
+    attempt: attempt(state),
+    tabID: tabA,
+    reveal: "tab" as const,
+    room: true,
+    enabled: true,
+    onScreen: true,
+    opened: false,
+    visible: false,
+  })
 
   const side = (open: boolean): Event => ({ type: "side.changed", sessionKey: key, open, running: true })
 
@@ -130,7 +140,9 @@ describe("browser pane machine", () => {
   ] as const)("agent navigation, preview or new tab: %s", (_label, input, expected) => {
     const start = ready()
     const next = transition(start, { ...activity(start), ...input })
-    expect(types(next.effects)).toEqual(expected === "open" || expected === "select" ? ["focus-strip-tab"] : expected === "kept" ? ["expire-held"] : [])
+    expect(types(next.effects)).toEqual(
+      expected === "open" || expected === "select" ? ["focus-strip-tab"] : expected === "kept" ? ["expire-held"] : [],
+    )
     expect(attachment(next.state)?.unseen).toEqual(expected === "mark" || expected === "select" ? [tabA] : [])
     expect(revealGuard(next.state, key, tabA) !== undefined).toBe(expected === "open" || expected === "select")
   })
@@ -161,7 +173,9 @@ describe("browser pane machine", () => {
     expect(sessionSettled(transition(starting, { type: "ipc.changed", ipc: active }).state, key)).toBe(false)
     expect(sessionSettled(replay(attach(), createInitialState({ status: "inactive" })).state, key)).toBe(true)
     // One that was starting and then failed to start: the prompt that waited for it goes.
-    expect(sessionSettled(transition(starting, { type: "ipc.changed", ipc: { status: "inactive" } }).state, key)).toBe(true)
+    expect(sessionSettled(transition(starting, { type: "ipc.changed", ipc: { status: "inactive" } }).state, key)).toBe(
+      true,
+    )
 
     // The server evicted the idle attachment: the prompt's wake registers it again, and the prompt waits for that.
     const evicted = transition(ready(), paneState(ready(), inventory(tab(tabA)), "browser.pane.suspended")).state
@@ -171,7 +185,12 @@ describe("browser pane machine", () => {
     expect(phase(woken)?.status).toBe("registering")
     expect(sessionSettled(woken, key)).toBe(false)
 
-    for (const error of ["browser.pane.replaced", "browser.pane.unsupported", "browser.pane.missing", "browser.pane.registration.closed"]) {
+    for (const error of [
+      "browser.pane.replaced",
+      "browser.pane.unsupported",
+      "browser.pane.missing",
+      "browser.pane.registration.closed",
+    ]) {
       const ended = transition(registering, paneState(registering, null, error)).state
       expect(`${error}: ${sessionSettled(ended, key)}`).toBe(`${error}: true`)
     }
@@ -189,7 +208,9 @@ describe("browser pane machine", () => {
     expect(types(transition(nextRun, activity(nextRun)).effects)).toEqual(["focus-strip-tab"])
     const mark = replay([side(true), { ...activity(hidden), reveal: "none", opened: true }], hidden).state
     expect(attachment(mark)?.unseen).toEqual([tabA])
-    expect(attachment(transition(mark, { type: "activity.seen", sessionKey: key, tabID: tabA }).state)?.unseen).toEqual([])
+    expect(attachment(transition(mark, { type: "activity.seen", sessionKey: key, tabID: tabA }).state)?.unseen).toEqual(
+      [],
+    )
   })
 
   // The person opens the side panel to look at something of their own, closes it, and only then does the agent ask to
@@ -229,30 +250,57 @@ describe("browser pane machine", () => {
       : transition(state, { type: "session.located", sessionKey: key, located: true })
 
   // The driver answers `present-held` by sending the request again with what is true at that moment.
-  const asked = (result: { state: State; effects: readonly MachineEffect[] }, now: Partial<Extract<Event, { type: "pane.activity" }>> = {}) => {
+  const asked = (
+    result: { state: State; effects: readonly MachineEffect[] },
+    now: Partial<Extract<Event, { type: "pane.activity" }>> = {},
+  ) => {
     const effect = result.effects.find((item) => item.type === "present-held")
 
     if (effect?.type !== "present-held") throw new Error("expected the kept request to be asked again")
 
-    return transition(result.state, { ...activity(result.state), ...now, attempt: effect.attempt, tabID: effect.tabID, reveal: effect.reveal })
+    return transition(result.state, {
+      ...activity(result.state),
+      ...now,
+      attempt: effect.attempt,
+      tabID: effect.tabID,
+      reveal: effect.reveal,
+    })
   }
 
-  test.each(["inventory", "strip"] as const)("a show request that arrives before the %s is kept as asked, with a bound", (waits) => {
-    const { tabID, early } = kept(waits, { reveal: "none", onScreen: false, opened: true, enabled: false, room: false, visible: true })
-    const held = attachment(early.state)?.held
+  test.each(["inventory", "strip"] as const)(
+    "a show request that arrives before the %s is kept as asked, with a bound",
+    (waits) => {
+      const { tabID, early } = kept(waits, {
+        reveal: "none",
+        onScreen: false,
+        opened: true,
+        enabled: false,
+        room: false,
+        visible: true,
+      })
+      const held = attachment(early.state)?.held
 
-    // Only the binding, the tab and what was asked: nothing of the screen, the pane or the setting at that moment.
-    expect(held).toEqual({ attempt: attempt(early.state), tabID, reveal: "none", token: held?.token ?? -1 })
-    expect(early.effects).toEqual([{ type: "expire-held", sessionKey: key, token: held?.token ?? -1, delayMs: HELD_REQUEST_TTL_MS }])
-    expect(revealGuard(early.state, key, tabID)).toBeUndefined()
+      // Only the binding, the tab and what was asked: nothing of the screen, the pane or the setting at that moment.
+      expect(held).toEqual({ attempt: attempt(early.state), tabID, reveal: "none", token: held?.token ?? -1 })
+      expect(early.effects).toEqual([
+        { type: "expire-held", sessionKey: key, token: held?.token ?? -1, delayMs: HELD_REQUEST_TTL_MS },
+      ])
+      expect(revealGuard(early.state, key, tabID)).toBeUndefined()
 
-    // What it waited for arrives: the machine decides nothing itself, and the request lands once.
-    const landed = arrive(waits, early.state)
-    expect(types(landed.effects)).not.toContain("focus-strip-tab")
-    expect(landed.effects.at(-1)).toEqual({ type: "present-held", sessionKey: key, attempt: attempt(early.state), tabID, reveal: "none" })
-    expect(attachment(landed.state)?.held).toBeUndefined()
-    expect(types(arrive(waits, landed.state).effects)).not.toContain("present-held")
-  })
+      // What it waited for arrives: the machine decides nothing itself, and the request lands once.
+      const landed = arrive(waits, early.state)
+      expect(types(landed.effects)).not.toContain("focus-strip-tab")
+      expect(landed.effects.at(-1)).toEqual({
+        type: "present-held",
+        sessionKey: key,
+        attempt: attempt(early.state),
+        tabID,
+        reveal: "none",
+      })
+      expect(attachment(landed.state)?.held).toBeUndefined()
+      expect(types(arrive(waits, landed.state).effects)).not.toContain("present-held")
+    },
+  )
 
   // "open": selected behind the guard. "select": selected behind the guard, with its mark. "mark": only the mark.
   test.each([
@@ -263,28 +311,46 @@ describe("browser pane machine", () => {
     ["asked with the setting on, which is off now", "strip", {}, { enabled: false }, "mark"],
     ["asked with room beside the chat, which is gone now", "inventory", {}, { room: false }, "mark"],
     ["asked for a tab the pane shows by now", "strip", {}, { opened: true, visible: true }, "none"],
-  ] as const)("a kept show request is decided from what is true when it lands: %s (%s)", (_label, waits, then, now, expected) => {
-    const { tabID, early } = kept(waits, then)
-    const next = asked(arrive(waits, early.state), now)
+  ] as const)(
+    "a kept show request is decided from what is true when it lands: %s (%s)",
+    (_label, waits, then, now, expected) => {
+      const { tabID, early } = kept(waits, then)
+      const next = asked(arrive(waits, early.state), now)
 
-    expect(types(next.effects)).toEqual(expected === "open" || expected === "select" ? ["focus-strip-tab"] : [])
-    expect(revealGuard(next.state, key, tabID) !== undefined).toBe(expected === "open" || expected === "select")
-    expect(attachment(next.state)?.unseen).toEqual(expected === "select" || expected === "mark" ? [tabID] : [])
+      expect(types(next.effects)).toEqual(expected === "open" || expected === "select" ? ["focus-strip-tab"] : [])
+      expect(revealGuard(next.state, key, tabID) !== undefined).toBe(expected === "open" || expected === "select")
+      expect(attachment(next.state)?.unseen).toEqual(expected === "select" || expected === "mark" ? [tabID] : [])
 
-    if (expected === "none") return
-    // The guard holds until the pane shows the tab to the person, then for the delay.
-    const token = revealGuard(next.state, key, tabID) ?? -1
-    const drawn = transition(next.state, { type: "reveal.drawn", sessionKey: key, token })
-    expect(drawn.effects).toEqual(expected === "mark" ? [] : [{ type: "expire-reveal", sessionKey: key, token }])
-  })
+      if (expected === "none") return
+      // The guard holds until the pane shows the tab to the person, then for the delay.
+      const token = revealGuard(next.state, key, tabID) ?? -1
+      const drawn = transition(next.state, { type: "reveal.drawn", sessionKey: key, token })
+      expect(drawn.effects).toEqual(expected === "mark" ? [] : [{ type: "expire-reveal", sessionKey: key, token }])
+    },
+  )
 
   test.each([
-    ["the person runs a browser command", (): Event[] => [{ type: "session.command", sessionKey: key, action: { type: "reload", tabID: tabA }, focusAddress: false }]],
-    ["the person selects a tab", (): Event[] => [{ type: "session.command", sessionKey: key, action: { type: "tabs.focus", tabID: tabA }, focusAddress: false }]],
+    [
+      "the person runs a browser command",
+      (): Event[] => [
+        { type: "session.command", sessionKey: key, action: { type: "reload", tabID: tabA }, focusAddress: false },
+      ],
+    ],
+    [
+      "the person selects a tab",
+      (): Event[] => [
+        { type: "session.command", sessionKey: key, action: { type: "tabs.focus", tabID: tabA }, focusAddress: false },
+      ],
+    ],
     ["the person closes the pane", (): Event[] => [side(true), side(false)]],
     ["the run ends or is stopped", (): Event[] => [{ type: "execution.ended", sessionKey: key }]],
     ["the session leaves the screen", (): Event[] => [{ type: "screen.left", sessionKey: key }]],
-    ["its bound passes", (state: State): Event[] => [{ type: "held.expired", sessionKey: key, token: attachment(state)?.held?.token ?? -1 }]],
+    [
+      "its bound passes",
+      (state: State): Event[] => [
+        { type: "held.expired", sessionKey: key, token: attachment(state)?.held?.token ?? -1 },
+      ],
+    ],
   ] as const)("a kept show request is dropped, not applied, when %s first", (_label, events) => {
     for (const waits of ["inventory", "strip"] as const) {
       const { early } = kept(waits)
@@ -305,7 +371,10 @@ describe("browser pane machine", () => {
 
     // Main closed the binding; the next registration is another attempt, whose inventory lands nothing of the old one.
     const { early } = kept("inventory")
-    const lost = transition(early.state, paneState(early.state, inventory(tab(tabA)), "browser.pane.registration.closed")).state
+    const lost = transition(
+      early.state,
+      paneState(early.state, inventory(tab(tabA)), "browser.pane.registration.closed"),
+    ).state
     const again = transition(lost, { type: "retry.due", sessionKey: key, attempt: attempt(lost) }).state
     expect(attempt(again)).not.toBe(attempt(early.state))
     const landed = arrive("inventory", again)
@@ -330,7 +399,12 @@ describe("browser pane machine", () => {
   test("the strip's echo of a reveal is not the person's command: it keeps the guard", () => {
     const start = ready()
     const reveal = transition(start, activity(start)).state
-    const echo = transition(reveal, { type: "session.command", sessionKey: key, action: { type: "tabs.focus", tabID: tabA }, focusAddress: false })
+    const echo = transition(reveal, {
+      type: "session.command",
+      sessionKey: key,
+      action: { type: "tabs.focus", tabID: tabA },
+      focusAddress: false,
+    })
     expect(revealGuard(echo.state, key, tabA)).toBeDefined()
   })
 
@@ -355,8 +429,14 @@ describe("browser pane machine", () => {
     const drawn = transition(reveal, { type: "reveal.drawn", sessionKey: key, token })
     expect(drawn.effects).toEqual([{ type: "expire-reveal", sessionKey: key, token }])
     expect(revealGuard(drawn.state, key, tabA)).toBe(token)
-    expect(transition(drawn.state, { type: "reveal.drawn", sessionKey: key, token })).toEqual({ state: drawn.state, effects: [] })
-    expect(transition(reveal, { type: "reveal.drawn", sessionKey: key, token: token + 1 })).toEqual({ state: reveal, effects: [] })
+    expect(transition(drawn.state, { type: "reveal.drawn", sessionKey: key, token })).toEqual({
+      state: drawn.state,
+      effects: [],
+    })
+    expect(transition(reveal, { type: "reveal.drawn", sessionKey: key, token: token + 1 })).toEqual({
+      state: reveal,
+      effects: [],
+    })
   })
 
   test.each([
@@ -376,12 +456,17 @@ describe("browser pane machine", () => {
     ["another tab selected in the open pane", { opened: true }, true],
     ["the setting turned off", { enabled: false }, false],
     ["no room beside the chat", { room: false }, false],
-  ] as const)("a file preview is selected with %s, and starting with a closed pane does not dismiss the run", (_label, input, select) => {
-    const start = ready()
-    const observed = transition(start, { type: "side.changed", sessionKey: key, open: false, running: true }).state
-    const file = { ...activity(observed), type: "pane.file" as const, path: "report.pdf", ...input }
-    expect(transition(observed, file).effects).toEqual([{ type: "present-file", sessionKey: key, path: file.path, select }])
-  })
+  ] as const)(
+    "a file preview is selected with %s, and starting with a closed pane does not dismiss the run",
+    (_label, input, select) => {
+      const start = ready()
+      const observed = transition(start, { type: "side.changed", sessionKey: key, open: false, running: true }).state
+      const file = { ...activity(observed), type: "pane.file" as const, path: "report.pdf", ...input }
+      expect(transition(observed, file).effects).toEqual([
+        { type: "present-file", sessionKey: key, path: file.path, select },
+      ])
+    },
+  )
 
   test("a file preview follows the person's dismissal, counts as shown, and waits for an off-screen session's file panel", () => {
     const start = ready()
@@ -389,7 +474,9 @@ describe("browser pane machine", () => {
     expect(transition(start, { ...file, onScreen: false })).toEqual({ state: start, effects: [] })
     const hidden = replay([file, side(true), side(false)], start).state
     expect(attachment(hidden)?.side).toBe("dismissed")
-    expect(transition(hidden, file).effects).toEqual([{ type: "present-file", sessionKey: key, path: file.path, select: false }])
+    expect(transition(hidden, file).effects).toEqual([
+      { type: "present-file", sessionKey: key, path: file.path, select: false },
+    ])
   })
 
   test.each([
@@ -398,39 +485,50 @@ describe("browser pane machine", () => {
     ["the person's steer they moved to the queue", "user", "steer", "queue", "closed"],
     ["the person's queued prompt they moved to steer", "user", "queue", "steer", "dismissed"],
     ["a synthetic item or a compaction", "other", "queue", "queue", "dismissed"],
-  ] as const)("a delivered inbox item ends the person's dismissal only for %s", (_label, author, enqueued, delivered, side) => {
-    const start = ready()
-    const changed = (open: boolean): Event => ({ type: "side.changed", sessionKey: key, open, running: true })
+  ] as const)(
+    "a delivered inbox item ends the person's dismissal only for %s",
+    (_label, author, enqueued, delivered, side) => {
+      const start = ready()
+      const changed = (open: boolean): Event => ({ type: "side.changed", sessionKey: key, open, running: true })
 
-    const next = replay([
-      activity(start),
-      changed(true),
-      changed(false),
-      ...(author === "user" ? [{ type: "prompt.enqueued" as const, sessionKey: key, id: "msg_1", delivery: enqueued }] : []),
-      { type: "inbox.delivery.changed", sessionKey: key, id: "msg_1", delivery: delivered },
-      { type: "inbox.cancelled", sessionKey: key, id: "msg_other" },
-      { type: "inbox.delivered", sessionKey: key, id: "msg_1" },
-    ], start).state
+      const next = replay(
+        [
+          activity(start),
+          changed(true),
+          changed(false),
+          ...(author === "user"
+            ? [{ type: "prompt.enqueued" as const, sessionKey: key, id: "msg_1", delivery: enqueued }]
+            : []),
+          { type: "inbox.delivery.changed", sessionKey: key, id: "msg_1", delivery: delivered },
+          { type: "inbox.cancelled", sessionKey: key, id: "msg_other" },
+          { type: "inbox.delivered", sessionKey: key, id: "msg_1" },
+        ],
+        start,
+      ).state
 
-    expect(attachment(next)?.side).toBe(side)
-    expect(attachment(next)?.prompts).toEqual({})
-    expect(types(transition(next, activity(next)).effects)).toEqual(side === "closed" ? ["focus-strip-tab"] : [])
-    // The reset opens nothing by itself: a restored inventory is not a show request.
-    expect(types(transition(next, paneState(next, inventory(tab(tabA)))).effects)).not.toContain("focus-strip-tab")
-  })
+      expect(attachment(next)?.side).toBe(side)
+      expect(attachment(next)?.prompts).toEqual({})
+      expect(types(transition(next, activity(next)).effects)).toEqual(side === "closed" ? ["focus-strip-tab"] : [])
+      // The reset opens nothing by itself: a restored inventory is not a show request.
+      expect(types(transition(next, paneState(next, inventory(tab(tabA)))).effects)).not.toContain("focus-strip-tab")
+    },
+  )
 
   test("a cancelled queued prompt no longer ends the dismissal", () => {
     const start = ready()
     const changed = (open: boolean): Event => ({ type: "side.changed", sessionKey: key, open, running: true })
 
-    const next = replay([
-      activity(start),
-      changed(true),
-      changed(false),
-      { type: "prompt.enqueued", sessionKey: key, id: "msg_1", delivery: "queue" },
-      { type: "inbox.cancelled", sessionKey: key, id: "msg_1" },
-      { type: "inbox.delivered", sessionKey: key, id: "msg_1" },
-    ], start).state
+    const next = replay(
+      [
+        activity(start),
+        changed(true),
+        changed(false),
+        { type: "prompt.enqueued", sessionKey: key, id: "msg_1", delivery: "queue" },
+        { type: "inbox.cancelled", sessionKey: key, id: "msg_1" },
+        { type: "inbox.delivered", sessionKey: key, id: "msg_1" },
+      ],
+      start,
+    ).state
 
     expect(attachment(next)?.side).toBe("dismissed")
   })
@@ -625,11 +723,16 @@ describe("browser pane machine", () => {
     for (const state of [failures[failures.length - 1]!, unsupported]) {
       const retried = transition(state, { type: "session.retry", sessionKey: key })
       expect(phase(retried.state)).toMatchObject({ status: "registering", attempts: 0 })
-      expect(types(retried.effects).filter((type) => type !== "cancel-retry")).toEqual(["open-registration", "schedule-register-timeout"])
+      expect(types(retried.effects).filter((type) => type !== "cancel-retry")).toEqual([
+        "open-registration",
+        "schedule-register-timeout",
+      ])
       expect(view(retried.state)).toEqual([true, false])
     }
 
-    expect(types(transition(failures[0]!, { type: "session.retry", sessionKey: key }).effects)).toContain("cancel-retry")
+    expect(types(transition(failures[0]!, { type: "session.retry", sessionKey: key }).effects)).toContain(
+      "cancel-retry",
+    )
     // Nothing to try again where the pane is on its first way, open, or another window's.
     const replaced = transition(start, paneState(start, null, "browser.pane.replaced")).state
 
@@ -641,16 +744,37 @@ describe("browser pane machine", () => {
     const start = ready()
     const placed = { tabID: tabB, after: tabA }
     // The inventory as main reports it: with the tab it lists for the first time and where, and the tabs with no name yet.
-    const report = (state: State, browser: Browser.State, rest: { unnamed?: Browser.TabID[]; placed?: typeof placed }): Event => ({ type: "pane.state", sessionKey: key, attempt: attempt(state), state: browser, error: undefined, ...rest })
+    const report = (
+      state: State,
+      browser: Browser.State,
+      rest: { unnamed?: Browser.TabID[]; placed?: typeof placed },
+    ): Event => ({
+      type: "pane.state",
+      sessionKey: key,
+      attempt: attempt(state),
+      state: browser,
+      error: undefined,
+      ...rest,
+    })
     const strips = (effects: readonly MachineEffect[]) => effects.filter((effect) => effect.type === "sync-strip")
     const labels = (state: State) => [tabA, tabB, tabC].map((tabID) => tabUnnamed(state, key, tabID))
     // A link opened B: the strip adds it now, after A.
-    const opened = transition(start, report(start, inventory(tab(tabA), tab(tabB), tab(tabC)), { placed, unnamed: [tabB] }))
-    expect(strips(opened.effects)).toEqual([{ type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC], open: [tabB, tabC], placed: [placed] }])
+    const opened = transition(
+      start,
+      report(start, inventory(tab(tabA), tab(tabB), tab(tabC)), { placed, unnamed: [tabB] }),
+    )
+    expect(strips(opened.effects)).toEqual([
+      { type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC], open: [tabB, tabC], placed: [placed] },
+    ])
     expect(labels(opened.state)).toEqual([false, true, false])
     // Its page loads: the strip changes nothing, and the label stays.
-    const loading = transition(opened.state, report(opened.state, inventory(tab(tabA), { ...tab(tabB), loading: true }, tab(tabC)), { unnamed: [tabB] }))
-    expect(strips(loading.effects)).toEqual([{ type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC], open: [] }])
+    const loading = transition(
+      opened.state,
+      report(opened.state, inventory(tab(tabA), { ...tab(tabB), loading: true }, tab(tabC)), { unnamed: [tabB] }),
+    )
+    expect(strips(loading.effects)).toEqual([
+      { type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC], open: [] },
+    ])
     expect(labels(loading.state)).toEqual([false, true, false])
     // Its page named itself: the label is the page's from now on.
     const named = transition(loading.state, report(loading.state, inventory(tab(tabA), tab(tabB), tab(tabC)), {}))
@@ -668,9 +792,27 @@ describe("browser pane machine", () => {
     const tabD = id("d")
     const all = inventory(tab(tabA), tab(tabB), tab(tabC))
     // The inventory as the model reports it: with the browser tabs the session's strip stores at that moment.
-    const report = (state: State, browser: Browser.State, stored: readonly string[], placed?: { tabID: Browser.TabID; after: Browser.TabID }): Event => ({ type: "pane.state", sessionKey: key, attempt: attempt(state), state: browser, error: undefined, stored, placed })
+    const report = (
+      state: State,
+      browser: Browser.State,
+      stored: readonly string[],
+      placed?: { tabID: Browser.TabID; after: Browser.TabID },
+    ): Event => ({
+      type: "pane.state",
+      sessionKey: key,
+      attempt: attempt(state),
+      state: browser,
+      error: undefined,
+      stored,
+      placed,
+    })
     const strips = (effects: readonly MachineEffect[]) => effects.filter((effect) => effect.type === "sync-strip")
-    const close = (tabID: Browser.TabID): Event => ({ type: "session.command", sessionKey: key, action: { type: "tabs.close", tabID }, focusAddress: false })
+    const close = (tabID: Browser.TabID): Event => ({
+      type: "session.command",
+      sessionKey: key,
+      action: { type: "tabs.close", tabID },
+      focusAddress: false,
+    })
 
     // A, B and C open, in the strip.
     const three = () => {
@@ -689,20 +831,37 @@ describe("browser pane machine", () => {
           sessionKey: key,
           keep: [tabA, tabB, tabC, tabD],
           open: [tabA, tabB, tabC, tabD],
-          placed: [{ tabID: tabB, after: tabA }, { tabID: tabC, after: tabB }],
+          placed: [
+            { tabID: tabB, after: tabA },
+            { tabID: tabC, after: tabB },
+          ],
         },
       ])
       // Once: the strip stores them again.
-      const again = transition(next.state, report(next.state, inventory(tab(tabA), tab(tabB), tab(tabC), tab(tabD)), [tabA, tabB, tabC, tabD]))
-      expect(strips(again.effects)).toEqual([{ type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC, tabD], open: [] }])
+      const again = transition(
+        next.state,
+        report(next.state, inventory(tab(tabA), tab(tabB), tab(tabC), tab(tabD)), [tabA, tabB, tabC, tabD]),
+      )
+      expect(strips(again.effects)).toEqual([
+        { type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC, tabD], open: [] },
+      ])
     })
 
     test("only the tabs the strip lost come back, each after the tab before it, and a tab a link opens still stands where the desktop says", () => {
       const start = three()
       const placed = { tabID: tabD, after: tabA }
-      const next = transition(start, report(start, inventory(tab(tabA), tab(tabD), tab(tabB), tab(tabC)), [tabA, tabC], placed))
+      const next = transition(
+        start,
+        report(start, inventory(tab(tabA), tab(tabD), tab(tabB), tab(tabC)), [tabA, tabC], placed),
+      )
       expect(strips(next.effects)).toEqual([
-        { type: "sync-strip", sessionKey: key, keep: [tabA, tabD, tabB, tabC], open: [tabD, tabB], placed: [placed, { tabID: tabB, after: tabD }] },
+        {
+          type: "sync-strip",
+          sessionKey: key,
+          keep: [tabA, tabD, tabB, tabC],
+          open: [tabD, tabB],
+          placed: [placed, { tabID: tabB, after: tabD }],
+        },
       ])
     })
 
@@ -710,11 +869,23 @@ describe("browser pane machine", () => {
       const start = three()
       const back = transition(start, { type: "strip.read", sessionKey: key, stored: [] })
       expect(back.effects).toEqual([
-        { type: "sync-strip", sessionKey: key, keep: undefined, open: [tabA, tabB, tabC], placed: [{ tabID: tabB, after: tabA }, { tabID: tabC, after: tabB }] },
+        {
+          type: "sync-strip",
+          sessionKey: key,
+          keep: undefined,
+          open: [tabA, tabB, tabC],
+          placed: [
+            { tabID: tabB, after: tabA },
+            { tabID: tabC, after: tabB },
+          ],
+        },
       ])
       expect(back.state).toBe(start)
       // A strip that has them all, one whose session has no location, and one with no inventory yet, are left alone.
-      expect(transition(start, { type: "strip.read", sessionKey: key, stored: [tabC, tabA, tabB] })).toEqual({ state: start, effects: [] })
+      expect(transition(start, { type: "strip.read", sessionKey: key, stored: [tabC, tabA, tabB] })).toEqual({
+        state: start,
+        effects: [],
+      })
       const unlocated = transition(start, { type: "session.located", sessionKey: key, located: false }).state
       expect(transition(unlocated, { type: "strip.read", sessionKey: key, stored: [] }).effects).toEqual([])
       const waiting = replay(attach()).state
@@ -724,25 +895,45 @@ describe("browser pane machine", () => {
     test("the tab the agent works in next does not stand alone: the strip gets the others back before it is selected", () => {
       const start = three()
       // The model reads the strip, which the host dropped, before main's request to bring B to the front lands.
-      const next = replay([{ type: "strip.read", sessionKey: key, stored: [] }, { type: "pane.focus", sessionKey: key, attempt: attempt(start), tabID: tabB }], start)
+      const next = replay(
+        [
+          { type: "strip.read", sessionKey: key, stored: [] },
+          { type: "pane.focus", sessionKey: key, attempt: attempt(start), tabID: tabB },
+        ],
+        start,
+      )
       expect(next.effects).toEqual([
-        { type: "sync-strip", sessionKey: key, keep: undefined, open: [tabA, tabB, tabC], placed: [{ tabID: tabB, after: tabA }, { tabID: tabC, after: tabB }] },
+        {
+          type: "sync-strip",
+          sessionKey: key,
+          keep: undefined,
+          open: [tabA, tabB, tabC],
+          placed: [
+            { tabID: tabB, after: tabA },
+            { tabID: tabC, after: tabB },
+          ],
+        },
         { type: "focus-strip-tab", sessionKey: key, tabID: tabB },
       ])
     })
 
     test("a layout that cannot be read yet says nothing about the strip", () => {
       const start = three()
-      expect(strips(transition(start, paneState(start, all)).effects)).toEqual([{ type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC], open: [] }])
+      expect(strips(transition(start, paneState(start, all)).effects)).toEqual([
+        { type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC], open: [] },
+      ])
     })
 
     test("a tab the person closes in the strip stays out until the desktop answers, and comes back only if it kept the tab", () => {
       const start = three()
       // The strip dropped B at the click; the desktop has not closed it yet when its next report arrives.
       const closing = transition(start, close(tabB))
-      const request = closing.effects.flatMap((effect) => (effect.type === "send-command" ? [effect.request] : []))[0] ?? -1
+      const request =
+        closing.effects.flatMap((effect) => (effect.type === "send-command" ? [effect.request] : []))[0] ?? -1
       const early = transition(closing.state, report(closing.state, all, [tabA, tabC]))
-      expect(strips(early.effects)).toEqual([{ type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC], open: [] }])
+      expect(strips(early.effects)).toEqual([
+        { type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC], open: [] },
+      ])
       expect(transition(early.state, { type: "strip.read", sessionKey: key, stored: [tabA, tabC] }).effects).toEqual([])
       // It closed the tab: nothing to bring back, before or after the command's answer.
       const gone = transition(early.state, report(early.state, inventory(tab(tabA), tab(tabC)), [tabA, tabC]))
@@ -751,10 +942,24 @@ describe("browser pane machine", () => {
       // Or its page asked to stay and the person agreed: the command is answered with the tab still open.
       const stayed = transition(early.state, { type: "command.settled", sessionKey: key, request })
       expect(strips(transition(stayed.state, report(stayed.state, all, [tabA, tabC])).effects)).toEqual([
-        { type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC], open: [tabB], placed: [{ tabID: tabB, after: tabA }] },
+        {
+          type: "sync-strip",
+          sessionKey: key,
+          keep: [tabA, tabB, tabC],
+          open: [tabB],
+          placed: [{ tabID: tabB, after: tabA }],
+        },
       ])
       // A close that failed leaves the tab open too.
-      const failed = transition(early.state, { type: "command.failed", sessionKey: key, attempt: attempt(early.state), request, action: { type: "tabs.close", tabID: tabB }, error: "browser.command.failed", unavailable: false })
+      const failed = transition(early.state, {
+        type: "command.failed",
+        sessionKey: key,
+        attempt: attempt(early.state),
+        request,
+        action: { type: "tabs.close", tabID: tabB },
+        error: "browser.command.failed",
+        unavailable: false,
+      })
       expect(attachment(failed.state)?.strip.closing).toEqual([])
     })
 
@@ -764,12 +969,22 @@ describe("browser pane machine", () => {
       const waiting = transition(start, paneState(start, all, "browser.pane.registration.closed")).state
       const closed = transition(waiting, close(tabB))
       expect(types(closed.effects)).toEqual(["reject-command"])
-      const again = transition(closed.state, { type: "retry.due", sessionKey: key, attempt: attempt(closed.state) }).state
+      const again = transition(closed.state, {
+        type: "retry.due",
+        sessionKey: key,
+        attempt: attempt(closed.state),
+      }).state
       const arrived = transition(again, report(again, all, [tabA, tabC]))
-      expect(strips(arrived.effects)).toEqual([{ type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC], open: [] }])
-      expect(arrived.effects.flatMap((effect) => (effect.type === "send-command" ? [effect.action] : []))).toEqual([{ type: "tabs.close", tabID: tabB }])
+      expect(strips(arrived.effects)).toEqual([
+        { type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC], open: [] },
+      ])
+      expect(arrived.effects.flatMap((effect) => (effect.type === "send-command" ? [effect.action] : []))).toEqual([
+        { type: "tabs.close", tabID: tabB },
+      ])
       // The desktop's next report still has B, on its way out: the strip does not take it back.
-      expect(strips(transition(arrived.state, report(arrived.state, all, [tabA, tabC])).effects)).toEqual([{ type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC], open: [] }])
+      expect(strips(transition(arrived.state, report(arrived.state, all, [tabA, tabC])).effects)).toEqual([
+        { type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC], open: [] },
+      ])
     })
   })
 
@@ -800,20 +1015,34 @@ describe("browser pane machine", () => {
       { type: "record-history", sessionKey: key },
       // The strip takes the tabs it lacks, and not the one the person closed.
       { type: "sync-strip", sessionKey: key, keep: [tabA, tabB, tabC], open: [tabB, tabC] },
-      { type: "send-command", sessionKey: key, attempt: registering, request: registering + 1, action: { type: "tabs.close", tabID: tabA } },
-      { type: "send-command", sessionKey: key, attempt: registering, request: registering + 2, action: { type: "tabs.focus", tabID: tabB } },
+      {
+        type: "send-command",
+        sessionKey: key,
+        attempt: registering,
+        request: registering + 1,
+        action: { type: "tabs.close", tabID: tabA },
+      },
+      {
+        type: "send-command",
+        sessionKey: key,
+        attempt: registering,
+        request: registering + 2,
+        action: { type: "tabs.focus", tabID: tabB },
+      },
     ])
 
     // Once: the next inventory sends nothing, and with an inventory a close or a selection is the model's command.
     const next = transition(arrived.state, paneState(arrived.state, inventory(tab(tabC), tab(tabB))))
     expect(types(next.effects)).toEqual(["record-history", "sync-strip"])
-    expect(replay(
-      [
-        { type: "strip.tab.closed", sessionKey: key, tabID: tabC },
-        { type: "strip.tab.selected", sessionKey: key, tabID: tabC },
-      ],
-      next.state,
-    ).state).toBe(next.state)
+    expect(
+      replay(
+        [
+          { type: "strip.tab.closed", sessionKey: key, tabID: tabC },
+          { type: "strip.tab.selected", sessionKey: key, tabID: tabC },
+        ],
+        next.state,
+      ).state,
+    ).toBe(next.state)
 
     // The tab the desktop already has in front needs no command, and a closed tab the desktop lacks none either.
     const front = replay(
@@ -832,10 +1061,7 @@ describe("browser pane machine", () => {
     const closed = transition(start, { type: "strip.tab.closed", sessionKey: key, tabID: tabA }).state
 
     const located = replay(
-      [
-        paneState(closed, inventory(tab(tabA), tab(tabB))),
-        { type: "session.located", sessionKey: key, located: true },
-      ],
+      [paneState(closed, inventory(tab(tabA), tab(tabB))), { type: "session.located", sessionKey: key, located: true }],
       closed,
     )
 
@@ -879,14 +1105,12 @@ describe("browser pane machine", () => {
     const start = ready(replay([...attach(), ...attach(other)]).state)
     const unsupported = transition(start, paneState(start, null, "browser.pane.unsupported"))
     expect(sessionSupported(unsupported.state, key)).toBe(false)
-    expect(attachment(unsupported.state,other)).toBe(attachment(start,other))
-    expect(unsupported.effects).toEqual([
-      { type: "close-registration", sessionKey: key, attempt: attempt(start) },
-    ])
+    expect(attachment(unsupported.state, other)).toBe(attachment(start, other))
+    expect(unsupported.effects).toEqual([{ type: "close-registration", sessionKey: key, attempt: attempt(start) }])
     expect(replay(attach(), unsupported.state).state).toBe(unsupported.state)
 
-    const changed = transition(unsupported.state, { type: "session.capability.changed", sessionKey:key })
-    expect(sessionSupported(changed.state,key)).toBe(true)
+    const changed = transition(unsupported.state, { type: "session.capability.changed", sessionKey: key })
+    expect(sessionSupported(changed.state, key)).toBe(true)
     expect(types(changed.effects)).toEqual(["open-registration", "schedule-register-timeout"])
   })
 
@@ -1021,7 +1245,9 @@ describe("browser pane machine", () => {
 
     // Only the notice the person closed goes; a stale dismissal leaves a newer failure.
     expect(transition(failed, { type: "failure.dismissed", sessionKey: key, id: 7 }).state).toBe(failed)
-    expect(sessionFailure(transition(failed, { type: "failure.dismissed", sessionKey: key, id: 1 }).state, key)).toBeUndefined()
+    expect(
+      sessionFailure(transition(failed, { type: "failure.dismissed", sessionKey: key, id: 1 }).state, key),
+    ).toBeUndefined()
   })
 
   test("an error main reports is one failure however often the inventory repeats it", () => {
@@ -1188,7 +1414,12 @@ describe("browser pane machine", () => {
     // Main restores the tabs it saved for the session: the window forgot them with the block.
     expect(taken.effects).toEqual([
       { type: "open-registration", sessionKey: key, attempt: attempt(taken.state), restore: undefined },
-      { type: "schedule-register-timeout", sessionKey: key, attempt: attempt(taken.state), delayMs: REGISTER_TIMEOUT_MS },
+      {
+        type: "schedule-register-timeout",
+        sessionKey: key,
+        attempt: attempt(taken.state),
+        delayMs: REGISTER_TIMEOUT_MS,
+      },
     ])
   })
 
@@ -1205,12 +1436,15 @@ describe("browser pane machine", () => {
     expect(transition(evicted, { type: "session.released", sessionKey: key }).state).toBe(evicted)
   })
 
-  test.each(["browser.pane.missing", "browser.pane.unsupported"])("%s is neither on offer nor lifted by a wake that takes", (error) => {
-    const start = replay(attach()).state
-    const blocked = transition(start, paneState(start, null, error)).state
-    expect(sessionOpenable(blocked, key)).toBe(false)
-    expect(transition(blocked, { type: "session.wake", sessionKey: key, takes: true }).state).toBe(blocked)
-  })
+  test.each(["browser.pane.missing", "browser.pane.unsupported"])(
+    "%s is neither on offer nor lifted by a wake that takes",
+    (error) => {
+      const start = replay(attach()).state
+      const blocked = transition(start, paneState(start, null, error)).state
+      expect(sessionOpenable(blocked, key)).toBe(false)
+      expect(transition(blocked, { type: "session.wake", sessionKey: key, takes: true }).state).toBe(blocked)
+    },
+  )
 
   test("a missing session waits without an error until the server creates it", () => {
     const start = replay(attach()).state
@@ -1252,7 +1486,9 @@ describe("browser pane machine", () => {
       { type: "close-registration", sessionKey: other, attempt: attempt(start, other) },
       { type: "detach", sessionKey: other },
     ])
-    expect(transition(disposed.state, { type: "session.wake", sessionKey: key, takes: false }).state).toBe(disposed.state)
+    expect(transition(disposed.state, { type: "session.wake", sessionKey: key, takes: false }).state).toBe(
+      disposed.state,
+    )
   })
 
   // The model reconciles the state into its store in place, so an object two attachments share carries one's change
@@ -1267,8 +1503,8 @@ describe("browser pane machine", () => {
               value.phase,
               value.embeds,
               value.strip,
-                value.strip.mirrored,
-                value.unseen,
+              value.strip.mirrored,
+              value.unseen,
               value.addressFocus,
               ...(value.addressFocus.status === "opening" ? [value.addressFocus.known] : []),
               ...(value.browser ? [value.browser, value.browser.tabs, ...value.browser.tabs] : []),
@@ -1297,16 +1533,16 @@ describe("browser pane machine", () => {
 
   test("list absence suspends, reappearance restores, and only explicit deletion forgets", () => {
     const start = ready()
-    const tabs = inventory(tab(tabA),tab(tabB))
-    const listed = transition(start,paneState(start,tabs)).state
-    const absent = transition(listed,{type:"session.presence",sessionKey:key,listed:false})
+    const tabs = inventory(tab(tabA), tab(tabB))
+    const listed = transition(start, paneState(start, tabs)).state
+    const absent = transition(listed, { type: "session.presence", sessionKey: key, listed: false })
     expect(types(absent.effects)).toEqual(["close-registration"])
     expect(attachment(absent.state)?.browser).toEqual(tabs)
-    const resumed = transition(absent.state,{type:"session.presence",sessionKey:key,listed:true})
-    expect(resumed.effects).toContainEqual(expect.objectContaining({type:"open-registration",restore:tabs}))
+    const resumed = transition(absent.state, { type: "session.presence", sessionKey: key, listed: true })
+    expect(resumed.effects).toContainEqual(expect.objectContaining({ type: "open-registration", restore: tabs }))
     expect(transition(start, { type: "session.removed", sessionKeys: [key, other] }).effects).toEqual([
       { type: "close-registration", sessionKey: key, attempt: attempt(start) },
-      { type:"forget-tabs",sessionKey:key },
+      { type: "forget-tabs", sessionKey: key },
       { type: "detach", sessionKey: key },
     ])
     expect(transition(start, { type: "session.removed", sessionKeys: [other] }).state).toBe(start)

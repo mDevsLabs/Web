@@ -8,11 +8,7 @@
 import { LEAGUES, type LeagueId } from "@/lib/quizzly/leagues";
 
 export type CategorieSucces =
-  | "exploration"
-  | "maitrise"
-  | "progression"
-  | "serie"
-  | "volume";
+  "exploration" | "maitrise" | "progression" | "serie" | "volume";
 
 export type MesureSucces =
   | "bonnes_reponses"

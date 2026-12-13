@@ -105,7 +105,13 @@ void electron.app.whenReady().then(async () => {
     local: true,
     signal,
     shared: { ref: () => `e${++refs.next}` },
-    menu: { t: (key) => key, extensions: () => [], navigate: async () => undefined, open: async () => undefined, verifier },
+    menu: {
+      t: (key) => key,
+      extensions: () => [],
+      navigate: async () => undefined,
+      open: async () => undefined,
+      verifier,
+    },
     embeds,
     sites,
     system,
@@ -183,7 +189,9 @@ void electron.app.whenReady().then(async () => {
     })
 
   const started = (): Promise<void> =>
-    activityOwner(activity) === "agent" || waited.done ? Promise.resolve() : new Promise<void>((resolve) => setImmediate(resolve)).then(started)
+    activityOwner(activity) === "agent" || waited.done
+      ? Promise.resolve()
+      : new Promise<void>((resolve) => setImmediate(resolve)).then(started)
 
   await started()
   const waiting = { ...(await personClick()), during: !waited.done }
@@ -208,10 +216,20 @@ void electron.app.whenReady().then(async () => {
 
   const pane = createBrowserPane({
     toolbar: false,
-    windows: { get: (id) => (id === win.id ? win : undefined), list: () => [win], focused: () => win, on: () => () => undefined },
+    windows: {
+      get: (id) => (id === win.id ? win : undefined),
+      list: () => [win],
+      focused: () => win,
+      on: () => () => undefined,
+    },
     t: (key) => key,
     serverEndpoints: {
-      get: () => ({ id: "fixture", url: `http://127.0.0.1:${heldAddress instanceof Object ? heldAddress.port : 0}`, headers: {}, sameMachine: true }),
+      get: () => ({
+        id: "fixture",
+        url: `http://127.0.0.1:${heldAddress instanceof Object ? heldAddress.port : 0}`,
+        headers: {},
+        sameMachine: true,
+      }),
     },
     storage,
     refs: storage.store("refs", RefsStore),

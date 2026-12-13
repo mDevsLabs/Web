@@ -5,6 +5,7 @@
 Create a child session with this session's history before a message. Omit before to copy the full history.
 
 Body:
+
 - `before?: string`
 
 Returns: `{ data: Session.Info }`

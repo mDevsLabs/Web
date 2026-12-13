@@ -224,7 +224,7 @@ function usable(element: HTMLElement) {
 function holds(element: HTMLElement) {
   return (
     element === document.activeElement &&
-    element.matches('[tabindex]:not(:disabled)') &&
+    element.matches("[tabindex]:not(:disabled)") &&
     element.checkVisibility() &&
     !element.closest("[inert]")
   )

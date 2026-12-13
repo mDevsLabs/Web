@@ -59,9 +59,11 @@ export async function manifestQuery(session: Session, scope: string, query: "wak
 
     if (relay.getURL() !== url) throw new Error("Extension event page did not open.")
 
-    const ready = await relay.executeJavaScript(query === "rulesets"
-      ? "chrome.declarativeNetRequest.getEnabledRulesets().then(ids => Array.isArray(ids))"
-      : "new Promise(resolve => chrome.runtime.getBackgroundPage(page => resolve(!!page)))")
+    const ready = await relay.executeJavaScript(
+      query === "rulesets"
+        ? "chrome.declarativeNetRequest.getEnabledRulesets().then(ids => Array.isArray(ids))"
+        : "new Promise(resolve => chrome.runtime.getBackgroundPage(page => resolve(!!page)))",
+    )
 
     signal.throwIfAborted()
 

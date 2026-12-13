@@ -263,4 +263,6 @@ for (const dest of extraAppFavicons) {
   writeIco(dest)
 }
 
-console.log(`Synchronisation du logo mAI Code terminée (${canResize ? "avec redimensionnement magick" : "copie directe"}).`)
+console.log(
+  `Synchronisation du logo mAI Code terminée (${canResize ? "avec redimensionnement magick" : "copie directe"}).`,
+)

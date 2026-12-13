@@ -17,8 +17,7 @@ export type EndpointSyncEvent =
   | { readonly type: "disposed" }
 
 export type EndpointSyncEffect =
-  | { readonly type: "transport.update"; readonly http: ServerConnection.HttpBase }
-  | { readonly type: "stream.resync" }
+  { readonly type: "transport.update"; readonly http: ServerConnection.HttpBase } | { readonly type: "stream.resync" }
 
 export type EndpointSyncTransition = {
   readonly state: EndpointSyncState

@@ -233,13 +233,13 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
           if (result.status === "up_to_date") {
             showToast({
               variant: "default",
-              title: `mAI Code ${result.currentVersion} is up to date`,
+              title: language.t("app.update.upToDate", { version: result.currentVersion }),
             })
             return
           }
           showToast({
             variant: "default",
-            title: "Update check unavailable",
+            title: language.t("app.update.unavailable"),
             description: result.message,
           })
         })
@@ -261,6 +261,14 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
       description: language.t("command.config.reload.description"),
       slash: "reload",
       onSelect: () => reloadConfig({ type: "reload.requested" }),
+    }),
+    agentCommand({
+      id: "agent.chat",
+      title: language.t("command.agent.chat"),
+      description: language.t("command.agent.chat.description"),
+      slash: "chat",
+      disabled: !local.agent.visible(),
+      onSelect: () => local.agent.set("chat"),
     }),
     agentCommand({
       id: "agent.cycle",

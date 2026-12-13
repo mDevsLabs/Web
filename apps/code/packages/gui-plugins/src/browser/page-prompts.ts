@@ -45,7 +45,12 @@ const RELEASE_MS = 30_000
 const LEAVE_PROBE_MS = 3_000
 
 /** A scripted dialog the user may answer, as the dialog gate holds it. */
-type OpenDialog = { readonly revision: number; readonly url: string; readonly dialog: DialogInfo; readonly repeat?: boolean }
+type OpenDialog = {
+  readonly revision: number
+  readonly url: string
+  readonly dialog: DialogInfo
+  readonly repeat?: boolean
+}
 
 /** A permission request's or check's details, as Electron's session handlers give them. */
 type Details = {
@@ -278,7 +283,12 @@ export function createPagePrompts(input: {
 
   // After the user allowed a request in the bar: the system grants it, refuses it, or macOS asks now, once per device.
   // A held call (`gated`, media-gate.ts) is let through, and the page's own request for it follows without a bar.
-  const allowed = (origin: string, kinds: readonly PermissionKind[], callback: (granted: boolean) => void, gated: boolean) => {
+  const allowed = (
+    origin: string,
+    kinds: readonly PermissionKind[],
+    callback: (granted: boolean) => void,
+    gated: boolean,
+  ) => {
     const step = deviceStep({ system: systemAccess(kinds), allowed: true })
 
     if (step === "refuse") return refuse(kinds, callback)
@@ -295,7 +305,8 @@ export function createPagePrompts(input: {
     void input.system.ask(device, origin).then(
       () => {
         // The page may have gone or moved on while macOS asked.
-        if (disposed || contents.isDestroyed() || originOf(contents.mainFrame.origin) !== originOf(origin)) return callback(false)
+        if (disposed || contents.isDestroyed() || originOf(contents.mainFrame.origin) !== originOf(origin))
+          return callback(false)
         allowed(origin, kinds, callback, gated)
       },
       () => callback(false),
@@ -316,7 +327,9 @@ export function createPagePrompts(input: {
       key: `${origin}\n${kinds.join(",")}${agent ? "\nagent" : ""}`,
       origin,
       permissions: kinds,
-      remember: agent ? "none" : ({ kept: "kept", session: "session", visit: "none" } as const)[decisionLife(input.scope, origin)],
+      remember: agent
+        ? "none"
+        : ({ kept: "kept", session: "session", visit: "none" } as const)[decisionLife(input.scope, origin)],
       agent,
       system: systemAccess(kinds) === "ask",
     })
@@ -352,11 +365,16 @@ export function createPagePrompts(input: {
 
     if (answer === "block" || disposed) return callback(false)
 
-    if (!devices(kinds).length) return answer === "allow" ? callback(true) : prompt(request.origin, kinds, agent, callback, gated)
+    if (!devices(kinds).length)
+      return answer === "allow" ? callback(true) : prompt(request.origin, kinds, agent, callback, gated)
     const key = `${request.origin}\n${kinds.join(",")}`
     const release = !gated && (released.get(key) ?? 0) > Date.now()
     released.delete(key)
-    const step = deviceStep({ system: systemAccess(kinds), decision: answer === "allow" ? "allow" : undefined, allowed: release })
+    const step = deviceStep({
+      system: systemAccess(kinds),
+      decision: answer === "allow" ? "allow" : undefined,
+      allowed: release,
+    })
 
     if (step === "refuse") return refuse(kinds, callback)
 
@@ -387,8 +405,19 @@ export function createPagePrompts(input: {
     const key = challengeKey(origin, auth.scheme)
 
     const answer = challengeAnswer(
-      { url: details.url, isProxy: auth.isProxy, scheme: auth.scheme, realm: auth.realm, first: details.firstAuthAttempt },
-      { top: visit.committed, pending: visit.pending, attempts: visit.attempts[key] ?? 0, dismissed: visit.dismissed.includes(origin) },
+      {
+        url: details.url,
+        isProxy: auth.isProxy,
+        scheme: auth.scheme,
+        realm: auth.realm,
+        first: details.firstAuthAttempt,
+      },
+      {
+        top: visit.committed,
+        pending: visit.pending,
+        attempts: visit.attempts[key] ?? 0,
+        dismissed: visit.dismissed.includes(origin),
+      },
     )
 
     if (answer.type !== "prompt") return
@@ -503,7 +532,11 @@ export function createPagePrompts(input: {
       if (item.kind === "permission" && answer.kind === "permission" && !(item.agent && allow))
         item.permissions.forEach((kind) =>
           answer.remember && item.remember !== "none"
-            ? input.sites.keep(input.scope, { origin: item.origin, permission: kind, setting: allow ? "allow" : "block" })
+            ? input.sites.keep(input.scope, {
+                origin: item.origin,
+                permission: kind,
+                setting: allow ? "allow" : "block",
+              })
             : decisions.set(`${item.origin}\n${kind}`, allow ? "allow" : "block"),
         )
       permission?.forEach((callback) => callback(allow))
@@ -539,7 +572,12 @@ export function createPagePrompts(input: {
     gate(ask: MediaAsk) {
       if (systemAccess(ask.kinds) === "granted") return Promise.resolve(true)
       const answer = Promise.withResolvers<boolean>()
-      decide({ origin: ask.origin, top: contents.mainFrame.origin, mainFrame: ask.mainFrame }, ask.kinds, onceCallback(answer.resolve), true)
+      decide(
+        { origin: ask.origin, top: contents.mainFrame.origin, mainFrame: ask.mainFrame },
+        ask.kinds,
+        onceCallback(answer.resolve),
+        true,
+      )
 
       return answer.promise
     },
@@ -653,7 +691,9 @@ export function takeDialogs(
   const held = new Map<DialogCallback, { readonly origin: string; readonly main: boolean } | undefined>()
 
   if (events.listenerCount("-run-dialog") === 0)
-    input.warn("Electron has no -run-dialog listener on a page; the pane's dialog takeover may not match this Electron.")
+    input.warn(
+      "Electron has no -run-dialog listener on a page; the pane's dialog takeover may not match this Electron.",
+    )
 
   const release = () => {
     held.forEach((_frame, callback) => callback(false, ""))

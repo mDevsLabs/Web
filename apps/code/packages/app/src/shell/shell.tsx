@@ -293,8 +293,7 @@ function MainShell(props: ParentProps) {
         "--sidebar-divider-bleed":
           preferences.appearance.tabLayout() === "inbox" || organizedSidebar() ? "var(--shell-inline-inset)" : "0px",
         "--shell-top-inset": platform.platform === "desktop" && platform.os === "windows" ? "1px" : "8px",
-        "--shell-bottom-inset":
-          "max(0px, calc(8px - var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))))",
+        "--shell-bottom-inset": "max(0px, calc(8px - var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))))",
       }}
     >
       <Titlebar verticalTabs={verticalTabs() ? { mount: state.tabsMount } : undefined} />

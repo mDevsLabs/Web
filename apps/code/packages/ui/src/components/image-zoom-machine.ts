@@ -24,8 +24,7 @@ export type PreviewZoomGesture =
  * leaves it running; the hand moving does.
  */
 export type PreviewZoomState =
-  | { readonly status: "still" | "gliding"; readonly gesture: PreviewZoomGesture }
-  | { readonly status: "disposed" }
+  { readonly status: "still" | "gliding"; readonly gesture: PreviewZoomGesture } | { readonly status: "disposed" }
 
 /** `zoomed` is whether the image shows above fit once the event's change applies. */
 export type PreviewZoomEvent =

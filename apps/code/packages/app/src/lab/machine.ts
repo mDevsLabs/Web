@@ -10,9 +10,7 @@ type Stage = {
 }
 
 export type LabStageState =
-  | ({ readonly status: "paused" } & Stage)
-  | ({ readonly status: "playing" } & Stage)
-  | { readonly status: "disposed" }
+  ({ readonly status: "paused" } & Stage) | ({ readonly status: "playing" } & Stage) | { readonly status: "disposed" }
 
 export type LabStageEvent =
   | { readonly type: "play" }

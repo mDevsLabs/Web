@@ -235,12 +235,13 @@ export function RunFooterView(props: RunFooterViewProps) {
   const footerStatus = createMemo(() => {
     const current = model()?.model ?? props.state().model.trim()
     const variant = props.currentVariant()
-    const details = [busy() ? "running" : "idle", `agent ${props.currentAgent()}`]
+    const details = [busy() ? "en cours" : "inactif", `agent ${props.currentAgent()}`]
     if (current) details.push(variant ? `${current} ${variant}` : current)
     if (contextUsage()) details.push(contextUsage())
     if (cost()) details.push(cost())
-    if (queuedPrompts().length > 0) details.push(`${queuedPrompts().length} pending`)
-    if (activeTabs().length > 0) details.push(`${activeTabs().length} subagent${activeTabs().length === 1 ? "" : "s"}`)
+    if (queuedPrompts().length > 0) details.push(`${queuedPrompts().length} en attente`)
+    if (activeTabs().length > 0)
+      details.push(`${activeTabs().length} sous-agent${activeTabs().length === 1 ? "" : "s"}`)
     return details.join(props.mono ? " - " : " · ")
   })
   const permission = createMemo<Extract<FooterView, { type: "permission" }> | undefined>(() => {
@@ -328,7 +329,7 @@ export function RunFooterView(props: RunFooterViewProps) {
       )
       if (!error) return true
       props.onStatus(
-        `failed to ${failureLabel ?? (action === "cancel" ? "delete" : action)} pending prompt: ${errorMessage(error)}`,
+        `échec pour ${failureLabel ?? (action === "cancel" ? "supprimer" : action)} l’invite en attente : ${errorMessage(error)}`,
       )
       return false
     })
@@ -397,12 +398,12 @@ export function RunFooterView(props: RunFooterViewProps) {
   const statusText = createMemo(() => {
     if (exiting() || (busy() && armed())) {
       const key = exiting() ? clearShortcut() : interruptLabel()
-      const action = exiting() ? "exit" : "stop"
-      if (!key) return exiting() ? "Exit pending" : "Stop pending"
+      const action = exiting() ? "quitter" : "arrêter"
+      if (!key) return exiting() ? "Sortie prévue" : "Arrêt demandé"
       const phrases = [
-        `Press ${key} again to ${exiting() ? "exit" : "interrupt"}`,
-        `${key} again to ${exiting() ? "exit" : "interrupt"}`,
-        `${key} again: ${action}`,
+        `Appuyez encore sur ${key} pour ${exiting() ? "quitter" : "interrompre"}`,
+        `${key} encore pour ${exiting() ? "quitter" : "interrompre"}`,
+        `${key} encore : ${action}`,
         `${key} ${action}`,
       ]
       return phrases.find((text) => stringWidth(text) <= statusWidth()) ?? phrases[phrases.length - 1]!
@@ -411,8 +412,11 @@ export function RunFooterView(props: RunFooterViewProps) {
     if (notice()) return notice()
     if (!footerDetails()) return shell() ? "Shell" : ""
     if (busy()) {
-      if (stateStatus() === "reconnecting") return "reconnecting"
-      return interruptLabel() ? `${interruptLabel()} stop` : "Running"
+      if (stateStatus() === "reconnecting") return "reconnexion"
+      const key = interruptLabel()
+      if (!key) return "En cours"
+      const label = `${key} arrêt`
+      return stringWidth(label) <= statusWidth() ? label : `${key} fin`
     }
     return stateStatus() || (shell() ? "Shell" : "")
   })
@@ -451,14 +455,14 @@ export function RunFooterView(props: RunFooterViewProps) {
 
     const items: Array<{ id: "queued" | "subagents"; key: string; label: string; expanded?: string }> = []
     if (queuedPrompts().length > 0 && queuedShortcut()) {
-      items.push({ id: "queued", key: queuedShortcut(), label: `${queuedPrompts().length} pending` })
+      items.push({ id: "queued", key: queuedShortcut(), label: `${queuedPrompts().length} en attente` })
     }
     if (activeTabs().length > 0 && subagentShortcut()) {
       items.push({
         id: "subagents",
         key: subagentShortcut(),
-        label: `${activeTabs().length} sub`,
-        expanded: `${activeTabs().length} subagent${activeTabs().length === 1 ? "" : "s"}`,
+        label: `${activeTabs().length} s.-ag.`,
+        expanded: `${activeTabs().length} sous-agent${activeTabs().length === 1 ? "" : "s"}`,
       })
     }
     return items
@@ -476,7 +480,7 @@ export function RunFooterView(props: RunFooterViewProps) {
       mono: props.mono,
       status: {
         text: statusText(),
-        expanded: footerDetails() && busy() && interruptLabel() ? `${interruptLabel()} interrupt` : undefined,
+        expanded: footerDetails() && busy() && interruptLabel() ? `${interruptLabel()} interrompre` : undefined,
       },
       escape: shell() && !takeover() ? { key: "esc", label: "normal" } : undefined,
       work: contextHintCandidates(),
@@ -543,8 +547,8 @@ export function RunFooterView(props: RunFooterViewProps) {
     commands: [
       {
         id: "app.clear",
-        title: "Clear screen",
-        group: "System",
+        title: "Effacer l’écran",
+        group: "Système",
         run: clearScreen,
       },
     ],
@@ -555,14 +559,14 @@ export function RunFooterView(props: RunFooterViewProps) {
     commands: [
       {
         id: "command.palette.show",
-        title: "Open command palette",
+        title: "Ouvrir la palette de commandes",
         group: "Prompt",
         run: openCommand,
       },
       {
         id: "variant.cycle",
-        title: "Cycle model variant",
-        group: "Model",
+        title: "Changer de variante",
+        group: "Modèle",
         run: props.onCycle,
       },
     ],
@@ -573,7 +577,7 @@ export function RunFooterView(props: RunFooterViewProps) {
     commands: [
       {
         id: "session.child.first",
-        title: "View subagents",
+        title: "Voir les sous-agents",
         group: "Session",
         run: openSubagentMenu,
       },
@@ -585,7 +589,7 @@ export function RunFooterView(props: RunFooterViewProps) {
     commands: [
       {
         id: "session.queued_prompts",
-        title: "View pending prompts",
+        title: "Voir les invites en file",
         group: "Prompt",
         run: openQueuedMenu,
       },
@@ -602,7 +606,7 @@ export function RunFooterView(props: RunFooterViewProps) {
     commands: [
       {
         id: "composer.subagent.interrupt",
-        title: "Interrupt subagent",
+        title: "Interrompre le sous-agent",
         group: "Session",
         run: () => {
           const current = selectedTab()
@@ -781,10 +785,10 @@ export function RunFooterView(props: RunFooterViewProps) {
                             onUndo={async (item) => {
                               const current = composer.current()
                               if (current.mode === "shell" && current.text) {
-                                props.onStatus("leave shell mode before undoing a queued prompt")
+                                props.onStatus("quittez le mode shell avant d’annuler une invite en file")
                                 return
                               }
-                              if (!(await queuedPromptAction("cancel", item.messageID, "undo"))) return
+                              if (!(await queuedPromptAction("cancel", item.messageID, "annuler"))) return
                               closePanel()
                               composer.replacePrompt(
                                 promptAppend(composer.current(), item.prompt, renderer.widthMethod),

@@ -14,8 +14,8 @@ export function DiffFileMenu(props: {
   const dimensions = useTerminalDimensions()
   const theme = props.context.theme
   const [hovered, setHovered] = createSignal(false)
-  const label = () => (props.reviewed ? "Mark incomplete" : "Mark complete")
-  const width = () => Math.min(19, dimensions().width)
+  const label = () => (props.reviewed ? "Marquer non lu" : "Marquer lu")
+  const width = () => Math.min(20, dimensions().width)
   const run = () => {
     props.onClose()
     props.onToggle()
@@ -24,7 +24,7 @@ export function DiffFileMenu(props: {
   props.context.keymap.layer(() => ({
     mode: "menu",
     commands: [
-      { bind: "escape,ctrl+c", title: "Close file menu", group: "Diff", run: props.onClose },
+      { bind: "escape,ctrl+c", title: "Fermer le menu fichier", group: "Diff", run: props.onClose },
       { bind: "return", title: label(), group: "Diff", run },
     ],
   }))

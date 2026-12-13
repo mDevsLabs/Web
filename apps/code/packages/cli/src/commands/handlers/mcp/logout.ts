@@ -17,13 +17,13 @@ export default Runtime.handler(
 
     const integration = yield* resolveIntegration(client, input.name, location)
     if (!integration) {
-      process.stdout.write(`No stored credentials for ${input.name}` + EOL)
+      process.stdout.write(`Aucun identifiant stocké pour ${input.name}` + EOL)
       return
     }
 
     const credentials = integration.connections.filter((connection) => connection.type === "credential")
     if (credentials.length === 0) {
-      process.stdout.write(`No stored credentials for ${input.name}` + EOL)
+      process.stdout.write(`Aucun identifiant stocké pour ${input.name}` + EOL)
       return
     }
 
@@ -32,6 +32,6 @@ export default Runtime.handler(
       (connection) => Effect.promise(() => client.credential.remove({ credentialID: connection.id })),
       { discard: true },
     )
-    process.stdout.write(`Removed OAuth credentials for ${input.name}` + EOL)
+    process.stdout.write(`Identifiants OAuth supprimés pour ${input.name}` + EOL)
   }),
 )

@@ -184,8 +184,7 @@ type Declared<T> = { [K in keyof T as string extends K ? never : number extends 
 
 /** Settings for a provider whose key an `authToken` can replace: one or the other, never both. */
 export type AuthTokenSettings =
-  | { readonly authToken?: never }
-  | { readonly apiKey?: never; readonly authToken?: string }
+  { readonly authToken?: never } | { readonly apiKey?: never; readonly authToken?: string }
 
 export interface Input<A extends Apis, C extends Catalog = Catalog> {
   readonly id: string

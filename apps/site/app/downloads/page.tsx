@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { DownloadIcon as Download, ExternalLinkIcon as ExternalLink, CopyIcon as Copy, CheckIcon as Check, MonitorIcon as Monitor, GlobeIcon as Globe, TerminalIcon as Terminal, CpuIcon as Cpu, UsersIcon as Users } from "@mdevs/icons";
+import { DownloadIcon as Download, ExternalLinkIcon as ExternalLink, CopyIcon as Copy, CheckIcon as Check, MonitorIcon as Monitor, GlobeIcon as Globe, TerminalIcon as Terminal, CpuIcon as Cpu, UsersIcon as Users, Code2Icon as Code2 } from "@mdevs/icons";
 import Image from "next/image";
 import { toast } from "react-hot-toast";
 import { PageSearch } from "@/components/ui/search-bar";
@@ -20,8 +20,14 @@ interface AppDownload {
   platforms?: {
     label: string;
     url: string;
+    subtitle?: string;
   }[];
   terminalCommand?: {
+    label: string;
+    command: string;
+    key: string;
+  };
+  secondaryTerminalCommand?: {
     label: string;
     command: string;
     key: string;
@@ -65,6 +71,32 @@ const OFFICIAL_APPS: AppDownload[] = [
     ],
   },
   {
+    id: "coder",
+    name: "mAI Code",
+    tagline: "L'atelier de code et terminal natif avec installation cURL en 1 ligne.",
+    description:
+      "Atelier de développement natif combinant agent IA autonome, diff multi-fichiers, terminaux PTY intégrés, gestion Git, plugins mAI Web et support MCP.",
+    icon: Code2,
+    iconColor: "text-blue-400",
+    borderHover: "hover:border-blue-500/30",
+    releaseUrl: "https://github.com/mDevsLabs/Web/releases/latest",
+    platforms: [
+      { label: "macOS", subtitle: ".dmg", url: "https://github.com/mDevsLabs/Web/releases/latest" },
+      { label: "Windows", subtitle: ".exe", url: "https://github.com/mDevsLabs/Web/releases/latest" },
+      { label: "Linux", subtitle: ".AppImage / .deb", url: "https://github.com/mDevsLabs/Web/releases/latest" },
+    ],
+    terminalCommand: {
+      label: "CLI `mai` (cURL)",
+      command: "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash",
+      key: "code-curl-cli",
+    },
+    secondaryTerminalCommand: {
+      label: "Bureau + CLI (cURL)",
+      command: "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash -s -- --desktop",
+      key: "code-curl-desktop",
+    },
+  },
+  {
     id: "web",
     name: "mAI Web",
     tagline: "L'assistant IA Web direct, accessible depuis n'importe quel navigateur.",
@@ -87,13 +119,18 @@ const OFFICIAL_APPS: AppDownload[] = [
     name: "mAI CLI",
     tagline: "Discussions et sessions de codage assistées directement dans votre terminal.",
     description:
-      "Outil CLI professionnel ultra-rapide pour développeurs : analyse de code, scripts automatisés et pipelines CI/CD.",
+      "Outil CLI professionnel ultra-rapide pour développeurs : analyse de code, gestion MCP/plugins et pipelines CI/CD.",
     icon: Terminal,
     iconColor: "text-emerald-400",
     borderHover: "hover:border-emerald-500/30",
-    releaseUrl: "https://github.com/mDevsLabs/CLI/releases/latest",
+    releaseUrl: "https://github.com/mDevsLabs/Web/releases/latest",
     terminalCommand: {
-      label: "mAI CLI (npm)",
+      label: "cURL (recommandé)",
+      command: "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash",
+      key: "cli-curl",
+    },
+    secondaryTerminalCommand: {
+      label: "npm global",
       command: "npm install -g @mdevs/mai-cli",
       key: "cli-npm",
     },
@@ -173,12 +210,74 @@ export default function DownloadPage() {
             </p>
           </div>
 
+          <div className="bg-slate-950 text-slate-100 rounded-3xl p-5 md:p-6 border border-slate-800 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-purple-300">
+                <Terminal className="w-4 h-4" />
+                <span>Installation rapide mAI Code en 1 ligne (macOS / Linux / WSL)</span>
+              </div>
+              <p className="text-xs text-slate-400">
+                Télécharge le binaire signé, vérifie son empreinte SHA-256 et prépare{" "}
+                <code className="text-slate-200 font-mono">mai</code> (ajoutez{" "}
+                <code className="text-slate-200 font-mono">--desktop</code> pour l&apos;interface graphique).
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  handleCopy(
+                    "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash",
+                    "banner-curl-cli",
+                    "mAI Code CLI (cURL)"
+                  )
+                }
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-950 hover:bg-purple-100 font-bold text-xs transition-colors cursor-pointer"
+              >
+                {copiedKey === "banner-curl-cli" ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
+                <span>Copier CLI (`mai`)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  handleCopy(
+                    "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash -s -- --desktop",
+                    "banner-curl-desktop",
+                    "mAI Code Bureau + CLI"
+                  )
+                }
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 text-slate-100 hover:bg-slate-700 border border-slate-700 font-bold text-xs transition-colors cursor-pointer"
+              >
+                {copiedKey === "banner-curl-desktop" ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
+                <span>Copier Bureau + CLI</span>
+              </button>
+              <a
+                href="https://mai-officiel.vercel.app/install.sh"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 text-xs font-medium transition-colors"
+              >
+                <span>install.sh</span>
+                <ExternalLink className="w-3 h-3 opacity-70" />
+              </a>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 gap-6">
             {OFFICIAL_APPS.map((app, idx) => {
               const IconComponent = app.icon;
               return (
                 <motion.section
                   key={app.id}
+                  id={app.id}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 * idx }}
@@ -197,41 +296,47 @@ export default function DownloadPage() {
                           {app.description}
                         </p>
 
-                        {/* Commande de terminal si applicable */}
-                        {app.terminalCommand && (
-                          <div className="mt-3 flex flex-col sm:flex-row items-start sm:items-center gap-2 max-w-lg">
-                            <div className="p-2.5 px-3 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs border border-slate-800 shadow-inner flex items-center gap-2 flex-1">
-                              <span className="text-slate-500 text-[10px] uppercase font-bold tracking-wider">
-                                {app.terminalCommand.label}
-                              </span>
-                              <code className="text-slate-100 font-semibold select-all">
-                                {app.terminalCommand.command}
-                              </code>
-                            </div>
-                            <button
-                              onClick={() =>
-                                handleCopy(
-                                  app.terminalCommand!.command,
-                                  app.terminalCommand!.key,
-                                  app.name
-                                )
-                              }
-                              className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all shadow-xs flex items-center gap-1.5 cursor-pointer shrink-0"
+                        {/* Commandes de terminal si applicable */}
+                        {[app.terminalCommand, app.secondaryTerminalCommand]
+                          .filter((cmd): cmd is NonNullable<typeof cmd> => Boolean(cmd))
+                          .map((cmd) => (
+                            <div
+                              key={cmd.key}
+                              className="mt-2.5 flex flex-col sm:flex-row items-start sm:items-center gap-2 max-w-2xl"
                             >
-                              {copiedKey === app.terminalCommand.key ? (
-                                <>
-                                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                                  <span>Copié !</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Copy className="w-3.5 h-3.5" />
-                                  <span>Copier</span>
-                                </>
-                              )}
-                            </button>
-                          </div>
-                        )}
+                              <div className="p-2.5 px-3 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs border border-slate-800 shadow-inner flex items-center gap-2 flex-1 w-full overflow-x-auto">
+                                <span className="text-slate-400 text-[10px] uppercase font-bold tracking-wider shrink-0">
+                                  {cmd.label}
+                                </span>
+                                <code className="text-slate-100 font-semibold select-all whitespace-nowrap">
+                                  {cmd.command}
+                                </code>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleCopy(
+                                    cmd.command,
+                                    cmd.key,
+                                    `${app.name} (${cmd.label})`
+                                  )
+                                }
+                                className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all shadow-xs flex items-center gap-1.5 cursor-pointer shrink-0"
+                              >
+                                {copiedKey === cmd.key ? (
+                                  <>
+                                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                    <span>Copié !</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="w-3.5 h-3.5" />
+                                    <span>Copier</span>
+                                  </>
+                                )}
+                              </button>
+                            </div>
+                          ))}
                       </div>
                     </div>
 
@@ -262,6 +367,11 @@ export default function DownloadPage() {
                                 <Download className="w-3.5 h-3.5 opacity-70" />
                               )}
                               <span>{plat.label}</span>
+                              {plat.subtitle && (
+                                <span className="text-[10px] font-medium opacity-70">
+                                  {plat.subtitle}
+                                </span>
+                              )}
                               <ExternalLink className="w-3 h-3 opacity-50" />
                             </a>
                           );

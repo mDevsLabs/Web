@@ -168,10 +168,7 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
         "shrink-0 relative flex flex-row h-9 bg-v2-background-bg-deep overflow-visible": true,
       }}
       style={{
-        height:
-          platform.platform === "web"
-            ? "calc(28px + max(8px, env(safe-area-inset-top, 0px)))"
-            : undefined,
+        height: platform.platform === "web" ? "calc(28px + max(8px, env(safe-area-inset-top, 0px)))" : undefined,
         "padding-top": "env(safe-area-inset-top, 0px)",
         "padding-bottom": "0px",
         "min-height": minHeight(),
@@ -201,10 +198,7 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
             const tabsStore = tabs.store
 
             createEffect(() => {
-              if (
-                settings.appearance.tabLayout() === "vertical" &&
-                settings.general.sidebarOrganize() === "customize"
-              )
+              if (settings.appearance.tabLayout() === "vertical" && settings.general.sidebarOrganize() === "customize")
                 return
 
               if (tabs.preview()) tabs.keepPreview()
@@ -716,181 +710,177 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
                               <Show
                                 when={!newNavigation()}
                                 fallback={
-                                  <NavigationTabs
-                                      position="top"
-                                      currentTab={currentTab()}
-                                      groups={navigationGroups}
-                                    />
-                                  }
-                                >
-                                  <Show when={prototype() && pins.visibleItems().length > 0}>
-                                    <PinnedArea orientation="horizontal" />
-                                  </Show>
-                                  <TitlebarTabStrip
-                                    leading={prototype() ? pinnedTop() : undefined}
-                                    sections={prototype() ? grouped.horizontal() : undefined}
-                                    hidden={prototype() ? pins.holds : undefined}
-                                    tabContextMenu={prototype() ? pinMenu : undefined}
-                                    tabs={tabs.visible}
-                                    currentTab={currentTab()}
-                                    onNavigate={(tab, el) => {
-                                      tabs.select(tab)
-                                      el?.scrollIntoView({ behavior: "instant" })
-                                    }}
-                                    onClose={(tab) => {
-                                      const index = tabsStore.findIndex((item) => tabKey(item) === tabKey(tab))
-
-                                      if (index !== -1) tabsStoreActions.closeTab(index)
-                                    }}
-                                    onCloseTabs={(items, keep) => tabsStoreActions.closeTabs(items.map(tabKey), keep)}
-                                    onReorder={(keys) => tabsStoreActions.reorder(keys)}
-                                  />
+                                  <NavigationTabs position="top" currentTab={currentTab()} groups={navigationGroups} />
+                                }
+                              >
+                                <Show when={prototype() && pins.visibleItems().length > 0}>
+                                  <PinnedArea orientation="horizontal" />
                                 </Show>
-                                <RecentlyClosedTabsMenu
-                                  onNewTab={openNewTab}
-                                  tooltip={
-                                    <>
-                                      {language.t("command.session.new")}
-                                      <Keybind keys={command.keybindParts("tab.new")} variant="neutral" />
-                                    </>
-                                  }
+                                <TitlebarTabStrip
+                                  leading={prototype() ? pinnedTop() : undefined}
+                                  sections={prototype() ? grouped.horizontal() : undefined}
+                                  hidden={prototype() ? pins.holds : undefined}
+                                  tabContextMenu={prototype() ? pinMenu : undefined}
+                                  tabs={tabs.visible}
+                                  currentTab={currentTab()}
+                                  onNavigate={(tab, el) => {
+                                    tabs.select(tab)
+                                    el?.scrollIntoView({ behavior: "instant" })
+                                  }}
+                                  onClose={(tab) => {
+                                    const index = tabsStore.findIndex((item) => tabKey(item) === tabKey(tab))
+
+                                    if (index !== -1) tabsStoreActions.closeTab(index)
+                                  }}
+                                  onCloseTabs={(items, keep) => tabsStoreActions.closeTabs(items.map(tabKey), keep)}
+                                  onReorder={(keys) => tabsStoreActions.reorder(keys)}
                                 />
-                              </>
-                            }
-                          >
-                            {(vertical) => (
-                              <Show when={vertical().mount} keyed>
-                                {(mount) => (
-                                  <Portal
-                                    mount={mount}
-                                    ref={(element) => (element.className = "flex size-full min-h-0 flex-col")}
-                                  >
-                                    <Show when={!windows()}>
-                                      <div
-                                        data-slot="sidebar-header"
-                                        data-has-action={actionInSidebarHeader() || linux() ? "" : undefined}
-                                        class="flex w-full shrink-0 gap-2"
-                                        classList={{
-                                          "items-start pt-2.5 pb-[3px]": actionInSidebarHeader(),
-                                          "mb-0.5 h-12 items-center": !actionInSidebarHeader(),
-                                        }}
-                                        style={{
-                                          "min-height": macVerticalTabs()
-                                            ? `${macTrafficLightsTopClearance / zoom()}px`
-                                            : undefined,
-                                        }}
-                                        data-tauri-drag-region
-                                      >
-                                        <Show when={macTrafficLights()}>
-                                          {/* The sidebar's start padding already covers part of the traffic lights. */}
-                                          <div
-                                            class="shrink-0"
-                                            style={{
-                                              width: `calc(${macVerticalTrafficLights(zoom()).width / zoom()}px - var(--sidebar-inset-start))`,
-                                            }}
-                                            aria-hidden="true"
-                                          />
-                                        </Show>
-                                        <Show when={linux()}>
-                                          {/* The menu glyph sits 2px further into its slot than the sidebar icons sit into their rows. */}
-                                          <div class="-ms-0.5 shrink-0">
-                                            <WindowsAppMenu command={command} platform={platform} />
-                                          </div>
-                                        </Show>
-                                        <Show
-                                          when={actionInSidebarHeader() && !navigationSessions()}
-                                          fallback={<div class="flex-1" />}
-                                        >
-                                          <div class="min-w-0 flex-1">{firstSidebarAction()}</div>
-                                        </Show>
-                                        <SidebarToggle handoff="out" />
-                                      </div>
-                                    </Show>
-                                    <Show when={!navigationSessions()}>
-                                      <div class="flex w-full shrink-0 flex-col gap-[3px]">
-                                        <Show when={!actionInSidebarHeader()}>{firstSidebarAction()}</Show>
-                                        <Show
-                                          when={settings.appearance.navigationPrototype()}
-                                          fallback={
-                                            <>
-                                              {searchButton(true)}
-                                              {automationsButton(true)}
-                                              <Show when={projectNavigation()} fallback={newSessionButton()}>
-                                                {settingsButton()}
-                                              </Show>
-                                            </>
-                                          }
-                                        >
-                                          {homeButton(true)}
-                                          {automationsButton(true)}
-                                          {settingsButton()}
-                                        </Show>
-                                      </div>
-                                      <Show
-                                        when={isGroupedSidebarList()}
-                                        fallback={<div class="h-4 w-full shrink-0" aria-hidden="true" />}
-                                      >
-                                        <VerticalTabGroupsControls />
-                                      </Show>
-                                    </Show>
-                                    <div class="flex min-h-0 flex-1 flex-col gap-1">
-                                      <Switch fallback={defaultVerticalTabStrip()}>
-                                        <Match when={navigationSessions() && navigationWindow()}>
-                                          {(navigation) => (
-                                            <NavigationSessions
-                                              navigation={navigation()}
-                                              groups={navigationGroups}
-                                              onNewSession={openNewTab}
-                                              actions={
-                                                <>
-                                                  {homeButton(true)}
-                                                  {automationsButton(true)}
-                                                  {settingsButton()}
-                                                </>
-                                              }
-                                            />
-                                          )}
-                                        </Match>
-                                        <Match when={newNavigation()}>
-                                          <NavigationTabs
-                                            position="side"
-                                            currentTab={currentTab()}
-                                            groups={navigationGroups}
-                                          />
-                                        </Match>
-                                        <Match when={prototype() && settings.appearance.navigation() === "list"}>
-                                          <RecentSessions
-                                            organize={{
-                                              viewAll: () => {
-                                                if (layout.route().type !== "home") toggleHome()
-                                              },
-                                            }}
-                                            pinned={listPins}
-                                          />
-                                        </Match>
-                                        <Match when={prototype()}>{pinnedVerticalStrip()}</Match>
-                                        <Match when={settings.appearance.tabLayout() === "inbox"}>
-                                          <SidebarInbox />
-                                        </Match>
-                                        <Match when={settings.general.sidebarOrganize() === "customize"}>
-                                          <SidebarCustomized currentTab={currentTab()} onNewSession={openNewTab}>
-                                            {(grouped) => verticalTabStrip(undefined, undefined, grouped)}
-                                          </SidebarCustomized>
-                                        </Match>
-                                        <Match when={settings.general.sidebarOrganize() === "recent"}>
-                                          <RecentSessions />
-                                        </Match>
-                                      </Switch>
-                                    </div>
-                                    <Show when={titlebarItems.ids().length > 0}>
-                                      <div data-slot="vertical-tabs-footer" class="mt-2 flex w-full shrink-0 flex-col">
-                                        <TitlebarItems items={titlebarItems} vertical />
-                                      </div>
-                                    </Show>
-                                  </Portal>
-                                )}
                               </Show>
-                            )}
+                              <RecentlyClosedTabsMenu
+                                onNewTab={openNewTab}
+                                tooltip={
+                                  <>
+                                    {language.t("command.session.new")}
+                                    <Keybind keys={command.keybindParts("tab.new")} variant="neutral" />
+                                  </>
+                                }
+                              />
+                            </>
+                          }
+                        >
+                          {(vertical) => (
+                            <Show when={vertical().mount} keyed>
+                              {(mount) => (
+                                <Portal
+                                  mount={mount}
+                                  ref={(element) => (element.className = "flex size-full min-h-0 flex-col")}
+                                >
+                                  <Show when={!windows()}>
+                                    <div
+                                      data-slot="sidebar-header"
+                                      data-has-action={actionInSidebarHeader() || linux() ? "" : undefined}
+                                      class="flex w-full shrink-0 gap-2"
+                                      classList={{
+                                        "items-start pt-2.5 pb-[3px]": actionInSidebarHeader(),
+                                        "mb-0.5 h-12 items-center": !actionInSidebarHeader(),
+                                      }}
+                                      style={{
+                                        "min-height": macVerticalTabs()
+                                          ? `${macTrafficLightsTopClearance / zoom()}px`
+                                          : undefined,
+                                      }}
+                                      data-tauri-drag-region
+                                    >
+                                      <Show when={macTrafficLights()}>
+                                        {/* The sidebar's start padding already covers part of the traffic lights. */}
+                                        <div
+                                          class="shrink-0"
+                                          style={{
+                                            width: `calc(${macVerticalTrafficLights(zoom()).width / zoom()}px - var(--sidebar-inset-start))`,
+                                          }}
+                                          aria-hidden="true"
+                                        />
+                                      </Show>
+                                      <Show when={linux()}>
+                                        {/* The menu glyph sits 2px further into its slot than the sidebar icons sit into their rows. */}
+                                        <div class="-ms-0.5 shrink-0">
+                                          <WindowsAppMenu command={command} platform={platform} />
+                                        </div>
+                                      </Show>
+                                      <Show
+                                        when={actionInSidebarHeader() && !navigationSessions()}
+                                        fallback={<div class="flex-1" />}
+                                      >
+                                        <div class="min-w-0 flex-1">{firstSidebarAction()}</div>
+                                      </Show>
+                                      <SidebarToggle handoff="out" />
+                                    </div>
+                                  </Show>
+                                  <Show when={!navigationSessions()}>
+                                    <div class="flex w-full shrink-0 flex-col gap-[3px]">
+                                      <Show when={!actionInSidebarHeader()}>{firstSidebarAction()}</Show>
+                                      <Show
+                                        when={settings.appearance.navigationPrototype()}
+                                        fallback={
+                                          <>
+                                            {searchButton(true)}
+                                            {automationsButton(true)}
+                                            <Show when={projectNavigation()} fallback={newSessionButton()}>
+                                              {settingsButton()}
+                                            </Show>
+                                          </>
+                                        }
+                                      >
+                                        {homeButton(true)}
+                                        {automationsButton(true)}
+                                        {settingsButton()}
+                                      </Show>
+                                    </div>
+                                    <Show
+                                      when={isGroupedSidebarList()}
+                                      fallback={<div class="h-4 w-full shrink-0" aria-hidden="true" />}
+                                    >
+                                      <VerticalTabGroupsControls />
+                                    </Show>
+                                  </Show>
+                                  <div class="flex min-h-0 flex-1 flex-col gap-1">
+                                    <Switch fallback={defaultVerticalTabStrip()}>
+                                      <Match when={navigationSessions() && navigationWindow()}>
+                                        {(navigation) => (
+                                          <NavigationSessions
+                                            navigation={navigation()}
+                                            groups={navigationGroups}
+                                            onNewSession={openNewTab}
+                                            actions={
+                                              <>
+                                                {homeButton(true)}
+                                                {automationsButton(true)}
+                                                {settingsButton()}
+                                              </>
+                                            }
+                                          />
+                                        )}
+                                      </Match>
+                                      <Match when={newNavigation()}>
+                                        <NavigationTabs
+                                          position="side"
+                                          currentTab={currentTab()}
+                                          groups={navigationGroups}
+                                        />
+                                      </Match>
+                                      <Match when={prototype() && settings.appearance.navigation() === "list"}>
+                                        <RecentSessions
+                                          organize={{
+                                            viewAll: () => {
+                                              if (layout.route().type !== "home") toggleHome()
+                                            },
+                                          }}
+                                          pinned={listPins}
+                                        />
+                                      </Match>
+                                      <Match when={prototype()}>{pinnedVerticalStrip()}</Match>
+                                      <Match when={settings.appearance.tabLayout() === "inbox"}>
+                                        <SidebarInbox />
+                                      </Match>
+                                      <Match when={settings.general.sidebarOrganize() === "customize"}>
+                                        <SidebarCustomized currentTab={currentTab()} onNewSession={openNewTab}>
+                                          {(grouped) => verticalTabStrip(undefined, undefined, grouped)}
+                                        </SidebarCustomized>
+                                      </Match>
+                                      <Match when={settings.general.sidebarOrganize() === "recent"}>
+                                        <RecentSessions />
+                                      </Match>
+                                    </Switch>
+                                  </div>
+                                  <Show when={titlebarItems.ids().length > 0}>
+                                    <div data-slot="vertical-tabs-footer" class="mt-2 flex w-full shrink-0 flex-col">
+                                      <TitlebarItems items={titlebarItems} vertical />
+                                    </div>
+                                  </Show>
+                                </Portal>
+                              )}
+                            </Show>
+                          )}
                         </Show>
                         <div class="flex-1" />
                         <Show when={!props.verticalTabs}>

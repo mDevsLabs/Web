@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "name": "@mdevs/mai-core",
   "type": "module",
   "license": "MIT",
@@ -10,7 +10,72 @@
     "directory": "apps/code/packages/core"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      "./*": {
+        "types": "./dist/types/*.d.ts",
+        "import": "./dist/*.js"
+      }
+    },
+    "imports": {
+      "#sqlite": {
+        "workerd": "./dist/database/sqlite.workerd.js",
+        "bun": "./dist/database/sqlite.bun.js",
+        "node": "./dist/database/sqlite.node.js",
+        "default": "./dist/database/sqlite.node.js"
+      },
+      "#pty": {
+        "workerd": "./dist/pty/pty.workerd.js",
+        "bun": "./dist/pty/pty.bun.js",
+        "node": "./dist/pty/pty.node.js",
+        "default": "./dist/pty/pty.bun.js"
+      },
+      "#persistent-pty-binary": {
+        "workerd": "./dist/persistent-pty/binary.workerd.js",
+        "bun": "./dist/persistent-pty/binary.bun.js",
+        "node": "./dist/persistent-pty/binary.node.js",
+        "default": "./dist/persistent-pty/binary.bun.js"
+      },
+      "#fff": {
+        "workerd": "./dist/filesystem/fff.workerd.js",
+        "bun": "./dist/filesystem/fff.bun.js",
+        "node": "./dist/filesystem/fff.node.js",
+        "default": "./dist/filesystem/fff.bun.js"
+      },
+      "#photon-wasm": {
+        "workerd": "./dist/image/photon-wasm.workerd.js",
+        "bun": "./dist/image/photon-wasm.bun.js",
+        "node": "./dist/image/photon-wasm.node.js",
+        "default": "./dist/image/photon-wasm.bun.js"
+      },
+      "#client-tls": {
+        "workerd": "./dist/effect/client-tls/client-tls.workerd.js",
+        "bun": "./dist/effect/client-tls/client-tls.bun.js",
+        "node": "./dist/effect/client-tls/client-tls.node.js",
+        "default": "./dist/effect/client-tls/client-tls.bun.js"
+      },
+      "#websocket-constructor": {
+        "workerd": "./dist/effect/websocket-constructor/websocket-constructor.workerd.js",
+        "bun": "./dist/effect/websocket-constructor/websocket-constructor.bun.js",
+        "node": "./dist/effect/websocket-constructor/websocket-constructor.node.js",
+        "default": "./dist/effect/websocket-constructor/websocket-constructor.node.js"
+      },
+      "#config-host": {
+        "bun": "./dist/config/host.bun.js",
+        "default": "./dist/config/host.js"
+      },
+      "#x25519": {
+        "workerd": "./dist/machine/x25519.workerd.js",
+        "default": "./dist/machine/x25519.js"
+      },
+      "#v1-migration": {
+        "types": "./dist/types/database/v1-migration.bun.d.ts",
+        "bun": "./dist/database/v1-migration.bun.js",
+        "node": "./dist/database/v1-migration.noop.js",
+        "workerd": "./dist/database/v1-migration.noop.js",
+        "default": "./dist/database/v1-migration.noop.js"
+      }
+    }
   },
   "files": [
     "dist"
@@ -99,14 +164,14 @@
     "@number0/iroh-win32-arm64-msvc": "1.2.0",
     "@number0/iroh-win32-x64-msvc": "1.2.0",
     "@mdevs/mai-http-recorder": "workspace:*",
-    "@parcel/watcher-darwin-arm64": "2.5.1",
-    "@parcel/watcher-darwin-x64": "2.5.1",
-    "@parcel/watcher-linux-arm64-glibc": "2.5.1",
-    "@parcel/watcher-linux-arm64-musl": "2.5.1",
-    "@parcel/watcher-linux-x64-glibc": "2.5.1",
-    "@parcel/watcher-linux-x64-musl": "2.5.1",
-    "@parcel/watcher-win32-arm64": "2.5.1",
-    "@parcel/watcher-win32-x64": "2.5.1",
+    "@parcel/watcher-darwin-arm64": "2.6.0",
+    "@parcel/watcher-darwin-x64": "2.6.0",
+    "@parcel/watcher-linux-arm64-glibc": "2.6.0",
+    "@parcel/watcher-linux-arm64-musl": "2.6.0",
+    "@parcel/watcher-linux-x64-glibc": "2.6.0",
+    "@parcel/watcher-linux-x64-musl": "2.6.0",
+    "@parcel/watcher-win32-arm64": "2.6.0",
+    "@parcel/watcher-win32-x64": "2.6.0",
     "@tsconfig/bun": "catalog:",
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
@@ -127,7 +192,7 @@
     "@modelcontextprotocol/client": "2.4.0",
     "@modelcontextprotocol/core": "2.4.0",
     "@modelcontextprotocol/server": "2.4.0",
-    "@opencode/pty": "0.6.0",
+    "@opencode/pty": "0.6.1",
     "@mdevs/mai-ai": "workspace:*",
     "@mdevs/mai-auth": "workspace:*",
     "@mdevs/mai-codemode": "workspace:*",
@@ -135,7 +200,7 @@
     "@mdevs/mai-plugin-browser": "workspace:*",
     "@mdevs/mai-schema": "workspace:*",
     "@mdevs/mai-util": "workspace:*",
-    "@parcel/watcher": "2.5.1",
+    "@parcel/watcher": "2.6.0",
     "@silvia-odwyer/photon-node": "0.3.4",
     "@standard-schema/spec": "catalog:",
     "bun-pty": "0.4.11",
@@ -147,11 +212,11 @@
     "htmlparser2": "8.0.2",
     "http-proxy-agent": "7.0.2",
     "https-proxy-agent": "7.0.6",
-    "immer": "11.1.4",
-    "jose": "6.0.11",
+    "immer": "11.2.14",
+    "jose": "6.3.1",
     "jsonc-parser": "3.3.1",
     "mime-types": "3.0.2",
-    "undici": "8.12.3",
+    "undici": "8.14.1",
     "which": "6.0.1",
     "zod": "catalog:"
   },

@@ -81,11 +81,7 @@ describe("Flag.resolve", () => {
     expect(resolve("dev", "-mai_api")).toEqual({ enabled: false, source: "env" })
     expect(resolve("dev", undefined, { mai_api: false })).toEqual({ enabled: false, source: "config" })
     for (const channel of ["beta", "latest", "my-branch", "unknown"])
-      expect([
-        resolve(channel),
-        resolve(channel, "mai_api"),
-        resolve(channel, undefined, { mai_api: true }),
-      ]).toEqual([
+      expect([resolve(channel), resolve(channel, "mai_api"), resolve(channel, undefined, { mai_api: true })]).toEqual([
         { enabled: false, source: "default" },
         { enabled: false, source: "default" },
         { enabled: false, source: "default" },

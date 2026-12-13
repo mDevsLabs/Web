@@ -128,15 +128,20 @@ const ContentScript = Schema.Struct({ matches: Schema.optional(Schema.Array(Sche
  * `clipboardRead` reads what the user copies.
  */
 export function reviewHosts(manifest: Manifest) {
-  const sites = [...new Set([
-    ...(manifest.host_permissions ?? []),
-    ...(manifest.permissions ?? []),
-    ...(manifest.content_scripts ?? []).filter(Schema.is(ContentScript)).flatMap((script) => script.matches ?? []),
-  ].filter(
-    (item): item is string => Schema.is(Schema.String)(item) && (item === "<all_urls>" || item.includes("://")),
-  ))]
+  const sites = [
+    ...new Set(
+      [
+        ...(manifest.host_permissions ?? []),
+        ...(manifest.permissions ?? []),
+        ...(manifest.content_scripts ?? []).filter(Schema.is(ContentScript)).flatMap((script) => script.matches ?? []),
+      ].filter(
+        (item): item is string => Schema.is(Schema.String)(item) && (item === "<all_urls>" || item.includes("://")),
+      ),
+    ),
+  ]
 
-  const breadth = (pattern: string) => pattern === "<all_urls>" || /^[^:]+:\/\/\*\//.test(pattern) ? 0 : pattern.includes("://*.") ? 1 : 2
+  const breadth = (pattern: string) =>
+    pattern === "<all_urls>" || /^[^:]+:\/\/\*\//.test(pattern) ? 0 : pattern.includes("://*.") ? 1 : 2
 
   return sites.sort((a, b) => breadth(a) - breadth(b) || a.localeCompare(b))
 }

@@ -74,10 +74,6 @@ function modKey(key: string) {
   return new KeyboardEvent("keydown", { key, ctrlKey: !mac, metaKey: mac, bubbles: true, cancelable: true })
 }
 
-function key(key: string, init?: KeyboardEventInit) {
-  return new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init })
-}
-
 describe("keybind settings controller", () => {
   test("derives the catalog, effective bindings, and filtered groups", () => {
     const state = setup({ "session.beta": "alt+k" })

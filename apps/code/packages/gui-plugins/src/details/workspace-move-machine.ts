@@ -90,7 +90,11 @@ export type WorkspaceMoveEvent =
   | { readonly type: "menu.opened"; readonly projectID: string }
   /** The server reported that a project's worktrees changed. */
   | { readonly type: "worktree.updated"; readonly projectID: string }
-  | { readonly type: "list.loaded"; readonly attempt: number; readonly items: readonly { readonly directory: string }[] }
+  | {
+      readonly type: "list.loaded"
+      readonly attempt: number
+      readonly items: readonly { readonly directory: string }[]
+    }
   /** The list failed or timed out. */
   | { readonly type: "list.failed"; readonly attempt: number }
   /** `running` is the session's status when the user picked the destination. */
@@ -124,7 +128,12 @@ export type WorkspaceMoveEvent =
 
 export type WorkspaceMoveEffect =
   /** Starts the list's controller and timeout, then lists the project's worktrees. */
-  | { readonly type: "list-worktrees"; readonly attempt: number; readonly projectID: string; readonly timeoutMs: number }
+  | {
+      readonly type: "list-worktrees"
+      readonly attempt: number
+      readonly projectID: string
+      readonly timeoutMs: number
+    }
   /** Ends the list's controller and timeout. */
   | { readonly type: "abort-list"; readonly attempt: number }
   | { readonly type: "refresh-worktrees"; readonly projectID: string }

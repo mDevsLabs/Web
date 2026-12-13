@@ -13,9 +13,13 @@ export function pluginTabs() {
 
       return {
         id,
-        created: (tab: Browser.TabID) => { grants.set(tab, grant) },
+        created: (tab: Browser.TabID) => {
+          grants.set(tab, grant)
+        },
         // An input during load already removed the grant. Settling cannot give it back.
-        settled: () => { grant.ready = true },
+        settled: () => {
+          grant.ready = true
+        },
       }
     },
     resolve(owner: string, id: string) {

@@ -536,8 +536,7 @@ export const layer = (options?: Options) =>
         function* (patch: Patch) {
           const directory = initial.global ?? AbsolutePath.make(globalService.config)
           const candidates = ConfigDiscovery.names.map((name) => path.join(directory, name))
-          const filepath =
-            (yield* Effect.filter(candidates, fs.isFile)).at(-1) ?? path.join(directory, "mai.jsonc")
+          const filepath = (yield* Effect.filter(candidates, fs.isFile)).at(-1) ?? path.join(directory, "mai.jsonc")
           const text = (yield* fs.readFileStringSafe(filepath)) ?? "{}\n"
           const updated = yield* Effect.try({
             try: () => applyPatch(text, patch),
@@ -658,7 +657,8 @@ function applyAgentModelPatch(text: string, id: string, model: string | null) {
           : withoutModel
       return pruneEmptyObjectPath(withoutVariant, [root, id])
     }, text)
-    if (id === "title" && typeof parsed.small_model === "string") return editConfigJson(cleared, ["agents", "title"], {})
+    if (id === "title" && typeof parsed.small_model === "string")
+      return editConfigJson(cleared, ["agents", "title"], {})
     return cleared
   }
 

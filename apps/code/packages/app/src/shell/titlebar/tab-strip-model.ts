@@ -169,9 +169,7 @@ export function createTabStripModel(input: TabStripModelInput) {
 
       if (state.status !== "active") return EMPTY_STRINGS
 
-      const keys = Object.entries(state.entries).flatMap(([key, entry]) =>
-        entry.phase === "unavailable" ? [key] : [],
-      )
+      const keys = Object.entries(state.entries).flatMap(([key, entry]) => (entry.phase === "unavailable" ? [key] : []))
 
       if (keys.length === 0) return EMPTY_STRINGS
 

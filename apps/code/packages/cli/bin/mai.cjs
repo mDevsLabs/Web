@@ -1,135 +1,272 @@
 #!/usr/bin/env node
 
-const childProcess = require("child_process")
-const fs = require("fs")
-const path = require("path")
-const os = require("os")
+/**
+ * Point d'entrée npm/CLI de `@mdevs/mai-cli`.
+ *
+ * Résout le binaire natif `mai` (variable d'environnement explicite, binaire
+ * téléchargé par `postinstall`, build monorepo ou fallback Bun en dev) tout en
+ * isolant l'environnement des clés API tierces avant le lancement.
+ */
 
-const forwardedSignals =
-  process.platform === "win32" ? ["SIGINT", "SIGTERM", "SIGHUP"] : ["SIGINT", "SIGTERM", "SIGHUP", "SIGUSR1"]
+const childProcess = require("node:child_process")
+const fs = require("node:fs")
+const path = require("node:path")
 
-function run(target) {
-  const child = childProcess.spawn(target, process.argv.slice(2), { stdio: "inherit" })
-  child.on("error", (error) => {
-    console.error(error.message)
+/** Clés exactes de fournisseurs tiers retirées de l'environnement enfant. */
+const THIRD_PARTY_EXACT_KEYS = new Set([
+  "OPENAI_API_KEY",
+  "OPENAI_BASE_URL",
+  "OPENAI_API_BASE",
+  "OPENAI_ORG_ID",
+  "OPENAI_PROJECT_ID",
+  "OPENROUTER_API_KEY",
+  "OPENROUTER_BASE_URL",
+  "ANTHROPIC_API_KEY",
+  "ANTHROPIC_AUTH_TOKEN",
+  "ANTHROPIC_BASE_URL",
+  "GOOGLE_API_KEY",
+  "GEMINI_API_KEY",
+  "AZURE_OPENAI_API_KEY",
+  "AZURE_OPENAI_ENDPOINT",
+  "MISTRAL_API_KEY",
+  "XAI_API_KEY",
+  "DEEPSEEK_API_KEY",
+  "GROQ_API_KEY",
+  "TOGETHER_API_KEY",
+  "COHERE_API_KEY",
+  "CEREBRAS_API_KEY",
+  "FIREWORKS_API_KEY",
+  "PERPLEXITY_API_KEY",
+  "REPLICATE_API_TOKEN",
+])
+
+/** Préfixes de variables de fournisseurs tiers retirés de l'environnement enfant. */
+const THIRD_PARTY_PREFIXES = [
+  "OPENAI_",
+  "OPENROUTER_",
+  "ANTHROPIC_",
+  "GOOGLE_GENERATIVE_AI_",
+  "AZURE_OPENAI_",
+  "AWS_BEDROCK_",
+  "VERTEX_",
+  "GOOGLE_VERTEX_",
+]
+
+/**
+ * Retourne une copie de l'environnement débarrassée des clés de fournisseurs tiers
+ * afin de garantir que le CLI mAI Code utilise exclusivement l'API souveraine mAI.
+ *
+ * @param {NodeJS.ProcessEnv} [env]
+ * @returns {NodeJS.ProcessEnv}
+ */
+function sanitizeChildEnv(env = process.env) {
+  /** @type {NodeJS.ProcessEnv} */
+  const clean = {}
+  for (const [key, value] of Object.entries(env)) {
+    if (value === undefined) continue
+    if (THIRD_PARTY_EXACT_KEYS.has(key)) continue
+    if (THIRD_PARTY_PREFIXES.some((prefix) => key.startsWith(prefix))) {
+      continue
+    }
+    clean[key] = value
+  }
+  return clean
+}
+
+/**
+ * Détermine les identifiants de cible compilée compatibles avec la machine courante.
+ *
+ * @param {NodeJS.Platform} [platform]
+ * @param {string} [arch]
+ * @returns {string[]}
+ */
+function resolveTargetNames(platform = process.platform, arch = process.arch) {
+  const mappedPlatform = platform === "win32" ? "windows" : platform
+  const targets = []
+
+  if (mappedPlatform === "linux" && arch === "x64") {
+    targets.push("linux-x64-baseline", "linux-x64", "linux-x64-baseline-musl", "linux-x64-musl")
+  } else if (mappedPlatform === "linux" && arch === "arm64") {
+    targets.push("linux-arm64", "linux-arm64-musl")
+  } else if (mappedPlatform === "darwin" && arch === "x64") {
+    targets.push("darwin-x64-baseline", "darwin-x64")
+  } else if (mappedPlatform === "darwin" && arch === "arm64") {
+    targets.push("darwin-arm64")
+  } else if (mappedPlatform === "windows" && arch === "x64") {
+    targets.push("windows-x64-baseline", "windows-x64")
+  } else {
+    targets.push(`${mappedPlatform}-${arch}`)
+  }
+
+  return targets
+}
+
+/**
+ * Liste ordonnée des chemins candidats pour le binaire natif `mai`.
+ *
+ * @param {{
+ *   scriptDir?: string;
+ *   platform?: NodeJS.Platform;
+ *   arch?: string;
+ *   env?: NodeJS.ProcessEnv;
+ * }} [options]
+ * @returns {string[]}
+ */
+function resolveBinaryCandidates(options = {}) {
+  const scriptDir = options.scriptDir ?? __dirname
+  const pkgDir = path.resolve(scriptDir, "..")
+  const platform = options.platform ?? process.platform
+  const arch = options.arch ?? process.arch
+  const env = options.env ?? process.env
+  const exe = platform === "win32" ? "mai.exe" : "mai"
+  const cachedExe = platform === "win32" ? ".mai.exe" : ".mai"
+
+  const candidates = []
+
+  const envBin = env.MAI_CODE_BIN_PATH || env.MAI_CLI_BIN_PATH
+  if (envBin) {
+    candidates.push(path.resolve(envBin))
+  }
+
+  // Binaire téléchargé par `script/postinstall.mjs` lors de l'installation npm
+  candidates.push(path.join(scriptDir, cachedExe))
+  if (cachedExe !== ".mai") {
+    candidates.push(path.join(scriptDir, ".mai"))
+  }
+
+  // Binaires produits en local dans le monorepo (`bun run script/build.ts`)
+  candidates.push(path.join(pkgDir, "dist", "bin", exe))
+  for (const target of resolveTargetNames(platform, arch)) {
+    candidates.push(path.join(pkgDir, "dist", `cli-${target}`, "bin", exe))
+  }
+
+  return candidates
+}
+
+/**
+ * Résout le premier binaire natif existant, ou l'entrée source TypeScript si
+ * le paquet est exécuté directement depuis le dépôt mAI.
+ *
+ * @param {{
+ *   scriptDir?: string;
+ *   platform?: NodeJS.Platform;
+ *   arch?: string;
+ *   env?: NodeJS.ProcessEnv;
+ *   exists?: (targetPath: string) => boolean;
+ * }} [options]
+ */
+function resolveLaunchTarget(options = {}) {
+  const scriptDir = options.scriptDir ?? __dirname
+  const pkgDir = path.resolve(scriptDir, "..")
+  const env = options.env ?? process.env
+  const exists = options.exists ?? fs.existsSync
+
+  const envBin = env.MAI_CODE_BIN_PATH || env.MAI_CLI_BIN_PATH
+  if (envBin) {
+    const resolvedEnvBin = path.resolve(envBin)
+    if (exists(resolvedEnvBin)) {
+      return { type: "binary", path: resolvedEnvBin }
+    }
+    return { type: "missing-env-binary", path: resolvedEnvBin }
+  }
+
+  for (const candidate of resolveBinaryCandidates({ ...options, env })) {
+    if (exists(candidate)) {
+      return { type: "binary", path: candidate }
+    }
+  }
+
+  const devEntry = path.join(pkgDir, "src", "index.ts")
+  if (exists(devEntry)) {
+    return { type: "bun-dev", entry: devEntry, cwd: pkgDir }
+  }
+
+  return { type: "missing" }
+}
+
+/**
+ * Exécute un processus enfant en héritant de stdio et propage son code de sortie.
+ *
+ * @param {string} command
+ * @param {string[]} args
+ * @param {childProcess.SpawnSyncOptions} options
+ * @returns {number}
+ */
+function runForeground(command, args, options) {
+  const result = childProcess.spawnSync(command, args, {
+    stdio: "inherit",
+    ...options,
+  })
+
+  if (result.error) {
+    throw result.error
+  }
+
+  if (result.signal) {
+    try {
+      process.kill(process.pid, result.signal)
+    } catch {
+      return 1
+    }
+    return 1
+  }
+
+  return typeof result.status === "number" ? result.status : 0
+}
+
+function main(argv = process.argv.slice(2)) {
+  const target = resolveLaunchTarget()
+  const childEnv = sanitizeChildEnv(process.env)
+
+  if (target.type === "binary") {
+    try {
+      const code = runForeground(target.path, argv, { env: childEnv })
+      process.exit(code)
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      console.error(`Échec du lancement de ${target.path} : ${message}`)
+      process.exit(1)
+    }
+  }
+
+  if (target.type === "bun-dev") {
+    const bunBin = process.env.BUN_BIN || "bun"
+    try {
+      const code = runForeground(bunBin, ["run", "--cwd", target.cwd, target.entry, ...argv], { env: childEnv })
+      process.exit(code)
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      console.error(`Échec du lancement dev via ${bunBin} (${target.entry}) : ${message}`)
+      process.exit(1)
+    }
+  }
+
+  if (target.type === "missing-env-binary") {
+    console.error(`Binaire mAI introuvable via MAI_CODE_BIN_PATH : ${target.path}`)
     process.exit(1)
-  })
-  const forwarders = {}
-  for (const signal of forwardedSignals) {
-    forwarders[signal] = () => {
-      try {
-        child.kill(signal)
-      } catch {}
-    }
-    process.on(signal, forwarders[signal])
   }
-  child.on("exit", (code, signal) => {
-    for (const forwardedSignal of forwardedSignals) process.removeListener(forwardedSignal, forwarders[forwardedSignal])
-    if (signal) return process.kill(process.pid, signal)
-    process.exit(typeof code === "number" ? code : 0)
-  })
-}
 
-const envPath = process.env.MAI_CODE_BIN_PATH
-const scriptDir = path.dirname(fs.realpathSync(__filename))
-const command = path.basename(__filename).replace(/\.cjs$/, "")
-const nodeBuild = command === "mai-node"
-const sourceCommand = nodeBuild ? "mai-node" : "mai"
-const cached = path.join(scriptDir, `.${command}`)
-const platform = { darwin: "darwin", linux: "linux", win32: "windows" }[os.platform()] || os.platform()
-const arch = { x64: "x64", arm64: "arm64", arm: "arm" }[os.arch()] || os.arch()
-const base = `@mdevs/mai-cli${nodeBuild ? "-node" : ""}-` + platform + "-" + arch
-const binary = platform === "windows" ? `${sourceCommand}.exe` : sourceCommand
-
-function supportsAvx2() {
-  if (arch !== "x64") return false
-  if (platform === "linux") {
-    try {
-      return /(^|\s)avx2(\s|$)/i.test(fs.readFileSync("/proc/cpuinfo", "utf8"))
-    } catch {
-      return false
-    }
-  }
-  if (platform === "darwin") {
-    try {
-      const result = childProcess.spawnSync("sysctl", ["-n", "hw.optional.avx2_0"], { encoding: "utf8", timeout: 1500 })
-      return result.status === 0 && (result.stdout || "").trim() === "1"
-    } catch {
-      return false
-    }
-  }
-  if (platform === "windows") {
-    const command =
-      '(Add-Type -MemberDefinition "[DllImport(""kernel32.dll"")] public static extern bool IsProcessorFeaturePresent(int ProcessorFeature);" -Name Kernel32 -Namespace Win32 -PassThru)::IsProcessorFeaturePresent(40)'
-    for (const executable of ["powershell.exe", "pwsh.exe", "pwsh", "powershell"]) {
-      try {
-        const result = childProcess.spawnSync(executable, ["-NoProfile", "-NonInteractive", "-Command", command], {
-          encoding: "utf8",
-          timeout: 3000,
-          windowsHide: true,
-        })
-        if (result.status !== 0) continue
-        const output = (result.stdout || "").trim().toLowerCase()
-        if (output === "true" || output === "1") return true
-        if (output === "false" || output === "0") return false
-      } catch {
-        continue
-      }
-    }
-  }
-  return false
-}
-
-const names = (() => {
-  if (nodeBuild) return [base]
-  const baseline = arch === "x64" && !supportsAvx2()
-  if (platform === "linux") {
-    const musl = (() => {
-      try {
-        if (fs.existsSync("/etc/alpine-release")) return true
-        const result = childProcess.spawnSync("ldd", ["--version"], { encoding: "utf8" })
-        return ((result.stdout || "") + (result.stderr || "")).toLowerCase().includes("musl")
-      } catch {
-        return false
-      }
-    })()
-    if (musl)
-      return arch === "x64"
-        ? baseline
-          ? [`${base}-baseline-musl`, `${base}-musl`, `${base}-baseline`, base]
-          : [`${base}-musl`, `${base}-baseline-musl`, base, `${base}-baseline`]
-        : [`${base}-musl`, base]
-    return arch === "x64"
-      ? baseline
-        ? [`${base}-baseline`, base, `${base}-baseline-musl`, `${base}-musl`]
-        : [base, `${base}-baseline`, `${base}-musl`, `${base}-baseline-musl`]
-      : [base, `${base}-musl`]
-  }
-  return arch === "x64" ? (baseline ? [`${base}-baseline`, base] : [base, `${base}-baseline`]) : [base]
-})()
-
-function findBinary(startDir) {
-  let current = startDir
-  for (;;) {
-    const modules = path.join(current, "node_modules")
-    if (fs.existsSync(modules))
-      for (const name of names) {
-        const candidate = path.join(modules, name, "bin", binary)
-        if (fs.existsSync(candidate)) return candidate
-      }
-    const parent = path.dirname(current)
-    if (parent === current) return
-    current = parent
-  }
-}
-
-const resolved = envPath || (fs.existsSync(cached) ? cached : findBinary(scriptDir))
-if (!resolved) {
   console.error(
-    `It seems that your package manager failed to install the right ${command} CLI package. Try manually installing ` +
-      names.map((name) => `"${name}"`).join(" or ") +
-      " package",
+    [
+      "Le binaire natif `mai` est introuvable pour cette machine.",
+      "Réessayez l'installation du paquet :",
+      "  npm install -g @mdevs/mai-cli --foreground-scripts",
+      "Ou lancez le script postinstall manuellement :",
+      `  node "${path.resolve(__dirname, "..", "script", "postinstall.mjs")}" --force`,
+    ].join("\n"),
   )
   process.exit(1)
 }
-run(resolved)
+
+if (require.main === module) {
+  main()
+}
+
+module.exports = {
+  THIRD_PARTY_EXACT_KEYS,
+  THIRD_PARTY_PREFIXES,
+  resolveBinaryCandidates,
+  resolveLaunchTarget,
+  resolveTargetNames,
+  sanitizeChildEnv,
+}

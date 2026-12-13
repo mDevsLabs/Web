@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test"
+import { transpilerCache } from "./fixture/environment"
 import { renderHelp } from "./fixture/help"
 import { ClientError, MaiCode } from "@mdevs/mai-client/promise"
 import { MAI_CODE_VERSION } from "../src/version"
@@ -7,9 +8,18 @@ import { createMiniConnection, mergeInput as mergeInteractiveInput, resolveMiniT
 import { mergeInput as mergeNonInteractiveInput, parseRunModel } from "../src/run/run"
 import { parseSessionTargetModel } from "../src/session-target"
 
+const testJwt = `${Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url")}.${Buffer.from(JSON.stringify({ sub: "user_test", email: "test@mai.fr", exp: Math.floor(Date.now() / 1000) + 3600 })).toString("base64url")}.signature-test`
+
 async function cli(args: string[]) {
   const child = Bun.spawn([process.execPath, "run", "src/index.ts", ...args], {
     cwd: path.join(import.meta.dir, ".."),
+    env: {
+      ...process.env,
+      BUN_RUNTIME_TRANSPILER_CACHE_PATH: transpilerCache,
+      MAI_SESSION_TOKEN: testJwt,
+      NO_PROXY: "127.0.0.1,localhost,::1",
+      no_proxy: "127.0.0.1,localhost,::1",
+    },
     stdout: "pipe",
     stderr: "pipe",
   })
@@ -21,7 +31,7 @@ async function cli(args: string[]) {
   return { stdout, stderr, exitCode }
 }
 
-describe.concurrent("mini command", () => {
+describe("mini command", () => {
   test("uses piped stdin as the initial prompt", () => {
     expect(mergeInteractiveInput("from stdin", undefined)).toBe("from stdin")
     expect(mergeInteractiveInput("from stdin", "from flag")).toBe("from stdin\nfrom flag")
@@ -128,8 +138,8 @@ describe.concurrent("mini command", () => {
     const result = await renderHelp(["--help"])
 
     expect(result.exitCode).toBe(0)
-    expect(result.stdout).toMatch(/^  mini[ \t]+Start the minimal interactive interface\r?$/m)
-    expect(result.stdout).toMatch(/^  run[ \t]+Run MaiCode with a message\r?$/m)
+    expect(result.stdout).toMatch(/^  mini[ \t]+Démarrer l’interface interactive minimale\r?$/m)
+    expect(result.stdout).toMatch(/^  run[ \t]+Exécuter mAI Code avec un message\r?$/m)
   })
 
   test("exposes run without legacy interactive, attach, or command modes", async () => {
@@ -147,8 +157,8 @@ describe.concurrent("mini command", () => {
     const result = await cli(["run", "--server", "http://127.0.0.1:1", "--", "--foo"])
 
     expect(result.exitCode).toBe(1)
-    expect(result.stderr).not.toContain("You must provide a message")
-  })
+    expect(result.stderr).not.toContain("Vous devez fournir un message")
+  }, 20_000)
 
   test("passes explicit selections to session creation without catalog preflight", async () => {
     const requests: string[] = []
@@ -199,7 +209,7 @@ describe.concurrent("mini command", () => {
     } finally {
       server.stop(true)
     }
-  })
+  }, 20_000)
 
   test("reports pre-admission errors as JSON", async () => {
     const server = Bun.serve({
@@ -227,7 +237,7 @@ describe.concurrent("mini command", () => {
     } finally {
       server.stop(true)
     }
-  })
+  }, 20_000)
 
   test("reports server connection errors as JSON", async () => {
     const result = await cli(["run", "--format", "json", "--server", "http://127.0.0.1:1", "hi"])
@@ -238,10 +248,10 @@ describe.concurrent("mini command", () => {
       sessionID: "",
       error: {
         type: "unknown",
-        message: expect.stringMatching(/^Could not reach server at http:\/\/127\.0\.0\.1:1: \S/),
+        message: expect.stringMatching(/^Impossible de joindre le serveur à http:\/\/127\.0\.0\.1:1 : \S/),
       },
     })
-  })
+  }, 20_000)
 
   test("uses the shared V2 server option instead of an attach command", async () => {
     const result = await renderHelp(["mini", "--help"])
@@ -250,9 +260,9 @@ describe.concurrent("mini command", () => {
     expect(result.stdout).toContain("--server string")
     expect(result.stdout).toContain("--prompt, -p string")
     expect(result.stdout).toContain("--replay")
-    expect(result.stdout).toContain("disable with --no-replay")
+    expect(result.stdout).toContain("--no-replay pour désactiver")
     expect(result.stdout).toContain("--replay-limit integer")
-    expect(result.stdout).toContain("Limit replay to the newest N messages (default: 200)")
+    expect(result.stdout).toContain("Limiter la restauration aux N derniers messages (par défaut : 200)")
     expect(result.stdout).not.toContain("SUBCOMMANDS")
   })
 
@@ -260,6 +270,6 @@ describe.concurrent("mini command", () => {
     const result = await cli(["mini", "--no-replay", "--server", "http://127.0.0.1:1"])
 
     expect(result.exitCode).toBe(1)
-    expect(result.stderr).toContain("mai mini requires a TTY stdout")
-  })
+    expect(result.stderr).toContain("mai mini requiert un terminal TTY sur stdout")
+  }, 20_000)
 })

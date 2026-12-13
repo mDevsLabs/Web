@@ -1534,10 +1534,9 @@ describe("machine wire", () => {
       const machine = Machine.make(Environment.ID.make("gpu"))
       const first = yield* openLink(machine)
       const linkID = Machine.PeerLink.make("link-drain")
-      const accepting = yield* Effect.forkChild(
-        machine.peer({ type: "peer-accept", link: linkID, key: "peer-key" }),
-        { startImmediately: true },
-      )
+      const accepting = yield* Effect.forkChild(machine.peer({ type: "peer-accept", link: linkID, key: "peer-key" }), {
+        startImmediately: true,
+      })
       const peerReq = first.sent[0]?.type === "peer-accept" ? first.sent[0].req : -1
 
       const second = yield* openLink(machine)

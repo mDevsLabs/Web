@@ -100,7 +100,15 @@ describe("the user and the agent answering", () => {
     expect(selectUserDialog(replay([alert("first")]))?.dialog.message).toBe("first")
     expect(
       selectUserDialog(
-        replay([{ type: "dialog.opened", url: "https://a.example/", dialogType: "beforeunload", message: "", defaultPrompt: "" }]),
+        replay([
+          {
+            type: "dialog.opened",
+            url: "https://a.example/",
+            dialogType: "beforeunload",
+            message: "",
+            defaultPrompt: "",
+          },
+        ]),
       ),
     ).toBeNull()
   })

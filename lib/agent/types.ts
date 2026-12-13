@@ -60,11 +60,7 @@ export type AgentStepType =
   | "approval_request";
 
 export type AgentStepStatus =
-  | "pending"
-  | "running"
-  | "completed"
-  | "failed"
-  | "skipped";
+  "pending" | "running" | "completed" | "failed" | "skipped";
 
 export type AgentAutonomy = "careful" | "standard" | "high";
 
@@ -121,11 +117,7 @@ export type ToolCategory =
   | "skills";
 
 export type AgentToolSource =
-  | "internal"
-  | "existing"
-  | "plugin"
-  | "mcp"
-  | "skill";
+  "internal" | "existing" | "plugin" | "mcp" | "skill";
 
 export type AgentToolPermissions = {
   default: ToolPermission;
@@ -158,12 +150,7 @@ export type AgentToolAvailability = {
 };
 
 export type AgentSourceKind =
-  | "web"
-  | "file"
-  | "library"
-  | "project"
-  | "plugin"
-  | "mcp";
+  "web" | "file" | "library" | "project" | "plugin" | "mcp";
 
 export type AgentSource = {
   fileId?: string;

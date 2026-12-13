@@ -30,7 +30,9 @@ export default Runtime.handler(Commands, (input) =>
       if (!isDirectory)
         return yield* new CliError.ShowHelp({
           commandPath: [Commands.name],
-          errors: [new CliError.ValidationError({ message: `No directory or command named "${requestedDirectory}"` })],
+          errors: [
+            new CliError.ValidationError({ message: `Aucun dossier ni commande nommé « ${requestedDirectory} »` }),
+          ],
         })
       process.chdir(requestedDirectory)
     }
@@ -54,13 +56,15 @@ export default Runtime.handler(Commands, (input) =>
         if (reason === "version-mismatch" && preflight.begin(previousVersion)) return
         process.stderr.write(
           reason === "version-mismatch"
-            ? "Restarting background server (version mismatch)...\n"
-            : "Starting background server...\n",
+            ? "Redémarrage du serveur d’arrière-plan (version différente)…\n"
+            : "Démarrage du serveur d’arrière-plan…\n",
         )
       },
     }).pipe(
       Effect.tapError(() =>
-        Effect.promise(() => preflight.fail("mAI Code update could not start the new background service")),
+        Effect.promise(() =>
+          preflight.fail("La mise à jour de mAI Code n’a pas pu démarrer le nouveau service d’arrière-plan"),
+        ),
       ),
     )
     const session = Option.getOrUndefined(input.session)
@@ -69,7 +73,10 @@ export default Runtime.handler(Commands, (input) =>
       session !== undefined &&
       (yield* Effect.tryPromise({
         try: () =>
-          findSession(MaiCode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) }), session),
+          findSession(
+            MaiCode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) }),
+            session,
+          ),
         catch: (cause) => new Error(errorMessage(cause)),
       })) !== undefined
     const updater = yield* Updater.Service

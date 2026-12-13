@@ -29,13 +29,13 @@ synchronisation amont, purge) sont décrites dans
 Le dépôt mAI est une application Next.js (`app/`, `lib/`, `components/`) qui
 porte la plateforme. `apps/code` n'est **pas** un membre de son workspace pnpm :
 
-| Aspect | Racine mAI | `apps/code` |
-| --- | --- | --- |
-| Gestionnaire | pnpm | **Bun 1.4.4** (workspaces `packages/*`) |
-| Orchestration | Next.js | **Turbo** (`turbo.json`) |
-| Lint / format | Biome (`ultracite`) | **aucun** : `biome.jsonc` exclut `apps` |
-| Tests | vitest + playwright | `bun test` + playwright, **par paquet** |
-| Base | PostgreSQL Neon (Drizzle) | **SQLite local** (Drizzle, `packages/core/src/database`) |
+| Aspect        | Racine mAI                | `apps/code`                                              |
+| ------------- | ------------------------- | -------------------------------------------------------- |
+| Gestionnaire  | pnpm                      | **Bun 1.4.4** (workspaces `packages/*`)                  |
+| Orchestration | Next.js                   | **Turbo** (`turbo.json`)                                 |
+| Lint / format | Biome (`ultracite`)       | **aucun** : `biome.jsonc` exclut `apps`                  |
+| Tests         | vitest + playwright       | `bun test` + playwright, **par paquet**                  |
+| Base          | PostgreSQL Neon (Drizzle) | **SQLite local** (Drizzle, `packages/core/src/database`) |
 
 Conséquence pratique : `pnpm check`, `pnpm fix` et `pnpm typecheck` à la racine
 ne vérifient rien ici, et `bun run test` à la racine de `apps/code` échoue
@@ -108,13 +108,13 @@ bun dev serve --port 4096                    # depuis apps/code
 
 Tests, **dans le paquet** :
 
-| Paquet | Commande |
-| --- | --- |
-| `core` | `bun run test` (`script/test.ts`) |
-| `server` | `bun run test` (délègue à `core/script/test.ts`) |
-| `cli`, `tui` | `bun run test` |
-| `app` | `bun run test:unit`, `test:browser`, `test:e2e` (voir la note ci-dessous) |
-| `desktop`, `plugin`, `ui`, `session-ui`, `gui-plugins` | `bun run test` / `bun test <fichier>` |
+| Paquet                                                 | Commande                                                                  |
+| ------------------------------------------------------ | ------------------------------------------------------------------------- |
+| `core`                                                 | `bun run test` (`script/test.ts`)                                         |
+| `server`                                               | `bun run test` (délègue à `core/script/test.ts`)                          |
+| `cli`, `tui`                                           | `bun run test`                                                            |
+| `app`                                                  | `bun run test:unit`, `test:browser`, `test:e2e` (voir la note ci-dessous) |
+| `desktop`, `plugin`, `ui`, `session-ui`, `gui-plugins` | `bun run test` / `bun test <fichier>`                                     |
 
 Livraison :
 
@@ -157,15 +157,15 @@ Les liens ci-dessous ne sont qu'un index par famille.
 
 ## 5. Authentification, modèles et quota
 
-| Élément | Valeur |
-| --- | --- |
-| Base d'API | `https://mai-officiel.vercel.app/api/code` (surcharge : `MAI_CODE_API_BASE`, `MAI_API_BASE`, `MAI_API_URL`) |
-| Surface v1 | `<base>/v1` : `chat/completions`, `responses`, `models` |
-| Jetons | OTP email/TOTP, puis JWT de session dans `MAI_SESSION_TOKEN` ou le fichier de passation |
-| Stockage | Fichier `0600` (données utilisateur) ; jamais dans la configuration suivie |
-| Modèles | `GET /v1/models` une fois connecté (repli local `mai-2`, `mai-2-mini`, `mai-2.5-omni` si réseau indisponible en session) ; aucun modèle hors connexion |
-| Quota | Hebdomadaire, compté **serveur** ; le client lit `GET /usage` |
-| Mise à jour | `/update` (interface), `mai upgrade` / `mai update` (CLI), releases `mDevsLabs/Web` |
+| Élément     | Valeur                                                                                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Base d'API  | `https://mai-officiel.vercel.app/api/code` (surcharge : `MAI_CODE_API_BASE`, `MAI_API_BASE`, `MAI_API_URL`)                                            |
+| Surface v1  | `<base>/v1` : `chat/completions`, `responses`, `models`                                                                                                |
+| Jetons      | OTP email/TOTP, puis JWT de session dans `MAI_SESSION_TOKEN` ou le fichier de passation                                                                |
+| Stockage    | Fichier `0600` (données utilisateur) ; jamais dans la configuration suivie                                                                             |
+| Modèles     | `GET /v1/models` une fois connecté (repli local `mai-2`, `mai-2-mini`, `mai-2.5-omni` si réseau indisponible en session) ; aucun modèle hors connexion |
+| Quota       | Hebdomadaire, compté **serveur** ; le client lit `GET /usage`                                                                                          |
+| Mise à jour | `/update` (interface), `mai upgrade` / `mai update` (CLI), releases `mDevsLabs/Web`                                                                    |
 
 La politique de configuration refuse tout fournisseur autre que `mai`
 (`provider.use : deny *`, `allow mai`) : un greffon qui ajoute un fournisseur
@@ -173,14 +173,14 @@ est filtré, pas exécuté.
 
 ### Variables d'environnement
 
-| Variable | Effet |
-| --- | --- |
-| `MAI_CODE_API_BASE`, `MAI_API_BASE`, `MAI_API_URL` | Base d'API mAI (défaut : `https://mai-officiel.vercel.app/api/code`). |
-| `MAI_SESSION_TOKEN` | Jeton de session fourni par mAI Desktop ou par la CI. |
-| `MAI_SESSION_FILE` | Chemin explicite du fichier de session (stockage CLI). |
-| `MAI_CODE_CHANNEL`, `MAI_CODE_VERSION`, `MAI_CODE_TARGET` | Identité, version et cible native d'un build de bureau. |
-| `MAI_CODE_CLIENT` | Client annoncé au serveur (ex. `desktop`, sidecar WSL). |
-| `MAI_CODE_SERVER_PASSWORD` | Mot de passe du serveur exposé par le sidecar WSL. |
+| Variable                                                  | Effet                                                                 |
+| --------------------------------------------------------- | --------------------------------------------------------------------- |
+| `MAI_CODE_API_BASE`, `MAI_API_BASE`, `MAI_API_URL`        | Base d'API mAI (défaut : `https://mai-officiel.vercel.app/api/code`). |
+| `MAI_SESSION_TOKEN`                                       | Jeton de session fourni par mAI Desktop ou par la CI.                 |
+| `MAI_SESSION_FILE`                                        | Chemin explicite du fichier de session (stockage CLI).                |
+| `MAI_CODE_CHANNEL`, `MAI_CODE_VERSION`, `MAI_CODE_TARGET` | Identité, version et cible native d'un build de bureau.               |
+| `MAI_CODE_CLIENT`                                         | Client annoncé au serveur (ex. `desktop`, sidecar WSL).               |
+| `MAI_CODE_SERVER_PASSWORD`                                | Mot de passe du serveur exposé par le sidecar WSL.                    |
 
 `test:components` est déclaré dans `packages/app` et `packages/session-ui`, mais
 son fichier `playwright.components.config.ts` est absent : la commande échoue.

@@ -282,20 +282,29 @@ const setup: Plugin.Setup<typeof File> = (ctx) => {
     })
   }
 
-  ctx.provide(FileSource, { open(session, address, tab, unprompted) {
-    const files = ctx.screen.current()?.file
-    const path = files?.resolve(address)
+  ctx.provide(FileSource, {
+    open(session, address, tab, unprompted) {
+      const files = ctx.screen.current()?.file
+      const path = files?.resolve(address)
 
-    if (!files || !path || files.absolute(path) || path.split(/[\\/]/).includes("..") || sessions.current()?.key !== session.key)
-      return ctx.toast.show({ variant: "error", title: ctx.t("load.failed") })
+      if (
+        !files ||
+        !path ||
+        files.absolute(path) ||
+        path.split(/[\\/]/).includes("..") ||
+        sessions.current()?.key !== session.key
+      )
+        return ctx.toast.show({ variant: "error", title: ctx.t("load.failed") })
 
-    if (tab === "append" && layout.state(key(files, address), session) !== "visible") setUnseen(`${session.key}\n${fileTabId(files, address)}`, true)
+      if (tab === "append" && layout.state(key(files, address), session) !== "visible")
+        setUnseen(`${session.key}\n${fileTabId(files, address)}`, true)
 
-    // The selection changes what is under the person's pointer without a press of theirs.
-    if (unprompted && tab === "select" && layout.state(key(files, address), session) !== "visible")
-      dispatchArrival({ type: "arrived", key: `${session.key}\n${fileTabId(files, address)}` })
-    openSource(session, address, tab ? { tab, background: true } : undefined)
-  } })
+      // The selection changes what is under the person's pointer without a press of theirs.
+      if (unprompted && tab === "select" && layout.state(key(files, address), session) !== "visible")
+        dispatchArrival({ type: "arrived", key: `${session.key}\n${fileTabId(files, address)}` })
+      openSource(session, address, tab ? { tab, background: true } : undefined)
+    },
+  })
 
   const open = (session: MountedSession, path: string, options?: OpenOptions) => {
     if (!desktop || artifactKind(path) !== "html") return openSource(session, path, options)
@@ -310,11 +319,18 @@ const setup: Plugin.Setup<typeof File> = (ctx) => {
 
     if (pane.status === "active" && pane.value.canOpen(session, path)) return pane.value.openFile(session, path)
 
-    ctx.toast.show({ variant: "error", title: ctx.t("preview.unavailable"), actions: [{
-      label: ctx.t("view.viewSource"), run: () => {
-        if (sessions.current()?.key === session.key) openSource(session, path)
-      },
-    }] })
+    ctx.toast.show({
+      variant: "error",
+      title: ctx.t("preview.unavailable"),
+      actions: [
+        {
+          label: ctx.t("view.viewSource"),
+          run: () => {
+            if (sessions.current()?.key === session.key) openSource(session, path)
+          },
+        },
+      ],
+    })
   }
 
   const applySelection = (session: MountedSession, files: Files, path: string, selection: LineRange | undefined) => {
@@ -464,12 +480,18 @@ const setup: Plugin.Setup<typeof File> = (ctx) => {
 
         return missing() ? ctx.t("tab.notFound", { name }) : name
       },
-      label: (state) => <>
-        <FileVisual path={path()} temporary={state.preview} notFound={missing()} />
-        <Show when={unseen[`${state.session.key}\n${id}`]}>
-          <span role="img" aria-label={ctx.t("tab.activity")} class="ms-1 size-1.5 shrink-0 rounded-full bg-v2-state-fg-info" />
-        </Show>
-      </>,
+      label: (state) => (
+        <>
+          <FileVisual path={path()} temporary={state.preview} notFound={missing()} />
+          <Show when={unseen[`${state.session.key}\n${id}`]}>
+            <span
+              role="img"
+              aria-label={ctx.t("tab.activity")}
+              class="ms-1 size-1.5 shrink-0 rounded-full bg-v2-state-fg-info"
+            />
+          </Show>
+        </>
+      ),
       get missing() {
         return missing()
       },
@@ -512,7 +534,8 @@ const setup: Plugin.Setup<typeof File> = (ctx) => {
     close(input) {
       setUnseen(`${input.session.key}\n${input.tab.id}`, undefined)
 
-      if (selectArrivalGuard(arrival(), `${input.session.key}\n${input.tab.id}`) !== undefined) dispatchArrival({ type: "left" })
+      if (selectArrivalGuard(arrival(), `${input.session.key}\n${input.tab.id}`) !== undefined)
+        dispatchArrival({ type: "left" })
       tabs.get(input.screen)?.delete(input.tab.id)
 
       if (isLauncher(input.tab.id))
@@ -522,8 +545,13 @@ const setup: Plugin.Setup<typeof File> = (ctx) => {
     },
     render: (props) => {
       const panel = usePanel()
-      createKeyed(() => panel.visible() && `${props.session.key}\n${props.tab.id}`, id => setUnseen(id, undefined))
-      const guarded = createMemo(() => selectArrivalGuard(arrival(), `${props.session.key}\n${props.tab.id}`) !== undefined)
+      createKeyed(
+        () => panel.visible() && `${props.session.key}\n${props.tab.id}`,
+        (id) => setUnseen(id, undefined),
+      )
+      const guarded = createMemo(
+        () => selectArrivalGuard(arrival(), `${props.session.key}\n${props.tab.id}`) !== undefined,
+      )
 
       // The guard's delay starts when the person can see the tab, not while its pane is still closed or behind another.
       createKeyed(
@@ -544,7 +572,10 @@ const setup: Plugin.Setup<typeof File> = (ctx) => {
     },
     focus(input) {
       // The person selected another of the file tabs themselves: nothing is held for that.
-      if (arrival().status !== "none" && selectArrivalGuard(arrival(), `${input.session.key}\n${input.tab.id}`) === undefined)
+      if (
+        arrival().status !== "none" &&
+        selectArrivalGuard(arrival(), `${input.session.key}\n${input.tab.id}`) === undefined
+      )
         dispatchArrival({ type: "left" })
 
       if (!isFileTab(input.tab.id)) return

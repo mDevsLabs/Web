@@ -78,6 +78,9 @@ const handleInputErrors = (writable: NodeJS.WritableStream) => {
 
 const toError = (err: unknown): Error => (err instanceof globalThis.Error ? err : new globalThis.Error(String(err)))
 
+// Effect knows more signals than Node does; the extra ones are rejected by Node at runtime.
+const toNodeSignal = (signal: ChildProcess.Signal): NodeJS.Signals => signal as NodeJS.Signals
+
 const toTag = (err: NodeJS.ErrnoException): PlatformError.SystemErrorTag => {
   switch (err.code) {
     case "ENOENT":
@@ -152,6 +155,7 @@ export class KilledBySignal extends Error {
 }
 
 type ExitSignal = Deferred.Deferred<readonly [code: number | null, signal: NodeJS.Signals | null]>
+type NodeStdio = NodeChildProcess.IOType | number | undefined
 type Spawned = readonly [
   process: NodeChildProcess.ChildProcess,
   closed: ExitSignal,
@@ -179,16 +183,14 @@ const makeCrossSpawnSpawner = Effect.gen(function* () {
     return result
   }
 
-  const input = (x: ChildProcess.CommandInput | undefined): NodeChildProcess.IOType | undefined =>
-    Stream.isStream(x) ? "pipe" : x
+  const input = (x: ChildProcess.CommandInput | undefined): NodeStdio => (Stream.isStream(x) ? "pipe" : x)
 
-  const output = (x: ChildProcess.CommandOutput | undefined): NodeChildProcess.IOType | undefined =>
-    Sink.isSink(x) ? "pipe" : x
+  const output = (x: ChildProcess.CommandOutput | undefined): NodeStdio => (Sink.isSink(x) ? "pipe" : x)
 
   const stdin = (opts: ChildProcess.CommandOptions): ChildProcess.StdinConfig => {
     const cfg: ChildProcess.StdinConfig = { stream: "pipe", encoding: "utf-8", endOnDone: true }
     if (Predicate.isUndefined(opts.stdin)) return cfg
-    if (typeof opts.stdin === "string") return { ...cfg, stream: opts.stdin }
+    if (typeof opts.stdin === "string" || typeof opts.stdin === "number") return { ...cfg, stream: opts.stdin }
     if (Stream.isStream(opts.stdin)) return { ...cfg, stream: opts.stdin }
     return {
       stream: opts.stdin.stream,
@@ -200,7 +202,7 @@ const makeCrossSpawnSpawner = Effect.gen(function* () {
   const stdio = (opts: ChildProcess.CommandOptions, key: "stdout" | "stderr"): ChildProcess.StdoutConfig => {
     const cfg = opts[key]
     if (Predicate.isUndefined(cfg)) return { stream: "pipe" }
-    if (typeof cfg === "string") return { stream: cfg }
+    if (typeof cfg === "string" || typeof cfg === "number") return { stream: cfg }
     if (Sink.isSink(cfg)) return { stream: cfg }
     return { stream: cfg.stream }
   }
@@ -221,13 +223,8 @@ const makeCrossSpawnSpawner = Effect.gen(function* () {
     serr: ChildProcess.StderrConfig,
     extra: ReadonlyArray<{ fd: number; config: ChildProcess.AdditionalFdConfig }>,
   ): NodeChildProcess.StdioOptions => {
-    const pipe = (x: NodeChildProcess.IOType | undefined) =>
-      process.platform === "win32" && x === "pipe" ? "overlapped" : x
-    const arr: Array<NodeChildProcess.IOType | undefined> = [
-      pipe(input(sin.stream)),
-      pipe(output(sout.stream)),
-      pipe(output(serr.stream)),
-    ]
+    const pipe = (x: NodeStdio) => (process.platform === "win32" && x === "pipe" ? "overlapped" : x)
+    const arr: Array<NodeStdio> = [pipe(input(sin.stream)), pipe(output(sout.stream)), pipe(output(serr.stream))]
     if (extra.length === 0) return arr as NodeChildProcess.StdioOptions
     const max = extra.reduce((acc, x) => Math.max(acc, x.fd), 2)
     for (let i = 3; i <= max; i++) arr[i] = "ignore"
@@ -294,6 +291,7 @@ const makeCrossSpawnSpawner = Effect.gen(function* () {
     }
 
     for (const x of extra) {
+      if (typeof x.config === "number") continue
       const node = proc.stdio[x.fd]
       switch (x.config.type) {
         case "input":
@@ -523,7 +521,7 @@ const makeCrossSpawnSpawner = Effect.gen(function* () {
         ),
         Effect.asVoid,
       )
-    const attempt = terminate(opts?.killSignal ?? "SIGTERM")
+    const attempt = terminate(toNodeSignal(opts?.killSignal ?? "SIGTERM"))
     if (opts?.forceKillAfter === undefined) return attempt
     return Effect.timeoutOrElse(attempt, {
       duration: opts.forceKillAfter,
@@ -582,7 +580,9 @@ const makeCrossSpawnSpawner = Effect.gen(function* () {
                   if (process.platform === "win32") return
                   if (code === 0 || Predicate.isNull(code)) return
                   if (command.options.forceKillAfter === undefined) {
-                    return yield* Effect.ignore(killGroup(command, proc, command.options.killSignal ?? "SIGTERM"))
+                    return yield* Effect.ignore(
+                      killGroup(command, proc, toNodeSignal(command.options.killSignal ?? "SIGTERM")),
+                    )
                   }
                 }
                 yield* Effect.ignore(
@@ -625,6 +625,11 @@ const makeCrossSpawnSpawner = Effect.gen(function* () {
             isRunning: Effect.gen(function* () {
               return !(yield* Deferred.isDone(closed)) && !(yield* Deferred.isDone(stopOutput))
             }),
+            exitStatus: Effect.map(completion, ([code, signal]) =>
+              Predicate.isNotNull(code)
+                ? { _tag: "Exited" as const, code: ExitCode(code) }
+                : { _tag: "Signaled" as const, signal: signal! },
+            ),
             exitCode: Effect.flatMap(completion, ([code, signal]) => {
               if (Predicate.isNotNull(code)) return Effect.succeed(ExitCode(code))
               // Node reports a signal whenever the exit code is null.
@@ -681,7 +686,12 @@ const makeCrossSpawnSpawner = Effect.gen(function* () {
                 ...next.options,
                 additionalFds: {
                   ...next.options.additionalFds,
-                  [name]: existing?.type === "duplex" ? { ...existing, stream } : { type: "input", stream },
+                  [name]:
+                    typeof existing === "number"
+                      ? existing
+                      : existing?.type === "duplex"
+                        ? { ...existing, stream }
+                        : { type: "input", stream },
                 },
               }),
             )

@@ -75,7 +75,7 @@ try {
 
     await Bun.write(join(directory, "package.json"), JSON.stringify(pkg, null, 2) + "\n")
     try {
-      await $`bun pm pack --filename ${archive} --ignore-scripts --quiet`.cwd(directory)
+      await $`pnpm pack --out ${archive} --silent`.cwd(directory)
     } finally {
       await Bun.write(join(directory, "package.json"), original)
     }

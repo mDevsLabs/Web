@@ -14,6 +14,7 @@ import { useDialog } from "@mdevs/mai-ui/context/dialog"
 import { DialogConnectProvider } from "@/providers/connect/dialog"
 import { decode64 } from "@/runtime/persistence/base64"
 import { ProviderModelSections } from "@/providers/models/provider-group"
+import { modelSearchFields, rankModelSearch } from "./search"
 import { createModelPaint, modelPaintKey } from "./paint"
 import "@/settings/settings.css"
 import "@/shell/search-list.css"
@@ -46,10 +47,16 @@ export const DialogManageModels: Component = () => {
   }
 
   const list = useFilteredList<ModelItem>({
-    items: () => local.model.list().filter((item) => item.provider.id === "mai"),
+    items: (filter) => {
+      const base = local.model
+        .list()
+        .filter((item) => item.provider.id === "mai")
+        .toSorted((a, b) => a.name.localeCompare(b.name))
+
+      return filter.trim() ? rankModelSearch(filter, base, modelSearchFields) : base
+    },
     key: (x) => `${x.provider.id}:${x.id}`,
-    filterKeys: ["provider.name", "name", "id"],
-    sortBy: (a, b) => a.name.localeCompare(b.name),
+    skipFilter: () => true,
     groupBy: (x) => x.provider.id,
     sortGroupsBy: (a, b) => {
       const aRank = popularProviders.indexOf(a.category)

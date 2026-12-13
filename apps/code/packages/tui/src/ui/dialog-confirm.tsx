@@ -17,6 +17,10 @@ export type DialogConfirmProps = {
 }
 
 const keys = ["cancel", "confirm"] as const
+const defaultLabels: Record<(typeof keys)[number], string> = {
+  cancel: "Annuler",
+  confirm: "Confirmer",
+}
 
 export function DialogConfirm(props: DialogConfirmProps) {
   const dialog = useDialog()
@@ -37,12 +41,12 @@ export function DialogConfirm(props: DialogConfirmProps) {
   Keymap.createLayer(() => ({
     mode: "modal",
     commands: [
-      { bind: "return", title: "Confirm dialog selection", group: "Dialog", run: () => choose(store.active) },
-      { bind: "left", title: "Previous dialog option", group: "Dialog", run: toggle },
-      { bind: "right", title: "Next dialog option", group: "Dialog", run: toggle },
-      { bind: "tab", title: "Next dialog option", group: "Dialog", run: toggle },
-      { bind: "shift+tab", title: "Previous dialog option", group: "Dialog", run: toggle },
-      ...(newDesigns() ? [{ bind: "escape", title: "Cancel", group: "Dialog", run: () => choose("cancel") }] : []),
+      { bind: "return", title: "Confirmer le choix", group: "Dialogue", run: () => choose(store.active) },
+      { bind: "left", title: "Option précédente", group: "Dialogue", run: toggle },
+      { bind: "right", title: "Option suivante", group: "Dialogue", run: toggle },
+      { bind: "tab", title: "Option suivante", group: "Dialogue", run: toggle },
+      { bind: "shift+tab", title: "Option précédente", group: "Dialogue", run: toggle },
+      ...(newDesigns() ? [{ bind: "escape", title: "Annuler", group: "Dialogue", run: () => choose("cancel") }] : []),
     ],
   }))
   return (
@@ -50,7 +54,10 @@ export function DialogConfirm(props: DialogConfirmProps) {
       header={<DialogHeader title={props.title} />}
       buttons={
         <DialogButtons
-          buttons={keys.map((key) => ({ label: Locale.titlecase(props.label?.[key] ?? key), run: () => choose(key) }))}
+          buttons={keys.map((key) => ({
+            label: props.label?.[key] ? Locale.titlecase(props.label[key]) : defaultLabels[key],
+            run: () => choose(key),
+          }))}
           active={keys.indexOf(store.active)}
           onActive={(index) => setStore("active", keys[index]!)}
         />

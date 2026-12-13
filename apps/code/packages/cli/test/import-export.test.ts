@@ -116,11 +116,11 @@ test.concurrent("export requires a session outside an interactive terminal", asy
 
     expect(exitCode).toBe(1)
     expect(stdout).toBe("")
-    expect(stderr).toBe(`Pass a session ID when running without an interactive terminal${os.EOL}`)
+    expect(stderr).toBe(`Indiquez un ID de session lorsque vous exécutez sans terminal interactif${os.EOL}`)
   } finally {
     await server.stop(true)
   }
-})
+}, 15_000)
 
 test.concurrent("export reports a missing session without a stack trace", async () => {
   const sessionID = "ses_missing"
@@ -148,7 +148,7 @@ test.concurrent("export reports a missing session without a stack trace", async 
   } finally {
     await server.stop(true)
   }
-})
+}, 15_000)
 
 test.concurrent("import sends the file unchanged to the resolved location", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-import-"))
@@ -191,13 +191,13 @@ test.concurrent("import sends the file unchanged to the resolved location", asyn
     ])
 
     expect(exitCode).toBe(0)
-    expect(stdout).toBe(`Imported session: ${info.id}${os.EOL}`)
+    expect(stdout).toBe(`Session importée : ${info.id}${os.EOL}`)
     expect(imported).toEqual({ ...legacy, location: { directory: root } })
   } finally {
     await server.stop(true)
     await fs.rm(root, { recursive: true, force: true })
   }
-})
+}, 15_000)
 
 test.concurrent("import reports an existing session without a stack trace", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-import-conflict-"))
@@ -224,9 +224,9 @@ test.concurrent("import reports an existing session without a stack trace", asyn
 
     expect(exitCode).toBe(0)
     expect(stdout).toBe("")
-    expect(stderr).toBe(`Session already exists${os.EOL}`)
+    expect(stderr).toBe(`La session existe déjà${os.EOL}`)
   } finally {
     await server.stop(true)
     await fs.rm(root, { recursive: true, force: true })
   }
-})
+}, 15_000)

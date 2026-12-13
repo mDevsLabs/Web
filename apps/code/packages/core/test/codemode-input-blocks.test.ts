@@ -2,7 +2,9 @@ import { describe, expect, test } from "bun:test"
 import { CodeModeInputBlocks } from "@mdevs/mai-core/codemode/input-blocks"
 
 describe("CodeModeInputBlocks.explain", () => {
-  const parsed = CodeModeInputBlocks.parse(["// @input: script <<'EOF'", "cat <<EOF", "EOF", "echo done", "EOF"].join("\n"))
+  const parsed = CodeModeInputBlocks.parse(
+    ["// @input: script <<'EOF'", "cat <<EOF", "EOF", "echo done", "EOF"].join("\n"),
+  )
   if (!parsed.ok) throw new Error("expected the blocks to parse")
   const hint =
     "Line 5 equals the tag of the input block opened at line 1; if the block ended early before line 5, pick a tag the text doesn't contain."
@@ -11,7 +13,8 @@ describe("CodeModeInputBlocks.explain", () => {
     expect(
       CodeModeInputBlocks.explain(parsed, {
         kind: "ParseError",
-        message: "SyntaxError: Unexpected token. Code must be plain JavaScript written as a program body.\n    at <program>:4:6",
+        message:
+          "SyntaxError: Unexpected token. Code must be plain JavaScript written as a program body.\n    at <program>:4:6",
         location: { line: 4, column: 6 },
       }).message,
     ).toBe(
@@ -20,8 +23,8 @@ describe("CodeModeInputBlocks.explain", () => {
   })
 
   test("appends the hint to a message with no stack line", () => {
-    expect(CodeModeInputBlocks.explain(parsed, { kind: "ParseError", message: "SyntaxError: Unexpected token" }).message).toBe(
-      `SyntaxError: Unexpected token. ${hint}`,
-    )
+    expect(
+      CodeModeInputBlocks.explain(parsed, { kind: "ParseError", message: "SyntaxError: Unexpected token" }).message,
+    ).toBe(`SyntaxError: Unexpected token. ${hint}`)
   })
 })

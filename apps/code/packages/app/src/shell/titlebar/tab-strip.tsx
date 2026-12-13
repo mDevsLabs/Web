@@ -334,7 +334,10 @@ function createSessionTabTracker(input: {
     )
       return
 
-    const timer = window.setTimeout(() => syncInactiveSession(server, input.tab.sessionId), 300 + untrack(input.index) * 50)
+    const timer = window.setTimeout(
+      () => syncInactiveSession(server, input.tab.sessionId),
+      300 + untrack(input.index) * 50,
+    )
 
     onCleanup(() => window.clearTimeout(timer))
   })
@@ -1013,10 +1016,7 @@ export function TitlebarTabStrip(props: {
         }}
       >
         {vertical() ? leading()?.content : undefined}
-        <Show
-          when={!customDrag()}
-          fallback={renderList()}
-        >
+        <Show when={!customDrag()} fallback={renderList()}>
           <DragDropProvider
             sensors={[
               PointerSensor.configure({
@@ -1037,7 +1037,10 @@ export function TitlebarTabStrip(props: {
             ]}
             plugins={(defaults) => [
               ...defaults.filter((plugin) => plugin !== Accessibility),
-              AutoScroller.configure({ acceleration: 8, threshold: vertical() ? { x: 0, y: 0.05 } : { x: 0.05, y: 0 } }),
+              AutoScroller.configure({
+                acceleration: 8,
+                threshold: vertical() ? { x: 0, y: 0.05 } : { x: 0.05, y: 0 },
+              }),
               Feedback.configure({ dropAnimation: null }),
             ]}
             onDragStart={(event) => {

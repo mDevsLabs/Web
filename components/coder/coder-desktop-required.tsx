@@ -9,6 +9,7 @@ import {
 } from "@mdevs/icons";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { CoderInstallBar } from "@/components/coder/coder-install-bar";
 import { Button } from "@/components/ui/button";
 import { pagePath } from "@/lib/client/api-endpoints";
 
@@ -49,7 +50,11 @@ function detectOs(): DetectedOs {
   return "win";
 }
 
-export function CoderDesktopRequired() {
+export function CoderDesktopRequired({
+  codeVersion = "0.9.8",
+}: {
+  codeVersion?: string;
+}) {
   const [detectedOs, setDetectedOs] = useState<DetectedOs>("win");
 
   // Détection après montage : le rendu serveur est identique au premier rendu
@@ -72,7 +77,7 @@ export function CoderDesktopRequired() {
 
         <div className="flex flex-col gap-2">
           <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-            mAI Code et mAI CLI requièrent un poste de travail
+            mAI Code et mAI CLI (v{codeVersion}) requièrent un poste de travail
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
             mAI Code (application bureau) et le CLI{" "}
@@ -94,7 +99,7 @@ export function CoderDesktopRequired() {
           </div>
         </div>
 
-        <div className="flex w-full flex-col items-center justify-center gap-2.5 sm:flex-row">
+        <div className="flex w-full flex-col items-center justify-center gap-2.5 sm:flex-row flex-wrap">
           {desktopOs && (
             <Button asChild className="gap-2 font-semibold shadow-md">
               <Link
@@ -113,7 +118,14 @@ export function CoderDesktopRequired() {
               <ExternalLinkIcon className="ml-1.5 size-3.5 opacity-70" />
             </Link>
           </Button>
+          <Button asChild size="default" variant="outline">
+            <Link href={pagePath("/site/downloads")} onClick={undefined}>
+              <span>Page Téléchargements</span>
+            </Link>
+          </Button>
         </div>
+
+        <CoderInstallBar />
 
         <Button asChild size="sm" variant="ghost">
           <Link href={pagePath("/")} onClick={undefined}>

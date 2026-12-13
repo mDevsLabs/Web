@@ -48,10 +48,10 @@ vi.mock("electron", () => {
   const mockElectron = {
     app: {
       isPackaged: false,
-      // Isoler les tests unitaires du binaire réel compilé dans `apps/cli/dist`.
+      // Isoler les tests unitaires du binaire réel compilé dans `apps/code/packages/cli/dist`.
       getAppPath: () => path.join(process.cwd(), "tests/stubs/missing-desktop"),
       getPath: (_name?: string) => process.cwd(),
-      getVersion: () => "0.9.7",
+      getVersion: () => "0.9.8",
     },
     BrowserWindow,
     ipcMain: {

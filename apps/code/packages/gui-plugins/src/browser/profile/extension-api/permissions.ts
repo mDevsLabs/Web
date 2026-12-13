@@ -37,7 +37,10 @@ export function createPermissions(input: { manifest: Manifests }): ApiModule {
       "permissions.getAll": method(none, (context) => {
         const granted = input.manifest(context.extension)
 
-        return { permissions: granted.permissions.filter((item) => !item.includes("://") && item !== "<all_urls>"), origins: granted.hosts }
+        return {
+          permissions: granted.permissions.filter((item) => !item.includes("://") && item !== "<all_urls>"),
+          origins: granted.hosts,
+        }
       }),
       "permissions.contains": method(Schema.Tuple([Permissions]), (context, [request]) =>
         holds(input.manifest(context.extension), request),

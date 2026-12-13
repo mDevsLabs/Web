@@ -19,9 +19,9 @@ export function DialogAgent() {
 
   return (
     <DialogSelect
-      title="Select agent"
+      title="Choisir un agent"
       searchInTitle
-      titlePlaceholder="Search agents"
+      titlePlaceholder="Rechercher un agent"
       current={local.agent.current()?.id}
       options={options()}
       onSelect={(option) => {

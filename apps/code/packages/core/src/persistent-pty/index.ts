@@ -526,8 +526,7 @@ const lookup = (daemon: DaemonTransport, id: number) =>
     ),
     Effect.flatMap((response) => {
       if (!response) return Effect.succeed(undefined)
-      if (response.type !== "process")
-        return Effect.fail(new Error(`unexpected mai-pty response: ${response.type}`))
+      if (response.type !== "process") return Effect.fail(new Error(`unexpected mai-pty response: ${response.type}`))
       return Effect.succeed(response.process)
     }),
   )

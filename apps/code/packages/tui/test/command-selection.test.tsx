@@ -62,12 +62,14 @@ test("custom commands commit the captured agent, model and variant before execut
   })
   try {
     await setup.ready
-    await setup.waitForFrame((frame) => frame.includes("Build · first model"))
+    await setup.waitForFrame((frame) => frame.includes("Agent · first model"))
     setup.mockInput.pressKey("F6")
     await setup.waitForFrame((frame) => frame.includes("Plan ·"))
     setup.mockInput.pressKey("F8")
     await setup.waitForFrame(
-      (frame) => frame.includes("Select model") && setup.renderer.currentFocusedRenderable instanceof InputRenderable,
+      (frame) =>
+        frame.includes("Rechercher un modèle mAI") &&
+        setup.renderer.currentFocusedRenderable instanceof InputRenderable,
     )
     await setup.mockInput.typeText("second")
     await setup.renderOnce()
@@ -75,7 +77,7 @@ test("custom commands commit the captured agent, model and variant before execut
     // DialogSelect focuses its filter on a timer; typing earlier is dropped and Enter picks "Default".
     await setup.waitForFrame(
       (frame) =>
-        frame.includes("Select variant") &&
+        frame.includes("Choisir une variante") &&
         frame.includes("low") &&
         setup.renderer.currentFocusedRenderable instanceof InputRenderable,
     )

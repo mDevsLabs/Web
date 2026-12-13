@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@mdevs/mai-client",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -10,7 +10,45 @@
     "directory": "apps/code/packages/client"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/promise/index.d.ts",
+        "import": "./dist/promise/index.js"
+      },
+      "./promise": {
+        "types": "./dist/promise/index.d.ts",
+        "import": "./dist/promise/index.js"
+      },
+      "./promise/api": {
+        "types": "./dist/promise/api.d.ts",
+        "import": "./dist/promise/api.js"
+      },
+      "./service": {
+        "types": "./dist/promise/service.d.ts",
+        "import": "./dist/promise/service.js"
+      },
+      "./solid": {
+        "types": "./dist/solid/index.d.ts",
+        "import": "./dist/solid/index.js"
+      },
+      "./effect": {
+        "types": "./dist/effect/index.d.ts",
+        "import": "./dist/effect/index.js"
+      },
+      "./effect/api": {
+        "types": "./dist/effect/api.d.ts",
+        "import": "./dist/effect/api.js"
+      },
+      "./effect/service": {
+        "types": "./dist/effect/service.d.ts",
+        "import": "./dist/effect/service.js"
+      },
+      "./mcp": {
+        "types": "./dist/mcp.d.ts",
+        "import": "./dist/mcp.js"
+      }
+    }
   },
   "files": [
     "dist"
@@ -28,7 +66,7 @@
   },
   "scripts": {
     "build": "bun run script/build.ts",
-    "pack": "bun run script/pack.ts",
+    "pack": "bun run ../script/src/pack-cli.ts",
     "generate": "bun run script/generate.ts",
     "check:generated": "bun run generate && git diff --exit-code -- src/promise/generated src/effect/generated src/effect/api",
     "test": "bun test --timeout 5000",

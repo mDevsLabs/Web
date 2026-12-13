@@ -377,6 +377,8 @@ const REQUIRED_COLUMNS = [
   // ces colonnes — donc à toute ouverture d'un Espace.
   // Migration 0092 : suivi du dernier message pour le tri de la sidebar.
   { column: "lastMessageAt", table: "Chat" },
+  // Migration 0123 : activation/désactivation des Skills (mAI Web & mAI Code).
+  { column: "isEnabled", table: "Skill" },
 ];
 
 // `mprojects_api_keys` (migrations 0040 et 0106) est créée hors Drizzle par

@@ -199,8 +199,7 @@ export type Options = RequestOptions | ((modelID: string) => RequestOptions | un
 
 /** Compatibility every model on a language API starts from, fixed or by model ID. */
 export type Compatibility =
-  | LanguageModelCompatibility.Input
-  | ((modelID: string) => LanguageModelCompatibility.Input | undefined)
+  LanguageModelCompatibility.Input | ((modelID: string) => LanguageModelCompatibility.Input | undefined)
 
 /** What `with` sets on a language API. Options, capabilities and compatibility merge over the API's. */
 export interface LanguagePatch extends Connection {

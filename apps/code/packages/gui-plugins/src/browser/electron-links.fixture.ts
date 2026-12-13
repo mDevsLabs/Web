@@ -121,7 +121,10 @@ void electron.app.whenReady().then(async () => {
     if (request.url === "/favicon.ico") return void response.writeHead(404).end()
 
     if (request.url === "/download") {
-      response.writeHead(200, { "content-type": "application/octet-stream", "content-disposition": 'attachment; filename="report.bin"' })
+      response.writeHead(200, {
+        "content-type": "application/octet-stream",
+        "content-disposition": 'attachment; filename="report.bin"',
+      })
       response.write("made-up ")
 
       return void held.add(response)
@@ -135,11 +138,14 @@ void electron.app.whenReady().then(async () => {
         setTimeout(() => response.end("<title>Slow</title><p>slow</p>"), 300)
       }, 300)
 
-    if (request.url === "/to-mail") return void response.writeHead(302, { location: "mailto:someone@example.test" }).end()
+    if (request.url === "/to-mail")
+      return void response.writeHead(302, { location: "mailto:someone@example.test" }).end()
 
     // An address with a password, which the pane opens nowhere.
     if (request.url === "/to-refused")
-      return void response.writeHead(302, { location: `http://someone:secret@${request.headers.host}/target?refused` }).end()
+      return void response
+        .writeHead(302, { location: `http://someone:secret@${request.headers.host}/target?refused` })
+        .end()
 
     if (request.url === "/after-press") {
       response.writeHead(200, { "content-type": "text/html" })
@@ -243,7 +249,14 @@ void electron.app.whenReady().then(async () => {
   // The pane's own machine, which decides what the window's strip is told about each tab from what its page publishes.
   const pane = {
     state: transitionPane(
-      transitionPane(createPaneState(), { type: "registered", binding: "links", window: win.id, storageKey: "links", restore: undefined, saved: { tabs: [], focusedTabID: null } }).state,
+      transitionPane(createPaneState(), {
+        type: "registered",
+        binding: "links",
+        window: win.id,
+        storageKey: "links",
+        restore: undefined,
+        saved: { tabs: [], focusedTabID: null },
+      }).state,
       { type: "binding", binding: "links", event: { type: "server.attached", fileRoots: [] } },
     ).state,
   }
@@ -262,7 +275,9 @@ void electron.app.whenReady().then(async () => {
           tab.title.replace(`127.0.0.1:${port}`, "") || "untitled",
           tab.loading ? "loading" : "loaded",
           tab.url.replace(origin, ""),
-          ...(told.placed?.tabID === tab.id ? [told.placed.after === tabID ? "after the pressed tab" : "after another tab"] : []),
+          ...(told.placed?.tabID === tab.id
+            ? [told.placed.after === tabID ? "after the pressed tab" : "after another tab"]
+            : []),
         ].join(" ")
 
         const reports = listed.get(tab.id)?.reports
@@ -284,7 +299,14 @@ void electron.app.whenReady().then(async () => {
 
   // A page as the pane makes it (`create` in pane.ts). One a link or script opened adopts Chromium's new contents, says
   // its own notices, and can close itself or hand an address back to the tab that opened it.
-  const make = (activity: TabActivity, popup?: { readonly options: Electron.BrowserWindowConstructorOptions; readonly tab: Opened; readonly refused: (url: string) => void }): Page => {
+  const make = (
+    activity: TabActivity,
+    popup?: {
+      readonly options: Electron.BrowserWindowConstructorOptions
+      readonly tab: Opened
+      readonly refused: (url: string) => void
+    },
+  ): Page => {
     const created = createBrowserPage(win, {
       id: Browser.TabID.make(`tab_${String(++made.count).padStart(8, "0")}-1111-1111-1111-111111111111`),
       toolbar: false,
@@ -306,7 +328,8 @@ void electron.app.whenReady().then(async () => {
       publish: () => {
         const tab = popup && tabs.get(popup.tab)?.state()
 
-        if (tab && popup.tab.attempt !== undefined) dispatch({ type: "tab.published", tabID: tab.id, attempt: popup.tab.attempt, tab })
+        if (tab && popup.tab.attempt !== undefined)
+          dispatch({ type: "tab.published", tabID: tab.id, attempt: popup.tab.attempt, tab })
       },
       refused: (notice) => (popup ? popup.tab.notices : notices).push(notice),
       fail: () => undefined,
@@ -317,7 +340,10 @@ void electron.app.whenReady().then(async () => {
         tabs.set(tab, page)
         listed.set(page.state().id, tab)
         // The person's tab stands beside the one it came from; the agent's goes to the end.
-        tab.attempt = list(page.state(), tab.owner === "agent" ? undefined : { tabID: created.state().id, front: !background })
+        tab.attempt = list(
+          page.state(),
+          tab.owner === "agent" ? undefined : { tabID: created.state().id, front: !background },
+        )
 
         return page.contents
       },
@@ -326,7 +352,13 @@ void electron.app.whenReady().then(async () => {
       local: true,
       signal,
       shared: { ref: () => `e${++refs.next}` },
-      menu: { t: (key) => key, extensions: () => [], navigate: async () => undefined, open: async () => undefined, verifier },
+      menu: {
+        t: (key) => key,
+        extensions: () => [],
+        navigate: async () => undefined,
+        open: async () => undefined,
+        verifier,
+      },
       embeds,
       sites,
       system,
@@ -352,7 +384,8 @@ void electron.app.whenReady().then(async () => {
     for (const deadline = Date.now() + 10_000; Date.now() < deadline && !(await done()); ) await turn()
   }
 
-  const count = (name: "presses" | "moves") => page.contents.executeJavaScript(`window.${name} ?? 0`).then(Number, () => 0)
+  const count = (name: "presses" | "moves") =>
+    page.contents.executeJavaScript(`window.${name} ?? 0`).then(Number, () => 0)
 
   const presses = () => count("presses")
 
@@ -365,7 +398,9 @@ void electron.app.whenReady().then(async () => {
 
   // Addresses as paths, whichever of the server's two sites they are on.
   const local = (notice: RefusalNotice) =>
-    "target" in notice ? { ...notice, target: notice.target.replace(origin, "").replace(`http://localhost:${port}`, "") } : notice
+    "target" in notice
+      ? { ...notice, target: notice.target.replace(origin, "").replace(`http://localhost:${port}`, "") }
+      : notice
 
   // What happened since `before`: the new tabs, each once its first navigation has ended in a page, a notice, a
   // download or its own closing; the new notices of the pressed page; and the new downloads, once they have ended.
@@ -380,7 +415,13 @@ void electron.app.whenReady().then(async () => {
 
         if (!page) return tab
         await page.ready.catch(() => undefined)
-        await until(() => tab.closed || tab.notices.length > 0 || started().some((download) => download.updated) || (!!page.contents.getURL() && !page.contents.isLoading()))
+        await until(
+          () =>
+            tab.closed ||
+            tab.notices.length > 0 ||
+            started().some((download) => download.updated) ||
+            (!!page.contents.getURL() && !page.contents.isLoading()),
+        )
 
         return tab
       }),
@@ -400,7 +441,9 @@ void electron.app.whenReady().then(async () => {
         if (!page || tab.closed) return { ...base, closed: true }
         const url = page.state().url.replace(origin, "")
         // A tab with no document has no window to ask.
-        const opener: unknown = page.contents.getURL() ? await page.contents.executeJavaScript("window.opener === null ? 'none' : 'opener'") : undefined
+        const opener: unknown = page.contents.getURL()
+          ? await page.contents.executeJavaScript("window.opener === null ? 'none' : 'opener'")
+          : undefined
         pages.delete(page.contents.id)
         await page.dispose()
 
@@ -413,14 +456,21 @@ void electron.app.whenReady().then(async () => {
       tabs: listed,
       notices: notices.slice(before.notices).map(local),
       owner: activityOwner(activity),
-      downloads: met.length ? met.map((item) => ({ url: item.download.url, state: item.download.state, tab: item.tab })) : undefined,
+      downloads: met.length
+        ? met.map((item) => ({ url: item.download.url, state: item.download.state, tab: item.tab }))
+        : undefined,
     }
   }
 
   const mark = () => ({ opened: opened.length, notices: notices.length, downloads: downloads.length })
 
   // The person's press, as Chromium receives one from the system.
-  const press = async (row: number, button: "left" | "middle", modifiers: ("shift" | "control" | "meta")[] = [], downloading = false) => {
+  const press = async (
+    row: number,
+    button: "left" | "middle",
+    modifiers: ("shift" | "control" | "meta")[] = [],
+    downloading = false,
+  ) => {
     const before = mark()
     const seen = await presses()
     const at = { x: 20, y: row * 50 + 20 }
@@ -430,7 +480,9 @@ void electron.app.whenReady().then(async () => {
     page.contents.sendInputEvent({ type: "mouseUp", ...at, button, clickCount: 1, modifiers })
     // The page saw the click, and what it asked the pane for followed: a tab or a notice, or neither.
     await until(async () => (await presses()) > seen)
-    await until(async () => opened.length > before.opened || notices.length > before.notices || (await presses()) > seen)
+    await until(
+      async () => opened.length > before.opened || notices.length > before.notices || (await presses()) > seen,
+    )
     await turn()
 
     return outcome(before, downloading)
@@ -441,7 +493,8 @@ void electron.app.whenReady().then(async () => {
     const before = mark()
     await page.contents.executeJavaScript("document.querySelector('a').focus()")
 
-    for (const type of ["keyDown", "char", "keyUp"] as const) page.contents.sendInputEvent({ type, keyCode: "Enter", modifiers })
+    for (const type of ["keyDown", "char", "keyUp"] as const)
+      page.contents.sendInputEvent({ type, keyCode: "Enter", modifiers })
     await until(() => opened.length > before.opened || notices.length > before.notices)
 
     return outcome(before)

@@ -254,12 +254,14 @@ function pump(state: ActiveState, prior: readonly InboxBranchEffect[]): InboxBra
     },
     effects: [
       ...prior,
-      ...starting.map((item): InboxBranchEffect => ({
-        type: "load.start",
-        key: item.key,
-        attempt: item.attempt,
-        timeoutMs: BRANCH_LOAD_TIMEOUT_MS,
-      })),
+      ...starting.map(
+        (item): InboxBranchEffect => ({
+          type: "load.start",
+          key: item.key,
+          attempt: item.attempt,
+          timeoutMs: BRANCH_LOAD_TIMEOUT_MS,
+        }),
+      ),
     ],
   }
 }

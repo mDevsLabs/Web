@@ -44,9 +44,7 @@ type AcpProcess = {
 }
 
 export async function createAcpFixture(
-  options: {
-    readonly respond?: (request: unknown) => string | Response | Promise<string | Response>
-  } = {},
+  options: { readonly respond?: (request: unknown) => string | Response | Promise<string | Response> } = {},
 ) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-cli-acp-"))
   const home = path.join(root, "workspace")
@@ -178,10 +176,10 @@ function verifierConfig(llmUrl: string) {
   }
   return {
     update: "disable",
-    model: "test/test-model",
+    model: "mai/test-model",
     providers: {
-      test: {
-        name: "Test",
+      mai: {
+        name: "mAI Test",
         package: "aisdk:@ai-sdk/openai-compatible",
         settings: { apiKey: "test-key", baseURL: llmUrl },
         models: {

@@ -28,6 +28,7 @@ import { getScrollAcceleration } from "../../util/scroll"
 import { useTuiPaths } from "../../context/runtime"
 import { useConfig, useNewDesigns } from "../../config"
 import { useLocation } from "../../context/location"
+import { useLocal } from "../../context/local"
 import { useTheme } from "../../context/theme"
 import { SplitBorder } from "../../ui/border"
 import { useRenderer, useTerminalDimensions } from "@opentui/solid"
@@ -102,6 +103,8 @@ export function Autocomplete(props: {
   const newDesigns = useNewDesigns()
   const paths = useTuiPaths()
   const location = useLocation()
+  const local = useLocal()
+  const isChat = createMemo(() => local.agent.current()?.id === "chat")
   const [store, setStore] = createStore({
     index: 0,
     selected: 0,
@@ -334,6 +337,8 @@ export function Autocomplete(props: {
     async (input, info): Promise<AutocompleteResults> => {
       if (!input.visible || input.visible === "command")
         return { options: [], failed: false, mode: input.visible, query: input.query, resolved: true }
+      if (isChat() && input.visible === "reference")
+        return { options: [], failed: false, mode: input.visible, query: input.query, resolved: true }
       if (referenceMatch())
         return { options: [], failed: false, mode: input.visible, query: input.query, resolved: true }
       const { lineRange, base } = parseFileLineRange(input.query ?? "")
@@ -547,16 +552,18 @@ export function Autocomplete(props: {
       return [...supplemental, ...fileSearch.options.filter((item) => !paths.has(item.absolute))]
     }
 
-    if (store.visible === "reference" && referenceMatchValue) {
+    if (store.visible === "reference" && referenceMatchValue && !isChat()) {
       return referenceAliasesValue.filter((item) => item.display === `@${referenceMatchValue.name}`)
     }
 
     // Files come from fff already fuzzy ranked and filtered
     // it shouldn't be additionally sorted by fuzzysort as it will loose the results
-    const fileOptions: AutocompleteOption[] = store.visible === "reference" ? fileSearch.options : []
+    const fileOptions: AutocompleteOption[] = store.visible === "reference" && !isChat() ? fileSearch.options : []
     const nonFileOptions: AutocompleteOption[] =
       store.visible === "reference"
-        ? [...skillOptions(), ...referenceAliasesValue, ...agentsValue]
+        ? isChat()
+          ? [...skillOptions()]
+          : [...skillOptions(), ...referenceAliasesValue, ...agentsValue]
         : store.index === 0
           ? [...commandsValue]
           : []
@@ -689,48 +696,48 @@ export function Autocomplete(props: {
     commands: [
       {
         id: "prompt.autocomplete.prev",
-        title: "Previous autocomplete item",
-        group: "Autocomplete",
+        title: "Élément de complétion précédent",
+        group: "Autocomplétion",
         run() {
           move(-1)
         },
       },
       {
         id: "prompt.autocomplete.next",
-        title: "Next autocomplete item",
-        group: "Autocomplete",
+        title: "Élément de complétion suivant",
+        group: "Autocomplétion",
         run() {
           move(1)
         },
       },
       {
         id: "prompt.autocomplete.hide",
-        title: "Hide autocomplete",
-        group: "Autocomplete",
+        title: "Masquer l’autocomplétion",
+        group: "Autocomplétion",
         run() {
           hide()
         },
       },
       {
         id: "prompt.clear",
-        title: "Dismiss autocomplete",
-        group: "Autocomplete",
+        title: "Fermer l’autocomplétion",
+        group: "Autocomplétion",
         run() {
           hide(true)
         },
       },
       {
         id: "prompt.autocomplete.select",
-        title: "Select autocomplete item",
-        group: "Autocomplete",
+        title: "Sélectionner l’élément",
+        group: "Autocomplétion",
         run() {
           select()
         },
       },
       {
         id: "prompt.autocomplete.complete",
-        title: "Complete autocomplete item",
-        group: "Autocomplete",
+        title: "Compléter l’élément",
+        group: "Autocomplétion",
         run() {
           const selected = options()[store.selected]
           if (selected?.isDirectory) {
@@ -743,8 +750,8 @@ export function Autocomplete(props: {
       },
       {
         id: "prompt.autocomplete.destructive",
-        title: "Confirm autocomplete action",
-        group: "Autocomplete",
+        title: "Confirmer l’action d’autocomplétion",
+        group: "Autocomplétion",
         bind: "ctrl+d",
         run: triggerDestructive,
       },

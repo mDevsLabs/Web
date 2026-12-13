@@ -5,7 +5,7 @@ import path from "path"
 import { ShellParse } from "../src/shell/parse.js"
 
 describe("portable shell parser compatibility", () => {
-const compatibilityCases: Array<[string, string, Record<string, string>, ShellParse.Result]> = [
+  const compatibilityCases: Array<[string, string, Record<string, string>, ShellParse.Result]> = [
     ["bash", "echo $((1+1))", {}, { commands: [{ resource: "echo $((1+1))", save: "echo *" }], directories: [] }],
     [
       "bash",
@@ -412,7 +412,8 @@ describe("scanner behavior on former tree-sitter gaps", () => {
     {
       name: "retains unresolved PowerShell stack, history, and dot-wildcard directory commands",
       shell: "pwsh",
-      command: "Set-Location -StackName old; Set-Location -; Set-Location +; Set-Location .[.] ; Set-Location -LiteralPath '.[.]'",
+      command:
+        "Set-Location -StackName old; Set-Location -; Set-Location +; Set-Location .[.] ; Set-Location -LiteralPath '.[.]'",
       expected: {
         commands: [
           { resource: "Set-Location -StackName old", save: "Set-Location *" },

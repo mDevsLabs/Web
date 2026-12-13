@@ -31,6 +31,7 @@ import type { McpServerConfig, McpToolDefinition } from "@/lib/mcp/types";
 import { createPluginTools } from "@/lib/plugins/core/server";
 import { customPluginChatTools } from "@/lib/plugins/core/user-plugin-tools";
 
+const PLUGIN_TARGET_PREFIX = "plugin-";
 const SERVER_TARGET_PREFIX = "server-";
 const DEFAULT_PROTOCOL_VERSION = "2025-03-26";
 const EMPTY_OBJECT_SCHEMA = {
@@ -151,11 +152,12 @@ function formatToolCallResult(raw: unknown): {
 }
 
 async function resolvePluginToolsForUser(
-  userId: string
+  userId: string,
+  pluginId?: string
 ): Promise<Record<string, Tool>> {
   const installations = await getPluginInstallationsByUserId({ userId });
   const enabledPluginIds = installations
-    .filter((row) => row.isEnabled)
+    .filter((row) => row.isEnabled && (!pluginId || row.pluginId === pluginId))
     .map((row) => row.pluginId);
 
   const secretResolver = createIntegrationSecretResolver({ userId });
@@ -171,15 +173,33 @@ async function resolvePluginToolsForUser(
         )
       : {};
 
+  // Si on cible un plugin précis déjà trouvé côté catalogue natif ou si un plugin OAuth
+  // personnalisé correspond à pluginId, on isole ses outils au lieu de tout mélanger.
   const customTools = await customPluginChatTools(userId);
+  if (pluginId) {
+    if (Object.keys(builtinTools).length > 0) {
+      return builtinTools;
+    }
+    const customList = await import(
+      "@/lib/plugins/core/user-plugin-store"
+    ).then((mod) => mod.listUserPlugins(userId));
+    const matchingCustom = customList.some(
+      (item) => item.id === pluginId && item.isEnabled && item.kind === "oauth"
+    );
+    return matchingCustom ? (customTools.tools as Record<string, Tool>) : {};
+  }
+
   return {
     ...builtinTools,
     ...(customTools.tools as Record<string, Tool>),
   };
 }
 
-async function listPluginMcpTools(userId: string): Promise<McpListedTool[]> {
-  const tools = await resolvePluginToolsForUser(userId);
+async function listPluginMcpTools(
+  userId: string,
+  pluginId?: string
+): Promise<McpListedTool[]> {
+  const tools = await resolvePluginToolsForUser(userId, pluginId);
   return Object.entries(tools)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([name, item]) => ({
@@ -195,10 +215,11 @@ async function listPluginMcpTools(userId: string): Promise<McpListedTool[]> {
 async function callPluginMcpTool(params: {
   args: Record<string, unknown>;
   name: string;
+  pluginId?: string;
   signal?: AbortSignal;
   userId: string;
 }) {
-  const tools = await resolvePluginToolsForUser(params.userId);
+  const tools = await resolvePluginToolsForUser(params.userId, params.pluginId);
   const selected = tools[params.name];
   if (!selected || typeof selected.execute !== "function") {
     throw new Error(`Outil plugin introuvable ou non activé : ${params.name}`);
@@ -403,12 +424,21 @@ async function executeUserMcpTool(params: {
   };
 }
 
-function parseSingleTarget(
-  target: string
-): { kind: "plugins" } | { kind: "server"; serverId: string } | null {
+type ParsedGatewayTarget =
+  | { kind: "plugins" }
+  | { kind: "plugin"; pluginId: string }
+  | { kind: "server"; serverId: string };
+
+function parseSingleTarget(target: string): ParsedGatewayTarget | null {
   const normalized = target.trim();
   if (normalized === "plugins") {
     return { kind: "plugins" };
+  }
+  if (normalized.startsWith(PLUGIN_TARGET_PREFIX)) {
+    const pluginId = normalized.slice(PLUGIN_TARGET_PREFIX.length).trim();
+    if (/^[a-z0-9][a-z0-9_-]{0,79}$/i.test(pluginId)) {
+      return { kind: "plugin", pluginId };
+    }
   }
   if (normalized.startsWith(SERVER_TARGET_PREFIX)) {
     const serverId = normalized.slice(SERVER_TARGET_PREFIX.length).trim();
@@ -422,7 +452,7 @@ function parseSingleTarget(
 async function handleJsonRpcMessage(params: {
   message: JsonRpcRequest;
   signal?: AbortSignal;
-  target: { kind: "plugins" } | { kind: "server"; serverId: string };
+  target: ParsedGatewayTarget;
   userId: string;
 }): Promise<Response> {
   const { message, target, userId } = params;
@@ -451,7 +481,9 @@ async function handleJsonRpcMessage(params: {
     const serverName =
       target.kind === "plugins"
         ? "mai-plugins"
-        : `mai-mcp-${target.serverId.slice(0, 8)}`;
+        : target.kind === "plugin"
+          ? `mai-plugin-${target.pluginId}`
+          : `mai-mcp-${target.serverId.slice(0, 8)}`;
 
     return jsonRpcResult(
       id,
@@ -466,7 +498,10 @@ async function handleJsonRpcMessage(params: {
         },
       },
       {
-        "mcp-session-id": `stateless-${target.kind}`,
+        "mcp-session-id":
+          target.kind === "plugin"
+            ? `stateless-plugin-${target.pluginId}`
+            : `stateless-${target.kind}`,
       }
     );
   }
@@ -480,7 +515,9 @@ async function handleJsonRpcMessage(params: {
       const tools =
         target.kind === "plugins"
           ? await listPluginMcpTools(userId)
-          : await listUserMcpTools({ serverId: target.serverId, userId });
+          : target.kind === "plugin"
+            ? await listPluginMcpTools(userId, target.pluginId)
+            : await listUserMcpTools({ serverId: target.serverId, userId });
       return jsonRpcResult(id, { tools });
     } catch (error) {
       return jsonRpcError(
@@ -514,12 +551,20 @@ async function handleJsonRpcMessage(params: {
               signal: params.signal,
               userId,
             })
-          : await executeUserMcpTool({
-              args,
-              name: toolName,
-              serverId: target.serverId,
-              userId,
-            });
+          : target.kind === "plugin"
+            ? await callPluginMcpTool({
+                args,
+                name: toolName,
+                pluginId: target.pluginId,
+                signal: params.signal,
+                userId,
+              })
+            : await executeUserMcpTool({
+                args,
+                name: toolName,
+                serverId: target.serverId,
+                userId,
+              });
       return jsonRpcResult(id, result);
     } catch (error) {
       return jsonRpcResult(id, {

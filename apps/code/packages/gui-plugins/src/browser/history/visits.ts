@@ -42,7 +42,10 @@ export function remember(visits: readonly Visit[], visit: Visit, icon?: string):
   const next: Visit = kept ? { ...visit, title, icon: kept } : { ...visit, title }
 
   // Copies, so a store that reconciles the new list in place never sees its own records at moved positions.
-  return [next, ...visits.flatMap((item) => (item.url === visit.url && item.session === visit.session ? [] : [{ ...item }]))].slice(0, MAX_VISITS)
+  return [
+    next,
+    ...visits.flatMap((item) => (item.url === visit.url && item.session === visit.session ? [] : [{ ...item }])),
+  ].slice(0, MAX_VISITS)
 }
 
 /** The visits with a newly loaded icon on the visit of `url`, or undefined when nothing would change. */

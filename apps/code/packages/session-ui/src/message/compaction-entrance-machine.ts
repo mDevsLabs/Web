@@ -25,8 +25,7 @@ export type CompactionEntranceEvent =
   | { readonly type: "disposed" }
 
 export type CompactionEntranceEffect =
-  | { readonly type: "schedule-grace"; readonly delayMs: number }
-  | { readonly type: "cancel-grace" }
+  { readonly type: "schedule-grace"; readonly delayMs: number } | { readonly type: "cancel-grace" }
 
 export type CompactionEntranceTransition = {
   readonly state: CompactionEntranceState

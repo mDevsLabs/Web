@@ -2,12 +2,14 @@ import { expect, test } from "bun:test"
 import { siteListMove, siteTypeAhead } from "./site-keys"
 
 test("moves the active site by one, a page, or to the ends, and stops there", () => {
-  expect(["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"].map((key) => siteListMove(key, 5, 100, 10))).toEqual([
-    6, 4, 15, 0, 0, 99,
-  ])
-  expect([siteListMove("ArrowUp", 0, 3, 10), siteListMove("ArrowDown", 2, 3, 10), siteListMove("PageDown", 1, 3, 10)]).toEqual([
-    0, 2, 2,
-  ])
+  expect(
+    ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"].map((key) => siteListMove(key, 5, 100, 10)),
+  ).toEqual([6, 4, 15, 0, 0, 99])
+  expect([
+    siteListMove("ArrowUp", 0, 3, 10),
+    siteListMove("ArrowDown", 2, 3, 10),
+    siteListMove("PageDown", 1, 3, 10),
+  ]).toEqual([0, 2, 2])
   expect([siteListMove("ArrowDown", 0, 0, 10), siteListMove("a", 0, 3, 10)]).toEqual([undefined, undefined])
 })
 

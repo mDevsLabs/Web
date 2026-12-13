@@ -31,27 +31,69 @@ describe("what a page's permission request gets before anyone is asked", () => {
   })
 
   test("follows the decision for each feature: all allowed allows, any blocked blocks", () => {
-    const decided = (settings: Partial<Record<PermissionKind, "allow" | "block">>) => ({ kept: (kind: PermissionKind) => settings[kind], visit: () => undefined })
+    const decided = (settings: Partial<Record<PermissionKind, "allow" | "block">>) => ({
+      kept: (kind: PermissionKind) => settings[kind],
+      visit: () => undefined,
+    })
 
-    expect(siteAnswer({ ...top, kinds: ["camera", "microphone"] }, decided({ camera: "allow", microphone: "allow" }))).toBe("allow")
+    expect(
+      siteAnswer({ ...top, kinds: ["camera", "microphone"] }, decided({ camera: "allow", microphone: "allow" })),
+    ).toBe("allow")
     expect(siteAnswer({ ...top, kinds: ["camera", "microphone"] }, decided({ camera: "allow" }))).toBe("ask")
-    expect(siteAnswer({ ...top, kinds: ["camera", "microphone"] }, decided({ camera: "allow", microphone: "block" }))).toBe("block")
+    expect(
+      siteAnswer({ ...top, kinds: ["camera", "microphone"] }, decided({ camera: "allow", microphone: "block" })),
+    ).toBe("block")
   })
 
   test("denies an embedded page of another origin even when the top site is allowed", () => {
-
-    expect(siteAnswer({ origin: "https://ads.example", top: "https://meet.example", mainFrame: false, agentDriven: false, kinds: ["camera"] }, allowed)).toBe("block")
-    expect(siteAnswer({ origin: "https://meet.example", top: "https://meet.example", mainFrame: false, agentDriven: false, kinds: ["camera"] }, allowed)).toBe("allow")
-    expect(siteAnswer({ origin: "null", top: "https://meet.example", mainFrame: false, agentDriven: false, kinds: ["camera"] }, allowed)).toBe("block")
+    expect(
+      siteAnswer(
+        {
+          origin: "https://ads.example",
+          top: "https://meet.example",
+          mainFrame: false,
+          agentDriven: false,
+          kinds: ["camera"],
+        },
+        allowed,
+      ),
+    ).toBe("block")
+    expect(
+      siteAnswer(
+        {
+          origin: "https://meet.example",
+          top: "https://meet.example",
+          mainFrame: false,
+          agentDriven: false,
+          kinds: ["camera"],
+        },
+        allowed,
+      ),
+    ).toBe("allow")
+    expect(
+      siteAnswer(
+        { origin: "null", top: "https://meet.example", mainFrame: false, agentDriven: false, kinds: ["camera"] },
+        allowed,
+      ),
+    ).toBe("block")
   })
 
   test("needs a secure context, as Chromium counts one", () => {
-    for (const origin of ["https://a.example", "http://localhost:3000", "http://app.localhost", "http://127.0.0.1:8080", "http://[::1]:5173", "oc-preview://3f1c"])
+    for (const origin of [
+      "https://a.example",
+      "http://localhost:3000",
+      "http://app.localhost",
+      "http://127.0.0.1:8080",
+      "http://[::1]:5173",
+      "oc-preview://3f1c",
+    ])
       expect(trustworthy(origin)).toBe(true)
 
     for (const origin of ["http://a.example", "http://192.168.1.4", "ftp://a.example", "null"]) {
       expect(trustworthy(origin)).toBe(false)
-      expect(siteAnswer({ origin, top: origin, mainFrame: true, agentDriven: false, kinds: ["notifications"] }, allowed)).toBe("block")
+      expect(
+        siteAnswer({ origin, top: origin, mainFrame: true, agentDriven: false, kinds: ["notifications"] }, allowed),
+      ).toBe("block")
     }
   })
 
@@ -82,15 +124,38 @@ describe("what a page's permission request gets before anyone is asked", () => {
     expect(asked("blob:https://bank.example/0b6f")).toBe("https://bank.example")
     expect(asked("data:text/html,x")).toBe("null")
     expect(asked("https://other.example/gone")).toBe("null")
-    expect(requesterOrigin({ mainFrame: true, requestingUrl: "https://bank.example/upload.html", main: { url: page.url, origin: "null" }, frames })).toBe("null")
+    expect(
+      requesterOrigin({
+        mainFrame: true,
+        requestingUrl: "https://bank.example/upload.html",
+        main: { url: page.url, origin: "null" },
+        frames,
+      }),
+    ).toBe("null")
     // Two frames at one address with different origins cannot be told apart.
-    expect(requesterOrigin({ mainFrame: false, requestingUrl: "about:blank", main: page, frames: [...frames, { url: "about:blank", origin: "https://ads.example" }] })).toBe("null")
+    expect(
+      requesterOrigin({
+        mainFrame: false,
+        requestingUrl: "about:blank",
+        main: page,
+        frames: [...frames, { url: "about:blank", origin: "https://ads.example" }],
+      }),
+    ).toBe("null")
   })
 
   test("denies a page whose own origin is opaque, as a CSP sandbox makes it, even when its address names an allowed site", () => {
-
-    expect(siteAnswer({ origin: "null", top: "null", mainFrame: true, agentDriven: false, kinds: ["notifications"] }, allowed)).toBe("block")
-    expect(siteAnswer({ origin: "https://bank.example", top: "null", mainFrame: true, agentDriven: false, kinds: ["notifications"] }, allowed)).toBe("block")
+    expect(
+      siteAnswer(
+        { origin: "null", top: "null", mainFrame: true, agentDriven: false, kinds: ["notifications"] },
+        allowed,
+      ),
+    ).toBe("block")
+    expect(
+      siteAnswer(
+        { origin: "https://bank.example", top: "null", mainFrame: true, agentDriven: false, kinds: ["notifications"] },
+        allowed,
+      ),
+    ).toBe("block")
     expect(clipboardWrite({ origin: "https://bank.example", top: "null", mainFrame: true }, false)).toBe(false)
   })
 
@@ -102,7 +167,12 @@ describe("what a page's permission request gets before anyone is asked", () => {
 })
 
 describe("whose decisions apply to a request", () => {
-  const meet = { origin: "https://meet.example", top: "https://meet.example", mainFrame: true, kinds: ["microphone"] as const }
+  const meet = {
+    origin: "https://meet.example",
+    top: "https://meet.example",
+    mainFrame: true,
+    kinds: ["microphone"] as const,
+  }
   const profile = { kind: "profile" } as const
   const server = { kind: "server", partition: "mai-remote-a" } as const
   const other = { kind: "server", partition: "mai-remote-b" } as const
@@ -128,8 +198,18 @@ describe("whose decisions apply to a request", () => {
 
   test("a block, kept or for the visit, blocks whoever drives the tab", () => {
     for (const agentDriven of [false, true]) {
-      expect(siteAnswer({ ...meet, agentDriven }, store([[profile, meet.origin, "microphone", "block"]])(profile, { microphone: "allow" }))).toBe("block")
-      expect(siteAnswer({ ...meet, agentDriven }, store([[profile, meet.origin, "microphone", "allow"]])(profile, { microphone: "block" }))).toBe("block")
+      expect(
+        siteAnswer(
+          { ...meet, agentDriven },
+          store([[profile, meet.origin, "microphone", "block"]])(profile, { microphone: "allow" }),
+        ),
+      ).toBe("block")
+      expect(
+        siteAnswer(
+          { ...meet, agentDriven },
+          store([[profile, meet.origin, "microphone", "allow"]])(profile, { microphone: "block" }),
+        ),
+      ).toBe("block")
     }
   })
 
@@ -152,8 +232,12 @@ describe("whose decisions apply to a request", () => {
     expect(decisionLife(server, "http://localhost:3000")).toBe("session")
     expect(decisionLife(server, "https://meet.example")).toBe("session")
     expect(decisionLife(profile, "oc-preview://3f1c")).toBe("visit")
-    expect(decisionKey(server, "https://meet.example", "camera")).not.toBe(decisionKey(profile, "https://meet.example", "camera"))
-    expect(decisionKey(server, "https://meet.example", "camera")).not.toBe(decisionKey(other, "https://meet.example", "camera"))
+    expect(decisionKey(server, "https://meet.example", "camera")).not.toBe(
+      decisionKey(profile, "https://meet.example", "camera"),
+    )
+    expect(decisionKey(server, "https://meet.example", "camera")).not.toBe(
+      decisionKey(other, "https://meet.example", "camera"),
+    )
   })
 })
 

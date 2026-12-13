@@ -12,7 +12,6 @@ import {
 } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLocal, type ModelSelection } from "@/providers/models/selection"
-import { isFreeModel } from "@/providers/models/models"
 import { useDialog } from "@mdevs/mai-ui/context/dialog"
 import { popularProviders } from "@/providers/catalog/providers"
 import { Badge } from "@mdevs/mai-ui/badge"
@@ -45,7 +44,7 @@ import {
 import { formatKeybindParts, matchKeybind, parseKeybind } from "@/shell/commands/command"
 import { createEventListener } from "@solid-primitives/event-listener"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
-import { matchesModelSearch } from "./search"
+import { modelSearchFields, rankModelSearch } from "./search"
 import { accountSection, pickerSections, signInAccounts, type PickerSection } from "./picker-sections"
 import { WorkspaceHeader } from "./picker-header"
 import "@/settings/settings.css"
@@ -99,7 +98,7 @@ function createModelSelectorController(input: {
 
       if (!query) return allModels()
 
-      return allModels().filter((item) => matchesModelSearch(query, [item.name, item.id, item.provider.name]))
+      return rankModelSearch(query, allModels(), modelSearchFields)
     },
     groups: (models: ModelItem[]) =>
       [...Map.groupBy(models, (item) => item.provider.id)]
@@ -701,10 +700,6 @@ export function DialogSelectModel(props: { provider?: string; model?: ModelState
           {/* Favorites and Recent mix providers, so their rows name one. */}
           <Show when={row.model.list === "favorite" || row.model.list === "recent"}>
             <span class="min-w-0 shrink-[999] truncate text-v2-text-text-faint">{item().provider.name}</span>
-          </Show>
-          {/* The Free group's header already says so. */}
-          <Show when={isFreeModel(item()) && row.model.list !== "free"}>
-            <Badge class="shrink-0">{language.t("model.tag.free")}</Badge>
           </Show>
           <Show when={item().latest}>
             <Badge class="shrink-0">{language.t("model.tag.latest")}</Badge>

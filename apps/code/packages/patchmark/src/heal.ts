@@ -140,9 +140,7 @@ export function computeTailHeal(input: string): TailHeal {
       const isUnderscore = c === 0x5f
       const isSingleStar = c === 0x2a && run === 1
       const canOpen =
-        !isSpace(next) &&
-        !(isUnderscore && isAlnum(prev)) &&
-        !(isSingleStar && isAlnum(prev) && !wordHadEm)
+        !isSpace(next) && !(isUnderscore && isAlnum(prev)) && !(isSingleStar && isAlnum(prev) && !wordHadEm)
       const canClose = !isSpace(prev) && !(isUnderscore && isAlnum(next))
       if (c === 0x2a && (run >= 2 || canOpen)) wordHadEm = true
       if (c === 0x7e && run > 2) {

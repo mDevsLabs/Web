@@ -53,8 +53,8 @@ export function ShellTab(props: { sessionID: string }) {
       hints: () =>
         selectedEntry()
           ? [
-              { label: "output", shortcut: shortcuts.get("composer.shell.select") ?? "" },
-              { label: "kill", shortcut: shortcuts.get("composer.shell.kill") ?? "" },
+              { label: "sortie", shortcut: shortcuts.get("composer.shell.select") ?? "" },
+              { label: "arrêter", shortcut: shortcuts.get("composer.shell.kill") ?? "" },
             ]
           : [],
     })
@@ -68,7 +68,7 @@ export function ShellTab(props: { sessionID: string }) {
     commands: [
       {
         id: "composer.shell.up",
-        title: "Previous shell",
+        title: "Commande shell précédente",
         group: "Composer",
         run() {
           if (store.selected === 0) {
@@ -80,7 +80,7 @@ export function ShellTab(props: { sessionID: string }) {
       },
       {
         id: "composer.shell.down",
-        title: "Next shell",
+        title: "Commande shell suivante",
         group: "Composer",
         run() {
           const list = entries()
@@ -90,13 +90,13 @@ export function ShellTab(props: { sessionID: string }) {
       },
       {
         id: "composer.shell.select",
-        title: "View shell output",
+        title: "Voir la sortie shell",
         group: "Composer",
         run: open,
       },
       {
         id: "composer.shell.kill",
-        title: "Kill shell command",
+        title: "Arrêter la commande shell",
         group: "Composer",
         run() {
           const entry = selectedEntry()
@@ -113,7 +113,7 @@ export function ShellTab(props: { sessionID: string }) {
   return (
     <Show when={composer.active("shell")}>
       <scrollbox scrollbarOptions={{ visible: false }} maxHeight={5} ref={(r: ScrollBoxRenderable) => (scroll = r)}>
-        <Show when={entries().length > 0} fallback={<text fg={theme.text.muted}> No shell commands</text>}>
+        <Show when={entries().length > 0} fallback={<text fg={theme.text.muted}> Aucune commande shell</text>}>
           <For each={entries()}>
             {(shell, index) => {
               const active = createMemo(() => index() === store.selected)

@@ -33,8 +33,7 @@ export type RemoteImage =
   | { ok: false; error: RemoteImageError };
 
 export type ImageSourceValidation =
-  | { ok: true; url: string }
-  | { ok: false; error: RemoteImageError };
+  { ok: true; url: string } | { ok: false; error: RemoteImageError };
 
 // La classification des adresses (IPv4 sous toutes ses formes, IPv6 mappées,
 // NAT64) et le rejet des plages privées/réservées vivent dans

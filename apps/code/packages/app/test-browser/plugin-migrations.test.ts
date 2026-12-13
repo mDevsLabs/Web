@@ -45,13 +45,9 @@ test.each([
   {
     name: "Preferences releaseNotes → plugin.updater.releaseNotes",
     home: () =>
-      imported(
-        "updater",
-        "releaseNotes",
-        updater.stores.releaseNotes,
-        "mai.global.dat:plugin.updater.releaseNotes",
-        [["settings.v3", { general: { releaseNotes: false } }]],
-      ),
+      imported("updater", "releaseNotes", updater.stores.releaseNotes, "mai.global.dat:plugin.updater.releaseNotes", [
+        ["settings.v3", { general: { releaseNotes: false } }],
+      ]),
     expected: { enabled: false },
   },
   {

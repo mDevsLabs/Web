@@ -89,9 +89,7 @@ export function transitionAutoArchive(state: AutoArchiveRun, event: AutoArchiveE
 }
 
 type ArchiveAnnouncement =
-  | "navigation.announce.archived"
-  | "navigation.announce.restored"
-  | "navigation.announce.hidden"
+  "navigation.announce.archived" | "navigation.announce.restored" | "navigation.announce.hidden"
 
 /**
  * Archive, Restore and Hide until reply for New navigation over the Inbox's paths (`SessionInbox.archive` and

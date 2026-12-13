@@ -126,7 +126,12 @@ const surfaces: Surface[] = [
           >
             <div class="h-full flex-1 overflow-hidden flex flex-row items-center gap-1.5 px-2">
               <div class="-me-0.5 flex shrink-0 items-center gap-0.5">
-                <IconButton variant="ghost-muted" icon={<Icon name="sessions-stack" />} aria-label="Home" class="!w-9" />
+                <IconButton
+                  variant="ghost-muted"
+                  icon={<Icon name="sessions-stack" />}
+                  aria-label="Home"
+                  class="!w-9"
+                />
                 <IconButton
                   variant="ghost-muted"
                   icon={<Icon name="magnifying-glass" />}
@@ -250,35 +255,6 @@ const surfaces: Surface[] = [
   {
     name: "New session",
     cases: [
-      ...(["tip", "dismiss"] as const).map(
-        (part): Case => ({
-          name: `Provider tip ${part === "dismiss" ? "dismiss button" : "link"}: focus only changes the background`,
-          failure: "Inconsistent",
-          target: part === "dismiss" ? '[aria-label="Dismiss"]' : "button:first-child",
-          keys: `On New session, Tab to the provider tip${part === "dismiss" ? ", then Tab to Dismiss" : ""}.`,
-          sizing: "The tip appears when no provider is connected. Both controls have room for an outset ring.",
-          source: "app/src/new-session/view.tsx",
-          fix: "Keep the hover treatment and use the shared rounded keyboard ring. Dismiss still reveals when it takes focus.",
-          render: () => (
-            <div data-component="new-session-tip" class="flex max-w-full items-center gap-1">
-              <button
-                type="button"
-                class="flex h-6 min-w-0 items-center rounded-[4px] ps-1.5 text-13-regular text-v2-text-text-faint hover:bg-v2-overlay-simple-overlay-hover"
-              >
-                <span class="truncate">Connect to 75+ providers to use other models</span>
-                <Icon name="chevron-right" class="shrink-0" />
-              </button>
-              <button
-                type="button"
-                aria-label="Dismiss"
-                class="grid size-6 shrink-0 place-items-center rounded-[4px] text-v2-icon-icon-muted hover:bg-v2-overlay-simple-overlay-hover"
-              >
-                <Icon name="close" />
-              </button>
-            </div>
-          ),
-        }),
-      ),
       {
         name: "Project picker: keyboard focus looks like hover",
         failure: "Inconsistent",
@@ -1476,7 +1452,8 @@ const surfaces: Surface[] = [
         failure: "Lost",
         target: '[aria-label="Close Draft"]',
         keys: "Tab to a tab's close button and press Enter. Focus moves to the next tab, or the previous one after the last.",
-        sizing: "Titlebar and sidebar tab strips. The right panel's Kobalte tabs select themselves on focus, so rescue stays out of them.",
+        sizing:
+          "Titlebar and sidebar tab strips. The right panel's Kobalte tabs select themselves on focus, so rescue stays out of them.",
         source: "ui/src/context/focus-rescue.tsx, app/src/shell/titlebar/tab-strip.tsx",
         fix: "Chromium leaves focus on <body> when the focused element goes, with no event. focus-rescue watches what had focus and, inside a [data-focus-scope], moves it to the next item, or the previous one after the last. The tab strips, the sidebar, the titlebar and the right panel are scopes.",
         render: () => <RemovalTabs />,

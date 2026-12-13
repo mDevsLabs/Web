@@ -112,7 +112,10 @@ export function guardMediaRequests(cdp: Cdp, decide: (ask: MediaAsk) => Promise<
         .then((allowed) =>
           cdp.send(
             "Runtime.evaluate",
-            { expression: `globalThis[${JSON.stringify(answer)}]?.(${ask.id}, ${allowed})`, contextId: event.executionContextId },
+            {
+              expression: `globalThis[${JSON.stringify(answer)}]?.(${ask.id}, ${allowed})`,
+              contextId: event.executionContextId,
+            },
             sessionID,
           ),
         )
@@ -124,7 +127,11 @@ export function guardMediaRequests(cdp: Cdp, decide: (ask: MediaAsk) => Promise<
     attach: (sessionID?: string) =>
       Promise.all([
         cdp.send("Runtime.addBinding", { name: BINDING }, sessionID),
-        cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: mediaGateScript(answer), runImmediately: true }, sessionID),
+        cdp.send(
+          "Page.addScriptToEvaluateOnNewDocument",
+          { source: mediaGateScript(answer), runImmediately: true },
+          sessionID,
+        ),
       ]).then(() => undefined),
     dispose: () => offs.forEach((off) => off()),
   }

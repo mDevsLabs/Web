@@ -178,7 +178,7 @@ test("prints a failed decode caption and continues with text", async () => {
   await expect(out.scrollback.append(image("data:image/png;base64,AQID", "broken.png"))).resolves.toBeUndefined()
   await out.scrollback.append({ kind: "system", source: "system", phase: "final", text: "still running" })
   const output = out.externalOutput.takeText()
-  expect(output).toContain("\u203a broken.png\nNo preview")
+  expect(output).toContain("\u203a broken.png\nAucun aperçu")
   expect(output).toContain("still running")
   expect(out.previews[0]!.image.loadError).not.toBeNull()
   expect(out.previews[0]!.image.isDestroyed).toBe(true)

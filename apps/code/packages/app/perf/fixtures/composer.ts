@@ -154,9 +154,7 @@ export async function seedHistory() {
 
   const transaction = db.transaction(["documents", "blobs"], "readwrite")
   transaction.objectStore("documents").put(JSON.stringify({ entries: normal }), "mai.global.dat:prompt-history")
-  transaction
-    .objectStore("documents")
-    .put(JSON.stringify({ entries: shell }), "mai.global.dat:prompt-history-shell")
+  transaction.objectStore("documents").put(JSON.stringify({ entries: shell }), "mai.global.dat:prompt-history-shell")
   screenshots.forEach((screenshot) => transaction.objectStore("blobs").put(screenshot.blob, screenshot.id))
   await new Promise<void>((resolve, reject) => {
     transaction.oncomplete = () => resolve()

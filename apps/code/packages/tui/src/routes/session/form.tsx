@@ -119,7 +119,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
   })
   const tabs = createMemo(() => (single() ? 1 : fields().length + 1))
   const tabbed = createMemo(() => {
-    const width = fields().reduce((sum, item) => sum + truncate(formLabel(item), 24).length + 3, "Submit".length + 3)
+    const width = fields().reduce((sum, item) => sum + truncate(formLabel(item), 24).length + 3, "Valider".length + 3)
     return width <= dimensions().width - 8
   })
   const completed = (item: FormField) => {
@@ -179,10 +179,10 @@ export function FormPrompt(props: { form: FormWithLocation }) {
       const minimum = typeof current.minimum === "number" ? current.minimum : undefined
       const maximum = typeof current.maximum === "number" ? current.maximum : undefined
       if (minimum !== undefined && maximum !== undefined) return `${minimum}-${maximum}`
-      if (minimum !== undefined) return `at least ${minimum}`
-      if (maximum !== undefined) return `at most ${maximum}`
+      if (minimum !== undefined) return `au moins ${minimum}`
+      if (maximum !== undefined) return `au plus ${maximum}`
     }
-    return "Type your answer"
+    return "Saisir votre réponse"
   })
   const other = createMemo(() => custom() && store.selected === rows().length)
   const input = createMemo(() => store.custom[answerField()?.key ?? ""] ?? "")
@@ -195,19 +195,19 @@ export function FormPrompt(props: { form: FormWithLocation }) {
   })
   const customChecked = createMemo(() => customPicked() || (multi() && other() && store.editing))
   const actionLabel = createMemo(() => {
-    if (confirm()) return "submit"
+    if (confirm()) return "valider"
     const external = externalField()
     if (external) {
-      if (store.answers[external.key] === true) return "continue"
-      return store.externalReady[external.key] ? "I finished" : "open link"
+      if (store.answers[external.key] === true) return "continuer"
+      return store.externalReady[external.key] ? "j’ai terminé" : "ouvrir le lien"
     }
     if (multi()) {
-      if (other() && store.editing) return "done"
-      if (other() && !input()) return "edit"
-      return "toggle"
+      if (other() && store.editing) return "terminé"
+      if (other() && !input()) return "modifier"
+      return "basculer"
     }
-    if (single()) return "submit"
-    return "confirm"
+    if (single()) return "valider"
+    return "confirmer"
   })
 
   onCleanup(() => {
@@ -492,7 +492,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
       .write(current.url)
       .then(() => {
         setStore("externalReady", { ...store.externalReady, [current.key]: true })
-        toast.show({ message: "Copied URL to clipboard", variant: "info" })
+        toast.show({ message: "URL copiée dans le presse-papiers", variant: "info" })
       })
       .catch(toast.error)
   }
@@ -515,14 +515,14 @@ export function FormPrompt(props: { form: FormWithLocation }) {
   function submit() {
     const unacknowledged = fields().find((field) => field.type === "external" && store.answers[field.key] !== true)
     if (unacknowledged) {
-      setStore("error", `External action must be acknowledged: ${formLabel(unacknowledged)}`)
+      setStore("error", `L’action externe doit être confirmée : ${formLabel(unacknowledged)}`)
       return
     }
     const invalid = fields()
       .filter(isFormAnswerField)
       .find((field) => formValidateValue(field, store.answers[field.key]))
     if (invalid) {
-      setStore("error", formValidateValue(invalid, store.answers[invalid.key]) ?? "Invalid answer")
+      setStore("error", formValidateValue(invalid, store.answers[invalid.key]) ?? "Réponse invalide")
       return
     }
     reply(
@@ -543,7 +543,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
     commands: [
       {
         id: "prompt.paste",
-        title: "Paste from clipboard",
+        title: "Coller depuis le presse-papiers",
         group: "Form",
         run: (_input, event) => {
           event?.preventDefault()
@@ -561,7 +561,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
     commands: [
       {
         id: "prompt.clear",
-        title: "Clear answer edit",
+        title: "Effacer la saisie",
         group: "Form",
         run() {
           const text = textarea?.plainText ?? ""
@@ -578,7 +578,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
       },
       {
         bind: "escape",
-        title: textual() ? "Dismiss form" : "Close answer edit",
+        title: textual() ? "Ignorer le formulaire" : "Fermer l’édition de réponse",
         group: "Form",
         run: () => {
           if (textual()) {
@@ -590,7 +590,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
       },
       {
         bind: "tab",
-        title: "Next field",
+        title: "Champ suivant",
         group: "Form",
         run: () => {
           const text = textarea?.plainText?.trim() ?? ""
@@ -599,7 +599,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
       },
       {
         bind: "shift+tab",
-        title: "Previous field",
+        title: "Champ précédent",
         group: "Form",
         run: () => {
           const text = textarea?.plainText?.trim() ?? ""
@@ -608,7 +608,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
       },
       {
         bind: "up",
-        title: "Leave answer edit",
+        title: "Quitter l’édition de réponse",
         group: "Form",
         run: () => {
           if (textual() || !textarea || textarea.isDestroyed || store.selected === 0) return false
@@ -619,7 +619,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
       },
       {
         bind: "return",
-        title: "Submit answer edit",
+        title: "Valider l’édition de réponse",
         group: "Form",
         run: () => {
           const text = textarea?.plainText?.trim() ?? ""
@@ -652,27 +652,27 @@ export function FormPrompt(props: { form: FormWithLocation }) {
       commands: [
         {
           id: "app.exit",
-          title: "Dismiss form",
+          title: "Ignorer le formulaire",
           group: "Form",
           run: cancel,
         },
         {
           bind: "left",
-          title: "Previous field",
+          title: "Champ précédent",
           group: "Form",
           run: () => selectTab((store.tab - 1 + tabs()) % tabs()),
         },
         {
           bind: "h",
-          title: "Previous field",
+          title: "Champ précédent",
           group: "Form",
           run: () => selectTab((store.tab - 1 + tabs()) % tabs()),
         },
-        { bind: "right", title: "Next field", group: "Form", run: () => selectTab((store.tab + 1) % tabs()) },
-        { bind: "l", title: "Next field", group: "Form", run: () => selectTab((store.tab + 1) % tabs()) },
+        { bind: "right", title: "Champ suivant", group: "Form", run: () => selectTab((store.tab + 1) % tabs()) },
+        { bind: "l", title: "Champ suivant", group: "Form", run: () => selectTab((store.tab + 1) % tabs()) },
         {
           bind: "tab",
-          title: "Next field",
+          title: "Champ suivant",
           group: "Form",
           run: () => selectTab((store.tab + 1) % tabs()),
         },
@@ -688,39 +688,39 @@ export function FormPrompt(props: { form: FormWithLocation }) {
                 bind: "return",
                 title:
                   store.answers[external.key] === true
-                    ? "Continue"
+                    ? "Continuer"
                     : store.externalReady[external.key]
-                      ? "Confirm completion"
-                      : "Open link",
+                      ? "Confirmer la fin"
+                      : "Ouvrir le lien",
                 group: "Form",
                 run: acknowledgeExternal,
               },
-              { bind: "c", title: "Copy link", group: "Form", run: copyExternal },
-              { bind: "escape", title: "Dismiss form", group: "Form", run: cancel },
+              { bind: "c", title: "Copier le lien", group: "Form", run: copyExternal },
+              { bind: "escape", title: "Ignorer le formulaire", group: "Form", run: cancel },
             ]
           : confirm()
             ? [
                 {
                   bind: "return",
-                  title: "Submit form",
+                  title: "Envoyer le formulaire",
                   group: "Form",
                   run: submit,
                 },
                 {
                   bind: "escape",
-                  title: "Dismiss form",
+                  title: "Ignorer le formulaire",
                   group: "Form",
                   run: cancel,
                 },
-                { bind: "up", title: "Scroll review", group: "Form", run: () => review?.scrollBy(-1) },
-                { bind: "k", title: "Scroll review", group: "Form", run: () => review?.scrollBy(-1) },
-                { bind: "down", title: "Scroll review", group: "Form", run: () => review?.scrollBy(1) },
-                { bind: "j", title: "Scroll review", group: "Form", run: () => review?.scrollBy(1) },
+                { bind: "up", title: "Défiler le récapitulatif", group: "Form", run: () => review?.scrollBy(-1) },
+                { bind: "k", title: "Défiler le récapitulatif", group: "Form", run: () => review?.scrollBy(-1) },
+                { bind: "down", title: "Défiler le récapitulatif", group: "Form", run: () => review?.scrollBy(1) },
+                { bind: "j", title: "Défiler le récapitulatif", group: "Form", run: () => review?.scrollBy(1) },
               ]
             : [
                 ...Array.from({ length: max }, (_, index) => ({
                   bind: String(index + 1),
-                  title: `Select answer ${index + 1}`,
+                  title: `Sélectionner la réponse ${index + 1}`,
                   group: "Form",
                   run: () => {
                     setStore("selected", index)
@@ -729,35 +729,35 @@ export function FormPrompt(props: { form: FormWithLocation }) {
                 })),
                 {
                   bind: "up",
-                  title: "Previous answer",
+                  title: "Réponse précédente",
                   group: "Form",
                   run: () => setStore("selected", (store.selected - 1 + total) % total),
                 },
                 {
                   bind: "k",
-                  title: "Previous answer",
+                  title: "Réponse précédente",
                   group: "Form",
                   run: () => setStore("selected", (store.selected - 1 + total) % total),
                 },
                 {
                   bind: "down",
-                  title: "Next answer",
+                  title: "Réponse suivante",
                   group: "Form",
                   run: () => setStore("selected", (store.selected + 1) % total),
                 },
                 {
                   bind: "j",
-                  title: "Next answer",
+                  title: "Réponse suivante",
                   group: "Form",
                   run: () => setStore("selected", (store.selected + 1) % total),
                 },
-                { bind: "return", title: "Select answer", group: "Form", run: () => selectOption() },
+                { bind: "return", title: "Sélectionner la réponse", group: "Form", run: () => selectOption() },
                 ...(multi()
-                  ? [{ bind: "space", title: "Toggle answer", group: "Form", run: () => selectOption() }]
+                  ? [{ bind: "space", title: "Basculer la réponse", group: "Form", run: () => selectOption() }]
                   : []),
                 {
                   bind: "escape",
-                  title: "Dismiss form",
+                  title: "Ignorer le formulaire",
                   group: "Form",
                   run: cancel,
                 },
@@ -785,11 +785,13 @@ export function FormPrompt(props: { form: FormWithLocation }) {
         <Show when={!single() && !tabbed()}>
           <box flexDirection="row" gap={3} paddingLeft={1}>
             <text fg={theme.text.muted}>
-              {confirm() ? "Review" : `Field ${Math.min(store.tab, fields().length - 1) + 1} of ${fields().length}`}
+              {confirm()
+                ? "Récapitulatif"
+                : `Champ ${Math.min(store.tab, fields().length - 1) + 1} sur ${fields().length}`}
             </text>
             <Show when={fields().length > 0}>
               <text fg={theme.text.muted}>
-                · {answered()}/{fields().length} completed
+                · {answered()}/{fields().length} répondu
               </text>
             </Show>
           </box>
@@ -800,11 +802,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
               {(item, index) => {
                 const isTab = () => index() === store.tab
                 const color = () =>
-                  isTab()
-                    ? theme.text.base
-                    : tabHover() === index()
-                      ? theme.text.formfield.focused
-                      : theme.text.muted
+                  isTab() ? theme.text.base : tabHover() === index() ? theme.text.formfield.focused : theme.text.muted
                 return (
                   <box
                     paddingRight={2}
@@ -842,7 +840,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
                 }
                 attributes={confirm() ? TextAttributes.BOLD : undefined}
               >
-                Submit
+                Valider
               </text>
             </box>
           </box>
@@ -866,14 +864,12 @@ export function FormPrompt(props: { form: FormWithLocation }) {
               >
                 {external().url}
               </text>
-              <text
-                fg={store.answers[external().key] === true ? theme.text.feedback.success.base : theme.text.muted}
-              >
+              <text fg={store.answers[external().key] === true ? theme.text.feedback.success.base : theme.text.muted}>
                 {store.answers[external().key] === true
-                  ? "✓ Acknowledged"
+                  ? "✓ Confirmé"
                   : store.externalReady[external().key]
-                    ? "Complete the external action, then press enter to confirm."
-                    : "Open or copy the URL, complete the external action, then confirm."}
+                    ? "Terminez l’action externe, puis appuyez sur Entrée pour confirmer."
+                    : "Ouvrez ou copiez l’URL, terminez l’action externe, puis confirmez."}
               </text>
             </box>
           )}
@@ -898,7 +894,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
                     })
                   }}
                   initialValue={
-                    input() || formDisplayValue(answerField()!, store.answers[answerField()!.key], "(none)")
+                    input() || formDisplayValue(answerField()!, store.answers[answerField()!.key], "(aucune)")
                   }
                   placeholder={placeholder()}
                   placeholderColor={theme.text.muted}
@@ -930,18 +926,10 @@ export function FormPrompt(props: { form: FormWithLocation }) {
                         }}
                       >
                         <box flexDirection="row">
-                          <box
-                            backgroundColor={theme.background.raised.base}
-                            paddingRight={1}
-                          >
-                            <text
-                              fg={active() ? theme.text.formfield.focused : theme.text.muted}
-                            >{`${i() + 1}.`}</text>
+                          <box backgroundColor={theme.background.raised.base} paddingRight={1}>
+                            <text fg={active() ? theme.text.formfield.focused : theme.text.muted}>{`${i() + 1}.`}</text>
                           </box>
-                          <box
-                            backgroundColor={theme.background.raised.base}
-                            flexDirection="row"
-                          >
+                          <box backgroundColor={theme.background.raised.base} flexDirection="row">
                             <Show when={multi()}>
                               <text
                                 width={4}
@@ -984,19 +972,12 @@ export function FormPrompt(props: { form: FormWithLocation }) {
                     }}
                   >
                     <box flexDirection="row">
-                      <box
-                        backgroundColor={theme.background.raised.base}
-                        paddingRight={1}
-                      >
+                      <box backgroundColor={theme.background.raised.base} paddingRight={1}>
                         <text fg={other() ? theme.text.formfield.focused : theme.text.muted}>
                           {`${rows().length + 1}.`}
                         </text>
                       </box>
-                      <box
-                        flexDirection="row"
-                        flexGrow={1}
-                        backgroundColor={theme.background.raised.base}
-                      >
+                      <box flexDirection="row" flexGrow={1} backgroundColor={theme.background.raised.base}>
                         <Show when={multi()}>
                           <text
                             width={4}
@@ -1017,7 +998,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
                           fallback={
                             <>
                               <text fg={other() ? theme.text.formfield.focused : theme.text.formfield.base}>
-                                {input() || "Type your own answer"}
+                                {input() || "Saisir votre propre réponse"}
                               </text>
                               <Show when={!multi() && customPicked()}>
                                 <text fg={theme.text.formfield.selected}>✓</text>
@@ -1039,7 +1020,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
                               })
                             }}
                             initialValue={input()}
-                            placeholder="Type your own answer"
+                            placeholder="Saisir votre propre réponse"
                             placeholderColor={theme.text.muted}
                             minHeight={1}
                             maxHeight={6}
@@ -1084,18 +1065,16 @@ export function FormPrompt(props: { form: FormWithLocation }) {
                           <span style={{ fg: theme.text.muted }}>{truncate(formLabel(item), 40)}:</span>{" "}
                           <span
                             style={{
-                              fg: acknowledged()
-                                ? theme.text.feedback.success.base
-                                : theme.text.feedback.error.base,
+                              fg: acknowledged() ? theme.text.feedback.success.base : theme.text.feedback.error.base,
                             }}
                           >
-                            {acknowledged() ? "Acknowledged" : "(acknowledgement required)"}
+                            {acknowledged() ? "Confirmé" : "(confirmation requise)"}
                           </span>
                         </text>
                       </box>
                     )
                   }
-                  const value = () => formDisplayValue(item, store.answers[item.key], "(none)")
+                  const value = () => formDisplayValue(item, store.answers[item.key], "(aucune)")
                   const answered = () => store.answers[item.key] !== undefined
                   const missing = () => !answered() && item.required === true
                   const invalid = () => formValidateValue(item, store.answers[item.key])
@@ -1113,7 +1092,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
                                   : theme.text.muted,
                           }}
                         >
-                          {invalid() ?? (answered() ? value() : missing() ? "(required)" : "(not answered)")}
+                          {invalid() ?? (answered() ? value() : missing() ? "(obligatoire)" : "(sans réponse)")}
                         </span>
                       </text>
                     </box>
@@ -1141,12 +1120,12 @@ export function FormPrompt(props: { form: FormWithLocation }) {
           </Show>
           <Show when={!confirm() && !textual() && !externalField() && !store.editing}>
             <text fg={theme.text.base}>
-              {"↑↓"} <span style={{ fg: theme.text.muted }}>select</span>
+              {"↑↓"} <span style={{ fg: theme.text.muted }}>sélectionner</span>
             </text>
           </Show>
           <Show when={confirm() && reviewContentHeight() > reviewMaxHeight()}>
             <text fg={theme.text.base}>
-              {"↑↓"} <span style={{ fg: theme.text.muted }}>scroll</span>
+              {"↑↓"} <span style={{ fg: theme.text.muted }}>défiler</span>
             </text>
           </Show>
           <text
@@ -1161,11 +1140,11 @@ export function FormPrompt(props: { form: FormWithLocation }) {
           </text>
           <Show when={externalField()}>
             <text fg={theme.text.base} onMouseUp={copyExternal}>
-              c <span style={{ fg: theme.text.muted }}>copy</span>
+              c <span style={{ fg: theme.text.muted }}>copier</span>
             </text>
           </Show>
           <text fg={theme.text.base} onMouseUp={cancel}>
-            esc <span style={{ fg: theme.text.muted }}>{store.editing && !textual() ? "close" : "dismiss"}</span>
+            esc <span style={{ fg: theme.text.muted }}>{store.editing && !textual() ? "fermer" : "ignorer"}</span>
           </text>
         </box>
         <Show when={store.error}>

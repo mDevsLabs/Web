@@ -10,6 +10,14 @@ export type DownloadPlatform = {
   url: string;
   /** Clé d'icône d'appareil : android | ios | windows | macos | linux | web */
   device?: string;
+  /** Précision de format (.exe, .dmg, .AppImage) affichée sur le bouton. */
+  subtitle?: string;
+};
+
+export type AppTerminalCommand = {
+  label: string;
+  command: string;
+  key: string;
 };
 
 export type AppDownload = {
@@ -21,11 +29,8 @@ export type AppDownload = {
   iconKey: string;
   releaseUrl: string;
   platforms?: DownloadPlatform[];
-  terminalCommand?: {
-    label: string;
-    command: string;
-    key: string;
-  };
+  terminalCommand?: AppTerminalCommand;
+  secondaryTerminalCommand?: AppTerminalCommand;
 };
 
 export const WEB_RELEASE_URL =
@@ -71,7 +76,7 @@ export const OFFICIAL_APPS: AppDownload[] = [
   },
   {
     description:
-      "Atelier de développement natif combinant agent IA autonome, diff multi-fichiers, terminaux PTY intégrés, gestion Git et support MCP/LSP avec connexion mAI unique.",
+      "Atelier de développement natif combinant agent IA autonome, diff multi-fichiers, terminaux PTY intégrés, gestion Git, plugins mAI Web et support MCP avec connexion unique.",
     iconKey: "code-2",
     id: "coder",
     name: "mAI Code",
@@ -79,21 +84,36 @@ export const OFFICIAL_APPS: AppDownload[] = [
       {
         device: "apple",
         label: "macOS",
+        subtitle: ".dmg",
         url: WEB_RELEASE_URL,
       },
       {
         device: "microsoft",
         label: "Windows",
+        subtitle: ".exe",
         url: WEB_RELEASE_URL,
       },
       {
         device: "linux",
         label: "Linux",
+        subtitle: ".AppImage / .deb",
         url: WEB_RELEASE_URL,
       },
     ],
     releaseUrl: WEB_RELEASE_URL,
-    tagline: "L'agent de code et terminal natif pour macOS, Windows et Linux.",
+    secondaryTerminalCommand: {
+      command:
+        "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash -s -- --desktop",
+      key: "code-curl-desktop",
+      label: "Bureau + CLI (cURL)",
+    },
+    tagline:
+      "L'atelier de code et terminal natif avec installation cURL en 1 ligne.",
+    terminalCommand: {
+      command: "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash",
+      key: "code-curl-cli",
+      label: "CLI `mai` (cURL)",
+    },
   },
   {
     description:

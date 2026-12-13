@@ -5,6 +5,7 @@
 Run one stateless model generation using the server's base configuration and return the assistant text. Uses the base configuration's default model when none is specified.
 
 Body:
+
 - `prompt: string`
 - `model?: Model.Ref`
 
@@ -15,6 +16,7 @@ Returns: `GenerateTextResponse`
 Generate or edit images with an image model using the server's base configuration and return them as base64. Stateless: nothing is stored.
 
 Body:
+
 - `model: Model.Ref`
 - `prompt: string`
 - `images?: Generate.File[]`
@@ -29,6 +31,7 @@ Returns: `GenerateImageResponse`
 Submit a video job to a video model using the server's base configuration and return its ID once the provider accepted it. The server polls the job and stores the finished videos as blobs; read the job with GET /api/experimental/generate/video/:id and the video with GET /api/experimental/blob/:blobID/content.
 
 Body:
+
 - `model: Model.Ref`
 - `prompt: string`
 - `start?: Generate.ImageFile`
@@ -52,6 +55,7 @@ Returns: `GenerateVideoGetResponse`
 Ask a decision model typed predicate, choice and score questions about the input and return one probability-bearing answer per question, in question order. Stateless: nothing is stored.
 
 Body:
+
 - `model: Model.Ref`
 - `input: Generate.DecisionPart[]` The evidence every question is asked about, in order
 - `questions: Generate.DecisionQuestion[]` Question names must be unique; duplicates fail with InvalidRequestError

@@ -120,6 +120,12 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
   })
 
   const mode = () => prompt.mode.current()
+  const isChat = createMemo(() => adapter.controls().agents.current === "chat")
+
+  createEffect(() => {
+    if (isChat() && mode() === "shell") controller.dispatch({ type: "mode.normal" })
+  })
+
   const history = createComposerHistory()
 
   const recent = createMemo(() => {
@@ -171,6 +177,8 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
 
     if (adapter.working() || (options?.queue?.count() ?? 0) > 0)
       return language.t("ui.promptInput.placeholder.followUp", { slash: "/", at: "@" })
+
+    if (isChat()) return language.t("ui.promptInput.placeholder.chat", { slash: "/" })
 
     return language.t("ui.promptInput.placeholder.normal", { slash: "/", at: "@" })
   }
@@ -313,41 +321,49 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
     })
   })
 
-  const context = createMemo<ComposerSuggestion[]>(() => [
-    ...attachedMentions(),
-    ...references(),
-    ...skills().map((skill) => ({
-      id: `skill:${skill.id}`,
-      kind: "skill" as const,
-      label: `@${skill.id}`,
-      description: skill.description,
-      mention: {
-        type: "skill" as const,
-        id: Skill.ID.make(skill.id),
-        name: Skill.Name.make(skill.name),
-        content: `@${skill.id}`,
-        start: 0,
-        end: 0,
-      },
-    })),
-    ...adapter
-      .controls()
-      .agents.available.filter((agent) => !agent.hidden && agent.mode !== "primary")
-      .map((agent) => ({
-        id: `agent:${agent.name}`,
-        kind: "agent" as const,
-        label: `@${agent.name}`,
-        mention: { type: "agent" as const, name: agent.name, content: `@${agent.name}`, start: 0, end: 0 },
+  const context = createMemo<ComposerSuggestion[]>(() => {
+    const base: ComposerSuggestion[] = [
+      ...attachedMentions(),
+      ...skills().map((skill) => ({
+        id: `skill:${skill.id}`,
+        kind: "skill" as const,
+        label: `@${skill.id}`,
+        description: skill.description,
+        mention: {
+          type: "skill" as const,
+          id: Skill.ID.make(skill.id),
+          name: Skill.Name.make(skill.name),
+          content: `@${skill.id}`,
+          start: 0,
+          end: 0,
+        },
       })),
-    ...recent().map((path) => ({
-      id: `file:${path}`,
-      kind: "file" as const,
-      label: path,
-      path,
-      recent: true,
-      mention: { type: "file" as const, path, content: `@${path}`, start: 0, end: 0 },
-    })),
-  ])
+    ]
+
+    if (isChat()) return base
+
+    return [
+      ...base,
+      ...references(),
+      ...adapter
+        .controls()
+        .agents.available.filter((agent) => !agent.hidden && agent.mode !== "primary")
+        .map((agent) => ({
+          id: `agent:${agent.name}`,
+          kind: "agent" as const,
+          label: `@${agent.name}`,
+          mention: { type: "agent" as const, name: agent.name, content: `@${agent.name}`, start: 0, end: 0 },
+        })),
+      ...recent().map((path) => ({
+        id: `file:${path}`,
+        kind: "file" as const,
+        label: path,
+        path,
+        recent: true,
+        mention: { type: "file" as const, path, content: `@${path}`, start: 0, end: 0 },
+      })),
+    ]
+  })
 
   const slashCommands = createMemo(() => [
     ...(data.location.command.list({ directory: sdk().directory }) ?? []).map((item) => ({
@@ -442,16 +458,25 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
     },
     secrets: {
       capture: () => {
-        const key = secretScopeKey(adapter.kind === "active-session" ? adapter.session().id : undefined, sdk().directory)
+        const key = secretScopeKey(
+          adapter.kind === "active-session" ? adapter.session().id : undefined,
+          sdk().directory,
+        )
 
         return [...composerSecrets.attached(key)]
       },
       clear: () => {
-        const key = secretScopeKey(adapter.kind === "active-session" ? adapter.session().id : undefined, sdk().directory)
+        const key = secretScopeKey(
+          adapter.kind === "active-session" ? adapter.session().id : undefined,
+          sdk().directory,
+        )
         composerSecrets.clearAttached(key)
       },
       restore: (items) => {
-        const key = secretScopeKey(adapter.kind === "active-session" ? adapter.session().id : undefined, sdk().directory)
+        const key = secretScopeKey(
+          adapter.kind === "active-session" ? adapter.session().id : undefined,
+          sdk().directory,
+        )
         composerSecrets.restore(key, items)
       },
     },
@@ -534,13 +559,15 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
         .map((item) => item.suggestion)
     },
     searchContextFiles: async (query, signal) =>
-      (await files.searchFilesAndDirectories(query, { signal })).map((path) => ({
-        id: `file:${path}`,
-        kind: "file",
-        label: path,
-        path,
-        mention: { type: "file", path, content: `@${path}`, start: 0, end: 0 },
-      })),
+      isChat()
+        ? []
+        : (await files.searchFilesAndDirectories(query, { signal })).map((path) => ({
+            id: `file:${path}`,
+            kind: "file",
+            label: path,
+            path,
+            mention: { type: "file", path, content: `@${path}`, start: 0, end: 0 },
+          })),
     onQuoteComment: (item, comment) => prompt.context.updateComment(item.commentID, { comment }),
     quoteComment: prompt.quoteComment,
     onContextRemove(item) {
@@ -630,6 +657,7 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
     },
     view: {
       placeholder,
+      shellEnabled: () => !isChat(),
       get agent() {
         const agents = adapter.controls().agents
 
@@ -751,13 +779,14 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
       title: language.t("command.prompt.mode.toggle"),
       category: language.t("command.category.session"),
       keybind: "mod+shift+x",
+      disabled: isChat(),
       onSelect: () => void controller.dispatch({ type: mode() === "normal" ? "mode.shell" : "mode.normal" }),
     },
     {
       id: "prompt.mode.shell",
       title: language.t("command.prompt.mode.shell"),
       category: language.t("command.category.session"),
-      disabled: mode() === "shell",
+      disabled: mode() === "shell" || isChat(),
       onSelect: () => void controller.dispatch({ type: "mode.shell" }),
     },
     {

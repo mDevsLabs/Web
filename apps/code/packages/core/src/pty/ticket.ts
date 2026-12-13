@@ -13,8 +13,7 @@ export const ConnectToken = PtyTicket.ConnectToken
 
 // A ticket authorizes one upgrade to one target: a PTY, or a client MCP connection by client name.
 export type Target =
-  | { readonly ptyID: Pty.ID; readonly mcpClient?: never }
-  | { readonly mcpClient: string; readonly ptyID?: never }
+  { readonly ptyID: Pty.ID; readonly mcpClient?: never } | { readonly mcpClient: string; readonly ptyID?: never }
 
 export type Scope = Target & {
   readonly directory?: string

@@ -65,17 +65,17 @@ test.each([
     try {
       await app.renderOnce()
       expect(flagEnabled("rich_media", experimental, channel)).toBe(on)
-      expect(app.captureCharFrame()).toMatch(on ? /Rich media +on *$/m : /Rich media +off *$/m)
+      expect(app.captureCharFrame()).toMatch(on ? /Médias enrichis +on *$/m : /Médias enrichis +off *$/m)
 
       // The filter takes focus on a timer, and leaves the entry as the one selected.
       await app.waitFor(() => app.renderer.currentFocusedRenderable instanceof InputRenderable)
-      await app.mockInput.typeText("Rich media")
-      await app.waitForFrame((frame) => !frame.includes("TUI tools"))
+      await app.mockInput.typeText("Médias enrichis")
+      await app.waitForFrame((frame) => !frame.includes("Outils TUI"))
       app.mockInput.pressArrow("right")
       await app.waitForFrame((frame) =>
         env
-          ? frame.includes("MAI_CODE_FLAGS sets Rich media")
-          : (on ? /Rich media +off *$/m : /Rich media +on *$/m).test(frame),
+          ? frame.includes("MAI_CODE_FLAGS définit Médias enrichis")
+          : (on ? /Médias enrichis +off *$/m : /Médias enrichis +on *$/m).test(frame),
       )
       expect(info.experimental?.rich_media).toBe(env ? (experimental as Info["experimental"])?.rich_media : !on)
     } finally {

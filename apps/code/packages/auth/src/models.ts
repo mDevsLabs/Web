@@ -1,4 +1,14 @@
 import { getMaiCodeApiV1Base } from "./api-base.js"
+import {
+  DEFAULT_MAI_MODELS_CACHE_TTL_MS,
+  FAST_MAI_STALE_REFRESH_TIMEOUT_MS,
+  buildMaiCacheKey,
+  deleteMaiCacheEntry,
+  isMaiModelsFetchDisabled,
+  isMaiOffline,
+  readMaiCacheEntry,
+  writeMaiCacheEntry,
+} from "./cache.js"
 import { formatMaiHttpError } from "./errors.js"
 
 /**
@@ -72,9 +82,7 @@ export function normalizeMaiCatalogModels(rawData: unknown): MaiModelEntry[] {
         ? rec.maxContext
         : 200_000
     const maxOutput =
-      typeof rec.maxOutput === "number" && Number.isFinite(rec.maxOutput) && rec.maxOutput > 0
-        ? rec.maxOutput
-        : 32_000
+      typeof rec.maxOutput === "number" && Number.isFinite(rec.maxOutput) && rec.maxOutput > 0 ? rec.maxOutput : 32_000
 
     normalized.push({
       id,
@@ -98,9 +106,15 @@ export interface FetchMaiModelsResult {
   readonly ok: boolean
   readonly models: MaiModelEntry[]
   readonly fromFallback: boolean
+  readonly fromCache?: boolean
   readonly error?: string
   readonly status?: number
   readonly requiresRelogin?: boolean
+}
+
+export interface FetchMaiModelsCacheOptions {
+  readonly ttlMs?: number
+  readonly filePath?: string
 }
 
 export async function fetchMaiModels(
@@ -109,6 +123,10 @@ export async function fetchMaiModels(
     readonly apiV1Base?: string
     readonly fetchImpl?: FetchLike
     readonly timeoutMs?: number
+    readonly env?: Record<string, string | undefined>
+    readonly offline?: boolean
+    readonly refresh?: boolean
+    readonly cache?: boolean | FetchMaiModelsCacheOptions
   },
 ): Promise<FetchMaiModelsResult> {
   const cleaned = token.trim()
@@ -123,9 +141,56 @@ export async function fetchMaiModels(
     }
   }
 
-  const base = (options?.apiV1Base || getMaiCodeApiV1Base()).replace(/\/+$/, "")
+  const env = options?.env ?? process.env
+  const base = (options?.apiV1Base || getMaiCodeApiV1Base(env)).replace(/\/+$/, "")
+  const cacheEnabled = Boolean(options?.cache)
+  const cacheOpts = typeof options?.cache === "object" ? options.cache : undefined
+  const ttlMs = cacheOpts?.ttlMs ?? DEFAULT_MAI_MODELS_CACHE_TTL_MS
+  const cacheLocation = {
+    cacheFilePath: cacheOpts?.filePath,
+    env,
+  }
+  const cacheKey = cacheEnabled ? buildMaiCacheKey(base, cleaned) : ""
+  const cachedRaw = cacheEnabled ? readMaiCacheEntry<MaiModelEntry[]>("models", cacheKey, ttlMs, cacheLocation) : null
+  const cached =
+    cachedRaw && Array.isArray(cachedRaw.value) && cachedRaw.value.length > 0
+      ? {
+          ...cachedRaw,
+          models: normalizeMaiCatalogModels(cachedRaw.value),
+        }
+      : null
+
+  const offlineOnly =
+    Boolean(options?.offline) || isMaiOffline(env) || (!options?.refresh && isMaiModelsFetchDisabled(env))
+
+  if (offlineOnly) {
+    if (cached) {
+      return {
+        ok: true,
+        models: cached.models,
+        fromFallback: false,
+        fromCache: true,
+      }
+    }
+    return {
+      ok: true,
+      models: [...DEFAULT_MAI_MODELS],
+      fromFallback: true,
+      fromCache: false,
+    }
+  }
+
+  if (cacheEnabled && !options?.refresh && cached?.fresh) {
+    return {
+      ok: true,
+      models: cached.models,
+      fromFallback: false,
+      fromCache: true,
+    }
+  }
+
   const fetchFn = options?.fetchImpl ?? fetch
-  const timeoutMs = options?.timeoutMs ?? 10_000
+  const timeoutMs = options?.timeoutMs ?? (cached ? FAST_MAI_STALE_REFRESH_TIMEOUT_MS : 10_000)
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
 
@@ -147,15 +212,25 @@ export async function fetchMaiModels(
     }
 
     if (!response.ok) {
-      const info = formatMaiHttpError(
-        response.status,
-        payload,
-        "Impossible de charger la liste des modèles mAI.",
-      )
+      const info = formatMaiHttpError(response.status, payload, "Impossible de charger la liste des modèles mAI.")
+      if (cacheEnabled && info.requiresRelogin) {
+        deleteMaiCacheEntry("models", cacheKey, cacheLocation)
+      }
+      if (cached && !info.requiresRelogin && info.status !== 403) {
+        return {
+          ok: true,
+          models: cached.models,
+          fromFallback: false,
+          fromCache: true,
+          status: info.status,
+          error: info.message,
+        }
+      }
       return {
         ok: false,
         models: info.requiresRelogin ? [] : [...DEFAULT_MAI_MODELS],
         fromFallback: !info.requiresRelogin,
+        fromCache: false,
         status: info.status,
         requiresRelogin: info.requiresRelogin,
         error: info.message,
@@ -166,16 +241,30 @@ export async function fetchMaiModels(
       payload && typeof payload === "object" && !Array.isArray(payload)
         ? (payload as Record<string, unknown>).data
         : undefined
+    const models = normalizeMaiCatalogModels(data)
+    if (cacheEnabled) {
+      writeMaiCacheEntry("models", cacheKey, models, cacheLocation)
+    }
     return {
       ok: true,
-      models: normalizeMaiCatalogModels(data),
+      models,
       fromFallback: false,
+      fromCache: false,
     }
   } catch {
+    if (cached) {
+      return {
+        ok: true,
+        models: cached.models,
+        fromFallback: false,
+        fromCache: true,
+      }
+    }
     return {
       ok: true,
       models: [...DEFAULT_MAI_MODELS],
       fromFallback: true,
+      fromCache: false,
     }
   } finally {
     clearTimeout(timer)

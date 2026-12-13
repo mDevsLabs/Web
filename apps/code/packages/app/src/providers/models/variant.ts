@@ -16,9 +16,7 @@ type Model = AgentModel & {
 
 /** What a selection says about the variant: follow preferences and configuration, the explicit Default, or a name. */
 export type VariantSelection =
-  | { readonly type: "inherit" }
-  | { readonly type: "default" }
-  | { readonly type: "named"; readonly value: string }
+  { readonly type: "inherit" } | { readonly type: "default" } | { readonly type: "named"; readonly value: string }
 
 export const INHERIT_VARIANT: VariantSelection = Object.freeze({ type: "inherit" })
 

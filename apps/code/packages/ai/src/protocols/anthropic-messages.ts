@@ -171,11 +171,7 @@ type AnthropicToolResultBlock = {
 }
 
 type AnthropicUserBlock =
-  | AnthropicTextBlock
-  | AnthropicImageBlock
-  | AnthropicDocumentBlock
-  | AnthropicVideoBlock
-  | AnthropicToolResultBlock
+  AnthropicTextBlock | AnthropicImageBlock | AnthropicDocumentBlock | AnthropicVideoBlock | AnthropicToolResultBlock
 const AnthropicCompactionBlock = Schema.Struct({
   type: Schema.Literal("compaction"),
   content: Schema.NullOr(Schema.String),

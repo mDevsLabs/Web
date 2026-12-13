@@ -68,7 +68,9 @@ describe("built-in web search providers", () => {
           )
           const integrations = yield* Integration.Service
           const websearch = yield* WebSearch.Service
-          yield* plugin.effect(host({ integration: integrationHost(integrations), websearch: webSearchHost(websearch) }))
+          yield* plugin.effect(
+            host({ integration: integrationHost(integrations), websearch: webSearchHost(websearch) }),
+          )
           const [provider] = yield* websearch.providers()
           const error = yield* websearch.query({ query: "limited", providerID: provider?.id }).pipe(Effect.flip)
           expect(error).toBeInstanceOf(WebSearch.RequestError)

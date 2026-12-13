@@ -115,7 +115,7 @@ export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
           if (!agents().some((agent) => agent.id === id))
             return toast.show({
               variant: "warning",
-              message: `Agent not found: ${id}`,
+              message: `Agent introuvable : ${id}`,
               duration: 3000,
             })
           batch(() => {
@@ -443,7 +443,7 @@ export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
           if (!favorites.length) {
             toast.show({
               variant: "info",
-              message: "Add a favorite model to use this shortcut",
+              message: "Ajoutez un modèle favori pour utiliser ce raccourci",
               duration: 3000,
             })
             return

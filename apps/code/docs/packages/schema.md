@@ -4,11 +4,11 @@ Contrats wire et stockage, sûrs côté navigateur. Source unique des noms
 d'entités et d'événements partagés par le protocole, le serveur, le moteur et
 le SDK généré.
 
-| | |
-| --- | --- |
-| Dossier | `packages/schema` |
-| Typecheck | `bun run typecheck` (`bun check`) |
-| Tests | `bun run test` |
+|                |                                                |
+| -------------- | ---------------------------------------------- |
+| Dossier        | `packages/schema`                              |
+| Typecheck      | `bun run typecheck` (`bun check`)              |
+| Tests          | `bun run test`                                 |
 | Règles locales | [`AGENTS.md`](../../packages/schema/AGENTS.md) |
 
 ## Structure
@@ -29,7 +29,7 @@ Plus `src/config/` (schéma de configuration) et `src/v1/` (contrats hérités).
 ## Commandes
 
 ```bash
-bun run build        # script/build.ts
+bun run build        # ../script/src/build-cli.ts (partagé)
 bun run pack
 bun run test
 bun run typecheck

@@ -40,21 +40,38 @@ export const register = Effect.fn("BrowserTools.register")(function* (
               elapsedMs: now - started,
               ...(observed === undefined ? {} : { observed }),
             },
-            [], [],
+            [],
+            [],
           ),
         ),
       )
     const deadline = started + plan.timeoutMs
 
     if (plan.kind !== "element") {
-      const action: WaitAction = plan.kind === "desktop" ? plan.action : { type: "wait", tabID, condition: plan.kind, ...(plan.kind === "url" ? { url: plan.url } : {}), timeoutMs: Math.max(1, plan.timeoutMs) }
+      const action: WaitAction =
+        plan.kind === "desktop"
+          ? plan.action
+          : {
+              type: "wait",
+              tabID,
+              condition: plan.kind,
+              ...(plan.kind === "url" ? { url: plan.url } : {}),
+              timeoutMs: Math.max(1, plan.timeoutMs),
+            }
       const target = yield* connection.target(tool.sessionID, action)
       return yield* target.request([]).pipe(
         Effect.flatMap((response) => Effect.fromResult(decodeResult({ name: "wait", output: Browser.Tab }, response))),
         Effect.flatMap((tab) => finish(tab, true)),
         Effect.catchIf(
           (error) => failureCode(error) === Browser.FailureCode.unmet,
-          () => Effect.flatMap(current, (tab) => finish(tab, false, plan.kind === "url" ? `The address was ${tab.url} after ${plan.timeoutMs} ms.` : unmet(action))),
+          () =>
+            Effect.flatMap(current, (tab) =>
+              finish(
+                tab,
+                false,
+                plan.kind === "url" ? `The address was ${tab.url} after ${plan.timeoutMs} ms.` : unmet(action),
+              ),
+            ),
         ),
       )
     }
@@ -104,13 +121,29 @@ export const register = Effect.fn("BrowserTools.register")(function* (
   })
 
   // Send the exact workspace entry we checked, not the unverified input (which might be a line link).
-  const previewable = Effect.fn("BrowserTools.previewable")(function* (input: string, call: string, tool: Tool.Context) {
+  const previewable = Effect.fn("BrowserTools.previewable")(function* (
+    input: string,
+    call: string,
+    tool: Tool.Context,
+  ) {
     // tabs.list shows a remote server's file as workspace://<session>/<path>. Another session's address names nothing here.
     const path = /^workspace:/i.test(input.trim()) ? remotePath(input.trim(), workspacePrefix(tool.sessionID)) : input
-    const located = path === undefined ? undefined : yield* BrowserFiles.locate(path, ctx.location.directory, absolute => BrowserFiles.authorize(ctx, tool, "read", [absolute]))
-    if (located && "invalid" in located) return yield* new Tool.Error({ metadata: { code: "invalid_path" }, message: "This path is not a valid workspace filename on the server." })
+    const located =
+      path === undefined
+        ? undefined
+        : yield* BrowserFiles.locate(path, ctx.location.directory, (absolute) =>
+            BrowserFiles.authorize(ctx, tool, "read", [absolute]),
+          )
+    if (located && "invalid" in located)
+      return yield* new Tool.Error({
+        metadata: { code: "invalid_path" },
+        message: "This path is not a valid workspace filename on the server.",
+      })
     if (!located || "outside" in located)
-      return yield* new Tool.Error({ metadata: { code: "outside_workspace" }, message: `${call} cannot show a file outside this session's workspace. Choose a file inside the workspace.` })
+      return yield* new Tool.Error({
+        metadata: { code: "outside_workspace" },
+        message: `${call} cannot show a file outside this session's workspace. Choose a file inside the workspace.`,
+      })
     if (located.directory)
       return yield* new Tool.Error({
         metadata: { code: "is_directory" },
@@ -125,9 +158,16 @@ export const register = Effect.fn("BrowserTools.register")(function* (
   })
 
   // The path forms of tabs.open and navigate. The server checks the file; the desktop shows it.
-  const show = Effect.fn("BrowserTools.show")(function* (action: FileAction, entry: "tabs.open" | "navigate", tool: Tool.Context) {
+  const show = Effect.fn("BrowserTools.show")(function* (
+    action: FileAction,
+    entry: "tabs.open" | "navigate",
+    tool: Tool.Context,
+  ) {
     const call = `browser.${entry}`
-    if (ctx.location.workspaceID) return yield* new Tool.Error({ message: `${call} shows a workspace file only when the workspace is on the server itself.` })
+    if (ctx.location.workspaceID)
+      return yield* new Tool.Error({
+        message: `${call} shows a workspace file only when the workspace is on the server itself.`,
+      })
     const path = yield* previewable(action.path, call, tool)
     // As the desktop decides it: a file named only `.html` is not a page.
     const html = artifactKind(path) === "html"
@@ -142,20 +182,52 @@ export const register = Effect.fn("BrowserTools.register")(function* (
         action.type === "navigate.path" && failureCode(error) === "unsupported"
           ? new Tool.Error({
               metadata: { code: "unsupported" },
-              message: "[browser.unsupported] This desktop is older than the server and cannot move a tab to a workspace file. Update the desktop app, or call browser.tabs.open({ path }) to open the file in its own tab.",
+              message:
+                "[browser.unsupported] This desktop is older than the server and cannot move a tab to a workspace file. Update the desktop app, or call browser.tabs.open({ path }) to open the file in its own tab.",
             })
           : // The desktop names the action it received, which is not what the agent called. A code such as
             // [browser.preview_unavailable] is not that name.
-            new Tool.Error({ message: error.message.replace(action.type === "preview" ? /browser\.preview(?!\w|\.\w)/g : /browser\.navigate\.path(?!\w|\.\w)/g, call), error: error.error, metadata: error.metadata }),
+            new Tool.Error({
+              message: error.message.replace(
+                action.type === "preview" ? /browser\.preview(?!\w|\.\w)/g : /browser\.navigate\.path(?!\w|\.\w)/g,
+                call,
+              ),
+              error: error.error,
+              metadata: error.metadata,
+            }),
       ),
     )
     const shown = yield* Effect.fromResult(decodeResult({ name: entry, output: Browser.Shown }, response))
     if (!html) return yield* modelResult({ path, shown: "file" }, [], [])
     if (!shown.tabID || !shown.url)
-      return yield* new Tool.Error({ metadata: { code: "unsupported" }, message: "This desktop acknowledged the file but did not return its tab. Update the desktop app before driving this page." })
+      return yield* new Tool.Error({
+        metadata: { code: "unsupported" },
+        message:
+          "This desktop acknowledged the file but did not return its tab. Update the desktop app before driving this page.",
+      })
     // A desktop from before the path forms returns only the tab's ID and address; the inventory it publishes has the rest.
-    const tab = shown.tab ?? (yield* connection.target(tool.sessionID, { type: "tabs.focus", tabID: shown.tabID }).pipe(Effect.map((known) => known.tab), Effect.orElseSucceed(() => undefined)))
-    return yield* modelResult({ ...(tab ?? { id: shown.tabID, url: shown.url, title: "", loading: false, canGoBack: false, canGoForward: false, generation: 0 }), path }, [], [])
+    const tab =
+      shown.tab ??
+      (yield* connection.target(tool.sessionID, { type: "tabs.focus", tabID: shown.tabID }).pipe(
+        Effect.map((known) => known.tab),
+        Effect.orElseSucceed(() => undefined),
+      ))
+    return yield* modelResult(
+      {
+        ...(tab ?? {
+          id: shown.tabID,
+          url: shown.url,
+          title: "",
+          loading: false,
+          canGoBack: false,
+          canGoForward: false,
+          generation: 0,
+        }),
+        path,
+      },
+      [],
+      [],
+    )
   })
 
   // Authorization comes before anything that reads the session's tabs or the server's files: a caller that a policy
@@ -167,27 +239,44 @@ export const register = Effect.fn("BrowserTools.register")(function* (
   ) {
     // Before anything else, so a call the configuration denies reveals nothing but the denial.
     yield* connection.refuse(tool, [input.type])
-    const action = input.type === "wait" ? { ...input, plan: yield* parse(() => waitPlan(input)) } : yield* parse(() => normalizeAction(input))
-    const file = (input.type === "tabs.open" || input.type === "navigate") && (action.type === "preview" || action.type === "navigate.path") ? { action, entry: input.type } : undefined
+    const action =
+      input.type === "wait"
+        ? { ...input, plan: yield* parse(() => waitPlan(input)) }
+        : yield* parse(() => normalizeAction(input))
+    const file =
+      (input.type === "tabs.open" || input.type === "navigate") &&
+      (action.type === "preview" || action.type === "navigate.path")
+        ? { action, entry: input.type }
+        : undefined
     // The path forms are what browser.preview was. A rule, a policy or a hook that denies `preview` still stops them,
     // and the permission check below names both operations.
     if (file) yield* connection.refuse(tool, ["preview"])
-    const paths = "paths" in action ? action.paths.map((path) => BrowserFiles.uploadPath(ctx.location.directory, path)) : undefined
+    const paths =
+      "paths" in action ? action.paths.map((path) => BrowserFiles.uploadPath(ctx.location.directory, path)) : undefined
     const approved = yield* connection.authorize(tool, action, file ? [file.entry, "preview"] : undefined)
     if (approved.connected === false) {
-      if (action.type === "tabs.list") return { output: { ...approved, tabs: [], focusedTabID: null }, content: [{ type: "text" as const, text: approved.message }] }
-      return yield* new Tool.Error({ metadata: { code: "not_attached" }, message: `[browser.not_attached] ${approved.message}` })
+      if (action.type === "tabs.list")
+        return {
+          output: { ...approved, tabs: [], focusedTabID: null },
+          content: [{ type: "text" as const, text: approved.message }],
+        }
+      return yield* new Tool.Error({
+        metadata: { code: "not_attached" },
+        message: `[browser.not_attached] ${approved.message}`,
+      })
     }
     if (action.type === "wait") return yield* wait(action.tabID, action.plan, tool)
     if (file) return yield* show(file.action, file.entry, tool)
     const target = yield* connection.target(tool.sessionID, action)
-    const uploads = paths ? yield* Effect.gen(function* () {
-      yield* BrowserFiles.authorize(ctx, tool, "read", paths)
-      const physical = yield* BrowserFiles.physical(paths)
-      const changed = physical.filter((path, index) => path !== paths[index])
-      if (changed.length) yield* BrowserFiles.authorize(ctx, tool, "read", changed)
-      return yield* BrowserFiles.read(physical, paths)
-    }) : []
+    const uploads = paths
+      ? yield* Effect.gen(function* () {
+          yield* BrowserFiles.authorize(ctx, tool, "read", paths)
+          const physical = yield* BrowserFiles.physical(paths)
+          const changed = physical.filter((path, index) => path !== paths[index])
+          if (changed.length) yield* BrowserFiles.authorize(ctx, tool, "read", changed)
+          return yield* BrowserFiles.read(physical, paths)
+        })
+      : []
     const response = yield* target.request(uploads)
     const output = yield* Effect.fromResult(decodeResult<Browser.Operation["output"]>(operation, response))
     const plan = BrowserFiles.exportPaths(response.files, BrowserFiles.exportRoot(tool.sessionID))
@@ -210,7 +299,14 @@ export const register = Effect.fn("BrowserTools.register")(function* (
           name: operation.name.slice(separator + 1),
           description: operation.description,
           input: operation.input,
-          output: operation.name === "tabs.list" ? Schema.Struct({ ...Browser.State.fields, connected: Schema.optional(Schema.Literal(false)), message: Schema.optional(Schema.String) }) : operation.output,
+          output:
+            operation.name === "tabs.list"
+              ? Schema.Struct({
+                  ...Browser.State.fields,
+                  connected: Schema.optional(Schema.Literal(false)),
+                  message: Schema.optional(Schema.String),
+                })
+              : operation.output,
           options: {
             namespace: separator < 0 ? "browser" : `browser.${operation.name.slice(0, separator)}`,
             permission: "browser",
@@ -276,7 +372,11 @@ function decodeResult<Output extends Schema.Codec<unknown>>(
   })
 }
 
-function modelResult(output: Schema.Schema.Type<Browser.Operation["output"]>, files: readonly Browser.File[], saved: Effect.Success<ReturnType<typeof BrowserFiles.save>>) {
+function modelResult(
+  output: Schema.Schema.Type<Browser.Operation["output"]>,
+  files: readonly Browser.File[],
+  saved: Effect.Success<ReturnType<typeof BrowserFiles.save>>,
+) {
   return Effect.gen(function* () {
     return {
       output: saved.length ? { ...output, files: saved } : output,
@@ -295,7 +395,9 @@ function modelResult(output: Schema.Schema.Type<Browser.Operation["output"]>, fi
   })
 }
 
-export function normalizeAction(action: Exclude<Browser.Input, { readonly type: "wait" }>): Exclude<Browser.Action, { type: "wait" }> {
+export function normalizeAction(
+  action: Exclude<Browser.Input, { readonly type: "wait" }>,
+): Exclude<Browser.Action, { type: "wait" }> {
   if (action.type === "find") {
     const { query, ...rest } = action
     return { ...rest, text: parameter(rest.text, query, "text", "query") }
@@ -318,20 +420,33 @@ export function normalizeAction(action: Exclude<Browser.Input, { readonly type: 
   const { path, ...rest } = action
   const byPath = rest.type === "navigate" ? "browser.navigate({ tabID, path })" : "browser.tabs.open({ path })"
   if (rest.url !== undefined && path !== undefined)
-    throw new Tool.Error({ message: `${call} takes url or path, not both. Pass url for a web address, or path for a workspace file.` })
+    throw new Tool.Error({
+      message: `${call} takes url or path, not both. Pass url for a web address, or path for a workspace file.`,
+    })
   if (rest.type === "tabs.open" && rest.url === undefined && path === undefined) return rest
   if (rest.type === "navigate" && rest.url === undefined && path === undefined)
-    throw new Tool.Error({ message: 'browser.navigate needs url or path, for example browser.navigate({ tabID, url: "https://example.com" }) or browser.navigate({ tabID, path: "report.html" }).' })
+    throw new Tool.Error({
+      message:
+        'browser.navigate needs url or path, for example browser.navigate({ tabID, url: "https://example.com" }) or browser.navigate({ tabID, path: "report.html" }).',
+    })
   const value = (rest.url ?? path)?.trim() || (path === undefined ? "about:blank" : "")
   // The address a tab loads a workspace file from. It names a grant, not a file, so only the file's path can open it.
   if (/^oc-preview:/i.test(value))
-    throw new Tool.Error({ metadata: { code: "invalid_path" }, message: `This is an internal address of a workspace file, which no call can open. Pass the file's own path to ${byPath}, or click a link in the page.` })
+    throw new Tool.Error({
+      metadata: { code: "invalid_path" },
+      message: `This is an internal address of a workspace file, which no call can open. Pass the file's own path to ${byPath}, or click a link in the page.`,
+    })
   // tabs.list shows a workspace file as file: (this machine's workspace) or workspace: (a remote server's). Either
   // one names the file, in url or in path, and takes the same route as a path.
   if (path !== undefined || /^(?:file|workspace):/i.test(value)) {
     if (!value || (BrowserFiles.address(value) && !/^(?:file|workspace):/i.test(value)))
-      throw new Tool.Error({ metadata: { code: "invalid_path" }, message: `${call} needs path to name a workspace file, for example "report.html". Pass a web address as url.` })
-    return rest.type === "navigate" ? { type: "navigate.path", tabID: rest.tabID, path: value } : { type: "preview", path: value }
+      throw new Tool.Error({
+        metadata: { code: "invalid_path" },
+        message: `${call} needs path to name a workspace file, for example "report.html". Pass a web address as url.`,
+      })
+    return rest.type === "navigate"
+      ? { type: "navigate.path", tabID: rest.tabID, path: value }
+      : { type: "preview", path: value }
   }
   // A filesystem path would otherwise gain a scheme and parse as a hostname: /tmp/x becomes https://tmp/x.
   if (/^(?:[\\/.~]|[a-zA-Z]:[\\/])/.test(value))
@@ -351,7 +466,8 @@ export function normalizeAction(action: Exclude<Browser.Input, { readonly type: 
     })
   // Percent-encoding can grow the URL past the bound the desktop decodes from `command`.
   const normalized = { ...rest, url: url.href }
-  if (!Schema.is(Browser.Action)(normalized)) throw new Tool.Error({ message: "The URL is longer than 2048 characters once encoded. Open a shorter address." })
+  if (!Schema.is(Browser.Action)(normalized))
+    throw new Tool.Error({ message: "The URL is longer than 2048 characters once encoded. Open a shorter address." })
   return normalized
 }
 
@@ -521,9 +637,11 @@ const refVisibility =
 const selectorVisibility = (selector: string) =>
   `(() => { const found = [...document.querySelectorAll(${JSON.stringify(selector)})]; return { count: found.length, visible: found.filter((element) => element.checkVisibility()).length } })()`
 
-function evaluateAction(input: Extract<Browser.Input, { readonly type: "evaluate" }>): Extract<Browser.Action, { type: "evaluate" }> {
+function evaluateAction(
+  input: Extract<Browser.Input, { readonly type: "evaluate" }>,
+): Extract<Browser.Action, { type: "evaluate" }> {
   const script = input.script ?? input.expression ?? input.code
-  if ([input.expression, input.code].some(value => value !== undefined && value !== script))
+  if ([input.expression, input.code].some((value) => value !== undefined && value !== script))
     throw new Tool.Error({ message: "Conflicting script, expression or code. Pass one script to evaluate." })
   if (script === undefined)
     throw new Tool.Error({

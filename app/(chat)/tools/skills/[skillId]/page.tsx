@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { isPaidTier, tierMeetsMinimum } from "@/lib/auth/plan";
+import { tierMeetsMinimum } from "@/lib/auth/plan";
 import { getMaiUser } from "@/lib/auth/session";
 import {
   getSkillCategoryLabel,
@@ -43,13 +43,13 @@ export default async function SkillDetailPage({
   const user = await getMaiUser();
   const userId = user ? user.id || user.email : null;
   const locked = !tierMeetsMinimum(user?.tier, manifest.minTier);
-  const paid = isPaidTier(user?.tier);
 
-  // État d'installation lu directement en base (appariement templateId,
-  // migration 0019) : la fiche serveur ne dépend d'aucun cookie.
+  // État d'installation et d'activation lu directement en base (appariement
+  // templateId, migrations 0019 & 0123) : ouvert à tous les forfaits éligibles.
   let installed = false;
+  let enabled = false;
   let installedSkillId: string | null = null;
-  if (userId && paid) {
+  if (userId) {
     const [{ dbReady }, { skill }, { and, eq }] = await Promise.all([
       import("@/lib/db/queries"),
       import("@/lib/db/schema"),
@@ -58,12 +58,13 @@ export default async function SkillDetailPage({
     try {
       const db = await dbReady();
       const rows = await db
-        .select({ id: skill.id })
+        .select({ id: skill.id, isEnabled: skill.isEnabled })
         .from(skill)
         .where(and(eq(skill.userId, userId), eq(skill.templateId, manifest.id)))
         .limit(1);
       if (rows[0]) {
         installed = true;
+        enabled = rows[0].isEnabled !== false;
         installedSkillId = rows[0].id;
       }
     } catch {
@@ -74,6 +75,7 @@ export default async function SkillDetailPage({
   return (
     <SkillDetailClient
       categoryLabel={getSkillCategoryLabel(manifest.category)}
+      enabled={enabled}
       installed={installed}
       installedSkillId={installedSkillId}
       locked={locked}

@@ -52,10 +52,10 @@ type Tool = {
 }
 
 const QUESTION_CANCELLED_FEEDBACK =
-  "This non-interactive run cannot ask the user questions, so the question was cancelled. Continue without an answer; make reasonable assumptions and state them."
+  "Cette exécution non interactive ne peut pas poser de questions à l’utilisateur ; la question a donc été annulée. Poursuivez sans réponse en formulant des hypothèses raisonnables et en les précisant."
 
 const PERMISSION_REJECTED_FEEDBACK =
-  "This non-interactive run cannot ask the user for permission, so the request was rejected. Continue without this action."
+  "Cette exécution non interactive ne peut pas demander de permission à l’utilisateur ; la demande a donc été refusée. Poursuivez sans cette action."
 
 /**
  * Runs one prompt to completion:
@@ -66,7 +66,7 @@ const PERMISSION_REJECTED_FEEDBACK =
 export async function runNonInteractivePrompt(input: Input) {
   const controller = new AbortController()
   const stream = input.client.event.subscribe({ signal: controller.signal })[Symbol.asyncIterator]()
-  if ((await stream.next()).done) throw new Error("Event stream disconnected before prompt admission")
+  if ((await stream.next()).done) throw new Error("Flux d’événements déconnecté avant l’admission de l’invite")
 
   const messageID = SessionMessage.ID.create()
   const render = renderer(input)
@@ -100,7 +100,7 @@ export async function runNonInteractivePrompt(input: Input) {
       UI.println(
         UI.Style.TEXT_WARNING_BOLD + "!",
         UI.Style.TEXT_NORMAL +
-          `permission requested: ${request.action} (${request.resources.join(", ")}); auto-rejecting`,
+          `permission demandée : ${request.action} (${request.resources.join(", ")}) ; refus automatique`,
       )
     await input.client.permission
       .reply({
@@ -136,7 +136,7 @@ export async function runNonInteractivePrompt(input: Input) {
     if (!question)
       state.failure ??= {
         type: "unknown",
-        message: `Cancelled a request for input this run cannot answer: ${form.title}`,
+        message: `Demande de saisie annulée (exécution non interactive) : ${form.title}`,
       }
   }
 
@@ -148,7 +148,7 @@ export async function runNonInteractivePrompt(input: Input) {
       })
       if (next.done) {
         if (controller.signal.aborted) return
-        throw new Error("Event stream disconnected during prompt execution")
+        throw new Error("Flux d’événements déconnecté pendant l’exécution de l’invite")
       }
       const event = next.value
       if (event.type === "permission.asked") {
@@ -316,16 +316,16 @@ function finalError(
   state: { failure?: RunError; outcomes: Outcome[] },
 ) {
   if (state.failure) return state.failure
-  if (!run.found) return { type: "unknown", message: "Prompt was not promoted" }
+  if (!run.found) return { type: "unknown", message: "L’invite n’a pas été promue" }
   const idles = run.messages.filter((message) => message.type === "idle")
   const recorded = idles.length > 0 ? idles : state.outcomes
   // The first marker closes this prompt's turn. Later ones count only as replies woken by this
   // prompt's background jobs; otherwise they belong to other prompts, possibly from another client.
   const turns = run.background ? recorded : recorded.slice(0, 1)
   const final = turns.find((turn) => turn.outcome !== "succeeded") ?? turns[0]
-  if (!final) return { type: "unknown", message: "Session ended without a recorded outcome" }
+  if (!final) return { type: "unknown", message: "La session s’est terminée sans résultat enregistré" }
   if (final.outcome === "succeeded") return
-  const fallback = { type: final.outcome === "failed" ? "unknown" : "aborted", message: `Session ${final.outcome}` }
+  const fallback = { type: final.outcome === "failed" ? "unknown" : "aborted", message: `Session : ${final.outcome}` }
   return final.error ?? state.outcomes.find((turn) => turn.id === final.id)?.error ?? fallback
 }
 
@@ -337,7 +337,7 @@ function terminalOutcome(event: Event): Outcome | undefined {
   return {
     id,
     outcome: "interrupted",
-    error: { type: "aborted", message: `Session interrupted: ${event.data.reason}` },
+    error: { type: "aborted", message: `Session interrompue : ${event.data.reason}` },
   }
 }
 
@@ -406,7 +406,7 @@ function renderer(input: Input) {
     if (emit(part.kind, end, { part: json })) return
     const trimmed = value.trim()
     if (!trimmed) return
-    const line = part.kind === "text" ? trimmed : `Thinking: ${trimmed}`
+    const line = part.kind === "text" ? trimmed : `Réflexion : ${trimmed}`
     if (!process.stdout.isTTY) return void process.stdout.write(line + EOL)
     block(part.kind === "text" ? line : `${UI.Style.TEXT_DIM}\u001b[3m${line}\u001b[0m${UI.Style.TEXT_NORMAL}`)
   }
@@ -474,7 +474,7 @@ function renderer(input: Input) {
       if (emit("background_wait", Date.now(), { jobs: list })) return
       UI.println(
         UI.Style.TEXT_DIM +
-          `waiting for ${jobs.length} background job${jobs.length === 1 ? "" : "s"}` +
+          `en attente de ${jobs.length} tâche${jobs.length === 1 ? "" : "s"} en arrière-plan` +
           UI.Style.TEXT_NORMAL,
       )
     },
@@ -491,7 +491,7 @@ function renderer(input: Input) {
         if (emit("retry", time, retry)) return
         UI.println(
           UI.Style.TEXT_WARNING_BOLD + "!",
-          UI.Style.TEXT_NORMAL + `retrying (attempt ${retry.attempt}): ${retry.error.message}`,
+          UI.Style.TEXT_NORMAL + `nouvelle tentative (essai ${retry.attempt}) : ${retry.error.message}`,
         )
         return
       }

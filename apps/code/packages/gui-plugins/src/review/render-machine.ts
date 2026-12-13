@@ -13,8 +13,7 @@ export type ReviewRenderEvent =
   | { readonly type: "disposed" }
 
 export type ReviewRenderEffect =
-  | { readonly type: "frame.schedule"; readonly attempt: number }
-  | { readonly type: "frame.cancel" }
+  { readonly type: "frame.schedule"; readonly attempt: number } | { readonly type: "frame.cancel" }
 
 export type ReviewRenderTransition = {
   readonly state: ReviewRenderState

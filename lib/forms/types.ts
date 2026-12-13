@@ -1,8 +1,5 @@
 export type FormQuestionType =
-  | "text"
-  | "single_choice"
-  | "multi_choice"
-  | "rating";
+  "text" | "single_choice" | "multi_choice" | "rating";
 
 export type FormQuestion = {
   id: string;

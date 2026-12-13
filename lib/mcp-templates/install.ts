@@ -43,8 +43,7 @@ export type McpTemplateInstallSuccess = {
 };
 
 export type McpTemplateInstallResult =
-  | McpTemplateInstallSuccess
-  | McpTemplateInstallFailure;
+  McpTemplateInstallSuccess | McpTemplateInstallFailure;
 
 export function splitTemplateArgs(args?: string): string[] {
   return args ? args.split(" ").filter(Boolean) : [];

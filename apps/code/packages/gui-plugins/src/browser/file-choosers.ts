@@ -7,7 +7,10 @@ export function guardFileChoosers(cdp: Cdp, activity: TabActivity, refuse: (mess
   const targets = new Map<string | undefined, { enabled: boolean; ready: Promise<void> }>()
 
   const off = cdp.on("Page.fileChooserOpened", () => {
-    if (activityOwner(activity) === "agent") refuse("Agent actions cannot open a native file picker. Use browser.files.upload({ tabID, ref, paths }) for a file input.")
+    if (activityOwner(activity) === "agent")
+      refuse(
+        "Agent actions cannot open a native file picker. Use browser.files.upload({ tabID, ref, paths }) for a file input.",
+      )
   })
 
   function set(sessionID: string | undefined, enabled: boolean) {
@@ -23,7 +26,7 @@ export function guardFileChoosers(cdp: Cdp, activity: TabActivity, refuse: (mess
   function update() {
     const enabled = activityOwner(activity) === "agent"
 
-    return Promise.all(Array.from(targets.keys(), id => set(id, enabled)))
+    return Promise.all(Array.from(targets.keys(), (id) => set(id, enabled)))
   }
 
   return {

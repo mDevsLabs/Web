@@ -10,5 +10,10 @@ export function previewRange(header: string | null, size: number) {
   if ((!first && !last) || !Number.isSafeInteger(start) || start > end || start >= size)
     return { status: 416, length: 0, content: `bytes */${size}` }
 
-  return { status: 206, length: end - start + 1, content: `bytes ${start}-${end}/${size}`, range: `bytes=${start}-${end}` }
+  return {
+    status: 206,
+    length: end - start + 1,
+    content: `bytes ${start}-${end}/${size}`,
+    range: `bytes=${start}-${end}`,
+  }
 }

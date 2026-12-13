@@ -78,17 +78,7 @@ const MAX_CACHED_LINKS = 20
 /** When a session has no cached links yet, scan at most this many recent assistant messages. */
 export const COLD_ASSISTANT_LIMIT = 10
 
-const GENERIC_LABELS = [
-  "here",
-  "link",
-  "this link",
-  "open",
-  "view",
-  "click here",
-  "url",
-  "page",
-  "preview",
-]
+const GENERIC_LABELS = ["here", "link", "this link", "open", "view", "click here", "url", "page", "preview"]
 
 const GITHUB_CHROME_PATHS = [
   "login",
@@ -252,7 +242,8 @@ export function extractTextLinks(text: string): Array<{ url: string; label?: str
   const results: Array<{ url: string; label?: string; index: number }> = []
   const covered: Array<[number, number]> = []
 
-  const mdPattern = /\[([^\]\n]{1,200})\]\(((?:https?|artifact|workspace|file):\/\/[^\s<>)]+(?:\([^\s<>)]*\)[^\s<>)]*)*)\)/gi
+  const mdPattern =
+    /\[([^\]\n]{1,200})\]\(((?:https?|artifact|workspace|file):\/\/[^\s<>)]+(?:\([^\s<>)]*\)[^\s<>)]*)*)\)/gi
 
   for (const match of stripped.matchAll(mdPattern)) {
     const start = match.index ?? 0
@@ -270,9 +261,7 @@ export function extractTextLinks(text: string): Array<{ url: string; label?: str
     results.push({ url: match[1], index: start })
   }
 
-  return results
-    .sort((a, b) => a.index - b.index)
-    .map(({ url, label }) => (label ? { url, label } : { url }))
+  return results.sort((a, b) => a.index - b.index).map(({ url, label }) => (label ? { url, label } : { url }))
 }
 
 /** Returns the cached links for one session, newest-first. */
@@ -329,11 +318,7 @@ export function syncSessionLinks(
   const nextLinks = [...merged.values()].reverse().slice(0, MAX_CACHED_LINKS)
   const nextLastMessageID = messages[messages.length - 1]?.id
 
-  if (
-    existing &&
-    existing.lastMessageID === nextLastMessageID &&
-    cachedLinksEqual(existing.links, nextLinks)
-  ) {
+  if (existing && existing.lastMessageID === nextLastMessageID && cachedLinksEqual(existing.links, nextLinks)) {
     return undefined
   }
 
@@ -412,26 +397,24 @@ export function resolveSessionLinks(
     ...newestFirst.filter((item) => item.kind !== "github"),
   ]
 
-  return prioritized
-    .slice(0, limit)
-    .map((item) => {
-      const visit = visitByKey.get(item.key)
+  return prioritized.slice(0, limit).map((item) => {
+    const visit = visitByKey.get(item.key)
 
-      const originIcon =
-        (item.kind === "local" || item.kind === "preview") && item.origin ? iconByOrigin.get(item.origin) : undefined
+    const originIcon =
+      (item.kind === "local" || item.kind === "preview") && item.origin ? iconByOrigin.get(item.origin) : undefined
 
-      const title = pickTitle(item.detail, [visit?.title, item.tabTitle, item.label, item.title])
+    const title = pickTitle(item.detail, [visit?.title, item.tabTitle, item.label, item.title])
 
-      return {
-        url: item.url,
-        key: item.key,
-        kind: item.kind,
-        title,
-        detail: item.detail,
-        icon: visit?.icon ?? item.tabIcon ?? originIcon,
-        fallbackIcon: item.fallbackIcon,
-      }
-    })
+    return {
+      url: item.url,
+      key: item.key,
+      kind: item.kind,
+      title,
+      detail: item.detail,
+      icon: visit?.icon ?? item.tabIcon ?? originIcon,
+      fallbackIcon: item.fallbackIcon,
+    }
+  })
 }
 
 /** Collects and enriches high-signal links from the session's messages, open tabs, and browser visits. */

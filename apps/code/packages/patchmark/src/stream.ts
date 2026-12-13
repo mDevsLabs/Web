@@ -119,7 +119,10 @@ export class PatchmarkStream {
   private provisionalRefs: string[] = []
   private nextId = 0
   private cache = new WeakMap<BNode, { version: number; result: Converted }>()
-  private itemCache = new WeakMap<BNode, { version: number; item: ListItemNode; used: Set<string>; unresolved: Set<string> }>()
+  private itemCache = new WeakMap<
+    BNode,
+    { version: number; item: ListItemNode; used: Set<string>; unresolved: Set<string> }
+  >()
   private disallowMath = new Set<number>()
 
   constructor(options: StreamOptions = {}) {
@@ -355,7 +358,18 @@ export class PatchmarkStream {
             ? this.lines.length
             : end.endLine
         const raw = this.joinLines(node.startLine, rawEndLine)
-        nextBlocks.push(this.makeBlock(-1, this.lineStarts[node.startLine - 1]!, raw, "settled", kind, ctx.used, this.parser.refmap, null))
+        nextBlocks.push(
+          this.makeBlock(
+            -1,
+            this.lineStarts[node.startLine - 1]!,
+            raw,
+            "settled",
+            kind,
+            ctx.used,
+            this.parser.refmap,
+            null,
+          ),
+        )
         newSettledMeta.push({ docIndex: first, lastIndex: last, unresolved: ctx.unresolved })
       }
       this.settledNodes = last + 1
@@ -382,7 +396,12 @@ export class PatchmarkStream {
         block.id = prev.id
         if (block.status === "settled") {
           patches.push({ op: "finalize", id: block.id, index, block })
-        } else if (prev.raw === block.raw && prev.liveRaw === block.liveRaw && prev.status === block.status && prev.defs === block.defs) {
+        } else if (
+          prev.raw === block.raw &&
+          prev.liveRaw === block.liveRaw &&
+          prev.status === block.status &&
+          prev.defs === block.defs
+        ) {
           block = prev
         } else {
           patches.push({ op: "replace", id: block.id, index, block })
@@ -485,7 +504,11 @@ export class PatchmarkStream {
       }
       if (patchedInFrame) {
         this.blocks[idx] = updated
-      } else if (old.defs !== updated.defs || old.html !== updated.html || JSON.stringify(old.kind) !== JSON.stringify(updated.kind)) {
+      } else if (
+        old.defs !== updated.defs ||
+        old.html !== updated.html ||
+        JSON.stringify(old.kind) !== JSON.stringify(updated.kind)
+      ) {
         this.blocks[idx] = updated
         patches.push({ op: "replace", id: updated.id, index: idx, block: updated })
       }
@@ -627,7 +650,9 @@ export class PatchmarkStream {
           raw = this.joinTail(node.startLine, lineCount) + visible
         } else {
           const nextStart = !isLastVisUnit ? tailNodes[units[u + 1]!.first]!.startLine - 1 : end.endLine
-          const endLine = !this.options.settleOnComplete ? Math.min(nextStart, lineCount) : Math.min(end.endLine, lineCount)
+          const endLine = !this.options.settleOnComplete
+            ? Math.min(nextStart, lineCount)
+            : Math.min(end.endLine, lineCount)
           raw = this.joinLines(node.startLine, endLine) + (end.endLine > lineCount ? visible : "")
         }
       }
@@ -698,7 +723,8 @@ export class PatchmarkStream {
       if (defs.length > 0) block.defs = defs.join("\n")
     }
     if (liveRaw !== null) block.liveRaw = liveRaw
-    if (this.options.renderHtml) block.html = renderBlockKindToHtml(kind, { gfm: this.options.gfm, math: this.options.math })
+    if (this.options.renderHtml)
+      block.html = renderBlockKindToHtml(kind, { gfm: this.options.gfm, math: this.options.math })
     return block
   }
 
@@ -926,7 +952,22 @@ export class PatchmarkStream {
   }
 }
 
-const VOID_TAGS = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"])
+const VOID_TAGS = new Set([
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "param",
+  "source",
+  "track",
+  "wbr",
+])
 const RE_TAG = /<(\/?)([A-Za-z][A-Za-z0-9-]*)\b(?:[^>"']|"[^"]*"|'[^']*')*?(\/?)>/g
 
 /** Open minus closed (non-void) tags in an HTML block */

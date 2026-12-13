@@ -9,8 +9,7 @@ const XAI_BASE_URL = "https://api.x.ai/v1"
 const GOOGLE_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 
 export type RealtimeTransportInput =
-  | { readonly type: "webrtc"; readonly sdp: string; readonly dcid?: number }
-  | { readonly type: "websocket" }
+  { readonly type: "webrtc"; readonly sdp: string; readonly dcid?: number } | { readonly type: "websocket" }
 
 export type RealtimeTransportType = RealtimeTransportInput["type"]
 

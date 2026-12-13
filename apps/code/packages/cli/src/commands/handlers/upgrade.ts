@@ -2,12 +2,7 @@ import { intro, log, outro, spinner } from "@clack/prompts"
 import { Effect, Option } from "effect"
 import { Commands } from "../commands"
 import { Runtime } from "../../framework/runtime"
-import {
-  MAI_INSTALL_SCRIPT_URL,
-  MAI_RELEASES_PAGE_URL,
-  Updater,
-  extractSemverFromTag,
-} from "../../services/updater"
+import { MAI_INSTALL_SCRIPT_URL, MAI_RELEASES_PAGE_URL, Updater, extractSemverFromTag } from "../../services/updater"
 import { handlePromptErrors } from "../../ui/prompt"
 import { MAI_CODE_VERSION } from "../../version"
 

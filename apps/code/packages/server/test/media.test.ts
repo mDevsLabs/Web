@@ -184,12 +184,10 @@ it.live("serves stored media as refs only to clients that opt in while experimen
         expect(cached.headers.get("etag")).toBe(`"${hash(png)}"`)
         expect((await cached.arrayBuffer()).byteLength).toBe(0)
         for (const invalid of ["deadbeef", "A".repeat(64), "g".repeat(64)])
-          expect((await handler(new Request(`http://mai.local/api/experimental/media/${invalid}`))).status).toBe(
-            400,
-          )
-        expect(
-          (await handler(new Request(`http://mai.local/api/experimental/media/${"0".repeat(64)}`))).status,
-        ).toBe(404)
+          expect((await handler(new Request(`http://mai.local/api/experimental/media/${invalid}`))).status).toBe(400)
+        expect((await handler(new Request(`http://mai.local/api/experimental/media/${"0".repeat(64)}`))).status).toBe(
+          404,
+        )
         expect(Buffer.from(await opted.experimental.media.get({ hash: hash(png) })).toString("base64")).toBe(png)
 
         // A `media:` ref a client received can be sent back as an attachment; pending input keeps it a ref.

@@ -50,7 +50,9 @@ export function DialogDebug() {
 
   Keymap.createLayer(() => ({
     mode: "modal",
-    commands: [{ bind: newDesigns() ? "c" : "return", title: "Copier les infos de diagnostic", group: "Dialogue", run: copy }],
+    commands: [
+      { bind: newDesigns() ? "c" : "return", title: "Copier les infos de diagnostic", group: "Dialogue", run: copy },
+    ],
   }))
 
   const copyAction = () => ({

@@ -13,7 +13,12 @@ export function createPreviews(session: Session, signal: AbortSignal, verifier: 
   const release = (host: string) => {
     if (!grants.delete(host)) return
     failures.delete(host)
-    void session.clearStorageData({ origin: `${previewScheme}://${host}`, storages: ["localstorage", "indexdb", "cachestorage", "filesystem"] }).catch(() => undefined)
+    void session
+      .clearStorageData({
+        origin: `${previewScheme}://${host}`,
+        storages: ["localstorage", "indexdb", "cachestorage", "filesystem"],
+      })
+      .catch(() => undefined)
   }
 
   // File loaders reject for disappearing or unreadable files. Refuse the request without throwing into Electron.

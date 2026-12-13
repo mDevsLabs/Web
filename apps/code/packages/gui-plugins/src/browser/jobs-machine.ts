@@ -117,7 +117,10 @@ export function transitionJobs(state: JobsState, event: JobsEvent): JobsTransiti
 
     // What a job deletes cannot be brought back, so it asks first, wherever it was started from.
     if (deletes(event.job))
-      return { state: { status: "confirming", attempt, job: event.job, last: state.last }, effects: [{ type: "confirm", attempt, job: event.job }] }
+      return {
+        state: { status: "confirming", attempt, job: event.job, last: state.last },
+        effects: [{ type: "confirm", attempt, job: event.job }],
+      }
 
     return run(attempt, event.job)
   }
@@ -161,7 +164,10 @@ function deletes(job: Job) {
 }
 
 function run(attempt: number, job: Job): JobsTransition {
-  return { state: { status: "running", attempt, job }, effects: [{ type: "run", attempt, job, timeoutMs: JOB_TIMEOUT_MS[job.type] }] }
+  return {
+    state: { status: "running", attempt, job },
+    effects: [{ type: "run", attempt, job, timeoutMs: JOB_TIMEOUT_MS[job.type] }],
+  }
 }
 
 /** Whether an import wrote cookies, so the user is signed in where the other browser was. */

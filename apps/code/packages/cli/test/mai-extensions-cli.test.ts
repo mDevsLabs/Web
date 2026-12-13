@@ -1,0 +1,152 @@
+import { describe, expect, test } from "bun:test"
+import type { MaiMcpTemplatesSnapshot, MaiPluginsSnapshot } from "@mdevs/mai-auth"
+import {
+  formatMaiMcpTemplatesTable,
+  formatMaiPluginsTable,
+  looksLikeNpmOrLocalPluginSpec,
+  resolveMaiMcpServerMatch,
+  resolveMaiMcpTemplateMatch,
+  resolveMaiPluginCatalogMatch,
+  resolveMaiUserPluginMatch,
+} from "../src/commands/handlers/auth/mai-extensions"
+
+const pluginsFixture: MaiPluginsSnapshot = {
+  categories: [{ id: "dev", name: "Développement" }],
+  catalog: [
+    {
+      author: "mAI",
+      id: "github",
+      name: "GitHub",
+      description: "Dépôts GitHub",
+      category: "dev",
+      categoryLabel: "Développement",
+      permissions: { allowWrite: false },
+      tags: ["git"],
+      tools: [],
+      version: "1.0.0",
+      installedVersion: "1.0.0",
+      installed: true,
+      enabled: true,
+      integration: {
+        providerId: "github",
+        label: "Personal Access Token",
+        placeholder: "ghp_...",
+        helpUrl: "https://github.com/settings/tokens",
+        fields: [],
+        accountLabel: "@demo",
+        connected: true,
+      },
+    },
+  ],
+  personal: [
+    {
+      id: "usr_1",
+      name: "Mon Script Perso",
+      description: "Utilitaire",
+      slug: "mon-script",
+      isEnabled: false,
+      kind: "webhook",
+    },
+  ],
+  vaultConfigured: true,
+}
+
+const mcpFixture: MaiMcpTemplatesSnapshot = {
+  vaultConfigured: true,
+  categories: [{ id: "docs", label: "Documentation" }],
+  templates: [
+    {
+      activation: "manual",
+      author: "Context7",
+      id: "context7",
+      name: "Context7",
+      description: "Docs à jour",
+      category: "docs",
+      categoryLabel: "Documentation",
+      authType: "api_key",
+      transport: "streamable_http",
+      minTier: "free",
+      tierAllowed: true,
+      docsUrl: "https://context7.com",
+      setupInstructions: [],
+      credentials: [],
+      oauthSupported: false,
+      readOnly: true,
+      requireApproval: "ask_permission",
+      tags: [],
+      verifiedAt: "2026-01-01",
+      installed: true,
+      installedServerId: "srv_ctx7",
+      enabled: true,
+      missingRequiredCredentials: false,
+    },
+  ],
+  servers: [
+    {
+      id: "srv_ctx7",
+      name: "Context7",
+      templateId: "context7",
+      transport: "streamable_http",
+      authType: "api_key",
+      isEnabled: true,
+      missingRequiredCredentials: false,
+      cachedToolCount: 3,
+      description: null,
+      uptimeStatus: null,
+    },
+  ],
+}
+
+describe("cli mai-extensions helpers", () => {
+  test("distingue les ID du catalogue mAI des paquets npm/Git/locaux", () => {
+    expect(looksLikeNpmOrLocalPluginSpec("github")).toBe(false)
+    expect(looksLikeNpmOrLocalPluginSpec("stripe")).toBe(false)
+    expect(looksLikeNpmOrLocalPluginSpec("@scope/plugin")).toBe(true)
+    expect(looksLikeNpmOrLocalPluginSpec("./local-plugin")).toBe(true)
+    expect(looksLikeNpmOrLocalPluginSpec("git+ssh://git@github.com/a/b.git")).toBe(true)
+  })
+
+  test("résout et formate les plugins catalogue & personnels", () => {
+    expect(resolveMaiPluginCatalogMatch(pluginsFixture, "GitHub")?.id).toBe("github")
+    expect(resolveMaiUserPluginMatch(pluginsFixture, "mon-script")?.id).toBe("usr_1")
+
+    const table = formatMaiPluginsTable(pluginsFixture)
+    expect(table).toContain("github")
+    expect(table).toContain("Connecté (Personal Access Token)")
+    expect(table).toContain("Mon Script Perso")
+  })
+
+  test("résout et formate les modèles et serveurs MCP mAI Web", () => {
+    expect(resolveMaiMcpTemplateMatch(mcpFixture, "Context7")?.id).toBe("context7")
+    expect(resolveMaiMcpServerMatch(mcpFixture, "context7")?.id).toBe("srv_ctx7")
+
+    const table = formatMaiMcpTemplatesTable(mcpFixture.templates, mcpFixture.servers)
+    expect(table).toContain("context7")
+    expect(table).toContain("Activé ✓")
+  })
+
+  test("expose l’aide française des nouvelles sous-commandes mcp et plugin", async () => {
+    const mcpHelp = await Bun.spawn([process.execPath, "run", "src/index.ts", "mcp", "--help"], {
+      cwd: new URL("..", import.meta.url).pathname,
+      stdout: "pipe",
+      stderr: "pipe",
+    })
+    const mcpStdout = await new Response(mcpHelp.stdout).text()
+    expect(await mcpHelp.exited).toBe(0)
+    expect(mcpStdout).toContain("templates")
+    expect(mcpStdout).toContain("install")
+    expect(mcpStdout).toContain("enable")
+    expect(mcpStdout).toContain("disable")
+    expect(mcpStdout).toContain("remove")
+
+    const pluginHelp = await Bun.spawn([process.execPath, "run", "src/index.ts", "plugin", "--help"], {
+      cwd: new URL("..", import.meta.url).pathname,
+      stdout: "pipe",
+      stderr: "pipe",
+    })
+    const pluginStdout = await new Response(pluginHelp.stdout).text()
+    expect(await pluginHelp.exited).toBe(0)
+    expect(pluginStdout).toContain("enable")
+    expect(pluginStdout).toContain("disable")
+  }, 15_000)
+})

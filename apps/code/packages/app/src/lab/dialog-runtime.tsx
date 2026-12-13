@@ -547,8 +547,7 @@ export function createLabFetch(
       return errorResponse("UnauthorizedError", "Authentication required", 401)
     }
 
-    const directory =
-      url.searchParams.get("location[directory]") ?? url.searchParams.get("directory") ?? LAB_DIRECTORY
+    const directory = url.searchParams.get("location[directory]") ?? url.searchParams.get("directory") ?? LAB_DIRECTORY
 
     const location = locationEnvelope(directory)
 

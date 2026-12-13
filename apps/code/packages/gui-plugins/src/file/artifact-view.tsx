@@ -25,7 +25,13 @@ import { Markdown } from "@mdevs/mai-session-ui/markdown"
 import { MarkdownProvider, useMarkdown } from "@mdevs/mai-session-ui/context/markdown"
 import { artifactKind } from "@mdevs/mai-util/artifact"
 import { getDirectory, getFilename } from "@mdevs/mai-util/path"
-import { createKeyed, usePlugin, type FileContent, type MountedSession, type SessionScreen } from "@mdevs/mai-plugin/gui"
+import {
+  createKeyed,
+  usePlugin,
+  type FileContent,
+  type MountedSession,
+  type SessionScreen,
+} from "@mdevs/mai-plugin/gui"
 import {
   blobUrlFromContent,
   bytesFromContent,

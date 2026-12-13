@@ -70,7 +70,7 @@ export function CommandPaletteDialog() {
         ? `${name} · ${basename}`
         : name || basename
     const searchFooter = [
-      session.time.archived !== undefined ? "Archived session" : "Session",
+      session.time.archived !== undefined ? "Session archivée" : "Session",
       label ? Locale.truncate(label, 30) : undefined,
     ]
       .filter(Boolean)
@@ -115,7 +115,7 @@ export function CommandPaletteDialog() {
     title: setting.title,
     category: setting.category,
     searchText: setting.keywords?.join(" "),
-    searchFooter: `Settings · ${setting.category}`,
+    searchFooter: `Paramètres · ${setting.category}`,
     value: `setting:${settingID(setting)}`,
     onSelect: (dialog: DialogContext) => {
       dialog.replace(() => <DialogConfig current={settingID(setting)} />)
@@ -131,7 +131,7 @@ export function CommandPaletteDialog() {
         .map((option) => ({
           ...option,
           value: `suggested:${option.value}`,
-          category: "Suggested",
+          category: "Suggérées",
         })),
       ...options(),
     ]
@@ -140,15 +140,15 @@ export function CommandPaletteDialog() {
   return (
     <DialogSelect
       ref={(value) => (ref = value)}
-      title="Commands"
+      title="Commandes"
       searchInTitle
-      titlePlaceholder="Search commands"
+      titlePlaceholder="Rechercher une commande"
       options={list()}
       onFilter={setFilter}
       noMatchView={
         sessionID() && matched.loading ? (
           <box paddingLeft={DIALOG_LIST_INSET} paddingRight={DIALOG_LIST_INSET}>
-            <text fg={theme.text.muted}>Searching session…</text>
+            <text fg={theme.text.muted}>Recherche de la session…</text>
           </box>
         ) : undefined
       }

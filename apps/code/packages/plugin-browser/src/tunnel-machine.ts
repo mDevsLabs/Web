@@ -21,8 +21,7 @@ export type Entry =
     }
 
 export type State =
-  | { readonly status: "active"; readonly entries: ReadonlyMap<string, Entry> }
-  | { readonly status: "disposed" }
+  { readonly status: "active"; readonly entries: ReadonlyMap<string, Entry> } | { readonly status: "disposed" }
 
 export type ReadOutcome = "chunk" | "eof" | "error" | "interrupted"
 
@@ -35,7 +34,12 @@ export type Event =
   | { readonly type: "socket.errored"; readonly id: string; readonly error: Error }
   | { readonly type: "socket.closed"; readonly id: string }
   | { readonly type: "read.started"; readonly id: string }
-  | { readonly type: "read.settled"; readonly id: string; readonly outcome: ReadOutcome; readonly socketClosed: boolean }
+  | {
+      readonly type: "read.settled"
+      readonly id: string
+      readonly outcome: ReadOutcome
+      readonly socketClosed: boolean
+    }
   | { readonly type: "write.started"; readonly id: string }
   | {
       readonly type: "write.settled"

@@ -3,11 +3,11 @@
 Surface HTTP du serveur local, décrite en `Effect HttpApi`. Source de la
 spécification OpenAPI et du client typé.
 
-| | |
-| --- | --- |
-| Dossier | `packages/protocol` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
+|             |                                |
+| ----------- | ------------------------------ |
+| Dossier     | `packages/protocol`            |
+| Typecheck   | `bun run typecheck`            |
+| Tests       | `bun run test`                 |
 | Publication | `publishConfig.access: public` |
 
 ## Structure

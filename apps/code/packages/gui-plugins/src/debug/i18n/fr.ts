@@ -1,6 +1,6 @@
 export default {
   "command.toggle": "Afficher ou masquer la barre de débogage",
-  providerAriaLabel: "Diagnostic des performances du fournisseur",
+  providerAriaLabel: "Diagnostic des performances du compte",
   na: "n/a",
   "duration.label": "TIME",
   "duration.tip": "Temps entre l'invite qui a lancé le dernier tour et la fin de la réponse.",

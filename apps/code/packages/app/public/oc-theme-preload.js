@@ -20,9 +20,10 @@
 
   if (themeId === "oc-2") return
 
+  var style
   var css = localStorage.getItem("mai-theme-css-" + mode)
   if (css) {
-    var style = document.createElement("style")
+    style = document.createElement("style")
     style.id = "oc-theme-preload"
     style.textContent =
       ":root{color-scheme:" +

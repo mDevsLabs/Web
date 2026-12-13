@@ -44,9 +44,7 @@ export type Event =
   | { readonly type: "will.quit" }
 
 export type RejectReason =
-  | { readonly kind: "failed"; readonly error: unknown }
-  | { readonly kind: "busy" }
-  | { readonly kind: "quitting" }
+  { readonly kind: "failed"; readonly error: unknown } | { readonly kind: "busy" } | { readonly kind: "quitting" }
 
 export type Command =
   | { readonly type: "stop-plugins"; readonly attempt: number }

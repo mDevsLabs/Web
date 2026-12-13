@@ -7,14 +7,14 @@ export function DialogWorktreeName(props: { onConfirm: (name: string) => void })
   const newDesigns = useNewDesigns()
   return (
     <DialogPrompt
-      title="Name worktree"
-      placeholder="Worktree name"
+      title="Nommer l’arbre de travail"
+      placeholder="Nom de l’arbre de travail"
       onConfirm={(value) => props.onConfirm(slugify(value) || Slug.create())}
       actions={[
         {
-          title: newDesigns() ? "generate name" : "generate one",
+          title: newDesigns() ? "générer un nom" : "en générer un",
           command: "dialog.worktree.generate",
-          commandTitle: "Generate worktree name",
+          commandTitle: "Générer un nom d’arbre de travail",
           onTrigger: (prompt) => prompt.setValue(Slug.create()),
         },
       ]}

@@ -64,7 +64,10 @@ describe("about copy machine", () => {
   })
 
   test.each(["copy.failed", "copy.timed-out"] as const)("%s re-enables the button and reports it", (type) => {
-    const settled = replay([{ type: "copy.requested", text: "Version 1.2.3" }, { type, attempt: 1 }])
+    const settled = replay([
+      { type: "copy.requested", text: "Version 1.2.3" },
+      { type, attempt: 1 },
+    ])
 
     expect(selectAboutCopyView(settled.state).disabled).toBe(false)
     expect(settled.effects).toEqual([{ type: "timer.clear" }, { type: "toast.failed" }])

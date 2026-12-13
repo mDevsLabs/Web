@@ -150,7 +150,11 @@ export function pageMenu(
       ]
     : []
 
-  const handoff = [options.openPage ? item("openPage", { type: "openPage" }) : { label: options.t("menu.pageUnavailable"), enabled: false }]
+  const handoff = [
+    options.openPage
+      ? item("openPage", { type: "openPage" })
+      : { label: options.t("menu.pageUnavailable"), enabled: false },
+  ]
 
   return [navigation, handoff, links, images, spelling, edit, spell, options.extensions]
     .filter((group) => group.length)

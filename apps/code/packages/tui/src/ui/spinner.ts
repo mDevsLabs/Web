@@ -1,6 +1,7 @@
 import type { ColorInput } from "@opentui/core"
 import { RGBA } from "@opentui/core"
 import type { ColorGenerator } from "../component/spinner-renderable"
+import { toRgba } from "../theme/color"
 
 interface AdvancedGradientOptions {
   colors: ColorInput[]
@@ -141,10 +142,9 @@ function calculateColorIndex(
 function createKnightRiderTrail(options: AdvancedGradientOptions): ColorGenerator {
   const { colors, defaultColor, enableFading = true, minAlpha = 0 } = options
 
-  // Use the provided defaultColor if it's an RGBA instance, otherwise convert/default
-  // We use RGBA.fromHex for the fallback to ensure we have an RGBA object.
-  // Note: If defaultColor is a string, we convert it once here.
-  const defaultRgba = defaultColor instanceof RGBA ? defaultColor : RGBA.fromHex((defaultColor as string) || "#000000")
+  // Use the provided defaultColor if it is already an RGBA of this copy, otherwise convert it.
+  // Note: a theme can hand us an RGBA from another @opentui/core copy, so no `instanceof` check here.
+  const defaultRgba = toRgba(defaultColor || "#000000")
 
   // Store the base alpha from the inactive factor
   const baseInactiveAlpha = defaultRgba.a
@@ -197,7 +197,7 @@ function createKnightRiderTrail(options: AdvancedGradientOptions): ColorGenerato
  * @returns Array of RGBA colors with alpha-based trail fade (background-independent)
  */
 export function deriveTrailColors(brightColor: ColorInput, steps: number = 6): RGBA[] {
-  const baseRgba = brightColor instanceof RGBA ? brightColor : RGBA.fromHex(brightColor as string)
+  const baseRgba = toRgba(brightColor)
 
   const colors: RGBA[] = []
 
@@ -237,7 +237,7 @@ export function deriveTrailColors(brightColor: ColorInput, steps: number = 6): R
  * @returns The same color with reduced alpha for background-independent dimming
  */
 export function deriveInactiveColor(brightColor: ColorInput, factor: number = 0.2): RGBA {
-  const baseRgba = brightColor instanceof RGBA ? brightColor : RGBA.fromHex(brightColor as string)
+  const baseRgba = toRgba(brightColor)
 
   // Use the full color brightness but adjust alpha for background-independent dimming
   return RGBA.fromValues(baseRgba.r, baseRgba.g, baseRgba.b, factor)

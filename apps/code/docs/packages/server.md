@@ -3,12 +3,12 @@
 Serveur HTTP local de mAI Code (`mai serve`) : exposition du protocole, flux
 d'événements, authentification de service, routes mAI.
 
-| | |
-| --- | --- |
-| Dossier | `packages/server` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` (délègue à `core/script/test.ts`) |
-| Publication | `publishConfig.access: public` |
+|             |                                                  |
+| ----------- | ------------------------------------------------ |
+| Dossier     | `packages/server`                                |
+| Typecheck   | `bun run typecheck`                              |
+| Tests       | `bun run test` (délègue à `core/script/test.ts`) |
+| Publication | `publishConfig.access: public`                   |
 
 ## Structure
 

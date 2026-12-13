@@ -9,7 +9,7 @@ import { Cause, Deferred, Effect, Exit, Schedule, Semaphore, Stream, Subscriptio
 import { ACPError } from "./error"
 
 export const builtinCommands = new Map([
-  ["compact", { description: "Compact the session", start: "compaction" as const }],
+  ["compact", { description: "Compacter la session", start: "compaction" as const }],
 ])
 
 export type Catalog = {

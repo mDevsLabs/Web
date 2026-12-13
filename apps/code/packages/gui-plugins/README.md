@@ -196,7 +196,7 @@ It then falls back to the quote's composer tile without closing the editor or di
 | `compose({ id: definition })` (host only)        | A process's list of built-ins, keyed by id                                     |
 | `Registry.define<T>(id)`                         | A list your plugin owns and others contribute to                               |
 | `Contract.define<T, Id>(id)`                     | An in-process API one plugin provides to others                                |
-| `Ipc.define(spec)`                               | The main ↔ window contract                                                    |
+| `Ipc.define(spec)`                               | The main ↔ window contract                                                     |
 | `Store.global` / `Store.session`                 | Declared window state the host loads before you read it                        |
 | `createKeyed(source, fn, { otherwise, equals })` | Side effects per provider generation or per value; the only sanctioned effect  |
 | `createLatest(source, fetch)`                    | Async data that never suspends and drops stale replies                         |
@@ -371,7 +371,7 @@ to the displayed repository or worktree instead of adding a second menu item.
 | `ctx.serverEndpoints` (main) | `ServerEndpoints`                                                                  | URL and credentials of a server the windows use                  |
 | `ctx.windows` (main)         | `Windows`                                                                          | The app's main windows                                           |
 | `ctx.embeds` (main)          | `Embeds`                                                                           | `create(view, window)` places a web page                         |
-| `ctx.cli` (main)             | `Cli`                                                                              | The mai CLI the app runs                                    |
+| `ctx.cli` (main)             | `Cli`                                                                              | The mai CLI the app runs                                         |
 
 ### Contracts
 
@@ -390,17 +390,17 @@ when the agent uses the tab. `close` returns true only for a tab closed now; a p
 
 `@mdevs/mai-plugin/gui/builtin` holds what only the built-ins use. It is never published and is not in the modules a plugin bundle may require; a public SDK module never imports it.
 
-| Export                                                  | What it adds                                                                                   |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `onIdle(fn)`                                            | Runs work while the main thread is idle, e.g. a lazy chunk's preload                           |
-| `BuiltinPanel`, `BuiltinPanelTab`                       | `legacy` stored keys of a panel; `first` and stable `dom` ids of a tab                         |
-| `BuiltinCommand`                                        | `follows`: share another command's shortcut inside `scope`                                     |
-| `BuiltinAppLink`                                        | Review a person's activation of an application link in the desktop conversation                |
-| `BuiltinPromptGate`                                     | Work the host waits for, for at most one second, before it sends a prompt or a command         |
-| `BuiltinStore`, `BuiltinStoreFrom`                      | Window stores imported from parts of the app's own keys                                        |
+| Export                                                  | What it adds                                                                                     |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `onIdle(fn)`                                            | Runs work while the main thread is idle, e.g. a lazy chunk's preload                             |
+| `BuiltinPanel`, `BuiltinPanelTab`                       | `legacy` stored keys of a panel; `first` and stable `dom` ids of a tab                           |
+| `BuiltinCommand`                                        | `follows`: share another command's shortcut inside `scope`                                       |
+| `BuiltinAppLink`                                        | Review a person's activation of an application link in the desktop conversation                  |
+| `BuiltinPromptGate`                                     | Work the host waits for, for at most one second, before it sends a prompt or a command           |
+| `BuiltinStore`, `BuiltinStoreFrom`                      | Window stores imported from parts of the app's own keys                                          |
 | `builtinContext(ctx)`                                   | `ctx.desktop.forceFocus`, `ctx.locale.setDirection`, `ctx.provideFor` for per-consumer contracts |
-| `builtinMainContext(ctx)`, `MainStoreFrom`, `Lifecycle` | Main stores imported from settings files or other namespaces, and `lifecycle.restart(handoff)` |
-| `builtinCatalog(catalog)`, `BuiltinCatalog`             | Locales other than English as loaders, loaded when the user picks the locale                   |
+| `builtinMainContext(ctx)`, `MainStoreFrom`, `Lifecycle` | Main stores imported from settings files or other namespaces, and `lifecycle.restart(handoff)`   |
+| `builtinCatalog(catalog)`, `BuiltinCatalog`             | Locales other than English as loaders, loaded when the user picks the locale                     |
 
 Each registry token has the same id as the public one, so the host reads every item through it. The host builds every context with the built-in members; `builtinContext` and `builtinMainContext` only type them. A plugin bundle's catalog holds every locale inline, and the host rejects a bundle whose catalog has a loader.
 

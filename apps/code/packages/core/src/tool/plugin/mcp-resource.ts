@@ -43,7 +43,9 @@ export const Plugin = {
                 ...Permission.invocation(context),
               })
               const catalog =
-                input.server === undefined ? yield* mcp.resourceCatalog() : yield* mcp.resources({ server: input.server })
+                input.server === undefined
+                  ? yield* mcp.resourceCatalog()
+                  : yield* mcp.resources({ server: input.server })
               // MCP App views (`ui://`) are UI for the client to render, not content for the model.
               return {
                 output: {

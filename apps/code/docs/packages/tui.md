@@ -3,11 +3,11 @@
 Interface terminal de mAI Code, en OpenTUI + SolidJS. Elle parle au serveur
 local par `@mdevs/mai-client`.
 
-| | |
-| --- | --- |
-| Dossier | `packages/tui` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
+|                |                                             |
+| -------------- | ------------------------------------------- |
+| Dossier        | `packages/tui`                              |
+| Typecheck      | `bun run typecheck`                         |
+| Tests          | `bun run test`                              |
 | Règles locales | [`AGENTS.md`](../../packages/tui/AGENTS.md) |
 
 ## Structure

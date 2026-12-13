@@ -496,9 +496,9 @@ export function PluginProvider(props: ParentProps<{ packages: PackageSource; dir
       )
         host.toast.show({
           variant: "error",
-          title: `Plugin failed: ${state.target}`,
-          message: "Run /plugins to view details.",
-          action: { label: "Open plugins", run: () => host.keymap.dispatch("plugins.list") },
+          title: `Échec du plugin : ${state.target}`,
+          message: "Exécutez /plugins pour voir les détails.",
+          action: { label: "Ouvrir les plugins", run: () => host.keymap.dispatch("plugins.list") },
         })
     setStore("states", reconcileStore(states))
     log.info("plugin reconciliation completed", { id, durationMs: Date.now() - started, plugins: desired.size })
@@ -570,10 +570,12 @@ export function PluginProvider(props: ParentProps<{ packages: PackageSource; dir
         if (!first) return
         host.toast.show({
           variant: "error",
-          title: failed.length === 1 ? `Plugin failed: ${serverPluginName(first)}` : `${failed.length} plugins failed`,
+          title:
+            failed.length === 1 ? `Échec du plugin : ${serverPluginName(first)}` : `${failed.length} plugins en échec`,
           message:
-            (failed.length > 1 ? `${failed.map(serverPluginName).join(", ")}\n` : "") + "Run /plugins to view details.",
-          action: { label: "Open plugins", run: () => host.keymap.dispatch("plugins.list") },
+            (failed.length > 1 ? `${failed.map(serverPluginName).join(", ")}\n` : "") +
+            "Exécutez /plugins pour voir les détails.",
+          action: { label: "Ouvrir les plugins", run: () => host.keymap.dispatch("plugins.list") },
         })
       })
       .catch(() => undefined)

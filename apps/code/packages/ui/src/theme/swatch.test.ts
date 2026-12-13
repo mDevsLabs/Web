@@ -156,9 +156,7 @@ describe("resolveThemeSwatch", () => {
     expect(contrastRatio(`#${lightFirst.primary.slice(1)}`, `#${lightFirst.stage.slice(1)}`)).toBeGreaterThanOrEqual(
       3.2,
     )
-    expect(contrastRatio(`#${lightFirst.accent.slice(1)}`, `#${lightFirst.stage.slice(1)}`)).toBeGreaterThanOrEqual(
-      3.2,
-    )
+    expect(contrastRatio(`#${lightFirst.accent.slice(1)}`, `#${lightFirst.stage.slice(1)}`)).toBeGreaterThanOrEqual(3.2)
   })
 
   test("resolves a custom seeds DesktopTheme", () => {

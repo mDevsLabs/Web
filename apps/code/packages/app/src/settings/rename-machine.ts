@@ -68,7 +68,8 @@ export function transitionInlineRename(state: InlineRenameState, event: InlineRe
   }
 
   if (event.type === "menu.changed") {
-    if (state.status === "closed" && event.open) return { state: { status: "menu", issued: state.issued }, effects: NONE }
+    if (state.status === "closed" && event.open)
+      return { state: { status: "menu", issued: state.issued }, effects: NONE }
 
     if (state.status === "menu" && !event.open) return { state: closed(state), effects: NONE }
 
@@ -98,7 +99,10 @@ export function transitionInlineRename(state: InlineRenameState, event: InlineRe
     const effects: InlineRenameEffect[] = [{ type: "closed.notify" }, { type: "focus.trigger", ifOwned: false }]
 
     // Escape stops waiting for a save that hangs.
-    return { state: closed(state), effects: state.status === "saving" ? [{ type: "save.cancel" }, ...effects] : effects }
+    return {
+      state: closed(state),
+      effects: state.status === "saving" ? [{ type: "save.cancel" }, ...effects] : effects,
+    }
   }
 
   if (state.status !== "saving" || state.attempt !== event.attempt) return unchanged(state)

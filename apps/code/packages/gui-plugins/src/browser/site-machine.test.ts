@@ -71,7 +71,10 @@ describe("a failed read", () => {
 })
 
 describe("clearing", () => {
-  test.each([["clear.clicked", "clear"], ["clear-cache.clicked", "clear-cache"]] as const)("%s disables both actions and clears only the requested data", (type, effect) => {
+  test.each([
+    ["clear.clicked", "clear"],
+    ["clear-cache.clicked", "clear-cache"],
+  ] as const)("%s disables both actions and clears only the requested data", (type, effect) => {
     const clearing = transitionSite(ready(), { type })
 
     expect(clearing.effects).toEqual([{ type: effect, attempt: 2 }])

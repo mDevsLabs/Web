@@ -21,10 +21,16 @@ export function iconImage(file: Buffer): Buffer | undefined {
     const start = file.readUInt32LE(entry + 12)
 
     // A width or height of 256 is written as 0. An image that runs past the file's end is empty.
-    return { size: Math.max(file[entry] || 256, file[entry + 1] || 256), data: file.subarray(start, start + file.readUInt32LE(entry + 8)) }
+    return {
+      size: Math.max(file[entry] || 256, file[entry + 1] || 256),
+      data: file.subarray(start, start + file.readUInt32LE(entry + 8)),
+    }
   })
     .sort((a, b) => rank(a.size) - rank(b.size) || depth(b.data) - depth(a.data))
-    .reduce<Buffer | undefined>((found, entry) => found ?? (starts(entry.data, PNG) ? entry.data : bitmap(entry.data)), undefined)
+    .reduce<Buffer | undefined>(
+      (found, entry) => found ?? (starts(entry.data, PNG) ? entry.data : bitmap(entry.data)),
+      undefined,
+    )
 }
 
 function starts(file: Buffer, bytes: readonly number[]) {
@@ -68,7 +74,9 @@ function bitmap(data: Buffer) {
   if (colors > 256 || mask > data.length) return
   const masked = mask + maskStride * height <= data.length
   // A 32-bit image carries its own transparency, unless a tool that wrote only the mask left that byte zero throughout.
-  const alpha = bits === 32 && Array.from({ length: width * height }, (_, index) => index).some((index) => data[pixels + index * 4 + 3] !== 0)
+  const alpha =
+    bits === 32 &&
+    Array.from({ length: width * height }, (_, index) => index).some((index) => data[pixels + index * 4 + 3] !== 0)
   const line = width * 4 + 1
   // PNG rows from the top down, each after a zero for "no filter", as red, green, blue and alpha.
   const rows = Buffer.alloc(height * line)
@@ -78,12 +86,18 @@ function bitmap(data: Buffer) {
     const maskRow = mask + (height - 1 - y) * maskStride
 
     for (let x = 0; x < width; x++) {
-      const index = bits <= 8 ? ((data[row + ((x * bits) >> 3)] ?? 0) >> (8 - bits - ((x * bits) & 7))) & ((1 << bits) - 1) : 0
+      const index =
+        bits <= 8 ? ((data[row + ((x * bits) >> 3)] ?? 0) >> (8 - bits - ((x * bits) & 7))) & ((1 << bits) - 1) : 0
       const color = bits <= 8 ? header + index * 4 : row + x * (bits >> 3)
       const hidden = masked && ((data[maskRow + (x >> 3)] ?? 0) & (0x80 >> (x & 7))) !== 0
 
       rows.set(
-        [data[color + 2] ?? 0, data[color + 1] ?? 0, data[color] ?? 0, alpha ? (data[color + 3] ?? 0) : hidden ? 0 : 255],
+        [
+          data[color + 2] ?? 0,
+          data[color + 1] ?? 0,
+          data[color] ?? 0,
+          alpha ? (data[color + 3] ?? 0) : hidden ? 0 : 255,
+        ],
         y * line + 1 + x * 4,
       )
     }
@@ -95,7 +109,12 @@ function bitmap(data: Buffer) {
   // 8 bits a channel, with alpha.
   size.set([8, 6, 0, 0, 0], 8)
 
-  return Buffer.concat([Buffer.from(PNG), chunk("IHDR", size), chunk("IDAT", deflateSync(rows)), chunk("IEND", Buffer.alloc(0))])
+  return Buffer.concat([
+    Buffer.from(PNG),
+    chunk("IHDR", size),
+    chunk("IDAT", deflateSync(rows)),
+    chunk("IEND", Buffer.alloc(0)),
+  ])
 }
 
 // A PNG chunk: its length, its name and data, and their checksum.

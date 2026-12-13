@@ -48,7 +48,7 @@ function echouer(message) {
 if (!existsSync(resolve(JEU, "node_modules/vite"))) {
   echouer(
     "dépendances du jeu absentes.\n" +
-      "    Lancez : pnpm --dir apps/blackline install --frozen-lockfile --ignore-workspace"
+      "    Lancez : pnpm install --frozen-lockfile"
   );
 }
 

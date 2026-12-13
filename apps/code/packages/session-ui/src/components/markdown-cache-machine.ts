@@ -52,8 +52,7 @@ export type MarkdownCacheEvent =
   | { readonly type: "parse.failed"; readonly jobId: number; readonly error: Error }
 
 export type MarkdownCacheRejectReason =
-  | { readonly kind: "disposed" }
-  | { readonly kind: "error"; readonly error: Error }
+  { readonly kind: "disposed" } | { readonly kind: "error"; readonly error: Error }
 
 export type MarkdownCacheEffect =
   | { readonly type: "start-parse"; readonly jobId: number; readonly raw: string; readonly src: string }

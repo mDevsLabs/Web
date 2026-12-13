@@ -69,7 +69,12 @@ export function canSeeCookie(hosts: readonly string[], cookie: Pick<Cookie, "dom
  * The cookie a `chrome.cookies.set` call would write: its domain (the URL's host when none is given, which makes it
  * host-only), path (the URL's) and whether it is secure (an https URL's is).
  */
-export function writtenCookie(details: { url: string; domain?: string | null; path?: string | null; secure?: boolean | null }) {
+export function writtenCookie(details: {
+  url: string
+  domain?: string | null
+  path?: string | null
+  secure?: boolean | null
+}) {
   const url = new URL(details.url)
 
   return {
@@ -103,7 +108,8 @@ export function createCookies(input: {
 
   const changed = (_event: Electron.Event, cookie: Cookie, cause: string, removed: boolean) =>
     input.extensions().forEach((extension) => {
-      if (!input.manifest(extension).permissions.includes("cookies") || !canSeeCookie(hostsOf(extension), cookie)) return
+      if (!input.manifest(extension).permissions.includes("cookies") || !canSeeCookie(hostsOf(extension), cookie))
+        return
       input.emit("cookies.onChanged", [{ removed, cookie: cookieInfo(cookie), cause }], extension.id)
     })
 

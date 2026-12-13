@@ -33,8 +33,11 @@ function codeExtension(render: (html: string, block: boolean, display?: boolean)
         if (formula !== undefined) return render(formula, false, true) + "\n"
         const language = (token.lang?.match(/^\S*/)?.[0] ?? "").toLowerCase().replace(/[^\w#+.-]/g, "") || "text"
 
+        // Mermaid a désormais un lexer dans @pierre/highlights, mais le visualiseur
+        // a besoin du code source brut : la coloration casserait le diagramme.
+        const highlightable = language !== "mermaid" && isSupportedLanguage(language)
         const html = decoder.decode(
-          codeToHtml(token.text, { lang: isSupportedLanguage(language) ? language : "text", theme: MaiCodeTheme }),
+          codeToHtml(token.text, { lang: highlightable ? language : "text", theme: MaiCodeTheme }),
         )
 
         return render(html.replace("<code>", `<code class="language-${language}">`), true) + "\n"

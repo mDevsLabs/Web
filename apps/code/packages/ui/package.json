@@ -1,6 +1,6 @@
 {
   "name": "@mdevs/mai-ui",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -9,7 +9,262 @@
     "directory": "apps/code/packages/ui"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      "./package.json": "./package.json",
+      "./accordion": {
+        "types": "./dist/data-display/accordion/accordion.d.ts",
+        "import": "./src/data-display/accordion/accordion.tsx"
+      },
+      "./activity-ring": {
+        "types": "./dist/feedback/activity-ring/activity-ring.d.ts",
+        "import": "./src/feedback/activity-ring/activity-ring.tsx"
+      },
+      "./avatar": {
+        "types": "./dist/data-display/avatar/avatar.d.ts",
+        "import": "./src/data-display/avatar/avatar.tsx"
+      },
+      "./badge": {
+        "types": "./dist/data-display/badge/badge.d.ts",
+        "import": "./src/data-display/badge/badge.tsx"
+      },
+      "./button": {
+        "types": "./dist/actions/button/button.d.ts",
+        "import": "./src/actions/button/button.tsx"
+      },
+      "./button.css": "./src/actions/button/button.css",
+      "./brand-badge.css": "./src/components/brand-badge.css",
+      "./checkbox": {
+        "types": "./dist/forms/checkbox/checkbox.d.ts",
+        "import": "./src/forms/checkbox/checkbox.tsx"
+      },
+      "./conflict-diff-card.css": "./src/components/conflict-diff-card.css",
+      "./dialog": {
+        "types": "./dist/overlays/dialog/dialog.d.ts",
+        "import": "./src/overlays/dialog/dialog.tsx"
+      },
+      "./diff-changes": {
+        "types": "./dist/data-display/diff-changes/diff-changes.d.ts",
+        "import": "./src/data-display/diff-changes/diff-changes.tsx"
+      },
+      "./divider": {
+        "types": "./dist/layout/divider/divider.d.ts",
+        "import": "./src/layout/divider/divider.tsx"
+      },
+      "./document-surface.css": "./src/components/document-surface.css",
+      "./progress-bar.css": "./src/components/progress-bar.css",
+      "./saved-command-bar.css": "./src/components/saved-command-bar.css",
+      "./shimmer-surface.css": "./src/components/shimmer-surface.css",
+      "./field": {
+        "types": "./dist/forms/field/field.d.ts",
+        "import": "./src/forms/field/field.tsx"
+      },
+      "./file-tree.css": "./src/styles/file-tree.css",
+      "./icon": {
+        "types": "./dist/icons/icon/icon.d.ts",
+        "import": "./src/icons/icon/icon.tsx"
+      },
+      "./icons/catalog": {
+        "types": "./dist/icons/catalog.d.ts",
+        "import": "./src/icons/catalog.ts"
+      },
+      "./icons/registry": {
+        "types": "./dist/icons/registry.d.ts",
+        "import": "./src/icons/registry.ts"
+      },
+      "./icon-button": {
+        "types": "./dist/actions/icon-button/icon-button.d.ts",
+        "import": "./src/actions/icon-button/icon-button.tsx"
+      },
+      "./inline-input": {
+        "types": "./dist/forms/inline-input/inline-input.d.ts",
+        "import": "./src/forms/inline-input/inline-input.tsx"
+      },
+      "./keybind": {
+        "types": "./dist/data-display/keybind/keybind.d.ts",
+        "import": "./src/data-display/keybind/keybind.tsx"
+      },
+      "./line-comment": {
+        "types": "./dist/data-display/line-comment/line-comment.d.ts",
+        "import": "./src/data-display/line-comment/line-comment.tsx"
+      },
+      "./line-comment/machine": {
+        "types": "./dist/data-display/line-comment/machine.d.ts",
+        "import": "./src/data-display/line-comment/machine.ts"
+      },
+      "./loader": {
+        "types": "./dist/feedback/loader/loader.d.ts",
+        "import": "./src/feedback/loader/loader.tsx"
+      },
+      "./mcp-sign-in": {
+        "types": "./dist/overlays/mcp-sign-in/mcp-sign-in.d.ts",
+        "import": "./src/overlays/mcp-sign-in/mcp-sign-in.ts"
+      },
+      "./mcp-sign-in/machine": {
+        "types": "./dist/overlays/mcp-sign-in/machine.d.ts",
+        "import": "./src/overlays/mcp-sign-in/machine.ts"
+      },
+      "./menu": {
+        "types": "./dist/navigation/menu/menu.d.ts",
+        "import": "./src/navigation/menu/menu.tsx"
+      },
+      "./motion": {
+        "types": "./dist/motion/index.d.ts",
+        "import": "./src/motion/index.ts"
+      },
+      "./motion/solid": {
+        "types": "./dist/motion/solid.d.ts",
+        "import": "./src/motion/solid.ts"
+      },
+      "./motion-tuning": {
+        "types": "./dist/motion-tuning.d.ts",
+        "import": "./src/motion-tuning.ts"
+      },
+      "./motion-tuning-features": {
+        "types": "./dist/motion-tuning-features.d.ts",
+        "import": "./src/motion-tuning-features.ts"
+      },
+      "./motion-tuning-fields": {
+        "types": "./dist/motion-tuning-fields.d.ts",
+        "import": "./src/motion-tuning-fields.ts"
+      },
+      "./progress-circle": {
+        "types": "./dist/feedback/progress-circle/progress-circle.d.ts",
+        "import": "./src/feedback/progress-circle/progress-circle.tsx"
+      },
+      "./project-avatar": {
+        "types": "./dist/data-display/project-avatar/project-avatar.d.ts",
+        "import": "./src/data-display/project-avatar/project-avatar.tsx"
+      },
+      "./radio": {
+        "types": "./dist/forms/radio/radio.d.ts",
+        "import": "./src/forms/radio/radio.tsx"
+      },
+      "./redirect-paste": {
+        "types": "./dist/forms/redirect-paste/redirect-paste.d.ts",
+        "import": "./src/forms/redirect-paste/redirect-paste.tsx"
+      },
+      "./search-list": {
+        "types": "./dist/forms/search-list/search-list.d.ts",
+        "import": "./src/forms/search-list/search-list.tsx"
+      },
+      "./segmented-control": {
+        "types": "./dist/navigation/segmented-control/segmented-control.d.ts",
+        "import": "./src/navigation/segmented-control/segmented-control.tsx"
+      },
+      "./select": {
+        "types": "./dist/forms/select/select.d.ts",
+        "import": "./src/forms/select/select.tsx"
+      },
+      "./select.css": "./src/forms/select/select.css",
+      "./split-button": {
+        "types": "./dist/actions/split-button/split-button.d.ts",
+        "import": "./src/actions/split-button/split-button.tsx"
+      },
+      "./switch": {
+        "types": "./dist/forms/switch/switch.d.ts",
+        "import": "./src/forms/switch/switch.tsx"
+      },
+      "./tab-state-indicator": {
+        "types": "./dist/navigation/tab-state-indicator.d.ts",
+        "import": "./src/navigation/tab-state-indicator.tsx"
+      },
+      "./tabs": {
+        "types": "./dist/navigation/tabs/tabs.d.ts",
+        "import": "./src/navigation/tabs/tabs.tsx"
+      },
+      "./text-input": {
+        "types": "./dist/forms/text-input/text-input.d.ts",
+        "import": "./src/forms/text-input/text-input.tsx"
+      },
+      "./text-input.css": "./src/forms/text-input/text-input.css",
+      "./textarea": {
+        "types": "./dist/forms/textarea/textarea.d.ts",
+        "import": "./src/forms/textarea/textarea.tsx"
+      },
+      "./typeahead": {
+        "types": "./dist/forms/typeahead/typeahead.d.ts",
+        "import": "./src/forms/typeahead/typeahead.tsx"
+      },
+      "./slash": {
+        "types": "./dist/typography/slash/slash.d.ts",
+        "import": "./src/typography/slash/slash.tsx"
+      },
+      "./text-shimmer": {
+        "types": "./dist/typography/text-shimmer/text-shimmer.d.ts",
+        "import": "./src/typography/text-shimmer/text-shimmer.tsx"
+      },
+      "./toast": {
+        "types": "./dist/feedback/toast/toast.d.ts",
+        "import": "./src/feedback/toast/toast.tsx"
+      },
+      "./tooltip": {
+        "types": "./dist/overlays/tooltip/tooltip.d.ts",
+        "import": "./src/overlays/tooltip/tooltip.tsx"
+      },
+      "./wordmark": {
+        "types": "./dist/typography/wordmark/wordmark.d.ts",
+        "import": "./src/typography/wordmark/wordmark.tsx"
+      },
+      "./*": {
+        "types": "./dist/components/*.d.ts",
+        "import": "./src/components/*.tsx"
+      },
+      "./i18n/*": {
+        "types": "./dist/i18n/*.d.ts",
+        "import": "./src/i18n/*.ts"
+      },
+      "./hooks": {
+        "types": "./dist/hooks/index.d.ts",
+        "import": "./src/hooks/index.ts"
+      },
+      "./context": {
+        "types": "./dist/context/index.d.ts",
+        "import": "./src/context/index.ts"
+      },
+      "./context/*": {
+        "types": "./dist/context/*.d.ts",
+        "import": "./src/context/*.tsx"
+      },
+      "./lab/fixtures": {
+        "types": "./dist/lab/fixtures.d.ts",
+        "import": "./src/lab/fixtures.ts"
+      },
+      "./styles": "./src/styles/index.css",
+      "./styles/tokens": "./src/styles/tokens/index.css",
+      "./styles/tokens/*": "./src/styles/tokens/*",
+      "./styles/tailwind": "./src/styles/tailwind/index.css",
+      "./theme": {
+        "types": "./dist/theme/index.d.ts",
+        "import": "./src/theme/index.ts"
+      },
+      "./theme/*": {
+        "types": "./dist/theme/*.d.ts",
+        "import": "./src/theme/*.ts"
+      },
+      "./theme/context": {
+        "types": "./dist/theme/context.d.ts",
+        "import": "./src/theme/context.tsx"
+      },
+      "./icons/provider": {
+        "types": "./dist/components/provider-icons/types.d.ts",
+        "import": "./src/components/provider-icons/types.ts"
+      },
+      "./icons/file-type": {
+        "types": "./dist/components/file-icons/types.d.ts",
+        "import": "./src/components/file-icons/types.ts"
+      },
+      "./icons/file-type-name": {
+        "types": "./dist/components/file-icons/choose-icon-name.d.ts",
+        "import": "./src/components/file-icons/choose-icon-name.ts"
+      },
+      "./icons/app": {
+        "types": "./dist/components/app-icons/types.d.ts",
+        "import": "./src/components/app-icons/types.ts"
+      },
+      "./fonts/*": "./src/assets/fonts/*",
+      "./audio/*": "./src/assets/audio/*"
+    }
   },
   "sideEffects": [
     "**/*.css"
@@ -134,21 +389,21 @@
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vite-plugin-icons-spritesheet": "3.0.1",
+    "vite-plugin-icons-spritesheet": "3.1.0",
     "vite-plugin-solid": "catalog:"
   },
   "dependencies": {
     "@kitlangton/solid-motion": "0.2.2",
     "@kobalte/core": "catalog:",
-    "@mdevs/icons": "file:../../../../packages/icons",
+    "@mdevs/icons": "workspace:*",
     "@mdevs/mai-util": "workspace:*",
-    "@mdevs/ui": "file:../../../../packages/ui",
+    "@mdevs/ui": "workspace:*",
     "@pierre/diffs": "catalog:",
     "@pierre/highlights": "catalog:",
     "@solid-primitives/event-listener": "catalog:",
     "@solid-primitives/resize-observer": "catalog:",
     "fuzzysort": "catalog:",
-    "katex": "0.18.11",
+    "katex": "0.19.1",
     "knobs": "npm:@kitlangton/knobs@0.4.0-next.22",
     "marked": "catalog:",
     "solid-list": "catalog:",

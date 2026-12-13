@@ -581,7 +581,7 @@ test("direct footer describes commands and context and shows the model provider"
   })
   try {
     await app.renderOnce()
-    expect(app.captureCharFrame()).toContain("┃ Ask anything, / for commands, @ for context…")
+    expect(app.captureCharFrame()).toContain("┃ Demandez quoi que ce soit, / pour les commandes, @ pour le contexte…")
     expect(app.captureCharFrame()).toContain("Build · GPT-5 · mai · ctrl+p menu")
   } finally {
     app.cleanup()
@@ -601,14 +601,13 @@ test.each([56, 160])("exit confirmation replaces routine footer details at %i co
   try {
     await app.renderOnce()
     const initial = app.captureCharFrame()
-    expect(initial).toContain("Build · GPT-5 [high] · 12.0K (10%)")
+    expect(initial).toContain(width === 56 ? "Build · GPT-5 [high] · 10% ctx" : "Build · GPT-5 [high] · 12.0K (10%)")
     expect(initial.includes("ctrl+p menu")).toBe(width === 160)
     app.setState((state) => ({ ...state, exit: 1 }))
     await app.renderOnce()
     const frame = app.captureCharFrame()
-    expect(frame).toContain("Press ctrl+c again to exit")
-    for (const text of ["Build", "GPT-5", "mai", "high", "12.0K", "queued", "menu"])
-      expect(frame).not.toContain(text)
+    expect(frame).toContain("Appuyez encore sur ctrl+c pour quitter")
+    for (const text of ["Build", "GPT-5", "mai", "high", "12.0K", "queued", "menu"]) expect(frame).not.toContain(text)
     app.setState((state) => ({ ...state, exit: 0 }))
     await app.renderOnce()
     expect(app.captureCharFrame()).toBe(initial)
@@ -650,7 +649,7 @@ test("direct footer preserves a partial multi-field form draft across permission
       },
     })
     await app.renderOnce()
-    expect(app.captureCharFrame()).toContain("Permission required")
+    expect(app.captureCharFrame()).toContain("Permission requise")
 
     app.setView({ type: "form", request })
     await app.renderOnce()
@@ -930,15 +929,15 @@ test("direct command panel renders grouped actions without catalog commands", as
     await app.renderOnce()
     const frame = app.captureCharFrame()
 
-    expect(frame).toContain("Commands")
-    expect(frame).toMatch(/^ {2}Commands/m)
-    expect(frame).toContain("Search")
+    expect(frame).toContain("Commandes")
+    expect(frame).toMatch(/^ {2}Commandes/m)
+    expect(frame).toContain("Rechercher")
     expect(frame).toContain("Session")
     expect(frame).toContain("Agent")
-    expect(frame).toContain("Open editor")
+    expect(frame).toContain("Ouvrir l’éditeur")
     expect(frame).toContain("/editor")
-    expect(frame).toContain("Show status")
-    expect(frame).toContain("Compact session")
+    expect(frame).toContain("Afficher l’état")
+    expect(frame).toContain("Compacter la session")
     expect(frame).toContain("/compact")
     expect(frame.match(/\bAgent\b/g)?.length).toBe(1)
     expect(frame).not.toContain("┌")
@@ -947,26 +946,26 @@ test("direct command panel renders grouped actions without catalog commands", as
     expect(frame).not.toContain("Choose model for future turns")
     expect(frame).not.toContain("Cycle reasoning effort for future turns")
     expect(frame).not.toContain("Review code")
-    expect(frame).not.toContain("Commands 8")
+    expect(frame).not.toContain("Commandes 8")
 
     await app.mockInput.typeText("agent")
     await app.renderOnce()
-    expect(app.captureCharFrame()).toContain("Switch agent")
+    expect(app.captureCharFrame()).toContain("Changer d’agent")
 
     app.mockInput.pressKey("u", { ctrl: true })
     await app.mockInput.typeText("review")
     await app.renderOnce()
-    expect(app.captureCharFrame()).toContain("No results found")
+    expect(app.captureCharFrame()).toContain("Aucun résultat")
 
     app.mockInput.pressKey("u", { ctrl: true })
     await app.mockInput.typeText("deploy")
     await app.renderOnce()
-    expect(app.captureCharFrame()).toContain("No results found")
+    expect(app.captureCharFrame()).toContain("Aucun résultat")
 
     app.mockInput.pressKey("u", { ctrl: true })
     await app.mockInput.typeText("status")
     await app.renderOnce()
-    expect(app.captureCharFrame()).toContain("Show status")
+    expect(app.captureCharFrame()).toContain("Afficher l’état")
     app.mockInput.pressEnter()
     expect(status).toBe(1)
   } finally {
@@ -998,18 +997,18 @@ test.each([false, true])("settings change preferences and preview the work spinn
   try {
     await app.renderOnce()
     const frame = app.captureCharFrame()
-    expect(frame).toContain("Settings")
-    expect(frame).toMatch(/^ +Settings/m)
-    expect(frame).toContain("Verbosity")
-    expect(frame).toContain("Thinking")
-    expect(frame).toContain("Tools")
+    expect(frame).toContain("Paramètres")
+    expect(frame).toMatch(/^ +Paramètres/m)
+    expect(frame).toContain("Verbosité")
+    expect(frame).toContain("Réflexion")
+    expect(frame).toContain("Outils")
     expect(frame).toContain("Shell")
-    expect(frame).toContain("Turn summary")
-    expect(frame).toContain("Footer details")
-    expect(frame).toContain("Splash")
-    expect(frame).toContain("Monochrome UI")
-    expect(frame).toContain("left/right change")
-    if (mono) expect(frame).not.toMatch(/[^\x00-\x7F]/)
+    expect(frame).toContain("Résumé du tour")
+    expect(frame).toContain("Détails du pied de page")
+    expect(frame).toContain("Écran d’accueil")
+    expect(frame).toContain("Interface monochrome")
+    expect(frame).toContain("gauche/droite modifier")
+    if (mono) expect(frame).not.toMatch(/[▪▀⇆←→·]/)
 
     app.mockInput.pressKey("ARROW_RIGHT")
     await app.renderOnce()
@@ -1039,7 +1038,7 @@ test.each([false, true])("settings change preferences and preview the work spinn
       ...resolveMiniSettings(),
       thinking: "hide",
     })
-    expect(app.captureCharFrame()).toContain("Custom")
+    expect(app.captureCharFrame()).toContain("Personnalisé")
 
     app.mockInput.pressKey("ARROW_DOWN")
     app.mockInput.pressKey("ARROW_DOWN")
@@ -1081,7 +1080,7 @@ test.each([false, true])("settings change preferences and preview the work spinn
       const row = app
         .captureCharFrame()
         .split("\n")
-        .find((line) => line.includes("Work"))!
+        .find((line) => line.includes("Indicateur"))!
       expect((mono ? SEED_MONO : WORK_SPINNERS[value]).frames).toContain(Array.from(row.trimStart())[0]!)
     }
     setSettings((current) => ({ ...current, work_spinner: "quadrant-orbit" }))
@@ -1143,8 +1142,8 @@ test("direct command panel shows subagent entry when available", async () => {
     await app.renderOnce()
     const frame = app.captureCharFrame()
 
-    expect(frame).toContain("View subagents")
-    expect(frame).toContain("1 active")
+    expect(frame).toContain("Voir les sous-agents")
+    expect(frame).toContain("1 actif")
   } finally {
     app.renderer.destroy()
   }
@@ -1193,8 +1192,8 @@ test("direct command panel keeps completed subagents available", async () => {
     await app.renderOnce()
     const frame = app.captureCharFrame()
 
-    expect(frame).toContain("View subagents")
-    expect(frame).toContain("1 recent")
+    expect(frame).toContain("Voir les sous-agents")
+    expect(frame).toContain("1 récent")
   } finally {
     app.renderer.destroy()
   }
@@ -1234,11 +1233,11 @@ test("direct subagent panel toggles between active and inactive subagents", asyn
     const frame = app.captureCharFrame()
     const list = panelMenu(app.renderer.root)
 
-    expect(frame).toContain("Select subagent")
+    expect(frame).toContain("Choisir un sous-agent")
     expect(frame).toContain("Inspect auth flow")
     expect(frame).not.toContain("Write migration plan")
-    expect(frame).not.toContain("done")
-    expect(frame).toContain("tab show inactive")
+    expect(frame).not.toContain("terminé")
+    expect(frame).toContain("tab afficher inactifs")
     expect(frame).not.toContain("┌")
     expect(frame).not.toContain("┃")
     expectPaletteList(list, 0)
@@ -1250,8 +1249,8 @@ test("direct subagent panel toggles between active and inactive subagents", asyn
 
     expect(inactive).not.toContain("Inspect auth flow")
     expect(inactive).toContain("Write migration plan")
-    expect(inactive).toContain("done")
-    expect(inactive).toContain("tab show active")
+    expect(inactive).toContain("terminé")
+    expect(inactive).toContain("tab afficher actifs")
   } finally {
     app.renderer.destroy()
   }
@@ -1309,20 +1308,22 @@ test.each(["queue", "steer"] as const)("direct footer toggles and deletes pendin
 
   try {
     await app.renderOnce()
-    expect(app.captureCharFrame()).toContain("ctrl+x q 1 pending")
+    expect(app.captureCharFrame()).toContain("ctrl+x q 1 en attente")
     app.mockInput.pressKey("ARROW_DOWN")
     await app.renderOnce()
-    expect(app.captureCharFrame()).not.toContain("Pending prompts")
+    expect(app.captureCharFrame()).not.toContain("Invites en attente")
 
     app.mockInput.pressKey("x", { ctrl: true })
     app.mockInput.pressKey("q")
     await app.renderOnce()
     const frame = app.captureCharFrame()
     const list = panelMenu(app.renderer.root)
-    expect(frame).toContain("Pending prompts")
+    expect(frame).toContain("Invites en attente")
     expect(frame).toContain("follow up")
-    expect(frame).toContain(delivery === "queue" ? "queued" : "steering")
-    expect(frame).toContain(`enter ${delivery === "queue" ? "steer" : "queue"} · ctrl+d delete · ctrl+u undo`)
+    expect(frame).toContain(delivery === "queue" ? "en file" : "prioritaire")
+    expect(frame).toContain(
+      `enter ${delivery === "queue" ? "prioritaire" : "en file"} · ctrl+d supprimer · ctrl+u annuler`,
+    )
     expect(frame).not.toContain("┌")
     expect(frame).not.toContain("┃")
     expectPaletteList(list, 0)
@@ -1330,19 +1331,19 @@ test.each(["queue", "steer"] as const)("direct footer toggles and deletes pendin
     await Bun.sleep(0)
     await app.renderOnce()
     expect(actions).toEqual([`${delivery === "queue" ? "steer" : "queue"}:m-1`])
-    expect(app.captureCharFrame()).toContain("1 pending")
+    expect(app.captureCharFrame()).toContain("1 en attente")
 
     app.mockInput.pressKey("x", { ctrl: true })
     app.mockInput.pressKey("q")
     await app.renderOnce()
-    expect(app.captureCharFrame()).toContain(delivery === "queue" ? "steering" : "queued")
-    expect(app.captureCharFrame()).toContain(delivery === "queue" ? "enter queue" : "enter steer")
+    expect(app.captureCharFrame()).toContain(delivery === "queue" ? "prioritaire" : "en file")
+    expect(app.captureCharFrame()).toContain(delivery === "queue" ? "enter en file" : "enter prioritaire")
     app.mockInput.pressKey("d", { ctrl: true })
     await Bun.sleep(0)
     await app.renderOnce()
     expect(actions.at(-1)).toBe("cancel:m-1")
-    expect(app.captureCharFrame()).not.toContain("Pending prompts")
-    expect(app.captureCharFrame()).not.toContain("1 pending")
+    expect(app.captureCharFrame()).not.toContain("Invites en attente")
+    expect(app.captureCharFrame()).not.toContain("1 en attente")
   } finally {
     app.cleanup()
   }
@@ -1383,7 +1384,7 @@ test("undo appends a pending prompt to the draft", async () => {
     expect(actions).toEqual(["cancel:m-1"])
     expect(app.captureCharFrame()).toContain("existing draft")
     expect(app.captureCharFrame()).toContain("look at main.ts")
-    expect(app.captureCharFrame()).not.toContain("Pending prompts")
+    expect(app.captureCharFrame()).not.toContain("Invites en attente")
     await app.waitFor(() => app.renderer.currentFocusedEditor instanceof TextareaRenderable)
     app.mockInput.pressEnter()
     await Bun.sleep(0)
@@ -1412,8 +1413,8 @@ test("undo leaves the queue and input alone when cancellation fails", async () =
     app.mockInput.pressKey("u", { ctrl: true })
     await Bun.sleep(0)
     await app.renderOnce()
-    expect(statuses.at(-1)).toContain("failed to undo pending prompt: cancel failed")
-    expect(app.captureCharFrame()).toContain("Pending prompts")
+    expect(statuses.at(-1)).toContain("échec pour annuler l’invite en attente : cancel failed")
+    expect(app.captureCharFrame()).toContain("Invites en attente")
     app.mockInput.pressKey("ESCAPE")
     await app.renderOnce()
     expect(app.captureCharFrame()).not.toContain("still queued")
@@ -1810,7 +1811,7 @@ test("direct footer counts queued and steering work while running", async () => 
     const frame = app.captureCharFrame()
     const transparent = RGBA.fromValues(0, 0, 0, 0).toInts()
     const statusline = footerStatusline(app.renderer.root)
-    expect(frame).toContain("ctrl+x q 2 pending · ↓ 1 subagent · Build")
+    expect(frame).toContain("ctrl+x q 2 en attente · ↓ 1 sous-agent · Build")
     expect(frame).toMatch(/mai · ctrl\+p menu *$/m)
     expect(frame).not.toContain("1 agent")
     expect(statusline.backgroundColor.toInts()).toEqual(transparent)
@@ -1876,7 +1877,7 @@ test.each([16, 20, 24, 32])("status takeovers retain complete instructions at %i
         if (state.notice) expect(text.replace(/^[\u25aa*\-\\|/] /, "")).toBe(state.notice)
         if (state.key) {
           expect(text).toContain(state.key)
-          expect(text).toMatch(state.action ? /exit/ : /stop|interrupt/)
+          expect(text).toMatch(state.action ? /quitter/ : /arrêt|interrompre/)
           expect(statusline.height).toBe(1)
         }
         for (const value of ["Build", "GPT-5", "mai", "high", "12.0K", "queued", "menu", "..."])
@@ -1890,12 +1891,12 @@ test.each([16, 20, 24, 32])("status takeovers retain complete instructions at %i
 })
 
 test.each([
-  { field: "agent", text: "esc stop · GPT-5 [high]" },
+  { field: "agent", text: "esc arrêt · GPT-5 [high]" },
   {
     field: "model",
-    text: "esc stop · Build · long-model-long-model-lo… [high] · mai · ctrl+p menu",
+    text: "esc arrêt · Build · long-model-long-model-lo… [high] · mai · ctrl+p menu",
   },
-  { field: "provider", text: "esc stop · Build · GPT-5 [high]" },
+  { field: "provider", text: "esc arrêt · Build · GPT-5 [high]" },
 ])("running footer abbreviates only the model and stops at an oversized $field", async ({ field, text }) => {
   const long = `long-${field}-`.repeat(20)
   const app = await renderFooter({
@@ -1963,7 +1964,7 @@ test.each([8, 12])("production footer grows for wrapped instructions in %i rows"
     await app.renderOnce()
     expect(app.renderer.footerHeight).toBe(initial + 1)
     expect(app.captureCharFrame()).toContain("ctrl+shift+alt+x")
-    expect(app.captureCharFrame()).toContain("exit")
+    expect(app.captureCharFrame()).toContain("quitter")
     expect(app.captureCharFrame()).not.toContain("GPT-5")
     footer.event({ type: "stream.patch", patch: { exit: 0, notice: "failed to save settings" } })
     await app.renderOnce()
@@ -1993,7 +1994,7 @@ test("an oversized queue shortcut prevents backfilling shorter work and identity
   try {
     await app.renderOnce()
     const statusline = footerStatusline(app.renderer.root)
-    expect(app.captureCharFrame().split("\n")[statusline.y].trimEnd()).toBe("\u25aa esc stop")
+    expect(app.captureCharFrame().split("\n")[statusline.y].trimEnd()).toBe("\u25aa esc arrêt")
   } finally {
     app.cleanup()
   }
@@ -2023,7 +2024,7 @@ test.each(["ctrl+i", "none"])("takeovers preserve configured shortcuts with hidd
       await app.renderOnce()
       const frame = app.captureCharFrame()
       expect(frame).toContain(
-        key === "none" ? (exit ? "Exit pending" : "Stop pending") : `${key} ${exit ? "exit" : "stop"}`,
+        key === "none" ? (exit ? "Sortie prévue" : "Arrêt demandé") : `${key} ${exit ? "quitter" : "arrêter"}`,
       )
       for (const hidden of ["ctrl+c", "esc", "menu", "Build", "gpt-5"]) expect(frame).not.toContain(hidden)
     }
@@ -2057,8 +2058,8 @@ test.each(["ctrl+g", "none"])("context actions use only configured bindings (%s)
     const frame = app.captureCharFrame()
     expect(frame).toContain(
       queued === "none"
-        ? "ctrl+i interrupt · ctrl+j 1 subagent · Build · gpt-5 · ctrl+y menu"
-        : "ctrl+i interrupt · ctrl+g 1 pending · ctrl+j 1 subagent · Build · gpt-5 · ctrl+y menu",
+        ? "ctrl+i interrompre · ctrl+j 1 sous-agent · Build · gpt-5 · ctrl+y menu"
+        : "ctrl+i interrompre · ctrl+g 1 en attente · ctrl+j 1 sous-agent · Build · gpt-5 · ctrl+y menu",
     )
     for (const hidden of ["ctrl+b", "ctrl+x", "ctrl+p", "esc", "↓"]) expect(frame).not.toContain(hidden)
   } finally {
@@ -2097,14 +2098,14 @@ test("direct footer keeps work, model detail, context, and cost in priority orde
       model: "a-model-name-long-enough-to-force-responsive-truncation",
       usage: { tokens: 159600, percent: 16, cost: 4.23 },
     },
-    width: 80,
+    width: 84,
   })
 
   try {
     await app.renderOnce()
     const statusline = footerStatusline(app.renderer.root)
     expect(app.captureCharFrame().split("\n")[statusline.y].trimEnd()).toBe(
-      "\u25aa esc stop · ↓ 1 sub · Plan · a-model-name-long-enough… · 159.6K (16%) · $4.23",
+      "\u25aa esc arrêt · ↓ 1 s.-ag. · Plan · a-model-name-long-enough… · 159.6K (16%) · $4.23",
     )
   } finally {
     app.cleanup()
@@ -2116,7 +2117,7 @@ test("direct footer keeps the stop action before the menu at minimum width", asy
 
   try {
     await app.renderOnce()
-    expect(app.captureCharFrame()).toContain("esc stop")
+    expect(app.captureCharFrame()).toContain("esc fin")
     expect(app.captureCharFrame()).not.toContain("menu")
   } finally {
     app.cleanup()
@@ -2132,7 +2133,7 @@ test.each([false, true])("working marker stays visible with animations=%s and st
   try {
     await app.renderOnce()
     const line = app.captureCharFrame().split("\n")[footerStatusline(app.renderer.root).y]
-    expect(line).toContain(" esc stop")
+    expect(line).toContain(" esc arrêt")
     expect(animations ? BLOCK_SOFT_SLIDE.frames : ["\u25aa"]).toContain(Array.from(line)[0]!)
     expect(app.renderer.root.findDescendantById("mini-work-spinner")?.width).toBe(1)
     app.setMiniSettings((settings) => ({ ...settings, work_spinner: "seed" }))
@@ -2230,8 +2231,8 @@ test("direct footer reserves the working indicator beside complete status text",
 
   try {
     await app.renderOnce()
-    expect(app.captureCharFrame()).toContain("Running")
-    expect(app.captureCharFrame()).not.toContain("interrupt")
+    expect(app.captureCharFrame()).toContain("En cours")
+    expect(app.captureCharFrame()).not.toContain("interrompre")
     expect(footerStatusline(app.renderer.root).findDescendantById("mini-work-spinner")?.width).toBe(1)
   } finally {
     app.cleanup()
@@ -2253,7 +2254,7 @@ test("direct footer never offers backgrounding for a subagent", async () => {
     await app.renderOnce()
     const frame = app.captureCharFrame()
 
-    expect(frame).toContain("↓ 1 subagent · Build · gpt-5 · ctrl+p menu")
+    expect(frame).toContain("↓ 1 sous-agent · Build · gpt-5 · ctrl+p menu")
     expect(frame).not.toContain("ctrl+b")
     expect(frame).not.toContain("queued")
   } finally {
@@ -2277,7 +2278,7 @@ test("direct footer hides the subagent hint when only completed subagents remain
     const frame = app.captureCharFrame()
 
     expect(frame).toContain("Build")
-    expect(frame).not.toContain("1 sub")
+    expect(frame).not.toContain("1 s.-ag.")
   } finally {
     app.cleanup()
   }
@@ -2293,10 +2294,10 @@ test("direct footer omits interrupt key hint when interrupt is unbound", async (
   try {
     await app.renderOnce()
     const frame = app.captureCharFrame()
-    const statusline = frame.split("\n").find((line) => line.includes("Running"))
+    const statusline = frame.split("\n").find((line) => line.includes("En cours"))
 
-    expect(frame).toContain("Running")
-    expect(frame).not.toContain("interrupt")
+    expect(frame).toContain("En cours")
+    expect(frame).not.toContain("interrompre")
     expect(frame).not.toContain("ctrl+l")
     expect(statusline).toMatch(/^\S/)
   } finally {
@@ -2331,7 +2332,7 @@ test("direct footer keeps model, variant, and usage before the menu and rich sto
     await app.renderOnce()
     const statusline = footerStatusline(app.renderer.root)
     expect(app.captureCharFrame().split("\n")[statusline.y].trimEnd()).toBe(
-      "* esc stop - Build - GPT-5.6 SoL [high] - 8.4K (1%) - $0.01",
+      "* esc arrêt - Build - GPT-5.6 SoL [high] - 8.4K (1%) - $0.01",
     )
   } finally {
     app.cleanup()
@@ -2371,9 +2372,9 @@ test("direct footer hides routine activity and shows explicit notices", async ()
     const changed = app.captureCharFrame()
     const statusline = footerStatusline(app.renderer.root)
 
-    expect(changed).not.toContain("running")
+    expect(changed).not.toContain("en cours")
     expect(changed).not.toContain("assistant responding")
-    expect(changed).not.toContain("interrupt")
+    expect(changed).not.toContain("interrompre")
     expect(changed).not.toContain("gpt-5")
     expect(changed).not.toContain("159.6K")
     expect(boxPath(statusline, "SpinnerRenderable")).toBeUndefined()
@@ -2382,7 +2383,7 @@ test("direct footer hides routine activity and shows explicit notices", async ()
     await app.renderOnce()
     await app.mockInput.typeText("status")
     app.mockInput.pressEnter()
-    expect(status).toBe("running - agent Plan - gpt-5 - 159.6K (16%) - $4.23")
+    expect(status).toBe("en cours - agent Plan - gpt-5 - 159.6K (16%) - $4.23")
 
     app.setState((state) => ({ ...state, notice: "variant high" }))
     await app.renderOnce()
@@ -2470,13 +2471,13 @@ test("direct model panel keeps native V2 light search and options readable on a 
     const frame = app.captureCharFrame()
     const list = panelMenu(app.renderer.root)
 
-    expect(frame).toContain("Select model")
-    expect(frame).toContain("Search")
+    expect(frame).toContain("Choisir un modèle")
+    expect(frame).toContain("Rechercher")
     expect(frame).toContain("mai")
     expect(frame).toContain("GPT-5")
-    expect(frame).toContain("current")
+    expect(frame).toContain("actuel")
     expect(frame).toContain("GPT Free")
-    expect(frame).toContain("Free")
+    expect(frame).toContain("Gratuit")
     expect(frame).not.toContain("┌")
     expect(frame).not.toContain("┃")
     expect(frame).not.toContain("Old Model")
@@ -2528,8 +2529,8 @@ test("direct permission buttons use secondary text over the native V2 light pane
   try {
     await app.renderOnce()
     const spans = app.captureSpans().lines.flatMap((line) => line.spans)
-    const inactive = spans.find((span) => span.text.includes("Reject"))!
-    const selected = spans.find((span) => span.text.includes("Allow once"))!
+    const inactive = spans.find((span) => span.text.includes("Refuser"))!
+    const selected = spans.find((span) => span.text.includes("Autoriser une fois"))!
     expect(inactive.fg.toInts()).toEqual((theme.footer.actionSecondaryText as RGBA).toInts())
     expect(inactive.bg.toInts()).toEqual((theme.footer.pane as RGBA).toInts())
     expect(selected.fg.toInts()).toEqual((theme.footer.actionFocusedText as RGBA).toInts())
@@ -2573,11 +2574,11 @@ test("direct agent panel shows eligible agents and marks the current agent", asy
     await app.renderOnce()
     const frame = app.captureCharFrame()
 
-    expect(frame).toContain("Select agent")
-    expect(frame).toContain("build")
-    expect(frame).toContain("review")
+    expect(frame).toContain("Choisir un agent")
+    expect(frame).toContain("Build")
+    expect(frame).toContain("Review")
     expect(frame).toContain("Review changes")
-    expect(frame).toContain("current")
+    expect(frame).toContain("actuel")
     expect(frame).not.toContain("explore")
     expect(frame).not.toContain("secret")
 
@@ -2624,11 +2625,11 @@ test("direct variant panel renders current variant selector", async () => {
     const frame = app.captureCharFrame()
     const list = panelMenu(app.renderer.root)
 
-    expect(frame).toContain("Select variant")
-    expect(frame).toContain("Default")
+    expect(frame).toContain("Choisir une variante")
+    expect(frame).toContain("Par défaut")
     expect(frame).toContain("high")
     expect(frame).toContain("minimal")
-    expect(frame).toContain("current")
+    expect(frame).toContain("actuel")
     expect(frame).not.toContain("┌")
     expect(frame).not.toContain("┃")
     expectPaletteList(list, 1)

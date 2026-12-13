@@ -38,6 +38,7 @@ import { registerIcons } from "@mdevs/mai-ui/icons/registry"
 import {
   LinkHandler,
   type BaseContext,
+  type Catalog,
   type Cleanup,
   type Context,
   type Contract,
@@ -695,7 +696,9 @@ function createHost(input: HostInput) {
 
       if (existing) return existing
 
-      const read = liveAccessor(token.kind === "contract" ? () => contractLive(token, plugin, controller.signal) : () => ipcLive(token))
+      const read = liveAccessor(
+        token.kind === "contract" ? () => contractLive(token, plugin, controller.signal) : () => ipcLive(token),
+      )
 
       lives.set(token.id, read)
 
@@ -1085,22 +1088,24 @@ function owns(plugin: string, id: string) {
   return id === plugin || id.startsWith(`${plugin}.`)
 }
 
-/** English merged under the locale's messages. A catalog that fails to load leaves English. */
-async function loadMessages(catalog: BuiltinCatalog | undefined, locale: string): Promise<Messages> {
-  const english = catalog?.en ?? {}
+/** Le français est la langue principale ; en dernier recours on lit un éventuel catalogue `en` hérité. */
+async function loadMessages(catalog: BuiltinCatalog | Catalog | undefined, locale: string): Promise<Messages> {
+  const resolve = (entry: Messages | (() => Promise<{ readonly default: Messages }>) | undefined) => {
+    if (!entry) return Promise.resolve<Messages>({})
+    if (Predicate.isFunction(entry))
+      return entry().then(
+        (module) => module.default,
+        () => ({}),
+      )
+    return Promise.resolve(entry)
+  }
+
+  const french = catalog?.fr ? await resolve(catalog.fr) : await resolve(catalog?.en)
   const source = catalog?.[locale]
 
-  if (!source || locale === "en") return english
+  if (!source || locale === "fr") return french
 
-  const loaded =
-    // SAFETY: a catalog entry is either inline messages or the loader of a locale module, as `BuiltinCatalog` types it.
-    // oxlint-disable-next-line anti-slop/no-runtime-typeof -- see SAFETY above
-    typeof source === "function"
-      ? await source().then(
-          (module) => module.default,
-          () => ({}),
-        )
-      : source
+  const loaded = await resolve(source)
 
-  return { ...english, ...loaded }
+  return { ...french, ...loaded }
 }

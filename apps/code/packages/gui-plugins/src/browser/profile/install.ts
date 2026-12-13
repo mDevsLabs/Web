@@ -70,18 +70,27 @@ export function storeRedirect(store: "chrome" | "edge", location: string) {
   if (!url || url.username || url.password || url.port) return
 
   if (store === "chrome") {
-    if (url.protocol === "https:" && ["clients2.google.com", "clients2.googleusercontent.com"].includes(url.hostname)) return url.href
+    if (url.protocol === "https:" && ["clients2.google.com", "clients2.googleusercontent.com"].includes(url.hostname))
+      return url.href
 
     return
   }
 
   // Microsoft publishes separate HTTP (f/b) and TLS (sf/sb) hosts for the same delivery path.
-  if (url.protocol === "http:" && /^msedgeextensions\.[fb]\.(tlu\.)?dl\.delivery\.mp\.microsoft\.com$/.test(url.hostname)) {
+  if (
+    url.protocol === "http:" &&
+    /^msedgeextensions\.[fb]\.(tlu\.)?dl\.delivery\.mp\.microsoft\.com$/.test(url.hostname)
+  ) {
     url.protocol = "https:"
     url.hostname = url.hostname.replace("msedgeextensions.", "msedgeextensions.s")
   }
 
-  if (url.protocol === "https:" && (url.hostname === "edge.microsoft.com" || /^msedgeextensions\.s[fb]\.(tlu\.)?dl\.delivery\.mp\.microsoft\.com$/.test(url.hostname))) return url.href
+  if (
+    url.protocol === "https:" &&
+    (url.hostname === "edge.microsoft.com" ||
+      /^msedgeextensions\.s[fb]\.(tlu\.)?dl\.delivery\.mp\.microsoft\.com$/.test(url.hostname))
+  )
+    return url.href
 }
 
 /**
@@ -112,7 +121,13 @@ export async function swapIn(staging: string, folder: string) {
 
   if (moved === undefined) return undefined
 
-  if (await rename(staging, folder).then(() => true, () => false)) return { backup: moved ? backup : undefined }
+  if (
+    await rename(staging, folder).then(
+      () => true,
+      () => false,
+    )
+  )
+    return { backup: moved ? backup : undefined }
 
   if (moved) await rename(backup, folder).catch(() => undefined)
 

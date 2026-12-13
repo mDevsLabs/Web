@@ -35,8 +35,7 @@ const samples: { tool: string; error: string; subtitle?: string; defaultOpen?: b
   },
   {
     tool: "read",
-    error:
-      "read File not found: /Users/davidhill/Documents/Local/mai/packages/ui/src/components/does-not-exist.tsx",
+    error: "read File not found: /Users/davidhill/Documents/Local/mai/packages/ui/src/components/does-not-exist.tsx",
   },
   {
     tool: "glob",

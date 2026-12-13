@@ -124,6 +124,7 @@ export const CHEMINS_STATIQUES_PUBLICS = [
   "/api/auth",
   "/favicon.ico",
   "/favicon.png",
+  "/install.sh",
   "/logo.png",
   "/manifest.webmanifest",
   "/offline",

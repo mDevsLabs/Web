@@ -311,12 +311,7 @@ export interface AttentionNotifyOptions {
 }
 
 export type AttentionNotifySkipReason =
-  | "attention_disabled"
-  | "empty_message"
-  | "blurred"
-  | "focused"
-  | "focus_unknown"
-  | "renderer_destroyed"
+  "attention_disabled" | "empty_message" | "blurred" | "focused" | "focus_unknown" | "renderer_destroyed"
 
 export interface AttentionNotifyResult {
   readonly ok: boolean

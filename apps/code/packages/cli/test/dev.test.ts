@@ -55,7 +55,19 @@ describe("mai dev commands & upstream status", () => {
       expect(statusPayload.prompt).toContain("Synchronisation upstream → mAI Code")
 
       const addRes = await runCli(
-        ["dev", "commands", "--dir", repo, "--add", "printf 'cli-dev-ok'", "--label", "Ping Dev", "--pin", "--format", "json"],
+        [
+          "dev",
+          "commands",
+          "--dir",
+          repo,
+          "--add",
+          "printf 'cli-dev-ok'",
+          "--label",
+          "Ping Dev",
+          "--pin",
+          "--format",
+          "json",
+        ],
         env,
       )
       expect(addRes.exitCode).toBe(0)
@@ -63,10 +75,7 @@ describe("mai dev commands & upstream status", () => {
       const added = listPayload.find((c) => c.label === "Ping Dev")
       expect(added).toBeDefined()
 
-      const runRes = await runCli(
-        ["dev", "commands", "--dir", repo, "--run", added!.id, "--format", "json"],
-        env,
-      )
+      const runRes = await runCli(["dev", "commands", "--dir", repo, "--run", added!.id, "--format", "json"], env)
       expect(runRes.exitCode).toBe(0)
       const runPayload = JSON.parse(runRes.stdout) as { exitCode: number; stdout: string }
       expect(runPayload.exitCode).toBe(0)

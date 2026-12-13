@@ -12,9 +12,7 @@ export type Preferences =
 
 /** What startup still waits for: the preload snapshot and the list, the list, or the snapshot once the list failed. */
 export type PendingPreferences =
-  | { readonly kind: "both" }
-  | { readonly kind: "list" }
-  | { readonly kind: "preload"; readonly error: string }
+  { readonly kind: "both" } | { readonly kind: "list" } | { readonly kind: "preload"; readonly error: string }
 
 /** The contributed servers' stored inventory before the servers phase: not awaited, still loading, or settled. */
 export type Inventory = "none" | "loading" | "settled"

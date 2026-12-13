@@ -10,7 +10,7 @@ test("the prompt keeps a cursor style set on its textarea when the theme changes
     config: { animations: false, keybinds: { "theme.switch_mode": "f6" } },
   })
   await setup.ready
-  await setup.waitForFrame((frame) => frame.includes("commands"))
+  await setup.waitForFrame((frame) => frame.includes("commandes"))
   const prompt = setup.renderer.currentFocusedEditor
   if (!(prompt instanceof TextareaRenderable)) throw new Error("expected the focused prompt textarea")
   const color = prompt.cursorColor

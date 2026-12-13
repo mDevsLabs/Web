@@ -2,12 +2,7 @@ import { createEffect, createSignal, on, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { createComposerEditor } from "@/composer/editor/interaction"
 import type { ComposerPersistedState } from "@/composer/types"
-import {
-  DialogLabRuntime,
-  LAB_DIRECTORY,
-  LAB_PROJECTS,
-  LAB_SERVER,
-} from "@/lab/dialog-runtime"
+import { DialogLabRuntime, LAB_DIRECTORY, LAB_PROJECTS, LAB_SERVER } from "@/lab/dialog-runtime"
 import { useLocal } from "@/providers/models/selection"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useDirectoryPicker } from "@/workspaces/selection/picker"
@@ -153,9 +148,10 @@ function DraftLanding(props: DraftArgs & { directory: string; setDirectory: (dir
       placeholder: () => language.t("ui.promptInput.placeholder.normal", { slash: "/", at: "@" }),
       agent: {
         options: () =>
-          local.agent
-            .list()
-            .map((agent) => ({ id: agent.name, label: agent.displayName || (agent.name === "build" ? "Agent" : agent.name) })),
+          local.agent.list().map((agent) => ({
+            id: agent.name,
+            label: agent.displayName || (agent.name === "build" ? "Agent" : agent.name),
+          })),
         current: () => state.agent,
         onSelect: (agent) => setState("agent", agent),
       },

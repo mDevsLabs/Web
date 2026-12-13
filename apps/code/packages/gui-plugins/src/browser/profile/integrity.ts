@@ -34,7 +34,7 @@ export async function extensionDigest(root: string) {
         bytes += info.size
         const hash = createHash("sha256")
 
-        for (let at = 0; at < info.size;) {
+        for (let at = 0; at < info.size; ) {
           const { bytesRead } = await file.read(chunk, 0, Math.min(info.size - at, chunk.length), at)
 
           if (!bytesRead) return false
@@ -52,5 +52,7 @@ export async function extensionDigest(root: string) {
     return true
   }
 
-  return await walk(root, "", 0).catch(() => false) ? createHash("sha256").update(records.sort().join("\n")).digest("hex") : undefined
+  return (await walk(root, "", 0).catch(() => false))
+    ? createHash("sha256").update(records.sort().join("\n")).digest("hex")
+    : undefined
 }

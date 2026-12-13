@@ -14,7 +14,9 @@
   border-radius: 22%;
   overflow: hidden;
   user-select: none;
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 240ms ease;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 240ms ease;
 }
 
 [data-component="logo-splash"]:hover {

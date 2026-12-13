@@ -23,7 +23,9 @@ export function hexPaths(platform: NodeJS.Platform, home: string, env: NodeJS.Pr
   }
 
   const data =
-    env.XDG_DATA_HOME && path.posix.isAbsolute(env.XDG_DATA_HOME) ? env.XDG_DATA_HOME : path.posix.join(home, ".local/share")
+    env.XDG_DATA_HOME && path.posix.isAbsolute(env.XDG_DATA_HOME)
+      ? env.XDG_DATA_HOME
+      : path.posix.join(home, ".local/share")
 
   const support = path.posix.join(data, "hex")
 

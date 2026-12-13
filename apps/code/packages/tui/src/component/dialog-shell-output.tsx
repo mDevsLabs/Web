@@ -77,7 +77,9 @@ export function DialogShellOutput(props: { shell: ShellInfo; location: LocationR
         .catch((cause: unknown) => {
           if (disposed) return
           missing = isShellNotFoundError(cause)
-          setError(missing ? "Shell output is no longer available." : "Unable to read shell output. Retrying…")
+          setError(
+            missing ? "La sortie shell n’est plus disponible." : "Impossible de lire la sortie shell. Nouvel essai…",
+          )
         })
         .then((more) => {
           // Poll only while the viewer is open, including after exit so the final
@@ -93,10 +95,10 @@ export function DialogShellOutput(props: { shell: ShellInfo; location: LocationR
   })
 
   const status = () => {
-    if (info().status === "running") return "Running"
-    if (info().status === "timeout") return "Timed out"
-    if (info().status === "killed") return "Killed"
-    return info().exit === undefined ? "Exited" : `Exited · code ${info().exit}`
+    if (info().status === "running") return "En cours"
+    if (info().status === "timeout") return "Délai dépassé"
+    if (info().status === "killed") return "Interrompu"
+    return info().exit === undefined ? "Terminé" : `Fin · code ${info().exit}`
   }
 
   const copy = (kind: "command" | "output") => {
@@ -110,24 +112,24 @@ export function DialogShellOutput(props: { shell: ShellInfo; location: LocationR
 
   const copyAction = (kind: "command" | "output", key: string) =>
     copied() === kind
-      ? { title: "✓ copied", color: theme.text.feedback.success.base, onTrigger: () => copy(kind) }
-      : { title: `copy ${kind}`, key, onTrigger: () => copy(kind) }
+      ? { title: "✓ copié", color: theme.text.feedback.success.base, onTrigger: () => copy(kind) }
+      : { title: kind === "command" ? "copier la commande" : "copier la sortie", key, onTrigger: () => copy(kind) }
 
   Keymap.createLayer(() => ({
     mode: "modal",
     commands: [
       ...(newDesigns()
         ? [
-            { bind: "c", title: "Copy command", group: "Shell", run: () => copy("command") },
-            { bind: "o", title: "Copy output", group: "Shell", run: () => copy("output") },
+            { bind: "c", title: "Copier la commande", group: "Shell", run: () => copy("command") },
+            { bind: "o", title: "Copier la sortie", group: "Shell", run: () => copy("output") },
           ]
         : []),
-      { bind: "up", title: "Scroll output up", group: "Shell", run: () => scroll?.scrollBy(-1) },
-      { bind: "down", title: "Scroll output down", group: "Shell", run: () => scroll?.scrollBy(1) },
-      { bind: "pageup", title: "Previous output page", group: "Shell", run: () => scroll?.scrollBy(-height()) },
-      { bind: "pagedown", title: "Next output page", group: "Shell", run: () => scroll?.scrollBy(height()) },
-      { bind: "home", title: "First loaded output", group: "Shell", run: () => scroll?.scrollTo(0) },
-      { bind: "end", title: "Follow shell output", group: "Shell", run: () => scroll?.scrollTo(Infinity) },
+      { bind: "up", title: "Faire défiler vers le haut", group: "Shell", run: () => scroll?.scrollBy(-1) },
+      { bind: "down", title: "Faire défiler vers le bas", group: "Shell", run: () => scroll?.scrollBy(1) },
+      { bind: "pageup", title: "Page de sortie précédente", group: "Shell", run: () => scroll?.scrollBy(-height()) },
+      { bind: "pagedown", title: "Page de sortie suivante", group: "Shell", run: () => scroll?.scrollBy(height()) },
+      { bind: "home", title: "Première sortie chargée", group: "Shell", run: () => scroll?.scrollTo(0) },
+      { bind: "end", title: "Suivre la sortie shell", group: "Shell", run: () => scroll?.scrollTo(Infinity) },
     ],
   }))
 
@@ -138,7 +140,7 @@ export function DialogShellOutput(props: { shell: ShellInfo; location: LocationR
           gap={dimensions().width < 60 ? 1 : 2}
           titleView={
             <text fg={theme.text.base} attributes={TextAttributes.BOLD} flexGrow={1}>
-              Shell output
+              Sortie shell
             </text>
           }
         >
@@ -148,7 +150,7 @@ export function DialogShellOutput(props: { shell: ShellInfo; location: LocationR
       footer={{
         actions: {
           primary: [
-            { title: "follow", key: "end", onTrigger: () => scroll?.scrollTo(Infinity) },
+            { title: "suivre", key: "end", onTrigger: () => scroll?.scrollTo(Infinity) },
             copyAction("command", "c"),
             copyAction("output", "o"),
           ],
@@ -158,9 +160,9 @@ export function DialogShellOutput(props: { shell: ShellInfo; location: LocationR
         <DialogFooter
           actions={{
             secondary: [
-              { title: "scroll", key: "↑/↓" },
-              { title: "follow", key: "end" },
-              { title: "back", key: "esc" },
+              { title: "défiler", key: "↑/↓" },
+              { title: "suivre", key: "end" },
+              { title: "retour", key: "esc" },
             ],
           }}
         />
@@ -171,7 +173,7 @@ export function DialogShellOutput(props: { shell: ShellInfo; location: LocationR
           {props.shell.command}
         </text>
         <Show when={omitted()}>
-          <text fg={theme.text.muted}>Earlier output omitted · showing recent output</text>
+          <text fg={theme.text.muted}>Sortie antérieure omise · affichage de la sortie récente</text>
         </Show>
         <scrollbox
           id="shell-output-scroll"
@@ -184,8 +186,8 @@ export function DialogShellOutput(props: { shell: ShellInfo; location: LocationR
           <text fg={theme.text.base} wrapMode="word">
             {text() ||
               (output() === undefined
-                ? "Loading output…"
-                : "No captured output. Output redirected to files is not shown here.")}
+                ? "Chargement de la sortie…"
+                : "Aucune sortie capturée. Les sorties redirigées vers des fichiers ne sont pas affichées ici.")}
           </text>
         </scrollbox>
         <Show when={error()}>

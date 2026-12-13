@@ -69,7 +69,7 @@ test("reports a migration error from the status", async () => {
   const setup = await mount([starting, () => json({ status: "error", error: "disk full" })])
   try {
     await until(() => setup.toast() !== null)
-    expect(setup.toast()).toMatchObject({ title: "Data migration failed", message: "disk full" })
+    expect(setup.toast()).toMatchObject({ title: "Échec de la migration des données", message: "disk full" })
     expect(setup.polls.count).toBe(2)
   } finally {
     setup.app.renderer.destroy()
@@ -80,7 +80,7 @@ test("reports failure once transient retries run out", async () => {
   const setup = await mount([starting])
   try {
     await until(() => setup.toast() !== null)
-    expect(setup.toast()?.title).toBe("Data migration failed")
+    expect(setup.toast()?.title).toBe("Échec de la migration des données")
     expect(setup.polls.count).toBe(31)
   } finally {
     setup.app.renderer.destroy()

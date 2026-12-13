@@ -5,6 +5,7 @@
 Change the agent the session uses from its next model call on.
 
 Body:
+
 - `agent: string`
 
 Returns: nothing

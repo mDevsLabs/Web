@@ -71,7 +71,12 @@ export function DialogUpdate(props: {
   Keymap.createLayer(() => ({
     mode: "modal",
     commands: [
-      { bind: "return", title: "Confirmer l’action de mise à jour", group: "Dialogue", run: () => void buttons()[active()]?.run() },
+      {
+        bind: "return",
+        title: "Confirmer l’action de mise à jour",
+        group: "Dialogue",
+        run: () => void buttons()[active()]?.run(),
+      },
       { bind: "left", title: "Action précédente", group: "Dialogue", run: () => move(-1) },
       { bind: "shift+tab", title: "Action précédente", group: "Dialogue", run: () => move(-1) },
       { bind: "right", title: "Action suivante", group: "Dialogue", run: () => move(1) },

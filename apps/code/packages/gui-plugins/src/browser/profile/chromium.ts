@@ -79,7 +79,9 @@ const WELL_FORMED = [
   "typeof(value) = 'text'",
   "typeof(encrypted_value) = 'blob'",
   "typeof(path) = 'text'",
-  ...["expires_utc", "has_expires", "is_secure", "is_httponly", "samesite"].map((column) => `typeof(${column}) = 'integer'`),
+  ...["expires_utc", "has_expires", "is_secure", "is_httponly", "samesite"].map(
+    (column) => `typeof(${column}) = 'integer'`,
+  ),
   "typeof(top_frame_site_key) IN ('text', 'null')",
 ].join(" AND ")
 
@@ -142,7 +144,9 @@ export async function readChromiumCookies(
     )
 
     // Damaged rows, by host where it is text, so an import of chosen sites counts only theirs.
-    const damaged = db.prepare(`SELECT CASE WHEN typeof(host_key) = 'text' THEN host_key END AS host FROM cookies WHERE NOT (${WELL_FORMED})`)
+    const damaged = db.prepare(
+      `SELECT CASE WHEN typeof(host_key) = 'text' THEN host_key END AS host FROM cookies WHERE NOT (${WELL_FORMED})`,
+    )
 
     // Chromium's timestamps count microseconds since 1601, past the largest integer a number holds exactly.
     query.setReadBigInts(true)

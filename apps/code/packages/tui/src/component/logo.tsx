@@ -91,7 +91,9 @@ export function Logo() {
       {dimensions().height < 12 ? null : dimensions().width < 22 ? (
         <For each={monogram}>
           {(line, index) => (
-            <box flexDirection="row">{renderLine(line, index(), theme.text.base, true, emblemPalette(line.length))}</box>
+            <box flexDirection="row">
+              {renderLine(line, index(), theme.text.base, true, emblemPalette(line.length))}
+            </box>
           )}
         </For>
       ) : dimensions().width < 64 ? (

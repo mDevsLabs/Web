@@ -43,8 +43,7 @@ export type AddableProbePlan = {
 type AutoProbePlan = { key: "runtime"; action: "probeRuntime" } | { key: "distros"; action: "refreshDistros" }
 
 export type AddServerProbePlan =
-  | { kind: "auto"; key: string; plan: AutoProbePlan }
-  | { kind: "addable"; key: string; plan: AddableProbePlan }
+  { kind: "auto"; key: string; plan: AutoProbePlan } | { kind: "addable"; key: string; plan: AddableProbePlan }
 
 export type WslAddServerView = "main" | "catalog"
 

@@ -4,7 +4,7 @@ import { For, onMount, type JSX } from "solid-js"
 import { render } from "solid-js/web"
 import { liveAccessor, PluginContext } from "@mdevs/mai-plugin/gui/host"
 import type { Context, IpcClient, SetupContext, Ui } from "@mdevs/mai-plugin/gui"
-import browserEn from "./i18n/en"
+import browserFr from "./i18n/fr"
 import type definition from "./index"
 import type { BrowserProfile, ImportResult, ProfileSource, SiteList } from "./profile/ipc"
 import { SiteChooserDialog } from "./site-chooser"
@@ -67,7 +67,13 @@ function siteList(count: number): SiteList {
 // Component-test fixture: the real import dialog, with jobs of its own, in the real dialog host, and main's browser
 // profile faked at its Ipc. It records each import main receives and each list it reads in an element beside the
 // dialog, so the test reads what would be imported, and whether the dialog closed.
-export function mountSiteChooser(input: { ui: Ui; scenario: SiteScenario; direction?: "ltr" | "rtl"; offer?: boolean; card?: boolean }) {
+export function mountSiteChooser(input: {
+  ui: Ui
+  scenario: SiteScenario
+  direction?: "ltr" | "rtl"
+  offer?: boolean
+  card?: boolean
+}) {
   const host = document.createElement("main")
   host.dataset.testid = "site-chooser-fixture"
   host.dir = input.direction ?? "ltr"
@@ -75,7 +81,7 @@ export function mountSiteChooser(input: { ui: Ui; scenario: SiteScenario; direct
   document.body.appendChild(host)
 
   const messages = new Map<string, string>([
-    ...Object.entries(browserEn),
+    ...Object.entries(browserFr),
     ["common.close", "Close"],
     ["common.cancel", "Cancel"],
     ["common.retry", "Try again"],
@@ -105,11 +111,27 @@ export function mountSiteChooser(input: { ui: Ui; scenario: SiteScenario; direct
 
       if (input.scenario.hold) await held.promise
 
-      if (request.profile === "Profile 1") return { type: "listed", sites: [{ site: "netflix.com", cookies: 4 }, { site: "bbc.co.uk", cookies: 2 }, { site: "google.com", cookies: 120000 }, { site: "google.com.au", cookies: 3 }], order: "recent" }
+      if (request.profile === "Profile 1")
+        return {
+          type: "listed",
+          sites: [
+            { site: "netflix.com", cookies: 4 },
+            { site: "bbc.co.uk", cookies: 2 },
+            { site: "google.com", cookies: 120000 },
+            { site: "google.com.au", cookies: 3 },
+          ],
+          order: "recent",
+        }
 
       return input.scenario.sites === "locked" ? { type: "failed", reason: "locked" } : siteList(input.scenario.sites)
     },
-    importBrowser: async (request: { source: string; profile: string; sites?: readonly string[]; cookies?: boolean; history?: boolean }): Promise<ImportResult> => {
+    importBrowser: async (request: {
+      source: string
+      profile: string
+      sites?: readonly string[]
+      cookies?: boolean
+      history?: boolean
+    }): Promise<ImportResult> => {
       setStore("imports", (items) => [...items, request])
 
       if (input.scenario.keychain) await held.promise
@@ -170,7 +192,11 @@ export function mountSiteChooser(input: { ui: Ui; scenario: SiteScenario; direct
     if (input.offer)
       return (
         <PluginContext.Provider value={plugin}>
-          <SignInOffer variant={input.card ? "card" : "bar"} imported={() => setStore("imported", (count) => count + 1)} closed={() => setStore("closes", (count) => count + 1)} />
+          <SignInOffer
+            variant={input.card ? "card" : "bar"}
+            imported={() => setStore("imported", (count) => count + 1)}
+            closed={() => setStore("closes", (count) => count + 1)}
+          />
           {/* Out of the layout: the offer is measured and pictured where it is. */}
           <ol hidden data-testid="site-chooser-imports" data-closes={store.closes} data-imported={store.imported}>
             <For each={store.imports}>{(item) => <li>{JSON.stringify(item)}</li>}</For>
@@ -184,7 +210,7 @@ export function mountSiteChooser(input: { ui: Ui; scenario: SiteScenario; direct
           <PluginContext.Provider value={plugin}>
             <SiteChooserDialog
               site={input.scenario.site}
-          reveal={input.scenario.reveal}
+              reveal={input.scenario.reveal}
               imported={() => setStore("imported", (count) => count + 1)}
               close={() => dialog.close()}
             />
@@ -196,7 +222,12 @@ export function mountSiteChooser(input: { ui: Ui; scenario: SiteScenario; direct
 
     return (
       <>
-        <ol data-testid="site-chooser-imports" data-reads={store.reads.join(",")} data-closed={store.closed} data-imported={store.imported}>
+        <ol
+          data-testid="site-chooser-imports"
+          data-reads={store.reads.join(",")}
+          data-closed={store.closed}
+          data-imported={store.imported}
+        >
           <For each={store.imports}>{(item) => <li>{JSON.stringify(item)}</li>}</For>
         </ol>
         <button type="button" data-testid="site-chooser-release" onClick={() => held.resolve()}>

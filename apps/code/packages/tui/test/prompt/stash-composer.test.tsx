@@ -8,10 +8,13 @@ async function composerWithShellStash(state: string) {
   takeDraft(undefined)
   const setup = await createAppFixture({
     state,
-    config: { animations: false, keybinds: { "prompt.stash": "f6", "prompt.stash.pop": "f7", "prompt.stash.list": "f8" } },
+    config: {
+      animations: false,
+      keybinds: { "prompt.stash": "f6", "prompt.stash.pop": "f7", "prompt.stash.list": "f8" },
+    },
   })
   await setup.ready
-  await setup.waitForFrame((frame) => frame.includes("commands"))
+  await setup.waitForFrame((frame) => frame.includes("commandes"))
   await setup.mockInput.typeText("!echo pen")
   await setup.waitForFrame((frame) => frame.includes("Shell"))
   setup.mockInput.pressKey("F6")

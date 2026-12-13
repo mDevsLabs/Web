@@ -26,15 +26,24 @@ type Properties = typeof Properties.Type
 
 /** One item an extension added, by its id. Patterns limit it to pages and links that match them. */
 const MenuItem = Schema.Struct({
-  id: Id, title: Schema.String, type: Schema.Literals(["normal", "checkbox", "radio", "separator"]),
-  contexts: Schema.Array(Schema.String), parentId: Schema.optional(Id), checked: Schema.Boolean,
-  enabled: Schema.Boolean, visible: Schema.Boolean, documentUrlPatterns: Schema.optional(Schema.Array(Schema.String)),
+  id: Id,
+  title: Schema.String,
+  type: Schema.Literals(["normal", "checkbox", "radio", "separator"]),
+  contexts: Schema.Array(Schema.String),
+  parentId: Schema.optional(Id),
+  checked: Schema.Boolean,
+  enabled: Schema.Boolean,
+  visible: Schema.Boolean,
+  documentUrlPatterns: Schema.optional(Schema.Array(Schema.String)),
   targetUrlPatterns: Schema.optional(Schema.Array(Schema.String)),
 })
 
 export type MenuItem = typeof MenuItem.Type
 
-export const MenuArchive = Schema.Struct({ version: Schema.String, items: Schema.Array(MenuItem).check(Schema.isMaxLength(256)) })
+export const MenuArchive = Schema.Struct({
+  version: Schema.String,
+  items: Schema.Array(MenuItem).check(Schema.isMaxLength(256)),
+})
 
 /** A worker may stop between any two events. Its definitions belong to the installed version, not the worker. */
 export function restoredMenus(archive: typeof MenuArchive.Type, version: string) {
@@ -190,7 +199,8 @@ export function createContextMenus(input: {
   manifest: Manifests
   storage: Storage
 }) {
-  const store = (id: string) => input.storage.store(`extension-menus.${id}`, { schema: MenuArchive, initial: { version: "", items: [] } })
+  const store = (id: string) =>
+    input.storage.store(`extension-menus.${id}`, { schema: MenuArchive, initial: { version: "", items: [] } })
 
   const change = (extension: Extension, next: (items: readonly MenuItem[]) => readonly MenuItem[]) => {
     const saved = store(extension.id)
@@ -199,7 +209,8 @@ export function createContextMenus(input: {
 
     if (current === items) return
 
-    if (items.length > 256 || Buffer.byteLength(JSON.stringify(items)) > 256 * 1024) throw new Error("Context menu storage limit exceeded.")
+    if (items.length > 256 || Buffer.byteLength(JSON.stringify(items)) > 256 * 1024)
+      throw new Error("Context menu storage limit exceeded.")
     saved.set({ version: extension.version, items })
   }
 
@@ -233,38 +244,40 @@ export function createContextMenus(input: {
   }
 
   const template = (id: number, params: ContextMenuParams) => {
-      const tab = input.tabs.get(id)
+    const tab = input.tabs.get(id)
 
-      if (!tab || [params.pageURL, params.frameURL, params.linkURL, params.srcURL].some(privateFile)) return []
-      const target = menuTarget(params)
+    if (!tab || [params.pageURL, params.frameURL, params.linkURL, params.srcURL].some(privateFile)) return []
+    const target = menuTarget(params)
 
-      return input.extensions().flatMap((extension): MenuItemConstructorOptions[] => {
-        if (!input.manifest(extension).permissions.includes("contextMenus")) return []
-        const items = restoredMenus(store(extension.id).value, extension.version)
+    return input.extensions().flatMap((extension): MenuItemConstructorOptions[] => {
+      if (!input.manifest(extension).permissions.includes("contextMenus")) return []
+      const items = restoredMenus(store(extension.id).value, extension.version)
 
-        const build = (item: MenuItem): MenuItemConstructorOptions => {
-          const children = shownItems(items, target, item.id)
+      const build = (item: MenuItem): MenuItemConstructorOptions => {
+        const children = shownItems(items, target, item.id)
 
-          if (item.type === "separator") return { type: "separator" }
-          const label = extensionLabel(extensionLabel(item.title).replaceAll("%s", () => extensionLabel(target.selectionText ?? ""))).replaceAll("&", "&&")
+        if (item.type === "separator") return { type: "separator" }
+        const label = extensionLabel(
+          extensionLabel(item.title).replaceAll("%s", () => extensionLabel(target.selectionText ?? "")),
+        ).replaceAll("&", "&&")
 
-          if (children.length > 0)
-            return { label, submenu: children.map(build) }
+        if (children.length > 0) return { label, submenu: children.map(build) }
 
-          return {
-            label,
-            type: item.type,
-            checked: item.checked,
-            enabled: item.enabled,
-            click: () => clicked(extension, tab, item, params),
-          }
+        return {
+          label,
+          type: item.type,
+          checked: item.checked,
+          enabled: item.enabled,
+          click: () => clicked(extension, tab, item, params),
         }
+      }
 
-        const top = shownItems(items, target).map(build)
+      const top = shownItems(items, target).map(build)
 
-        return top.length ? [{ label: extensionLabel(extension.name).replaceAll("&", "&&") || extension.id, submenu: top }] : []
-      })
-
+      return top.length
+        ? [{ label: extensionLabel(extension.name).replaceAll("&", "&&") || extension.id, submenu: top }]
+        : []
+    })
   }
 
   const module: ApiModule = {

@@ -12,6 +12,8 @@ import {
 
 type Dict = { readonly hello: string }
 
+type TestLocale = "en" | "de" | "ar" | "ja" | "fr"
+
 const en: Dict = { hello: "Hello" }
 
 const de: Dict = { hello: "Hallo" }
@@ -19,10 +21,15 @@ const de: Dict = { hello: "Hallo" }
 const ar: Dict = { hello: "مرحبا" }
 
 const readyOn = (locale: "en" | "de", dictionary: Dict) =>
-  createLanguageState({ initial: locale, cached: dictionary, fallbackLocale: "en", fallbackDictionary: en }).state
+  createLanguageState<Dict, TestLocale>({
+    initial: locale,
+    cached: dictionary,
+    fallbackLocale: "en",
+    fallbackDictionary: en,
+  }).state
 
-function replay(state: LanguageState<Dict>, events: readonly LanguageEvent<Dict>[]) {
-  return events.reduce<{ state: LanguageState<Dict>; effects: LanguageEffect[] }>(
+function replay(state: LanguageState<Dict, TestLocale>, events: readonly LanguageEvent<Dict, TestLocale>[]) {
+  return events.reduce<{ state: LanguageState<Dict, TestLocale>; effects: LanguageEffect<TestLocale>[] }>(
     (result, event) => {
       const next = transitionLanguage(result.state, event)
 
@@ -32,7 +39,10 @@ function replay(state: LanguageState<Dict>, events: readonly LanguageEvent<Dict>
   )
 }
 
-const shown = (state: LanguageState<Dict>) => ({ locale: selectLocale(state), dictionary: selectDictionary(state) })
+const shown = (state: LanguageState<Dict, TestLocale>) => ({
+  locale: selectLocale(state),
+  dictionary: selectDictionary(state),
+})
 
 describe("language machine", () => {
   test("a failed chunk for a picked language keeps the current one and says so", () => {
@@ -51,7 +61,7 @@ describe("language machine", () => {
   })
 
   test("a stored language whose chunk fails at startup falls back to English quietly", () => {
-    const boot = createLanguageState<Dict>({
+    const boot = createLanguageState<Dict, TestLocale>({
       initial: "ja",
       cached: undefined,
       fallbackLocale: "en",

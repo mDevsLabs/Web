@@ -108,11 +108,7 @@ export function transitionPicker(state: PickerState, event: PickerEvent): Picker
     return update(state, patch(state.filters, event.sessionKey, { text: event.text }), state.focus)
 
   if (event.type === "file.opened")
-    return update(
-      state,
-      state.filters,
-      ownedBy(state.focus, event.sessionKey) ? noFocus() : state.focus,
-    )
+    return update(state, state.filters, ownedBy(state.focus, event.sessionKey) ? noFocus() : state.focus)
 
   if (event.type === "launcher.closed") {
     const cancel =

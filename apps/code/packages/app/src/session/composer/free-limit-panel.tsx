@@ -61,11 +61,7 @@ export function SessionFreeLimitPanel(props: { resetAt: number | null; selection
   const openMaiAccount = () => {
     void import("@/providers/connect/dialog").then((x) => {
       void dialog.show(() => (
-        <x.DialogConnectProvider
-          directory={location().directory}
-          selection={props.selection()}
-          standalone
-        />
+        <x.DialogConnectProvider directory={location().directory} selection={props.selection()} standalone />
       ))
     })
   }

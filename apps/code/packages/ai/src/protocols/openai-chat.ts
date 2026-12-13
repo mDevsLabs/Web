@@ -247,6 +247,7 @@ export const OpenAIChatToolCallDelta = Schema.Struct({
   custom: optionalNull(Schema.Struct({ name: optionalNull(Schema.String), input: optionalNull(Schema.String) })),
   extra_content: optionalNull(Schema.Unknown),
 })
+// biome-ignore lint/correctness/noUnusedVariables: alias de type compagnon du schéma
 type OpenAIChatToolCallDelta = Schema.Schema.Type<typeof OpenAIChatToolCallDelta>
 
 export const OpenAIChatDelta = Schema.StructWithRest(

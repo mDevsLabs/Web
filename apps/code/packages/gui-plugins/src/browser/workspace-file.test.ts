@@ -21,27 +21,43 @@ test("external hand-off uses a live grant, its pinned root and the physical HTML
   await writeFile(path.join(root, "other.html"), "outside grant")
   const host = "11111111-1111-1111-1111-111111111111"
 
-  const pages = workspacePages({ grant: () => ({ host, release() {} }) }, verifier, root,
-    { type: "local", roots: () => [root] }, new AbortController().signal)
+  const pages = workspacePages(
+    { grant: () => ({ host, release() {} }) },
+    verifier,
+    root,
+    { type: "local", roots: () => [root] },
+    new AbortController().signal,
+  )
 
   const url = await pages.load(pathToFileURL(file).href, () => {})
 
   if (!url) throw new Error("missing preview")
   const launches: string[] = []
-  const open = (url: string) => pages.external(url, async (target) => { launches.push(target) })
+  const open = (url: string) =>
+    pages.external(url, async (target) => {
+      launches.push(target)
+    })
   expect(await open(url)).toBe(true)
 
   await writeFile(path.join(reports, "notes.txt"), "not HTML")
 
-  const linked = await symlink(path.join(reports, "notes.txt"), path.join(reports, "alias.html")).then(() => true, (error: NodeJS.ErrnoException) => {
-    // Some Windows workers lack permission to create file symlinks.
-    if (process.platform === "win32" && error.code === "EPERM") return false
-    throw error
-  })
+  const linked = await symlink(path.join(reports, "notes.txt"), path.join(reports, "alias.html")).then(
+    () => true,
+    (error: NodeJS.ErrnoException) => {
+      // Some Windows workers lack permission to create file symlinks.
+      if (process.platform === "win32" && error.code === "EPERM") return false
+      throw error
+    },
+  )
 
   if (linked) expect(await open(new URL("alias.html", url).href)).toBe(false)
 
-  for (const address of [url.replace(host, "other"), pathToFileURL(file).href, new URL("../other.html", url).href, new URL("file.exe", url).href])
+  for (const address of [
+    url.replace(host, "other"),
+    pathToFileURL(file).href,
+    new URL("../other.html", url).href,
+    new URL("file.exe", url).href,
+  ])
     expect(await open(address)).toBe(false)
 
   pages.dispose()
@@ -72,8 +88,28 @@ test("preview and reveal resolve existing regular files under the real workspace
     await writeFile(doc, "report")
     await symlink(repo, path.join(repo, "reports", "alias"), directoryLink)
     const identity = (await previewRoot(repo)).id
-    const restricted = new Map<string, PreviewSource>([["scoped", {type:"local", identity, roots:()=>[repo], document:"reports/index.html", takeEntry:()=>false, denied:()=>{}}]])
-    const scoped = (path: string) => resolvePreviewRequest(pathToFileURL(path).href.replace("file://", "oc-preview://scoped"), "GET", "oc-preview://scoped", restricted, new AbortController().signal, verifier)
+    const restricted = new Map<string, PreviewSource>([
+      [
+        "scoped",
+        {
+          type: "local",
+          identity,
+          roots: () => [repo],
+          document: "reports/index.html",
+          takeEntry: () => false,
+          denied: () => {},
+        },
+      ],
+    ])
+    const scoped = (path: string) =>
+      resolvePreviewRequest(
+        pathToFileURL(path).href.replace("file://", "oc-preview://scoped"),
+        "GET",
+        "oc-preview://scoped",
+        restricted,
+        new AbortController().signal,
+        verifier,
+      )
     const control = await scoped(doc)
     expect(control?.type).toBe("local")
 
@@ -87,10 +123,11 @@ test("preview and reveal resolve existing regular files under the real workspace
     await link(file, path.join(repo, "hardlink"))
     expect(await lookup(path.join(repo, "hardlink"))).toMatchObject({ size: 6 })
 
-    const scope = { identity, document:"index.html", takeEntry:()=>false, denied:()=>{} }
-    const grants = new Map([["first", { ...scope,type: "local" as const, roots: () => [repo] }]])
+    const scope = { identity, document: "index.html", takeEntry: () => false, denied: () => {} }
+    const grants = new Map([["first", { ...scope, type: "local" as const, roots: () => [repo] }]])
     const url = pathToFileURL(file).href.replace("file://", "oc-preview://first")
-    const request = (method: string) => resolvePreviewRequest(url, method, "oc-preview://first", grants, new AbortController().signal, verifier)
+    const request = (method: string) =>
+      resolvePreviewRequest(url, method, "oc-preview://first", grants, new AbortController().signal, verifier)
 
     for (const method of ["GET", "HEAD"]) {
       const opened = await request(method)
@@ -110,15 +147,28 @@ test("preview and reveal resolve existing regular files under the real workspace
     const remotePaths: string[] = []
 
     const sources = new Map<string, PreviewSource>([
-      ["local", { ...scope,type: "local", roots: () => [repo] }],
-      ["remote", { document: scope.document, takeEntry: scope.takeEntry, denied: scope.denied, type: "remote", root: "/work", prefix: "workspace://session/", stat: async (path) => {
-        remotePaths.push(path)
+      ["local", { ...scope, type: "local", roots: () => [repo] }],
+      [
+        "remote",
+        {
+          document: scope.document,
+          takeEntry: scope.takeEntry,
+          denied: scope.denied,
+          type: "remote",
+          root: "/work",
+          prefix: "workspace://session/",
+          stat: async (path) => {
+            remotePaths.push(path)
 
-        return path === "server-only.html" ? 17 : null
-      }, read: () => Promise.reject(new Error("unexpected byte read")) }],
+            return path === "server-only.html" ? 17 : null
+          },
+          read: () => Promise.reject(new Error("unexpected byte read")),
+        },
+      ],
     ])
 
-    const resolve = (address: string, method = "GET", initiator?: string) => resolvePreviewRequest(address, method, initiator, sources, new AbortController().signal, verifier)
+    const resolve = (address: string, method = "GET", initiator?: string) =>
+      resolvePreviewRequest(address, method, initiator, sources, new AbortController().signal, verifier)
     expect(await resolve("oc-preview://remote/server-only.html")).toMatchObject({ type: "remote", size: 17 })
     expect(await resolve("oc-preview://local/server-only.html")).toBeUndefined()
     const disk = pathToFileURL(file).href.replace("file://", "oc-preview://local")

@@ -5,6 +5,7 @@
 List automations, oldest first.
 
 Parameters:
+
 - `sessionID?: string` Only automations created by this Session.
 - `directory?: string` Only automations in the project that owns this directory.
 
@@ -15,6 +16,7 @@ Returns: `{ data: Automation.Info[] }`
 Create an automation that sends a prompt, runs a Code Mode program, or runs a shell command at a time, every interval, or on a cron. Creating an MCP event watch requires the automation_create tool in a local session; a session ID over HTTP is not a watch authorization.
 
 Body:
+
 - `sessionID?: string`
 - `directory?: string` Where it runs when there is no Session. Defaults to the server user's home folder.
 - `name: string` A short label shown in lists.

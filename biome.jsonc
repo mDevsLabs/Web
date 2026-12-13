@@ -63,7 +63,8 @@
       // réglages) et de comparaison. Ni compilées par Next ni typées
       // (tsconfig.json les exclut), et elles ont leur propre linter (oxlint).
       // Sources d'applications autonomes et paquets externes :
-      // Exclus pour ne pas polluer le linting du projet principal mAI Web.
+      // Exclus pour ne pas polluer le linting du projet principal mAI Web
+      // (`apps/code` possède son propre projet Biome racine dans `apps/code/biome.jsonc`).
       "!apps",
       "!packages",
       // Backend Vibe porté depuis Val Town (lib/vibe/server/api/backend) :

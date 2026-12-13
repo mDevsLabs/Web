@@ -17,7 +17,10 @@ export function pngSample(size: number, paint: Paint) {
   // 8 bits a channel, RGBA.
   header.set([8, 6, 0, 0, 0], 8)
 
-  const rows = Array.from({ length: size }, (_, y) => [0, ...Array.from({ length: size }, (_, x) => [...paint(x, y)]).flat()])
+  const rows = Array.from({ length: size }, (_, y) => [
+    0,
+    ...Array.from({ length: size }, (_, x) => [...paint(x, y)]).flat(),
+  ])
 
   return Buffer.concat([
     Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
@@ -41,7 +44,9 @@ function chunk(type: string, data: Buffer) {
  * is a Windows bitmap of `bits` a pixel with its transparency mask, as most sites' `favicon.ico` holds. A bitmap of 8
  * bits or fewer keeps a color table, so `paint` may give at most that many colors.
  */
-export function icoSample(images: readonly ({ size: number; png: Buffer } | { size: number; bits: 1 | 4 | 8 | 24 | 32; paint: Paint })[]) {
+export function icoSample(
+  images: readonly ({ size: number; png: Buffer } | { size: number; bits: 1 | 4 | 8 | 24 | 32; paint: Paint })[],
+) {
   const files = images.map((image) => ("png" in image ? image.png : bitmap(image.size, image.bits, image.paint)))
   const directory = Buffer.alloc(6 + images.length * 16)
   directory.writeUInt16LE(1, 2)
@@ -54,7 +59,10 @@ export function icoSample(images: readonly ({ size: number; png: Buffer } | { si
     directory.writeUInt16LE(1, entry + 4)
     directory.writeUInt16LE(bits, entry + 6)
     directory.writeUInt32LE(files[index]?.length ?? 0, entry + 8)
-    directory.writeUInt32LE(directory.length + files.slice(0, index).reduce((sum, file) => sum + file.length, 0), entry + 12)
+    directory.writeUInt32LE(
+      directory.length + files.slice(0, index).reduce((sum, file) => sum + file.length, 0),
+      entry + 12,
+    )
   })
 
   return Buffer.concat([directory, ...files])
@@ -63,7 +71,9 @@ export function icoSample(images: readonly ({ size: number; png: Buffer } | { si
 // A device-independent bitmap as an icon holds it: its header, color table, the pixel rows bottom-up, then one bit a
 // pixel that is set where the icon is transparent. Every row is padded to four bytes.
 function bitmap(size: number, bits: 1 | 4 | 8 | 24 | 32, paint: Paint) {
-  const pixels = Array.from({ length: size }, (_, row) => Array.from({ length: size }, (_, x) => paint(x, size - 1 - row)))
+  const pixels = Array.from({ length: size }, (_, row) =>
+    Array.from({ length: size }, (_, x) => paint(x, size - 1 - row)),
+  )
   const colors = bits <= 8 ? [...new Set(pixels.flat().map((pixel) => pixel.slice(0, 3).join()))] : []
   const header = Buffer.alloc(40)
   header.writeUInt32LE(40, 0)
@@ -79,7 +89,7 @@ function bitmap(size: number, bits: 1 | 4 | 8 | 24 | 32, paint: Paint) {
   })
 
   const rows = pixels.map((row) => {
-    const line = Buffer.alloc((((size * bits + 31) >> 5) << 2))
+    const line = Buffer.alloc(((size * bits + 31) >> 5) << 2)
     row.forEach((pixel, x) => {
       const [red, green, blue, alpha] = pixel
 

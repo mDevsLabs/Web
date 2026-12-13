@@ -7,7 +7,7 @@ export default {
 }
 
 export const Default = {
-  render: () => <BrandBadge version="0.9.7" pulse />,
+  render: () => <BrandBadge version="0.9.8" pulse />,
 }
 
 export const BetaChannel = {

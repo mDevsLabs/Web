@@ -59,7 +59,12 @@ export function generateProjectIcon(key: string): GeneratedProjectIcon {
 }
 
 /** Draws the icon `seconds` into its hover animation (0 is the static frame) into a square `px` × `px` context. */
-export function drawProjectIcon(ctx: CanvasRenderingContext2D, px: number, icon: GeneratedProjectIcon, seconds: number) {
+export function drawProjectIcon(
+  ctx: CanvasRenderingContext2D,
+  px: number,
+  icon: GeneratedProjectIcon,
+  seconds: number,
+) {
   const params = new Map([...Object.entries(DEFAULTS), ...Object.entries(icon.params)])
   const p = (key: string) => params.get(key) ?? 0
 
@@ -100,7 +105,7 @@ export function drawProjectIcon(ctx: CanvasRenderingContext2D, px: number, icon:
       const mask = tileMask(u, v, px)
 
       if (mask <= 0) continue
-      const x = (u * 1.6) * scale * 1.6 + seedX
+      const x = u * 1.6 * scale * 1.6 + seedX
       const y = (v + u * tilt) * scale * 1.6 + seedY
       let r = colors[0][0]
       let g = colors[0][1]

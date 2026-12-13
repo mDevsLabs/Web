@@ -15,7 +15,7 @@ export default function SourcesTab(props: { session: MountedSession; from: strin
 
   const open = (url: string) => {
     if (/^file:/i.test(url)) {
-      ctx.links.open({href:url, exact:true, session: props.session})
+      ctx.links.open({ href: url, exact: true, session: props.session })
 
       return
     }

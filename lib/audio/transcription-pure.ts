@@ -8,13 +8,7 @@ export const MAX_TRANSCRIPTION_BYTES = 25 * 1024 * 1024; // 25 Mo
 export const MAX_TRANSCRIPTION_SECONDS = 30 * 60; // 30 min
 
 export type OpenRouterAudioInputFormat =
-  | "aac"
-  | "flac"
-  | "m4a"
-  | "mp3"
-  | "ogg"
-  | "wav"
-  | "webm";
+  "aac" | "flac" | "m4a" | "mp3" | "ogg" | "wav" | "webm";
 
 const MIME_TO_FORMAT: Record<string, OpenRouterAudioInputFormat> = {
   "audio/aac": "aac",

@@ -17,20 +17,10 @@ export const PASS_TIER_COST_BW = 150;
 export const PASS_FINAL_TIER_BONUS_BW = 500;
 
 export type BlackworldPassRewardKind =
-  | "bw"
-  | "xp"
-  | "skin"
-  | "outfit"
-  | "vehicle"
-  | "weapon"
-  | "gear";
+  "bw" | "xp" | "skin" | "outfit" | "vehicle" | "weapon" | "gear";
 
 export type BlackworldPassBoostKind =
-  | "bw_mult"
-  | "xp_mult"
-  | "stamina"
-  | "armor"
-  | "vehicle_durability";
+  "bw_mult" | "xp_mult" | "stamina" | "armor" | "vehicle_durability";
 
 export type BlackworldPassTierDef = {
   boostDurationMin: number;

@@ -31,7 +31,12 @@ function dispatch(event: MenuRouterEvent) {
 export function startDesktopMenu(api: ElectronAPI) {
   api.onMenuCommand((id, accelerator) => {
     // A minimized or unfocused window keeps its active element: only a window with the keyboard drops the command.
-    if (accelerator && document.hasFocus() && document.activeElement?.closest('[role="alertdialog"][aria-modal="true"]')) return
+    if (
+      accelerator &&
+      document.hasFocus() &&
+      document.activeElement?.closest('[role="alertdialog"][aria-modal="true"]')
+    )
+      return
     dispatch({ type: "command.received", id })
   })
 }

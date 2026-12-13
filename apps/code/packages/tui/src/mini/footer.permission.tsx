@@ -34,39 +34,40 @@ import { transparent, type RunBlockTheme, type RunFooterTheme } from "./theme"
 import type { MiniPermissionRequest, PermissionReply } from "./types"
 import { PatchDiff } from "../component/patch-diff"
 
-function buttons(
-  list: PermissionOption[],
-  selected: PermissionOption,
-  theme: RunFooterTheme,
-  disabled: boolean,
-  onHover: (option: PermissionOption) => void,
-  onSelect: (option: PermissionOption) => void,
-  mono: boolean,
-) {
+function PermissionButtons(props: {
+  list: PermissionOption[]
+  selected: PermissionOption
+  theme: RunFooterTheme
+  disabled: boolean
+  onHover: (option: PermissionOption) => void
+  onSelect: (option: PermissionOption) => void
+  mono: boolean
+  compact: boolean
+}) {
   return (
     <box width="100%" flexDirection="row" flexWrap="wrap" columnGap={1} flexShrink={0}>
-      <For each={list}>
+      <For each={props.list}>
         {(option) => (
           <box
-            width={stringWidth(permissionLabel(option)) + 2}
+            width={stringWidth(permissionLabel(option, props.compact)) + 2}
             height={1}
             flexShrink={0}
             paddingLeft={1}
             paddingRight={1}
-            backgroundColor={option === selected ? theme.actionFocusedBg : transparent}
+            backgroundColor={option === props.selected ? props.theme.actionFocusedBg : transparent}
             onMouseMove={() => {
-              if (!disabled) onHover(option)
+              if (!props.disabled) props.onHover(option)
             }}
             onMouseUp={() => {
-              if (!disabled) onSelect(option)
+              if (!props.disabled) props.onSelect(option)
             }}
           >
             <text
               wrapMode="none"
-              fg={option === selected ? theme.actionFocusedText : theme.actionSecondaryText}
-              attributes={option === selected && mono ? TextAttributes.INVERSE : undefined}
+              fg={option === props.selected ? props.theme.actionFocusedText : props.theme.actionSecondaryText}
+              attributes={option === props.selected && props.mono ? TextAttributes.INVERSE : undefined}
             >
-              {permissionLabel(option)}
+              {permissionLabel(option, props.compact)}
             </text>
           </box>
         )}
@@ -111,7 +112,7 @@ export function RejectField(props: {
       minHeight={1}
       maxHeight={3}
       wrapMode="word"
-      placeholder="Tell mAI Code what to do differently"
+      placeholder="Indiquez à mAI Code quoi faire différemment"
       placeholderColor={props.theme.muted}
       textColor={props.theme.formfieldText}
       focusedTextColor={props.theme.formfieldFocusedText}
@@ -168,22 +169,24 @@ export function RunPermissionBody(props: {
     permissionOptions(stage()).filter((option) => option !== "always" || (props.request.save?.length ?? 0) > 0),
   )
   const busy = createMemo(() => state().submitting)
-  const controlsWidth = () => opts().reduce((total, option) => total + stringWidth(permissionLabel(option)) + 3, -1)
+  const narrowButtons = () => width() < 22
+  const controlsWidth = () =>
+    opts().reduce((total, option) => total + stringWidth(permissionLabel(option, narrowButtons())) + 3, -1)
   const hint = () =>
     compact() && width() < 56
-      ? "pgup/pgdn scroll"
-      : `${props.mono ? "left/right" : "⇆"} select  enter confirm  esc ${stage() === "always" ? "cancel" : "reject"}`
+      ? "pgup/pgdn défiler"
+      : `${props.mono ? "gauche/droite" : "⇆"} sélectionner  enter confirmer  esc ${stage() === "always" ? "annuler" : "refuser"}`
   const inlineControls = () => controlsWidth() + stringWidth(hint()) + 1 <= width() - (compact() ? 0 : 5)
   const title = createMemo(() => {
     if (stage() === "always") {
-      return "Always allow"
+      return "Toujours autoriser"
     }
 
     if (stage() === "reject") {
-      return width() < 24 ? "Reject" : "Reject permission"
+      return width() < 24 ? "Refuser" : "Refuser la permission"
     }
 
-    return width() < 24 ? "Permission" : "Permission required"
+    return width() < 24 ? "Permission" : "Permission requise"
   })
 
   createEffect(() => {
@@ -323,7 +326,7 @@ export function RunPermissionBody(props: {
           {title()}
         </text>
         <Show when={!compact() && stage() === "reject"}>
-          <text fg={props.theme.muted}>Tell mAI Code what to do differently</text>
+          <text fg={props.theme.muted}>Indiquez à mAI Code quoi faire différemment</text>
         </Show>
       </box>
 
@@ -362,16 +365,16 @@ export function RunPermissionBody(props: {
                 when={!busy()}
                 fallback={
                   <text fg={props.theme.running} height={1} wrapMode="none" truncate flexShrink={0}>
-                    {compact() ? "Waiting…" : "Waiting for permission event…"}
+                    {compact() ? "En attente…" : "En attente de l’événement de permission…"}
                   </text>
                 }
               >
                 <box flexDirection="row" flexWrap="wrap" columnGap={compact() ? 1 : 2} flexShrink={0}>
                   <text fg={props.theme.text} height={1} wrapMode="none" flexShrink={0}>
-                    enter <span style={{ fg: props.theme.muted }}>{compact() ? "reject" : "confirm"}</span>
+                    enter <span style={{ fg: props.theme.muted }}>{compact() ? "refuser" : "confirmer"}</span>
                   </text>
                   <text fg={props.theme.text} height={1} wrapMode="none" flexShrink={0}>
-                    esc <span style={{ fg: props.theme.muted }}>{compact() ? "back" : "cancel"}</span>
+                    esc <span style={{ fg: props.theme.muted }}>{compact() ? "retour" : "annuler"}</span>
                   </text>
                 </box>
               </Show>
@@ -486,7 +489,7 @@ export function RunPermissionBody(props: {
                   </Show>
                   <Show when={!info().diff && !info().patch && info().lines.length === 0}>
                     <text width="100%" fg={props.theme.muted} flexShrink={0}>
-                      No diff provided
+                      Aucun diff fourni
                     </text>
                   </Show>
                 </box>
@@ -519,23 +522,24 @@ export function RunPermissionBody(props: {
           backgroundColor={props.theme.pane}
         >
           <box width={inlineControls() ? controlsWidth() : "100%"} flexShrink={0}>
-            {buttons(
-              opts(),
-              state().selected,
-              props.theme,
-              busy(),
-              (option) => {
+            <PermissionButtons
+              list={opts()}
+              selected={state().selected}
+              theme={props.theme}
+              disabled={busy()}
+              onHover={(option) => {
                 setState((prev) => permissionHover(prev, option))
-              },
-              run,
-              props.mono ?? false,
-            )}
+              }}
+              onSelect={run}
+              mono={props.mono ?? false}
+              compact={narrowButtons()}
+            />
           </box>
           <Show
             when={!busy()}
             fallback={
               <text fg={props.theme.running} height={1} wrapMode="none" truncate flexShrink={0}>
-                {compact() ? "Waiting…" : "Waiting for permission event…"}
+                {compact() ? "En attente…" : "En attente de l’événement de permission…"}
               </text>
             }
           >
@@ -544,14 +548,14 @@ export function RunPermissionBody(props: {
                 when={compact() && width() < 56}
                 fallback={
                   <>
-                    {props.mono ? "left/right" : "⇆"}
-                    <span style={{ fg: props.theme.muted }}>{" select  "}</span>
-                    enter<span style={{ fg: props.theme.muted }}>{" confirm  "}</span>
-                    esc<span style={{ fg: props.theme.muted }}> {stage() === "always" ? "cancel" : "reject"}</span>
+                    {props.mono ? "gauche/droite" : "⇆"}
+                    <span style={{ fg: props.theme.muted }}>{" sélectionner  "}</span>
+                    enter<span style={{ fg: props.theme.muted }}>{" confirmer  "}</span>
+                    esc<span style={{ fg: props.theme.muted }}> {stage() === "always" ? "annuler" : "refuser"}</span>
                   </>
                 }
               >
-                pgup/pgdn<span style={{ fg: props.theme.muted }}> scroll</span>
+                pgup/pgdn<span style={{ fg: props.theme.muted }}> défiler</span>
               </Show>
             </text>
           </Show>

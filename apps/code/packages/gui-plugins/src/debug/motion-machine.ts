@@ -11,8 +11,7 @@ export type MotionNav = { readonly kind: "list" } | { readonly kind: "feature"; 
 export type MotionHandle = "header" | "edge"
 
 export type MotionGesture =
-  | { readonly kind: "idle" }
-  | { readonly kind: "held"; readonly handle: MotionHandle; readonly pointerId: number }
+  { readonly kind: "idle" } | { readonly kind: "held"; readonly handle: MotionHandle; readonly pointerId: number }
 
 /**
  * The frame around the part of the app a feature changes. A hovered row frames its target until the pointer leaves;

@@ -3,6 +3,8 @@ import path from "node:path"
 import { isolatedEnv } from "../fixture/environment"
 import { tmpdir } from "../fixture/tmpdir"
 
+const testJwt = `${Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url")}.${Buffer.from(JSON.stringify({ sub: "user_test", email: "test@mai.fr", exp: Math.floor(Date.now() / 1000) + 3600 })).toString("base64url")}.signature-test`
+
 test("run --archived archives the new session before subscribing to its prompt", async () => {
   await using directory = await tmpdir()
   const requests: { method: string; path: string; body?: unknown }[] = []
@@ -53,7 +55,7 @@ test("run --archived archives the new session before subscribing to its prompt",
     ],
     {
       cwd: directory.path,
-      env: isolatedEnv(directory.path),
+      env: isolatedEnv(directory.path, { MAI_SESSION_TOKEN: testJwt }),
       signal: AbortSignal.timeout(25_000),
       stdin: "ignore",
       stdout: "pipe",

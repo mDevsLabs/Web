@@ -192,7 +192,11 @@ export type ProfileSite = typeof ProfileSite.Type
  * there is no list, with the reasons of `ImportResult`.
  */
 export const SiteList = Schema.Union([
-  Schema.Struct({ type: Schema.Literal("listed"), sites: Schema.Array(ProfileSite), order: Schema.Literals(["recent", "name"]) }),
+  Schema.Struct({
+    type: Schema.Literal("listed"),
+    sites: Schema.Array(ProfileSite),
+    order: Schema.Literals(["recent", "name"]),
+  }),
   Schema.Struct({ type: Schema.Literal("failed"), reason: Schema.Literals(["access", "locked", "read"]) }),
 ])
 

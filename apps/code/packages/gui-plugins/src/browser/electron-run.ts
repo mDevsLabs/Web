@@ -97,11 +97,15 @@ export async function runElectronFixture(input: {
           ELECTRON_ENABLE_LOGGING: undefined,
           ELECTRON_FIXTURE_LOG: log,
           ELECTRON_FIXTURE_ENTRY: path.join(out, "fixture.mjs"),
-        ELECTRON_FIXTURE_SCHEMES: input.schemes ? JSON.stringify(input.schemes) : undefined,
+          ELECTRON_FIXTURE_SCHEMES: input.schemes ? JSON.stringify(input.schemes) : undefined,
         },
       )
 
-      const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited])
+      const [stdout, stderr, code] = await Promise.all([
+        new Response(child.stdout).text(),
+        new Response(child.stderr).text(),
+        child.exited,
+      ])
       const line = stdout.split("\n").find((text) => text.startsWith("{"))
 
       if (line) return line
@@ -125,11 +129,22 @@ export async function runElectronFixture(input: {
  * time imports it, behind a lock directory next to the package. A lock left by a crashed run expires.
  */
 async function electronBinary() {
-  const lock = path.join(path.dirname(createRequire(import.meta.url).resolve("electron/package.json")), ".mai-install.lock")
+  const lock = path.join(
+    path.dirname(createRequire(import.meta.url).resolve("electron/package.json")),
+    ".mai-install.lock",
+  )
   const deadline = Date.now() + 180_000
 
-  while (!(await mkdir(lock).then(() => true, () => false))) {
-    const age = await stat(lock).then((info) => Date.now() - info.mtimeMs, () => 0)
+  while (
+    !(await mkdir(lock).then(
+      () => true,
+      () => false,
+    ))
+  ) {
+    const age = await stat(lock).then(
+      (info) => Date.now() - info.mtimeMs,
+      () => 0,
+    )
 
     if (age > 600_000) await rm(lock, { recursive: true, force: true })
 
@@ -158,7 +173,14 @@ async function settled() {
     const entries = await readdir(directory, { recursive: true, withFileTypes: true })
 
     const times = await Promise.all(
-      entries.filter((entry) => entry.isFile()).map((entry) => stat(path.join(entry.parentPath, entry.name)).then((info) => info.mtimeMs, () => Date.now())),
+      entries
+        .filter((entry) => entry.isFile())
+        .map((entry) =>
+          stat(path.join(entry.parentPath, entry.name)).then(
+            (info) => info.mtimeMs,
+            () => Date.now(),
+          ),
+        ),
     )
 
     const quiet = Date.now() - Math.max(0, ...times)

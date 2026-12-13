@@ -156,8 +156,7 @@ export function subagentRunProps(tool: SubagentTool, childBusy: boolean): Subage
 
 /** The model is writing the delegation, or the subagent runs, finished or failed. */
 export type SubagentRunState =
-  | { readonly status: "delegating" }
-  | { readonly status: "running" | "completed" | "error" }
+  { readonly status: "delegating" } | { readonly status: "running" | "completed" | "error" }
 
 export type SubagentRunEvent = { readonly type: "sync"; readonly props: SubagentRunProps }
 

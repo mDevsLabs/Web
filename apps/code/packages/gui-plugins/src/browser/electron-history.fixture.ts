@@ -24,8 +24,10 @@ void electron.app.whenReady().then(async () => {
       ),
     )
 
-  const signOut = () => outcome(async () => Schema.encodeSync(methods.clear.output)(await profile.clear(undefined, caller)))
-  const search = () => outcome(async () => (await history.search({ query: "rune", limit: 5 }, caller)).map((page) => page.url))
+  const signOut = () =>
+    outcome(async () => Schema.encodeSync(methods.clear.output)(await profile.clear(undefined, caller)))
+  const search = () =>
+    outcome(async () => (await history.search({ query: "rune", limit: 5 }, caller)).map((page) => page.url))
 
   // A directory where the store's file belongs: it cannot be opened, and deleting the file does not remove it.
   await mkdir(path.join(file, "kept"), { recursive: true })
@@ -53,9 +55,16 @@ void electron.app.whenReady().then(async () => {
   }
 
   // The store that replaced it works as any other.
-  const replaced = { imported: await importAll(), search: await search(), signOut: await signOut(), searchAfter: await search() }
+  const replaced = {
+    imported: await importAll(),
+    search: await search(),
+    signOut: await signOut(),
+    searchAfter: await search(),
+  }
 
-  process.stdout.write(`${JSON.stringify({ blocked, damaged, replaced, logged: logged.filter((message) => message.includes("history")) })}\n`)
+  process.stdout.write(
+    `${JSON.stringify({ blocked, damaged, replaced, logged: logged.filter((message) => message.includes("history")) })}\n`,
+  )
   await close()
   electron.app.quit()
 })

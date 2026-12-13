@@ -414,7 +414,7 @@
   &:has([data-slot="user-message-body"]:hover) [data-slot="user-message-copy-wrapper"],
   &:not(:has([data-slot="user-message-body"])):hover [data-slot="user-message-copy-wrapper"],
   /* A footer holding its own buttons, as the /btw panel's does, stays reachable anywhere over the message. */
-  &:has([data-slot="user-message-copy-wrapper"] button):hover [data-slot="user-message-copy-wrapper"],
+    &:has([data-slot="user-message-copy-wrapper"] button):hover [data-slot="user-message-copy-wrapper"],
   &:has(:focus-visible) [data-slot="user-message-copy-wrapper"],
   [data-slot="user-message-copy-wrapper"]:has([data-expanded], [data-closing]),
   &:has([data-slot="user-message-body"]:hover) [data-slot="user-message-meta-tail"],
@@ -1056,8 +1056,8 @@
 
 /* Only a shell's own card; an Execute output card opens inside the content and must not move the rows above it. */
 [data-component="collapsible"].tool-collapsible:has(
-    > [data-slot="collapsible-content"] > [data-component="bash-output"][data-variant="shell"]
-  ) {
+  > [data-slot="collapsible-content"] > [data-component="bash-output"][data-variant="shell"]
+) {
   --tool-content-gap: 8px;
 }
 
@@ -2324,8 +2324,8 @@
   /* The flat layout (`full_codemode`): a script's title's text sits above its first call's text as far as one call's
      text sits above the next, as in the New timeline. */
   [data-component="collapsible"].tool-collapsible:has(
-      > [data-slot="collapsible-content"] > [data-component="execute-tool-calls"][data-execute-layout="flat"]
-    ) {
+    > [data-slot="collapsible-content"] > [data-component="execute-tool-calls"][data-execute-layout="flat"]
+  ) {
     row-gap: 0;
 
     > [data-slot="collapsible-trigger"][data-locked] {

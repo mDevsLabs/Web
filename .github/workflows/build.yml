@@ -104,7 +104,6 @@ jobs:
             desktop:
               - "apps/desktop/**"
               - "apps/code/**"
-              - "apps/cli/**"
               - "tools/mai-rename/**"
               - "packages/ui/**"
               - "packages/icons/**"
@@ -123,7 +122,7 @@ jobs:
               - ".github/workflows/build.yml"
               - "package.json"
             cli:
-              - "apps/cli/**"
+              - "apps/code/packages/cli/**"
               - "apps/code/**"
               - "tools/mai-rename/**"
               - ".github/workflows/build.yml"
@@ -156,7 +155,6 @@ jobs:
               - "**"
               - "!docs/**"
               - "!apps/code/**"
-              - "!apps/cli/**"
               - "!apps/desktop/**"
               - "!apps/mobile/**"
               - "!tools/mai-rename/**"
@@ -191,17 +189,8 @@ jobs:
           cache: pnpm
       - name: Installer les dépendances
         run: pnpm install --frozen-lockfile
-      # Issue #11 : l'installation du Site est verrouillée. `--frozen-lockfile` échoue dès
-      # que apps/site/pnpm-lock.yaml diverge de apps/site/package.json.
-      # Le lock n'est jamais régénéré sans échec reproduit.
-      - name: Vérifier l'installation verrouillée du Site (pnpm)
-        working-directory: apps/site
-        run: pnpm install --frozen-lockfile --ignore-workspace --ignore-scripts
       # Issue #12 : `tsc -b && vite build` protège l'alignement de React entre
       # la racine, packages/icons, packages/ui et apps/vibe (identité unique).
-      - name: Installer les dépendances de Vibe
-        working-directory: apps/vibe
-        run: pnpm install --frozen-lockfile --ignore-workspace --ignore-scripts
       - name: Compiler Vibe (tsc + vite)
         working-directory: apps/vibe
         run: pnpm run build
@@ -315,12 +304,6 @@ jobs:
         run: pnpm add --global "vercel@$VERCEL_CLI_VERSION"
       - name: Installer les dépendances
         run: pnpm install --frozen-lockfile
-      # Blackline est un jeu Vite AUTONOME: il n'est pas membre du workspace
-      # pnpm (pnpm-workspace.yaml ne liste que `packages/*`), il a son propre
-      # pnpm-lock.yaml et ses propres node_modules. `pnpm build` lance
-      # `scripts/build-blackline.mjs`, qui exige ces dépendances.
-      - name: Installer les dépendances de Blackline
-        run: pnpm --dir apps/blackline install --frozen-lockfile --ignore-workspace
       - name: Récupérer l'environnement Vercel
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -528,7 +511,6 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
-          cache-dependency-path: apps/mobile/pnpm-lock.yaml
       - name: Setup Java 21
         uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
@@ -536,9 +518,8 @@ jobs:
           java-version: "21"
       - name: Accepter licences Android SDK
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses < <(yes)'
-      - name: Install mobile deps
-        working-directory: apps/mobile
-        run: pnpm install --frozen-lockfile --ignore-workspace
+      - name: Installer les dépendances (workspace unifié)
+        run: pnpm install --frozen-lockfile
       - name: Générer icônes mobiles (logo → resources/icon.png)
         working-directory: apps/mobile
         run: node scripts/generate-icons.mjs
@@ -586,10 +567,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
-          cache-dependency-path: apps/mobile/pnpm-lock.yaml
-      - name: Install mobile deps
-        working-directory: apps/mobile
-        run: pnpm install --frozen-lockfile --ignore-workspace
+      - name: Installer les dépendances (workspace unifié)
+        run: pnpm install --frozen-lockfile
       - name: Générer icônes mobiles
         working-directory: apps/mobile
         run: node scripts/generate-icons.mjs
@@ -675,7 +654,6 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
-          cache-dependency-path: apps/vibe/pnpm-lock.yaml
       - name: Setup Java 21
         uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
@@ -684,14 +662,15 @@ jobs:
       - name: Accepter les licences Android SDK
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses < <(yes)'
       - name: Installer les dépendances
-        run: pnpm install --frozen-lockfile --ignore-workspace
+        working-directory: ${{ github.workspace }}
+        run: pnpm install --frozen-lockfile
       - name: Compiler l'application web
         run: pnpm run build
         env:
           VITE_API_BASE: https://mai.val.run
       - name: Ajouter les plateformes Capacitor
         run: |
-          pnpm add --ignore-workspace --save-dev @capacitor/cli@8 @capacitor/core@8 @capacitor/android@8
+          pnpm add --save-dev @capacitor/cli@8 @capacitor/core@8 @capacitor/android@8
           if [ ! -d "android" ]; then
             pnpm exec cap add android
           fi
@@ -731,16 +710,16 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
-          cache-dependency-path: apps/vibe/pnpm-lock.yaml
       - name: Installer les dépendances
-        run: pnpm install --frozen-lockfile --ignore-workspace
+        working-directory: ${{ github.workspace }}
+        run: pnpm install --frozen-lockfile
       - name: Compiler l'application web
         run: pnpm run build
         env:
           VITE_API_BASE: https://mai.val.run
       - name: Ajouter la plateforme Capacitor iOS
         run: |
-          pnpm add --ignore-workspace --save-dev @capacitor/cli@8 @capacitor/core@8 @capacitor/ios@8
+          pnpm add --save-dev @capacitor/cli@8 @capacitor/core@8 @capacitor/ios@8
           if [ ! -d "ios" ]; then
             pnpm exec cap add ios
           fi
@@ -811,12 +790,14 @@ jobs:
           bun-version: "1.4.4"
       - name: Vérifier l'idempotence du codemod et la purge des références OpenCode
         run: node tools/mai-rename/codemod.mjs --dir apps/code --check
-      - name: Installer les dépendances mAI Code
+      - name: Installer les dépendances (workspace pnpm)
+        run: pnpm install --frozen-lockfile
+      - name: Lint & format mAI Code (Biome)
         working-directory: apps/code
-        run: bun install --frozen-lockfile
+        run: pnpm run check
       - name: Typecheck complet du monorepo mAI Code
         working-directory: apps/code
-        run: bun run typecheck
+        run: pnpm run typecheck && pnpm run typecheck:tsc
       - name: Tests unitaires mAI Code (auth, ai, core, server, cli, tui, app, ui, desktop)
         working-directory: apps/code
         run: |
@@ -834,13 +815,14 @@ jobs:
         run: |
           bun run build
           ! grep -rl "OpenMono\|Getting started\|@opencode/" dist/
-      - name: Compiler et tester la CLI mAI (apps/cli)
+      - name: Compiler et tester la CLI mAI (@mdevs/mai-cli)
         run: |
-          node apps/cli/scripts/build.mjs --skip-install --skip-web-ui --skip-ripgrep
-          EXPECTED_VER="$(node -p "require('./apps/code/package.json').version")"
-          ./apps/cli/dist/bin/mai --version | grep -q "$EXPECTED_VER"
-          pnpm --dir apps/cli run typecheck
-          pnpm --dir apps/cli run test
+          EXPECTED_VER="$(node -p "require('./apps/code/packages/cli/package.json').version")"
+          (cd apps/code/packages/cli && MAI_CODE_VERSION="$EXPECTED_VER" bun run script/build.ts --single --skip-install --skip-web-ui --skip-ripgrep)
+          BIN_PATH="$(find apps/code/packages/cli/dist -type f -name mai | head -n 1)"
+          test -n "$BIN_PATH" && "$BIN_PATH" --version | grep -q "$EXPECTED_VER"
+          (cd apps/code/packages/cli && bun run typecheck && bun run test)
+          node apps/code/packages/cli/script/pack-npm.mjs --pack --dry-run
 
   cli-build:
     name: mAI CLI (${{ matrix.cli_target }})
@@ -855,8 +837,14 @@ jobs:
           - os: ubuntu-latest
             cli_target: linux-x64-baseline
             archive_ext: tar.gz
+          - os: ubuntu-latest
+            cli_target: linux-arm64
+            archive_ext: tar.gz
           - os: macos-latest
             cli_target: darwin-arm64
+            archive_ext: tar.gz
+          - os: macos-latest
+            cli_target: darwin-x64
             archive_ext: tar.gz
           - os: windows-2022
             cli_target: windows-x64-baseline
@@ -874,27 +862,36 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
+          cache: pnpm
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: "1.4.4"
-      - name: Installer les dépendances mAI Code
-        working-directory: apps/code
-        run: bun install --frozen-lockfile
+      - name: Installer les dépendances (workspace pnpm)
+        run: pnpm install --frozen-lockfile
       - name: Compiler le binaire mAI CLI (${{ matrix.cli_target }})
-        run: node apps/cli/scripts/build.mjs --target=${{ matrix.cli_target }} --skip-install --skip-web-ui --skip-ripgrep
-      - name: Tester le lanceur mAI CLI
+        shell: bash
+        working-directory: apps/code/packages/cli
         run: |
-          pnpm --dir apps/cli run typecheck
-          pnpm --dir apps/cli run test
+          EXPECTED_VER="$(node -p "require('./package.json').version")"
+          MAI_CODE_VERSION="$EXPECTED_VER" MAI_CODE_TARGET="${{ matrix.cli_target }}" bun run script/build.ts --single --skip-install --skip-web-ui --skip-ripgrep
+      - name: Tester le lanceur mAI CLI
+        working-directory: apps/code/packages/cli
+        run: |
+          bun run typecheck
+          bun run test
       - name: Empaqueter le binaire mAI CLI
         shell: bash
         run: |
           mkdir -p dist-cli-artifact
           if [ "${{ matrix.archive_ext }}" = "zip" ]; then
-            powershell -Command "Compress-Archive -Path apps/cli/dist/bin/mai.exe -DestinationPath dist-cli-artifact/mai-cli-${{ matrix.cli_target }}.zip -Force"
+            BIN_PATH="$(find apps/code/packages/cli/dist -type f -name mai.exe | head -n 1)"
+            test -n "$BIN_PATH"
+            powershell -Command "Compress-Archive -Path '$BIN_PATH' -DestinationPath dist-cli-artifact/mai-cli-${{ matrix.cli_target }}.zip -Force"
           else
-            tar -czf "dist-cli-artifact/mai-cli-${{ matrix.cli_target }}.tar.gz" -C apps/cli/dist/bin mai
+            BIN_PATH="$(find apps/code/packages/cli/dist -type f -name mai | head -n 1)"
+            test -n "$BIN_PATH"
+            tar -czf "dist-cli-artifact/mai-cli-${{ matrix.cli_target }}.tar.gz" -C "$(dirname "$BIN_PATH")" mai
           fi
       - name: Uploader l'artefact mAI CLI
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -924,10 +921,15 @@ jobs:
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          run_install: false
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
+          cache: pnpm
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
@@ -936,9 +938,8 @@ jobs:
         uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
         with:
           arch: x64
-      - name: Installer les dépendances mAI Code
-        working-directory: apps/code
-        run: bun install --frozen-lockfile
+      - name: Installer les dépendances (workspace pnpm)
+        run: pnpm install --frozen-lockfile
       - name: Compiler le binaire CLI embarqué (windows-x64)
         working-directory: apps/code/packages/cli
         env:
@@ -981,17 +982,21 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          run_install: false
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
+          cache: pnpm
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: "1.4.4"
-      - name: Installer les dépendances mAI Code
-        working-directory: apps/code
-        run: bun install --frozen-lockfile
+      - name: Installer les dépendances (workspace pnpm)
+        run: pnpm install --frozen-lockfile
       - name: Compiler le binaire CLI embarqué (darwin-arm64)
         working-directory: apps/code/packages/cli
         run: |
@@ -1033,17 +1038,21 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential libasound2-dev libarchive-tools fakeroot rpm
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          run_install: false
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
+          cache: pnpm
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: "1.4.4"
-      - name: Installer les dépendances mAI Code
-        working-directory: apps/code
-        run: bun install --frozen-lockfile
+      - name: Installer les dépendances (workspace pnpm)
+        run: pnpm install --frozen-lockfile
       - name: Compiler le binaire CLI embarqué (linux-x64)
         working-directory: apps/code/packages/cli
         env:
@@ -1406,7 +1415,7 @@ jobs:
             const append = (k, v) => fs.appendFileSync(process.env.GITHUB_OUTPUT, k + "=" + v + "\n");
             append("icons", changed("packages/icons/package.json"));
             append("ui", changed("packages/ui/package.json"));
-            append("cli", changed("apps/cli/package.json"));
+            append("cli", changed("apps/code/packages/cli/package.json"));
           '
       - name: Installer les dépendances
         run: pnpm install --frozen-lockfile
@@ -1429,19 +1438,53 @@ jobs:
         if: steps.versions.outputs.ui == 'true'
         working-directory: packages/ui
         run: pnpm publish --access public --provenance --no-git-checks
-      - name: Compiler @mdevs/mai-cli avant publication NPM
+      - name: Construire et publier les paquets publics mAI Code (@mdevs/mai-*)
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          node -e '
+            const { execSync, execFileSync } = require("node:child_process");
+            const fs = require("node:fs");
+            const before = process.env.BEFORE_SHA;
+            const baseOk = Boolean(before)
+              && before !== "0000000000000000000000000000000000000000"
+              && (() => { try { execSync("git cat-file -e " + before + "^{commit}", { stdio: "ignore" }); return true; } catch { return false; } })();
+            const versionAt = (ref, file) => {
+              try { return JSON.parse(execSync("git show " + ref + ":" + file, { encoding: "utf8" })).version; }
+              catch { return null; }
+            };
+            const ordered = [
+              "schema", "protocol", "util", "auth", "theme", "http-recorder",
+              "codemode", "ai", "client", "ui", "plugin", "plugin-browser",
+              "core", "simulation", "server", "sdk"
+            ];
+            for (const dir of ordered) {
+              const file = "apps/code/packages/" + dir + "/package.json";
+              const pkg = JSON.parse(fs.readFileSync(file, "utf8"));
+              if (pkg.private) continue;
+              if (baseOk && versionAt(before, file) === pkg.version) continue;
+              console.log("::group::Publication publique " + pkg.name + "@" + pkg.version);
+              execFileSync("pnpm", ["--filter", pkg.name, "run", "build"], { stdio: "inherit" });
+              execFileSync("pnpm", ["--filter", pkg.name, "publish", "--access", "public", "--provenance", "--no-git-checks"], { stdio: "inherit" });
+              console.log("::endgroup::");
+            }
+          '
+      - name: Tester @mdevs/mai-cli avant publication NPM
         if: steps.versions.outputs.cli == 'true'
         run: |
-          (cd apps/code && bun install --frozen-lockfile)
-          node apps/cli/scripts/build.mjs --skip-install --skip-web-ui --skip-ripgrep
-          pnpm --dir apps/cli run test
+          (cd apps/code/packages/cli && pnpm run typecheck && pnpm run test)
+          node apps/code/packages/cli/script/pack-npm.mjs --prepare
       - name: Vérifier l'empaquetage @mdevs/mai-cli
         if: steps.versions.outputs.cli == 'true'
-        working-directory: apps/cli
+        working-directory: apps/code/packages/cli/dist/npm-package
+        env:
+          MAI_CLI_SKIP_POSTINSTALL: "1"
         run: pnpm pack --dry-run
       - name: Publier @mdevs/mai-cli sur NPM
         if: steps.versions.outputs.cli == 'true'
-        working-directory: apps/cli
+        working-directory: apps/code/packages/cli/dist/npm-package
+        env:
+          MAI_CLI_SKIP_POSTINSTALL: "1"
         run: pnpm publish --access public --provenance --no-git-checks
 
   # ─────────────────────────────────────────────────────────────────────────────
@@ -1464,10 +1507,12 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
+      - name: Ajouter le remote upstream
+        run: git remote add upstream https://github.com/anomalyco/opencode || git remote set-url upstream https://github.com/anomalyco/opencode
       - name: Simuler la synchronisation upstream et générer le rapport JSON
         env:
           UPSTREAM_TARGET: ${{ inputs.upstream_target }}
-        run: node scripts/update-mai-from-opencode.mjs --target "$UPSTREAM_TARGET" --dry-run --json --report-file upstream-sync-report.json
+        run: node scripts/update-opencode.mjs --target "$UPSTREAM_TARGET" --dry-run --json --report-file upstream-sync-report.json
       - name: Publier le rapport de synchronisation en artefact
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

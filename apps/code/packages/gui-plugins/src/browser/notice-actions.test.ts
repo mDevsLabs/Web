@@ -12,8 +12,12 @@ test("Open belongs to one presentation and expires even if the timer has not run
 
   const actions = noticeActions((_, token) => tokens.push(token), {
     tab: async () => {},
-    app: async (url) => { launches.push(url) },
-    copy(url) { copies.push(url) },
+    app: async (url) => {
+      launches.push(url)
+    },
+    copy(url) {
+      copies.push(url)
+    },
   })
 
   const notice = navigationNotice("obsidian://open?file=fixture", {}, "conversation")

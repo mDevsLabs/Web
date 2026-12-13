@@ -11,19 +11,17 @@ export const EventHandler = HttpApiBuilder.group(Api, "server.event", (handlers)
     return handlers.handleRaw("event.subscribe", (ctx) =>
       Effect.gen(function* () {
         const output = Stream.unwrap(
-          feed
-            .subscribe(ctx.query.types)
-            .pipe(
-              Effect.map((subscription) =>
-                Stream.make(
-                  EventFeed.frame({
-                    id: Event.ID.create(),
-                    type: "server.connected",
-                    data: { stream: subscription.id },
-                  }),
-                ).pipe(Stream.concat(subscription.events)),
-              ),
+          feed.subscribe(ctx.query.types).pipe(
+            Effect.map((subscription) =>
+              Stream.make(
+                EventFeed.frame({
+                  id: Event.ID.create(),
+                  type: "server.connected",
+                  data: { stream: subscription.id },
+                }),
+              ).pipe(Stream.concat(subscription.events)),
             ),
+          ),
         )
         const heartbeat = Stream.tick("15 seconds").pipe(Stream.map(() => ": heartbeat\n\n"))
         return HttpServerResponse.stream(

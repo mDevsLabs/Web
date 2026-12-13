@@ -31,25 +31,25 @@ async function mount() {
     (node instanceof TextBufferRenderable && node.plainText.includes(text) ? 1 : 0) +
     node.getChildren().reduce((total, child) => total + count(child, text), 0)
   await setup.ready
-  await setup.waitForFrame((frame) => frame.includes("commands"))
+  await setup.waitForFrame((frame) => frame.includes("commandes"))
   await setup.waitForVisualIdle({ quietFrames: 3 })
   return Object.assign(setup, { mounted: (text: string) => count(setup.renderer.root, text) })
 }
 
 test("the hidden autocomplete popup mounts no option rows", async () => {
   await using setup = await mount()
-  expect(setup.mounted("Switch theme")).toBe(0)
+  expect(setup.mounted("Changer de thème")).toBe(0)
 
   await setup.mockInput.typeText("/theme")
-  await setup.waitForFrame((frame) => frame.includes("Switch theme"))
-  expect(setup.mounted("Switch theme")).toBe(1)
+  await setup.waitForFrame((frame) => frame.includes("Changer de thème"))
+  expect(setup.mounted("Changer de thème")).toBe(1)
 
   setup.mockInput.pressEscape()
-  await setup.waitForFrame((frame) => !frame.includes("Switch theme"))
-  expect(setup.mounted("Switch theme")).toBe(0)
+  await setup.waitForFrame((frame) => !frame.includes("Changer de thème"))
+  expect(setup.mounted("Changer de thème")).toBe(0)
 
   setup.mockInput.pressBackspace()
-  await setup.waitForFrame((frame) => frame.includes("Switch theme"))
+  await setup.waitForFrame((frame) => frame.includes("Changer de thème"))
   setup.mockInput.pressEnter()
   await setup.waitForFrame((frame) => frame.includes("Themes"))
 })
@@ -59,12 +59,12 @@ test("slash autocomplete lists a command once and shows the alias the search nam
 
   await setup.mockInput.typeText("/")
   await setup.waitForFrame((frame) => frame.includes("/agents"))
-  expect(setup.mounted("Switch session")).toBe(1)
-  expect(setup.mounted("Exit the app")).toBe(1)
+  expect(setup.mounted("Changer de session")).toBe(1)
+  expect(setup.mounted("Quitter l’application")).toBe(1)
 
   await setup.mockInput.typeText("resu")
-  await setup.waitForFrame((frame) => frame.includes("/resume") && frame.includes("Switch session"))
-  expect(setup.mounted("Switch session")).toBe(1)
+  await setup.waitForFrame((frame) => frame.includes("/resume") && frame.includes("Changer de session"))
+  expect(setup.mounted("Changer de session")).toBe(1)
   expect(setup.captureCharFrame()).not.toContain("/sessions")
 
   setup.mockInput.pressEnter()

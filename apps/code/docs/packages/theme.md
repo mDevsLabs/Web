@@ -2,11 +2,11 @@
 
 Thèmes du terminal pour la TUI.
 
-| | |
-| --- | --- |
-| Dossier | `packages/theme` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
+|             |                                                                           |
+| ----------- | ------------------------------------------------------------------------- |
+| Dossier     | `packages/theme`                                                          |
+| Typecheck   | `bun run typecheck`                                                       |
+| Tests       | `bun run test`                                                            |
 | Publication | paquet de l'espace de travail (`peerDependencies` de `@mdevs/mai-plugin`) |
 
 ## Structure

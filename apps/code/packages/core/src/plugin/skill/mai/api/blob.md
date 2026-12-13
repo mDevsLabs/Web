@@ -5,6 +5,7 @@
 List stored blobs newest first, one session's or every blob, or those whose mime type starts with a prefix. Use cursor.next or cursor.previous to move through the pages.
 
 Parameters:
+
 - `sessionID?: string` Only blobs made in this session.
 - `mime?: string` Only blobs whose mime type starts with this, matched case-sensitively: video/ for every video, image/png for PNGs.
 - `limit?: string` Maximum number of blobs to return. Defaults to 50.
@@ -17,6 +18,7 @@ Returns: `Blob.ListResponse`
 Store the raw request body as a new blob. Its type is read from its first bytes, falling back to the request's content-type; an image's or video's size and a video's length are read from its headers.
 
 Parameters:
+
 - `name?: string` A display name, such as the file name.
 - `sessionID?: string` The session the blob belongs with. A label only: deleting the session keeps the blob.
 
@@ -27,6 +29,7 @@ Returns: `{ data: Blob.Info }`
 Read a stored blob's info. Its bytes are at /content.
 
 Parameters:
+
 - `blobID: string` A stored blob, such as a generated video or an uploaded image
 
 Returns: `{ data: Blob.Info }`
@@ -36,9 +39,11 @@ Returns: `{ data: Blob.Info }`
 Change a blob's name or metadata. Its bytes, and what was read from them, never change.
 
 Parameters:
+
 - `blobID: string` A stored blob, such as a generated video or an uploaded image
 
 Body:
+
 - `name?: string`
 - `metadata?: Record<string, unknown>` Replaces the blob's metadata. At most 100 KB as JSON.
 
@@ -49,6 +54,7 @@ Returns: `{ data: Blob.Info }`
 Delete a blob and its bytes.
 
 Parameters:
+
 - `blobID: string` A stored blob, such as a generated video or an uploaded image
 
 Returns: nothing
@@ -58,6 +64,7 @@ Returns: nothing
 Stream a stored blob's bytes, such as a generated video, with single byte Range, ETag and 304 Not Modified support.
 
 Parameters:
+
 - `blobID: string` A stored blob, such as a generated video or an uploaded image
 
 Returns: application/octet-stream

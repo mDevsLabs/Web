@@ -1,14 +1,7 @@
 import { createSignal, onMount, Show } from "solid-js"
 import { Typeahead } from "./typeahead"
 
-const projects = [
-  "Desktop app",
-  "Desktop snapshots",
-  "Documentation",
-  "Release notes",
-  "Release tools",
-  "Page browser",
-]
+const projects = ["Desktop app", "Desktop snapshots", "Documentation", "Release notes", "Release tools", "Page browser"]
 
 const matches = (project: string, query: string) => project.toLowerCase().includes(query.toLowerCase())
 

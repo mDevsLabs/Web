@@ -19,15 +19,7 @@ import type { RefusalNotice } from "./ipc"
  * - `generic`: anything else.
  */
 export type LoadKind =
-  | "unreachable"
-  | "offline"
-  | "slow"
-  | "insecure"
-  | "redirects"
-  | "blocked"
-  | "crashed"
-  | "unavailable"
-  | "generic"
+  "unreachable" | "offline" | "slow" | "insecure" | "redirects" | "blocked" | "crashed" | "unavailable" | "generic"
 
 const CHROMIUM_CODE = /\bERR_[A-Z\d_]+\b/
 
@@ -49,7 +41,10 @@ const CHROMIUM_KINDS: readonly (readonly [RegExp, keyof typeof LOAD_COPY])[] = [
   [/^ERR_(?:INTERNET_DISCONNECTED|NETWORK_CHANGED|NETWORK_ACCESS_DENIED|PROXY_CONNECTION_FAILED)$/, "offline"],
   [/^ERR_TOO_MANY_REDIRECTS$/, "redirects"],
   [/^ERR_(?:BLOCKED_BY_|UNSAFE_|DISALLOWED_URL_SCHEME|UNKNOWN_URL_SCHEME|ACCESS_DENIED)/, "blocked"],
-  [/^ERR_(?:NAME_NOT_RESOLVED|NAME_RESOLUTION_FAILED|CONNECTION_|ADDRESS_|TUNNEL_CONNECTION_FAILED|SOCKS_CONNECTION_|INVALID_URL)/, "unreachable"],
+  [
+    /^ERR_(?:NAME_NOT_RESOLVED|NAME_RESOLUTION_FAILED|CONNECTION_|ADDRESS_|TUNNEL_CONNECTION_FAILED|SOCKS_CONNECTION_|INVALID_URL)/,
+    "unreachable",
+  ],
 ]
 
 /**
@@ -58,16 +53,40 @@ const CHROMIUM_KINDS: readonly (readonly [RegExp, keyof typeof LOAD_COPY])[] = [
  */
 export function loadFailure(error: string) {
   if (error === "browser.restore.outside")
-    return { kind: "unavailable", title: "failed.unavailable.title", description: "restore.outside", reload: false, code: undefined } as const
+    return {
+      kind: "unavailable",
+      title: "failed.unavailable.title",
+      description: "restore.outside",
+      reload: false,
+      code: undefined,
+    } as const
 
   if (error === "browser.restore.refused")
-    return { kind: "unavailable", title: "failed.unavailable.title", description: "restore.refused", reload: false, code: undefined } as const
+    return {
+      kind: "unavailable",
+      title: "failed.unavailable.title",
+      description: "restore.refused",
+      reload: false,
+      code: undefined,
+    } as const
 
   if (error === "browser.artifact.missing")
-    return { kind: "unavailable", title: "failed.unavailable.title", description: "artifact.missing", reload: true, code: undefined } as const
+    return {
+      kind: "unavailable",
+      title: "failed.unavailable.title",
+      description: "artifact.missing",
+      reload: true,
+      code: undefined,
+    } as const
 
   if (error === FileVerificationError.code)
-    return { kind: "unavailable", title: "failed.unavailable.title", description: "preview.verificationUnavailable", reload: true, code: undefined } as const
+    return {
+      kind: "unavailable",
+      title: "failed.unavailable.title",
+      description: "preview.verificationUnavailable",
+      reload: true,
+      code: undefined,
+    } as const
 
   if (error === "page_crashed") return { kind: "crashed", ...LOAD_COPY.crashed, reload: true, code: undefined } as const
   // An HTTP status, as the proxy's 502 for a target it cannot reach. A site can answer with the same number, and
@@ -86,7 +105,10 @@ export type LoadFailure = ReturnType<typeof loadFailure>
 
 /** The sentence for an address or file the pane refused to open. */
 export function refusalText(
-  reason: Exclude<RefusalNotice["reason"], "external" | "popup" | "browser.passkey" | "browser.passkey.agent" | "browser.passkey.off">,
+  reason: Exclude<
+    RefusalNotice["reason"],
+    "external" | "popup" | "browser.passkey" | "browser.passkey.agent" | "browser.passkey.off"
+  >,
 ) {
   if (reason === "browser.address.credentials") return "refused.credentials"
 
@@ -121,7 +143,8 @@ export function commandFailure(code: string, action: Browser.Action["type"] | un
   if (code === "download_failed") return notice("download.failed", {})
 
   // The model shows these two as a toast, which is in sight even when the pane is not.
-  if (code === "browser.artifact.missing" || code === FileVerificationError.code) return { surface: "none", known: true } as const
+  if (code === "browser.artifact.missing" || code === FileVerificationError.code)
+    return { surface: "none", known: true } as const
 
   // The tab carries these as its `loadError`, which the page area explains.
   if (code === "page_crashed" || CHROMIUM_CODE.test(code)) return { surface: "none", known: true } as const
@@ -144,7 +167,13 @@ export function commandFailure(code: string, action: Browser.Action["type"] | un
 export type CommandFailure = ReturnType<typeof commandFailure>
 
 function notice<Text extends string>(text: Text, options: { lasting?: boolean; retry?: boolean; known?: boolean }) {
-  return { surface: "notice", text, lasting: options.lasting ?? false, retry: options.retry ?? false, known: options.known ?? true } as const
+  return {
+    surface: "notice",
+    text,
+    lasting: options.lasting ?? false,
+    retry: options.retry ?? false,
+    known: options.known ?? true,
+  } as const
 }
 
 /** The sentence for a command that did not work, by what the person tried. */
@@ -170,5 +199,7 @@ function attempted(action: Browser.Action["type"] | undefined) {
 
 // Stopping, closing and switching are not worth a button: the person presses the same control again.
 function retriable(action: Browser.Action["type"] | undefined) {
-  return action === "navigate" || action === "tabs.open" || action === "reload" || action === "back" || action === "forward"
+  return (
+    action === "navigate" || action === "tabs.open" || action === "reload" || action === "back" || action === "forward"
+  )
 }

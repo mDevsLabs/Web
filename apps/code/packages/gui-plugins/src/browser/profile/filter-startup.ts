@@ -12,7 +12,9 @@ export function createFilterGate(lifetime: AbortSignal, unconfirmed: (id: string
   type Attempt = { abort: AbortController; retry?: ReturnType<typeof setTimeout> }
 
   const pending = new Map<string, Attempt>()
-  let batch: { done: ReturnType<typeof Promise.withResolvers<void>>; deadline: ReturnType<typeof setTimeout> } | undefined
+  let batch:
+    | { done: ReturnType<typeof Promise.withResolvers<void>>; deadline: ReturnType<typeof setTimeout> }
+    | undefined
 
   const remove = (id: string) => {
     const item = pending.get(id)
@@ -67,10 +69,12 @@ export function createFilterGate(lifetime: AbortSignal, unconfirmed: (id: string
       const close = () => canceled.reject(signal.reason)
       signal.addEventListener("abort", close, { once: true })
 
-      return Promise.race([batch.done.promise, canceled.promise]).then(() => {
-        lifetime.throwIfAborted()
-        signal.throwIfAborted()
-      }).finally(() => signal.removeEventListener("abort", close))
+      return Promise.race([batch.done.promise, canceled.promise])
+        .then(() => {
+          lifetime.throwIfAborted()
+          signal.throwIfAborted()
+        })
+        .finally(() => signal.removeEventListener("abort", close))
     },
   }
 }
@@ -78,10 +82,11 @@ export function createFilterGate(lifetime: AbortSignal, unconfirmed: (id: string
 export function filterKind(extension: Pick<Extension, "manifest">) {
   const { permissions, version } = apiManifest(extension)
 
-  if (permissions.some(p => p === "declarativeNetRequest" || p === "declarativeNetRequestWithHostAccess")) return "rulesets"
+  if (permissions.some((p) => p === "declarativeNetRequest" || p === "declarativeNetRequestWithHostAccess"))
+    return "rulesets"
 
   // In Electron 44 webRequest listeners on MV3 service workers receive no requests (see compatibility.ts).
-  if (version === 2 && permissions.some(p => p === "webRequest" || p === "webRequestBlocking")) return "requests"
+  if (version === 2 && permissions.some((p) => p === "webRequest" || p === "webRequestBlocking")) return "requests"
 }
 
 const Background = Schema.Struct({
@@ -93,7 +98,12 @@ const Background = Schema.Struct({
 
 /** Each retry rechecks Chromium's actual background. A failed start/message during registration is not a permanent
  * failure. Absence of a background is valid for a purely declarative extension. Never expose a package value to main. */
-export async function filterReady(session: Session, extension: Extension, signal: AbortSignal, fallback: { reported: Set<string>; log: (id: string) => void }) {
+export async function filterReady(
+  session: Session,
+  extension: Extension,
+  signal: AbortSignal,
+  fallback: { reported: Set<string>; log: (id: string) => void },
+) {
   const kind = filterKind(extension)
 
   if (!kind) return true
@@ -113,11 +123,15 @@ export async function filterReady(session: Session, extension: Extension, signal
 
     if (!url.startsWith(extension.url)) return false
 
-    const page = background.persistent === false
-      ? await eventPage(session, extension.url, false, signal)
-      : webContents.getAllWebContents().find(w => w.session === session && w.getType() === "backgroundPage" && w.getURL() === url)
+    const page =
+      background.persistent === false
+        ? await eventPage(session, extension.url, false, signal)
+        : webContents
+            .getAllWebContents()
+            .find((w) => w.session === session && w.getType() === "backgroundPage" && w.getURL() === url)
 
-    if (!page || page.isDestroyed() || page.isCrashed() || page.getURL() !== url || page.isLoadingMainFrame()) return false
+    if (!page || page.isDestroyed() || page.isCrashed() || page.getURL() !== url || page.isLoadingMainFrame())
+      return false
 
     if (kind === "requests") {
       const result = await backgroundReady(page, signal)

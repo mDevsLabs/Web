@@ -471,12 +471,7 @@ describe("MCP config boundary", () => {
     FastCheck.record(
       {
         type: FastCheck.constant("local" as const),
-        command: FastCheck.constantFrom(
-          [],
-          [""],
-          ["mai-missing-mcp-server"],
-          ["mai-missing-mcp-server", "--x"],
-        ),
+        command: FastCheck.constantFrom([], [""], ["mai-missing-mcp-server"], ["mai-missing-mcp-server", "--x"]),
         cwd: FastCheck.constantFrom("", "~", "../..", "missing"),
         environment: FastCheck.constantFrom({}, { "": "" }),
         pool: FastCheck.boolean(),

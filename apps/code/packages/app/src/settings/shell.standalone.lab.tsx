@@ -32,12 +32,7 @@ const goUsage = (percents: [number, number, number], limited = false): UsageLimi
   }
 }
 
-function SettingsLab(props: {
-  tab: SettingsRootTab
-  subtab?: string
-  locked?: boolean
-  usage?: UsageLimitsInfo
-}) {
+function SettingsLab(props: { tab: SettingsRootTab; subtab?: string; locked?: boolean; usage?: UsageLimitsInfo }) {
   const history = createMemoryHistory()
 
   const query = new URLSearchParams({ tab: props.tab })

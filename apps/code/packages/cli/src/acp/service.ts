@@ -130,14 +130,14 @@ export function make(input: {
     initialize: Effect.fnUntraced(function* (params) {
       yield* Ref.set(input.capabilities, ACPCapabilities.parse(params.clientCapabilities))
       const authMethod: AuthMethod = {
-        description: "Run `mai auth login` in the terminal",
-        name: "Login with mai",
+        description: "Exécuter `mai auth login` dans le terminal",
+        name: "Se connecter avec mai",
         id: AuthMethodID,
         ...(params.clientCapabilities?.auth?.terminal ? { type: "terminal" as const, args: ["--login"] } : {}),
       }
       if (params.clientCapabilities?._meta?.["terminal-auth"] === true) {
         authMethod._meta = {
-          "terminal-auth": { command: "mai", args: ["auth", "login"], label: "mAI Code Login" },
+          "terminal-auth": { command: "mai", args: ["auth", "login"], label: "Connexion mAI Code" },
         }
       }
       return {
@@ -290,7 +290,7 @@ const supportedMcpServers = Effect.fnUntraced(function* (servers: readonly McpSe
   )
   if (supported.length < servers.length)
     return yield* new ACPError.InvalidRequestError({
-      message: "Only stdio and HTTP MCP servers are supported",
+      message: "Seuls les serveurs MCP stdio et HTTP sont pris en charge",
       field: "mcpServers",
     })
   return supported

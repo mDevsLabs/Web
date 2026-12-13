@@ -21,7 +21,8 @@ export type ProfileSite = { readonly site: string; readonly cookies: number }
  */
 export function cookieSite(host: string) {
   const bare = host.replace(/^\./, "").toLowerCase()
-  const hostname = bare && URL.parse(`http://${bare.includes(":") && !bare.startsWith("[") ? `[${bare}]` : bare}/`)?.hostname
+  const hostname =
+    bare && URL.parse(`http://${bare.includes(":") && !bare.startsWith("[") ? `[${bare}]` : bare}/`)?.hostname
 
   if (!hostname) return undefined
   const parsed = parse(hostname, { allowPrivateDomains: true })

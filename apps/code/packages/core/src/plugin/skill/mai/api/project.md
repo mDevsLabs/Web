@@ -5,6 +5,7 @@
 List known projects. Archived projects are excluded unless archived=true.
 
 Parameters:
+
 - `archived?: "true" | "false"` Set to true to include archived projects.
 
 Returns: `Project[]`
@@ -14,6 +15,7 @@ Returns: `Project[]`
 Update the project canonical directory, display metadata, and workspace commands.
 
 Body:
+
 - `canonical?: string`
 - `name?: string`
 - `icon?: Project.Icon`

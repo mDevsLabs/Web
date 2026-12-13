@@ -144,9 +144,7 @@ export function useWindowTabActivity(): Accessor<WindowTabActivity> {
             const session = ctx.data.session.get(tab.sessionId)
             const muted = global.sessionPreferences.muted(tab.server, tab.sessionId)
 
-            const autoApprove = settings.permissions.autoApproves(
-              projectSettingsKey(ctx.sdk.scope, session?.projectID),
-            )
+            const autoApprove = settings.permissions.autoApproves(projectSettingsKey(ctx.sdk.scope, session?.projectID))
 
             const isWaiting = !muted && attention(ctx, tab.sessionId, autoApprove)
             const isBusy = running(ctx.data, tab.sessionId, true)

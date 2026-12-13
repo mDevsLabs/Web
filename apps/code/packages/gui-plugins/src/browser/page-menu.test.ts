@@ -10,16 +10,24 @@ const policy = { fileRoots: ["/work"], previewHost: "binding", extensions: ["ins
 const preview = "oc-preview://binding/work/page.html"
 
 test.each([
-  ["https://site.test", "public/a.js?q=1", true], ["https://site.test", "private.html", false],
-  ["https://other.test", "public/a.js", false], ["null", "public/a.js", false],
-  ["https://site.test", "session/a.js", false], ["https://site.test", "public/%5c..%5cprivate.html", false],
-  ["chrome-extension://installed", "private.html", true], ["chrome-extension://other", "public/a.js", false],
-  ["https://site.test", "public/../private.html", false], ["https://site.test", "public/a.js:stream", false],
+  ["https://site.test", "public/a.js?q=1", true],
+  ["https://site.test", "private.html", false],
+  ["https://other.test", "public/a.js", false],
+  ["null", "public/a.js", false],
+  ["https://site.test", "session/a.js", false],
+  ["https://site.test", "public/%5c..%5cprivate.html", false],
+  ["chrome-extension://installed", "private.html", true],
+  ["chrome-extension://other", "public/a.js", false],
+  ["https://site.test", "public/../private.html", false],
+  ["https://site.test", "public/a.js:stream", false],
 ] as const)("%s may open %s: %s", (origin, path, allowed) => {
-  const manifest = { manifest_version: 3, web_accessible_resources: [
-    { resources: ["public/*"], matches: ["https://site.test/*"] },
-    { resources: ["session/*"], matches: ["<all_urls>"], use_dynamic_url: true },
-  ] }
+  const manifest = {
+    manifest_version: 3,
+    web_accessible_resources: [
+      { resources: ["public/*"], matches: ["https://site.test/*"] },
+      { resources: ["session/*"], matches: ["<all_urls>"], use_dynamic_url: true },
+    ],
+  }
 
   expect(extensionResource(`chrome-extension://installed/${path}`, origin, () => ({ manifest }))).toBe(allowed)
 })
@@ -76,12 +84,18 @@ const options = {
 }
 
 test.each([
-  ["https://site.test/", true], ["file:///work/page.html", true], ["workspace://session/page.html", false],
-  ["artifact://item/page.html", false], ["file:///work/start.exe", false], ["about:blank", false],
+  ["https://site.test/", true],
+  ["file:///work/page.html", true],
+  ["workspace://session/page.html", false],
+  ["artifact://item/page.html", false],
+  ["file:///work/start.exe", false],
+  ["about:blank", false],
 ] as const)("%s: external hand-off is a menu action, never an agent command", (address, offered) => {
   const menu = pageMenu({ ...basic, dictionarySuggestions: [] }, { ...options, openPage: externalPage(address, true) })
-  expect(menu.some(item => item.label === "openPage")).toBe(offered)
-  expect(Schema.is(Browser.Action)({ type: "openPage", tabID: "tab_aaaaaaaa-1111-1111-1111-111111111111", url: address })).toBe(false)
+  expect(menu.some((item) => item.label === "openPage")).toBe(offered)
+  expect(
+    Schema.is(Browser.Action)({ type: "openPage", tabID: "tab_aaaaaaaa-1111-1111-1111-111111111111", url: address }),
+  ).toBe(false)
 })
 
 test.each([

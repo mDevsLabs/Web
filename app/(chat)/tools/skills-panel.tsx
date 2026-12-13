@@ -35,6 +35,7 @@ import { cn, fetcher } from "@/lib/utils";
 
 type SkillLite = {
   id: string;
+  isEnabled?: boolean;
   name: string;
   /** Slug du modèle d'origine — appariement exact catalogue ↔ installation. */
   templateId?: string | null;
@@ -142,6 +143,23 @@ export default function SkillsPanel({
           method: "DELETE",
         }),
       `${template.name} désinstallé.`
+    );
+  };
+
+  const handleToggleEnabled = (template: SkillTemplateCatalogEntry) => {
+    if (!template.installedSkillId) {
+      return;
+    }
+    const nextEnabled = !template.enabled;
+    runAction(
+      template.id,
+      () =>
+        fetch(`/api/skills/${template.installedSkillId}`, {
+          body: JSON.stringify({ isEnabled: nextEnabled }),
+          headers: { "Content-Type": "application/json" },
+          method: "PATCH",
+        }),
+      nextEnabled ? `${template.name} activé.` : `${template.name} désactivé.`
     );
   };
 
@@ -293,19 +311,37 @@ export default function SkillsPanel({
                     </span>
                   </div>
                   {template.installed ? (
-                    <Button
-                      className="size-9 shrink-0 rounded-full"
-                      disabled={isBusy}
-                      onClick={() => handleUninstall(template)}
-                      title="Désinstaller"
-                      variant="outline"
-                    >
-                      {isBusy ? (
-                        <Loader2Icon className="size-4 animate-spin" />
-                      ) : (
-                        <CheckIcon className="size-4 text-success" />
-                      )}
-                    </Button>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <Button
+                        className="size-9 shrink-0 rounded-full"
+                        disabled={isBusy}
+                        onClick={() => handleToggleEnabled(template)}
+                        title={template.enabled ? "Désactiver" : "Activer"}
+                        variant="outline"
+                      >
+                        {isBusy ? (
+                          <Loader2Icon className="size-4 animate-spin" />
+                        ) : (
+                          <CheckIcon
+                            className={cn(
+                              "size-4",
+                              template.enabled
+                                ? "text-success"
+                                : "text-muted-foreground"
+                            )}
+                          />
+                        )}
+                      </Button>
+                      <Button
+                        className="size-9 shrink-0 rounded-full text-muted-foreground hover:text-destructive"
+                        disabled={isBusy}
+                        onClick={() => handleUninstall(template)}
+                        title="Désinstaller"
+                        variant="ghost"
+                      >
+                        <Trash2Icon className="size-4" />
+                      </Button>
+                    </div>
                   ) : (
                     <Button
                       className="size-9 shrink-0 rounded-full"

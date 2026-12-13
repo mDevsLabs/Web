@@ -490,9 +490,9 @@ describe("unknown tool calls reject their promise", () => {
   const runtime = CodeMode.make({ tools: { shop: { show: echo("Show", "shown"), list: echo("List", "listed") } } })
 
   test("try/await catches the rejection", async () => {
-    expect(
-      await value(runtime, `try { await tools.shop.nope({}) } catch (error) { return error.message }`),
-    ).toBe("Unknown tool 'shop.nope'.")
+    expect(await value(runtime, `try { await tools.shop.nope({}) } catch (error) { return error.message }`)).toBe(
+      "Unknown tool 'shop.nope'.",
+    )
   })
 
   test(".catch on the call sees the rejection", async () => {
@@ -520,7 +520,9 @@ describe("unknown tool calls reject their promise", () => {
   test("an unhandled rejection keeps its diagnostic", async () => {
     const unknown = await failure(runtime, `return await tools.shop.shows({})`)
     expect(unknown.kind).toBe("UnknownTool")
-    expect(unknown.message).toBe("Error: Unknown tool 'shop.shows'. Did you mean tools.shop.show?\n    at <program>:1:14")
+    expect(unknown.message).toBe(
+      "Error: Unknown tool 'shop.shows'. Did you mean tools.shop.show?\n    at <program>:1:14",
+    )
     expect(unknown.suggestions).toEqual(["Use search to find available tools."])
   })
 

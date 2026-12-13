@@ -19,7 +19,9 @@ void electron.app.whenReady().then(async () => {
   const address = server.address()
   const origin = `http://127.0.0.1:${address instanceof Object ? address.port : 0}`
   const win = new electron.BrowserWindow({ show: false })
-  const view = new electron.WebContentsView({ webPreferences: { sandbox: true, contextIsolation: true, partition: "media-gate" } })
+  const view = new electron.WebContentsView({
+    webPreferences: { sandbox: true, contextIsolation: true, partition: "media-gate" },
+  })
   win.contentView.addChildView(view)
   const contents = view.webContents
   const events: string[] = []

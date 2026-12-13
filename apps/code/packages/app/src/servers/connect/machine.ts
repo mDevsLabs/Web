@@ -225,9 +225,7 @@ export type ServerConnectErrorKey =
   | "dialog.server.add.error"
 
 export type ServerConnectViewKey =
-  | ServerConnectErrorKey
-  | "server.connect.camera.unavailable"
-  | "server.connect.camera.native"
+  ServerConnectErrorKey | "server.connect.camera.unavailable" | "server.connect.camera.native"
 
 export type ServerConnectErrorContext = {
   readonly surface: "screen" | "dialog"

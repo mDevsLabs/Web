@@ -12,7 +12,7 @@ const electron = require("electron")
 const fs = require("node:fs")
 const app = new electron.BrowserWindow().app.whenReady()
 exports.default = sdk.Plugin.define({
-  i18n: { en: { title: "Notes" } },
+  i18n: { fr: { title: "Notes" } },
   setup(ctx) {
     const [count] = solid.createSignal(1)
     ctx.add(sdk.Command, { id: "open", title: ctx.t("title") + count(), run() {} })
@@ -29,7 +29,7 @@ describe("plugin GUIs in a window", () => {
 
     // The host gives the bundle the server plugin's id.
     expect(definition.id).toBe("acme")
-    expect(definition.i18n?.en).toEqual({ title: "Notes" })
+    expect(definition.i18n?.fr).toEqual({ title: "Notes" })
 
     const entry = await definition.windowEntry?.()
 

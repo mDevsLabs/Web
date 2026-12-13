@@ -105,13 +105,15 @@ const makeRemoteEnv = (
 }
 
 /** A remote environment whose commands start only when the test lets them and exit only when it says so. */
-const makeControlledFileEnv = (options: {
-  readonly id?: string
-  readonly home?: string
-  readonly holdSpawn?: Deferred.Deferred<void>
-  readonly onSpawned?: Deferred.Deferred<void>
-  readonly onInterrupted?: Deferred.Deferred<void>
-} = {}) => {
+const makeControlledFileEnv = (
+  options: {
+    readonly id?: string
+    readonly home?: string
+    readonly holdSpawn?: Deferred.Deferred<void>
+    readonly onSpawned?: Deferred.Deferred<void>
+    readonly onInterrupted?: Deferred.Deferred<void>
+  } = {},
+) => {
   const memory = makeMemoryDriver()
   const baseFiles = Environment.makeFiles(memory)
   const runs: Array<{

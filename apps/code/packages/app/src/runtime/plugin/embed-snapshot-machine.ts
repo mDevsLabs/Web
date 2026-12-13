@@ -144,8 +144,14 @@ export function selectSnapshotUrl(state: EmbedSnapshotState, id: string | undefi
  * Whether the native view of `id` hides under the cover: a frame has presented its still, or a warm still is already
  * on screen and the capture, which needs the view visible, has returned.
  */
-export function selectSnapshotHidesNative(state: EmbedSnapshotState, id: string | undefined, covered: boolean, warm = false) {
-  if (!covered || id === undefined || state.status === "live" || state.status === "disposed" || state.id !== id) return false
+export function selectSnapshotHidesNative(
+  state: EmbedSnapshotState,
+  id: string | undefined,
+  covered: boolean,
+  warm = false,
+) {
+  if (!covered || id === undefined || state.status === "live" || state.status === "disposed" || state.id !== id)
+    return false
 
   return state.status === "frozen" || (warm && state.status === "painting")
 }

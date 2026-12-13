@@ -545,10 +545,7 @@ describe("LocationServiceMap", () => {
       Effect.flatMap((dir) =>
         Effect.gen(function* () {
           yield* Effect.promise(() =>
-            fs.writeFile(
-              path.join(dir.path, "mai.json"),
-              JSON.stringify({ agents: { plan: { disabled: true } } }),
-            ),
+            fs.writeFile(path.join(dir.path, "mai.json"), JSON.stringify({ agents: { plan: { disabled: true } } })),
           )
           yield* Effect.gen(function* () {
             const plugins = yield* Plugin.Service

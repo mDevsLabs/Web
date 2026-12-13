@@ -5,8 +5,7 @@ export const USAGE_LOAD_TIMEOUT_MS = 15_000
 
 /** What a finished load found: limits, or an explicit signed-out answer. */
 export type UsageLoadOutcome =
-  | { readonly kind: "limits"; readonly info: UsageLimitsInfo }
-  | { readonly kind: "signed-out" }
+  { readonly kind: "limits"; readonly info: UsageLimitsInfo } | { readonly kind: "signed-out" }
 
 /**
  * The Usage dialog's load of one location's limits. `key` names the location; attempts come from `issued`, so a load

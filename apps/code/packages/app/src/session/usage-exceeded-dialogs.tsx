@@ -45,10 +45,7 @@ export const GoUpsellState = Persistence.struct({
   [MAI_LIMIT_DONT_SHOW]: Schema.NullOr(Schema.Finite),
 })
 
-export function useUsageExceededDialogs(input?: {
-  selection?: () => ModelSelection | undefined
-  onDone?: () => void
-}) {
+export function useUsageExceededDialogs(input?: { selection?: () => ModelSelection | undefined; onDone?: () => void }) {
   const sdk = useWorkspaceLocation()
   const dialog = useDialog()
   const { params } = useSessionLayout()

@@ -194,9 +194,9 @@ export async function prepareSkillContext(params: {
       id: params.skillId,
       userId: params.userId,
     });
-    if (!skill) {
+    if (!skill || skill.isEnabled === false) {
       // Un identifiant présenté par le navigateur ne prouve pas que le Skill
-      // appartient à ce compte : `getSkillById` est filtré par `userId`.
+      // appartient à ce compte ou qu'il est activé : `getSkillById` filtre par `userId`.
       return { parameterError: null, skillId: null };
     }
     const parameters = Array.isArray(skill.parameters)

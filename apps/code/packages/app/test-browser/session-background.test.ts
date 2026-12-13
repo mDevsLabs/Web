@@ -382,9 +382,7 @@ describe("createSessionBackground", () => {
       setStore("messages", [
         assistant("current", [tool("script-part", "execute", { jobID: "cm_script" }, { code: "await build()" })]),
       ])
-      expect(background.scripts()).toEqual([
-        { id: "cm_script", type: "script", label: "await build()", started: 11 },
-      ])
+      expect(background.scripts()).toEqual([{ id: "cm_script", type: "script", label: "await build()", started: 11 }])
       dispose()
     })
   })

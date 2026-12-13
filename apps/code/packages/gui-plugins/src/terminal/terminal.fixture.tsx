@@ -4,7 +4,7 @@ import { createSignal } from "solid-js"
 import { render } from "solid-js/web"
 import { PluginContext } from "@mdevs/mai-plugin/gui/host"
 import type { Context, ServerRef } from "@mdevs/mai-plugin/gui"
-import en from "./i18n/en"
+import fr from "./i18n/fr"
 import type { TerminalModel } from "./model"
 import { Terminal } from "./terminal"
 
@@ -19,7 +19,7 @@ export function mountTerminal(input: { url: string; ptyID: string }) {
   document.body.append(host)
 
   const [failures, setFailures] = createSignal(0)
-  const strings: Record<string, string> = en
+  const strings: Record<string, string> = fr
 
   const fake = {
     appearance: { font: () => "monospace" },

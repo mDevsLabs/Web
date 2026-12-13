@@ -23,7 +23,9 @@ export function captureScale(bounds: Size, pixelRatio: number, maxWidth: number)
   const height = Math.ceil(bounds.height * pixelRatio * scale)
 
   if (width * height > 16_000_000 || Math.max(width, height) > 16_384)
-    throw new Error("Screenshot exceeds 16 megapixels or 16384 pixels on one edge. Reduce maxWidth or capture the viewport or an element.")
+    throw new Error(
+      "Screenshot exceeds 16 megapixels or 16384 pixels on one edge. Reduce maxWidth or capture the viewport or an element.",
+    )
 
   return scale
 }
@@ -31,7 +33,7 @@ export function captureScale(bounds: Size, pixelRatio: number, maxWidth: number)
 /** Intersect in actual bitmap pixels. Round outward so a fractional overlap includes the pixel it touches. */
 export function cropPixels(clip: Rect, image: Size, viewWidth: number, zoom: number) {
   if (viewWidth <= 0 || clip.width <= 0 || clip.height <= 0) return
-  const ratio = image.width / viewWidth * zoom
+  const ratio = (image.width / viewWidth) * zoom
   const x = Math.max(0, Math.floor(clip.x * ratio))
   const y = Math.max(0, Math.floor(clip.y * ratio))
   const right = Math.min(image.width, Math.ceil((clip.x + clip.width) * ratio))
@@ -52,7 +54,12 @@ const schedule: Schedule = (ms, run) => {
 export function captureCoordinator(begin: () => void, end: () => void, after: Schedule = schedule) {
   let holders = 0
 
-  return async <T>(presented: boolean, signal: AbortSignal, redraw: (stop: AbortSignal) => Promise<T>, deadline = CAPTURE_DEADLINE_MS) => {
+  return async <T>(
+    presented: boolean,
+    signal: AbortSignal,
+    redraw: (stop: AbortSignal) => Promise<T>,
+    deadline = CAPTURE_DEADLINE_MS,
+  ) => {
     const cancel = () => new Error("Browser capture was cancelled.")
 
     if (signal.aborted) throw cancel()
@@ -74,13 +81,15 @@ export function captureCoordinator(begin: () => void, end: () => void, after: Sc
     }
 
     // A visible surface may become occluded after the redraw starts.
-    const fallback = presented ? after(100, () => {
-      try {
-        acquire()
-      } catch (error) {
-        interrupt(error instanceof Error ? error : new Error(String(error)))
-      }
-    }) : undefined
+    const fallback = presented
+      ? after(100, () => {
+          try {
+            acquire()
+          } catch (error) {
+            interrupt(error instanceof Error ? error : new Error(String(error)))
+          }
+        })
+      : undefined
 
     const timeout = after(deadline, () => interrupt(new Error(undrawableMessage("stalled", deadline))))
     signal.addEventListener("abort", aborted, { once: true })
@@ -152,7 +161,8 @@ const causes: Record<Exclude<Undrawable, "stalled">, string> = {
 }
 
 export function undrawableMessage(reason: Undrawable, deadline = CAPTURE_DEADLINE_MS) {
-  if (reason === "stalled") return `No fresh frame of this tab arrived within ${deadline / 1000} seconds. No cached screenshot was returned. Check that the page has finished navigating and is responsive before retrying.`
+  if (reason === "stalled")
+    return `No fresh frame of this tab arrived within ${deadline / 1000} seconds. No cached screenshot was returned. Check that the page has finished navigating and is responsive before retrying.`
 
   return `${causes[reason]} A screenshot needs the window restored. Ask the user to restore the MaiCode window, then take the screenshot again; do not repeat it before then. Clicks, typing and other browser actions still work.`
 }

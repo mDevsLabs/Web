@@ -24,18 +24,20 @@ export type Params = Record<string, string | number | boolean>
 export type Messages = Readonly<Record<string, string>>
 
 /**
- * A plugin's copy by locale, every locale inline. English fills every key a locale lacks.
+ * Catalogue de textes d’un plugin par langue (chaque langue embarquée en ligne). La copie française sert de repli.
  *
  * @example
  * ```ts
- * i18n: { en: { title: "Acme" }, de: { title: "Acme" } }
+ * i18n: { fr: { title: "Acme" } }
  * ```
  */
 export type Catalog = {
-  /** English, the source copy and the fallback for every key. */
-  readonly en: Messages
+  /** Copie française, source de vérité et repli par défaut. */
+  readonly fr?: Messages
+  /** Éventuelle copie anglaise héritée d’un plugin externe. */
+  readonly en?: Messages
 } & {
-  readonly [locale: string]: Messages
+  readonly [locale: string]: Messages | undefined
 }
 
 /** A JSON value, as plugin options in `mai.json` hold. */

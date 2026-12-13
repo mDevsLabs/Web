@@ -71,5 +71,11 @@ export function rankSettings(query: string, items: SettingsSearchResult[]) {
 }
 
 function normalize(value: string) {
-  return value.normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ")
+  return value
+    .normalize("NFKC")
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, " ")
 }

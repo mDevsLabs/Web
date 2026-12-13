@@ -32,7 +32,9 @@ test("spells Messages variants for each provider", () => {
   ])
 
   expect(
-    resolve(model("@mdevs/mai-ai/providers/anthropic", "claude-opus-4-8"), [{ type: "effort", values: ["low", "max"] }]),
+    resolve(model("@mdevs/mai-ai/providers/anthropic", "claude-opus-4-8"), [
+      { type: "effort", values: ["low", "max"] },
+    ]),
   ).toEqual([
     { id: "low", settings: { effort: "low", thinking: { type: "adaptive", display: "summarized" } } },
     { id: "max", settings: { effort: "max", thinking: { type: "adaptive", display: "summarized" } } },
@@ -112,9 +114,7 @@ test.each(["@jerome-benoit/sap-ai-provider-v2", "@jerome-benoit/sap-ai-provider"
       { id: "low", settings: { modelParams: { reasoning_effort: "low" } } },
       { id: "high", settings: { modelParams: { reasoning_effort: "high" } } },
     ])
-    expect(
-      resolve(model(pkg, "gemini-2.5-flash", 20_000), [{ type: "budget_tokens", min: 0, max: 16_000 }]),
-    ).toEqual([
+    expect(resolve(model(pkg, "gemini-2.5-flash", 20_000), [{ type: "budget_tokens", min: 0, max: 16_000 }])).toEqual([
       { id: "high", settings: { modelParams: { thinkingConfig: { includeThoughts: true, thinkingBudget: 8000 } } } },
       { id: "max", settings: { modelParams: { thinkingConfig: { includeThoughts: true, thinkingBudget: 16000 } } } },
     ])
@@ -214,9 +214,9 @@ test("spells xAI Responses variants with catalog effort levels", () => {
       settings: { reasoningEffort: "low", reasoningSummary: "auto", include: ["reasoning.encrypted_content"] },
     },
   ])
-  expect(resolve(model("@mdevs/mai-ai/providers/xai", "grok-4.6"), [{ type: "effort" }]).map((item) => item.id)).toEqual(
-    ["low", "medium", "high"],
-  )
+  expect(
+    resolve(model("@mdevs/mai-ai/providers/xai", "grok-4.6"), [{ type: "effort" }]).map((item) => item.id),
+  ).toEqual(["low", "medium", "high"])
 })
 
 test("spells Chat Completions variants for direct providers", () => {
@@ -584,9 +584,5 @@ test("reads models.dev v2 reasoning as variant support", () => {
   expect(Variant.supports({ supported: true })).toEqual([])
   expect(
     Variant.supports({ supported: true, toggle: true, effort: ["default", "low"], budget: { min: 1024, max: 8000 } }),
-  ).toEqual([
-    { type: "toggle" },
-    { type: "effort", values: ["low"] },
-    { type: "budget_tokens", min: 1024, max: 8000 },
-  ])
+  ).toEqual([{ type: "toggle" }, { type: "effort", values: ["low"] }, { type: "budget_tokens", min: 1024, max: 8000 }])
 })

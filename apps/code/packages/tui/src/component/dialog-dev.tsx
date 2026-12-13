@@ -92,15 +92,13 @@ export function DialogDev() {
       <Show when={busy() || devData.loading}>
         <Spinner color={theme.text.muted}>Synchronisation avec le serveur…</Spinner>
       </Show>
-      <Show when={summary()}>
-        {(msg) => <text fg={theme.text.action.primary.base}>{msg()}</text>}
-      </Show>
+      <Show when={summary()}>{(msg) => <text fg={theme.text.action.primary.base}>{msg()}</text>}</Show>
       <Show when={devData()}>
         {(data) => (
           <box flexDirection="column" gap={1}>
             <text fg={theme.text.base}>
-              Branche : {data().status.branch} · Amont : {data().status.upstreamRemote}/
-              {data().status.upstreamBranch} ({data().status.upstreamTag ?? "dev"})
+              Branche : {data().status.branch} · Amont : {data().status.upstreamRemote}/{data().status.upstreamBranch} (
+              {data().status.upstreamTag ?? "dev"})
             </text>
             <text fg={data().status.conflicts.length > 0 ? theme.text.feedback.warning.base : theme.text.muted}>
               Conflits : {data().status.conflicts.length} · Retard : {data().status.behind} commit(s)

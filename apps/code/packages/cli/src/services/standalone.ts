@@ -16,7 +16,7 @@ const startupDirectory = process.cwd()
 
 function command(password: string, options: Options) {
   const [executable, ...args] = options.command ?? [...selfCommand(), "serve"]
-  if (!executable) throw new Error("Failed to resolve standalone server command")
+  if (!executable) throw new Error("Impossible de résoudre la commande du serveur autonome")
   return ChildProcess.make(executable, [...args, "--stdio", "--port", "0"], {
     cwd: startupDirectory,
     // Explicit entry wins over anything inherited, so a user-exported
@@ -43,7 +43,9 @@ const makeEndpoint = Effect.fn("cli.standalone.endpoint")(
       Stream.decodeText(),
       Stream.splitLines,
       Stream.runForEach((line) => Deferred.succeed(readyLine, line)),
-      Effect.ensuring(Deferred.fail(readyLine, new Error("Standalone server exited before reporting readiness"))),
+      Effect.ensuring(
+        Deferred.fail(readyLine, new Error("Le serveur autonome s’est arrêté avant d’indiquer qu’il est prêt")),
+      ),
       Effect.forkScoped,
     )
     const output = yield* Deferred.await(readyLine)

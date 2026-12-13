@@ -3,11 +3,11 @@
 Rendu de diagrammes Mermaid dans le terminal : disposition, palette et dessin
 en caractères.
 
-| | |
-| --- | --- |
-| Dossier | `packages/merman` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
+|             |                         |
+| ----------- | ----------------------- |
+| Dossier     | `packages/merman`       |
+| Typecheck   | `bun run typecheck`     |
+| Tests       | `bun run test`          |
 | Publication | privé (`private: true`) |
 
 ## Structure

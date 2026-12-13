@@ -43,7 +43,13 @@ export function guardSession(
 
   // Electron would send the first matching identity. A future chooser must bind its decision to this request, its
   // requesting origin and live WebContents; dismissal or destruction must still answer with no certificate.
-  const choose = (event: Electron.Event, contents: WebContents | null, _url: string, _list: Electron.Certificate[], answer: (certificate?: Electron.Certificate) => void) => {
+  const choose = (
+    event: Electron.Event,
+    contents: WebContents | null,
+    _url: string,
+    _list: Electron.Certificate[],
+    answer: (certificate?: Electron.Certificate) => void,
+  ) => {
     if (contents?.session !== session) return
     event.preventDefault()
     answer()

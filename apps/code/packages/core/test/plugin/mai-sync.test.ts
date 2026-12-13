@@ -3,12 +3,13 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { MaiSyncPlugin } from "@mdevs/mai-core/plugin/mai-sync"
+import { AbsolutePath } from "@mdevs/mai-core/schema"
 import { Skill } from "@mdevs/mai-core/skill"
 import type { Mcp } from "@mdevs/mai-schema/mcp"
 import { Effect, type Types } from "effect"
 import { withEnv } from "../fixture/env"
 import { testEffect } from "../lib/effect"
-import { host } from "./host"
+import { host, located } from "./host"
 import { makePluginTestLayer } from "./fixture"
 
 const it = testEffect(makePluginTestLayer())
@@ -39,7 +40,7 @@ describe("MaiSyncPlugin (synchronisation Web -> mAI Code)", () => {
             yield* MaiSyncPlugin.Plugin.effect(
               host({
                 mcp: {
-                  list: () => Effect.succeed({}),
+                  list: () => Effect.succeed(located([])),
                   reload: () => Effect.void,
                   transform: (cb) => {
                     cb({
@@ -53,7 +54,7 @@ describe("MaiSyncPlugin (synchronisation Web -> mAI Code)", () => {
                   },
                 },
                 skill: {
-                  list: () => Effect.succeed([]),
+                  list: () => Effect.succeed(located([])),
                   reload: () => Effect.void,
                   transform: (cb) => {
                     cb({
@@ -94,20 +95,22 @@ describe("MaiSyncPlugin (synchronisation Web -> mAI Code)", () => {
       async (input: string | URL | Request, init?: RequestInit) => {
         const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url
         seenUrl = url
-        seenAuthHeader = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined)).get(
-          "authorization",
-        ) ?? ""
+        seenAuthHeader =
+          new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined)).get("authorization") ??
+          ""
         return Response.json({
           syncedAt: "2026-12-12T10:00:00.000Z",
           endpoints: { pluginsMcpPath: "/api/code/mcp/plugins" },
           plugins: [
             {
               id: "weather",
+              slug: "weather",
               kind: "builtin",
               name: "Météo",
               description: "Prévisions météo",
               category: "meteo",
-              mcpTarget: "plugins",
+              mcpTarget: "plugin-weather",
+              endpointPath: "/api/code/mcp/plugin-weather",
               toolIds: ["get_weather"],
             },
           ],
@@ -160,7 +163,7 @@ describe("MaiSyncPlugin (synchronisation Web -> mAI Code)", () => {
             yield* MaiSyncPlugin.Plugin.effect(
               host({
                 mcp: {
-                  list: () => Effect.succeed({}),
+                  list: () => Effect.succeed(located([])),
                   reload: () => Effect.void,
                   transform: (cb) => {
                     mcpTransform = cb
@@ -175,7 +178,7 @@ describe("MaiSyncPlugin (synchronisation Web -> mAI Code)", () => {
                   },
                 },
                 skill: {
-                  list: () => skillService.list(),
+                  list: () => skillService.list().pipe(Effect.map(located)),
                   reload: () => skillService.reload(),
                   transform: (cb) => {
                     skillTransform = cb
@@ -188,15 +191,16 @@ describe("MaiSyncPlugin (synchronisation Web -> mAI Code)", () => {
             expect(seenUrl).toBe("https://mai.example.test/api/code/sync")
             expect(seenAuthHeader).toBe(`Bearer ${jwt}`)
 
-            const pluginsEntry = mcpServers.get("mai_plugins")
+            expect(mcpServers.get("mai_plugins")).toBeUndefined()
+            const weatherEntry = mcpServers.get("weather")
             const linearEntry = mcpServers.get("mai-linear")
-            expect(pluginsEntry).toBeDefined()
+            expect(weatherEntry).toBeDefined()
             expect(linearEntry).toBeDefined()
-            if (pluginsEntry?.type === "remote") {
-              expect(pluginsEntry.url).toBe("https://mai.example.test/api/code/mcp/plugins")
-              expect(pluginsEntry.oauth).toBe(false)
-              expect(pluginsEntry.protocol).toBe("legacy")
-              expect(pluginsEntry.headers?.Authorization).toBe(`Bearer ${jwt}`)
+            if (weatherEntry?.type === "remote") {
+              expect(weatherEntry.url).toBe("https://mai.example.test/api/code/mcp/plugin-weather")
+              expect(weatherEntry.oauth).toBe(false)
+              expect(weatherEntry.protocol).toBe("legacy")
+              expect(weatherEntry.headers?.Authorization).toBe(`Bearer ${jwt}`)
             }
             if (linearEntry?.type === "remote") {
               expect(linearEntry.url).toBe("https://mai.example.test/api/code/mcp/server-srv-uuid-1")
@@ -206,7 +210,7 @@ describe("MaiSyncPlugin (synchronisation Web -> mAI Code)", () => {
             const skills = yield* skillService.list()
             const syncedSkill = skills.find((s) => s.id === Skill.ID.make("mai-revue-ts"))
             expect(syncedSkill).toBeDefined()
-            expect(syncedSkill?.path).toBe("skill://mai-web/sk-uuid-1/SKILL.md")
+            expect(syncedSkill?.path).toBe(AbsolutePath.make("skill://mai-web/sk-uuid-1/SKILL.md"))
             expect(syncedSkill?.content).toContain("# Revue TS")
 
             // Si la session disparaît avant un rechargement des transforms, plus aucune entrée distante n'est injectée.

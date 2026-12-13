@@ -3,6 +3,10 @@ import { fetchUsageBundle } from "@/lib/account/usage";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
 
+function percentOf(used: number, limit: number): number {
+  return limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
+}
+
 export async function GET(request: Request) {
   const auth = await requireCodeBearerUser(request);
   if (!auth.ok) {
@@ -14,17 +18,70 @@ export async function GET(request: Request) {
       fallbackUser: auth.user,
       sessionToken: auth.token,
     });
+    const tier = bundle.aiUsage.tier || "Free";
+    const aiPercent = percentOf(
+      bundle.aiUsage.tokensUsed,
+      bundle.aiUsage.limit
+    );
+    const images = bundle.imagesUsage
+      ? (() => {
+          const usedToday = bundle.imagesUsage.usedToday ?? 0;
+          const dailyLimit = bundle.imagesUsage.dailyLimit ?? 0;
+          return {
+            dailyLimit,
+            percent: percentOf(usedToday, dailyLimit),
+            resetAt: bundle.imagesUsage.resetAt ?? null,
+            usedToday,
+          };
+        })()
+      : null;
+    const speech = bundle.speechUsage
+      ? {
+          limit: bundle.speechUsage.limit,
+          percent: percentOf(
+            bundle.speechUsage.tokensUsed,
+            bundle.speechUsage.limit
+          ),
+          resetAt: bundle.speechUsage.resetAt ?? null,
+          tokensUsed: bundle.speechUsage.tokensUsed,
+        }
+      : null;
+    const storage = bundle.cloudUsage
+      ? {
+          bytesLimit: bundle.cloudUsage.bytesLimit,
+          bytesUsed: bundle.cloudUsage.bytesUsed,
+          filesCount: bundle.cloudUsage.filesCount,
+          overLimit: bundle.cloudUsage.overLimit,
+          percent:
+            bundle.cloudUsage.percentUsed ||
+            percentOf(
+              bundle.cloudUsage.bytesUsed,
+              bundle.cloudUsage.bytesLimit
+            ),
+        }
+      : null;
 
     return NextResponse.json(
       {
+        ai: {
+          limit: bundle.aiUsage.limit,
+          percent: aiPercent,
+          resetAt: bundle.aiUsage.resetAt ?? null,
+          tokensUsed: bundle.aiUsage.tokensUsed,
+          weekStart: auth.user.weekStart ?? null,
+        },
         avatarUrl: auth.user.avatarUrl ?? null,
         email: auth.user.email,
         id: auth.userId,
+        images,
         limit: bundle.aiUsage.limit,
         ok: true,
         resetAt: bundle.aiUsage.resetAt ?? null,
-        tier: bundle.aiUsage.tier,
+        speech,
+        storage,
+        tier,
         tokensUsed: bundle.aiUsage.tokensUsed,
+        usageUrl: new URL("/settings", request.url).toString(),
         username: auth.user.username,
         weekStart: auth.user.weekStart ?? null,
       },

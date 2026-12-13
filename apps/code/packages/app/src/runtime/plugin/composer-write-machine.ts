@@ -11,8 +11,7 @@ export type ComposerTargetEntry<T> =
   | { readonly status: "draining"; readonly target: T; readonly queue: readonly ComposerWrite<T>[] }
 
 export type ComposerWriteState<T> =
-  | { readonly status: "active"; readonly entries: readonly ComposerTargetEntry<T>[] }
-  | { readonly status: "disposed" }
+  { readonly status: "active"; readonly entries: readonly ComposerTargetEntry<T>[] } | { readonly status: "disposed" }
 
 export type ComposerWriteEvent<T> =
   /** `load`: the target's draft load while it is still loading; a loaded draft takes the write at once. */

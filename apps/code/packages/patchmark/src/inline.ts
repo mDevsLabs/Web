@@ -55,7 +55,20 @@ const HTMLCOMMENT = "<!-->|<!--->|<!--[\\s\\S]*?-->"
 const PROCESSINGINSTRUCTION = "[<][?][\\s\\S]*?[?][>]"
 const DECLARATION = "<![A-Za-z]+[^>]*>"
 const CDATA = "<!\\[CDATA\\[[\\s\\S]*?\\]\\]>"
-const HTMLTAG = "(?:" + OPENTAG + "|" + CLOSETAG + "|" + HTMLCOMMENT + "|" + PROCESSINGINSTRUCTION + "|" + DECLARATION + "|" + CDATA + ")"
+const HTMLTAG =
+  "(?:" +
+  OPENTAG +
+  "|" +
+  CLOSETAG +
+  "|" +
+  HTMLCOMMENT +
+  "|" +
+  PROCESSINGINSTRUCTION +
+  "|" +
+  DECLARATION +
+  "|" +
+  CDATA +
+  ")"
 const reHtmlTag = new RegExp(HTMLTAG, "y")
 
 const rePunctuation = /^[!"#$%&'()*+,\-./:;<=>?@[\]\\^_`{|}~\p{P}\p{S}]/u
@@ -220,7 +233,7 @@ function isSpecialFastPath(src: string, gfm: boolean, math: boolean): boolean {
       c === C_BANG ||
       c === C_LESSTHAN ||
       c === C_AMPERSAND ||
-      (gfm && (c === C_TILDE || c === C_COLON || c === 0x40 /* @ */ || c === 0x2e /* . */)) ||
+      (gfm && (c === C_TILDE || c === C_COLON || c === 0x40 /* @ */ || c === 0x2e)) /* . */ ||
       (math && c === C_DOLLAR)
     ) {
       return true
@@ -275,7 +288,12 @@ class InlineParser {
       if (first.length === len) {
         const node = new INode("code")
         const contents = this.subject.slice(afterOpenTicks, this.pos - len).replace(/\n/gm, " ")
-        if (contents.length > 0 && /[^ ]/.test(contents) && contents[0] === " " && contents[contents.length - 1] === " ") {
+        if (
+          contents.length > 0 &&
+          /[^ ]/.test(contents) &&
+          contents[0] === " " &&
+          contents[contents.length - 1] === " "
+        ) {
           node.literal = contents.slice(1, contents.length - 1)
         } else {
           node.literal = contents
@@ -301,7 +319,12 @@ class InlineParser {
           this.pos = endPos
           const node = new INode("code")
           const contents = this.subject.slice(afterOpenTicks, endPos - len).replace(/\n/gm, " ")
-          if (contents.length > 0 && /[^ ]/.test(contents) && contents[0] === " " && contents[contents.length - 1] === " ") {
+          if (
+            contents.length > 0 &&
+            /[^ ]/.test(contents) &&
+            contents[0] === " " &&
+            contents[contents.length - 1] === " "
+          ) {
             node.literal = contents.slice(1, contents.length - 1)
           } else {
             node.literal = contents
@@ -1156,8 +1179,7 @@ function matchUrl(s: string, i: number, prevChar: string): { len: number; scheme
   while (start > 0 && /[A-Za-z]/.test(s[start - 1]!)) start--
   if (start === 0 && prevChar && /[A-Za-z]/.test(prevChar)) return null
   const scheme = s.slice(start, i).toLowerCase()
-  const matchedScheme =
-    scheme === "https" || scheme === "http" || scheme === "ftp" ? scheme : ""
+  const matchedScheme = scheme === "https" || scheme === "http" || scheme === "ftp" ? scheme : ""
   if (!matchedScheme) return null
   const schemeStart = start
   const domainLen = checkDomain(s, i + 3, true)

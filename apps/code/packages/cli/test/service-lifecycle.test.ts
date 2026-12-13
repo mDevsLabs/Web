@@ -16,7 +16,6 @@ import { isolatedEnv } from "./fixture/environment"
 const entry = path.join(import.meta.dir, "../src/index.ts")
 const serviceTest = process.platform === "win32" ? test.skip : test.concurrent
 
-
 serviceTest(
   "racing restarts during concurrent starts leave one new server",
   async () => {
@@ -116,7 +115,6 @@ serviceTest(
   },
   120_000,
 )
-
 
 serviceTest(
   "a server that fails to boot reports the failure without respawning",
@@ -265,10 +263,7 @@ async function snapshot(home: Home) {
       : await fetch(new URL("/api/info", info.url), {
           headers: Service.headers({
             url: info.url,
-            auth:
-              info.password === undefined
-                ? undefined
-                : { type: "basic", username: "mai", password: info.password },
+            auth: info.password === undefined ? undefined : { type: "basic", username: "mai", password: info.password },
           }),
           signal: AbortSignal.timeout(1_000),
         })

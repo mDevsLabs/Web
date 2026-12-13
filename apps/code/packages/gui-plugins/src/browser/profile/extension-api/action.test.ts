@@ -51,20 +51,33 @@ test("a popup starts at the page area's top with its right edge on its button's,
   const placement = { anchor: { x: 900, y: 40, width: 32, height: 32 }, top: 78 }
   const content = { width: 1000, height: 700 }
 
-  expect(popupBounds(placement, { width: 300, height: 400 }, content)).toEqual({ x: 632, y: 78, width: 300, height: 400 })
+  expect(popupBounds(placement, { width: 300, height: 400 }, content)).toEqual({
+    x: 632,
+    y: 78,
+    width: 300,
+    height: 400,
+  })
   expect(popupBounds(placement, { width: 10, height: 10 }, content)).toEqual({ x: 907, y: 78, width: 25, height: 25 })
-  expect(popupBounds(placement, { width: 2000, height: 2000 }, content)).toEqual({ x: 132, y: 78, width: 800, height: 600 })
+  expect(popupBounds(placement, { width: 2000, height: 2000 }, content)).toEqual({
+    x: 132,
+    y: 78,
+    width: 800,
+    height: 600,
+  })
   // Under a notice or find bar the page area starts lower, and so does the popup.
   expect(popupBounds({ ...placement, top: 122 }, { width: 300, height: 400 }, content).y).toBe(122)
   // One that would not fit below moves up to stay inside the window.
   expect(popupBounds({ ...placement, top: 400 }, { width: 300, height: 400 }, content).y).toBe(300)
-  expect(popupBounds({ anchor: { x: 10, y: 40, width: 32, height: 32 }, top: 78 }, { width: 300, height: 100 }, content).x).toBe(0)
+  expect(
+    popupBounds({ anchor: { x: 10, y: 40, width: 32, height: 32 }, top: 78 }, { width: 300, height: 100 }, content).x,
+  ).toBe(0)
 })
 
 test("a popup opens from the end of the toolbar: right edge on the button's, or left edge on it right to left", () => {
   const content = { width: 1000, height: 700 }
   const size = { width: 300, height: 400 }
-  const at = (x: number, rtl: boolean) => popupBounds({ anchor: { x, y: 40, width: 32, height: 32 }, top: 78, rtl }, size, content).x
+  const at = (x: number, rtl: boolean) =>
+    popupBounds({ anchor: { x, y: 40, width: 32, height: 32 }, top: 78, rtl }, size, content).x
 
   // [the button's left edge, the popup's left edge left to right, and right to left]
   for (const [x, ltr, rtl] of [
@@ -93,11 +106,15 @@ test("nothing the window reports puts a popup over the app's bars or outside the
   expect(popupBounds({ anchor, top: 122, pageTop: 78 }, size, content).y).toBe(122)
 
   // With a device viewport main has no page top: the popup still never starts above the bottom edge of its button.
-  for (const top of [0, -40, Number.NaN, Number.NEGATIVE_INFINITY]) expect(popupBounds({ anchor, top }, size, content).y).toBe(72)
+  for (const top of [0, -40, Number.NaN, Number.NEGATIVE_INFINITY])
+    expect(popupBounds({ anchor, top }, size, content).y).toBe(72)
 
   // A top below the window, or one that leaves no room, keeps the popup inside it and under the floor.
-  for (const top of [1e308, 5_000]) expect(popupBounds({ anchor, top, pageTop: 78 }, size, content)).toEqual({ ...honest, y: 300 })
-  expect(popupBounds({ anchor, top: 78, pageTop: 78 }, { width: 400, height: 600 }, { width: 1200, height: 500 })).toEqual({ x: 732, y: 78, width: 400, height: 422 })
+  for (const top of [1e308, 5_000])
+    expect(popupBounds({ anchor, top, pageTop: 78 }, size, content)).toEqual({ ...honest, y: 300 })
+  expect(
+    popupBounds({ anchor, top: 78, pageTop: 78 }, { width: 400, height: 600 }, { width: 1200, height: 500 }),
+  ).toEqual({ x: 732, y: 78, width: 400, height: 422 })
 
   // A button that is nowhere, or outside the content, counts as at its edge.
   for (const wrong of [

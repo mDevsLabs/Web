@@ -93,13 +93,13 @@ describe("FileWrite", () => {
           )
           expect(firstWrite).not.toBe(secondWrite)
 
-          const first = yield* firstWrite.write({ path: "shared.txt", content: "first" }, invocation).pipe(
-            Effect.forkScoped,
-          )
+          const first = yield* firstWrite
+            .write({ path: "shared.txt", content: "first" }, invocation)
+            .pipe(Effect.forkScoped)
           yield* Deferred.await(firstApproval)
-          const second = yield* secondWrite.write({ path: "shared.txt", content: "second" }, invocation).pipe(
-            Effect.forkScoped,
-          )
+          const second = yield* secondWrite
+            .write({ path: "shared.txt", content: "second" }, invocation)
+            .pipe(Effect.forkScoped)
           yield* Effect.yieldNow
           expect(yield* Deferred.isDone(secondApproval)).toBe(false)
 

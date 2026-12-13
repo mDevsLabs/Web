@@ -1,16 +1,6 @@
 import { useFilteredList } from "@mdevs/mai-ui/hooks"
 import { Switch } from "@mdevs/mai-ui/switch"
-import {
-  batch,
-  type Component,
-  createEffect,
-  createSignal,
-  For,
-  type JSX,
-  onCleanup,
-  Show,
-  untrack,
-} from "solid-js"
+import { batch, type Component, createEffect, createSignal, For, type JSX, onCleanup, Show, untrack } from "solid-js"
 
 import { Schema } from "effect"
 import { Persistence } from "@/runtime/persistence/schema"
@@ -32,6 +22,7 @@ import {
   type ModelsRevealEvent,
 } from "./machine"
 import { createModelPaint, modelPaintKey } from "@/providers/models/paint"
+import { modelSearchFields, rankModelSearch } from "@/providers/models/search"
 import { TitleModelPreference } from "@/settings/roles/roles"
 
 import "@/settings/settings.css"
@@ -65,10 +56,16 @@ export const SettingsModels: Component<{
   const sections = new Map<string, HTMLElement>()
 
   const list = useFilteredList<ModelItem>({
-    items: (_filter) => models.listed().filter((item) => item.provider.id === "mai"),
+    items: (filter) => {
+      const base = models
+        .listed()
+        .filter((item) => item.provider.id === "mai")
+        .toSorted((a, b) => a.name.localeCompare(b.name))
+
+      return filter.trim() ? rankModelSearch(filter, base, modelSearchFields) : base
+    },
     key: (x) => `${x.provider.id}:${x.id}`,
-    filterKeys: ["provider.name", "name", "id"],
-    sortBy: (a, b) => a.name.localeCompare(b.name),
+    skipFilter: () => true,
     groupBy: (x) => x.provider.id,
     sortGroupsBy: (a, b) => {
       const aIndex = popularProviders.indexOf(a.category)

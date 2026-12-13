@@ -282,7 +282,10 @@ export default function SessionBrowserPane(props: {
   }
 
   const drawn = () => shown() && prompt()?.ask.kind !== "dialog"
-  createKeyed(() => visible() && state()?.id, id => props.model.seen(props.session, id))
+  createKeyed(
+    () => visible() && state()?.id,
+    (id) => props.model.seen(props.session, id),
+  )
   const revealGuard = () => props.model.revealGuard(props.session, props.tab().id)
   // One computation under the pane's owner. Written inline as the embed's prop, the condition compiles to a getter that
   // makes a new one on every read, and the embed reads it from callbacks that have no owner to dispose them.
@@ -293,7 +296,10 @@ export default function SessionBrowserPane(props: {
   const guarded = createMemo(() => revealGuard() !== undefined)
 
   // The guard's delay starts when the person can see this tab: the pane shows it, in a window that is not hidden.
-  createKeyed(() => visible() && props.model.windowShown() && revealGuard(), (token) => props.model.revealDrawn(props.session, token))
+  createKeyed(
+    () => visible() && props.model.windowShown() && revealGuard(),
+    (token) => props.model.revealDrawn(props.session, token),
+  )
 
   // Focus moves to a prompt only when the user was in the pane or its page, never from the composer, and never to the
   // prompt of a tab an agent has just shown: the keyboard stays where the person was typing.
@@ -309,7 +315,9 @@ export default function SessionBrowserPane(props: {
     if (!tab || !current) return () => undefined
 
     return (value: PromptAnswer) =>
-      void props.model.answer(session, tab.id, current.id, value).catch(() => showToast({ title: plugin.t("prompt.failed") }))
+      void props.model
+        .answer(session, tab.id, current.id, value)
+        .catch(() => showToast({ title: plugin.t("prompt.failed") }))
   }
 
   const inspectable = () => !!address() && !failed() && !suspended()
@@ -443,12 +451,18 @@ export default function SessionBrowserPane(props: {
     const id = tab?.id
     const generation = tab?.generation
     const failed = () => plugin.toast.show({ variant: "error", title: plugin.t("menu.failed") })
-    const current = () => props.session.key === session.key && state()?.id === id && state()?.generation === generation && state()?.url === url
+    const current = () =>
+      props.session.key === session.key &&
+      state()?.id === id &&
+      state()?.generation === generation &&
+      state()?.url === url
 
     return {
       source: source(),
       serverFile: serverFile(),
-      open: externalPage(url, session.server.local) && (!tab?.loadError || externalAction(url, session.server.local) === "browser"),
+      open:
+        externalPage(url, session.server.local) &&
+        (!tab?.loadError || externalAction(url, session.server.local) === "browser"),
       reveal: externalAction(url, session.server.local) === "reveal",
       openPage() {
         if (!id || !current()) return failed()
@@ -557,7 +571,9 @@ export default function SessionBrowserPane(props: {
     const local = view.kind === "insecure" && URL.canParse(url) && loopback(new URL(url).hostname)
 
     return [
-      ...(view.reload ? [{ label: plugin.t("action.reload"), run: () => command({ type: "reload", tabID: tab.id }) }] : []),
+      ...(view.reload
+        ? [{ label: plugin.t("action.reload"), run: () => command({ type: "reload", tabID: tab.id }) }]
+        : []),
       ...(local && pageTarget().open ? [{ label: plugin.t("external.open"), run: () => pageTarget().openPage() }] : []),
     ]
   }
@@ -932,7 +948,9 @@ export default function SessionBrowserPane(props: {
                               classList={{ "text-v2-text-text-muted": !extension().action?.badgeColor }}
                               style={{
                                 "background-color": extension().action?.badgeColor,
-                                color: extension().action?.badgeColor ? (extension().action?.badgeTextColor ?? "#ffffff") : undefined,
+                                color: extension().action?.badgeColor
+                                  ? (extension().action?.badgeTextColor ?? "#ffffff")
+                                  : undefined,
                               }}
                             >
                               {badge()}
@@ -966,7 +984,12 @@ export default function SessionBrowserPane(props: {
           </Tooltip>
           {/* Keyed by the tab, as the extensions menu is: an open menu is of the tab it opened on, and closes with it. */}
           <Show when={props.tab().id} keyed>
-            <Menu gutter={4} modal={false} placement="bottom-end" onOpenChange={open => setMenuPage(open ? pageTarget() : undefined)}>
+            <Menu
+              gutter={4}
+              modal={false}
+              placement="bottom-end"
+              onOpenChange={(open) => setMenuPage(open ? pageTarget() : undefined)}
+            >
               <Tooltip placement="top" value={plugin.t("options")}>
                 <Menu.Trigger
                   as={IconButton}
@@ -996,7 +1019,11 @@ export default function SessionBrowserPane(props: {
                     <Menu.Item disabled={!address()} aria-label={plugin.t("zoom.out")} onSelect={() => zoomPage("out")}>
                       <Icon name="minus" size="small" />
                     </Menu.Item>
-                    <Menu.Item disabled={!zoomed()} aria-label={plugin.t("zoom.reset")} onSelect={() => zoomPage("reset")}>
+                    <Menu.Item
+                      disabled={!zoomed()}
+                      aria-label={plugin.t("zoom.reset")}
+                      onSelect={() => zoomPage("reset")}
+                    >
                       {plugin.t("zoom.percent", { percent: Math.round((page()?.zoom ?? 1) * 100) })}
                     </Menu.Item>
                     <Menu.Item disabled={!address()} aria-label={plugin.t("zoom.in")} onSelect={() => zoomPage("in")}>
@@ -1010,7 +1037,9 @@ export default function SessionBrowserPane(props: {
                     </Menu.Item>
                     <Show when={menuPage()?.serverFile}>
                       <Menu.GroupLabel class="!h-auto !pb-1.5 !pt-0">
-                        <span dir="auto" class="break-words leading-4">{plugin.t("menu.privateAddress")}</span>
+                        <span dir="auto" class="break-words leading-4">
+                          {plugin.t("menu.privateAddress")}
+                        </span>
                       </Menu.GroupLabel>
                     </Show>
                   </Menu.Group>
@@ -1024,12 +1053,18 @@ export default function SessionBrowserPane(props: {
                   <Menu.Sub gutter={4} overflowPadding={16} overlap>
                     <Menu.SubTrigger>{plugin.t("menu.more")}</Menu.SubTrigger>
                     <Menu.Portal>
-                      <Menu.SubContent class="w-max min-w-[220px] max-w-[calc(100vw-32px)]" aria-label={plugin.t("menu.more")} data-browser-popup>
+                      <Menu.SubContent
+                        class="w-max min-w-[220px] max-w-[calc(100vw-32px)]"
+                        aria-label={plugin.t("menu.more")}
+                        data-browser-popup
+                      >
                         <Show when={viewportToolbarAvailable(plugin.app.channel)}>
                           <Menu.Item
                             disabled={!inspectable()}
                             onSelect={toggleToolbar}
-                            shortcut={<Keybind keys={[...keybinds.keybind("browser.toggleToolbar")]} variant="neutral" />}
+                            shortcut={
+                              <Keybind keys={[...keybinds.keybind("browser.toggleToolbar")]} variant="neutral" />
+                            }
                           >
                             {plugin.t("command.toggleToolbar")}
                           </Menu.Item>
@@ -1040,7 +1075,9 @@ export default function SessionBrowserPane(props: {
                           </Menu.Item>
                           <Show when={!menuPage()?.open}>
                             <Menu.GroupLabel class="!h-auto !pb-1.5 !pt-0">
-                              <span dir="auto" class="break-words leading-4">{plugin.t("menu.pageUnavailable")}</span>
+                              <span dir="auto" class="break-words leading-4">
+                                {plugin.t("menu.pageUnavailable")}
+                              </span>
                             </Menu.GroupLabel>
                           </Show>
                         </Menu.Group>
@@ -1063,7 +1100,8 @@ export default function SessionBrowserPane(props: {
                           // The list empties at once; a history main could not clear is said, and the item stays to try again.
                           onSelect={() =>
                             void props.model.clearHistory().then((cleared) => {
-                              if (!cleared) plugin.toast.show({ variant: "error", title: plugin.t("history.clear.failed") })
+                              if (!cleared)
+                                plugin.toast.show({ variant: "error", title: plugin.t("history.clear.failed") })
                             })
                           }
                         >
@@ -1130,7 +1168,15 @@ export default function SessionBrowserPane(props: {
               )}
             </Show>
             <Show when={!suspended() && !promptKey(true) && props.model.search(props.session, id)}>
-              {(view) => <FindBar view={view()} input={(el) => { findInput = el }} run={(action) => find(action, id)} />}
+              {(view) => (
+                <FindBar
+                  view={view()}
+                  input={(el) => {
+                    findInput = el
+                  }}
+                  run={(action) => find(action, id)}
+                />
+              )}
             </Show>
           </>
         )}
@@ -1196,7 +1242,13 @@ export default function SessionBrowserPane(props: {
             {(key) => (
               <Show when={key ? prompt() : undefined}>
                 {(view) => (
-                  <PromptDialog view={view()} answer={answer()} focus={untrack(promptFocus)} leave={focusAddress} held={guarded()} />
+                  <PromptDialog
+                    view={view()}
+                    answer={answer()}
+                    focus={untrack(promptFocus)}
+                    leave={focusAddress}
+                    held={guarded()}
+                  />
                 )}
               </Show>
             )}
@@ -1230,7 +1282,14 @@ export default function SessionBrowserPane(props: {
                   </div>
                   <div class="flex flex-col gap-2">
                     <For each={recent()}>
-                      {(visit) => <PageRow icon={visit.icon} title={visit.title} detail={bare(visit.url)} onClick={() => addressField()?.go(visit.url)} />}
+                      {(visit) => (
+                        <PageRow
+                          icon={visit.icon}
+                          title={visit.title}
+                          detail={bare(visit.url)}
+                          onClick={() => addressField()?.go(visit.url)}
+                        />
+                      )}
                     </For>
                   </div>
                 </div>
@@ -1255,7 +1314,10 @@ export default function SessionBrowserPane(props: {
                 description={plugin.t("failed.command.description")}
                 actions={[
                   ...(current().retry ? [{ label: plugin.t("common.retry"), run: () => current().retry?.() }] : []),
-                  { label: plugin.t("common.close"), run: () => props.model.dismissFailure(props.session, current().id) },
+                  {
+                    label: plugin.t("common.close"),
+                    run: () => props.model.dismissFailure(props.session, current().id),
+                  },
                 ]}
               />
             )}
@@ -1592,7 +1654,13 @@ function SiteInformation(props: {
                 </div>
                 <div data-slot="browser-site-separator" aria-hidden="true" />
                 <Show when={kind()}>
-                  {(value) => <SiteRow icon={value().icon} title={plugin.t(value().title)} detail={plugin.t(value().description)} />}
+                  {(value) => (
+                    <SiteRow
+                      icon={value().icon}
+                      title={plugin.t(value().title)}
+                      detail={plugin.t(value().description)}
+                    />
+                  )}
                 </Show>
                 <button
                   ref={views.open}
@@ -1627,7 +1695,9 @@ function SiteInformation(props: {
                 />
               </span>
               <span class="flex min-w-0 flex-1 items-baseline gap-2">
-                <Popover.Title class="m-0 shrink-0" style={{ font: "inherit" }}>{plugin.t("site.settings")}</Popover.Title>
+                <Popover.Title class="m-0 shrink-0" style={{ font: "inherit" }}>
+                  {plugin.t("site.settings")}
+                </Popover.Title>
                 <span data-slot="browser-site-detail" dir="ltr" class="min-w-0 flex-1 truncate text-end">
                   {addressParts(props.url).host}
                 </span>
@@ -1646,7 +1716,11 @@ function SiteInformation(props: {
                 </Button>
               </SiteRow>
               {/* What it does not do stands under it, so nobody fears losing a sign-in. */}
-              <SiteRow icon="file-document" title={plugin.t("site.cache")} detail={plugin.t("site.clearCache.description")}>
+              <SiteRow
+                icon="file-document"
+                title={plugin.t("site.cache")}
+                detail={plugin.t("site.clearCache.description")}
+              >
                 <Button
                   size="small"
                   variant="neutral"

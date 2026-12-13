@@ -186,6 +186,9 @@ type MaiServerUsage = {
   limit?: number
   resetAt?: string
   message?: string
+  ai?: { percent?: number; resetAt?: string | null }
+  images?: { dailyLimit?: number; percent?: number; resetAt?: string | null } | null
+  speech?: { limit?: number; percent?: number; resetAt?: string | null } | null
 }
 
 function DialogMaiAccount(props: { onConnected?: OnIntegrationConnected }) {
@@ -234,27 +237,34 @@ function DialogMaiAccount(props: { onConnected?: OnIntegrationConnected }) {
 
     const raw = await res.text().catch(() => "")
     let parsed: Record<string, unknown> = {}
-    if (raw) {
+    let invalidJson = false
+    if (raw.trim()) {
       try {
         const json = JSON.parse(raw) as unknown
         if (json && typeof json === "object" && !Array.isArray(json)) {
           parsed = json as Record<string, unknown>
+        } else {
+          invalidJson = true
         }
       } catch {
         parsed = {}
+        invalidJson = true
       }
     }
 
-    const ok = res.ok && parsed.ok !== false
+    const ok = res.ok && !invalidJson && parsed.ok !== false
     if (!ok && (typeof parsed.message !== "string" || !parsed.message.trim())) {
       parsed = {
         ...parsed,
         ok: false,
         status: typeof parsed.status === "number" ? parsed.status : res.status,
-        message: `Erreur du serveur mAI (HTTP ${res.status}). Réessayez ou vérifiez votre connexion.`,
+        message:
+          res.ok && invalidJson
+            ? "Réponse invalide du serveur mAI local (contenu non JSON). Redémarrez le CLI si le problème persiste."
+            : `Erreur du serveur mAI (HTTP ${res.status}). Réessayez ou vérifiez votre connexion.`,
       }
     } else if (parsed.ok === undefined) {
-      parsed = { ...parsed, ok: res.ok, status: res.status }
+      parsed = { ...parsed, ok, status: res.status }
     }
 
     return parsed as T & { ok?: boolean; status?: number; code?: string; message?: string }
@@ -283,9 +293,13 @@ function DialogMaiAccount(props: { onConnected?: OnIntegrationConnected }) {
         if (currentUsage.ok) {
           setUsage(currentUsage)
           setUsageError(undefined)
-        } else {
+        } else if (currentUsage.requiresRelogin) {
           setUsage(currentUsage)
-          setUsageError(currentUsage.message ?? "Impossible de récupérer votre quota mAI.")
+          setUsageError(currentUsage.message ?? "Votre session mAI a expiré. Veuillez vous reconnecter.")
+        } else {
+          // Ne pas bloquer ou alarmer l'utilisateur hors ligne tant que la session locale est valide.
+          setUsage({ ...currentUsage, message: "Quota indisponible hors ligne" })
+          setUsageError(undefined)
         }
       } else {
         setUsage(null)
@@ -344,9 +358,19 @@ function DialogMaiAccount(props: { onConnected?: OnIntegrationConnected }) {
                 if (!desc && !info) return undefined
                 return (
                   <box gap={1}>
-                    <Show when={desc}>{(text) => <text fg={promptTheme.text.muted} wrapMode="word">{text()}</text>}</Show>
+                    <Show when={desc}>
+                      {(text) => (
+                        <text fg={promptTheme.text.muted} wrapMode="word">
+                          {text()}
+                        </text>
+                      )}
+                    </Show>
                     <Show when={info}>
-                      {(text) => <text fg={promptTheme.text.feedback.success.base} wrapMode="word">{text()}</text>}
+                      {(text) => (
+                        <text fg={promptTheme.text.feedback.success.base} wrapMode="word">
+                          {text()}
+                        </text>
+                      )}
                     </Show>
                   </box>
                 )
@@ -579,9 +603,7 @@ function DialogMaiAccount(props: { onConnected?: OnIntegrationConnected }) {
       placeholder: "vous@exemple.com",
       validate: (raw) => {
         const cleaned = raw.trim()
-        return cleaned.includes("@") && cleaned.includes(".")
-          ? undefined
-          : "Veuillez saisir une adresse e-mail valide."
+        return cleaned.includes("@") && cleaned.includes(".") ? undefined : "Veuillez saisir une adresse e-mail valide."
       },
       onSubmit: async (raw) => ({ done: true, value: raw.trim() }),
     })
@@ -698,15 +720,42 @@ function DialogMaiAccount(props: { onConnected?: OnIntegrationConnected }) {
       ]
     }
     const u = usage()
-    const quotaText =
-      u?.ok && typeof u.tokensUsed === "number" && typeof u.limit === "number"
-        ? `${u.tokensUsed.toLocaleString("fr-FR")} / ${u.limit.toLocaleString("fr-FR")} jetons`
-        : (usageError() ?? u?.message ?? "Quota indisponible")
+    const formatTier = (tier: string | null | undefined) => {
+      switch ((tier ?? "free").trim().toLowerCase()) {
+        case "max":
+          return "Max"
+        case "pro":
+          return "Pro"
+        case "plus":
+          return "Plus"
+        default:
+          return "Free"
+      }
+    }
+    const pct = (value: number | undefined) =>
+      typeof value === "number" && Number.isFinite(value) ? Math.min(100, Math.max(0, Math.round(value))) : 0
+    const buildQuotaText = (snap: MaiServerUsage) => {
+      const aiPct =
+        typeof snap.ai?.percent === "number"
+          ? pct(snap.ai.percent)
+          : snap.limit && snap.limit > 0 && typeof snap.tokensUsed === "number"
+            ? pct((snap.tokensUsed / snap.limit) * 100)
+            : 0
+      const parts = [`IA : ${aiPct}% consommé`]
+      if (snap.images && (snap.images.dailyLimit ?? 0) > 0) {
+        parts.push(`Images : ${pct(snap.images.percent)}% consommé`)
+      }
+      if (snap.speech && (snap.speech.limit ?? 0) > 0) {
+        parts.push(`Audio : ${pct(snap.speech.percent)}% consommé`)
+      }
+      return parts.join(" · ")
+    }
+    const quotaText = u?.ok ? buildQuotaText(u) : (usageError() ?? u?.message ?? "Quota indisponible")
     return [
       {
         title: current.email ?? current.username ?? "Compte mAI connecté",
         value: "account",
-        description: `Forfait : ${current.tier ?? "Free"} · Quota : ${quotaText}`,
+        description: `Forfait ${formatTier(current.tier ?? u?.tier)} · ${quotaText}`,
         onSelect: () => void refresh(),
       },
       {
@@ -814,7 +863,7 @@ function manageConnections(
           ...(adding()
             ? [
                 {
-                  title: "Add account",
+                  title: "Ajouter un compte",
                   value: "add",
                   onSelect: () => selectMethod(current() ?? integration, methods, location, dialog, onConnected),
                 },
@@ -828,13 +877,13 @@ function manageConnections(
                 // A shared identity's sign-in belongs to every provider and MCP server that uses it.
                 title: confirming
                   ? connection.experimental?.identity
-                    ? `Press ${shortcuts.get("dialog.integration.delete")} again to sign out of ${connection.experimental.identity}`
-                    : `Press ${shortcuts.get("dialog.integration.delete")} again to confirm`
+                    ? `Appuyez encore sur ${shortcuts.get("dialog.integration.delete")} pour déconnecter ${connection.experimental.identity}`
+                    : `Appuyez encore sur ${shortcuts.get("dialog.integration.delete")} pour confirmer`
                   : connection.label,
                 value: connection.id,
-                footer: connection.status ? "Sign in required →" : undefined,
+                footer: connection.status ? "Connexion requise →" : undefined,
                 footerColor: connection.status ? theme.text.feedback.warning.base : undefined,
-                category: "Connected accounts",
+                category: "Comptes connectés",
                 bg: confirming ? theme.background.action.destructive.focused : undefined,
                 fg: confirming ? theme.text.action.destructive.focused : undefined,
                 onSelect: () => {
@@ -850,14 +899,14 @@ function manageConnections(
         actions={[
           {
             command: "dialog.integration.rename",
-            title: "rename",
+            title: "renommer",
             hidden: selected() === "add" || identity(selected()) !== undefined,
             disabled: (option) => !option || option.value === "add" || identity(option.value) !== undefined,
             onTrigger: (option) => {
               dialog.replace(() => (
                 <DialogPrompt
-                  title="Rename account"
-                  placeholder="Account name"
+                  title="Renommer le compte"
+                  placeholder="Nom du compte"
                   value={
                     credentialConnections(current() ?? integration).find((item) => item.id === option.value)?.label
                   }
@@ -875,7 +924,7 @@ function manageConnections(
           },
           {
             command: "dialog.integration.delete",
-            title: newDesigns() ? "remove account" : "delete",
+            title: newDesigns() ? "supprimer le compte" : "supprimer",
             hidden: selected() === "add",
             disabled: (option) => !option || option.value === "add",
             onTrigger: (option) => {
@@ -889,7 +938,7 @@ function manageConnections(
                   if (!final) return
                   toast.show({
                     variant: "success",
-                    message: signedOut ? `Signed out of ${signedOut} everywhere` : `Disconnected ${integration.name}`,
+                    message: signedOut ? `Déconnecté de ${signedOut} partout` : `${integration.name} déconnecté`,
                   })
                   dialog.clear()
                 })
@@ -917,10 +966,10 @@ function selectMethod(
     const newDesigns = useNewDesigns()
     return (
       <DialogSelect
-        title={`Connect ${integration.name}`}
+        title={`Connecter ${integration.name}`}
         renderFilter={!newDesigns()}
         options={methods.map((method) => ({
-          title: method.type === "key" ? (method.label ?? "API key") : method.label,
+          title: method.type === "key" ? (method.label ?? "Clé API") : method.label,
           value: method.type === "key" ? "key" : method.id,
           onSelect: () => openMethod(integration, method, location, dialog, onConnected),
         }))}
@@ -1010,7 +1059,7 @@ async function beginKey(
   onConnected?: OnIntegrationConnected,
 ) {
   const answer = method.form
-    ? await formAnswer(dialog, method.label ?? `Connect ${integration.name}`, method.form)
+    ? await formAnswer(dialog, method.label ?? `Connecter ${integration.name}`, method.form)
     : undefined
   if (answer === null) return
   dialog.replace(() => (
@@ -1073,7 +1122,7 @@ function CommandStarting(props: {
     if (!handedOff) closed = true
   })
 
-  return <CommandView title={props.method.label} output="" message="Starting command…" />
+  return <CommandView title={props.method.label} output="" message="Démarrage de la commande…" />
 }
 
 function CommandPending(props: {
@@ -1112,7 +1161,7 @@ function CommandPending(props: {
         }
         toast.show({
           variant: "error",
-          message: status.status === "failed" ? status.message : "Authentication expired",
+          message: status.status === "failed" ? status.message : "Authentification expirée",
         })
         dialog.clear()
       })
@@ -1134,7 +1183,7 @@ function CommandPending(props: {
     })
   })
 
-  return <CommandView title={props.title} output={output()} message="Waiting for command to finish…" />
+  return <CommandView title={props.title} output={output()} message="En attente de fin de commande…" />
 }
 
 function CommandView(props: { title: string; output: string; message: string }) {
@@ -1143,7 +1192,7 @@ function CommandView(props: { title: string; output: string; message: string }) 
   const overlayTheme = useTheme()
   onMount(() => dialog.setSize("large"))
   return (
-    <DialogLayout header={<DialogHeader title={props.title} closeLabel="esc close" />}>
+    <DialogLayout header={<DialogHeader title={props.title} closeLabel="esc fermer" />}>
       <box gap={1}>
         <DialogBleed>
           <box
@@ -1178,8 +1227,8 @@ function KeyMethod(props: {
 
   return (
     <DialogPrompt
-      title={props.method.label ?? `Connect ${props.integration.name}`}
-      placeholder="API key"
+      title={props.method.label ?? `Connecter ${props.integration.name}`}
+      placeholder="Clé API"
       onConfirm={(key) => {
         if (!key) return
         void client.api.integration.connect
@@ -1267,7 +1316,7 @@ function OAuthStarting(props: {
       })
   })
 
-  return <OAuthView title={props.method.label} message="Starting authorization…" />
+  return <OAuthView title={props.method.label} message="Démarrage de l’autorisation…" />
 }
 
 function OAuthAuto(props: {
@@ -1290,7 +1339,7 @@ function OAuthAuto(props: {
   const open = () => {
     openUrl(props.attempt.url).catch(() =>
       toast.show({
-        message: "Could not open the browser. Copy the URL and continue manually.",
+        message: "Impossible d’ouvrir le navigateur. Copiez l’URL et continuez manuellement.",
         variant: "error",
       }),
     )
@@ -1300,7 +1349,7 @@ function OAuthAuto(props: {
     const value = props.attempt.instructions.match(OAUTH_CODE)?.[0] ?? props.attempt.url
     clipboard
       .write(value)
-      .then(() => toast.show({ message: "Copied to clipboard", variant: "info" }))
+      .then(() => toast.show({ message: "Copié dans le presse-papiers", variant: "info" }))
       .catch(toast.error)
   }
 
@@ -1323,8 +1372,8 @@ function OAuthAuto(props: {
     // The paste prompt owns typing and Enter.
     enabled: !props.attempt.paste,
     commands: [
-      { bind: newDesigns() ? "return" : "o", title: "Open authorization URL", group: "Dialog", run: open },
-      { bind: "c", title: "Copy authorization details", group: "Dialog", run: copy },
+      { bind: newDesigns() ? "return" : "o", title: "Ouvrir l’URL d’autorisation", group: "Dialog", run: open },
+      { bind: "c", title: "Copier les informations d’autorisation", group: "Dialog", run: copy },
     ],
   }))
 
@@ -1346,7 +1395,7 @@ function OAuthAuto(props: {
           void connected(props.integration, props.location, data, dialog, toast, props.onConnected)
           return
         }
-        toast.show({ variant: "error", message: status.status === "failed" ? status.message : "Authorization expired" })
+        toast.show({ variant: "error", message: status.status === "failed" ? status.message : "Autorisation expirée" })
         dialog.clear()
       })
       .catch((cause) => {
@@ -1375,7 +1424,7 @@ function OAuthAuto(props: {
           title={props.title}
           url={props.attempt.url}
           instructions={props.attempt.instructions}
-          message="Waiting for authorization…"
+          message="En attente d’autorisation…"
           onCopy={copy}
           onOpen={open}
         />
@@ -1383,13 +1432,13 @@ function OAuthAuto(props: {
     >
       <DialogPrompt
         title={props.title}
-        placeholder="Redirect URL"
+        placeholder="URL de redirection"
         onConfirm={paste}
         actions={[
           {
-            title: "copy link",
+            title: "copier le lien",
             command: "dialog.integration.copy",
-            commandTitle: "Copy authorization link",
+            commandTitle: "Copier le lien d’autorisation",
             onTrigger: copy,
           },
         ]}
@@ -1398,8 +1447,8 @@ function OAuthAuto(props: {
             <text fg={theme.text.muted}>{props.attempt.instructions}</text>
             <Link href={props.attempt.url} fg={theme.markdown.link} />
             <text fg={theme.text.muted}>
-              Waiting for authorization… Press enter to open the link. If the browser can't reach this machine, paste
-              the URL it was redirected to.
+              En attente d’autorisation… Appuyez sur Entrée pour ouvrir le lien. Si le navigateur ne peut pas atteindre
+              cette machine, collez l’URL de redirection.
             </text>
             <Show when={error()}>{(value) => <text fg={theme.text.feedback.error.base}>{value()}</text>}</Show>
           </box>
@@ -1436,7 +1485,7 @@ function OAuthCode(props: {
   return (
     <DialogPrompt
       title={props.title}
-      placeholder="Authorization code"
+      placeholder="Code d’autorisation"
       onConfirm={(code) => {
         if (!code) return
         void client.api.integration.oauth
@@ -1481,13 +1530,13 @@ function OAuthView(props: {
             ...(props.onCopy
               ? [
                   {
-                    title: props.instructions?.match(OAUTH_CODE) ? "copy code" : "copy link",
+                    title: props.instructions?.match(OAUTH_CODE) ? "copier le code" : "copier le lien",
                     key: "c",
                     onTrigger: props.onCopy,
                   },
                 ]
               : []),
-            ...(props.onOpen ? [{ title: "open link", key: "enter", onTrigger: props.onOpen }] : []),
+            ...(props.onOpen ? [{ title: "ouvrir le lien", key: "enter", onTrigger: props.onOpen }] : []),
           ],
         },
       }}
@@ -1495,8 +1544,8 @@ function OAuthView(props: {
         <DialogFooter
           actions={{
             secondary: [
-              ...(props.onOpen ? [{ title: "open", key: "o" }] : []),
-              ...(props.onCopy ? [{ title: "copy", key: "c" }] : []),
+              ...(props.onOpen ? [{ title: "ouvrir", key: "o" }] : []),
+              ...(props.onCopy ? [{ title: "copier", key: "c" }] : []),
             ],
           }}
         />
@@ -1569,12 +1618,12 @@ async function selectAnswer(
     field.type === "boolean"
       ? field.default === false
         ? [
-            { title: "No", value: false as FormValue },
-            { title: "Yes", value: true as FormValue },
+            { title: "Non", value: false as FormValue },
+            { title: "Oui", value: true as FormValue },
           ]
         : [
-            { title: "Yes", value: true as FormValue },
-            { title: "No", value: false as FormValue },
+            { title: "Oui", value: true as FormValue },
+            { title: "Non", value: false as FormValue },
           ]
       : (field.options ?? []).map((option) => ({
           title: option.label,
@@ -1586,7 +1635,7 @@ async function selectAnswer(
       () => (
         <DialogSelect<FormValue | undefined>
           title={formLabel(field) || title}
-          options={[...options, ...(!field.required ? [{ title: "Skip", value: undefined }] : [])]}
+          options={[...options, ...(!field.required ? [{ title: "Ignorer", value: undefined }] : [])]}
           current={field.type === "string" ? field.default : undefined}
           onSelect={(option) => resolve(option.value)}
         />
@@ -1635,17 +1684,22 @@ function StringChoiceField(props: {
     commands: [
       {
         id: "dialog.select.prev",
-        title: "Previous answer",
+        title: "Réponse précédente",
         group: "Form",
         run: () => setStore("selected", (store.selected + count - 1) % count),
       },
       {
         id: "dialog.select.next",
-        title: "Next answer",
+        title: "Réponse suivante",
         group: "Form",
         run: () => setStore("selected", (store.selected + 1) % count),
       },
-      { id: "dialog.select.submit", title: "Select answer", group: "Form", run: () => select(store.selected) },
+      {
+        id: "dialog.select.submit",
+        title: "Sélectionner la réponse",
+        group: "Form",
+        run: () => select(store.selected),
+      },
     ],
   }))
   Keymap.createLayer(() => ({
@@ -1656,11 +1710,11 @@ function StringChoiceField(props: {
     commands: [
       {
         id: "dialog.prompt.submit",
-        title: "Submit answer",
+        title: "Valider la réponse",
         group: "Form",
         run: () => submit(textarea()?.plainText.trim() || undefined),
       },
-      { bind: "escape", title: "Back to answers", group: "Form", run: back },
+      { bind: "escape", title: "Retour aux réponses", group: "Form", run: back },
     ],
   }))
   return (
@@ -1670,13 +1724,13 @@ function StringChoiceField(props: {
         actions: {
           secondary: store.editing
             ? [
-                { title: "submit", key: "enter", onTrigger: () => submit(textarea()?.plainText.trim() || undefined) },
-                { title: "back", key: "esc", onTrigger: back },
+                { title: "valider", key: "enter", onTrigger: () => submit(textarea()?.plainText.trim() || undefined) },
+                { title: "retour", key: "esc", onTrigger: back },
               ]
             : [
-                { title: "select", key: "↑/↓" },
-                { title: "confirm", key: "enter", onTrigger: () => select(store.selected) },
-                { title: "cancel", key: "esc", onTrigger: () => dialog.clear() },
+                { title: "sélectionner", key: "↑/↓" },
+                { title: "confirmer", key: "enter", onTrigger: () => select(store.selected) },
+                { title: "annuler", key: "esc", onTrigger: () => dialog.clear() },
               ],
         },
       }}
@@ -1716,14 +1770,14 @@ function StringChoiceField(props: {
             <text fg={fg(rows.length)}>{rows.length + 1}.</text>
             <Show
               when={store.editing}
-              fallback={<text fg={fg(rows.length)}>{store.text || "Type your own answer"}</text>}
+              fallback={<text fg={fg(rows.length)}>{store.text || "Saisir votre propre réponse"}</text>}
             >
               <textarea
                 height={1}
                 flexGrow={1}
                 wrapMode="none"
                 initialValue={store.text}
-                placeholder={props.field.placeholder ?? "Type your own answer"}
+                placeholder={props.field.placeholder ?? "Saisir votre propre réponse"}
                 placeholderColor={theme.text.muted}
                 textColor={theme.text.formfield.focused}
                 focusedTextColor={theme.text.formfield.focused}
@@ -1747,7 +1801,7 @@ function StringChoiceField(props: {
           </box>
           <Show when={!props.field.required}>
             <text fg={fg(rows.length + 1)} onMouseUp={() => select(rows.length + 1)}>
-              {rows.length + 2}. Skip
+              {rows.length + 2}. Ignorer
             </text>
           </Show>
         </scrollbox>
@@ -1823,9 +1877,9 @@ async function multiselectAnswer(
                 disabled:
                   !selected.includes(option.value) && field.maxItems !== undefined && selected.length >= field.maxItems,
               })),
-              ...(field.custom ? [{ title: "Type your own answer", value: CUSTOM as typeof CUSTOM }] : []),
+              ...(field.custom ? [{ title: "Saisir votre propre réponse", value: CUSTOM as typeof CUSTOM }] : []),
               {
-                title: "Continue",
+                title: "Continuer",
                 value: SUBMIT as typeof SUBMIT,
                 description: invalid,
                 disabled: invalid !== undefined,
@@ -1859,7 +1913,7 @@ function customAnswer(
       () => (
         <DialogPrompt
           title={formLabel(field) || title}
-          placeholder="Type your own answer"
+          placeholder="Saisir votre propre réponse"
           onConfirm={(value) => {
             if (value) resolve(value)
           }}
@@ -1883,8 +1937,12 @@ async function externalAnswer(
           <DialogSelect<true | typeof OPEN>
             title={formLabel(field) || title}
             options={[
-              { title: opened ? "Open link again" : "Open link", value: OPEN as typeof OPEN, description: field.url },
-              { title: "I finished", value: true as const, description: field.description, disabled: !opened },
+              {
+                title: opened ? "Ouvrir le lien à nouveau" : "Ouvrir le lien",
+                value: OPEN as typeof OPEN,
+                description: field.url,
+              },
+              { title: "J’ai terminé", value: true as const, description: field.description, disabled: !opened },
             ]}
             onSelect={(option) => resolve(option.value)}
           />
@@ -1896,7 +1954,7 @@ async function externalAnswer(
     if (choice === true) return true
     const result = await new Promise<boolean | typeof CANCELLED>((resolve) => {
       dialog.replace(
-        () => <OAuthView title={formLabel(field) || title} message="Opening link…" />,
+        () => <OAuthView title={formLabel(field) || title} message="Ouverture du lien…" />,
         () => resolve(CANCELLED),
       )
       void openUrl(field.url).then(
@@ -1925,7 +1983,7 @@ async function connected(
     data.location.model.sync(location),
     data.location.provider.sync(location),
   ])
-  toast.show({ variant: "success", message: `Connected ${integration.name}` })
+  toast.show({ variant: "success", message: `${integration.name} connecté` })
   if (onConnected) {
     // One integration can serve several providers, such as MaiCode's workspace models and MaiCode Go, so the
     // model picker that follows lists all of them rather than the first.

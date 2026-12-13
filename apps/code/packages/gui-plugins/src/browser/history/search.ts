@@ -104,7 +104,8 @@ export function createPageIndex() {
      */
     search(query: Query, limit: number, now: number) {
       const top: (Found & { readonly entry: Entry })[] = []
-      const sums = query.words.length === 1 && !/[/?#]/.test(query.words[0] ?? "") ? new Map<string, HostSum>() : undefined
+      const sums =
+        query.words.length === 1 && !/[/?#]/.test(query.words[0] ?? "") ? new Map<string, HostSum>() : undefined
 
       // Runs on each keystroke over every page: a plain loop, and an allocation only for a page that enters the top.
       for (const entry of entries) {
@@ -141,7 +142,10 @@ export function createPageIndex() {
       }
 
       const host = sums
-        ? [...sums.values()].reduce<HostSum | undefined>((best, item) => (!best || item.score > best.score ? item : best), undefined)
+        ? [...sums.values()].reduce<HostSum | undefined>(
+            (best, item) => (!best || item.score > best.score ? item : best),
+            undefined,
+          )
         : undefined
 
       return {
@@ -154,7 +158,11 @@ export function createPageIndex() {
       if (entries.length <= keep) return []
 
       return entries
-        .map((entry) => ({ id: entry.id, score: entry.frequency * recency(entry.visited, now), visited: entry.visited }))
+        .map((entry) => ({
+          id: entry.id,
+          score: entry.frequency * recency(entry.visited, now),
+          visited: entry.visited,
+        }))
         .toSorted((a, b) => a.score - b.score || a.visited - b.visited)
         .slice(0, entries.length - keep)
         .map((item) => item.id)
@@ -201,9 +209,17 @@ export function findPages(
 
   if (!found.host || !best) return pages.map(result)
   const front = read.front(found.host.host)
-  const site = { url: front?.url ?? `${new URL(best.url).origin}/`, title: front?.title ?? "", score: found.host.score, quality: START }
+  const site = {
+    url: front?.url ?? `${new URL(best.url).origin}/`,
+    title: front?.title ?? "",
+    score: found.host.score,
+    quality: START,
+  }
   const rest = pages.filter((page) => page.url !== site.url)
   const at = rest.findIndex((page) => page.quality < START || page.score <= site.score)
 
-  return rest.toSpliced(at < 0 ? rest.length : at, 0, site).slice(0, limit).map(result)
+  return rest
+    .toSpliced(at < 0 ? rest.length : at, 0, site)
+    .slice(0, limit)
+    .map(result)
 }

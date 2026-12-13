@@ -7,9 +7,12 @@ import { runElectronFixture } from "./electron-run"
 test.each([
   { fixture: "electron-workers", expected: { started: "nested,worker" } },
   { fixture: "profile/filter-startup", expected: { worker: true, emptyRules: true } },
-])("the pinned Electron honors $fixture", async ({ fixture, expected }) => {
-  const line = await runElectronFixture({ fixture: path.join(import.meta.dir, `${fixture}.fixture.ts`) })
+])(
+  "the pinned Electron honors $fixture",
+  async ({ fixture, expected }) => {
+    const line = await runElectronFixture({ fixture: path.join(import.meta.dir, `${fixture}.fixture.ts`) })
 
-  expect(JSON.parse(line)).toEqual(expected)
-}, // Starting Electron takes seconds on a loaded runner.
-60_000)
+    expect(JSON.parse(line)).toEqual(expected)
+  }, // Starting Electron takes seconds on a loaded runner.
+  60_000,
+)

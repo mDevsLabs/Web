@@ -9,9 +9,7 @@ export default Runtime.handler(
   Effect.fn("cli.models")(function* (input) {
     const result = yield* Effect.tryPromise(() => loadCliModels())
 
-    const warning = result.warning
-      ? formatCliReloginMessage(result.warning, result.requiresRelogin)
-      : undefined
+    const warning = result.warning ? formatCliReloginMessage(result.warning, result.requiresRelogin) : undefined
     if (input.format === "json") {
       process.stdout.write(
         JSON.stringify(

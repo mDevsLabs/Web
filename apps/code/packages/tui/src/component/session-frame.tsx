@@ -33,7 +33,7 @@ export function SessionFrame(props: { sessionID: string; verticalTabsWidth: numb
   const config = useConfig()
   const data = useData()
   const toast = useToast()
-  const terminalError = () => toast.show({ variant: "error", message: "Unable to load terminal" })
+  const terminalError = () => toast.show({ variant: "error", message: "Impossible de charger le terminal" })
   const renderer = useRenderer()
   const dimensions = useTerminalDimensions()
   const panels = usePanel()
@@ -170,13 +170,13 @@ export function SessionFrame(props: { sessionID: string; verticalTabsWidth: numb
     commands: [
       {
         id: "pane.focus.left",
-        title: "Focus session pane",
+        title: "Activer le panneau de session",
         enabled: () => !fullscreen(),
         run: focusSession,
       },
       {
         id: "pane.focus.right",
-        title: "Focus right pane",
+        title: "Activer le panneau de droite",
         run: focusRightPane,
       },
     ],
@@ -188,7 +188,7 @@ export function SessionFrame(props: { sessionID: string; verticalTabsWidth: numb
     commands: [
       {
         id: "session.sidebar.toggle",
-        title: rightPane() === "sidebar" ? "Hide sidebar" : "Show sidebar",
+        title: rightPane() === "sidebar" ? "Masquer la barre latérale" : "Afficher la barre latérale",
         group: "Session",
         palette: true,
         bind: false,
@@ -201,7 +201,7 @@ export function SessionFrame(props: { sessionID: string; verticalTabsWidth: numb
         ? [
             {
               id: "terminal.toggle",
-              title: rightPane() === "terminal" ? "Hide terminal pane" : "Show terminal pane",
+              title: rightPane() === "terminal" ? "Masquer le panneau terminal" : "Afficher le panneau terminal",
               group: "Session",
               palette: true as const,
               bind: false as const,
@@ -224,7 +224,7 @@ export function SessionFrame(props: { sessionID: string; verticalTabsWidth: numb
             },
             {
               id: "terminal.select",
-              title: "Select terminal",
+              title: "Sélectionner le terminal",
               group: "Session",
               palette: true as const,
               bind: false as const,
@@ -238,7 +238,7 @@ export function SessionFrame(props: { sessionID: string; verticalTabsWidth: numb
             },
             {
               id: "terminal.close",
-              title: "Close terminal pane",
+              title: "Fermer le panneau terminal",
               group: "Session",
               palette: true as const,
               bind: false as const,
@@ -251,7 +251,7 @@ export function SessionFrame(props: { sessionID: string; verticalTabsWidth: numb
             },
             {
               id: "session.terminal",
-              title: "New terminal",
+              title: "Nouveau terminal",
               group: "Session",
               palette: true as const,
               bind: false as const,

@@ -33,7 +33,7 @@ type Input = {
 }
 
 export const UnshownQuestionMessage =
-  "The question couldn't be shown to the user in this client. Continue without an answer: make reasonable assumptions and state them, or ask the user in your reply if you can't proceed."
+  "La question n’a pas pu être affichée à l’utilisateur dans ce client. Poursuivez sans réponse : formulez des hypothèses raisonnables et précisez-les, ou posez la question à l’utilisateur dans votre réponse si vous ne pouvez pas continuer."
 
 function cancel(client: MaiCodeClient, form: Form.Info, message?: string) {
   return client.session.form.cancel({ sessionID: form.sessionID, formID: form.id, message }).pipe(
@@ -157,7 +157,7 @@ function properties(field: InputField): Array<[string, ElicitationPropertySchema
         oneOf: options(field),
         default: field.default,
       }
-      return field.custom ? [[field.key, select], other(field, "Type your own answer")] : [[field.key, select]]
+      return field.custom ? [[field.key, select], other(field, "Saisir votre propre réponse")] : [[field.key, select]]
     }
     case "multiselect": {
       const select: ElicitationPropertySchema = {
@@ -168,7 +168,7 @@ function properties(field: InputField): Array<[string, ElicitationPropertySchema
         maxItems: field.maxItems,
         default: field.default,
       }
-      return field.custom ? [[field.key, select], other(field, "Add your own answer")] : [[field.key, select]]
+      return field.custom ? [[field.key, select], other(field, "Ajouter votre propre réponse")] : [[field.key, select]]
     }
     case "number":
     case "integer":
@@ -188,7 +188,7 @@ function other(field: SelectField, description: string): [string, ElicitationPro
     customKey(field),
     {
       type: "string",
-      title: `${field.title ?? field.key} (other)`,
+      title: `${field.title ?? field.key} (autre)`,
       description,
       ...(field.type === "string" ? stringConstraints(field) : {}),
     },

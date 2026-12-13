@@ -26,8 +26,6 @@ export const BlobV2Table = sqliteTable(
   },
   (table) => [
     index("blob_v2_hash_idx").on(table.hash),
-    index("blob_v2_session_idx")
-      .on(table.session_id, table.time_created)
-      .where(sql`${table.session_id} is not null`),
+    index("blob_v2_session_idx").on(table.session_id, table.time_created).where(sql`${table.session_id} is not null`),
   ],
 )

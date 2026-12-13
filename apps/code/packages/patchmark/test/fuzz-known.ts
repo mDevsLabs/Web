@@ -34,7 +34,10 @@ export function isKnownGfmDivergence(md: string, got: string, want: string): boo
     const sub = md.replace(/~/g, "a")
     const pmSub = normalizeHtml(patchmark(sub, false))
 
-    if (pmSub === normalizeHtml(referenceCore(sub)) && pmSub !== normalizeHtml(micromark(sub, { allowDangerousHtml: true }))) {
+    if (
+      pmSub === normalizeHtml(referenceCore(sub)) &&
+      pmSub !== normalizeHtml(micromark(sub, { allowDangerousHtml: true }))
+    ) {
       return true
     }
   }

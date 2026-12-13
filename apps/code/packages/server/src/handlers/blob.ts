@@ -26,26 +26,30 @@ export const makeBlob = Effect.gen(function* () {
         .list(query)
         .pipe(Effect.mapError((error) => new InvalidCursorError({ message: error.message })))
     }),
-    create: Effect.fn("BlobHandler.create")(function* (query: CreateQuery, request: HttpServerRequest.HttpServerRequest) {
+    create: Effect.fn("BlobHandler.create")(function* (
+      query: CreateQuery,
+      request: HttpServerRequest.HttpServerRequest,
+    ) {
       // Checked only here: a deleted session's blobs are kept and still listed by its ID.
       if (query.sessionID !== undefined)
         yield* sessions.get(query.sessionID).pipe(Effect.catchTag("Session.NotFoundError", missingSession))
-      const info = yield* blobs
-        .write(request.stream, { ...query, mime: request.headers["content-type"] })
-        .pipe(
-          Effect.mapError((error) =>
-            error instanceof BlobStore.UnavailableError
-              ? new ServiceUnavailableError({ message: error.message, service: "blob" })
-              : // The body broke off before it ended, which is the client's doing; no blob was stored.
-                new InvalidRequestError({ message: "The upload ended before its body was complete" }),
-          ),
-        )
+      const info = yield* blobs.write(request.stream, { ...query, mime: request.headers["content-type"] }).pipe(
+        Effect.mapError((error) =>
+          error instanceof BlobStore.UnavailableError
+            ? new ServiceUnavailableError({ message: error.message, service: "blob" })
+            : // The body broke off before it ended, which is the client's doing; no blob was stored.
+              new InvalidRequestError({ message: "The upload ended before its body was complete" }),
+        ),
+      )
       return HttpServerResponse.jsonUnsafe({ data: info })
     }),
     get: Effect.fn("BlobHandler.get")(function* (id: BlobStore.ID) {
       return { data: yield* blobs.get(id).pipe(Effect.mapError(missing)) }
     }),
-    content: Effect.fn("BlobHandler.content")(function* (id: BlobStore.ID, request: HttpServerRequest.HttpServerRequest) {
+    content: Effect.fn("BlobHandler.content")(function* (
+      id: BlobStore.ID,
+      request: HttpServerRequest.HttpServerRequest,
+    ) {
       const blob = yield* blobs.get(id).pipe(Effect.mapError(missing))
       // The ID names one immutable sequence of bytes.
       const etag = `"${id}"`

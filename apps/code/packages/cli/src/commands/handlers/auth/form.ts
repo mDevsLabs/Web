@@ -16,10 +16,10 @@ export const answerForm = Effect.fn("cli.auth.form")(function* (
   const supplied = new Map<string, string>()
   for (const item of input) {
     const separator = item.indexOf("=")
-    if (separator < 1) return yield* Effect.fail(new Error("Expected --answer key=value"))
+    if (separator < 1) return yield* Effect.fail(new Error("Format attendu : --answer cle=valeur"))
     const key = item.slice(0, separator)
     if (!fields?.some((field) => field.key === key)) {
-      return yield* Effect.fail(new Error(`Unknown form field: ${key}`))
+      return yield* Effect.fail(new Error(`Champ de formulaire inconnu : ${key}`))
     }
     supplied.set(key, item.slice(separator + 1))
   }
@@ -28,7 +28,7 @@ export const answerForm = Effect.fn("cli.auth.form")(function* (
   for (const field of fields) {
     if (!active(field, answer)) {
       if (supplied.has(field.key)) {
-        return yield* Effect.fail(new Error(`Form field is not active: ${field.key}`))
+        return yield* Effect.fail(new Error(`Le champ de formulaire n’est pas actif : ${field.key}`))
       }
       continue
     }
@@ -50,40 +50,40 @@ export const answerForm = Effect.fn("cli.auth.form")(function* (
 
 const suppliedAnswer = Effect.fn("cli.auth.form.answer")(function* (field: FormField, input: string) {
   if (field.type === "external") {
-    return yield* Effect.fail(new Error(`External form field requires interactive confirmation: ${field.key}`))
+    return yield* Effect.fail(new Error(`Ce champ externe requiert une confirmation interactive : ${field.key}`))
   }
   if (field.type === "string") return input
   const value = decodeAnswer(input)
   if (value._tag === "None") {
-    return yield* Effect.fail(new Error(`Expected a JSON value for form field: ${field.key}`))
+    return yield* Effect.fail(new Error(`Valeur JSON attendue pour le champ : ${field.key}`))
   }
   return typeof value.value === "object" ? [...value.value] : value.value
 })
 
 export const secret = Effect.fn("cli.auth.secret")(function* (message: string) {
-  yield* requireInteractive("API key input requires an interactive terminal")
-  return yield* prompt<string>(() => password({ message, validate: (value) => (!value ? "Required" : undefined) }))
+  yield* requireInteractive("La saisie de clé API requiert un terminal interactif")
+  return yield* prompt<string>(() => password({ message, validate: (value) => (!value ? "Requis" : undefined) }))
 })
 
 const answerField = Effect.fn("cli.auth.form.field")(function* (field: FormField) {
-  yield* requireInteractive("Authentication form input requires an interactive terminal")
+  yield* requireInteractive("La saisie du formulaire d’authentification requiert un terminal interactif")
   const message = field.title ?? field.key
   if (field.description) log.info(field.description)
   if (field.type === "external") {
     log.info(field.url)
     yield* openUrl(field.url)
     const acknowledged = yield* prompt<boolean>(() =>
-      confirm({ message: message || "Continue after completing this step?", initialValue: true }),
+      confirm({ message: message || "Continuer après avoir terminé cette étape ?", initialValue: true }),
     )
-    if (!acknowledged) return yield* Effect.fail(new Error(`${message || "External step"} is required`))
+    if (!acknowledged) return yield* Effect.fail(new Error(`${message || "Étape externe"} est requis`))
     return true
   }
   if (field.type === "boolean") {
     if (field.required) return yield* prompt<boolean>(() => confirm({ message, initialValue: field.default ?? true }))
     const options: Array<Option<boolean | typeof skip>> = [
-      { value: true, label: "Yes" },
-      { value: false, label: "No" },
-      { value: skip, label: "Skip" },
+      { value: true, label: "Oui" },
+      { value: false, label: "Non" },
+      { value: skip, label: "Passer" },
     ]
     const value = yield* prompt<boolean | typeof skip>(() =>
       select<boolean | typeof skip>({
@@ -101,7 +101,7 @@ const answerField = Effect.fn("cli.auth.form.field")(function* (field: FormField
       label: option.label,
       hint: option.description,
     }))
-    if (field.custom) options.push({ value: custom, label: "Type another value" })
+    if (field.custom) options.push({ value: custom, label: "Saisir une autre valeur" })
     const values = yield* prompt<Array<string | typeof custom>>(() =>
       multiselect<string | typeof custom>({
         message,
@@ -112,13 +112,13 @@ const answerField = Effect.fn("cli.auth.form.field")(function* (field: FormField
     )
     const selected = values.filter((value): value is string => value !== custom)
     if (values.includes(custom)) {
-      selected.push(yield* prompt<string>(() => text({ message: "Enter value", validate: required })))
+      selected.push(yield* prompt<string>(() => text({ message: "Saisir une valeur", validate: required })))
     }
     if (field.minItems !== undefined && selected.length < field.minItems) {
-      return yield* Effect.fail(new Error(`Select at least ${field.minItems}`))
+      return yield* Effect.fail(new Error(`Sélectionnez au moins ${field.minItems} élément(s)`))
     }
     if (field.maxItems !== undefined && selected.length > field.maxItems) {
-      return yield* Effect.fail(new Error(`Select at most ${field.maxItems}`))
+      return yield* Effect.fail(new Error(`Sélectionnez au plus ${field.maxItems} élément(s)`))
     }
     return selected
   }
@@ -128,8 +128,8 @@ const answerField = Effect.fn("cli.auth.form.field")(function* (field: FormField
       label: option.label,
       hint: option.description,
     }))
-    if (field.custom) options.push({ value: custom, label: "Type your own answer" })
-    if (!field.required) options.push({ value: skip, label: "Skip" })
+    if (field.custom) options.push({ value: custom, label: "Saisir votre propre réponse" })
+    if (!field.required) options.push({ value: skip, label: "Passer" })
     const value = yield* prompt<string | typeof custom | typeof skip>(() =>
       select<string | typeof custom | typeof skip>({ message, options, initialValue: field.default }),
     )
@@ -160,37 +160,37 @@ function active(field: FormField, answer: FormAnswer) {
 }
 
 function required(value: string | undefined) {
-  return value ? undefined : "Required"
+  return value ? undefined : "Requis"
 }
 
 function validateText(field: Exclude<FormField, { type: "boolean" | "external" | "multiselect" }>, value?: string) {
-  if (!value) return field.required ? "Required" : undefined
+  if (!value) return field.required ? "Requis" : undefined
   if (field.type === "number" || field.type === "integer") {
     const number = Number(value)
-    if (!Number.isFinite(number)) return "Expected a number"
-    if (field.type === "integer" && !Number.isInteger(number)) return "Expected an integer"
-    if (typeof field.minimum === "number" && number < field.minimum) return `Must be at least ${field.minimum}`
-    if (typeof field.maximum === "number" && number > field.maximum) return `Must be at most ${field.maximum}`
+    if (!Number.isFinite(number)) return "Nombre attendu"
+    if (field.type === "integer" && !Number.isInteger(number)) return "Entier attendu"
+    if (typeof field.minimum === "number" && number < field.minimum) return `Doit être d’au moins ${field.minimum}`
+    if (typeof field.maximum === "number" && number > field.maximum) return `Doit être d’au plus ${field.maximum}`
     return undefined
   }
   if (field.minLength !== undefined && value.length < field.minLength)
-    return `Must be at least ${field.minLength} characters`
+    return `Doit contenir au moins ${field.minLength} caractères`
   if (field.maxLength !== undefined && value.length > field.maxLength)
-    return `Must be at most ${field.maxLength} characters`
+    return `Doit contenir au plus ${field.maxLength} caractères`
   if (field.pattern) {
     try {
-      if (!new RegExp(field.pattern).test(value)) return "Invalid format"
+      if (!new RegExp(field.pattern).test(value)) return "Format invalide"
     } catch {
-      return "Invalid format"
+      return "Format invalide"
     }
   }
-  if (field.format === "uri" && !URL.canParse(value)) return "Expected a URL"
-  if (field.format === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return "Expected an email address"
+  if (field.format === "uri" && !URL.canParse(value)) return "URL attendue"
+  if (field.format === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return "Adresse e-mail attendue"
   if (field.format === "date") {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return "Expected a date"
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return "Date attendue"
     const date = new Date(`${value}T00:00:00.000Z`)
-    if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return "Expected a date"
+    if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return "Date attendue"
   }
-  if (field.format === "date-time" && Number.isNaN(Date.parse(value))) return "Expected a date and time"
+  if (field.format === "date-time" && Number.isNaN(Date.parse(value))) return "Date et heure attendues"
   return undefined
 }

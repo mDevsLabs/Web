@@ -40,32 +40,54 @@ export const installContextMenu = Effect.gen(function* () {
   })
 })
 
+let initialXdgStateHome: string | undefined
+
 export const prepareApplicationEnvironment = Effect.gen(function* () {
-  yield* loadSystemCertificates
-  yield* loadProxyEnvironment
+  const userShell = process.platform === "win32" ? null : getUserShell()
+  const [shellEnv] = yield* Effect.all(
+    [userShell ? loadShellEnv(userShell) : Effect.succeed(null), loadSystemCertificates],
+    { concurrency: "unbounded" },
+  )
+  yield* Effect.sync(() => {
+    if (!shellEnv) return
+    const currentToken = process.env.MAI_SESSION_TOKEN
+    // Ne supprime pas XDG_STATE_HOME s'il a été explicitement posé par configureApplication ou isolatedServer.
+    if (
+      !shellEnv.XDG_STATE_HOME &&
+      initialXdgStateHome !== undefined &&
+      process.env.XDG_STATE_HOME === initialXdgStateHome &&
+      !process.env.MAI_CODE_DESKTOP_REUSE_SERVICE_FILE &&
+      !process.env.MAI_CODE_DESKTOP_TEST_ROOT &&
+      process.env.MAI_CODE_TEST_ONBOARDING !== "1"
+    ) {
+      delete process.env.XDG_STATE_HOME
+    }
+    for (const [key, value] of Object.entries(shellEnv)) {
+      if (process.env[key] === undefined) process.env[key] = value
+    }
+    if (shellEnv.PATH) process.env.PATH = shellEnv.PATH
+    // Réapplique le nettoyage après le chargement du shell au cas où des clés tierces y figurent.
+    sanitizeThirdPartyProviderEnv(process.env)
+    if (currentToken) process.env.MAI_SESSION_TOKEN = currentToken
+  })
 })
 
-export const preferApplicationEnvironment = Effect.gen(function* () {
-  const shell = process.platform === "win32" ? null : getUserShell()
-  const shellEnv = shell ? yield* loadShellEnv(shell) : null
-  yield* Effect.sync(() => {
-    const inheritedToken = process.env.MAI_SESSION_TOKEN
-    if (!shellEnv?.XDG_STATE_HOME) delete process.env.XDG_STATE_HOME
-    Object.assign(process.env, {
-      ...shellEnv,
-      MAI_CODE_EXPERIMENTAL_ICON_DISCOVERY: "true",
-      MAI_CODE_EXPERIMENTAL_FILEWATCHER: "true",
-      MAI_CODE_CLIENT: "desktop",
-    })
-    // Garantit qu'aucune clé API fournisseur tierce du shell utilisateur ne fuie dans mAI Code ni ses sous-processus.
-    sanitizeThirdPartyProviderEnv(process.env)
-    const handoff = readSessionTokenFromHandoff({ argv: process.argv.slice(1), env: process.env })
-    if (handoff.valid && handoff.token) {
-      process.env.MAI_SESSION_TOKEN = handoff.token
-    } else if (inheritedToken) {
-      process.env.MAI_SESSION_TOKEN = inheritedToken
-    }
+export const preferApplicationEnvironment = Effect.sync(() => {
+  initialXdgStateHome = process.env.XDG_STATE_HOME
+  const inheritedToken = process.env.MAI_SESSION_TOKEN
+  Object.assign(process.env, {
+    MAI_CODE_EXPERIMENTAL_ICON_DISCOVERY: "true",
+    MAI_CODE_EXPERIMENTAL_FILEWATCHER: "true",
+    MAI_CODE_CLIENT: "desktop",
   })
+  // Garantit qu'aucune clé API fournisseur tierce du shell utilisateur ne fuie dans mAI Code ni ses sous-processus.
+  sanitizeThirdPartyProviderEnv(process.env)
+  const handoff = readSessionTokenFromHandoff({ argv: process.argv.slice(1), env: process.env })
+  if (handoff.valid && handoff.token) {
+    process.env.MAI_SESSION_TOKEN = handoff.token
+  } else if (inheritedToken) {
+    process.env.MAI_SESSION_TOKEN = inheritedToken
+  }
 })
 
 export const prepareDesktop = Effect.gen(function* () {

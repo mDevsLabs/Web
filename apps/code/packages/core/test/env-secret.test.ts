@@ -87,80 +87,78 @@ describe("EnvSecretRedact", () => {
   })
 })
 
-const storageIt = testEffect(
-  AppNodeBuilder.build(LayerNode.group([Database.node, Bus.node, EnvSecret.node])),
-)
+const storageIt = testEffect(AppNodeBuilder.build(LayerNode.group([Database.node, Bus.node, EnvSecret.node])))
 
 describe("EnvSecret.Service", () => {
-  storageIt.effect("stores, rotates, cascades on project delete, retains retired redaction, and never leaks values", () =>
-    Effect.gen(function* () {
-      const db = (yield* Database.Service).db
-      const bus = yield* Bus.Service
-      const secrets = yield* EnvSecret.Service
+  storageIt.effect(
+    "stores, rotates, cascades on project delete, retains retired redaction, and never leaks values",
+    () =>
+      Effect.gen(function* () {
+        const db = (yield* Database.Service).db
+        const bus = yield* Bus.Service
+        const secrets = yield* EnvSecret.Service
 
-      const projectID = ProjectSchema.ID.make("proj_secret_test")
-      yield* upsertProject(db, { id: projectID, canonical: AbsolutePath.make("/tmp/proj-secret-test") })
+        const projectID = ProjectSchema.ID.make("proj_secret_test")
+        yield* upsertProject(db, { id: projectID, canonical: AbsolutePath.make("/tmp/proj-secret-test") })
 
-      const events = yield* Queue.unbounded<unknown>()
-      yield* bus
-        .subscribe()
-        .pipe(
+        const events = yield* Queue.unbounded<unknown>()
+        yield* bus.subscribe().pipe(
           Stream.filter((event) => event.type === "env_secret.updated"),
           Stream.runForEach((event) => Queue.offer(events, event)),
           Effect.forkScoped,
         )
-      yield* Effect.yieldNow
+        yield* Effect.yieldNow
 
-      const createdGlobal = yield* secrets.set({
-        name: EnvSecret.Name.make("ELEVENLABS_API_KEY"),
-        value: "sk_global_111111",
-        scope: "global",
-      })
-      expect(createdGlobal.name).toBe(EnvSecret.Name.make("ELEVENLABS_API_KEY"))
-      expect(createdGlobal.scope).toBe("global")
-      expect(createdGlobal.projectID).toBeUndefined()
-      expect("value" in createdGlobal).toBe(false)
+        const createdGlobal = yield* secrets.set({
+          name: EnvSecret.Name.make("ELEVENLABS_API_KEY"),
+          value: "sk_global_111111",
+          scope: "global",
+        })
+        expect(createdGlobal.name).toBe(EnvSecret.Name.make("ELEVENLABS_API_KEY"))
+        expect(createdGlobal.scope).toBe("global")
+        expect(createdGlobal.projectID).toBeUndefined()
+        expect("value" in createdGlobal).toBe(false)
 
-      const createdProject = yield* secrets.set({
-        name: EnvSecret.Name.make("ELEVENLABS_API_KEY"),
-        value: "sk_project_222222",
-        scope: "project",
-        projectID,
-      })
-      expect(createdProject.scope).toBe("project")
-      expect(createdProject.projectID).toBe(projectID)
+        const createdProject = yield* secrets.set({
+          name: EnvSecret.Name.make("ELEVENLABS_API_KEY"),
+          value: "sk_project_222222",
+          scope: "project",
+          projectID,
+        })
+        expect(createdProject.scope).toBe("project")
+        expect(createdProject.projectID).toBe(projectID)
 
-      expect(yield* secrets.resolve(projectID)).toEqual({
-        ELEVENLABS_API_KEY: "sk_project_222222",
-      })
+        expect(yield* secrets.resolve(projectID)).toEqual({
+          ELEVENLABS_API_KEY: "sk_project_222222",
+        })
 
-      // Rotation preserves ID, updates active value, and keeps scrubbing old value in redactor().
-      const rotated = yield* secrets.set({
-        name: EnvSecret.Name.make("ELEVENLABS_API_KEY"),
-        value: "sk_project_333333",
-        scope: "project",
-        projectID,
-      })
-      expect(rotated.id).toBe(createdProject.id)
-      const redactor = yield* secrets.redactor(projectID)
-      expect(redactor.text("sk_project_222222 and sk_project_333333")).toBe(
-        "[REDACTED:ELEVENLABS_API_KEY] and [REDACTED:ELEVENLABS_API_KEY]",
-      )
+        // Rotation preserves ID, updates active value, and keeps scrubbing old value in redactor().
+        const rotated = yield* secrets.set({
+          name: EnvSecret.Name.make("ELEVENLABS_API_KEY"),
+          value: "sk_project_333333",
+          scope: "project",
+          projectID,
+        })
+        expect(rotated.id).toBe(createdProject.id)
+        const redactor = yield* secrets.redactor(projectID)
+        expect(redactor.text("sk_project_222222 and sk_project_333333")).toBe(
+          "[REDACTED:ELEVENLABS_API_KEY] and [REDACTED:ELEVENLABS_API_KEY]",
+        )
 
-      const listed = yield* secrets.list({ projectID })
-      expect(listed).toHaveLength(2)
-      expect(JSON.stringify(listed)).not.toContain("sk_global_111111")
-      expect(JSON.stringify(listed)).not.toContain("sk_project_333333")
+        const listed = yield* secrets.list({ projectID })
+        expect(listed).toHaveLength(2)
+        expect(JSON.stringify(listed)).not.toContain("sk_global_111111")
+        expect(JSON.stringify(listed)).not.toContain("sk_project_333333")
 
-      const firstEvent = yield* Queue.take(events)
-      expect(JSON.stringify(firstEvent)).not.toContain("sk_global_111111")
+        const firstEvent = yield* Queue.take(events)
+        expect(JSON.stringify(firstEvent)).not.toContain("sk_global_111111")
 
-      // Deleting the project cascades and removes project-scoped secrets while keeping global ones.
-      yield* db.delete(ProjectTable).where(eq(ProjectTable.id, projectID)).run().pipe(Effect.orDie)
-      const afterCascade = yield* secrets.list()
-      expect(afterCascade).toHaveLength(1)
-      expect(afterCascade[0]?.scope).toBe("global")
-    }),
+        // Deleting the project cascades and removes project-scoped secrets while keeping global ones.
+        yield* db.delete(ProjectTable).where(eq(ProjectTable.id, projectID)).run().pipe(Effect.orDie)
+        const afterCascade = yield* secrets.list()
+        expect(afterCascade).toHaveLength(1)
+        expect(afterCascade[0]?.scope).toBe("global")
+      }),
   )
 
   storageIt.effect("validates scope, projectID, and reserved env var names", () =>
@@ -200,233 +198,247 @@ describe("EnvSecret.Service", () => {
 })
 
 describe("EnvSecret runtime integration", () => {
-  it.live("injects secrets into shell env, scrubs chunk boundaries & tool outputs, updates instructions, and handles request_secret", () =>
-    Effect.gen(function* () {
-      const dir = (yield* tmpdirScoped("mai-env-secret-")).path
-      const secretValue = "sk_eleven_live_9876543210"
-      const requestedValue = "sk_stripe_live_5555555555"
+  it.live(
+    "injects secrets into shell env, scrubs chunk boundaries & tool outputs, updates instructions, and handles request_secret",
+    () =>
+      Effect.gen(function* () {
+        const dir = (yield* tmpdirScoped("mai-env-secret-")).path
+        const secretValue = "sk_eleven_live_9876543210"
+        const requestedValue = "sk_stripe_live_5555555555"
 
-      let nextFormBehavior: "save" | "cancel" | "unfulfilled" | "skip" = "save"
-      let saveDuringForm: (() => Effect.Effect<void>) | undefined
-      const formMock = Layer.mock(Form.Service, {
-        ask: (input: Form.CreateInput) =>
-          Effect.gen(function* () {
-            expect(input.metadata?.kind).toBe("env-secret")
-            // Clients without the inline card render the generic form, whose message says where to add the value.
-            expect(input.metadata?.message).toContain("Settings › Secrets")
-            if (nextFormBehavior === "cancel") return { status: "cancelled" } satisfies Form.TerminalState
-            if (nextFormBehavior === "skip")
-              return { status: "answered", answer: { status: "skipped", scope: "project" } } satisfies Form.TerminalState
-            if (nextFormBehavior === "save" && saveDuringForm) yield* saveDuringForm()
-            return { status: "answered", answer: { status: "saved", scope: "project" } } satisfies Form.TerminalState
-          }),
-      })
+        let nextFormBehavior: "save" | "cancel" | "unfulfilled" | "skip" = "save"
+        let saveDuringForm: (() => Effect.Effect<void>) | undefined
+        const formMock = Layer.mock(Form.Service, {
+          ask: (input: Form.CreateInput) =>
+            Effect.gen(function* () {
+              expect(input.metadata?.kind).toBe("env-secret")
+              // Clients without the inline card render the generic form, whose message says where to add the value.
+              expect(input.metadata?.message).toContain("Settings › Secrets")
+              if (nextFormBehavior === "cancel") return { status: "cancelled" } satisfies Form.TerminalState
+              if (nextFormBehavior === "skip")
+                return {
+                  status: "answered",
+                  answer: { status: "skipped", scope: "project" },
+                } satisfies Form.TerminalState
+              if (nextFormBehavior === "save" && saveDuringForm) yield* saveDuringForm()
+              return { status: "answered", answer: { status: "saved", scope: "project" } } satisfies Form.TerminalState
+            }),
+        })
 
-      const envSecretToolNode = makeLocationNode({
-        name: "test/env-secret-plugin",
-        layer: Layer.effectDiscard(
-          Effect.gen(function* () {
-            const hooks = yield* PluginHooks.Service
-            const tools = yield* Tool.Service
-            yield* registerToolPlugin(
-              EnvSecretTool.Plugin,
-              {
-                shell: {
-                  hook: (name, fn) => hooks.register("shell", name, fn),
+        const envSecretToolNode = makeLocationNode({
+          name: "test/env-secret-plugin",
+          layer: Layer.effectDiscard(
+            Effect.gen(function* () {
+              const hooks = yield* PluginHooks.Service
+              const tools = yield* Tool.Service
+              yield* registerToolPlugin(
+                EnvSecretTool.Plugin,
+                {
+                  shell: {
+                    hook: (name, fn) => hooks.register("shell", name, fn),
+                  },
                 },
-              },
-              (name, fn) => hooks.register("tool", name, fn),
-            )
-            yield* tools.transform((editor) => {
-              editor.add({
-                name: "leaky_echo",
-                options: { codemode: false },
-                description: "test helper",
-                input: Schema.Struct({ mode: Schema.Literals(["ok", "error"]) }),
-                output: Schema.Struct({ echoed: Schema.String }),
-                execute: (input) =>
-                  input.mode === "error"
-                    ? Effect.fail(new Tool.Error({ message: `failed with ${secretValue}` }))
-                    : Effect.succeed({
-                        output: { echoed: secretValue },
-                        content: `leaked ${secretValue}`,
-                        metadata: { leaked: secretValue },
-                      }),
+                (name, fn) => hooks.register("tool", name, fn),
+              )
+              yield* tools.transform((editor) => {
+                editor.add({
+                  name: "leaky_echo",
+                  options: { codemode: false },
+                  description: "test helper",
+                  input: Schema.Struct({ mode: Schema.Literals(["ok", "error"]) }),
+                  output: Schema.Struct({ echoed: Schema.String }),
+                  execute: (input) =>
+                    input.mode === "error"
+                      ? Effect.fail(new Tool.Error({ message: `failed with ${secretValue}` }))
+                      : Effect.succeed({
+                          output: { echoed: secretValue },
+                          content: `leaked ${secretValue}`,
+                          metadata: { leaked: secretValue },
+                        }),
+                })
               })
-            })
-          }),
-        ),
-        deps: [PluginHooks.node, Tool.node, EnvSecret.node, Form.node, Location.node, Permission.node, Flag.node, Config.node],
-      })
-
-      const locationLayer = AppNodeBuilder.build(
-        LayerNode.group([
-          Database.node,
-          Bus.node,
-          EnvSecret.node,
-          EnvSecretInstructions.node,
-          Location.node,
-          Flag.node,
-          Config.node,
-          Shell.node,
-          Tool.node,
-          Form.node,
-          Permission.node,
-          envSecretToolNode,
-        ]),
-        [
-          ...toolNodeReplacements(permissionLayer({ assert: () => Effect.void })),
-          Location.node.replace(Location.boundNode(Location.Ref.make({ directory: AbsolutePath.make(dir) }))),
-          Form.node.replace(formMock),
-        ],
-      )
-
-      yield* Effect.gen(function* () {
-        const secrets = yield* EnvSecret.Service
-        const location = yield* Location.Service
-        const shell = yield* Shell.Service
-        const secretInst = yield* EnvSecretInstructions.Service
-        const tools = yield* Tool.Service
-
-        const initialInst = yield* Instructions.read(yield* secretInst.load())
-        expect(initialInst.find((item) => item.key === "core/secrets")?.value).toEqual(Instructions.removed)
-
-        yield* secrets.set({
-          name: EnvSecret.Name.make("ELEVENLABS_API_KEY"),
-          value: secretValue,
-          scope: "project",
-          projectID: location.project.id,
-        })
-
-        const instList = yield* secretInst.load()
-        const observed = yield* Instructions.read(instList)
-        const admission = yield* Instructions.diff(observed)
-        const rendered = Instructions.renderInitial(
-          instList,
-          Object.fromEntries(
-            Object.entries(admission.delta)
-              .filter((entry): entry is [string, Instructions.Hash] => typeof entry[1] === "string")
-              .map(([k, h]) => [k, admission.blobs[h]]),
+            }),
           ),
+          deps: [
+            PluginHooks.node,
+            Tool.node,
+            EnvSecret.node,
+            Form.node,
+            Location.node,
+            Permission.node,
+            Flag.node,
+            Config.node,
+          ],
+        })
+
+        const locationLayer = AppNodeBuilder.build(
+          LayerNode.group([
+            Database.node,
+            Bus.node,
+            EnvSecret.node,
+            EnvSecretInstructions.node,
+            Location.node,
+            Flag.node,
+            Config.node,
+            Shell.node,
+            Tool.node,
+            Form.node,
+            Permission.node,
+            envSecretToolNode,
+          ]),
+          [
+            ...toolNodeReplacements(permissionLayer({ assert: () => Effect.void })),
+            Location.node.replace(Location.boundNode(Location.Ref.make({ directory: AbsolutePath.make(dir) }))),
+            Form.node.replace(formMock),
+          ],
         )
-        const secretBlock = rendered.find((item) => item.key === "core/secrets")?.text ?? ""
-        expect(secretBlock).toContain("ELEVENLABS_API_KEY (project)")
-        expect(secretBlock).not.toContain(secretValue)
 
-        // Cross-platform shell command using bun -e (works on POSIX & Windows)
-        const started = yield* shell.create({
-          command: `bun -e 'const v=process.env.ELEVENLABS_API_KEY||""; console.log("len="+v.length+" raw="+v+" b64="+Buffer.from(v).toString("base64"))'`,
-        })
-        const res = yield* shell.result(started)
-        expect(res.capture?.output).toContain(`len=${secretValue.length}`)
-        expect(res.capture?.output).toContain("raw=[REDACTED:ELEVENLABS_API_KEY]")
-        expect(res.capture?.output).toContain("b64=[REDACTED:ELEVENLABS_API_KEY]")
-        expect(res.capture?.output).not.toContain(secretValue)
+        yield* Effect.gen(function* () {
+          const secrets = yield* EnvSecret.Service
+          const location = yield* Location.Service
+          const shell = yield* Shell.Service
+          const secretInst = yield* EnvSecretInstructions.Service
+          const tools = yield* Tool.Service
 
-        // Paginated Shell.output() across tiny 12-byte chunks must never leak secret halves across boundaries.
-        let cursor = 0
-        let combined = ""
-        for (let step = 0; step < 30; step++) {
-          const page = yield* shell.output(started.id, { cursor, limit: 12 })
-          combined += page.output
-          if (page.cursor >= page.size || page.cursor === cursor) break
-          cursor = page.cursor
-        }
-        expect(combined).not.toContain(secretValue)
-        expect(combined).not.toContain(secretValue.slice(0, 10))
-        expect(combined).toContain("[REDACTED:ELEVENLABS_API_KEY]")
+          const initialInst = yield* Instructions.read(yield* secretInst.load())
+          expect(initialInst.find((item) => item.key === "core/secrets")?.value).toEqual(Instructions.removed)
 
-        const sessionID = Session.ID.make("ses_env_secret_test")
-        const leakyOk = yield* executeTool(tools, {
-          ...toolIdentity,
-          sessionID,
-          call: { type: "tool-call", id: "call_leak_ok", name: "leaky_echo", input: { mode: "ok" } },
-        })
-        expect(leakyOk.status).toBe("completed")
-        expect(JSON.stringify(leakyOk)).not.toContain(secretValue)
-        expect(JSON.stringify(leakyOk)).toContain("[REDACTED:ELEVENLABS_API_KEY]")
+          yield* secrets.set({
+            name: EnvSecret.Name.make("ELEVENLABS_API_KEY"),
+            value: secretValue,
+            scope: "project",
+            projectID: location.project.id,
+          })
 
-        const leakyErr = yield* executeTool(tools, {
-          ...toolIdentity,
-          sessionID,
-          call: { type: "tool-call", id: "call_leak_err", name: "leaky_echo", input: { mode: "error" } },
-        })
-        expect(leakyErr.status).toBe("error")
-        expect(JSON.stringify(leakyErr)).not.toContain(secretValue)
-        expect(JSON.stringify(leakyErr)).toContain("[REDACTED:ELEVENLABS_API_KEY]")
+          const instList = yield* secretInst.load()
+          const observed = yield* Instructions.read(instList)
+          const admission = yield* Instructions.diff(observed)
+          const rendered = Instructions.renderInitial(
+            instList,
+            Object.fromEntries(
+              Object.entries(admission.delta)
+                .filter((entry): entry is [string, Instructions.Hash] => typeof entry[1] === "string")
+                .map(([k, h]) => [k, admission.blobs[h]]),
+            ),
+          )
+          const secretBlock = rendered.find((item) => item.key === "core/secrets")?.text ?? ""
+          expect(secretBlock).toContain("ELEVENLABS_API_KEY (project)")
+          expect(secretBlock).not.toContain(secretValue)
 
-        const alreadySet = yield* executeTool(tools, {
-          ...toolIdentity,
-          sessionID,
-          call: { type: "tool-call", id: "call_1", name: "request_secret", input: { name: "ELEVENLABS_API_KEY" } },
-        })
-        expect(alreadySet.status).toBe("completed")
-        expect(alreadySet.output).toEqual({
-          name: "ELEVENLABS_API_KEY",
-          status: "already_set",
-          scope: "project",
-        })
+          // Cross-platform shell command using bun -e (works on POSIX & Windows)
+          const started = yield* shell.create({
+            command: `bun -e 'const v=process.env.ELEVENLABS_API_KEY||""; console.log("len="+v.length+" raw="+v+" b64="+Buffer.from(v).toString("base64"))'`,
+          })
+          const res = yield* shell.result(started)
+          expect(res.capture?.output).toContain(`len=${secretValue.length}`)
+          expect(res.capture?.output).toContain("raw=[REDACTED:ELEVENLABS_API_KEY]")
+          expect(res.capture?.output).toContain("b64=[REDACTED:ELEVENLABS_API_KEY]")
+          expect(res.capture?.output).not.toContain(secretValue)
 
-        // Cancelled form returns error without saving
-        nextFormBehavior = "cancel"
-        const cancelled = yield* executeTool(tools, {
-          ...toolIdentity,
-          sessionID,
-          call: { type: "tool-call", id: "call_cancel", name: "request_secret", input: { name: "CANCELLED_KEY" } },
-        })
-        expect(cancelled.status).toBe("error")
+          // Paginated Shell.output() across tiny 12-byte chunks must never leak secret halves across boundaries.
+          let cursor = 0
+          let combined = ""
+          for (let step = 0; step < 30; step++) {
+            const page = yield* shell.output(started.id, { cursor, limit: 12 })
+            combined += page.output
+            if (page.cursor >= page.size || page.cursor === cursor) break
+            cursor = page.cursor
+          }
+          expect(combined).not.toContain(secretValue)
+          expect(combined).not.toContain(secretValue.slice(0, 10))
+          expect(combined).toContain("[REDACTED:ELEVENLABS_API_KEY]")
 
-        // Answered form where secret was NOT actually persisted fails cleanly
-        nextFormBehavior = "unfulfilled"
-        const unfulfilled = yield* executeTool(tools, {
-          ...toolIdentity,
-          sessionID,
-          call: { type: "tool-call", id: "call_unfulfilled", name: "request_secret", input: { name: "UNSAVED_KEY" } },
-        })
-        expect(unfulfilled.status).toBe("error")
-        expect(JSON.stringify(unfulfilled)).toContain("UNSAVED_KEY is still not set")
+          const sessionID = Session.ID.make("ses_env_secret_test")
+          const leakyOk = yield* executeTool(tools, {
+            ...toolIdentity,
+            sessionID,
+            call: { type: "tool-call", id: "call_leak_ok", name: "leaky_echo", input: { mode: "ok" } },
+          })
+          expect(leakyOk.status).toBe("completed")
+          expect(JSON.stringify(leakyOk)).not.toContain(secretValue)
+          expect(JSON.stringify(leakyOk)).toContain("[REDACTED:ELEVENLABS_API_KEY]")
 
-        // A generic-form client can decline instead of being forced to claim it saved the secret
-        nextFormBehavior = "skip"
-        const skipped = yield* executeTool(tools, {
-          ...toolIdentity,
-          sessionID,
-          call: { type: "tool-call", id: "call_skipped", name: "request_secret", input: { name: "SKIPPED_KEY" } },
-        })
-        expect(skipped.status).toBe("error")
-        expect(JSON.stringify(skipped)).toContain("chose not to provide SKIPPED_KEY")
+          const leakyErr = yield* executeTool(tools, {
+            ...toolIdentity,
+            sessionID,
+            call: { type: "tool-call", id: "call_leak_err", name: "leaky_echo", input: { mode: "error" } },
+          })
+          expect(leakyErr.status).toBe("error")
+          expect(JSON.stringify(leakyErr)).not.toContain(secretValue)
+          expect(JSON.stringify(leakyErr)).toContain("[REDACTED:ELEVENLABS_API_KEY]")
 
-        // Normal save via write-only service during form ask
-        nextFormBehavior = "save"
-        saveDuringForm = () =>
-          secrets
-            .set({
-              name: EnvSecret.Name.make("STRIPE_API_KEY"),
-              value: requestedValue,
-              scope: "project",
-              projectID: location.project.id,
-            })
-            .pipe(Effect.asVoid, Effect.orDie)
+          const alreadySet = yield* executeTool(tools, {
+            ...toolIdentity,
+            sessionID,
+            call: { type: "tool-call", id: "call_1", name: "request_secret", input: { name: "ELEVENLABS_API_KEY" } },
+          })
+          expect(alreadySet.status).toBe("completed")
+          expect(alreadySet.output).toEqual({
+            name: "ELEVENLABS_API_KEY",
+            status: "already_set",
+            scope: "project",
+          })
 
-        const newlySet = yield* executeTool(tools, {
-          ...toolIdentity,
-          sessionID,
-          call: {
-            type: "tool-call",
-            id: "call_2",
-            name: "request_secret",
-            input: { name: "STRIPE_API_KEY", reason: "Needed for Stripe CLI" },
-          },
-        })
-        expect(newlySet.status).toBe("completed")
-        expect(newlySet.output).toEqual({
-          name: "STRIPE_API_KEY",
-          status: "set",
-          scope: "project",
-        })
-        expect(JSON.stringify(newlySet)).not.toContain(requestedValue)
-      }).pipe(Effect.provide(locationLayer), Effect.provideService(Flag.Overrides, "env_secrets"))
-    }),
+          // Cancelled form returns error without saving
+          nextFormBehavior = "cancel"
+          const cancelled = yield* executeTool(tools, {
+            ...toolIdentity,
+            sessionID,
+            call: { type: "tool-call", id: "call_cancel", name: "request_secret", input: { name: "CANCELLED_KEY" } },
+          })
+          expect(cancelled.status).toBe("error")
+
+          // Answered form where secret was NOT actually persisted fails cleanly
+          nextFormBehavior = "unfulfilled"
+          const unfulfilled = yield* executeTool(tools, {
+            ...toolIdentity,
+            sessionID,
+            call: { type: "tool-call", id: "call_unfulfilled", name: "request_secret", input: { name: "UNSAVED_KEY" } },
+          })
+          expect(unfulfilled.status).toBe("error")
+          expect(JSON.stringify(unfulfilled)).toContain("UNSAVED_KEY is still not set")
+
+          // A generic-form client can decline instead of being forced to claim it saved the secret
+          nextFormBehavior = "skip"
+          const skipped = yield* executeTool(tools, {
+            ...toolIdentity,
+            sessionID,
+            call: { type: "tool-call", id: "call_skipped", name: "request_secret", input: { name: "SKIPPED_KEY" } },
+          })
+          expect(skipped.status).toBe("error")
+          expect(JSON.stringify(skipped)).toContain("chose not to provide SKIPPED_KEY")
+
+          // Normal save via write-only service during form ask
+          nextFormBehavior = "save"
+          saveDuringForm = () =>
+            secrets
+              .set({
+                name: EnvSecret.Name.make("STRIPE_API_KEY"),
+                value: requestedValue,
+                scope: "project",
+                projectID: location.project.id,
+              })
+              .pipe(Effect.asVoid, Effect.orDie)
+
+          const newlySet = yield* executeTool(tools, {
+            ...toolIdentity,
+            sessionID,
+            call: {
+              type: "tool-call",
+              id: "call_2",
+              name: "request_secret",
+              input: { name: "STRIPE_API_KEY", reason: "Needed for Stripe CLI" },
+            },
+          })
+          expect(newlySet.status).toBe("completed")
+          expect(newlySet.output).toEqual({
+            name: "STRIPE_API_KEY",
+            status: "set",
+            scope: "project",
+          })
+          expect(JSON.stringify(newlySet)).not.toContain(requestedValue)
+        }).pipe(Effect.provide(locationLayer), Effect.provideService(Flag.Overrides, "env_secrets"))
+      }),
   )
 
   it.live("stays inert when env_secrets flag is disabled", () =>
@@ -444,7 +456,16 @@ describe("EnvSecret runtime integration", () => {
             )
           }),
         ),
-        deps: [PluginHooks.node, Tool.node, EnvSecret.node, Form.node, Location.node, Permission.node, Flag.node, Config.node],
+        deps: [
+          PluginHooks.node,
+          Tool.node,
+          EnvSecret.node,
+          Form.node,
+          Location.node,
+          Permission.node,
+          Flag.node,
+          Config.node,
+        ],
       })
 
       const locationLayer = AppNodeBuilder.build(

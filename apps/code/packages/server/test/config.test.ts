@@ -127,7 +127,10 @@ it.live("sets and clears the global mcp_apps flag without replacing unrelated JS
 
     expect((yield* patch(true)).status).toBe(204)
     expect(yield* Effect.promise(() => fs.readFile(config, "utf8"))).toContain("// keep this comment")
-    expect((yield* readConfigDoc(server, config))?.info.experimental).toMatchObject({ subagent_depth: 2, mcp_apps: true })
+    expect((yield* readConfigDoc(server, config))?.info.experimental).toMatchObject({
+      subagent_depth: 2,
+      mcp_apps: true,
+    })
 
     expect((yield* patch(false)).status).toBe(204)
     expect((yield* readConfigDoc(server, config))?.info.experimental?.mcp_apps).toBe(false)

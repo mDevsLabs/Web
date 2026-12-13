@@ -24,8 +24,6 @@ import {
 } from "@/new-session/project/selector"
 import type { useNewSessionLocationDialog } from "@/new-session/location/dialog"
 import { useLanguage } from "@/runtime/i18n/language"
-import { useWorkspaceLocation } from "@/workspaces/location"
-import { createProviderTip, ProviderTip } from "@/providers/connect/tip"
 import { NEW_SESSION_CONTENT_WIDTH } from "@/new-session/layout"
 import { Persist, persisted } from "@/runtime/persistence/storage"
 import { Persistence } from "@/runtime/persistence/schema"
@@ -67,6 +65,8 @@ export function NewSessionView(props: {
   )
 
   const settings = useSettings()
+  const language = useLanguage()
+  const isChat = createMemo(() => props.composer.view.agent?.current() === "chat")
 
   const [wordmark, setWordmark] = createSignal(createWordmarkState(false))
   const [logo, setLogo] = createSignal<HTMLDivElement>()
@@ -118,20 +118,33 @@ export function NewSessionView(props: {
                 <div class="relative z-10">
                   <Composer model={props.composer} />
                 </div>
-                <Show when={props.project.selected()}>
-                  {(project) => (
-                    <NewSessionLocation
-                      project={project()}
-                      workspace={props.workspace}
-                      onDone={props.composer.restoreFocus}
-                      onboarding={onboardingReady() && !onboarding.used && props.workspace.bar.visible()}
-                      onProjects={() => location()}
-                      onWorktree={project().id && project().vcs === "git" ? () => location(project()) : undefined}
-                    />
-                  )}
+                <Show
+                  when={!isChat()}
+                  fallback={
+                    <div
+                      data-slot="new-session-chat-notice"
+                      class="flex items-center gap-2 px-1 py-1 text-12-regular text-v2-text-fg-muted"
+                    >
+                      <Icon name="comment" class="size-3.5 shrink-0 text-v2-text-fg-muted" />
+                      <span>{language.t("chat.mode.newSessionNotice")}</span>
+                    </div>
+                  }
+                >
+                  <Show when={props.project.selected()}>
+                    {(project) => (
+                      <NewSessionLocation
+                        project={project()}
+                        workspace={props.workspace}
+                        onDone={props.composer.restoreFocus}
+                        onboarding={onboardingReady() && !onboarding.used && props.workspace.bar.visible()}
+                        onProjects={() => location()}
+                        onWorktree={project().id && project().vcs === "git" ? () => location(project()) : undefined}
+                      />
+                    )}
+                  </Show>
                 </Show>
               </div>
-              <Show when={props.project.empty()}>
+              <Show when={!isChat() && props.project.empty()}>
                 <PromptProjectAddButton controller={props.project} />
               </Show>
             </div>
@@ -159,17 +172,9 @@ export function NewSessionView(props: {
             />
           )}
         </Show>
-        <NewSessionTips selection={props.composer.model.selection} onDone={props.composer.restoreFocus} />
       </div>
     </div>
   )
-}
-
-function NewSessionTips(props: { selection: ComposerModel["model"]["selection"]; onDone: () => void }) {
-  const sdk = useWorkspaceLocation()
-  const tip = createProviderTip(() => sdk().directory)
-
-  return <ProviderTip tip={tip} selection={props.selection} onDone={props.onDone} />
 }
 
 // Keeps as many leading segments as fit, then "…/", then the last two segments. The cut always lands on a slash.

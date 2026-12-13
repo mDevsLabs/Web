@@ -2,7 +2,22 @@ import type { Browser } from "@mdevs/mai-plugin-browser/rpc"
 
 /** A paused page cannot paint the frame that its dialog or a recovery navigation would unblock. */
 export function needsWakeFrame(method: Browser.Method, loaded: boolean, dialog: boolean) {
-  const painting: Browser.Method[] = ["snapshot", "find", "wait", "evaluate", "click", "check", "fill", "fill_form", "select", "press", "hover", "drag", "scroll", "screenshot"]
+  const painting: Browser.Method[] = [
+    "snapshot",
+    "find",
+    "wait",
+    "evaluate",
+    "click",
+    "check",
+    "fill",
+    "fill_form",
+    "select",
+    "press",
+    "hover",
+    "drag",
+    "scroll",
+    "screenshot",
+  ]
 
   return loaded && !dialog && painting.includes(method)
 }

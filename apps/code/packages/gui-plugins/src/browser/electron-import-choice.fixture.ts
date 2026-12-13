@@ -16,7 +16,11 @@ void electron.app.whenReady().then(async () => {
   const methods = BrowserProfile.spec.methods
 
   // Each answer as the Ipc's schema encodes it for the window, which fails on one the contract does not allow.
-  const bring = (what: { readonly cookies?: boolean; readonly history?: boolean; readonly sites?: readonly string[] }) =>
+  const bring = (what: {
+    readonly cookies?: boolean
+    readonly history?: boolean
+    readonly sites?: readonly string[]
+  }) =>
     outcome(async () =>
       Schema.encodeSync(methods.importBrowser.output)(
         await profile.importBrowser({ source: "firefox", profile: "Profiles/work.default", ...what }, caller),
@@ -43,13 +47,24 @@ void electron.app.whenReady().then(async () => {
   await reset()
   const both = { result: await bring({ history: true }), cookies: await cookies(), pages: await pages() }
   await reset()
-  const site = { result: await bring({ history: true, sites: ["bank.test"] }), cookies: await cookies(), pages: await pages() }
+  const site = {
+    result: await bring({ history: true, sites: ["bank.test"] }),
+    cookies: await cookies(),
+    pages: await pages(),
+  }
   await reset()
   // From here the other browser's cookie database is no database: any read of it fails.
   await writeFile(process.env.BROWSER_FIXTURE_COOKIES ?? "", Buffer.alloc(8192, "not a database. "))
-  const historyOnly = { result: await bring({ cookies: false, history: true }), cookies: await cookies(), pages: await pages() }
+  const historyOnly = {
+    result: await bring({ cookies: false, history: true }),
+    cookies: await cookies(),
+    pages: await pages(),
+  }
   await reset()
-  const historySite = { result: await bring({ cookies: false, history: true, sites: ["bank.test"] }), pages: await pages() }
+  const historySite = {
+    result: await bring({ cookies: false, history: true, sites: ["bank.test"] }),
+    pages: await pages(),
+  }
   const read = await bring({ history: false })
 
   process.stdout.write(`${JSON.stringify({ signins, both, site, historyOnly, historySite, read })}\n`)

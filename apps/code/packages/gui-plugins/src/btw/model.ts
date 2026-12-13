@@ -143,16 +143,16 @@ export function createBtw(ctx: SetupContext<typeof Btw>) {
     const info = session.id ? session.server.data.session.get(session.id) : undefined
     const messages = session.id ? session.server.data.session.message.list(session.id) : []
 
-    const lastAgent = messages.findLast(
-      (item) => item.type === "assistant" || item.type === "agent-switched",
-    )
+    const lastAgent = messages.findLast((item) => item.type === "assistant" || item.type === "agent-switched")
 
-    const lastModel = messages.findLast(
-      (item) => item.type === "assistant" || item.type === "model-switched",
-    )
+    const lastModel = messages.findLast((item) => item.type === "assistant" || item.type === "model-switched")
 
-    const agent = info?.agent ?? (lastAgent?.type === "assistant" || lastAgent?.type === "agent-switched" ? lastAgent.agent : undefined)
-    const model = info?.model ?? (lastModel?.type === "assistant" || lastModel?.type === "model-switched" ? lastModel.model : undefined)
+    const agent =
+      info?.agent ??
+      (lastAgent?.type === "assistant" || lastAgent?.type === "agent-switched" ? lastAgent.agent : undefined)
+    const model =
+      info?.model ??
+      (lastModel?.type === "assistant" || lastModel?.type === "model-switched" ? lastModel.model : undefined)
 
     return {
       agent,

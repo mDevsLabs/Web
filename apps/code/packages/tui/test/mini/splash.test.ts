@@ -176,9 +176,8 @@ test.each(
     input.width,
   )
   const command = `mai mini -s ${sessionID}`
-  const wide = (input.mono ? 5 : 13) + "Continue ".length + command.length <= input.width
-  const commandRows =
-    wide ? [result.rows[2].slice(result.rows[2].indexOf("mai"))] : result.rows.slice(1)
+  const wide = (input.mono ? 5 : 13) + "Continuer ".length + command.length <= input.width
+  const commandRows = wide ? [result.rows[2].slice(result.rows[2].indexOf("mai"))] : result.rows.slice(1)
   const reconstructed = commandRows
     .map((row, index) => (index < commandRows.length - 1 ? row.padEnd(input.width) : row))
     .join("")
@@ -186,9 +185,9 @@ test.each(
   if (wide) {
     expect(result.rows[1].startsWith(input.mono ? "[M]" : " ▄██▄ ▄██▄")).toBe(true)
     expect(result.rows[1].includes("Session  Review mini layout")).toBe(input.showSession)
-    expect(result.rows[2]).toContain("Continue " + command)
+    expect(result.rows[2]).toContain("Continuer " + command)
   } else {
-    expect(result.rows.join("\n")).not.toMatch(/Session|Continue|Review mini layout|█|\[M\]/)
+    expect(result.rows.join("\n")).not.toMatch(/Session|Continuer|Review mini layout|█|\[M\]/)
     expect(result.rows).toHaveLength(1 + Math.ceil(command.length / input.width))
   }
   if (input.mono) expect(result.rows.join("")).not.toMatch(/[^\x20-\x7e]/)

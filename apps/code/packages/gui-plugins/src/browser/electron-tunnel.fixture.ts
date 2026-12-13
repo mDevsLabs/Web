@@ -14,14 +14,28 @@ const sessionID = SessionID.make("ses_00000000000000000000000001")
 
 function adaptWs(ws: ServerWs): BrowserTunnelHost.BinarySocket {
   return {
-    get readyState() { return ws.readyState },
-    get bufferedAmount() { return ws.bufferedAmount },
+    get readyState() {
+      return ws.readyState
+    },
+    get bufferedAmount() {
+      return ws.bufferedAmount
+    },
     send: (data, cb) => ws.send(data, { binary: true, compress: false }, (err) => cb?.(err ?? undefined)),
-    close: (code, reason) => { if (ws.readyState <= ws.OPEN) ws.close(code, reason) },
+    close: (code, reason) => {
+      if (ws.readyState <= ws.OPEN) ws.close(code, reason)
+    },
     terminate: () => ws.terminate(),
     onMessage(listener) {
       const handler = (raw: Buffer | ArrayBuffer | Buffer[], isBinary: boolean) =>
-        listener(!isBinary ? String(raw) : raw instanceof Uint8Array ? raw : raw instanceof ArrayBuffer ? new Uint8Array(raw) : Buffer.concat(raw))
+        listener(
+          !isBinary
+            ? String(raw)
+            : raw instanceof Uint8Array
+              ? raw
+              : raw instanceof ArrayBuffer
+                ? new Uint8Array(raw)
+                : Buffer.concat(raw),
+        )
 
       ws.on("message", handler)
 
@@ -73,11 +87,17 @@ void electron.app.whenReady().then(async () => {
 
   const targetWss = new WebSocketServer({ noServer: true })
   targetWss.on("connection", (ws) => ws.on("message", (msg) => ws.send(`hmr:${msg.toString()}`)))
-  target.on("upgrade", (req, sock, head) => targetWss.handleUpgrade(req, sock, head, (ws) => targetWss.emit("connection", ws, req)))
+  target.on("upgrade", (req, sock, head) =>
+    targetWss.handleUpgrade(req, sock, head, (ws) => targetWss.emit("connection", ws, req)),
+  )
 
   const tickets = new Set<string>()
   const muxes = new Set<StreamMux.ServerMux>()
-  const tunnelWss = new WebSocketServer({ noServer: true, perMessageDeflate: false, maxPayload: StreamWire.MAX_WS_FRAME_BYTES })
+  const tunnelWss = new WebSocketServer({
+    noServer: true,
+    perMessageDeflate: false,
+    maxPayload: StreamWire.MAX_WS_FRAME_BYTES,
+  })
   let rejectUpgrade = false
   const stats = { upgrades: 0, rejected: 0, ticketHeader: false, ticketCalls: 0, grantCalls: 0, legacyCalls: 0 }
 
@@ -135,11 +155,20 @@ void electron.app.whenReady().then(async () => {
     } as unknown as RpcClient<typeof Browser.Definition, unknown>
   }
 
-  const runPartition = <A>(partition: string, caps: readonly string[], body: (win: electron.BrowserWindow, net: BrowserNetwork) => Promise<A>) =>
+  const runPartition = <A>(
+    partition: string,
+    caps: readonly string[],
+    body: (win: electron.BrowserWindow, net: BrowserNetwork) => Promise<A>,
+  ) =>
     Effect.runPromise(
       Effect.gen(function* () {
         const net = yield* createBrowserNetwork({
-          server: { id: "remote", url: tunnelOrigin, headers: { authorization: "Basic dGVzdDp0ZXN0" }, sameMachine: false },
+          server: {
+            id: "remote",
+            url: tunnelOrigin,
+            headers: { authorization: "Basic dGVzdDp0ZXN0" },
+            sameMachine: false,
+          },
           rpc: makeRpc(),
           attachment: { sessionID, connectionID: partition },
           location: { directory: "/remote" },
@@ -175,7 +204,9 @@ void electron.app.whenReady().then(async () => {
 
   const blockedStatus = await runPartition("tunnel-403", [BrowserTunnelHost.STREAM_CAPABILITY], async (win) => {
     let status = 0
-    win.webContents.once("did-navigate", (_event, _url, code) => { status = code })
+    win.webContents.once("did-navigate", (_event, _url, code) => {
+      status = code
+    })
     await win.loadURL(targetOrigin).catch(() => undefined)
 
     return status

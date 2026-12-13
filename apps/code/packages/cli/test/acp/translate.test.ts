@@ -382,7 +382,7 @@ const rows: Row[] = [
           toolCallId: "call_root",
           status: "failed",
           rawInput: { command: "sleep 60" },
-          rawOutput: { metadata: { pid: 1 }, error: "Cancelled" },
+          rawOutput: { metadata: { pid: 1 }, error: "Annulé" },
         },
         { toolCallId: "ses_child:call_child", status: "failed", title: "Explore: read" },
       ],
@@ -440,7 +440,7 @@ const rows: Row[] = [
       compaction.started(),
       compaction.failed({ type: "compaction.failed", message: "Error: locked\n    at run (compaction.ts:1:1)" }),
     ),
-    expected: { updates: [{ status: "in_progress" }, { status: "failed", error: "Compaction failed" }] },
+    expected: { updates: [{ status: "in_progress" }, { status: "failed", error: "Échec de la compaction" }] },
   },
   {
     name: "reports an interrupted compaction as cancelled",
@@ -451,7 +451,7 @@ const rows: Row[] = [
   {
     name: "reports an aborted compaction as cancelled",
     ctx: { compaction: true },
-    events: live(compaction.started(), compaction.failed({ type: "aborted", message: "Compaction cancelled" })),
+    events: live(compaction.started(), compaction.failed({ type: "aborted", message: "Compaction annulée" })),
     expected: { updates: [{ status: "in_progress" }, { status: "cancelled", summary: null }] },
   },
   {
@@ -560,7 +560,7 @@ const rows: Row[] = [
   {
     name: "replays a cancelled compaction as cancelled",
     ctx: { compaction: true },
-    messages: [compactionMessage({ status: "failed", error: { type: "aborted", message: "Compaction cancelled" } })],
+    messages: [compactionMessage({ status: "failed", error: { type: "aborted", message: "Compaction annulée" } })],
     expected: { updates: [{ status: "cancelled", summary: null }] },
   },
   {

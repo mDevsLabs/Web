@@ -698,7 +698,10 @@ test("external session model change updates the composer immediately when visibl
   // Simulate selecting & sending a default-variant model, then receiving an external switch while viewing ses_a.
   local.model.set(modelOne)
   local.model.trackSessionCommit("ses_a", { agent: "build", model: modelOne, variant: undefined })
-  f.set("sessions", "ses_a", { agent: "build", model: { providerID: "provider-b", id: "model-two", variant: "default" } })
+  f.set("sessions", "ses_a", {
+    agent: "build",
+    model: { providerID: "provider-b", id: "model-two", variant: "default" },
+  })
   f.emit("session.model.selected", "ses_a")
   expect({
     provider: local.model.current()?.provider.id,

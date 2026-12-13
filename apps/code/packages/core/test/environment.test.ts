@@ -265,6 +265,7 @@ describe("ripgrep environment", () => {
             return makeHandle({
               pid: ProcessId(1),
               exitCode: Effect.succeed(ExitCode(1)),
+              exitStatus: Effect.succeed({ _tag: "Exited" as const, code: ExitCode(0) }),
               isRunning: Effect.succeed(false),
               kill: () => Effect.void,
               stdin: Sink.drain,
@@ -342,7 +343,6 @@ describe("ripgrep environment", () => {
       expect(error.message).toBe("Search is not available on wrk_no_rg yet.")
     }),
   )
-
 })
 
 describe("EnvironmentDriver.isTransientLinkFailure", () => {

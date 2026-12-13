@@ -610,7 +610,10 @@ export function SidebarCustomized(props: {
       const conn = owner()
 
       if (value && conn)
-        settingsSurface.openProject({ server: ServerConnection.key(conn), project: copy(conn)?.worktree ?? value.worktree })
+        settingsSurface.openProject({
+          server: ServerConnection.key(conn),
+          project: copy(conn)?.worktree ?? value.worktree,
+        })
     }
 
     // Closing takes the project off this group's server, or off every server it spans.

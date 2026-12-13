@@ -41,7 +41,7 @@ test("Down moves through a multi-line prompt before opening the subagent picker 
   expect(prompt.cursorOffset).toBe("first line\nsecond line\n".length)
 
   setup.mockInput.pressArrow("down")
-  await setup.waitForFrame((frame) => setup.renderer.currentFocusedEditor !== prompt && frame.includes("Subagents"))
+  await setup.waitForFrame((frame) => setup.renderer.currentFocusedEditor !== prompt && frame.includes("Sous-agents"))
 })
 
 test("Home and End navigate a subagent transcript", async () => {
@@ -77,7 +77,7 @@ test("Home and End navigate a subagent transcript", async () => {
   })
   await setup.ready
   expect(
-    await setup.waitForFrame((frame) => frame.includes("Message 19") && frame.includes("Subagents")),
+    await setup.waitForFrame((frame) => frame.includes("Message 19") && frame.includes("Sous-agents")),
   ).not.toContain("Message 0")
   setup.mockInput.pressKey("HOME")
   expect(await setup.waitForFrame((frame) => frame.includes("Message 0"))).not.toContain("Message 19")

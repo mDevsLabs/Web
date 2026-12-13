@@ -25,7 +25,11 @@ export type PageEnd =
 type Field = string | number | boolean | undefined
 
 /** Writes one line to the desktop log. */
-export type PageLogWrite = (level: "info" | "warn" | "error", message: string, data: Readonly<Record<string, Field>>) => void
+export type PageLogWrite = (
+  level: "info" | "warn" | "error",
+  message: string,
+  data: Readonly<Record<string, Field>>,
+) => void
 
 /** A process's memory as Electron reports it, in kilobytes; `privateKB` on Windows only. */
 export type ProcessMemory = {
@@ -41,7 +45,12 @@ type PageLogState = {
   end?: {
     readonly at: number
     readonly account: Promise<PageEnd>
-    readonly held?: { readonly end: PageEnd; readonly timer: ReturnType<typeof setTimeout>; readonly page: Readonly<Record<string, Field>>; readonly settle: (end: PageEnd) => void }
+    readonly held?: {
+      readonly end: PageEnd
+      readonly timer: ReturnType<typeof setTimeout>
+      readonly page: Readonly<Record<string, Field>>
+      readonly settle: (end: PageEnd) => void
+    }
   }
   /** When Chromium reported the page unresponsive. */
   hung?: number
@@ -108,7 +117,8 @@ export function exitCodeFields(code: number) {
 /** What a failed setup may say of its error: its name, its code, and the Chromium command, never its message. */
 export function setupFailure(cause: unknown): Extract<PageEnd, { cause: "setup-failed" }> {
   if (!(cause instanceof Error)) return { cause: "setup-failed", error: "not an Error" }
-  const code = "code" in cause && /^[A-Za-z_]{1,64}$/.test(String(cause.code)) ? `${cause.name} ${String(cause.code)}` : cause.name
+  const code =
+    "code" in cause && /^[A-Za-z_]{1,64}$/.test(String(cause.code)) ? `${cause.name} ${String(cause.code)}` : cause.name
   const command = /Chromium command ([A-Za-z]+\.[A-Za-z]+) failed/.exec(cause.message)?.[1]
 
   return command ? { cause: "setup-failed", error: code, command } : { cause: "setup-failed", error: code }
@@ -116,7 +126,14 @@ export function setupFailure(cause: unknown): Extract<PageEnd, { cause: "setup-f
 
 /** The memory of process `pid` among Electron's `app.getAppMetrics()`, which lists a process only while it runs. */
 export function processMemory(
-  metrics: readonly { readonly pid: number; readonly memory: { readonly workingSetSize: number; readonly peakWorkingSetSize: number; readonly privateBytes?: number } }[],
+  metrics: readonly {
+    readonly pid: number
+    readonly memory: {
+      readonly workingSetSize: number
+      readonly peakWorkingSetSize: number
+      readonly privateBytes?: number
+    }
+  }[],
   pid: number,
 ): ProcessMemory | undefined {
   const metric = metrics.find((entry) => entry.pid === pid)
@@ -229,7 +246,12 @@ export function createPageLog(input: {
       if (!first.held || end.cause !== "renderer-gone") return first.account
       clearTimeout(first.held.timer)
       state.end = { at: first.at, account: first.account }
-      input.write("error", "browser page ended", { ...ending(end), first: first.held.end.cause, firstMs: Date.now() - first.at, ...first.held.page })
+      input.write("error", "browser page ended", {
+        ...ending(end),
+        first: first.held.end.cause,
+        firstMs: Date.now() - first.at,
+        ...first.held.page,
+      })
       first.held.settle(end)
 
       return first.account
@@ -257,7 +279,13 @@ export function createPageLog(input: {
     loadFailed(code: number, error: string, address: string) {
       if (state.loadFailed || state.end) return
       state.loadFailed = true
-      input.write("warn", "browser page load failed", { tab: input.tab, code, error: /^[A-Z_]{1,64}$/.test(error) ? error : undefined, ...context(), origin: logOrigin(address) })
+      input.write("warn", "browser page load failed", {
+        tab: input.tab,
+        code,
+        error: /^[A-Z_]{1,64}$/.test(error) ? error : undefined,
+        ...context(),
+        origin: logOrigin(address),
+      })
     },
     /** A command starts on the page: only its name is kept. Returns what to call when it settles. */
     operation(name: string, by: "agent" | "user") {

@@ -131,7 +131,7 @@ async function withSession(run: (setup: Setup) => Promise<void>, history = messa
   try {
     await Promise.race([ready.promise, task])
     await setup.waitForFrame((frame) =>
-      frame.includes(history === messages ? "Turn 5 answer" : history === tall ? "Tall answer" : "1 command"),
+      frame.includes(history === messages ? "Turn 5 answer" : history === tall ? "Tall answer" : "1 commande"),
     )
     await setup.waitForVisualIdle({ quietFrames: 3 })
     await run(setup)
@@ -195,13 +195,13 @@ test.each([3])(
 test("a low activity summary that ends the transcript opens like v2 at the bottom", async () => {
   await withSession(
     async (setup) => {
-      const label = "1 command"
+      const label = "1 commande"
       const expand = await toggle(setup, label)
       const expanded = lines(setup.captureCharFrame())
       const row = expanded.findIndex((line) => line.includes(`− ${label}`))
       expect(row).toBeLessThan(expand.row)
       expect(expanded.slice(row + 1).join("\n")).toContain("running step 0 output")
-      expect(expanded.join("\n")).not.toContain("Jump to latest")
+      expect(expanded.join("\n")).not.toContain("Aller au dernier")
 
       const collapse = await toggle(setup, label)
       expect(collapse.frames.at(-1)).toBe(expand.row)
@@ -213,13 +213,13 @@ test("a low activity summary that ends the transcript opens like v2 at the botto
 
 test("collapsing details that no longer overflow hides Jump to latest", async () => {
   await withSession(async (setup) => {
-    const label = "24 commands"
+    const label = "24 commandes"
     const click = async () => {
       // A second click on the same cell within 500ms would select a word instead.
       setup.renderer.clearSelection()
       await setup.mockMouse.click(8, rowOf(setup.captureCharFrame(), label))
     }
-    expect(setup.captureCharFrame()).not.toContain("Jump to latest")
+    expect(setup.captureCharFrame()).not.toContain("Aller au dernier")
 
     await click()
     await setup.waitForFrame((frame) => frame.includes(`− ${label}`) && frame.includes("echo tall step 0"))
@@ -227,10 +227,10 @@ test("collapsing details that no longer overflow hides Jump to latest", async ()
       (previous) => previous.then(() => setup.mockMouse.scroll(30, 10, "up")),
       Promise.resolve(),
     )
-    await setup.waitForFrame((frame) => frame.includes("Tall prompt") && frame.includes("Jump to latest"))
+    await setup.waitForFrame((frame) => frame.includes("Tall prompt") && frame.includes("Aller au dernier"))
 
     await click()
     await setup.waitForFrame((frame) => frame.includes(`+ ${label}`) && frame.includes("Tall answer"))
-    await setup.waitForFrame((frame) => !frame.includes("Jump to latest"))
+    await setup.waitForFrame((frame) => !frame.includes("Aller au dernier"))
   }, tall)
 }, 20000)

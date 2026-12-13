@@ -101,9 +101,7 @@ export function SecretRequestTool(props: ToolProps & { id?: string }) {
                 )}
               </Show>
             </div>
-            <Show when={scopeLabel()}>
-              {(label) => <span data-slot="transcript-secret-scope">{label()}</span>}
-            </Show>
+            <Show when={scopeLabel()}>{(label) => <span data-slot="transcript-secret-scope">{label()}</span>}</Show>
           </div>
 
           <div data-slot="transcript-secret-row">

@@ -86,8 +86,8 @@ describe("Mini tool presentation", () => {
         "call-skill",
       )
 
-    expect(toolInlineInfo(skill({ name: "effect" })).title).toBe('Skill "effect"')
-    expect(toolInlineInfo(skill({})).title).toBe('Skill "tigerstyle"')
+    expect(toolInlineInfo(skill({ name: "effect" })).title).toBe("Compétence « effect »")
+    expect(toolInlineInfo(skill({})).title).toBe("Compétence « tigerstyle »")
     expect(
       toolScroll("start", {
         directory: "/work/project",
@@ -101,7 +101,7 @@ describe("Mini tool presentation", () => {
         output: "",
         time: {},
       }),
-    ).toBe('→ Skill "effect"')
+    ).toBe("→ Compétence « effect »")
   })
 
   test("renders compact search metadata", () => {
@@ -114,7 +114,7 @@ describe("Mini tool presentation", () => {
           content: [{ type: "text", text: "" }],
         }),
       ).description,
-    ).toBe("3 matches")
+    ).toBe("3 correspondances")
     expect(
       toolInlineInfo(
         canonicalToolPart("grep", {
@@ -124,7 +124,7 @@ describe("Mini tool presentation", () => {
           content: [{ type: "text", text: "" }],
         }),
       ).description,
-    ).toBe("1 match")
+    ).toBe("1 correspondance")
   })
 
   test("keeps segment-safe contained tool paths relative", () => {

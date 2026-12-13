@@ -60,7 +60,10 @@ if (typeof window !== "undefined" && purifier.isSupported) {
 
   // The rest of what the chat rendered before this allow-list: legacy, sectioning and media markup. Outside `prose`,
   // each is marked for paint containment, so none can lay itself out over the app.
-  const contained = "acronym address article aside audio big blink dir font footer header hgroup main marquee menu nav nobr picture search section source spacer strike track tt video".split(" ")
+  const contained =
+    "acronym address article aside audio big blink dir font footer header hgroup main marquee menu nav nobr picture search section source spacer strike track tt video".split(
+      " ",
+    )
 
   const paint = [
     "fill",
@@ -321,7 +324,8 @@ export function sanitizeMarkdown(html: MarkdownHTML) {
   // SAFETY: MarkdownHTML is the worker's typed union; strings have no out-of-band fragments.
   // oxlint-disable-next-line anti-slop/no-runtime-typeof -- see SAFETY above
   const plain = typeof html === "string"
-  template.content.append(purifier.sanitize(plain ? html : html.html, { RETURN_DOM_FRAGMENT: true }))
+  const sanitized = purifier.sanitize(plain ? html : html.html, { RETURN_DOM_FRAGMENT: true })
+  if (sanitized) template.content.append(sanitized)
 
   if (plain) return template.innerHTML
 
@@ -347,7 +351,7 @@ function rendererFragment(output: string) {
     return kept.cloneNode(true)
   }
 
-  const fragment = rendered.sanitize(output, { RETURN_DOM_FRAGMENT: true })
+  const fragment = rendered.sanitize(output, { RETURN_DOM_FRAGMENT: true }) ?? document.createDocumentFragment()
   renderedFragments.set(output, fragment.cloneNode(true))
 
   if (renderedFragments.size > 64) renderedFragments.delete(renderedFragments.keys().next().value ?? "")

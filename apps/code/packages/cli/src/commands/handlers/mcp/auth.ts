@@ -19,43 +19,43 @@ export default Runtime.handler(
 )
 
 const authenticate = Effect.fn("cli.mcp.auth.run")(function* (name?: string) {
-  if (!name) yield* requireInteractive("Pass an MCP server name when running without an interactive terminal")
-  intro("Authenticate an MCP server")
+  if (!name) yield* requireInteractive("Passez un nom de serveur MCP en mode non interactif")
+  intro("Authentifier un serveur MCP")
   const { endpoint } = yield* ServerConnection.resolve()
   const client = MaiCode.make({ baseUrl: endpoint.url, headers: Service.headers(endpoint) })
   const integrations = yield* loadIntegrations(client)
   const servers = yield* request((signal) => client.mcp.list({ location }, { signal }))
   const choices = mcpAuthChoices(servers.data, integrations)
   if (!name && choices.length === 0) {
-    log.warn("No OAuth-capable MCP servers configured")
+    log.warn("Aucun serveur MCP compatible OAuth configuré")
     log.info(
-      `Remote MCP servers support OAuth by default. Add one with \`mai mcp add\` or in mai.json:\n${exampleConfig}`,
+      `Les serveurs MCP distants prennent OAuth en charge par défaut. Ajoutez-en un via \`mai mcp add\` ou mai.json :\n${exampleConfig}`,
     )
-    outro("Done")
+    outro("Terminé")
     return
   }
 
   const server = name ? servers.data.find((item) => item.name === name) : undefined
-  if (name && !server) return yield* Effect.fail(new Error(`MCP server not found: ${name}`))
+  if (name && !server) return yield* Effect.fail(new Error(`Serveur MCP introuvable : ${name}`))
   const integrationID = server
     ? server.integrationID
-    : yield* prompt<string>(() => selectIntegration(choices, "MCP server"))
+    : yield* prompt<string>(() => selectIntegration(choices, "Serveur MCP"))
   const integration = integrations.find((item) => item.id === integrationID)
   const method = integration?.methods.find(
     (candidate): candidate is IntegrationOAuthMethod => candidate.type === "oauth",
   )
   if (!integration || !method)
-    return yield* Effect.fail(new Error(`MCP server "${name}" is not an OAuth-capable remote server`))
+    return yield* Effect.fail(new Error(`Le serveur MCP « ${name} » n’est pas un serveur distant compatible OAuth`))
 
   if (integration.connections.length > 0) {
     const status = servers.data.find((item) => item.integrationID === integration.id)?.status.status
-    if (status === "needs_auth") log.warn(`${integration.name} has expired credentials. Re-authenticating...`)
+    if (status === "needs_auth") log.warn(`Les identifiants de ${integration.name} ont expiré. Réauthentification…`)
     if (status !== "needs_auth" && process.stdin.isTTY && process.stdout.isTTY) {
       const again = yield* prompt<boolean>(() =>
-        confirm({ message: `${integration.name} already has valid credentials. Re-authenticate?` }),
+        confirm({ message: `${integration.name} possède déjà des identifiants valides. Se réauthentifier ?` }),
       )
       if (!again) {
-        outro("Cancelled")
+        outro("Annulé")
         return
       }
     }
@@ -71,7 +71,7 @@ const authenticate = Effect.fn("cli.mcp.auth.run")(function* (name?: string) {
     (connection) => request((signal) => client.credential.remove({ credentialID: connection.id }, { signal })),
     { discard: true },
   )
-  outro("Done")
+  outro("Terminé")
 })
 
 const exampleConfig = `
@@ -105,7 +105,8 @@ export function mcpAuthChoices(servers: McpServer[], integrations: IntegrationIn
 }
 
 function statusHint(status: McpServer["status"]) {
-  if (status.status === "needs_auth") return "needs authentication"
-  if (status.status === "failed" || status.status === "disabled") return status.status
+  if (status.status === "needs_auth") return "authentification requise"
+  if (status.status === "failed") return "échec"
+  if (status.status === "disabled") return "désactivé"
   return undefined
 }

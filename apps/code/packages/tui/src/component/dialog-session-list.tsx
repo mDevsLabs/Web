@@ -132,14 +132,16 @@ export function DialogSessionList() {
   const searchState = createMemo(() => {
     const query = filter().trim()
     if (query !== search().trim() || searchResults.loading)
-      return { message: query ? "Searching sessions…" : "Loading sessions…", error: false }
+      return { message: query ? "Recherche de sessions…" : "Chargement des sessions…", error: false }
     const result = searchResults()
     if (result?.query === query && result.error)
       return {
-        message: query ? "Could not search sessions. Change the search to try again." : "Could not load sessions.",
+        message: query
+          ? "Impossible de rechercher les sessions. Modifiez la recherche pour réessayer."
+          : "Impossible de charger les sessions.",
         error: true,
       }
-    return { message: query ? "No sessions found" : "No sessions available", error: false }
+    return { message: query ? "Aucune session trouvée" : "Aucune session disponible", error: false }
   })
 
   const quickSwitchHint = createMemo(() => {
@@ -151,7 +153,7 @@ export function DialogSessionList() {
   })
   const quickSwitchFooterHints = createMemo(() => {
     const hint = quickSwitchHint()
-    return hint && local.session.slots().length > 0 ? [{ title: "switch", label: hint }] : []
+    return hint && local.session.slots().length > 0 ? [{ title: "basculer", label: hint }] : []
   })
   const currentProjectName = createMemo(() => {
     const current = data.location.info(pickerLocation())
@@ -187,7 +189,7 @@ export function DialogSessionList() {
       const attention = sessionTabs.status(session.id).attention
       return {
         title: deleting
-          ? `Press ${shortcuts.get("session.delete")} again to confirm`
+          ? `Appuyez encore sur ${shortcuts.get("session.delete")} pour confirmer`
           : withTimestampedFallback(session),
         value: session.id,
         category,
@@ -209,10 +211,10 @@ export function DialogSessionList() {
       .filter((session) => visible(session) && !pinnedSet.has(session.id))
       .map((session) => {
         const date = new Date(session.time.updated).toDateString()
-        return option(session, date === today ? "Today" : date)
+        return option(session, date === today ? "Aujourd’hui" : date)
       })
 
-    return [...pinned.map((sessionID) => option(sessionMap.get(sessionID)!, "Pinned")), ...remaining]
+    return [...pinned.map((sessionID) => option(sessionMap.get(sessionID)!, "Épinglées")), ...remaining]
   })
 
   onMount(() => dialog.setSize("large"))
@@ -226,13 +228,15 @@ export function DialogSessionList() {
             Sessions
           </text>
           <Show when={!allProjects() && currentProjectName()}>
-            <text fg={theme.text.muted}> for {currentProjectName()}</text>
+            <text fg={theme.text.muted}> pour {currentProjectName()}</text>
           </Show>
         </box>
       }
       searchInTitle
       titlePlaceholder={
-        !allProjects() && currentProjectName() ? `Search sessions in ${currentProjectName()}` : "Search sessions"
+        !allProjects() && currentProjectName()
+          ? `Rechercher des sessions dans ${currentProjectName()}`
+          : "Rechercher des sessions"
       }
       options={options()}
       skipFilter={true}
@@ -246,8 +250,8 @@ export function DialogSessionList() {
       bindings={[
         {
           bind: "ctrl+a",
-          title: allProjects() ? "Show current directory sessions" : "Show all project sessions",
-          group: "Dialog",
+          title: allProjects() ? "Sessions du répertoire courant" : "Sessions de tous les projets",
+          group: "Dialogue",
           run: () => {
             void updatePrefs((draft) => {
               draft.allProjects = !draft.allProjects
@@ -279,13 +283,13 @@ export function DialogSessionList() {
       actions={[
         {
           command: "session.pin.toggle",
-          title: "pin/unpin",
+          title: "épingler/désépingler",
           hidden: sessionTabs.enabled(),
           onTrigger: (option) => local.session.togglePin(option.value),
         },
         {
           command: "session.delete",
-          title: "delete",
+          title: "supprimer",
           onTrigger: (option: { value: string }) => {
             if (toDelete() !== option.value) {
               setToDelete(option.value)
@@ -303,7 +307,7 @@ export function DialogSessionList() {
               .catch((error) => {
                 setToDelete(undefined)
                 toast.show({
-                  message: `Failed to delete session: ${errorMessage(error)}`,
+                  message: `Impossible de supprimer la session : ${errorMessage(error)}`,
                   variant: "error",
                   duration: 5000,
                 })
@@ -312,7 +316,7 @@ export function DialogSessionList() {
         },
         {
           command: "session.rename",
-          title: "rename",
+          title: "renommer",
           onTrigger: (option: { value: string }) => {
             // The row title may be the delete confirmation prompt, so prefill from the session itself.
             const session = sessions().find((session) => session.id === option.value)
@@ -322,7 +326,7 @@ export function DialogSessionList() {
       ]}
       footerHints={[
         ...(newDesigns() ? [] : quickSwitchFooterHints()),
-        { title: allProjects() ? "current directory" : "all projects", label: "ctrl+a", side: "right" },
+        { title: allProjects() ? "répertoire courant" : "tous les projets", label: "ctrl+a", side: "right" },
       ]}
     />
   )
@@ -331,7 +335,7 @@ export function DialogSessionList() {
 function quickSwitchRange(first: string, last: string) {
   const prefix = first.slice(0, -1)
   if (first.endsWith("1") && last === `${prefix}9`) return `${prefix}1-9`
-  return `${first} through ${last}`
+  return `${first} à ${last}`
 }
 
 export function sessionStatusGutter(

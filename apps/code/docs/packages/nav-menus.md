@@ -2,11 +2,11 @@
 
 Menus de navigation : marque et styles partagés.
 
-| | |
-| --- | --- |
-| Dossier | `packages/nav-menus` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
+|             |                         |
+| ----------- | ----------------------- |
+| Dossier     | `packages/nav-menus`    |
+| Typecheck   | `bun run typecheck`     |
+| Tests       | `bun run test`          |
 | Publication | privé (`private: true`) |
 
 ## Structure

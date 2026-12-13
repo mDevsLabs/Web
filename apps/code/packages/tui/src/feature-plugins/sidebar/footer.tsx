@@ -19,7 +19,9 @@ function SidebarFooter(props: { context: Plugin.Context; sessionID: string }) {
     directory: () => props.context.location?.directory,
     onMove: () => void move.open(),
   })
+  const isChat = createMemo(() => session()?.agent === "chat")
   const directory = createMemo(() => {
+    if (isChat()) return undefined
     if (!props.context.location) return undefined
     const value = props.context.ui.format.path(props.context.location.directory)
     const branch = props.context.data.location.vcs.info(props.context.location)?.branch.current
@@ -27,6 +29,13 @@ function SidebarFooter(props: { context: Plugin.Context; sessionID: string }) {
   })
   return (
     <box gap={1}>
+      <Show when={isChat()}>
+        <box id="sidebar.footer.chat">
+          <text fg={props.context.theme.text.muted} wrapMode="none" truncate>
+            Mode Chat · Hors dépôt local
+          </text>
+        </box>
+      </Show>
       <Show when={directory()}>
         {(value) => (
           <box

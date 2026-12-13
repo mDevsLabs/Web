@@ -79,7 +79,7 @@ function EditBody(props: { file?: string; diff?: string; patch?: string }) {
           when={props.patch}
           fallback={
             <box paddingLeft={1}>
-              <text fg={theme.text.muted}>No diff provided</text>
+              <text fg={theme.text.muted}>Aucun diff fourni</text>
             </box>
           }
         >
@@ -201,7 +201,7 @@ export function PermissionPrompt(props: { request: PermissionRequest; directory?
             <box flexDirection="column" gap={0}>
               <box flexDirection="row" gap={1} flexShrink={0}>
                 <text fg={theme.text.feedback.warning.base}>{"△"}</text>
-                <text fg={theme.text.base}>Permission required</text>
+                <text fg={theme.text.base}>Permission requise</text>
               </box>
               <Show when={props.request.action !== "shell" && current.title}>
                 <box flexDirection="row" gap={1} paddingLeft={2} flexShrink={0}>
@@ -216,7 +216,7 @@ export function PermissionPrompt(props: { request: PermissionRequest; directory?
 
           const body = (
             <SessionQuestion
-              title="Permission required"
+              title="Permission requise"
               semanticLabel={permissionSemanticLabel(props.request.action, current.title)}
               instance={props.request.id}
               header={header()}
@@ -266,7 +266,7 @@ export function PermissionPrompt(props: { request: PermissionRequest; directory?
 }
 
 export function permissionSemanticLabel(action: string, title?: string) {
-  return `Permission required: ${title ?? action}`
+  return `Permission requise : ${title ?? action}`
 }
 
 function RejectPrompt(props: {
@@ -286,7 +286,7 @@ function RejectPrompt(props: {
     commands: [
       {
         id: "app.exit",
-        title: "Cancel permission rejection",
+        title: "Annuler le refus de permission",
         group: "Permission",
         run(_input, event) {
           if (event?.ctrl && event.name === "c" && input.plainText) {
@@ -296,10 +296,10 @@ function RejectPrompt(props: {
           props.onCancel()
         },
       },
-      { bind: "escape", title: "Cancel permission rejection", group: "Permission", run: () => props.onCancel() },
+      { bind: "escape", title: "Annuler le refus de permission", group: "Permission", run: () => props.onCancel() },
       {
         bind: "return",
-        title: "Confirm permission rejection",
+        title: "Confirmer le refus de permission",
         group: "Permission",
         run: () => props.onConfirm(input.plainText),
       },
@@ -312,7 +312,7 @@ function RejectPrompt(props: {
       ref={SimulationSemantics.bind(() => ({
         instance: props.instance,
         role: "dialog",
-        label: `Reject permission: ${props.action}`,
+        label: `Refuser la permission : ${props.action}`,
       }))}
       backgroundColor={theme.background.raised.base}
       border={["left"]}
@@ -322,10 +322,10 @@ function RejectPrompt(props: {
       <box gap={1} paddingLeft={1} paddingRight={3} paddingTop={1} paddingBottom={1}>
         <box flexDirection="row" gap={1} paddingLeft={1}>
           <text fg={theme.text.feedback.error.base}>{"△"}</text>
-          <text fg={theme.text.base}>Reject permission</text>
+          <text fg={theme.text.base}>Refuser la permission</text>
         </box>
         <box paddingLeft={1}>
-          <text fg={theme.text.muted}>Tell mAI Code what to do differently</text>
+          <text fg={theme.text.muted}>Indiquez à mAI Code quoi faire différemment</text>
         </box>
       </box>
       <box
@@ -347,7 +347,7 @@ function RejectPrompt(props: {
             SimulationSemantics.bind(() => ({
               instance: props.instance,
               role: "textbox",
-              label: "Rejection reason",
+              label: "Motif du refus",
               focused: val.focused,
               disabled: false,
             }))(val)
@@ -364,7 +364,7 @@ function RejectPrompt(props: {
           ref={SimulationSemantics.bind(() => ({
             instance: props.instance,
             role: "group",
-            label: "Rejection actions",
+            label: "Actions de refus",
           }))}
           flexDirection="row"
           gap={2}
@@ -375,13 +375,13 @@ function RejectPrompt(props: {
             ref={SimulationSemantics.bind(() => ({
               instance: props.instance,
               role: "button",
-              label: "Confirm rejection",
+              label: "Confirmer le refus",
               disabled: false,
             }))}
             onMouseUp={() => props.onConfirm(input.plainText)}
           >
             <text fg={theme.text.base}>
-              enter <span style={{ fg: theme.text.muted }}>confirm</span>
+              enter <span style={{ fg: theme.text.muted }}>confirmer</span>
             </text>
           </box>
           <box
@@ -389,13 +389,13 @@ function RejectPrompt(props: {
             ref={SimulationSemantics.bind(() => ({
               instance: props.instance,
               role: "button",
-              label: "Cancel rejection",
+              label: "Annuler le refus",
               disabled: false,
             }))}
             onMouseUp={props.onCancel}
           >
             <text fg={theme.text.base}>
-              esc <span style={{ fg: theme.text.muted }}>cancel</span>
+              esc <span style={{ fg: theme.text.muted }}>annuler</span>
             </text>
           </box>
         </box>
@@ -444,7 +444,7 @@ export function SessionQuestion<const T extends Record<string, string>>(props: {
         ? [
             {
               id: "app.exit",
-              title: "Reject permission",
+              title: "Refuser la permission",
               group: group(),
               bind: false as const,
               run: dismiss,
@@ -455,7 +455,7 @@ export function SessionQuestion<const T extends Record<string, string>>(props: {
         ? [
             {
               id: "permission.prompt.fullscreen",
-              title: "Toggle permission fullscreen",
+              title: "Basculer la permission en plein écran",
               group: group(),
               bind: false as const,
               run: () => setStore("expanded", (value) => !value),
@@ -466,7 +466,7 @@ export function SessionQuestion<const T extends Record<string, string>>(props: {
         ? [
             {
               bind: "left,h",
-              title: "Previous option",
+              title: "Option précédente",
               group: group(),
               run: () => {
                 const index = keys.indexOf(store.selected)
@@ -475,7 +475,7 @@ export function SessionQuestion<const T extends Record<string, string>>(props: {
             },
             {
               bind: "right,l",
-              title: "Next option",
+              title: "Option suivante",
               group: group(),
               run: () => {
                 const index = keys.indexOf(store.selected)
@@ -486,16 +486,16 @@ export function SessionQuestion<const T extends Record<string, string>>(props: {
         : []),
       {
         bind: "return",
-        title: "Select option",
+        title: "Sélectionner l’option",
         group: group(),
         run: () => props.onSelect(store.selected),
       },
-      ...(props.escapeKey ? [{ bind: "escape", title: "Reject permission", group: group(), run: dismiss }] : []),
+      ...(props.escapeKey ? [{ bind: "escape", title: "Refuser la permission", group: group(), run: dismiss }] : []),
     ],
     bindings: [...(props.escapeKey ? ["app.exit"] : []), ...(props.fullscreen ? ["permission.prompt.fullscreen"] : [])],
   }))
 
-  const hint = createMemo(() => (store.expanded ? "minimize" : "fullscreen"))
+  const hint = createMemo(() => (store.expanded ? "réduire" : "plein écran"))
   useRenderer()
 
   const content = () => (
@@ -555,7 +555,7 @@ export function SessionQuestion<const T extends Record<string, string>>(props: {
           ref={SimulationSemantics.bind(() => ({
             instance: props.instance,
             role: "listbox",
-            label: props.choicesLabel ?? "Permission choices",
+            label: props.choicesLabel ?? "Choix de permission",
           }))}
           flexDirection="row"
           gap={1}

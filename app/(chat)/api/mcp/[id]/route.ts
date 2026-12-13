@@ -9,7 +9,6 @@ import {
   getUserMcpPrefs,
   toggleMcpServer,
   updateMcpServer,
-  upsertMcpServerSecret,
 } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
 import { mcpServerToConfig } from "@/lib/mcp/chat-tools";
@@ -400,104 +399,29 @@ export async function PATCH(
       });
     }
 
-    // 2b. Bulk secrets chiffrés. Le kind (env/auth/header) vient du modèle
-    // d'origine (templateId) : chaque credential déclare sa destination à
-    // l'appel. Le secret est chiffré ici (AES-256-GCM) et JAMAIS renvoyé,
-    // journalisé ni stocké en clair dans la ligne McpServer.
     if (json.encryptedSecrets) {
-      const { encrypt, mcpSecretContext } = await import(
-        "@/lib/mcp/encryption"
-      );
-      // Le contexte lie le ciphertext à CE serveur et à CE compte (AAD).
-      const secretContext = mcpSecretContext({ serverId: id, userId });
-      const { getMcpTemplate } = await import("@/lib/mcp-templates/catalog");
-      const current = await getMcpServerById({ id, userId });
-      if (!current) {
-        return errorResponse("not_found", {
-          message: "Serveur MCP introuvable.",
-        });
-      }
-      const template = current.templateId
-        ? getMcpTemplate(current.templateId)
-        : undefined;
       const input = json.encryptedSecrets as Record<string, unknown>;
       if (!input || typeof input !== "object" || Array.isArray(input)) {
         return errorResponse("invalid_request", {
           message: "Secrets MCP invalides.",
         });
       }
-      const entries = Object.entries(input).filter(
-        ([, value]) => typeof value === "string" && value.trim().length > 0
-      ) as [string, string][];
-      if (entries.length > 0 && !isEncryptionConfigured()) {
-        return errorResponse("service_unavailable", {
-          message:
-            "Chiffrement des secrets MCP non configuré sur ce serveur (MCP_ENCRYPTION_KEY absente).",
-        });
-      }
-      for (const [key, value] of entries) {
-        if (
-          !/^[A-Za-z_][A-Za-z0-9_-]{0,127}$/.test(key) ||
-          value.length > 16_384
-        ) {
-          return errorResponse("invalid_request", {
-            message: "Champ de secret MCP invalide.",
-          });
-        }
-        const declared = template?.credentials.find(
-          (credential) => credential.key === key
-        );
-        if (template && !declared) {
-          return errorResponse("invalid_request", {
-            message: "Champ de secret non déclaré par ce modèle.",
-          });
-        }
-        await upsertMcpServerSecret({
-          encryptedValue: encrypt(value, secretContext),
-          key,
-          kind: declared?.kind ?? "env",
-          serverId: id,
-          userId,
-        });
-      }
-
-      // Recharge l'état complet : un formulaire peut avoir laissé certains
-      // champs vides pour les conserver, et l'activation ne doit regarder que
-      // les secrets réellement présents.
-      const { loadMcpSecretDescriptors } = await import(
-        "@/lib/mcp/secrets-config"
+      const { persistTemplateServerSecrets } = await import(
+        "@/lib/mcp/template-secrets"
       );
-      const descriptors = await loadMcpSecretDescriptors({
+      const saved = await persistTemplateServerSecrets({
+        secrets: input,
         serverId: id,
         userId,
       });
-      if (!current.isEnabled && template) {
-        const nowConfigured = template.credentials
-          .filter((credential) => credential.required)
-          .every((credential) =>
-            descriptors.some((descriptor) => descriptor.key === credential.key)
-          );
-        let activationAllowed = true;
-        try {
-          const prefs = toMcpRuntimePreferences(await getUserMcpPrefs(userId));
-          assertMcpRuntimeEnabled(
-            {
-              args: current.args as string[] | undefined,
-              command: current.command,
-              env: current.env as Record<string, string> | undefined,
-              isEnabled: true,
-              transport: current.transport as any,
-            },
-            prefs
-          );
-        } catch {
-          activationAllowed = false;
-        }
-        if (nowConfigured && activationAllowed) {
-          await updateMcpServer({ data: { isEnabled: true }, id, userId });
-        }
+      if (!saved.ok) {
+        return errorResponse(saved.code, { message: saved.message });
       }
-      return Response.json({ count: entries.length, success: true });
+      return Response.json({
+        autoEnabled: saved.autoEnabled,
+        count: saved.count,
+        success: true,
+      });
     }
 
     const current = await getMcpServerById({ id, userId });

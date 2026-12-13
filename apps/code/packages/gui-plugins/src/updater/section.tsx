@@ -3,12 +3,12 @@ import { Show } from "solid-js"
 import { usePlugin } from "@mdevs/mai-plugin/gui"
 import { UpdaterPreferences } from "./contract"
 import type definition from "./index"
-import type en from "./i18n/en"
+import type fr from "./i18n/fr"
 
 /** The one update action the row offers: its label, a description replacing the row's own, and whether it runs now. */
 export type UpdatesAction = {
-  readonly label: keyof typeof en
-  readonly description?: keyof typeof en
+  readonly label: keyof typeof fr
+  readonly description?: keyof typeof fr
   readonly run?: string
 }
 
@@ -73,9 +73,7 @@ export default function UpdatesSection(props: {
               id="settings-install-on-quit"
               title={ctx.t("installOnQuit.title")}
               description={ctx.t(
-                !props.updaterDisabled?.() &&
-                  !client().state()?.installOnQuit &&
-                  client().state()?.pendingQuitInstall
+                !props.updaterDisabled?.() && !client().state()?.installOnQuit && client().state()?.pendingQuitInstall
                   ? "installOnQuit.pendingMac"
                   : "installOnQuit.description",
               )}

@@ -310,10 +310,7 @@ function drawSourceConnectors(
   }
 }
 
-export function createFlowchartDrawing(
-  diagram: FlowchartDiagram,
-  options: FlowchartDiagramRenderOptions = {},
-) {
+export function createFlowchartDrawing(diagram: FlowchartDiagram, options: FlowchartDiagramRenderOptions = {}) {
   const borderStyle = options.borderStyle ?? DEFAULT_BORDER_STYLE
   const layout = layoutFlowchartDiagram(diagram, options)
   const { bounds, routes, subgraphBounds, width, height } = layout

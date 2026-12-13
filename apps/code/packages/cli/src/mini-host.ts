@@ -6,7 +6,7 @@ import path from "node:path"
 import { ReadStream } from "node:tty"
 import { MAI_CODE_VERSION } from "./version"
 
-export const INTERACTIVE_INPUT_ERROR = "mai mini requires a controlling terminal for input"
+export const INTERACTIVE_INPUT_ERROR = "mai mini requiert un terminal de contrôle pour la saisie"
 
 export type InteractiveStdin = {
   stdin: NodeJS.ReadStream

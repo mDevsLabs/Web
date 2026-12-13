@@ -29,6 +29,7 @@ import { createSessionScreenLayout } from "./screen-layout"
 import { PaneTabs, SideRegion } from "@/runtime/plugin/side-region"
 import { createPaneDrag } from "@/runtime/plugin/pane-drag"
 import { useLanguage } from "@/runtime/i18n/language"
+import { useLocal } from "@/providers/models/selection"
 import { IconButton } from "@mdevs/mai-ui/icon-button"
 import { Icon } from "@mdevs/mai-ui/icon"
 import { Tooltip } from "@mdevs/mai-ui/tooltip"
@@ -74,6 +75,8 @@ function SessionScreenContent(props: {
 }) {
   const session = props.session
   const language = useLanguage()
+  const local = useLocal()
+  const isChat = createMemo(() => (local.agent.current()?.name ?? session.data.info()?.agent) === "chat")
   const attachment = usePluginAttachment()
   const server = useServer()
   const sidebar = createPanelSidebar()
@@ -98,7 +101,7 @@ function SessionScreenContent(props: {
   onCleanup(attachment.region(region))
 
   const bottomTabs = createMemo(() => region.pane("bottom").keys().length > 0)
-  const bottomOpen = createMemo(() => bottomTabs() && session.layout.view().bottom.opened())
+  const bottomOpen = createMemo(() => !isChat() && bottomTabs() && session.layout.view().bottom.opened())
 
   const drag = createPaneDrag({
     identity: session.layout.tabKey,
@@ -136,7 +139,7 @@ function SessionScreenContent(props: {
     timelineScrollbarHidden: false,
   })
 
-  const sideVisible = createMemo(() => screen.side.open())
+  const sideVisible = createMemo(() => !isChat() && screen.side.open())
 
   // The chat keeps its open width as the far end of a close's travel.
   const chatOpenWidth = createMemo<string>((previous) => (sideVisible() ? screen.panel.width() : previous), "100%")
@@ -279,25 +282,27 @@ function SessionScreenContent(props: {
             onUserScroll={timeline.view.markUserScroll}
             onHistoryScroll={timeline.view.onHistoryScroll}
             centered={screen.centered()}
-            reserveReviewToggle={!sideVisible()}
+            reserveReviewToggle={!isChat() && !sideVisible()}
             reviewToggle={
-              <div
-                data-slot="session-review-toggle"
-                classList={{ invisible: toggleInPanel() }}
-                onPointerDown={(event) => {
-                  event.stopPropagation()
-                  hideTimelineScrollbar()
-                }}
-                onClick={hideTimelineScrollbar}
-              >
-                <SessionReviewToggle
-                  onToggle={region.toggle}
-                  glyph={(fill) => {
-                    sideGlyph = fill
-                    paintSideGlyph(sideMotion.closed())
+              <Show when={!isChat()}>
+                <div
+                  data-slot="session-review-toggle"
+                  classList={{ invisible: toggleInPanel() }}
+                  onPointerDown={(event) => {
+                    event.stopPropagation()
+                    hideTimelineScrollbar()
                   }}
-                />
-              </div>
+                  onClick={hideTimelineScrollbar}
+                >
+                  <SessionReviewToggle
+                    onToggle={region.toggle}
+                    glyph={(fill) => {
+                      sideGlyph = fill
+                      paintSideGlyph(sideMotion.closed())
+                    }}
+                  />
+                </div>
+              </Show>
             }
             onContentResize={timeline.view.contentResized}
             bottomInset={timeline.inset()}

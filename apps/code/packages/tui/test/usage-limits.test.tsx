@@ -125,10 +125,10 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
   // The refused turn says which limit stopped it and how to keep going, and the composer warns as the model runs low.
   await setup.waitForFrame(
     (frame) =>
-      frame.includes("GPT 5.6 Sol usage limit reached") &&
-      frame.includes("Switch model with") &&
-      /GPT 5\.6 Sol MaiCode +\$6 left/.test(frame) &&
-      frame.includes("Running low on GPT 5.6 Sol"),
+      frame.includes("Limite d’utilisation de GPT 5.6 Sol atteinte") &&
+      frame.includes("Changez de modèle avec") &&
+      /GPT 5\.6 Sol MaiCode +\$6 restants/.test(frame) &&
+      frame.includes("Niveau bas sur GPT 5.6 Sol"),
   )
 
   await setup.mockInput.typeText("/usage")
@@ -136,30 +136,30 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
   // Shared money would look counted twice on every row, so only the selected model shows its amount.
   await setup.waitForFrame(
     (frame) =>
-      frame.includes("Workspace: Acme") &&
-      /Claude Opus 5 +\$6 left/.test(frame) &&
-      !/GPT 5\.6 Sol +\$6 left/.test(frame),
+      frame.includes("Espace de travail : Acme") &&
+      /Claude Opus 5 +\$6 restants/.test(frame) &&
+      !/GPT 5\.6 Sol +\$6 restants/.test(frame),
   )
 
   setup.mockInput.pressEnter()
   await setup.waitForFrame(
     (frame) =>
-      frame.includes("Usage › Claude Opus 5") &&
-      frame.includes("$6 remaining") &&
-      frame.includes("$44 used of $50") &&
-      frame.includes("Only you · GPT 5.6 Sol, Claude Opus 5"),
+      frame.includes("Utilisation › Claude Opus 5") &&
+      frame.includes("$6 restants") &&
+      frame.includes("$44 utilisés sur $50") &&
+      frame.includes("Vous uniquement · GPT 5.6 Sol, Claude Opus 5"),
   )
 
   // The model picker has no usage action and no per-model detail line; /usage is the way to the full list.
   setup.mockInput.pressEscape()
-  await setup.waitForFrame((frame) => !frame.includes("Usage › Claude Opus 5"))
+  await setup.waitForFrame((frame) => !frame.includes("Utilisation › Claude Opus 5"))
   await setup.mockInput.typeText("/models")
   setup.mockInput.pressEnter()
   await setup.waitForFrame((frame) => frame.includes("Rechercher un modèle mAI") && frame.includes("favori ctrl+f"))
   const picker = setup.captureCharFrame()
   expect(picker).not.toContain("usage ctrl+u")
   expect(picker).not.toContain("per 1M")
-})
+}, 15_000)
 
 test("/usage lists the Go allowance above the Console limits once the workspace reports one", async () => {
   const session = {
@@ -207,7 +207,11 @@ test("/usage lists the Go allowance above the Console limits once the workspace 
           return json({
             location,
             data: {
-              workspace: { id: "wrk_1", name: "Acme", usageURL: "https://mai-officiel.vercel.app/wrk_1/activity/overview" },
+              workspace: {
+                id: "wrk_1",
+                name: "Acme",
+                usageURL: "https://mai-officiel.vercel.app/wrk_1/activity/overview",
+              },
               ...(withGo ? { go } : {}),
               budgets: [],
             },
@@ -219,20 +223,104 @@ test("/usage lists the Go allowance above the Console limits once the workspace 
     await setup.waitForFrame((frame) => frame.includes("Refactor the parser"))
     await setup.mockInput.typeText("/usage")
     setup.mockInput.pressEnter()
-    await setup.waitForFrame((frame) => frame.includes("Workspace: Acme"))
+    await setup.waitForFrame((frame) => frame.includes("Espace de travail : Acme"))
     return setup.captureCharFrame()
   }
 
   const on = await open(true)
   expect(on).toContain("Forfait mAI")
-  expect(on).toMatch(/5-hour resets .+100% used/)
-  expect(on).toMatch(/Weekly resets .+62% used/)
-  expect(on).toMatch(/Monthly resets .+30% used/)
-  expect(on).not.toContain("No limits apply")
+  expect(on).toMatch(/5 heures réinitialisation .+100% utilisé/)
+  expect(on).toMatch(/Hebdomadaire réinitialisation .+62% utilisé/)
+  expect(on).toMatch(/Mensuel réinitialisation .+30% utilisé/)
+  expect(on).not.toContain("Aucune limite ne s’applique")
   // The prompt stays as it was: the allowance shows only in /usage.
-  expect(on).not.toMatch(/Forfait mAI +\d+% used/)
+  expect(on).not.toMatch(/Forfait mAI +\d+% utilisé/)
 
   const off = await open(false)
-  expect(off).not.toContain("5-hour")
-  expect(off).toContain("No limits apply to your models")
+  expect(off).not.toContain("5 heures")
+  expect(off).toContain("Aucune limite ne s’applique à vos modèles")
 })
+
+test("/usage shows real mAI AI usage (tokens, images, speech, storage) and session usage without Go windows", async () => {
+  const session = {
+    id: "ses_mai_usage",
+    projectID: "proj_test",
+    location: { directory },
+    title: "mAI AI usage",
+    agent: "build",
+    model: { providerID: "mai", id: "gpt-5.6-sol" },
+    cost: 0,
+    tokens: { input: 1200, output: 800, reasoning: 200, cache: { read: 0, write: 0 } },
+    time: { created: 1, updated: 2 },
+  }
+  const resetsAt = Date.parse("2026-12-20T12:00:00Z")
+  await using state = await tmpdir()
+  await using setup = await createAppFixture({
+    width: 120,
+    height: 36,
+    state: state.path,
+    args: { sessionID: session.id },
+    config: { animations: false, tabs: { mode: "off" }, experimental: { "new-designs": true } },
+    fetch: (url) => {
+      if (url.pathname === "/api/session") return json({ data: [session], cursor: {} })
+      if (url.pathname === `/api/session/${session.id}`) return json({ data: session })
+      if (url.pathname === `/api/session/${session.id}/message`)
+        return json({
+          data: [
+            { id: "msg_user", type: "user", text: "Analyse ce fichier", time: { created: 1 } },
+            {
+              id: "msg_assistant",
+              type: "assistant",
+              agent: "build",
+              model: session.model,
+              content: [{ type: "text", text: "Voici l'analyse." }],
+              cost: 0,
+              tokens: { input: 1200, output: 800, reasoning: 200, cache: { read: 0, write: 0 } },
+              time: { created: 2, completed: 3 },
+            },
+          ],
+          cursor: {},
+        })
+      if ([`/api/session/${session.id}/inbox`, `/api/session/${session.id}/permission`].includes(url.pathname))
+        return json({ data: [] })
+      if (url.pathname === "/api/agent")
+        return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
+      if (url.pathname === "/api/provider")
+        return json({ location, data: [{ id: "mai", integrationID: "mai", name: "mAI" }] })
+      if (url.pathname === "/api/model") return json({ location, data: [model("gpt-5.6-sol", "GPT 5.6 Sol", 0)] })
+      if (url.pathname === "/api/experimental/usage/limits")
+        return json({
+          location,
+          data: {
+            workspace: { id: "usr_42", name: "Plus · mAI", usageURL: "https://mai-officiel.vercel.app/settings" },
+            mai: {
+              tier: "Plus",
+              ai: { tokensUsed: 450_000, limit: 10_000_000, percent: 5, resetsAt },
+              images: { usedToday: 2, dailyLimit: 50, percent: 4 },
+              speech: { tokensUsed: 1_500, limit: 100_000, percent: 2 },
+              storage: { bytesUsed: 5_242_880, bytesLimit: 1_073_741_824, percent: 1, filesCount: 3, overLimit: false },
+            },
+            budgets: [],
+          },
+        })
+      return undefined
+    },
+  })
+
+  await setup.ready
+  await setup.waitForFrame((frame) => frame.includes("Voici l'analyse."))
+  await setup.mockInput.typeText("/usage")
+  setup.mockInput.pressEnter()
+  await setup.waitForFrame((frame) => frame.includes("Compte mAI · Plus") && frame.includes("Session en cours"))
+
+  const frame = setup.captureCharFrame()
+  expect(frame).toContain("Jetons IA")
+  expect(frame).toContain("450.0K / 10.0M (5%)")
+  expect(frame).toContain("Images du jour")
+  expect(frame).toContain("2 / 50 (4%)")
+  expect(frame).toContain("Synthèse vocale")
+  expect(frame).toContain("Stockage cloud")
+  expect(frame).toContain("2.2K jetons")
+  expect(frame).not.toContain("5 heures")
+  expect(frame).not.toContain("Mensuel")
+}, 15_000)

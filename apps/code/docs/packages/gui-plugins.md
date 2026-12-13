@@ -3,11 +3,11 @@
 Greffons d'interface **intégrés** à l'application : navigateur, terminal,
 fichiers, revue, SSH, WSL, mise à jour. Un dossier par greffon.
 
-| | |
-| --- | --- |
-| Dossier | `packages/gui-plugins` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
+|                |                                                                                                          |
+| -------------- | -------------------------------------------------------------------------------------------------------- |
+| Dossier        | `packages/gui-plugins`                                                                                   |
+| Typecheck      | `bun run typecheck`                                                                                      |
+| Tests          | `bun run test`                                                                                           |
 | Règles locales | [`AGENTS.md`](../../packages/gui-plugins/AGENTS.md), [`README.md`](../../packages/gui-plugins/README.md) |
 
 ## Structure

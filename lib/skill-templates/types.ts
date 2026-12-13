@@ -58,8 +58,9 @@ export type SkillTemplateDefinition = {
   manifest: SkillTemplateManifest;
 };
 
-// Vue client : manifeste + état d'installation pour l'utilisateur courant.
+// Vue client : manifeste + état d'installation et d'activation pour l'utilisateur courant.
 export type SkillTemplateCatalogEntry = SkillTemplateManifest & {
+  enabled: boolean;
   installed: boolean;
   installedSkillId: string | null;
 };

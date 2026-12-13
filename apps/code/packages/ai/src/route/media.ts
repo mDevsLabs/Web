@@ -74,9 +74,7 @@ export interface StreamRoute<Request extends MediaRequest, Event, Response> {
 }
 
 export type AnyRoute<Request extends MediaRequest, Event, Response> =
-  | InlineRoute<Request, Response>
-  | StreamRoute<Request, Event, Response>
-  | QueuedRoute<Request, Response>
+  InlineRoute<Request, Response> | StreamRoute<Request, Event, Response> | QueuedRoute<Request, Response>
 
 export interface Composition<Request extends MediaRequest> {
   readonly endpoint: Endpoint.Definition<MediaProtocol.Body, Request>
@@ -356,7 +354,11 @@ const makeTransport = <Request extends MediaRequest>(
       execute: Execute,
     ) {
       yield* rejectUnsupported(input.protocol.id, input.protocol.provider, request, protocol.unsupported)
-      const http = mergeTransport({ http: { headers: input.headers, query: input.query } }, request.model.transport, request).http
+      const http = mergeTransport(
+        { http: { headers: input.headers, query: input.query } },
+        request.model.transport,
+        request,
+      ).http
       const timeout = http?.timeout
       const exchange = { http: { ...http, fetch: request.http?.fetch } }
       const native = mergeNativeOptions(request.model.native, request.native)

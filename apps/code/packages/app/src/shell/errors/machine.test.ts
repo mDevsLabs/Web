@@ -110,11 +110,7 @@ describe("error page actions", () => {
   })
 
   test("a new error resets the action error and records the new crash", () => {
-    const failed = replay([
-      presented,
-      check,
-      { type: "action.failed", attempt: 1, error: "Check failed" },
-    ])
+    const failed = replay([presented, check, { type: "action.failed", attempt: 1, error: "Check failed" }])
 
     const next = transitionErrorPage(failed.state, presented)
     expect(next.state).toEqual({ status: "idle", attempt: 1, fatalAttempt: 2, fatal: "recording" })

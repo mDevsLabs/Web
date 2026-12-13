@@ -1,5 +1,5 @@
 import type { BuiltinCatalog } from "@mdevs/mai-plugin/gui/builtin"
-import type { Messages } from "@mdevs/mai-plugin/gui/main"
+import type { Catalog, Messages } from "@mdevs/mai-plugin/gui/main"
 import { Predicate } from "effect"
 
 export const WATCH_RETRY_MS = 1_000
@@ -16,12 +16,12 @@ export type HostCatalogLoader = () => Promise<{ readonly default: Messages }>
 export type HostCatalog =
   | {
       readonly status: "loading"
-      readonly catalog: BuiltinCatalog | undefined
+      readonly catalog: BuiltinCatalog | Catalog | undefined
       readonly messages: Messages
       readonly attempt: number
       readonly ready: (() => void) | undefined
     }
-  | { readonly status: "ready"; readonly catalog: BuiltinCatalog | undefined; readonly messages: Messages }
+  | { readonly status: "ready"; readonly catalog: BuiltinCatalog | Catalog | undefined; readonly messages: Messages }
 
 /** The app's own server as main reaches it. */
 export type HostEndpoint = {
@@ -37,8 +37,7 @@ export type HostWatch =
 
 // One listing of the server's plugins at a time; a change during a listing lists once more (`queued`).
 export type HostList =
-  | { readonly status: "idle" }
-  | { readonly status: "listing"; readonly attempt: number; readonly queued: boolean }
+  { readonly status: "idle" } | { readonly status: "listing"; readonly attempt: number; readonly queued: boolean }
 
 // `menubarQueued` is a menubar publish waiting for its microtask, in either phase: quitting keeps the menu as it is.
 // Plugin instances run in either phase too, so their catalogs follow the app locale in both.
@@ -77,7 +76,7 @@ export type HostEvent<Listing, Owner = unknown> =
   | {
       readonly type: "catalog.registered"
       readonly owner: Owner
-      readonly catalog: BuiltinCatalog | undefined
+      readonly catalog: BuiltinCatalog | Catalog | undefined
       readonly reply: () => void
     }
   | { readonly type: "catalog.unregistered"; readonly owner: Owner }
@@ -386,7 +385,7 @@ function transitionCatalogs<Listing, Owner>(
           catalogs: put(state.catalogs, event.owner, {
             status: "loading",
             catalog: event.catalog,
-            messages: event.catalog?.en ?? {},
+            messages: syncBaseMessages(event.catalog),
             attempt,
             ready: event.reply,
           }),
@@ -419,7 +418,7 @@ function transitionCatalogs<Listing, Owner>(
       const entry = state.catalogs.get(event.owner)
 
       if (entry?.status !== "loading" || entry.attempt !== event.attempt) return unchanged(state)
-      const english = entry.catalog?.en ?? {}
+      const base = syncBaseMessages(entry.catalog)
 
       return publishWhenLoaded(
         {
@@ -428,7 +427,7 @@ function transitionCatalogs<Listing, Owner>(
             catalogs: put(state.catalogs, event.owner, {
               status: "ready",
               catalog: entry.catalog,
-              messages: event.type === "catalog.loaded" ? { ...english, ...event.messages } : english,
+              messages: event.type === "catalog.loaded" ? { ...base, ...event.messages } : base,
             }),
           },
           commands: [{ type: "cancel-catalog-timer", owner: event.owner }, ...waiting<Listing, Owner>(entry)],
@@ -476,18 +475,23 @@ function transitionCatalogs<Listing, Owner>(
 }
 
 type CatalogSource =
-  | { readonly kind: "sync"; readonly messages: Messages }
-  | { readonly kind: "async"; readonly load: HostCatalogLoader }
+  { readonly kind: "sync"; readonly messages: Messages } | { readonly kind: "async"; readonly load: HostCatalogLoader }
 
-function catalogSource(catalog: BuiltinCatalog | undefined, locale: string): CatalogSource {
-  const english = catalog?.en ?? {}
-  const source = locale === "en" ? undefined : catalog?.[locale]
+function syncBaseMessages(catalog: BuiltinCatalog | Catalog | undefined): Messages {
+  if (!catalog) return {}
+  if (catalog.fr && !Predicate.isFunction(catalog.fr)) return catalog.fr
+  if (catalog.en && !Predicate.isFunction(catalog.en)) return catalog.en
+  return {}
+}
 
-  if (!source) return { kind: "sync", messages: english }
+function catalogSource(catalog: BuiltinCatalog | Catalog | undefined, locale: string): CatalogSource {
+  const french = syncBaseMessages(catalog)
+  const source = locale === "fr" ? catalog?.fr : catalog?.[locale]
 
   if (Predicate.isFunction(source)) return { kind: "async", load: source }
+  if (!source || locale === "fr") return { kind: "sync", messages: french }
 
-  return { kind: "sync", messages: { ...english, ...source } }
+  return { kind: "sync", messages: { ...french, ...source } }
 }
 
 function loadCatalog<Listing, Owner>(

@@ -25,7 +25,7 @@ export const parse = Effect.fnUntraced(function* (cwd: string, directories: read
 
 export const parseCwd = Effect.fnUntraced(function* (cwd: string) {
   if (!isAbsolute(cwd))
-    return yield* new ACPError.InvalidRequestError({ message: `cwd must be an absolute path: ${cwd}`, field: "cwd" })
+    return yield* new ACPError.InvalidRequestError({ message: `cwd doit être un chemin absolu : ${cwd}`, field: "cwd" })
   return AbsolutePath.make(cwd)
 })
 

@@ -178,7 +178,9 @@ describe("MCP tools", () => {
           reason: "Search is disabled",
         }),
       )
-      expect((yield* run("return await tools.fixture.echo({})")).content).toEqual([text("Error: Search is disabled\n    at <program>:1:14")])
+      expect((yield* run("return await tools.fixture.echo({})")).content).toEqual([
+        text("Error: Search is disabled\n    at <program>:1:14"),
+      ])
       expect(yield* call("direct_echo")).toEqual({
         status: "error",
         error: { type: "permission.rejected", message: "Search is disabled" },
@@ -250,9 +252,9 @@ describe("MCP tools", () => {
       )
       expect(events).toEqual({ events: [{ server: "fixture", event: "job.finished", args: {}, data: {} }] })
       yield* place.mcp.disconnect("direct")
-      expect(
-        (yield* run('return await tools.mai.list_mcp_events({ server: "direct" })')).output?.output,
-      ).toContain('MCP server "direct" is not connected or sends no events')
+      expect((yield* run('return await tools.mai.list_mcp_events({ server: "direct" })')).output?.output).toContain(
+        'MCP server "direct" is not connected or sends no events',
+      )
     }),
   )
 })

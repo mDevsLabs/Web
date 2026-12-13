@@ -77,11 +77,7 @@ export const Plugin = {
         const content = scrubContent(event.result.content, redactor)
         const output = event.result.output === undefined ? undefined : redactor.value(event.result.output)
         const metadata = event.result.metadata === undefined ? undefined : redactor.value(event.result.metadata)
-        if (
-          content !== event.result.content ||
-          output !== event.result.output ||
-          metadata !== event.result.metadata
-        ) {
+        if (content !== event.result.content || output !== event.result.output || metadata !== event.result.metadata) {
           event.result = {
             ...(output === undefined ? {} : { output }),
             content,
@@ -112,10 +108,7 @@ export const Plugin = {
                 Effect.mapError((error) => new ToolFailure({ message: `Permission denied: ${name}`, error })),
                 Effect.andThen(
                   Effect.gen(function* () {
-                    const existing = findEffective(
-                      yield* secrets.list({ projectID: location.project.id }),
-                      input.name,
-                    )
+                    const existing = findEffective(yield* secrets.list({ projectID: location.project.id }), input.name)
                     if (existing) {
                       const output: Output = { name: existing.name, status: "already_set", scope: existing.scope }
                       return {
@@ -173,7 +166,8 @@ export const Plugin = {
                     if (state.status === "cancelled") {
                       return yield* new ToolFailure({
                         message:
-                          state.message ?? `The secret request for ${input.name} was cancelled before a value was provided.`,
+                          state.message ??
+                          `The secret request for ${input.name} was cancelled before a value was provided.`,
                         metadata: { name: input.name, cancelled: true },
                       })
                     }
@@ -186,10 +180,7 @@ export const Plugin = {
                     }
 
                     // Re-read the store to verify the secret was actually persisted via the write-only API.
-                    const saved = findEffective(
-                      yield* secrets.list({ projectID: location.project.id }),
-                      input.name,
-                    )
+                    const saved = findEffective(yield* secrets.list({ projectID: location.project.id }), input.name)
                     if (!saved) {
                       return yield* new ToolFailure({
                         message: `${input.name} is still not set. The user has to add it in mAI Code Secrets (the desktop app's Settings › Secrets, or /secret ${input.name} in its composer) before shell commands can use it.`,
@@ -224,10 +215,7 @@ function findEffective(items: ReadonlyArray<EnvSecret.Summary>, target: EnvSecre
   return items.find((item) => item.name === target && item.scope === "global")
 }
 
-function scrubContent(
-  content: Tool.Result["content"],
-  redactor: EnvSecretRedact.Redactor,
-): Tool.Result["content"] {
+function scrubContent(content: Tool.Result["content"], redactor: EnvSecretRedact.Redactor): Tool.Result["content"] {
   if (typeof content === "string") return redactor.text(content)
   if (content === undefined) return undefined
   let changed = false

@@ -31,10 +31,10 @@ const presets = {
 } as const satisfies Record<MiniVerbosity, VerbosityKnobs>
 
 const labels = {
-  quiet: "Quiet",
-  default: "Default",
-  everything: "Everything",
-  custom: "Custom",
+  quiet: "Silencieux",
+  default: "Par défaut",
+  everything: "Tout",
+  custom: "Personnalisé",
 } as const
 
 export function verbosityPreset(level: MiniVerbosity): VerbosityKnobs {

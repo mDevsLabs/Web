@@ -2,11 +2,7 @@
 export const TREND_COUNT = 4;
 
 export type TrendCategoryKey =
-  | "actualites"
-  | "tech"
-  | "science"
-  | "productivite"
-  | "creation";
+  "actualites" | "tech" | "science" | "productivite" | "creation";
 
 export type TrendCategoryFilter = "all" | TrendCategoryKey;
 

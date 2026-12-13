@@ -116,11 +116,7 @@ test.each([
   ["relative input", pickerAbsoluteInput("src", "C:/Users/luke", "C:/Users/luke/repo"), "C:/Users/luke/repo/src"],
   ["file search", pickerFileSearchQuery("/home/luke/repos", "/home/luke/repos/src/in", "/home/luke"), "src/in"],
   ["file search", pickerFileSearchQuery("/home/luke", "~/repos/op", "/home/luke"), "repos/op"],
-  [
-    "recent short 2-level tilde",
-    shortenPickerRecentPath("/home/luke/Developer/mai", "/home/luke"),
-    "~/Developer/mai",
-  ],
+  ["recent short 2-level tilde", shortenPickerRecentPath("/home/luke/Developer/mai", "/home/luke"), "~/Developer/mai"],
   [
     "recent deep tilde",
     shortenPickerRecentPath("/home/luke/workspaces/mDevsLabs/mai/packages/app", "/home/luke"),

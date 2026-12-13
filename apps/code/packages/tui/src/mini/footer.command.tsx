@@ -115,18 +115,18 @@ function countLabel(count: number, total: number, query: string) {
 
 function subagentStatusLabel(status: FooterSubagentTab["status"]) {
   if (status === "completed") {
-    return "done"
+    return "terminé"
   }
 
   if (status === "cancelled") {
-    return "cancelled"
+    return "annulé"
   }
 
   if (status === "error") {
-    return "error"
+    return "erreur"
   }
 
-  return "running"
+  return "en cours"
 }
 
 function match<T extends PanelEntry>(query: string, entries: T[]) {
@@ -418,24 +418,26 @@ export function RunCommandMenuBody(props: {
       {
         action: "editor",
         category: "Session",
-        display: "Open editor",
+        display: "Ouvrir l’éditeur",
         footer: "/editor",
-        keywords: "editor compose draft external editor",
+        keywords: "éditeur editor rédiger brouillon externe",
       },
       {
         action: "status",
         category: "Session",
-        display: "Show status",
-        keywords: "status activity model context usage footer",
+        display: "Afficher l’état",
+        keywords: "état status activité modèle contexte utilisation pied de page",
       },
       ...(props.subagents().length > 0
         ? [
             {
               action: "subagent" as const,
               category: "Session",
-              display: "View subagents",
+              display: "Voir les sous-agents",
               footer:
-                activeSubagentCount() > 0 ? `${activeSubagentCount()} active` : `${props.subagents().length} recent`,
+                activeSubagentCount() > 0
+                  ? `${activeSubagentCount()} actif${activeSubagentCount() === 1 ? "" : "s"}`
+                  : `${props.subagents().length} récent${props.subagents().length === 1 ? "" : "s"}`,
               keywords: props
                 .subagents()
                 .map((item) => `${item.label} ${item.description} ${item.title ?? ""}`)
@@ -447,37 +449,39 @@ export function RunCommandMenuBody(props: {
         action: "slash",
         category: "Session",
         name: "compact",
-        display: "Compact session",
+        display: "Compacter la session",
         footer: "/compact",
-        keywords: "compact session context",
+        keywords: "compacter compact session contexte",
       },
       {
         action: "slash",
         category: "Session",
         name: "new",
-        display: "New session",
+        display: "Nouvelle session",
         footer: "/new",
-        keywords: "new session clear",
+        keywords: "nouvelle new session effacer",
       },
     ]
     const agent: CommandEntry[] = [
       {
         action: "agent",
         category: "Agent",
-        display: "Switch agent",
+        display: "Changer d’agent",
+        keywords: "agent switcher switch",
       },
       {
         action: "model",
         category: "Agent",
-        display: "Switch model",
+        display: "Changer de modèle",
+        keywords: "modèle model switch model",
       },
       ...(props.queued().length > 0
         ? [
             {
               action: "queued" as const,
               category: "Agent",
-              display: "View pending prompts",
-              footer: `${props.queued().length} pending`,
+              display: "Voir les invites en file",
+              footer: `${props.queued().length} en attente`,
               keywords: props
                 .queued()
                 .map((item) => item.prompt.text)
@@ -488,17 +492,17 @@ export function RunCommandMenuBody(props: {
       {
         action: "variant.cycle",
         category: "Agent",
-        display: "Variant cycle",
+        display: "Changer de variante",
         footer: props.variantCycle,
-        keywords: "variant cycle",
+        keywords: "variante variant cycle",
       },
       ...(props.variants().length > 0
         ? [
             {
               action: "variant.list" as const,
               category: "Agent",
-              display: "Switch model variant",
-              keywords: `variant variants ${props.variants().join(" ")}`,
+              display: "Choisir la variante du modèle",
+              keywords: `variante variant variants ${props.variants().join(" ")}`,
             },
           ]
         : []),
@@ -508,19 +512,19 @@ export function RunCommandMenuBody(props: {
       ...agent,
       {
         action: "clear",
-        category: "System",
-        display: "Clear screen",
+        category: "Système",
+        display: "Effacer l’écran",
         footer: props.clearShortcut,
-        keywords: "clear screen cls redraw",
+        keywords: "effacer écran clear screen cls redraw",
       },
       {
         action: "settings",
-        category: "System",
-        display: "Settings",
+        category: "Système",
+        display: "Paramètres",
         footer: "/settings",
-        keywords: "/settings settings preferences configuration",
+        keywords: "/settings paramètres settings préférences configuration",
       },
-      { action: "exit", category: "System", display: "Exit", footer: "/exit", keywords: "/exit exit" },
+      { action: "exit", category: "Système", display: "Quitter", footer: "/exit", keywords: "/exit exit quitter" },
     ]
   })
   const pick = (item: CommandEntry) => {
@@ -595,13 +599,13 @@ export function RunCommandMenuBody(props: {
 
   return (
     <PanelShell
-      title="Commands"
+      title="Commandes"
       layout={controller.layout()}
       countVisible={false}
       query={controller.query()}
       count={controller.items().length}
       total={entries().length}
-      placeholder="Search"
+      placeholder="Rechercher"
       theme={props.theme}
       inputRef={controller.inputRef}
       onQuery={controller.setQuery}
@@ -615,7 +619,7 @@ export function RunCommandMenuBody(props: {
         rows={controller.menu.limit}
         limit={controller.menu.limit()}
         compact={controller.layout().compact}
-        empty="No results found"
+        empty="Aucun résultat"
         border={false}
         paddingLeft={panelPad(props.mono)}
         paddingRight={panelPad(props.mono)}
@@ -644,7 +648,7 @@ export function RunAgentSelectBody(props: {
         category: "",
         display: agent.name || (agent.id === "build" ? "Agent" : agent.id),
         description: agent.description,
-        footer: props.current() === agent.id ? "current" : undefined,
+        footer: props.current() === agent.id ? "actuel" : undefined,
         footerTone: "selection" as const,
         keywords: `${agent.id} ${agent.name} ${agent.description ?? ""}`,
         id: agent.id,
@@ -661,12 +665,12 @@ export function RunAgentSelectBody(props: {
 
   return (
     <PanelShell
-      title="Select agent"
+      title="Choisir un agent"
       layout={controller.layout()}
       query={controller.query()}
       count={controller.items().length}
       total={entries().length}
-      placeholder="Search"
+      placeholder="Rechercher"
       theme={props.theme}
       inputRef={controller.inputRef}
       onQuery={controller.setQuery}
@@ -680,7 +684,7 @@ export function RunAgentSelectBody(props: {
         rows={controller.menu.limit}
         limit={controller.menu.limit()}
         compact={controller.layout().compact}
-        empty="No agents found"
+        empty="Aucun agent trouvé"
         border={false}
         paddingLeft={panelPad(props.mono)}
         paddingRight={panelPad(props.mono)}
@@ -703,72 +707,74 @@ export function RunSettingsBody(props: {
   const [saving, setSaving] = createSignal<SettingEntry["key"]>()
   const entries = createMemo<SettingEntry[]>(() => [
     {
-      category: "Transcript",
-      display: "Verbosity",
-      footer: saving() === "verbosity" ? "saving" : verbosityLabel(matchMiniVerbosity(props.settings())),
+      category: "Transcription",
+      display: "Verbosité",
+      footer: saving() === "verbosity" ? "enreg…" : verbosityLabel(matchMiniVerbosity(props.settings())),
       footerTone: saving() === "verbosity" ? "running" : "selection",
-      keywords: `verbosity quiet default everything custom noise ${verbosityLabel(matchMiniVerbosity(props.settings()))}`,
+      keywords: `verbosité verbosity quiet default everything custom noise ${verbosityLabel(matchMiniVerbosity(props.settings()))}`,
       key: "verbosity",
     },
     {
-      category: "Transcript",
-      display: "Thinking",
-      footer: saving() === "thinking" ? "saving" : props.settings().thinking,
+      category: "Transcription",
+      display: "Réflexion",
+      footer: saving() === "thinking" ? "enreg…" : props.settings().thinking === "show" ? "afficher" : "masquer",
       footerTone: saving() === "thinking" ? "running" : "selection",
-      keywords: `thinking reasoning ${props.settings().thinking}`,
+      keywords: `réflexion thinking reasoning ${props.settings().thinking}`,
       key: "thinking",
     },
     {
-      category: "Transcript",
-      display: "Tools",
-      footer: saving() === "tools" ? "saving" : props.settings().tools,
+      category: "Transcription",
+      display: "Outils",
+      footer: saving() === "tools" ? "enreg…" : props.settings().tools === "show" ? "afficher" : "masquer",
       footerTone: saving() === "tools" ? "running" : "selection",
-      keywords: `tools files skills activity work steps intermediate ${props.settings().tools}`,
+      keywords: `outils tools files skills activity work steps intermediate ${props.settings().tools}`,
       key: "tools",
     },
     {
-      category: "Transcript",
+      category: "Transcription",
       display: "Shell",
-      footer: saving() === "shell_output" ? "saving" : props.settings().shell_output,
+      footer:
+        saving() === "shell_output" ? "enreg…" : props.settings().shell_output === "show" ? "afficher" : "masquer",
       footerTone: saving() === "shell_output" ? "running" : "selection",
       keywords: `shell tool command output ${props.settings().shell_output}`,
       key: "shell_output",
     },
     {
-      category: "Transcript",
-      display: "Turn summary",
-      footer: saving() === "turn_summary" ? "saving" : props.settings().turn_summary,
+      category: "Transcription",
+      display: "Résumé du tour",
+      footer:
+        saving() === "turn_summary" ? "enreg…" : props.settings().turn_summary === "show" ? "afficher" : "masquer",
       footerTone: saving() === "turn_summary" ? "running" : "selection",
-      keywords: `turn summary agent model duration ${props.settings().turn_summary}`,
+      keywords: `résumé tour turn summary agent model duration ${props.settings().turn_summary}`,
       key: "turn_summary",
     },
     {
       category: "Terminal",
-      display: "Footer details",
-      footer: saving() === "footer" ? "saving" : props.settings().footer,
+      display: "Détails du pied de page",
+      footer: saving() === "footer" ? "enreg…" : props.settings().footer === "show" ? "afficher" : "masquer",
       footerTone: saving() === "footer" ? "running" : "selection",
-      keywords: `footer status activity model context usage ${props.settings().footer}`,
+      keywords: `footer pied de page status activity model context usage ${props.settings().footer}`,
       key: "footer",
     },
     {
       category: "Terminal",
-      display: "Splash",
-      footer: saving() === "splash" ? "saving" : props.settings().splash,
+      display: "Écran d’accueil",
+      footer: saving() === "splash" ? "enreg…" : props.settings().splash === "show" ? "afficher" : "masquer",
       footerTone: saving() === "splash" ? "running" : "selection",
-      keywords: `splash entry exit banner ${props.settings().splash}`,
+      keywords: `splash écran accueil entry exit banner ${props.settings().splash}`,
       key: "splash",
     },
     {
       category: "Terminal",
-      display: "Monochrome UI",
-      footer: saving() === "mono" ? "saving" : props.settings().mono ? "on" : "off",
+      display: "Interface monochrome",
+      footer: saving() === "mono" ? "enreg…" : props.settings().mono ? "oui" : "non",
       footerTone: saving() === "mono" ? "running" : "selection",
-      keywords: `mono monochrome ascii legacy compat terminal ${props.settings().mono ? "on" : "off"}`,
+      keywords: `mono monochrome ascii legacy compat terminal ${props.settings().mono ? "oui on" : "non off"}`,
       key: "mono",
     },
     {
       category: "Terminal",
-      display: "Work spinner",
+      display: "Indicateur d’activité",
       icon: (color) => (
         <OneCellSpinner
           animation={props.mono ? SEED_MONO : WORK_SPINNERS[props.settings().work_spinner]}
@@ -780,10 +786,10 @@ export function RunSettingsBody(props: {
       ),
       footer:
         saving() === "work_spinner"
-          ? "saving"
+          ? "enreg…"
           : props.settings().work_spinner.replace("block-", "").replaceAll("-", " "),
       footerTone: saving() === "work_spinner" ? "running" : "selection",
-      keywords: `work spinner animation ${props.settings().work_spinner}`,
+      keywords: `indicateur activité work spinner animation ${props.settings().work_spinner}`,
       key: "work_spinner",
     },
   ])
@@ -826,17 +832,17 @@ export function RunSettingsBody(props: {
 
   return (
     <PanelShell
-      title="Settings"
+      title="Paramètres"
       layout={controller.layout()}
       countVisible={false}
       query={controller.query()}
       count={controller.items().length}
       total={entries().length}
-      placeholder="Search"
+      placeholder="Rechercher"
       theme={props.theme}
       inputRef={controller.inputRef}
       onQuery={controller.setQuery}
-      hint="left/right change"
+      hint="gauche/droite modifier"
       mono={props.mono}
     >
       <RunFooterMenu
@@ -847,7 +853,7 @@ export function RunSettingsBody(props: {
         rows={controller.menu.limit}
         limit={controller.menu.limit()}
         compact={controller.layout().compact}
-        empty="No settings found"
+        empty="Aucun paramètre trouvé"
         border={false}
         paddingLeft={panelPad(props.mono)}
         paddingRight={panelPad(props.mono)}
@@ -911,16 +917,16 @@ export function RunSubagentSelectBody(props: {
 
   return (
     <PanelShell
-      title="Select subagent"
+      title="Choisir un sous-agent"
       layout={controller.layout()}
       query={controller.query()}
       count={controller.items().length}
       total={entries().length}
-      placeholder="Search"
+      placeholder="Rechercher"
       theme={props.theme}
       inputRef={controller.inputRef}
       onQuery={controller.setQuery}
-      hint={`tab show ${active() ? "inactive" : "active"}`}
+      hint={`tab afficher ${active() ? "inactifs" : "actifs"}`}
       mono={props.mono}
     >
       <RunFooterMenu
@@ -931,7 +937,7 @@ export function RunSubagentSelectBody(props: {
         rows={controller.menu.rows}
         limit={controller.menu.limit()}
         compact={controller.layout().compact}
-        empty="No subagents found"
+        empty="Aucun sous-agent trouvé"
         border={false}
         paddingLeft={panelPad(props.mono)}
         paddingRight={panelPad(props.mono)}
@@ -957,7 +963,7 @@ export function RunQueuedPromptSelectBody(props: {
     props.prompts().map((prompt) => ({
       category: "",
       display: prompt.prompt.text.replaceAll("\n", " "),
-      footer: prompt.delivery === "queue" ? "queued" : "steering",
+      footer: prompt.delivery === "queue" ? "en file" : "prioritaire",
       keywords: prompt.prompt.text,
       prompt,
     })),
@@ -977,7 +983,7 @@ export function RunQueuedPromptSelectBody(props: {
     commands: [
       {
         id: "queued_prompt.undo",
-        title: "Undo",
+        title: "Annuler",
         group: "Prompt",
         run() {
           const item = controller.items()[controller.menu.selected()]
@@ -987,7 +993,7 @@ export function RunQueuedPromptSelectBody(props: {
       },
       {
         id: "queued_prompt.delete",
-        title: "Delete pending prompt",
+        title: "Supprimer l’invite en attente",
         group: "Prompt",
         run() {
           const item = controller.items()[controller.menu.selected()]
@@ -1000,19 +1006,21 @@ export function RunQueuedPromptSelectBody(props: {
 
   return (
     <PanelShell
-      title="Pending prompts"
+      title="Invites en attente"
       layout={controller.layout()}
       query={controller.query()}
       count={controller.items().length}
       total={entries().length}
-      placeholder="Search"
+      placeholder="Rechercher"
       theme={props.theme}
       inputRef={controller.inputRef}
       onQuery={controller.setQuery}
       hint={[
-        controller.items()[controller.menu.selected()]?.prompt.delivery === "steer" ? "enter queue" : "enter steer",
-        deleteShortcut() ? `${deleteShortcut()} delete` : undefined,
-        undoShortcut() ? `${undoShortcut()} undo` : undefined,
+        controller.items()[controller.menu.selected()]?.prompt.delivery === "steer"
+          ? "enter en file"
+          : "enter prioritaire",
+        deleteShortcut() ? `${deleteShortcut()} supprimer` : undefined,
+        undoShortcut() ? `${undoShortcut()} annuler` : undefined,
       ]
         .filter(Boolean)
         .join(" · ")}
@@ -1026,7 +1034,7 @@ export function RunQueuedPromptSelectBody(props: {
         rows={controller.menu.rows}
         limit={controller.menu.limit()}
         compact={controller.layout().compact}
-        empty="No pending prompts"
+        empty="Aucune invite en attente"
         border={false}
         paddingLeft={panelPad(props.mono)}
         paddingRight={panelPad(props.mono)}
@@ -1049,17 +1057,17 @@ export function RunVariantSelectBody(props: {
   const entries = createMemo<VariantEntry[]>(() => [
     {
       category: "",
-      display: "Default",
-      footer: props.current() === undefined ? "current" : undefined,
+      display: "Par défaut",
+      footer: props.current() === undefined ? "actuel" : undefined,
       footerTone: "selection",
-      keywords: "default",
+      keywords: "défaut default",
       variant: undefined,
       current: props.current() === undefined,
     },
     ...props.variants().map((variant) => ({
       category: "",
       display: variant,
-      footer: props.current() === variant ? "current" : undefined,
+      footer: props.current() === variant ? "actuel" : undefined,
       footerTone: "selection" as const,
       keywords: variant,
       variant,
@@ -1076,12 +1084,12 @@ export function RunVariantSelectBody(props: {
 
   return (
     <PanelShell
-      title="Select variant"
+      title="Choisir une variante"
       layout={controller.layout()}
       query={controller.query()}
       count={controller.items().length}
       total={entries().length}
-      placeholder="Search"
+      placeholder="Rechercher"
       theme={props.theme}
       inputRef={controller.inputRef}
       onQuery={controller.setQuery}
@@ -1095,7 +1103,7 @@ export function RunVariantSelectBody(props: {
         rows={controller.menu.limit}
         limit={controller.menu.limit()}
         compact={controller.layout().compact}
-        empty="No results found"
+        empty="Aucun résultat"
         border={false}
         paddingLeft={panelPad(props.mono)}
         paddingRight={panelPad(props.mono)}
@@ -1123,13 +1131,7 @@ export function RunModelSelectBody(props: {
           .map(([modelID, model]) => {
             const title = model.name ?? modelID
             const current = props.current()?.providerID === provider.id && props.current()?.modelID === modelID
-            const footer = current
-              ? "current"
-              : model.cost?.input === 0 && provider.id === "mai"
-                ? "Free"
-                : title !== modelID
-                  ? modelID
-                  : undefined
+            const footer = current ? "actuel" : title !== modelID ? modelID : undefined
             return {
               providerID: provider.id,
               modelID,
@@ -1167,12 +1169,12 @@ export function RunModelSelectBody(props: {
 
   return (
     <PanelShell
-      title="Select model"
+      title="Choisir un modèle"
       layout={controller.layout()}
       query={controller.query()}
       count={controller.items().length}
       total={entries().length}
-      placeholder="Search"
+      placeholder="Rechercher"
       theme={props.theme}
       inputRef={controller.inputRef}
       onQuery={controller.setQuery}
@@ -1192,7 +1194,7 @@ export function RunModelSelectBody(props: {
         rows={controller.menu.limit}
         limit={controller.menu.limit()}
         compact={controller.layout().compact}
-        empty={props.providers() ? "No results found" : "Models loading"}
+        empty={props.providers() ? "Aucun résultat" : "Chargement des modèles"}
         border={false}
         paddingLeft={panelPad(props.mono)}
         paddingRight={panelPad(props.mono)}

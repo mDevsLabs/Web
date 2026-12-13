@@ -284,7 +284,7 @@ export function evaluatePluginBundle(code: string, host: PluginBundleHost): Plug
       // SAFETY: `matchesPlugin` checked each store's scope and schema; `is` keeps the declaration whole.
       stores: plugin.stores as Declarations["stores"],
       icons: plugin.icons,
-      i18n: plugin.i18n && { ...plugin.i18n, en: plugin.i18n.en ?? {} },
+      i18n: plugin.i18n && { ...plugin.i18n, fr: plugin.i18n.fr ?? plugin.i18n.en ?? {} },
     },
     // SAFETY: a bundle is plain JavaScript; a function is all the host can check of a setup.
     setup: plugin.setup as PluginBundle["setup"],

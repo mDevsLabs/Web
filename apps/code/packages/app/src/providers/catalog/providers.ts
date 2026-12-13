@@ -95,9 +95,7 @@ export function useProviders(directory: Accessor<string | undefined>) {
 
       if (integrations.list().some((integration) => integration.connections.length > 0)) return true
 
-      return providers().connected.some(
-        (id) => Object.keys(providers().all.get(id)?.models ?? {}).length > 0,
-      )
+      return providers().connected.some((id) => Object.keys(providers().all.get(id)?.models ?? {}).length > 0)
     },
     paid: () => {
       const connected = new Set(providers().connected)

@@ -139,7 +139,7 @@ test("a one-cell spinner keeps up with the clock across a late frame", async () 
     await using app = await mount(() => <OneCellSpinner animation={SEED_WORK} color="#ffffff" />)
     const out: string[] = []
     for (let i = 0; i < 6; i++) {
-      if (late) (app.clock.advance(400), await app.renderOnce(), await app.renderer.idle())
+      if (late) app.clock.advance(400), await app.renderOnce(), await app.renderer.idle()
       else await app.run(400)
       await app.renderOnce()
       out.push(JSON.stringify(app.captureSpans().lines[0]!.spans[0]))

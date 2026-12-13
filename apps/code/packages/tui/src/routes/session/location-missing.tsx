@@ -44,12 +44,16 @@ export function SessionLocationMissing(props: { directory: string; projectID: st
               return result.directory
             })
             .catch((error) => {
-              toast.show({ title: "Creating workspace failed", message: errorMessage(error), variant: "error" })
+              toast.show({
+                title: "Échec de création de l’espace de travail",
+                message: errorMessage(error),
+                variant: "error",
+              })
               return undefined
             })
     if (!directory) return
     await client.api.session.move({ sessionID: props.sessionID, directory }).catch((error) => {
-      toast.show({ title: "Failed to move session", message: errorMessage(error), variant: "error" })
+      toast.show({ title: "Impossible de déplacer la session", message: errorMessage(error), variant: "error" })
     })
   }
 
@@ -64,17 +68,17 @@ export function SessionLocationUnavailable(props: { directory: string; onMove: (
   return (
     <SessionQuestion
       id="session.location-missing"
-      group="Session recovery"
-      choicesLabel="Recovery actions"
+      group="Récupération de session"
+      choicesLabel="Actions de récupération"
       instance={props.directory}
-      title="Session location unavailable"
+      title="Emplacement de session indisponible"
       body={
         <box paddingLeft={1} gap={1}>
           <text fg={theme.text.muted}>{directory()}</text>
-          <text fg={theme.text.base}>Choose another directory to continue this session.</text>
+          <text fg={theme.text.base}>Choisissez un autre répertoire pour poursuivre cette session.</text>
         </box>
       }
-      options={{ move: "Choose directory" }}
+      options={{ move: "Choisir un répertoire" }}
       onSelect={props.onMove}
     />
   )

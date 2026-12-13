@@ -138,7 +138,11 @@ const resolveWindowsAppPath = Effect.fn("DesktopFiles.resolveWindowsAppPath")(fu
 
   if (key) {
     for (const file of paths) {
-      const dirs = [path.dirname(file), path.dirname(path.dirname(file)), path.dirname(path.dirname(path.dirname(file)))]
+      const dirs = [
+        path.dirname(file),
+        path.dirname(path.dirname(file)),
+        path.dirname(path.dirname(path.dirname(file))),
+      ]
 
       for (const dir of dirs) {
         const entries = yield* fs.readDirectory(dir).pipe(Effect.orElseSucceed(() => []))
@@ -182,7 +186,10 @@ function windowsInstallCandidates(appName: string, env: NodeJS.ProcessEnv) {
   if (appName === "wt") return under(local, "Microsoft\\WindowsApps\\wt.exe")
 
   if (appName === "Sublime Text")
-    return [...under(programs, "Sublime Text\\sublime_text.exe"), ...under(programs, "Sublime Text 3\\sublime_text.exe")]
+    return [
+      ...under(programs, "Sublime Text\\sublime_text.exe"),
+      ...under(programs, "Sublime Text 3\\sublime_text.exe"),
+    ]
 
   return []
 }

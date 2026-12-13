@@ -24,7 +24,7 @@ export default function PluginHotReload() {
 
 // Unchanged modules keep their URL, so importing them again returns the same module.
 async function changed(current: Entry, next: Entry) {
-  if (current.i18n?.en !== next.i18n?.en) return true
+  if (current.i18n?.fr !== next.i18n?.fr) return true
 
   if (!current.windowEntry || !next.windowEntry) return current.windowEntry !== next.windowEntry
   const [before, after] = await Promise.all([current.windowEntry().catch(() => undefined), next.windowEntry()])

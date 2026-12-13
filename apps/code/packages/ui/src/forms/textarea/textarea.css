@@ -67,6 +67,10 @@
   font-variation-settings: "slnt" 0;
 }
 
+[data-component="textarea-v2"] [data-slot="textarea-v2-textarea"]:is(:focus, :focus-visible) {
+  outline: none;
+}
+
 [data-component="textarea-v2"] [data-slot="textarea-v2-textarea"]::placeholder {
   color: var(--v2-text-text-faint);
 }

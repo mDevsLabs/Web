@@ -771,7 +771,6 @@ export const SessionQuestionDockClassic: Component<{
 
         return false
       }
-
       // Read with the card's own layout, so the target keeps the dock's height limit.
       ;["height", "flex"].forEach((prop) => body.style.removeProperty(prop))
       spring.set(body.getBoundingClientRect().height)

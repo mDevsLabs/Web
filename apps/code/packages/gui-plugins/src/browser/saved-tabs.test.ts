@@ -49,8 +49,12 @@ describe("saved browser tabs", () => {
     expect(tabIcon(page("a"), "data:image/png;base64,BB", kept)).toBe("data:image/png;base64,BB")
     // Another site's page has its own icon, or none.
     expect(tabIcon(page("a", "", "https://other.example/", true), undefined, kept)).toBeUndefined()
-    expect(savedTab(saveTabs(saved, "s", [page("a", "A", "https://a.example/next")]) ?? empty, "s", "a")?.icon).toBe(icon)
-    expect(savedTab(saveTabs(saved, "s", [page("a", "O", "https://other.example/")]) ?? empty, "s", "a")?.icon).toBeUndefined()
+    expect(savedTab(saveTabs(saved, "s", [page("a", "A", "https://a.example/next")]) ?? empty, "s", "a")?.icon).toBe(
+      icon,
+    )
+    expect(
+      savedTab(saveTabs(saved, "s", [page("a", "O", "https://other.example/")]) ?? empty, "s", "a")?.icon,
+    ).toBeUndefined()
     // The same icon, an icon too large to keep, and a tab that is not saved write nothing.
     expect(saveIcon(saved, "s", "a", icon)).toBeUndefined()
     expect(saveIcon(saved, "s", "a", `data:image/png;base64,${"A".repeat(6_000)}`)).toBeUndefined()

@@ -159,7 +159,10 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
           Flag.withDescription("En-tête de requête au format nom:valeur"),
           Flag.atMost(100),
         ),
-        param: Flag.KeyValuePair("param").pipe(Flag.withDescription("Paramètre de chemin ou de requête OpenAPI"), Flag.optional),
+        param: Flag.KeyValuePair("param").pipe(
+          Flag.withDescription("Paramètre de chemin ou de requête OpenAPI"),
+          Flag.optional,
+        ),
       },
     }),
     Spec.make("debug", {
@@ -229,7 +232,7 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
           },
         }),
         Spec.make("usage", {
-          description: "Afficher le forfait mAI et le quota hebdomadaire de jetons",
+          description: "Afficher le forfait mAI et l’utilisation IA, images et audio (%)",
           params: {
             format: OutputFormatFlag,
           },
@@ -258,18 +261,24 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
       },
     }),
     Spec.make("usage", {
-      description: "Afficher le quota hebdomadaire de jetons mAI",
+      description: "Afficher le forfait mAI et l’utilisation IA, images et audio (%)",
       globalFlags: ServerFlags,
       params: {
         format: OutputFormatFlag,
       },
     }),
     Spec.make("mcp", {
-      description: "Gérer les serveurs MCP (Model Context Protocol)",
+      description: "Gérer les serveurs MCP (Model Context Protocol) et le catalogue mAI Web",
       commands: [
         Spec.make("list", {
           description: "Lister les serveurs MCP configurés et leur statut",
           globalFlags: ServerFlags,
+          params: {
+            mai: Flag.Boolean("mai").pipe(
+              Flag.withDescription("Inclure les serveurs MCP synchronisés sur mAI Web"),
+              Flag.withDefault(false),
+            ),
+          },
         }),
         Spec.make("add", {
           description: "Ajouter un serveur MCP à votre configuration",
@@ -294,6 +303,46 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
             ),
           },
         }),
+        Spec.make("templates", {
+          description: "Lister les modèles du catalogue MCP mAI Web",
+          params: {
+            category: Flag.String("category").pipe(
+              Flag.withDescription("Filtrer par identifiant ou libellé de catégorie"),
+              Flag.optional,
+            ),
+            format: OutputFormatFlag,
+          },
+        }),
+        Spec.make("install", {
+          description: "Installer un modèle MCP depuis le catalogue mAI Web",
+          params: {
+            template: Argument.String("template").pipe(
+              Argument.withDescription("Identifiant ou nom du modèle MCP (ex. context7, stripe)"),
+            ),
+            env: Flag.KeyValuePair("env").pipe(
+              Flag.withDescription("Identifiant requis au format CLE=VALEUR"),
+              Flag.optional,
+            ),
+          },
+        }),
+        Spec.make("enable", {
+          description: "Activer un serveur MCP installé sur votre compte mAI Web",
+          params: {
+            server: Argument.String("server").pipe(Argument.withDescription("Nom ou identifiant du serveur MCP mAI")),
+          },
+        }),
+        Spec.make("disable", {
+          description: "Désactiver un serveur MCP installé sur votre compte mAI Web",
+          params: {
+            server: Argument.String("server").pipe(Argument.withDescription("Nom ou identifiant du serveur MCP mAI")),
+          },
+        }),
+        Spec.make("remove", {
+          description: "Supprimer un serveur MCP de votre compte mAI Web",
+          params: {
+            server: Argument.String("server").pipe(Argument.withDescription("Nom ou identifiant du serveur MCP mAI")),
+          },
+        }),
         Spec.make("auth", {
           description: "S’authentifier auprès d’un serveur MCP distant OAuth",
           globalFlags: ServerFlags,
@@ -309,7 +358,7 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
       ],
     }),
     Spec.make("plugin", {
-      description: "Gérer les plugins",
+      description: "Gérer les plugins locaux et du catalogue mAI Web",
       commands: [
         Spec.make("list", {
           description: "Lister les plugins",
@@ -319,12 +368,50 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
               Flag.withDescription("Inclure les plugins serveur intégrés"),
               Flag.withDefault(false),
             ),
+            mai: Flag.Boolean("mai").pipe(
+              Flag.withDescription("Afficher aussi le catalogue complet et vos plugins mAI Web"),
+              Flag.withDefault(false),
+            ),
           },
         }),
         Spec.make("add", {
-          description: "Installer un plugin et l’ajouter à la configuration globale",
+          description: "Installer un plugin (catalogue mAI Web, paquet npm ou Git)",
           params: {
-            package: Argument.String("package").pipe(Argument.withDescription("Spécificateur de paquet npm ou Git")),
+            package: Argument.String("package").pipe(
+              Argument.withDescription("ID du catalogue mAI (ex. github), paquet npm ou URL Git"),
+            ),
+            mai: Flag.Boolean("mai").pipe(
+              Flag.withDescription("Forcer l’installation depuis le catalogue mAI Web"),
+              Flag.withDefault(false),
+            ),
+            token: Flag.String("token").pipe(
+              Flag.withDescription("Jeton d’intégration mAI Web (chiffrement AES-256-GCM)"),
+              Flag.optional,
+            ),
+            field: Flag.KeyValuePair("field").pipe(
+              Flag.withDescription("Champ d’intégration multi-champs au format CLE=VALEUR"),
+              Flag.optional,
+            ),
+          },
+        }),
+        Spec.make("enable", {
+          description: "Activer un plugin mAI Web",
+          params: {
+            plugin: Argument.String("plugin").pipe(Argument.withDescription("Identifiant ou nom du plugin mAI Web")),
+            custom: Flag.Boolean("custom").pipe(
+              Flag.withDescription("Cibler un plugin personnel créé dans mAI Web"),
+              Flag.withDefault(false),
+            ),
+          },
+        }),
+        Spec.make("disable", {
+          description: "Désactiver un plugin mAI Web",
+          params: {
+            plugin: Argument.String("plugin").pipe(Argument.withDescription("Identifiant ou nom du plugin mAI Web")),
+            custom: Flag.Boolean("custom").pipe(
+              Flag.withDescription("Cibler un plugin personnel créé dans mAI Web"),
+              Flag.withDefault(false),
+            ),
           },
         }),
         Spec.make("check", {
@@ -348,9 +435,74 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
           },
         }),
         Spec.make("remove", {
-          description: "Supprimer un plugin de la configuration globale",
+          description: "Supprimer un plugin (catalogue mAI Web ou configuration globale)",
           params: {
-            package: Argument.String("package").pipe(Argument.withDescription("Spécificateur de paquet configuré")),
+            package: Argument.String("package").pipe(
+              Argument.withDescription("Identifiant mAI Web ou spécificateur de paquet configuré"),
+            ),
+            mai: Flag.Boolean("mai").pipe(
+              Flag.withDescription("Supprimer depuis votre compte mAI Web uniquement"),
+              Flag.withDefault(false),
+            ),
+          },
+        }),
+      ],
+    }),
+    Spec.make("skill", {
+      description: "Gérer les skills et modèles de skills mAI Web",
+      commands: [
+        Spec.make("list", {
+          description: "Lister les skills et templates installés depuis mAI Web",
+          params: {
+            format: OutputFormatFlag,
+          },
+        }),
+        Spec.make("templates", {
+          description: "Lister les templates de skills du catalogue mAI Web",
+          params: {
+            category: Flag.String("category").pipe(
+              Flag.withDescription("Filtrer par identifiant ou libellé de catégorie"),
+              Flag.optional,
+            ),
+            format: OutputFormatFlag,
+          },
+        }),
+        Spec.make("install", {
+          description: "Installer un template de skill depuis le catalogue mAI Web",
+          params: {
+            template: Argument.String("template").pipe(
+              Argument.withDescription("Identifiant ou nom du template de skill"),
+            ),
+          },
+        }),
+        Spec.make("enable", {
+          description: "Activer un skill ou template installé sur votre compte mAI Web",
+          params: {
+            skill: Argument.String("skill").pipe(Argument.withDescription("Identifiant ou nom du skill")),
+            personal: Flag.Boolean("personal").pipe(
+              Flag.withDescription("Cibler uniquement un skill personnel (hors template)"),
+              Flag.withDefault(false),
+            ),
+          },
+        }),
+        Spec.make("disable", {
+          description: "Désactiver un skill ou template installé sur votre compte mAI Web",
+          params: {
+            skill: Argument.String("skill").pipe(Argument.withDescription("Identifiant ou nom du skill")),
+            personal: Flag.Boolean("personal").pipe(
+              Flag.withDescription("Cibler uniquement un skill personnel (hors template)"),
+              Flag.withDefault(false),
+            ),
+          },
+        }),
+        Spec.make("remove", {
+          description: "Désinstaller un template ou supprimer un skill personnel de mAI Web",
+          params: {
+            skill: Argument.String("skill").pipe(Argument.withDescription("Identifiant ou nom du skill")),
+            personal: Flag.Boolean("personal").pipe(
+              Flag.withDescription("Supprimer un skill personnel (hors template)"),
+              Flag.withDefault(false),
+            ),
           },
         }),
       ],
@@ -385,16 +537,31 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
           Flag.withDescription("Filtrer par ID de projet, ou utiliser « . » pour le projet courant"),
           Flag.optional,
         ),
-        models: Flag.Boolean("models").pipe(Flag.withDescription("Afficher l’utilisation des modèles"), Flag.withDefault(false)),
-        tools: Flag.Boolean("tools").pipe(Flag.withDescription("Afficher la fiabilité des outils"), Flag.withDefault(false)),
-        cost: Flag.Boolean("cost").pipe(Flag.withDescription("Afficher le coût et le détail des jetons"), Flag.withDefault(false)),
-        full: Flag.Boolean("full").pipe(Flag.withDescription("Afficher toutes les sections détaillées"), Flag.withDefault(false)),
+        models: Flag.Boolean("models").pipe(
+          Flag.withDescription("Afficher l’utilisation des modèles"),
+          Flag.withDefault(false),
+        ),
+        tools: Flag.Boolean("tools").pipe(
+          Flag.withDescription("Afficher la fiabilité des outils"),
+          Flag.withDefault(false),
+        ),
+        cost: Flag.Boolean("cost").pipe(
+          Flag.withDescription("Afficher le coût et le détail des jetons"),
+          Flag.withDefault(false),
+        ),
+        full: Flag.Boolean("full").pipe(
+          Flag.withDescription("Afficher toutes les sections détaillées"),
+          Flag.withDefault(false),
+        ),
         limit: Flag.Int("limit").pipe(
           Flag.withSchema(Schema.Int.check(Schema.isGreaterThanOrEqualTo(1))),
           Flag.withDescription("Nombre de lignes dans les sections détaillées"),
           Flag.withDefault(5),
         ),
-        json: Flag.Boolean("json").pipe(Flag.withDescription("Sortir les statistiques en JSON"), Flag.withDefault(false)),
+        json: Flag.Boolean("json").pipe(
+          Flag.withDescription("Sortir les statistiques en JSON"),
+          Flag.withDefault(false),
+        ),
       },
     }),
     Spec.make("mini", {
@@ -416,7 +583,9 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
           Flag.withDefault(false),
         ),
         replay: Flag.Boolean("replay").pipe(
-          Flag.withDescription("Restaurer l’historique à la reprise et au redimensionnement (--no-replay pour désactiver)"),
+          Flag.withDescription(
+            "Restaurer l’historique à la reprise et au redimensionnement (--no-replay pour désactiver)",
+          ),
           Flag.optional,
         ),
         replayLimit: Flag.Int("replay-limit").pipe(
@@ -429,7 +598,11 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
           Flag.optional,
         ),
         agent: Flag.String("agent").pipe(Flag.withDescription("Agent à utiliser"), Flag.optional),
-        prompt: Flag.String("prompt").pipe(Flag.withAlias("p"), Flag.withDescription("Invite à envoyer"), Flag.optional),
+        prompt: Flag.String("prompt").pipe(
+          Flag.withAlias("p"),
+          Flag.withDescription("Invite à envoyer"),
+          Flag.optional,
+        ),
         demo: Flag.Boolean("demo").pipe(Flag.withDefault(false), Flag.withHidden),
       },
     }),
@@ -479,7 +652,10 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
           Flag.withDescription("Créer la session archivée (utile en script ou CI)"),
           Flag.withDefault(false),
         ),
-        thinking: Flag.Boolean("thinking").pipe(Flag.withDescription("Afficher les blocs de réflexion"), Flag.withDefault(false)),
+        thinking: Flag.Boolean("thinking").pipe(
+          Flag.withDescription("Afficher les blocs de réflexion"),
+          Flag.withDefault(false),
+        ),
         ...PermissionParams,
       },
     }),
@@ -607,7 +783,10 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
           description: "Mettre à jour le worker d’une machine",
           params: {
             name: Argument.String("name").pipe(Argument.withDescription("Nom de la machine"), Argument.optional),
-            all: Flag.Boolean("all").pipe(Flag.withDescription("Mettre à jour toutes les machines en ligne"), Flag.withDefault(false)),
+            all: Flag.Boolean("all").pipe(
+              Flag.withDescription("Mettre à jour toutes les machines en ligne"),
+              Flag.withDefault(false),
+            ),
             to: Flag.String("to").pipe(
               Flag.withDescription(
                 "Version cible du worker, par exemple 0.2.0 (par défaut : celle recommandée par le serveur)",
@@ -625,25 +804,6 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
           },
         }),
       ],
-    }),
-    Spec.make("pair", {
-      description: "Afficher des liens à usage unique pour connecter un navigateur ou une application",
-      params: {
-        url: serverURLFlag("Utiliser une URL serveur HTTP(S) externe dans les liens d’appairage"),
-        remote: Flag.Boolean("remote").pipe(
-          Flag.withDescription(
-            "Appairer via l’adresse distante OpenTunnel, en activant l’accès à distance si besoin (expose le serveur sur Internet)",
-          ),
-          Flag.withDefault(false),
-        ),
-        yes: Flag.Boolean("yes").pipe(
-          Flag.withAlias("y"),
-          Flag.withDescription(
-            "Accepter l’exposition du serveur sur Internet lors de la première activation de --remote",
-          ),
-          Flag.withDefault(false),
-        ),
-      },
     }),
     Spec.make("serve", {
       description: "Démarrer le serveur API v2 et web",
@@ -700,7 +860,10 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
           description: "Gérer et exécuter les commandes développeur sauvegardées",
           params: {
             dir: Flag.String("dir").pipe(Flag.withDescription("Répertoire du projet"), Flag.optional),
-            add: Flag.String("add").pipe(Flag.withDescription("Ajouter une commande shell à sauvegarder"), Flag.optional),
+            add: Flag.String("add").pipe(
+              Flag.withDescription("Ajouter une commande shell à sauvegarder"),
+              Flag.optional,
+            ),
             label: Flag.String("label").pipe(Flag.withDescription("Libellé de la commande ajoutée"), Flag.optional),
             run: Flag.String("run").pipe(Flag.withDescription("ID ou commande à exécuter"), Flag.optional),
             remove: Flag.String("remove").pipe(Flag.withDescription("ID de commande à supprimer"), Flag.optional),

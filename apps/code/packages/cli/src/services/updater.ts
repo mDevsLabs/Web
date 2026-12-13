@@ -114,7 +114,10 @@ function compareSemver(aRaw: string, bRaw: string): number {
   return 0
 }
 
-export function resolveCliAssetName(platform: string = process.platform, arch: string = process.arch): string | undefined {
+export function resolveCliAssetName(
+  platform: string = process.platform,
+  arch: string = process.arch,
+): string | undefined {
   if (platform === "linux" && arch === "x64") return "mai-cli-linux-x64-baseline.tar.gz"
   if (platform === "linux" && arch === "arm64") return "mai-cli-linux-arm64.tar.gz"
   if (platform === "darwin" && arch === "arm64") return "mai-cli-darwin-arm64.tar.gz"
@@ -129,7 +132,10 @@ export function detectInstallMethod(execPath = process.execPath, argv1 = process
   if (full.includes("node_modules/@mdevs/mai-cli")) return "npm"
   const execBase = path.basename(execPath).toLowerCase()
   const normalizedExec = execPath.replaceAll("\\", "/").toLowerCase()
-  if (normalizedExec.includes("/.mai/bin/") || (!full.includes("node_modules") && (execBase === "mai" || execBase === "mai.exe"))) {
+  if (
+    normalizedExec.includes("/.mai/bin/") ||
+    (!full.includes("node_modules") && (execBase === "mai" || execBase === "mai.exe"))
+  ) {
     return "curl"
   }
   return undefined
@@ -144,7 +150,12 @@ export function verifyArchiveIntegrity(
   if (!/^[a-f0-9]{64}$/.test(normalizedExpected)) {
     return { ok: false, reason: "Empreinte SHA-256 absente ou invalide dans installer-manifest.json." }
   }
-  if (typeof expectedSize === "number" && Number.isFinite(expectedSize) && expectedSize > 0 && bytes.byteLength !== expectedSize) {
+  if (
+    typeof expectedSize === "number" &&
+    Number.isFinite(expectedSize) &&
+    expectedSize > 0 &&
+    bytes.byteLength !== expectedSize
+  ) {
     return {
       ok: false,
       reason: `Taille d’archive inattendue : ${bytes.byteLength} octets reçus contre ${expectedSize} attendus.`,
@@ -195,7 +206,8 @@ export async function fetchLatestMaiRelease(input?: {
       html_url?: unknown
       assets?: unknown
     }
-    const tagRaw = typeof payload.tag_name === "string" ? payload.tag_name : typeof payload.name === "string" ? payload.name : ""
+    const tagRaw =
+      typeof payload.tag_name === "string" ? payload.tag_name : typeof payload.name === "string" ? payload.name : ""
     const semver = extractSemverFromTag(tagRaw)
     if (!semver) {
       return {
@@ -417,7 +429,8 @@ export async function applyMaiUpdate(
   }
   if (method === "npm" || method === "pnpm") {
     const cmd = method === "pnpm" ? "pnpm" : "npm"
-    const args = method === "pnpm" ? ["add", "-g", `@mdevs/mai-cli@${clean}`] : ["install", "-g", `@mdevs/mai-cli@${clean}`]
+    const args =
+      method === "pnpm" ? ["add", "-g", `@mdevs/mai-cli@${clean}`] : ["install", "-g", `@mdevs/mai-cli@${clean}`]
     const result = spawnSync(cmd, args, { encoding: "utf8", timeout: 120_000 })
     if (result.status !== 0) {
       throw new Error(result.stderr?.trim() || `Échec de ${cmd} ${args.join(" ")}`)

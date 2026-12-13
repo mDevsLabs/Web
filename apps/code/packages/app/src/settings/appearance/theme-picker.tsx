@@ -1,5 +1,15 @@
 import { Popover } from "@kobalte/core/popover"
-import { Component, For, Show, createEffect, createMemo, createSignal, createUniqueId, onCleanup, untrack } from "solid-js"
+import {
+  Component,
+  For,
+  Show,
+  createEffect,
+  createMemo,
+  createSignal,
+  createUniqueId,
+  onCleanup,
+  untrack,
+} from "solid-js"
 import { Icon } from "@mdevs/mai-ui/icon"
 import { MenuScroll } from "@mdevs/mai-ui/menu-scroll"
 import type { ThemeSwatchColors } from "@mdevs/mai-ui/theme"

@@ -64,7 +64,9 @@ function encode(fetched: Fetched) {
   const fitted =
     Math.max(size.width, size.height) <= ICON_SIZE
       ? image
-      : image.resize(size.width >= size.height ? { width: ICON_SIZE, quality: "best" } : { height: ICON_SIZE, quality: "best" })
+      : image.resize(
+          size.width >= size.height ? { width: ICON_SIZE, quality: "best" } : { height: ICON_SIZE, quality: "best" },
+        )
 
   const url = fitted.toDataURL()
 

@@ -3,11 +3,11 @@
 SDK public de mAI Code : contrats exposés, outil de script, exécution isolée.
 C'est le paquet qu'un intégrateur installe pour piloter l'outil.
 
-| | |
-| --- | --- |
-| Dossier | `packages/sdk` |
-| Typecheck | `bun run typecheck` (`-b`) |
-| Tests | `bun run test` |
+|              |                                               |
+| ------------ | --------------------------------------------- |
+| Dossier      | `packages/sdk`                                |
+| Typecheck    | `bun run typecheck` (`-b`)                    |
+| Tests        | `bun run test`                                |
 | Vérification | `bun run verify:package` (tâche turbo dédiée) |
 
 ## Structure

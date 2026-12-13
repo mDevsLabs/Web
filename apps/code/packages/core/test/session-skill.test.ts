@@ -57,24 +57,17 @@ const locations = makeGlobalNode({
             }),
           ).pipe(
             Layer.provideMerge(
-              LayerNode.compile(
-                LayerNode.group([PluginHooks.node, Image.node, Skill.node, Config.node]),
-                {
-                  replacements: [
-                    Config.node.replace(
-                      Config.testLayer(
-                        ref.directory === blocked.directory
-                          ? [
-                              organizationPolicy([
-                                { action: "skill.use", resource: "effect", effect: "deny" },
-                              ]),
-                            ]
-                          : [],
-                      ),
+              LayerNode.compile(LayerNode.group([PluginHooks.node, Image.node, Skill.node, Config.node]), {
+                replacements: [
+                  Config.node.replace(
+                    Config.testLayer(
+                      ref.directory === blocked.directory
+                        ? [organizationPolicy([{ action: "skill.use", resource: "effect", effect: "deny" }])]
+                        : [],
                     ),
-                  ],
-                },
-              ),
+                  ),
+                ],
+              }),
             ),
           ),
           Layer.mock(Plugin.Service, { awaitActivation: Effect.void }),

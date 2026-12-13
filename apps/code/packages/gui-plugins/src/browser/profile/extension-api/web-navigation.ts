@@ -49,7 +49,11 @@ export function createWebNavigation(input: { tabs: ExtensionTabs; emit: Emit }):
     const started = (event: Electron.Event<Electron.WebContentsDidStartNavigationEventParams>) => {
       if (event.isSameDocument || hidden(event.url, event.isMainFrame)) return
       input.emit("webNavigation.onBeforeNavigate", [
-        { ...base(event.frame, event.isMainFrame), url: event.url, frameType: event.isMainFrame ? "outermost_frame" : "sub_frame" },
+        {
+          ...base(event.frame, event.isMainFrame),
+          url: event.url,
+          frameType: event.isMainFrame ? "outermost_frame" : "sub_frame",
+        },
       ])
     }
 
@@ -73,7 +77,8 @@ export function createWebNavigation(input: { tabs: ExtensionTabs; emit: Emit }):
     const ready = () => {
       const url = contents.getURL()
 
-      if (!privateFile(url)) input.emit("webNavigation.onDOMContentLoaded", [{ ...base(contents.mainFrame, true), url }])
+      if (!privateFile(url))
+        input.emit("webNavigation.onDOMContentLoaded", [{ ...base(contents.mainFrame, true), url }])
     }
 
     const finished = (_event: Electron.Event, main: boolean, process: number, routing: number) => {
@@ -96,7 +101,10 @@ export function createWebNavigation(input: { tabs: ExtensionTabs; emit: Emit }):
       process: number,
       routing: number,
     ) => {
-      if (!hidden(url, main)) input.emit("webNavigation.onErrorOccurred", [{ ...base(frameOf(process, routing), main), url, error: description }])
+      if (!hidden(url, main))
+        input.emit("webNavigation.onErrorOccurred", [
+          { ...base(frameOf(process, routing), main), url, error: description },
+        ])
     }
 
     const inPage = (_event: Electron.Event, url: string, main: boolean, process: number, routing: number) => {
@@ -134,12 +142,14 @@ export function createWebNavigation(input: { tabs: ExtensionTabs; emit: Emit }):
 
     if (privateFile(tab.contents.getURL())) return []
 
-    return tab.contents.mainFrame.framesInSubtree.filter((frame) => !privateFile(frame.url) && !privateFile(frame.origin)).map((frame) => ({
-      url: frame.url,
-      errorOccurred: false,
-      processId: frame.processId,
-      ...frameIds(frame, frame === tab.contents.mainFrame),
-    }))
+    return tab.contents.mainFrame.framesInSubtree
+      .filter((frame) => !privateFile(frame.url) && !privateFile(frame.origin))
+      .map((frame) => ({
+        url: frame.url,
+        errorOccurred: false,
+        processId: frame.processId,
+        ...frameIds(frame, frame === tab.contents.mainFrame),
+      }))
   }
 
   return {
@@ -162,8 +172,9 @@ export function createWebNavigation(input: { tabs: ExtensionTabs; emit: Emit }):
       },
     ],
     methods: {
-      "webNavigation.getFrame": method(Schema.Tuple([FrameQuery]), (_context, [query]) =>
-        frames(query.tabId).find((frame) => frame.frameId === (query.frameId ?? 0)) ?? null,
+      "webNavigation.getFrame": method(
+        Schema.Tuple([FrameQuery]),
+        (_context, [query]) => frames(query.tabId).find((frame) => frame.frameId === (query.frameId ?? 0)) ?? null,
       ),
       "webNavigation.getAllFrames": method(Schema.Tuple([FrameQuery]), (_context, [query]) => frames(query.tabId)),
     },

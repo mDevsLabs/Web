@@ -41,7 +41,12 @@ function ToastRegion(props: ToastRegionProps) {
     }
 
     const observer = new MutationObserver(sync)
-    observer.observe(container, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-visible", "data-removed"] })
+    observer.observe(container, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["data-visible", "data-removed"],
+    })
     sync()
     onCleanup(() => observer.disconnect())
   }

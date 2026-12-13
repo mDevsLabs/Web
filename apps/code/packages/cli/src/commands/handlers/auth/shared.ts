@@ -34,11 +34,11 @@ export const resolveIntegration = Effect.fn("cli.auth.resolve-integration")(func
   if (matches.length > 1) {
     return yield* Effect.fail(
       new Error(
-        `Integration name "${target}" is ambiguous: ${matches.map((integration) => integration.id).join(", ")}`,
+        `Le nom d’intégration « ${target} » est ambigu : ${matches.map((integration) => integration.id).join(", ")}`,
       ),
     )
   }
-  return yield* Effect.fail(new Error(`Integration not found: ${target}`))
+  return yield* Effect.fail(new Error(`Intégration introuvable : ${target}`))
 })
 
 export type ConnectMethod = Exclude<IntegrationMethod, { type: "env" }>
@@ -56,9 +56,10 @@ export const resolveMethod = Effect.fn("cli.auth.resolve-method")(function* (met
     return method.id === target || method.label.toLowerCase() === normalized
   })
   if (matches.length === 1) return matches[0]
-  if (matches.length > 1) return yield* Effect.fail(new Error(`Authentication method "${target}" is ambiguous`))
+  if (matches.length > 1)
+    return yield* Effect.fail(new Error(`La méthode d’authentification « ${target} » est ambiguë`))
   const available = methods.map((method) => (method.type === "key" ? "key" : method.id)).join(", ")
   return yield* Effect.fail(
-    new Error(`Authentication method not found: ${target}${available ? `. Available: ${available}` : ""}`),
+    new Error(`Méthode d’authentification introuvable : ${target}${available ? `. Disponibles : ${available}` : ""}`),
   )
 })

@@ -12,10 +12,16 @@ import { readSource, readSourceHistory } from "./sources"
 
 void electron.app.whenReady().then(async () => {
   const session = electron.session.fromPartition("import-test")
-  const scratch = { directory: path.join(process.env.HOME ?? "", "copies"), live: new Set<string>(), log: () => undefined }
+  const scratch = {
+    directory: path.join(process.env.HOME ?? "", "copies"),
+    live: new Set<string>(),
+    log: () => undefined,
+  }
 
   const cookies = async () =>
-    (await session.cookies.get({})).map((cookie) => [cookie.domain, cookie.name, cookie.value, cookie.hostOnly]).toSorted()
+    (await session.cookies.get({}))
+      .map((cookie) => [cookie.domain, cookie.name, cookie.value, cookie.hostOnly])
+      .toSorted()
 
   const chosen = async (sites: string[]) => {
     const read = await readSource("firefox", "Profiles/work.default", scratch, siteFilter(sites))
@@ -38,6 +44,8 @@ void electron.app.whenReady().then(async () => {
   const cleared = store.size()
   store.close()
 
-  process.stdout.write(`${JSON.stringify({ first, afterFirst, second, afterSecond, pages, found, completed, cleared })}\n`)
+  process.stdout.write(
+    `${JSON.stringify({ first, afterFirst, second, afterSecond, pages, found, completed, cleared })}\n`,
+  )
   electron.app.quit()
 })

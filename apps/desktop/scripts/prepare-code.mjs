@@ -1,4 +1,4 @@
-// Prépare la CLI `mai` (apps/cli) et l'application Electron `mAI Code` (apps/code)
+// Prépare la CLI `mai` (`apps/code/packages/cli`) et l'application Electron `mAI Code` (`apps/code`)
 // pour l'embarquement dans mAI Desktop (build/cli-<arch> et build/code-<arch>).
 import { spawnSync } from "node:child_process";
 import {
@@ -19,18 +19,17 @@ const repoRoot = path.resolve(desktopRoot, "../..");
 const codeRoot = path.join(repoRoot, "apps/code");
 const codeDesktopDir = path.join(codeRoot, "packages/desktop");
 const codeCliDir = path.join(codeRoot, "packages/cli");
-const appCliDir = path.join(repoRoot, "apps/cli");
 
 const desktopPkg = JSON.parse(readFileSync(path.join(desktopRoot, "package.json"), "utf8"));
 const codePkg = JSON.parse(readFileSync(path.join(codeRoot, "package.json"), "utf8"));
 const codeDesktopPkg = JSON.parse(readFileSync(path.join(codeDesktopDir, "package.json"), "utf8"));
-const appCliPkg = JSON.parse(readFileSync(path.join(appCliDir, "package.json"), "utf8"));
+const codeCliPkg = JSON.parse(readFileSync(path.join(codeCliDir, "package.json"), "utf8"));
 const upstreamMeta = JSON.parse(readFileSync(path.join(codeRoot, "UPSTREAM.json"), "utf8"));
 
 for (const [name, ver] of [
   ["apps/code", codePkg.version],
   ["apps/code/packages/desktop", codeDesktopPkg.version],
-  ["apps/cli", appCliPkg.version],
+  ["apps/code/packages/cli", codeCliPkg.version],
 ]) {
   if (ver !== desktopPkg.version) {
     throw new Error(
@@ -91,7 +90,7 @@ function runBun(args, cwd, label, env = desktopEnv) {
   }
 }
 
-// 1. Compiler le binaire natif `mai` dans apps/code/packages/cli/dist (source de apps/cli et de l'embarqué Desktop)
+// 1. Compiler le binaire natif `mai` dans apps/code/packages/cli/dist (embarqué Desktop et publication npm @mdevs/mai-cli)
 runBun(
   ["run", "script/build.ts", "--skip-install", "--skip-web-ui", "--skip-ripgrep"],
   codeCliDir,
@@ -109,11 +108,11 @@ if (!existsSync(compiledCliBin)) {
   throw new Error(`Binaire CLI introuvable après compilation sous ${codeCliDist}.`);
 }
 
-// Publier dans apps/cli/dist/bin et stage build/cli-<arch>
-const appCliBinDir = path.join(appCliDir, "dist", "bin");
-mkdirSync(appCliBinDir, { recursive: true });
-cpSync(compiledCliBin, path.join(appCliBinDir, cliExeName));
-if (process.platform !== "win32") chmodSync(path.join(appCliBinDir, cliExeName), 0o755);
+// Publier dans apps/code/packages/cli/dist/bin et stage build/cli-<arch>
+const codeCliBinDir = path.join(codeCliDist, "bin");
+mkdirSync(codeCliBinDir, { recursive: true });
+cpSync(compiledCliBin, path.join(codeCliBinDir, cliExeName));
+if (process.platform !== "win32") chmodSync(path.join(codeCliBinDir, cliExeName), 0o755);
 
 const cliDest = path.join(desktopRoot, `build/cli-${arch}`);
 const buildRoot = path.resolve(desktopRoot, "build");
@@ -132,7 +131,7 @@ writeFileSync(
       target: targetKey,
       upstreamCommit: upstreamMeta.commit,
       upstreamTag: upstreamMeta.tag,
-      version: appCliPkg.version,
+      version: codeCliPkg.version,
     },
     null,
     2

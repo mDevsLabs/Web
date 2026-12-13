@@ -31,10 +31,7 @@ function createTestServer(options?: { readyLocation?: boolean; sync?: TabStripSe
 
   const api = MaiCode.make({
     baseUrl: "http://mai.local",
-    fetch: Object.assign(
-      async () => Response.json({ data: [] }),
-      { preconnect: () => {} },
-    ),
+    fetch: Object.assign(async () => Response.json({ data: [] }), { preconnect: () => {} }),
   })
 
   const events: CreateDataInput["event"] = {

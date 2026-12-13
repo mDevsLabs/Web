@@ -3,6 +3,8 @@ export * as MaiSyncPlugin from "./mai-sync.js"
 import {
   fetchMaiSync,
   getMaiCodeApiBase,
+  isMaiSyncExplicitlyDisabled,
+  readCachedSyncBundle,
   resolveActiveMaiToken,
   resolveMaiSyncEndpoint,
   type MaiSyncBundle,
@@ -18,7 +20,8 @@ import { Effect } from "effect"
  * configurés sur mAI Web lorsque l'utilisateur est authentifié (`/login`).
  *
  * Aucun secret brut n'est rapatrié localement :
- * - les plugins Web passent par la passerelle MCP `/api/code/mcp/plugins` ;
+ * - chaque plugin activé dispose de sa propre entrée MCP `/api/code/mcp/plugin-<id>`
+ *   (avec repli sur `/api/code/mcp/plugins` si un serveur distant plus ancien ne l'expose pas) ;
  * - chaque serveur MCP Web passe par `/api/code/mcp/server-<id>` ;
  * - les skills sont injectés en mémoire sous `skill://mai-web/<id>/SKILL.md`.
  */
@@ -29,42 +32,60 @@ export const Plugin = define({
     let syncedBundle: MaiSyncBundle | undefined
     let syncedForToken = ""
 
-    if (bootToken) {
+    if (bootToken && !isMaiSyncExplicitlyDisabled(process.env)) {
       const apiBase = getMaiCodeApiBase()
-      const res = yield* Effect.promise(() => fetchMaiSync(bootToken, { apiBase }))
+      const res = yield* Effect.promise(() => fetchMaiSync(bootToken, { apiBase, cache: true, env: process.env }))
       if (res.ok) {
         syncedBundle = res.bundle
         syncedForToken = bootToken
       }
     }
 
-    yield* ctx.mcp.transform((editor) => {
+    const resolveSyncState = () => {
       const currentToken = resolveActiveMaiToken()
-      if (!syncedBundle || !currentToken || currentToken !== syncedForToken) return
-
+      if (!currentToken || isMaiSyncExplicitlyDisabled(process.env)) return undefined
       const apiBase = getMaiCodeApiBase()
-      const headers = { Authorization: `Bearer ${syncedForToken}` }
+      const cached = readCachedSyncBundle(currentToken, { apiBase })
+      if (cached) {
+        syncedBundle = cached
+        syncedForToken = currentToken
+      }
+      if (!syncedBundle || currentToken !== syncedForToken) return undefined
+      return { apiBase, bundle: syncedBundle, token: syncedForToken }
+    }
 
-      if (syncedBundle.endpoints.pluginsMcpPath && syncedBundle.plugins.length > 0) {
-        const pluginsServerName = editor.get("mai_plugins") ? "mai_web_plugins" : "mai_plugins"
-        if (!editor.get(pluginsServerName)) {
-          editor.set(
-            pluginsServerName,
-            Mcp.RemoteConfig.make({
-              type: "remote",
-              url: resolveMaiSyncEndpoint(syncedBundle.endpoints.pluginsMcpPath, apiBase),
-              headers,
-              oauth: false,
-              protocol: "legacy",
-            }),
-          )
-        }
+    yield* ctx.mcp.transform((editor) => {
+      const active = resolveSyncState()
+      if (!active) return
+
+      const { apiBase, bundle, token } = active
+      const headers = { Authorization: `Bearer ${token}` }
+
+      for (const plugin of bundle.plugins) {
+        const endpointPath =
+          plugin.endpointPath ??
+          (plugin.mcpTarget && plugin.mcpTarget !== "plugins"
+            ? `/api/code/mcp/${plugin.mcpTarget}`
+            : bundle.endpoints.pluginsMcpPath)
+        if (!endpointPath) continue
+
+        const baseName = plugin.slug?.trim() || plugin.id
+        const candidateName = editor.get(baseName) ? `${baseName}-${plugin.id.slice(0, 6)}` : baseName
+        if (editor.get(candidateName)) continue
+        editor.set(
+          candidateName,
+          Mcp.RemoteConfig.make({
+            type: "remote",
+            url: resolveMaiSyncEndpoint(endpointPath, apiBase),
+            headers,
+            oauth: false,
+            protocol: "legacy",
+          }),
+        )
       }
 
-      for (const server of syncedBundle.mcpServers) {
-        const candidateName = editor.get(server.slug)
-          ? `${server.slug}-${server.id.slice(0, 6)}`
-          : server.slug
+      for (const server of bundle.mcpServers) {
+        const candidateName = editor.get(server.slug) ? `${server.slug}-${server.id.slice(0, 6)}` : server.slug
         if (editor.get(candidateName)) continue
         editor.set(
           candidateName,
@@ -80,10 +101,10 @@ export const Plugin = define({
     })
 
     yield* ctx.skill.transform((editor) => {
-      const currentToken = resolveActiveMaiToken()
-      if (!syncedBundle || !currentToken || currentToken !== syncedForToken) return
+      const active = resolveSyncState()
+      if (!active) return
 
-      for (const skill of syncedBundle.skills) {
+      for (const skill of active.bundle.skills) {
         if (editor.get(skill.slug)) continue
         editor.add(
           Skill.Info.make({

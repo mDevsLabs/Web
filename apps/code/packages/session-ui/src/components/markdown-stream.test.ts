@@ -68,7 +68,11 @@ describe("markdown stream", () => {
     const next = project(live, edited, true)
     expect(next.blocks[0]).toBe(live.blocks[0])
     expect(next.blocks.map((block) => block.raw).join("")).toBe(edited)
-    expect(project(next, edited, false).blocks.map((block) => block.raw).join("")).toBe(edited)
+    expect(
+      project(next, edited, false)
+        .blocks.map((block) => block.raw)
+        .join(""),
+    ).toBe(edited)
   })
 
   test("heals incomplete emphasis while streaming", () => {
@@ -340,11 +344,7 @@ describe("markdown stream", () => {
   })
 
   test("back-patches only the block referencing a late reference definition and preserves definitions on finalize", () => {
-    const first = project(
-      undefined,
-      "Read [docs][1].\n\nUnrelated settled paragraph.\n\nTrailing paragraph",
-      true,
-    )
+    const first = project(undefined, "Read [docs][1].\n\nUnrelated settled paragraph.\n\nTrailing paragraph", true)
 
     expect(first.blocks[0]).toEqual({ raw: "Read [docs][1].\n\n", src: "Read [docs][1].\n\n", mode: "full" })
     expect(first.blocks[1]).toEqual({

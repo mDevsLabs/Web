@@ -198,7 +198,7 @@ describe("IPC desktop:launch-mai-code et séparation de trustedSender", () => {
         app: {
           commandLine: { appendSwitch: vi.fn() },
           getPath: () => tempDir!,
-          getVersion: () => "0.9.7",
+          getVersion: () => "0.9.8",
           isPackaged: true,
           isReady: () => true,
           on: vi.fn(),
@@ -229,7 +229,7 @@ describe("IPC desktop:launch-mai-code et séparation de trustedSender", () => {
     vi.doMock("../../apps/desktop/src/code-launcher", () => ({
       codeVersionError: () => null,
       launchCode,
-      readEmbeddedCodeVersion: () => ({ version: "0.9.7" }),
+      readEmbeddedCodeVersion: () => ({ version: "0.9.8" }),
       resolveCodeExecutable: () => "/tmp/code",
     }));
     vi.doMock("../../apps/desktop/src/cli-window", () => ({

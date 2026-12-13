@@ -10,14 +10,14 @@ Ce fichier donne les règles qui valent pour tout le dossier. Les règles d'un
 paquet sont dans son `AGENTS.md` : elles ont priorité pour leur zone et ne se
 recopient pas ici.
 
-| Où lire quoi | Fichier |
-| --- | --- |
-| Présentation du dépôt, paquets, flux | [`docs/README.md`](docs/README.md) |
-| Chaque dossier, paquet par paquet | [`docs/ARBORESCENCE.md`](docs/ARBORESCENCE.md) |
-| Une fiche par paquet | [`docs/packages/`](docs/packages/README.md) |
-| Forfaits, quota, routes `/api/code` | [`docs/PRODUIT.md`](docs/PRODUIT.md) |
+| Où lire quoi                                        | Fichier                                                      |
+| --------------------------------------------------- | ------------------------------------------------------------ |
+| Présentation du dépôt, paquets, flux                | [`docs/README.md`](docs/README.md)                           |
+| Chaque dossier, paquet par paquet                   | [`docs/ARBORESCENCE.md`](docs/ARBORESCENCE.md)               |
+| Une fiche par paquet                                | [`docs/packages/`](docs/packages/README.md)                  |
+| Forfaits, quota, routes `/api/code`                 | [`docs/PRODUIT.md`](docs/PRODUIT.md)                         |
 | Vue produit, intégration mAI, synchronisation amont | [`../../docs/4-code/README.md`](../../docs/4-code/README.md) |
-| Règles d'un paquet | `packages/<paquet>/AGENTS.md` |
+| Règles d'un paquet                                  | `packages/<paquet>/AGENTS.md`                                |
 
 ## 1. Ce dossier n'est pas le workspace pnpm racine
 
@@ -44,7 +44,7 @@ recopient pas ici.
   jamais, y compris dans la boîte **About / Notices** de l'interface.
 - Le renommage est **déterministe** : `tools/mai-rename/mapping.json`,
   `denylist.json` et `codemod.mjs`, pilotés par
-  `scripts/update-mai-from-opencode.mjs` (à la racine du dépôt mAI). Ne pas
+  `scripts/update-opencode.mjs` (à la racine du dépôt mAI). Ne pas
   renommer à la main, ni dans un sens ni dans l'autre, et ne pas réintroduire
   `opencode` / `open-code` dans un identifiant, un chemin, une variable, un
   schéma d'URL ou un texte visible.
@@ -55,12 +55,12 @@ recopient pas ici.
 
 ## 3. Un seul fournisseur : mAI
 
-| Point | Autorité |
-| --- | --- |
-| Politique (`provider.use : deny *`, `allow mai`) | `packages/core/src/config/plugin/policy.ts` |
-| Fournisseur `mai` (modèles, capacités, variantes) | `packages/core/src/plugin/provider/mai.ts` |
-| Adaptateur OpenAI-compatible | `packages/ai/src/providers/mai.ts` |
-| Client OTP, jeton, base d'API, nettoyage d'env | `packages/auth` |
+| Point                                             | Autorité                                    |
+| ------------------------------------------------- | ------------------------------------------- |
+| Politique (`provider.use : deny *`, `allow mai`)  | `packages/core/src/config/plugin/policy.ts` |
+| Fournisseur `mai` (modèles, capacités, variantes) | `packages/core/src/plugin/provider/mai.ts`  |
+| Adaptateur OpenAI-compatible                      | `packages/ai/src/providers/mai.ts`          |
+| Client OTP, jeton, base d'API, nettoyage d'env    | `packages/auth`                             |
 
 - L'interface ne connaît qu'un fournisseur, `mai`, en OpenAI-compatible, sur
   `<base>/v1`, authentifié par le JWT de session (`MAI_SESSION_TOKEN`).
@@ -205,12 +205,12 @@ les contredire dans un paquet :
 
 Corriger **la source**, jamais la sortie :
 
-| Sortie | Commande | Source |
-| --- | --- | --- |
-| Client typé (`packages/client`) | `bun run generate` | `packages/protocol` |
-| OpenAPI + skill API mAI | `bun run generate` (protocol) | groupes `HttpApi` |
-| Catalogue d'icônes du SDK | `bun run generate` (plugin) | `packages/ui/src/icons/catalog.ts` |
-| Noms de types d'icônes (vérification) | `bun run typecheck` | `packages/gui-plugins/src/icon-name.typecheck.ts` |
+| Sortie                                | Commande                      | Source                                            |
+| ------------------------------------- | ----------------------------- | ------------------------------------------------- |
+| Client typé (`packages/client`)       | `bun run generate`            | `packages/protocol`                               |
+| OpenAPI + skill API mAI               | `bun run generate` (protocol) | groupes `HttpApi`                                 |
+| Catalogue d'icônes du SDK             | `bun run generate` (plugin)   | `packages/ui/src/icons/catalog.ts`                |
+| Noms de types d'icônes (vérification) | `bun run typecheck`           | `packages/gui-plugins/src/icon-name.typecheck.ts` |
 
 Une modification du protocole se fait dans les groupes `packages/protocol`, puis
 le client est régénéré : le SDK et le protocole ne se corrigent pas à la main.

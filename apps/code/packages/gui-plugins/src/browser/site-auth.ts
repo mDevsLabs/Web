@@ -43,7 +43,8 @@ export function challengeKey(origin: string, scheme: string) {
 export function challengeAnswer(challenge: Challenge, context: ChallengeContext) {
   if (challenge.isProxy) return { type: "proxy" } as const
 
-  if (!schemes.includes(challenge.scheme.toLowerCase()) || !URL.canParse(challenge.url)) return { type: "cancel" } as const
+  if (!schemes.includes(challenge.scheme.toLowerCase()) || !URL.canParse(challenge.url))
+    return { type: "cancel" } as const
   const url = new URL(challenge.url)
 
   if (!/^https?:$/.test(url.protocol) || url.username || url.password) return { type: "cancel" } as const

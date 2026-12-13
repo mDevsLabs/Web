@@ -21,11 +21,11 @@ test.each(["enter", "space"])("starts OAuth with %s for an MCP server requiring 
   const fixture = await renderMcp()
 
   try {
-    await fixture.app.waitForFrame((frame) => frame.includes("Sign in required"))
-    expect(fixture.app.captureCharFrame()).not.toContain("view error")
+    await fixture.app.waitForFrame((frame) => frame.includes("Connexion requise"))
+    expect(fixture.app.captureCharFrame()).not.toContain("voir l’erreur")
     if (key === "enter") fixture.app.mockInput.pressEnter()
     else fixture.app.mockInput.pressKey(" ")
-    await fixture.app.waitForFrame((frame) => frame.includes("Waiting for authorization"))
+    await fixture.app.waitForFrame((frame) => frame.includes("En attente d’autorisation"))
 
     expect(fixture.oauth).toBe(1)
     expect(fixture.connect).toBe(0)
@@ -38,10 +38,10 @@ test("returns to the MCP server list after OAuth completes", async () => {
   const fixture = await renderMcp({ complete: true })
 
   try {
-    await fixture.app.waitForFrame((frame) => frame.includes("Sign in required"))
+    await fixture.app.waitForFrame((frame) => frame.includes("Connexion requise"))
     fixture.app.mockInput.pressEnter()
-    await fixture.app.waitForFrame((frame) => frame.includes("Waiting for authorization"))
-    await fixture.app.waitForFrame((frame) => frame.includes("MCP servers"))
+    await fixture.app.waitForFrame((frame) => frame.includes("En attente d’autorisation"))
+    await fixture.app.waitForFrame((frame) => frame.includes("Serveurs MCP"))
   } finally {
     fixture.app.renderer.destroy()
   }
@@ -52,8 +52,8 @@ test("opens an investigation draft for a failed MCP server at its originating lo
   const fixture = await renderMcp({ failed: true, location })
 
   try {
-    await fixture.app.waitForFrame((frame) => frame.includes("Failed !"))
-    expect(fixture.app.captureCharFrame()).toContain("view error enter")
+    await fixture.app.waitForFrame((frame) => frame.includes("Échec !"))
+    expect(fixture.app.captureCharFrame()).toContain("voir l’erreur enter")
     fixture.app.mockInput.pressEnter()
     await fixture.app.waitForFrame((frame) => frame.includes("investigate i"))
     fixture.app.mockInput.pressKey("i")
@@ -62,13 +62,13 @@ test("opens an investigation draft for a failed MCP server at its originating lo
     expect(fixture.route.data.type).toBe("home")
     if (fixture.route.data.type !== "home") throw new Error("Expected investigation to open a new session")
     expect(fixture.route.data.location).toEqual(location)
-    expect(fixture.route.data.prompt?.text).toContain("MaiCode component failed in the current project")
+    expect(fixture.route.data.prompt?.text).toContain("mAI Code component failed in the current project")
     expect(fixture.route.data.prompt?.text).toContain("MCP server: linear")
     expect(fixture.route.data.prompt?.text).toContain("Status: failed")
     expect(fixture.route.data.prompt?.text).toContain("Configuration: mcp.servers.linear")
     expect(fixture.route.data.prompt?.text).toContain("Integration: mcp_linear")
     expect(fixture.route.data.prompt?.text).toContain("MCP error -32000: Connection closed")
-    expect(fixture.route.data.prompt?.text).toContain("project and global MaiCode configuration")
+    expect(fixture.route.data.prompt?.text).toContain("project and global mAI Code configuration")
     expect(fixture.route.data.prompt?.text).not.toContain(location.directory)
   } finally {
     fixture.app.renderer.destroy()
@@ -111,6 +111,7 @@ async function renderMcp(options?: {
           {
             id: "mcp_linear",
             name: "linear",
+            metadata: { source: "mcp" },
             methods: [{ type: "oauth", id: "mcp_linear", label: "linear" }],
             connections: [],
           },

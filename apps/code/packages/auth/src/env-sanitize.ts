@@ -65,9 +65,7 @@ export function isThirdPartyProviderEnvKey(name: string): boolean {
  * Supprime les clés tierces de `env` en place et retourne uniquement les noms retirés
  * (jamais les valeurs secrètes).
  */
-export function sanitizeThirdPartyProviderEnv(
-  env: Record<string, string | undefined> = process.env,
-): string[] {
+export function sanitizeThirdPartyProviderEnv(env: Record<string, string | undefined> = process.env): string[] {
   const removed: string[] = []
   for (const key of Object.keys(env)) {
     if (isThirdPartyProviderEnvKey(key)) {

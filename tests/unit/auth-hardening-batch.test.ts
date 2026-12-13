@@ -170,7 +170,11 @@ describe("F-01 — unicité des identités versionnée", () => {
   });
 
   it("le 23505 est traité comme un refus métier", () => {
-    expect(codeOnly("lib/auth/server-auth.ts")).toContain('=== "23505"');
+    const auth = [
+      codeOnly("lib/auth/server/register.ts"),
+      codeOnly("lib/auth/server/profile.ts"),
+    ].join("\n");
+    expect(auth).toContain('=== "23505"');
     expect(codeOnly("app/(auth)/actions.ts")).toContain('=== "23505"');
   });
 });

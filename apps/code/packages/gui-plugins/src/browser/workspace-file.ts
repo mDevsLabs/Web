@@ -88,7 +88,9 @@ export async function resolvePreviewRequest(
   if (!root) return
   const path = relative(root, fileURLToPath(file)).replaceAll("\\", "/")
   const entry = path === grant.document && initiator === undefined && grant.takeEntry()
-  const target = await openPreviewFile(verifier, root, grant.document, path, entry, grant.identity).catch(FileVerificationError.orMissing)
+  const target = await openPreviewFile(verifier, root, grant.document, path, entry, grant.identity).catch(
+    FileVerificationError.orMissing,
+  )
 
   if (target === "denied") {
     grant.denied()

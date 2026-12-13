@@ -47,12 +47,14 @@ import {
 import { LoadingSplash } from "./startup/splash"
 import { getLastActiveUrl } from "./window/route-storage"
 import { DesktopMemoryRouter } from "./window/router"
+import { registerDesktopIcons } from "./icons"
 
 const offline = { url: "http://127.0.0.1:0" }
 
 const MigrationStatus = lazy(() => import("./migration-status").then((module) => ({ default: module.MigrationStatus })))
 
 export function DesktopApp(props: { api: ElectronAPI; version: string }) {
+  onCleanup(registerDesktopIcons())
   const bootstrap = props.api.getWindowBootstrap()
   const settingsWindow = bootstrap.kind === "settings"
   const windowState = { id: props.api.getWindowID(), version: props.version, settingsWindow }

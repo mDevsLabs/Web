@@ -178,7 +178,7 @@ test("activity summary counts finished work by category", () => {
     { message, part: tool("g1", "grep") },
   ]
   expect(activitySummary(items, 2)).toEqual({
-    label: "2 commands, 2 edits, 1 thought, 1 read, 1 tool, 2 instructions",
+    label: "2 commandes, 2 modifications, 1 réflexion, 1 lecture, 1 outil, 2 instructions",
     active: false,
   })
 })
@@ -194,7 +194,7 @@ test("running work is active but not counted, and failed tools are counted", () 
     ],
     0,
   )
-  expect(summary).toEqual({ label: "1 read, 1 tool", active: true })
+  expect(summary).toEqual({ label: "1 lecture, 1 outil", active: true })
 })
 
 test("execute counts its finished nested calls instead of itself", () => {
@@ -216,7 +216,7 @@ test("execute counts its finished nested calls instead of itself", () => {
     },
   }
   expect(activitySummary([{ message, part: execute }], 0)).toEqual({
-    label: "2 reads, 1 tool",
+    label: "2 lectures, 1 outil",
     active: false,
   })
 })
@@ -234,7 +234,7 @@ test("activity summary counts distinct instruction files and skips redacted thou
   const activity = reduceSessionRows(messages, new Set(), false, "low")[0]
   if (activity.type !== "group") throw new Error("Expected activity")
   const message = (id: string) => messages.find((item) => item.id === id)
-  expect(summarizeActivity(activity, message, [], true).label).toBe("1 thought, 1 read, 3 instructions")
+  expect(summarizeActivity(activity, message, [], true).label).toBe("1 réflexion, 1 lecture, 3 instructions")
 })
 
 test("questions stand alone at every level and end an activity run", () => {
@@ -255,8 +255,8 @@ test("a thought still streaming counts as finished once a later row closes its g
     { message: open, part: { type: "reasoning" as const, text: "Planning", time: { created: 1 } } },
     { message: open, part: tool("r1", "read") },
   ]
-  expect(activitySummary(items, 0)).toEqual({ label: "1 read", active: true })
-  expect(activitySummary(items, 0, true)).toEqual({ label: "1 thought, 1 read", active: false })
+  expect(activitySummary(items, 0)).toEqual({ label: "1 lecture", active: true })
+  expect(activitySummary(items, 0, true)).toEqual({ label: "1 réflexion, 1 lecture", active: false })
 })
 
 test("until something finishes, the label is the first running item's status", () => {
@@ -267,7 +267,7 @@ test("until something finishes, the label is the first running item's status", (
   const activity = reduceSessionRows([open], new Set(), false, "low")[0]
   if (activity.type !== "group") throw new Error("Expected activity")
   expect(summarizeActivity(activity, () => open, [], false)).toEqual({
-    label: "Running edit…",
+    label: "Exécution : edit…",
     active: true,
   })
 })
@@ -277,16 +277,16 @@ test("busy labels depend only on the tool and whether it is still being prepared
     ...tool("s", "bash", "running"),
     state: { status: "streaming", input: "" },
   }
-  expect(busyLabel(streaming)).toBe("Preparing command…")
-  expect(busyLabel(tool("s", "shell", "running"))).toBe("Running command…")
-  expect(busyLabel(tool("r", "read", "running"))).toBe("Running read…")
-  expect(busyLabel(tool("x", "execute", "running"))).toBe("Running code…")
-  expect(busyLabel({ type: "reasoning", text: "", time: { created: 1 } })).toBe("Thinking…")
+  expect(busyLabel(streaming)).toBe("Préparation : commande…")
+  expect(busyLabel(tool("s", "shell", "running"))).toBe("Exécution : commande…")
+  expect(busyLabel(tool("r", "read", "running"))).toBe("Exécution : lecture…")
+  expect(busyLabel(tool("x", "execute", "running"))).toBe("Exécution : code…")
+  expect(busyLabel({ type: "reasoning", text: "", time: { created: 1 } })).toBe("Réflexion…")
 })
 
 test("a finished execute with no nested calls counts as one tool", () => {
   const message = assistant("a", [])
-  expect(activitySummary([{ message, part: tool("x", "execute") }], 0).label).toBe("1 tool")
+  expect(activitySummary([{ message, part: tool("x", "execute") }], 0).label).toBe("1 outil")
 })
 
 test("a running script's changes fold into its activity at low and show under it at medium and high", () => {

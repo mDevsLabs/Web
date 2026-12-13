@@ -52,12 +52,9 @@ const start = Effect.fnUntraced(function* () {
   const workspaces = Context.get(server.context, Workspace.Service)
   const request = (action: "read" | "list", file: string, headers?: Record<string, string>) =>
     Effect.promise(() =>
-      server.fetch(
-        `http://mai.local/api/experimental/machine/file/${action}?${new URLSearchParams({ path: file })}`,
-        {
-          headers: { authorization, ...headers },
-        },
-      ),
+      server.fetch(`http://mai.local/api/experimental/machine/file/${action}?${new URLSearchParams({ path: file })}`, {
+        headers: { authorization, ...headers },
+      }),
     )
   return { home, workspaces, request }
 })

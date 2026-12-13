@@ -37,7 +37,10 @@ export default Runtime.handler(
     shell.forEach((file) => log.info(`  PATH du shell : ${file}`))
     if (removal) log.info(`  Paquet : ${removal.command.join(" ")}`)
     if (method === "curl") log.info(`  Binaire (suppression manuelle) : ${process.execPath}`)
-    if (!method) log.warn("Impossible de détecter la méthode d’installation. Supprimez l’installation manuellement après le nettoyage.")
+    if (!method)
+      log.warn(
+        "Impossible de détecter la méthode d’installation. Supprimez l’installation manuellement après le nettoyage.",
+      )
 
     if (input.dryRun) {
       log.warn("Simulation (--dry-run) — aucune modification appliquée")
@@ -45,7 +48,9 @@ export default Runtime.handler(
       return
     }
     if (!input.force) {
-      yield* requireInteractive("Utilisez --force pour désinstaller sans terminal interactif, ou --dry-run pour prévisualiser.")
+      yield* requireInteractive(
+        "Utilisez --force pour désinstaller sans terminal interactif, ou --dry-run pour prévisualiser.",
+      )
       const accepted = yield* prompt(() =>
         confirm({ message: "Voulez-vous vraiment désinstaller mAI Code ?", initialValue: false }),
       )
@@ -66,7 +71,7 @@ export default Runtime.handler(
         }),
       ).pipe(
         Effect.tap(() => Effect.sync(() => progress.stop("Services en arrière-plan arrêtés"))),
-        Effect.tapCause(() => Effect.sync(() => progress.stop("Échec de l’arrêt des services en arrière-plan", 1))),
+        Effect.tapCause(() => Effect.sync(() => progress.stop("Échec de l’arrêt des services en arrière-plan"))),
       )
     }
 
@@ -84,7 +89,7 @@ export default Runtime.handler(
       Effect.tap(() => Effect.sync(() => progress.stop("Cache supprimé"))),
       Effect.catch((error) =>
         Effect.sync(() => {
-          progress.stop("Échec de la suppression du cache", 1)
+          progress.stop("Échec de la suppression du cache")
           errors.push(`Cache : ${errorMessage(error)}`)
         }),
       ),
@@ -101,7 +106,7 @@ export default Runtime.handler(
         Effect.tap(() => Effect.sync(() => progress.stop("Paquet supprimé"))),
         Effect.catch((error) =>
           Effect.sync(() => {
-            progress.stop("Échec de la désinstallation par le gestionnaire de paquets", 1)
+            progress.stop("Échec de la désinstallation par le gestionnaire de paquets")
             errors.push(errorMessage(error))
             log.warn(`Exécutez manuellement : ${removal.command.join(" ")}`)
           }),
@@ -153,8 +158,7 @@ const shellConfigs = Effect.fnUntraced(function* (home: string) {
 
 function cleanShellConfig(content: string) {
   const lines = content.split("\n")
-  const entry = (line: string) =>
-    /^(?:export PATH=|fish_add_path\s)/.test(line.trim()) && line.includes(".mai/bin")
+  const entry = (line: string) => /^(?:export PATH=|fish_add_path\s)/.test(line.trim()) && line.includes(".mai/bin")
   return lines
     .filter((line, index) => !entry(line) && !(line.trim() === "# mai" && entry(lines[index + 1] ?? "")))
     .join("\n")

@@ -201,7 +201,10 @@ function isReferencePosition(node: AnyNode, parent: AnyNode | undefined): boolea
     return false
   }
   if (
-    (parent.type === "FunctionDeclaration" || parent.type === "FunctionExpression" || parent.type === "ClassDeclaration" || parent.type === "ClassExpression") &&
+    (parent.type === "FunctionDeclaration" ||
+      parent.type === "FunctionExpression" ||
+      parent.type === "ClassDeclaration" ||
+      parent.type === "ClassExpression") &&
     parent.id === node
   ) {
     return false

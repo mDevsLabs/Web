@@ -28,7 +28,7 @@ describe("api request resolution", () => {
         "session.get",
         {},
       ),
-    ).toThrow("Missing path parameter: sessionID")
+    ).toThrow("Paramètre de chemin manquant : sessionID")
   })
 
   test("resolves curl-like method and path input", () => {

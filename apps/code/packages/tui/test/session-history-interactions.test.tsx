@@ -169,11 +169,11 @@ test.each(modes.map((mode, index) => ({ mode, width: index % 2 === 0 ? 100 : 48 
       }
       await requested.promise
       if (mode === "disclosure" || mode === "merged-boundary") {
-        for (let tick = 0; tick < 300 && !app.captureCharFrame().includes("Thought:"); tick++) {
+        for (let tick = 0; tick < 300 && !app.captureCharFrame().includes("Réflexion :"); tick++) {
           await app.mockMouse.scroll(scroll.viewport.x + 2, scroll.viewport.y + 2, "up")
           await app.renderOnce()
         }
-        await waitForHighlightedFrame(app, (frame) => frame.includes("Thought:"))
+        await waitForHighlightedFrame(app, (frame) => frame.includes("Réflexion :"))
       }
       await app.waitForVisualIdle({ quietFrames: 3 })
       const before = anchor()
@@ -184,7 +184,7 @@ test.each(modes.map((mode, index) => ({ mode, width: index % 2 === 0 ? 100 : 48 
         app
           .captureCharFrame()
           .split("\n")
-          .findIndex((line) => line.includes("Thought") && !line.includes("Thought body"))
+          .findIndex((line) => line.includes("Réflexion") && !line.includes("Thought body"))
       const thought = thoughtLine()
 
       if (mode === "close") {
@@ -258,7 +258,7 @@ test.each(modes.map((mode, index) => ({ mode, width: index % 2 === 0 ? 100 : 48 
       }
       if (mode === "home" || mode === "home-publish") {
         await app.waitForFrame(
-          (frame) => frame.includes("History prompt 0") && !frame.includes("Loading session history"),
+          (frame) => frame.includes("History prompt 0") && !frame.includes("Chargement de l’historique de session"),
         )
       }
       if (!["home", "home-publish", "reconnect", "end", "end-publish", "streaming-bottom"].includes(mode))
@@ -278,15 +278,15 @@ test.each(modes.map((mode, index) => ({ mode, width: index % 2 === 0 ? 100 : 48 
       if (mode === "disclosure") {
         expect(thoughtLine()).toBe(thought)
         expect(app.captureCharFrame()).toContain("Thought body 40")
-        expect(recorder.recordedFrames.every((sample) => sample.frame.split("\n")[thought]?.includes("Thought"))).toBe(
-          true,
-        )
+        expect(
+          recorder.recordedFrames.every((sample) => sample.frame.split("\n")[thought]?.includes("Réflexion")),
+        ).toBe(true)
       }
       if (mode === "tab" || mode === "tab-publish") expect(anchor()).toEqual(before)
       if (mode === "end" || mode === "end-publish" || mode === "streaming-bottom") {
         const current = find(app.renderer.root)!
         expect(current.scrollTop).toBe(Math.max(0, current.scrollHeight - current.viewport.height))
-        expect(app.captureCharFrame()).not.toContain("Jump to latest")
+        expect(app.captureCharFrame()).not.toContain("Aller au dernier")
       }
       if (mode.endsWith("-publish")) expect(navigatedOnPublish).toBe(true)
       if (mode === "group-boundary" || mode === "disclosure") expect(pages).toEqual([81, 61])

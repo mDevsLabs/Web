@@ -163,12 +163,14 @@ export function createWorkerClient<M extends Methods>(worker: Worker, options: {
  * The worker's end: runs calls one at a time, in order, letting messages through between them. A handler's signal
  * aborts when its caller aborts the call.
  */
-export function serveWorker<M extends Methods>(handlers: {
-  readonly [K in keyof M]: (
-    input: M[K]["input"],
-    signal: AbortSignal,
-  ) => M[K]["output"] | Transfer<M[K]["output"]> | Promise<M[K]["output"] | Transfer<M[K]["output"]>>
-}) {
+export function serveWorker<M extends Methods>(
+  handlers: {
+    readonly [K in keyof M]: (
+      input: M[K]["input"],
+      signal: AbortSignal,
+    ) => M[K]["output"] | Transfer<M[K]["output"]> | Promise<M[K]["output"] | Transfer<M[K]["output"]>>
+  },
+) {
   const controllers = new Map<number, AbortController>()
   let serverState: WorkerRpcServerState = { status: "idle", attempt: 0 }
 

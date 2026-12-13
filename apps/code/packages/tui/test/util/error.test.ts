@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { errorFormat, errorMessage } from "../../src/util/error"
+import { errorFormat, errorMessage, formatDisplayError, formatSessionError } from "../../src/util/error"
 
 describe("util.error", () => {
   test("formats native Error instances", () => {
@@ -32,5 +32,15 @@ describe("util.error", () => {
     }
 
     expect(errorMessage(err)).toBe("ResolveMessage: Cannot resolve module")
+  })
+
+  test("unwraps JSON envelopes and removes redundant Error prefixes in French", () => {
+    expect(formatDisplayError('Error: {"error":{"type":"ProviderError","message":"Corps invalide."}}')).toBe(
+      "Corps invalide.",
+    )
+    expect(formatSessionError("Error: Le corps de la requête doit être un JSON valide.")).toBe(
+      "Erreur : Le corps de la requête doit être un JSON valide.",
+    )
+    expect(formatSessionError("Erreur : Session expirée")).toBe("Erreur : Session expirée")
   })
 })

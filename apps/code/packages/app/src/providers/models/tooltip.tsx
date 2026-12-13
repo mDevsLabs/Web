@@ -72,8 +72,6 @@ export const ModelTooltip: Component<{ model: ModelInfo; latest?: boolean; free?
     const tags: Array<string> = []
 
     if (props.latest) tags.push(language.t("model.tag.latest"))
-
-    if (props.free) tags.push(language.t("model.tag.free"))
     const suffix = tags.length ? ` (${tags.join(", ")})` : ""
 
     return `${sourceName(props.model)} ${props.model.name}${suffix}`
@@ -83,8 +81,6 @@ export const ModelTooltip: Component<{ model: ModelInfo; latest?: boolean; free?
     const tags: Array<string> = []
 
     if (props.latest) tags.push(language.t("model.tag.latest"))
-
-    if (props.free) tags.push(language.t("model.tag.free"))
     const suffix = tags.length ? ` (${tags.join(", ")})` : ""
 
     return `${props.model.name}${suffix}`

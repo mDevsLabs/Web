@@ -9,8 +9,7 @@ export type ParsedFileLink = {
 
 /** What a relative path names in the workspace: one file, or several to pick from. */
 export type FileLinkTarget =
-  | { readonly kind: "file"; readonly path: string }
-  | { readonly kind: "picker"; readonly query: string }
+  { readonly kind: "file"; readonly path: string } | { readonly kind: "picker"; readonly query: string }
 
 /**
  * Extracts a normalized file path and optional 1-based line range from a markdown link or inline-code token.

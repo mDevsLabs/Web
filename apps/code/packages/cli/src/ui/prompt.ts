@@ -1,10 +1,10 @@
-import { cancel, isCancel, log, outro } from "@clack/prompts"
+import { CANCEL_SYMBOL, cancel, isCancel, log, outro } from "@clack/prompts"
 import { Effect } from "effect"
 import { errorMessage } from "../util/error"
 
 const cancelled = Symbol("cancelled")
 
-export function prompt<A>(run: (signal: AbortSignal) => Promise<A | symbol>) {
+export function prompt<A>(run: (signal: AbortSignal) => Promise<A | typeof CANCEL_SYMBOL>) {
   return Effect.tryPromise({ try: run, catch: (cause) => cause }).pipe(
     Effect.flatMap((value) => (isCancel(value) ? Effect.fail(cancelled) : Effect.succeed(value))),
   )

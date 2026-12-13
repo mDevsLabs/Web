@@ -45,10 +45,10 @@ export function summarizeActivity(
 
 /** Status for a running item, independent of its details, so it doesn't flicker as they arrive. */
 export function busyLabel(part: Item["part"]) {
-  if (part.type === "reasoning") return "Thinking…"
+  if (part.type === "reasoning") return "Réflexion…"
   const name = canonicalToolName(part.name)
-  const noun = name === "shell" ? "command" : name === "execute" ? "code" : name
-  return `${part.state.status === "streaming" ? "Preparing" : "Running"} ${noun}…`
+  const noun = name === "shell" ? "commande" : name === "execute" ? "code" : name === "read" ? "lecture" : name
+  return `${part.state.status === "streaming" ? "Préparation" : "Exécution"} : ${noun}…`
 }
 
 /**
@@ -85,10 +85,18 @@ export function activitySummary(items: readonly Item[], instructions: number, cl
     else if (name === "edit" || name === "write" || name === "patch") counts.edit++
     else counts.tool++
   })
+  const labels = {
+    command: ["commande", "commandes"],
+    edit: ["modification", "modifications"],
+    thought: ["réflexion", "réflexions"],
+    read: ["lecture", "lectures"],
+    tool: ["outil", "outils"],
+    instruction: ["instruction", "instructions"],
+  } as const
   return {
     label: Object.entries(counts)
       .filter(([, count]) => count > 0)
-      .map(([name, count]) => `${count} ${name}${count === 1 ? "" : "s"}`)
+      .map(([name, count]) => `${count} ${labels[name as keyof typeof labels][count === 1 ? 0 : 1]}`)
       .join(", "),
     active: items.some((item) => isActive(item, closed)),
   }

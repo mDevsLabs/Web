@@ -28,9 +28,10 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const toolAt = (tools: OpenAPI.Tools, name: string) =>
   name
     .split(".")
-    .reduce<
-      Tool.Tool<HttpClient.HttpClient> | OpenAPI.Tools | undefined
-    >((current, segment) => (current !== undefined && !Tool.isTool(current) ? current[segment] : undefined), tools)
+    .reduce<Tool.Tool<HttpClient.HttpClient> | OpenAPI.Tools | undefined>(
+      (current, segment) => (current !== undefined && !Tool.isTool(current) ? current[segment] : undefined),
+      tools,
+    )
 
 const invokeTool = <R>(tool: Tool.Tool<R>, input: unknown) => {
   if (typeof tool.execute !== "function") throw new Error("expected a plain tool")
@@ -1075,9 +1076,9 @@ describe("OpenAPI.fromSpec", () => {
     expect(client.requests[0]?.url).toBe(
       `${baseUrl}/test?tags=first+value&tags=second%26value&state=open+now&page=2&location%5Bdirectory%5D=%2Ftmp%2Fa+b&location%5Bworkspace%5D=work%261`,
     )
-    await expect(Effect.runPromise(invokeTool(tool, { tags: [{}] }).pipe(Effect.provide(client.layer)))).rejects.toThrow(
-      "Parameter 'tags' contains an unsupported nested value.",
-    )
+    await expect(
+      Effect.runPromise(invokeTool(tool, { tags: [{}] }).pipe(Effect.provide(client.layer))),
+    ).rejects.toThrow("Parameter 'tags' contains an unsupported nested value.")
     await expect(
       Effect.runPromise(invokeTool(tool, { filter: { state: {} } }).pipe(Effect.provide(client.layer))),
     ).rejects.toThrow("Query parameter 'filter' contains an unsupported nested value.")
@@ -1354,9 +1355,9 @@ describe("OpenAPI.fromSpec", () => {
     expect(client.requests[0]!.headers["content-type"]).toBe("application/merge-patch+json")
     const cyclic: Record<string, unknown> = {}
     cyclic.self = cyclic
-    await expect(Effect.runPromise(invokeTool(tool, { body: cyclic }).pipe(Effect.provide(client.layer)))).rejects.toThrow(
-      "Invalid JSON body",
-    )
+    await expect(
+      Effect.runPromise(invokeTool(tool, { body: cyclic }).pipe(Effect.provide(client.layer))),
+    ).rejects.toThrow("Invalid JSON body")
   })
 
   test("rejects oversized and malformed JSON responses", async () => {

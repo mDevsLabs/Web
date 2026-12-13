@@ -39,7 +39,11 @@ describe("agent model selection", () => {
       document({
         title: { model: { providerID: "anthropic", model: "claude-haiku-5-5" } },
         explore: { model: { providerID: "openai", model: "gpt-5-mini", variant: "low" } },
-        reviewer: { mode: "subagent", description: "Reviews diffs", model: { providerID: "anthropic", model: "claude-sonnet-4-6" } },
+        reviewer: {
+          mode: "subagent",
+          description: "Reviews diffs",
+          model: { providerID: "anthropic", model: "claude-sonnet-4-6" },
+        },
         analyst: { mode: "all", description: "Analyzes traces" },
         secret: { mode: "subagent", hidden: true },
         writer: { mode: "primary" },

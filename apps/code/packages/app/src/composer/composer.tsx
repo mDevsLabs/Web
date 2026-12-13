@@ -56,7 +56,8 @@ export function Composer(props: {
 
   // The preset menu (Settings › Experimental) stands in for the model dialog once the catalog has
   // loaded and for accounts that can choose a model.
-  const presetMenu = () => settings.general.modelPresets() !== "off" && !props.model.model.loading && props.model.model.paid
+  const presetMenu = () =>
+    settings.general.modelPresets() !== "off" && !props.model.model.loading && props.model.model.paid
 
   const modelName = () => {
     const preview = props.model.model.preview
@@ -177,9 +178,7 @@ function ComposerModelControl(props: {
   const badge = () => {
     const value = props.badge
 
-    if (!value) return
-
-    if (value.kind === "free") return { label: language.t("model.tag.free"), danger: false }
+    if (!value || value.kind === "free") return
 
     return {
       label: language.t("usage.budget.left", { amount: format.money(value.left, "auto") }),
@@ -269,12 +268,7 @@ function ComposerModelControl(props: {
   return (
     <Show when={!props.loading || props.preview}>
       <Show when={props.presets} fallback={chipControl()}>
-        <ModelPresetControl
-          model={props.model}
-          title={props.title}
-          keybind={props.keybind}
-          onClose={props.onClose}
-        />
+        <ModelPresetControl model={props.model} title={props.title} keybind={props.keybind} onClose={props.onClose} />
       </Show>
     </Show>
   )

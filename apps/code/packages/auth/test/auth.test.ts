@@ -7,12 +7,14 @@ import {
   DEFAULT_MAI_MODELS,
   DEFAULT_MAI_MODEL_ID,
   MaiAuthClient,
+  clearStoredMaiSession,
   fetchMaiModels,
   fetchMaiSync,
   formatMaiHttpError,
   getMaiCodeApiBase,
   getMaiCodeApiV1Base,
   readSessionTokenFromHandoff,
+  resolveMaiCacheFilePath,
   resolveMaiSyncEndpoint,
   sanitizeThirdPartyProviderEnv,
   validateMaiSessionToken,
@@ -46,9 +48,7 @@ describe("@mdevs/mai-auth", () => {
     expect(getMaiCodeApiBase({ MAI_CODE_API_BASE: "https://mai.example.test/api/code/" })).toBe(
       "https://mai.example.test/api/code",
     )
-    expect(getMaiCodeApiBase({ MAI_API_BASE: "https://mai.example.test" })).toBe(
-      "https://mai.example.test/api/code",
-    )
+    expect(getMaiCodeApiBase({ MAI_API_BASE: "https://mai.example.test" })).toBe("https://mai.example.test/api/code")
   })
 
   test("valide le JWT et lit le handoff par fichier 0600 ou env", () => {
@@ -87,13 +87,7 @@ describe("@mdevs/mai-auth", () => {
     }
 
     const removed = sanitizeThirdPartyProviderEnv(env)
-    expect(removed).toEqual([
-      "ANTHROPIC_API_KEY",
-      "GEMINI_API_KEY",
-      "OPENAI_API_KEY",
-      legacyKey,
-      "OPENROUTER_API_KEY",
-    ])
+    expect(removed).toEqual(["ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", legacyKey, "OPENROUTER_API_KEY"])
     expect(env.MAI_SESSION_TOKEN).toBe("keep-me")
     expect(env.MAI_CODE_API_BASE).toBe("https://mai-officiel.vercel.app/api/code")
     expect(env.OPENAI_API_KEY).toBeUndefined()
@@ -222,7 +216,10 @@ describe("@mdevs/mai-auth", () => {
       sessionFilePath: path.join(dir, "session.json"),
       fetchImpl: async () =>
         new Response(
-          JSON.stringify({ code: "auth_required", message: "Votre session a expiré. Veuillez vous reconnecter à mAI." }),
+          JSON.stringify({
+            code: "auth_required",
+            message: "Votre session a expiré. Veuillez vous reconnecter à mAI.",
+          }),
           { status: 401, headers: { "Content-Type": "application/json" } },
         ),
     })
@@ -236,7 +233,8 @@ describe("@mdevs/mai-auth", () => {
     const htmlClient = new MaiAuthClient({
       apiBase: "https://mai.test/api/code",
       sessionFilePath: path.join(dir, "session2.json"),
-      fetchImpl: async () => new Response("<html>Login</html>", { status: 200, headers: { "Content-Type": "text/html" } }),
+      fetchImpl: async () =>
+        new Response("<html>Login</html>", { status: 200, headers: { "Content-Type": "text/html" } }),
     })
     const htmlLogin = await htmlClient.login("alice@mai.fr", "secret")
     expect(htmlLogin.ok).toBe(false)
@@ -271,7 +269,17 @@ describe("@mdevs/mai-auth", () => {
         return Response.json({
           syncedAt: "2026-12-12T10:00:00.000Z",
           endpoints: { pluginsMcpPath: "/api/code/mcp/plugins" },
-          plugins: [{ id: "weather", kind: "builtin", name: "Météo", description: "Météo", category: "meteo", mcpTarget: "plugins", toolIds: ["get_weather"] }],
+          plugins: [
+            {
+              id: "weather",
+              kind: "builtin",
+              name: "Météo",
+              description: "Météo",
+              category: "meteo",
+              mcpTarget: "plugins",
+              toolIds: ["get_weather"],
+            },
+          ],
           mcpServers: [],
           skills: [],
         })
@@ -282,5 +290,151 @@ describe("@mdevs/mai-auth", () => {
     if (ok.ok) {
       expect(ok.bundle.plugins).toHaveLength(1)
     }
+  })
+
+  test("met en cache disque 0600 les modèles et la sync, sert hors ligne et purge sur 401/déconnexion", async () => {
+    const dir = makeTempDir()
+    const env: Record<string, string | undefined> = {
+      HOME: dir,
+      XDG_DATA_HOME: path.join(dir, "data"),
+    }
+    const jwt = makeJwt({
+      sub: "user_cache_1",
+      email: "cache@mai.fr",
+      tier: "pro",
+      exp: Math.floor(Date.now() / 1000) + 3600,
+    })
+
+    let modelCalls = 0
+    const customModels = [
+      {
+        id: "mai-2.5-apex",
+        name: "mAI 2.5 Apex",
+        ownedBy: "mai",
+        maxContext: 512_000,
+        maxOutput: 64_000,
+        reasoning: true,
+        toolcall: true,
+        vision: true,
+        minTier: "pro",
+      },
+    ]
+
+    const firstModels = await fetchMaiModels(jwt, {
+      apiV1Base: "https://mai.test/api/code/v1",
+      cache: true,
+      env,
+      fetchImpl: async () => {
+        modelCalls += 1
+        return Response.json({ data: customModels })
+      },
+    })
+    expect(firstModels.ok).toBe(true)
+    expect(firstModels.fromCache).toBe(false)
+    expect(firstModels.models.map((m) => m.id)).toEqual(["mai-2.5-apex"])
+    expect(modelCalls).toBe(1)
+
+    const modelsCachePath = resolveMaiCacheFilePath("models", { env })
+    expect(fs.existsSync(modelsCachePath)).toBe(true)
+    if (process.platform !== "win32") {
+      expect(fs.statSync(modelsCachePath).mode & 0o777).toBe(0o600)
+    }
+
+    // Dans la fenêtre TTL, aucun appel réseau n'est émis vers le site.
+    const cachedModels = await fetchMaiModels(jwt, {
+      apiV1Base: "https://mai.test/api/code/v1",
+      cache: true,
+      env,
+      fetchImpl: async () => {
+        throw new Error("should not call network when cache is fresh")
+      },
+    })
+    expect(cachedModels.ok).toBe(true)
+    expect(cachedModels.fromCache).toBe(true)
+    expect(cachedModels.models.map((m) => m.id)).toEqual(["mai-2.5-apex"])
+
+    // En mode hors-ligne ou erreur réseau avec cache expiré, le cache est conservé au lieu du repli minimal.
+    const staleOfflineModels = await fetchMaiModels(jwt, {
+      apiV1Base: "https://mai.test/api/code/v1",
+      cache: { ttlMs: 0 },
+      env: { ...env, MAI_CODE_OFFLINE: "1" },
+      fetchImpl: async () => {
+        throw new Error("offline mode should skip fetch")
+      },
+    })
+    expect(staleOfflineModels.ok).toBe(true)
+    expect(staleOfflineModels.fromCache).toBe(true)
+    expect(staleOfflineModels.models.map((m) => m.id)).toEqual(["mai-2.5-apex"])
+
+    // Cache /sync + purge 401
+    let syncCalls = 0
+    const syncRes = await fetchMaiSync(jwt, {
+      apiBase: "https://mai.test/api/code",
+      cache: true,
+      env,
+      fetchImpl: async () => {
+        syncCalls += 1
+        return Response.json({
+          syncedAt: "2026-12-12T10:00:00.000Z",
+          endpoints: { pluginsMcpPath: "/api/code/mcp/plugins" },
+          plugins: [],
+          mcpServers: [],
+          skills: [
+            {
+              id: "sk-cache",
+              name: "Cache",
+              slug: "mai-cache",
+              description: "Skill en cache",
+              tools: [],
+              markdown: "# Cache",
+              updatedAt: "2026-12-12T10:00:00.000Z",
+            },
+          ],
+        })
+      },
+    })
+    expect(syncRes.ok).toBe(true)
+    expect(syncCalls).toBe(1)
+
+    const cachedSync = await fetchMaiSync(jwt, {
+      apiBase: "https://mai.test/api/code",
+      cache: true,
+      env,
+      fetchImpl: async () => {
+        throw new Error("should not hit network while sync cache is fresh")
+      },
+    })
+    expect(cachedSync.ok).toBe(true)
+    if (cachedSync.ok) {
+      expect(cachedSync.bundle.skills.map((s) => s.slug)).toEqual(["mai-cache"])
+    }
+
+    // MAI_CODE_OFFLINE empêche aussi fetchUsage de contacter le site.
+    const offlineClient = new MaiAuthClient({
+      apiBase: "https://mai.test/api/code",
+      env: { ...env, MAI_CODE_OFFLINE: "1" },
+      fetchImpl: async () => {
+        throw new Error("should not fetch usage when offline")
+      },
+    })
+    const offlineUsage = await offlineClient.fetchUsage(jwt)
+    expect(offlineUsage).toMatchObject({ ok: false, code: "offline", requiresRelogin: false })
+
+    // Un 401 supprime le cache des modèles pour cet utilisateur.
+    const revokedModels = await fetchMaiModels(jwt, {
+      apiV1Base: "https://mai.test/api/code/v1",
+      cache: { ttlMs: 0 },
+      refresh: true,
+      env,
+      fetchImpl: async () => new Response(JSON.stringify({ code: "invalid_token" }), { status: 401 }),
+    })
+    expect(revokedModels.ok).toBe(false)
+    expect(revokedModels.requiresRelogin).toBe(true)
+    expect(fs.existsSync(modelsCachePath)).toBe(false)
+
+    // clearStoredMaiSession supprime aussi les caches restants.
+    expect(fs.existsSync(resolveMaiCacheFilePath("sync", { env }))).toBe(true)
+    clearStoredMaiSession({ env })
+    expect(fs.existsSync(resolveMaiCacheFilePath("sync", { env }))).toBe(false)
   })
 })

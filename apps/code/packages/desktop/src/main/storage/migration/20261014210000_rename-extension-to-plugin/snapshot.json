@@ -2,9 +2,7 @@
   "version": "7",
   "dialect": "sqlite",
   "id": "fa4bea80-b3d1-4359-80e7-56139799c197",
-  "prevIds": [
-    "66e4f0c9-626f-4ec8-b303-46b875d24c83"
-  ],
+  "prevIds": ["66e4f0c9-626f-4ec8-b303-46b875d24c83"],
   "ddl": [
     {
       "name": "blob",
@@ -153,37 +151,28 @@
       "table": "state"
     },
     {
-      "columns": [
-        "name",
-        "key"
-      ],
+      "columns": ["name", "key"],
       "nameExplicit": false,
       "name": "state_pk",
       "entityType": "pks",
       "table": "state"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "blob_pk",
       "table": "blob",
       "entityType": "pks"
     },
     {
-      "columns": [
-        "key"
-      ],
+      "columns": ["key"],
       "nameExplicit": false,
       "name": "document_pk",
       "table": "document",
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "plugin_pk",
       "table": "plugin",

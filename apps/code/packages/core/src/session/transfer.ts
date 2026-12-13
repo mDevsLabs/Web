@@ -82,8 +82,7 @@ const layer = Layer.effect(
         if (recorded) return yield* new ImportConflictError({ sessionID })
         const settled = input.data.messages.filter(isSettled)
         const messageIDs = settled.map((message) => message.id)
-        if (new Set(messageIDs).size !== messageIDs.length)
-          return yield* new MessageConflictError({ sessionID })
+        if (new Set(messageIDs).size !== messageIDs.length) return yield* new MessageConflictError({ sessionID })
         for (const batch of batches(messageIDs)) {
           const taken = yield* db
             .select({ id: SessionMessageTable.id })
@@ -227,7 +226,9 @@ function isSettled(message: SessionMessage.Info) {
 }
 
 function batches<T>(items: T[]) {
-  return Array.from({ length: Math.ceil(items.length / 500) }, (_, index) => items.slice(index * 500, (index + 1) * 500))
+  return Array.from({ length: Math.ceil(items.length / 500) }, (_, index) =>
+    items.slice(index * 500, (index + 1) * 500),
+  )
 }
 
 function redact(kind: string, id: string, value: string) {

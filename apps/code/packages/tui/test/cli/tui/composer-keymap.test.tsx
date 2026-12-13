@@ -206,7 +206,7 @@ test("the inactive subagent filter only changes with its toggle", async () => {
     expect(composer.route()).toMatchObject({ type: "session", sessionID: "child-c" })
     await composer.app.renderOnce()
     expect(composer.app.captureCharFrame()).toContain("Third")
-    expect(composer.app.captureCharFrame()).toContain("show active")
+    expect(composer.app.captureCharFrame()).toContain("afficher actifs")
     expect(composer.app.captureCharFrame()).not.toContain("First")
 
     composer.app.mockInput.pressKey("a", { ctrl: true })
@@ -270,13 +270,13 @@ test("composer tabs switch by mouse and keyboard", async () => {
   const composer = await renderComposer("subagents", {})
   try {
     const lines = composer.app.captureCharFrame().split("\n")
-    const row = lines.findIndex((line) => line.includes("Subagents") && line.includes("Shell"))
+    const row = lines.findIndex((line) => line.includes("Sous-agents") && line.includes("Shell"))
     await composer.app.mockMouse.click(lines[row].indexOf("Shell"), row)
     await composer.app.renderOnce()
     expect(composer.app.captureCharFrame()).toContain("bun test")
     expect(composer.app.captureCharFrame()).not.toContain("First")
 
-    await composer.app.mockMouse.click(lines[row].indexOf("Subagents"), row)
+    await composer.app.mockMouse.click(lines[row].indexOf("Sous-agents"), row)
     await composer.app.renderOnce()
     expect(composer.app.captureCharFrame()).toContain("First")
     expect(composer.app.captureCharFrame()).not.toContain("bun test")
@@ -334,7 +334,7 @@ test("shell output respects a configured binding with a focused textarea", async
     composer.app.mockInput.pressKey("o", { ctrl: true })
     await wait(() => composer.viewed.length > 0)
     await composer.app.renderOnce()
-    expect(composer.app.captureCharFrame()).toContain("Shell output")
+    expect(composer.app.captureCharFrame()).toContain("Sortie shell")
     expect(composer.viewed).toEqual(["sh-a"])
   } finally {
     composer.app.renderer.destroy()

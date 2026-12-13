@@ -3,11 +3,11 @@
 Utilitaires de locale : liste des langues, négociation `Accept-Language`,
 cookie, sens d'écriture.
 
-| | |
-| --- | --- |
-| Dossier | `packages/locale` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
+|             |                         |
+| ----------- | ----------------------- |
+| Dossier     | `packages/locale`       |
+| Typecheck   | `bun run typecheck`     |
+| Tests       | `bun run test`          |
 | Publication | privé (`private: true`) |
 
 ## Structure

@@ -241,11 +241,7 @@ type ToolQuestionSnapshot = {
 }
 
 export type ToolSnapshot =
-  | ToolCodeSnapshot
-  | ToolDiffSnapshot
-  | ToolTaskSnapshot
-  | ToolTodoSnapshot
-  | ToolQuestionSnapshot
+  ToolCodeSnapshot | ToolDiffSnapshot | ToolTaskSnapshot | ToolTodoSnapshot | ToolQuestionSnapshot
 
 type MiniToolState =
   | {

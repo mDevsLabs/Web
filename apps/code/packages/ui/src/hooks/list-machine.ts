@@ -77,9 +77,7 @@ export type ListEffect<T> =
   | { readonly type: "select"; readonly item: T; readonly index: number }
 
 export type ListEmptyState =
-  | { readonly type: "loading" }
-  | { readonly type: "failed" }
-  | { readonly type: "empty"; readonly query: string }
+  { readonly type: "loading" } | { readonly type: "failed" } | { readonly type: "empty"; readonly query: string }
 
 export type ListTransition<T> = {
   readonly state: ListState<T>

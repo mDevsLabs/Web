@@ -3,11 +3,11 @@
 Interface Web et de bureau de mAI Code (SolidJS + Vite) : sessions, composeur,
 revue de code, réglages, projets.
 
-| | |
-| --- | --- |
-| Dossier | `packages/app` |
-| Typecheck | `bun run typecheck`, `bun run typecheck:e2e` |
-| Tests | `bun run test:unit`, `bun run test:browser`, `bun run test:e2e` |
+|                |                                                                                                  |
+| -------------- | ------------------------------------------------------------------------------------------------ |
+| Dossier        | `packages/app`                                                                                   |
+| Typecheck      | `bun run typecheck`, `bun run typecheck:e2e`                                                     |
+| Tests          | `bun run test:unit`, `bun run test:browser`, `bun run test:e2e`                                  |
 | Règles locales | [`AGENTS.md`](../../packages/app/AGENTS.md), [`e2e/AGENTS.md`](../../packages/app/e2e/AGENTS.md) |
 
 ## Structure

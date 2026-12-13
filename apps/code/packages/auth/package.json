@@ -1,14 +1,27 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@mdevs/mai-auth",
-  "version": "0.9.7",
-  "private": true,
+  "version": "0.9.8",
   "type": "module",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": "./src/index.ts"
   },
   "scripts": {
+    "build": "bun run ../script/src/build-cli.ts",
+    "pack": "bun run ../script/src/pack-cli.ts",
     "typecheck": "bun check --no-script",
     "test": "bun test"
   },

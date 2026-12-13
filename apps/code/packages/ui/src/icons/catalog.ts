@@ -127,8 +127,11 @@ import svg_tools_bolt from "@mdevs/icons/svg/tools/bolt?raw"
 
 function fromMdevsSvg(raw: string, filled = false) {
   const viewBox = raw.match(/viewBox="([^"]+)"/)?.[1] ?? "0 0 24 24"
-  const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/i, "").replace(/<\/svg>[\s\S]*$/i, "").trim()
-  const attrs = filled ? "fill=\"currentColor\"" : "fill=\"none\""
+  const inner = raw
+    .replace(/^[\s\S]*?<svg[^>]*>/i, "")
+    .replace(/<\/svg>[\s\S]*$/i, "")
+    .trim()
+  const attrs = filled ? 'fill="currentColor"' : 'fill="none"'
   return {
     viewBox,
     body: `<g ${attrs} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${inner}</g>`,

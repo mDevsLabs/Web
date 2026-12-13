@@ -58,9 +58,9 @@ describe("ConfigObservers.image", () => {
         entries: () => Effect.sync(() => [document({ max_width: reads++ === 0 ? 1_200 : 700, max_base64_bytes: 1 })]),
         changes: () => Stream.empty,
       })
-      yield* ConfigObservers.image.effect(yield* PluginHost.make(plugins, "test")).pipe(
-        Effect.provideService(Config.Service, config),
-      )
+      yield* ConfigObservers.image
+        .effect(yield* PluginHost.make(plugins, "test"))
+        .pipe(Effect.provideService(Config.Service, config))
 
       expect(yield* limits(image)).toEqual({ maxWidth: 700, maxHeight: 2_000, maxBytes: 1 })
     }),

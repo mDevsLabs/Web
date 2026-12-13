@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@mdevs/mai-server",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -10,7 +10,13 @@
     "directory": "apps/code/packages/server"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      "./*": {
+        "types": "./dist/*.d.ts",
+        "import": "./dist/*.js"
+      }
+    }
   },
   "files": [
     "dist"
@@ -20,7 +26,7 @@
   },
   "scripts": {
     "build": "bun run script/build.ts",
-    "pack": "bun run script/pack.ts",
+    "pack": "bun run ../script/src/pack-cli.ts",
     "test": "bun run ../core/script/test.ts",
     "typecheck": "bun check --no-script -b",
     "typecheck:tsc": "tsc -b",
@@ -39,7 +45,7 @@
     "effect": "catalog:"
   },
   "devDependencies": {
-    "@opencode/pty": "0.6.0",
+    "@opencode/pty": "0.6.1",
     "@mdevs/mai-client": "workspace:*",
     "@mdevs/mai-plugin": "workspace:*",
     "@tsconfig/bun": "catalog:",

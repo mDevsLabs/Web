@@ -56,7 +56,11 @@ describe("a tab's permission requests", () => {
   test("tell a script the agent caused no after the agent wait, and keep nothing", () => {
     const tab = page("https://maps.example", { agent: true })
     const answers: boolean[] = []
-    tab.prompts.permissions.request("notifications", { isMainFrame: true, requestingUrl: "https://maps.example/" }, (granted) => answers.push(granted))
+    tab.prompts.permissions.request(
+      "notifications",
+      { isMainFrame: true, requestingUrl: "https://maps.example/" },
+      (granted) => answers.push(granted),
+    )
     expect(tab.shown()?.ask.kind).toBe("permission")
 
     jest.advanceTimersByTime(AGENT_PROMPT_WAIT_MS - 1)
@@ -78,7 +82,10 @@ describe("a tab's permission requests", () => {
     expect(answers).toEqual([true])
     expect(tab.prompts.permissions.check("notifications", "https://maps.example/", details)).toBe(true)
 
-    tab.sites.keep({ kind: "profile" }, { origin: "https://maps.example", permission: "notifications", setting: "block" })
+    tab.sites.keep(
+      { kind: "profile" },
+      { origin: "https://maps.example", permission: "notifications", setting: "block" },
+    )
     tab.prompts.permissions.request("notifications", details, (granted) => answers.push(granted))
 
     expect(answers).toEqual([true, false])
@@ -92,7 +99,10 @@ describe("what the user allowed a site, in a tab the agent drives", () => {
 
   test("is asked again, says the agent works there, and offers nothing to keep", async () => {
     const tab = page("https://meet.example", { agent: true })
-    tab.sites.keep({ kind: "profile" }, { origin: "https://meet.example", permission: "notifications", setting: "allow" })
+    tab.sites.keep(
+      { kind: "profile" },
+      { origin: "https://meet.example", permission: "notifications", setting: "allow" },
+    )
     const answers: boolean[] = []
     tab.prompts.permissions.request("notifications", details, (granted) => answers.push(granted))
 
@@ -107,12 +117,17 @@ describe("what the user allowed a site, in a tab the agent drives", () => {
     tab.prompts.permissions.request("notifications", details, (granted) => answers.push(granted))
     expect(answers).toEqual([true])
     expect(tab.shown()?.waiting).toBe(1)
-    expect(tab.sites.list()).toEqual([{ origin: "https://meet.example", permission: "notifications", setting: "allow" }])
+    expect(tab.sites.list()).toEqual([
+      { origin: "https://meet.example", permission: "notifications", setting: "allow" },
+    ])
   })
 
   test("still blocks silently what the user blocked", () => {
     const tab = page("https://meet.example", { agent: true })
-    tab.sites.keep({ kind: "profile" }, { origin: "https://meet.example", permission: "notifications", setting: "block" })
+    tab.sites.keep(
+      { kind: "profile" },
+      { origin: "https://meet.example", permission: "notifications", setting: "block" },
+    )
     const answers: boolean[] = []
     tab.prompts.permissions.request("notifications", details, (granted) => answers.push(granted))
 
@@ -122,7 +137,10 @@ describe("what the user allowed a site, in a tab the agent drives", () => {
 
   test("is granted without asking in a tab the user drives", () => {
     const tab = page("https://meet.example")
-    tab.sites.keep({ kind: "profile" }, { origin: "https://meet.example", permission: "notifications", setting: "allow" })
+    tab.sites.keep(
+      { kind: "profile" },
+      { origin: "https://meet.example", permission: "notifications", setting: "allow" },
+    )
     const answers: boolean[] = []
     tab.prompts.permissions.request("notifications", details, (granted) => answers.push(granted))
 
@@ -167,7 +185,9 @@ describe("a page's camera and microphone, before the system", () => {
     void tab.prompts.gate(ask)
 
     expect(tab.shown()?.ask).toMatchObject({ kind: "permission", system: true })
-    expect(tab.prompts.permissions.check("media", "https://meet.example/", { ...details, mediaType: "audio" })).toBe(false)
+    expect(tab.prompts.permissions.check("media", "https://meet.example/", { ...details, mediaType: "audio" })).toBe(
+      false,
+    )
     expect(tab.asked()).toEqual([])
   })
 
@@ -218,7 +238,11 @@ describe("where a prompt puts the keyboard", () => {
     expect(agent.shown()?.focus).toBe(false)
 
     const bar = page("https://intranet.example", { focused: false })
-    bar.prompts.permissions.request("notifications", { isMainFrame: true, requestingUrl: "https://intranet.example/" }, () => {})
+    bar.prompts.permissions.request(
+      "notifications",
+      { isMainFrame: true, requestingUrl: "https://intranet.example/" },
+      () => {},
+    )
     expect(bar.shown()?.focus).toBe(false)
   })
 
@@ -262,7 +286,12 @@ describe("the takeover of a page's dialogs", () => {
     const answers: unknown[][] = []
     // SAFETY: as above.
     // oxlint-disable-next-line anti-slop/no-chained-type-assertions -- see SAFETY above
-    takeDialogs(contents as unknown as WebContents, { suppressed: () => false, opened: () => false, framed: () => {}, warn: () => {} })
+    takeDialogs(contents as unknown as WebContents, {
+      suppressed: () => false,
+      opened: () => false,
+      framed: () => {},
+      warn: () => {},
+    })
 
     contents.emit("-run-dialog", { dialogType: "confirm" }, (...args: unknown[]) => answers.push(args))
     expect(answers).toEqual([])

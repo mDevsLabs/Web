@@ -1,13 +1,7 @@
 {
   "$schema": "https://mai-officiel.vercel.app/theme.json",
   "base": {
-    "categorical": [
-      "blue",
-      "purple",
-      "green",
-      "orange",
-      "red"
-    ],
+    "categorical": ["blue", "purple", "green", "orange", "red"],
     "text": {
       "base": "$hue.neutral.100",
       "muted": "$hue.neutral.300",

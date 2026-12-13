@@ -24,7 +24,9 @@ const FILE = "history.sqlite"
 export async function removeHistoryStore(directory: string) {
   // Windows refuses to delete a file a scanner holds open for a moment, so each is tried once more.
   await Promise.all(
-    ["", "-wal", "-shm", "-journal"].map((suffix) => rm(path.join(directory, `${FILE}${suffix}`), { force: true, maxRetries: 1, retryDelay: 200 })),
+    ["", "-wal", "-shm", "-journal"].map((suffix) =>
+      rm(path.join(directory, `${FILE}${suffix}`), { force: true, maxRetries: 1, retryDelay: 200 }),
+    ),
   )
 }
 
@@ -168,7 +170,10 @@ export function createHistoryStore(input: { readonly directory: string }) {
     search(text: string, limit: number) {
       if (!loaded.index && index().size() > MAX_PAGES) prune(ROOM)
 
-      return findPages(index(), text, limit, Date.now(), { shown: (id) => row(byID.get(id)), front: (host) => row(byKey.get(host)) })
+      return findPages(index(), text, limit, Date.now(), {
+        shown: (id) => row(byID.get(id)),
+        front: (host) => row(byKey.get(host)),
+      })
     },
     /** Records a visit to a page here. An address the history never keeps is ignored. */
     visit(url: string, title: string) {
@@ -221,7 +226,9 @@ export function createHistoryStore(input: { readonly directory: string }) {
       })
 
       transaction(() =>
-        distinct.forEach((page, key) => keep(merged.get(key, page.url, page.title, page.visits, page.typed, page.visited))),
+        distinct.forEach((page, key) =>
+          keep(merged.get(key, page.url, page.title, page.visits, page.typed, page.visited)),
+        ),
       )
 
       if (size() > MAX_PAGES) prune(0)

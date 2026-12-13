@@ -1,11 +1,6 @@
 /** JSON-compatible cassette metadata value. */
 export type JsonValue =
-  | null
-  | boolean
-  | number
-  | string
-  | ReadonlyArray<JsonValue>
-  | { readonly [key: string]: JsonValue }
+  null | boolean | number | string | ReadonlyArray<JsonValue> | { readonly [key: string]: JsonValue }
 
 /** Additional JSON metadata stored with a cassette. */
 export type CassetteMetadata = Readonly<Record<string, JsonValue>>

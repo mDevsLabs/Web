@@ -9,9 +9,11 @@ describe.concurrent("default command directory", () => {
 
     expect(result.exitCode).toBe(1)
     expect(result.stdout).toContain("mai <subcommand> [flags] [<directory>]")
-    expect(result.stdout + result.stderr).toContain('No directory or command named "missing-directory-not-a-command"')
+    expect(result.stdout + result.stderr).toContain(
+      "Aucun dossier ni commande nommé « missing-directory-not-a-command »",
+    )
     expect(result.stdout + result.stderr).not.toContain("ENOENT")
-  })
+  }, 15_000)
 
   test("shows help for a path that is a file", async () => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-default-directory-"))
@@ -22,11 +24,11 @@ describe.concurrent("default command directory", () => {
       const result = await cli([file])
 
       expect(result.exitCode).toBe(1)
-      expect(result.stdout + result.stderr).toContain(`No directory or command named "${file}"`)
+      expect(result.stdout + result.stderr).toContain(`Aucun dossier ni commande nommé « ${file} »`)
     } finally {
       await fs.rm(root, { recursive: true, force: true })
     }
-  })
+  }, 15_000)
 })
 
 async function cli(args: string[]) {

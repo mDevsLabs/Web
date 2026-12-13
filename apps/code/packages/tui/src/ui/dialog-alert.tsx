@@ -22,8 +22,8 @@ export function DialogAlert(props: DialogAlertProps) {
     commands: [
       {
         bind: "return",
-        title: "Confirm alert",
-        group: "Dialog",
+        title: "Confirmer l’alerte",
+        group: "Dialogue",
         run: confirm,
       },
     ],

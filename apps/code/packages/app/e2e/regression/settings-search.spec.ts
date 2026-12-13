@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import en from "../../src/runtime/i18n/en"
+import fr from "../../src/runtime/i18n/fr"
 import { clientSettings } from "../../src/settings/search-catalog"
 import { NO_PROVIDER, REMOTE_SERVER, holdRoute, project, type SeedInput } from "../utils/app"
 import { mockMaiCodeServer } from "../utils/mock-server"
@@ -127,7 +127,7 @@ test("the narrow layout floats the results in the shared search list popover", a
   await expect(body).toHaveCSS("position", "absolute")
   await expect(body.locator('[data-slot="search-list-header"]').first()).toHaveText("Pages")
   await expect(view.results.getByRole("option").first()).toHaveAttribute("data-slot", "search-list-row")
-  await expect(body.locator('[data-slot="search-list-footer"]')).toHaveText(en["settings.search.refine"])
+  await expect(body.locator('[data-slot="search-list-footer"]')).toHaveText(fr["settings.search.refine"])
   await view.search.fill("zzzzzzzzzz")
   await expect(body.locator('[data-slot="search-list-empty"]').getByRole("status")).toHaveText(
     'No results for "zzzzzzzzzz"',
@@ -358,7 +358,7 @@ test("all indexed client controls resolve to visible production controls", async
 
   for (const entry of clientSettings.filter((entry) => entry.target && !entry.available)) {
     // SAFETY: catalog labels are typed as i18n keys, and English holds every key.
-    await view.search.fill(en[entry.label as keyof typeof en])
+    await view.search.fill(fr[entry.label as keyof typeof fr])
     const result = view.results.locator(`[data-setting-target="${entry.target}"]`)
     await expect(result).toHaveCount(1)
     await result.click()

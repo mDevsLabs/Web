@@ -18,7 +18,12 @@ export type Suggestion = Visit & { readonly completion: string | undefined }
  * its pages is matched again and narrows at once; `visits` is the window's list of the last pages, newest first,
  * which answers before main does, adds what main never keeps (files, previews, artifacts) and gives a page its icon.
  */
-export function suggestPages(text: string, visits: readonly Visit[], answer: readonly HistoryPage[], limit: number): Suggestion[] {
+export function suggestPages(
+  text: string,
+  visits: readonly Visit[],
+  answer: readonly HistoryPage[],
+  limit: number,
+): Suggestion[] {
   const query = parseQuery(text)
 
   if (!query) return []
@@ -36,7 +41,9 @@ export function suggestPages(text: string, visits: readonly Visit[], answer: rea
       return { visit: known?.icon ? { ...visit, icon: known.icon } : visit, score: page.score }
     }),
     // A page of the window's list that main did not answer with counts as visited once, the newest the most recent.
-    ...visits.flatMap((visit, position) => (answered.has(pageKey(visit.url) ?? "") ? [] : [{ visit, score: 1 - position / 1000 }])),
+    ...visits.flatMap((visit, position) =>
+      answered.has(pageKey(visit.url) ?? "") ? [] : [{ visit, score: 1 - position / 1000 }],
+    ),
   ]
 
   return candidates

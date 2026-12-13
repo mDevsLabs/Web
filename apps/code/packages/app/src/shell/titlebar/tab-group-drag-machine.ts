@@ -294,30 +294,17 @@ function sameIntent(a: VerticalDragIntent | undefined, b: VerticalDragIntent | u
   }
 
   if (a.type === "join-group" && b.type === "join-group") {
-    return (
-      a.tabKey === b.tabKey &&
-      a.groupKey === b.groupKey &&
-      a.manualId === b.manualId &&
-      a.prepend === b.prepend
-    )
+    return a.tabKey === b.tabKey && a.groupKey === b.groupKey && a.manualId === b.manualId && a.prepend === b.prepend
   }
 
   if (a.type === "combine-tabs" && b.type === "combine-tabs") {
-    return (
-      a.sourceTabKey === b.sourceTabKey &&
-      a.targetTabKey === b.targetTabKey &&
-      a.sourceOrder === b.sourceOrder
-    )
+    return a.sourceTabKey === b.sourceTabKey && a.targetTabKey === b.targetTabKey && a.sourceOrder === b.sourceOrder
   }
 
   return false
 }
 
-function computeClampedDragOffsetY(
-  source: VerticalDragSource,
-  geometry: VerticalDragGeometry,
-  rawDeltaY: number,
-) {
+function computeClampedDragOffsetY(source: VerticalDragSource, geometry: VerticalDragGeometry, rawDeltaY: number) {
   if (source.kind === "group") {
     const block = geometry.blocks.find((item) => item.kind === "group" && item.groupKey === source.groupKey)
 
@@ -356,12 +343,7 @@ function isArmedCombineLocked(
   return contentY >= target.tabTop - 16 && contentY <= target.tabBottom + 16
 }
 
-export function selectNeedsDragMeasurement(
-  state: VerticalDragState,
-  pointerId: number,
-  x: number,
-  y: number,
-) {
+export function selectNeedsDragMeasurement(state: VerticalDragState, pointerId: number, x: number, y: number) {
   if (state.status !== "pending" || state.pointerId !== pointerId) return false
   const threshold = state.pointerType === "touch" ? 8 : 4
 
@@ -393,11 +375,7 @@ export function transitionVerticalDrag(state: VerticalDragState, event: Vertical
   }
 
   if (event.type === "dwell.elapsed") {
-    if (
-      state.status !== "dragging" ||
-      state.dwellAttempt !== event.attempt ||
-      !state.dwellCandidateKey
-    ) {
+    if (state.status !== "dragging" || state.dwellAttempt !== event.attempt || !state.dwellCandidateKey) {
       return unchanged(state)
     }
 
@@ -657,11 +635,7 @@ export function hitTestVerticalDrag(
   return attachTabSlideShifts(source, geometry, raw.indicator, raw.intent, raw.dwellCandidateKey)
 }
 
-function hitTestGroupMove(
-  groupKey: string,
-  blocks: readonly MeasuredTopBlock[],
-  y: number,
-): VerticalDragHit {
+function hitTestGroupMove(groupKey: string, blocks: readonly MeasuredTopBlock[], y: number): VerticalDragHit {
   if (blocks.length <= 1) {
     return { indicator: undefined, intent: undefined, shifts: EMPTY_SHIFTS, dwellCandidateKey: undefined }
   }
@@ -728,10 +702,7 @@ function hitTestGroupMove(
         ? blocks[blocks.length - 1]!.bottom + 3
         : (blocks[beforeIndex - 1]!.bottom + blocks[beforeIndex]!.top) / 2
 
-  const visualY =
-    beforeIndex < selfIndex
-      ? lineY
-      : Math.max(3, blocks[beforeIndex - 1]!.bottom - groupStride + 2.5)
+  const visualY = beforeIndex < selfIndex ? lineY : Math.max(3, blocks[beforeIndex - 1]!.bottom - groupStride + 2.5)
 
   return {
     indicator: { kind: "line", y: lineY, visualY, indented: false, groupKey: undefined, color: undefined },
@@ -937,9 +908,7 @@ function hitTestIntraGroupTabMove(
   rows: readonly MeasuredStripRow[],
   y: number,
 ): RawTabHit {
-  const peers = rows.flatMap((row) =>
-    row.kind === "tab" && row.groupKey === source.groupKey ? [row] : [],
-  )
+  const peers = rows.flatMap((row) => (row.kind === "tab" && row.groupKey === source.groupKey ? [row] : []))
 
   if (peers.length <= 1) return { indicator: undefined, intent: undefined }
 
@@ -1402,9 +1371,7 @@ export function applyVerticalDragCommit(input: {
     nextAssignments[intent.tabKey] = intent.manualId
     nextCollapsed[`manual:${intent.manualId}`] = false
 
-    const groupMembers = allTabKeys.filter(
-      (key) => key !== intent.tabKey && nextAssignments[key] === intent.manualId,
-    )
+    const groupMembers = allTabKeys.filter((key) => key !== intent.tabKey && nextAssignments[key] === intent.manualId)
 
     const anchor = intent.prepend ? groupMembers[0] : groupMembers[groupMembers.length - 1]
 
@@ -1413,11 +1380,7 @@ export function applyVerticalDragCommit(input: {
     }
 
     nextManualGroups = pruneEmptyManualGroups(nextManualGroups, nextAssignments)
-    nextTabKeys = canonicalizeManualTabOrder(
-      nextTabKeys,
-      nextAssignments,
-      intent.prepend ? intent.tabKey : undefined,
-    )
+    nextTabKeys = canonicalizeManualTabOrder(nextTabKeys, nextAssignments, intent.prepend ? intent.tabKey : undefined)
 
     return {
       tabKeys: nextTabKeys,

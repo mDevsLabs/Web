@@ -38,10 +38,7 @@ function draftTab(server: ServerConnection.Key, draftID: string, directory = "/w
   return { type: "draft", server, draftID, directory }
 }
 
-function meta(
-  tab: Tab,
-  overrides: Partial<Omit<ResolvedTabMeta, "tab" | "key" | "server">> = {},
-): ResolvedTabMeta {
+function meta(tab: Tab, overrides: Partial<Omit<ResolvedTabMeta, "tab" | "key" | "server">> = {}): ResolvedTabMeta {
   return {
     tab,
     key: tabKey(tab),
@@ -230,7 +227,10 @@ describe("tab-groups", () => {
 
     const reversed = buildComputedTabGroups({
       items: [c, b, a],
-      state: { ...DEFAULT_TAB_GROUPS_STATE, groupOrder: [`server:${SERVER_C}`, `server:${SERVER_A}`, `server:${SERVER_B}`] },
+      state: {
+        ...DEFAULT_TAB_GROUPS_STATE,
+        groupOrder: [`server:${SERVER_C}`, `server:${SERVER_A}`, `server:${SERVER_B}`],
+      },
       mode: "server",
       serverCount: 3,
       query: "",
@@ -322,11 +322,13 @@ describe("tab-groups", () => {
       labels,
     })
 
-    expect(groups?.map((group) => ({ kind: group.kind, name: group.name, visible: group.visibleTabs.length }))).toEqual([
-      { kind: "ungrouped", name: "", visible: 1 },
-      { kind: "manual", name: "Browser UI", visible: 2 },
-      { kind: "manual", name: "Release", visible: 0 },
-    ])
+    expect(groups?.map((group) => ({ kind: group.kind, name: group.name, visible: group.visibleTabs.length }))).toEqual(
+      [
+        { kind: "ungrouped", name: "", visible: 1 },
+        { kind: "manual", name: "Browser UI", visible: 2 },
+        { kind: "manual", name: "Release", visible: 0 },
+      ],
+    )
   })
 
   test("migrates manual group membership on draft-to-session promotion and prunes closed keys", () => {

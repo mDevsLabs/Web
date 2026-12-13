@@ -46,7 +46,13 @@ export function readableField(field: typeof Field.Type, name: string) {
 
   if (field.maxLength === 1 && /^(text|tel|number)$/.test(field.type)) return false
 
-  if (field.autocomplete.toLowerCase().split(/\s+/).some((token) => secretTokens.test(token))) return false
+  if (
+    field.autocomplete
+      .toLowerCase()
+      .split(/\s+/)
+      .some((token) => secretTokens.test(token))
+  )
+    return false
 
   return ![name, ...field.labels, ...field.toggles].some((label) =>
     secretWords.test(

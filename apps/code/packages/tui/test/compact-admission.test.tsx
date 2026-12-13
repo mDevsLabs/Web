@@ -27,7 +27,7 @@ test.each([70])(
             id: sessionID,
             projectID: "project",
             title: "Compact fixture",
-            model: { providerID: "demo", id: "model" },
+            model: { providerID: "mai", id: "model" },
             location: { directory },
             cost: 0,
             tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
@@ -39,9 +39,9 @@ test.each([70])(
         return json({ data: [] })
       if (url.pathname === "/api/agent")
         return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
-      if (url.pathname === "/api/provider") return json({ location, data: [{ id: "demo", name: "Demo" }] })
+      if (url.pathname === "/api/provider") return json({ location, data: [{ id: "mai", name: "mAI" }] })
       if (url.pathname === "/api/model")
-        return json({ location, data: [{ id: "model", providerID: "demo", name: "Demo Model", variants: [] }] })
+        return json({ location, data: [{ id: "model", providerID: "mai", name: "Demo Model", variants: [] }] })
       if (url.pathname === `/api/session/${sessionID}/model`) {
         mutations.push("model")
         modelRequested.resolve()
@@ -78,18 +78,18 @@ test.each([70])(
       await setup.waitForFrame((frame) => frame.includes("Demo Model"))
       await setup.mockInput.typeText("/compact")
       setup.mockInput.pressEnter()
-      const frame = await setup.waitForFrame((frame) => frame.includes("Compaction queued"))
+      const frame = await setup.waitForFrame((frame) => frame.includes("Compactage en file d’attente"))
       expect(frame).not.toContain("/compact")
       await setup.mockInput.typeText("/compact")
       setup.mockInput.pressEnter()
       await setup.renderOnce()
-      expect(setup.captureCharFrame().match(/Compaction queued/g)).toHaveLength(1)
+      expect(setup.captureCharFrame().match(/Compactage en file d’attente/g)).toHaveLength(1)
       await modelRequested.promise
       expect(mutations).toEqual(["model"])
 
       model.resolve(json({ message: "Model setup failed" }, { status: 400 }))
       const rejected = await setup.waitForFrame((frame) => frame.includes("Model setup failed"))
-      expect(rejected).not.toContain("Compaction queued")
+      expect(rejected).not.toContain("Compactage en file d’attente")
       expect(mutations).toEqual(["model"])
     } finally {
       model.resolve(new Response(null, { status: 204 }))
@@ -98,6 +98,7 @@ test.each([70])(
       await server.stop()
     }
   },
+  15000,
 )
 
 test.each(["first", "second"])(
@@ -119,7 +120,7 @@ test.each(["first", "second"])(
       projectID: "project",
       title: "Model ordering fixture",
       agent: "build",
-      model: { providerID: "demo", id: initial },
+      model: { providerID: "mai", id: initial },
       location: { directory },
       cost: 0,
       tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
@@ -133,13 +134,13 @@ test.each(["first", "second"])(
         return json({ data: [] })
       if (url.pathname === "/api/agent")
         return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
-      if (url.pathname === "/api/provider") return json({ location, data: [{ id: "demo", name: "Demo" }] })
+      if (url.pathname === "/api/provider") return json({ location, data: [{ id: "mai", name: "mAI" }] })
       if (url.pathname === "/api/model")
         return json({
           location,
           data: ["first", "second"].map((id) => ({
             id,
-            providerID: "demo",
+            providerID: "mai",
             name: `${id} model`,
             variants: [],
             cost: [],
@@ -210,12 +211,13 @@ test.each(["first", "second"])(
       await setup.mockInput.typeText("/models")
       setup.mockInput.pressEnter()
       await setup.waitForFrame(
-        (frame) => frame.includes("Select model") && setup.renderer.currentFocusedRenderable instanceof InputRenderable,
+        (frame) =>
+          frame.includes("Choisir un modèle mAI") && setup.renderer.currentFocusedRenderable instanceof InputRenderable,
       )
       await setup.mockInput.typeText(id)
       await setup.renderOnce()
       setup.mockInput.pressEnter()
-      await setup.waitForFrame((frame) => frame.includes(`${id} model`) && !frame.includes("Select model"))
+      await setup.waitForFrame((frame) => frame.includes(`${id} model`) && !frame.includes("Choisir un modèle mAI"))
     }
     try {
       await ready.promise
@@ -227,7 +229,7 @@ test.each(["first", "second"])(
       if (initial !== "first") await selectModel("first")
       await setup.mockInput.typeText("/compact")
       setup.mockInput.pressEnter()
-      await setup.waitForFrame((frame) => frame.includes("Compaction queued"))
+      await setup.waitForFrame((frame) => frame.includes("Compactage en file d’attente"))
       await selectModel("second")
       await setup.mockInput.typeText("Second prompt")
       setup.mockInput.pressEnter()

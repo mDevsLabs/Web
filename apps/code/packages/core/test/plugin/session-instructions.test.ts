@@ -42,7 +42,9 @@ it.live("Effect plugins can put, list, and remove session instruction entries se
     expect(yield* sessions.inbox(created.id)).toEqual([])
 
     const first = yield* prepareRequest(created.id)
-    expect(Instructions.join(first.initial)).toBe(['<context key="deploy-target">', "production", "</context>"].join("\n"))
+    expect(Instructions.join(first.initial)).toBe(
+      ['<context key="deploy-target">', "production", "</context>"].join("\n"),
+    )
     expect(first.entries).toEqual([])
 
     yield* context.session.instructions.entry.put({

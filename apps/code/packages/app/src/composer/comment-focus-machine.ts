@@ -35,8 +35,7 @@ export type CommentFocusEvent =
   | { readonly type: "disposed" }
 
 export type CommentFocusEffect =
-  | { readonly type: "timer.start"; readonly attempt: number }
-  | { readonly type: "timer.clear" }
+  { readonly type: "timer.start"; readonly attempt: number } | { readonly type: "timer.clear" }
 
 export type CommentFocusTransition = {
   readonly state: CommentFocusState

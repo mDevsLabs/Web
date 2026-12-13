@@ -24,8 +24,7 @@ export const PROJECT_REQUEST_TTL_MS = 30_000
 
 /** Who an open side region belongs to: the panel whose toggle opened it, or the user. */
 export type OpenSideRegion =
-  | { readonly status: "open-for-panel"; readonly key: string }
-  | { readonly status: "open-user" }
+  { readonly status: "open-for-panel"; readonly key: string } | { readonly status: "open-user" }
 
 export type SideRegionSessionState = { readonly status: "closed" } | OpenSideRegion
 
@@ -111,8 +110,6 @@ function without(state: SideRegionState, session: string) {
 
   return next
 }
-
-
 
 /** One open-project request; a newer request replaces one that still waits for its server. */
 export type ProjectRequestState =

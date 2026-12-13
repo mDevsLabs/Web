@@ -13,7 +13,8 @@ const session = {
   tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
   time: { created: 0, updated: 0 },
 }
-const url = "https://example.com/some/really/long/path/segment/that/keeps/going/and/going/index.html?query=value&other=1"
+const url =
+  "https://example.com/some/really/long/path/segment/that/keeps/going/and/going/index.html?query=value&other=1"
 const messages = [
   { type: "user", id: "msg_link_a", text: `Read ${url}. Then reply`, time: { created: 1 } },
 ] as SessionMessageInfo[]
@@ -51,10 +52,10 @@ test("a wrapped URL in a user message opens in full from any row without the mes
   await setup.mockMouse.click(tailX, tail)
   await setup.waitForVisualIdle({ quietFrames: 3 })
   expect(openSpy.mock.calls).toEqual([[url]])
-  expect(setup.captureCharFrame()).not.toContain("Message Actions")
+  expect(setup.captureCharFrame()).not.toContain("Actions sur le message")
 
   setup.renderer.clearSelection()
   await setup.mockMouse.click(rows[tail]!.indexOf("Then reply") + 2, tail)
-  await setup.waitForFrame((frame) => frame.includes("Message Actions"))
+  await setup.waitForFrame((frame) => frame.includes("Actions sur le message"))
   expect(openSpy).toHaveBeenCalledTimes(1)
 })

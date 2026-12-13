@@ -109,10 +109,7 @@ export const LineCommentAnchor = (props: LineCommentAnchorProps) => {
               onClick={props.onClick}
               onMouseEnter={props.onMouseEnter}
             >
-              <Show
-                when={props.inline}
-                fallback={<Icon name={icon()} />}
-              >
+              <Show when={props.inline} fallback={<Icon name={icon()} />}>
                 <InlineGlyph icon={icon()} />
               </Show>
             </button>

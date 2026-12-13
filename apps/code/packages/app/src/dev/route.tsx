@@ -35,7 +35,10 @@ export function DevWorkspaceScreen() {
                   {status().branch}
                 </span>
                 <span>
-                  amont : <code class="font-mono">{status().upstreamRemote}/{status().upstreamBranch}</code>
+                  amont :{" "}
+                  <code class="font-mono">
+                    {status().upstreamRemote}/{status().upstreamBranch}
+                  </code>
                   {status().upstreamTag ? ` (${status().upstreamTag})` : ""}
                 </span>
                 <Show when={status().behind > 0}>
@@ -88,9 +91,7 @@ export function DevWorkspaceScreen() {
             value={dev.activeDirectory()}
             onChange={(event) => dev.set("directory", event.currentTarget.value)}
           >
-            <For each={dev.targetContext()?.directories ?? []}>
-              {(dir) => <option value={dir}>{dir}</option>}
-            </For>
+            <For each={dev.targetContext()?.directories ?? []}>{(dir) => <option value={dir}>{dir}</option>}</For>
           </select>
         </Show>
         <div class="flex items-center gap-1.5">
@@ -127,7 +128,9 @@ export function DevWorkspaceScreen() {
           <ProgressBar
             indeterminate
             tone={dev.state.pulling ? "brand" : "success"}
-            label={dev.state.pulling ? "Fetch et fusion depuis le dépôt upstream…" : "Exécution de la commande développeur…"}
+            label={
+              dev.state.pulling ? "Fetch et fusion depuis le dépôt upstream…" : "Exécution de la commande développeur…"
+            }
           />
         </div>
       </Show>
@@ -204,8 +207,8 @@ export function DevWorkspaceScreen() {
               <div class="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
                 <BrandBadge label="Aucun conflit actif" version={dev.state.status?.branch} />
                 <p class="max-w-lg text-[13px] text-v2-text-text-muted">
-                  La copie de travail ne contient aucun conflit Git non résolu. Lancez « Pull upstream » pour
-                  vérifier ou fusionner les derniers changements du dépôt amont.
+                  La copie de travail ne contient aucun conflit Git non résolu. Lancez « Pull upstream » pour vérifier
+                  ou fusionner les derniers changements du dépôt amont.
                 </p>
                 <Show when={dev.state.prompt}>
                   <div class="flex gap-2 pt-2">

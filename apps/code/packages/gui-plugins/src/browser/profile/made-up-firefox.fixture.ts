@@ -53,7 +53,9 @@ export async function madeUpFirefox() {
     "CREATE TABLE moz_places (id INTEGER PRIMARY KEY, url LONGVARCHAR, title LONGVARCHAR, rev_host LONGVARCHAR, visit_count INTEGER DEFAULT 0, hidden INTEGER DEFAULT 0 NOT NULL, typed INTEGER DEFAULT 0 NOT NULL, frecency INTEGER DEFAULT -1 NOT NULL, last_visit_date INTEGER, guid TEXT, foreign_count INTEGER DEFAULT 0 NOT NULL, url_hash INTEGER DEFAULT 0 NOT NULL, description TEXT, preview_image_url TEXT, site_name TEXT, origin_id INTEGER, recalc_frecency INTEGER NOT NULL DEFAULT 0, alt_frecency INTEGER, recalc_alt_frecency INTEGER NOT NULL DEFAULT 0)",
   )
 
-  const place = places.prepare("INSERT INTO moz_places (url, title, visit_count, hidden, typed, last_visit_date) VALUES (?, ?, ?, ?, ?, ?)")
+  const place = places.prepare(
+    "INSERT INTO moz_places (url, title, visit_count, hidden, typed, last_visit_date) VALUES (?, ?, ?, ?, ?, ?)",
+  )
   // Firefox counts a visit's time in microseconds.
   const visited = (daysAgo: number) => (Date.now() - daysAgo * 86_400_000) * 1000
   place.run("https://github.com/anomalyco/rune-desktop", "anomalyco/rune-desktop", 12, 0, 1, visited(1))

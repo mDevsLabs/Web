@@ -48,13 +48,19 @@ export function pruneSessionKeys(input: {
       .filter((key) => !held.includes(key))
       // `used` starts empty with each run, so the keys not used in this one all rank last. Among them the ones stored
       // last stay: the stored order outlives a restart, and the newest sessions are the ones a person returns to.
-      .sort((a, b) => (input.used.get(b) ?? 0) - (input.used.get(a) ?? 0) || (stored.get(b) ?? 0) - (stored.get(a) ?? 0))
+      .sort(
+        (a, b) => (input.used.get(b) ?? 0) - (input.used.get(a) ?? 0) || (stored.get(b) ?? 0) - (stored.get(a) ?? 0),
+      )
       .slice(Math.max(0, input.max - held.length))
   )
 }
 
 /** Whether the session a layout key belongs to is open in a shell tab, as the session the tab shows or the one it routes. */
-export function sessionKeyOpen(key: string, tabs: readonly Tab[], scope: (server: ServerConnection.Key) => ServerScope) {
+export function sessionKeyOpen(
+  key: string,
+  tabs: readonly Tab[],
+  scope: (server: ServerConnection.Key) => ServerScope,
+) {
   const session = SessionStateKey.route(key).split("/")[1]
 
   return (

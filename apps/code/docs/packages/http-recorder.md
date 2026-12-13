@@ -3,13 +3,13 @@
 Enregistre et rejoue le trafic HTTP et WebSocket en cassettes déterministes,
 pour les tests de `ai` et des protocoles sans réseau.
 
-| | |
-| --- | --- |
-| Dossier | `packages/http-recorder` |
-| Typecheck | `bun run typecheck` (code + tests) |
-| Tests | `bun run test` |
-| Node | `>= 22` |
-| Publication | `publishConfig.access: public` |
+|             |                                    |
+| ----------- | ---------------------------------- |
+| Dossier     | `packages/http-recorder`           |
+| Typecheck   | `bun run typecheck` (code + tests) |
+| Tests       | `bun run test`                     |
+| Node        | `>= 22`                            |
+| Publication | `publishConfig.access: public`     |
 
 ## Structure
 

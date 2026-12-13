@@ -58,10 +58,10 @@ export function Composer(props: ComposerProps) {
     enabled: () => props.open,
     priority: 1,
     commands: [
-      { bind: "left", title: "Previous tab", group: "Composer", run: () => switchTab(-1) },
-      { bind: "right", title: "Next tab", group: "Composer", run: () => switchTab(1) },
-      { bind: "escape", title: "Close composer", group: "Composer", run: close },
-      { bind: "ctrl+c", title: "Close composer", group: "Composer", run: close },
+      { bind: "left", title: "Onglet précédent", group: "Compositeur", run: () => switchTab(-1) },
+      { bind: "right", title: "Onglet suivant", group: "Compositeur", run: () => switchTab(1) },
+      { bind: "escape", title: "Fermer le compositeur", group: "Compositeur", run: close },
+      { bind: "ctrl+c", title: "Fermer le compositeur", group: "Compositeur", run: close },
     ],
   }))
 
@@ -129,7 +129,7 @@ export function Composer(props: ComposerProps) {
               <Show when={tabList().length > 1}>
                 <text>
                   <span style={{ fg: theme.text.base }}>
-                    <b>tabs</b>{" "}
+                    <b>onglets</b>{" "}
                   </span>
                   <span style={{ fg: theme.text.muted }}>←/→</span>
                 </text>

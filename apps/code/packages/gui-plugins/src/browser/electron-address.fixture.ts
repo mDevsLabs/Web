@@ -96,10 +96,18 @@ void electron.app.whenReady().then(async () => {
     previewFailure: previews.failure,
     waitForFilters: (url, stop) =>
       gate.held && /^https?:/.test(url)
-        ? new Promise<void>((_resolve, reject) => stop.addEventListener("abort", () => reject(stop.reason), { once: true }))
+        ? new Promise<void>((_resolve, reject) =>
+            stop.addEventListener("abort", () => reject(stop.reason), { once: true }),
+          )
         : undefined,
     shared: { ref: () => `e${++refs.next}` },
-    menu: { t: (key) => key, extensions: () => [], navigate: async () => undefined, open: async () => undefined, verifier },
+    menu: {
+      t: (key) => key,
+      extensions: () => [],
+      navigate: async () => undefined,
+      open: async () => undefined,
+      verifier,
+    },
     embeds,
     sites: createSitePermissions(storage, () => undefined),
     system: createSystemMedia(),
@@ -117,7 +125,12 @@ void electron.app.whenReady().then(async () => {
   const shown = () => {
     const tab = page.state()
 
-    return { url: tab.url, title: tab.title, error: tab.loadError, preview: page.contents.getURL().startsWith("oc-preview://") }
+    return {
+      url: tab.url,
+      title: tab.title,
+      error: tab.loadError,
+      preview: page.contents.getURL().startsWith("oc-preview://"),
+    }
   }
 
   const typed = async (url: string) => ({ outcome: await command({ type: "navigate", url }), ...shown() })
@@ -135,7 +148,12 @@ void electron.app.whenReady().then(async () => {
     page.state().loading ? Promise.resolve() : new Promise<void>((resolve) => setImmediate(resolve)).then(spinning)
 
   await spinning()
-  const stopped = { outcome: await command({ type: "stop" }), held: await held, ...shown(), requests: requests.length - before }
+  const stopped = {
+    outcome: await command({ type: "stop" }),
+    held: await held,
+    ...shown(),
+    requests: requests.length - before,
+  }
   process.stdout.write(`${JSON.stringify({ inside, origin, file, notice, refused, web, stopped })}\n`)
   await page.dispose()
   server.close()

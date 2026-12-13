@@ -3,8 +3,7 @@
  * stops answering, and the reply carries no body, so `reloading` always settles.
  */
 export type ConfigReloadState =
-  | { readonly status: "idle"; readonly issued: number }
-  | { readonly status: "reloading"; readonly attempt: number }
+  { readonly status: "idle"; readonly issued: number } | { readonly status: "reloading"; readonly attempt: number }
 
 export type ConfigReloadEvent =
   | { readonly type: "reload.requested" }

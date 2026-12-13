@@ -392,7 +392,10 @@ export class BlockParser {
     }
     let nextc = peek(this.currentLine, this.nextNonspace + match[0].length)
     if (!(nextc === -1 || nextc === C_TAB || nextc === C_SPACE)) return null
-    if (container.type === "paragraph" && !reNonSpace.test(this.currentLine.slice(this.nextNonspace + match[0].length))) {
+    if (
+      container.type === "paragraph" &&
+      !reNonSpace.test(this.currentLine.slice(this.nextNonspace + match[0].length))
+    ) {
       return null
     }
     this.advanceNextNonspace()
@@ -550,10 +553,7 @@ export class BlockParser {
         break
       case "paragraph": {
         let pos: number
-        while (
-          peek(block.content, 0) === C_OPEN_BRACKET &&
-          (pos = this.parseRef(block.content, block.startLine))
-        ) {
+        while (peek(block.content, 0) === C_OPEN_BRACKET && (pos = this.parseRef(block.content, block.startLine))) {
           block.content = block.content.slice(pos)
         }
         if (isBlank(block.content)) block.defsOnly = true
@@ -710,7 +710,8 @@ export class BlockParser {
       }
       case 8: {
         // GFM table: the paragraph's last line is the header row, this line the delimiter row
-        if (!this.options.gfm || this.indented || container.type !== "paragraph" || container.lastLineCannotHeadTable) return 0
+        if (!this.options.gfm || this.indented || container.type !== "paragraph" || container.lastLineCannotHeadTable)
+          return 0
         const rest = this.currentLine.slice(this.nextNonspace)
         if (!reTableDelimiterRow.test(rest)) return 0
         const content = container.content
@@ -772,7 +773,12 @@ export class BlockParser {
       }
       case 9: {
         // MaiCode display math: `$$` or `$` alone on a line, closed by the same delimiter alone on a line
-        if (!this.options.math || this.indent !== 0 || this.tip.type === "paragraph" || container.type === "paragraph") {
+        if (
+          !this.options.math ||
+          this.indent !== 0 ||
+          this.tip.type === "paragraph" ||
+          container.type === "paragraph"
+        ) {
           return 0
         }
         const rest = this.currentLine.slice(this.nextNonspace)
@@ -874,8 +880,7 @@ export class BlockParser {
     this.allClosed = container === this.oldtip
     this.lastMatchedContainer = container
 
-    let matchedLeaf =
-      container.type !== "paragraph" && container.type !== "table" && this.acceptsLines(container.type)
+    let matchedLeaf = container.type !== "paragraph" && container.type !== "table" && this.acceptsLines(container.type)
     const ext = this.options.gfm || this.options.math
     while (!matchedLeaf) {
       this.findNextNonspace()

@@ -286,7 +286,7 @@ export function RunPromptBody(props: {
                 const [failed, setFailed] = createSignal(false)
                 return (
                   <box width={props.layout().images * 2} height="100%" flexShrink={1}>
-                    <Show when={!failed()} fallback={<text fg={props.theme().muted}>No preview</text>}>
+                    <Show when={!failed()} fallback={<text fg={props.theme().muted}>Aucun aperçu</text>}>
                       <image
                         id={`mini-prompt-image-${index()}`}
                         source={image}
@@ -344,7 +344,7 @@ export function createPromptState(input: PromptInput): PromptState {
   const [shell, setShell] = createSignal(false)
   const placeholder = createMemo(() => {
     if (shell()) {
-      return new StyledText([fg(input.theme().muted)('Run a command… "git status"')])
+      return new StyledText([fg(input.theme().muted)('Exécuter une commande… "git status"')])
     }
 
     if (!input.state().first) {
@@ -352,7 +352,9 @@ export function createPromptState(input: PromptInput): PromptState {
     }
 
     return new StyledText([
-      fg(input.theme().muted)(`Ask anything, / for commands, @ for context${input.mono() ? "..." : "…"}`),
+      fg(input.theme().muted)(
+        `Demandez quoi que ce soit, / pour les commandes, @ pour le contexte${input.mono() ? "..." : "…"}`,
+      ),
     ])
   })
 
@@ -512,24 +514,29 @@ export function createPromptState(input: PromptInput): PromptState {
         action: "editor" as const,
         name: "editor",
         display: "/editor",
-        description: "compose in your external editor",
+        description: "composer dans votre éditeur externe",
       } satisfies SlashOption,
       {
         kind: "slash",
         action: "settings" as const,
         name: "settings",
         display: "/settings",
-        description: "configure Mini transcript output",
+        description: "configurer la sortie de transcription Mini",
       } satisfies SlashOption,
-      { kind: "slash", name: "new", display: "/new", description: "start a new session" } satisfies SlashOption,
+      {
+        kind: "slash",
+        name: "new",
+        display: "/new",
+        description: "démarrer une nouvelle session",
+      } satisfies SlashOption,
       {
         kind: "slash",
         name: "compact",
         display: "/compact",
-        description: "compact older session context to free space",
+        description: "compacter le contexte ancien pour libérer de l’espace",
       } satisfies SlashOption,
       ...EXIT_COMMANDS.map(
-        (name) => ({ kind: "slash", name, display: `/${name}`, description: "close mAI Code" }) satisfies SlashOption,
+        (name) => ({ kind: "slash", name, display: `/${name}`, description: "fermer mAI Code" }) satisfies SlashOption,
       ),
     ]
     const hidden = new Set(builtins.map((item) => item.name))
@@ -876,7 +883,7 @@ export function createPromptState(input: PromptInput): PromptState {
         if (!content || changed()) return
         const image = content.mime.startsWith("image/")
         if (image && shell()) {
-          input.onStatus("image attachments are unavailable in shell mode")
+          input.onStatus("les pièces jointes image sont indisponibles en mode shell")
           return
         }
         if (!image && content.mime !== "text/plain") return
@@ -1023,7 +1030,7 @@ export function createPromptState(input: PromptInput): PromptState {
       })
     } catch {
       restore(current)
-      input.onStatus("failed to open editor")
+      input.onStatus("impossible d’ouvrir l’éditeur")
     }
   }
 
@@ -1154,7 +1161,7 @@ export function createPromptState(input: PromptInput): PromptState {
     commands: [
       {
         id: "prompt.clear",
-        title: "Clear prompt or exit",
+        title: "Effacer l’invite ou quitter",
         group: "Prompt",
         run() {
           if (requestExit()) return
@@ -1169,13 +1176,13 @@ export function createPromptState(input: PromptInput): PromptState {
     commands: [
       {
         id: "prompt.paste",
-        title: "Paste",
+        title: "Coller",
         group: "Prompt",
         run: () => paste(),
       },
       {
         id: "session.interrupt",
-        title: "Interrupt session",
+        title: "Interrompre la session",
         group: "Session",
         run() {
           if (input.onInterrupt()) return
@@ -1191,7 +1198,7 @@ export function createPromptState(input: PromptInput): PromptState {
     commands: [
       {
         id: "prompt.queue",
-        title: "Queue prompt",
+        title: "Mettre l’invite en file",
         group: "Prompt",
         palette: true,
         run() {
@@ -1207,7 +1214,7 @@ export function createPromptState(input: PromptInput): PromptState {
     commands: [
       {
         id: "prompt.editor",
-        title: "Open editor",
+        title: "Ouvrir l’éditeur",
         group: "Prompt",
         run() {
           void openEditor()
@@ -1222,7 +1229,7 @@ export function createPromptState(input: PromptInput): PromptState {
     commands: [
       {
         id: "prompt.history.previous",
-        title: "Previous prompt history",
+        title: "Historique d’invite précédent",
         group: "Prompt",
         run(_input: string | undefined, event?: KeyEvent) {
           if (!event) return false
@@ -1231,7 +1238,7 @@ export function createPromptState(input: PromptInput): PromptState {
       },
       {
         id: "prompt.history.next",
-        title: "Next prompt history",
+        title: "Historique d’invite suivant",
         group: "Prompt",
         run(_input: string | undefined, event?: KeyEvent) {
           if (!event) return false
@@ -1246,7 +1253,7 @@ export function createPromptState(input: PromptInput): PromptState {
     commands: [
       {
         bind: "!",
-        title: "Shell mode",
+        title: "Mode shell",
         group: "Prompt",
         run() {
           if (shell()) return false
@@ -1263,13 +1270,13 @@ export function createPromptState(input: PromptInput): PromptState {
     commands: [
       {
         bind: "escape",
-        title: "Exit shell mode",
+        title: "Quitter le mode shell",
         group: "Prompt",
         run: () => setShellMode(false),
       },
       {
         bind: "backspace",
-        title: "Exit shell mode",
+        title: "Quitter le mode shell",
         group: "Prompt",
         run() {
           if (!area || area.isDestroyed) return false
@@ -1285,26 +1292,26 @@ export function createPromptState(input: PromptInput): PromptState {
     commands: [
       {
         id: "prompt.autocomplete.prev",
-        title: "Previous autocomplete item",
-        group: "Autocomplete",
+        title: "Élément précédent",
+        group: "Autocomplétion",
         run: () => menu.move(-1),
       },
       {
         id: "prompt.autocomplete.next",
-        title: "Next autocomplete item",
-        group: "Autocomplete",
+        title: "Élément suivant",
+        group: "Autocomplétion",
         run: () => menu.move(1),
       },
       {
         id: "prompt.autocomplete.hide",
-        title: "Hide autocomplete",
-        group: "Autocomplete",
+        title: "Masquer l’autocomplétion",
+        group: "Autocomplétion",
         run: cancelAutocomplete,
       },
       {
         id: "prompt.autocomplete.select",
-        title: "Select autocomplete item",
-        group: "Autocomplete",
+        title: "Sélectionner l’élément",
+        group: "Autocomplétion",
         run() {
           if (mode() === "slash" && options().length === 0) {
             hide()
@@ -1315,8 +1322,8 @@ export function createPromptState(input: PromptInput): PromptState {
       },
       {
         id: "prompt.autocomplete.complete",
-        title: "Complete autocomplete item",
-        group: "Autocomplete",
+        title: "Compléter l’élément",
+        group: "Autocomplétion",
         run() {
           if (mode() === "slash" && options().length === 0) {
             hide()

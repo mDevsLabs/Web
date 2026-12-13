@@ -25,7 +25,9 @@ export async function cookiesPersist(session: Session, scratch: SnapshotScratch)
   const counts = await Promise.all(
     [path.join(storage, "Network", "Cookies"), path.join(storage, "Cookies")].map((file) =>
       snapshotDatabase(file, scratch, (db) =>
-        db.prepare("SELECT count(*) AS count FROM cookies WHERE host_key = ? AND name = ?").get(PROBE_COOKIE.host, PROBE_COOKIE.name),
+        db
+          .prepare("SELECT count(*) AS count FROM cookies WHERE host_key = ? AND name = ?")
+          .get(PROBE_COOKIE.host, PROBE_COOKIE.name),
       )
         .then((row) => Number(row?.count ?? 0))
         .catch(() => undefined),

@@ -4,7 +4,11 @@ import { previewPath, remotePath, workspacePrefix } from "../src/preview-path.js
 test("a workspace address names its session in any case", () => {
   const prefix = workspacePrefix("ses_AbC123")
 
-  for (const address of ["workspace://ses_abc123/site/page.html", "workspace://ses_AbC123/site/page.html", "WORKSPACE://SES_ABC123/site/page.html"])
+  for (const address of [
+    "workspace://ses_abc123/site/page.html",
+    "workspace://ses_AbC123/site/page.html",
+    "WORKSPACE://SES_ABC123/site/page.html",
+  ])
     expect(remotePath(address, prefix)).toBe("site/page.html")
   // Another session's address names nothing here, and the path keeps its own case.
   expect(remotePath("workspace://ses_other/site/page.html", prefix)).toBeUndefined()

@@ -1,6 +1,6 @@
 {
   "name": "@mdevs/desktop",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "description": "mAI Desktop – Application Electron pour https://mai-officiel.vercel.app",
   "author": "mAI",
   "private": true,
@@ -177,25 +177,16 @@
     "beforePack": "scripts/check-code.mjs"
   },
   "dependencies": {
+    "@mdevs/icons": "workspace:*",
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/xterm": "^6.0.0",
     "node-pty": "^1.1.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
-    "electron": "^45.6.1",
+    "@types/node": "^26.6.12",
+    "electron": "^45.7.0",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "typescript": "~7.0.2"
-  },
-  "pnpm": {
-    "overrides": {
-      "@electron/asar": "^4.3.4",
-      "cross-spawn": "^7.1.1",
-      "glob": "^14.0.6",
-      "minimatch": "^11.0.10",
-      "node-gyp": "^13.2.0",
-      "tar": "^8.1.4"
-    }
   }
 }

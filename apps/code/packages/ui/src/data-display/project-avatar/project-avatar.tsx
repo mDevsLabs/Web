@@ -69,9 +69,7 @@ export type ProjectAvatarVariant = (typeof PROJECT_AVATAR_VARIANTS)[number]
 export type ProjectAvatarStyle = ProjectAvatarVariant | "outline"
 
 // Project IDs hash the normalized origin remote (`git-remote:github.com/mDevsLabs/Web`).
-const MAI_CODE_PROJECT_IDS = new Set([
-  "4b78604e21edc0ca7c202326248029716911bd24",
-])
+const MAI_CODE_PROJECT_IDS = new Set(["4b78604e21edc0ca7c202326248029716911bd24"])
 
 export function getProjectAvatarSource(id?: string, icon?: { color?: string; url?: string; override?: string }) {
   if (icon?.override) return icon.override
@@ -185,10 +183,7 @@ export function ProjectAvatar(props: ProjectAvatarProps) {
         <Show
           when={split.src}
           fallback={
-            <Show
-              when={generated()}
-              fallback={<span data-slot="project-avatar-initial">{first(split.fallback)}</span>}
-            >
+            <Show when={generated()} fallback={<span data-slot="project-avatar-initial">{first(split.fallback)}</span>}>
               {(key) => <GeneratedAvatar seed={key()} />}
             </Show>
           }

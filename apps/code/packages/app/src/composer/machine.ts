@@ -24,9 +24,7 @@ type CommentItem = ComposerSubmission["context"][number]
 
 /** What a submission sends. A prompt is in flight before the composer clears; shell and commands start after. */
 export type SubmissionKind =
-  | { type: "prompt" }
-  | { type: "shell" }
-  | { type: "command"; command: { command: string; arguments: string } }
+  { type: "prompt" } | { type: "shell" } | { type: "command"; command: { command: string; arguments: string } }
 
 /** The draft a submission took from the composer, and the composer that now owns it. */
 export type CapturedDraft = {

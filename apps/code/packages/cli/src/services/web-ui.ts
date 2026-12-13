@@ -22,6 +22,8 @@ export const handler = Effect.fn("cli.web-ui.handler")(function* (options?: {
         request.url.startsWith("//") ||
         url.pathname === "/api" ||
         url.pathname.startsWith("/api/") ||
+        url.pathname === "/mai-auth" ||
+        url.pathname.startsWith("/mai-auth/") ||
         url.pathname.startsWith("/auth/") ||
         url.pathname === "/openapi.json"
       )

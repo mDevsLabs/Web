@@ -71,7 +71,7 @@ export function ScriptsTab(props: { sessionID: string }) {
             label: "Scripts",
             hints: () =>
               runningScripts()[store.selected]
-                ? [{ label: "cancel", shortcut: shortcuts.get("composer.script.cancel") ?? "" }]
+                ? [{ label: "annuler", shortcut: shortcuts.get("composer.script.cancel") ?? "" }]
                 : [],
           }),
         )
@@ -86,7 +86,7 @@ export function ScriptsTab(props: { sessionID: string }) {
     commands: [
       {
         id: "composer.script.up",
-        title: "Previous script",
+        title: "Script précédent",
         group: "Composer",
         run() {
           if (store.selected === 0) {
@@ -98,7 +98,7 @@ export function ScriptsTab(props: { sessionID: string }) {
       },
       {
         id: "composer.script.down",
-        title: "Next script",
+        title: "Script suivant",
         group: "Composer",
         run() {
           const count = runningScripts().length
@@ -108,7 +108,7 @@ export function ScriptsTab(props: { sessionID: string }) {
       },
       {
         id: "composer.script.cancel",
-        title: "Cancel script",
+        title: "Annuler le script",
         group: "Composer",
         run() {
           const job = runningScripts()[store.selected]

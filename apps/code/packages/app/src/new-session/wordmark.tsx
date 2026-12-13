@@ -250,9 +250,7 @@ function WordmarkLodger(props: {
           </For>
         </svg>
         <svg viewBox="0 0 234 42" fill="none" class="wordmark-shimmer absolute inset-0 size-full overflow-visible">
-          <For each={LETTERS}>
-            {(item) => <path d={item.stem} fill="currentColor" />}
-          </For>
+          <For each={LETTERS}>{(item) => <path d={item.stem} fill="currentColor" />}</For>
         </svg>
       </div>
       <svg

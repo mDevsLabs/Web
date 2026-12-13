@@ -1,7 +1,6 @@
 // `seeded` turns on with the first answer or main event, so a late boot read cannot overwrite a newer event.
 export type FullscreenState =
-  | { readonly status: "unseeded" }
-  | { readonly status: "seeded"; readonly fullscreen: boolean }
+  { readonly status: "unseeded" } | { readonly status: "seeded"; readonly fullscreen: boolean }
 
 export type FullscreenEvent =
   | { readonly type: "fullscreen.seeded"; readonly fullscreen: boolean }

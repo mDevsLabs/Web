@@ -20,7 +20,9 @@ for (let i = 0; i < coreCases; i++) {
     coreDiffs++
 
     if (coreDiffs <= 15)
-      console.log(`CORE DIFF #${i} ${JSON.stringify(md)}\n  got  ${JSON.stringify(got)}\n  want ${JSON.stringify(want)}`)
+      console.log(
+        `CORE DIFF #${i} ${JSON.stringify(md)}\n  got  ${JSON.stringify(got)}\n  want ${JSON.stringify(want)}`,
+      )
   }
 }
 

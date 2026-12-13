@@ -85,7 +85,12 @@ type ModelState = {
   pages: Record<string, Record<string, PageEvent | undefined> | undefined>
   chrome: Record<
     string,
-    Record<string, { find?: FindView; notice?: { notice: RefusalNotice; token: string; site?: string }; prompt?: PromptView } | undefined> | undefined
+    | Record<
+        string,
+        | { find?: FindView; notice?: { notice: RefusalNotice; token: string; site?: string }; prompt?: PromptView }
+        | undefined
+      >
+    | undefined
   >
 }
 
@@ -151,7 +156,11 @@ export function createModel(ctx: SetupContext<typeof definition>) {
   const saved = ctx.stores.tabs
   const links = ctx.stores.links
   const githubPRs = createGitHubPRCache()
-  const [state, setState] = createStore<ModelState>({ machine: createInitialState(untrack(ipc)), pages: {}, chrome: {} })
+  const [state, setState] = createStore<ModelState>({
+    machine: createInitialState(untrack(ipc)),
+    pages: {},
+    chrome: {},
+  })
   const machine = () => state.machine
   const [panes, setPanes] = createSignal<readonly PaneHandle[]>([])
   const visiblePane = () => panes().find((handle) => handle.visible())
@@ -207,7 +216,14 @@ export function createModel(ctx: SetupContext<typeof definition>) {
       restore(drive.ref)
 
       // Asked again as a request that arrives now, so the screen, the pane and the setting are read now.
-      return dispatch({ ...presentation(drive), type: "pane.activity", attempt: effect.attempt, tabID: effect.tabID, reveal: effect.reveal, visible: layout.state(key(effect.tabID), drive.ref) === "visible" })
+      return dispatch({
+        ...presentation(drive),
+        type: "pane.activity",
+        attempt: effect.attempt,
+        tabID: effect.tabID,
+        reveal: effect.reveal,
+        visible: layout.state(key(effect.tabID), drive.ref) === "visible",
+      })
     }
 
     if (effect.type === "present-file") {
@@ -215,7 +231,8 @@ export function createModel(ctx: SetupContext<typeof definition>) {
       const files = filesPanel()
 
       // Nobody pressed anything for this file: the file panel holds a tab it selects this way behind its own guard.
-      if (view?.key === effect.sessionKey && files.status === "active") files.value.open(view, effect.path, effect.select ? "select" : "append", true)
+      if (view?.key === effect.sessionKey && files.status === "active")
+        files.value.open(view, effect.path, effect.select ? "select" : "append", true)
 
       return
     }
@@ -288,7 +305,10 @@ export function createModel(ctx: SetupContext<typeof definition>) {
 
       if (rest) saved.set(rest)
 
-      if (ref) void client()?.forget({server: ref.server.id, session:ref.id}).catch(() => undefined)
+      if (ref)
+        void client()
+          ?.forget({ server: ref.server.id, session: ref.id })
+          .catch(() => undefined)
     }
   }
 
@@ -387,9 +407,15 @@ export function createModel(ctx: SetupContext<typeof definition>) {
     }
 
     if (event.type === "find" || event.type === "refusal") {
-      setState("chrome", sessionKey, (old) => ({ ...old, [event.tabID]: {
-        ...old?.[event.tabID], ...(event.type === "find" ? { find: event.view ?? undefined } : { notice: { notice: event.notice, token: event.token, site: event.site } }),
-      } }))
+      setState("chrome", sessionKey, (old) => ({
+        ...old,
+        [event.tabID]: {
+          ...old?.[event.tabID],
+          ...(event.type === "find"
+            ? { find: event.view ?? undefined }
+            : { notice: { notice: event.notice, token: event.token, site: event.site } }),
+        },
+      }))
 
       return
     }
@@ -401,12 +427,22 @@ export function createModel(ctx: SetupContext<typeof definition>) {
 
         if (!tab) return setState("chrome", sessionKey, id, undefined)
 
-        if (tab.generation !== sessionTab(machine(), sessionKey, id)?.generation) setState("chrome", sessionKey, id, "notice", undefined)
+        if (tab.generation !== sessionTab(machine(), sessionKey, id)?.generation)
+          setState("chrome", sessionKey, id, "notice", undefined)
       })
 
       if (event.error !== undefined) noteFailure(event.error, undefined)
 
-      return dispatch({ type: "pane.state", sessionKey, attempt, state: event.state, error: event.error, unnamed: event.unnamed, placed: event.placed, stored: stored(drive.ref) })
+      return dispatch({
+        type: "pane.state",
+        sessionKey,
+        attempt,
+        state: event.state,
+        error: event.error,
+        unnamed: event.unnamed,
+        placed: event.placed,
+        stored: stored(drive.ref),
+      })
     }
 
     if (event.type === "embed")
@@ -419,10 +455,18 @@ export function createModel(ctx: SetupContext<typeof definition>) {
     }
 
     if (event.type === "activity" || event.type === "preview") {
-      if (event.type === "preview") return dispatch({ ...presentation(drive), attempt, type: "pane.file", path: event.path })
+      if (event.type === "preview")
+        return dispatch({ ...presentation(drive), attempt, type: "pane.file", path: event.path })
       restore(drive.ref)
 
-      return dispatch({ ...presentation(drive), attempt, type: "pane.activity", tabID: event.tabID, reveal: event.reveal, visible: layout.state(key(event.tabID), drive.ref) === "visible" })
+      return dispatch({
+        ...presentation(drive),
+        attempt,
+        type: "pane.activity",
+        tabID: event.tabID,
+        reveal: event.reveal,
+        visible: layout.state(key(event.tabID), drive.ref) === "visible",
+      })
     }
 
     if (event.type === "inspect") return inspectors.get(sessionKey)?.forEach((listener) => listener(event))
@@ -463,7 +507,10 @@ export function createModel(ctx: SetupContext<typeof definition>) {
 
         // In sight even while the pane is not, as when a link in the conversation asked for it.
         if ((error === "browser.artifact.missing" || error === FileVerificationError.code) && !ctx.signal.aborted)
-          ctx.toast.show({ title: ctx.t(error === "browser.artifact.missing" ? "artifact.missing" : "preview.verificationUnavailable"), variant: "error" })
+          ctx.toast.show({
+            title: ctx.t(error === "browser.artifact.missing" ? "artifact.missing" : "preview.verificationUnavailable"),
+            variant: "error",
+          })
 
         if (!unavailable(cause)) noteFailure(error, effect.action)
         dispatch({
@@ -538,7 +585,9 @@ export function createModel(ctx: SetupContext<typeof definition>) {
       history.set({
         visits: remember(
           history.value.visits,
-          tab.url.startsWith("artifact:") ? { url: tab.url, title: tab.title, session: sessionKey } : { url: tab.url, title: tab.title },
+          tab.url.startsWith("artifact:")
+            ? { url: tab.url, title: tab.title, session: sessionKey }
+            : { url: tab.url, title: tab.title },
           state.pages[sessionKey]?.[tab.id]?.icon,
         ),
       })
@@ -547,7 +596,9 @@ export function createModel(ctx: SetupContext<typeof definition>) {
       // pages alone, and a visit it misses while it is away is one the window's list still has.
       const page = { url: tab.url, title: tab.title }
       const main = pageKey(tab.url) ? historyClient() : undefined
-      const sent = previous?.startsWith(`${tab.url}\n`) ? main?.retitle(page, { signal: ctx.signal }) : main?.visit(page, { signal: ctx.signal })
+      const sent = previous?.startsWith(`${tab.url}\n`)
+        ? main?.retitle(page, { signal: ctx.signal })
+        : main?.visit(page, { signal: ctx.signal })
       void sent?.catch(() => undefined)
     })
   }
@@ -620,32 +671,56 @@ export function createModel(ctx: SetupContext<typeof definition>) {
       createKeyed(
         () => ref.server.data,
         (data) => {
-          if (data !== controller) dispatch({type:"session.rebind", sessionKey})
+          if (data !== controller) dispatch({ type: "session.rebind", sessionKey })
           controller = data
-          const changed = () => dispatch({type:"session.capability.changed", sessionKey})
+          const changed = () => dispatch({ type: "session.capability.changed", sessionKey })
           onCleanup(data.on("plugin.updated", changed))
           onCleanup(data.on("server.connected", changed))
           // The server reports every inbox item. Only the person's prompts are tracked, from the moment they enter.
-          onCleanup(data.on("session.inbox.enqueued", (event) => {
-            if (event.data.sessionID === ref.id && event.data.item.type === "user")
-              dispatch({ type: "prompt.enqueued", sessionKey, id: event.data.inboxID, delivery: event.data.item.delivery })
-          }))
-          onCleanup(data.on("session.inbox.delivery.changed", (event) => {
-            if (event.data.sessionID === ref.id)
-              dispatch({ type: "inbox.delivery.changed", sessionKey, id: event.data.inboxID, delivery: event.data.delivery })
-          }))
-          onCleanup(data.on("session.inbox.delivered", (event) => {
-            if (event.data.sessionID === ref.id) dispatch({ type: "inbox.delivered", sessionKey, id: event.data.inboxID })
-          }))
-          onCleanup(data.on("session.inbox.cancelled", (event) => {
-            if (event.data.sessionID === ref.id) dispatch({ type: "inbox.cancelled", sessionKey, id: event.data.inboxID })
-          }))
-          onCleanup(data.on("session.deleted", event => {
-            if (event.data.sessionID === ref.id) dispatch({type:"session.removed", sessionKeys:[sessionKey]})
-          }))
-          onCleanup(data.on("session.moved", event => {
-            if (event.data.sessionID === ref.id) dispatch({type:"session.rebind", sessionKey})
-          }))
+          onCleanup(
+            data.on("session.inbox.enqueued", (event) => {
+              if (event.data.sessionID === ref.id && event.data.item.type === "user")
+                dispatch({
+                  type: "prompt.enqueued",
+                  sessionKey,
+                  id: event.data.inboxID,
+                  delivery: event.data.item.delivery,
+                })
+            }),
+          )
+          onCleanup(
+            data.on("session.inbox.delivery.changed", (event) => {
+              if (event.data.sessionID === ref.id)
+                dispatch({
+                  type: "inbox.delivery.changed",
+                  sessionKey,
+                  id: event.data.inboxID,
+                  delivery: event.data.delivery,
+                })
+            }),
+          )
+          onCleanup(
+            data.on("session.inbox.delivered", (event) => {
+              if (event.data.sessionID === ref.id)
+                dispatch({ type: "inbox.delivered", sessionKey, id: event.data.inboxID })
+            }),
+          )
+          onCleanup(
+            data.on("session.inbox.cancelled", (event) => {
+              if (event.data.sessionID === ref.id)
+                dispatch({ type: "inbox.cancelled", sessionKey, id: event.data.inboxID })
+            }),
+          )
+          onCleanup(
+            data.on("session.deleted", (event) => {
+              if (event.data.sessionID === ref.id) dispatch({ type: "session.removed", sessionKeys: [sessionKey] })
+            }),
+          )
+          onCleanup(
+            data.on("session.moved", (event) => {
+              if (event.data.sessionID === ref.id) dispatch({ type: "session.rebind", sessionKey })
+            }),
+          )
           onCleanup(
             data.on("session.created", (event) => {
               if (event.data.sessionID === ref.id) dispatch({ type: "session.created", sessionKey })
@@ -660,14 +735,25 @@ export function createModel(ctx: SetupContext<typeof definition>) {
       )
 
       // The shell list is a view, not a deletion log. It can disappear during re-authentication or a refresh.
-      createKeyed(() => layout.side.opened(ref) ? "open" : "closed", side => dispatch({
-        type: "side.changed", sessionKey, open: side === "open",
-        running: sessions.current()?.key === sessionKey && ref.server.data.session.status(ref.id) === "running",
-      }))
-      createKeyed(() => ref.server.data.session.status(ref.id) !== "running", () => dispatch({ type: "execution.ended", sessionKey }))
+      createKeyed(
+        () => (layout.side.opened(ref) ? "open" : "closed"),
+        (side) =>
+          dispatch({
+            type: "side.changed",
+            sessionKey,
+            open: side === "open",
+            running: sessions.current()?.key === sessionKey && ref.server.data.session.status(ref.id) === "running",
+          }),
+      )
+      createKeyed(
+        () => ref.server.data.session.status(ref.id) !== "running",
+        () => dispatch({ type: "execution.ended", sessionKey }),
+      )
 
-      createKeyed(() => sessions.list().some(item => item.key === sessionKey && item.server.compatible) ? "listed" : "absent",
-        value => dispatch({ type:"session.presence", sessionKey, listed:value === "listed" }))
+      createKeyed(
+        () => (sessions.list().some((item) => item.key === sessionKey && item.server.compatible) ? "listed" : "absent"),
+        (value) => dispatch({ type: "session.presence", sessionKey, listed: value === "listed" }),
+      )
 
       // The server finished creating the session.
       createKeyed(
@@ -803,7 +889,10 @@ export function createModel(ctx: SetupContext<typeof definition>) {
   // sessions it applies to, so each attaches once when it starts to run, and a later run wakes its attachment itself.
   const unopened = () => sessions.list().filter((ref) => attachesUnopened(ref, online()))
   createKeyed(
-    () => unopened().map((ref) => ref.key).join("\n"),
+    () =>
+      unopened()
+        .map((ref) => ref.key)
+        .join("\n"),
     () => unopened().forEach(attach),
   )
 
@@ -849,7 +938,7 @@ export function createModel(ctx: SetupContext<typeof definition>) {
     openURL,
     async createTab(sessionKey: string, owner: string, url: string) {
       if (sessions.current()?.key !== sessionKey) throw new Error("browser.pane.notOnScreen")
-      const ref = sessions.list().find(item => item.key === sessionKey)
+      const ref = sessions.list().find((item) => item.key === sessionKey)
 
       if (ref?.server.compatible) attach(ref)
       dispatch({ type: "session.wake", sessionKey, takes: false })
@@ -900,9 +989,12 @@ export function createModel(ctx: SetupContext<typeof definition>) {
         return Promise.resolve()
       }
 
-      return registration(session)?.reviewLink(url).then((id) => {
-        if (!ctx.signal.aborted && sessions.current()?.key === session.key) layout.open(key(id), session, { tab: "select" })
-      })
+      return registration(session)
+        ?.reviewLink(url)
+        .then((id) => {
+          if (!ctx.signal.aborted && sessions.current()?.key === session.key)
+            layout.open(key(id), session, { tab: "select" })
+        })
     },
     notice(session: Session, tabID: string) {
       const entry = state.chrome[session.key]?.[tabID]?.notice
@@ -912,15 +1004,24 @@ export function createModel(ctx: SetupContext<typeof definition>) {
       // domain the import searches for; never let one stand in for the other.
       const notice = entry.notice
       const conversation = "source" in notice && notice.source === "conversation"
-      const origin = conversation ? ctx.t("notice.conversation") : entry.site ? ctx.t("notice.site", { site: entry.site }) : ctx.t("notice.page")
+      const origin = conversation
+        ? ctx.t("notice.conversation")
+        : entry.site
+          ? ctx.t("notice.site", { site: entry.site })
+          : ctx.t("notice.page")
 
-      if (notice.reason === "external" || notice.reason === "popup") return {
-        token: entry.token,
-        origin,
-        opensApp: notice.action === "open",
-        text: notice.reason === "external" ? ctx.t("refused.scheme", { scheme: notice.target.split(":", 1)[0] }) : ctx.t("refused.popup"), target: notice.target,
-        label: notice.action && ctx.t(notice.action === "copy" ? "link.copy" : "refused.open"),
-      }
+      if (notice.reason === "external" || notice.reason === "popup")
+        return {
+          token: entry.token,
+          origin,
+          opensApp: notice.action === "open",
+          text:
+            notice.reason === "external"
+              ? ctx.t("refused.scheme", { scheme: notice.target.split(":", 1)[0] })
+              : ctx.t("refused.popup"),
+          target: notice.target,
+          label: notice.action && ctx.t(notice.action === "copy" ? "link.copy" : "refused.open"),
+        }
 
       // Where the system's dialog works, a new tab does; elsewhere the action brings the site's sign-in from the user's
       // own browser, which the pane opens the import for, with the site chosen only in a tab of the person's.
@@ -928,7 +1029,14 @@ export function createModel(ctx: SetupContext<typeof definition>) {
       // agent's path, and never an address the page changed since.
       if (notice.reason === "browser.passkey.off")
         return entry.site
-          ? { token: entry.token, origin, text: ctx.t("refused.passkey.off"), label: ctx.t("refused.passkey.newTab"), title: entry.site, passkey: { newTab: entry.site } }
+          ? {
+              token: entry.token,
+              origin,
+              text: ctx.t("refused.passkey.off"),
+              label: ctx.t("refused.passkey.newTab"),
+              title: entry.site,
+              passkey: { newTab: entry.site },
+            }
           : { token: entry.token, origin, text: ctx.t("refused.passkey.off") }
 
       if (notice.reason === "browser.passkey" || notice.reason === "browser.passkey.agent")
@@ -966,11 +1074,13 @@ export function createModel(ctx: SetupContext<typeof definition>) {
     unseen: (session: Session, tabID: string) => unseenActivity(machine(), session.key, tabID),
     /** The tab keeps its new-tab label until its page names itself. */
     unnamed: (session: Session, tabID: string) => tabUnnamed(machine(), session.key, tabID),
-    seen: (session: Session, tabID: Browser.TabID) => dispatch({ type: "activity.seen", sessionKey: session.key, tabID }),
+    seen: (session: Session, tabID: Browser.TabID) =>
+      dispatch({ type: "activity.seen", sessionKey: session.key, tabID }),
     revealGuard: (session: Session, tabID: string) => revealGuard(machine(), session.key, tabID),
     windowShown,
     /** The pane now shows the person the tab an agent's show request selected, which starts the guard's delay. */
-    revealDrawn: (session: Session, token: number) => dispatch({ type: "reveal.drawn", sessionKey: session.key, token }),
+    revealDrawn: (session: Session, token: number) =>
+      dispatch({ type: "reveal.drawn", sessionKey: session.key, token }),
     answer(session: Session, tabID: Browser.TabID, id: number, answer: PromptAnswer) {
       return registration(session)?.answer(tabID, id, answer) ?? Promise.reject(new Error("browser.pane.unavailable"))
     },
@@ -1012,20 +1122,24 @@ export function createModel(ctx: SetupContext<typeof definition>) {
     binding: (session: Session) => registration(session)?.binding,
     /** Deletes the page's cookies and stored data, and reloads it. */
     clearSite: (session: Session, tabID: Browser.TabID) => registration(session)?.clearSite(tabID),
-    clearCache: (session: Session, tabID: Browser.TabID, address: string) => registration(session)?.clearCache(tabID, address),
+    clearCache: (session: Session, tabID: Browser.TabID, address: string) =>
+      registration(session)?.clearCache(tabID, address),
     revealFile: (session: Session, tabID: Browser.TabID) => registration(session)?.reveal(tabID),
     openPage: (session: Session, tabID: Browser.TabID, expected: string) =>
       registration(session)?.openPage(tabID, expected) ?? Promise.reject(new Error("browser.pane.unavailable")),
     /** Pages the browser showed, newest first. */
-    visits: () => history.value.visits.filter((visit) => {
-      const session = sessions.current()
+    visits: () =>
+      history.value.visits.filter((visit) => {
+        const session = sessions.current()
 
-      if (visit.url.startsWith("file:")) return session?.server.builtin
+        if (visit.url.startsWith("file:")) return session?.server.builtin
 
-      if (visit.session) return visit.session === session?.key
+        if (visit.session) return visit.session === session?.key
 
-      return !visit.url.startsWith("workspace:") || (!!session?.id && visit.url.startsWith(workspacePrefix(session.id)))
-    }),
+        return (
+          !visit.url.startsWith("workspace:") || (!!session?.id && visit.url.startsWith(workspacePrefix(session.id)))
+        )
+      }),
     /**
      * Whether there may be history to clear: the window's list has pages, or this is the desktop app, where main's
      * history may hold pages the window never listed, as imported ones.
@@ -1049,19 +1163,27 @@ export function createModel(ctx: SetupContext<typeof definition>) {
       )
     },
     /** The person is about to type an address: main reads its history into memory ahead of the first search. */
-    prepareHistory: () => void historyClient()?.prepare({ signal: ctx.signal }).catch(() => undefined),
+    prepareHistory: () =>
+      void historyClient()
+        ?.prepare({ signal: ctx.signal })
+        .catch(() => undefined),
     /**
      * The pages of main's history that match what the person typed in the address field, best first. None while main
      * is away, as on the web.
      */
     searchHistory: (query: string, signal: AbortSignal) =>
-      historyClient()?.search({ query, limit: HISTORY_ANSWER }, { signal: AbortSignal.any([ctx.signal, signal]) }) ?? Promise.resolve([]),
+      historyClient()?.search({ query, limit: HISTORY_ANSWER }, { signal: AbortSignal.any([ctx.signal, signal]) }) ??
+      Promise.resolve([]),
     /** Forgets one page, as the person asked from the address field's suggestions. */
     forgetPage: (url: string) => {
       const key = pageKey(url)
 
-      history.set({ visits: history.value.visits.filter((visit) => visit.url !== url && (!key || pageKey(visit.url) !== key)) })
-      void historyClient()?.remove({ url }, { signal: ctx.signal }).catch(() => undefined)
+      history.set({
+        visits: history.value.visits.filter((visit) => visit.url !== url && (!key || pageKey(visit.url) !== key)),
+      })
+      void historyClient()
+        ?.remove({ url }, { signal: ctx.signal })
+        .catch(() => undefined)
     },
     pending: (session: SessionRef) => sessionPending(machine(), session),
     /** The browser could not open and has no tabs to show: the pane says so and offers `retry`. */
@@ -1122,7 +1244,8 @@ export function createModel(ctx: SetupContext<typeof definition>) {
         retry: view.retry && action ? () => command(session, action) : undefined,
       }
     },
-    dismissFailure: (session: Session, id: number) => dispatch({ type: "failure.dismissed", sessionKey: session.key, id }),
+    dismissFailure: (session: Session, id: number) =>
+      dispatch({ type: "failure.dismissed", sessionKey: session.key, id }),
     suspended: (session: Session) => sessionSuspended(machine(), session.key),
     /** The host embed of a tab's page, once main created the page. */
     embed: (session: Session, tabID: string) => sessionEmbed(machine(), session.key, tabID),

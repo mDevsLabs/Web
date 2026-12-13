@@ -62,7 +62,9 @@ describe("GoRefusal.decode", () => {
     expect(action("https://mai-officiel.vercel.app/console/wrk_go/go?comeback=1")).toBe(
       "https://mai-officiel.vercel.app/console/wrk_go/go?comeback=1",
     )
-    expect(action("https://dev.mai-officiel.vercel.app/console/wrk_go/go")).toBe("https://dev.mai-officiel.vercel.app/console/wrk_go/go")
+    expect(action("https://dev.mai-officiel.vercel.app/console/wrk_go/go")).toBe(
+      "https://dev.mai-officiel.vercel.app/console/wrk_go/go",
+    )
     expect(action("https://mai-officiel.vercel.app.example.com/go")).toBeUndefined()
     expect(action("https://user:pass@mai-officiel.vercel.app/console/wrk_go/go")).toBeUndefined()
     expect(action("http://mai-officiel.vercel.app/console/wrk_go/go")).toBeUndefined()

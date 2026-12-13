@@ -150,18 +150,15 @@ describe("bundled non-default themes accessibility and hierarchy", () => {
         "var(--v2-background-bg-layer-01)",
       )
       expect(contrastRatio(color("v2-text-text-base"), bgBase), `${file} (${mode}) text-base`).toBeGreaterThanOrEqual(7)
-      expect(
+      expect(contrastRatio(color("v2-text-text-muted"), bgBase), `${file} (${mode}) text-muted`).toBeGreaterThanOrEqual(
+        4.5,
+      )
+      expect(contrastRatio(color("v2-text-text-faint"), bgBase), `${file} (${mode}) text-faint`).toBeGreaterThanOrEqual(
+        3,
+      )
+      expect(contrastRatio(color("v2-text-text-faint"), bgBase), `${file} (${mode}) faint < muted`).toBeLessThan(
         contrastRatio(color("v2-text-text-muted"), bgBase),
-        `${file} (${mode}) text-muted`,
-      ).toBeGreaterThanOrEqual(4.5)
-      expect(
-        contrastRatio(color("v2-text-text-faint"), bgBase),
-        `${file} (${mode}) text-faint`,
-      ).toBeGreaterThanOrEqual(3)
-      expect(
-        contrastRatio(color("v2-text-text-faint"), bgBase),
-        `${file} (${mode}) faint < muted`,
-      ).toBeLessThan(contrastRatio(color("v2-text-text-muted"), bgBase))
+      )
       expect(
         contrastRatio(color("v2-text-text-accent"), bgBase),
         `${file} (${mode}) text-accent`,

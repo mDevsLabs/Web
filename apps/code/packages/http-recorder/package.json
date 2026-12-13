@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "name": "@mdevs/mai-http-recorder",
   "description": "Enregistreur et rejeu de requêtes HTTP mAI Code",
   "type": "module",
@@ -26,14 +26,21 @@
     "node": ">=22"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    }
   },
   "scripts": {
     "test": "bun test --timeout 30000 --only-failures",
     "typecheck": "bun check --no-script && bun check --no-script -p test/tsconfig.json",
     "typecheck:tsc": "tsc --noEmit && tsc -p test/tsconfig.json --noEmit",
     "build": "bun ./script/build.ts",
-    "verify:package": "bun ./script/verify-package.ts"
+    "verify:package": "bun ./script/verify-package.ts",
+    "pack": "bun run script/pack.ts"
   },
   "exports": {
     ".": "./src/index.ts"

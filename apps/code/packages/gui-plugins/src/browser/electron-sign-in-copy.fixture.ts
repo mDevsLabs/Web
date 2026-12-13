@@ -20,7 +20,13 @@ type Frame =
   | { type: "server.connected"; data: {} }
   | { type: "rpc.experimental.browser.control"; created: number; location: { directory: string }; data: Control }
 
-type Call = { connectionID: string; tunnelID?: string; target?: { host: string; port: number }; data?: string; end?: boolean }
+type Call = {
+  connectionID: string
+  tunnelID?: string
+  target?: { host: string; port: number }
+  data?: string
+  end?: boolean
+}
 
 /** What a tunnel call answers with: the new tunnel's id, a chunk it read, or nothing. */
 type Answer = string | { data: string; eof: boolean } | undefined
@@ -52,7 +58,12 @@ function createApi(directory: string, events: string[]) {
   const open = (target: { host: string; port: number }) =>
     new Promise<string>((resolve, reject) => {
       const id = `tunnel-${tunnels.size}`
-      const tunnel: Tunnel = { socket: connect(target.port, target.host), chunks: [], ended: false, wake: () => undefined }
+      const tunnel: Tunnel = {
+        socket: connect(target.port, target.host),
+        chunks: [],
+        ended: false,
+        wake: () => undefined,
+      }
 
       const end = () => {
         tunnel.ended = true
@@ -122,7 +133,8 @@ function createApi(directory: string, events: string[]) {
       }
 
       const tunnel = tunnels.get(input.tunnelID ?? "")
-      const answer = (output?: Answer) => response.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ output }))
+      const answer = (output?: Answer) =>
+        response.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ output }))
 
       if (method === "tunnel.open" && input.target) return answer(await open(input.target).catch(() => undefined))
 
@@ -194,7 +206,14 @@ void electron.app.whenReady().then(async () => {
   await profileSession.cookies.set({ url: `${origin}/`, name: "sid", value: "profile-sign-in", expirationDate: later })
   await Promise.all(
     Array.from({ length: 300 }, (_, site) =>
-      profileSession.cookies.set({ url: `https://site-${site}.example/`, domain: `.site-${site}.example`, name: "sid", value: `made-up-${site}`, secure: true, expirationDate: later }),
+      profileSession.cookies.set({
+        url: `https://site-${site}.example/`,
+        domain: `.site-${site}.example`,
+        name: "sid",
+        value: `made-up-${site}`,
+        secure: true,
+        expirationDate: later,
+      }),
     ),
   )
 
@@ -220,7 +239,10 @@ void electron.app.whenReady().then(async () => {
   const links = createSignInLinks<Session>({
     profile: profileStore,
     sharing: () => true,
-    log: (_level, message, data) => void events.push(`log ${message}${"written" in data ? ` written=${data.written}` : ""}${"toRemote" in data ? ` toRemote=${data.toRemote}` : ""}`),
+    log: (_level, message, data) =>
+      void events.push(
+        `log ${message}${"written" in data ? ` written=${data.written}` : ""}${"toRemote" in data ? ` toRemote=${data.toRemote}` : ""}`,
+      ),
   })
 
   // SAFETY: the site permissions, the saved tabs and the reserved refs read only `store` and its `value` and `set`.
@@ -275,7 +297,12 @@ void electron.app.whenReady().then(async () => {
 
   const pane = createBrowserPane({
     toolbar: false,
-    windows: { get: (id) => (id === win.id ? win : undefined), list: () => [win], focused: () => win, on: () => () => undefined },
+    windows: {
+      get: (id) => (id === win.id ? win : undefined),
+      list: () => [win],
+      focused: () => win,
+      on: () => () => undefined,
+    },
     t: (key) => key,
     serverEndpoints: { get: () => ({ id: "remote", url: server, headers: {}, sameMachine: false }) },
     storage,
@@ -301,30 +328,59 @@ void electron.app.whenReady().then(async () => {
   }
 
   const within = <A>(work: Promise<A>, ms: number) =>
-    Promise.race([work.then(() => true, () => false), new Promise<boolean>((resolve) => setTimeout(() => resolve(false), ms))])
+    Promise.race([
+      work.then(
+        () => true,
+        () => false,
+      ),
+      new Promise<boolean>((resolve) => setTimeout(() => resolve(false), ms)),
+    ])
 
   // SAFETY: the pane takes a tab's id as the window sends it; this one has the id's form.
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- see SAFETY above
   const tabID = "tab_00000000-0000-4000-8000-000000000001" as Browser.TabID
-  const tab: Browser.Tab = { id: tabID, url: `${origin}/account`, title: "Account", loading: false, canGoBack: false, canGoForward: false, generation: 0 }
+  const tab: Browser.Tab = {
+    id: tabID,
+    url: `${origin}/account`,
+    title: "Account",
+    loading: false,
+    canGoBack: false,
+    canGoForward: false,
+    generation: 0,
+  }
   const restore = { tabs: [tab], focusedTabID: tabID }
-  const copied = () => partitions.at(-1)?.cookies.get({}).then((cookies) => cookies.length)
+  const copied = () =>
+    partitions
+      .at(-1)
+      ?.cookies.get({})
+      .then((cookies) => cookies.length)
 
   // 1. The window registers with a restored tab while the copy takes its time. The attachment does not wait for it.
   const slow = Promise.withResolvers<void>()
   hold.list = slow.promise
-  const registered = await within(pane.register(win.id, "binding", { server: "remote", session: "ses_fixture", restore }), 10_000)
+  const registered = await within(
+    pane.register(win.id, "binding", { server: "remote", session: "ses_fixture", restore }),
+    10_000,
+  )
   events.push(`mark registered=${registered}`)
   // The window shows the restored tab, whose page waits for the copy alone.
   pane.load(win.id, "binding", tabID)
   await until(() => !!reported.at(-1)?.some((item) => item.id === tabID && item.loading), 3_000)
-  events.push(`mark tab loading=${!!reported.at(-1)?.some((item) => item.id === tabID && item.loading)} copied=${await copied()}`)
+  events.push(
+    `mark tab loading=${!!reported.at(-1)?.some((item) => item.id === tabID && item.loading)} copied=${await copied()}`,
+  )
   slow.resolve()
   const loaded = await until(() => events.some((line) => line.startsWith("page /account")), 20_000)
-  await until(() => !!reported.at(-1)?.some((item) => item.id === tabID && !item.loading && item.title.startsWith("Signed")), 5_000)
-  events.push(`mark page loaded=${loaded} title=${reported.at(-1)?.find((item) => item.id === tabID)?.title} copied=${await copied()}`)
+  await until(
+    () => !!reported.at(-1)?.some((item) => item.id === tabID && !item.loading && item.title.startsWith("Signed")),
+    5_000,
+  )
+  events.push(
+    `mark page loaded=${loaded} title=${reported.at(-1)?.find((item) => item.id === tabID)?.title} copied=${await copied()}`,
+  )
 
-  const logged = (line: string, from: number) => events.slice(from).some((item) => item.startsWith(`log browser sign-in copy ${line}`))
+  const logged = (line: string, from: number) =>
+    events.slice(from).some((item) => item.startsWith(`log browser sign-in copy ${line}`))
 
   // 2. The window registers again while a copy is under way, as it does when an attachment takes too long. The
   // registration it leaves behind ends, and its copy with it; the new one's copy is the only one that goes on.

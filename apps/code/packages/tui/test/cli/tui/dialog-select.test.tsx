@@ -82,7 +82,13 @@ async function renderSelect(
     )
   }
 
-  const app = await testRender(() => <Harness />, { width: 80, height: 20, kittyKeyboard: true, targetFps: 240, maxFps: 1000 })
+  const app = await testRender(() => <Harness />, {
+    width: 80,
+    height: 20,
+    kittyKeyboard: true,
+    targetFps: 240,
+    maxFps: 1000,
+  })
   app.renderer.start()
   await app.waitForFrame((frame) => frame.includes("Items"))
   await app.waitFor(() => app.renderer.currentFocusedEditor instanceof InputRenderable)
@@ -164,7 +170,13 @@ async function mountSelect<T>(
     )
   }
 
-  const app = await testRender(() => <Harness />, { width: 80, height: 24, kittyKeyboard: true, targetFps: 240, maxFps: 1000 })
+  const app = await testRender(() => <Harness />, {
+    width: 80,
+    height: 24,
+    kittyKeyboard: true,
+    targetFps: 240,
+    maxFps: 1000,
+  })
   app.renderer.start()
   await app.waitForFrame((frame) => frame.includes("Mutable options"))
   if (select?.renderFilter !== false)
@@ -412,12 +424,12 @@ test("renders one gap before an empty state", async () => {
   )
 
   try {
-    await app.waitForFrame((frame) => frame.includes("No items available"))
+    await app.waitForFrame((frame) => frame.includes("Aucun élément disponible"))
     const lines = app
       .captureCharFrame()
       .split("\n")
       .map((line) => line.trim())
-    expect(lines.indexOf("No items available") - lines.indexOf("Search")).toBe(2)
+    expect(lines.indexOf("Aucun élément disponible") - lines.indexOf("Rechercher")).toBe(2)
   } finally {
     app.renderer.destroy()
   }
@@ -436,7 +448,7 @@ test("footer actions run when filtering leaves no selected row", async () => {
 
   try {
     for (const key of "missing") app.mockInput.pressKey(key)
-    await app.waitForFrame((frame) => frame.includes("No results found"))
+    await app.waitForFrame((frame) => frame.includes("Aucun résultat trouvé"))
 
     app.mockInput.pressKey("d", { ctrl: true })
     const frame = app.captureCharFrame().split("\n")
@@ -497,7 +509,7 @@ test("selects a repopulated option after removing the only option", async () => 
 
   try {
     select.replaceOptions([])
-    await select.app.waitForFrame((frame) => frame.includes("No items available"))
+    await select.app.waitForFrame((frame) => frame.includes("Aucun élément disponible"))
     select.app.mockInput.pressEnter()
     expect(select.selected).toEqual([])
 
@@ -523,7 +535,7 @@ test("keeps the cursor index while options are temporarily empty", async () => {
     select.app.mockInput.pressArrow("down")
     await select.app.waitFor(() => select.moved.at(-1) === "third")
     select.replaceOptions([])
-    await select.app.waitForFrame((frame) => frame.includes("No items available"))
+    await select.app.waitForFrame((frame) => frame.includes("Aucun élément disponible"))
 
     select.replaceOptions(options)
     await select.app.waitForFrame((frame) => frame.includes("third"))
@@ -597,34 +609,31 @@ test.each([0, undefined])("focuses current %p when it changes", async (current) 
   }
 })
 
-test.each([0, undefined])(
-  "restores current %p after clearing a filter",
-  async (current) => {
-    await using tmp = await tmpdir()
-    const select = await mountSelect<string | typeof current>(
-      tmp.path,
-      [
-        ...Array.from({ length: 6 }, (_, index) => ({ title: `Item-${index}`, value: `item-${index}` })),
-        { title: "Current", value: current === undefined ? "current" : current },
-      ],
-      current,
-    )
+test.each([0, undefined])("restores current %p after clearing a filter", async (current) => {
+  await using tmp = await tmpdir()
+  const select = await mountSelect<string | typeof current>(
+    tmp.path,
+    [
+      ...Array.from({ length: 6 }, (_, index) => ({ title: `Item-${index}`, value: `item-${index}` })),
+      { title: "Current", value: current === undefined ? "current" : current },
+    ],
+    current,
+  )
 
-    try {
-      await select.app.mockInput.typeText("Item-0")
-      await select.app.waitForFrame((frame) => frame.includes("Item-0") && !frame.includes("Item-1"))
-      select.app.mockInput.pressKey("c", { ctrl: true })
-      await select.app.waitForVisualIdle()
-      select.app.mockInput.pressEnter()
-      await select.app.waitFor(() => select.selected.length === 1)
+  try {
+    await select.app.mockInput.typeText("Item-0")
+    await select.app.waitForFrame((frame) => frame.includes("Item-0") && !frame.includes("Item-1"))
+    select.app.mockInput.pressKey("c", { ctrl: true })
+    await select.app.waitForVisualIdle()
+    select.app.mockInput.pressEnter()
+    await select.app.waitFor(() => select.selected.length === 1)
 
-      expect(select.selected).toEqual([current === undefined ? "item-0" : current])
-      expect(select.app.captureCharFrame().includes("Current")).toBe(current !== undefined)
-    } finally {
-      select.app.renderer.destroy()
-    }
-  },
-)
+    expect(select.selected).toEqual([current === undefined ? "item-0" : current])
+    expect(select.app.captureCharFrame().includes("Current")).toBe(current !== undefined)
+  } finally {
+    select.app.renderer.destroy()
+  }
+})
 
 test("shows no-match and still closes after a flat filter goes empty", async () => {
   await using tmp = await tmpdir()
@@ -644,11 +653,13 @@ test("shows no-match and still closes after a flat filter goes empty", async () 
     await select.app.mockInput.typeText("models")
     await select.app.waitForFrame((frame) => frame.includes("models.dev") && !frame.includes("mai2"))
     await select.app.mockInput.typeText(" missing")
-    await select.app.waitForFrame((frame) => frame.includes("No results found"))
+    await select.app.waitForFrame((frame) => frame.includes("Aucun résultat trouvé"))
     expect(select.app.captureCharFrame()).not.toContain("models.dev")
 
     select.app.mockInput.pressEscape()
-    await select.app.waitForFrame((frame) => !frame.includes("Mutable options") && !frame.includes("No results found"))
+    await select.app.waitForFrame(
+      (frame) => !frame.includes("Mutable options") && !frame.includes("Aucun résultat trouvé"),
+    )
   } finally {
     select.app.renderer.destroy()
   }

@@ -177,7 +177,9 @@
   transition: transform 165ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-[data-titlebar-tab-list][data-dragging="true"] [data-tab-group][data-orientation="vertical"] > [data-tab-group-items]::before {
+[data-titlebar-tab-list][data-dragging="true"]
+  [data-tab-group][data-orientation="vertical"]
+  > [data-tab-group-items]::before {
   transition:
     inset-block-start 165ms cubic-bezier(0.2, 0, 0, 1),
     inset-block-end 165ms cubic-bezier(0.2, 0, 0, 1),
@@ -262,7 +264,9 @@
   [data-titlebar-tab-list][data-dragging="true"] [data-titlebar-tab-slot]:not([data-drag-source="true"]),
   [data-titlebar-tab-list][data-dragging="true"] [data-tab-group]:not([data-dragging="true"]),
   [data-titlebar-tab-list][data-dragging="true"] [data-tab-group]:not([data-dragging="true"]) [data-tab-group-header],
-  [data-titlebar-tab-list][data-dragging="true"] [data-tab-group][data-orientation="vertical"] > [data-tab-group-items]::before,
+  [data-titlebar-tab-list][data-dragging="true"]
+    [data-tab-group][data-orientation="vertical"]
+    > [data-tab-group-items]::before,
   [data-titlebar-tab-slot][data-drag-source="true"] [data-titlebar-tab] {
     transition: none;
   }

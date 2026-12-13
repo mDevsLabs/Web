@@ -139,7 +139,7 @@ test.each([
     const maximum = () => Math.max(0, scroll.scrollHeight - scroll.viewport.height)
     if (mode === "scrolled" || mode === "cancel" || mode === "settling-scrolled") {
       setup.mockInput.pressKey("F6")
-      await setup.waitForFrame((frame) => frame.includes("Jump to latest"))
+      await setup.waitForFrame((frame) => frame.includes("Aller au dernier"))
     }
     if (mode === "page-cancel" || mode.startsWith("prepend")) {
       scroll.scrollTo(0)
@@ -180,7 +180,7 @@ test.each([
         mode.startsWith("settling") &&
         !navigated &&
         scroll.getRenderable("message-0") &&
-        setup.captureCharFrame().includes("Loading session history")
+        setup.captureCharFrame().includes("Chargement de l’historique de session")
       ) {
         navigated = true
         setup.mockInput.pressKey("F7")
@@ -191,12 +191,12 @@ test.each([
       setup.mockInput.pressKey(mode === "prepend-navigation" ? "F9" : "F8")
       await waitForPage(() => pages.length === 2)
       setup.mockInput.pressKey("HOME")
-      await setup.waitForFrame((frame) => frame.includes("Loading session history"))
+      await setup.waitForFrame((frame) => frame.includes("Chargement de l’historique de session"))
       prior.resolve()
       await waitForPage(() => pages.some((page) => page.end === 360 && page.limit === 200))
       await setup.waitForVisualIdle()
       expect(visible()).toBe(before)
-      expect(setup.captureCharFrame()).toContain("Loading session history")
+      expect(setup.captureCharFrame()).toContain("Chargement de l’historique de session")
       expect(pages).toEqual([
         { end: 400, limit: 20 },
         { end: 380, limit: 20 },
@@ -205,14 +205,14 @@ test.each([
       release.resolve()
       finish.resolve()
       if (mode === "prepend-failure") {
-        await setup.waitForFrame((frame) => !frame.includes("Loading session history"))
+        await setup.waitForFrame((frame) => !frame.includes("Chargement de l’historique de session"))
         expect(visible()).toBe(before)
         expect(mounted()).toHaveLength(40)
         return
       }
       await waitForPage(() => pages.some((page) => page.end === 0))
       await setup.waitForFrame(
-        (frame) => frame.includes("History message 0000") && !frame.includes("Loading session history"),
+        (frame) => frame.includes("History message 0000") && !frame.includes("Chargement de l’historique de session"),
       )
       expect(mounted()).toHaveLength(60)
       expect(pages).toHaveLength(5)
@@ -234,7 +234,7 @@ test.each([
       if (mode === "resize-cancel") {
         setup.resize(60, 22)
         await setup.waitForFrame(
-          (frame) => frame.includes("History message 0399") && !frame.includes("Loading session history"),
+          (frame) => frame.includes("History message 0399") && !frame.includes("Chargement de l’historique de session"),
         )
       }
       await aborted.promise
@@ -250,7 +250,7 @@ test.each([
       finish.resolve()
       await waitForPage(() => pages.some((page) => page.end === 0))
       await setup.waitForFrame(
-        (frame) => frame.includes("History message 0000") && !frame.includes("Loading session history"),
+        (frame) => frame.includes("History message 0000") && !frame.includes("Chargement de l’historique de session"),
       )
       await setup.waitForVisualIdle()
       expect(frames).toEqual([before, visible()])
@@ -269,7 +269,7 @@ test.each([
       expect(mounted().map((child) => child.id)).toEqual(messages.slice(0, 60).map((message) => message.id))
       expect(scroll.scrollTop).toBeGreaterThan(0)
       setup.mockInput.pressKey("END")
-      await setup.waitForFrame((frame) => frame.includes("History message 0399") && !frame.includes("Jump to latest"))
+      await setup.waitForFrame((frame) => frame.includes("History message 0399") && !frame.includes("Aller au dernier"))
       await setup.waitFor(() => scroll.scrollTop === maximum())
       if (mode === "settling-reveal") {
         scroll.scrollTo(0)
@@ -289,7 +289,7 @@ test.each([
     }
     if (mode === "page-cancel") {
       setup.mockInput.pressKey("F8")
-      await setup.waitForFrame((frame) => !frame.includes("Loading session history"))
+      await setup.waitForFrame((frame) => !frame.includes("Chargement de l’historique de session"))
       release.resolve()
       finish.resolve()
       await waitForPage(() => pages.some((page) => page.end === 380 && page.limit === 20))
@@ -308,7 +308,7 @@ test.each([
       release.resolve()
       finish.resolve()
       await waitForPage(() => pages.some((page) => page.end === 0))
-      await setup.waitForFrame((frame) => !frame.includes("Loading session history"))
+      await setup.waitForFrame((frame) => !frame.includes("Chargement de l’historique de session"))
       events.emit({
         id: "evt_live",
         created: 400,
@@ -325,7 +325,7 @@ test.each([
       setup.mockInput.pressKey("HOME")
       await waitForPage(() => pages.filter((page) => page.end === 0).length === 2)
       await setup.waitForFrame(
-        (frame) => frame.includes("History message 0000") && !frame.includes("Loading session history"),
+        (frame) => frame.includes("History message 0000") && !frame.includes("Chargement de l’historique de session"),
       )
       expect(mounted()).toHaveLength(60)
       return
@@ -334,7 +334,7 @@ test.each([
       if (mode === "up-cancel") setup.mockInput.pressKey("F6")
       if (mode === "mouse-cancel") await setup.mockMouse.scroll(scroll.viewport.x + 2, scroll.viewport.y + 2, "up")
       await setup.waitForFrame(
-        (frame) => frame.includes("Jump to latest") && !frame.includes("Loading session history"),
+        (frame) => frame.includes("Aller au dernier") && !frame.includes("Chargement de l’historique de session"),
       )
       await setup.waitForVisualIdle()
       const cancelled = visible()
@@ -351,8 +351,8 @@ test.each([
       await setup.waitForFrame(
         (frame) =>
           frame.includes("History message 0399") &&
-          !frame.includes("Loading session history") &&
-          !frame.includes("Jump to latest"),
+          !frame.includes("Chargement de l’historique de session") &&
+          !frame.includes("Aller au dernier"),
       )
       await setup.waitFor(() => scroll.scrollTop === maximum())
       expect(scroll.scrollTop).toBe(maximum())
@@ -375,7 +375,7 @@ test.each([
       finish.resolve()
     }
     await setup.waitForFrame(
-      (frame) => frame.includes("History message 0000") && !frame.includes("Loading session history"),
+      (frame) => frame.includes("History message 0000") && !frame.includes("Chargement de l’historique de session"),
     )
     await setup.waitForVisualIdle()
     if (!mode.endsWith("cancel")) expect(frames).toEqual([before, visible()])
@@ -403,12 +403,12 @@ test.each([
     )
 
     setup.mockInput.pressKey("END")
-    await setup.waitForFrame((frame) => frame.includes("History message 0399") && !frame.includes("Jump to latest"))
+    await setup.waitForFrame((frame) => frame.includes("History message 0399") && !frame.includes("Aller au dernier"))
     await setup.waitFor(() => scroll.scrollTop === maximum())
     expect(scroll.scrollTop).toBe(maximum())
     setup.mockInput.pressKey("HOME")
     await setup.waitForFrame(
-      (frame) => frame.includes("History message 0000") && !frame.includes("Loading session history"),
+      (frame) => frame.includes("History message 0000") && !frame.includes("Chargement de l’historique de session"),
     )
     setup.mockInput.pressKey("HOME")
     await setup.waitForVisualIdle()

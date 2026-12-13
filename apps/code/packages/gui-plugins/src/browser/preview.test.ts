@@ -32,7 +32,12 @@ test("a file the agent opens again goes to the tab that already shows it", () =>
   expect(fileTab(tabs, workspaceFileURL("/work/repo #1", "site/index.htm"))).toBeUndefined()
   // A remote server's file has its own address, so the same path in this machine's workspace is another file.
   expect(fileTab(tabs, workspaceFileURL("/work/repo #1", "site/index.html", "ses_x"))).toBeUndefined()
-  expect(fileTab([{ id: "remote", url: "workspace://ses_x/site/index.html#top" }], workspaceFileURL("/work", "site/index.html", "ses_x"))?.id).toBe("remote")
+  expect(
+    fileTab(
+      [{ id: "remote", url: "workspace://ses_x/site/index.html#top" }],
+      workspaceFileURL("/work", "site/index.html", "ses_x"),
+    )?.id,
+  ).toBe("remote")
 })
 
 test("a remote policy opens only its own session's workspace and explains a refusal as a workspace restriction", () => {
@@ -41,13 +46,13 @@ test("a remote policy opens only its own session's workspace and explains a refu
   const actual = "oc-preview://host/dir/page.html?q=1#h"
   expect(previewAddress(address, "host", [], remote)).toBe(actual)
   expect(previewFile(actual, "host", [], remote)).toBe(address)
-  expect(refusal(address, {remote})).toBeUndefined()
+  expect(refusal(address, { remote })).toBeUndefined()
   expect(refusal(address, {})).toBe("browser.address.web")
 
   for (const other of [file, "workspace://ses_other/dir/page.html"]) {
     expect(previewAddress(other, "host", roots, remote)).toBeUndefined()
-    expect(refusal(other, {remote})).toBe("browser.address.workspace")
-    expect(navigationNotice(other, {remote}).reason).toBe("browser.address.workspace")
+    expect(refusal(other, { remote })).toBe("browser.address.workspace")
+    expect(navigationNotice(other, { remote }).reason).toBe("browser.address.workspace")
   }
 })
 
@@ -77,7 +82,12 @@ test("preview documents and workers can only request their own origin and worksp
   for (const origin of ["null", "file://", "https://example.org", "chrome-extension://abc", "oc-preview://second"])
     expect(previewResource(view, "first", origin, roots)).toBeUndefined()
 
-  for (const url of [file, view.replace("/index", "/../index"), view.replace("/work/", "//work/"), view.replace("first", "second")])
+  for (const url of [
+    file,
+    view.replace("/index", "/../index"),
+    view.replace("/work/", "//work/"),
+    view.replace("first", "second"),
+  ])
     expect(previewResource(url, "first", undefined, roots)).toBeUndefined()
 })
 

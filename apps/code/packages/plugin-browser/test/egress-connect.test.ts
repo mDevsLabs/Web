@@ -148,7 +148,8 @@ test("hosts-file split-origin Vite assets work with zero MaiCode config while DN
   const appServer = Bun.serve({
     hostname: "127.0.0.1",
     port: 0,
-    fetch: () => new Response("<!doctype html><script type=module></script>", { headers: { "content-type": "text/html" } }),
+    fetch: () =>
+      new Response("<!doctype html><script type=module></script>", { headers: { "content-type": "text/html" } }),
   })
   const viteServer = Bun.serve({
     hostname: "127.0.0.1",

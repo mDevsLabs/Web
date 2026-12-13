@@ -271,7 +271,7 @@ const resolveCatalogModel = Effect.fn("ModelResolver.resolveCatalogModel")(funct
           http: {
             ...built.options?.http,
             timeout: { total: timeouts.timeout, headers: timeouts.headerTimeout, chunk: timeouts.chunkTimeout },
-            encoding: defaultEncoding(resolved, configured, built.api.baseURL),
+            encoding: defaultEncoding(configured),
             tls: Provider.tls(configured),
           },
         },
@@ -301,28 +301,9 @@ const capabilities = (base: LanguageModel["capabilities"], compatibility: Compat
   ...("supportsSystemUpdates" in compatibility ? { systemUpdates: compatibility.supportsSystemUpdates } : {}),
 })
 
-const gzipProviders = new Set<string>([Provider.ID.mai, "mai-go"])
-
-const isMaiCodeHost = (value: string | undefined) => {
-  if (!value || !URL.canParse(value)) return false
-  const url = new URL(value)
-  if (url.protocol !== "https:") return false
-  const host = url.hostname.toLowerCase()
-  return host === "mai-officiel.vercel.app" || host.endsWith(".mai-officiel.vercel.app")
-}
-
-const defaultEncoding = (
-  resolved: RuntimeInfo,
-  configured: Readonly<Record<string, unknown>>,
-  baseURL: string | undefined,
-) => {
-  const explicit = Provider.encoding(configured)
-  if (explicit !== undefined) return explicit
-  if (["1", "true"].includes(globalThis.process?.env?.MAI_CODE_DISABLE_GZIP?.toLowerCase() ?? "")) return undefined
-  return gzipProviders.has(resolved.canonical ?? resolved.providerID) && isMaiCodeHost(baseURL)
-    ? ("gzip" as const)
-    : undefined
-}
+// Les endpoints mAI Next.js attendent du JSON UTF-8 non compressé par défaut ;
+// un encodage reste possible uniquement s'il est configuré explicitement.
+const defaultEncoding = (configured: Readonly<Record<string, unknown>>) => Provider.encoding(configured)
 
 /** Settings and package loading shared by every model type: credentials, variables, canonical provider, overlays. */
 const loadCatalogPackage = Effect.fn("ModelResolver.loadCatalogPackage")(function* (
@@ -453,7 +434,11 @@ function unresolvedProviderVariables(model: RuntimeInfo, baseURL: string) {
   })
 }
 
-const nativeCredentialSettings = (_model: RuntimeInfo, _specifier: string, credential: Credential.Value | undefined) => {
+const nativeCredentialSettings = (
+  _model: RuntimeInfo,
+  _specifier: string,
+  credential: Credential.Value | undefined,
+) => {
   if (!credential) return {}
   if (credential.type === "key") return { apiKey: credential.key }
   if (credential.type === "oauth") return { apiKey: credential.access }

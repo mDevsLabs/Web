@@ -1,7 +1,8 @@
 /** The host cannot verify file handles. This is not a missing file or a permission decision. */
 export class FileVerificationError extends Error {
   static readonly code = "file_verification_unavailable"
-  static readonly description = "File previews and transfers are unavailable in this build because file verification could not be loaded."
+  static readonly description =
+    "File previews and transfers are unavailable in this build because file verification could not be loaded."
   readonly _tag = FileVerificationError.code
 
   constructor() {

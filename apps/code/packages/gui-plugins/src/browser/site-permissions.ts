@@ -33,7 +33,9 @@ export const BrowserSites = Ipc.define({
     /** Changes a kept decision; a decision that is not kept is not added. */
     set: { input: SiteDecision },
     /** Forgets a kept decision, so the site asks again. */
-    remove: { input: Schema.Struct({ origin: SiteDecision.fields.origin, permission: SiteDecision.fields.permission }) },
+    remove: {
+      input: Schema.Struct({ origin: SiteDecision.fields.origin, permission: SiteDecision.fields.permission }),
+    },
   },
 })
 
@@ -130,7 +132,10 @@ export function decisionKey(scope: DecisionScope, origin: string, permission: Pe
  */
 export function siteAnswer(
   request: SiteRequest & { readonly agentDriven: boolean },
-  decided: { readonly kept: (kind: PermissionKind) => Setting | undefined; readonly visit: (kind: PermissionKind) => Setting | undefined },
+  decided: {
+    readonly kept: (kind: PermissionKind) => Setting | undefined
+    readonly visit: (kind: PermissionKind) => Setting | undefined
+  },
 ) {
   if (!request.kinds.length || !sameSite(request) || !trustworthy(request.origin)) return "block" as const
 
@@ -190,7 +195,8 @@ export function createSitePermissions(storage: Storage, changed: () => void) {
     keep: (scope: DecisionScope, decision: SiteDecision) => {
       const life = decisionLife(scope, decision.origin)
 
-      if (life === "session") return void session.set(decisionKey(scope, decision.origin, decision.permission), decision.setting)
+      if (life === "session")
+        return void session.set(decisionKey(scope, decision.origin, decision.permission), decision.setting)
 
       if (life === "kept") write([...stored.value.filter((item) => !same(item, decision)), decision])
     },
@@ -220,7 +226,9 @@ export function requesterOrigin(input: {
   readonly frames: readonly { readonly url: string; readonly origin: string }[]
 }) {
   if (input.mainFrame) return frameOrigin(input.main.origin)
-  const origins = new Set(input.frames.filter((frame) => frame.url === input.requestingUrl).map((frame) => frame.origin))
+  const origins = new Set(
+    input.frames.filter((frame) => frame.url === input.requestingUrl).map((frame) => frame.origin),
+  )
 
   return origins.size === 1 ? frameOrigin([...origins][0] ?? "null") : "null"
 }

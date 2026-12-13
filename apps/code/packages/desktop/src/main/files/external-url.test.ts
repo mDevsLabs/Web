@@ -10,5 +10,4 @@ describe("external URLs", () => {
     for (const url of ["file:///tmp/index.html", "javascript:alert(1)", "data:text/html,hello", "not a url"])
       expect(resolveExternalURL(url)).toBeUndefined()
   })
-
 })

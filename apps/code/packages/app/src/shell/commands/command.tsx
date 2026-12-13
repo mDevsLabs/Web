@@ -7,7 +7,7 @@ import { Persistence } from "@/runtime/persistence/schema"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useSettings } from "@/settings/model"
 import { keybindRenames } from "@/settings/keybinds/migration"
-import en from "@/runtime/i18n/en"
+import fr from "@/runtime/i18n/fr"
 import { Persist, persisted } from "@/runtime/persistence/storage"
 import { INITIAL_KEYBIND_SUSPEND_STATE, selectKeybindsSuspended, transitionKeybindSuspend } from "./suspend-machine"
 import { chordStrokes, createAppKeymap, IS_MAC, keyFromKeyboardEvent, registerCommandLayers } from "./keymap"
@@ -42,7 +42,7 @@ type KeyLabel =
   | "common.key.esc"
 
 function keyText(key: KeyLabel, t?: (key: KeyLabel) => string) {
-  return t ? t(key) : en[key]
+  return t ? t(key) : fr[key]
 }
 
 function actionId(id: string) {
@@ -511,7 +511,12 @@ export const { use: useCommand, provider: CommandProvider } = createSimpleContex
     // Keybind labels read this, not the option list, which is rebuilt whenever a command's title or state changes.
     // A control that shows a keybind then re-renders only when a keybind changes. The first option of an id wins.
     const keybinds = createMemo(
-      () => new Map(options().map((option) => [actionId(option.id), option.keybind] as const).reverse()),
+      () =>
+        new Map(
+          options()
+            .map((option) => [actionId(option.id), option.keybind] as const)
+            .reverse(),
+        ),
       undefined,
       { equals: (a, b) => a.size === b.size && [...a].every(([id, keybind]) => b.has(id) && b.get(id) === keybind) },
     )

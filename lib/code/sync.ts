@@ -14,11 +14,13 @@ import { listUserPlugins } from "@/lib/plugins/core/user-plugin-store";
 export type SyncedCodePlugin = {
   category: string;
   description: string;
+  endpointPath: string;
   hasToken?: boolean;
   id: string;
   kind: "builtin" | "oauth";
-  mcpTarget: "plugins";
+  mcpTarget: string;
   name: string;
+  slug: string;
   toolIds: string[];
   version?: string;
 };
@@ -189,6 +191,7 @@ export async function buildCodeSyncBundle(params: {
       getSkillsByUserId({ userId }),
     ]);
 
+  const usedPluginSlugs = new Set<string>(["mai_plugins", "plugins"]);
   const plugins: SyncedCodePlugin[] = [];
   for (const installation of installations) {
     if (!installation.isEnabled) {
@@ -199,13 +202,20 @@ export async function buildCodeSyncBundle(params: {
       continue;
     }
 
+    const gatewayTarget = `plugin-${manifest.id}`;
     plugins.push({
       category: manifest.category,
       description: manifest.description,
+      endpointPath: `/api/code/mcp/${gatewayTarget}`,
       id: manifest.id,
       kind: "builtin",
-      mcpTarget: "plugins",
+      mcpTarget: gatewayTarget,
       name: manifest.name,
+      slug: makeUniqueSlug(
+        toSafeCodeSlug(manifest.id, "plugin"),
+        usedPluginSlugs,
+        manifest.id
+      ),
       toolIds: manifest.tools.map((t) => t.id),
       version: installation.version,
     });
@@ -215,14 +225,21 @@ export async function buildCodeSyncBundle(params: {
     if (!custom.isEnabled || custom.kind !== "oauth") {
       continue;
     }
+    const gatewayTarget = `plugin-${custom.id}`;
     plugins.push({
       category: "custom-oauth",
       description: custom.description || `Plugin OAuth ${custom.name}`,
+      endpointPath: `/api/code/mcp/${gatewayTarget}`,
       hasToken: Boolean(custom.connected),
       id: custom.id,
       kind: "oauth",
-      mcpTarget: "plugins",
+      mcpTarget: gatewayTarget,
       name: custom.name,
+      slug: makeUniqueSlug(
+        toSafeCodeSlug(custom.name, "oauth"),
+        usedPluginSlugs,
+        custom.id
+      ),
       toolIds: ["readCustomPlugin"],
     });
   }
@@ -267,6 +284,9 @@ export async function buildCodeSyncBundle(params: {
   const usedSkillSlugs = new Set<string>();
   const syncedSkills: SyncedCodeSkill[] = [];
   for (const skill of userSkills) {
+    if (skill.isEnabled === false) {
+      continue;
+    }
     const slug = makeUniqueSlug(
       `mai-${toSafeCodeSlug(skill.name, "skill")}`,
       usedSkillSlugs,

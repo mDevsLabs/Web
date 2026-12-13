@@ -29,13 +29,7 @@ export const YEAR_COLOR: Record<SchoolYear, string> = {
 };
 
 export type FamilleMatiere =
-  | "arts"
-  | "humain"
-  | "info"
-  | "langues"
-  | "lettres"
-  | "maths"
-  | "sciences";
+  "arts" | "humain" | "info" | "langues" | "lettres" | "maths" | "sciences";
 
 const FAMILLES: Record<string, FamilleMatiere> = {
   allemand: "langues",

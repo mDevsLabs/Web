@@ -121,13 +121,7 @@ export type ProfilingEffect =
 
 /** Why a request was refused at once; the driver maps each to its agent-facing message. */
 export type ProfilingRefusal =
-  | "trace-active-here"
-  | "trace-active-elsewhere"
-  | "no-trace"
-  | "cpu-active"
-  | "no-cpu"
-  | "heap-active"
-  | "closed"
+  "trace-active-here" | "trace-active-elsewhere" | "no-trace" | "cpu-active" | "no-cpu" | "heap-active" | "closed"
 
 /** The answer to a request event: wait for the settle of `attempt`, or fail at once. */
 export type ProfilingReply =

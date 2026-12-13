@@ -307,9 +307,7 @@ export const makeDaemonTransport = Effect.fn("PersistentPty.makeDaemonTransport"
         }
         yield* Effect.sleep(50)
       }
-      return yield* Effect.fail(
-        last ?? new DaemonError({ kind: "connect", message: "mai-pty did not become ready" }),
-      )
+      return yield* Effect.fail(last ?? new DaemonError({ kind: "connect", message: "mai-pty did not become ready" }))
     }).pipe(
       Effect.onError(() =>
         Effect.sync(() => {

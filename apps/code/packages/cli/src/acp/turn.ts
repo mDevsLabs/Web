@@ -32,8 +32,7 @@ import { ACPTranslate } from "./translate"
 
 export type SteeringRequest = { readonly sessionId: string; readonly prompt: PromptRequest["prompt"] }
 export type SteeringResponse =
-  | { readonly outcome: "injected" }
-  | { readonly outcome: "promptRequired"; readonly reason: "noRunningTurn" }
+  { readonly outcome: "injected" } | { readonly outcome: "promptRequired"; readonly reason: "noRunningTurn" }
 
 export interface Interface {
   readonly prompt: (input: PromptRequest, signal: AbortSignal) => Effect.Effect<PromptResponse, ACPError.Failure>

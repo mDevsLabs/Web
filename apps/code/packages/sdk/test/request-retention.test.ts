@@ -47,9 +47,7 @@ it.live("releases failed embedded requests while the host and caller signal stay
 
     for (let index = 0; index < 120; index++) {
       expect(
-        await transport
-          .fetch(`http://mai.local/${index}`, { signal: caller.signal })
-          .catch((cause: unknown) => cause),
+        await transport.fetch(`http://mai.local/${index}`, { signal: caller.signal }).catch((cause: unknown) => cause),
       ).toMatchObject({
         message: "handler failed",
       })

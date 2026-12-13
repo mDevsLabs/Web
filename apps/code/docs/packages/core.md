@@ -3,11 +3,11 @@
 Le moteur de mAI Code : sessions d'agent, outils, permissions, MCP, LSP,
 instantanés Git, terminal, base SQLite et politique de configuration.
 
-| | |
-| --- | --- |
-| Dossier | `packages/core` |
-| Typecheck | `bun run typecheck` (inclut `tsconfig.tests.json`) |
-| Tests | `bun run test` (`script/test.ts`) |
+|                |                                                                                                              |
+| -------------- | ------------------------------------------------------------------------------------------------------------ |
+| Dossier        | `packages/core`                                                                                              |
+| Typecheck      | `bun run typecheck` (inclut `tsconfig.tests.json`)                                                           |
+| Tests          | `bun run test` (`script/test.ts`)                                                                            |
 | Règles locales | [`AGENTS.md`](../../packages/core/AGENTS.md), [`src/tool/AGENTS.md`](../../packages/core/src/tool/AGENTS.md) |
 
 ## Structure
@@ -19,18 +19,18 @@ instantanés Git, terminal, base SQLite et politique de configuration.
 
 Les dossiers à connaître en premier :
 
-| Dossier | Rôle |
-| --- | --- |
-| `session/` | Boucle d'agent, exécution d'outils, compaction, flux de messages. |
-| `tool/` | Service d'outils, `plugin/` des outils intégrés, politique par modèle. |
-| `plugin/` | Greffons serveur, `provider/mai.ts` (fournisseur unique), `skill/mai/` (doc API embarquée). |
-| `config/` | Découverte, normalisation, `plugin/policy.ts` (`provider.use : deny *`, `allow mai`). |
-| `database/` | SQLite + Drizzle, migrations dans `database/drizzle/`. |
-| `permission/` | Demande et décision de permission, y compris `Permission.invocation`. |
-| `mcp/` | Serveurs MCP, découverte d'outils, OAuth. |
-| `pty/`, `persistent-pty/` | Terminal et terminal persistant. |
-| `machine/` | Lien chiffré entre machines (x25519). |
-| `vcs/`, `worktree/`, `space/`, `project/` | Git, arbres de travail, espaces, projets. |
+| Dossier                                   | Rôle                                                                                        |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `session/`                                | Boucle d'agent, exécution d'outils, compaction, flux de messages.                           |
+| `tool/`                                   | Service d'outils, `plugin/` des outils intégrés, politique par modèle.                      |
+| `plugin/`                                 | Greffons serveur, `provider/mai.ts` (fournisseur unique), `skill/mai/` (doc API embarquée). |
+| `config/`                                 | Découverte, normalisation, `plugin/policy.ts` (`provider.use : deny *`, `allow mai`).       |
+| `database/`                               | SQLite + Drizzle, migrations dans `database/drizzle/`.                                      |
+| `permission/`                             | Demande et décision de permission, y compris `Permission.invocation`.                       |
+| `mcp/`                                    | Serveurs MCP, découverte d'outils, OAuth.                                                   |
+| `pty/`, `persistent-pty/`                 | Terminal et terminal persistant.                                                            |
+| `machine/`                                | Lien chiffré entre machines (x25519).                                                       |
+| `vcs/`, `worktree/`, `space/`, `project/` | Git, arbres de travail, espaces, projets.                                                   |
 
 Les autres dossiers (`account`, `artifact`, `automation`, `blob-store`,
 `codemode`, `credential`, `effect`, `env-secret`, `environment`, `event`,

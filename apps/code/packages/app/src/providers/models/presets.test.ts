@@ -35,7 +35,8 @@ describe("presets", () => {
       promotion,
     })
 
-    expect(offerOf(model("mai", 0))).toEqual({ free: true, off: 1 })
+    // Aucun modèle mAI n’est marqué comme « Gratuit » sans promotion explicite.
+    expect(offerOf(model("mai", 0))).toBeUndefined()
     expect(offerOf(model("openai", 6, { factor: 0.5, until: "2027-03-01" }))).toEqual({
       free: false,
       off: 0.5,
@@ -53,13 +54,18 @@ describe("presets", () => {
 
   test("a search can ask for what's on offer, alone or with a model's name", () => {
     expect(offerQuery("free")).toEqual({ offers: "free", text: "" })
+    expect(offerQuery("gratuit")).toEqual({ offers: "free", text: "" })
+    expect(offerQuery("gpt offres")).toEqual({ offers: "any", text: "gpt" })
     expect(offerQuery("gpt deals")).toEqual({ offers: "any", text: "gpt" })
     expect(offerQuery("glm")).toEqual({ offers: undefined, text: "glm" })
   })
 
   test("a search can ask for a speed by name, alone or with a model's name", () => {
     expect(speedQuery("fast")).toEqual({ speeds: ["fast", "priority"], text: "" })
+    expect(speedQuery("rapide")).toEqual({ speeds: ["fast", "priority"], text: "" })
+    expect(speedQuery("priorité")).toEqual({ speeds: ["priority", "fast"], text: "" })
     expect(speedQuery("Sol  Ultra Fast")).toEqual({ speeds: ["ultrafast"], text: "sol" })
+    expect(speedQuery("Sol  Ultra Rapide")).toEqual({ speeds: ["ultrafast"], text: "sol" })
     expect(speedQuery("gpt flex")).toEqual({ speeds: ["flex"], text: "gpt" })
     expect(speedQuery("flash")).toEqual({ speeds: undefined, text: "flash" })
     // A word still being typed counts from three letters.

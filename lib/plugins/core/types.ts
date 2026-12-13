@@ -4,8 +4,7 @@ import type { ChatMessage } from "@/lib/types";
 // Icône d'un plugin : soit une icône de la dépendance lucide-react, soit une
 // image locale (chemin dans /public) ou distante (URL https).
 export type PluginIconRef =
-  | { type: "lucide"; name: string }
-  | { type: "image"; src: string };
+  { type: "lucide"; name: string } | { type: "image"; src: string };
 
 export type PluginCategory = {
   id: string;
@@ -47,6 +46,13 @@ export type PluginPermissions = {
   requiresApproval: boolean;
 };
 
+/** Résumé d'un outil exposé au catalogue mAI Code (la vue ne garde que l'essentiel). */
+export type PluginToolSummary = {
+  description: string;
+  id: string;
+  label: string;
+};
+
 export type PluginManifest = {
   id: string;
   name: string;
@@ -56,6 +62,7 @@ export type PluginManifest = {
   category: string;
   tags: string[];
   icon: PluginIconRef;
+  minTier?: string;
   permissions: PluginPermissions;
   tools: PluginToolManifest[];
 };

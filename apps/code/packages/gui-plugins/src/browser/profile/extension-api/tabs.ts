@@ -124,7 +124,10 @@ export function privateFile(url: string) {
 }
 
 /** Whether an extension may read a tab's URL and title. */
-export function reveals(manifest: { readonly permissions: readonly string[]; readonly hosts: readonly string[] }, url: string) {
+export function reveals(
+  manifest: { readonly permissions: readonly string[]; readonly hosts: readonly string[] },
+  url: string,
+) {
   return !privateFile(url) && (manifest.permissions.includes("tabs") || matchesHost(manifest.hosts, url))
 }
 
@@ -270,9 +273,11 @@ export function createExtensionTabs(input: {
     }
 
     const bounds = () =>
-      input.extensions().forEach((extension) =>
-        input.emit("windows.onBoundsChanged", [windowInfo(extension, win, false)], extension.id),
-      )
+      input
+        .extensions()
+        .forEach((extension) =>
+          input.emit("windows.onBoundsChanged", [windowInfo(extension, win, false)], extension.id),
+        )
 
     if (win.isFocused()) {
       focus.current = id
@@ -299,13 +304,14 @@ export function createExtensionTabs(input: {
       win.off("moved", bounds)
       win.off("closed", closed)
     })
-    input.extensions().forEach((extension) =>
-      input.emit("windows.onCreated", [windowInfo(extension, win, false)], extension.id),
-    )
+    input
+      .extensions()
+      .forEach((extension) => input.emit("windows.onCreated", [windowInfo(extension, win, false)], extension.id))
   }
 
   const create = async (context: ExtensionContext, options: typeof TabCreate.Type) => {
-    const windowId = options.windowId == null || options.windowId === WINDOW_ID_CURRENT ? currentWindow(context) : options.windowId
+    const windowId =
+      options.windowId == null || options.windowId === WINDOW_ID_CURRENT ? currentWindow(context) : options.windowId
     // Only the caller's window: a pane of another window may belong to another project and session.
     const anchor = windowId === undefined ? undefined : (activeOf(windowId) ?? inWindow(windowId)[0])
 
@@ -347,7 +353,9 @@ export function createExtensionTabs(input: {
 
         return tab ? infoFor(context.extension, tab) : undefined
       }),
-      "tabs.create": method(Schema.Tuple([optional(TabCreate)]), (context, [options]) => create(context, options ?? {})),
+      "tabs.create": method(Schema.Tuple([optional(TabCreate)]), (context, [options]) =>
+        create(context, options ?? {}),
+      ),
       "tabs.update": method(
         Schema.Union([Schema.Tuple([Schema.Number, TabChange]), Schema.Tuple([TabChange])]),
         async (context, args) => {
@@ -360,16 +368,22 @@ export function createExtensionTabs(input: {
           if (change.muted != null) tab.contents.setAudioMuted(change.muted)
 
           if (change.url != null)
-            await tab.navigate(new URL(change.url, `chrome-extension://${context.extension.id}/`).href, context.extension.id)
+            await tab.navigate(
+              new URL(change.url, `chrome-extension://${context.extension.id}/`).href,
+              context.extension.id,
+            )
 
           if (change.active || change.highlighted) tab.focus()
 
           return infoFor(context.extension, tab)
         },
       ),
-      "tabs.remove": method(Schema.Tuple([Schema.Union([Schema.Number, Schema.Array(Schema.Number)])]), (_context, [ids]) => {
-        ;[ids].flat().forEach((id) => tabFor(id).close())
-      }),
+      "tabs.remove": method(
+        Schema.Tuple([Schema.Union([Schema.Number, Schema.Array(Schema.Number)])]),
+        (_context, [ids]) => {
+          ;[ids].flat().forEach((id) => tabFor(id).close())
+        },
+      ),
       "tabs.highlight": method(
         Schema.Tuple([Schema.Struct({ tabs: Schema.Union([Schema.Number, Schema.Array(Schema.Number)]) })]),
         (context, [info]) => {
@@ -380,7 +394,11 @@ export function createExtensionTabs(input: {
         },
       ),
       "windows.get": method(Schema.Tuple([Schema.Number, optional(WindowQuery)]), (context, [id, query]) =>
-        windowInfo(context.extension, windowFor(id === WINDOW_ID_CURRENT ? (currentWindow(context) ?? id) : id), !!query?.populate),
+        windowInfo(
+          context.extension,
+          windowFor(id === WINDOW_ID_CURRENT ? (currentWindow(context) ?? id) : id),
+          !!query?.populate,
+        ),
       ),
       "windows.getCurrent": method(Schema.Tuple([optional(WindowQuery)]), (context, [query]) => {
         const id = currentWindow(context)
@@ -401,7 +419,14 @@ export function createExtensionTabs(input: {
       ),
       // A new window becomes a tab of the current pane: the app has no windows of its own for extensions.
       "windows.create": method(
-        Schema.Tuple([optional(Schema.Struct({ url: optional(Schema.Union([Schema.String, Schema.Array(Schema.String)])), focused: optional(Schema.Boolean) }))]),
+        Schema.Tuple([
+          optional(
+            Schema.Struct({
+              url: optional(Schema.Union([Schema.String, Schema.Array(Schema.String)])),
+              focused: optional(Schema.Boolean),
+            }),
+          ),
+        ]),
         async (context, [options]) => {
           const urls = options?.url == null ? [undefined] : [options.url].flat()
           await Promise.all(urls.map((url) => create(context, { url, active: true })))
@@ -414,7 +439,8 @@ export function createExtensionTabs(input: {
         const win = windowFor(id === WINDOW_ID_CURRENT ? (currentWindow(context) ?? id) : id)
 
         // App windows belong to the user: an extension may bring one forward, never minimize, resize or move it.
-        if (change.state && change.state !== "normal") throw new Error("Extensions cannot change the size of app windows.")
+        if (change.state && change.state !== "normal")
+          throw new Error("Extensions cannot change the size of app windows.")
 
         if (change.focused || change.state === "normal") win.focus()
 
@@ -454,7 +480,9 @@ export function createExtensionTabs(input: {
       emitTab("tabs.onCreated", tab, (info) => [info])
 
       const updated = (change: () => Record<string, Wire>, needsAccess = false) =>
-        emitTab("tabs.onUpdated", tab, (info, revealed) => !needsAccess || revealed ? [id, change(), info] : undefined)
+        emitTab("tabs.onUpdated", tab, (info, revealed) =>
+          !needsAccess || revealed ? [id, change(), info] : undefined,
+        )
 
       const loading = () => updated(() => ({ status: "loading" }))
       const complete = () => updated(() => ({ status: "complete" }))

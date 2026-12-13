@@ -30,7 +30,7 @@ export const resolve = Effect.fn("cli.server-connection.resolve")(function* (arg
   const server = args.server ?? Option.getOrUndefined(serverFlag)
   const standalone = args.standalone ?? Option.getOrElse(standaloneFlag, () => false)
   if (server !== undefined && standalone)
-    return yield* Effect.fail(new Error("--server and --standalone cannot be combined"))
+    return yield* Effect.fail(new Error("--server et --standalone ne peuvent pas être combinés"))
   if (server !== undefined) {
     const password = yield* Env.password
     const endpoint = {
@@ -44,7 +44,7 @@ export const resolve = Effect.fn("cli.server-connection.resolve")(function* (arg
     })
     if (health.version !== MAI_CODE_VERSION)
       process.stderr.write(
-        `Warning: Server at ${endpoint.url} has version ${health.version}; this client is ${MAI_CODE_VERSION}. Continuing anyway.\n`,
+        `Avertissement : le serveur à ${endpoint.url} a la version ${health.version} ; ce client est en ${MAI_CODE_VERSION}. Poursuite tout de même.\n`,
       )
     return { endpoint } satisfies Resolved
   }
@@ -94,7 +94,7 @@ const resolveManaged = Effect.fnUntraced(function* (options: EnsureOptions, mism
   if (compatible !== undefined) return compatible
   const existing = yield* Service.discover({ ...options, version: undefined })
   if (existing !== undefined)
-    return yield* Effect.fail(new Error("Background server version does not match this client"))
+    return yield* Effect.fail(new Error("La version du serveur d’arrière-plan ne correspond pas à ce client"))
   return yield* Service.ensure(options)
 })
 
@@ -102,15 +102,17 @@ function connectError(endpoint: Endpoint, cause: unknown) {
   if (isUnauthorizedError(cause)) {
     return new Error(
       endpoint.auth === undefined
-        ? `Server at ${endpoint.url} requires a password; set MAI_CODE_PASSWORD`
-        : `Server at ${endpoint.url} rejected the password`,
+        ? `Le serveur à ${endpoint.url} requiert un mot de passe ; définissez MAI_CODE_PASSWORD`
+        : `Le serveur à ${endpoint.url} a refusé le mot de passe`,
       { cause },
     )
   }
   if (cause instanceof ClientError && cause.reason === "Transport")
-    return new Error(`Could not reach server at ${endpoint.url}: ${errorMessage(cause.cause ?? cause)}`, { cause })
+    return new Error(`Impossible de joindre le serveur à ${endpoint.url} : ${errorMessage(cause.cause ?? cause)}`, {
+      cause,
+    })
   return new Error(
-    `Server at ${endpoint.url} did not provide a compatible V2 health response: ${errorMessage(cause)}`,
+    `Le serveur à ${endpoint.url} n’a pas renvoyé une réponse de santé V2 compatible : ${errorMessage(cause)}`,
     { cause },
   )
 }

@@ -218,8 +218,7 @@ function RootSettings() {
 
   const visibleServerTabs = createMemo(() =>
     serverTabs.filter(
-      (item) =>
-        (item.value !== "roles" || settings.general.modelRoles()) && (item.value !== "secrets" || envSecrets()),
+      (item) => (item.value !== "roles" || settings.general.modelRoles()) && (item.value !== "secrets" || envSecrets()),
     ),
   )
 

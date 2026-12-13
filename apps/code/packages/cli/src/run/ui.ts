@@ -21,7 +21,8 @@ export function empty() {
 
 export function error(message: string) {
   if (message.startsWith("Error: ")) message = message.slice("Error: ".length)
-  println(Style.TEXT_DANGER_BOLD + "Error: " + Style.TEXT_NORMAL + message)
+  if (message.startsWith("Erreur : ")) message = message.slice("Erreur : ".length)
+  println(Style.TEXT_DANGER_BOLD + "Erreur : " + Style.TEXT_NORMAL + message)
 }
 
 export * as UI from "./ui"

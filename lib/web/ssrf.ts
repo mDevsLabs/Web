@@ -243,8 +243,7 @@ export function isPrivateOrBlockedHost(hostname: string): boolean {
 }
 
 export type SafeUrlResult =
-  | { error: string; url?: undefined }
-  | { error?: undefined; url: URL };
+  { error: string; url?: undefined } | { error?: undefined; url: URL };
 
 /**
  * Normalise une URL utilisateur et refuse les schémas/hôtes dangereux.

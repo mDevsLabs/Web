@@ -18,12 +18,8 @@ export const SpaceTable = sqliteTable(
   (table) => [
     primaryKey({ columns: [table.space, table.key] }),
     index("space_revision_idx").on(table.space, table.revision),
-    index("space_live_idx")
-      .on(table.space, table.revision)
-      .where(sql`${table.value} is not null`),
+    index("space_live_idx").on(table.space, table.revision).where(sql`${table.value} is not null`),
     // `value` makes counting and purging a space's tombstones read the index alone.
-    index("space_tombstone_idx")
-      .on(table.space, table.revision, table.value)
-      .where(sql`${table.value} is null`),
+    index("space_tombstone_idx").on(table.space, table.revision, table.value).where(sql`${table.value} is null`),
   ],
 )

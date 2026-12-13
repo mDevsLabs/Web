@@ -6,7 +6,7 @@ planifiées — plus quatre applications portées sous son propre domaine
 (`/vibe`, `/site`, `/blackline`) et une application de révision
 (`/quizzly`).
 
-Version : **0.9.7**.
+Version synchronisée dynamiquement depuis [`package.json`](package.json) et [`apps/code/package.json`](apps/code/package.json) via [`scripts/admin-versions.ts`](scripts/admin-versions.ts).
 
 ## Architecture & Runtimes
 
@@ -19,7 +19,7 @@ Version : **0.9.7**.
 | API mAI (historique) | Backend Hono (Val Town) | En cours de décommissionnement complet (extinction 2026/2027) |
 | Vibe · Site · Blackline | Sources autonomes portées dans l'hôte | `apps/vibe/`, `apps/site/`, `apps/blackline/` |
 | Quizzly | Application de révision | `app/(quizzly)/`, `lib/quizzly/` — dans le build Next |
-| mAI Coder | Agent de développement Electron | `apps/coder/` (pnpm, install propre) |
+| mAI Code & CLI | Atelier de développement, CLI (`mai`), TUI et app Desktop | `apps/code/` (Bun workspaces, 29 paquets `@mdevs/mai-*`) |
 | Desktop · Mobile | Conteneurs ouvrant le site | `apps/desktop/` (Electron), `apps/mobile/` (Capacitor) |
 | Bibliothèques | `@mdevs/ui`, `@mdevs/icons` | `packages/`, consommés en dépendance `file:` |
 
@@ -59,7 +59,8 @@ intégrations et des serveurs MCP est inutilisable. `MAI_API_URL` (défaut
 | `pnpm test:unit` / `pnpm test` | Vitest / Playwright |
 | `pnpm db:generate` / `db:migrate` / `db:studio` | Drizzle |
 | `pnpm build:blackline` | Compile le jeu et re-ancre sa feuille vers `public/blackline/` |
-| `pnpm dev:coder` / `build:coder` / `desktop:dev` | Délégations vers `apps/` |
+| `pnpm dev:code` / `build:code` / `build:cli` / `desktop:dev` | Délégations vers `apps/code/` et `apps/desktop/` |
+| Installateur CLI `curl` | `curl -fsSL https://mai-officiel.vercel.app/install.sh \| bash` (via `/install.sh`) |
 | `pnpm plugins:gen` / `plugins:check` | Catalogue des plugins |
 
 ## Où lire quoi
@@ -69,7 +70,7 @@ intégrations et des serveurs MCP est inutilisable. `MAI_API_URL` (défaut
 - [docs/1-web/](docs/1-web/README.md) — architecture, Agent, backend, base, sécurité
 - [docs/2-vibe/](docs/2-vibe/README.md) ·
   [docs/5-site/](docs/5-site/README.md) · [docs/6-blackline/](docs/6-blackline/README.md)
-- [docs/4-coder/](docs/4-coder/README.md) — mAI Coder
+- [docs/4-code/](docs/4-code/README.md) — mAI Code & mAI CLI (`curl` installer, Mode Dev, synchronisation upstream)
 - Intégration continue : [`.github/workflows/build.yml`](.github/workflows/build.yml)
 
 N'exécutez jamais `pnpm fix` à l'aveugle sur un arbre partagé : il réécrit tout

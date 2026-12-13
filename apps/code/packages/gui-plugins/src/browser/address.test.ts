@@ -8,13 +8,27 @@ import { normalizeURL, refusal } from "./policy"
 test("typed file paths never become a host or a search query, regardless of the desktop OS", () => {
   const policy = { fileRoots: ["/work/repo"], home: "/work" }
 
-  for (const input of ["C:\\Users\\fixture\\x", "C:/Users/fixture/x", "\\\\server\\share\\x", "/other/x", "~/other/x", "../other/x", "file:/other/x"])
+  for (const input of [
+    "C:\\Users\\fixture\\x",
+    "C:/Users/fixture/x",
+    "\\\\server\\share\\x",
+    "/other/x",
+    "~/other/x",
+    "../other/x",
+    "file:/other/x",
+  ])
     expect(refusal(resolveAddress(input), policy)).toBe("browser.address.workspace")
 
   for (const input of ["./index.html", "~/repo/index.html", "/work/repo/index.html", "file:/work/repo/index.html"])
     expect(normalizeURL(resolveAddress(input), policy)).toBe("file:///work/repo/index.html")
 
-  for (const [input, destination] of [["localhost:3000", "http://localhost:3000"], ["example.com/path", "https://example.com/path"], ["c.com", "https://c.com"], ["//example.com", "https://example.com"], ["find cats/dogs", "https://www.google.com/search?q=find%20cats%2Fdogs"]])
+  for (const [input, destination] of [
+    ["localhost:3000", "http://localhost:3000"],
+    ["example.com/path", "https://example.com/path"],
+    ["c.com", "https://c.com"],
+    ["//example.com", "https://example.com"],
+    ["find cats/dogs", "https://www.google.com/search?q=find%20cats%2Fdogs"],
+  ])
     expect(normalizeURL(resolveAddress(input), policy)).toBe(destination)
 })
 
@@ -150,13 +164,15 @@ test("an address completes the typed text and fills the field as Chrome's addres
 
   expect(completions.map(([text, url]) => completion(text, url))).toEqual(completions.map(([, , rest]) => rest))
   // A row's address in the field: https stays, http and the slash after a bare host go.
-  expect(["https://github.com/", rune, "http://localhost:3000/", "http://example.com/a/?b#c", "file:///C:/repo/index.html"].map(filled)).toEqual([
-    "https://github.com",
-    rune,
-    "localhost:3000",
-    "example.com/a/?b#c",
-    "file:///C:/repo/index.html",
-  ])
+  expect(
+    [
+      "https://github.com/",
+      rune,
+      "http://localhost:3000/",
+      "http://example.com/a/?b#c",
+      "file:///C:/repo/index.html",
+    ].map(filled),
+  ).toEqual(["https://github.com", rune, "localhost:3000", "example.com/a/?b#c", "file:///C:/repo/index.html"])
 })
 
 test("a local preview may be revealed by tab ID but never launched by URL", () => {
@@ -173,7 +189,10 @@ test("only a main-reported HTTP(S) failure can be handed off without a matching 
   const web = "https://localhost:4000/"
   const file = "file:///work/report.html"
   const preview = "oc-preview://grant/work/report.html"
-  expect(pageHandoff("chrome-error://chromewebdata/", "about:blank", web, true, true)).toEqual({ kind: "web", url: web })
+  expect(pageHandoff("chrome-error://chromewebdata/", "about:blank", web, true, true)).toEqual({
+    kind: "web",
+    url: web,
+  })
   expect(pageHandoff(web, web, "https://other.invalid/", false, true)).toBeUndefined()
   expect(pageHandoff(preview, file, file, true, true)).toBeUndefined()
   expect(pageHandoff(preview, file, file, false, true)).toEqual({ kind: "preview", url: file })

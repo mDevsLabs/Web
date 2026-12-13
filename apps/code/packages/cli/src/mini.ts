@@ -183,7 +183,7 @@ export async function resolveMiniTarget<A>(input: {
 }
 
 export function validateMiniTerminal() {
-  if (!process.stdout.isTTY) fail("mai mini requires a TTY stdout")
+  if (!process.stdout.isTTY) fail("mai mini requiert un terminal TTY sur stdout")
 }
 
 /** @internal Exported for testing. */
@@ -196,16 +196,16 @@ export function mergeInput(piped: string | undefined, prompt: string | undefined
 function validate(input: MiniCommandInput) {
   validateMiniTerminal()
   if (input.replayLimit !== undefined && (!Number.isInteger(input.replayLimit) || input.replayLimit <= 0)) {
-    fail("--replay-limit must be a positive integer")
+    fail("--replay-limit doit être un entier positif")
   }
-  if (input.fork && !input.continue && !input.session) fail("--fork requires --continue or --session")
+  if (input.fork && !input.continue && !input.session) fail("--fork requiert --continue ou --session")
 }
 
 function parseModel(value?: string) {
   try {
     return parseSessionTargetModel(value)
   } catch {
-    throw new MiniInputError("--model must use the format provider/model[#variant]")
+    throw new MiniInputError("--model doit respecter le format fournisseur/modèle[#variante]")
   }
 }
 
@@ -214,6 +214,6 @@ function prepareTarget(requestedAgent?: string): SessionTargetPreparation {
 }
 
 function fail(message: string): never {
-  process.stderr.write(`\x1b[91m\x1b[1mError: \x1b[0m${message}\n`)
+  process.stderr.write(`\x1b[91m\x1b[1mErreur : \x1b[0m${message}\n`)
   process.exit(1)
 }

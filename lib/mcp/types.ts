@@ -1,16 +1,10 @@
 export type McpTransport = "sse" | "http" | "stdio" | "websocket";
 
 export type McpAuthType =
-  | "none"
-  | "bearer"
-  | "basic"
-  | "oauth2"
-  | "custom_headers";
+  "none" | "bearer" | "basic" | "oauth2" | "custom_headers";
 
 export type McpApprovalPolicy =
-  | "always_allow"
-  | "ask_permission"
-  | "write_only";
+  "always_allow" | "ask_permission" | "write_only";
 
 export type McpActionType = "read" | "write" | "delete" | "execute" | "other";
 

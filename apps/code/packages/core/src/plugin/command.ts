@@ -28,8 +28,8 @@ export const Plugin = define({
     loaded.prompts = yield* mcp.prompts()
     yield* ctx.command.transform((editor) => {
       for (const [name, description, template] of [
-        ["init", "guided AGENTS.md setup", PROMPT_INITIALIZE],
-        ["review", "review changes [commit|branch|pr], defaults to uncommitted", PROMPT_REVIEW],
+        ["init", "Configuration guidée d’AGENTS.md", PROMPT_INITIALIZE],
+        ["review", "Passer en revue les changements [commit|branch|pr] (par défaut : non validés)", PROMPT_REVIEW],
       ] as const) {
         editor.add({
           name,
@@ -58,7 +58,7 @@ export const Plugin = define({
               if (missing.length > 0)
                 return yield* Effect.fail(
                   new Error(
-                    `/${name} needs ${missing.map((argument) => argument.name).join(", ")}. Usage: /${name} ${declared
+                    `/${name} requiert ${missing.map((argument) => argument.name).join(", ")}. Syntaxe : /${name} ${declared
                       .map((argument) => (argument.required ? `<${argument.name}>` : `[${argument.name}]`))
                       .join(" ")}`,
                   ),
@@ -77,10 +77,11 @@ export const Plugin = define({
                 })
                 .pipe(
                   Effect.mapError(
-                    (error) => new Error(`MCP prompt ${prompt.server}:${prompt.name} failed: ${error.message}`),
+                    (error) => new Error(`Échec de l’invite MCP ${prompt.server}:${prompt.name} : ${error.message}`),
                   ),
                 )
-              if (!result) return yield* Effect.fail(new Error(`MCP prompt not found: ${prompt.server}:${prompt.name}`))
+              if (!result)
+                return yield* Effect.fail(new Error(`Invite MCP introuvable : ${prompt.server}:${prompt.name}`))
               yield* ctx.session.prompt({
                 ...input.prompt,
                 sessionID: input.sessionID,

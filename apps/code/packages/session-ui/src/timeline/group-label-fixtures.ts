@@ -10,9 +10,7 @@ type Outcome = {
 }
 
 export type GroupFixturePart =
-  | SessionMessageAssistantTool
-  | (SessionMessageAssistantReasoning & { id: string })
-  | Outcome
+  SessionMessageAssistantTool | (SessionMessageAssistantReasoning & { id: string }) | Outcome
 
 const thought = (id: string): GroupFixturePart => ({ type: "reasoning", id, text: "hmm", time: { created: 1 } })
 

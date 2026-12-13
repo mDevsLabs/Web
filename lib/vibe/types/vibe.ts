@@ -1,9 +1,5 @@
 export type VerificationTier =
-  | "creator"
-  | "business"
-  | "verified_human"
-  | "official"
-  | null;
+  "creator" | "business" | "verified_human" | "official" | null;
 
 /**
  * Graine de pré-hydratation RSC injectée par les pages serveur (`getVibeHydration`).

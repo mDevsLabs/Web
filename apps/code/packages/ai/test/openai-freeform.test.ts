@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { StreamEvent, ToolDefinition } from "../src/effect.js"
+import { ToolDefinition } from "../src/effect.js"
 import { OpenAIFreeform } from "../src/protocols/openai-freeform.js"
 import { ToolStream } from "../src/protocols/utils/tool-stream.js"
 

@@ -21,10 +21,7 @@ const SecretFormMetadata = Schema.Struct({
 
 const decodeMetadata = Schema.decodeUnknownOption(SecretFormMetadata)
 
-export function SessionSecretDock(props: {
-  request: FormInfo & { location?: LocationRef }
-  onSubmit: () => void
-}) {
+export function SessionSecretDock(props: { request: FormInfo & { location?: LocationRef }; onSubmit: () => void }) {
   const language = useLanguage()
   const sdk = useServerSDK()
   const data = useData()

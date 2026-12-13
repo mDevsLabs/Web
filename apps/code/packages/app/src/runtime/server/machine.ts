@@ -122,7 +122,11 @@ export function transitionServerControllers<T>(
     ])
   }
 
-  if (event.type === "disposed") return apply(state, [...state.keys()].map((key) => ({ key, event: unlisted })))
+  if (event.type === "disposed")
+    return apply(
+      state,
+      [...state.keys()].map((key) => ({ key, event: unlisted })),
+    )
 
   return apply(state, [{ key: event.key, event }])
 }

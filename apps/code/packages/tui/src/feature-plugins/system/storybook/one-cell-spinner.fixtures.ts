@@ -74,9 +74,13 @@ export const ONE_CELL_SPINNERS: SpinnerFixture[] = [
     120,
     [3],
   ),
-  sequence("Hollow bloom", "The outline grows before its center fills.", "\u25ab\u25a1\u25a3\u25a0\u25a3\u25a1", 160, [
-    3,
-  ]),
+  sequence(
+    "Hollow bloom",
+    "The outline grows before its center fills.",
+    "\u25ab\u25a1\u25a3\u25a0\u25a3\u25a1",
+    160,
+    [3],
+  ),
   sequence(
     "Corner orbit",
     "A small square traces four corners without leaving its cell.",

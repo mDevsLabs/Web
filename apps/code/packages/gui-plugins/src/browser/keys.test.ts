@@ -8,10 +8,28 @@ test("only hardware input can run shell shortcuts, even while a CDP command is p
 })
 
 test("agent key dispatch leaves the system clipboard and native menus to the user", () => {
-  for (const [key, flags] of [["V", 2], ["v", 4], ["c", 10], ["C", 4], ["X", 2], ["x", 4], ["Insert", 8], ["Insert", 2], ["Delete", 8], ["F10", 8], ["ContextMenu", 0]] as const)
+  for (const [key, flags] of [
+    ["V", 2],
+    ["v", 4],
+    ["c", 10],
+    ["C", 4],
+    ["X", 2],
+    ["x", 4],
+    ["Insert", 8],
+    ["Insert", 2],
+    ["Delete", 8],
+    ["F10", 8],
+    ["ContextMenu", 0],
+  ] as const)
     expect(agentKeyRefusal(key, flags)).toContain("fill")
 
-  for (const [key, flags] of [["A", 2], ["A", 4], ["v", 0], ["Delete", 0], ["Enter", 0]] as const)
+  for (const [key, flags] of [
+    ["A", 2],
+    ["A", 4],
+    ["v", 0],
+    ["Delete", 0],
+    ["Enter", 0],
+  ] as const)
     expect(agentKeyRefusal(key, flags)).toBeUndefined()
 })
 
@@ -51,10 +69,14 @@ test.each([
 test("forwards browser and shell shortcuts while leaving page editing, reload and in-page chords to the page", () => {
   const cases: [modifiers: string, key: string, mac: boolean, forwarded: string | undefined, code?: string][] = [
     // Browser tab, window and shell chords forwarded from the page.
-    ["mod", "g", true, "g"], ["mod+shift", "G", true, "g"],
-    ["mod", "g", false, "g"], ["mod+shift", "G", false, "g"],
-    ["", "F3", false, "F3"], ["shift", "F3", false, "F3"],
-    ["", "F3", true, undefined], ["ctrl", "g", true, undefined],
+    ["mod", "g", true, "g"],
+    ["mod+shift", "G", true, "g"],
+    ["mod", "g", false, "g"],
+    ["mod+shift", "G", false, "g"],
+    ["", "F3", false, "F3"],
+    ["shift", "F3", false, "F3"],
+    ["", "F3", true, undefined],
+    ["ctrl", "g", true, undefined],
     ["mod", "t", true, "t"],
     ["mod", "t", false, "t"],
     // Dvorak: T is on the physical K key and Y on the physical T key; the character decides.
@@ -75,7 +97,9 @@ test("forwards browser and shell shortcuts while leaving page editing, reload an
     ["mod", "\\", false, "\\"],
     ["mod+shift", "T", true, "t"],
     ["mod+shift", "R", true, "r"],
-    ["mod+shift", "R", false, "r"], ["mod", "F5", false, "F5"], ["mod+alt", "r", true, "r"],
+    ["mod+shift", "R", false, "r"],
+    ["mod", "F5", false, "F5"],
+    ["mod+alt", "r", true, "r"],
     ["mod+shift", "P", true, "p"],
     ["mod+shift", "M", true, "m"],
     ["mod+shift", "M", false, "m"],
@@ -161,23 +185,24 @@ test("leaves the device toolbar chord to the page in builds without the toolbar"
 })
 
 test("reloads the focused page on F5 and the platform's reload chord, leaving other R chords to the window", () => {
-  const cases: [modifiers: string, key: string, mac: boolean, reloads: ReturnType<typeof pageReload>, code?: string][] = [
-    ["", "F5", true, true],
-    ["", "F5", false, true],
-    ["mod", "r", true, true],
-    ["mod", "r", false, true],
-    // Dvorak: R is on the physical O key; the character decides.
-    ["mod", "r", true, true, "KeyO"],
-    ["mod", "\u043a", true, true, "KeyR"],
-    ["mod+shift", "R", true, false],
-    ["mod+shift", "R", false, false],
-    ["mod", "F5", false, false],
-    ["mod+alt", "r", true, false],
-    ["ctrl", "r", true, false],
-    ["mod", "F5", true, false],
-    ["ctrl", "F5", true, false],
-    ["", "r", true, false],
-  ]
+  const cases: [modifiers: string, key: string, mac: boolean, reloads: ReturnType<typeof pageReload>, code?: string][] =
+    [
+      ["", "F5", true, true],
+      ["", "F5", false, true],
+      ["mod", "r", true, true],
+      ["mod", "r", false, true],
+      // Dvorak: R is on the physical O key; the character decides.
+      ["mod", "r", true, true, "KeyO"],
+      ["mod", "\u043a", true, true, "KeyR"],
+      ["mod+shift", "R", true, false],
+      ["mod+shift", "R", false, false],
+      ["mod", "F5", false, false],
+      ["mod+alt", "r", true, false],
+      ["ctrl", "r", true, false],
+      ["mod", "F5", true, false],
+      ["ctrl", "F5", true, false],
+      ["", "r", true, false],
+    ]
 
   const results = cases.map(([modifiers, key, mac, , code]) => [
     modifiers,

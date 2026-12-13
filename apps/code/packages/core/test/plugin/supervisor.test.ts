@@ -160,9 +160,9 @@ describe("PluginSupervisor", () => {
       expect(state.host).toBeDefined()
       expect(state.instance).toBeUndefined()
       // Builtins stay active: the duplicate is a plugin failure, not a generation defect.
-      expect(
-        state.inventory.some((plugin) => plugin.id?.startsWith("mai.") && plugin.state.status === "active"),
-      ).toBe(true)
+      expect(state.inventory.some((plugin) => plugin.id?.startsWith("mai.") && plugin.state.status === "active")).toBe(
+        true,
+      )
     }),
   )
 
@@ -418,9 +418,7 @@ describe("PluginSupervisor", () => {
 
       expect(source.activations).toBe(2)
 
-      yield* sdk
-        .register(greeter("greet-cross-location", "cross-location"))
-        .pipe(Effect.provide(locations.get(refA)))
+      yield* sdk.register(greeter("greet-cross-location", "cross-location")).pipe(Effect.provide(locations.get(refA)))
 
       yield* advance(() => source.activations === 4)
 

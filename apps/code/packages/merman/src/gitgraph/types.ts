@@ -28,9 +28,4 @@ export interface GitGraphDiagramRenderOptions {
 }
 
 export type GitGraphCellStyle =
-  | `branch${0 | 1 | 2 | 3 | 4 | 5 | 6 | 7}`
-  | "commit"
-  | "merge"
-  | "highlight"
-  | "reverse"
-  | "label"
+  `branch${0 | 1 | 2 | 3 | 4 | 5 | 6 | 7}` | "commit" | "merge" | "highlight" | "reverse" | "label"

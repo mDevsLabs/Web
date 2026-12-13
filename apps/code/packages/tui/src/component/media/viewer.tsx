@@ -28,39 +28,39 @@ const CARD_HEIGHT = 4
 const CARD_GAP = 2
 /** How long a message such as "Volume 80%" stays on the picture. */
 const OSD_MS = 1_200
-const PLAYABLE_HINT = "The viewer plays MP4, MOV and M4V files with H.264 video and AAC audio."
+const PLAYABLE_HINT = "La visionneuse lit les fichiers MP4, MOV et M4V avec vidéo H.264 et audio AAC."
 const KEYS = [
   {
-    title: "Playback",
+    title: "Lecture",
     keys: [
-      ["space", "Play or pause"],
-      ["⇧← ⇧→", "Seek 5 seconds"],
-      [", .", "Step one frame"],
-      ["0–9", "Jump to 0–90%"],
+      ["espace", "Lecture ou pause"],
+      ["⇧← ⇧→", "Reculer/avancer de 5 s"],
+      [", .", "Image par image"],
+      ["0–9", "Aller à 0–90 %"],
       ["↑ ↓", "Volume"],
-      ["m", "Mute"],
-      ["l", "Loop"],
+      ["m", "Muet"],
+      ["l", "Boucle"],
     ],
   },
   {
-    title: "Navigate",
+    title: "Navigation",
     keys: [
-      ["← →", "Previous or next"],
-      ["p", "Picture-in-picture"],
-      ["esc", "Close"],
+      ["← →", "Précédent ou suivant"],
+      ["p", "Image dans l’image"],
+      ["esc", "Fermer"],
     ],
   },
   {
-    title: "View",
+    title: "Affichage",
     keys: [
       ["+ -", "Zoom"],
-      ["f", "Fit, fill, actual size"],
-      ["r", "Reset zoom"],
-      ["⇧← ⇧→", "Pan a zoomed picture"],
-      ["drag", "Pan a zoomed picture"],
-      ["i", "Details"],
-      ["c", "Copy path"],
-      ["?", "Keys"],
+      ["f", "Ajuster, remplir, taille réelle"],
+      ["r", "Réinitialiser le zoom"],
+      ["⇧← ⇧→", "Déplacer l’image zoomée"],
+      ["drag", "Déplacer l’image zoomée"],
+      ["i", "Détails"],
+      ["c", "Copier le chemin"],
+      ["?", "Touches"],
     ],
   },
 ]
@@ -237,56 +237,61 @@ export function MediaViewer(props: { request: MediaViewerRequest }) {
 
   const toggleMute = () => {
     setMuted((value) => !value)
-    flash(muted() ? "Muted" : `Volume ${Math.round(volume() * 100)}%`)
+    flash(muted() ? "Muet" : `Volume ${Math.round(volume() * 100)}%`)
   }
   const toggleLoop = () => {
     setLoop((value) => !value)
-    flash(loop() ? "Loop on" : "Loop off")
+    flash(loop() ? "Boucle activée" : "Boucle désactivée")
   }
-  const command = (bind: string, title: string, run: () => void) => ({ bind, title, group: "Media", run })
+  const command = (bind: string, title: string, run: () => void) => ({ bind, title, group: "Média", run })
   Keymap.createLayer(() => ({
     mode: "modal",
     enabled: dialog.stack.length === 0,
     commands: [
-      command("escape,q,ctrl+c", "Close keys, details or viewer", () => {
+      command("escape,q,ctrl+c", "Fermer touches, détails ou visionneuse", () => {
         if (keys() || info()) return batch(() => (setKeys(false), setInfo(false)))
         media.closeViewer()
       }),
-      command("[,pageup", "Previous item", () => go(index() - 1)),
-      command("],pagedown", "Next item", () => go(index() + 1)),
-      command("left", "Previous item", () => go(index() - 1)),
-      command("right", "Next item", () => go(index() + 1)),
-      command("up", "Pan up or volume up", () => arrow(0, -1)),
-      command("down", "Pan down or volume down", () => arrow(0, 1)),
-      command("shift+left", "Pan left or seek back", () => arrow(-1, 0)),
-      command("shift+right", "Pan right or seek forward", () => arrow(1, 0)),
-      command("shift+up", "Pan up", () => arrow(0, -1)),
-      command("shift+down", "Pan down", () => arrow(0, 1)),
-      command("space", "Play or pause", () => video() && transport().toggle()),
-      command(".", "Next frame", () => step(1)),
+      command("[,pageup", "Élément précédent", () => go(index() - 1)),
+      command("],pagedown", "Élément suivant", () => go(index() + 1)),
+      command("left", "Élément précédent", () => go(index() - 1)),
+      command("right", "Élément suivant", () => go(index() + 1)),
+      command("up", "Déplacer vers le haut ou monter le volume", () => arrow(0, -1)),
+      command("down", "Déplacer vers le bas ou baisser le volume", () => arrow(0, 1)),
+      command("shift+left", "Déplacer à gauche ou reculer", () => arrow(-1, 0)),
+      command("shift+right", "Déplacer à droite ou avancer", () => arrow(1, 0)),
+      command("shift+up", "Déplacer vers le haut", () => arrow(0, -1)),
+      command("shift+down", "Déplacer vers le bas", () => arrow(0, 1)),
+      command("space", "Lecture ou pause", () => video() && transport().toggle()),
+      command(".", "Image suivante", () => step(1)),
       ...Array.from({ length: 10 }, (_, digit) =>
-        command(String(digit), `Go to ${digit * 10}%`, () => seek(((metadata()?.duration ?? 0) * digit) / 10)),
+        command(String(digit), `Aller à ${digit * 10} %`, () => seek(((metadata()?.duration ?? 0) * digit) / 10)),
       ),
-      command("m", "Mute", toggleMute),
-      command("l", "Loop", toggleLoop),
-      command("+,=", "Zoom in", () => zoom((value, view) => zoomAt(value, view, 1.5))),
-      command("-", "Zoom out", () => zoom((value, view) => zoomAt(value, view, 1 / 1.5))),
-      command("r", "Reset zoom", () => zoom((value) => initialView(value.source), "Fit")),
-      command("f", "Cycle fit, fill and actual size", () => {
+      command("m", "Muet", toggleMute),
+      command("l", "Boucle", toggleLoop),
+      command("+,=", "Zoom avant", () => zoom((value, view) => zoomAt(value, view, 1.5))),
+      command("-", "Zoom arrière", () => zoom((value, view) => zoomAt(value, view, 1 / 1.5))),
+      command("r", "Réinitialiser le zoom", () => zoom((value) => initialView(value.source), "Ajuster")),
+      command("f", "Alterner ajuster, remplir et taille réelle", () => {
         const value = geometry()
         if (!value) return
         const fill = fillZoom(value)
         const actual = actualZoom(value, media.cellPixels())
         const target = [fill, actual].sort((a, b) => a - b).find((target) => target > layout()!.view.zoom + 1e-3) ?? 1
-        zoom((_, view) => ({ ...view, zoom: target }), target === 1 ? "Fit" : target === fill ? "Fill" : "Actual size")
+        zoom(
+          (_, view) => ({ ...view, zoom: target }),
+          target === 1 ? "Ajuster" : target === fill ? "Remplir" : "Taille réelle",
+        )
       }),
-      command("i", "Media details", () => setInfo((value) => !value)),
-      command("c", "Copy path", () => (mediaPath(current()) ? fileActions.copy() : flash("No file to copy"))),
-      command("?,shift+?,shift+/", "Keys", () => {
+      command("i", "Détails du média", () => setInfo((value) => !value)),
+      command("c", "Copier le chemin", () =>
+        mediaPath(current()) ? fileActions.copy() : flash("Aucun fichier à copier"),
+      ),
+      command("?,shift+?,shift+/", "Touches", () => {
         setKeyScroll(0)
         setKeys((value) => !value)
       }),
-      command("p", "Picture-in-picture", pip),
+      command("p", "Image dans l’image", pip),
     ],
   }))
 
@@ -328,39 +333,39 @@ export function MediaViewer(props: { request: MediaViewerRequest }) {
     const area = layout()
     const bytes = item.path ? Bun.file(item.path).size : 0
     const rows = [
-      ["Name", Locale.truncateMiddle(mediaName(item), 40)],
+      ["Nom", Locale.truncateMiddle(mediaName(item), 40)],
       ["Type", item.mime || item.kind],
-      ["Resolution", facts() ? `${facts()!.width}×${facts()!.height}` : "…"],
-      item.kind === "video" && ["Duration", metadata() ? formatDuration(metadata()!.duration) : "…"],
-      item.kind === "video" && ["Frame rate", metadata()?.fps ? `${+metadata()!.fps.toFixed(2)} fps` : "…"],
+      ["Résolution", facts() ? `${facts()!.width}×${facts()!.height}` : "…"],
+      item.kind === "video" && ["Durée", metadata() ? formatDuration(metadata()!.duration) : "…"],
+      item.kind === "video" && ["Images/s", metadata()?.fps ? `${+metadata()!.fps.toFixed(2)} ips` : "…"],
       item.kind === "video" && [
-        "Sound",
+        "Son",
         !metadata()?.hasAudio
-          ? "none"
+          ? "aucun"
           : remote
-            ? "off in a remote session"
+            ? "désactivé en session distante"
             : muted()
-              ? "muted"
+              ? "muet"
               : `${Math.round(volume() * 100)}%`,
       ],
       item.kind === "video" && [
-        "Quality",
-        transport().tier() ? `reduced to keep up (tier ${transport().tier()})` : "full size",
+        "Qualité",
+        transport().tier() ? `réduite pour suivre (palier ${transport().tier()})` : "taille réelle",
       ],
-      bytes > 0 && ["Size", bytes >= 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.ceil(bytes / 1e3)} KB`],
+      bytes > 0 && ["Taille", bytes >= 1e6 ? `${(bytes / 1e6).toFixed(1)} Mo` : `${Math.ceil(bytes / 1e3)} Ko`],
       [
-        "Protocol",
+        "Protocole",
         media.protocol() === "kitty"
-          ? `kitty · ${fileState() === "ready" ? "file" : fileState() === "probing" ? "probing" : "raw"}`
+          ? `kitty · ${fileState() === "ready" ? "fichier" : fileState() === "probing" ? "détection" : "brut"}`
           : media.protocol(),
       ],
       [
         "Zoom",
         area && zoomed()
-          ? `${percent()} · ${area.crop.width}×${area.crop.height} at ${area.crop.left},${area.crop.top}`
-          : "fit",
+          ? `${percent()} · ${area.crop.width}×${area.crop.height} à ${area.crop.left},${area.crop.top}`
+          : "ajusté",
       ],
-      mediaPath(item) && ["Path", Locale.truncateMiddle(mediaPath(item)!, 40)],
+      mediaPath(item) && ["Chemin", Locale.truncateMiddle(mediaPath(item)!, 40)],
     ]
     return rows.filter((row): row is string[] => Array.isArray(row))
   }
@@ -368,7 +373,7 @@ export function MediaViewer(props: { request: MediaViewerRequest }) {
   function VideoStage(stageProps: { item: MediaItem }) {
     const file = createVideoFile(() => stageProps.item)
     createEffect(() => {
-      if (file().failed) setError(["Couldn't load this video", "No source could supply its bytes."])
+      if (file().failed) setError(["Impossible de charger cette vidéo", "Aucune source n’a pu fournir les données."])
     })
     return (
       <Show when={file().path}>
@@ -384,7 +389,7 @@ export function MediaViewer(props: { request: MediaViewerRequest }) {
             width="100%"
             height="100%"
             {...transport().events}
-            onError={(cause) => setError(["Can't play this video", cause.message, PLAYABLE_HINT])}
+            onError={(cause) => setError(["Impossible de lire cette vidéo", cause.message, PLAYABLE_HINT])}
           />
         )}
       </Show>
@@ -394,7 +399,7 @@ export function MediaViewer(props: { request: MediaViewerRequest }) {
   function ImageStage(stageProps: { item: MediaItem }) {
     const source = createImageSource(() => stageProps.item)
     createEffect(() => {
-      if (source.failed()) setError(["Couldn't load this image"])
+      if (source.failed()) setError(["Impossible de charger cette image"])
     })
     return (
       <image
@@ -444,7 +449,7 @@ export function MediaViewer(props: { request: MediaViewerRequest }) {
         </text>
         <box flexDirection="row" gap={2} flexShrink={0}>
           <text fg={theme.text.muted} selectable={false}>
-            {`${index() + 1} of ${items.length}`}
+            {`${index() + 1} sur ${items.length}`}
           </text>
           <text fg={theme.text.muted} selectable={false} {...closeClick}>
             esc
@@ -548,7 +553,7 @@ export function MediaViewer(props: { request: MediaViewerRequest }) {
             border
             borderStyle="rounded"
             borderColor={theme.border.base}
-            title=" Details "
+            title=" Détails "
             titleColor={theme.text.base}
             paddingX={1}
             flexDirection="column"
@@ -624,7 +629,7 @@ export function MediaViewer(props: { request: MediaViewerRequest }) {
             border
             borderStyle="rounded"
             borderColor={theme.border.base}
-            title=" Keys "
+            title=" Touches "
             titleColor={theme.text.base}
             backgroundColor={theme.background.raised.base}
             paddingX={2}
@@ -719,8 +724,9 @@ function Card(props: { item: MediaItem; width: number; current: boolean; onOpen:
 }
 
 function unsupported(item: MediaItem) {
-  if (item.kind === "other") return ["No preview for this file", item.mime]
-  if (item.kind === "video" && !isPlayableVideo(item)) return [`Can't play ${item.mime || "this video"}`, PLAYABLE_HINT]
+  if (item.kind === "other") return ["Aucun aperçu pour ce fichier", item.mime]
+  if (item.kind === "video" && !isPlayableVideo(item))
+    return [`Impossible de lire ${item.mime || "cette vidéo"}`, PLAYABLE_HINT]
   return undefined
 }
 

@@ -115,11 +115,7 @@ export interface EnvImplementation {
 }
 
 export type Implementation =
-  | OAuthImplementation
-  | CommandImplementation
-  | KeyImplementation
-  | ExternalImplementation
-  | EnvImplementation
+  OAuthImplementation | CommandImplementation | KeyImplementation | ExternalImplementation | EnvImplementation
 
 export const Attempt = Integration.Attempt
 export type Attempt = Integration.Attempt

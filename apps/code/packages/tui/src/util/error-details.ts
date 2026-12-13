@@ -2,20 +2,20 @@ export function errorDetails(input: { title: string; error: string; context?: st
   const text = [
     input.title,
     ...(input.context ? [input.context] : []),
-    `Error: ${input.error}`,
-    ...(input.diagnosticRef ? [`Reference: ${input.diagnosticRef}`] : []),
+    `Erreur : ${input.error}`,
+    ...(input.diagnosticRef ? [`Référence : ${input.diagnosticRef}`] : []),
   ].join("\n")
   return {
     text,
     prompt: [
-      "Investigate why this mAI Code component failed in the current project.",
+      "Analysez pourquoi ce composant mAI Code a échoué dans le projet courant.",
       text,
       ...(input.diagnosticRef
         ? [
-            `Find the server log entry matching reference ${input.diagnosticRef} and inspect its original cause. If the server logs are not accessible from this session, say so and ask for the matching log entry; do not infer the cause from the reference alone.`,
+            `Recherchez l’entrée de journal serveur correspondant à la référence ${input.diagnosticRef} et examinez sa cause d’origine. Si les journaux serveur ne sont pas accessibles depuis cette session, indiquez-le et demandez l’entrée correspondante ; ne déduisez pas la cause à partir de la seule référence.`,
           ]
         : []),
-      "Inspect the relevant project and global mAI Code configuration, startup or loading behavior, required environment variables or credentials, dependencies, and logs. Identify the root cause and recommend a fix. Do not expose credentials.",
+      "Vérifiez la configuration locale et globale de mAI Code, le comportement au démarrage ou au chargement, les variables d’environnement ou identifiants requis, les dépendances et les journaux. Identifiez la cause racine et proposez un correctif. N’exposez aucun secret.",
     ].join("\n\n"),
   }
 }

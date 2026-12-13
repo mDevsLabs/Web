@@ -126,7 +126,12 @@ describe("command palette search", () => {
   test("filters previous remote results synchronously while a refined query is pending", async () => {
     const first = Promise.withResolvers<CommandPaletteEntry[]>()
     const second = Promise.withResolvers<CommandPaletteEntry[]>()
-    const otherFile: CommandPaletteEntry = { id: "file: readme.md", type: "file", title: "readme.md", category: "Files" }
+    const otherFile: CommandPaletteEntry = {
+      id: "file: readme.md",
+      type: "file",
+      title: "readme.md",
+      category: "Files",
+    }
     const ready = Promise.withResolvers<void>()
 
     const root = createRoot((dispose) => {

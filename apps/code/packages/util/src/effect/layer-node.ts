@@ -228,8 +228,7 @@ type CheckService<Implementation extends Layer.Any, Service, Id = Context.Servic
       : { readonly "Service must be a single service key": Service }
 
 type Identity<Service extends Context.Service.Any> =
-  | { readonly service: Service; readonly name?: never }
-  | { readonly name: string; readonly service?: never }
+  { readonly service: Service; readonly name?: never } | { readonly name: string; readonly service?: never }
 type CheckLayer<Implementation> = [Implementation] extends [RuntimeLayer]
   ? unknown
   : { readonly "Layer contract must be preserved": Implementation }

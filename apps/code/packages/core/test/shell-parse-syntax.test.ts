@@ -83,9 +83,7 @@ describe("native shell syntax compatibility", () => {
 
   test("keeps heredoc and here-string spans attached to their own commands across lists and pipelines", async () => {
     expect(
-      await Effect.runPromise(
-        ShellParse.scan("true && cat <<'EOF' && git status\nhello\nEOF", "bash", "/workspace"),
-      ),
+      await Effect.runPromise(ShellParse.scan("true && cat <<'EOF' && git status\nhello\nEOF", "bash", "/workspace")),
     ).toEqual({
       commands: [
         { resource: "true", save: "true *" },

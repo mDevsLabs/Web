@@ -35,12 +35,7 @@ import { imagePassthrough } from "./lib/image"
 import { permissionLayer } from "./lib/permission"
 import { codeModeListings, executeTool, registerToolPlugin, toolIdentity } from "./lib/tool"
 
-const toolPaths = [
-  "mai.artifact_create",
-  "mai.artifact_read",
-  "mai.artifact_update",
-  "mai.artifact_delete",
-]
+const toolPaths = ["mai.artifact_create", "mai.artifact_read", "mai.artifact_update", "mai.artifact_delete"]
 
 const buildLayer = (
   artifactsEnabled: boolean,

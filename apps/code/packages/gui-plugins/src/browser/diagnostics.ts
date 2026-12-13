@@ -17,7 +17,11 @@ import {
 
 const levels = ["debug", "info", "warning", "error"] as const
 
-export function createDiagnostics(cdp: Cdp, displayURL: (url: string) => string, pageContext: (id: number, sessionID?: string) => boolean) {
+export function createDiagnostics(
+  cdp: Cdp,
+  displayURL: (url: string) => string,
+  pageContext: (id: number, sessionID?: string) => boolean,
+) {
   const messages: Browser.ConsoleEntry[] = []
   // Every hop by its public id, oldest first.
   const requests = new Map<string, Hop>()
@@ -40,7 +44,10 @@ export function createDiagnostics(cdp: Cdp, displayURL: (url: string) => string,
       id: `${scope}:${++sequence}`,
       timestampMs,
       level,
-      text: text.slice(0, 2_000).replace(/oc-preview:\/\/[^\s"'<>()[\]]+/gi, displayURL).slice(0, 2_000),
+      text: text
+        .slice(0, 2_000)
+        .replace(/oc-preview:\/\/[^\s"'<>()[\]]+/gi, displayURL)
+        .slice(0, 2_000),
       textTruncated: text.length > 2_000,
     }
 
@@ -144,7 +151,11 @@ export function createDiagnostics(cdp: Cdp, displayURL: (url: string) => string,
   cdp.on("Runtime.exceptionThrown", (event, sessionID) => {
     const error = event.exceptionDetails
 
-    if ((error.executionContextId !== undefined && !pageContext(error.executionContextId, sessionID)) || extensionSource(error.url, error.stackTrace)) return
+    if (
+      (error.executionContextId !== undefined && !pageContext(error.executionContextId, sessionID)) ||
+      extensionSource(error.url, error.stackTrace)
+    )
+      return
     add(
       "error",
       error.exception?.description ?? error.text,
@@ -154,7 +165,12 @@ export function createDiagnostics(cdp: Cdp, displayURL: (url: string) => string,
   })
 
   cdp.on("Network.requestWillBeSent", (event, sessionID) =>
-    apply(`${sessionID ?? ""}:${event.requestId}`, { type: "request", id: `${scope}:${++sequence}`, sessionID, event: { ...event, request: { ...event.request, url: displayURL(event.request.url) } } }),
+    apply(`${sessionID ?? ""}:${event.requestId}`, {
+      type: "request",
+      id: `${scope}:${++sequence}`,
+      sessionID,
+      event: { ...event, request: { ...event.request, url: displayURL(event.request.url) } },
+    }),
   )
   cdp.on("Network.requestWillBeSentExtraInfo", (event, sessionID) =>
     apply(`${sessionID ?? ""}:${event.requestId}`, { type: "request.extra", headers: event.headers }),
@@ -281,7 +297,9 @@ export function createDiagnostics(cdp: Cdp, displayURL: (url: string) => string,
         if (!body) return { state: "unavailable", reason: "backendUnavailable" }
         const value = body.base64Encoded ? Buffer.from(body.body, "base64").toString("utf8") : body.body
 
-        return value.length ? { state: "text", text: value.slice(0, max), truncated: value.length > max } : { state: "empty" }
+        return value.length
+          ? { state: "text", text: value.slice(0, max), truncated: value.length > max }
+          : { state: "empty" }
       }
 
       const known = responseBody(hop, input.includeResponseBody ?? input.includeBody)

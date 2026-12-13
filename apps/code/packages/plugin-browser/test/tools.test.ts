@@ -18,18 +18,27 @@ test("model-written aliases decode to canonical desktop actions; conflicting cho
   const fileID = Browser.FileID.make(`file_${crypto.randomUUID()}`)
   const parse = (input: Exclude<Browser.Input, { type: "wait" }>) => {
     const { type, ...fields } = input
-    const operation = Browser.Operations.find(op => op.name === type)!
+    const operation = Browser.Operations.find((op) => op.name === type)!
     Schema.decodeUnknownSync(operation.input)(fields)
     return BrowserTools.normalizeAction(input)
   }
   expect(parse({ type: "find", tabID, query: "Save" })).toEqual({ type: "find", tabID, text: "Save" })
   expect(parse({ type: "fill", tabID, ref, value: "" })).toEqual({ type: "fill", tabID, ref, text: "" })
   expect(parse({ type: "files.get", tabID, id: fileID })).toEqual({ type: "files.get", tabID, fileID })
-  expect(parse({ type: "network.get", tabID, requestID: "r1", includeResponseBody: true })).toEqual({ type: "network.get", tabID, id: "r1", includeResponseBody: true })
+  expect(parse({ type: "network.get", tabID, requestID: "r1", includeResponseBody: true })).toEqual({
+    type: "network.get",
+    tabID,
+    id: "r1",
+    includeResponseBody: true,
+  })
   expect(() => parse({ type: "fill", tabID, ref, text: "keep", value: "replace" })).toThrow("Conflicting")
   expect(() => parse({ type: "find", tabID })).toThrow("Missing text")
   expect(() => parse({ type: "evaluate", tabID, expression: "1", code: "2" })).toThrow("Conflicting")
-  expect(parse({ type: "evaluate", tabID, expression: "1", script: "1" })).toEqual({ type: "evaluate", tabID, script: "1" })
+  expect(parse({ type: "evaluate", tabID, expression: "1", script: "1" })).toEqual({
+    type: "evaluate",
+    tabID,
+    script: "1",
+  })
 })
 
 test("built-in browser skill uses a virtual skill:// URI", () => {
@@ -51,7 +60,14 @@ test("URL normalization refuses extension pages, which would run with the extens
 
 test("URL normalization rejects filesystem paths instead of treating them as hostnames", () => {
   // 58 calls passed a local file as the url of tabs.open or navigate; the error names it and says to pass it as path.
-  for (const path of ["/tmp/page.html", "./page.html", "../page.html", "C:\\Users\\me\\page.html", "D:/page.html", "~/report.html"]) {
+  for (const path of [
+    "/tmp/page.html",
+    "./page.html",
+    "../page.html",
+    "C:\\Users\\me\\page.html",
+    "D:/page.html",
+    "~/report.html",
+  ]) {
     expect(() => navigate(path)).toThrow(
       `${JSON.stringify(path)} is a local file, not a web address. Pass it as path: browser.navigate({ tabID, path }).`,
     )
@@ -75,11 +91,19 @@ test("URL normalization rejects filesystem paths instead of treating them as hos
 })
 
 test("a workspace file takes one route, whichever parameter names it", () => {
-  const open = (input: { url?: string; path?: string; focus?: boolean }) => BrowserTools.normalizeAction({ type: "tabs.open", ...input })
-  const move = (input: { url?: string; path?: string }) => BrowserTools.normalizeAction({ type: "navigate", tabID, ...input })
+  const open = (input: { url?: string; path?: string; focus?: boolean }) =>
+    BrowserTools.normalizeAction({ type: "tabs.open", ...input })
+  const move = (input: { url?: string; path?: string }) =>
+    BrowserTools.normalizeAction({ type: "navigate", tabID, ...input })
   // A path, or the address tabs.list shows for a file's tab: file: for this machine's workspace, workspace: for a remote server's.
   const addresses = ["file:///D:/site/index.html", "workspace://ses_1/site/index.html"]
-  for (const file of ["site/index.html", " site/index.html#L2 ", "C:\\repo\\site\\index.html", "../outside.html", ...addresses]) {
+  for (const file of [
+    "site/index.html",
+    " site/index.html#L2 ",
+    "C:\\repo\\site\\index.html",
+    "../outside.html",
+    ...addresses,
+  ]) {
     expect(open({ path: file })).toEqual({ type: "preview", path: file.trim() })
     expect(move({ path: file })).toEqual({ type: "navigate.path", tabID, path: file.trim() })
   }
@@ -89,8 +113,12 @@ test("a workspace file takes one route, whichever parameter names it", () => {
   }
   // A workspace file is always shown to the person, so focus does not travel with it.
   expect(open({ path: "site/index.html", focus: false })).toEqual({ type: "preview", path: "site/index.html" })
-  expect(() => open({ url: "https://example.com", path: "site/index.html" })).toThrow("browser.tabs.open takes url or path, not both.")
-  expect(() => move({ url: "https://example.com", path: "site/index.html" })).toThrow("browser.navigate takes url or path, not both.")
+  expect(() => open({ url: "https://example.com", path: "site/index.html" })).toThrow(
+    "browser.tabs.open takes url or path, not both.",
+  )
+  expect(() => move({ url: "https://example.com", path: "site/index.html" })).toThrow(
+    "browser.navigate takes url or path, not both.",
+  )
   expect(() => move({})).toThrow("browser.navigate needs url or path")
   // The address a file's tab loads from names a grant, not a file. The refusal says what to pass instead.
   for (const input of [{ url: "oc-preview://abc/site/index.html" }, { path: "oc-preview://abc/site/index.html" }]) {
@@ -323,8 +351,13 @@ test("a workspace file's path resolves the way the file panel resolves it", asyn
     await Bun.write(join(directory, "site", "index.html"), "<h1>hi</h1>")
     const locate = (path: string) => Effect.runPromise(BrowserFiles.locate(path, directory, () => Effect.void))
     const page = join(directory, "site", "index.html")
-    const narrower = (path: string) => Effect.runPromise(BrowserFiles.locate(path, join(directory, "site", "docs"), () => Effect.void))
-    await symlink(directory, join(directory, "site", "docs", "other"), process.platform === "win32" ? "junction" : "dir")
+    const narrower = (path: string) =>
+      Effect.runPromise(BrowserFiles.locate(path, join(directory, "site", "docs"), () => Effect.void))
+    await symlink(
+      directory,
+      join(directory, "site", "docs", "other"),
+      process.platform === "win32" ? "junction" : "dir",
+    )
     for (const path of [page, "../index.html", "other/site/index.html"])
       expect(await narrower(path)).toMatchObject({ outside: true })
     for (const path of [

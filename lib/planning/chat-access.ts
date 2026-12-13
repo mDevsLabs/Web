@@ -12,8 +12,7 @@ type PlanningUser = {
 };
 
 type OwnedChatResult =
-  | { chat: Chat; response?: never }
-  | { chat?: never; response: Response };
+  { chat: Chat; response?: never } | { chat?: never; response: Response };
 
 /** Vérifie qu'une planification ne peut cibler qu'une conversation canonique. */
 export async function requireOwnedPlanningChat(params: {

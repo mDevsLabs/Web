@@ -185,7 +185,11 @@ class HtmlWriter {
           const escaped = escapeHtml(kind.language)
           cls = ` class="${escaped.startsWith("language-") ? escaped : `language-${escaped}`}"`
         }
-        const defaultBody = kind.source ? (kind.source.endsWith("\n") && !kind.complete ? kind.source : `${kind.source}\n`) : ""
+        const defaultBody = kind.source
+          ? kind.source.endsWith("\n") && !kind.complete
+            ? kind.source
+            : `${kind.source}\n`
+          : ""
         const body = kind.htmlLiteral !== undefined ? kind.htmlLiteral : defaultBody
         this.cr()
         this.out(`<pre><code${cls}>${escapeHtml(body)}</code></pre>`)
@@ -193,7 +197,11 @@ class HtmlWriter {
         return
       }
       case "mermaid": {
-        const defaultBody = kind.source ? (kind.source.endsWith("\n") && !kind.complete ? kind.source : `${kind.source}\n`) : ""
+        const defaultBody = kind.source
+          ? kind.source.endsWith("\n") && !kind.complete
+            ? kind.source
+            : `${kind.source}\n`
+          : ""
         const body = kind.htmlLiteral !== undefined ? kind.htmlLiteral : defaultBody
         this.cr()
         this.out(`<pre><code class="language-mermaid">${escapeHtml(body)}</code></pre>`)

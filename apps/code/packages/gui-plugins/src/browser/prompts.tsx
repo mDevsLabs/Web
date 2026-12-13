@@ -51,7 +51,10 @@ export function PromptDialog(props: {
   // Where the keyboard was in the window, which gets it back once the dialog ends; a page that had it gets it back from
   // main instead (`page`), and focus the window left behind earlier is not where the user was.
   const before = !props.view.page && document.hasFocus() ? document.activeElement : null
-  const previous = before instanceof HTMLElement && before !== document.body && !before.closest("[data-browser-prompt]") ? before : undefined
+  const previous =
+    before instanceof HTMLElement && before !== document.body && !before.closest("[data-browser-prompt]")
+      ? before
+      : undefined
   const pageDialog = () => (props.view.ask.kind === "dialog" ? props.view.ask : undefined)
   const signIn = () => (props.view.ask.kind === "auth" ? props.view.ask : undefined)
 
@@ -223,7 +226,9 @@ export function PromptDialog(props: {
             />
           </Match>
           <Match when={signIn()}>
-            {(ask) => <SignIn ask={ask()} view={props.view} title={title} description={description} answer={props.answer} />}
+            {(ask) => (
+              <SignIn ask={ask()} view={props.view} title={title} description={description} answer={props.answer} />
+            )}
           </Match>
         </Switch>
       </div>
@@ -498,10 +503,15 @@ export function PromptBar(props: {
       }}
     >
       <Icon name={permission() ? "outline-globe" : "warning"} class="shrink-0 text-v2-icon-icon-muted" />
-      <p id={text} class="min-w-0 flex-[1_1_200px] text-[13px] leading-[var(--line-height-compact)] text-v2-text-text-base [overflow-wrap:anywhere]">
+      <p
+        id={text}
+        class="min-w-0 flex-[1_1_200px] text-[13px] leading-[var(--line-height-compact)] text-v2-text-text-base [overflow-wrap:anywhere]"
+      >
         <Show
           when={permission()}
-          fallback={<Show when={system()}>{(ask) => <>{ctx.t(`prompt.system.${ask().device}.${ask().platform}`)}</>}</Show>}
+          fallback={
+            <Show when={system()}>{(ask) => <>{ctx.t(`prompt.system.${ask().device}.${ask().platform}`)}</>}</Show>
+          }
         >
           {(ask) => (
             <>

@@ -31,8 +31,8 @@ describe("group labels", () => {
       { type: "notice", id: "n1", render: () => null },
     ]
 
-    expect(contextGroupLabel(parts, i18n).text).toBe("Used 2 Shell, Read")
-    expect(contextGroupLabel([{ type: "notice", id: "n1", render: () => null }], i18n).text).toBe("Updates")
+    expect(contextGroupLabel(parts, i18n).text).toBe("2 Shell et Lire utilisés")
+    expect(contextGroupLabel([{ type: "notice", id: "n1", render: () => null }], i18n).text).toBe("Mises à jour")
   })
 
   test("the current timeline counts a script's steps, without a patch for its changes, with scriptSteps", () => {
@@ -56,8 +56,8 @@ describe("group labels", () => {
       },
     )
 
-    expect(contextGroupLabel([script], i18n, true).text).toBe("Used 4 Read, Shell, Edit")
-    expect(contextGroupLabel([script], i18n).text).toBe("Used 1 Execute")
+    expect(contextGroupLabel([script], i18n, true).text).toBe("4 Lire, Shell et Modifier utilisés")
+    expect(contextGroupLabel([script], i18n).text).toBe("1 Exécuter utilisé")
   })
 
   test("counting a script's steps, unknown tools read as one Tool, last", () => {
@@ -68,10 +68,10 @@ describe("group labels", () => {
 
     const mixed = script(["anomaly_slack.slack_search_users", "shell", "anomaly_slack.slack_read_thread", "search"])
 
-    expect(contextGroupLabel([mixed], i18n, true).text).toBe("Used 4 Shell, Tool")
+    expect(contextGroupLabel([mixed], i18n, true).text).toBe("4 Shell et Outil utilisés")
     expect(contextGroupLabel([script(["search", "anomaly_slack.slack_read_thread"])], i18n, true).text).toBe(
-      "Used 2 Tool",
+      "2 Outil utilisés",
     )
-    expect(contextGroupLabel([mixed], i18n).text).toBe("Used 1 Execute")
+    expect(contextGroupLabel([mixed], i18n).text).toBe("1 Exécuter utilisé")
   })
 })

@@ -1,4 +1,8 @@
-import type { SessionMessageAssistant, SessionMessageAssistantTool, SessionMessageInfo } from "@mdevs/mai-client/promise"
+import type {
+  SessionMessageAssistant,
+  SessionMessageAssistantTool,
+  SessionMessageInfo,
+} from "@mdevs/mai-client/promise"
 import { describe, expect, test } from "bun:test"
 import { turnMessages, turnSources } from "./sources"
 

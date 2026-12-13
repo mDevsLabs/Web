@@ -89,4 +89,8 @@ test("RequestSite rejects duplicate slashes, case/percent-encoding variants, and
   expect(check("/api/fs/read/../../../api/experimental/artifacts/art_1/view/")).toBe(true)
   expect(check("//a:b/api/info")).toBe(false)
   expect(check("/api/experimental/artifacts/art_1/view/")).toBe(false)
+  expect(check("/mai-auth/login")).toBe(true)
+  expect(check("/MAI-AUTH/status")).toBe(true)
+  expect(check("/%6dai-auth/login")).toBe(true)
+  expect(check("/mai-auth/login", {})).toBe(false)
 })
