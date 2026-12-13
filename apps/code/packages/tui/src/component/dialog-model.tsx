@@ -5,14 +5,13 @@ import { DialogSelect, type DialogSelectOption } from "../ui/dialog-select"
 import { useDialog } from "../ui/dialog"
 import { DialogIntegration } from "./dialog-integration"
 import { DialogVariant } from "./dialog-variant"
-import * as fuzzysort from "fuzzysort"
 import { useConnected } from "./use-connected"
 import { useData } from "../context/data"
 import { modelPreferenceKey } from "../model-preference"
 import { useLocation } from "../context/location"
 import { useNewDesigns } from "../config"
 import { DialogFreeModels } from "./dialog-model-free"
-import { FavoriteMarker, isFreeModel, prioritizeFavorites, sortModelOptions } from "./model-options"
+import { FavoriteMarker, modelSearchText, prioritizeFavorites, rankTuiModels, sortModelOptions } from "./model-options"
 
 export function openAfterSignIn(
   local: ReturnType<typeof useLocal>,
@@ -80,14 +79,8 @@ function DialogConnectedModels(props: {
   const isFavorite = (value: { providerID: string; modelID: string } | undefined) =>
     value !== undefined &&
     local.model.favorite().some((item) => item.providerID === value.providerID && item.modelID === value.modelID)
-  // Under new designs the detail row shows the price, so the trailing slot only marks favorites.
-  const trailing = (model: ModelInfo, favorite: boolean) => {
-    if (newDesigns()) return favorite ? <FavoriteMarker /> : undefined
-    return isFreeModel(model) ? "Free" : undefined
-  }
-  // MaiCode's own free models get their own group at the end of the list instead of joining "MaiCode".
-  const freeGroup = (model: ModelInfo) =>
-    newDesigns() && !props.integrationID && model.providerID === "mai" && isFreeModel(model)
+  // Aucun badge ou groupe « Gratuit » sur les modèles mAI.
+  const trailing = (_model: ModelInfo, favorite: boolean) => (favorite ? <FavoriteMarker /> : undefined)
 
   const connected = useConnected()
   const providers = createMemo(
@@ -121,14 +114,15 @@ function DialogConnectedModels(props: {
             providerName: provider?.name ?? model.providerID,
             title: model.name,
             releaseDate: model.time.released,
-            description: newDesigns() ? undefined : favorite ? "(Favorite)" : undefined,
-            category: connected() ? (freeGroup(model) ? "Free" : (provider?.name ?? model.providerID)) : undefined,
+            description: newDesigns() ? undefined : favorite ? "(Favori)" : undefined,
+            searchText: modelSearchText(model, provider?.name),
+            category: connected() ? (provider?.name ?? model.providerID) : undefined,
             footer: trailing(model, favorite),
             // Search results name the provider inline. The trailing slot keeps the favorite marker instead of
             // falling back to the provider name.
             searchDescription: newDesigns() ? (provider?.name ?? model.providerID) : undefined,
             searchFooter: newDesigns() ? (trailing(model, favorite) ?? "") : undefined,
-            free: isFreeModel(model),
+            free: false,
             onSelect() {
               props.onSelect(model.providerID, model.id)
             },
@@ -140,14 +134,7 @@ function DialogConnectedModels(props: {
 
   const options = createMemo<DialogSelectOption<{ providerID: string; modelID: string }>[]>(() => {
     const needle = query().trim()
-    if (needle)
-      return prioritizeFavorites(
-        sortModelOptions(
-          fuzzysort.go(needle, modelOptions(), { keys: ["title", "category"] }).map((item) => item.obj),
-          false,
-        ),
-        favoritePriority,
-      )
+    if (needle) return rankTuiModels(needle, modelOptions(), favoritePriority)
 
     const showSections = showExtra()
     const favorites = connected() ? (newDesigns() ? favoritesAtOpen : local.model.favorite()) : []
@@ -176,12 +163,12 @@ function DialogConnectedModels(props: {
       })
     }
 
-    const favoriteOptions = toOptions(favorites, "Favorites")
+    const favoriteOptions = toOptions(favorites, "Favoris")
     const recentOptions = toOptions(
       recents.filter(
         (item) => !favorites.some((fav) => fav.providerID === item.providerID && fav.modelID === item.modelID),
       ),
-      "Recent",
+      "Récents",
     )
 
     const listed = modelOptions().filter((option) => {
@@ -211,12 +198,7 @@ function DialogConnectedModels(props: {
       return prioritizeFavorites(listed, favoritePriority)
     }
 
-    return [
-      ...favoriteOptions,
-      ...recentOptions,
-      ...listed.filter((option) => option.category !== "Free"),
-      ...listed.filter((option) => option.category === "Free"),
-    ]
+    return [...favoriteOptions, ...recentOptions, ...listed]
   })
 
   const title = createMemo(() => "Choisir un modèle mAI")

@@ -24,13 +24,10 @@ import { sanitizeSecret, verifyCronAuth } from "./timing";
 export const CRON_LOCAL_BYPASS_ENV = "ALLOW_LOCAL_CRON_BYPASS";
 
 export type CronAuthRefusalReason =
-  | "bypass_refused"
-  | "invalid_secret"
-  | "missing_secret";
+  "bypass_refused" | "invalid_secret" | "missing_secret";
 
 export type CronAuthDecision =
-  | { ok: true }
-  | { ok: false; reason: CronAuthRefusalReason };
+  { ok: true } | { ok: false; reason: CronAuthRefusalReason };
 
 type Env = Record<string, string | undefined>;
 

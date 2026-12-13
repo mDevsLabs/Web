@@ -8,7 +8,7 @@ export default Runtime.handler(
   Commands.commands.plugin.commands.check,
   Effect.fn("cli.plugin.check")(function* (input) {
     const result = yield* inspect(Option.getOrUndefined(input.target))
-    process.stdout.write((format(result.items) || "No package plugins found") + EOL)
+    process.stdout.write((format(result.items) || "Aucun plugin de paquet trouvé") + EOL)
     if (result.items.some((item) => item.error)) process.exitCode = 1
   }),
 )

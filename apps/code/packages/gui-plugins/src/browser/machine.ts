@@ -169,10 +169,29 @@ export type State =
 
 export type Event =
   /** The person's prompt entered the session's inbox. Steers, compactions and synthetic items are not reported. */
-  | { readonly type: "prompt.enqueued"; readonly sessionKey: string; readonly id: string; readonly delivery: "steer" | "queue" }
-  | { readonly type: "inbox.delivery.changed"; readonly sessionKey: string; readonly id: string; readonly delivery: "steer" | "queue" }
+  | {
+      readonly type: "prompt.enqueued"
+      readonly sessionKey: string
+      readonly id: string
+      readonly delivery: "steer" | "queue"
+    }
+  | {
+      readonly type: "inbox.delivery.changed"
+      readonly sessionKey: string
+      readonly id: string
+      readonly delivery: "steer" | "queue"
+    }
   | { readonly type: "inbox.delivered" | "inbox.cancelled"; readonly sessionKey: string; readonly id: string }
-  | { readonly type: "pane.file"; readonly sessionKey: string; readonly attempt: number; readonly path: string; readonly enabled: boolean; readonly onScreen: boolean; readonly room: boolean; readonly opened: boolean }
+  | {
+      readonly type: "pane.file"
+      readonly sessionKey: string
+      readonly attempt: number
+      readonly path: string
+      readonly enabled: boolean
+      readonly onScreen: boolean
+      readonly room: boolean
+      readonly opened: boolean
+    }
   | { readonly type: "side.changed"; readonly sessionKey: string; readonly open: boolean; readonly running: boolean }
   | { readonly type: "execution.ended"; readonly sessionKey: string }
   | { readonly type: "activity.seen"; readonly sessionKey: string; readonly tabID: Browser.TabID }
@@ -520,7 +539,7 @@ export function tabUnnamed(state: State, sessionKey: string, tabID: string) {
 }
 
 export function unseenActivity(state: State, sessionKey: string, tabID: string) {
-  return attachmentOf(state, sessionKey)?.unseen.some(id => id === tabID) ?? false
+  return attachmentOf(state, sessionKey)?.unseen.some((id) => id === tabID) ?? false
 }
 
 export function revealGuard(state: State, sessionKey: string, tabID: string) {
@@ -590,9 +609,7 @@ export function addressFocusTab(state: State, sessionKey: string) {
 function dispose(state: Open): Transition {
   return {
     state: { status: "disposed" },
-    effects: [
-      ...listed(state.sessions).flatMap(([key, attachment]) => [...stop(key, attachment.phase), detach(key)]),
-    ],
+    effects: [...listed(state.sessions).flatMap(([key, attachment]) => [...stop(key, attachment.phase), detach(key)])],
   }
 }
 
@@ -664,7 +681,11 @@ function removed(state: Open, sessionKeys: readonly string[]): Transition {
       ...state,
       sessions: Object.fromEntries(listed(state.sessions).filter((entry) => !sessionKeys.includes(entry[0]))),
     },
-    effects: gone.flatMap(([key, attachment]) => [...stop(key, attachment.phase), {type:"forget-tabs" as const,sessionKey:key}, detach(key)]),
+    effects: gone.flatMap(([key, attachment]) => [
+      ...stop(key, attachment.phase),
+      { type: "forget-tabs" as const, sessionKey: key },
+      detach(key),
+    ]),
   }
 }
 
@@ -695,7 +716,8 @@ function session(state: Open, key: string, attachment: Attachment, event: Sessio
     case "prompt.enqueued":
       return put(state, key, { ...attachment, prompts: { ...attachment.prompts, [event.id]: event.delivery } })
     case "inbox.delivery.changed": {
-      if (!(event.id in attachment.prompts) || attachment.prompts[event.id] === event.delivery) return { state, effects: [] }
+      if (!(event.id in attachment.prompts) || attachment.prompts[event.id] === event.delivery)
+        return { state, effects: [] }
 
       return put(state, key, { ...attachment, prompts: { ...attachment.prompts, [event.id]: event.delivery } })
     }
@@ -704,7 +726,8 @@ function session(state: Open, key: string, attachment: Attachment, event: Sessio
     case "inbox.cancelled": {
       if (!(event.id in attachment.prompts)) return { state, effects: [] }
       // Only the person's next queued prompt starts over. A steer belongs to the run whose pane they closed.
-      const next = event.type === "inbox.delivered" && attachment.prompts[event.id] === "queue" && attachment.side === "dismissed"
+      const next =
+        event.type === "inbox.delivered" && attachment.prompts[event.id] === "queue" && attachment.side === "dismissed"
 
       return put(state, key, {
         ...attachment,
@@ -718,7 +741,8 @@ function session(state: Open, key: string, attachment: Attachment, event: Sessio
     case "side.changed": {
       // Closing a pane that showed nothing of the agent's in this run, such as one the person opened to look at
       // something else, is not an answer to the agent: its next show request still opens the pane.
-      const dismissed = event.running && (attachment.side === "dismissed" || (attachment.side === "open" && attachment.shown))
+      const dismissed =
+        event.running && (attachment.side === "dismissed" || (attachment.side === "open" && attachment.shown))
       const side = event.open ? "open" : dismissed ? "dismissed" : "closed"
 
       if (side === attachment.side) return { state, effects: [] }
@@ -733,7 +757,12 @@ function session(state: Open, key: string, attachment: Attachment, event: Sessio
       // A show request kept from the run that ended, or was stopped, does not land after it.
       if (attachment.side !== "dismissed" && !attachment.shown) return unhold(state, key, attachment)
 
-      return put(state, key, { ...attachment, held: undefined, side: attachment.side === "dismissed" ? "closed" : attachment.side, shown: false })
+      return put(state, key, {
+        ...attachment,
+        held: undefined,
+        side: attachment.side === "dismissed" ? "closed" : attachment.side,
+        shown: false,
+      })
     case "held.expired":
       return attachment.held?.token === event.token ? unhold(state, key, attachment) : { state, effects: [] }
     case "screen.left":
@@ -749,10 +778,12 @@ function session(state: Open, key: string, attachment: Attachment, event: Sessio
     }
 
     case "reveal.elapsed":
-      return attachment.reveal?.token === event.token ? put(state, key, { ...attachment, reveal: undefined }) : { state, effects: [] }
+      return attachment.reveal?.token === event.token
+        ? put(state, key, { ...attachment, reveal: undefined })
+        : { state, effects: [] }
     case "activity.seen":
       return attachment.unseen.includes(event.tabID)
-        ? put(state, key, { ...attachment, unseen: attachment.unseen.filter(id => id !== event.tabID) })
+        ? put(state, key, { ...attachment, unseen: attachment.unseen.filter((id) => id !== event.tabID) })
         : { state, effects: [] }
     case "pane.file": {
       // Only the routed session has a file panel, which holds its own write until the session's location is known.
@@ -768,26 +799,31 @@ function session(state: Open, key: string, attachment: Attachment, event: Sessio
       return current(phase, event.attempt) ? present(state, key, attachment, event) : { state, effects: [] }
 
     case "session.capability.changed":
-      if (phase.status !== "blocked" || phase.reason !== "unsupported") return {state,effects:[]}
+      if (phase.status !== "blocked" || phase.reason !== "unsupported") return { state, effects: [] }
 
-      return wake(state,key,suspend(attachment,"idle"),false,false)
+      return wake(state, key, suspend(attachment, "idle"), false, false)
     case "session.presence":
-      if (event.listed) return phase.status === "suspended" && phase.reason === "unlisted" ? wake(state,key,suspend(attachment,"idle"),false,false) : {state,effects:[]}
+      if (event.listed)
+        return phase.status === "suspended" && phase.reason === "unlisted"
+          ? wake(state, key, suspend(attachment, "idle"), false, false)
+          : { state, effects: [] }
 
-      if (phase.status === "suspended" && phase.reason === "unlisted") return {state,effects:[]}
+      if (phase.status === "suspended" && phase.reason === "unlisted") return { state, effects: [] }
 
-      return put(state,key,suspend(attachment,"unlisted"),stop(key,phase))
+      return put(state, key, suspend(attachment, "unlisted"), stop(key, phase))
     case "session.rebind": {
-      if (phase.status === "suspended" && phase.reason === "unlisted") return {state,effects:[]}
-      const next = wake(state,key,suspend(attachment,"idle"),false,false)
+      if (phase.status === "suspended" && phase.reason === "unlisted") return { state, effects: [] }
+      const next = wake(state, key, suspend(attachment, "idle"), false, false)
 
-      return {...next,effects:[...stop(key,phase),...next.effects]}
+      return { ...next, effects: [...stop(key, phase), ...next.effects] }
     }
 
     case "session.retry": {
       // A registration is already under way: it only counts the failures in a row from the start again.
       if (phase.status === "registering")
-        return phase.attempts === 0 ? { state, effects: [] } : put(state, key, { ...attachment, phase: { ...phase, attempts: 0 } })
+        return phase.attempts === 0
+          ? { state, effects: [] }
+          : put(state, key, { ...attachment, phase: { ...phase, attempts: 0 } })
 
       if (phase.status !== "backoff" && !(phase.status === "blocked" && phase.reason === "unsupported"))
         return { state, effects: [] }
@@ -803,7 +839,9 @@ function session(state: Open, key: string, attachment: Attachment, event: Sessio
       return wake(state, key, attachment, false, event.takes)
     case "session.released":
       // Only a session another window took: a pane the server suspended stays so until something asks for it.
-      return phase.status === "blocked" && phase.reason === "replaced" ? wake(state, key, attachment, false, true) : { state, effects: [] }
+      return phase.status === "blocked" && phase.reason === "replaced"
+        ? wake(state, key, attachment, false, true)
+        : { state, effects: [] }
     case "session.created":
       return wake(state, key, attachment, true, false)
     case "session.command": {
@@ -834,7 +872,9 @@ function session(state: Open, key: string, attachment: Attachment, event: Sessio
     case "command.failed":
       return commandFailed(state, key, closeAnswered(attachment, event.request), event)
     case "failure.dismissed":
-      return attachment.failure?.id === event.id ? put(state, key, { ...attachment, failure: undefined }) : { state, effects: [] }
+      return attachment.failure?.id === event.id
+        ? put(state, key, { ...attachment, failure: undefined })
+        : { state, effects: [] }
     case "address.focused": {
       if (attachment.addressFocus.status !== "ready" || attachment.addressFocus.tabID !== event.tabID)
         return { state, effects: [] }
@@ -957,7 +997,13 @@ function present(
     const token = state.issued + 1
     const held = { attempt: event.attempt, tabID: event.tabID, reveal: event.reveal, token }
 
-    return put(state, key, { ...attachment, held }, [{ type: "expire-held", sessionKey: key, token, delayMs: HELD_REQUEST_TTL_MS }], token)
+    return put(
+      state,
+      key,
+      { ...attachment, held },
+      [{ type: "expire-held", sessionKey: key, token, delayMs: HELD_REQUEST_TTL_MS }],
+      token,
+    )
   }
 
   // A newer request replaces a kept one.
@@ -969,13 +1015,12 @@ function present(
 
   // The agent worked in the tab the person is looking at. The strip's selected tab is not on show while its pane is
   // closed.
-  if (event.onScreen && event.opened && event.visible) return settled.shown ? unchanged : put(state, key, { ...settled, shown: true })
+  if (event.onScreen && event.opened && event.visible)
+    return settled.shown ? unchanged : put(state, key, { ...settled, shown: true })
   const marked = settled.unseen.includes(event.tabID) ? settled.unseen : [...settled.unseen, event.tabID]
 
   const select =
-    event.enabled &&
-    settled.side !== "dismissed" &&
-    (!event.onScreen || (event.room && event.reveal === "tab"))
+    event.enabled && settled.side !== "dismissed" && (!event.onScreen || (event.room && event.reveal === "tab"))
 
   if (!select) return marked === settled.unseen ? unchanged : put(state, key, { ...settled, unseen: marked })
   const focus: MachineEffect = { type: "focus-strip-tab", sessionKey: key, tabID: event.tabID }
@@ -1051,7 +1096,7 @@ function located(state: Open, key: string, attachment: Attachment, value: boolea
 function wake(state: Open, key: string, attachment: Attachment, created: boolean, takes: boolean): Transition {
   const phase = attachment.phase
 
-  if (phase.status === "suspended" && phase.reason === "unlisted") return {state,effects:[]}
+  if (phase.status === "suspended" && phase.reason === "unlisted") return { state, effects: [] }
 
   if (phase.status === "registering" || phase.status === "ready" || phase.status === "backoff")
     return { state, effects: [] }
@@ -1113,7 +1158,11 @@ function command(
       ? { ...attachment.strip, dismissed: [...attachment.strip.dismissed, event.action.tabID] }
       : attachment.strip
 
-  if (phase.status === "backoff" || phase.status === "blocked" || (phase.status === "suspended" && phase.reason === "unlisted")) {
+  if (
+    phase.status === "backoff" ||
+    phase.status === "blocked" ||
+    (phase.status === "suspended" && phase.reason === "unlisted")
+  ) {
     const error =
       phase.status === "blocked" && phase.reason === "replaced" ? "browser.pane.replaced" : "browser.pane.unavailable"
 
@@ -1132,7 +1181,16 @@ function command(
       state,
       key,
       { ...suspend(attachment, "ipc"), addressFocus: noFocus(), strip: kept },
-      [{ type: "reject-command", sessionKey: key, request, action: event.action, error: "browser.pane.unavailable", unavailable: true }],
+      [
+        {
+          type: "reject-command",
+          sessionKey: key,
+          request,
+          action: event.action,
+          error: "browser.pane.unavailable",
+          unavailable: true,
+        },
+      ],
       request,
     )
   const attempt = request + 1
@@ -1199,7 +1257,12 @@ function paneState(
 
   // RPC registration belongs to a Location. A cold project says nothing about the other projects on its server.
   if (event.error === "browser.pane.unsupported") {
-    return put(state,key,{...attachment,phase:{status:"blocked",reason:"unsupported"},embeds:{}},stop(key,phase))
+    return put(
+      state,
+      key,
+      { ...attachment, phase: { status: "blocked", reason: "unsupported" }, embeds: {} },
+      stop(key, phase),
+    )
   }
 
   if (event.error === "browser.pane.replaced" || event.error === "browser.pane.missing") {
@@ -1253,7 +1316,9 @@ function paneState(
 
   const failure =
     event.error === undefined || repeated
-      ? moved(attachment, event.state) ? undefined : attachment.failure
+      ? moved(attachment, event.state)
+        ? undefined
+        : attachment.failure
       : { id: state.issued + 1, code: event.error, action: undefined }
 
   // A tab the desktop had and has no more closed: a show request kept for it has nothing to show.
@@ -1290,7 +1355,7 @@ function paneState(
         held: closed ? undefined : attachment.held,
         phase: { status: "ready", attempt: phase.attempt },
         browser: event.state,
-        unseen: attachment.unseen.filter(id => event.state?.tabs.some(tab => tab.id === id)),
+        unseen: attachment.unseen.filter((id) => event.state?.tabs.some((tab) => tab.id === id)),
         unnamed: sameIDs(attachment.unnamed, event.unnamed ?? []) ? attachment.unnamed : (event.unnamed ?? []),
         failure,
         strip: mirrored.strip,
@@ -1454,7 +1519,11 @@ function blank(tab: Browser.Tab) {
   return !tab.url || tab.url === "about:blank"
 }
 
-function suspend(attachment: Attachment, reason: Extract<Phase,{status:"suspended"}>["reason"], browser = attachment.browser): Attachment {
+function suspend(
+  attachment: Attachment,
+  reason: Extract<Phase, { status: "suspended" }>["reason"],
+  browser = attachment.browser,
+): Attachment {
   return {
     ...attachment,
     phase: { status: "suspended", reason },

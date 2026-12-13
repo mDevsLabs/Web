@@ -22,8 +22,7 @@ export type RevealEvent =
   | { readonly type: "window.closed" }
 
 export type RevealCommand =
-  | { readonly type: "show"; readonly reason: RevealReason }
-  | { readonly type: "cancel-timeout" }
+  { readonly type: "show"; readonly reason: RevealReason } | { readonly type: "cancel-timeout" }
 
 export type RevealTransition = {
   readonly state: RevealState

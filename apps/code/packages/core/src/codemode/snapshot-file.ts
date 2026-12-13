@@ -78,7 +78,7 @@ const layer = Layer.effect(
       if (!safeRunID(runID)) return Option.none<CodeModeSnapshots.Saved>()
       const target = file(runID)
       const info = yield* fs.stat(target).pipe(Effect.catch(() => Effect.undefined))
-      if (!info || info.type !== "File") return Option.none<CodeModeSnapshots.Saved>()
+      if (info?.type !== "File") return Option.none<CodeModeSnapshots.Saved>()
       if (info.size > ByteSize.bytes(MAX_BYTES)) return yield* discard(target)
       // A read that fails for a temporary reason is not damage, so the file stays for a later attempt.
       const content = yield* fs.readFile(target).pipe(Effect.catch(() => Effect.undefined))

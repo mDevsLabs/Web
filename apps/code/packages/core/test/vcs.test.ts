@@ -1245,9 +1245,7 @@ describe.concurrent("Vcs", () => {
           "v2.txt",
         ])
         expect(yield* Effect.promise(() => fs.readFile(path.join(directory, ".git/config"), "utf8"))).toBe(config)
-        expect(
-          yield* Effect.promise(() => Bun.file(path.join(directory, ".git/mai-review.json")).exists()),
-        ).toBeFalse()
+        expect(yield* Effect.promise(() => Bun.file(path.join(directory, ".git/mai-review.json")).exists())).toBeFalse()
         yield* Effect.promise(() => $`git config branch.feature.mai-merge-base missing`.cwd(directory).quiet())
         expect(yield* vcs.base()).toEqual({ name: "v2", ref: "refs/remotes/origin/v2", source: "reflog" })
         yield* Effect.promise(() => $`git checkout -b uncertain HEAD`.cwd(directory).quiet())

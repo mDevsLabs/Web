@@ -50,8 +50,7 @@ export type LinkExistsTransition = { readonly state: LinkExistsState; readonly e
 
 /** What a link reads now: a value, or the check to wait for. */
 export type LinkExistsAnswer =
-  | { readonly kind: "value"; readonly value: boolean }
-  | { readonly kind: "pending"; readonly attempt: number }
+  { readonly kind: "value"; readonly value: boolean } | { readonly kind: "pending"; readonly attempt: number }
 
 const NONE: readonly LinkExistsEffect[] = []
 

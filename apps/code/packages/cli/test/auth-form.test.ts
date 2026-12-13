@@ -60,13 +60,13 @@ test("preserves empty strings and equals signs in supplied text", async () => {
 })
 
 const invalidAnswers: { fields: FormFields | undefined; supplied: string[]; error: string }[] = [
-  { fields: undefined, supplied: ["missing-separator"], error: "Expected --answer key=value" },
-  { fields: undefined, supplied: ["=missing-key"], error: "Expected --answer key=value" },
-  { fields: undefined, supplied: ["unknown=value"], error: "Unknown form field: unknown" },
+  { fields: undefined, supplied: ["missing-separator"], error: "Format attendu : --answer cle=valeur" },
+  { fields: undefined, supplied: ["=missing-key"], error: "Format attendu : --answer cle=valeur" },
+  { fields: undefined, supplied: ["unknown=value"], error: "Champ de formulaire inconnu : unknown" },
   {
     fields: [{ type: "string", key: "known" }],
     supplied: ["unknown=value"],
-    error: "Unknown form field: unknown",
+    error: "Champ de formulaire inconnu : unknown",
   },
   {
     fields: [
@@ -74,29 +74,29 @@ const invalidAnswers: { fields: FormFields | undefined; supplied: string[]; erro
       { type: "string", key: "host", when: [{ key: "enabled", op: "eq", value: true }] },
     ],
     supplied: ["host=example.com"],
-    error: "Form field is not active: host",
+    error: "Le champ de formulaire n’est pas actif : host",
   },
-  { fields: [{ type: "integer", key: "count" }], supplied: ["count=1.5"], error: "Expected an integer" },
-  { fields: [{ type: "boolean", key: "enabled" }], supplied: ["enabled=yes"], error: "Expected a JSON value" },
+  { fields: [{ type: "integer", key: "count" }], supplied: ["count=1.5"], error: "Nombre entier attendu" },
+  { fields: [{ type: "boolean", key: "enabled" }], supplied: ["enabled=yes"], error: "Valeur JSON attendue" },
   {
     fields: [{ type: "string", key: "server", format: "uri", hidden: true }],
     supplied: ["server=not a URL"],
-    error: "Expected a URL",
+    error: "URL attendue",
   },
   {
     fields: [{ type: "string", key: "required", hidden: true, required: true }],
     supplied: [],
-    error: "Answer required",
+    error: "Réponse requise",
   },
   {
     fields: [{ type: "multiselect", key: "scopes", options: [{ value: "read", label: "Read" }] }],
     supplied: ['scopes=["write"]'],
-    error: "Select only available options",
+    error: "Sélectionnez uniquement des options disponibles",
   },
   {
     fields: [{ type: "external", key: "approve", url: "https://example.com" }],
     supplied: ["approve=true"],
-    error: "requires interactive confirmation",
+    error: "requiert une confirmation interactive",
   },
 ]
 

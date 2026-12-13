@@ -17,11 +17,7 @@ export const Mark = (props: { class?: string }) => {
 
 export const Splash = (props: Pick<ComponentProps<"div">, "ref" | "class">) => {
   return (
-    <div
-      ref={props.ref}
-      data-component="logo-splash"
-      classList={{ [props.class ?? ""]: !!props.class }}
-    >
+    <div ref={props.ref} data-component="logo-splash" classList={{ [props.class ?? ""]: !!props.class }}>
       <img src={brandLogoUrl} alt="mAI Code" draggable={false} data-slot="logo-splash-image" />
     </div>
   )

@@ -36,7 +36,7 @@ import { useStorageOptional } from "./storage"
 import { DevTools } from "../devtools"
 import { configDirectories } from "../util/config-directories"
 
-const themePerformance = DevTools.register({ id: "theme-performance", title: "Theme performance" })
+const themePerformance = DevTools.register({ id: "theme-performance", title: "Performances des thèmes" })
 export type ThemeError = { name: string; error: Error }
 type ThemeErrorHandler = (event: ThemeError) => void
 

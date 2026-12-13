@@ -53,8 +53,7 @@ export type SkillTemplateInstallSuccess = {
 };
 
 export type SkillTemplateInstallResult =
-  | SkillTemplateInstallSuccess
-  | SkillTemplateInstallFailure;
+  SkillTemplateInstallSuccess | SkillTemplateInstallFailure;
 
 function isUniqueViolation(error: unknown): boolean {
   return (
@@ -214,8 +213,7 @@ export async function installSkillTemplate(params: {
 }
 
 export type SkillTemplateUninstallResult =
-  | { ok: true; removed: boolean; message: string }
-  | SkillTemplateInstallFailure;
+  { ok: true; removed: boolean; message: string } | SkillTemplateInstallFailure;
 
 export async function uninstallSkillTemplate(params: {
   templateId: string;

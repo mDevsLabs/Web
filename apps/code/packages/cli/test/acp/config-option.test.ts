@@ -40,7 +40,7 @@ describe("acp config options", () => {
     expect(effortOption("test", "effort")).toEqual({
       id: "effort",
       name: "Effort",
-      description: "Available effort levels for this model",
+      description: "Niveaux d’effort disponibles pour ce modèle",
       category: "thought_level",
       type: "select",
       currentValue: "default",

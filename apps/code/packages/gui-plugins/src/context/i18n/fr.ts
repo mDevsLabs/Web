@@ -9,7 +9,7 @@ export default {
   "export.session": "Exporter la session",
   "stats.session": "Session",
   "stats.messages": "Messages",
-  "stats.provider": "Fournisseur",
+  "stats.provider": "Compte",
   "stats.model": "Modèle",
   "stats.limit": "Limite de contexte",
   "stats.totalTokens": "Total des jetons",

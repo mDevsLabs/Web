@@ -105,7 +105,7 @@ export function TerminalPane(props: {
         const output = [item.data]
         while (true) {
           const next = stream[0]
-          if (!next || next.type !== "output") break
+          if (next?.type !== "output") break
           output.push(next.data)
           stream.shift()
         }
@@ -276,40 +276,38 @@ export function TerminalPane(props: {
       onMouseDown={() => interact()}
     >
       <Show when={!failure()} fallback={<text fg={theme.text.feedback.error.base}>{failure()}</text>}>
-        <>
-          <embeddedTerminal
-            transparentBackground={themes.currentTokens().background.raised.base.a === 0}
-            ref={(value) => {
-              terminal = value
-              props.onFocusRequest?.(() => {
-                value.focus()
-                interact()
-              })
-              terminalSize = { cols: 80, rows: 24 }
-              if (canonicalSize) {
-                value.width = canonicalSize.cols
-                value.height = canonicalSize.rows
-              }
-              applyTerminalTheme()
-            }}
-            position="absolute"
-            left={1}
-            top={0}
-            width={80}
-            height={24}
-            onData={(data, source) => {
-              if (source === "input") sendInput(data)
-            }}
-            onTerminalResize={(cols, rows) => {
-              terminalSize = { cols, rows }
-              if (waitingSize && sameSize(waitingSize.size, terminalSize)) {
-                waitingSize.resolve()
-                waitingSize = undefined
-              }
-              processStream()
-            }}
-          />
-        </>
+        <embeddedTerminal
+          transparentBackground={themes.currentTokens().background.raised.base.a === 0}
+          ref={(value) => {
+            terminal = value
+            props.onFocusRequest?.(() => {
+              value.focus()
+              interact()
+            })
+            terminalSize = { cols: 80, rows: 24 }
+            if (canonicalSize) {
+              value.width = canonicalSize.cols
+              value.height = canonicalSize.rows
+            }
+            applyTerminalTheme()
+          }}
+          position="absolute"
+          left={1}
+          top={0}
+          width={80}
+          height={24}
+          onData={(data, source) => {
+            if (source === "input") sendInput(data)
+          }}
+          onTerminalResize={(cols, rows) => {
+            terminalSize = { cols, rows }
+            if (waitingSize && sameSize(waitingSize.size, terminalSize)) {
+              waitingSize.resolve()
+              waitingSize = undefined
+            }
+            processStream()
+          }}
+        />
       </Show>
     </box>
   )

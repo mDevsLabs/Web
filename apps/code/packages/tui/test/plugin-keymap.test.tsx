@@ -34,20 +34,20 @@ test("setup layers before and after await reach keyboard, palette, and slash acr
   await setup.waitForFrame((frame) => frame.includes("Setup keymap ran 3"))
 
   await openPlugin(setup)
-  await setup.waitForFrame((frame) => frame.includes("disable"))
+  await setup.waitForFrame((frame) => frame.includes("désactiver"))
   setup.mockInput.pressEnter()
-  await setup.waitForFrame((frame) => frame.includes("inactive"))
+  await setup.waitForFrame((frame) => frame.includes("inactif"))
   setup.mockInput.pressEscape()
   setup.mockInput.pressKey("g", { ctrl: true })
   setup.mockInput.pressKey("F9")
   await search(setup, "Setup check")
-  await setup.waitForFrame((frame) => frame.includes("No results found"))
+  await setup.waitForFrame((frame) => frame.includes("Aucun résultat trouvé"))
   expect(setup.captureCharFrame()).not.toContain("Setup keymap ran 4")
   expect(setup.captureCharFrame()).not.toContain("Sync keymap ran 2")
   setup.mockInput.pressEscape()
 
   await openPlugin(setup)
-  await setup.waitForFrame((frame) => frame.includes("inactive"))
+  await setup.waitForFrame((frame) => frame.includes("inactif"))
   setup.mockInput.pressEnter()
   await setup.waitForFrame((frame) => frame.includes("Fixture ready generation 1"))
   setup.mockInput.pressEscape()
@@ -108,10 +108,10 @@ test("failed setup reports batched layer errors and disposes earlier and later s
     config: { animations: false, plugins: [{ package: plugin.directory, options: { fail: true } }] },
   })
   await setup.ready
-  await setup.waitForFrame((frame) => frame.includes("ctrl+p commands"))
+  await setup.waitForFrame((frame) => frame.includes("ctrl+p commandes"))
 
   await openPlugin(setup)
-  await setup.waitForFrame((frame) => frame.includes("view error"))
+  await setup.waitForFrame((frame) => frame.includes("voir l’erreur"))
   setup.mockInput.pressKey(" ")
   await setup.waitForFrame((frame) => frame.includes("Palette commands require an ID"))
   setup.mockInput.pressEscape()
@@ -128,7 +128,7 @@ test("failed setup reports batched layer errors and disposes earlier and later s
 
 async function search(setup: Fixture, query: string) {
   setup.mockInput.pressKey("p", { ctrl: true })
-  await setup.waitForFrame((frame) => frame.includes("Commands"))
+  await setup.waitForFrame((frame) => frame.includes("Commandes"))
   await setup.waitFor(() => setup.renderer.currentFocusedEditor instanceof InputRenderable)
   await setup.mockInput.typeText(query)
 }

@@ -10,14 +10,14 @@ export type IntegrationChoice = {
   hint?: string
 }
 
-export async function selectIntegration(choices: IntegrationChoice[], kind = "integration") {
+export async function selectIntegration(choices: IntegrationChoice[], kind = "intégration") {
   const result = await new AutocompletePrompt<IntegrationChoice>({
     options: choices,
     filter: (search, choice) =>
       [choice.label, choice.value, choice.category].some((value) => value.toLowerCase().includes(search.toLowerCase())),
-    validate: (value) => (value ? undefined : `Select an ${kind}`),
+    validate: (value) => (value ? undefined : `Sélectionner : ${kind}`),
     render() {
-      const title = `${color.gray(S_BAR)}\n${symbol(this.state)}  Select ${kind}`
+      const title = `${color.gray(S_BAR)}\n${symbol(this.state)}  Choisir ${kind}`
       if (this.state === "submit") {
         const choice = choices.find((item) => item.value === this.value)
         return `${title}\n${color.gray(S_BAR)}  ${color.dim(choice?.label ?? "")}`
@@ -43,9 +43,9 @@ export async function selectIntegration(choices: IntegrationChoice[], kind = "in
       ])
       return [
         title,
-        `${color.cyan(S_BAR)}  ${color.dim("Search:")} ${this.isNavigating ? color.dim(this.userInput) : this.userInputWithCursor}`,
+        `${color.cyan(S_BAR)}  ${color.dim("Rechercher :")} ${this.isNavigating ? color.dim(this.userInput) : this.userInputWithCursor}`,
         ...(visible.length === 0 && this.userInput
-          ? [`${color.cyan(S_BAR)}  ${color.yellow(`No ${kind}s found`)}`]
+          ? [`${color.cyan(S_BAR)}  ${color.yellow(`Aucun résultat pour ${kind}`)}`]
           : []),
         ...(this.state === "error" && visible.length > 0
           ? [`${color.yellow(S_BAR)}  ${color.yellow(this.error)}`]
@@ -55,13 +55,13 @@ export async function selectIntegration(choices: IntegrationChoice[], kind = "in
         ...(start + maxItems < this.filteredOptions.length ? [`${color.cyan(S_BAR)}  ${color.dim("…")}`] : []),
         `${color.cyan(S_BAR)}  ${color.dim(
           (process.stdout.columns ?? 80) < 50
-            ? "↑/↓ navigate • Enter select"
-            : "↑/↓ to select • Enter: confirm • Type: to search",
+            ? "↑/↓ naviguer • Entrée valider"
+            : "↑/↓ sélectionner • Entrée : confirmer • Taper : rechercher",
         )}`,
         color.cyan(S_BAR_END),
       ].join("\n")
     },
   }).prompt()
   if (typeof result === "string" || typeof result === "symbol") return result
-  throw new Error(`No ${kind} selected`)
+  throw new Error(`Aucune sélection pour ${kind}`)
 }

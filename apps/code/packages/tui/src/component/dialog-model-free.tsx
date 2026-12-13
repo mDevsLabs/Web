@@ -1,11 +1,10 @@
-import * as fuzzysort from "fuzzysort"
 import { createMemo, createSignal } from "solid-js"
 import { useData } from "../context/data"
 import { useLocal } from "../context/local"
 import { useLocation } from "../context/location"
 import { modelPreferenceKey } from "../model-preference"
 import { DialogSelect, type DialogSelectOption } from "../ui/dialog-select"
-import { FavoriteMarker, ModelDetail, prioritizeFavorites } from "./model-options"
+import { FavoriteMarker, ModelDetail, modelSearchText, prioritizeFavorites, rankTuiModels } from "./model-options"
 
 /** Sélecteur des modèles mAI lorsque le compte n'est pas encore synchronisé. */
 export function DialogFreeModels(props: {
@@ -30,6 +29,7 @@ export function DialogFreeModels(props: {
         return {
           value,
           title: model.name,
+          searchText: modelSearchText(model),
           footer: isFavorite(value) ? <FavoriteMarker /> : undefined,
           detail: () => <ModelDetail model={model} price={false} />,
           onSelect: () => props.onSelect(model.providerID, model.id),
@@ -47,11 +47,7 @@ export function DialogFreeModels(props: {
         },
       ]
     }
-    if (needle)
-      return prioritizeFavorites(
-        fuzzysort.go(needle, all, { key: "title" }).map((item) => item.obj),
-        favoritePriority,
-      )
+    if (needle) return rankTuiModels(needle, all, favoritePriority)
     const rank = (option: (typeof all)[number]) => recentRank.get(modelPreferenceKey(option.value)) ?? Infinity
     return prioritizeFavorites(
       all.toSorted((a, b) => rank(a) - rank(b)),

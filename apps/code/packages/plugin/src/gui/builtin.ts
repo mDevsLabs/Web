@@ -3,7 +3,16 @@
 
 import type { Schema } from "effect"
 import type { Context } from "./context.js"
-import { Registry, type Catalog, type Cleanup, type Contract, type Messages, type Persisted, type StoreDeclaration, type StoreFrom } from "./core.js"
+import {
+  Registry,
+  type Catalog,
+  type Cleanup,
+  type Contract,
+  type Messages,
+  type Persisted,
+  type StoreDeclaration,
+  type StoreFrom,
+} from "./core.js"
 import type { Desktop, Layout, Locale, OpenOptions, SessionRef, StorageScope, StoreOptions } from "./host-apis.js"
 import type { MainContext } from "./main.js"
 import type { Command, IconName, Panel, PanelTab, SlotMap } from "./registries.js"
@@ -540,34 +549,32 @@ export function builtinMainContext(ctx: MainContext): BuiltinMainContext {
 }
 
 /**
- * A built-in's copy by locale: English inline, and other locales inline or as a loader the host calls when the user
- * picks that locale, so a built-in's translations load only when used. A loader that fails leaves English.
+ * Catalogue de textes d’un plugin intégré : copie française incluse directement (et éventuelles surcharges).
  *
  * @example
  * ```ts
- * i18n: builtinCatalog({ en, de: () => import("./i18n/de") })
+ * i18n: builtinCatalog({ fr })
  * ```
  */
 export type BuiltinCatalog = {
-  /** English, the source copy and the fallback for every key. */
-  readonly en: Messages
+  /** Copie française principale, utilisée comme unique langue de référence. */
+  readonly fr: Messages
 } & {
   readonly [locale: string]:
     | Messages
     | (() => Promise<{
-        /** The locale's messages. */
+        /** Les messages de la langue. */
         readonly default: Messages
       }>)
 }
 
 /**
- * Declares a built-in's catalog with lazily loaded locales. Both hosts load a locale's loader when the user picks it;
- * a plugin bundle's catalog is checked to be inline.
+ * Déclare le catalogue d’un plugin intégré.
  *
- * @param catalog - English inline, other locales inline or as loaders.
- * @returns The catalog, as `Plugin.define` takes it.
+ * @param catalog - Copie française principale et éventuelles surcharges.
+ * @returns Le catalogue au format attendu par `Plugin.define`.
  */
 export function builtinCatalog(catalog: BuiltinCatalog): Catalog {
-  // SAFETY: both hosts read a catalog as `BuiltinCatalog` and call a locale's loader; only built-ins pass one.
+  // SAFETY: les deux hôtes lisent ce catalogue comme `BuiltinCatalog` ; seuls les plugins intégrés en passent un.
   return catalog as Catalog
 }

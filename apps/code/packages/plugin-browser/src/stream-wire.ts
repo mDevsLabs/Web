@@ -202,7 +202,9 @@ export function decodeFrame(raw: Uint8Array): Frame {
     throw new WireProtocolError(`Frame payload exceeds limit: ${length} bytes.`)
   }
   if (raw.byteLength !== FRAME_HEADER_BYTES + length) {
-    throw new WireProtocolError(`Frame length mismatch: header declares ${length}, actual ${raw.byteLength - FRAME_HEADER_BYTES}.`)
+    throw new WireProtocolError(
+      `Frame length mismatch: header declares ${length}, actual ${raw.byteLength - FRAME_HEADER_BYTES}.`,
+    )
   }
   const payload = raw.subarray(FRAME_HEADER_BYTES)
 

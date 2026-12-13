@@ -3,11 +3,11 @@
 Utilitaires partagés par tout le dépôt : identifiants, chemins, processus,
 verrous, reprises, texte, observation.
 
-| | |
-| --- | --- |
-| Dossier | `packages/util` |
-| Typecheck | `bun run typecheck`, `bun run typecheck:dist` |
-| Tests | `bun run test` (fichiers `*.test.ts` à côté du code) |
+|           |                                                      |
+| --------- | ---------------------------------------------------- |
+| Dossier   | `packages/util`                                      |
+| Typecheck | `bun run typecheck`, `bun run typecheck:dist`        |
+| Tests     | `bun run test` (fichiers `*.test.ts` à côté du code) |
 
 ## Structure
 

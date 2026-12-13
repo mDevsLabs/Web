@@ -18,7 +18,7 @@ import { MobileNavigation } from "@/components/site/navbar/mobile-navigation";
 import { SocialLinks } from "@/components/site/navbar/social-links";
 import { useNavbarAccount } from "@/components/site/navbar/use-navbar-account";
 import { useScrolled } from "@/components/site/navbar/use-scrolled";
-import Link from "@/components/site/router";
+import { HostLink, Link } from "@/components/site/router";
 import { PageSearch } from "@/components/site/ui/search-bar";
 import type { ChangelogsByProject } from "@/lib/site/changelog";
 import type { NewsArticle } from "@/lib/site/news";
@@ -36,6 +36,7 @@ interface NavbarProps {
 export function Navbar({ changelogs, news }: NavbarProps) {
   const pathname = usePathname();
   const account = useNavbarAccount();
+  const AccountLink = account.isAuthenticated ? Link : HostLink;
   const scrolled = useScrolled();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCommandOpen, setIsCommandOpen] = useState(false);
@@ -108,14 +109,16 @@ export function Navbar({ changelogs, news }: NavbarProps) {
             </button>
 
             {/* Compte (mobile icon) */}
-            <Link
+            <AccountLink
               aria-label={account.accountLabel}
               className={`md:hidden flex h-11 w-11 items-center justify-center rounded-full border transition-[background-color,transform] duration-150 active:scale-95 ${
                 pathname.startsWith("/account")
                   ? "border-purple-300 bg-purple-50 text-purple-700"
                   : "border-black/10 bg-black/5 text-slate-600 hover:bg-black/10"
               }`}
-              href={account.accountHref}
+              href={
+                account.isAuthenticated ? account.accountHref : account.authHref
+              }
               onClick={() => setIsMobileMenuOpen(false)}
             >
               {account.accountInitials ? (
@@ -125,7 +128,7 @@ export function Navbar({ changelogs, news }: NavbarProps) {
               ) : (
                 <UserRound className="w-5 h-5" />
               )}
-            </Link>
+            </AccountLink>
 
             {/* Mobile Menu Toggle */}
             <button

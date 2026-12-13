@@ -60,8 +60,10 @@ test("audits deterministic flowchart and state layout families", () => {
   expect(summary.state.crossings.total).toBe(0)
 
   const sampleDeterminism = [
-    fixtures.find((candidate) => candidate.kind === "flowchart" && candidate.curated) ?? fixtures.find((candidate) => candidate.kind === "flowchart")!,
-    fixtures.find((candidate) => candidate.kind === "state" && candidate.curated) ?? fixtures.find((candidate) => candidate.kind === "state")!,
+    fixtures.find((candidate) => candidate.kind === "flowchart" && candidate.curated) ??
+      fixtures.find((candidate) => candidate.kind === "flowchart")!,
+    fixtures.find((candidate) => candidate.kind === "state" && candidate.curated) ??
+      fixtures.find((candidate) => candidate.kind === "state")!,
   ]
   for (const fixture of sampleDeterminism) {
     const first = auditFixture(fixture, 80)

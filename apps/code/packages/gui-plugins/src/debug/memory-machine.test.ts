@@ -45,18 +45,18 @@ describe("transitionMemoryDiagnostics", () => {
     // Nor once diagnostics are on again: the sample belongs to the earlier run.
     const restarted = after(on, { type: "tick", run: 1 }, off, on)
 
-    expect(
-      transitionMemoryDiagnostics(restarted, { type: "sample.collected", attempt: 2, line: "{}\n" }).state,
-    ).toBe(restarted)
+    expect(transitionMemoryDiagnostics(restarted, { type: "sample.collected", attempt: 2, line: "{}\n" }).state).toBe(
+      restarted,
+    )
   })
 
   test("a hung renderer stays skipped across off and on until its probe settles", () => {
     const state = after(on, { type: "probe.started", contentsId: 7 }, off, on)
 
     expect(isRendererProbing(state, 7)).toBe(true)
-    expect(isRendererProbing(transitionMemoryDiagnostics(state, { type: "probe.settled", contentsId: 7 }).state, 7)).toBe(
-      false,
-    )
+    expect(
+      isRendererProbing(transitionMemoryDiagnostics(state, { type: "probe.settled", contentsId: 7 }).state, 7),
+    ).toBe(false)
   })
 
   test("a sample writes its line, then waits for the next interval; a failure is logged and waits too", () => {

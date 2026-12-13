@@ -227,7 +227,7 @@ test("local config commands do not start or require a server", async () => {
       child.exited,
     ])
     expect({ exitCode, stderr }).toEqual({ exitCode: 0, stderr: "" })
-    expect(stdout).toContain('MCP server "demo" added')
+    expect(stdout).toContain("Serveur MCP « demo » ajouté")
     const config = await Bun.file(path.join(root, "config", "mai.json")).json()
     expect(config).toMatchObject({
       mcp: {

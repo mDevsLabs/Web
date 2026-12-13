@@ -29,7 +29,8 @@ export function webPage(url: string) {
   if (url.length > MAX_URL_LENGTH || !URL.canParse(url)) return undefined
   const parsed = new URL(url)
 
-  if ((parsed.protocol !== "http:" && parsed.protocol !== "https:") || parsed.username || parsed.password) return undefined
+  if ((parsed.protocol !== "http:" && parsed.protocol !== "https:") || parsed.username || parsed.password)
+    return undefined
 
   return {
     key: `${parsed.host.replace(/^www\./, "")}${parsed.pathname.replace(/\/+$/, "")}${parsed.search}${parsed.hash}`,
@@ -46,7 +47,9 @@ export function pageKey(url: string) {
 export function pageTitle(title: string) {
   const trimmed = title.trim()
 
-  return trimmed.length > MAX_TITLE_LENGTH ? trimmed.slice(0, MAX_TITLE_LENGTH).replace(/[\uD800-\uDBFF]$/, "") : trimmed
+  return trimmed.length > MAX_TITLE_LENGTH
+    ? trimmed.slice(0, MAX_TITLE_LENGTH).replace(/[\uD800-\uDBFF]$/, "")
+    : trimmed
 }
 
 /** The address without its web scheme or a leading `www.`, as people type it. */

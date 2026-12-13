@@ -67,7 +67,9 @@ export function adoptLegacyBlobs(tx: Parameters<DatabaseMigration.Imperative["up
         (handle) => Effect.promise(() => handle.close()),
       ).pipe(
         // A file that can't be read is left as it is rather than holding up the upgrade.
-        Effect.catchCause((cause) => Effect.logWarning("skipped an old blob file that could not be read", { id, cause })),
+        Effect.catchCause((cause) =>
+          Effect.logWarning("skipped an old blob file that could not be read", { id, cause }),
+        ),
       ),
     )
   })

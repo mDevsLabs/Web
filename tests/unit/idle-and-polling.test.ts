@@ -50,8 +50,11 @@ describe("Hooks & rafraîchissements côté client — pause onglet masqué / in
       "components/vibe/pages/BooksPage.tsx",
     ];
     for (const file of files) {
-      const src = readFileSync(join(ROOT, file), "utf8");
-      expect(src, `${file} doit utiliser useIdle`).toContain("useIdle");
+      const sourceFile = file.endsWith("MessagesPage.tsx")
+        ? "components/vibe/messages/page/useMessagesPageData.ts"
+        : file;
+      const src = readFileSync(join(ROOT, sourceFile), "utf8");
+      expect(src, `${sourceFile} doit utiliser useIdle`).toContain("useIdle");
       expect(src, `${file} doit utiliser usePageVisible`).toContain(
         "usePageVisible"
       );

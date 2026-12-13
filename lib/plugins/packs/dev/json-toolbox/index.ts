@@ -13,8 +13,7 @@ const MAX_OUTPUT_CHARS = 100_000;
 const MAX_STATS_NODES = 100_000;
 
 type ParseResult =
-  | { ok: true; value: unknown; depth: number }
-  | { ok: false; error: string };
+  { ok: true; value: unknown; depth: number } | { ok: false; error: string };
 
 function measureDepth(value: unknown, depth = 1): number {
   if (depth > MAX_DEPTH) {

@@ -3,10 +3,32 @@ export * as MaiAuthRoutes from "./mai-auth-routes"
 import {
   MaiAuthClient,
   type MaiAuthStepResult,
+  type MaiApiResult,
+  type MaiSyncRequestOptions,
+  buildFallbackMcpTemplatesSnapshot,
+  buildFallbackPluginsSnapshot,
+  buildFallbackSkillsSnapshot,
+  deleteMaiPersonalSkill,
+  fetchMaiMcpTemplates,
+  fetchMaiPlugins,
+  fetchMaiSkills,
+  fetchMaiSync,
+  installMaiMcpTemplate,
+  installMaiPlugin,
+  installMaiSkillTemplate,
+  invalidateMaiSyncCache,
   readSessionTokenFromHandoff,
   sanitizeThirdPartyProviderEnv,
+  uninstallMaiMcpTemplate,
+  uninstallMaiPlugin,
+  uninstallMaiSkillTemplate,
+  updateMaiMcpTemplate,
+  updateMaiPersonalSkill,
+  updateMaiPlugin,
+  updateMaiSkillTemplate,
 } from "@mdevs/mai-auth"
-import { Context, Effect } from "effect"
+import { LocationServiceMap } from "@mdevs/mai-core/location-service-map"
+import { Context, Effect, Option } from "effect"
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http"
 import { ServerAuth } from "./auth"
 import { authorizedRequest, unauthorizedResponse } from "./middleware/authorization"
@@ -15,10 +37,9 @@ import { authorizedRequest, unauthorizedResponse } from "./middleware/authorizat
  * Fabrique injectable pour `MaiAuthClient` (permet de mocker les appels
  * réseau mAI dans les tests unitaires sans dépendre d'Internet).
  */
-export const ClientFactory = Context.Reference<() => MaiAuthClient>(
-  "@mdevs/mai-server/MaiAuthClientFactory",
-  { defaultValue: () => () => new MaiAuthClient() },
-)
+export const ClientFactory = Context.Reference<() => MaiAuthClient>("@mdevs/mai-server/MaiAuthClientFactory", {
+  defaultValue: () => () => new MaiAuthClient(),
+})
 
 function syncProcessSessionEnv(result: MaiAuthStepResult) {
   if (result.ok && result.status === "authenticated") {
@@ -69,6 +90,15 @@ function asObject(value: unknown): Record<string, unknown> {
 function readString(body: Record<string, unknown>, key: string): string {
   const raw = body[key]
   return typeof raw === "string" ? raw : ""
+}
+
+function readStringRecord(value: unknown): Record<string, string> | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined
+  return Object.fromEntries(
+    Object.entries(value as Record<string, unknown>).filter(
+      (entry): entry is [string, string] => typeof entry[1] === "string",
+    ),
+  )
 }
 
 function checkAuth(auth: ServerAuth.Info) {
@@ -144,7 +174,10 @@ export const layer = HttpRouter.use((router) =>
     const createClient = yield* ClientFactory
 
     const guarded = (
-      run: (client: MaiAuthClient, body: Record<string, unknown>) => Effect.Effect<HttpServerResponse.HttpServerResponse>,
+      run: (
+        client: MaiAuthClient,
+        body: Record<string, unknown>,
+      ) => Effect.Effect<HttpServerResponse.HttpServerResponse>,
     ) =>
       Effect.gen(function* () {
         const denied = yield* checkAuth(auth)
@@ -188,6 +221,314 @@ export const layer = HttpRouter.use((router) =>
         )
       })
 
+    const reloadSyncedCatalog = Effect.gen(function* () {
+      const maybeLocations = yield* Effect.serviceOption(LocationServiceMap.Service)
+      yield* Option.match(maybeLocations, {
+        onNone: () => Effect.void,
+        onSome: (locations) => locations.reload.pipe(Effect.catchCause(() => Effect.void)),
+      })
+    })
+
+    const refreshAndReloadSyncedCatalog = (token: string, reqOpts: MaiSyncRequestOptions) =>
+      Effect.gen(function* () {
+        invalidateMaiSyncCache(token, reqOpts)
+        yield* Effect.tryPromise(() => fetchMaiSync(token, { ...reqOpts, cache: true, refresh: true })).pipe(
+          Effect.catchCause(() => Effect.void),
+        )
+        yield* reloadSyncedCatalog
+      })
+
+    const reloadIfAuthenticated = (client: MaiAuthClient, result: MaiAuthStepResult) => {
+      if (!result.ok || result.status !== "authenticated") return Effect.void
+      const token = activeTokenForClient(client)
+      if (!token) return reloadSyncedCatalog
+      return refreshAndReloadSyncedCatalog(token, { apiBase: client.baseUrl, fetchImpl: client.fetcher })
+    }
+
+    const proxyMaiExtension = <T extends object>(options: {
+      readonly parseBody?: boolean
+      readonly reloadOnSuccess?: boolean
+      readonly run: (
+        token: string,
+        reqOpts: MaiSyncRequestOptions,
+        body: Record<string, unknown>,
+        request: HttpServerRequest.HttpServerRequest,
+      ) => Promise<MaiApiResult<T>>
+    }) =>
+      Effect.gen(function* () {
+        const denied = yield* checkAuth(auth)
+        if (denied) return denied
+        const request = yield* HttpServerRequest.HttpServerRequest
+        const body = options.parseBody ? yield* parseJsonBody() : {}
+        const client = createClient()
+        const token = activeTokenForClient(client)
+        if (!token) {
+          return HttpServerResponse.jsonUnsafe(
+            {
+              ok: false,
+              status: 401,
+              code: "unauthenticated",
+              requiresRelogin: true,
+              message: "Connectez-vous à votre compte mAI (/login) pour gérer vos extensions.",
+            },
+            { status: 401 },
+          )
+        }
+        const reqOpts: MaiSyncRequestOptions = { apiBase: client.baseUrl, fetchImpl: client.fetcher }
+        return yield* Effect.tryPromise(() => options.run(token, reqOpts, body, request)).pipe(
+          Effect.flatMap((result) =>
+            Effect.gen(function* () {
+              if (!result.ok) {
+                return HttpServerResponse.jsonUnsafe(
+                  {
+                    ok: false,
+                    status: result.status,
+                    code: result.requiresRelogin ? "relogin_required" : "api_error",
+                    requiresRelogin: result.requiresRelogin ?? false,
+                    message: result.error,
+                  },
+                  { status: result.status },
+                )
+              }
+              if (options.reloadOnSuccess) {
+                yield* refreshAndReloadSyncedCatalog(token, reqOpts)
+              }
+              return HttpServerResponse.jsonUnsafe({ ok: true, ...result.data }, { status: result.status })
+            }),
+          ),
+          Effect.catchCause(() =>
+            Effect.succeed(
+              HttpServerResponse.jsonUnsafe(
+                {
+                  ok: false,
+                  status: 500,
+                  code: "internal_error",
+                  message: "Erreur interne du serveur local mAI lors de la gestion des extensions.",
+                },
+                { status: 500 },
+              ),
+            ),
+          ),
+        )
+      })
+
+    const decodePathParam = (requestUrl: string, prefix: string) => {
+      const pathname = new URL(requestUrl, "http://localhost").pathname
+      const raw = pathname.startsWith(prefix) ? pathname.slice(prefix.length) : ""
+      return decodeURIComponent(raw.replace(/\/+$/, ""))
+    }
+
+    yield* router.add(
+      "GET",
+      "/mai-auth/catalog",
+      guardedGet((client) =>
+        Effect.sync(() => {
+          const status = computeStatus(client)
+          return HttpServerResponse.jsonUnsafe({
+            ok: true,
+            plugins: buildFallbackPluginsSnapshot(),
+            mcpTemplates: buildFallbackMcpTemplatesSnapshot({ tier: status.tier }),
+            skills: buildFallbackSkillsSnapshot({ tier: status.tier }),
+          })
+        }),
+      ),
+    )
+
+    yield* router.add(
+      "GET",
+      "/mai-auth/plugins",
+      proxyMaiExtension({
+        run: (token, reqOpts) => fetchMaiPlugins(token, reqOpts),
+      }),
+    )
+
+    yield* router.add(
+      "POST",
+      "/mai-auth/plugins",
+      proxyMaiExtension({
+        parseBody: true,
+        reloadOnSuccess: true,
+        run: (token, reqOpts, body) => installMaiPlugin(token, readString(body, "pluginId"), reqOpts),
+      }),
+    )
+
+    yield* router.add(
+      "PATCH",
+      "/mai-auth/plugins/:id",
+      proxyMaiExtension({
+        parseBody: true,
+        reloadOnSuccess: true,
+        run: (token, reqOpts, body, request) => {
+          const id = decodePathParam(request.url, "/mai-auth/plugins/")
+          const fields = readStringRecord(body.fields)
+          return updateMaiPlugin(
+            token,
+            id,
+            {
+              ...(body.kind === "user" || body.kind === "builtin" ? { kind: body.kind } : {}),
+              ...(typeof body.isEnabled === "boolean" ? { isEnabled: body.isEnabled } : {}),
+              ...(typeof body.token === "string" ? { token: body.token } : {}),
+              ...(fields ? { fields } : {}),
+              ...(typeof body.disconnectToken === "boolean" ? { disconnectToken: body.disconnectToken } : {}),
+            },
+            reqOpts,
+          )
+        },
+      }),
+    )
+
+    yield* router.add(
+      "DELETE",
+      "/mai-auth/plugins/:id",
+      proxyMaiExtension({
+        reloadOnSuccess: true,
+        run: (token, reqOpts, _body, request) => {
+          const parsedUrl = new URL(request.url, "http://localhost")
+          const id = decodePathParam(request.url, "/mai-auth/plugins/")
+          const kind = parsedUrl.searchParams.get("kind") === "user" ? "user" : "builtin"
+          return uninstallMaiPlugin(token, id, kind, reqOpts)
+        },
+      }),
+    )
+
+    yield* router.add(
+      "GET",
+      "/mai-auth/mcp-templates",
+      proxyMaiExtension({
+        run: (token, reqOpts) => fetchMaiMcpTemplates(token, reqOpts),
+      }),
+    )
+
+    yield* router.add(
+      "POST",
+      "/mai-auth/mcp-templates",
+      proxyMaiExtension({
+        parseBody: true,
+        reloadOnSuccess: true,
+        run: (token, reqOpts, body) => {
+          const credentials = readStringRecord(body.credentials)
+          return installMaiMcpTemplate(
+            token,
+            {
+              templateId: readString(body, "templateId"),
+              ...(credentials ? { credentials } : {}),
+            },
+            reqOpts,
+          )
+        },
+      }),
+    )
+
+    yield* router.add(
+      "PATCH",
+      "/mai-auth/mcp-templates/:id",
+      proxyMaiExtension({
+        parseBody: true,
+        reloadOnSuccess: true,
+        run: (token, reqOpts, body, request) => {
+          const id = decodePathParam(request.url, "/mai-auth/mcp-templates/")
+          const credentials = readStringRecord(body.credentials)
+          return updateMaiMcpTemplate(
+            token,
+            id,
+            {
+              ...(typeof body.isEnabled === "boolean" ? { isEnabled: body.isEnabled } : {}),
+              ...(credentials ? { credentials } : {}),
+            },
+            reqOpts,
+          )
+        },
+      }),
+    )
+
+    yield* router.add(
+      "DELETE",
+      "/mai-auth/mcp-templates/:id",
+      proxyMaiExtension({
+        reloadOnSuccess: true,
+        run: (token, reqOpts, _body, request) => {
+          const id = decodePathParam(request.url, "/mai-auth/mcp-templates/")
+          return uninstallMaiMcpTemplate(token, id, reqOpts)
+        },
+      }),
+    )
+
+    yield* router.add(
+      "GET",
+      "/mai-auth/skills",
+      proxyMaiExtension({
+        run: (token, reqOpts) => fetchMaiSkills(token, reqOpts),
+      }),
+    )
+
+    yield* router.add(
+      "GET",
+      "/mai-auth/skill-templates",
+      proxyMaiExtension({
+        run: (token, reqOpts) => fetchMaiSkills(token, reqOpts),
+      }),
+    )
+
+    yield* router.add(
+      "POST",
+      "/mai-auth/skill-templates",
+      proxyMaiExtension({
+        parseBody: true,
+        reloadOnSuccess: true,
+        run: (token, reqOpts, body) => installMaiSkillTemplate(token, readString(body, "templateId"), reqOpts),
+      }),
+    )
+
+    yield* router.add(
+      "PATCH",
+      "/mai-auth/skill-templates/:id",
+      proxyMaiExtension({
+        parseBody: true,
+        reloadOnSuccess: true,
+        run: (token, reqOpts, body, request) => {
+          const id = decodePathParam(request.url, "/mai-auth/skill-templates/")
+          return updateMaiSkillTemplate(token, id, { isEnabled: body.isEnabled !== false }, reqOpts)
+        },
+      }),
+    )
+
+    yield* router.add(
+      "DELETE",
+      "/mai-auth/skill-templates/:id",
+      proxyMaiExtension({
+        reloadOnSuccess: true,
+        run: (token, reqOpts, _body, request) => {
+          const id = decodePathParam(request.url, "/mai-auth/skill-templates/")
+          return uninstallMaiSkillTemplate(token, id, reqOpts)
+        },
+      }),
+    )
+
+    yield* router.add(
+      "PATCH",
+      "/mai-auth/skills/:id",
+      proxyMaiExtension({
+        parseBody: true,
+        reloadOnSuccess: true,
+        run: (token, reqOpts, body, request) => {
+          const id = decodePathParam(request.url, "/mai-auth/skills/")
+          return updateMaiPersonalSkill(token, id, { isEnabled: body.isEnabled !== false }, reqOpts)
+        },
+      }),
+    )
+
+    yield* router.add(
+      "DELETE",
+      "/mai-auth/skills/:id",
+      proxyMaiExtension({
+        reloadOnSuccess: true,
+        run: (token, reqOpts, _body, request) => {
+          const id = decodePathParam(request.url, "/mai-auth/skills/")
+          return deleteMaiPersonalSkill(token, id, reqOpts)
+        },
+      }),
+    )
+
     yield* router.add(
       "GET",
       "/mai-auth/status",
@@ -208,6 +549,7 @@ export const layer = HttpRouter.use((router) =>
             )
           }
           const result = yield* Effect.promise(() => client.login(identifier, password))
+          yield* reloadIfAuthenticated(client, result)
           return HttpServerResponse.jsonUnsafe(sanitizeStepResult(result), {
             status: result.ok ? 200 : result.status,
           })
@@ -229,6 +571,7 @@ export const layer = HttpRouter.use((router) =>
             )
           }
           const result = yield* Effect.promise(() => client.verifyLogin(email, code))
+          yield* reloadIfAuthenticated(client, result)
           return HttpServerResponse.jsonUnsafe(sanitizeStepResult(result), {
             status: result.ok ? 200 : result.status,
           })
@@ -250,6 +593,7 @@ export const layer = HttpRouter.use((router) =>
             )
           }
           const result = yield* Effect.promise(() => client.verifyTotp(totpChallengeToken, code))
+          yield* reloadIfAuthenticated(client, result)
           return HttpServerResponse.jsonUnsafe(sanitizeStepResult(result), {
             status: result.ok ? 200 : result.status,
           })
@@ -300,6 +644,7 @@ export const layer = HttpRouter.use((router) =>
             )
           }
           const result = yield* Effect.promise(() => client.verifyRegister(email, username, password, code))
+          yield* reloadIfAuthenticated(client, result)
           return HttpServerResponse.jsonUnsafe(sanitizeStepResult(result), {
             status: result.ok ? 200 : result.status,
           })
@@ -336,6 +681,8 @@ export const layer = HttpRouter.use((router) =>
           const token = activeTokenForClient(client)
           yield* Effect.promise(() => client.logout(token))
           delete process.env.MAI_SESSION_TOKEN
+          if (token) invalidateMaiSyncCache(token, { apiBase: client.baseUrl, fetchImpl: client.fetcher })
+          yield* reloadSyncedCatalog
           return HttpServerResponse.jsonUnsafe({ ok: true })
         }),
       ),

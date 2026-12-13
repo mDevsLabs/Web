@@ -31,21 +31,14 @@ export function formatMaiHttpError(
   options?: FormatMaiHttpErrorOptions,
 ): MaiApiErrorInfo {
   const data =
-    payload && typeof payload === "object" && !Array.isArray(payload)
-      ? (payload as Record<string, unknown>)
-      : {}
+    payload && typeof payload === "object" && !Array.isArray(payload) ? (payload as Record<string, unknown>) : {}
 
   const errObj =
     data.error && typeof data.error === "object" && !Array.isArray(data.error)
       ? (data.error as Record<string, unknown>)
       : {}
 
-  const rawCode =
-    typeof errObj.code === "string"
-      ? errObj.code
-      : typeof data.code === "string"
-        ? data.code
-        : ""
+  const rawCode = typeof errObj.code === "string" ? errObj.code : typeof data.code === "string" ? data.code : ""
 
   const rawMessage =
     typeof errObj.message === "string"
@@ -86,13 +79,17 @@ export function formatMaiHttpError(
     }
   }
 
-  if (status === 401 || rawCode === "authentication_required" || rawCode === "invalid_token" || rawCode === "auth_required") {
+  if (
+    status === 401 ||
+    rawCode === "authentication_required" ||
+    rawCode === "invalid_token" ||
+    rawCode === "auth_required"
+  ) {
     return {
       status: 401,
       code: rawCode || "authentication_required",
       message:
-        rawMessage ||
-        "Votre session mAI a expiré ou est invalide. Veuillez vous reconnecter à votre compte mAI.",
+        rawMessage || "Votre session mAI a expiré ou est invalide. Veuillez vous reconnecter à votre compte mAI.",
       requiresRelogin: true,
       quotaExhausted: false,
     }
@@ -112,9 +109,7 @@ export function formatMaiHttpError(
 
   if (status === 429 || rawCode === "quota_exceeded" || rawCode === "rate_limited") {
     const quotaExhausted =
-      rawCode === "quota_exceeded" ||
-      rawMessage.toLowerCase().includes("quota") ||
-      typeof data.resetAt === "string"
+      rawCode === "quota_exceeded" || rawMessage.toLowerCase().includes("quota") || typeof data.resetAt === "string"
     const resetLabel = formatResetDateFr(data.resetAt)
     const quotaSuffix = resetLabel ? ` Prochaine réinitialisation : ${resetLabel}.` : ""
     return {
@@ -134,8 +129,7 @@ export function formatMaiHttpError(
     return {
       status: 503,
       code: rawCode || "service_unavailable",
-      message:
-        rawMessage || "Le service mAI est temporairement indisponible. Réessayez dans un instant.",
+      message: rawMessage || "Le service mAI est temporairement indisponible. Réessayez dans un instant.",
       requiresRelogin: false,
       quotaExhausted: false,
     }
@@ -144,10 +138,7 @@ export function formatMaiHttpError(
   return {
     status,
     code: rawCode || "mai_api_error",
-    message:
-      rawMessage ||
-      fallbackMessage ||
-      `Erreur du serveur mAI (HTTP ${status || 500}).`,
+    message: rawMessage || fallbackMessage || `Erreur du serveur mAI (HTTP ${status || 500}).`,
     requiresRelogin: false,
     quotaExhausted: false,
   }

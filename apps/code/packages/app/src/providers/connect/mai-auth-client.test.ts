@@ -55,4 +55,20 @@ describe("createMaiAccountClient", () => {
     const logout = await client.logout()
     expect(logout).toMatchObject({ ok: false, message: "Server offline" })
   })
+
+  test("rejects HTTP 200 HTML fallback responses with explicit invalid_response error", async () => {
+    const client = createMaiAccountClient({
+      baseUrl: "http://127.0.0.1:4096",
+      fetchFn: async () =>
+        new Response("<!doctype html><html><body>Web UI</body></html>", {
+          status: 200,
+          headers: { "Content-Type": "text/html" },
+        }),
+    })
+
+    const status = await client.status()
+    expect(status.ok).toBe(false)
+    expect(status.code).toBe("invalid_response")
+    expect(status.message).toContain("non JSON")
+  })
 })

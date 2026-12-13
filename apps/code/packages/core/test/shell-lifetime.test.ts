@@ -1,7 +1,7 @@
 import { expect } from "bun:test"
 import { Effect, Exit, Layer, Sink, Stream } from "effect"
 import { ChildProcessSpawner } from "effect/process"
-import { makeHandle, ProcessId } from "effect/process/ChildProcessSpawner"
+import { ExitCode, makeHandle, ProcessId } from "effect/process/ChildProcessSpawner"
 import { AppNodeBuilder } from "@mdevs/mai-core/effect/app-node-builder"
 import { Config } from "@mdevs/mai-core/config"
 import { Environment } from "@mdevs/mai-core/environment/index"
@@ -31,6 +31,7 @@ const neverEnding = (record: (event: string) => Effect.Effect<unknown>) =>
               return makeHandle({
                 pid: ProcessId(1),
                 exitCode: Effect.never.pipe(Effect.onInterrupt(() => record("exit watch"))),
+                exitStatus: Effect.succeed({ _tag: "Exited" as const, code: ExitCode(0) }),
                 isRunning: Effect.succeed(true),
                 kill: () => Effect.void,
                 stdin: Sink.drain,

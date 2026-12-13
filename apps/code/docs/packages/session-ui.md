@@ -3,11 +3,11 @@
 Composants de session partagés par l'application et les greffons : timeline,
 markdown, outils, revue, sources.
 
-| | |
-| --- | --- |
-| Dossier | `packages/session-ui` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` (`bun test src`) |
+|                |                                                    |
+| -------------- | -------------------------------------------------- |
+| Dossier        | `packages/session-ui`                              |
+| Typecheck      | `bun run typecheck`                                |
+| Tests          | `bun run test` (`bun test src`)                    |
 | Règles locales | [`AGENTS.md`](../../packages/session-ui/AGENTS.md) |
 
 ## Structure

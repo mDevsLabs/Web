@@ -105,7 +105,7 @@ describe("EventFeed", () => {
       const fast = (yield* feed.subscribe()).events
       const first = yield* Deferred.make<void>()
       const second = yield* Deferred.make<void>()
-      const received = new Array<string>()
+      const received: string[] = []
       const fastFiber = yield* fast.pipe(
         Stream.take(3),
         Stream.runForEach((frame) =>

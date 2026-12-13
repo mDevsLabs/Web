@@ -4,15 +4,15 @@ import { TokenUsage } from "@mdevs/mai-schema/token-usage"
 export function statsMetrics(stats: SessionStatsInfo) {
   return [
     {
-      label: "tokens",
+      label: "jetons",
       value: TokenUsage.total(stats.tokens),
     },
-    { label: "best streak", value: stats.streak },
-    { label: "active days", value: stats.activeDays },
+    { label: "meilleure série", value: stats.streak },
+    { label: "jours actifs", value: stats.activeDays },
     { label: "sessions", value: stats.sessions },
   ]
 }
 
 export function statsNumber(value: number) {
-  return new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(value)
+  return new Intl.NumberFormat("fr-FR", { notation: "compact", maximumFractionDigits: 1 }).format(value)
 }

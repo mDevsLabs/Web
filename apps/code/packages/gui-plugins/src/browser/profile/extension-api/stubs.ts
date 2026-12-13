@@ -30,7 +30,12 @@ const SETTINGS = {
  */
 export function createStubs(input: { manifest: Manifests }): ApiModule {
   const settings = Object.entries(SETTINGS).map(
-    ([path]): ApiNamespace => ({ path, permissions: ["privacy"], methods: ["get", "set", "clear"], events: ["onChange"] }),
+    ([path]): ApiNamespace => ({
+      path,
+      permissions: ["privacy"],
+      methods: ["get", "set", "clear"],
+      events: ["onChange"],
+    }),
   )
 
   return {
@@ -42,7 +47,11 @@ export function createStubs(input: { manifest: Manifests }): ApiModule {
         methods: ["setOptions", "getOptions", "setPanelBehavior", "getPanelBehavior", "open", "close"],
         events: ["onOpened", "onClosed"],
       },
-      { path: "fontSettings", permissions: ["fontSettings"], methods: ["getFontList", "getFont", "setFont", "clearFont"] },
+      {
+        path: "fontSettings",
+        permissions: ["fontSettings"],
+        methods: ["getFontList", "getFont", "setFont", "clearFont"],
+      },
       {
         path: "history",
         permissions: ["history"],
@@ -52,8 +61,28 @@ export function createStubs(input: { manifest: Manifests }): ApiModule {
       {
         path: "bookmarks",
         permissions: ["bookmarks"],
-        methods: ["get", "getChildren", "getRecent", "getTree", "getSubTree", "search", "create", "move", "update", "remove", "removeTree"],
-        events: ["onCreated", "onRemoved", "onChanged", "onMoved", "onChildrenReordered", "onImportBegan", "onImportEnded"],
+        methods: [
+          "get",
+          "getChildren",
+          "getRecent",
+          "getTree",
+          "getSubTree",
+          "search",
+          "create",
+          "move",
+          "update",
+          "remove",
+          "removeTree",
+        ],
+        events: [
+          "onCreated",
+          "onRemoved",
+          "onChanged",
+          "onMoved",
+          "onChildrenReordered",
+          "onImportBegan",
+          "onImportEnded",
+        ],
       },
       {
         path: "sessions",
@@ -66,13 +95,35 @@ export function createStubs(input: { manifest: Manifests }): ApiModule {
       {
         path: "downloads",
         permissions: ["downloads"],
-        methods: ["download", "search", "pause", "resume", "cancel", "getFileIcon", "open", "show", "showDefaultFolder", "erase", "removeFile", "acceptDanger", "setUiOptions"],
+        methods: [
+          "download",
+          "search",
+          "pause",
+          "resume",
+          "cancel",
+          "getFileIcon",
+          "open",
+          "show",
+          "showDefaultFolder",
+          "erase",
+          "removeFile",
+          "acceptDanger",
+          "setUiOptions",
+        ],
         events: ["onCreated", "onErased", "onChanged", "onDeterminingFilename"],
       },
       {
         path: "identity",
         permissions: ["identity"],
-        methods: ["getAuthToken", "getProfileUserInfo", "getAccounts", "removeCachedAuthToken", "clearAllCachedAuthTokens", "launchWebAuthFlow", "getRedirectURL"],
+        methods: [
+          "getAuthToken",
+          "getProfileUserInfo",
+          "getAccounts",
+          "removeCachedAuthToken",
+          "clearAllCachedAuthTokens",
+          "launchWebAuthFlow",
+          "getRedirectURL",
+        ],
         events: ["onSignInChanged"],
       },
       { path: "commands", methods: ["getAll"], events: ["onCommand", "onChanged"] },
@@ -121,9 +172,17 @@ export function createStubs(input: { manifest: Manifests }): ApiModule {
       "downloads.download": unavailable("Extensions cannot download files in this browser."),
       "downloads.search": constant([]),
       ...Object.fromEntries(
-        ["pause", "resume", "cancel", "open", "show", "showDefaultFolder", "acceptDanger", "setUiOptions", "removeFile"].map(
-          (name) => [`downloads.${name}`, constant(undefined)],
-        ),
+        [
+          "pause",
+          "resume",
+          "cancel",
+          "open",
+          "show",
+          "showDefaultFolder",
+          "acceptDanger",
+          "setUiOptions",
+          "removeFile",
+        ].map((name) => [`downloads.${name}`, constant(undefined)]),
       ),
       "downloads.getFileIcon": constant(undefined),
       "downloads.erase": constant([]),
@@ -133,8 +192,9 @@ export function createStubs(input: { manifest: Manifests }): ApiModule {
       "identity.removeCachedAuthToken": constant(undefined),
       "identity.clearAllCachedAuthTokens": constant(undefined),
       "identity.launchWebAuthFlow": unavailable("This browser cannot open a sign-in window for extensions."),
-      "identity.getRedirectURL": method(Schema.Tuple([Schema.optional(Schema.String)]), (context, [path]) =>
-        `https://${context.extension.id}.chromiumapp.org/${path ?? ""}`,
+      "identity.getRedirectURL": method(
+        Schema.Tuple([Schema.optional(Schema.String)]),
+        (context, [path]) => `https://${context.extension.id}.chromiumapp.org/${path ?? ""}`,
       ),
       "extension.isAllowedFileSchemeAccess": constant(false),
       "extension.isAllowedIncognitoAccess": constant(false),

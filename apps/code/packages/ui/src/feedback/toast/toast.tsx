@@ -41,7 +41,12 @@ function ToastRegion(props: ToastRegionProps) {
     }
 
     const observer = new MutationObserver(sync)
-    observer.observe(container, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-visible", "data-removed"] })
+    observer.observe(container, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["data-visible", "data-removed"],
+    })
     sync()
     onCleanup(() => observer.disconnect())
   }
@@ -55,7 +60,7 @@ function ToastRegion(props: ToastRegionProps) {
         gap={12}
         duration={5000}
         swipeDirections={["bottom"]}
-        className={["toast-v2-region", local.className, local.class].filter(Boolean).join(" ")}
+        class={["toast-v2-region", local.className, local.class].filter(Boolean).join(" ")}
         style={{ "--width": "320px", ...local.style }}
         toastOptions={{
           ...local.toastOptions,

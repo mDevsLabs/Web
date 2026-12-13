@@ -303,9 +303,11 @@ describe("Lot 6 (I-10, I-08) — Routes API propres et documentation alignée", 
     expect(webReadme).not.toContain("lib/cron/lazy.ts");
 
     const rootReadme = readFileSync(path.join(ROOT, "README.md"), "utf8");
-    const pkg = JSON.parse(
-      readFileSync(path.join(ROOT, "package.json"), "utf8")
-    ) as { version: string };
-    expect(rootReadme).toContain(`Version : **${pkg.version}**`);
+    // Depuis le bump 0.9.8, le README ne porte plus de numéro en dur : la
+    // version est synchronisée depuis les package.json par admin-versions.ts.
+    // Le contrat gardé ici est la mention de cette source dynamique.
+    expect(rootReadme).toContain("synchronisée dynamiquement");
+    expect(rootReadme).toContain("scripts/admin-versions.ts");
+    expect(rootReadme).not.toMatch(/Version : \*\*\d+\.\d+\.\d+\*\*/);
   });
 });

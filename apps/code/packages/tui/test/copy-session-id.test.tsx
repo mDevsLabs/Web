@@ -52,21 +52,23 @@ test.each(["success", "failure", "home"])("Copy session ID from Ctrl+P (%s)", as
     await setup.waitFor(() => setup.renderer.currentFocusedEditor instanceof TextareaRenderable)
     setup.mockInput.pressKey("p", { ctrl: true })
     await setup.waitFor(() => setup.renderer.currentFocusedEditor instanceof InputRenderable)
-    await setup.mockInput.typeText("Copy session ID")
+    await setup.mockInput.typeText("Copier l’ID de session")
     if (mode === "home") {
       await setup.waitForVisualIdle()
-      expect(setup.captureCharFrame()).not.toMatch(/Copy session ID\s+Session/)
+      expect(setup.captureCharFrame()).not.toMatch(/Copier l’ID de session\s+Session/)
       expect(copy).not.toHaveBeenCalled()
       return
     }
-    await setup.waitForFrame((frame) => /Copy session ID\s+Session/.test(frame))
+    await setup.waitForFrame((frame) => /Copier l’ID de session\s+Session/.test(frame))
     setup.mockInput.pressEnter()
     const frame = await setup.waitForFrame((frame) =>
-      frame.includes(mode === "success" ? "Session ID copied to clipboard!" : "Failed to copy session ID"),
+      frame.includes(
+        mode === "success" ? "ID de session copié dans le presse-papiers !" : "Impossible de copier l’ID de session",
+      ),
     )
     expect(copy).toHaveBeenCalledTimes(1)
     expect(copy.mock.calls[0]?.[0]).toBe(sessionID)
-    expect(frame).not.toContain("Copy session ID")
+    expect(frame).not.toContain("Copier l’ID de session")
     await setup.waitFor(
       () =>
         setup.renderer.currentFocusedEditor instanceof TextareaRenderable &&

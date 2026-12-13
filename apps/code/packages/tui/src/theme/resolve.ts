@@ -1,5 +1,5 @@
 import { RGBA } from "@opentui/core"
-import { ansiToRgba } from "./color"
+import { ansiToRgba, isRgba } from "./color"
 import type { ColorValue, Theme, ThemeColor, ThemeV1Json } from "./v1"
 
 export function resolveThemeColors(
@@ -9,7 +9,7 @@ export function resolveThemeColors(
 ) {
   const defs = theme.defs ?? {}
   function resolveColor(color: ColorValue, chain: string[] = []): RGBA {
-    if (color instanceof RGBA) return color
+    if (isRgba(color)) return color
     if (typeof color === "string") {
       if (color === "transparent" || color === "none") return RGBA.fromInts(0, 0, 0, 0)
 

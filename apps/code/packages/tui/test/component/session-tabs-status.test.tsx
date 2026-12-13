@@ -160,9 +160,9 @@ for (const orientation of ["horizontal", "vertical"] as const) {
         const glow = () => {
           const colors = app
             .captureSpans()
-            .lines[
-              orientation === "vertical" ? 1 : 0
-            ]!.spans.flatMap((span) => Array.from({ length: span.width }, () => span.bg))
+            .lines[orientation === "vertical" ? 1 : 0]!.spans.flatMap((span) =>
+              Array.from({ length: span.width }, () => span.bg),
+            )
           return (
             Math.abs(colors[1]!.r - colors[18]!.r) +
             Math.abs(colors[1]!.g - colors[18]!.g) +
@@ -217,33 +217,33 @@ for (const orientation of ["horizontal", "vertical"] as const) {
       const row = rows.findIndex((line) => line.includes("First"))
       const column = rows[row]!.indexOf("First")
       await app.mockMouse.click(column, row, MouseButton.RIGHT)
-      await app.waitForFrame((frame) => frame.includes("Rename"))
-      expect(app.captureCharFrame().split("\n")[row + 2]!.indexOf("Rename")).toBe(column + 1)
-      expect(app.captureCharFrame()).toContain("Copy session ID")
-      expect(app.captureCharFrame()).toContain("Close")
+      await app.waitForFrame((frame) => frame.includes("Renommer"))
+      expect(app.captureCharFrame().split("\n")[row + 2]!.indexOf("Renommer")).toBe(column + 1)
+      expect(app.captureCharFrame()).toContain("Copier l’ID de session")
+      expect(app.captureCharFrame()).toContain("Fermer")
       expect(app.captureCharFrame()).not.toContain("Keep open")
       expect(active()).toBe("second")
       await app.mockMouse.click(column + 1, row + 3)
       expect(copied).toEqual(["first"])
-      await app.waitForFrame((frame) => !frame.includes("Rename"))
+      await app.waitForFrame((frame) => !frame.includes("Renommer"))
 
       setNewTab(true)
-      await app.waitForFrame((frame) => frame.includes("+ New session"))
+      await app.waitForFrame((frame) => frame.includes("+ Nouvelle session"))
       for (const width of [60, 35]) {
         app.renderer.resize(width, 10)
         await app.renderOnce()
         const rows = app.captureCharFrame().split("\n")
-        const row = rows.findIndex((line) => line.includes("+ New session"))
-        await app.mockMouse.click(rows[row]!.indexOf("+ New session") + 2, row, MouseButton.RIGHT)
-        await app.waitForFrame((frame) => frame.includes("Recently closed tabs"))
+        const row = rows.findIndex((line) => line.includes("+ Nouvelle session"))
+        await app.mockMouse.click(rows[row]!.indexOf("+ Nouvelle session") + 2, row, MouseButton.RIGHT)
+        await app.waitForFrame((frame) => frame.includes("Onglets récemment fermés"))
         expect(app.captureCharFrame()).not.toContain("New tab")
         const menu = app.captureCharFrame().split("\n")
-        expect(menu.some((line) => line.trim() === "New session")).toBe(false)
+        expect(menu.some((line) => line.trim() === "Nouvelle session")).toBe(false)
         const earlier = menu.findIndex((line) => line.includes("Earlier session"))
         expect(earlier).toBeGreaterThan(menu.findIndex((line) => line.includes("Most recently closed")))
         await app.mockMouse.click(menu[earlier]!.indexOf("Earlier session"), earlier)
         expect(reopened.at(-1)).toBe("closed-old")
-        await app.waitForFrame((frame) => !frame.includes("Recently closed tabs"))
+        await app.waitForFrame((frame) => !frame.includes("Onglets récemment fermés"))
         setClosed([
           { sessionID: "closed-new", title: "Most recently closed" },
           { sessionID: "closed-old", title: "Earlier session" },
@@ -255,8 +255,8 @@ for (const orientation of ["horizontal", "vertical"] as const) {
       )
       await app.renderOnce()
       const historyRows = app.captureCharFrame().split("\n")
-      const newRow = historyRows.findIndex((line) => line.includes("+ New session"))
-      await app.mockMouse.click(historyRows[newRow]!.indexOf("+ New session") + 2, newRow, MouseButton.RIGHT)
+      const newRow = historyRows.findIndex((line) => line.includes("+ Nouvelle session"))
+      await app.mockMouse.click(historyRows[newRow]!.indexOf("+ Nouvelle session") + 2, newRow, MouseButton.RIGHT)
       await app.waitForFrame((frame) => frame.includes("History 10"))
       expect(app.captureCharFrame()).not.toContain("History 11")
     } finally {

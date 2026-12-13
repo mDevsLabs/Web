@@ -20,7 +20,7 @@ import { monoTruncate } from "./mono"
 import type { RunSplashTheme } from "./theme"
 
 const SPLASH_TITLE_LIMIT = 50
-const SPLASH_TITLE_FALLBACK = "Untitled session"
+const SPLASH_TITLE_FALLBACK = "Session sans titre"
 
 type SplashInput = {
   title: string | undefined
@@ -180,7 +180,7 @@ function buildExit(input: SplashWriterInput, ctx: ScrollbackRenderContext): Scro
   const top = 1
   const body_left = (mark[0]?.length ?? 0) + 2
   const session = "Session  "
-  const label = "Continue "
+  const label = "Continuer "
   const command = `mai mini -s ${meta.session_id}`
   const wide = body_left + stringWidth(label + command) <= width
   const commandHeight = wide ? 1 : Math.ceil(stringWidth(command) / width)

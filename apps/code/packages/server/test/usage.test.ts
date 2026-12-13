@@ -43,7 +43,10 @@ const request = (get: UsageLimits.Interface["get"]) =>
 it.live("returns the usage limits of the MaiCode Console workspace a location is signed in to", () =>
   Effect.gen(function* () {
     const limits: UsageLimits.Info = {
-      workspace: { id: "wrk_anomaly", usageURL: "https://mai-officiel.vercel.app/console/wrk_anomaly/activity/overview" },
+      workspace: {
+        id: "wrk_anomaly",
+        usageURL: "https://mai-officiel.vercel.app/console/wrk_anomaly/activity/overview",
+      },
       budgets: [
         {
           id: "rule_monthly",

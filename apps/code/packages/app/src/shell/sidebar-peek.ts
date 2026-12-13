@@ -202,13 +202,10 @@ export function createSidebarPeek(input: {
       case "spring.close":
         fly(0)
         clearTimeout(leaveTimer)
-        leaveTimer = setTimeout(
-          () => {
-            leaveTimer = undefined
-            dispatch({ type: "leave.settled", attempt: effect.attempt })
-          },
-          effect.timeoutMs * Math.max(1, motionTimeScale()),
-        )
+        leaveTimer = setTimeout(() => {
+          leaveTimer = undefined
+          dispatch({ type: "leave.settled", attempt: effect.attempt })
+        }, effect.timeoutMs * Math.max(1, motionTimeScale()))
 
         return
       case "leave.clear":
@@ -218,13 +215,10 @@ export function createSidebarPeek(input: {
         return
       case "handoff.await":
         clearTimeout(handoffTimer)
-        handoffTimer = setTimeout(
-          () => {
-            handoffTimer = undefined
-            dispatch({ type: "dock.settled", attempt: effect.attempt })
-          },
-          effect.timeoutMs * Math.max(1, motionTimeScale()),
-        )
+        handoffTimer = setTimeout(() => {
+          handoffTimer = undefined
+          dispatch({ type: "dock.settled", attempt: effect.attempt })
+        }, effect.timeoutMs * Math.max(1, motionTimeScale()))
         // After the docked sidebar's own effect has started its flight, which effects don't order.
         queueMicrotask(() => input.whenDocked(() => dispatch({ type: "dock.settled", attempt: effect.attempt })))
 

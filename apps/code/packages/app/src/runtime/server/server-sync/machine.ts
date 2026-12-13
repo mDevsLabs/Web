@@ -18,8 +18,7 @@ export type ConnectionSyncEvent =
   | { readonly type: "disposed" }
 
 export type ConnectionSyncEffect =
-  | { readonly type: "invalidate" }
-  | { readonly type: "sync"; readonly restart: boolean }
+  { readonly type: "invalidate" } | { readonly type: "sync"; readonly restart: boolean }
 
 export type ConnectionSyncTransition = {
   readonly state: ConnectionSyncState

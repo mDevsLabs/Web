@@ -44,7 +44,12 @@ export function SignInOffer(props: { variant: "bar" | "card"; imported: () => vo
   const confirmed = createMemo(() => {
     const last = jobs.last()
 
-    if (!last || last.job.type !== "import-browser" || last.outcome.type !== "imported" || last.outcome.result.type !== "imported") return undefined
+    if (
+      last?.job.type !== "import-browser" ||
+      last.outcome.type !== "imported" ||
+      last.outcome.result.type !== "imported"
+    )
+      return undefined
     const job = last.job
     const result = last.outcome.result
     const loss = importLoss(result)
@@ -89,7 +94,9 @@ export function SignInOffer(props: { variant: "bar" | "card"; imported: () => vo
 
   const chooseSites = (choice: Choice) =>
     runWithOwner(owner, () =>
-      ctx.dialogs.open((dialog) => <SiteChooser choices={choices()} initial={choice} jobs={jobs} reveal close={() => dialog.close()} />),
+      ctx.dialogs.open((dialog) => (
+        <SiteChooser choices={choices()} initial={choice} jobs={jobs} reveal close={() => dialog.close()} />
+      )),
     )
 
   return (
@@ -152,7 +159,12 @@ export function SignInOffer(props: { variant: "bar" | "card"; imported: () => vo
                     <span class="min-w-0 flex-1 truncate text-[13px] font-[530] leading-[var(--line-height-compact)] text-v2-text-text-base">
                       {choiceLabel(choice)}
                     </span>
-                    <ui.Button size="small" disabled={blocked()} busy={jobs.importing(choice)} onClick={() => run(choice)}>
+                    <ui.Button
+                      size="small"
+                      disabled={blocked()}
+                      busy={jobs.importing(choice)}
+                      onClick={() => run(choice)}
+                    >
                       {ctx.t("signins.action")}
                     </ui.Button>
                   </div>

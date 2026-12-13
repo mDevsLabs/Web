@@ -29,8 +29,7 @@ type Follow =
   | { readonly _tag: "Ended"; readonly since: Since }
 // `retained`: whether it offers the tools it last listed, which a connection sets and an explicit disconnect clears.
 type Expected =
-  | { readonly _tag: "Closed" }
-  | { readonly _tag: "Open"; status: Status; retained: boolean; follow: Follow }
+  { readonly _tag: "Closed" } | { readonly _tag: "Open"; status: Status; retained: boolean; follow: Follow }
 
 interface Fault {
   /** The server answers 401: only a new sign-in helps. */

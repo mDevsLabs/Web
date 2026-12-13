@@ -1,0 +1,125 @@
+{
+  "$schema": "../../node_modules/@biomejs/biome/configuration_schema.json",
+  "root": true,
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true,
+    "root": "../.."
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    },
+    "linter": {
+      "enabled": false
+    }
+  },
+  "javascript": {
+    "globals": ["Bun", "Deno", "MAI_CODE_CLI_NAME"],
+    "formatter": {
+      "semicolons": "asNeeded",
+      "trailingCommas": "all"
+    }
+  },
+  "assist": {
+    "enabled": false
+  },
+  "files": {
+    "includes": [
+      "**/*",
+      "!**/dist",
+      "!**/out",
+      "!**/ts-dist",
+      "!**/.turbo",
+      "!**/.cache",
+      "!**/node_modules",
+      "!**/patches",
+      "!packages/auth/src/catalog.generated.ts",
+      "!packages/protocol/openapi.json",
+      "!packages/client/src/promise/generated",
+      "!packages/client/src/effect/generated",
+      "!packages/app/e2e",
+      "!packages/ui/src/components/app-icons",
+      "!packages/ui/src/components/provider-icons",
+      "!packages/ui/src/assets",
+      "!packages/ui/src/data-display/line-comment"
+    ]
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.d.ts", "**/*.types.ts", "**/*-types.test.ts"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off",
+            "noUnusedVariables": "off"
+          }
+        }
+      }
+    }
+  ],
+  "linter": {
+    "enabled": true,
+    "domains": {
+      "solid": "recommended"
+    },
+    "rules": {
+      "preset": "recommended",
+      "a11y": {
+        "preset": "none"
+      },
+      "style": {
+        "noNonNullAssertion": "off",
+        "noParameterAssign": "off",
+        "useConst": "warn",
+        "useTemplate": "off",
+        "useNodejsImportProtocol": "off",
+        "noUselessElse": "off",
+        "useImportType": "off"
+      },
+      "suspicious": {
+        "noExplicitAny": "off",
+        "noShadowRestrictedNames": "off",
+        "noAssignInExpressions": "off",
+        "noArrayIndexKey": "off",
+        "useIterableCallbackReturn": "off",
+        "noControlCharactersInRegex": "off",
+        "noRedeclare": "off",
+        "noThenProperty": "off",
+        "noEmptyInterface": "off",
+        "noImplicitAnyLet": "off",
+        "noTemplateCurlyInString": "off",
+        "noConfusingVoidType": "off",
+        "noUnsafeDeclarationMerging": "off",
+        "useGetterReturn": "off"
+      },
+      "complexity": {
+        "noForEach": "off",
+        "noBannedTypes": "off",
+        "noStaticOnlyClass": "off"
+      },
+      "correctness": {
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error",
+        "noUnusedFunctionParameters": "off",
+        "useExhaustiveDependencies": "off",
+        "useYield": "off",
+        "noUnknownProperty": "off",
+        "noVoidTypeReturn": "off",
+        "noConstantCondition": "off",
+        "noEmptyCharacterClassInRegex": "off",
+        "noSwitchDeclarations": "off"
+      },
+      "security": {
+        "noDangerouslySetInnerHtml": "off"
+      }
+    }
+  }
+}

@@ -66,13 +66,7 @@ import type {
 } from "@/lib/search/you-client";
 
 type SearchTab =
-  | "web"
-  | "news"
-  | "images"
-  | "videos"
-  | "wikipedia"
-  | "github"
-  | "arxiv";
+  "web" | "news" | "images" | "videos" | "wikipedia" | "github" | "arxiv";
 
 type SummaryScope = "all" | DedicatedSearchSourceKey;
 

@@ -11,8 +11,7 @@ export type RecentHydration =
   | { readonly status: "ready" }
 
 export type ClosedHydration =
-  | { readonly status: "hydrating"; readonly queue: readonly ClosedTabOp[] }
-  | { readonly status: "ready" }
+  { readonly status: "hydrating"; readonly queue: readonly ClosedTabOp[] } | { readonly status: "ready" }
 
 /**
  * Writes to the window's recent tab and closed tab stores made before they load from storage. The recent key reads

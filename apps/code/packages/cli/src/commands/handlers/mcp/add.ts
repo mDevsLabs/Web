@@ -20,11 +20,12 @@ export default Runtime.handler(
 
     const hasCommand = command.length > 0
     if (url && hasCommand)
-      return yield* Effect.fail(new Error("Provide either --url <url> or a command after --, not both"))
-    if (!url && !hasCommand) return yield* Effect.fail(new Error("Provide either --url <url> or a command after --"))
-    if (url && !URL.canParse(url)) return yield* Effect.fail(new Error(`Invalid URL: ${url}`))
-    if (url && environment) return yield* Effect.fail(new Error("--env is only valid for local MCP servers"))
-    if (hasCommand && headers) return yield* Effect.fail(new Error("--header is only valid for remote MCP servers"))
+      return yield* Effect.fail(new Error("Fournissez soit --url <url>, soit une commande après --, pas les deux"))
+    if (!url && !hasCommand)
+      return yield* Effect.fail(new Error("Fournissez soit --url <url>, soit une commande après --"))
+    if (url && !URL.canParse(url)) return yield* Effect.fail(new Error(`URL invalide : ${url}`))
+    if (url && environment) return yield* Effect.fail(new Error("--env est réservé aux serveurs MCP locaux"))
+    if (hasCommand && headers) return yield* Effect.fail(new Error("--header est réservé aux serveurs MCP distants"))
 
     const server = url
       ? { type: "remote" as const, url, ...(headers ? { headers } : {}) }
@@ -33,7 +34,7 @@ export default Runtime.handler(
     const global = yield* Global.Service
     const configPath = yield* Effect.promise(() => resolveConfigPath(input.global ? global.config : process.cwd()))
     yield* Effect.promise(() => write(configPath, input.name, server))
-    process.stdout.write(`MCP server "${input.name}" added to ${configPath}` + EOL)
+    process.stdout.write(`Serveur MCP « ${input.name} » ajouté dans ${configPath}` + EOL)
   }),
 )
 

@@ -83,12 +83,21 @@ function itemLabel(children: readonly string[], index: ReadonlyMap<string, Proto
     if (!node) continue
     const role = String(node.role?.value ?? "")
 
-    if (controls.test(role) || collections.test(role) || role === "row" || role === "listitem" || node.properties?.some(p => p.name === "editable")) continue
-    const name = String(node.name?.value ?? "").replace(/\s+/g," ").trim()
+    if (
+      controls.test(role) ||
+      collections.test(role) ||
+      role === "row" ||
+      role === "listitem" ||
+      node.properties?.some((p) => p.name === "editable")
+    )
+      continue
+    const name = String(node.name?.value ?? "")
+      .replace(/\s+/g, " ")
+      .trim()
 
     if (!node.ignored && name) return name
 
-    for (let i=(node.childIds?.length ?? 0)-1; i>=0; i--) {
+    for (let i = (node.childIds?.length ?? 0) - 1; i >= 0; i--) {
       const child = node.childIds?.[i]
 
       if (child) pending.push(child)
@@ -175,9 +184,7 @@ export async function accessibilitySnapshot(nodes: readonly Protocol.Accessibili
     const isItem = visible && /^(row|listitem|option)$/.test(role)
 
     const itemName =
-      options.interactive && (role === "row" || role === "listitem") && !name
-        ? itemLabel(children, index)
-        : name
+      options.interactive && (role === "row" || role === "listitem") && !name ? itemLabel(children, index) : name
 
     const item =
       options.interactive && isItem

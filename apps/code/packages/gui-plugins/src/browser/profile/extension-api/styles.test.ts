@@ -33,7 +33,8 @@ test("CSS access requires the frame's host or a gesture for that top origin; pri
     [top, "chrome-extension://other/private", "null", ["<all_urls>"], origin, true, false],
     [app, child, "https://frame.test", grants, origin, true, false],
     [top, app, "http://localhost:5173", ["<all_urls>"], undefined, true, false],
-  ] as const) expect(canStyle(root, frame, inherited, hosts, gesture, blank, app)).toBe(ok)
+  ] as const)
+    expect(canStyle(root, frame, inherited, hosts, gesture, blank, app)).toBe(ok)
 })
 
 // A tab-scoped transport: the receiver asks main again at delivery, then acknowledges the sheet. This drives
@@ -45,16 +46,27 @@ function fixture() {
 
   function frame(id: number, url: string) {
     const ipc = Object.assign(new EventEmitter(), {
-      handleOnce(name: string, handler: () => void) { ipc.once(`request:${name}`, handler) },
-      removeHandler(name: string) { ipc.removeAllListeners(`request:${name}`) },
+      handleOnce(name: string, handler: () => void) {
+        ipc.once(`request:${name}`, handler)
+      },
+      removeHandler(name: string) {
+        ipc.removeAllListeners(`request:${name}`)
+      },
     })
 
     const f = {
-      url, origin: new URL(url).origin, frameTreeNodeId: id, detached: false, isDestroyed: () => false, ipc,
+      url,
+      origin: new URL(url).origin,
+      frameTreeNodeId: id,
+      detached: false,
+      isDestroyed: () => false,
+      ipc,
       send(name: string, channel: string) {
-        if (name === "browser-extension:forget-css") { forgotten.push(channel);
+        if (name === "browser-extension:forget-css") {
+          forgotten.push(channel)
 
- return }
+          return
+        }
 
         const [ask] = ipc.rawListeners(`request:${channel}`)
         const item = ask?.({ senderFrame: f })
@@ -72,24 +84,48 @@ function fixture() {
   const main = frame(4, root)
   const child = frame(8, root)
   const top = Object.assign(main, { framesInSubtree: [main, child] })
-  const contents = Object.assign(new EventEmitter(), { id: 3, getURL: () => top.url, mainFrame: top, isDestroyed: () => false })
+  const contents = Object.assign(new EventEmitter(), {
+    id: 3,
+    getURL: () => top.url,
+    mainFrame: top,
+    isDestroyed: () => false,
+  })
   const tab = { contents, window: { webContents: { getURL: () => "app://desktop/" } } }
   let release = () => {}
 
-  const registry = { get: (id: number) => id === 3 ? tab : undefined, ids: () => [3], current: () => 3,
-    watch(callback: (value: typeof tab) => () => void) { release = callback(tab);
+  const registry = {
+    get: (id: number) => (id === 3 ? tab : undefined),
+    ids: () => [3],
+    current: () => 3,
+    watch(callback: (value: typeof tab) => () => void) {
+      release = callback(tab)
 
- return () => release() },
+      return () => release()
+    },
   }
 
   const verifier = createHandlePath()
   // SAFETY: this fixture implements the registry and Electron frame operations used by createStyles above.
   // oxlint-disable-next-line anti-slop/no-chained-type-assertions -- see SAFETY above
   const styles = createStyles(registry as unknown as ExtensionTabs, apiManifest, verifier)
-  const extension: Extension = { id: "fixture", name: "Fixture", path: "", version: "1", url: "chrome-extension://fixture/", manifest: { permissions: ["activeTab"] } }
-  const mv2 = (args: Parameters<(typeof styles.module.methods)[string]>[1]) => Promise.resolve().then(() => styles.module.methods["tabs.insertCSS"]!({ extension }, args))
-  const mv3 = (target: { tabId: number; frameIds?: number[]; allFrames?: boolean }) => styles.module.methods["scripting.insertCSS"]!({ extension }, [{ target }])
-  const navigate = (url: string) => { main.url = url; main.origin = new URL(url).origin; contents.emit("did-navigate") }
+  const extension: Extension = {
+    id: "fixture",
+    dynamicId: "fixture",
+    name: "Fixture",
+    path: "",
+    version: "1",
+    url: "chrome-extension://fixture/",
+    manifest: { permissions: ["activeTab"] },
+  }
+  const mv2 = (args: Parameters<(typeof styles.module.methods)[string]>[1]) =>
+    Promise.resolve().then(() => styles.module.methods["tabs.insertCSS"]!({ extension }, args))
+  const mv3 = (target: { tabId: number; frameIds?: number[]; allFrames?: boolean }) =>
+    styles.module.methods["scripting.insertCSS"]!({ extension }, [{ target }])
+  const navigate = (url: string) => {
+    main.url = url
+    main.origin = new URL(url).origin
+    contents.emit("did-navigate")
+  }
 
   return { root, styles, extension, mv2, mv3, navigate, close: () => release(), forgotten, css, verifier }
 }
@@ -118,7 +154,13 @@ test("private tops deny before frame selection on both paths; a lost child does 
   const f = fixture()
   f.styles.grant(f.extension, 3)
   await f.mv2([{ allFrames: true, code: "p{}" }])
-  await expect(Promise.resolve(f.styles.module.methods["tabs.removeCSS"]!({ extension: f.extension }, [{ allFrames: true, code: "p{}", cssOrigin: "user" }]))).rejects.toThrow("cannot remove a user-origin stylesheet")
+  await expect(
+    Promise.resolve(
+      f.styles.module.methods["tabs.removeCSS"]!({ extension: f.extension }, [
+        { allFrames: true, code: "p{}", cssOrigin: "user" },
+      ]),
+    ),
+  ).rejects.toThrow("cannot remove a user-origin stylesheet")
   await expect(f.mv2([{ frameId: 8, code: "p{}" }])).rejects.toThrow("no longer available")
   expect(f.mv3({ tabId: 3, allFrames: true })).toEqual({ tabId: 3, frameIds: [0, 8] })
   f.navigate("oc-preview://private/report")
@@ -151,7 +193,9 @@ test("file CSS stays in the physical package and has a bounded read", async () =
 
     expect(f.css).toEqual(["inside"])
     await f.verifier.close()
-  } finally { await rm(dir, { recursive: true, force: true }) }
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
 })
 
 test("a document removes only native sheet keys belonging to the same extension, text and origin", async () => {
@@ -161,9 +205,19 @@ test("a document removes only native sheet keys belonging to the same extension,
   let sequence = 0
   const item = { id: "one", css: "body{}", origin: "author", remove: false }
   const replies: (boolean | string)[] = []
-  const ipcRenderer = { on: listeners.set.bind(listeners), invoke: async () => item, send: (_: string, reply: boolean | string) => replies.push(reply) }
+  const ipcRenderer = {
+    on: listeners.set.bind(listeners),
+    invoke: async () => item,
+    send: (_: string, reply: boolean | string) => replies.push(reply),
+  }
   const webFrame = { insertCSS: () => String(++sequence), removeInsertedCSS: (key: string) => removed.push(key) }
-  runInNewContext(source, { process: { type: "renderer", contextIsolated: true, sandboxed: true }, location: { protocol: "https:" }, document: { readyState: "complete" }, require: () => ({ ipcRenderer, webFrame }), addEventListener: listeners.set.bind(listeners) })
+  runInNewContext(source, {
+    process: { type: "renderer", contextIsolated: true, sandboxed: true },
+    location: { protocol: "https:" },
+    document: { readyState: "complete" },
+    require: () => ({ ipcRenderer, webFrame }),
+    addEventListener: listeners.set.bind(listeners),
+  })
   const style = () => listeners.get("browser-extension:css")?.({}, "request", "document_start")
   await style()
   await style()

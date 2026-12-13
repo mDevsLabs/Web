@@ -226,8 +226,7 @@ it.live("pairing links sign in browsers with a cookie and API clients with a tok
     expect(redeemed.status).toBe(200)
     const session = (yield* Effect.promise(() => redeemed.json())) as { token: string }
     expect(
-      (yield* request("/api/info", { headers: { authorization: `Basic ${btoa(`mai:${session.token}`)}` } }))
-        .status,
+      (yield* request("/api/info", { headers: { authorization: `Basic ${btoa(`mai:${session.token}`)}` } })).status,
     ).toBe(200)
     expect((yield* request(`/auth/connect/${client.code}`)).status).toBe(401)
     expect((yield* request("/auth/connect/unknown")).status).toBe(401)
@@ -309,11 +308,7 @@ it.live("rejects raw path-traversal ticket smuggling, //api cross-site bypass, a
     expect(yield* Effect.promise(() => rawHttpStatus(port, "//a:b/api/info", auth))).toBe(404)
     expect(
       yield* Effect.promise(() =>
-        rawHttpStatus(
-          port,
-          "//api/info",
-          `${auth}Sec-Fetch-Site: cross-site\r\nSec-Fetch-Mode: navigate\r\n`,
-        ),
+        rawHttpStatus(port, "//api/info", `${auth}Sec-Fetch-Site: cross-site\r\nSec-Fetch-Mode: navigate\r\n`),
       ),
     ).toBe(403)
   }),

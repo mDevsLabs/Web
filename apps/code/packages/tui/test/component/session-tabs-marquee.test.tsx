@@ -31,7 +31,7 @@ describe("session tab marquee", () => {
   test("starts for the hovered width and resets when the next tab fits", async () => {
     await using app = await mount(() => createMarquee(() => false))
 
-    app.marquee.enter("first", "mai", 6)
+    app.marquee.enter("first", "mai code session", 6)
     expect(app.marquee.active()).toBe("first")
     expect(app.marquee.offset()).toBe(0)
 
@@ -47,9 +47,9 @@ describe("session tab marquee", () => {
   test("stops after one cycle", async () => {
     await using app = await mount(() => createMarquee(() => false))
 
-    app.marquee.enter("first", "mai", 6)
-    // Steps are due every 80 ms from clock zero: the first after the 600 ms delay is at 720 ms.
-    await app.advance(1_500)
+    app.marquee.enter("first", "mai code session", 6)
+    // "mai code session · " has cycleWidth 19; steps fire every 80 ms after the 600 ms delay (completes by 2200 ms).
+    await app.advance(2_200)
 
     expect(app.marquee.active()).toBe("first")
     expect(app.marquee.offset()).toBe(0)
@@ -62,7 +62,7 @@ describe("session tab marquee", () => {
       await using app = await mount(() => createMarquee(() => false))
       app.marquee.enter("first", "a long session title that scrolls", 6)
       await app.advance(700)
-      if (late) (app.clock.advance(400), await app.renderOnce(), await app.renderer.idle())
+      if (late) app.clock.advance(400), await app.renderOnce(), await app.renderer.idle()
       else await app.advance(400)
       await app.renderOnce()
       return app.marquee.offset()
@@ -75,7 +75,7 @@ describe("session tab marquee", () => {
   test("resets immediately after leaving", async () => {
     await using app = await mount(() => createMarquee(() => false))
 
-    app.marquee.enter("first", "mai", 6)
+    app.marquee.enter("first", "mai code session", 6)
     await app.advance(700)
     app.marquee.leave("first")
 
@@ -88,7 +88,7 @@ describe("session tab marquee", () => {
   test("resets when the pointer leaves the tab rail", async () => {
     await using app = await mount(() => createTabMarquee(() => false))
 
-    app.marquee.enter("first", "mai", 6)
+    app.marquee.enter("first", "mai code session", 6)
     await app.advance(700)
     app.marquee.leaveHovered()
     await Bun.sleep(5)

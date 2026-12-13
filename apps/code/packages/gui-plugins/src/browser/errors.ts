@@ -21,7 +21,9 @@ export class CodedError extends Error {
  */
 export class PageEndedError extends Error {
   constructor(readonly end: PageEnd) {
-    super(`${pageEnded(end)} Reload the tab with browser.reload({tabID}) and inspect its state before repeating anything; the desktop log has the details.`)
+    super(
+      `${pageEnded(end)} Reload the tab with browser.reload({tabID}) and inspect its state before repeating anything; the desktop log has the details.`,
+    )
   }
 }
 
@@ -93,7 +95,10 @@ export function keepsOpenedTab(error: Error, origin: "agent" | "user") {
 }
 
 export function missingArtifact() {
-  return new CodedError(Browser.FailureCode.previewUnavailable, "This artifact is no longer available on this session’s server.")
+  return new CodedError(
+    Browser.FailureCode.previewUnavailable,
+    "This artifact is no longer available on this session’s server.",
+  )
 }
 
 export function protocolError(method: string, cause: unknown) {
@@ -141,7 +146,11 @@ export function browserFailure(action: Browser.Action, cause: unknown): Extract<
 
   // Native and CDP errors may quote more than one internal URL. Never relay the raw error as recovery detail.
   if (/oc-preview:/i.test(detail))
-    return { type: "failure", code: Browser.FailureCode.previewUnavailable, message: `browser.${action.type} failed. The workspace file could not be loaded.` }
+    return {
+      type: "failure",
+      code: Browser.FailureCode.previewUnavailable,
+      message: `browser.${action.type} failed. The workspace file could not be loaded.`,
+    }
   const navigation = ["tabs.open", "navigate", "back", "forward", "reload"].includes(action.type)
   const network = navigation ? detail.match(/\bERR_[A-Z_]+\b/)?.[0] : undefined
 

@@ -137,7 +137,7 @@ describe("State replay properties", () => {
           Effect.gen(function* () {
             let calls = 0
             const state = State.create({
-              initial: () => ({ value: 1, order: new Array<number>() }),
+              initial: () => ({ value: 1, order: [] as number[] }),
               editor: (editor) => editor,
             })
             const registrations: State.Registration[] = []

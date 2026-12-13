@@ -46,10 +46,7 @@ export function AutomationListRow(props: {
       class="group flex w-full shrink-0 items-start gap-2 rounded-[6px] px-1.5 py-1.5 text-start text-v2-text-text-muted transition-colors hover:bg-v2-background-bg-layer-01 hover:text-v2-text-text-base focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-v2-border-border-focus data-[state=active]:bg-v2-background-bg-layer-03 data-[state=active]:text-v2-text-text-base"
     >
       <span class="relative inline-flex size-4 shrink-0 items-center justify-center">
-        <Show
-          when={!props.running}
-          fallback={<Loader class="size-3.5 shrink-0" />}
-        >
+        <Show when={!props.running} fallback={<Loader class="size-3.5 shrink-0" />}>
           <Icon
             name={icon()}
             class="shrink-0 text-v2-icon-icon-muted transition-colors group-hover:text-v2-icon-icon-base group-data-[state=active]:text-v2-icon-icon-base"
@@ -70,9 +67,7 @@ export function AutomationListRow(props: {
         </Show>
       </span>
       <span class="flex min-w-0 flex-1 flex-col gap-0.5">
-        <bdi class="min-w-0 truncate text-[13px] leading-4 font-[440] tracking-[-0.04px]">
-          {row().name}
-        </bdi>
+        <bdi class="min-w-0 truncate text-[13px] leading-4 font-[440] tracking-[-0.04px]">{row().name}</bdi>
         <span class="truncate text-[11px] leading-[14px] tracking-[-0.02px] text-v2-text-text-faint transition-colors group-data-[state=active]:text-v2-text-text-muted">
           <bdi>{props.entry.trigger}</bdi>
         </span>
@@ -187,9 +182,7 @@ export function AutomationInspector(props: {
     </Tooltip>
   )
 
-  const relativeWithDate = (at: () => number) => (
-    <time>{relativeTime(at(), language)}</time>
-  )
+  const relativeWithDate = (at: () => number) => <time>{relativeTime(at(), language)}</time>
 
   const live = () => row().status === "active" && !!event()
 
@@ -229,10 +222,7 @@ export function AutomationInspector(props: {
       {/* Header: 15px title + 13px status & inline schedule/trigger with divider */}
       <header class="flex items-start justify-between gap-6 border-b-[0.5px] border-v2-border-border-base pb-6">
         <div class="min-w-0 flex-1">
-          <h2
-            dir="auto"
-            class="truncate text-[15px] leading-5 font-[560] tracking-[-0.13px] text-v2-text-text-base"
-          >
+          <h2 dir="auto" class="truncate text-[15px] leading-5 font-[560] tracking-[-0.13px] text-v2-text-text-base">
             {row().name}
           </h2>
           <p class="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[13px] leading-5 font-[440] tracking-[-0.04px] text-v2-text-text-muted">
@@ -261,10 +251,7 @@ export function AutomationInspector(props: {
             <Show
               when={!event()}
               fallback={
-                <Show
-                  when={eventFilterTooltip()}
-                  fallback={<bdi class="break-words">{props.entry.trigger}</bdi>}
-                >
+                <Show when={eventFilterTooltip()} fallback={<bdi class="break-words">{props.entry.trigger}</bdi>}>
                   {(filter) => (
                     <Tooltip
                       placement="top"
@@ -322,25 +309,23 @@ export function AutomationInspector(props: {
           class="flex items-start justify-between gap-4 rounded-[8px] bg-v2-background-bg-layer-01 px-4 py-3.5 shadow-[inset_0_0_0_0.5px_var(--v2-border-border-muted)]"
         >
           <div class="min-w-0 flex-1 text-[13px] leading-5 tracking-[-0.04px]">
-              <div class="font-[530] text-v2-state-fg-danger">
-                {row().status === "paused" ? statusLabel(row(), t) : t("automations.lastRunFailed")}
-                <Show when={row().lastRunAt}>
-                  {(at) => (
-                    <span class="font-[440] text-v2-text-text-muted"> · {relativeTime(at(), language)}</span>
-                  )}
-                </Show>
-              </div>
-              <Show when={row().lastOutput}>
-                {(output) => (
-                  <pre
-                    data-scrollable
-                    dir="ltr"
-                    class="m-0 mt-1.5 max-h-32 overflow-auto whitespace-pre-wrap break-words font-mono text-[12px] leading-5 text-v2-text-text-muted select-text"
-                  >
-                    {output()}
-                  </pre>
-                )}
+            <div class="font-[530] text-v2-state-fg-danger">
+              {row().status === "paused" ? statusLabel(row(), t) : t("automations.lastRunFailed")}
+              <Show when={row().lastRunAt}>
+                {(at) => <span class="font-[440] text-v2-text-text-muted"> · {relativeTime(at(), language)}</span>}
               </Show>
+            </div>
+            <Show when={row().lastOutput}>
+              {(output) => (
+                <pre
+                  data-scrollable
+                  dir="ltr"
+                  class="m-0 mt-1.5 max-h-32 overflow-auto whitespace-pre-wrap break-words font-mono text-[12px] leading-5 text-v2-text-text-muted select-text"
+                >
+                  {output()}
+                </pre>
+              )}
+            </Show>
           </div>
 
           <div class="flex shrink-0 items-center gap-2">

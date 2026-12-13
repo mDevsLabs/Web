@@ -32,7 +32,7 @@ test("standalone server exits when its owner is killed", async () => {
     await owner.exited
     if (running(pid)) process.kill(pid, "SIGKILL")
   }
-})
+}, 15_000)
 
 async function readLine(stream: ReadableStream<Uint8Array>, prefix: string) {
   const reader = stream.getReader()

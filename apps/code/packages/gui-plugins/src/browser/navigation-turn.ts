@@ -97,7 +97,11 @@ export function navigationTurn(
       }
 
       // A not-yet-issued initial restore has no committed history entry to traverse.
-      if ((method === "stop" || (restoring && (method === "back" || method === "forward"))) && (held !== undefined || (pending && restoring)) && heldStop) {
+      if (
+        (method === "stop" || (restoring && (method === "back" || method === "forward"))) &&
+        (held !== undefined || (pending && restoring)) &&
+        heldStop
+      ) {
         const address = held ?? restoring
         spinning = false
         cancel()

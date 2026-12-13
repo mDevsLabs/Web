@@ -7,9 +7,10 @@ import { createApi, createFetch, directory, json } from "../fixture/tui-client"
 
 function setup(options: { keep?: string[]; current?: string; limit?: number } = {}) {
   return createRoot((dispose) => {
-    const events = createGlobalEmitter<{
-      [Type in MaiCodeEvent["type"]]: Extract<MaiCodeEvent, { type: Type }>
-    }>()
+    const events =
+      createGlobalEmitter<{
+        [Type in MaiCodeEvent["type"]]: Extract<MaiCodeEvent, { type: Type }>
+      }>()
     const api = createApi(
       createFetch((url) => {
         if (url.pathname.endsWith("/message"))

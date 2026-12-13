@@ -2160,10 +2160,7 @@ describe("Config", () => {
               fs.writeFile(path.join(parent, "mai.jsonc"), JSON.stringify({ $schema: "parent" })),
               fs.writeFile(path.join(directory, "mai.json"), JSON.stringify({ $schema: "directory" })),
               fs.writeFile(path.join(root, ".mai", "mai.json"), JSON.stringify({ $schema: "root-dot" })),
-              fs.writeFile(
-                path.join(directory, ".mai", "mai.jsonc"),
-                JSON.stringify({ $schema: "directory-dot" }),
-              ),
+              fs.writeFile(path.join(directory, ".mai", "mai.jsonc"), JSON.stringify({ $schema: "directory-dot" })),
             ])
           })
 

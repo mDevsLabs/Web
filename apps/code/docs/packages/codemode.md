@@ -3,11 +3,11 @@
 Exécution de code confinée au-dessus d'outils décrits par schéma. L'agent écrit
 un programme, Code Mode l'exécute, et chaque appel d'outil passe par l'hôte.
 
-| | |
-| --- | --- |
-| Dossier | `packages/codemode` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
+|                |                                                  |
+| -------------- | ------------------------------------------------ |
+| Dossier        | `packages/codemode`                              |
+| Typecheck      | `bun run typecheck`                              |
+| Tests          | `bun run test`                                   |
 | Règles locales | [`AGENTS.md`](../../packages/codemode/AGENTS.md) |
 
 ## Structure

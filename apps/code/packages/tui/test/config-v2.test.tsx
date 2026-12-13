@@ -135,7 +135,7 @@ test("shows transcript verbosity in session settings", () => {
 
 test("names tool grouping explicitly in settings", () => {
   expect(settings.find((setting) => setting.path.join(".") === "session.grouping")).toMatchObject({
-    title: "Tool grouping",
+    title: "Regroupement d’outils",
     category: "Session",
     default: "auto",
     values: ["none", "auto"],
@@ -201,7 +201,6 @@ test("preserves migrated v1 keybind defaults", () => {
 
 test("accepts every v2-only named command ID", () => {
   const commands = [
-    "server.pair",
     "session.toggle.exploration_grouping",
     "composer.subagent.up",
     "composer.subagent.down",
@@ -293,7 +292,7 @@ test("uses ctrl+z for input undo when terminal suspend is unavailable", () => {
 })
 
 test("keeps turn token usage inside developer tools", () => {
-  expect(settings.find((setting) => setting.path.join(".") === "debug.devtools")?.title).toBe("Developer tools")
+  expect(settings.find((setting) => setting.path.join(".") === "debug.devtools")?.title).toBe("Outils développeur")
   expect(settings.some((setting) => setting.path.join(".") === "debug.turn_tokens")).toBe(false)
 })
 

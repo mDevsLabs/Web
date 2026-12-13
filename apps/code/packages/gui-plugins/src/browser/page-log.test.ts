@@ -41,11 +41,19 @@ test("a Windows exit code reads as the NTSTATUS people search for", () => {
 })
 
 test("a failed setup is logged by its error's name, code and Chromium command, never by its message", () => {
-  const protocol = new Error("Inspect the tab. Chromium command Page.enable failed: no target for https://mail.example.com/inbox?token=s3cret")
+  const protocol = new Error(
+    "Inspect the tab. Chromium command Page.enable failed: no target for https://mail.example.com/inbox?token=s3cret",
+  )
   expect(setupFailure(protocol)).toEqual({ cause: "setup-failed", error: "Error", command: "Page.enable" })
-  const load = Object.assign(new Error("ERR_NAME_NOT_RESOLVED (-105) loading 'https://mail.example.com/inbox?token=s3cret'"), { code: "ERR_NAME_NOT_RESOLVED" })
+  const load = Object.assign(
+    new Error("ERR_NAME_NOT_RESOLVED (-105) loading 'https://mail.example.com/inbox?token=s3cret'"),
+    { code: "ERR_NAME_NOT_RESOLVED" },
+  )
   expect(setupFailure(load)).toEqual({ cause: "setup-failed", error: "Error ERR_NAME_NOT_RESOLVED" })
-  expect(setupFailure("https://mail.example.com/inbox?token=s3cret")).toEqual({ cause: "setup-failed", error: "not an Error" })
+  expect(setupFailure("https://mail.example.com/inbox?token=s3cret")).toEqual({
+    cause: "setup-failed",
+    error: "not an Error",
+  })
 })
 
 test("a process's memory is read from Electron's metrics only while it is listed", () => {
@@ -139,10 +147,41 @@ test("a crash the debugger reports before the process is one line with the proce
 
 test.each([
   ["the process's report alone", [{ cause: "renderer-gone", reason: "crashed", exitCode: 2 }], "renderer-gone", 0],
-  ["the process's report, then the debugger's", [{ cause: "renderer-gone", reason: "crashed", exitCode: 2 }, { cause: "target-crashed" }, { cause: "debugger-detached", reason: "target closed" }], "renderer-gone", 0],
-  ["the debugger's report alone, once the process stayed silent", [{ cause: "target-crashed" }], "target-crashed", PROCESS_ACCOUNT_MS],
-  ["a detached debugger, then a late report of the process", [{ cause: "debugger-detached", reason: "target closed" }, "wait", { cause: "renderer-gone", reason: "crashed", exitCode: 2 }], "debugger-detached", 0],
-  ["a setup that failed, reported twice", [{ cause: "setup-failed", error: "Error", command: "Page.enable" }, { cause: "setup-failed", error: "Error", command: "Page.enable" }], "setup-failed", PROCESS_ACCOUNT_MS],
+  [
+    "the process's report, then the debugger's",
+    [
+      { cause: "renderer-gone", reason: "crashed", exitCode: 2 },
+      { cause: "target-crashed" },
+      { cause: "debugger-detached", reason: "target closed" },
+    ],
+    "renderer-gone",
+    0,
+  ],
+  [
+    "the debugger's report alone, once the process stayed silent",
+    [{ cause: "target-crashed" }],
+    "target-crashed",
+    PROCESS_ACCOUNT_MS,
+  ],
+  [
+    "a detached debugger, then a late report of the process",
+    [
+      { cause: "debugger-detached", reason: "target closed" },
+      "wait",
+      { cause: "renderer-gone", reason: "crashed", exitCode: 2 },
+    ],
+    "debugger-detached",
+    0,
+  ],
+  [
+    "a setup that failed, reported twice",
+    [
+      { cause: "setup-failed", error: "Error", command: "Page.enable" },
+      { cause: "setup-failed", error: "Error", command: "Page.enable" },
+    ],
+    "setup-failed",
+    PROCESS_ACCOUNT_MS,
+  ],
 ] as const)("a page that ends is logged once: %s", (_name, signals, cause, after) => {
   const tab = page()
 
@@ -167,7 +206,9 @@ test("whichever signal of a crash comes first, the pane hears the process's own 
   const second = reversed.log.end(gone)
   expect(await first).toEqual(gone)
   expect(await second).toEqual(gone)
-  expect(reversed.lines.map((line) => line.data)).toMatchObject([{ cause: "renderer-gone", reason: "oom", first: "debugger-detached" }])
+  expect(reversed.lines.map((line) => line.data)).toMatchObject([
+    { cause: "renderer-gone", reason: "oom", first: "debugger-detached" },
+  ])
 
   // The process's report first: a later detach hears it too.
   const ordered = page()
@@ -200,7 +241,13 @@ test("a page that answers again is logged, with the length of the stall when Chr
   ])
   expect(tab.lines[0]?.data).not.toHaveProperty("unresponsiveMs")
   expect(tab.lines[1]?.data).not.toHaveProperty("unresponsiveMs")
-  expect(tab.lines[2]?.data).toMatchObject({ tab: "tab_1", origin: "https://mail.example.com", unresponsiveMs: 18_000, workingSetKB: 900, memoryAgoMs: 0 })
+  expect(tab.lines[2]?.data).toMatchObject({
+    tab: "tab_1",
+    origin: "https://mail.example.com",
+    unresponsiveMs: 18_000,
+    workingSetKB: 900,
+    memoryAgoMs: 0,
+  })
   // A page that ends while it stalls says for how long it had.
   setSystemTime(START + 30_000)
   tab.log.unresponsive()
@@ -215,13 +262,22 @@ test("a main-frame load that fails is logged once per navigation, by its code, e
   tab.log.loadFailed(-102, "ERR_CONNECTION_REFUSED", "http://localhost:3000/admin?token=s3cret")
   tab.log.navigationStarted()
   // A description that is not Chromium's error name is the site's or the product's text.
-  tab.log.loadFailed(-501, "The page at https://mail.example.com/inbox?token=s3cret said no", "workspace:alex/payroll.html")
+  tab.log.loadFailed(
+    -501,
+    "The page at https://mail.example.com/inbox?token=s3cret said no",
+    "workspace:alex/payroll.html",
+  )
 
   expect(tab.lines.map((line) => [line.level, line.message])).toEqual([
     ["warn", "browser page load failed"],
     ["warn", "browser page load failed"],
   ])
-  expect(tab.lines[0]?.data).toMatchObject({ tab: "tab_1", code: -102, error: "ERR_CONNECTION_REFUSED", origin: "http://localhost:3000" })
+  expect(tab.lines[0]?.data).toMatchObject({
+    tab: "tab_1",
+    code: -102,
+    error: "ERR_CONNECTION_REFUSED",
+    origin: "http://localhost:3000",
+  })
   expect(tab.lines[1]?.data).toMatchObject({ tab: "tab_1", code: -501, error: undefined, origin: "preview" })
   expect(JSON.stringify(tab.lines)).not.toMatch(/alex|s3cret|pa55word|inbox|admin/)
 })

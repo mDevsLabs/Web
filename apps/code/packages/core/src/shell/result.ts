@@ -111,7 +111,9 @@ export function userNotification(result: Result) {
     shellID: result.info.id,
     command: result.info.command,
     state: result.info.status === "killed" ? "cancelled" : "completed",
-    text: [captured.output || noOutput(captured.exit), status].filter((item) => item !== undefined && item !== "").join("\n\n"),
+    text: [captured.output || noOutput(captured.exit), status]
+      .filter((item) => item !== undefined && item !== "")
+      .join("\n\n"),
     output: captured,
   })
   return { ...message, text: `The following shell command was executed by the user:\n${message.text}` }

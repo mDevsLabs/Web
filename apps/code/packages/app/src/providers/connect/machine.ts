@@ -327,15 +327,7 @@ export function transitionProviderConnect(
 }
 
 export type ProviderConnectScreen =
-  | "busy"
-  | "methods"
-  | "environment-only"
-  | "form"
-  | "failed"
-  | "key"
-  | "code"
-  | "browser"
-  | "command"
+  "busy" | "methods" | "environment-only" | "form" | "failed" | "key" | "code" | "browser" | "command"
 
 export function selectProviderConnectView(state: ProviderConnectState) {
   const catalog = "catalog" in state ? state.catalog : undefined

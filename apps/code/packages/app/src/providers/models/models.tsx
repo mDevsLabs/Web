@@ -17,8 +17,7 @@ function modelKey(model: ModelKey) {
   return `${model.providerID}:${model.modelID}`
 }
 
-export const isFreeModel = (model: { provider: { id: string }; cost?: { input: number } }) =>
-  model.provider.id === "mai" && (!model.cost || model.cost.input === 0)
+export const isFreeModel = (_model: { provider: { id: string }; cost?: { input: number } }) => false
 
 // The newest release of each family per provider. A free model shares its family and release date with its paid twin,
 // so the two are grouped apart. A tie keeps the first model listed.
@@ -229,7 +228,7 @@ const createModelsController = (directory: Accessor<string | undefined>) => {
 
     if (state === "show") return true
 
-    if (latestSet().has(key) || freeSet().has(key)) return true
+    if (model.providerID === "mai" || latestSet().has(key) || freeSet().has(key)) return true
 
     // Models without a parseable release date stay visible.
     return !Number.isFinite(release().get(key) ?? NaN)

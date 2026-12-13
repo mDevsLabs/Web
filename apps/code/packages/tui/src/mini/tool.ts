@@ -276,10 +276,10 @@ function span(frame: ToolFrame): string {
 function fail(ctx: ToolFrame): string {
   const error = toolError(ctx)
   if (error) {
-    return `✖ ${ctx.name} failed: ${error}`
+    return `✖ échec de ${ctx.name} : ${error}`
   }
 
-  return `✖ ${ctx.name} failed`
+  return `✖ échec de ${ctx.name}`
 }
 
 function toolError(ctx: ToolFrame): string {
@@ -315,10 +315,10 @@ function fallbackFinal(ctx: ToolFrame): string {
 
   const time = span(ctx)
   if (!time) {
-    return `${ctx.name} completed`
+    return `${ctx.name} terminé`
   }
 
-  return `${ctx.name} completed · ${time}`
+  return `${ctx.name} terminé · ${time}`
 }
 
 export function toolPath(input?: string, opts: { home?: boolean; directory?: string } = {}): string {
@@ -334,7 +334,7 @@ function displayPath(p: ToolProps, input?: string, opts: { home?: boolean } = {}
 }
 
 function fallbackInline(ctx: ToolFrame): ToolInline {
-  const title = Object.keys(ctx.input).length > 0 ? JSON.stringify(ctx.input) : "Unknown"
+  const title = Object.keys(ctx.input).length > 0 ? JSON.stringify(ctx.input) : "Inconnu"
 
   return {
     icon: "⚙",
@@ -343,15 +343,16 @@ function fallbackInline(ctx: ToolFrame): ToolInline {
 }
 
 function count(n: number, label: string): string {
-  return `${n} ${label}${n === 1 ? "" : "es"}`
+  return `${n} ${label}${n === 1 ? "" : "s"}`
 }
 
 function runGlob(p: ToolProps): ToolInline {
   const root = p.input.path ?? ""
-  const title = `Glob "${p.input.pattern ?? ""}"`
-  const suffix = root ? `in ${displayPath(p, root)}` : ""
+  const title = `Glob « ${p.input.pattern ?? ""} »`
+  const suffix = root ? `dans ${displayPath(p, root)}` : ""
   const matches = p.metadata.count
-  const description = matches === undefined ? suffix : `${suffix}${suffix ? " · " : ""}${count(matches, "match")}`
+  const description =
+    matches === undefined ? suffix : `${suffix}${suffix ? " · " : ""}${count(matches, "correspondance")}`
   return {
     icon: "✱",
     title,
@@ -361,10 +362,11 @@ function runGlob(p: ToolProps): ToolInline {
 
 function runGrep(p: ToolProps): ToolInline {
   const root = p.input.path ?? ""
-  const title = `Grep "${p.input.pattern ?? ""}"`
-  const suffix = root ? `in ${displayPath(p, root)}` : ""
+  const title = `Grep « ${p.input.pattern ?? ""} »`
+  const suffix = root ? `dans ${displayPath(p, root)}` : ""
   const matches = p.metadata.matches
-  const description = matches === undefined ? suffix : `${suffix}${suffix ? " · " : ""}${count(matches, "match")}`
+  const description =
+    matches === undefined ? suffix : `${suffix}${suffix ? " · " : ""}${count(matches, "correspondance")}`
   return {
     icon: "✱",
     title,
@@ -376,7 +378,7 @@ function runList(p: ToolProps): ToolInline {
   const dir = text(dict(p.input).path)
   return {
     icon: "→",
-    title: dir ? `List ${displayPath(p, dir)}` : "List",
+    title: dir ? `Liste ${displayPath(p, dir)}` : "Liste",
   }
 }
 
@@ -385,7 +387,7 @@ function runRead(p: ToolProps): ToolInline {
   const description = primitiveInputSummary(p.frame.input, ["path"]) || undefined
   return {
     icon: "→",
-    title: `Read ${file}`,
+    title: `Lecture ${file}`,
     ...(description && { description }),
   }
 }
@@ -393,7 +395,7 @@ function runRead(p: ToolProps): ToolInline {
 function runWrite(p: ToolProps): ToolInline {
   return {
     icon: "←",
-    title: `Write ${displayPath(p, p.input.path)}`,
+    title: `Écriture ${displayPath(p, p.input.path)}`,
     mode: "block",
     body: p.frame.status === "completed" ? p.frame.output : undefined,
   }
@@ -411,7 +413,7 @@ function runEdit(p: ToolProps): ToolInline {
   const file = list<PatchFile>(p.metadata.files)[0]
   return {
     icon: "←",
-    title: `Edit ${displayPath(p, p.input.path)}`,
+    title: `Modification ${displayPath(p, p.input.path)}`,
     mode: "block",
     body: file?.patch ?? p.metadata.diff,
   }
@@ -421,18 +423,18 @@ function runWebSearch(p: ToolProps): ToolInline {
   const title = webSearchProviderLabel(p.metadata.provider)
   return {
     icon: "◈",
-    title: p.input.query ? `${title} "${p.input.query}"` : title,
+    title: p.input.query ? `${title} « ${p.input.query} »` : title,
   }
 }
 
 function runTask(p: ToolProps): ToolInline {
-  const kind = Locale.titlecase(p.input.agent || "unknown")
+  const kind = Locale.titlecase(p.input.agent || "inconnu")
   const desc = p.input.description
   const icon = p.frame.status === "error" ? "✗" : p.frame.status === "running" ? "•" : "✓"
   return {
     icon,
-    title: desc || `${kind} Subagent`,
-    description: desc ? `${kind} Agent` : undefined,
+    title: desc || `Sous-agent ${kind}`,
+    description: desc ? `Agent ${kind}` : undefined,
   }
 }
 
@@ -440,7 +442,7 @@ function runSkill(p: ToolProps): ToolInline {
   const name = p.metadata.name ?? p.input.id ?? ""
   return {
     icon: "→",
-    title: `Skill "${name}"`,
+    title: `Compétence « ${name} »`,
   }
 }
 
@@ -455,14 +457,14 @@ function runPatch(p: ToolProps): ToolInline {
 
   return {
     icon: "%",
-    title: `Patch ${files} file${files === 1 ? "" : "s"}`,
+    title: `Patch ${files} fichier${files === 1 ? "" : "s"}`,
   }
 }
 
 function runTodo(p: ToolProps): ToolInline {
   return {
     icon: "#",
-    title: "Todos",
+    title: "Tâches",
     mode: "block",
     body: parseTodos(p.frame.input.todos)
       .map((item) => `${todoMarker(item.status)} ${item.content}`)
@@ -474,14 +476,14 @@ function runQuestion(p: ToolProps): ToolInline {
   const total = list(p.frame.input.questions).length
   return {
     icon: "→",
-    title: `Asked ${total} question${total === 1 ? "" : "s"}`,
+    title: `${total} question${total === 1 ? "" : "s"} posée${total === 1 ? "" : "s"}`,
   }
 }
 
 function runInvalid(p: ToolProps): ToolInline {
   return {
     icon: "✗",
-    title: "Invalid Tool",
+    title: "Outil invalide",
     mode: "block",
     body: p.frame.status === "completed" ? p.frame.output : undefined,
   }
@@ -491,7 +493,7 @@ function runBatch(p: ToolProps): ToolInline {
   const calls = list(dict(p.input).tool_calls).length
   return {
     icon: "#",
-    title: calls > 0 ? `Batch ${calls} tool${calls === 1 ? "" : "s"}` : "Batch",
+    title: calls > 0 ? `Lot de ${calls} outil${calls === 1 ? "" : "s"}` : "Lot",
     mode: "block",
     body: p.frame.status === "completed" ? p.frame.output : undefined,
   }
@@ -506,7 +508,7 @@ function lspTitle(
   },
   opts: { home?: boolean; directory?: string } = {},
 ): string {
-  const op = input.operation || "request"
+  const op = input.operation || "requête"
   const file = input.path ? toolPath(input.path, opts) : ""
   const line = typeof input.line === "number" ? input.line : undefined
   const char = typeof input.character === "number" ? input.character : undefined
@@ -527,16 +529,16 @@ function runLsp(p: ToolProps): ToolInline {
 
 function patchTitle(file: PatchFile, directory?: string): string {
   if (file.status === "added") {
-    return `# Created ${toolPath(file.file, { directory })}`
+    return `# Créé ${toolPath(file.file, { directory })}`
   }
   if (file.status === "deleted") {
-    return `# Deleted ${toolPath(file.file, { directory })}`
+    return `# Supprimé ${toolPath(file.file, { directory })}`
   }
   if (file.status === "moved") {
-    return `# Moved ${toolPath(file.from, { directory })} -> ${toolPath(file.file, { directory })}`
+    return `# Déplacé ${toolPath(file.from, { directory })} -> ${toolPath(file.file, { directory })}`
   }
 
-  return `# Patched ${toolPath(file.file, { directory })}`
+  return `# Modifié ${toolPath(file.file, { directory })}`
 }
 
 function snapWrite(p: ToolProps): ToolSnapshot | undefined {
@@ -548,7 +550,7 @@ function snapWrite(p: ToolProps): ToolSnapshot | undefined {
 
   return {
     kind: "code",
-    title: `# Wrote ${displayPath(p, file)}`,
+    title: `# Écrit ${displayPath(p, file)}`,
     content,
     file,
   }
@@ -566,7 +568,7 @@ function snapEdit(p: ToolProps): ToolSnapshot | undefined {
     kind: "diff",
     items: [
       {
-        title: `# Edited ${displayPath(p, file)}`,
+        title: `# Modifié ${displayPath(p, file)}`,
         diff,
         file,
       },
@@ -618,7 +620,7 @@ function snapTask(p: ToolProps): ToolSnapshot {
 
   return {
     kind: "task",
-    title: `# ${kind} Subagent`,
+    title: `# Sous-agent ${kind}`,
     rows,
     tail: "",
   }
@@ -637,7 +639,7 @@ function snapQuestion(p: ToolProps): ToolSnapshot {
     const answer = list<string>(answers[i]).filter((entry) => typeof entry === "string")
     return {
       question: item.question || `Question ${i + 1}`,
-      answer: answer.length > 0 ? answer.join(", ") : "(no answer)",
+      answer: answer.length > 0 ? answer.join(", ") : "(aucune réponse)",
     }
   })
 
@@ -706,20 +708,20 @@ function scrollShellFinal(p: ToolProps): string {
   const time = span(p.frame)
   if (code === undefined) {
     if (!time) {
-      return "shell completed"
+      return "shell terminé"
     }
 
-    return `shell completed · ${time}`
+    return `shell terminé · ${time}`
   }
 
-  return `shell completed (exit ${code})${time ? ` · ${time}` : ""}`
+  return `shell terminé (code ${code})${time ? ` · ${time}` : ""}`
 }
 
 function scrollReadStart(p: ToolProps): string {
   const file = displayPath(p, p.input.path)
   const extra = primitiveInputSummary(p.frame.input, ["path"])
   const tail = extra ? ` ${extra}` : ""
-  return `→ Read ${file}${tail}`.trim()
+  return `→ Lecture ${file}${tail}`.trim()
 }
 
 function scrollWriteStart(_: ToolProps): string {
@@ -736,17 +738,17 @@ function scrollPatchStart(_: ToolProps): string {
 
 function patchLine(file: PatchFile, directory?: string): string {
   if (file.status === "added") {
-    return `+ Created ${toolPath(file.file, { directory })}`
+    return `+ Créé ${toolPath(file.file, { directory })}`
   }
 
   if (file.status === "deleted") {
-    return `- Deleted ${toolPath(file.file, { directory })}`
+    return `- Supprimé ${toolPath(file.file, { directory })}`
   }
   if (file.status === "moved") {
-    return `→ Moved ${toolPath(file.from, { directory })} → ${toolPath(file.file, { directory })}`
+    return `→ Déplacé ${toolPath(file.from, { directory })} → ${toolPath(file.file, { directory })}`
   }
 
-  return `~ Patched ${toolPath(file.file, { directory })}`
+  return `~ Modifié ${toolPath(file.file, { directory })}`
 }
 
 function scrollPatchFinal(p: ToolProps): string {
@@ -768,7 +770,7 @@ function scrollPatchFinal(p: ToolProps): string {
   const shown = files.filter((file) => showModified || file.status !== "modified")
   const rows = shown.slice(0, 6).map((file) => patchLine(file, p.frame.directory))
   if (shown.length > 6) {
-    rows.push(`… and ${shown.length - 6} more`)
+    rows.push(`… et ${shown.length - 6} de plus`)
   }
 
   if (rows.length > 0) {
@@ -808,10 +810,10 @@ function scrollTaskFinal(p: ToolProps): string {
   const kind = Locale.titlecase(p.input.agent || "general")
   const row = p.input.description
   if (!row) {
-    return `# ${kind} Subagent`
+    return `# Sous-agent ${kind}`
   }
 
-  return `# ${kind} Subagent\n${row}`
+  return `# Sous-agent ${kind}\n${row}`
 }
 
 function scrollTodoStart(_: ToolProps): string {
@@ -828,10 +830,10 @@ function scrollQuestionFinal(p: ToolProps): string {
   const time = span(p.frame)
   if (q.length === 0) {
     if (!time) {
-      return "0 questions"
+      return "0 question"
     }
 
-    return `0 questions · ${time}`
+    return `0 question · ${time}`
   }
 
   const rows: string[] = []
@@ -839,11 +841,11 @@ function scrollQuestionFinal(p: ToolProps): string {
     const prompt = item.question
     const reply = a[i] ?? []
     rows.push(`? ${prompt || `Question ${i + 1}`}`)
-    rows.push(`  ${reply.length > 0 ? reply.join(", ") : "(no answer)"}`)
+    rows.push(`  ${reply.length > 0 ? reply.join(", ") : "(aucune réponse)"}`)
   }
 
   if (q.length > 4) {
-    rows.push(`… and ${q.length - 4} more`)
+    rows.push(`… et ${q.length - 4} de plus`)
   }
 
   return rows.join("\n")
@@ -854,18 +856,18 @@ function scrollLspStart(p: ToolProps): string {
 }
 
 function scrollSkillStart(p: ToolProps): string {
-  return `→ Skill "${p.metadata.name ?? p.input.id ?? ""}"`
+  return `→ Compétence « ${p.metadata.name ?? p.input.id ?? ""} »`
 }
 
 function scrollGlobStart(p: ToolProps): string {
   const pattern = p.input.pattern ?? ""
-  const head = pattern ? `✱ Glob "${pattern}"` : "✱ Glob"
+  const head = pattern ? `✱ Glob « ${pattern} »` : "✱ Glob"
   const dir = p.input.path ?? ""
   if (!dir) {
     return head
   }
 
-  return `${head} in ${displayPath(p, dir)}`
+  return `${head} dans ${displayPath(p, dir)}`
 }
 
 function scrollGlobFinal(p: ToolProps): string {
@@ -874,22 +876,22 @@ function scrollGlobFinal(p: ToolProps): string {
 
 function scrollGrepStart(p: ToolProps): string {
   const pattern = p.input.pattern ?? ""
-  const head = pattern ? `✱ Grep "${pattern}"` : "✱ Grep"
+  const head = pattern ? `✱ Grep « ${pattern} »` : "✱ Grep"
   const dir = p.input.path ?? ""
   if (!dir) {
     return head
   }
 
-  return `${head} in ${displayPath(p, dir)}`
+  return `${head} dans ${displayPath(p, dir)}`
 }
 
 function scrollListStart(p: ToolProps): string {
   const dir = text(dict(p.input).path)
   if (!dir) {
-    return "→ List"
+    return "→ Liste"
   }
 
-  return `→ List ${displayPath(p, dir)}`
+  return `→ Liste ${displayPath(p, dir)}`
 }
 
 function scrollWebfetchStart(p: ToolProps): string {
@@ -908,7 +910,7 @@ function scrollWebSearchStart(p: ToolProps): string {
     return `◈ ${title}`
   }
 
-  return `◈ ${title} "${query}"`
+  return `◈ ${title} « ${query} »`
 }
 
 const TOOL_RULES = {
@@ -1103,7 +1105,7 @@ const TOOL_RULES = {
 } as const satisfies ToolRegistry
 
 function key(name: string): name is ToolName {
-  return Object.prototype.hasOwnProperty.call(TOOL_RULES, name)
+  return Object.hasOwn(TOOL_RULES, name)
 }
 
 function rule(name?: string): AnyToolRule | undefined {

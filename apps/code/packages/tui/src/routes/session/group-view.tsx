@@ -8,7 +8,13 @@ import { SplitBorder } from "../../ui/border"
 import { Locale } from "../../util/locale"
 import { EntryAnchor, GroupAnchor, visitEntries } from "./anchor-view"
 import { groupID } from "./anchors"
-import { instructionPaths, type PartRef, type SessionEntry, type SessionGroup, type SessionNode } from "./grouping/session"
+import {
+  instructionPaths,
+  type PartRef,
+  type SessionEntry,
+  type SessionGroup,
+  type SessionNode,
+} from "./grouping/session"
 import { summarizeActivity } from "./activity-summary"
 import { InlineToolRow, ReasoningBody, reasoningContent, toolDisplay } from "./message-parts"
 import { use } from "./render-context"
@@ -114,11 +120,18 @@ function GroupContent(props: GroupProps) {
       result[name] = (result[name] ?? 0) + 1
       return result
     }, {})
-    const names = Object.entries(counts).map(
-      ([name, count]) =>
-        `${count} ${count === 1 ? name : name === "search" || name === "fetch" ? `${name}es` : `${name}s`}`,
-    )
-    return `${completed() ? "Explored" : "Exploring"}: ${names.join(", ")}`
+    const french: Record<string, readonly [string, string]> = {
+      search: ["recherche", "recherches"],
+      fetch: ["récupération", "récupérations"],
+      read: ["lecture", "lectures"],
+      list: ["liste", "listes"],
+    }
+    const names = Object.entries(counts).map(([name, count]) => {
+      const pair = french[name]
+      if (pair) return `${count} ${pair[count === 1 ? 0 : 1]}`
+      return `${count} ${count === 1 ? name : `${name}s`}`
+    })
+    return `${completed() ? "Exploré" : "Exploration"} : ${names.join(", ")}`
   })
   const toggle = () => disclosure.toggle()
   const children = (mode: "normal" | "thought" | "tool") => (
@@ -170,15 +183,15 @@ function GroupContent(props: GroupProps) {
                       )
               }
               complete={props.completed}
-              pending={latest() ? `Thinking: ${latest()}` : "Thinking"}
+              pending={latest() ? `Réflexion : ${latest()}` : "Réflexion"}
               spinner={!props.completed}
               onMouseOver={() => setHover(true)}
               onMouseOut={() => setHover(false)}
               onMouseUp={toggle}
             >
-              {props.completed ? "Thought" : latest() ? `Thinking: ${latest()}` : "Thinking"}
-              <Show when={props.completed && !expanded() && latest()}>: {latest()}</Show>
-              <Show when={props.completed && thoughts().length > 1}> · {thoughts().length} steps</Show>
+              {props.completed ? "Réflexion" : latest() ? `Réflexion : ${latest()}` : "Réflexion"}
+              <Show when={props.completed && !expanded() && latest()}> : {latest()}</Show>
+              <Show when={props.completed && thoughts().length > 1}> · {thoughts().length} étapes</Show>
               <Show when={props.completed && duration()}> · {Locale.duration(duration())}</Show>
             </InlineToolRow>
             <Show when={expanded()}>
@@ -260,7 +273,7 @@ function InstructionsGroup(props: GroupProps) {
         onMouseOut={() => setHover(false)}
         onMouseUp={() => disclosure.toggle()}
       >
-        Instructions: {files()} {files() === 1 ? "file" : "files"}
+        Instructions : {files()} {files() === 1 ? "fichier" : "fichiers"}
       </InlineToolRow>
       <Show when={disclosure.expanded()}>
         <Children {...props} nodes={props.node.children} mode="normal" />

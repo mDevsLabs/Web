@@ -61,7 +61,8 @@ export function createAppLinks(review: (href: string) => void) {
       event.preventDefault()
       event.stopImmediatePropagation()
 
-      if (event.isTrusted && !modified(event) && !event.repeat && link.anchor === document.activeElement) review(link.href)
+      if (event.isTrusted && !modified(event) && !event.repeat && link.anchor === document.activeElement)
+        review(link.href)
     },
     true,
   )

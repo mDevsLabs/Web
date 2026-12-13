@@ -20,6 +20,7 @@ import {
 import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
 import { useData } from "@/runtime/server/current"
+import { clampMaiPercent, formatMaiTierLabel } from "@/providers/connect/mai-quota"
 import { useUsageFormat } from "./format"
 import {
   type BudgetLabel,
@@ -133,10 +134,7 @@ export function DialogUsage(props: {
             <Match when={view().status === "signed-out"}>
               <div class="flex flex-col px-3 pb-3">
                 <Panel gap={8}>
-                  <Message
-                    title={language.t("usage.signedOut.title")}
-                    body={language.t("usage.signedOut.body")}
-                  />
+                  <Message title={language.t("usage.signedOut.title")} body={language.t("usage.signedOut.body")} />
                 </Panel>
               </div>
             </Match>
@@ -341,6 +339,74 @@ export function UsageDialogContent(props: {
           </div>
         )}
       </Show>
+      <Show when={view().mai}>
+        {(account) => {
+          const tierBadge = () => `Forfait ${formatMaiTierLabel(account().tier)}`
+          const aiPct = () => clampMaiPercent(account().ai.percent)
+          const imgPct = () => clampMaiPercent(account().images?.percent)
+          const speechPct = () => clampMaiPercent(account().speech?.percent)
+          const storagePct = () => clampMaiPercent(account().storage?.percent)
+
+          return (
+            <Section label="Utilisation mAI" badge={tierBadge()}>
+              <Panel>
+                <Item>
+                  <div class="flex items-center justify-between self-stretch">
+                    <Line class="font-[530] text-v2-text-text-base">Utilisation de l'IA</Line>
+                    <Spend status={`${aiPct()}% consommé`} reached={aiPct() >= 90}>
+                      {`Réinit. ${format.shortTime(account().ai.resetsAt)}`}
+                    </Spend>
+                  </div>
+                  <Track fill={aiPct() / 100} reached={aiPct() >= 90} />
+                </Item>
+                <Show when={account().images && account().images!.dailyLimit > 0}>
+                  <Divider />
+                  <Item>
+                    <div class="flex items-center justify-between self-stretch">
+                      <Line class="font-[530] text-v2-text-text-base">Génération d'images</Line>
+                      <Spend status={`${imgPct()}% consommé`} reached={imgPct() >= 100}>
+                        {account().images!.resetsAt
+                          ? `Réinit. ${format.shortTime(account().images!.resetsAt!)}`
+                          : "Réinitialisation automatique"}
+                      </Spend>
+                    </div>
+                    <Track fill={imgPct() / 100} reached={imgPct() >= 100} />
+                  </Item>
+                </Show>
+                <Show when={account().speech && account().speech!.limit > 0}>
+                  <Divider />
+                  <Item>
+                    <div class="flex items-center justify-between self-stretch">
+                      <Line class="font-[530] text-v2-text-text-base">Création d'audio</Line>
+                      <Spend status={`${speechPct()}% consommé`} reached={speechPct() >= 90}>
+                        {account().speech!.resetsAt
+                          ? `Réinit. ${format.shortTime(account().speech!.resetsAt!)}`
+                          : `Réinit. ${format.shortTime(account().ai.resetsAt)}`}
+                      </Spend>
+                    </div>
+                    <Track fill={speechPct() / 100} reached={speechPct() >= 90} />
+                  </Item>
+                </Show>
+                <Show when={account().storage && account().storage!.bytesLimit > 0}>
+                  <Divider />
+                  <Item>
+                    <div class="flex items-center justify-between self-stretch">
+                      <Line class="font-[530] text-v2-text-text-base">Stockage cloud</Line>
+                      <Spend
+                        status={`${storagePct()}% consommé`}
+                        reached={account().storage!.overLimit || storagePct() >= 90}
+                      >
+                        {`${account().storage!.filesCount} fichier${account().storage!.filesCount > 1 ? "s" : ""}`}
+                      </Spend>
+                    </div>
+                    <Track fill={storagePct() / 100} reached={account().storage!.overLimit || storagePct() >= 90} />
+                  </Item>
+                </Show>
+              </Panel>
+            </Section>
+          )
+        }}
+      </Show>
       <Show when={view().go}>
         {(rows) => (
           <Section label={language.t("usage.section.go")}>
@@ -361,72 +427,74 @@ export function UsageDialogContent(props: {
           </Section>
         )}
       </Show>
-      <Section label={language.t("usage.section.console")} badge={view().workspace} dimmed={view().dimmed}>
-        <Show
-          when={view().budgets.length > 0}
-          fallback={
-            <Panel gap={8}>
-              <Message
-                title={language.t("usage.empty.title")}
-                body={language.t("usage.empty.body", { workspace: workspace() })}
-              />
-            </Panel>
-          }
-        >
-          <Panel>
-            <For each={view().budgets}>
-              {(row, index) => (
-                <>
-                  <Show when={index() > 0}>
-                    <Divider />
-                  </Show>
-                  <Item>
-                    <div class="flex items-start justify-between self-stretch">
-                      <div class="flex min-w-0 flex-1 flex-col gap-0.5">
-                        <Line class="font-[530] text-v2-text-text-base">{label(row.label)}</Line>
-                        <p class="m-0 text-[13px] leading-text-compact font-[440] tracking-[-0.04px] text-v2-text-text-muted">
-                          {scope(row)}
-                        </p>
+      <Show when={!view().mai || view().budgets.length > 0}>
+        <Section label={language.t("usage.section.console")} badge={view().workspace} dimmed={view().dimmed}>
+          <Show
+            when={view().budgets.length > 0}
+            fallback={
+              <Panel gap={8}>
+                <Message
+                  title={language.t("usage.empty.title")}
+                  body={language.t("usage.empty.body", { workspace: workspace() })}
+                />
+              </Panel>
+            }
+          >
+            <Panel>
+              <For each={view().budgets}>
+                {(row, index) => (
+                  <>
+                    <Show when={index() > 0}>
+                      <Divider />
+                    </Show>
+                    <Item>
+                      <div class="flex items-start justify-between self-stretch">
+                        <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+                          <Line class="font-[530] text-v2-text-text-base">{label(row.label)}</Line>
+                          <p class="m-0 text-[13px] leading-text-compact font-[440] tracking-[-0.04px] text-v2-text-text-muted">
+                            {scope(row)}
+                          </p>
+                        </div>
+                        <Spend
+                          status={
+                            row.reached
+                              ? language.t("usage.budget.reached")
+                              : language.t("usage.budget.left", { amount: format.money(row.left) })
+                          }
+                          reached={row.reached}
+                        >
+                          {row.reached
+                            ? language.t("usage.budget.spentOf", {
+                                spent: format.money(row.spent),
+                                limit: format.money(row.limit, "auto"),
+                              })
+                            : language.t("usage.budget.of", { limit: format.money(row.limit, "auto") })}
+                        </Spend>
                       </div>
-                      <Spend
-                        status={
-                          row.reached
-                            ? language.t("usage.budget.reached")
-                            : language.t("usage.budget.left", { amount: format.money(row.left) })
-                        }
-                        reached={row.reached}
-                      >
-                        {row.reached
-                          ? language.t("usage.budget.spentOf", {
-                              spent: format.money(row.spent),
-                              limit: format.money(row.limit, "auto"),
-                            })
-                          : language.t("usage.budget.of", { limit: format.money(row.limit, "auto") })}
-                      </Spend>
+                      <Track fill={row.fill} reached={row.reached} />
+                    </Item>
+                  </>
+                )}
+              </For>
+              <Show when={view().action}>
+                {(value) => (
+                  <div class="flex items-center gap-4 self-stretch px-4">
+                    <div class="flex min-w-0 flex-1 flex-col gap-1">
+                      <Line class="font-[530] text-v2-text-text-base">{action(value()).title}</Line>
+                      <p class="m-0 text-[13px] leading-text-base font-[440] tracking-[-0.04px] text-v2-text-text-muted">
+                        {action(value()).body}
+                      </p>
                     </div>
-                    <Track fill={row.fill} reached={row.reached} />
-                  </Item>
-                </>
-              )}
-            </For>
-            <Show when={view().action}>
-              {(value) => (
-                <div class="flex items-center gap-4 self-stretch px-4">
-                  <div class="flex min-w-0 flex-1 flex-col gap-1">
-                    <Line class="font-[530] text-v2-text-text-base">{action(value()).title}</Line>
-                    <p class="m-0 text-[13px] leading-text-base font-[440] tracking-[-0.04px] text-v2-text-text-muted">
-                      {action(value()).body}
-                    </p>
+                    <Button variant="neutral" onClick={switchModel}>
+                      {language.t("usage.action.switch")}
+                    </Button>
                   </div>
-                  <Button variant="neutral" onClick={switchModel}>
-                    {language.t("usage.action.switch")}
-                  </Button>
-                </div>
-              )}
-            </Show>
-          </Panel>
-        </Show>
-      </Section>
+                )}
+              </Show>
+            </Panel>
+          </Show>
+        </Section>
+      </Show>
     </UsageFrame>
   )
 }

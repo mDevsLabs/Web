@@ -24,8 +24,8 @@ describe("commande upgrade / update", () => {
       hostname: "127.0.0.1",
       fetch() {
         return Response.json({
-          tag_name: "v0.9.8",
-          html_url: "https://github.com/mDevsLabs/Web/releases/tag/v0.9.8",
+          tag_name: "v0.9.9",
+          html_url: "https://github.com/mDevsLabs/Web/releases/tag/v0.9.9",
         })
       },
     })
@@ -50,7 +50,7 @@ describe("commande upgrade / update", () => {
       ])
       expect(exitCode).toBe(0)
       expect(stderr).toBe("")
-      expect(stdout).toContain("0.9.8")
+      expect(stdout).toContain("0.9.9")
       expect(stdout).toContain("mAI Desktop")
       expect(stdout).toContain("install.sh")
     } finally {

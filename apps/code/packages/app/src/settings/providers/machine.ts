@@ -1,8 +1,7 @@
 import type { ProviderAccount } from "./accounts"
 
 export type DisconnectFailure =
-  | { readonly kind: "no-credentials" }
-  | { readonly kind: "request"; readonly error: unknown }
+  { readonly kind: "no-credentials" } | { readonly kind: "request"; readonly error: unknown }
 
 export type ProviderRowState =
   | { readonly status: "connected" }

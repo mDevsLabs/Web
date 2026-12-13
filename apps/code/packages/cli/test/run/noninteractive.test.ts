@@ -863,7 +863,7 @@ describe("runNonInteractivePrompt", () => {
       jobs: () => [{ ...shellJob("sh_dev", "bun dev"), time: { started: 0 } }],
     })
     expect(output.exitCode).toBe(0)
-    expect(output.stderr).not.toContain("waiting for")
+    expect(output.stderr).not.toContain("en attente de")
   })
 
   test("cancelling while waiting on background work stops the Session and this prompt's jobs", async () => {

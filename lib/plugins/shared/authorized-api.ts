@@ -22,8 +22,7 @@ export const AUTHORIZED_API_TIMEOUT_MS = 12_000;
 export const AUTHORIZED_API_MAX_BYTES = 3_000_000;
 
 export type AuthorizedResult<T> =
-  | { data: T; ok: true }
-  | { error: string; ok: false };
+  { data: T; ok: true } | { error: string; ok: false };
 
 export type AuthorizedCallParams<T> = {
   accessToken: string;

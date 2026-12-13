@@ -1,17 +1,7 @@
 import { expect, test } from "bun:test"
 import { Context, DateTime, Effect, Stream } from "effect"
 import { HttpClient, HttpClientResponse } from "effect/http"
-import {
-  AbsolutePath,
-  Agent,
-  Event,
-  Location,
-  Model,
-  MaiCode,
-  Prompt,
-  Session,
-  SessionMessage,
-} from "../src/effect/index"
+import { AbsolutePath, Agent, Event, Location, Model, MaiCode, Session, SessionMessage } from "../src/effect/index"
 
 const synced = { type: "log.synced" as const, aggregateID: "ses_test", seq: Event.Seq.make(1) }
 

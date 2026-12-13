@@ -22,7 +22,7 @@ export async function preloadStoredLocale(platform: Platform) {
 
   if (!locale) return
 
-  if (locale !== "fr") await loadLocaleDict(locale)
+  await loadLocaleDict(locale)
 
   return locale
 }

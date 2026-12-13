@@ -41,7 +41,12 @@ test.each([
     expected: true,
     why: "unusual entries do not hide the others",
   },
-  { name: "storage.sync.get", manifest: apiManifest({ manifest: "not a manifest" }), expected: false, why: "no manifest, no permission" },
+  {
+    name: "storage.sync.get",
+    manifest: apiManifest({ manifest: "not a manifest" }),
+    expected: false,
+    why: "no manifest, no permission",
+  },
 ])("$name: $expected, as $why", (row) => {
   expect(allowed(row.manifest, namespaceOf(namespaces, row.name))).toBe(row.expected)
 })

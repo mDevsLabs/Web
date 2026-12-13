@@ -1,6 +1,5 @@
 import { Schema } from "effect"
 import { Plugin, Store } from "@mdevs/mai-plugin/gui"
-import en from "./i18n/en"
 import fr from "./i18n/fr"
 import pair from "./icons/pair.svg?raw"
 
@@ -10,5 +9,5 @@ export default Plugin.define({
     address: Store.global(Schema.Struct({ url: Schema.NullOr(Schema.String) }), { url: null }),
   },
   icons: { pair },
-  i18n: { en, fr },
+  i18n: { fr },
 })

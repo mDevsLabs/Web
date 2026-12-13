@@ -43,7 +43,10 @@ const document = {
       labTool("commentary_read", "read", "completed", { filePath: "src/settings/model.tsx" }),
     ]),
     step("msg_commentary_2", 1100, [
-      { type: "text", text: "The stored value is missing the new category, so decoding falls back. Running the tests." },
+      {
+        type: "text",
+        text: "The stored value is missing the new category, so decoding falls back. Running the tests.",
+      },
       labTool("commentary_shell", "shell", "completed", { command: "bun test settings" }, { output: "12 pass" }),
     ]),
     step("msg_commentary_3", 2100, [

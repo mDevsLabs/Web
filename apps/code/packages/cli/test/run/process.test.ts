@@ -8,6 +8,7 @@ import { tmpdir } from "../fixture/tmpdir"
 // The CLI runs in each test's temporary directory, so pass the package's Bun config explicitly.
 const cli = path.join(import.meta.dir, "../..")
 const mai = [process.execPath, `--config=${path.join(cli, "bunfig.toml")}`, "run", path.join(cli, "src/index.ts")]
+const testJwt = `${Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url")}.${Buffer.from(JSON.stringify({ sub: "user_test", email: "test@mai.fr", exp: Math.floor(Date.now() / 1000) + 3600 })).toString("base64url")}.signature-test`
 
 // A server that admits the prompt and then keeps the Session running until interrupted.
 async function serve(directory: string) {
@@ -75,7 +76,7 @@ function spawnRun(
 ) {
   return Bun.spawn([...mai, "run", "--server", url, ...message], {
     cwd: directory,
-    env: isolatedEnv(directory),
+    env: isolatedEnv(directory, { MAI_SESSION_TOKEN: testJwt }),
     signal: AbortSignal.timeout(25_000),
     killSignal: "SIGKILL",
     stdin,
@@ -135,7 +136,9 @@ posix(
         child.exited,
       ])
       expect({ stdout, stderr, exitCode }).toMatchObject({
-        stdout: expect.stringContaining("Cannot attach a directory, special file, or file larger than 10 MiB"),
+        stdout: expect.stringContaining(
+          "Impossible de joindre un dossier, un fichier spécial ou un fichier de plus de 10 Mio",
+        ),
         exitCode: 1,
       })
       expect(fake.requests.some((item) => item.path === "/api/session")).toBe(false)
@@ -204,7 +207,7 @@ posix(
     const fifoChild = spawnRun(fake.server.url.toString(), directory.path, ["hello"], Bun.file(fifo))
     try {
       const cancel = async (child: typeof pipeChild, signal: "SIGTERM" | "SIGINT") => {
-        const stderr = await readUntil(child.stderr, "Continuing anyway.")
+        const stderr = await readUntil(child.stderr, "Poursuite tout de même.")
         child.kill(signal)
         const [out, err, exitCode] = await Promise.all([new Response(child.stdout).text(), stderr.rest(), child.exited])
         return { out, err, exitCode }
@@ -236,7 +239,7 @@ posix(
     const command = `(sleep 2; echo slow context) | ${mai.map((part) => `"${part}"`).join(" ")} run --server ${fake.server.url} review`
     const child = Bun.spawn(["sh", "-c", command], {
       cwd: directory.path,
-      env: isolatedEnv(directory.path),
+      env: isolatedEnv(directory.path, { MAI_SESSION_TOKEN: testJwt }),
       signal: AbortSignal.timeout(25_000),
       stdout: "pipe",
       stderr: "pipe",

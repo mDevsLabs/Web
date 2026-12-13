@@ -36,7 +36,7 @@ export const oauthLogin = Effect.fn("cli.mcp.oauth-login")(function* (
     ),
   ).pipe(
     Effect.tap(() => Effect.sync(() => start.stop("Lien d'autorisation prêt."))),
-    Effect.tapCause(() => Effect.sync(() => start.stop("Échec de l'initialisation OAuth.", 1))),
+    Effect.tapCause(() => Effect.sync(() => start.stop("Échec de l'initialisation OAuth."))),
   )
 
   const attempt: IntegrationAttempt = connected.data
@@ -72,7 +72,7 @@ export const oauthLogin = Effect.fn("cli.mcp.oauth-login")(function* (
           ),
         ).pipe(
           Effect.tap(() => Effect.sync(() => completing.stop("Serveur MCP connecté."))),
-          Effect.tapCause(() => Effect.sync(() => completing.stop("Échec de validation OAuth.", 1))),
+          Effect.tapCause(() => Effect.sync(() => completing.stop("Échec de validation OAuth."))),
         )
         settled = true
         return
@@ -99,17 +99,17 @@ export const oauthLogin = Effect.fn("cli.mcp.oauth-login")(function* (
             return
           }
           if (status.status === "failed") {
-            waiting.stop(status.message || "Autorisation refusée.", 1)
+            waiting.stop(status.message || "Autorisation refusée.")
             return yield* Effect.fail(new Error(status.message || "Autorisation OAuth refusée."))
           }
           if (status.status === "expired") {
-            waiting.stop("Autorisation expirée.", 1)
+            waiting.stop("Autorisation expirée.")
             return yield* Effect.fail(new Error("La demande d'autorisation OAuth a expiré."))
           }
           yield* Effect.sleep("500 millis")
         }
       } catch (error) {
-        waiting.stop("Interruption OAuth.", 1)
+        waiting.stop("Interruption OAuth.")
         throw error
       }
     }),

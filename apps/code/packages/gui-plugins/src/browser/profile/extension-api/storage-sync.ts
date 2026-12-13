@@ -54,7 +54,8 @@ export function syncQuotaError(previous: SyncItems, next: SyncItems, changed: re
   const keys = Object.keys(next)
 
   // A write that only shrinks what is stored is allowed even over a limit, so an extension can always clean up.
-  if (keys.length > SYNC_QUOTA.MAX_ITEMS && keys.length > Object.keys(previous).length) return "MAX_ITEMS quota exceeded"
+  if (keys.length > SYNC_QUOTA.MAX_ITEMS && keys.length > Object.keys(previous).length)
+    return "MAX_ITEMS quota exceeded"
   const total = keys.reduce((sum, key) => sum + bytes(key), 0)
 
   return total > SYNC_QUOTA.QUOTA_BYTES ? "QUOTA_BYTES quota exceeded" : undefined
@@ -68,7 +69,9 @@ export function syncRateError(writes: readonly number[], now: number) {
   if (writes.filter((time) => now - time < 60_000).length >= SYNC_QUOTA.MAX_WRITE_OPERATIONS_PER_MINUTE)
     return "MAX_WRITE_OPERATIONS_PER_MINUTE quota exceeded"
 
-  return writes.length >= SYNC_QUOTA.MAX_WRITE_OPERATIONS_PER_HOUR ? "MAX_WRITE_OPERATIONS_PER_HOUR quota exceeded" : undefined
+  return writes.length >= SYNC_QUOTA.MAX_WRITE_OPERATIONS_PER_HOUR
+    ? "MAX_WRITE_OPERATIONS_PER_HOUR quota exceeded"
+    : undefined
 }
 
 /**
@@ -132,7 +135,11 @@ export function createStorageSync(input: { storage: Storage; emit: Emit }) {
       "storage.sync.getKeys": method(none, (context) => Object.keys(itemsOf(context.extension.id))),
       "storage.sync.set": method(Schema.Tuple([Schema.Record(Schema.String, Schema.Json)]), (context, [items]) => {
         const added = Object.entries(items).map(([key, value]) => [key, JSON.stringify(value) ?? "null"] as const)
-        write(context.extension.id, { ...itemsOf(context.extension.id), ...Object.fromEntries(added) }, Object.keys(items))
+        write(
+          context.extension.id,
+          { ...itemsOf(context.extension.id), ...Object.fromEntries(added) },
+          Object.keys(items),
+        )
       }),
       "storage.sync.remove": method(
         Schema.Tuple([Schema.Union([Schema.String, Schema.Array(Schema.String)])]),

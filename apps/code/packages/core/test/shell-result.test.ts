@@ -35,9 +35,7 @@ describe("ShellResult.interrupted", () => {
   })
 
   test("says once that there was no output, and that a command still stopping is not done", () => {
-    expect(
-      ShellResult.interrupted({ info: info("running"), capture: { output: "", truncated: false } }),
-    ).toEqual({
+    expect(ShellResult.interrupted({ info: info("running"), capture: { output: "", truncated: false } })).toEqual({
       output: "",
       notice:
         "[no output; output file: /tmp/sh_result.out]\n\nCommand interrupted by the user (shell ID: sh_result); it is still being stopped.",

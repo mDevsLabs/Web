@@ -122,7 +122,9 @@
 
 /* Icon-only pinned tabs have no close button. The strip centers its close slot over the avatar at this width and
    paints it on hover, which hid the avatar; keep the slot only for a running session's activity ring. */
-[data-pinned-slot][data-orientation="horizontal"] [data-titlebar-tab]:not([data-status="busy"]) [data-slot="tab-close"] {
+[data-pinned-slot][data-orientation="horizontal"]
+  [data-titlebar-tab]:not([data-status="busy"])
+  [data-slot="tab-close"] {
   display: none;
 }
 

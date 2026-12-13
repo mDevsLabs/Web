@@ -102,7 +102,7 @@ describe("run permission shared", () => {
         }),
       ),
     ).toMatchObject({
-      title: "Shell command",
+      title: "Commande shell",
       lines: ["$ git status --short"],
     })
 
@@ -114,17 +114,17 @@ describe("run permission shared", () => {
         }),
       ),
     ).toMatchObject({
-      title: "Access external directory /tmp/work",
+      title: "Accéder au répertoire externe /tmp/work",
       lines: ["- /tmp/work/**/*.ts", "- /tmp/work/**/*.tsx"],
     })
 
     expect(permissionInfo(req({ action: "doom_loop" }))).toMatchObject({
-      title: "Continue after repeated failures",
+      title: "Continuer après des échecs répétés",
     })
 
     expect(permissionInfo(req({ action: "custom_tool" }))).toMatchObject({
-      title: "Call tool custom_tool",
-      lines: ["Tool: custom_tool"],
+      title: "Appeler l’outil custom_tool",
+      lines: ["Outil : custom_tool"],
     })
   })
 
@@ -147,8 +147,8 @@ describe("run permission shared", () => {
         }),
       ),
     ).toMatchObject({
-      title: 'Web Search via Parallel "current releases"',
-      lines: ["Query: current releases"],
+      title: 'Recherche Web via Parallel "current releases"',
+      lines: ["Requête : current releases"],
     })
   })
 
@@ -169,12 +169,12 @@ describe("run permission shared", () => {
       ),
     })
     expect(permissionInfo(request)).toMatchObject({
-      title: "Edit src/index.ts",
+      title: "Modifier src/index.ts",
       diff: undefined,
       patch,
     })
     expect(permissionInfo(request, undefined, true)).toMatchObject({
-      title: "Edit src/index.ts",
+      title: "Modifier src/index.ts",
       lines: [patch],
       diff: undefined,
       patch: undefined,
@@ -183,11 +183,11 @@ describe("run permission shared", () => {
 
   test("formats always-allow copy for wildcard and explicit patterns", () => {
     expect(permissionAlwaysLines(req({ action: "bash", save: ["*"] }))).toEqual([
-      "This will always allow bash for this project.",
+      "Cela autorisera toujours bash pour ce projet.",
     ])
 
     expect(permissionAlwaysLines(req({ save: ["src/**/*.ts", "src/**/*.tsx"] }))).toEqual([
-      "This will always allow the following patterns for this project.",
+      "Cela autorisera toujours les motifs suivants pour ce projet.",
       "- src/**/*.ts",
       "- src/**/*.tsx",
     ])

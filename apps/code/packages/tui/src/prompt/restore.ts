@@ -30,8 +30,8 @@ export function usePromptRestore() {
       toast.show({
         message:
           missing === 1
-            ? "An image in this message is no longer stored, so it can't be restored"
-            : `${missing} images in this message are no longer stored, so they can't be restored`,
+            ? "Une image de ce message n’est plus stockée et ne peut pas être restaurée"
+            : `${missing} images de ce message ne sont plus stockées et ne peuvent pas être restaurées`,
         variant: "warning",
       })
     return { ...promptMentionsToCells(prompt, renderer.widthMethod), pasted: [] }

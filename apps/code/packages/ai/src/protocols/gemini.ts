@@ -344,7 +344,6 @@ const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest) {
             thoughtSignature: signature ?? (!hasSignedToolCall ? SKIP_THOUGHT_SIGNATURE_VALIDATOR : undefined),
           })
           if (signature !== undefined) hasSignedToolCall = true
-          continue
         }
       }
       contents.push({ role: "model", parts })

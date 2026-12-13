@@ -43,10 +43,7 @@ function ClosedTabVisual(props: { entry: ClosedSideTab }): JSX.Element {
 
   return (
     <span class="flex min-w-0 items-center gap-1.5">
-      <Show
-        when={props.entry.file}
-        fallback={<Icon name={icon()} class="shrink-0 text-v2-icon-icon-muted" />}
-      >
+      <Show when={props.entry.file} fallback={<Icon name={icon()} class="shrink-0 text-v2-icon-icon-muted" />}>
         {(file) => (
           <FileIcon
             node={{ path: file(), type: "file" }}

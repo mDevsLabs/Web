@@ -20,10 +20,7 @@ import { AbsolutePath } from "@mdevs/mai-schema/schema"
 export type Subscriber<D extends Event.Definition = Event.Definition> = (event: Event.Payload<D>) => Effect.Effect<void>
 export type Unsubscribe = Effect.Effect<void>
 
-export const latestSequence = Effect.fnUntraced(function* (
-  db: Database.Interface["db"],
-  aggregateID: string,
-) {
+export const latestSequence = Effect.fnUntraced(function* (db: Database.Interface["db"], aggregateID: string) {
   const row = yield* db
     .select({ seq: EventSequenceTable.seq })
     .from(EventSequenceTable)
@@ -222,7 +219,7 @@ export function configured(options?: Options) {
           typed: new Map<string, Set<PubSub.PubSub<Event.Payload>>>(),
         }
         const projectors = new Map<string, Subscriber[]>()
-        const listeners = new Array<Subscriber>()
+        const listeners: Subscriber[] = []
         const durableLocks = KeyedMutex.makeUnsafe<string>()
         const { db } = yield* Database.Service
         const logReadPageSize = options?.logReadPageSize ?? 512
@@ -594,7 +591,7 @@ export function configured(options?: Options) {
                             durable: envelope(aggregateID, firstSeq + index, item.definition.durable.version),
                           }))
                           const route = yield* prepareRoutes(queued)
-                          const rows = new Array<typeof EventTable.$inferInsert>()
+                          const rows: (typeof EventTable.$inferInsert)[] = []
                           const ids = new Set<Event.ID>()
                           for (const [index, item] of payloads.entries()) {
                             const seq = firstSeq + index
@@ -899,7 +896,10 @@ export function configured(options?: Options) {
             })
           })
 
-        const project = <D extends Event.Definition>(definition: D, projector: Subscriber<D>): Effect.Effect<Unsubscribe> =>
+        const project = <D extends Event.Definition>(
+          definition: D,
+          projector: Subscriber<D>,
+        ): Effect.Effect<Unsubscribe> =>
           Effect.sync(() => {
             const key = definition.durable
               ? versionedType(definition.type, definition.durable.version)

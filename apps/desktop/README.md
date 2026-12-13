@@ -15,7 +15,7 @@ supplémentaire n'est nécessaire au démarrage.
 
 `apps/desktop` n'est pas un membre du workspace pnpm racine : pnpm 10, son propre
 `pnpm-workspace.yaml` et son propre lockfile. Prérequis : Node.js 24 ou supérieur
-et Bun (pour préparer `apps/code` et `apps/cli`).
+et Bun (pour préparer `apps/code`).
 
 ```sh
 pnpm install
@@ -34,7 +34,7 @@ pnpm run dist      # installateur de la plateforme hôte
 
 `dist:win`, `dist:mac` et `dist:linux` produisent les paquets sur leur plateforme
 respectivement. `dev`, `pack` et `dist` exécutent d'abord `prepare:code` : ils
-compilent le binaire `mai` (`apps/code/packages/cli` → `apps/cli/dist/bin/mai` et
+compilent le binaire `mai` (`apps/code/packages/cli` → `apps/code/packages/cli/dist/bin/mai` et
 `build/cli-<architecture>`) ainsi que le **runtime Electron complet de mAI Code**
 (`apps/code/packages/desktop` → `build/code-<architecture>`), que `extraResources`
 place dans `Resources/code` et `Resources/cli`.
@@ -59,7 +59,7 @@ Linux. **Aucune signature** n'est configurée : `identity: null`,
 
 - **La version de `apps/desktop/package.json` doit égaler celle du `package.json`
   racine.** `pnpm run build` vérifie cet alignement avant de compiler, et
-  `prepare:code` / `check-code.mjs` vérifient la parité avec `apps/code` et `apps/cli`.
+  `prepare:code` / `check-code.mjs` vérifient la parité avec `apps/code`.
 - **Les liens externes HTTP(S) et mail s'ouvrent dans le navigateur système**, et
   les requêtes IPC de lancement de mAI Code et mAI CLI sont réservées à la fenêtre principale.
 

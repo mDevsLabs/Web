@@ -298,11 +298,11 @@ export function Prompt(props: PromptProps) {
     commands: [
       {
         id: "session.cd",
-        title: "Change working directory",
+        title: "Changer de répertoire de travail",
         slash: { name: "cd", arguments: true },
         run: async (input) => {
           if (!input?.trim()) {
-            toast.show({ message: "Directory is required", variant: "error" })
+            toast.show({ message: "Le répertoire est requis", variant: "error" })
             return
           }
           const sessionID = props.sessionID
@@ -318,7 +318,11 @@ export function Prompt(props: PromptProps) {
           if (!sessionID) {
             setPendingDirectory(directory)
             const location = await client.api.location.get({ location: { directory } }).catch((error) => {
-              toast.show({ title: "Failed to change directory", message: errorMessage(error), variant: "error" })
+              toast.show({
+                title: "Impossible de changer de répertoire",
+                message: errorMessage(error),
+                variant: "error",
+              })
               return undefined
             })
             if (!location) {
@@ -335,7 +339,7 @@ export function Prompt(props: PromptProps) {
             (error) => error,
           )
           if (error) {
-            toast.show({ title: "Failed to change directory", message: errorMessage(error), variant: "error" })
+            toast.show({ title: "Impossible de changer de répertoire", message: errorMessage(error), variant: "error" })
             return
           }
           if (sourceProjectID) directoryRecents.touch(sourceProjectID, directory)
@@ -392,6 +396,11 @@ export function Prompt(props: PromptProps) {
     mode: "normal",
     extmarkToPart: new Map(),
     interrupt: 0,
+  })
+  const isChat = createMemo(() => local.agent.current()?.id === "chat")
+  // Un basculement en mode Chat quitte immédiatement le mode shell local.
+  createEffect(() => {
+    if (isChat() && store.mode === "shell") setStore("mode", "normal")
   })
   // A single escape arms the interrupt for five seconds. The arm belongs to the run it was
   // pressed in, so leaving that run clears it and the next run starts unarmed.
@@ -508,9 +517,9 @@ export function Prompt(props: PromptProps) {
   const promptCommands = createMemo(() =>
     [
       {
-        title: "Clear prompt",
+        title: "Effacer l’invite",
         name: "prompt.clear",
-        category: "Prompt",
+        category: "Invite",
         palette: undefined,
         run: () => {
           clearPrompt()
@@ -518,9 +527,9 @@ export function Prompt(props: PromptProps) {
         },
       },
       {
-        title: "Submit prompt",
+        title: "Envoyer l’invite",
         name: "prompt.submit",
-        category: "Prompt",
+        category: "Invite",
         palette: undefined,
         run: async (_input: string | undefined, event?: KeyEvent) => {
           event?.preventDefault()
@@ -533,9 +542,9 @@ export function Prompt(props: PromptProps) {
         },
       },
       {
-        title: "Queue prompt",
+        title: "Mettre l’invite en file d’attente",
         name: "prompt.queue",
-        category: "Prompt",
+        category: "Invite",
         run: async (_input: string | undefined, event?: KeyEvent) => {
           event?.preventDefault()
           event?.stopPropagation()
@@ -547,9 +556,9 @@ export function Prompt(props: PromptProps) {
         },
       },
       {
-        title: "Remove editor context",
+        title: "Retirer le contexte de l’éditeur",
         name: "prompt.editor_context.clear",
-        category: "Prompt",
+        category: "Invite",
         enabled: Boolean(editorContext()),
         run: () => {
           dismissEditorContext()
@@ -557,9 +566,9 @@ export function Prompt(props: PromptProps) {
         },
       },
       {
-        title: "Paste",
+        title: "Coller",
         name: "prompt.paste",
-        category: "Prompt",
+        category: "Invite",
         palette: undefined,
         run: (_input: string | undefined, event?: KeyEvent) => {
           event?.preventDefault()
@@ -581,7 +590,7 @@ export function Prompt(props: PromptProps) {
         },
       },
       {
-        title: richMedia() ? "View media attachments" : "View image attachments",
+        title: richMedia() ? "Voir les médias joints" : "Voir les images jointes",
         name: "prompt.images.view",
         category: "Prompt",
         enabled: richMedia() ? draftMedia().length > 0 : imageAttachments().length > 0,
@@ -592,7 +601,7 @@ export function Prompt(props: PromptProps) {
         },
       },
       {
-        title: "Interrupt session",
+        title: "Interrompre la session",
         name: "session.interrupt",
         category: "Session",
         palette: undefined,
@@ -623,7 +632,7 @@ export function Prompt(props: PromptProps) {
         },
       },
       {
-        title: "Background blocking tools",
+        title: "Mettre les outils bloquants en arrière-plan",
         name: "session.background",
         category: "Session",
         palette: undefined,
@@ -640,7 +649,7 @@ export function Prompt(props: PromptProps) {
         },
       },
       {
-        title: "Open editor",
+        title: "Ouvrir l’éditeur",
         category: "Session",
         name: "prompt.editor",
         slash: { name: "editor" },
@@ -657,7 +666,7 @@ export function Prompt(props: PromptProps) {
               data.location.default().directory ||
               paths.cwd,
           }).catch((error) => {
-            toast.show({ title: "Failed to open editor", message: errorMessage(error), variant: "error" })
+            toast.show({ title: "Impossible d’ouvrir l’éditeur", message: errorMessage(error), variant: "error" })
           })
           if (!content) return
           const normalized = normalizePromptContent(content)
@@ -673,7 +682,7 @@ export function Prompt(props: PromptProps) {
         },
       },
       {
-        title: "Skills",
+        title: "Compétences",
         name: "prompt.skills",
         category: "Prompt",
         slash: { name: "skills" },
@@ -711,8 +720,8 @@ export function Prompt(props: PromptProps) {
         },
       },
       {
-        title: "Manage workspaces",
-        desc: "Manage workspaces",
+        title: "Gérer les espaces de travail",
+        desc: "Gérer les espaces de travail",
         name: "session.move",
         category: "Session",
         slash: { name: "worktrees" },
@@ -815,7 +824,7 @@ export function Prompt(props: PromptProps) {
     onCleanup(registerComposer(stashSessionID, ref))
     const saved = takeDraft(stashSessionID)
     if (store.prompt.text) return
-    if (saved && saved.prompt.text) {
+    if (saved?.prompt.text) {
       input.setText(saved.prompt.text)
       setStore("prompt", saved.prompt)
       restoreExtmarksFromPrompt(saved.prompt)
@@ -1042,7 +1051,7 @@ export function Prompt(props: PromptProps) {
   const stashCommands = createMemo(() =>
     [
       {
-        title: "Stash prompt",
+        title: "Mettre l’invite en réserve",
         name: "prompt.stash",
         category: "Prompt",
         enabled: !!store.prompt.text,
@@ -1055,7 +1064,7 @@ export function Prompt(props: PromptProps) {
         },
       },
       {
-        title: "Stash pop",
+        title: "Restaurer l’invite en réserve",
         name: "prompt.stash.pop",
         category: "Prompt",
         enabled: stash.list().length > 0,
@@ -1066,7 +1075,7 @@ export function Prompt(props: PromptProps) {
         },
       },
       {
-        title: "Stash list",
+        title: "Invites en réserve",
         name: "prompt.stash.list",
         category: "Prompt",
         enabled: stash.list().length > 0,
@@ -1116,6 +1125,7 @@ export function Prompt(props: PromptProps) {
         return (
           inputTarget() !== undefined &&
           !disabled() &&
+          !isChat() &&
           store.mode === "normal" &&
           !auto()?.visible &&
           input?.visualCursor.offset === 0
@@ -1124,7 +1134,7 @@ export function Prompt(props: PromptProps) {
       commands: [
         {
           bind: "!",
-          title: "Shell mode",
+          title: "Mode shell",
           group: "Prompt",
           run: () => {
             setStore("placeholder", randomIndex(shell().length))
@@ -1141,10 +1151,10 @@ export function Prompt(props: PromptProps) {
       target: inputTarget,
       enabled: inputTarget() !== undefined && !disabled() && store.mode === "shell",
       commands: [
-        { bind: "escape", title: "Exit shell mode", group: "Prompt", run: () => setStore("mode", "normal") },
+        { bind: "escape", title: "Quitter le mode shell", group: "Prompt", run: () => setStore("mode", "normal") },
         {
           bind: "ctrl+c",
-          title: "Exit shell mode",
+          title: "Quitter le mode shell",
           group: "Prompt",
           enabled: () => store.prompt.text === "",
           run: () => setStore("mode", "normal"),
@@ -1300,7 +1310,7 @@ export function Prompt(props: PromptProps) {
     )
     const slash = argumentSlash(inputText, keymapCommands())
     if (delivery === "queue" && (store.mode === "shell" || exitWord || slash)) {
-      toast.show({ message: "This prompt cannot be queued", variant: "warning" })
+      toast.show({ message: "Cette invite ne peut pas être mise en file d’attente", variant: "warning" })
       return false
     }
     if (exitWord) {
@@ -1319,7 +1329,7 @@ export function Prompt(props: PromptProps) {
     const editorSelection = editorContext()
     const pendingEditorSelection = editorSelection && editor.labelState() === "pending" ? editorSelection : undefined
     if (delivery === "queue" && pendingEditorSelection) {
-      toast.show({ message: "Editor context cannot be queued", variant: "warning" })
+      toast.show({ message: "Le contexte de l’éditeur ne peut pas être mis en file d’attente", variant: "warning" })
       return false
     }
     const providerCatalog = data.location.provider.list(currentLocation.ref)
@@ -1736,7 +1746,7 @@ export function Prompt(props: PromptProps) {
       const agent = local.agent.current()
       const model = local.model.parsed()
       return {
-        agentLabel: agent ? (agent.name || (agent.id === "build" ? "Agent" : Locale.titlecase(agent.id))) : undefined,
+        agentLabel: agent ? agent.name || (agent.id === "build" ? "Agent" : Locale.titlecase(agent.id)) : undefined,
         agentColor: agent ? local.agent.color(agent.id) : undefined,
         modelLabel: model.model,
         providerLabel: model.provider,
@@ -1798,10 +1808,13 @@ export function Prompt(props: PromptProps) {
     const value = (() => {
       if (store.mode === "shell") {
         if (!shell().length) return undefined
-        return `Run a command… "${shell()[store.placeholder % shell().length]}"`
+        return `Exécuter une commande… « ${shell()[store.placeholder % shell().length]} »`
+      }
+      if (isChat()) {
+        return "Posez une question… (/ commandes, sans accès aux fichiers locaux)"
       }
       if (!list().length) return undefined
-      return `Ask anything… "${list()[store.placeholder % list().length]}"`
+      return `Demandez n'importe quoi… « ${list()[store.placeholder % list().length]} »`
     })()
     if (!value) return undefined
     const width = dimensions().width < 44 ? dimensions().width - 5 : Math.min(75, dimensions().width - 4) - 5
@@ -1816,6 +1829,7 @@ export function Prompt(props: PromptProps) {
     return data.session.get(props.sessionID)?.location
   })
   const locationLabel = createMemo(() => {
+    if (isChat()) return "Mode Chat · Hors dépôt local"
     const pending = pendingDirectory()
     const location = pending ? { directory: pending } : footerLocation()
     if (!location) return
@@ -1924,7 +1938,7 @@ export function Prompt(props: PromptProps) {
                           when={!failed()}
                           fallback={
                             <box width="100%" height="100%" alignItems="center" justifyContent="center">
-                              <text fg={theme.text.muted}>No preview</text>
+                              <text fg={theme.text.muted}>Aucun aperçu</text>
                             </box>
                           }
                         >
@@ -2143,7 +2157,7 @@ export function Prompt(props: PromptProps) {
                   <Match when={move.pendingNew()}>
                     <box paddingLeft={3} height={1} minHeight={0} flexShrink={1}>
                       <text fg={theme.hue.accent[500]} wrapMode="none" truncate>
-                        (new worktree)
+                        (nouvel arbre de travail)
                       </text>
                     </box>
                   </Match>
@@ -2152,14 +2166,14 @@ export function Prompt(props: PromptProps) {
                       {(location) => (
                         <text
                           id="prompt.footer.location"
-                          fg={locationActions.hovered() ? theme.text.base : theme.text.muted}
+                          fg={!isChat() && locationActions.hovered() ? theme.text.base : theme.text.muted}
                           wrapMode="none"
                           truncate
                           flexGrow={1}
                           flexShrink={1}
-                          onMouseOver={locationActions.onMouseOver}
-                          onMouseOut={locationActions.onMouseOut}
-                          onMouseUp={locationActions.onMouseUp}
+                          onMouseOver={isChat() ? undefined : locationActions.onMouseOver}
+                          onMouseOut={isChat() ? undefined : locationActions.onMouseOut}
+                          onMouseUp={isChat() ? undefined : locationActions.onMouseUp}
                         >
                           {location()}
                         </text>

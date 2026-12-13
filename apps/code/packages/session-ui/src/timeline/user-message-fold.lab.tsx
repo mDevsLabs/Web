@@ -31,11 +31,7 @@ function LongUserMessages(props: { width: number; turn: string }) {
   })
 
   return (
-    <section
-      data-lab="user-message-fold"
-      class="mx-auto w-full px-6 py-8"
-      style={{ "max-width": `${props.width}px` }}
-    >
+    <section data-lab="user-message-fold" class="mx-auto w-full px-6 py-8" style={{ "max-width": `${props.width}px` }}>
       <CurrentSessionProviders document={document()}>
         <SessionTimeline document={document()} presentation={presentation} />
       </CurrentSessionProviders>

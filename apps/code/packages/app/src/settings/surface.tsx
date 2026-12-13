@@ -316,9 +316,7 @@ export const { use: useSettingsSurface, provider: SettingsSurfaceProvider } = cr
 
         // Preserve the server shown on per-server pages when moving Settings into its own window.
         const resolved =
-          current.type === "root" && !current.server && server()
-            ? { ...current, server: server()!.key }
-            : current
+          current.type === "root" && !current.server && server() ? { ...current, server: server()!.key } : current
 
         flushPersisted()
         const opened = await platform.openSettingsWindow(settingsViewUrl(resolved))

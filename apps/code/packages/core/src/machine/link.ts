@@ -201,8 +201,7 @@ export const accept = Effect.fn("Link.accept")(
 )
 
 export type ParsedHello =
-  | { readonly _tag: "Accepted"; readonly hello: Hello }
-  | { readonly _tag: "Rejected"; readonly reason: Machine.Refusal }
+  { readonly _tag: "Accepted"; readonly hello: Hello } | { readonly _tag: "Rejected"; readonly reason: Machine.Refusal }
 
 /** A worker's first message: its hello, or why the home cannot serve it. */
 export const parseHello = (bytes: Uint8Array): ParsedHello => {

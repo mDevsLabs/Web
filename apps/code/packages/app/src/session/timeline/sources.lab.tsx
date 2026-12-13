@@ -1,4 +1,8 @@
-import type { SessionMessageAssistant, SessionMessageAssistantTool, SessionMessageInfo } from "@mdevs/mai-client/promise"
+import type {
+  SessionMessageAssistant,
+  SessionMessageAssistantTool,
+  SessionMessageInfo,
+} from "@mdevs/mai-client/promise"
 import { SourcesProvider } from "@mdevs/mai-session-ui/context/sources"
 import type { SessionDocument } from "@mdevs/mai-session-ui/document"
 import { turnMessages, turnSources } from "@mdevs/mai-session-ui/sources"

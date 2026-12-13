@@ -539,67 +539,69 @@ export const Plugin = {
             // The rg the grep and glob tools use, if already there; the shell never downloads it.
             const rg = target.environment.local ? yield* ripgrep.installed : undefined
             const preparedTarget: { value: FileAccess.Target | undefined } = { value: undefined }
-            const info = yield* shell.create(
-              {
-                command: input.command,
-                cwd,
-                // The environment a command runs in is settled from the requested working directory, before
-                // hooks run. A hook may move the directory; today that cannot change the environment.
-                environment: target.environment,
-                timeout,
-                shell: yield* compatibleShell,
-                // The call in the transcript that started the command, so clients can tell whose it is.
-                metadata: {
-                  sessionID: context.sessionID,
-                  callID: (yield* CodeModeTool.Parent) ?? context.id,
-                  ...(background ? { background: true } : {}),
+            const info = yield* shell
+              .create(
+                {
+                  command: input.command,
+                  cwd,
+                  // The environment a command runs in is settled from the requested working directory, before
+                  // hooks run. A hook may move the directory; today that cannot change the environment.
+                  environment: target.environment,
+                  timeout,
+                  shell: yield* compatibleShell,
+                  // The call in the transcript that started the command, so clients can tell whose it is.
+                  metadata: {
+                    sessionID: context.sessionID,
+                    callID: (yield* CodeModeTool.Parent) ?? context.id,
+                    ...(background ? { background: true } : {}),
+                  },
+                  waited: timeoutBackgrounds,
+                  // With full_codemode the call waits for the result, possibly in a later server after a restart.
+                  ...(flags.current().full_codemode.enabled ? { retain: true } : {}),
+                  toolCall: {
+                    sessionID: context.sessionID,
+                    assistantMessageID: context.messageID,
+                    callID: context.id,
+                  },
                 },
-                waited: timeoutBackgrounds,
-                // With full_codemode the call waits for the result, possibly in a later server after a restart.
-                ...(flags.current().full_codemode.enabled ? { retain: true } : {}),
-                toolCall: {
-                  sessionID: context.sessionID,
-                  assistantMessageID: context.messageID,
-                  callID: context.id,
-                },
-              },
-              (invocation) =>
-                Effect.gen(function* () {
-                  invocation.env.AGENT = "1"
-                  invocation.env.MAI_CODE = "1"
-                  invocation.env.AI_AGENT ||= "mai"
-                  invocation.env.MAI_CODE_SESSION_ID = context.sessionID
-                  // Appended, so an rg already on the user's PATH still wins, as it does for the search tools.
-                  if (rg) {
-                    const key = Object.keys(invocation.env).find((name) => name.toUpperCase() === "PATH") ?? "PATH"
-                    invocation.env[key] = [invocation.env[key], path.dirname(rg)].filter(Boolean).join(path.delimiter)
-                  }
-                  // Asking for permission can take a while; a stop then ends the call before any command starts.
-                  const prepared = yield* restore(
-                    Effect.raceFirst(prepare(invocation, context, { cwd, target }), stoppedBeforeStart),
+                (invocation) =>
+                  Effect.gen(function* () {
+                    invocation.env.AGENT = "1"
+                    invocation.env.MAI_CODE = "1"
+                    invocation.env.AI_AGENT ||= "mai"
+                    invocation.env.MAI_CODE_SESSION_ID = context.sessionID
+                    // Appended, so an rg already on the user's PATH still wins, as it does for the search tools.
+                    if (rg) {
+                      const key = Object.keys(invocation.env).find((name) => name.toUpperCase() === "PATH") ?? "PATH"
+                      invocation.env[key] = [invocation.env[key], path.dirname(rg)].filter(Boolean).join(path.delimiter)
+                    }
+                    // Asking for permission can take a while; a stop then ends the call before any command starts.
+                    const prepared = yield* restore(
+                      Effect.raceFirst(prepare(invocation, context, { cwd, target }), stoppedBeforeStart),
+                    )
+                    finalTimeout.value = prepared.timeout
+                    preparedTarget.value = prepared.target
+                    // A direct foreground timeout moves the command to the background instead of stopping it.
+                    if (timeoutBackgrounds) invocation.timeout = 0
+                  }),
+              )
+              .pipe(
+                Effect.catchTag("AppProcessError", (error) => {
+                  const remote = preparedTarget.value
+                  const cause = PlatformError.isPlatformError(error.cause) ? error.cause.reason.cause : error.cause
+                  if (
+                    remote === undefined ||
+                    !isPairedMachine(remote) ||
+                    cause instanceof Machine.NotSent ||
+                    cause instanceof Machine.Unknown
                   )
-                  finalTimeout.value = prepared.timeout
-                  preparedTarget.value = prepared.target
-                  // A direct foreground timeout moves the command to the background instead of stopping it.
-                  if (timeoutBackgrounds) invocation.timeout = 0
+                    return Effect.fail(error)
+                  return restore(Effect.raceFirst(validateWorkdir(remote), stoppedBeforeStart)).pipe(
+                    Effect.catchTag("Environment.Failed", () => Effect.fail(error)),
+                    Effect.andThen(Effect.fail(error)),
+                  )
                 }),
-            ).pipe(
-              Effect.catchTag("AppProcessError", (error) => {
-                const remote = preparedTarget.value
-                const cause = PlatformError.isPlatformError(error.cause) ? error.cause.reason.cause : error.cause
-                if (
-                  remote === undefined ||
-                  !isPairedMachine(remote) ||
-                  cause instanceof Machine.NotSent ||
-                  cause instanceof Machine.Unknown
-                )
-                  return Effect.fail(error)
-                return restore(Effect.raceFirst(validateWorkdir(remote), stoppedBeforeStart)).pipe(
-                  Effect.catchTag("Environment.Failed", () => Effect.fail(error)),
-                  Effect.andThen(Effect.fail(error)),
-                )
-              }),
-            )
+              )
             // Until start returns its data nothing else can release the shell, so a failure here stops it.
             const started = yield* Effect.gen(function* () {
               yield* context.progress({ shellID: info.id })

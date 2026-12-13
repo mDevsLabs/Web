@@ -205,63 +205,56 @@ test.each(["light", "dark"] as const)("shares the %s system scheme while retaini
   }
 })
 
-test.each(["light", "dark"] as const)(
-  "loads complete %s custom theme files",
-  async (mode) => {
-    const base = selectTheme(getMaiCodeTheme(), mode)
-    const definition = {
-      ...base,
-      text: {
-        ...base.text,
-        base: "#123456",
-        action: {
-          ...base.text.action,
-          primary: { ...base.text.action.primary, $focused: "#56789a" },
-        },
-        formfield: {
-          ...base.text.formfield,
-          base: "#234567",
-          $selected: "#345678",
-          $focused: "#6789ab",
-        },
-        feedback: {
-          ...base.text.feedback,
-          warning: { ...base.text.feedback.warning, base: "#456789" },
-        },
+test.each(["light", "dark"] as const)("loads complete %s custom theme files", async (mode) => {
+  const base = selectTheme(getMaiCodeTheme(), mode)
+  const definition = {
+    ...base,
+    text: {
+      ...base.text,
+      base: "#123456",
+      action: {
+        ...base.text.action,
+        primary: { ...base.text.action.primary, $focused: "#56789a" },
       },
-      background: {
-        ...base.background,
-        action: {
-          ...base.background.action,
-          primary: { ...base.background.action.primary, $focused: "#789abc" },
-        },
-        formfield: { ...base.background.formfield, $focused: "#89abcd" },
+      formfield: {
+        ...base.text.formfield,
+        base: "#234567",
+        $selected: "#345678",
+        $focused: "#6789ab",
       },
-    }
-    const { hue, ...tokens } = definition
-    const source = {
-      base: tokens,
-      [mode]: { hue },
-    }
-    await Bun.write(path.join(tmp.path, "themes", "mini-custom.json"), JSON.stringify(source))
-    const theme = await resolveRunTheme(renderer({ colors: terminalColors({}, mode) }), { name: "mini-custom", mode })
-    try {
-      expectFooter(theme, resolveThemeDocument(parseTheme(source), mode))
-    } finally {
-      theme.block.syntax?.destroy()
-    }
-  },
-)
+      feedback: {
+        ...base.text.feedback,
+        warning: { ...base.text.feedback.warning, base: "#456789" },
+      },
+    },
+    background: {
+      ...base.background,
+      action: {
+        ...base.background.action,
+        primary: { ...base.background.action.primary, $focused: "#789abc" },
+      },
+      formfield: { ...base.background.formfield, $focused: "#89abcd" },
+    },
+  }
+  const { hue, ...tokens } = definition
+  const source = {
+    base: tokens,
+    [mode]: { hue },
+  }
+  await Bun.write(path.join(tmp.path, "themes", "mini-custom.json"), JSON.stringify(source))
+  const theme = await resolveRunTheme(renderer({ colors: terminalColors({}, mode) }), { name: "mini-custom", mode })
+  try {
+    expectFooter(theme, resolveThemeDocument(parseTheme(source), mode))
+  } finally {
+    theme.block.syntax?.destroy()
+  }
+})
 
 test.each(["light", "dark"] as const)(
   "falls back to shared %s defaults for unknown or invalid themes",
   async (mode) => {
     const expected = resolveThemeDocument(getMaiCodeTheme(), mode)
-    for (const source of [
-      { [mode]: { categorical: [] } },
-      { [mode]: { text: { base: "$missing" } } },
-      undefined,
-    ]) {
+    for (const source of [{ [mode]: { categorical: [] } }, { [mode]: { text: { base: "$missing" } } }, undefined]) {
       if (source) await Bun.write(path.join(tmp.path, "themes", "mini-invalid.json"), JSON.stringify(source))
       const theme = await resolveRunTheme(renderer({ colors: terminalColors({}, mode) }), {
         name: source ? "mini-invalid" : "mini-unknown",
@@ -368,31 +361,28 @@ test.each(["light", "dark"] as const)("follows physical %s mode over opposite co
   }
 })
 
-test.each(["system", "mai"])(
-  "prefers a new renderer mode over cached %s colors after failed probes",
-  async (name) => {
-    const colors = terminalColors()
-    const expected = resolveThemeDocument(
-      name === "system" ? parseTheme(generateSystem(colors, "light")) : getMaiCodeTheme(),
-      "light",
-    )
-    const input = { colors, fail: false, themeMode: "dark" as "dark" | "light" }
-    const term = renderer(input)
-    const initial = await resolveRunTheme(term, { name })
-    initial.block.syntax?.destroy()
-    input.themeMode = "light"
-    input.colors = emptyColors
-    for (const fail of [true, false]) {
-      input.fail = fail
-      const theme = await resolveRunTheme(term, { name })
-      try {
-        expectFooter(theme, expected)
-      } finally {
-        theme.block.syntax?.destroy()
-      }
+test.each(["system", "mai"])("prefers a new renderer mode over cached %s colors after failed probes", async (name) => {
+  const colors = terminalColors()
+  const expected = resolveThemeDocument(
+    name === "system" ? parseTheme(generateSystem(colors, "light")) : getMaiCodeTheme(),
+    "light",
+  )
+  const input = { colors, fail: false, themeMode: "dark" as "dark" | "light" }
+  const term = renderer(input)
+  const initial = await resolveRunTheme(term, { name })
+  initial.block.syntax?.destroy()
+  input.themeMode = "light"
+  input.colors = emptyColors
+  for (const fail of [true, false]) {
+    input.fail = fail
+    const theme = await resolveRunTheme(term, { name })
+    try {
+      expectFooter(theme, expected)
+    } finally {
+      theme.block.syntax?.destroy()
     }
-  },
-)
+  }
+})
 
 test("retains a usable system palette after background-only and empty probes", async () => {
   const input = { colors: terminalColors() }
@@ -414,25 +404,22 @@ test("retains a usable system palette after background-only and empty probes", a
   }
 })
 
-test.each(["system", "mai"])(
-  "retains and refreshes the %s scrollback palette across probe failures",
-  async (name) => {
-    const input = { fail: false, colors: terminalColors() }
-    const term = renderer(input)
-    const initial = await resolveRunTheme(term, { name })
-    input.fail = true
-    const retained = await resolveRunTheme(term, { name, mode: "light" })
-    input.fail = false
-    input.colors = terminalColors({ palette: Array.from({ length: 256 }, () => "#ff00ff") })
-    const refreshed = await resolveRunTheme(term, { name })
-    try {
-      expect(rgba(retained.footer.surface).toInts()).toEqual(rgba(initial.footer.surface).toInts())
-      expect(rgba(retained.entry.reasoning.body).toInts()).toEqual(rgba(initial.entry.reasoning.body).toInts())
-      expect(rgba(refreshed.entry.reasoning.body).toInts()).not.toEqual(rgba(initial.entry.reasoning.body).toInts())
-    } finally {
-      initial.block.syntax?.destroy()
-      retained.block.syntax?.destroy()
-      refreshed.block.syntax?.destroy()
-    }
-  },
-)
+test.each(["system", "mai"])("retains and refreshes the %s scrollback palette across probe failures", async (name) => {
+  const input = { fail: false, colors: terminalColors() }
+  const term = renderer(input)
+  const initial = await resolveRunTheme(term, { name })
+  input.fail = true
+  const retained = await resolveRunTheme(term, { name, mode: "light" })
+  input.fail = false
+  input.colors = terminalColors({ palette: Array.from({ length: 256 }, () => "#ff00ff") })
+  const refreshed = await resolveRunTheme(term, { name })
+  try {
+    expect(rgba(retained.footer.surface).toInts()).toEqual(rgba(initial.footer.surface).toInts())
+    expect(rgba(retained.entry.reasoning.body).toInts()).toEqual(rgba(initial.entry.reasoning.body).toInts())
+    expect(rgba(refreshed.entry.reasoning.body).toInts()).not.toEqual(rgba(initial.entry.reasoning.body).toInts())
+  } finally {
+    initial.block.syntax?.destroy()
+    retained.block.syntax?.destroy()
+    refreshed.block.syntax?.destroy()
+  }
+})

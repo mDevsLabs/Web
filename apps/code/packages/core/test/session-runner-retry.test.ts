@@ -140,7 +140,8 @@ describe("toSessionError", () => {
   test("names the network when the provider's host can't be reached", () => {
     expect(toSessionError(dnsFailure)).toEqual({
       type: "provider.transport",
-      message: "Can't reach mai-officiel.vercel.app. Check the network connection. (getaddrinfo ENOTFOUND mai-officiel.vercel.app)",
+      message:
+        "Can't reach mai-officiel.vercel.app. Check the network connection. (getaddrinfo ENOTFOUND mai-officiel.vercel.app)",
     })
     expect(toSessionError(refused)).toEqual({ type: "provider.transport", message: "Unable to connect" })
   })

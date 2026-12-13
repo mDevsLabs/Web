@@ -46,9 +46,7 @@ test.each([
 
     await fixture.create()
 
-    expect(fixture.requests).toEqual([
-      { payload: { projectID: "proj_test", name: "fresh" }, directory: null },
-    ])
+    expect(fixture.requests).toEqual([{ payload: { projectID: "proj_test", name: "fresh" }, directory: null }])
     expect(fixture.data.location.info({ directory: created })?.project.canonical).toBe(clone)
     expect(fixture.reads.locations.filter((directory) => directory === input.directory)).toHaveLength(
       input.home ? 3 : 1,
@@ -78,9 +76,7 @@ test.each([
     expect(fixture.reads.worktrees).toEqual(["proj_test"])
     expect(frame).toContain(clone)
     expect(frame.indexOf(clone)).toBeLessThan(frame.indexOf(main))
-    expect(fixture.requests).toEqual([
-      { payload: { projectID: "proj_test", name: "fresh" }, directory: null },
-    ])
+    expect(fixture.requests).toEqual([{ payload: { projectID: "proj_test", name: "fresh" }, directory: null }])
     expect(fixture.data.location.info(selected)?.project.canonical).toBe(clone)
     expect(fixture.moves).toEqual([])
   } finally {
@@ -92,7 +88,7 @@ test.each([false, true])("selecting a workspace opens Home without moving a sess
   const fixture = await renderMove({ directory: clone, home })
   try {
     await fixture.move.open()
-    await fixture.app.waitForFrame((frame) => frame.includes("Worktrees") && frame.includes(linked))
+    await fixture.app.waitForFrame((frame) => frame.includes("Arbres de travail") && frame.includes(linked))
     await fixture.app.waitFor(() => fixture.app.renderer.currentFocusedEditor instanceof InputRenderable)
     await fixture.app.mockInput.typeText("linked")
     await fixture.app.waitForFrame((frame) => frame.includes(linked) && !frame.includes(clone))
@@ -114,12 +110,12 @@ test("removal sends project ownership and the destination without a configuratio
   const fixture = await renderMove({ directory: clone, home: true })
   try {
     await fixture.move.open()
-    await fixture.app.waitForFrame((frame) => frame.includes("Worktrees") && frame.includes(linked))
+    await fixture.app.waitForFrame((frame) => frame.includes("Arbres de travail") && frame.includes(linked))
     await fixture.app.waitFor(() => fixture.app.renderer.currentFocusedEditor instanceof InputRenderable)
     await fixture.app.mockInput.typeText("linked")
     await fixture.app.waitForFrame((frame) => frame.includes(linked) && !frame.includes(clone))
     fixture.app.mockInput.pressKey("d", { ctrl: true })
-    await fixture.app.waitForFrame((frame) => frame.includes("again to confirm"))
+    await fixture.app.waitForFrame((frame) => frame.includes("pour confirmer"))
     fixture.app.mockInput.pressKey("d", { ctrl: true })
     await fixture.app.waitFor(() => fixture.removals.length === 1)
     expect(fixture.removals).toEqual([
@@ -135,7 +131,7 @@ test("refresh explicitly scans the project and preserves the worktree filter", a
   try {
     await fixture.move.open()
     await fixture.app.waitFor(() => fixture.reads.refresh.length === 1)
-    await fixture.app.waitForFrame((frame) => frame.includes("Worktrees") && frame.includes(linked))
+    await fixture.app.waitForFrame((frame) => frame.includes("Arbres de travail") && frame.includes(linked))
     await fixture.app.waitFor(() => fixture.app.renderer.currentFocusedEditor instanceof InputRenderable)
     await fixture.app.mockInput.typeText("linked")
     await fixture.app.waitForFrame((frame) => frame.includes(linked) && !frame.includes(clone))
@@ -153,9 +149,11 @@ test.each([false, true])("Ctrl+M moves only an existing session (home=%s)", asyn
   const fixture = await renderMove({ directory: clone, home })
   try {
     await fixture.move.open()
-    const frame = await fixture.app.waitForFrame((frame) => frame.includes("Worktrees") && frame.includes(linked))
-    expect(frame).toContain("new ctrl+a")
-    expect(frame.includes("move ctrl+m")).toBe(!home)
+    const frame = await fixture.app.waitForFrame(
+      (frame) => frame.includes("Arbres de travail") && frame.includes(linked),
+    )
+    expect(frame).toContain("nouveau ctrl+a")
+    expect(frame.includes("déplacer ctrl+m")).toBe(!home)
     await fixture.app.waitFor(() => fixture.app.renderer.currentFocusedEditor instanceof InputRenderable)
     await fixture.app.mockInput.typeText("linked")
     await fixture.app.waitForFrame((frame) => frame.includes(linked) && !frame.includes(clone))
@@ -179,9 +177,9 @@ test.each([false, true])("Ctrl+M moves only an existing session (home=%s)", asyn
 test("choosing a directory recovers the session when its location is unavailable", async () => {
   const fixture = await renderMove({ directory: clone, unavailable: "location", showMissingLocation: true })
   try {
-    await fixture.app.waitForFrame((frame) => frame.includes("Session location unavailable"))
+    await fixture.app.waitForFrame((frame) => frame.includes("Emplacement de session indisponible"))
     fixture.app.mockInput.pressEnter()
-    await fixture.app.waitForFrame((frame) => frame.includes("Worktrees") && frame.includes(linked))
+    await fixture.app.waitForFrame((frame) => frame.includes("Arbres de travail") && frame.includes(linked))
     await fixture.app.waitFor(() => fixture.app.renderer.currentFocusedEditor instanceof InputRenderable)
     await fixture.app.mockInput.typeText("linked")
     await fixture.app.waitForFrame((frame) => frame.includes(linked) && !frame.includes(main))
@@ -199,11 +197,11 @@ test("choosing a directory recovers the session when its location is unavailable
 test("creating a worktree recovers the session without reading its removed location", async () => {
   const fixture = await renderMove({ directory: clone, unavailable: "location", showMissingLocation: true })
   try {
-    await fixture.app.waitForFrame((frame) => frame.includes("Session location unavailable"))
+    await fixture.app.waitForFrame((frame) => frame.includes("Emplacement de session indisponible"))
     fixture.app.mockInput.pressEnter()
-    await fixture.app.waitForFrame((frame) => frame.includes("Worktrees") && frame.includes(linked))
+    await fixture.app.waitForFrame((frame) => frame.includes("Arbres de travail") && frame.includes(linked))
     fixture.app.mockInput.pressKey("a", { ctrl: true })
-    await fixture.app.waitForFrame((frame) => frame.includes("Name worktree"))
+    await fixture.app.waitForFrame((frame) => frame.includes("Nommer l’arbre de travail"))
     await fixture.app.waitFor(() => fixture.app.renderer.currentFocusedEditor instanceof TextareaRenderable)
     await fixture.app.mockInput.typeText("fresh")
     fixture.app.mockInput.pressEnter()
@@ -219,11 +217,16 @@ test("creating a worktree recovers the session without reading its removed locat
 })
 
 test("failed recovery does not navigate away from the session", async () => {
-  const fixture = await renderMove({ directory: clone, unavailable: "location", showMissingLocation: true, moveFails: true })
+  const fixture = await renderMove({
+    directory: clone,
+    unavailable: "location",
+    showMissingLocation: true,
+    moveFails: true,
+  })
   try {
-    await fixture.app.waitForFrame((frame) => frame.includes("Session location unavailable"))
+    await fixture.app.waitForFrame((frame) => frame.includes("Emplacement de session indisponible"))
     fixture.app.mockInput.pressEnter()
-    await fixture.app.waitForFrame((frame) => frame.includes("Worktrees") && frame.includes(linked))
+    await fixture.app.waitForFrame((frame) => frame.includes("Arbres de travail") && frame.includes(linked))
     await fixture.app.waitFor(() => fixture.app.renderer.currentFocusedEditor instanceof InputRenderable)
     await fixture.app.mockInput.typeText("linked")
     await fixture.app.waitForFrame((frame) => frame.includes(linked) && !frame.includes(main))
@@ -232,7 +235,7 @@ test("failed recovery does not navigate away from the session", async () => {
 
     expect(fixture.moves).toEqual([{ directory: linked }])
     expect(fixture.route.data).toEqual({ type: "session", sessionID: "ses_clone" })
-    expect(fixture.toast.currentToast).toMatchObject({ title: "Failed to move session", variant: "error" })
+    expect(fixture.toast.currentToast).toMatchObject({ title: "Impossible de déplacer la session", variant: "error" })
   } finally {
     fixture.app.renderer.destroy()
   }
@@ -248,7 +251,10 @@ test.each([
 
     expect(fixture.requests).toEqual([])
     expect(fixture.moves).toEqual([])
-    expect(fixture.toast.currentToast).toMatchObject({ title: "Creating workspace failed", variant: "error" })
+    expect(fixture.toast.currentToast).toMatchObject({
+      title: "Échec de création de l’espace de travail",
+      variant: "error",
+    })
     expect(fixture.move.creating()).toBe(false)
   } finally {
     fixture.app.renderer.destroy()
@@ -271,7 +277,7 @@ test("does not open creation when the selected Home location lookup fails", asyn
     expect(fixture.requests).toEqual([])
     expect(fixture.moves).toEqual([])
     expect(fixture.toast.currentToast).toMatchObject({
-      message: "Unable to determine current project",
+      message: "Impossible de déterminer le projet courant",
       variant: "error",
     })
   } finally {
@@ -427,10 +433,10 @@ async function renderMove(input: {
     async create() {
       await move.open()
       const frame = await app.waitForFrame(
-        (frame) => frame.includes("Worktrees") && (frame.includes(clone) || frame.includes(launch)),
+        (frame) => frame.includes("Arbres de travail") && (frame.includes(clone) || frame.includes(launch)),
       )
       app.mockInput.pressKey("a", { ctrl: true })
-      await app.waitForFrame((frame) => frame.includes("Name worktree"))
+      await app.waitForFrame((frame) => frame.includes("Nommer l’arbre de travail"))
       await app.waitFor(() => app.renderer.currentFocusedEditor instanceof TextareaRenderable)
       await app.mockInput.typeText("fresh")
       app.mockInput.pressEnter()

@@ -34,9 +34,7 @@ export const defaultVerbosity: Verbosity = "low"
 export type SessionRow = SessionEntry | SessionGroup
 
 export type AppendPart =
-  | { type: "text" }
-  | { type: "reasoning"; time?: { completed?: number } }
-  | { type: "tool"; name: string }
+  { type: "text" } | { type: "reasoning"; time?: { completed?: number } } | { type: "tool"; name: string }
 
 export type ProjectionEntry = {
   entry: SessionEntry

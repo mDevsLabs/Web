@@ -10,7 +10,7 @@ describe("acp errors", () => {
     const serialized = JSON.stringify(requestError.toErrorResponse())
 
     expect(requestError.code).toBe(-32603)
-    expect(requestError.message).toBe("Internal error: Internal service failure")
+    expect(requestError.message).toBe("Internal error: Défaillance interne du service")
     expect(serialized).not.toContain("sk-ant-secret")
     expect(serialized).not.toContain("oauth refresh token")
     expect(serialized).not.toContain("stack")
@@ -33,7 +33,7 @@ describe("acp error boundary over the wire", () => {
       })
       const unavailable = {
         code: -32603,
-        message: "Internal error: MaiCode server is unavailable",
+        message: "Internal error: Le serveur mAI Code est indisponible",
         data: { errorName: "ServerUnavailable" },
       }
 

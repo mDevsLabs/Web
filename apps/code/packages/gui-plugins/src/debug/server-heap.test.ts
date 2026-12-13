@@ -32,7 +32,12 @@ test("asks the server to write into the folder, and records where an older serve
     },
   })
 
-  const endpoint = { id: "sidecar", url: server.url.href, headers: { authorization: "Basic secret" }, sameMachine: true }
+  const endpoint = {
+    id: "sidecar",
+    url: server.url.href,
+    headers: { authorization: "Basic secret" },
+    sameMachine: true,
+  }
   const current = await captureServer(endpoint, directory, AbortSignal.timeout(10_000))
   const old = await captureServer(endpoint, directory, AbortSignal.timeout(10_000))
 

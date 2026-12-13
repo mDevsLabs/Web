@@ -104,8 +104,7 @@ export type SkillMarkdownParseFailure = {
 };
 
 export type SkillMarkdownParseResult =
-  | SkillMarkdownParseSuccess
-  | SkillMarkdownParseFailure;
+  SkillMarkdownParseSuccess | SkillMarkdownParseFailure;
 
 export type SkillMarkdownConversionSuccess = {
   ok: true;
@@ -122,8 +121,7 @@ export type SkillMarkdownConversionFailure = {
 };
 
 export type SkillMarkdownConversionResult =
-  | SkillMarkdownConversionSuccess
-  | SkillMarkdownConversionFailure;
+  SkillMarkdownConversionSuccess | SkillMarkdownConversionFailure;
 
 export type ConvertSkillMarkdownOptions = {
   /** Surcharge le slug déduit de `name`, sans toucher au fichier source. */

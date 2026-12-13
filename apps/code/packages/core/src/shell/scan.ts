@@ -737,8 +737,9 @@ function scanBashOperatorOrSeparator(
       const delimiter = bashHeredocDelimiter(input, index + redirect.length, redirect === "<<-", context.dialect)
       if (!delimiter) return { kind: "opaque", reason: "invalid-redirect" }
       state.hasFileRedirect = true
-      state.redirectPrefixEnd ??=
-        " \t".includes(input[index + redirect.length] ?? "") ? index + redirect.length : delimiter.end + 1
+      state.redirectPrefixEnd ??= " \t".includes(input[index + redirect.length] ?? "")
+        ? index + redirect.length
+        : delimiter.end + 1
       state.heredocs.push(delimiter)
       state.wordEnd = delimiter.end + 1
       state.redirectTarget = false
@@ -869,7 +870,8 @@ function scanBashCommandStart(
   const keywordStep = scanBashKeyword(state, index, depth, context)
   if (keywordStep !== undefined) return keywordStep
   if (structure?.kind === "for" && structure.phase === "do" && char !== "\n" && char !== "#" && char !== ";") {
-    if (char !== "{" || !testAt(SPACE_CONTINUATION_AHEAD_RE, input, index + 1)) return { kind: "opaque", reason: "compound-command" }
+    if (char !== "{" || !testAt(SPACE_CONTINUATION_AHEAD_RE, input, index + 1))
+      return { kind: "opaque", reason: "compound-command" }
     state.structures.pop()
   }
   const atStart = atCommandStart(state)
@@ -909,11 +911,7 @@ function scanBashCommandStart(
     if (end) return end
     if (forHeader) return { kind: "opaque", reason: "invalid-structure" }
   }
-  if (
-    atStart &&
-    (char === "(" ||
-      (char === "{" && testAt(SPACE_CONTINUATION_AHEAD_RE, input, index + 1)))
-  ) {
+  if (atStart && (char === "(" || (char === "{" && testAt(SPACE_CONTINUATION_AHEAD_RE, input, index + 1)))) {
     const group = scanBash(input, index + 1, depth + 1, context, char === "{" ? "}" : ")", state.heredocs)
     if (group.kind === "opaque") return group
     if (!input.slice(index + 1, group.end).trim()) return { kind: "opaque", reason: "invalid-structure" }
@@ -922,11 +920,7 @@ function scanBashCommandStart(
     state.compoundEnd = true
     return group.end
   }
-  if (
-    atStart &&
-    compoundOpen === "[[" &&
-    testAt(SPACE_CONTINUATION_AHEAD_RE, input, index + 2)
-  ) {
+  if (atStart && compoundOpen === "[[" && testAt(SPACE_CONTINUATION_AHEAD_RE, input, index + 2)) {
     const end = scanBashConditional(input, index + 2, depth, context, state.commands)
     if (typeof end === "object") return end
     if (bashCrossesHeredoc(state, index, end)) return { kind: "opaque", reason: "heredoc" }
@@ -1364,7 +1358,10 @@ function scanBashDollarOrBacktick(
       (context.dialect !== "bash" &&
         input[start + 2] === "(" &&
         testAt(ZSH_SAFE_FLAGS_RE, input, start) &&
-        input.slice(start + 3, ZSH_SAFE_FLAGS_RE.lastIndex - 1).replace(ZSH_QUOTED_FLAG_ARG_RE, "").includes("P"))
+        input
+          .slice(start + 3, ZSH_SAFE_FLAGS_RE.lastIndex - 1)
+          .replace(ZSH_QUOTED_FLAG_ARG_RE, "")
+          .includes("P"))
     if (indirect) {
       context.variableSink = true
       if (bashEvaluatesExpansion(parameter, "binding", context)) return { kind: "opaque", reason: "dynamic-execution" }

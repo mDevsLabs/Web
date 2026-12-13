@@ -100,7 +100,7 @@ test("highlights fenced code with the app theme variables", async () => {
   expect(html).toContain('<span style="color:var(--syntax-keyword)">const </span>')
 })
 
-test.each(["latex", "math", "LaTeX", "latex title=\"Score\""])("renders a %s fence as display math", async (lang) => {
+test.each(["latex", "math", "LaTeX", 'latex title="Score"'])("renders a %s fence as display math", async (lang) => {
   const html = await parser.parse(
     `\`\`\`${lang}\nS_{\\text{adj}} = \\min\\!\\left(10,\\; S \\cdot \\left(\\frac{T_0}{T}\\right)^{\\alpha}\\right)\n\`\`\`\n`,
   )
@@ -113,12 +113,15 @@ test("renders a math fence inside a list item", async () => {
   expect(await parser.parse("- Score:\n\n  ```latex\n  x^2\n  ```\n")).toContain('<span class="katex-display">')
 })
 
-test.each(["\\frac{1}{", "\\notacommand{x}", ""])("keeps a math fence KaTeX cannot parse as code: %p", async (source) => {
-  const html = await parser.parse(`\`\`\`latex\n${source}\n\`\`\`\n`)
+test.each(["\\frac{1}{", "\\notacommand{x}", ""])(
+  "keeps a math fence KaTeX cannot parse as code: %p",
+  async (source) => {
+    const html = await parser.parse(`\`\`\`latex\n${source}\n\`\`\`\n`)
 
-  expect(html).toContain('<code class="language-latex">')
-  expect(html).not.toContain("katex")
-})
+    expect(html).toContain('<code class="language-latex">')
+    expect(html).not.toContain("katex")
+  },
+)
 
 test("keeps the fence language for code without a lexer", async () => {
   const html = await parser.parse("```mermaid\ngraph TD; A-->B\n```\n")

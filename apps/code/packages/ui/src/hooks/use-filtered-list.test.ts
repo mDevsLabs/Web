@@ -12,7 +12,9 @@ test("keeps item order within a group and first-seen order between groups", () =
     { name: "x2", group: "x" },
   ]
 
-  expect(groupItems(items, { groupBy: (item) => item.group }).map((g) => [g.category, g.items.map((i) => i.name)])).toEqual([
+  expect(
+    groupItems(items, { groupBy: (item) => item.group }).map((g) => [g.category, g.items.map((i) => i.name)]),
+  ).toEqual([
     ["x", ["x1", "x2"]],
     ["y", ["y1"]],
   ])

@@ -234,9 +234,9 @@ describe("Code Mode flattening in New timeline", () => {
     const resolved = [0, 1, 2].map((i) => resolveContent(messages[1], `exec_mcp:call:${i}`)!)
     const tools = resolved.filter((part) => part.type === "tool")
     const label = activityLabel(tools, i18n)
-    expect(label?.verb).toBe("Used")
+    expect(label?.verb).toBe("Utilisé")
     expect(label?.chips).toEqual(["figma", "agent-canvas", "browser"])
-    expect(activityText(label)?.text).toBe("Used figma agent-canvas browser")
+    expect(activityText(label)?.text).toBe("Utilisé figma agent-canvas browser")
   })
 
   test("with full_codemode, keeps a failed script one Execute block before its changes", () => {
@@ -428,11 +428,11 @@ describe("Code Mode flattening in New timeline", () => {
 
     const label = activityLabel(parts, i18n)
 
-    expect(label?.verb).toBe("Ran")
+    expect(label?.verb).toBe("Exécuté")
     expect(label?.chips).toEqual([])
     expect(label?.otherChips).toEqual(["figma"])
-    expect(label?.otherChipsVerb).toBe("used")
-    expect(activityText(label)?.text).toBe("Ran 1 command · used figma")
+    expect(label?.otherChipsVerb).toBe("a utilisé")
+    expect(activityText(label)?.text).toBe("Exécuté 1 commande · a utilisé figma")
   })
 
   test("preserves Code Mode screenshot images with sourceCallID on flattened parts", () => {

@@ -1,5 +1,15 @@
 import { expect, test } from "bun:test"
-import { CAPTURE_DEADLINE_MS, captureCoordinator, captureScale, cropPixels, FULL_PAGE_DEADLINE_MS, jpegFits, pngFits, undrawable, undrawableMessage } from "./capture"
+import {
+  CAPTURE_DEADLINE_MS,
+  captureCoordinator,
+  captureScale,
+  cropPixels,
+  FULL_PAGE_DEADLINE_MS,
+  jpegFits,
+  pngFits,
+  undrawable,
+  undrawableMessage,
+} from "./capture"
 
 const shown = { minimized: false, visible: true, appHidden: false }
 
@@ -11,7 +21,8 @@ test("full capture limits include zoom and DPI, after scaling to maxWidth", () =
 
 test("crop uses the returned pixels, including fractional edge overlaps at non-default zoom", () => {
   // A 200 DIP view rendered at 150% DPI, at page zoom 2: one CSS pixel covers three bitmap pixels.
-  const crop = (x: number, y: number, width: number, height: number) => cropPixels({ x, y, width, height }, { width: 300, height: 240 }, 200, 2)
+  const crop = (x: number, y: number, width: number, height: number) =>
+    cropPixels({ x, y, width, height }, { width: 300, height: 240 }, 200, 2)
   expect(crop(10, 20, 4, 5)).toEqual({ x: 30, y: 60, width: 12, height: 15 })
   expect(crop(99.95, 79.95, 2, 2)).toEqual({ x: 299, y: 239, width: 1, height: 1 })
   expect(crop(-2, -2, 2.05, 2.05)).toEqual({ x: 0, y: 0, width: 1, height: 1 })
@@ -24,12 +35,16 @@ function coordinator() {
   const jobs = new Set<{ at: number; run: () => void }>()
   const events: string[] = []
 
-  const capture = captureCoordinator(() => events.push("begin"), () => events.push("end"), (ms, run) => {
-    const task = { at: now + ms, run }
-    jobs.add(task)
+  const capture = captureCoordinator(
+    () => events.push("begin"),
+    () => events.push("end"),
+    (ms, run) => {
+      const task = { at: now + ms, run }
+      jobs.add(task)
 
-    return () => jobs.delete(task)
-  })
+      return () => jobs.delete(task)
+    },
+  )
 
   const advance = (ms: number) => {
     now += ms
@@ -82,7 +97,7 @@ test("timeout aborts the redraw and releases once; successful or cancelled visib
   const later = Promise.withResolvers<void>()
   const stopped: boolean[] = []
 
-  const hidden = c.capture(false, controller.signal, stop => {
+  const hidden = c.capture(false, controller.signal, (stop) => {
     stop.addEventListener("abort", () => stopped.push(true))
 
     return later.promise
@@ -115,7 +130,13 @@ test("reuse the redraw's PNG only when its actual dimensions and transfer size f
 })
 
 test("reuse the redraw's JPEG only when its frame header dimensions and transfer size fit", () => {
-  const segment = (marker: number, body: number[]) => [0xff, marker, (body.length + 2) >> 8, (body.length + 2) & 0xff, ...body]
+  const segment = (marker: number, body: number[]) => [
+    0xff,
+    marker,
+    (body.length + 2) >> 8,
+    (body.length + 2) & 0xff,
+    ...body,
+  ]
 
   const frame = (marker: number, width: number, height: number) =>
     segment(marker, [8, height >> 8, height & 0xff, width >> 8, width & 0xff, 3, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1])

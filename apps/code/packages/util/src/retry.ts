@@ -44,7 +44,7 @@ export async function retry<T>(operation: () => Promise<T>, options: RetryOption
     } catch (error) {
       lastError = error
       if (attempt === attempts - 1 || !retryIf(error)) throw error
-      await new Promise((resolve) => setTimeout(resolve, Math.min(delay * Math.pow(factor, attempt), maxDelay)))
+      await new Promise((resolve) => setTimeout(resolve, Math.min(delay * factor ** attempt, maxDelay)))
     }
   }
   throw lastError

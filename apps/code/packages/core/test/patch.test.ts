@@ -86,12 +86,12 @@ describe("Patch", () => {
   test("strips quoted heredoc wrappers", () => {
     const patch = "*** Begin Patch\n*** Add File: add.txt\n+added\n*** End Patch"
     expect(parse(`<<'EOF'\n${patch}\nEOF`)).toEqual([{ type: "add", path: "add.txt", contents: "added\n" }])
-    expect(parse(`<<\"EOF\"\n${patch}\nEOF`)).toEqual([{ type: "add", path: "add.txt", contents: "added\n" }])
+    expect(parse(`<<"EOF"\n${patch}\nEOF`)).toEqual([{ type: "add", path: "add.txt", contents: "added\n" }])
   })
 
   test("rejects malformed heredoc wrappers", () => {
     const patch = "*** Begin Patch\n*** Add File: add.txt\n+added\n*** End Patch"
-    expect(() => parse(`<<\"EOF'\n${patch}\nEOF`)).toThrow("The first line of the patch must be '*** Begin Patch'")
+    expect(() => parse(`<<"EOF'\n${patch}\nEOF`)).toThrow("The first line of the patch must be '*** Begin Patch'")
     expect(() => parse("<<EOF\n*** Begin Patch\n*** Add File: add.txt\n+added\nEOF")).toThrow(
       "The last line of the patch must be '*** End Patch'",
     )

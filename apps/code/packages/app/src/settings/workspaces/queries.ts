@@ -51,7 +51,7 @@ export function useWorkspacesPrefetch(
   return () => {
     const current = context()
 
-    if (!current || current.sdk.connection.status() !== "connected") return
+    if (current?.sdk.connection.status() !== "connected") return
     const project = projectID?.()
 
     if (project) {

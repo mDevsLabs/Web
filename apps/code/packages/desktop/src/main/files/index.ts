@@ -154,15 +154,16 @@ function make(
 
         // Windows Terminal splits its command line on `;` even inside quotes, so the folder goes only to `cwd`,
         // never onto its command line, and it opens a window of its own rather than a tab in one the user has open.
-        return yield* Effect.tryPromise(() =>
-          new Promise<void>((resolve, reject) => {
-            const child = spawn(application, windowsTerminalArgs, { cwd, stdio: "ignore", detached: true })
-            child.once("error", reject)
-            child.once("spawn", () => {
-              child.unref()
-              resolve()
-            })
-          }),
+        return yield* Effect.tryPromise(
+          () =>
+            new Promise<void>((resolve, reject) => {
+              const child = spawn(application, windowsTerminalArgs, { cwd, stdio: "ignore", detached: true })
+              child.once("error", reject)
+              child.once("spawn", () => {
+                child.unref()
+                resolve()
+              })
+            }),
         )
       }
 
@@ -172,28 +173,30 @@ function make(
 
         // PowerShell takes its working directory rather than a path argument, and needs its own console window:
         // `start` opens one, and ignored stdio keeps the console from holding cmd's pipes open until PowerShell exits.
-        return yield* Effect.tryPromise(() =>
-          new Promise<void>((resolve, reject) => {
-            spawn("cmd.exe", ["/d", "/c", "start", "", application, "-NoExit"], {
-              cwd,
-              stdio: "ignore",
-              windowsHide: true,
-            })
-              .once("error", reject)
-              .once("exit", (code) => (code === 0 ? resolve() : reject(new Error(`start exited with code ${code}`))))
-          }),
+        return yield* Effect.tryPromise(
+          () =>
+            new Promise<void>((resolve, reject) => {
+              spawn("cmd.exe", ["/d", "/c", "start", "", application, "-NoExit"], {
+                cwd,
+                stdio: "ignore",
+                windowsHide: true,
+              })
+                .once("error", reject)
+                .once("exit", (code) => (code === 0 ? resolve() : reject(new Error(`start exited with code ${code}`))))
+            }),
         )
       }
 
-      yield* Effect.tryPromise(() =>
-        new Promise<void>((resolve, reject) => {
-          const command =
-            process.platform === "darwin"
-              ? { file: "open", arguments: ["-a", application, target] }
-              : { file: application, arguments: [target] }
+      yield* Effect.tryPromise(
+        () =>
+          new Promise<void>((resolve, reject) => {
+            const command =
+              process.platform === "darwin"
+                ? { file: "open", arguments: ["-a", application, target] }
+                : { file: application, arguments: [target] }
 
-          execFile(command.file, command.arguments, (error) => (error ? reject(error) : resolve()))
-        }),
+            execFile(command.file, command.arguments, (error) => (error ? reject(error) : resolve()))
+          }),
       )
     }),
     revealPath: Effect.fn("DesktopFiles.revealPath")(function* (target: string) {

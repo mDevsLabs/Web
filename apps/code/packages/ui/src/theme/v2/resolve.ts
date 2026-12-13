@@ -42,7 +42,7 @@ function clamp(v: number, min: number, max: number) {
 function readHex(tokens: ResolvedV2Theme, key: string): HexColor {
   const value = tokens[key]
 
-  if (value && value.startsWith("#")) {
+  if (value?.startsWith("#")) {
     // SAFETY: startsWith("#") verifies the HexColor template-literal prefix.
     return value as HexColor
   }

@@ -94,12 +94,7 @@ test("dedupe keeps the first occurrence and drops keys without a session", () =>
 })
 
 test("reordering visible pins keeps hidden pins in their slots", () => {
-  expect(reorderPins(["a", "hidden", "b", "c"], ["a", "b", "c"], ["c", "a", "b"])).toEqual([
-    "c",
-    "hidden",
-    "a",
-    "b",
-  ])
+  expect(reorderPins(["a", "hidden", "b", "c"], ["a", "b", "c"], ["c", "a", "b"])).toEqual(["c", "hidden", "a", "b"])
 })
 
 test("reordering rejects a different visible set", () => {
@@ -118,10 +113,7 @@ test("merging prefers the live store and keeps root, unarchived sessions", () =>
       [session("ses_a", 10), child, archived],
       [session("ses_a", 20, { title: "loaded" }), session("ses_live", 5)],
     ),
-  ).toEqual([
-    item("server", session("ses_a", 10, { title: "loaded" })),
-    item("server", session("ses_live", 5)),
-  ])
+  ).toEqual([item("server", session("ses_a", 10, { title: "loaded" })), item("server", session("ses_live", 5))])
 })
 
 // Like the iOS app, only a reload of the list or the user's own send moves a row.
@@ -305,7 +297,13 @@ test("opening a sidecar pin excludes its HTTP alias while keeping a different se
   }
 
   const open = new Set([items[1].key])
-  expect(removePin(items.map((row) => row.key), items[1].key, options.endpoints)).toEqual([items[2].key])
+  expect(
+    removePin(
+      items.map((row) => row.key),
+      items[1].key,
+      options.endpoints,
+    ),
+  ).toEqual([items[2].key])
   const result = partitionRecentSessions({ ...options, items, pins: addPin([], items[0].key), open })
 
   expect(result.pinned.map((row) => row.server)).toEqual(["sidecar"])
@@ -320,10 +318,11 @@ test("opening a sidecar pin excludes its HTTP alias while keeping a different se
 })
 
 test("different sessions with the same title on one server remain independently pinnable", () => {
-  const items = mergeRecentSessions("sidecar", [
-    session("ses_first", 20, { title: "Greeting" }),
-    session("ses_second", 10, { title: "Greeting" }),
-  ], [])
+  const items = mergeRecentSessions(
+    "sidecar",
+    [session("ses_first", 20, { title: "Greeting" }), session("ses_second", 10, { title: "Greeting" })],
+    [],
+  )
 
   const result = partitionRecentSessions({
     items,
@@ -355,7 +354,6 @@ test("pins resolve hydrated sessions and unresolved pins stay hidden", () => {
   expect(result.pinned).toEqual([hydrated, known])
   expect(result.recent).toEqual([])
 })
-
 
 const readyPage = (
   sessions: readonly SessionInfo[],
@@ -408,7 +406,10 @@ test("a next page merges into the rows already held and keeps a cursor", () => {
   const third = transitionRecentPage(page.state, { type: "load", kind: "next", attempt: 3 })
 
   const final = transitionRecentPage(third.state, {
-    type: "succeeded", attempt: 3, sessions: [session("ses_last", 1)], next: "at-last",
+    type: "succeeded",
+    attempt: 3,
+    sessions: [session("ses_last", 1)],
+    next: "at-last",
   })
 
   expect(final.state.exhausted).toBe(true)
@@ -434,7 +435,12 @@ test("a failed page keeps its cursor and retries from it", () => {
   const started = transitionRecentPage(state, { type: "load", kind: "next", attempt: 1 })
   const failed = transitionRecentPage(started.state, { type: "failed", attempt: 1 })
 
-  expect(failed.state).toMatchObject({ status: "failed", cursor: "cursor-2", exhausted: false, sessions: [session("ses_a", 20)] })
+  expect(failed.state).toMatchObject({
+    status: "failed",
+    cursor: "cursor-2",
+    exhausted: false,
+    sessions: [session("ses_a", 20)],
+  })
   expect(failed.effects).toEqual([{ type: "timer.cancel" }])
 
   const retried = transitionRecentPage(failed.state, { type: "retry", attempt: 2 })
@@ -521,7 +527,9 @@ test("a reconnect snapshot drops page-one ghosts and keeps older rows and the ad
   })
 
   expect(page.state.status).toBe("ready")
-  expect(page.state.sessions.map((session) => session.id).toSorted()).toEqual([...incoming, older].map(s => s.id).toSorted())
+  expect(page.state.sessions.map((session) => session.id).toSorted()).toEqual(
+    [...incoming, older].map((s) => s.id).toSorted(),
+  )
   expect(page.state.cursor).toBe("cursor-old")
   expect(page.state.olderLoaded).toBe(true)
 })
@@ -621,7 +629,14 @@ test("only a new root session reloads Recent", () => {
   const created = (sessionID: string, parentID?: string) => ({
     ...envelope(sessionID),
     type: "session.created" as const,
-    data: { sessionID, projectID: "project", location: { directory: "/project" }, slug: sessionID, version: "1", parentID },
+    data: {
+      sessionID,
+      projectID: "project",
+      location: { directory: "/project" },
+      slug: sessionID,
+      version: "1",
+      parentID,
+    },
   })
 
   const cases: [MaiCodeEvent, boolean][] = [
@@ -637,7 +652,11 @@ test("only a new root session reloads Recent", () => {
       false,
     ],
     [
-      { ...envelope("ses_root"), type: "session.execution.interrupted", data: { sessionID: "ses_root", reason: "user" } },
+      {
+        ...envelope("ses_root"),
+        type: "session.execution.interrupted",
+        data: { sessionID: "ses_root", reason: "user" },
+      },
       false,
     ],
     [{ ...envelope("ses_root"), type: "session.archived", data: { sessionID: "ses_root" } }, false],

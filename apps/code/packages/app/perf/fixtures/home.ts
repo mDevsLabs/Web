@@ -123,7 +123,7 @@ function createHomeIndexFixture(input: { count: number; now: number }) {
   }))
 
   // Zipf-like spread: a few repositories hold most of the history.
-  const weights = directories.map((_, index) => 1 / Math.pow(index + 1, 0.9))
+  const weights = directories.map((_, index) => 1 / (index + 1) ** 0.9)
   const total = weights.reduce((sum, weight) => sum + weight, 0)
   const cumulative = weights.map((_, index) => weights.slice(0, index + 1).reduce((sum, w) => sum + w, 0) / total)
 
@@ -137,7 +137,7 @@ function createHomeIndexFixture(input: { count: number; now: number }) {
 
     if (bucket < 0.1) return DAY + Math.floor(random() * DAY * 0.9)
 
-    return 2 * DAY + Math.floor(Math.pow(random(), 2) * 538 * DAY)
+    return 2 * DAY + Math.floor(random() ** 2 * 538 * DAY)
   })
     .sort((a, b) => a - b)
     .map((offset, index) => offset + index)

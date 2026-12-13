@@ -6,7 +6,9 @@ export function noticeActions(
   report: (notice: RefusalNotice, token: string) => void,
   actions: { tab(url: string): Promise<void>; app(url: string): Promise<void>; copy(url: string): void },
 ) {
-  let pending: { token: string; notice: RefusalNotice; expires?: number; timer?: ReturnType<typeof setTimeout> } | undefined
+  let pending:
+    | { token: string; notice: RefusalNotice; expires?: number; timer?: ReturnType<typeof setTimeout> }
+    | undefined
 
   const clear = () => {
     clearTimeout(pending?.timer)
@@ -18,7 +20,10 @@ export function noticeActions(
     const token = crypto.randomUUID()
     pending = { token, notice }
 
-    if ((notice.reason === "external" && notice.action === "open") || (notice.reason === "popup" && notice.action === "tab")) {
+    if (
+      (notice.reason === "external" && notice.action === "open") ||
+      (notice.reason === "popup" && notice.action === "tab")
+    ) {
       pending.expires = Date.now() + 60_000
       pending.timer = setTimeout(() => {
         if (pending?.token !== token) return

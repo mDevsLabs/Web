@@ -1,7 +1,7 @@
 import fs from "node:fs"
-import os from "node:os"
 import path from "node:path"
 import { getMaiCodeApiBase } from "./api-base.js"
+import { clearAllMaiCaches, isMaiOffline, resolveMaiDataDir } from "./cache.js"
 import { formatMaiHttpError } from "./errors.js"
 import type { FetchLike } from "./models.js"
 import { decodeMaiJwtPayload, validateMaiSessionToken } from "./session-token.js"
@@ -29,6 +29,36 @@ export interface StoredMaiSession {
   readonly updatedAt: string
 }
 
+export interface MaiAiUsageMetrics {
+  readonly tokensUsed: number
+  readonly limit: number
+  readonly percent: number
+  readonly resetAt?: string | null
+  readonly weekStart?: string | null
+}
+
+export interface MaiImagesUsageMetrics {
+  readonly usedToday: number
+  readonly dailyLimit: number
+  readonly percent: number
+  readonly resetAt?: string | null
+}
+
+export interface MaiSpeechUsageMetrics {
+  readonly tokensUsed: number
+  readonly limit: number
+  readonly percent: number
+  readonly resetAt?: string | null
+}
+
+export interface MaiStorageUsageMetrics {
+  readonly bytesUsed: number
+  readonly bytesLimit: number
+  readonly percent: number
+  readonly filesCount: number
+  readonly overLimit: boolean
+}
+
 export interface MaiUsageSnapshot {
   readonly ok: true
   readonly id?: string
@@ -40,6 +70,11 @@ export interface MaiUsageSnapshot {
   readonly limit: number
   readonly resetAt?: string
   readonly weekStart?: string
+  readonly usageUrl?: string
+  readonly ai?: MaiAiUsageMetrics
+  readonly images?: MaiImagesUsageMetrics | null
+  readonly speech?: MaiSpeechUsageMetrics | null
+  readonly storage?: MaiStorageUsageMetrics | null
 }
 
 export type MaiAuthStepResult =
@@ -80,14 +115,11 @@ export type MaiUsageResult =
       readonly requiresRelogin: boolean
     }
 
-export function resolveMaiSessionFilePath(
-  env: Record<string, string | undefined> = process.env,
-): string {
+export function resolveMaiSessionFilePath(env: Record<string, string | undefined> = process.env): string {
   if (env.MAI_SESSION_FILE?.trim()) {
     return path.resolve(env.MAI_SESSION_FILE.trim())
   }
-  const dataHome = env.XDG_DATA_HOME?.trim() || path.join(os.homedir(), ".local", "share")
-  return path.join(dataHome, "mai", "session.json")
+  return path.join(resolveMaiDataDir(env), "session.json")
 }
 
 function protectToken(token: string, adapter?: SafeStorageAdapter): string {
@@ -160,21 +192,13 @@ export function readStoredMaiSession(options?: {
   if (!fs.existsSync(filePath)) return null
   try {
     const raw = JSON.parse(fs.readFileSync(filePath, "utf8")) as Record<string, unknown>
-    const token = unprotectToken(
-      typeof raw.token === "string" ? raw.token : undefined,
-      options?.safeStorage,
-    )
+    const token = unprotectToken(typeof raw.token === "string" ? raw.token : undefined, options?.safeStorage)
     const validated = validateMaiSessionToken(token, options?.now ?? Date.now())
     if (!validated.valid || !validated.token) return null
     const claims = decodeMaiJwtPayload(validated.token) ?? {}
     return {
       token: validated.token,
-      email:
-        typeof raw.email === "string"
-          ? raw.email
-          : typeof claims.email === "string"
-            ? claims.email
-            : undefined,
+      email: typeof raw.email === "string" ? raw.email : typeof claims.email === "string" ? claims.email : undefined,
       username:
         typeof raw.username === "string"
           ? raw.username
@@ -182,14 +206,8 @@ export function readStoredMaiSession(options?: {
             ? claims.username
             : undefined,
       avatarUrl: typeof raw.avatarUrl === "string" ? raw.avatarUrl : undefined,
-      tier:
-        typeof raw.tier === "string"
-          ? raw.tier
-          : typeof claims.tier === "string"
-            ? claims.tier
-            : undefined,
-      updatedAt:
-        typeof raw.updatedAt === "string" ? raw.updatedAt : new Date().toISOString(),
+      tier: typeof raw.tier === "string" ? raw.tier : typeof claims.tier === "string" ? claims.tier : undefined,
+      updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : new Date().toISOString(),
     }
   } catch {
     return null
@@ -204,6 +222,7 @@ export function clearStoredMaiSession(options?: {
   if (fs.existsSync(filePath)) {
     fs.rmSync(filePath, { force: true })
   }
+  clearAllMaiCaches({ sessionFilePath: filePath, env: options?.env })
 }
 
 export interface MaiClientOptions {
@@ -221,9 +240,11 @@ export class MaiAuthClient {
   private readonly safeStorage?: SafeStorageAdapter
   private readonly fetchImpl: FetchLike
   private readonly timeoutMs: number
+  private readonly env: Record<string, string | undefined>
 
   constructor(options: MaiClientOptions = {}) {
     const env = options.env ?? process.env
+    this.env = env
     this.apiBase = (options.apiBase || getMaiCodeApiBase(env)).replace(/\/+$/, "")
     this.sessionFilePath = options.sessionFilePath ?? resolveMaiSessionFilePath(env)
     this.safeStorage = options.safeStorage
@@ -233,6 +254,10 @@ export class MaiAuthClient {
 
   get baseUrl(): string {
     return this.apiBase
+  }
+
+  get fetcher(): FetchLike {
+    return this.fetchImpl
   }
 
   get sessionPath(): string {
@@ -362,8 +387,7 @@ export class MaiAuthClient {
         ok: true,
         status: "verification_required",
         email: typeof res.data.email === "string" ? res.data.email : identifier.trim(),
-        challengeToken:
-          typeof res.data.challengeToken === "string" ? res.data.challengeToken : undefined,
+        challengeToken: typeof res.data.challengeToken === "string" ? res.data.challengeToken : undefined,
       }
     } catch {
       return {
@@ -465,12 +489,7 @@ export class MaiAuthClient {
     }
   }
 
-  async verifyRegister(
-    email: string,
-    username: string,
-    password: string,
-    code: string,
-  ): Promise<MaiAuthStepResult> {
+  async verifyRegister(email: string, username: string, password: string, code: string): Promise<MaiAuthStepResult> {
     try {
       const res = await this.requestJson("/auth/verify-register", {
         method: "POST",
@@ -547,6 +566,15 @@ export class MaiAuthClient {
         requiresRelogin: true,
       }
     }
+    if (isMaiOffline(this.env)) {
+      return {
+        ok: false,
+        status: 503,
+        code: "offline",
+        message: "Mode hors ligne activé (MAI_CODE_OFFLINE).",
+        requiresRelogin: false,
+      }
+    }
 
     try {
       const res = await this.requestJson("/usage", {
@@ -557,11 +585,7 @@ export class MaiAuthClient {
         },
       })
       if (!res.ok) {
-        const info = formatMaiHttpError(
-          res.status,
-          res.data,
-          "Impossible de récupérer votre quota mAI.",
-        )
+        const info = formatMaiHttpError(res.status, res.data, "Impossible de récupérer votre quota mAI.")
         return {
           ok: false,
           status: info.status,
@@ -570,6 +594,17 @@ export class MaiAuthClient {
           requiresRelogin: info.requiresRelogin,
         }
       }
+      const tokensUsed = typeof res.data.tokensUsed === "number" ? res.data.tokensUsed : 0
+      const limit = typeof res.data.limit === "number" ? res.data.limit : 0
+      const rawAi = res.data.ai && typeof res.data.ai === "object" ? (res.data.ai as Record<string, unknown>) : null
+      const rawImages =
+        res.data.images && typeof res.data.images === "object" ? (res.data.images as Record<string, unknown>) : null
+      const rawSpeech =
+        res.data.speech && typeof res.data.speech === "object" ? (res.data.speech as Record<string, unknown>) : null
+      const rawStorage =
+        res.data.storage && typeof res.data.storage === "object" ? (res.data.storage as Record<string, unknown>) : null
+      const computePct = (used: number, cap: number) => (cap > 0 ? Math.min(100, Math.round((used / cap) * 100)) : 0)
+
       const snapshot: MaiUsageSnapshot = {
         ok: true,
         id: typeof res.data.id === "string" ? res.data.id : undefined,
@@ -577,10 +612,75 @@ export class MaiAuthClient {
         username: typeof res.data.username === "string" ? res.data.username : undefined,
         avatarUrl: typeof res.data.avatarUrl === "string" ? res.data.avatarUrl : undefined,
         tier: typeof res.data.tier === "string" ? res.data.tier : "Free",
-        tokensUsed: typeof res.data.tokensUsed === "number" ? res.data.tokensUsed : 0,
-        limit: typeof res.data.limit === "number" ? res.data.limit : 0,
+        tokensUsed,
+        limit,
         resetAt: typeof res.data.resetAt === "string" ? res.data.resetAt : undefined,
         weekStart: typeof res.data.weekStart === "string" ? res.data.weekStart : undefined,
+        usageUrl: typeof res.data.usageUrl === "string" ? res.data.usageUrl : undefined,
+        ai: rawAi
+          ? {
+              tokensUsed: typeof rawAi.tokensUsed === "number" ? rawAi.tokensUsed : tokensUsed,
+              limit: typeof rawAi.limit === "number" ? rawAi.limit : limit,
+              percent:
+                typeof rawAi.percent === "number"
+                  ? rawAi.percent
+                  : computePct(
+                      typeof rawAi.tokensUsed === "number" ? rawAi.tokensUsed : tokensUsed,
+                      typeof rawAi.limit === "number" ? rawAi.limit : limit,
+                    ),
+              resetAt: typeof rawAi.resetAt === "string" ? rawAi.resetAt : null,
+              weekStart: typeof rawAi.weekStart === "string" ? rawAi.weekStart : null,
+            }
+          : {
+              tokensUsed,
+              limit,
+              percent: computePct(tokensUsed, limit),
+              resetAt: typeof res.data.resetAt === "string" ? res.data.resetAt : null,
+              weekStart: typeof res.data.weekStart === "string" ? res.data.weekStart : null,
+            },
+        images: rawImages
+          ? {
+              usedToday: typeof rawImages.usedToday === "number" ? rawImages.usedToday : 0,
+              dailyLimit: typeof rawImages.dailyLimit === "number" ? rawImages.dailyLimit : 0,
+              percent:
+                typeof rawImages.percent === "number"
+                  ? rawImages.percent
+                  : computePct(
+                      typeof rawImages.usedToday === "number" ? rawImages.usedToday : 0,
+                      typeof rawImages.dailyLimit === "number" ? rawImages.dailyLimit : 0,
+                    ),
+              resetAt: typeof rawImages.resetAt === "string" ? rawImages.resetAt : null,
+            }
+          : null,
+        speech: rawSpeech
+          ? {
+              tokensUsed: typeof rawSpeech.tokensUsed === "number" ? rawSpeech.tokensUsed : 0,
+              limit: typeof rawSpeech.limit === "number" ? rawSpeech.limit : 0,
+              percent:
+                typeof rawSpeech.percent === "number"
+                  ? rawSpeech.percent
+                  : computePct(
+                      typeof rawSpeech.tokensUsed === "number" ? rawSpeech.tokensUsed : 0,
+                      typeof rawSpeech.limit === "number" ? rawSpeech.limit : 0,
+                    ),
+              resetAt: typeof rawSpeech.resetAt === "string" ? rawSpeech.resetAt : null,
+            }
+          : null,
+        storage: rawStorage
+          ? {
+              bytesUsed: typeof rawStorage.bytesUsed === "number" ? rawStorage.bytesUsed : 0,
+              bytesLimit: typeof rawStorage.bytesLimit === "number" ? rawStorage.bytesLimit : 0,
+              percent:
+                typeof rawStorage.percent === "number"
+                  ? rawStorage.percent
+                  : computePct(
+                      typeof rawStorage.bytesUsed === "number" ? rawStorage.bytesUsed : 0,
+                      typeof rawStorage.bytesLimit === "number" ? rawStorage.bytesLimit : 0,
+                    ),
+              filesCount: typeof rawStorage.filesCount === "number" ? rawStorage.filesCount : 0,
+              overLimit: rawStorage.overLimit === true,
+            }
+          : null,
       }
       const existing = this.readSession()
       if (existing && existing.token === token) {

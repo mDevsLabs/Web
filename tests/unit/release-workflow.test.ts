@@ -1,10 +1,14 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const WORKFLOW_PATH = path.resolve(
   import.meta.dirname,
   "../../.github/workflows/build.yml"
+);
+const GRADLE_MIRROR_SCRIPT_PATH = path.resolve(
+  import.meta.dirname,
+  "../../.github/gradle/maven-mirror.init.gradle"
 );
 
 const REQUIRED_PUBLISH_NEEDS = [
@@ -69,6 +73,32 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
     expect(trigger).not.toMatch(/branches:\s*\n\s*-\s*["']?\*\*/);
     expect(trigger).toMatch(/branches:\s*\n\s*-\s*main\s*\n\s*-\s*canary/);
     expect(trigger).toMatch(/tags:\s*\n\s*-\s*["']?v\*["']?/);
+  });
+
+  it("ne se déclenche jamais sur pull request", () => {
+    const trigger = yaml.slice(
+      yaml.indexOf("on:"),
+      yaml.indexOf("permissions:")
+    );
+    expect(trigger).not.toContain("pull_request");
+    // Aucune branche morte ne doit subsister dans le workflow.
+    expect(yaml).not.toContain("pull_request");
+  });
+
+  it("compile toujours Vibe et mobile, sans passer par le filtre de chemins", () => {
+    // Les jobs Vibe (build-android/build-ios) et mobile
+    // (mobile-android/mobile-ios) ne sont conditionnés ni par
+    // `needs.changes.outputs.vibe|mobile`, ni par le job `changes`.
+    expect(yaml).not.toMatch(/needs\.changes\.outputs\.(vibe|mobile)/);
+    expect(yaml).not.toMatch(/^\s+(vibe|mobile):\s+\$\{\{/m);
+    for (const job of [
+      "mobile-android",
+      "mobile-ios",
+      "build-android",
+      "build-ios",
+    ]) {
+      expect(yaml).toContain(`  ${job}:`);
+    }
   });
 
   it("limite les permissions globales à contents: read et réserve contents: write au job publish", () => {
@@ -157,5 +187,38 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
         ref: "refs/heads/main",
       })
     ).toBe(true);
+  });
+
+  it("configure le cache Gradle et le miroir Maven Central sur les builds Android", () => {
+    expect(existsSync(GRADLE_MIRROR_SCRIPT_PATH)).toBe(true);
+    const initScript = readFileSync(GRADLE_MIRROR_SCRIPT_PATH, "utf8");
+    expect(initScript).toContain(
+      "import org.gradle.api.artifacts.dsl.RepositoryHandler"
+    );
+    expect(initScript).toContain(
+      "import org.gradle.api.artifacts.repositories.MavenArtifactRepository"
+    );
+    expect(initScript).toContain("repo.maven.apache.org/maven2");
+    expect(initScript).toContain(
+      "https://maven-central.storage-download.googleapis.com/maven2/"
+    );
+    expect(initScript).toContain("beforeSettings");
+    expect(initScript).toContain("settingsEvaluated");
+    expect(initScript).toContain("allprojects");
+
+    for (const [jobName, nextJob] of [
+      ["mobile-android", "mobile-ios"],
+      ["build-android", "build-ios"],
+    ] as const) {
+      const start = yaml.indexOf(`\n  ${jobName}:`);
+      const end = yaml.indexOf(`\n  ${nextJob}:`);
+      expect(start).toBeGreaterThan(-1);
+      expect(end).toBeGreaterThan(start);
+      const section = yaml.slice(start, end);
+      expect(section).toContain("gradle/actions/setup-gradle@");
+      expect(section).toMatch(
+        /--init-script "\$\{\{ github\.workspace \}\}\/\.github\/gradle\/maven-mirror\.init\.gradle"/
+      );
+    }
   });
 });

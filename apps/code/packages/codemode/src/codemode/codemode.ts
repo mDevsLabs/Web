@@ -151,8 +151,7 @@ export type Options<Provided extends Record<string, unknown> = {}, Extensions ex
 
 /** The Effect environment an execution needs: what the tools and the extensions' Effect globals require. */
 export type Environment<Provided extends Record<string, unknown>, Extensions extends ReadonlyArray<Extension>> =
-  | Services<Provided>
-  | Extension.Services<Extensions[number]>
+  Services<Provided> | Extension.Services<Extensions[number]>
 
 /** Options for one CodeMode execution. */
 export type ExecuteOptions<

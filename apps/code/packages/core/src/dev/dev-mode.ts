@@ -417,8 +417,7 @@ export async function upsertSavedCommand(
     pinned: input.pinned ?? (existingIndex >= 0 ? list[existingIndex]!.pinned : false),
     updatedAt: now,
   }
-  const next =
-    existingIndex >= 0 ? list.map((item, idx) => (idx === existingIndex ? entry : item)) : [entry, ...list]
+  const next = existingIndex >= 0 ? list.map((item, idx) => (idx === existingIndex ? entry : item)) : [entry, ...list]
   await fs.mkdir(path.dirname(storeFile), { recursive: true })
   await fs.writeFile(storeFile, JSON.stringify(next, null, 2), "utf8")
   return next

@@ -88,14 +88,14 @@ export function DialogPrompt(props: DialogPromptProps) {
     commands: [
       {
         id: "dialog.prompt.submit",
-        title: "Submit dialog prompt",
-        group: "Dialog",
+        title: "Valider le formulaire",
+        group: "Dialogue",
         run: confirm,
       },
       ...(props.actions ?? []).map((action) => ({
         id: action.command,
         title: action.commandTitle ?? action.title,
-        group: "Dialog",
+        group: "Dialogue",
         run: () => action.onTrigger(handle),
       })),
     ],
@@ -108,8 +108,8 @@ export function DialogPrompt(props: DialogPromptProps) {
     commands: [
       {
         bind: "escape",
-        title: "Back",
-        group: "Dialog",
+        title: "Retour",
+        group: "Dialogue",
         run: () => {
           if (renderer.getSelection()) {
             renderer.clearSelection()
@@ -160,14 +160,14 @@ export function DialogPrompt(props: DialogPromptProps) {
       }
       buttons={
         newDesigns() ? (
-          <DialogButtons buttons={[{ label: "Submit", run: confirm }]} active={0} hints={extraActions()} />
+          <DialogButtons buttons={[{ label: "Valider", run: confirm }]} active={0} hints={extraActions()} />
         ) : undefined
       }
       legacyFooter={
-        <Show when={!props.busy} fallback={<text fg={theme.text.muted}>processing…</text>}>
+        <Show when={!props.busy} fallback={<text fg={theme.text.muted}>traitement…</text>}>
           <DialogFooter
             actions={{
-              secondary: [{ title: "submit", command: "dialog.prompt.submit", onTrigger: confirm }, ...extraActions()],
+              secondary: [{ title: "valider", command: "dialog.prompt.submit", onTrigger: confirm }, ...extraActions()],
             }}
           />
         </Show>

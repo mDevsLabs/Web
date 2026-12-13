@@ -35,7 +35,10 @@ const builtins = new Map<string, () => Promise<unknown>>([
     "@mdevs/mai-ai/providers/openai-compatible/responses",
     () => import("@mdevs/mai-ai/providers/openai-compatible/responses"),
   ],
-  ["@mdevs/mai-ai/providers/openai-compatible/images", () => import("@mdevs/mai-ai/providers/openai-compatible/images")],
+  [
+    "@mdevs/mai-ai/providers/openai-compatible/images",
+    () => import("@mdevs/mai-ai/providers/openai-compatible/images"),
+  ],
   [
     "@mdevs/mai-ai/providers/openai-compatible/decisions",
     () => import("@mdevs/mai-ai/providers/openai-compatible/decisions"),
@@ -44,7 +47,10 @@ const builtins = new Map<string, () => Promise<unknown>>([
     "@mdevs/mai-ai/providers/openai-compatible/embeddings",
     () => import("@mdevs/mai-ai/providers/openai-compatible/embeddings"),
   ],
-  ["@mdevs/mai-ai/providers/openai-compatible/speech", () => import("@mdevs/mai-ai/providers/openai-compatible/speech")],
+  [
+    "@mdevs/mai-ai/providers/openai-compatible/speech",
+    () => import("@mdevs/mai-ai/providers/openai-compatible/speech"),
+  ],
   [
     "@mdevs/mai-ai/providers/openai-compatible/transcriptions",
     () => import("@mdevs/mai-ai/providers/openai-compatible/transcriptions"),

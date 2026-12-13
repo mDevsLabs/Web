@@ -278,7 +278,8 @@ export async function readSourceHosts(
 
   if (!located) return { failure: "read" }
 
-  if (located.definition.engine === "firefox") return readFirefoxHosts(located.target.directory, scratch).catch(readFailure)
+  if (located.definition.engine === "firefox")
+    return readFirefoxHosts(located.target.directory, scratch).catch(readFailure)
 
   if (located.definition.engine === "safari")
     return readFile(located.target.directory).then((data): readonly CookieHost[] | SourceFailure => {
@@ -312,7 +313,9 @@ export async function readSourceHistory(
     return readFirefoxHistory(path.join(located.target.directory, "places.sqlite"), scratch, kept).catch(readFailure)
 
   if (located.definition.engine === "safari")
-    return readSafariHistory(path.join(located.definition.root, "Safari", "History.db"), scratch, kept).catch(readFailure)
+    return readSafariHistory(path.join(located.definition.root, "Safari", "History.db"), scratch, kept).catch(
+      readFailure,
+    )
 
   return readChromiumHistory(path.join(located.target.directory, "History"), scratch, kept).catch(readFailure)
 }
@@ -466,7 +469,7 @@ async function chromiumKey(definition: Definition): Promise<ChromiumKey | undefi
     const encrypted = (await localState(definition.root))?.os_crypt?.encrypted_key
     const wrapped = encrypted ? Buffer.from(encrypted, "base64") : undefined
 
-    if (!wrapped || wrapped.subarray(0, 5).toString("latin1") !== "DPAPI") return undefined
+    if (wrapped?.subarray(0, 5).toString("latin1") !== "DPAPI") return undefined
 
     return { type: "gcm", key: await unprotect(wrapped.subarray(5)) }
   }
@@ -593,14 +596,20 @@ async function windowsAppPaths(names: readonly string[]) {
     'foreach($n in ([Console]::In.ReadToEnd() -split "`n")){$n=$n.Trim();if(-not $n){continue};' +
     "foreach($h in 'HKCU:','HKLM:'){" +
     "try{$v=(Get-Item -LiteralPath \"$h\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\$n\" -ErrorAction Stop).GetValue('');" +
-    "if($v -and -not $o.ContainsKey($n)){$o[$n]=\"$v\".Trim([char]34)}}catch{}}};" +
+    'if($v -and -not $o.ContainsKey($n)){$o[$n]="$v".Trim([char]34)}}catch{}}};' +
     "$o|ConvertTo-Json -Compress"
 
-  const output = await run(windowsPowerShell(), ["-NoProfile", "-NonInteractive", "-Command", script], names.join("\n")).catch(() => "")
+  const output = await run(
+    windowsPowerShell(),
+    ["-NoProfile", "-NonInteractive", "-Command", script],
+    names.join("\n"),
+  ).catch(() => "")
   const found = Option.getOrUndefined(decodeIcons(output.trim())) ?? {}
 
   return new Map(
-    Object.entries(found).filter(([name, file]) => path.win32.isAbsolute(file) && path.win32.basename(file).toLowerCase() === name),
+    Object.entries(found).filter(
+      ([name, file]) => path.win32.isAbsolute(file) && path.win32.basename(file).toLowerCase() === name,
+    ),
   )
 }
 

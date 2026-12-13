@@ -56,72 +56,78 @@ const serve = (dir: string) =>
 const base = "http://mai.local/api/experimental"
 const unknown = `video_${"0".repeat(12)}${"A".repeat(14)}`
 
-it.live("generates a video in the background and serves its blob with Range and ETag support", () =>
-  Effect.gen(function* () {
-    const dir = (yield* tmpdirScoped("mai-video-route-")).path
-    const handler = yield* serve(dir)
-    const call = (url: string, init?: RequestInit) => Effect.promise(() => handler(new Request(url, init)))
+it.live(
+  "generates a video in the background and serves its blob with Range and ETag support",
+  () =>
+    Effect.gen(function* () {
+      const dir = (yield* tmpdirScoped("mai-video-route-")).path
+      const handler = yield* serve(dir)
+      const call = (url: string, init?: RequestInit) => Effect.promise(() => handler(new Request(url, init)))
 
-    const started = yield* call(`${base}/generate/video`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ model: { providerID: "test", id: "video" }, prompt: "a cat" }),
-    })
-    expect(started.status).toBe(200)
-    const { data } = (yield* Effect.promise(() => started.json())) as { data: { id: string; status: string } }
-    expect(data).toMatchObject({ status: "running" })
-    expect(data.id.startsWith("video_")).toBe(true)
+      const started = yield* call(`${base}/generate/video`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ model: { providerID: "test", id: "video" }, prompt: "a cat" }),
+      })
+      expect(started.status).toBe(200)
+      const { data } = (yield* Effect.promise(() => started.json())) as { data: { id: string; status: string } }
+      expect(data).toMatchObject({ status: "running" })
+      expect(data.id.startsWith("video_")).toBe(true)
 
-    const completed = yield* eventually(
-      call(`${base}/generate/video/${data.id}`).pipe(
-        Effect.flatMap((response) => Effect.promise(() => response.json())),
-      ),
-      (body: { data: Record<string, unknown> }) => body.data.status !== "running",
-    )
-    const blob = (completed.data.blobs as { id: string }[])[0].id
-    expect(blob.startsWith("blob_")).toBe(true)
-    expect(completed.data).toMatchObject({ id: data.id, status: "completed", blobs: [{ mime: "video/mp4", bytes: 20 }] })
-    const route = `${base}/blob/${blob}/content`
+      const completed = yield* eventually(
+        call(`${base}/generate/video/${data.id}`).pipe(
+          Effect.flatMap((response) => Effect.promise(() => response.json())),
+        ),
+        (body: { data: Record<string, unknown> }) => body.data.status !== "running",
+      )
+      const blob = (completed.data.blobs as { id: string }[])[0].id
+      expect(blob.startsWith("blob_")).toBe(true)
+      expect(completed.data).toMatchObject({
+        id: data.id,
+        status: "completed",
+        blobs: [{ mime: "video/mp4", bytes: 20 }],
+      })
+      const route = `${base}/blob/${blob}/content`
 
-    const full = yield* call(route)
-    expect(full.status).toBe(200)
-    expect(full.headers.get("content-type")).toBe("video/mp4")
-    expect(full.headers.get("accept-ranges")).toBe("bytes")
-    expect(full.headers.get("etag")).toBe(`"${blob}"`)
-    expect(full.headers.get("content-disposition")).toBe("attachment")
-    expect(new Uint8Array(yield* Effect.promise(() => full.arrayBuffer()))).toEqual(video)
+      const full = yield* call(route)
+      expect(full.status).toBe(200)
+      expect(full.headers.get("content-type")).toBe("video/mp4")
+      expect(full.headers.get("accept-ranges")).toBe("bytes")
+      expect(full.headers.get("etag")).toBe(`"${blob}"`)
+      expect(full.headers.get("content-disposition")).toBe("attachment")
+      expect(new Uint8Array(yield* Effect.promise(() => full.arrayBuffer()))).toEqual(video)
 
-    const slice = yield* call(route, { headers: { range: "bytes=2-5" } })
-    expect(slice.status).toBe(206)
-    expect(slice.headers.get("content-range")).toBe("bytes 2-5/20")
-    expect(new Uint8Array(yield* Effect.promise(() => slice.arrayBuffer()))).toEqual(video.slice(2, 6))
-    const suffix = yield* call(route, { headers: { range: "bytes=-3" } })
-    expect(new Uint8Array(yield* Effect.promise(() => suffix.arrayBuffer()))).toEqual(video.slice(17))
-    const unsatisfiable = yield* call(route, { headers: { range: "bytes=20-" } })
-    expect(unsatisfiable.status).toBe(416)
-    expect(unsatisfiable.headers.get("content-range")).toBe("bytes */20")
-    // A Range for another version of the bytes gets the whole body.
-    const stale = yield* call(route, { headers: { range: "bytes=2-5", "if-range": '"other"' } })
-    expect(stale.status).toBe(200)
+      const slice = yield* call(route, { headers: { range: "bytes=2-5" } })
+      expect(slice.status).toBe(206)
+      expect(slice.headers.get("content-range")).toBe("bytes 2-5/20")
+      expect(new Uint8Array(yield* Effect.promise(() => slice.arrayBuffer()))).toEqual(video.slice(2, 6))
+      const suffix = yield* call(route, { headers: { range: "bytes=-3" } })
+      expect(new Uint8Array(yield* Effect.promise(() => suffix.arrayBuffer()))).toEqual(video.slice(17))
+      const unsatisfiable = yield* call(route, { headers: { range: "bytes=20-" } })
+      expect(unsatisfiable.status).toBe(416)
+      expect(unsatisfiable.headers.get("content-range")).toBe("bytes */20")
+      // A Range for another version of the bytes gets the whole body.
+      const stale = yield* call(route, { headers: { range: "bytes=2-5", "if-range": '"other"' } })
+      expect(stale.status).toBe(200)
 
-    const cached = yield* call(route, { headers: { "if-none-match": `"${blob}"` } })
-    expect(cached.status).toBe(304)
-    expect((yield* Effect.promise(() => cached.arrayBuffer())).byteLength).toBe(0)
+      const cached = yield* call(route, { headers: { "if-none-match": `"${blob}"` } })
+      expect(cached.status).toBe(304)
+      expect((yield* Effect.promise(() => cached.arrayBuffer())).byteLength).toBe(0)
 
-    // A restarted server reads the finished job back from its record.
-    const restarted = yield* serve(dir)
-    const reread = yield* Effect.promise(() => restarted(new Request(`${base}/generate/video/${data.id}`)))
-    expect(((yield* Effect.promise(() => reread.json())) as { data: unknown }).data).toEqual(completed.data)
+      // A restarted server reads the finished job back from its record.
+      const restarted = yield* serve(dir)
+      const reread = yield* Effect.promise(() => restarted(new Request(`${base}/generate/video/${data.id}`)))
+      expect(((yield* Effect.promise(() => reread.json())) as { data: unknown }).data).toEqual(completed.data)
 
-    // Once the blob is deleted, the job is gone too.
-    expect((yield* call(`${base}/blob/${blob}`, { method: "DELETE" })).status).toBe(204)
-    expect((yield* call(route)).status).toBe(404)
-    expect((yield* call(`${base}/generate/video/${data.id}`)).status).toBe(404)
+      // Once the blob is deleted, the job is gone too.
+      expect((yield* call(`${base}/blob/${blob}`, { method: "DELETE" })).status).toBe(204)
+      expect((yield* call(route)).status).toBe(404)
+      expect((yield* call(`${base}/generate/video/${data.id}`)).status).toBe(404)
 
-    expect((yield* call(`${base}/generate/video/${unknown}`)).status).toBe(404)
-    // An ID that isn't one never reaches the disk.
-    expect((yield* call(`${base}/blob/blob_..%2F..%2Fsecret`)).status).toBe(400)
-  }).pipe(Effect.scoped),
+      expect((yield* call(`${base}/generate/video/${unknown}`)).status).toBe(404)
+      // An ID that isn't one never reaches the disk.
+      expect((yield* call(`${base}/blob/blob_..%2F..%2Fsecret`)).status).toBe(400)
+    }).pipe(Effect.scoped),
   // The first status check runs at the next 5-second check.
   15_000,
 )

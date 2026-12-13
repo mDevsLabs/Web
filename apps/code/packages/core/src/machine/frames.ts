@@ -130,16 +130,14 @@ export const open = <In, Out>(carrier: Carrier, ciphers: Ciphers, codec: Codec<I
                     : Effect.logWarning("Link frame read failed", error),
                 ),
                 Effect.flatMap((bytes) =>
-                  codec
-                    .decode(bytes)
-                    .pipe(
-                      Effect.tapError((error) =>
-                        Effect.logWarning("Link frame decode failed", {
-                          bytes: bytes.byteLength,
-                          error: String(error).slice(0, 512),
-                        }),
-                      ),
+                  codec.decode(bytes).pipe(
+                    Effect.tapError((error) =>
+                      Effect.logWarning("Link frame decode failed", {
+                        bytes: bytes.byteLength,
+                        error: String(error).slice(0, 512),
+                      }),
                     ),
+                  ),
                 ),
               ),
         ).pipe(Effect.onError(() => end)),

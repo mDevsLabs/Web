@@ -1,14 +1,14 @@
-# `cli` — `@mdevs/mai-cli`
+# `cli` — `@mdevs/cli`
 
 Binaire `mai` : commandes, TUI, serveur d'arrière-plan, appairage, mise à jour,
 Agent Client Protocol.
 
-| | |
-| --- | --- |
-| Dossier | `packages/cli` |
-| Binaire | `bin/mai.cjs` → `mai` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
+|                |                                             |
+| -------------- | ------------------------------------------- |
+| Dossier        | `packages/cli`                              |
+| Binaire        | `bin/mai.cjs` → `mai`                       |
+| Typecheck      | `bun run typecheck`                         |
+| Tests          | `bun run test`                              |
 | Règles locales | [`AGENTS.md`](../../packages/cli/AGENTS.md) |
 
 ## Structure

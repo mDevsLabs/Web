@@ -81,7 +81,7 @@ export function chunk(started: Started | undefined, text: string, standardUpdate
 
 export function abandon(started: Started, standardUpdates: boolean) {
   return update(
-    { ...started, status: "failed", error: { type: "aborted", message: "Compaction cancelled" } },
+    { ...started, status: "failed", error: { type: "aborted", message: "Compaction annulée" } },
     standardUpdates,
   )
 }
@@ -137,7 +137,8 @@ function update(compaction: Compaction, standardUpdates: boolean): SessionUpdate
 
 // Core reports a defect as `compaction.failed` with a multi-line pretty-printed cause.
 function displayError(error: SessionError.Error) {
-  if (!error.message || (error.type === "compaction.failed" && error.message.includes("\n"))) return "Compaction failed"
+  if (!error.message || (error.type === "compaction.failed" && error.message.includes("\n")))
+    return "Échec de la compaction"
   return error.message
 }
 

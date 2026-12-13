@@ -37,7 +37,7 @@ Server and project configuration uses JSON or JSONC with the published schema:
 
 ```jsonc
 {
-  "$schema": "https://mai-officiel.vercel.app/schemas/mai-code.json",
+  "$schema": "https://mai-officiel.vercel.app/schemas/mai-code.json"
 }
 ```
 

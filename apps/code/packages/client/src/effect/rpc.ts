@@ -11,12 +11,7 @@ import type { RpcCallInput, RpcCallOutput } from "./api/api.js"
 type RpcEvent = Extract<MaiCodeEvent, { type: `rpc.${string}` }>
 type DecodeError<S> = S extends Schema.Top ? Schema.SchemaError : never
 
-export type RpcClient<
-  D extends Rpc.Definition,
-  E = never,
-  Options = RpcCallOptions,
-  EventError = E,
-> = {
+export type RpcClient<D extends Rpc.Definition, E = never, Options = RpcCallOptions, EventError = E> = {
   readonly [Name in keyof D["methods"]]: (
     ...args: RpcArguments<Rpc.Input<D["methods"][Name]["input"]>, Options>
   ) => Effect.Effect<
@@ -31,9 +26,9 @@ export type RpcClient<
   }
 }
 
-export interface RpcApi<E = never, Options = RpcCallOptions, EventError = E> {
-  <D extends Rpc.Definition>(definition: D): RpcClient<D, E, Options, EventError>
-}
+export type RpcApi<E = never, Options = RpcCallOptions, EventError = E> = <D extends Rpc.Definition>(
+  definition: D,
+) => RpcClient<D, E, Options, EventError>
 
 export function make<CallError, EventError>(
   call: (input: RpcCallInput, options?: RpcCallOptions) => Effect.Effect<RpcCallOutput, CallError>,
@@ -69,17 +64,17 @@ export function make<CallError, EventError>(
     // SAFETY: Every runtime key comes from this definition, and each value is decoded through its corresponding schema.
     // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion
     return Object.assign(methods, {
-        events: {
-          subscribe: (name: keyof D["events"] & string) => {
-            const type = RpcRuntime.eventType(definition, name)
-            if (!Object.hasOwn(definition.events, name)) return Stream.fail(new Error(`Unknown RPC event: ${type}`))
-            const schema = definition.events[name]
-            // Select the RPC type upstream so unrelated events never fill this subscriber's queue.
-            return subscribe({ types: [type] }).pipe(
-              Stream.filter((event): event is RpcEvent => event.type === type),
-              Stream.mapEffect((event) => RpcRuntime.event(definition, name, schema, event)),
-            )
-          },
+      events: {
+        subscribe: (name: keyof D["events"] & string) => {
+          const type = RpcRuntime.eventType(definition, name)
+          if (!Object.hasOwn(definition.events, name)) return Stream.fail(new Error(`Unknown RPC event: ${type}`))
+          const schema = definition.events[name]
+          // Select the RPC type upstream so unrelated events never fill this subscriber's queue.
+          return subscribe({ types: [type] }).pipe(
+            Stream.filter((event): event is RpcEvent => event.type === type),
+            Stream.mapEffect((event) => RpcRuntime.event(definition, name, schema, event)),
+          )
+        },
       },
     }) as RpcClient<D, Exclude<CallError, RpcError | RpcInternalError> | Rpc.SystemError, RpcCallOptions, EventError>
   }

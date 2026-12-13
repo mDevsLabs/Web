@@ -359,7 +359,11 @@ describe("transitionWorkspaceMove", () => {
 
     expect(listing.state).toMatchObject({ status: "recovering", dialog: 4 })
 
-    const old = transitionWorkspaceMove(listing.state, { type: "list.loaded", attempt: 1, items: [{ directory: root }] })
+    const old = transitionWorkspaceMove(listing.state, {
+      type: "list.loaded",
+      attempt: 1,
+      items: [{ directory: root }],
+    })
 
     expect(old.state).toMatchObject({ status: "recovering", directories: [root] })
     expect(old.effects).toEqual([

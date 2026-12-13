@@ -3,13 +3,13 @@
 Design system de mAI Code : composants, jetons, styles, mouvement, icônes et
 dictionnaire anglais. Utilisé par l'application, `session-ui` et les greffons.
 
-| | |
-| --- | --- |
-| Dossier | `packages/ui` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` (`bun test src`) |
+|                |                                            |
+| -------------- | ------------------------------------------ |
+| Dossier        | `packages/ui`                              |
+| Typecheck      | `bun run typecheck`                        |
+| Tests          | `bun run test` (`bun test src`)            |
 | Règles locales | [`AGENTS.md`](../../packages/ui/AGENTS.md) |
-| Publication | `publishConfig.access: public` |
+| Publication    | `publishConfig.access: public`             |
 
 ## Structure
 

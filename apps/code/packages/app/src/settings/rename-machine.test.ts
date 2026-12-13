@@ -61,16 +61,19 @@ describe("inline rename machine", () => {
     expect(transitionInlineRename(cancelled.state, { type: "save.succeeded", attempt: 1 }).state).toBe(cancelled.state)
   })
 
-  test.each(["submit", "cancel"] as const)("a %s blur while saving lets the save finish without stealing focus", (policy) => {
-    const pending = replay(saving)
-    expect(transitionInlineRename(pending.state, { type: "blurred", policy, currentValue: "Work" }).state).toBe(
-      pending.state,
-    )
+  test.each(["submit", "cancel"] as const)(
+    "a %s blur while saving lets the save finish without stealing focus",
+    (policy) => {
+      const pending = replay(saving)
+      expect(transitionInlineRename(pending.state, { type: "blurred", policy, currentValue: "Work" }).state).toBe(
+        pending.state,
+      )
 
-    const saved = replay([{ type: "save.succeeded", attempt: 1 }], pending.state)
-    expect(saved.state.status).toBe("closed")
-    expect(saved.effects).toEqual([{ type: "closed.notify" }, { type: "focus.trigger", ifOwned: true }])
-  })
+      const saved = replay([{ type: "save.succeeded", attempt: 1 }], pending.state)
+      expect(saved.state.status).toBe("closed")
+      expect(saved.effects).toEqual([{ type: "closed.notify" }, { type: "focus.trigger", ifOwned: true }])
+    },
+  )
 
   test("a submitting blur saves a changed name; a discarding blur closes without moving focus", () => {
     expect(replay([...editing, { type: "blurred", policy: "submit", currentValue: "Work" }]).effects).toEqual([

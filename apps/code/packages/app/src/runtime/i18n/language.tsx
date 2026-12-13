@@ -14,13 +14,11 @@ import {
 } from "@mdevs/mai-ui/context/i18n"
 import { Persist, persisted } from "@/runtime/persistence/storage"
 import { Persistence } from "@/runtime/persistence/schema"
-import { dict as en } from "@/runtime/i18n/en"
 import { dict as frApp } from "@/runtime/i18n/fr"
-import { dict } from "@mdevs/mai-ui/i18n/en"
 import { dict as frUi } from "@mdevs/mai-ui/i18n/fr"
 import {
   createDesktopNativeBundle,
-  DESKTOP_NATIVE_ENGLISH,
+  DESKTOP_NATIVE_FRENCH,
   DESKTOP_NATIVE_LABELS,
   DESKTOP_NATIVE_LOCALES,
   DESKTOP_NATIVE_LOCALE_TAGS,
@@ -40,17 +38,15 @@ export type Locale = DesktopNativeLocale
 
 export type Direction = "ltr" | "rtl"
 
-const RTL_LOCALES: ReadonlySet<Locale> = new Set(["ar", "he", "ur", "pa", "fa", "dv"])
-
-function localeDirection(locale: Locale): Direction {
-  return RTL_LOCALES.has(locale) ? "rtl" : "ltr"
+function localeDirection(_locale: Locale): Direction {
+  return "ltr"
 }
 
-type RawDictionary = { [Key in keyof (typeof en & typeof dict)]: string }
+type RawDictionary = { [Key in keyof (typeof frApp & typeof frUi)]: string }
 
 type Dictionary = RawDictionary
 
-type AppI18nKey = Extract<keyof typeof en, string>
+type AppI18nKey = Extract<keyof typeof frApp, string>
 
 type AppI18nPluralKey = {
   [Key in AppI18nKey]: Key extends `${infer Base}.other` ? (`${Base}.one` extends AppI18nKey ? Base : never) : never
@@ -104,7 +100,7 @@ const StoredLocaleSchema = Schema.Struct({
 
 const INTL = DESKTOP_NATIVE_LOCALE_TAGS
 
-const base: Dictionary = { ...en, ...dict, ...frApp, ...frUi }
+const base: Dictionary = { ...frApp, ...frUi }
 
 const dicts = new Map<Locale, Dictionary>([["fr", base]])
 
@@ -165,7 +161,7 @@ export const { use: useLanguage, provider: LanguageProvider } = createSimpleCont
   name: "Language",
   gate: false,
   init: (props: { locale?: Locale; onNativeTranslations?: (bundle: DesktopNativeBundle) => void }) => {
-    const initial = props.locale ?? readStoredLocale() ?? detectLocale()
+    const initial = normalizeLocale(props.locale ?? readStoredLocale() ?? detectLocale())
 
     const [store, setStore, _, ready] = persisted({ ...Persist.global("language"), sync: true }, languageSchema, {
       locale: initial,
@@ -283,9 +279,9 @@ export const { use: useLanguage, provider: LanguageProvider } = createSimpleCont
 
     const tDynamic = <Key extends Extract<keyof Dictionary, string>>(
       key: TranslationKey<Key>,
-      source: string,
+      _source: string,
       params?: Record<string, string | number | boolean>,
-    ) => (intl().toLowerCase().split("-")[0] === "en" ? resolveTemplate(source, params) : t(key, params))
+    ) => t(key, params)
 
     const rich = <Key extends Extract<keyof Dictionary, string>>(
       key: TranslationKey<Key>,
@@ -325,7 +321,7 @@ export const { use: useLanguage, provider: LanguageProvider } = createSimpleCont
       const current = dictionary()
 
       props.onNativeTranslations(
-        createDesktopNativeBundle(locale(), (key) => current[key] ?? DESKTOP_NATIVE_ENGLISH[key]),
+        createDesktopNativeBundle(locale(), (key) => current[key] ?? DESKTOP_NATIVE_FRENCH[key]),
       )
     })
 

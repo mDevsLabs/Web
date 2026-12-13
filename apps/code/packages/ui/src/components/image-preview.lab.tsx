@@ -157,10 +157,7 @@ export const FromVideo = {
     const open = () => dialog.show(() => <mod.ImagePreview src="" alt="Orchard board tour" video={video} />)
 
     return (
-      <div
-        data-lab-pane
-        style={{ width: "640px", margin: "48px auto", display: "flex", "justify-content": "center" }}
-      >
+      <div data-lab-pane style={{ width: "640px", margin: "48px auto", display: "flex", "justify-content": "center" }}>
         <video
           ref={video}
           data-lab-video

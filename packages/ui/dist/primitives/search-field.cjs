@@ -31,8 +31,8 @@ function SearchField({ label, value, onValueChange, onSearch, pending = false, p
     event.preventDefault();
     if (!pending)
       onSearch(value.trim());
-  }, children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { className: "md-field", htmlFor: id, children: [
-    label,
+  }, children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "md-field", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", { htmlFor: id, children: label }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "md-input-group", children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { ref: input, id, className: "md-input", type: "search", value, placeholder, disabled: pending, onChange: (event) => onValueChange(event.target.value) }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "submit", className: "md-button", disabled: pending, children: "Rechercher" }),

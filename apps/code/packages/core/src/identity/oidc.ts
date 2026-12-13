@@ -156,7 +156,7 @@ const loopbackRedirect = (identity: ConfigIdentity.Oidc) => {
   const url = URL.parse(identity.redirect_uri)
   const invalid = (reason: string) =>
     Effect.fail(new Error(`Invalid redirect_uri for ${identity.name}: ${identity.redirect_uri} ${reason}`))
-  if (!url || url.protocol !== "http:") return invalid("isn't an http:// URL")
+  if (url?.protocol !== "http:") return invalid("isn't an http:// URL")
   if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost") return invalid("isn't on 127.0.0.1 or localhost")
   if (!url.port) return invalid("names no port")
   if (identity.callback_port !== undefined && Number(url.port) !== identity.callback_port)

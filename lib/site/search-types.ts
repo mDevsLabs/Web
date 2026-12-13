@@ -7,12 +7,7 @@
  */
 
 export type SearchType =
-  | "page"
-  | "news"
-  | "model"
-  | "project"
-  | "download"
-  | "changelog";
+  "page" | "news" | "model" | "project" | "download" | "changelog";
 
 export type SearchEntry = {
   type: SearchType;

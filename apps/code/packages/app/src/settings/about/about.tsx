@@ -49,7 +49,9 @@ export function SettingsAbout(props: { active: boolean }) {
 
     const attempt = effect.attempt
     void Promise.try(() =>
-      platform.writeClipboardText ? platform.writeClipboardText(effect.text).then(() => true) : writeClipboard(effect.text),
+      platform.writeClipboardText
+        ? platform.writeClipboardText(effect.text).then(() => true)
+        : writeClipboard(effect.text),
     ).then(
       (written) => dispatchCopy({ type: written ? "copy.succeeded" : "copy.failed", attempt }),
       () => dispatchCopy({ type: "copy.failed", attempt }),
@@ -116,7 +118,7 @@ export function SettingsAbout(props: { active: boolean }) {
       </p>
 
       <div class="settings-about-details">
-        <p>Authentification unique mAI (OTP / 2FA) et fournisseur souverain mAI avec quota hebdomadaire de jetons.</p>
+        <p>Authentification unique mAI (OTP / 2FA) et compte souverain mAI avec quota hebdomadaire de jetons.</p>
         <p>
           <button type="button" class="settings-about-link" onClick={() => void showNotices()}>
             {language.t("settings.about.notices.title")}

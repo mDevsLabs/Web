@@ -73,9 +73,9 @@ Environment options:
 
 `VITE_MAI_CODE_SERVER_MODE` controls which server the web build provides at startup:
 
-| Mode               | Initial server                                                                       |
-| ------------------ | ------------------------------------------------------------------------------------ |
-| `none`             | No initial server.                                                                   |
+| Mode               | Initial server                                                                  |
+| ------------------ | ------------------------------------------------------------------------------- |
+| `none`             | No initial server.                                                              |
 | `origin` (default) | The current page's origin. CLI builds explicitly use this mode for `mai serve`. |
 
 In Vite development mode, `origin` uses `VITE_MAI_CODE_SERVER_HOST` / `VITE_MAI_CODE_SERVER_PORT`

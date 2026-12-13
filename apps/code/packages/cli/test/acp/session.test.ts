@@ -33,20 +33,20 @@ describe("acp session lifecycle over the wire", () => {
         sessionCapabilities: { additionalDirectories: {}, close: {}, delete: {}, fork: {}, list: {}, resume: {} },
         _meta: { "mai/child-session-updates": true },
       },
-      agentInfo: { name: "MaiCode" },
+      agentInfo: { name: "mAI Code" },
       _meta: { steering: { supported: true } },
     })
     expect(plain.authMethods).toEqual([
-      { id: "mai-login", name: "Login with mai", description: "Run `mai auth login` in the terminal" },
+      { id: "mai-login", name: "Se connecter avec mai", description: "Exécuter `mai auth login` dans le terminal" },
     ])
     expect(terminal.authMethods?.[0]?._meta).toEqual({
-      "terminal-auth": { command: "mai", args: ["auth", "login"], label: "MaiCode Login" },
+      "terminal-auth": { command: "mai", args: ["auth", "login"], label: "Connexion mAI Code" },
     })
     expect(standard.authMethods).toEqual([
       {
         id: "mai-login",
-        name: "Login with mai",
-        description: "Run `mai auth login` in the terminal",
+        name: "Se connecter avec mai",
+        description: "Exécuter `mai auth login` dans le terminal",
         type: "terminal",
         args: ["--login"],
       },
@@ -202,12 +202,12 @@ describe("acp session lifecycle over the wire", () => {
     const sse: McpServer[] = [{ type: "sse", name: "events", url: "https://example.com/sse", headers: [] }]
     const invalid = {
       code: -32602,
-      message: "Invalid params: Only stdio and HTTP MCP servers are supported",
+      message: "Invalid params: Seuls les serveurs MCP stdio et HTTP sont pris en charge",
       data: { field: "mcpServers" },
     }
     const relative = {
       code: -32602,
-      message: "Invalid params: cwd must be an absolute path: workspace",
+      message: "Invalid params: cwd doit être un chemin absolu : workspace",
       data: { field: "cwd" },
     }
 
@@ -283,10 +283,7 @@ describe("acp session lifecycle over the wire", () => {
 
     expect(listed.sessions.map((session) => [session.sessionId, session._meta])).toEqual([
       ["ses_root", undefined],
-      [
-        "ses_child",
-        { "mai/child-session": { id: "ses_child", parentID: "ses_root", title: "Session ses_child" } },
-      ],
+      ["ses_child", { "mai/child-session": { id: "ses_child", parentID: "ses_root", title: "Session ses_child" } }],
     ])
   })
 
@@ -298,7 +295,7 @@ describe("acp session lifecycle over the wire", () => {
 
     expect(await rpcError(load())).toEqual({
       code: -32602,
-      message: "Invalid params: session ses_moved does not belong to cwd: /workspace",
+      message: "Invalid params: la session ses_moved n’appartient pas à cwd : /workspace",
       data: { sessionId: "ses_moved", cwd: "/workspace", directory: "/worktrees/fix" },
     })
     acp.server.catalog.projectID = "prj_app"

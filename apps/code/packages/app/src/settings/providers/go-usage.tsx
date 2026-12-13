@@ -16,7 +16,22 @@ export function SettingsGoUsage(props: { directory: string | undefined }) {
   createEffect(() => void data.location.usage.sync(location()).catch(() => undefined))
 
   return (
-    <Show when={data.location.usage.limits(location())?.go}>
+    <Show
+      when={data.location.usage.limits(location())?.go}
+      fallback={
+        <Show when={data.location.usage.limits(location())?.mai}>
+          {(mai) => (
+            <button
+              type="button"
+              class="ms-auto text-xs tabular-nums text-v2-text-text-muted hover:text-v2-text-text-base"
+              onClick={() => void dialog.show(() => <DialogUsage location={location()} />)}
+            >
+              {Math.round(mai().ai.percent)}% consommé
+            </button>
+          )}
+        </Show>
+      }
+    >
       {(go) => (
         <span class="ms-auto flex min-w-0">
           <GoMeter go={go()} onViewAll={() => void dialog.show(() => <DialogUsage location={location()} />)} />

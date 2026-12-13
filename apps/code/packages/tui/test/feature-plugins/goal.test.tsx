@@ -84,12 +84,12 @@ test.each([
     try {
       await app.renderOnce()
       const top = app.captureCharFrame()
-      expect(top).toContain("Goal")
+      expect(top).toContain("Objectif")
       expect(top).toContain("Step 1:")
       expect(top).toContain("pause p")
-      expect(top).toContain("clear x")
+      expect(top).toContain("effacer x")
       expect(top).not.toContain("ENDMARKER")
-      expect(top).not.toContain("◎ Active")
+      expect(top).not.toContain("◎ Actif")
 
       app.mockInput.pressArrow("down")
       await app.renderOnce()
@@ -98,12 +98,12 @@ test.each([
       app.mockInput.pressKey("END")
       await app.renderOnce()
       const bottom = app.captureCharFrame()
-      expect(bottom).toContain("Goal")
+      expect(bottom).toContain("Objectif")
       expect(bottom).toContain("ENDMARKER")
-      expect(bottom).toContain("◎ Active")
+      expect(bottom).toContain("◎ Actif")
       expect(bottom).toContain("Waiting on test run")
       expect(bottom).toContain("pause p")
-      expect(bottom).toContain("clear x")
+      expect(bottom).toContain("effacer x")
       expect(bottom).not.toContain("Step 1:")
 
       app.mockInput.pressKey("HOME")
@@ -118,7 +118,7 @@ test.each([
 
       app.mockInput.pressEscape()
       await app.renderOnce()
-      expect(app.captureCharFrame()).not.toContain("Goal")
+      expect(app.captureCharFrame()).not.toContain("Objectif")
     } finally {
       app.renderer.destroy()
     }

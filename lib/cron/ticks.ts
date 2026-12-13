@@ -11,11 +11,7 @@ import "server-only";
  */
 
 export type CronTickName =
-  | "agent"
-  | "notifications"
-  | "planning"
-  | "quizzly"
-  | "vibe";
+  "agent" | "notifications" | "planning" | "quizzly" | "vibe";
 
 type CronHandler = (request: Request) => Promise<Response>;
 

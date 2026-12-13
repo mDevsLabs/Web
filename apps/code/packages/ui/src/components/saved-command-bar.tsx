@@ -60,11 +60,7 @@ export function SavedCommandBar(props: SavedCommandBarProps) {
       <div data-slot="saved-command-bar-list">
         <Show
           when={ordered().length > 0}
-          fallback={
-            <span data-slot="saved-command-bar-empty">
-              {local.emptyText ?? "Aucune commande sauvegardée"}
-            </span>
-          }
+          fallback={<span data-slot="saved-command-bar-empty">{local.emptyText ?? "Aucune commande sauvegardée"}</span>}
         >
           <For each={ordered()}>
             {(item) => (
@@ -111,11 +107,7 @@ export function SavedCommandBar(props: SavedCommandBarProps) {
           </For>
         </Show>
         <Show when={local.onAdd}>
-          <button
-            type="button"
-            data-slot="saved-command-add"
-            onClick={() => local.onAdd?.()}
-          >
+          <button type="button" data-slot="saved-command-add" onClick={() => local.onAdd?.()}>
             + Ajouter une commande
           </button>
         </Show>

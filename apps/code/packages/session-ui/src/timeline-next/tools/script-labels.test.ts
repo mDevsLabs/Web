@@ -53,22 +53,22 @@ describe("script labels", () => {
   })
 
   test("the current timeline counts a script once, with its files beside it", () => {
-    expect(contextGroupLabel([script, ...files], i18n).text).toBe("Used 1 Execute")
+    expect(contextGroupLabel([script, ...files], i18n).text).toBe("1 Exécuter utilisé")
   })
 
   test("a group of a hidden script's files reads as a direct patch's", () => {
-    expect(contextGroupLabel(files, i18n).text).toBe("Used 1 Patch")
-    expect(next(files)).toBe("Edited 3 files")
+    expect(contextGroupLabel(files, i18n).text).toBe("1 Patch utilisé")
+    expect(next(files)).toBe("Modifié 3 fichiers")
   })
 
   test("a hidden script's changes count as a patch beside the other calls in their group", () => {
     const read = labTool("read_1", "read", "completed", { path: "/repo/z.ts" })
     const patch = labTool("patch_2", "patch", "completed", {}, { metadata: { files: [{ file: "/repo/d.ts" }] } })
 
-    expect(contextGroupLabel([read, ...files], i18n).text).toBe("Used 2 Read, Patch")
-    expect(contextGroupLabel([...files, patch], i18n).text).toBe("Used 2 Patch")
-    expect(next([read, ...files])).toBe("Edited 3 files · 1 read")
-    expect(next([...files, patch])).toBe("Edited 4 files")
+    expect(contextGroupLabel([read, ...files], i18n).text).toBe("2 Lire et Patch utilisés")
+    expect(contextGroupLabel([...files, patch], i18n).text).toBe("2 Patch utilisés")
+    expect(next([read, ...files])).toBe("Modifié 3 fichiers · 1 lecture")
+    expect(next([...files, patch])).toBe("Modifié 4 fichiers")
   })
 
   test("a script moved to the background, or run as a job, has no changes to show", () => {
@@ -91,8 +91,8 @@ describe("script labels", () => {
   })
 
   test("the New timeline counts a script's files only where they are placed", () => {
-    expect(next([script, ...files])).toBe("Edited 3 files · 1 command")
-    expect(next([script])).toBe("Ran 1 command")
+    expect(next([script, ...files])).toBe("Modifié 3 fichiers · 1 commande")
+    expect(next([script])).toBe("Exécuté 1 commande")
   })
 
   describe("counting a script's steps", () => {
@@ -116,20 +116,24 @@ describe("script labels", () => {
       (activityText(activityLabel(parts, i18n, true)) ?? usedLabel(parts, i18n)).text
 
     test("Compact: a script beside its files counts its steps, with no patch", () => {
-      expect(contextGroupLabel([steps, ...files], i18n, true).text).toBe("Used 6 Read, Shell, Edit, Write, Patch")
-      expect(stepsNext([steps, ...files])).toBe("Edited 3 files · 1 command, 1 read")
+      expect(contextGroupLabel([steps, ...files], i18n, true).text).toBe(
+        "6 Lire, Shell, Modifier, Écrire et Patch utilisés",
+      )
+      expect(stepsNext([steps, ...files])).toBe("Modifié 3 fichiers · 1 commande, 1 lecture")
     })
 
     test("Quiet: a hidden script's files still read as a patch", () => {
-      expect(contextGroupLabel(files, i18n, true).text).toBe("Used 1 Patch")
-      expect(stepsNext(files)).toBe("Edited 3 files")
+      expect(contextGroupLabel(files, i18n, true).text).toBe("1 Patch utilisé")
+      expect(stepsNext(files)).toBe("Modifié 3 fichiers")
     })
 
     test("a script with no steps to count counts as itself", () => {
-      expect(contextGroupLabel([stepped([], "running")], i18n, true).text).toBe("Used 1 Execute")
-      expect(contextGroupLabel([stepped([step("Bun", { method: "spawn" })])], i18n, true).text).toBe("Used 1 Execute")
-      expect(contextGroupLabel([stepped([]), ...files], i18n, true).text).toBe("Used 1 Execute")
-      expect(stepsNext([stepped([]), ...files])).toBe("Edited 3 files · 1 command")
+      expect(contextGroupLabel([stepped([], "running")], i18n, true).text).toBe("1 Exécuter utilisé")
+      expect(contextGroupLabel([stepped([step("Bun", { method: "spawn" })])], i18n, true).text).toBe(
+        "1 Exécuter utilisé",
+      )
+      expect(contextGroupLabel([stepped([]), ...files], i18n, true).text).toBe("1 Exécuter utilisé")
+      expect(stepsNext([stepped([]), ...files])).toBe("Modifié 3 fichiers · 1 commande")
     })
 
     test("a script with no steps to count counts as itself only when nothing else in its group counts", () => {
@@ -146,12 +150,12 @@ describe("script labels", () => {
         backgrounded,
       ]
 
-      expect(contextGroupLabel(group, i18n, true).text).toBe("Used 3 Shell, Edit")
-      expect(contextGroupLabel([backgrounded], i18n, true).text).toBe("Used 1 Execute")
-      expect(stepsNext(group)).toBe("Ran 2 commands")
-      expect(stepsNext([backgrounded])).toBe("Ran 1 command")
-      expect(contextGroupLabel(group, i18n).text).toBe("Used 2 Execute")
-      expect(next(group)).toBe("Ran 2 commands")
+      expect(contextGroupLabel(group, i18n, true).text).toBe("3 Shell et Modifier utilisés")
+      expect(contextGroupLabel([backgrounded], i18n, true).text).toBe("1 Exécuter utilisé")
+      expect(stepsNext(group)).toBe("Exécuté 2 commandes")
+      expect(stepsNext([backgrounded])).toBe("Exécuté 1 commande")
+      expect(contextGroupLabel(group, i18n).text).toBe("2 Exécuter utilisés")
+      expect(next(group)).toBe("Exécuté 2 commandes")
     })
 
     test("live Bun steps count as recorded, and old Bun writes as edits", () => {
@@ -178,11 +182,11 @@ describe("script labels", () => {
           : [],
       )
 
-      expect(contextGroupLabel([live, ...liveFiles], i18n, true).text).toBe("Used 3 Read, Write, Glob")
-      expect(stepsNext([live, ...liveFiles])).toBe("Edited b.ts · 1 read, 1 search")
+      expect(contextGroupLabel([live, ...liveFiles], i18n, true).text).toBe("3 Lire, Écrire et Glob utilisés")
+      expect(stepsNext([live, ...liveFiles])).toBe("Modifié b.ts · 1 lecture, 1 recherche")
       expect(
         contextGroupLabel([stepped([step("Bun", { method: "write", path: "/repo/b.ts" })])], i18n, true).text,
-      ).toBe("Used 1 Edit")
+      ).toBe("1 Modifier utilisé")
     })
 
     test("an edit step before its files land does not name the group as edits", () => {
@@ -199,7 +203,7 @@ describe("script labels", () => {
         },
       )
 
-      expect(stepsNext([running])).not.toContain("Edited")
+      expect(stepsNext([running])).not.toContain("Modifié")
     })
   })
 
@@ -220,7 +224,7 @@ describe("script labels", () => {
       },
     )
 
-    expect(activityText(activityLabel([unknown], i18n, true))?.text).toBe("Used tool")
-    expect(activityText(activityLabel([unknown], i18n))?.text).toBe("Ran 1 command")
+    expect(activityText(activityLabel([unknown], i18n, true))?.text).toBe("Utilisé outil")
+    expect(activityText(activityLabel([unknown], i18n))?.text).toBe("Exécuté 1 commande")
   })
 })

@@ -19,7 +19,7 @@ import {
 import { SocialLinks } from "@/components/site/navbar/social-links";
 import { StorageMeter } from "@/components/site/navbar/storage-meter";
 import type { NavbarAccount } from "@/components/site/navbar/use-navbar-account";
-import Link from "@/components/site/router";
+import { HostLink, Link } from "@/components/site/router";
 import { Sheet } from "@/components/site/sheet";
 import { PageSearch } from "@/components/site/ui/search-bar";
 
@@ -40,6 +40,7 @@ export function MobileNavigation({
   const [activeNestedSubmenu, setActiveNestedSubmenu] = useState<string | null>(
     null
   );
+  const AccountLink = account.isAuthenticated ? Link : HostLink;
 
   const toggleSubmenu = (name: string) => {
     setActiveSubmenu((current) => (current === name ? null : name));
@@ -169,13 +170,15 @@ export function MobileNavigation({
           Télécharger
         </Link>
 
-        <Link
+        <AccountLink
           className={`mt-2 px-4 py-3 rounded-2xl text-sm font-semibold transition-colors flex items-center gap-3 ${
             pathname.startsWith("/account")
               ? "bg-purple-50 text-purple-600"
               : "text-slate-700 hover:bg-black/5"
           }`}
-          href={account.accountHref}
+          href={
+            account.isAuthenticated ? account.accountHref : account.authHref
+          }
           onClick={() => onOpenChange(false)}
         >
           {account.user?.avatarUrl ? (
@@ -205,7 +208,7 @@ export function MobileNavigation({
               </span>
             )}
           </span>
-        </Link>
+        </AccountLink>
 
         {account.isAuthenticated && (
           <div className="flex flex-col gap-1.5 mt-1">

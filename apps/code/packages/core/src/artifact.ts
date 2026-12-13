@@ -6,7 +6,11 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import { and, desc, eq } from "drizzle-orm"
 import { lookup } from "mime-types"
-import type { ArtifactProviderDefinition, ArtifactPublishInput, ArtifactTarget } from "@mdevs/mai-plugin/effect/artifact"
+import type {
+  ArtifactProviderDefinition,
+  ArtifactPublishInput,
+  ArtifactTarget,
+} from "@mdevs/mai-plugin/effect/artifact"
 import {
   Binding,
   Capability,

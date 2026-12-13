@@ -84,10 +84,9 @@ export function formatDollars(value: number) {
 /** When limits reset: the day, with the time unless it is midnight here, or just the time when that is today. */
 export function formatReset(at: number) {
   const date = new Date(at)
-  // ICU puts a narrow no-break space before AM/PM, which terminals may draw at the wrong width.
-  const time = date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(/\u202f/g, " ")
-  if (date.toDateString() === new Date().toDateString()) return `${time} today`
-  const day = date.toLocaleDateString("en-US", { month: "short", day: "numeric" })
+  const time = date.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }).replace(/\u202f/g, " ")
+  if (date.toDateString() === new Date().toDateString()) return `${time} aujourd’hui`
+  const day = date.toLocaleDateString("fr-FR", { month: "short", day: "numeric" })
   return date.getHours() === 0 && date.getMinutes() === 0 ? day : `${day}, ${time}`
 }
 
@@ -113,7 +112,9 @@ export function goLimitName(error: { readonly response?: { readonly body: string
 /** The MaiCode Console Go page for the workspace a Go usage limit names, where it can turn on Extra Usage. */
 export function goLimitLink(error: { readonly response?: { readonly body: string } } | undefined) {
   const workspace = /"workspace"\s*:\s*"((?:org|wrk)_[\w-]+)"/.exec(error?.response?.body ?? "")?.[1]
-  return workspace ? `https://mai-officiel.vercel.app/console/${workspace}/go` : "https://mai-officiel.vercel.app/console"
+  return workspace
+    ? `https://mai-officiel.vercel.app/console/${workspace}/go`
+    : "https://mai-officiel.vercel.app/console"
 }
 
 /**
@@ -123,28 +124,29 @@ export function goLimitLink(error: { readonly response?: { readonly body: string
 export function limitScope(budget: UsageLimitsBudget, workspace: string | undefined) {
   const who =
     budget.scope === "each"
-      ? "Only you"
+      ? "Vous uniquement"
       : budget.shared
-        ? `Everyone in ${workspace ?? "the workspace"}`
-        : "You and others"
+        ? `Tous les membres de ${workspace ?? "l’espace"}`
+        : "Vous et d’autres"
   if (budget.per === "model") return who
   return `${who} · ${limitModels(budget)}`
 }
 
 function limitModels(budget: UsageLimitsBudget) {
-  if (budget.coverage === "all") return "All models"
+  if (budget.coverage === "all") return "Tous les modèles"
   const vendors = budget.vendors.length > 0 ? list(budget.vendors) : undefined
-  const price = budget.inputPriceAtLeast === undefined ? undefined : `${formatDollars(budget.inputPriceAtLeast)} per 1M`
-  if (vendors && price) return `${vendors} models over ${price}`
-  if (vendors) return `All ${vendors} models`
-  if (price) return `Models over ${price}`
+  const price =
+    budget.inputPriceAtLeast === undefined ? undefined : `${formatDollars(budget.inputPriceAtLeast)} par 1 M`
+  if (vendors && price) return `Modèles ${vendors} au-dessus de ${price}`
+  if (vendors) return `Tous les modèles ${vendors}`
+  if (price) return `Modèles au-dessus de ${price}`
   const names = budget.models.map((model) => model.name)
-  if (names.length > 3) return `${names.slice(0, 3).join(", ")} +${names.length - 3} more`
+  if (names.length > 3) return `${names.slice(0, 3).join(", ")} +${names.length - 3} autres`
   return names.join(", ")
 }
 
 function list(items: readonly string[]) {
-  return new Intl.ListFormat("en-US", { style: "long", type: "conjunction" }).format(items)
+  return new Intl.ListFormat("fr-FR", { style: "long", type: "conjunction" }).format(items)
 }
 
 function limit(budget: UsageLimitsBudget, spent: number): ModelLimit {

@@ -416,8 +416,8 @@ function init() {
     commands: [
       {
         bind: "escape",
-        title: "Close dialog",
-        group: "Dialog",
+        title: "Fermer le dialogue",
+        group: "Dialogue",
         run: () => {
           if (renderer.getSelection()) {
             renderer.clearSelection()
@@ -431,8 +431,8 @@ function init() {
       },
       {
         bind: "ctrl+c",
-        title: "Close dialog",
-        group: "Dialog",
+        title: "Fermer le dialogue",
+        group: "Dialogue",
         run: () => {
           if (renderer.getSelection()) {
             renderer.clearSelection()

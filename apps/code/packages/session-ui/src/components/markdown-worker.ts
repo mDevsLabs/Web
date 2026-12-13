@@ -6,7 +6,12 @@ import {
   type MarkdownWorkerEvent,
   type WorkerRejectReason,
 } from "./markdown-worker-machine"
-import type { MarkdownHTML, MarkdownWorkerRequest, MarkdownWorkerResponse, MarkdownWorkerState } from "./markdown-worker-protocol"
+import type {
+  MarkdownHTML,
+  MarkdownWorkerRequest,
+  MarkdownWorkerResponse,
+  MarkdownWorkerState,
+} from "./markdown-worker-protocol"
 
 export class MarkdownWorkerDisposedError extends Error {}
 

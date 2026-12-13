@@ -16,8 +16,7 @@ export type OpenAppCheck =
 
 /** The window's one "Open in" launch, which every control shares. */
 export type OpenInAppLaunch =
-  | { readonly status: "idle" }
-  | { readonly status: "launching"; readonly attempt: number; readonly app: OpenApp }
+  { readonly status: "idle" } | { readonly status: "launching"; readonly attempt: number; readonly app: OpenApp }
 
 export type OpenInAppState =
   | {

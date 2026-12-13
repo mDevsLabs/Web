@@ -109,11 +109,7 @@ export class ProviderRequestError extends Schema.TaggedError<ProviderRequestErro
 }) {}
 
 export type Error =
-  | ModelNotFoundError
-  | UnsupportedModelError
-  | InvalidRequestError
-  | ProviderRequestError
-  | UnavailableError
+  ModelNotFoundError | UnsupportedModelError | InvalidRequestError | ProviderRequestError | UnavailableError
 
 export interface Interface {
   readonly text: (input: TextInput) => Effect.Effect<string, Error>

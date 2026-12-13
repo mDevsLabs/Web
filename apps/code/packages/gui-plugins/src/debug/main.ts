@@ -132,9 +132,11 @@ const setup: Plugin.MainSetup = (ctx) => {
       }),
     )
 
-    const gpu = await within(app.getGPUInfo("basic"), 15_000, "The GPU process did not answer within 15 seconds.").catch(
-      (error: Error) => ({ error: error.message }),
-    )
+    const gpu = await within(
+      app.getGPUInfo("basic"),
+      15_000,
+      "The GPU process did not answer within 15 seconds.",
+    ).catch((error: Error) => ({ error: error.message }))
 
     // One readable answer to "where is the memory", per process, in MiB.
     await write(directory, "memory.json", {
@@ -197,7 +199,9 @@ const setup: Plugin.MainSetup = (ctx) => {
     if (effect.type === "replies.settle") {
       const outcome = effect.outcome
 
-      return effect.replies.forEach((reply) => (outcome.ok ? reply.resolve(outcome.result) : reply.reject(outcome.error)))
+      return effect.replies.forEach((reply) =>
+        outcome.ok ? reply.resolve(outcome.result) : reply.reject(outcome.error),
+      )
     }
 
     if (effect.type === "signal.failed") {

@@ -33,7 +33,7 @@ function varint(value: number) {
   let rest = value
 
   while (rest >= 0x80) {
-    bytes.push(rest % 0x80 | 0x80)
+    bytes.push((rest % 0x80) | 0x80)
     rest = Math.floor(rest / 0x80)
   }
 
@@ -74,12 +74,19 @@ test.each([2, 3])("CRX3 proof type %i authenticates the requested listing and th
   const old = Buffer.from(good)
   old.writeUInt32LE(2, 4)
 
-  for (const invalid of [flipped, old, good.subarray(0, 18), Buffer.concat([good, Buffer.from([0])]),
-    pack(proof(3, publisher), metadata), pack(proof(algorithm, developer, sign("sha256", message, publisher.privateKey)), metadata),
+  for (const invalid of [
+    flipped,
+    old,
+    good.subarray(0, 18),
+    Buffer.concat([good, Buffer.from([0])]),
+    pack(proof(3, publisher), metadata),
+    pack(proof(algorithm, developer, sign("sha256", message, publisher.privateKey)), metadata),
     pack(proof(algorithm, developer), proof(3, publisher, Buffer.from([0])), metadata),
     pack(proof(algorithm, developer), field(10000, field(1, Buffer.alloc(16)))),
-    pack(proof(algorithm, developer), metadata, Buffer.from([0x80])), pack(metadata, metadata),
-  ]) expect(parseCrx(invalid, id)).toBeUndefined()
+    pack(proof(algorithm, developer), metadata, Buffer.from([0x80])),
+    pack(metadata, metadata),
+  ])
+    expect(parseCrx(invalid, id)).toBeUndefined()
 })
 
 test("names a store listing by its id, from a bare id or either store's link", () => {
@@ -108,8 +115,14 @@ test("the installer's key replaces any ID requested by the unpacked manifest", a
   const directory = await mkdtemp(path.join(tmpdir(), "extension-key-"))
 
   try {
-    await writeFile(path.join(directory, "manifest.json"), JSON.stringify({ manifest_version: 3, name: "Test", version: "1", key: "previous" }))
-    const key = generateKeyPairSync("ec", { namedCurve: "prime256v1" }).publicKey.export({ type: "spki", format: "der" })
+    await writeFile(
+      path.join(directory, "manifest.json"),
+      JSON.stringify({ manifest_version: 3, name: "Test", version: "1", key: "previous" }),
+    )
+    const key = generateKeyPairSync("ec", { namedCurve: "prime256v1" }).publicKey.export({
+      type: "spki",
+      format: "der",
+    })
     expect(await pinKey(directory, key)).toBe(true)
     expect((await readManifest(directory))?.key).toBe(key.toString("base64"))
   } finally {
@@ -123,12 +136,20 @@ test("a store redirect never sends an HTTP request or leaves that store's delive
   expect(storeRedirect("edge", http)).toBe(secure)
   expect(storeRedirect("edge", secure)).toBe(secure)
 
-  for (const refused of [http, secure, "http://clients2.googleusercontent.com/a", "https://clients2.google.com.other.test/a",
-    "https://clients2.google.com:8443/a", "https://clients2.google.com@other.test/a"]) {
+  for (const refused of [
+    http,
+    secure,
+    "http://clients2.googleusercontent.com/a",
+    "https://clients2.google.com.other.test/a",
+    "https://clients2.google.com:8443/a",
+    "https://clients2.google.com@other.test/a",
+  ]) {
     expect(storeRedirect("chrome", refused)).toBeUndefined()
   }
 
-  expect(storeRedirect("chrome", "https://clients2.googleusercontent.com/x")).toBe("https://clients2.googleusercontent.com/x")
+  expect(storeRedirect("chrome", "https://clients2.googleusercontent.com/x")).toBe(
+    "https://clients2.googleusercontent.com/x",
+  )
 })
 
 /**
@@ -260,15 +281,18 @@ test("paths inside a package stay inside it, and a locale is never a path", asyn
   try {
     expect(within(extension, "icons/16.png")).toBe(path.join(extension, "icons", "16.png"))
     expect(within(extension, "/icons/16.png")).toBe(path.join(extension, "icons", "16.png"))
-    expect(["../outside.js", "a/../../outside.js", "", ".", "..", "x/.."].map((file) => within(extension, file))).toEqual(
-      [undefined, undefined, undefined, undefined, undefined, undefined],
-    )
+    expect(
+      ["../outside.js", "a/../../outside.js", "", ".", "..", "x/.."].map((file) => within(extension, file)),
+    ).toEqual([undefined, undefined, undefined, undefined, undefined, undefined])
     expect(within(extension, "..name.js")).toBe(path.join(extension, "..name.js"))
 
     await mkdir(path.join(root, "evil"), { recursive: true })
     await writeFile(path.join(root, "evil", "messages.json"), JSON.stringify({ name: { message: "Outside" } }))
     await mkdir(path.join(extension, "_locales", "en"), { recursive: true })
-    await writeFile(path.join(extension, "_locales", "en", "messages.json"), JSON.stringify({ Name: { message: "Inside" } }))
+    await writeFile(
+      path.join(extension, "_locales", "en", "messages.json"),
+      JSON.stringify({ Name: { message: "Inside" } }),
+    )
 
     const manifest = (locale: string): Manifest => ({
       manifest_version: 3,
@@ -321,15 +345,39 @@ test("finds page scripts that read synced settings, and reads nothing outside th
 })
 
 test.each([
-  ["top-level icons, by size", { icons: { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" } }, "icons/48.png"],
+  [
+    "top-level icons, by size",
+    { icons: { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" } },
+    "icons/48.png",
+  ],
   ["only small icons: the largest", { icons: { "16": "a16.png", "32": "a32.png" } }, "a32.png"],
-  ["a leading slash is kept for the reader, which resolves it inside the package", { icons: { "128": "/img/icon.svg" } }, "/img/icon.svg"],
+  [
+    "a leading slash is kept for the reader, which resolves it inside the package",
+    { icons: { "128": "/img/icon.svg" } },
+    "/img/icon.svg",
+  ],
   ["action.default_icon as one file", { action: { default_icon: "images/toolbar.png" } }, "images/toolbar.png"],
-  ["action.default_icon by size", { action: { default_icon: { "16": "a16.png", "32": "a32.png", "64": "a64.png" } } }, "a64.png"],
-  ["browser_action.default_icon by size (manifest v2)", { browser_action: { default_icon: { "19": "b19.png", "38": "b38.png" } } }, "b38.png"],
+  [
+    "action.default_icon by size",
+    { action: { default_icon: { "16": "a16.png", "32": "a32.png", "64": "a64.png" } } },
+    "a64.png",
+  ],
+  [
+    "browser_action.default_icon by size (manifest v2)",
+    { browser_action: { default_icon: { "19": "b19.png", "38": "b38.png" } } },
+    "b38.png",
+  ],
   ["page_action.default_icon", { page_action: { default_icon: "page.png" } }, "page.png"],
-  ["icons win over the toolbar button's", { icons: { "48": "icon.png" }, action: { default_icon: "toolbar.png" } }, "icon.png"],
-  ["icons with no numeric size fall through to the button's", { icons: { large: "big.png" }, action: { default_icon: "toolbar.png" } }, "toolbar.png"],
+  [
+    "icons win over the toolbar button's",
+    { icons: { "48": "icon.png" }, action: { default_icon: "toolbar.png" } },
+    "icon.png",
+  ],
+  [
+    "icons with no numeric size fall through to the button's",
+    { icons: { large: "big.png" }, action: { default_icon: "toolbar.png" } },
+    "toolbar.png",
+  ],
   ["a value that is neither a file nor files by size", { action: { default_icon: 7 } }, undefined],
   ["no icon declared", { action: { default_popup: "popup.html" } }, undefined],
 ] as const)("an extension's row icon: %s", (_label, manifest, expected) => {

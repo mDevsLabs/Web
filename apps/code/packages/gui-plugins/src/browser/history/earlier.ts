@@ -16,7 +16,8 @@ const WINDOW_LISTS: readonly MainStoreFrom[] = [
  * windows', who still show it on the new tab page.
  */
 export function earlierVisits(storage: BuiltinMainStorage) {
-  const visits = storage.store("history.earlier", { schema: History, initial: { visits: [] }, from: WINDOW_LISTS }).value.visits
+  const visits = storage.store("history.earlier", { schema: History, initial: { visits: [] }, from: WINDOW_LISTS })
+    .value.visits
   storage.remove("history.earlier")
 
   return visits

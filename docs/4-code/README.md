@@ -1,13 +1,13 @@
-# mAI Code (`apps/code`) & mAI CLI (`apps/cli`)
+# mAI Code (`apps/code`) & mAI CLI (`@mdevs/cli`)
 
-Documentation de référence du couple **`mAI Code`** (application Desktop et cœur d'agent de code, ex-OpenCode Desktop) et **`mAI CLI`** (`mai`, CLI terminal, en remplacement de l'ancien paquet gelé `@mdevs/mai-cli`), version **`0.9.7`**.
+Documentation de référence du couple **`mAI Code`** (application Desktop et cœur d'agent de code) et **`mAI CLI`** (`mai`, CLI terminal distribué sous `@mdevs/cli`). La version est lue dynamiquement depuis [`apps/code/package.json`](../../apps/code/package.json) et synchronisée sur les 38 `package.json` du monorepo via [`scripts/admin-versions.ts`](../../scripts/admin-versions.ts).
 
 > Règles pour les agents et description des dossiers :
 > [`apps/code/AGENTS.md`](../../apps/code/AGENTS.md),
 > [`apps/code/docs/README.md`](../../apps/code/docs/README.md) et
 > [`apps/code/docs/ARBORESCENCE.md`](../../apps/code/docs/ARBORESCENCE.md).
 >
-> Note d'architecture : **`mAI Code`** (`apps/code/`) et **`mAI CLI`** (`apps/cli/`) remplacent intégralement l'ancienne application Electron `mAI Coder` (`apps/coder/` et `docs/4-coder/` retirés) ainsi que l'ancien paquet gelé `@mdevs/mai-cli`.
+> Note d'architecture : **`mAI Code`** (`apps/code/`) et **`@mdevs/cli`** (`apps/code/packages/cli/`) remplacent intégralement l'ancienne application Electron `mAI Coder` (`apps/coder/` et `docs/4-coder/` retirés) ainsi que l'ancien wrapper `apps/cli/`.
 
 ---
 
@@ -20,7 +20,7 @@ Documentation de référence du couple **`mAI Code`** (application Desktop et c�
 | Commit SHA | `d98c6c183c72d0f9aa66108721b2a27c04936df2` |
 | Licence upstream | **MIT License** |
 | Métadonnées versionnées | [`apps/code/UPSTREAM.json`](../../apps/code/UPSTREAM.json) |
-| Licences & notices | [`apps/code/LICENSE`](../../apps/code/LICENSE), [`apps/code/NOTICE.md`](../../apps/code/NOTICE.md), [`apps/cli/LICENSE`](../../apps/cli/LICENSE), [`apps/cli/NOTICE.md`](../../apps/cli/NOTICE.md) |
+| Licences & notices | [`apps/code/LICENSE`](../../apps/code/LICENSE), [`apps/code/NOTICE.md`](../../apps/code/NOTICE.md), [`apps/code/packages/cli/LICENSE`](../../apps/code/packages/cli/LICENSE), [`apps/code/packages/cli/NOTICE.md`](../../apps/code/packages/cli/NOTICE.md) |
 
 Toutes les mentions de copyright et de licence MIT upstream sont conservées sans appropriation, y compris dans la boîte de dialogue **About / Notices** de l'interface.
 
@@ -30,27 +30,26 @@ Toutes les mentions de copyright et de licence MIT upstream sont conservées san
 
 ```
 apps/
-├── cli/                @mdevs/mai-cli v0.9.7 — lanceur portable `mai` (`bin/mai.cjs`) + binaire natif compilé (`dist/bin/mai`)
-├── code/               Fork interne renommé d'OpenCode v2.5.1 (Bun workspaces)
+├── code/               Environnement mAI Code complet (Bun workspaces, 29 paquets `@mdevs/mai-*`)
 │   └── packages/
 │       ├── auth/       Client OTP mAI unique, lecture session Desktop/CLI, quota (/usage), résolution base API
 │       ├── ai/         Adaptateur fournisseur `mai` unique OpenAI-compatible + nettoyage clés tierces
-│       ├── core/       Moteur sessions, outils, MCP, LSP, politiques `provider.use: deny * / allow mai`
-│       ├── server/     Serveur HTTP/OpenAPI local (`mai serve`) + routes `/mai/*`
-│       ├── cli/        Exécutable CLI/TUI compilé (`mai v0.9.7`), accès UI hors connexion (envoi et modèles verrouillés sans session), `mai run` protégé, commande `upgrade`/`update`
-│       ├── tui/        Interface terminal OpenTUI/SolidJS (en français, logo ASCII `mAI Code`, sans tips Getting Started)
-│       ├── ui/         Composants SolidJS branchés sur `@mdevs/icons/svg/*` et `@mdevs/ui/styles.css`
-│       ├── app/        Application Web/Desktop SolidJS (en français `["fr"]`, login OTP mAI unique, commande `/update`)
-│       └── desktop/    Enveloppe Electron `mAI Code` (`app.mai.officiel.code`, URI `mai-code://`)
-└── desktop/            mAI Desktop v0.9.7 — embarque `build/code-<arch>` + `build/cli-<arch>`, handoff JWT, menus Applications/Tray
+│       ├── core/       Moteur sessions, outils, MCP, LSP, Mode Dev upstream (`dev/dev-mode.ts`), politiques `provider.use: deny * / allow mai`
+│       ├── server/     Serveur HTTP/OpenAPI local (`mai serve`) + routes `/mai/*` et `/api/dev/*`
+│       ├── cli/        `@mdevs/cli` (`bin/mai.cjs`, `postinstall.mjs`), binaire compilé `mai`, `mai dev status|sync|commands`, `mai upgrade` (SHA-256), `mai run` protégé
+│       ├── tui/        Interface terminal OpenTUI/SolidJS en français, logo shimmer prismatique `mAI Code`, `/dev` (`DialogDev`)
+│       ├── ui/         Composants SolidJS (`@mdevs/mai-ui`), animations, primitives Dev (`BrandBadge`, `ConflictDiffCard`, `SavedCommandBar`, `ProgressBar`, `ShimmerSurface`), icônes `@mdevs/icons/svg/*`
+│       ├── app/        Application Web/Desktop SolidJS en français (`fr/`), route `/dev` (diff 3-voies Pierre + prompt IA + commandes) et `/update`
+│       └── desktop/    Enveloppe Electron `mAI Code` (`app.mai.officiel.code`, URI `mai-code://`, auto-updater GitHub `mDevsLabs/Web`)
+└── desktop/            mAI Desktop — embarque `build/code-<arch>` + `build/cli-<arch>`, icônes `@mdevs/icons`, handoff JWT, menus Applications/Tray
 tools/mai-rename/       Mapping versionné (`mapping.json`), `denylist.json`, codemod idempotent (`codemod.mjs`)
 scripts/
-└── update-mai-from-opencode.mjs   Script déterministe de mise à jour upstream (purge + codemod + fusion 3-voies)
+└── update-opencode.mjs            Script déterministe de mise à jour upstream (purge + codemod + fusion 3-voies + conflits)
 ```
 
 ### Choix UI constaté (`@mdevs/icons` & `@mdevs/ui` sous SolidJS)
 
-L'interface d'OpenCode v2.5.1 repose sur **SolidJS** (et non React). Conformément aux règles du projet :
+L'interface de **mAI Code** repose sur **SolidJS** (et non React). Conformément aux règles du projet :
 
 - aucune réécriture aveugle vers React n'a été imposée ;
 - **`@mdevs/icons`** est consommé via ses exports SVG bruts sans React (`@mdevs/icons/svg/<catégorie>/<slug>?raw`, 125 imports statiques mappés sur les identifiants d'icônes internes) ;
@@ -73,7 +72,7 @@ L'interface d'OpenCode v2.5.1 repose sur **SolidJS** (et non React). Conforméme
 
 - **Accès à l'interface sans connexion, exécution protégée** : les lancements d'interface (`mai`, `mai .`, `mai serve`, `mai attach`, `mai acp`, `mai mini`) ouvrent l'interface même hors session mAI, **sans aucun modèle disponible et sans envoi de message autorisé** (invite `/login` ou dialogue de compte mAI). L'exécution non interactive `mai run` sans session mAI valide continue d'exiger la connexion OTP interactif (`Email / Identifiant → Mot de passe → Code OTP`) en terminal TTY ou quitte avec le code `1`.
 - **Sous-commandes disponibles** : `mai login`, `mai register`, `mai logout`, `mai whoami`, `mai usage`, `mai models`, `mai upgrade` / `mai update`.
-- **Aucune clé fournisseur tierce** : ni écran `/connect`, ni `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `OPENROUTER_API_KEY`, ni offres OpenCode Go/Zen (l'invite de connexion passe exclusivement par **`/login`**). Ces variables d'environnement héritées du shell parent sont explicitement supprimées au démarrage dans `apps/cli/bin/mai.cjs`, `apps/code/packages/ai`, et `apps/desktop/src/{code-launcher,cli-window}.ts`.
+- **Aucune clé fournisseur tierce** : ni écran `/connect`, ni `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `OPENROUTER_API_KEY`, ni offres OpenCode Go/Zen (l'invite de connexion passe exclusivement par **`/login`**). Ces variables d'environnement héritées du shell parent sont explicitement supprimées au démarrage dans `apps/code/packages/cli/bin/mai.cjs`, `apps/code/packages/ai`, et `apps/desktop/src/{code-launcher,cli-window}.ts`.
 
 ### 3.2 Base API mAI, synchronisation Web et quotas
 
@@ -88,13 +87,20 @@ L'interface d'OpenCode v2.5.1 repose sur **SolidJS** (et non React). Conforméme
 
 ---
 
-## 4. Commande `/update`
+## 4. Installation cURL et Commande `/update`
 
-La commande de mise à jour est unifiée sur les releases GitHub `mDevsLabs/Web` (`https://api.github.com/repos/mDevsLabs/Web/releases/latest`, surchargeable via `MAI_CODE_RELEASES_URL`) — aucun appel aux serveurs upstream OpenCode :
+L'installation en une ligne est servie dynamiquement par [`app/install.sh/route.ts`](../../app/install.sh/route.ts) depuis [`lib/code/install-script.ts`](../../lib/code/install-script.ts) et vérifie systématiquement le SHA-256 contre `installer-manifest.json` :
 
-- **CLI** : `mai upgrade` ou `mai update`
+```bash
+curl -fsSL https://mai-officiel.vercel.app/install.sh | bash
+curl -fsSL https://mai-officiel.vercel.app/install.sh | bash -s -- --desktop
+```
+
+La commande de mise à jour est unifiée sur les releases GitHub `mDevsLabs/Web` (`https://api.github.com/repos/mDevsLabs/Web/releases/latest`, surchargeable via `MAI_CODE_RELEASES_URL`) — aucun appel aux serveurs upstream :
+
+- **CLI** : `mai upgrade` ou `mai update` (auto-mise à jour atomique SHA-256 pour `curl`, support `npm`/`pnpm`, repli vers mAI Desktop / `install.sh`)
 - **TUI** : dialogue de mise à jour branché sur `Updater.Service`
-- **mAI Code Desktop / Web UI** : commande slash `/update` dans le composeur et lien de téléchargement direct dans **Settings → About**
+- **mAI Code Desktop / Web UI** : commande slash `/update`, `electron-updater` configuré sur `mDevsLabs/Web` et suivi dans **Paramètres → Mises à jour**
 
 ---
 
@@ -102,7 +108,7 @@ La commande de mise à jour est unifiée sur les releases GitHub `mDevsLabs/Web`
 
 ### 5.1 Outils de renommage (`tools/mai-rename/`)
 
-- [`mapping.json`](../../tools/mai-rename/mapping.json) : règles littérales, regex (`mAI Code` pour l'affichage, `MaiCode` pour les préfixes d'identifiants TypeScript) et renommage de chemins ordonnés (`@opencode/` → `@mdevs/mai-`, `opencode-ai` → `@mdevs/mai-cli`, `~/.config/opencode/` → `~/.config/mai/`, `opencode.json(c)` → `mai.json(c)`, `.opencode/` → `.mai/`, `OPENCODE_*` → `MAI_CODE_*`, `ai.opencode.desktop` → `app.mai.officiel.code`), plus `preserveLiterals` pour les dépendances tierces externes (`@opencode/pty`, URLs de licence MIT).
+- [`mapping.json`](../../tools/mai-rename/mapping.json) : règles littérales, regex (`mAI Code` pour l'affichage, `MaiCode` pour les préfixes d'identifiants TypeScript) et renommage de chemins ordonnés (`@opencode/` → `@mdevs/mai-`, `opencode-ai` → `@mdevs/cli`, `~/.config/opencode/` → `~/.config/mai/`, `opencode.json(c)` → `mai.json(c)`, `.opencode/` → `.mai/`, `OPENCODE_*` → `MAI_CODE_*`, `ai.opencode.desktop` → `app.mai.officiel.code`), plus `preserveLiterals` pour les dépendances tierces externes (`@opencode/pty`, URLs de licence MIT).
 - [`denylist.json`](../../tools/mai-rename/denylist.json) : motifs de fichiers et dossiers purgés, réappliqués avant le codemod lors de chaque mise à jour upstream.
 - [`codemod.mjs`](../../tools/mai-rename/codemod.mjs) : script idempotent vérifié en CI par `node tools/mai-rename/codemod.mjs --dir apps/code --check` (`0` diff attendu).
 
@@ -111,26 +117,54 @@ La commande de mise à jour est unifiée sur les releases GitHub `mDevsLabs/Web`
 | Catégorie | Exemples concrets |
 | --- | --- |
 | **Gardé** | Moteur agentique (`packages/core`), serveur local/API (`packages/server`), TUI OpenTUI (`packages/tui`), shell éditeur/diff/terminal/fichiers (`packages/app`), enveloppe Electron (`packages/desktop`), support MCP & LSP, `LICENSE`, `NOTICE.md`. |
-| **Adapté** | Scope `@mdevs/mai-*`, chemins config `~/.config/mai/` & `.mai/`, `mai.json(c)`, `packages/auth` (OTP mAI + `/usage` + `/sync`), `packages/core` (synchro MCP/plugins/skills, modes `Agent`/`Plan`/`Chat`), `packages/ai` (fournisseur unique `mai` + `sanitizeThirdPartyProviderEnv`), policy `provider.use: deny * / allow mai`, icônes `@mdevs/icons/svg/*` & CSS `@mdevs/ui`, affichage `mAI Code`, UI française (`["fr"]`), `/login`, `/update` vers `mDevsLabs/Web`, accès UI hors connexion sans modèle/envoi + `mai run` protégé, version `0.9.7`. |
+| **Adapté** | Scope `@mdevs/mai-*`, chemins config `~/.config/mai/` & `.mai/`, `mai.json(c)`, `packages/auth` (OTP mAI + `/usage` + `/sync`), `packages/core` (synchro MCP/plugins/skills, modes `Agent`/`Plan`/`Chat`), `packages/ai` (fournisseur unique `mai` + `sanitizeThirdPartyProviderEnv`), policy `provider.use: deny * / allow mai`, icônes `@mdevs/icons/svg/*` & CSS `@mdevs/ui`, affichage `mAI Code`, UI française (`["fr"]`), `/login`, `/update` vers `mDevsLabs/Web`, accès UI hors connexion sans modèle/envoi + `mai run` protégé, version `0.9.8`. |
 | **Supprimé** | `services/**`, `salesforce/**`, `nix/**`, `sdks/**`, `.github/**` upstream, `packages/ai/src/providers/{openai,anthropic,google,openrouter,...}`, `packages/core/src/models-dev/**`, `packages/core/src/plugin/provider/*` tiers, catalogues et prix tiers (`catalog.ts`, `models-snapshot.ts`), écrans `/connect` OAuth tiers, OpenCode Go/Zen, menus Desktop **Pairing** & **Expérimental**, télémétrie/share upstream, 79 SVG fournisseurs tiers & polices `OpenMono`, langues UI autres que le français, tips « Getting Started ». |
 
 ---
 
-## 6. Mise à jour depuis upstream (`scripts/update-mai-from-opencode.mjs`)
+## 6. Mise à jour depuis upstream (`scripts/update-opencode.mjs`)
 
-Le script réalise de façon déterministe :
-1. Contrôle de `UPSTREAM.json` et refus strict de `--target latest` et de toute exécution en écriture sur `main` ou `canary`.
-2. Récupération shallow du tag/commit de départ et du tag/commit cible dans un répertoire temporaire isolé (`source`, `base` et `target`).
-3. Réapplication de `denylist.json` puis `codemod.mjs` (avec vérification d'idempotence) sur les arbres `base` et `target`.
-4. Fusion à trois voies (`git merge-file -p --diff3`) avec détection de conflits texte/binaires.
-5. Sans conflit (et hors `--dry-run`) : création/bascule vers la branche dédiée `chore/mai-upstream-<version>`, mise à jour de `UPSTREAM.json`, régénération des lockfiles si `package.json` touché, et exécution de `bun run typecheck`. En cas de conflit : arrêt propre (code de sortie `2`), aucun fichier du dépôt modifié, et génération du rapport JSON + lisible en français.
+Le script lit l'URL du remote `upstream` (`git remote get-url`, surchargeable avec `--remote`), puis extrait chaque arbre dans un dépôt nu temporaire via `git fetch` + `git worktree`. Il n'exécute **jamais** `git pull` sur le monorepo : l'amont est à la racine alors que le code vit dans `apps/code`. La denylist et le codemod sont appliqués aux arbres `base` et `target` avant la fusion ; le codemod doit rester idempotent.
+
+### Choix de la version
+
+- Sans `--target` et dans un terminal : un menu liste les dernières versions stables (`vX.Y.Z`), `m` sélectionne `main`, `s` permet de saisir un tag ou un commit, `q` quitte.
+- `--target latest` ou `--target stable` prend la dernière version stable sans menu. Sans terminal, c'est aussi le défaut ; `--no-interactive` le force.
+- Si `UPSTREAM.json` pointe déjà sur le même tag **et** le même commit, le script affiche « déjà à jour » et n'écrit rien.
+- Après le choix de la version, un second menu propose : simulation, écriture sur une branche dédiée, quitter. L'écriture n'est proposée que si l'arbre est propre (ou `--allow-dirty` sur une branche non protégée).
+
+La fusion est une fusion à trois voies (`git merge-file --diff3`). Les conflits sont : ajout des deux côtés, modification des deux côtés, binaire modifié, `modifié chez moi / supprimé chez eux` et `supprimé chez moi / modifié chez eux`. Le choix `both` n'est proposé que si les deux versions ont du contenu texte.
+
+### Conflits
+
+- Sans option et dans un terminal interactif : le script affiche le chemin, le type de conflit et un diff (`git diff --no-index`), puis propose `[o] moi`, `[e] eux`, `[b] les deux`, `[d] revoir`, `[s] sauter`, `[q] quitter`.
+- `--choose ours|theirs|both` applique un choix global. `both` échoue sur un conflit sans deux contenus texte.
+- `--choices <fichier.json>` applique un choix par fichier : `{ "chemin": "ours|theirs|both" }`. Un chemin inconnu ou une valeur invalide est une erreur.
+- Sans terminal interactif et sans choix, le script s'arrête avec le code `2` et n'écrit rien. `--json` écrit le rapport sur stdout et les prompts sur stderr.
+
+### Écriture et sûreté
+
+- `--dry-run` ne touche pas au dépôt et montre les choix qui seraient appliqués.
+- `--allow-dirty` utilise l'arbre de travail comme version « moi » ; le script ne fait jamais `git stash`, `reset` ou `checkout` pour effacer vos modifications. Avant écriture, il produit un patch de sauvegarde dans `/tmp`.
+- Sur `main`/`canary`, l'écriture est refusée si l'arbre est sale ou avec `--no-branch` ; sinon le script crée `chore/mai-upstream-<version>` et n'écrit pas directement sur la branche protégée. `--branch` impose un autre nom, `--no-branch` désactive la création.
+- `--no-commit` est accepté et toujours vrai : aucun commit n'est créé. `--stage` ajoute les fichiers écrits à l'index, sans commit.
+- `--checks` et `--install` sont opt-in. Si `package.json` change, le script affiche `bun install` au lieu de l'exécuter.
 
 ```bash
-# Simulation en lecture seule (aucune écriture) + rapport JSON :
-node scripts/update-mai-from-opencode.mjs --target v2.5.2 --dry-run --json --report-file /tmp/sync-report.json
+# Menu de version, puis menu de mode (terminal interactif) :
+bun scripts/update-opencode.mjs
 
-# Application sur une branche dédiée chore/mai-upstream-<tag> :
-node scripts/update-mai-from-opencode.mjs --target v2.5.2
+# Dernière version stable, sans menu, en simulation + rapport JSON :
+node scripts/update-opencode.mjs --target latest --dry-run --json --report-file /tmp/sync-report.json
+
+# Simulation en lecture seule d'un tag précis :
+node scripts/update-opencode.mjs --target v2.5.2 --dry-run --json --report-file /tmp/sync-report.json
+
+# Application, avec un choix global pour les conflits :
+node scripts/update-opencode.mjs --target v2.5.2 --choose theirs
+
+# Choix fichier par fichier :
+node scripts/update-opencode.mjs --target v2.5.2 --choices /tmp/conflits.json
 ```
 
 En CI, le job manuel `upstream-sync-check` (`.github/workflows/build.yml` via `workflow_dispatch` avec l'entrée `upstream_target`) exécute le script en `--dry-run --json` et publie `upstream-sync-report.json` en artefact, sans jamais merger ni pousser automatiquement.
@@ -143,7 +177,7 @@ En CI, le job manuel `upstream-sync-check` (`.github/workflows/build.yml` via `w
 
 ```bash
 # Construire la CLI native et vérifier --version / --help / gate auth :
-pnpm run build:cli && pnpm --dir apps/cli run test
+pnpm run build:cli && (cd apps/code/packages/cli && bun run test)
 
 # Préparer mAI Code + mAI CLI embarqués dans mAI Desktop :
 pnpm --dir apps/desktop run prepare:code
@@ -156,7 +190,7 @@ pnpm --dir apps/desktop run typecheck && pnpm --dir apps/desktop run build
 Dans **mAI Desktop (`apps/desktop`)** :
 - Le menu **Applications**, le menu système (**Tray**) et le sélecteur d'applications Web proposent **mAI Code** et **mAI CLI**.
 - `code-launcher.ts` injecte le jeton de session mAI via `MAI_SESSION_TOKEN` et un fichier temporaire `0600` (`--mai-session-token-file`, supprimé sous 120 s) et supprime toute clé fournisseur tierce.
-- Le terminal intégré (`cli-window.ts`) lance le binaire embarqué `build/cli-<arch>/bin/mai` (`Resources/cli/bin/mai` packagé) avec le jeton de session actif (plus jamais `npm install -g @mdevs/mai-cli`).
+- Le terminal intégré (`cli-window.ts`) lance le binaire embarqué `build/cli-<arch>/bin/mai` (`Resources/cli/bin/mai` packagé) avec le jeton de session actif (plus jamais `npm install -g @mdevs/cli`).
 
 ---
 

@@ -48,7 +48,7 @@ export function stepEffort(input: {
   const options = [undefined, ...input.scale.filter((name) => input.variants.includes(name))]
   const index = options.indexOf(input.current)
 
-  return options[Math.max(0, Math.min(options.length - 1, (index < 0 ? 0 : index) + input.delta))]
+  return options[Math.max(0, Math.min(options.length - 1, Math.max(index, 0) + input.delta))]
 }
 
 /** A speed a model can run at, with its price as a multiple of the standard speed's when known. */
@@ -79,34 +79,54 @@ export function offerOf(model: {
   return undefined
 }
 
-// Words that ask for what's on offer rather than name a model.
+const stripAccents = (value: string) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "")
+
+// Mots-clés (français et anglais) filtrant les modèles gratuits ou en promotion.
 const OFFER_WORDS = new Map([
   ["free", "free"],
+  ["gratuit", "free"],
+  ["gratuite", "free"],
+  ["gratuits", "free"],
+  ["gratuites", "free"],
   ["deal", "any"],
   ["deals", "any"],
   ["offer", "any"],
   ["offers", "any"],
+  ["offre", "any"],
+  ["offres", "any"],
   ["discount", "any"],
+  ["remise", "any"],
+  ["remises", "any"],
+  ["reduction", "any"],
+  ["rabais", "any"],
   ["sale", "any"],
   ["promo", "any"],
+  ["promotion", "any"],
+  ["promotions", "any"],
 ])
 
 /** A search split into the offers it asks for, if any ("free" or any), and the rest of its words. */
 export function offerQuery(query: string) {
-  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const words = stripAccents(query).trim().toLowerCase().split(/\s+/).filter(Boolean)
   const word = words.find((item) => OFFER_WORDS.has(item))
 
   return { offers: word ? OFFER_WORDS.get(word) : undefined, text: words.filter((item) => item !== word).join(" ") }
 }
 
-// Words that ask for a speed rather than name a model. "Priority" is the tier people know as fast.
+// Mots-clés (français et anglais) désignant une vitesse d'exécution.
 const SPEED_WORDS = new Map([
   ["fast", ["fast", "priority"]],
+  ["rapide", ["fast", "priority"]],
   ["priority", ["priority", "fast"]],
+  ["prioritaire", ["priority", "fast"]],
+  ["priorite", ["priority", "fast"]],
   ["ultrafast", ["ultrafast"]],
+  ["ultrarapide", ["ultrafast"]],
   ["ultra", ["ultrafast"]],
   ["flex", ["flex"]],
+  ["souple", ["flex"]],
   ["standby", ["standby"]],
+  ["veille", ["standby"]],
 ])
 
 /**
@@ -114,10 +134,10 @@ const SPEED_WORDS = new Map([
  * fast. The speeds are the IDs that answer it, in order of preference.
  */
 export function speedQuery(query: string) {
-  const words = query
+  const words = stripAccents(query)
     .trim()
     .toLowerCase()
-    .replace(/ultra[\s-]+f(a(st?)?)?\b/g, "ultrafast")
+    .replace(/ultra[\s-]+(f(a(st?)?)?|r(a(p(i(de?)?)?)?)?)\b/g, "ultrafast")
     .split(/\s+/)
     .filter(Boolean)
 

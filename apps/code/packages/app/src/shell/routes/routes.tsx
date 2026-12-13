@@ -28,9 +28,7 @@ const AutomationsScreen = lazy(() =>
   import("@/automations/route").then((module) => ({ default: module.AutomationsScreen })),
 )
 
-const DevWorkspaceScreen = lazy(() =>
-  import("@/dev/route").then((module) => ({ default: module.DevWorkspaceScreen })),
-)
+const DevWorkspaceScreen = lazy(() => import("@/dev/route").then((module) => ({ default: module.DevWorkspaceScreen })))
 
 const ConnectServerScreen = lazy(() =>
   import("@/servers/connect/screen").then((module) => ({ default: module.ConnectServerScreen })),
@@ -39,9 +37,7 @@ const ConnectServerScreen = lazy(() =>
 // The dev server and Beta only. Both are fixed at build time, so other builds, prod included, drop the import and never
 // contain the lab, its pages or knobs. Beta loads it as its own chunk, only when /components opens.
 const Lab =
-  import.meta.env.DEV || import.meta.env.VITE_MAI_CODE_CHANNEL === "beta"
-    ? lazy(() => import("@/lab/lab"))
-    : undefined
+  import.meta.env.DEV || import.meta.env.VITE_MAI_CODE_CHANNEL === "beta" ? lazy(() => import("@/lab/lab")) : undefined
 
 const TargetSessionRouteContent = lazy(() =>
   loadSessionRoute().then((module) => ({ default: module.TargetSessionRouteContent })),

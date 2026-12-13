@@ -164,7 +164,7 @@ export function withoutMedia(bytes: Uint8Array): Uint8Array {
 
   const entries = readEntries(view, directory, end, count)
 
-  if (!entries || !entries.some((entry) => entry.name.startsWith("ppt/media/"))) return bytes
+  if (!entries?.some((entry) => entry.name.startsWith("ppt/media/"))) return bytes
 
   // An entry's local header and data run up to the next entry's, or to the central directory.
   const starts = entries.map((entry) => entry.local).toSorted((left, right) => left - right)

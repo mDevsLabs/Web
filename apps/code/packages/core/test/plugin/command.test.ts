@@ -72,11 +72,11 @@ describe("CommandPlugin.Plugin", () => {
 
       expect(yield* command.get("init")).toMatchObject({
         name: "init",
-        description: "guided AGENTS.md setup",
+        description: "Configuration guidée d’AGENTS.md",
       })
       expect(yield* command.get("review")).toMatchObject({
         name: "review",
-        description: "review changes [commit|branch|pr], defaults to uncommitted",
+        description: "Passer en revue les changements [commit|branch|pr] (par défaut : non validés)",
       })
       yield* command.execute({
         name: "init",
@@ -205,10 +205,10 @@ describe("CommandPlugin.Plugin", () => {
       expect(prompts).toEqual(["Explain this file:\nthe guide"])
       expect(requested).toEqual([{ topic: "files" }])
       expect(yield* run("").pipe(Effect.flip)).toMatchObject({
-        message: "/docs:explain needs topic. Usage: /docs:explain <topic> [depth]",
+        message: "/docs:explain requiert topic. Syntaxe : /docs:explain <topic> [depth]",
       })
       expect(yield* run("rejected").pipe(Effect.flip)).toMatchObject({
-        message: "MCP prompt docs:explain failed: Invalid topic",
+        message: "Échec de l’invite MCP docs:explain : Invalid topic",
       })
       expect(requested).toEqual([{ topic: "files" }, { topic: "rejected" }])
     }),

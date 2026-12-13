@@ -3,11 +3,11 @@
 Rendu LaTeX pour la TUI et le markdown : analyse, disposition, dessin en
 caractères.
 
-| | |
-| --- | --- |
-| Dossier | `packages/latex` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
+|             |                         |
+| ----------- | ----------------------- |
+| Dossier     | `packages/latex`        |
+| Typecheck   | `bun run typecheck`     |
+| Tests       | `bun run test`          |
 | Publication | privé (`private: true`) |
 
 ## Structure

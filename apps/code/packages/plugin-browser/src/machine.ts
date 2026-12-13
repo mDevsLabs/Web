@@ -69,8 +69,7 @@ export type ConnectionState =
 export type AttachmentOutcome = "closed" | "replaced" | "unavailable"
 
 export type RequestSettlement =
-  | { readonly ok: true; readonly result: Browser.Result }
-  | { readonly ok: false; readonly error: Tool.Error }
+  { readonly ok: true; readonly result: Browser.Result } | { readonly ok: false; readonly error: Tool.Error }
 
 export type ConnectionEvent =
   /** `attempt` is the state's `nextAttempt`, read when the driver registered the attachment's handle. */
@@ -189,7 +188,7 @@ export function transitionConnection(state: ConnectionState, event: ConnectionEv
   const entry = state.sessions.get(event.sessionID)
 
   if (state.status === "disposed") {
-    if (!entry || entry.status !== "revoking") return { state, effects: [] }
+    if (entry?.status !== "revoking") return { state, effects: [] }
     const step = transitionRevoking(entry, event, state.nextAttempt)
 
     if (!step) return { state, effects: [] }
@@ -573,7 +572,10 @@ export function reconcileBrowserPermissions(
  * from it.
  */
 export function isGrant(rule: Permission.Rule) {
-  return rule.effect === "allow" && ACCESS.some((access) => access.action === rule.action && access.resource === rule.resource)
+  return (
+    rule.effect === "allow" &&
+    ACCESS.some((access) => access.action === rule.action && access.resource === rule.resource)
+  )
 }
 
 /**
@@ -587,7 +589,6 @@ export function selectBrowserRule(rules: readonly Permission.Rule[], operation: 
       Wildcard.match("browser", rule.action, ignoreCase) && Wildcard.match(operation, rule.resource, ignoreCase),
   )
 }
-
 
 export function isConnectionDisposed(state: ConnectionState) {
   return state.status === "disposed"

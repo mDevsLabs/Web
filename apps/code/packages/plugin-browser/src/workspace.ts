@@ -10,10 +10,15 @@ export async function workspaceTarget(file: string, roots: readonly string[]) {
     return child !== ".." && !child.startsWith(`..${sep}`) && !isAbsolute(child)
   })
   if (!candidates.length) return
-  const [target, directories] = await Promise.all([realpath(file), Promise.all(candidates.map((root) => realpath(root)))])
+  const [target, directories] = await Promise.all([
+    realpath(file),
+    Promise.all(candidates.map((root) => realpath(root))),
+  ])
   const href = pathToFileURL(target).href
   return directories.some((root) => {
     const base = pathToFileURL(root).href
     return href === base || href.startsWith(`${base.replace(/\/$/, "")}/`)
-  }) ? target : undefined
+  })
+    ? target
+    : undefined
 }

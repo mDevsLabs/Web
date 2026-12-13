@@ -7,8 +7,8 @@ import type { WorkspaceProvider } from "@mdevs/mai-core/workspace/provider"
 import { Environment } from "@mdevs/mai-schema/environment"
 import { Workspace } from "@mdevs/mai-schema/workspace"
 import { CrossSpawnSpawner } from "@mdevs/mai-util/cross-spawn-spawner"
-import { Duration, Effect, Exit, PlatformError, Redacted, Scope, Sink, Stream } from "effect"
-import { ChildProcessSpawner } from "effect/process"
+import { Context, Duration, Effect, Exit, PlatformError, Redacted, Scope, Sink, Stream } from "effect"
+import { ChildProcess, ChildProcessSpawner } from "effect/process"
 import type {
   DialWebSocketInput,
   Driver,
@@ -234,6 +234,7 @@ export const makeDriver = (impl: MakeDriverInput): Driver => {
     Effect.gen(function* () {
       if (command._tag === "PipedCommand") return yield* unsupported("piped commands are")
       const opts = command.options
+      if (typeof opts.stdin === "number") return yield* unsupported("a numeric stdin descriptor is")
       if (opts.shell) return yield* unsupported("the shell option is")
       if (opts.additionalFds) return yield* unsupported("extra file descriptors are")
       if (opts.cwd === undefined) return yield* unsupported("a command without a working directory is")
@@ -246,7 +247,7 @@ export const makeDriver = (impl: MakeDriverInput): Driver => {
         return yield* unsupported("stdin mode is")
       }
       const stdin: ReadableStream<Uint8Array> | "ignore" = Stream.isStream(rawStdin)
-        ? Stream.toReadableStream(rawStdin)
+        ? Stream.toReadableStreamWith(rawStdin, Context.empty())
         : "ignore"
 
       const controller = new AbortController()
@@ -365,6 +366,16 @@ export const makeDriver = (impl: MakeDriverInput): Driver => {
 
       return ChildProcessSpawner.makeHandle({
         pid: ChildProcessSpawner.ProcessId(proc.pid),
+        exitStatus: Effect.tryPromise({
+          try: () => exitPromise,
+          catch: (cause) => toPlatformError("exitStatus", cause),
+        }).pipe(
+          Effect.map((result) =>
+            result.code === null
+              ? { _tag: "Signaled" as const, signal: (result.signal ?? "SIGTERM") as ChildProcess.Signal }
+              : { _tag: "Exited" as const, code: ChildProcessSpawner.ExitCode(result.code) },
+          ),
+        ),
         exitCode: Effect.tryPromise({
           try: () => exitPromise,
           catch: (cause) => toPlatformError("exitCode", cause),

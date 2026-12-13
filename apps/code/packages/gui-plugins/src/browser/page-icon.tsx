@@ -13,7 +13,9 @@ export function PageIcon(props: { icon: string | undefined; fallback?: IconName;
   return (
     <Show
       when={props.icon !== broken() ? props.icon : undefined}
-      fallback={<Icon name={props.fallback ?? "globe"} class={`pointer-events-none size-4 shrink-0 ${props.class ?? ""}`} />}
+      fallback={
+        <Icon name={props.fallback ?? "globe"} class={`pointer-events-none size-4 shrink-0 ${props.class ?? ""}`} />
+      }
     >
       {(icon) => (
         <img

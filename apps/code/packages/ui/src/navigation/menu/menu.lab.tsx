@@ -164,7 +164,12 @@ export const WithItemRow = {
               <Menu.Item aria-label="Zoom out" closeOnSelect={false} onSelect={() => setZoom((value) => value - 10)}>
                 <Icon name="minus" size="small" />
               </Menu.Item>
-              <Menu.Item aria-label="Reset zoom" closeOnSelect={false} disabled={zoom() === 100} onSelect={() => setZoom(100)}>
+              <Menu.Item
+                aria-label="Reset zoom"
+                closeOnSelect={false}
+                disabled={zoom() === 100}
+                onSelect={() => setZoom(100)}
+              >
                 {zoom()}%
               </Menu.Item>
               <Menu.Item aria-label="Zoom in" closeOnSelect={false} onSelect={() => setZoom((value) => value + 10)}>

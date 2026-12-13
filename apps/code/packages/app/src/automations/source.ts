@@ -20,7 +20,7 @@ export const { use: useAutomationSource, provider: AutomationSourceProvider } = 
         const server = ServerConnection.key(conn)
         const ctx = global.serverCtx(server)
 
-        if (!ctx || ctx.sdk.connection.status() !== "connected") return []
+        if (ctx?.sdk.connection.status() !== "connected") return []
         const selected = layout.home.selection()
         const last = tabs.lastTarget()
         const route = layout.route()

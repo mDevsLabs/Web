@@ -188,7 +188,7 @@ export const SUPPORT_GUIDES = [
   {
     category: "apps",
     description:
-      "Télécharger mAI Desktop, mAI Code, mAI CLI (@mdevs/mai-cli) et les modèles locaux.",
+      "Télécharger mAI Desktop, mAI Code, mAI CLI (@mdevs/cli) et les modèles locaux.",
     href: "/downloads",
     id: "app-downloads",
     keywords: ["cli", "terminal", "installation", "téléchargement"],

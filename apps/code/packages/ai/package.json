@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "name": "@mdevs/mai-ai",
   "type": "module",
   "sideEffects": false,
@@ -11,7 +11,7 @@
     "typecheck": "bun check --no-script && bun check --no-script -p tsconfig.types.json",
     "typecheck:tsc": "tsc --noEmit && tsc --noEmit -p tsconfig.types.json",
     "build": "tsc -p tsconfig.build.json",
-    "pack": "bun run script/pack.ts"
+    "pack": "bun run ../script/src/pack-cli.ts"
   },
   "files": [
     "dist"
@@ -35,23 +35,23 @@
     "./providers/openai-compatible/transcriptions": "./src/providers/openai-compatible/transcriptions.ts"
   },
   "devDependencies": {
-    "@clack/prompts": "1.0.0-alpha.1",
+    "@clack/prompts": "1.9.0",
     "@effect/platform-node": "catalog:",
     "@mdevs/mai-http-recorder": "workspace:*",
     "@tsconfig/bun": "catalog:",
     "@types/bun": "catalog:",
     "@typescript/native": "catalog:",
-    "@valibot/to-json-schema": "1.8.0",
+    "@valibot/to-json-schema": "1.8.1",
     "typescript": "catalog:",
-    "valibot": "1.5.0",
+    "valibot": "1.6.0",
     "zod": "catalog:"
   },
   "dependencies": {
-    "@aws-sdk/credential-providers": "3.1057.0",
+    "@aws-sdk/credential-providers": "3.1188.0",
     "@mdevs/mai-auth": "workspace:*",
     "@mdevs/mai-schema": "workspace:*",
-    "@smithy/eventstream-codec": "4.2.14",
-    "@smithy/util-utf8": "4.2.2",
+    "@smithy/eventstream-codec": "4.5.2",
+    "@smithy/util-utf8": "4.5.2",
     "aws4fetch": "1.0.20",
     "effect": "catalog:",
     "google-auth-library": "10.9.1"
@@ -71,5 +71,74 @@
     "mai",
     "mai-code",
     "ai"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./effect": {
+        "types": "./dist/effect.d.ts",
+        "import": "./dist/effect.js"
+      },
+      "./apis": {
+        "types": "./dist/apis.d.ts",
+        "import": "./dist/apis.js"
+      },
+      "./testing": {
+        "types": "./dist/testing.d.ts",
+        "import": "./dist/testing.js"
+      },
+      "./experimental": {
+        "types": "./dist/experimental.d.ts",
+        "import": "./dist/experimental.js"
+      },
+      "./internal": {
+        "types": "./dist/internal.d.ts",
+        "import": "./dist/internal.js"
+      },
+      "./providers": {
+        "types": "./dist/providers.d.ts",
+        "import": "./dist/providers.js"
+      },
+      "./providers/mai": {
+        "types": "./dist/providers/mai.d.ts",
+        "import": "./dist/providers/mai.js"
+      },
+      "./providers/openai-compatible": {
+        "types": "./dist/providers/openai-compatible.d.ts",
+        "import": "./dist/providers/openai-compatible.js"
+      },
+      "./providers/openai-compatible-responses": {
+        "types": "./dist/providers/openai-compatible-responses.d.ts",
+        "import": "./dist/providers/openai-compatible-responses.js"
+      },
+      "./providers/openai-compatible/decisions": {
+        "types": "./dist/providers/openai-compatible/decisions.d.ts",
+        "import": "./dist/providers/openai-compatible/decisions.js"
+      },
+      "./providers/openai-compatible/embeddings": {
+        "types": "./dist/providers/openai-compatible/embeddings.d.ts",
+        "import": "./dist/providers/openai-compatible/embeddings.js"
+      },
+      "./providers/openai-compatible/images": {
+        "types": "./dist/providers/openai-compatible/images.d.ts",
+        "import": "./dist/providers/openai-compatible/images.js"
+      },
+      "./providers/openai-compatible/responses": {
+        "types": "./dist/providers/openai-compatible/responses.d.ts",
+        "import": "./dist/providers/openai-compatible/responses.js"
+      },
+      "./providers/openai-compatible/speech": {
+        "types": "./dist/providers/openai-compatible/speech.d.ts",
+        "import": "./dist/providers/openai-compatible/speech.js"
+      },
+      "./providers/openai-compatible/transcriptions": {
+        "types": "./dist/providers/openai-compatible/transcriptions.d.ts",
+        "import": "./dist/providers/openai-compatible/transcriptions.js"
+      }
+    }
+  }
 }

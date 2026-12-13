@@ -125,7 +125,8 @@ export default {
   "extensions.added.partial": "{{name}} ajoutée. Certaines fonctionnalités ne fonctionnent pas ici.",
   "extensions.added.unsupported": "{{name}} ajoutée. Elle ne fonctionnera probablement pas ici.",
   "extensions.unsupported": "{{name}} ne fonctionnera probablement pas ici.",
-  "extensions.review": "{{name}} peut effectuer les actions suivantes. Ajoutez-la uniquement si vous lui faites confiance.",
+  "extensions.review":
+    "{{name}} peut effectuer les actions suivantes. Ajoutez-la uniquement si vous lui faites confiance.",
   "extensions.access.title": "Elle peut :",
   "extensions.access.allSites": "Lire et modifier chaque page visitée",
   "extensions.access.someSites": "Lire et modifier les pages sur certains sites",
@@ -189,8 +190,7 @@ export default {
   "signins.failed.storage": "mAI Code ne peut pas enregistrer les connexions sur cet ordinateur.",
   "signins.keychain":
     "macOS demande votre mot de passe (sous le nom « security ») pour importer les connexions de {{browser}}. Choisissez Autoriser, et non Toujours autoriser, afin de ne pas laisser n’importe quelle application les lire sans confirmation.",
-  "signins.failed.keychain":
-    "macOS a bloqué l’accès aux connexions de {{browser}}. Réessayez et choisissez Autoriser.",
+  "signins.failed.keychain": "macOS a bloqué l’accès aux connexions de {{browser}}. Réessayez et choisissez Autoriser.",
   "signins.unsaved": "Les connexions ne seront pas conservées après la fermeture et l’importation est désactivée.",
   "signins.unsaved.mac":
     "Les connexions ne seront pas conservées après la fermeture et l’importation est désactivée. Redémarrez mAI Code et choisissez Autoriser lorsque macOS vous le demande.",
@@ -232,8 +232,7 @@ export default {
   "settings.extensions.note": "Certaines extensions peuvent ne pas encore fonctionner ici",
   "settings.extensions.add.title": "Ajouter une extension",
   "settings.extensions.confirm.title": "Ajouter « {{name}} » ?",
-  "settings.extensions.add.description":
-    "Installer depuis Chrome Web Store, Edge Add-ons ou vos autres navigateurs",
+  "settings.extensions.add.description": "Installer depuis Chrome Web Store, Edge Add-ons ou vos autres navigateurs",
   "settings.extensions.dialog.description": "Les extensions s’exécutent sur chaque page de ce navigateur.",
   "settings.extensions.store.label": "Lien vers l’extension",
   "settings.extensions.store.placeholder": "Coller un lien Chrome Web Store ou Edge Add-ons",
@@ -257,8 +256,7 @@ export default {
   "settings.cookies.count.other": "{{count}} cookies. Les connexions sont partagées entre les sessions",
   "settings.cookies.clear": "Effacer les données de navigation",
   "settings.cleared": "Données de navigation effacées.",
-  "settings.cleared.history":
-    "Connexions et données de site effacées, mais l’historique n’a pas pu être supprimé.",
+  "settings.cleared.history": "Connexions et données de site effacées, mais l’historique n’a pas pu être supprimé.",
   "settings.clear.confirm.title": "Effacer les données de navigation ?",
   "settings.clear.confirm.description":
     "Cela vous déconnecte de tous les sites et supprime l’historique dans mAI Code, sans toucher à vos autres navigateurs.",
@@ -348,10 +346,8 @@ export default {
   "prompt.permission.once": "Autoriser cette fois",
   "prompt.permission.always": "Toujours autoriser",
   "prompt.permission.session": "Autoriser jusqu’à la fermeture d’mAI Code",
-  "prompt.permission.agent":
-    "L’agent travaille dans cet onglet. Votre réponse s’applique uniquement cette fois-ci.",
-  "prompt.permission.system":
-    "Si vous autorisez ceci, macOS demandera ensuite si mAI Code peut l’utiliser.",
+  "prompt.permission.agent": "L’agent travaille dans cet onglet. Votre réponse s’applique uniquement cette fois-ci.",
+  "prompt.permission.system": "Si vous autorisez ceci, macOS demandera ensuite si mAI Code peut l’utiliser.",
   "prompt.system.camera.win32":
     "Windows bloque l’accès à la caméra pour les applications. Activez-le dans Paramètres > Confidentialité et sécurité > Caméra.",
   "prompt.system.microphone.win32":
@@ -375,14 +371,10 @@ export default {
   "settings.sites.permission.location": "Localisation",
   "settings.sites.permission.notifications": "Notifications",
   "settings.sites.permission.clipboard-read": "Presse-papiers",
-  "extensions.failed.collision":
-    "Cette extension entre en conflit avec une autre déjà ajoutée. Rien n’a été remplacé.",
-  "settings.extensions.changed":
-    "Cette extension a changé. Ajoutez-la de nouveau pour la vérifier et l’exécuter.",
-  "settings.extensions.replaces":
-    "Remplace la copie installée de {{name}} et conserve ses données.",
-  "extensions.failed.expired":
-    "Cette vérification n’est plus à jour. Ajoutez l’extension de nouveau pour la vérifier.",
+  "extensions.failed.collision": "Cette extension entre en conflit avec une autre déjà ajoutée. Rien n’a été remplacé.",
+  "settings.extensions.changed": "Cette extension a changé. Ajoutez-la de nouveau pour la vérifier et l’exécuter.",
+  "settings.extensions.replaces": "Remplace la copie installée de {{name}} et conserve ses données.",
+  "extensions.failed.expired": "Cette vérification n’est plus à jour. Ajoutez l’extension de nouveau pour la vérifier.",
   "extensions.notification.title": "Extension : {{name}}",
   "review.source.chrome": "Depuis le Chrome Web Store, exactement telle que publiée par la boutique.",
   "review.source.edge": "Depuis Edge Add-ons, exactement telle que publiée par la boutique.",

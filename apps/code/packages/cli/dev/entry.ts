@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { host } from "@mdevs/mai-cli/vite-host"
+import { host } from "@mdevs/cli/vite-host"
 import { configureErrorOverlay } from "./refresh"
 
 if (import.meta.hot) {

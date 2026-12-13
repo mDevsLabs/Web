@@ -114,7 +114,7 @@ export function resolveThemeVariant(variant: ThemeVariant, isDark: boolean): Res
 
   const lum = (hex: HexColor) => {
     const rgb = hexToRgb(hex)
-    const lift = (v: number) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4))
+    const lift = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
 
     return 0.2126 * lift(rgb.r) + 0.7152 * lift(rgb.g) + 0.0722 * lift(rgb.b)
   }
@@ -143,12 +143,12 @@ export function resolveThemeVariant(variant: ThemeVariant, isDark: boolean): Res
   tokens["background-stronger"] = isDark ? neutral[1] : "#fcfcfc"
 
   tokens["surface-base"] = neutralAlpha[1]
-  tokens["base"] = neutralAlpha[1]
+  tokens.base = neutralAlpha[1]
   tokens["surface-base-hover"] = neutralAlpha[2]
   tokens["surface-base-active"] = neutralAlpha[2]
   tokens["surface-base-interactive-active"] = withAlpha(interactive[2], 0.3) as ColorValue
-  tokens["base2"] = neutralAlpha[1]
-  tokens["base3"] = neutralAlpha[1]
+  tokens.base2 = neutralAlpha[1]
+  tokens.base3 = neutralAlpha[1]
   tokens["surface-inset-base"] = neutralAlpha[1]
   tokens["surface-inset-base-hover"] = neutralAlpha[2]
   tokens["surface-inset-strong"] = isDark

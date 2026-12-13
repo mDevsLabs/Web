@@ -52,6 +52,12 @@ export default Runtime.handler(
     }
 
     if (input.format === "json") {
+      const aiPercent =
+        typeof usage.ai?.percent === "number"
+          ? Math.min(100, Math.max(0, Math.round(usage.ai.percent)))
+          : usage.limit > 0
+            ? Math.min(100, Math.max(0, Math.round((usage.tokensUsed / usage.limit) * 100)))
+            : 0
       process.stdout.write(
         JSON.stringify(
           {
@@ -59,10 +65,30 @@ export default Runtime.handler(
             email: usage.email ?? null,
             username: usage.username ?? null,
             tier: usage.tier,
-            tokensUsed: usage.tokensUsed,
-            limit: usage.limit,
-            weekStart: usage.weekStart ?? null,
-            resetAt: usage.resetAt ?? null,
+            ai: {
+              percent: aiPercent,
+              weekStart: usage.ai?.weekStart ?? usage.weekStart ?? null,
+              resetAt: usage.ai?.resetAt ?? usage.resetAt ?? null,
+            },
+            images: usage.images
+              ? {
+                  percent: Math.min(100, Math.max(0, Math.round(usage.images.percent))),
+                  resetAt: usage.images.resetAt ?? null,
+                }
+              : null,
+            speech: usage.speech
+              ? {
+                  percent: Math.min(100, Math.max(0, Math.round(usage.speech.percent))),
+                  resetAt: usage.speech.resetAt ?? null,
+                }
+              : null,
+            storage: usage.storage
+              ? {
+                  percent: Math.min(100, Math.max(0, Math.round(usage.storage.percent))),
+                  filesCount: usage.storage.filesCount,
+                  overLimit: usage.storage.overLimit,
+                }
+              : null,
           },
           null,
           2,

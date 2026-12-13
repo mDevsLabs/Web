@@ -28,7 +28,9 @@ const handler = Effect.fn("cli.debug.heap-dump")(function* (
       cause.reason === "UnexpectedStatus" &&
       Predicate.hasProperty(cause.cause, "status") &&
       cause.cause.status === 404
-        ? new Error(`The server at ${endpoint.url} does not support heap dumps. Update and restart it first.`)
+        ? new Error(
+            `Le serveur à l’adresse ${endpoint.url} ne prend pas en charge les captures mémoire. Mettez-le à jour puis redémarrez-le.`,
+          )
         : cause,
   })
   // Servers released before `directory` existed ignore it and write into their log directory. The server joins the
@@ -36,7 +38,9 @@ const handler = Effect.fn("cli.debug.heap-dump")(function* (
   // trailing separator and keeps a POSIX path from a remote server intact on Windows.
   const style = /^([A-Za-z]:|\\\\)/.test(snapshot.path) ? path.win32 : path.posix
   if (directory !== undefined && style.join(directory, style.basename(snapshot.path)) !== snapshot.path)
-    process.stderr.write(`The server ignored --directory. Update and restart it to choose where snapshots go.${EOL}`)
+    process.stderr.write(
+      `Le serveur a ignoré --directory. Mettez-le à jour et redémarrez-le pour choisir le dossier des captures.${EOL}`,
+    )
   process.stdout.write(snapshot.path + EOL)
 })
 
@@ -58,6 +62,8 @@ const running = Effect.fnUntraced(function* (server: string | undefined) {
   const endpoint = yield* Service.discover({ file: yield* ServiceConfig.registrationFile() })
   if (endpoint) return endpoint
   return yield* Effect.fail(
-    new Error("No background server is running. Pass --server <url> to capture a server started another way."),
+    new Error(
+      "Aucun serveur d’arrière-plan n’est en cours d’exécution. Passez --server <url> pour cibler un autre serveur.",
+    ),
   )
 })

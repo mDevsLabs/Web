@@ -145,11 +145,11 @@ test("pin toggle keeps the cursor on the toggled session", async () => {
 
   for (const _ of [1, 2, 3]) setup.app.mockInput.pressArrow("down")
   setup.app.mockInput.pressKey("f", { ctrl: true })
-  await setup.app.waitForFrame((frame) => frame.includes("Pinned"))
+  await setup.app.waitForFrame((frame) => frame.includes("Épinglées"))
   expect(setup.local.session.pinned()).toEqual(["ses_B"])
 
   setup.app.mockInput.pressKey("f", { ctrl: true })
-  await setup.app.waitForFrame((frame) => !frame.includes("Pinned"))
+  await setup.app.waitForFrame((frame) => !frame.includes("Épinglées"))
   expect(setup.local.session.pinned()).toEqual([])
   // Pins are saved in the background. Removing the state directory under a save fails its rename, and that rejection
   // lands in whichever test runs next, so wait for the last save to reach the disk.
@@ -178,14 +178,15 @@ test("rename after arming delete prefills the session title", async () => {
   await setup.app.waitForFrame((frame) => frame.includes("Disposable session"))
 
   setup.app.mockInput.pressKey("d", { ctrl: true })
-  await setup.app.waitForFrame((frame) => frame.includes("again to confirm"))
+  await setup.app.waitForFrame((frame) => frame.includes("pour confirmer"))
   setup.app.mockInput.pressKey("r", { ctrl: true })
   const frame = await setup.app.waitForFrame(
     (frame) =>
-      frame.includes("Rename session") && setup.app.renderer.currentFocusedRenderable instanceof TextareaRenderable,
+      frame.includes("Renommer la session") &&
+      setup.app.renderer.currentFocusedRenderable instanceof TextareaRenderable,
   )
   expect(frame).toContain("Disposable session")
-  expect(frame).not.toContain("again to confirm")
+  expect(frame).not.toContain("pour confirmer")
 
   setup.app.mockInput.pressEnter()
   expect(await renamed.promise).toMatchObject({ title: "Disposable session" })

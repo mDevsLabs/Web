@@ -14,7 +14,15 @@ import {
 import { Button } from "@mdevs/mai-ui/button"
 import { Loader } from "@mdevs/mai-ui/loader"
 import { Command, createKeyed, LinkHandler, MenuItem, SettingsPage, Style, type Plugin } from "@mdevs/mai-plugin/gui"
-import { BuiltinAppLink, builtinContext, BuiltinCommand, BuiltinPanel, BuiltinPromptGate, onIdle, type BuiltinPanelTab } from "@mdevs/mai-plugin/gui/builtin"
+import {
+  BuiltinAppLink,
+  builtinContext,
+  BuiltinCommand,
+  BuiltinPanel,
+  BuiltinPromptGate,
+  onIdle,
+  type BuiltinPanelTab,
+} from "@mdevs/mai-plugin/gui/builtin"
 import { Browser, type ExperimentalBrowserTab } from "@mdevs/mai-plugin/gui/browser"
 import type definition from "./index"
 import type { Model } from "./model"
@@ -107,7 +115,12 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
       const session = link.session
       const pane = model()
 
-      if (session?.id && !session.server.builtin && remotePath(link.href, workspacePrefix(session.id)) && pane?.available(session))
+      if (
+        session?.id &&
+        !session.server.builtin &&
+        remotePath(link.href, workspacePrefix(session.id)) &&
+        pane?.available(session)
+      )
         return pane.openURL(session, link.href)
       ctx.toast.show({ variant: "error", title: ctx.t("refused.workspace") })
     },
@@ -227,7 +240,7 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
         const session = targets.get(id)
 
         if (!session || signal.aborted || ctx.signal.aborted) return false
-        const closed = await model()?.closeOwned(session, owner, id) ?? false
+        const closed = (await model()?.closeOwned(session, owner, id)) ?? false
 
         if (closed) targets.delete(id)
 
@@ -324,9 +337,14 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
       if (!pane) return
 
       return {
-        id: `find.${direction}`, title: ctx.t(`find.${direction}`), group: ctx.t("command.category.view"),
-        bind: mac ? `mod+${shift}g` : `mod+${shift}g,${shift}f3`, scope: "#browser-panel", editable: true,
-        enabled: pane.visible() && pane.inspectable(), run: () => pane.findMatch(direction),
+        id: `find.${direction}`,
+        title: ctx.t(`find.${direction}`),
+        group: ctx.t("command.category.view"),
+        bind: mac ? `mod+${shift}g` : `mod+${shift}g,${shift}f3`,
+        scope: "#browser-panel",
+        editable: true,
+        enabled: pane.visible() && pane.inspectable(),
+        run: () => pane.findMatch(direction),
       }
     })
   }
@@ -482,7 +500,11 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
     },
     get entries() {
       return [
-        { id: "settings-browser-links", title: ctx.t("settings.links.title"), keywords: "links open system default browser mai's browser web shift click" },
+        {
+          id: "settings-browser-links",
+          title: ctx.t("settings.links.title"),
+          keywords: "links open system default browser mai's browser web shift click",
+        },
         {
           id: "settings-browser-agent-pages",
           title: ctx.t("settings.agentPages.title"),
@@ -493,7 +515,11 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
           title: ctx.t("settings.remote.title"),
           keywords: "remote server sign in cookies share",
         },
-        { id: "settings-browser-cookies", title: ctx.t("settings.cookies.title"), keywords: "cookies sign out browsing data history clear" },
+        {
+          id: "settings-browser-cookies",
+          title: ctx.t("settings.cookies.title"),
+          keywords: "cookies sign out browsing data history clear",
+        },
         {
           id: "settings-browser-import",
           title: ctx.t("settings.import.title"),
@@ -549,8 +575,24 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
         <div class="flex items-center gap-1.5">
           <PageIcon icon={icon()} />
           <span class="max-w-40 truncate">{text()}</span>
-          <Show when={model()?.asking({ key: session }, id) ? "prompt.tab" : model()?.unseen({ key: session }, id) && "tab.activity"}>
-            {(status) => <span role="img" aria-label={ctx.t(status())} class="size-1.5 shrink-0 rounded-full" classList={{ "bg-v2-state-fg-warning": status() === "prompt.tab", "bg-v2-state-fg-info": status() === "tab.activity" }} />}
+          <Show
+            when={
+              model()?.asking({ key: session }, id)
+                ? "prompt.tab"
+                : model()?.unseen({ key: session }, id) && "tab.activity"
+            }
+          >
+            {(status) => (
+              <span
+                role="img"
+                aria-label={ctx.t(status())}
+                class="size-1.5 shrink-0 rounded-full"
+                classList={{
+                  "bg-v2-state-fg-warning": status() === "prompt.tab",
+                  "bg-v2-state-fg-info": status() === "tab.activity",
+                }}
+              />
+            )}
           </Show>
         </div>
       ),

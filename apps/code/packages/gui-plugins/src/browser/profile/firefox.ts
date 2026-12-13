@@ -23,7 +23,8 @@ export async function readFirefoxCookies(
   scratch: SnapshotScratch,
   keep?: (host: string) => boolean,
 ): Promise<CookieRead> {
-  const columns = "SELECT host, name, value, path, expiry, isSecure, isHttpOnly, sameSite FROM moz_cookies WHERE originAttributes = ''"
+  const columns =
+    "SELECT host, name, value, path, expiry, isSecure, isHttpOnly, sameSite FROM moz_cookies WHERE originAttributes = ''"
 
   const rows = await snapshotDatabase(path.join(profile, "cookies.sqlite"), scratch, (db) => {
     if (!keep)
@@ -31,11 +32,15 @@ export async function readFirefoxCookies(
       return db.prepare(columns).all() as Row[]
 
     // Values are read only for the chosen hosts, a few hundred per statement, within SQLite's limit on parameters.
-    const listed = db.prepare("SELECT DISTINCT host FROM moz_cookies WHERE originAttributes = '' AND typeof(host) = 'text'").all()
+    const listed = db
+      .prepare("SELECT DISTINCT host FROM moz_cookies WHERE originAttributes = '' AND typeof(host) = 'text'")
+      .all()
     // SAFETY: the query selects one column, and only rows where SQLite stores it as text.
     const hosts = (listed as { host: string }[]).flatMap((row) => (keep(row.host) ? [row.host] : []))
 
-    return Array.from({ length: Math.ceil(hosts.length / 500) }, (_, index) => hosts.slice(index * 500, index * 500 + 500)).flatMap(
+    return Array.from({ length: Math.ceil(hosts.length / 500) }, (_, index) =>
+      hosts.slice(index * 500, index * 500 + 500),
+    ).flatMap(
       (chunk) =>
         // SAFETY: as above, with the chosen hosts bound as parameters.
         db.prepare(`${columns} AND host IN (${chunk.map(() => "?").join(", ")})`).all(...chunk) as Row[],
@@ -54,12 +59,18 @@ export async function readFirefoxHosts(profile: string, scratch: SnapshotScratch
       // SAFETY: the query names Firefox's moz_cookies columns. SQLite types each value, so it keeps only rows whose host
       // is text; a damaged row names no site. The others are integers.
       db
-        .prepare("SELECT host, expiry, lastAccessed FROM moz_cookies WHERE originAttributes = '' AND typeof(host) = 'text'")
+        .prepare(
+          "SELECT host, expiry, lastAccessed FROM moz_cookies WHERE originAttributes = '' AND typeof(host) = 'text'",
+        )
         .all() as { host: string; expiry: number | bigint; lastAccessed: number | bigint }[],
   )
 
   // Firefox records the last access in microseconds.
-  return rows.map((row) => ({ host: row.host, expires: expiry(row.expiry), used: Number(row.lastAccessed) / 1_000_000 }))
+  return rows.map((row) => ({
+    host: row.host,
+    expires: expiry(row.expiry),
+    used: Number(row.lastAccessed) / 1_000_000,
+  }))
 }
 
 // Firefox 139 began storing milliseconds; earlier versions store seconds.

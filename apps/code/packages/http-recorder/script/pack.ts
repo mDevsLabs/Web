@@ -21,8 +21,8 @@ export const pack = async () => {
   }
   await Bun.write("package.json", JSON.stringify(pkg, null, 2))
   try {
-    await $`bun pm pack`
-    return fileURLToPath(new URL(`../@mdevs/mai-cli-http-recorder-${pkg.version}.tgz`, import.meta.url))
+    await $`pnpm pack`
+    return fileURLToPath(new URL(`../mdevs-mai-http-recorder-${pkg.version}.tgz`, import.meta.url))
   } finally {
     await Bun.write("package.json", original)
   }

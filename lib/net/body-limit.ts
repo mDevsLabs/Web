@@ -14,8 +14,7 @@
 export const WEB_SEARCH_BODY_MAX_BYTES = 16_384;
 
 export type LimitedBody =
-  | { ok: true; text: string }
-  | { ok: false; reason: "too_large" };
+  { ok: true; text: string } | { ok: false; reason: "too_large" };
 
 export async function readBodyWithLimit(
   stream: ReadableStream<Uint8Array> | null | undefined,

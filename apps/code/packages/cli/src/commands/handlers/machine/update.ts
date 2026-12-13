@@ -103,18 +103,21 @@ const select = Effect.fnUntraced(function* (
   output: MachineUpdateOutput,
 ) {
   if (Option.isSome(input.name) && input.all)
-    return yield* Effect.fail(new Error("Pass a machine name or --all, not both."))
+    return yield* Effect.fail(new Error("Indiquez un nom de machine ou --all, pas les deux."))
   if (Option.isSome(input.name)) return [input.name.value]
-  if (!input.all) return yield* Effect.fail(new Error("Pass a machine name, or --all to update every online machine."))
+  if (!input.all)
+    return yield* Effect.fail(
+      new Error("Indiquez un nom de machine, ou --all pour mettre à jour toutes les machines en ligne."),
+    )
   const machines = yield* Effect.tryPromise({
     try: (signal) => client.experimental.machine.list({ signal }),
     catch: (cause) => cause,
   })
   machines
     .filter((machine) => machine.status.type !== "online")
-    .forEach((machine) => output.stdout(`Skipping ${machine.id}: ${skipReason(machine.status)}.`))
+    .forEach((machine) => output.stdout(`Ignoré ${machine.id} : ${skipReason(machine.status)}.`))
   const online = machines.filter((machine) => machine.status.type === "online").map((machine) => machine.id)
-  if (online.length === 0) output.stdout("No online machines to update.")
+  if (online.length === 0) output.stdout("Aucune machine en ligne à mettre à jour.")
   return online
 })
 
@@ -147,12 +150,12 @@ const reconnect = Effect.fnUntraced(function* (
         const version = pending.get(machine.id)
         last.set(machine.id, machine.status)
         if (machine.status.type === "online" && machine.status.version === version) {
-          output.stdout(`${machine.id} is online on worker ${version}.`)
+          output.stdout(`${machine.id} est en ligne sur le worker ${version}.`)
           pending.delete(machine.id)
           return
         }
         if (machine.status.type !== "incompatible") return
-        output.stderr(`${machine.id} came back incompatible: ${formatMachineDetails(machine.status)}.`)
+        output.stderr(`${machine.id} est revenu incompatible : ${formatMachineDetails(machine.status)}.`)
         refused.add(machine.id)
         pending.delete(machine.id)
       })
@@ -160,7 +163,7 @@ const reconnect = Effect.fnUntraced(function* (
   const seconds = Math.round(Duration.toSeconds(wait.interval) * wait.attempts)
   pending.forEach((version, name) =>
     output.stderr(
-      `Timed out after ${seconds}s waiting for ${name} to come back on worker ${version}${describeNow(last.get(name))}.`,
+      `Délai dépassé après ${seconds}s en attendant le retour de ${name} sur le worker ${version}${describeNow(last.get(name))}.`,
     ),
   )
   return refused.size > 0 || pending.size > 0
@@ -168,6 +171,6 @@ const reconnect = Effect.fnUntraced(function* (
 
 function describeNow(status: MachineInfo["status"] | undefined) {
   if (!status) return ""
-  if (status.type === "online") return status.version ? `; it runs ${status.version}` : "; it is online"
-  return `; it is ${status.type}`
+  if (status.type === "online") return status.version ? ` ; exécute ${status.version}` : " ; en ligne"
+  return ` ; état : ${status.type}`
 }

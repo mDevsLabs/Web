@@ -492,40 +492,40 @@ export function DialogSelect<T>(props: DialogSelectProps<T>) {
       commands: [
         {
           id: "dialog.select.prev",
-          title: "Previous item",
-          group: "Dialog",
+          title: "Élément précédent",
+          group: "Dialogue",
           run() {
             move(-1)
           },
         },
         {
           id: "dialog.select.next",
-          title: "Next item",
-          group: "Dialog",
+          title: "Élément suivant",
+          group: "Dialogue",
           run() {
             move(1)
           },
         },
         {
           id: "dialog.select.page_up",
-          title: "Page up",
-          group: "Dialog",
+          title: "Page précédente",
+          group: "Dialogue",
           run() {
             move(-10)
           },
         },
         {
           id: "dialog.select.page_down",
-          title: "Page down",
-          group: "Dialog",
+          title: "Page suivante",
+          group: "Dialogue",
           run() {
             move(10)
           },
         },
         {
           id: "dialog.select.home",
-          title: "First item",
-          group: "Dialog",
+          title: "Premier élément",
+          group: "Dialogue",
           run() {
             if (props.locked) return
             moveTo(0)
@@ -533,8 +533,8 @@ export function DialogSelect<T>(props: DialogSelectProps<T>) {
         },
         {
           id: "dialog.select.end",
-          title: "Last item",
-          group: "Dialog",
+          title: "Dernier élément",
+          group: "Dialogue",
           run() {
             if (props.locked) return
             moveTo(flat().length - 1)
@@ -542,15 +542,15 @@ export function DialogSelect<T>(props: DialogSelectProps<T>) {
         },
         {
           id: "dialog.select.submit",
-          title: "Select item",
-          group: "Dialog",
+          title: "Sélectionner l’élément",
+          group: "Dialogue",
           run: submit,
         },
         ...visible.map((item) => ({
           id: item.command,
           // Resolved without a selection so moving through the list does not rebuild the layer.
           title: typeof item.title === "function" ? item.title(undefined) : item.title,
-          group: "Dialog",
+          group: "Dialogue",
           bind: item.bind,
           run: () => trigger(item),
         })),
@@ -559,8 +559,8 @@ export function DialogSelect<T>(props: DialogSelectProps<T>) {
           ? [
               {
                 bind: "escape",
-                title: "Back",
-                group: "Dialog",
+                title: "Retour",
+                group: "Dialogue",
                 run: () => {
                   if (renderer.getSelection()) {
                     renderer.clearSelection()
@@ -575,14 +575,14 @@ export function DialogSelect<T>(props: DialogSelectProps<T>) {
           ? [
               {
                 bind: "alt+up",
-                title: "Previous section",
-                group: "Dialog",
+                title: "Section précédente",
+                group: "Dialogue",
                 run: () => moveSection(-1),
               },
               {
                 bind: "alt+down",
-                title: "Next section",
-                group: "Dialog",
+                title: "Section suivante",
+                group: "Dialogue",
                 run: () => moveSection(1),
               },
             ]
@@ -693,7 +693,7 @@ export function DialogSelect<T>(props: DialogSelectProps<T>) {
           r.focus()
         }, 1)
       }}
-      placeholder={(searchInTitle() ? props.titlePlaceholder : undefined) ?? props.placeholder ?? "Search"}
+      placeholder={(searchInTitle() ? props.titlePlaceholder : undefined) ?? props.placeholder ?? "Rechercher"}
       placeholderColor={theme.text.muted}
     />
   )
@@ -763,14 +763,14 @@ export function DialogSelect<T>(props: DialogSelectProps<T>) {
               fallback={
                 props.emptyView ?? (
                   <box paddingLeft={DIALOG_LIST_INSET} paddingRight={DIALOG_LIST_INSET}>
-                    <text fg={theme.text.muted}>No items available</text>
+                    <text fg={theme.text.muted}>Aucun élément disponible</text>
                   </box>
                 )
               }
             >
               {props.noMatchView ?? (
                 <box paddingLeft={DIALOG_LIST_INSET} paddingRight={DIALOG_LIST_INSET}>
-                  <text fg={theme.text.muted}>No results found</text>
+                  <text fg={theme.text.muted}>Aucun résultat trouvé</text>
                 </box>
               )}
             </Show>

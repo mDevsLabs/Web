@@ -7,6 +7,7 @@
 //   bun run migration --check           fail when the rendered registry is stale
 
 import { $ } from "bun"
+import fs from "node:fs"
 import path from "node:path"
 import { parseArgs } from "node:util"
 
@@ -59,7 +60,20 @@ async function render() {
 export const migrations = ${JSON.stringify(migrations, null, 2)}
 `
 
-  const prettier = await import("prettier")
-
-  return prettier.format(source, { parser: "typescript", semi: false, printWidth: 120 })
+  const codeRoot = path.resolve(root, "../..")
+  const candidates = [
+    path.join(codeRoot, "node_modules/.bin/biome"),
+    path.resolve(codeRoot, "../../node_modules/.bin/biome"),
+  ]
+  const biomeBin = candidates.find((candidate) => fs.existsSync(candidate)) ?? Bun.which("biome") ?? "biome"
+  const proc = Bun.spawnSync([biomeBin, "format", "--stdin-file-path", output], {
+    cwd: codeRoot,
+    stdin: new TextEncoder().encode(source),
+    stdout: "pipe",
+    stderr: "pipe",
+  })
+  if (proc.exitCode !== 0) {
+    throw new Error(`Échec du formatage Biome (${output}) : ${proc.stderr.toString().trim()}`)
+  }
+  return proc.stdout.toString()
 }

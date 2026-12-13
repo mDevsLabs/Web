@@ -179,8 +179,7 @@ export const ReasoningPart: Schema.Codec<ReasoningPart, typeof reasoningPartSche
 
 /** A provider-generated context checkpoint, distinct from visible assistant text. */
 type CompactionContent =
-  | { readonly encrypted: string; readonly text?: never }
-  | { readonly text: string | null; readonly encrypted?: never }
+  { readonly encrypted: string; readonly text?: never } | { readonly text: string | null; readonly encrypted?: never }
 
 const compactionPartSchema = Schema.Struct({
   type: Schema.Literal("compaction"),
@@ -314,9 +313,7 @@ export type ContentPartInput = Exclude<ContentPart, MediaPart> | MediaPartInput
 
 export namespace Message {
   export type ContentInput<Part extends { readonly type: string } = ContentPartInput> =
-    | string
-    | Part
-    | ReadonlyArray<Part>
+    string | Part | ReadonlyArray<Part>
   export type SystemContentInput = ContentInput<TextPart>
   export type UserContentInput = ContentInput<TextPart | MediaPartInput>
   export type AssistantContentInput = ContentInput<

@@ -21,7 +21,9 @@ const crcTable = Array.from({ length: 256 }, (_, value) =>
 )
 
 const rects = () =>
-  dots.map((dot) => `<rect x='${dot.x}' y='${dot.y}' width='${dot.size}' height='${dot.size}' rx='${dot.size * 0.24}'/>`).join("")
+  dots
+    .map((dot) => `<rect x='${dot.x}' y='${dot.y}' width='${dot.size}' height='${dot.size}' rx='${dot.size * 0.24}'/>`)
+    .join("")
 
 const svg = (body: string) =>
   `data:image/svg+xml,${`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'>${body}</svg>`.replace(/</g, "%3C").replace(/>/g, "%3E")}`

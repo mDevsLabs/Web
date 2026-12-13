@@ -28,9 +28,7 @@ export type RunFooterMenuItem = {
 }
 
 type RunFooterMenuRow =
-  | { type: "header"; label: string }
-  | { type: "item"; item: RunFooterMenuItem; index: number }
-  | { type: "spacer" }
+  { type: "header"; label: string } | { type: "item"; item: RunFooterMenuItem; index: number } | { type: "spacer" }
 
 export function createFooterMenuState(input: { count: Accessor<number>; limit?: number | Accessor<number> }) {
   const [selected, setSelected] = createSignal(0)

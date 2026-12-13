@@ -7,9 +7,9 @@ import { adaptGroupSystem, GroupSystem } from "./system"
 
 const Api = HttpApi.make("generated").add(GroupSession).add(GroupEvent).add(GroupSystem)
 const adaptClient = (raw: HttpApiClient.ForApi<typeof Api>) => ({
-  session: adaptGroupSession(raw["session"]),
-  event: adaptGroupEvent(raw["event"]),
-  ...adaptGroupSystem({ status: raw["status"] }),
+  session: adaptGroupSession(raw.session),
+  event: adaptGroupEvent(raw.event),
+  ...adaptGroupSystem({ status: raw.status }),
 })
 
 export const make = (options?: { readonly baseUrl?: URL | string }) =>

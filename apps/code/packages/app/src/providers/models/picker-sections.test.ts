@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { accountSection, FREE_GROUP_KEY, pickerSections, signInAccounts, splitFreeModels } from "./picker-sections"
+import { accountSection, pickerSections, signInAccounts, splitFreeModels } from "./picker-sections"
 
 const provider = (id: string, name: string, integrationID = id) => ({ id, name, integrationID })
 
@@ -50,14 +50,13 @@ const sections = (
     searching: input.searching ?? false,
   })
 
-test("lists every provider as its own section in the catalog's order, and the free models last", () => {
+test("lists every provider as its own section in the catalog's order without a free group", () => {
   const list = sections()
-  expect(list.map((section) => section.key)).toEqual(["mai-go", "mai", "anthropic", "console-google", "free"])
-  expect(list[1].items).toEqual([opus])
-  expect(list[4]).toEqual({ key: "free", list: "free", items: [pickle] })
+  expect(list.map((section) => section.key)).toEqual(["mai-go", "mai", "anthropic", "console-google"])
+  expect(list[1].items).toEqual([pickle, opus])
 })
 
-test("a favorite free model leaves the Free group, which stays last while searching", () => {
+test("a favorite model keeps provider sections intact and disappears from favorites while searching", () => {
   expect(sections({ favorites: [pickle] }).map((section) => section.key)).toEqual([
     "favorite",
     "mai-go",
@@ -70,15 +69,14 @@ test("a favorite free model leaves the Free group, which stays last while search
     "mai",
     "anthropic",
     "console-google",
-    "free",
   ])
 })
 
-test("the free group keeps MaiCode's key only when MaiCode has no paid models listed", () => {
-  expect(splitFreeModels(groups).free?.category).toBe(FREE_GROUP_KEY)
+test("splitFreeModels keeps all provider groups unchanged without separating free models", () => {
+  expect(splitFreeModels(groups).free).toBeUndefined()
   expect(splitFreeModels([{ category: "mai", items: [pickle] }])).toEqual({
-    groups: [],
-    free: { category: "mai", items: [pickle] },
+    groups: [{ category: "mai", items: [pickle] }],
+    free: undefined,
   })
   expect(splitFreeModels([{ category: "anthropic", items: [sonnet] }])).toEqual({
     groups: [{ category: "anthropic", items: [sonnet] }],
@@ -114,16 +112,12 @@ test("omits hidden models from Favorites and Recent when they are absent from vi
 
 test("the account header goes on MaiCode's or Go's first section, whichever is still listed", () => {
   expect(accountSection(sections())).toBe("mai-go")
-  expect(accountSection(sections({ groups: groups.filter((group) => group.category !== "mai-go") }))).toBe(
-    "mai",
-  )
+  expect(accountSection(sections({ groups: groups.filter((group) => group.category !== "mai-go") }))).toBe("mai")
   // All of MaiCode's paid models moved to Favorites and Go is not listed: no provider section can carry it.
   expect(
     accountSection(sections({ groups: groups.filter((group) => group.category !== "mai-go"), favorites: [opus] })),
   ).toBeUndefined()
-  expect(accountSection(sections({ groups: [{ category: "mai-go", items: [kimi] }], searching: true }))).toBe(
-    "mai-go",
-  )
+  expect(accountSection(sections({ groups: [{ category: "mai-go", items: [kimi] }], searching: true }))).toBe("mai-go")
 })
 
 test("the account menu lists only sign-in accounts, and none while an API key is active", () => {

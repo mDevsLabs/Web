@@ -38,8 +38,8 @@ test("offers only OAuth-capable MCP servers by their server identity", () => {
     ),
   ).toEqual([
     { value: "mcp_github", label: "GitHub", category: "MCP", connected: false, hint: undefined },
-    { value: "mcp_linear", label: "Linear", category: "MCP", connected: true, hint: "needs authentication" },
-    { value: "mcp_sentry", label: "Sentry", category: "MCP", connected: false, hint: "failed" },
+    { value: "mcp_linear", label: "Linear", category: "MCP", connected: true, hint: "authentification requise" },
+    { value: "mcp_sentry", label: "Sentry", category: "MCP", connected: false, hint: "échec" },
   ])
 })
 
@@ -55,9 +55,7 @@ test("mcp auth accepts an optional server name and rejects no-name noninteractiv
   expect(help.exitCode).toBe(0)
 
   const missing = cli([])
-  expect(await new Response(missing.stdout).text()).toContain(
-    "Pass an MCP server name when running without an interactive terminal",
-  )
+  expect(await new Response(missing.stdout).text()).toContain("Passez un nom de serveur MCP en mode non interactif")
   expect(await new Response(missing.stderr).text()).toBe("")
   expect(await missing.exited).toBe(1)
 })

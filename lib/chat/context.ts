@@ -279,7 +279,8 @@ export async function buildChatContext(
             )
           );
           loadedAgentSkills = skills.filter(
-            (skill): skill is NonNullable<typeof skill> => skill !== null
+            (skill): skill is NonNullable<typeof skill> =>
+              skill !== null && skill.isEnabled !== false
           );
           agentSkillInstructions = loadedAgentSkills
             .map((skill) => skill.instructions?.trim())

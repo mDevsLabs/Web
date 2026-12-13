@@ -25,7 +25,7 @@ export function configOptions(catalog: Catalog, selection: Selection): SessionCo
   return [
     {
       id: "model",
-      name: "Model",
+      name: "Modèle",
       category: "model",
       type: "select",
       currentValue: advertisedModel(model),
@@ -41,7 +41,7 @@ export function configOptions(catalog: Catalog, selection: Selection): SessionCo
           {
             id: "effort",
             name: "Effort",
-            description: "Available effort levels for this model",
+            description: "Niveaux d’effort disponibles pour ce modèle",
             category: "thought_level",
             type: "select",
             currentValue: selectVariant(model.variant, variants),
@@ -57,7 +57,7 @@ export function configOptions(catalog: Catalog, selection: Selection): SessionCo
       : []),
     {
       id: "mode",
-      name: "Session Mode",
+      name: "Mode de session",
       category: "mode",
       type: "select",
       currentValue: selection.modeID ?? catalog.defaultModeID,

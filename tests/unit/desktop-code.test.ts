@@ -15,7 +15,7 @@ vi.mock("electron", () => ({
   shell: { openExternal: vi.fn() },
 }));
 
-describe("mAI Desktop — intégration mAI Code (apps/code) et CLI (apps/cli)", () => {
+describe("mAI Desktop — intégration mAI Code (apps/code) et CLI (@mdevs/cli)", () => {
   const dirsToClean: string[] = [];
 
   afterEach(() => {
@@ -151,16 +151,18 @@ describe("mAI Desktop — intégration mAI Code (apps/code) et CLI (apps/cli)", 
       platform: "linux",
     });
     expect(devCandidates).toContain("/repo/apps/desktop/build/cli-x64/bin/mai");
-    expect(devCandidates).toContain("/repo/apps/cli/dist/bin/mai");
+    expect(devCandidates).toContain(
+      "/repo/apps/code/packages/cli/dist/bin/mai"
+    );
   });
 
-  it("le hook check-code.mjs valide build/code-x64 et build/cli-x64 en version 0.9.7", async () => {
+  it("le hook check-code.mjs valide build/code-x64 et build/cli-x64 en version 0.9.8", async () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mai-desktop-check-"));
     dirsToClean.push(tmp);
 
     fs.writeFileSync(
       path.join(tmp, "package.json"),
-      JSON.stringify({ name: "@mdevs/desktop", version: "0.9.7" }),
+      JSON.stringify({ name: "@mdevs/desktop", version: "0.9.8" }),
       "utf8"
     );
     const codeDir = path.join(tmp, "build/code-x64");
@@ -175,13 +177,13 @@ describe("mAI Desktop — intégration mAI Code (apps/code) et CLI (apps/cli)", 
     fs.writeFileSync(path.join(codeDir, "resources/app.asar"), "asar", "utf8");
     fs.writeFileSync(
       path.join(codeDir, "code-version.json"),
-      JSON.stringify({ version: "0.9.7" }),
+      JSON.stringify({ version: "0.9.8" }),
       "utf8"
     );
     fs.writeFileSync(path.join(cliDir, "mai"), "binary", "utf8");
     fs.writeFileSync(
       path.join(tmp, "build/cli-x64/cli-version.json"),
-      JSON.stringify({ version: "0.9.7" }),
+      JSON.stringify({ version: "0.9.8" }),
       "utf8"
     );
 

@@ -18,8 +18,7 @@ export type CheckoutLabelEvent =
   | { readonly type: "disposed" }
 
 export type CheckoutLabelEffect =
-  | { readonly type: "delay.start"; readonly attempt: number }
-  | { readonly type: "delay.stop"; readonly attempt: number }
+  { readonly type: "delay.start"; readonly attempt: number } | { readonly type: "delay.stop"; readonly attempt: number }
 
 export type CheckoutLabelTransition = {
   readonly state: CheckoutLabelState

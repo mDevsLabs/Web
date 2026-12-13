@@ -10,7 +10,11 @@ import { useTranscriptMedia } from "../config/flag"
 export { locationKey } from "@mdevs/mai-client/solid"
 export type { FormWithLocation } from "@mdevs/mai-client/solid"
 
-export const { use: useData, provider: DataProvider, context: DataContext } = createSimpleContext({
+export const {
+  use: useData,
+  provider: DataProvider,
+  context: DataContext,
+} = createSimpleContext({
   name: "Data",
   init: (props: { directory: string }) => {
     const client = useClient()

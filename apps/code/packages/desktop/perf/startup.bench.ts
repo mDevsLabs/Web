@@ -127,10 +127,7 @@ export default bench({
 
           for (const dir of ["data", "config", "cache", "state", "desktop", "session", "home"])
             mkdirSync(join(root, dir), { recursive: true })
-          writeFileSync(
-            join(root, "desktop", "mai.settings"),
-            JSON.stringify({ firstLaunchOnboardingComplete: true }),
-          )
+          writeFileSync(join(root, "desktop", "mai.settings"), JSON.stringify({ firstLaunchOnboardingComplete: true }))
           writeFileSync(join(root, "desktop", "mai.global.dat"), JSON.stringify({ language: '{"locale":"en"}' }))
           devHome = root
         },

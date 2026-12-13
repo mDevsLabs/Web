@@ -414,7 +414,7 @@ const layer = Layer.effect(
           }),
         )
         .pipe(Effect.orElseSucceed(() => undefined))
-      if (!result || result.exitCode !== 0) return undefined
+      if (result?.exitCode !== 0) return undefined
       const node = result.stdout
         .toString("utf8")
         .split("\n")

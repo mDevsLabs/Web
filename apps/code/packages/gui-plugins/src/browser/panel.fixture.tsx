@@ -53,7 +53,7 @@ import { BrowserHistory } from "./history/ipc"
 import { pageKey, type PageVisit } from "./history/page"
 import { createPageIndex, findPages } from "./history/search"
 import type { History } from "./history/visits"
-import browserEn from "./i18n/en"
+import browserFr from "./i18n/fr"
 import type definition from "./index"
 import { createModel } from "./model"
 import SessionBrowserPane from "./panel"
@@ -212,20 +212,40 @@ const repositories = [
 ]
 
 function importedPages(now: number): PageVisit[] {
-  const page = (url: string, title: string, visits: number, days: number, typed = 0): PageVisit => ({ url, title, visits, typed, visited: now - days * DAY })
+  const page = (url: string, title: string, visits: number, days: number, typed = 0): PageVisit => ({
+    url,
+    title,
+    visits,
+    typed,
+    visited: now - days * DAY,
+  })
 
   return [
     page("https://github.com/anomalyco/rune-desktop", "anomalyco/rune-desktop: Rune for the desktop", 46, 1, 3),
     page("https://github.com/anomalyco/rune-desktop/pulls", "Pull requests · anomalyco/rune-desktop", 18, 2),
-    page("https://github.com/anomalyco/rune-desktop/issues/128", "Rune panel flickers on resize · Issue #128 · anomalyco/rune-desktop", 5, 6),
+    page(
+      "https://github.com/anomalyco/rune-desktop/issues/128",
+      "Rune panel flickers on resize · Issue #128 · anomalyco/rune-desktop",
+      5,
+      6,
+    ),
     page("https://github.com/runelabs/rune-lang", "runelabs/rune-lang: A small language for layouts", 7, 40),
     page("https://docs.rune.example/guide/getting-started", "Getting started - Rune guide", 9, 12),
     page("https://github.com/", "GitHub", 22, 0, 12),
     page("https://news.ycombinator.com/", "Hacker News", 140, 0, 30),
     page("https://developer.mozilla.org/en-US/docs/Web/API/Popover_API", "Popover API - Web APIs | MDN", 12, 3),
     page("http://localhost:5173/", "MaiCode dev", 80, 0, 8),
-    ...repositories.map((name, position) => page(`https://github.com/${name}`, `${name}: ${name.split("/")[1]} on GitHub`, 3 + ((position * 7) % 40), position % 30)),
-    ...repositories.map((name, position) => page(`https://github.com/${name}/issues`, `Issues · ${name}`, 1 + (position % 6), 5 + position)),
+    ...repositories.map((name, position) =>
+      page(
+        `https://github.com/${name}`,
+        `${name}: ${name.split("/")[1]} on GitHub`,
+        3 + ((position * 7) % 40),
+        position % 30,
+      ),
+    ),
+    ...repositories.map((name, position) =>
+      page(`https://github.com/${name}/issues`, `Issues · ${name}`, 1 + (position % 6), 5 + position),
+    ),
   ]
 }
 
@@ -256,7 +276,7 @@ export function mountBrowserPane(input: PaneHost) {
 export function browserPaneFixture(input: PaneHost | LabHost) {
   return function Fixture() {
     const language = input.useLanguage()
-    const messages = new Map(Object.entries(browserEn))
+    const messages = new Map(Object.entries(browserFr))
 
     const scenario = "scenario" in input ? input.scenario : undefined
 
@@ -350,10 +370,11 @@ export function browserPaneFixture(input: PaneHost | LabHost) {
 
         return () => windowFocus.delete(listener)
       },
-      embed: (id, layout) => batch(() => {
-        setStore("layoutCalls", count => count + 1)
-        setStore("layouts", id, layout)
-      }),
+      embed: (id, layout) =>
+        batch(() => {
+          setStore("layoutCalls", (count) => count + 1)
+          setStore("layouts", id, layout)
+        }),
       capture: async () => {
         const count = store.captures + 1
         setStore("captures", count)
@@ -412,7 +433,8 @@ export function browserPaneFixture(input: PaneHost | LabHost) {
       embeds,
       t,
       // English plural forms, as the host picks them.
-      plural: (key: string, count: number, params?: Parameters<typeof t>[1]) => t(`${key}.${count === 1 ? "one" : "other"}`, { ...params, count }),
+      plural: (key: string, count: number, params?: Parameters<typeof t>[1]) =>
+        t(`${key}.${count === 1 ? "one" : "other"}`, { ...params, count }),
     }
 
     const panel: PanelFrame = {
@@ -627,15 +649,29 @@ export function browserPaneFixture(input: PaneHost | LabHost) {
       },
       find: async (value) => {
         const action = value.action
-        const query = action.type === "query" ? action.query : model.search({ key: store.session }, value.tabID)?.query ?? ""
-        emit(store.session, { type: "find", tabID: value.tabID, view: action.type === "close" ? null : {
-          query, result: query ? { active: action.type === "next" ? 2 : 1, total: 3 } : null,
-        } })
+        const query =
+          action.type === "query" ? action.query : (model.search({ key: store.session }, value.tabID)?.query ?? "")
+        emit(store.session, {
+          type: "find",
+          tabID: value.tabID,
+          view:
+            action.type === "close"
+              ? null
+              : {
+                  query,
+                  result: query ? { active: action.type === "next" ? 2 : 1, total: 3 } : null,
+                },
+        })
       },
       notice: async () => undefined,
       reviewLink: async ({ url }) => {
         const tabID = tabs[0].id
-        emit(store.session, { type: "refusal", tabID, token: uuid(), notice: navigationNotice(url, {}, "conversation") })
+        emit(store.session, {
+          type: "refusal",
+          tabID,
+          token: uuid(),
+          notice: navigationNotice(url, {}, "conversation"),
+        })
 
         return tabID
       },
@@ -646,7 +682,9 @@ export function browserPaneFixture(input: PaneHost | LabHost) {
         emit(store.session, { type: "prompt", tabID: value.tabID, prompt: null })
       },
       reveal: async () => undefined,
-      openPage: async ({ expected }) => { setStore("external", (items) => [...items, expected]) },
+      openPage: async ({ expected }) => {
+        setStore("external", (items) => [...items, expected])
+      },
       createTab: async () => PluginTabHandle.make("handle"),
       closeTab: async () => true,
       // Main deletes the site's data and reloads the page.
@@ -706,7 +744,8 @@ export function browserPaneFixture(input: PaneHost | LabHost) {
         const id = position(request.url)
         const known = id === undefined ? undefined : pages.get(id)
 
-        if (pageKey(request.url)) keep({ ...request, visits: (known?.visits ?? 0) + 1, typed: known?.typed ?? 0, visited: Date.now() }, id)
+        if (pageKey(request.url))
+          keep({ ...request, visits: (known?.visits ?? 0) + 1, typed: known?.typed ?? 0, visited: Date.now() }, id)
       },
       retitle: async () => undefined,
       remove: async (request: { url: string }) => {
@@ -749,7 +788,8 @@ export function browserPaneFixture(input: PaneHost | LabHost) {
         ready: () => false,
         stored: () => [],
         // The open pane shows each session's current tab; its other tab is in the strip behind it.
-        state: (key: string) => (tabs.some((tab) => key === `browser:${tab.id}` && tab !== current(tab.owner)) ? "open" : "visible"),
+        state: (key: string) =>
+          tabs.some((tab) => key === `browser:${tab.id}` && tab !== current(tab.owner)) ? "open" : "visible",
         // As the host does for the model's own selection of a tab: the strip selects it.
         open(key: string, _session: SessionRef, options?: { tab?: string }) {
           const tab = tabs.find((item) => key === `browser:${item.id}`)
@@ -788,14 +828,15 @@ export function browserPaneFixture(input: PaneHost | LabHost) {
     const model = createModel(plugin)
 
     // As the host routes it; a mail or copied address is recorded on the body instead of leaving the page.
-    if ("createAppLinks" in input) input.createAppLinks((href) => {
-      const route = input.appLinkRoute(href, true)
+    if ("createAppLinks" in input)
+      input.createAppLinks((href) => {
+        const route = input.appLinkRoute(href, true)
 
-      if (route !== "review") return void (document.body.dataset[route] = href)
-      const view = session()
+        if (route !== "review") return void (document.body.dataset[route] = href)
+        const view = session()
 
-      if (view) void model.reviewLink(view, href)
-    })
+        if (view) void model.reviewLink(view, href)
+      })
 
     const pick = (rect?: ElementRect) => {
       const selector = () => {
@@ -852,7 +893,14 @@ export function browserPaneFixture(input: PaneHost | LabHost) {
               Menus and suggestions portal into <body>, under this fixture's fixed host unless raised above it. */}
           <style>{`${barStyles}\n[data-popper-positioner] { z-index: 1001 !important; }`}</style>
           {/* Beside the title, so the controls below keep their rows and the pane keeps its place. */}
-          <h1 style={{ "font-size": "24px", "margin-bottom": "16px", display: "flex", "justify-content": "space-between" }}>
+          <h1
+            style={{
+              "font-size": "24px",
+              "margin-bottom": "16px",
+              display: "flex",
+              "justify-content": "space-between",
+            }}
+          >
             Browser pane lifecycle
             <span style={{ display: "flex", gap: "8px" }}>
               {/* Beside the title too: the pane below is measured where it is. */}
@@ -1277,7 +1325,10 @@ type RegionHost = {
       ipc: (token: Ipc) => PaneClient | undefined
     }>
   >
-  usePluginHost(): { ready(): boolean; links: { open(link: { href: string; exact: boolean; session: MountedSession }): void } }
+  usePluginHost(): {
+    ready(): boolean
+    links: { open(link: { href: string; exact: boolean; session: MountedSession }): void }
+  }
   createRegion(input: {
     region: "side"
     view: Accessor<MountedSession>
@@ -1535,7 +1586,10 @@ export function mountBrowserRegion(input: RegionHost) {
       store(key, options) {
         const name = `${plugin}:${key}`
         const saved = kept.get(name)
-        const opened = keep(name, saved ? Schema.decodeUnknownSync(options.schema)(JSON.parse(saved())) : options.initial).store
+        const opened = keep(
+          name,
+          saved ? Schema.decodeUnknownSync(options.schema)(JSON.parse(saved())) : options.initial,
+        ).store
         kept.set(name, () => JSON.stringify(opened.value))
 
         return opened
@@ -1652,11 +1706,13 @@ export function mountBrowserRegion(input: RegionHost) {
       system: () => ({ copy: async () => undefined, openExternal() {}, save: async () => false }),
       sessions: () => ({ list: () => refs, current: view }),
       screen: () => ({ current: () => screen }),
-      toast: () => ({ show: (input: { title: string }) => {
-        setStore("toast", input.title)
+      toast: () => ({
+        show: (input: { title: string }) => {
+          setStore("toast", input.title)
 
-        return { dismiss() {} }
-      } }),
+          return { dismiss() {} }
+        },
+      }),
       tabs: () => ({ list: () => [], open() {}, focus() {}, move() {}, close() {} }),
       layout,
       storage,
@@ -1664,23 +1720,32 @@ export function mountBrowserRegion(input: RegionHost) {
 
     const latest = () => store.registrations.filter((item) => item.session === "ses_beta").at(-1)
 
-    const probe = { open: async (): Promise<void> => { throw new Error("Fixture consumer not active") } }
+    const probe = {
+      open: async (): Promise<void> => {
+        throw new Error("Fixture consumer not active")
+      },
+    }
     const [apiResult, setApiResult] = createSignal("")
 
-    const consumer: Entry = { id: "fixture-tabs", windowEntry: async () => {
-      const contract = await import("@mdevs/mai-plugin/gui/browser")
+    const consumer: Entry = {
+      id: "fixture-tabs",
+      windowEntry: async () => {
+        const contract = await import("@mdevs/mai-plugin/gui/browser")
 
-      return { default(ctx: Context) {
-        const read = ctx.use(contract.Browser)
-        probe.open = async () => {
-          const pane = read()
+        return {
+          default(ctx: Context) {
+            const read = ctx.use(contract.Browser)
+            probe.open = async () => {
+              const pane = read()
 
-          if (pane.status !== "active") throw new Error("missing pane")
-          const id = await pane.value.experimental.open(view(), "https://fixture.invalid")
-          setApiResult(String(await pane.value.experimental.close(id)))
+              if (pane.status !== "active") throw new Error("missing pane")
+              const id = await pane.value.experimental.open(view(), "https://fixture.invalid")
+              setApiResult(String(await pane.value.experimental.close(id)))
+            }
+          },
         }
-      } }
-    } }
+      },
+    }
 
     // The desktop answers Beta's latest registration with the tab it restored.
     const inventory = () => {
@@ -1797,8 +1862,17 @@ export function mountBrowserRegion(input: RegionHost) {
           <div role="tablist" aria-label="Side panel" style={{ display: "flex", gap: "8px", margin: "16px 0" }}>
             <For each={region.keys()}>
               {(key) => (
-                <button type="button" role="tab" aria-selected={region.active() === key} onClick={() => region.select(key)} style={{ padding: "4px 8px" }}>
-                  {region.entry(key)?.tab.label?.({ active: region.active() === key, preview: false, session: view() }) ?? region.entry(key)?.tab.title}
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={region.active() === key}
+                  onClick={() => region.select(key)}
+                  style={{ padding: "4px 8px" }}
+                >
+                  {region
+                    .entry(key)
+                    ?.tab.label?.({ active: region.active() === key, preview: false, session: view() }) ??
+                    region.entry(key)?.tab.title}
                 </button>
               )}
             </For>
@@ -1861,19 +1935,23 @@ export function mountBrowserRegion(input: RegionHost) {
     function Ready(props: ParentProps) {
       const plugins = input.usePluginHost()
 
-      return <Show when={plugins.ready()}>
-        <button onClick={() => plugins.links.open({ href: "report.html", exact: true, session: view() })}>Open workspace HTML</button>
-        <output>{store.previewURL}</output>
-        <output>{store.toast}</output>
-        {props.children}
-      </Show>
+      return (
+        <Show when={plugins.ready()}>
+          <button onClick={() => plugins.links.open({ href: "report.html", exact: true, session: view() })}>
+            Open workspace HTML
+          </button>
+          <output>{store.previewURL}</output>
+          <output>{store.toast}</output>
+          {props.children}
+        </Show>
+      )
     }
 
     return (
       <DialogProvider>
         <input.Shell>
           <input.PluginHostProvider
-              definitions={() => [...input.definitions, consumer]}
+            definitions={() => [...input.definitions, consumer]}
             disabled={() => new Set(store.quit ? ["browser"] : [])}
             apis={apis}
             whenMounted={(run) => {
@@ -1905,30 +1983,63 @@ export function mountBrowserRegion(input: RegionHost) {
                 }}
               >
                 First inventory
-                </button>
-                <button onClick={() => {
+              </button>
+              <button
+                onClick={() => {
                   const binding = latest()?.binding
 
-                  if (binding) listeners.forEach(listener => listener({ binding, event: { type: "state", state: { tabs: [tab(tabID)], focusedTabID: tabID }, error: "browser.pane.suspended" } }))
-                }}>Suspend binding</button>
-                <button onClick={() => void probe.open?.()}>Plugin open and close</button>
-                <button onClick={() => {
+                  if (binding)
+                    listeners.forEach((listener) =>
+                      listener({
+                        binding,
+                        event: {
+                          type: "state",
+                          state: { tabs: [tab(tabID)], focusedTabID: tabID },
+                          error: "browser.pane.suspended",
+                        },
+                      }),
+                    )
+                }}
+              >
+                Suspend binding
+              </button>
+              <button onClick={() => void probe.open?.()}>Plugin open and close</button>
+              <button
+                onClick={() => {
                   const binding = latest()?.binding
 
-                  if (binding) listeners.forEach(listener => listener({ binding, event: { type: "activity", tabID, reveal: "tab" } }))
-                }}>Agent show request</button>
-                {/* Off screen, so the strip below keeps its place: a test dispatches its click, as the agent's request
+                  if (binding)
+                    listeners.forEach((listener) =>
+                      listener({ binding, event: { type: "activity", tabID, reveal: "tab" } }),
+                    )
+                }}
+              >
+                Agent show request
+              </button>
+              {/* Off screen, so the strip below keeps its place: a test dispatches its click, as the agent's request
                     arrives with no input from the person. */}
-                <button style={{ position: "absolute", left: "-9999px" }} onClick={() => {
+              <button
+                style={{ position: "absolute", left: "-9999px" }}
+                onClick={() => {
                   const binding = latest()?.binding
                   const shown = Browser.TabID.make("tab_55555555-5555-5555-5555-555555555555")
 
                   if (!binding) return
                   // As main reports a tab the agent opened beside the person's and asked to show.
-                  listeners.forEach(listener => listener({ binding, event: { type: "state", state: { tabs: [tab(tabID), tab(shown)], focusedTabID: tabID } } }))
-                  listeners.forEach(listener => listener({ binding, event: { type: "activity", tabID: shown, reveal: "tab" } }))
-                }}>Agent shows another page</button>
-                <output>Plugin closed: {apiResult()}</output>
+                  listeners.forEach((listener) =>
+                    listener({
+                      binding,
+                      event: { type: "state", state: { tabs: [tab(tabID), tab(shown)], focusedTabID: tabID } },
+                    }),
+                  )
+                  listeners.forEach((listener) =>
+                    listener({ binding, event: { type: "activity", tabID: shown, reveal: "tab" } }),
+                  )
+                }}
+              >
+                Agent shows another page
+              </button>
+              <output>Plugin closed: {apiResult()}</output>
               <button
                 onClick={() => {
                   setStore("blank", true)

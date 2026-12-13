@@ -7,7 +7,12 @@ import type { SessionRef } from "@mdevs/mai-plugin/gui"
  * time, so the prompt goes at once.
  */
 export function attachable(session: SessionRef, online: boolean) {
-  return session.server.connected && session.server.compatible && session.location !== undefined && (online || session.server.local)
+  return (
+    session.server.connected &&
+    session.server.compatible &&
+    session.location !== undefined &&
+    (online || session.server.local)
+  )
 }
 
 /**

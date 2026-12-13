@@ -199,7 +199,7 @@ describe("State rebuild", () => {
   it.effect("leaves a retained value untouched when later registrations rebuild", () =>
     Effect.gen(function* () {
       const state = State.create({
-        initial: () => ({ values: new Array<string>(), tags: new Map<string, number>() }),
+        initial: () => ({ values: [] as string[], tags: new Map<string, number>() }),
         editor: (data) => data,
       })
       yield* State.batch(
@@ -229,7 +229,7 @@ describe("State rebuild", () => {
     Effect.gen(function* () {
       let drafts = 0
       const state = State.create({
-        initial: () => ({ values: new Array<number>() }),
+        initial: () => ({ values: [] as number[] }),
         editor: (data) => {
           drafts++
           let sequence = 0
@@ -257,7 +257,7 @@ describe("State rebuild", () => {
       const calls: string[] = []
       const notifications: string[][] = []
       const state = State.create({
-        initial: () => ({ values: new Array<string>() }),
+        initial: () => ({ values: [] as string[] }),
         editor: (data) => data,
         notify: (value) => Effect.sync(() => notifications.push([...value.values])),
       })
@@ -451,7 +451,7 @@ describe("State rebuild", () => {
       const state = State.create({
         initial: () => {
           initializations++
-          return { values: new Array<string>() }
+          return { values: [] as string[] }
         },
         editor: (data) => data,
       })

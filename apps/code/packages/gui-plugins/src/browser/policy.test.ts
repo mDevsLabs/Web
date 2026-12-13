@@ -30,7 +30,12 @@ test("a saved address is checked against the current workspace before allocating
   const current = { fileRoots: ["/repo/moved"], artifacts: true }
   expect(restoreRefusal("file:///repo/index.html", current)).toBe("browser.restore.outside")
 
-  for (const url of ["file:///repo/moved/index.html", "https://example.test/", "about:blank", "artifact://art_report/"]) {
+  for (const url of [
+    "file:///repo/moved/index.html",
+    "https://example.test/",
+    "about:blank",
+    "artifact://art_report/",
+  ]) {
     expect(restoreRefusal(url, current)).toBeUndefined()
   }
 
@@ -391,19 +396,26 @@ test.each([
   ["user", "agent", true, "agent", true],
   ["user", "reclaimed", false, "user", true],
   ["user", "reclaimed", true, "agent", true],
-] as const)("%s makes a tab, opener %s, agent command in flight %s: %s owns it", (origin, opener, running, owner, driven) => {
-  const control = opener === "person" ? undefined : opener
+] as const)(
+  "%s makes a tab, opener %s, agent command in flight %s: %s owns it",
+  (origin, opener, running, owner, driven) => {
+    const control = opener === "person" ? undefined : opener
 
-  const created = createdActivity(origin, opener && { agentRuns: Number(running), control })
+    const created = createdActivity(origin, opener && { agentRuns: Number(running), control })
 
-  expect(activityOwner(created)).toBe(owner)
-  expect(agentDriven(created)).toBe(driven)
-  expect(created.agentRuns).toBe(0)
-})
+    expect(activityOwner(created)).toBe(owner)
+    expect(agentDriven(created)).toBe(driven)
+    expect(created.agentRuns).toBe(0)
+  },
+)
 
 test.each([
-  ["user", false, 31, "user"], ["agent", false, 0, "agent"], ["agent", false, 31, "agent"],
-  ["agent", false, 86400, "agent"], ["agent", true, 0, "user"], ["agent", true, 31, "user"],
+  ["user", false, 31, "user"],
+  ["agent", false, 0, "agent"],
+  ["agent", false, 31, "agent"],
+  ["agent", false, 86400, "agent"],
+  ["agent", true, 0, "user"],
+  ["agent", true, 31, "user"],
 ] as const)("%s opened, person input %s, %s idle seconds: %s owns a page action", (origin, input, seconds, owner) => {
   const activity: TabActivity = { agentRuns: 0 }
   using clock = new DisposableStack()
@@ -430,8 +442,14 @@ test("the user still opens extension pages the agent may not", () => {
 // back, and a later focus shows even that tab.
 test.each([
   [{ type: "tabs.open" }, { reveal: "tab", background: false }],
-  [{ type: "tabs.open", focus: true }, { reveal: "tab", background: false }],
-  [{ type: "tabs.open", focus: false }, { reveal: "none", background: true }],
+  [
+    { type: "tabs.open", focus: true },
+    { reveal: "tab", background: false },
+  ],
+  [
+    { type: "tabs.open", focus: false },
+    { reveal: "none", background: true },
+  ],
   [{ type: "tabs.focus" }, { reveal: "tab", background: false }],
 ] as const)("agent %o shows %o", (action, shown) => {
   expect(agentTabShow(action)).toEqual(shown)

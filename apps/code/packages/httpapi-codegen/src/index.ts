@@ -3,6 +3,7 @@ import { Context, Effect, FileSystem, PlatformError, Schema, SchemaAST, SchemaRe
 import { HttpMethod, type HttpRouter } from "effect/http"
 import { HttpApi, HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
 import { format } from "prettier"
+import { toCodeDocument } from "./code-document.js"
 
 export type InputField = {
   readonly name: string
@@ -618,12 +619,11 @@ function effectTypeReferences(input: ReadonlyArray<EffectTypeReference>) {
   for (const reference of input) {
     if (SchemaAST.resolveIdentifier(reference.schema.ast) === undefined) continue
     const projected = Schema.toType(reference.schema)
-    const document = SchemaRepresentation.toCodeDocument(
-      SchemaRepresentation.toRepresentations([codegenAst(projected.ast)]),
-    )
+    const document = toCodeDocument(SchemaRepresentation.toRepresentations([codegenAst(projected.ast)]))
     const name = document.codes[0]?.Type
-    const type =
+    const rawType =
       name === undefined ? undefined : document.references.nonRecursives.find((item) => item.$ref === name)?.code.Type
+    const type = rawType === undefined ? undefined : normalizeType(rawType)
     const value = { name: reference.name, import: reference.import, ast: reference.schema.ast, type }
     asts.set(reference.schema.ast, value)
     asts.set(projected.ast, value)
@@ -647,14 +647,12 @@ function effectType(schema: Schema.Top, references: ReturnType<typeof effectType
     imports.add(direct.import)
     return direct.name
   }
-  const document = SchemaRepresentation.toCodeDocument(
-    SchemaRepresentation.toRepresentations([codegenAst(projected.ast)]),
-  )
+  const document = toCodeDocument(SchemaRepresentation.toRepresentations([codegenAst(projected.ast)]))
   const source = new Map(document.references.nonRecursives.map((reference) => [reference.$ref, reference.code.Type]))
   const expand = (type: string, seen = new Set<string>()): string => {
     for (const [name, value] of source) {
       const pattern = new RegExp(
-        `(?<![A-Za-z0-9_$.'\"])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_$.'\"])`,
+        `(?<![A-Za-z0-9_$.'"])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_$.'"])`,
         "g",
       )
       if (!pattern.test(type)) continue
@@ -672,10 +670,10 @@ function effectType(schema: Schema.Top, references: ReturnType<typeof effectType
     }
     return type
   }
-  const type = expand(document.codes[0].Type)
-  if (type.includes("DateTime.")) imports.add('import type { DateTime } from "effect"')
-  if (type.includes("Schema.")) imports.add('import type { Schema } from "effect"')
-  return type
+  const expanded = expand(document.codes[0].Type)
+  if (expanded.includes("DateTime.")) imports.add('import type { DateTime } from "effect"')
+  if (expanded.includes("Schema.")) imports.add('import type { Schema } from "effect"')
+  return normalizeType(expanded)
 }
 
 function effectInputSchema(endpoint: Endpoint, field: InputField): Schema.Top | undefined {
@@ -990,11 +988,14 @@ function renderPromiseTypes(
   }
   const outputMarkers = new Map<SchemaAST.AST, string>()
   const outputSchemas: Array<Schema.Top> = []
-  const outputTypeOf = (schema: Schema.Top) => {
+  const opaqueOutputs = new Set<number>()
+  const outputTypeOf = (schema: Schema.Top, opaque = false) => {
     const projected = Schema.toEncoded(schema)
     const cached = outputMarkers.get(projected.ast)
     if (cached !== undefined) return cached
-    const marker = `__PROMISE_TYPE_${outputSchemas.length}__`
+    const index = outputSchemas.length
+    const marker = `__PROMISE_TYPE_${index}__`
+    if (opaque) opaqueOutputs.add(index)
     outputSchemas.push(projected)
     outputMarkers.set(projected.ast, marker)
     return marker
@@ -1046,6 +1047,7 @@ function renderPromiseTypes(
                 ? streamEncodedDataSchema(successSchema)
                 : Schema.make<Schema.Top>(successSchema.events.ast)
               : successSchema,
+            isStreamSchema(successSchema) && successSchema._tag === "StreamSse" && successSchema.sseMode === "data",
           )
         return [
           ...(promiseInputMode(endpoint) === "none" ? [] : [`export type ${prefix}Input = { ${input} }`]),
@@ -1078,8 +1080,13 @@ function renderPromiseTypes(
     reservedNames.add(name)
   }
   const rendered = structuralTypes(outputSchemas, mutableOutputs, reservedNames)
+  // Le fil CSS d'un SSE retire l'encodage : `Unknown` devient `Schema.Json` dans
+  // Effect 4.2. Sur le fil, ce champ reste opaque pour le contrat publié.
+  const resolvedTypes = rendered.types.map((type, index) =>
+    opaqueOutputs.has(index) ? type.replaceAll("JsonValue", "any") : type,
+  )
   const resolve = (source: string) =>
-    rendered.types.reduce((result, type, index) => result.replaceAll(`__PROMISE_TYPE_${index}__`, type), source)
+    resolvedTypes.reduce((result, type, index) => result.replaceAll(`__PROMISE_TYPE_${index}__`, type), source)
   const resolvedErrors = errorTypes.map(resolve)
   const resolvedOperations = resolve(operations)
   const json = [...rendered.definitions, ...resolvedErrors, resolvedOperations].some((type) =>
@@ -1380,6 +1387,16 @@ function spreadObject(wholes: ReadonlyArray<string>, fields: ReadonlyArray<strin
   return `{ ${[...wholes.map((whole) => `...${whole}`), ...fields].join(", ")} }`
 }
 
+// Effect 4.2 qualifie les tableaux par `globalThis` et laisse `unknown` dans le
+// type généré : le contrat publié par ce paquet reste inchangé.
+function normalizeType(type: string) {
+  return type
+    .replaceAll("globalThis.ReadonlyArray", "ReadonlyArray")
+    .replaceAll("globalThis.Array", "Array")
+    .replaceAll("Schema.Json", "JsonValue")
+    .replaceAll(/(?<!["'])\bunknown\b(?!["'])/g, "any")
+}
+
 function identifierPart(value: string) {
   const identifier = value
     .split(/[^A-Za-z0-9]+/)
@@ -1394,7 +1411,7 @@ function structuralTypes(schemas: ReadonlyArray<Schema.Top>, mutable: boolean, r
   const representations = SchemaRepresentation.toRepresentations(
     promiseTypeAsts(schemas) as [SchemaAST.AST, ...Array<SchemaAST.AST>],
   )
-  const document = SchemaRepresentation.toCodeDocument(representations)
+  const document = toCodeDocument(representations)
   if (document.artifacts.length > 0 || Object.keys(document.references.recursives).length > 0) {
     throw new GenerationError({ reason: "Referenced Promise types are not implemented" })
   }
@@ -1424,11 +1441,10 @@ function structuralTypes(schemas: ReadonlyArray<Schema.Top>, mutable: boolean, r
   }
   const namePattern = referencePattern(names.keys())
   const render = (type: string) => {
-    const output = type
-      .replace(namePattern, (reference) => names.get(reference) ?? reference)
-      .replaceAll("Schema.Json", "JsonValue")
-      .replaceAll(/(?<!["'])\bunknown\b(?!["'])/g, "any")
-    return mutable ? mutableType(preserveStringSuggestions(output)) : preserveStringSuggestions(output)
+    const output = type.replace(namePattern, (reference) => names.get(reference) ?? reference)
+    return mutable
+      ? mutableType(preserveStringSuggestions(normalizeType(output)))
+      : preserveStringSuggestions(normalizeType(output))
   }
   const equivalent = new Map<string, string>()
   for (const reference of references) {
@@ -1487,14 +1503,14 @@ function uniqueTypeName(seed: string, used: ReadonlySet<string>, suffix = 1): st
 }
 
 function structuralType(schema: Schema.Top) {
-  const document = SchemaRepresentation.toCodeDocument(SchemaRepresentation.toRepresentations([promiseTypeAst(schema)]))
+  const document = toCodeDocument(SchemaRepresentation.toRepresentations([promiseTypeAst(schema)]))
   if (document.artifacts.length > 0 || Object.keys(document.references.recursives).length > 0) {
     throw new GenerationError({ reason: "Referenced Promise types are not implemented" })
   }
   const expand = expandReferences(
     new Map(document.references.nonRecursives.map((reference) => [reference.$ref, reference.code.Type])),
   )
-  return preserveStringSuggestions(expand(document.codes[0].Type).replaceAll("Schema.Json", "JsonValue"))
+  return preserveStringSuggestions(normalizeType(expand(document.codes[0].Type)))
 }
 
 function includesUndefined(ast: SchemaAST.AST): boolean {
@@ -1944,7 +1960,8 @@ function assertPortable(schema: Schema.Top, path: string, portable: Map<SchemaAS
         (typeof representation === "object" &&
           representation !== null &&
           "id" in representation &&
-          representation.id === "effect/schema/Json") ||
+          typeof representation.id === "string" &&
+          representation.id.startsWith("effect/schema/")) ||
         (ast.annotations?.["~constructor"] !== undefined && ast.typeParameters[0] !== undefined)
       return supported && ast.typeParameters.every(visit)
     }
@@ -2267,7 +2284,7 @@ function renderSchemas(slots: ReadonlyArray<Slot>) {
       tagged.fields.map(([name, schema]) => ({ name: `Class${classIndex}${name}`, schema })),
     ),
   ]
-  const document = SchemaRepresentation.toCodeDocument(
+  const document = toCodeDocument(
     SchemaRepresentation.toRepresentations(
       codegenAsts(
         expanded.map((slot) => slot.schema.annotate({ httpApiStatus: resolveHttpApiStatus(slot.schema.ast) }).ast),

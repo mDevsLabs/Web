@@ -96,14 +96,10 @@
   }
 
   [data-component="button-v2"][data-variant="neutral"]:is(:active, [data-state="pressed"], [data-expanded]):not(
-      :disabled
-    ) {
+    :disabled
+  ) {
     background-image:
-      linear-gradient(
-        90deg,
-        var(--v2-overlay-simple-overlay-pressed) 0%,
-        var(--v2-overlay-simple-overlay-pressed) 100%
-      ),
+      linear-gradient(90deg, var(--v2-overlay-simple-overlay-pressed) 0%, var(--v2-overlay-simple-overlay-pressed) 100%),
       linear-gradient(90deg, var(--v2-background-bg-button-neutral) 0%, var(--v2-background-bg-button-neutral) 100%);
   }
 
@@ -127,11 +123,7 @@
 
   [data-component="button-v2"][data-variant="danger"]:is(:active, [data-state="pressed"]):not(:disabled) {
     background-image:
-      linear-gradient(
-        90deg,
-        var(--v2-overlay-simple-overlay-pressed) 0%,
-        var(--v2-overlay-simple-overlay-pressed) 100%
-      ),
+      linear-gradient(90deg, var(--v2-overlay-simple-overlay-pressed) 0%, var(--v2-overlay-simple-overlay-pressed) 100%),
       linear-gradient(90deg, var(--v2-background-bg-button-neutral) 0%, var(--v2-background-bg-button-neutral) 100%);
   }
 
@@ -154,11 +146,7 @@
 
   [data-component="button-v2"][data-variant="warning"]:is(:active, [data-state="pressed"]):not(:disabled) {
     background-image:
-      linear-gradient(
-        90deg,
-        var(--v2-overlay-simple-overlay-pressed) 0%,
-        var(--v2-overlay-simple-overlay-pressed) 100%
-      ),
+      linear-gradient(90deg, var(--v2-overlay-simple-overlay-pressed) 0%, var(--v2-overlay-simple-overlay-pressed) 100%),
       linear-gradient(90deg, var(--v2-background-bg-button-neutral) 0%, var(--v2-background-bg-button-neutral) 100%);
   }
 
@@ -240,8 +228,8 @@
   }
 
   [data-component="button-v2"][data-variant="ghost"]:is(:hover, [data-state="hover"]):not(:disabled):not(
-      [data-expanded]
-    ) {
+    [data-expanded]
+  ) {
     background-color: var(--v2-overlay-simple-overlay-hover);
   }
 
@@ -271,8 +259,8 @@
 
   @media (hover: hover) {
     [data-component="button-v2"][data-variant="ghost-muted"]:is(:hover, [data-state="hover"]):not(:disabled):not(
-        [data-expanded]
-      ) {
+      [data-expanded]
+    ) {
       background-color: var(--v2-overlay-simple-overlay-hover);
     }
   }
@@ -326,8 +314,8 @@
   }
 
   [data-component="button-v2"][data-variant="ghost-faint"]:is(:hover, [data-state="hover"]):not(:disabled):not(
-      [data-expanded]
-    ) {
+    [data-expanded]
+  ) {
     background-color: var(--v2-overlay-simple-overlay-hover);
   }
 

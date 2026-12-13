@@ -83,7 +83,10 @@ export async function sweepSnapshots(scratch: SnapshotScratch, legacy: readonly 
     ),
   )
 
-  await Promise.all([...own.map((entry) => remove(entry, scratch)), ...earlier.flat().map((entry) => removeFlat(entry, scratch))])
+  await Promise.all([
+    ...own.map((entry) => remove(entry, scratch)),
+    ...earlier.flat().map((entry) => removeFlat(entry, scratch)),
+  ])
 }
 
 // Windows refuses to delete a file an indexer or a virus scanner holds open for a moment, so it tries once more.

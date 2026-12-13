@@ -130,7 +130,6 @@ export async function createBrowserProfile(input: {
   // Browser icons by application path, read once; undefined for an application without one.
   const icons = new Map<string, string | undefined>()
 
-
   // What each package's files show, read once per directory and version: describing runs after every change.
   const scans = new Map<string, Promise<ExtensionFiles>>()
 
@@ -143,10 +142,17 @@ export async function createBrowserProfile(input: {
   }
 
   const describe = async (record: StoredExtension): Promise<ProfileExtension | undefined> => {
-    if (changed.has(record.id) || !record.digest) return {
-      id: record.id, name: record.name ?? record.id, version: "", enabled: false, source: record.source,
-      changed: true, access: [], compatibility: { level: "partial", missing: [] },
-    }
+    if (changed.has(record.id) || !record.digest)
+      return {
+        id: record.id,
+        name: record.name ?? record.id,
+        version: "",
+        enabled: false,
+        source: record.source,
+        changed: true,
+        access: [],
+        compatibility: { level: "partial", missing: [] },
+      }
     const manifest = await readManifest(record.directory)
 
     if (!manifest) return undefined
@@ -202,16 +208,19 @@ export async function createBrowserProfile(input: {
 
   const closing = new AbortController()
   const lifetime = AbortSignal.any([input.signal, closing.signal])
-  const filters = createFilterGate(lifetime, id => input.log.write("warn", "extension readiness unconfirmed; continuing navigation", { id }))
+  const filters = createFilterGate(lifetime, (id) =>
+    input.log.write("warn", "extension readiness unconfirmed; continuing navigation", { id }),
+  )
 
   const fallback = {
     reported: new Set<string>(),
-    log: (id: string) => input.log.write("info", "filter engine shape not recognized; using registered request listeners", { id }),
+    log: (id: string) =>
+      input.log.write("info", "filter engine shape not recognized; using registered request listeners", { id }),
   }
 
   const monitor = (extension: Extension) => {
     if (filterKind(extension)) {
-      filters.start(extension.id, signal => filterReady(session, extension, signal, fallback))
+      filters.start(extension.id, (signal) => filterReady(session, extension, signal, fallback))
     }
   }
 
@@ -221,14 +230,17 @@ export async function createBrowserProfile(input: {
 
     if (existing) return
 
-    const managed = /^[a-p]{32}$/.test(record.id) && record.directory === path.join(directory, record.id) &&
-      await realpath(record.directory).catch(() => undefined) === path.join(await realpath(directory), record.id)
+    const managed =
+      /^[a-p]{32}$/.test(record.id) &&
+      record.directory === path.join(directory, record.id) &&
+      (await realpath(record.directory).catch(() => undefined)) === path.join(await realpath(directory), record.id)
 
     // Chromium writes compiled DNR rules into this reserved directory after a load. Never trust or load an on-disk
     // rules cache: regenerate it from the approved rules. A failure to clear it must fail the digest comparison.
-    if (managed && record.digest) await rm(path.join(record.directory, "_metadata"), { recursive: true, force: true }).catch(() => undefined)
+    if (managed && record.digest)
+      await rm(path.join(record.directory, "_metadata"), { recursive: true, force: true }).catch(() => undefined)
 
-    if (!managed || !record.digest || await extensionDigest(record.directory) !== record.digest) {
+    if (!managed || !record.digest || (await extensionDigest(record.directory)) !== record.digest) {
       changed.add(record.id)
 
       return
@@ -314,13 +326,19 @@ export async function createBrowserProfile(input: {
     const failed: InstallResult = { type: "failed", reason: record.source === "store" ? "download" : "manifest" }
     const previous = stored.value.find((item) => item.directory === folder || item.id === record.id)
 
-    if (previous && (previous.source !== record.source || previous.directory !== folder || previous.id !== record.id || previous.origin !== record.origin))
+    if (
+      previous &&
+      (previous.source !== record.source ||
+        previous.directory !== folder ||
+        previous.id !== record.id ||
+        previous.origin !== record.origin)
+    )
       return { type: "failed", reason: "collision" }
     const staging = await stageExtension(directory, fill)
 
     if (!staging) return failed
     const digest = await extensionDigest(staging)
-    const manifest = digest && await readManifest(staging)
+    const manifest = digest && (await readManifest(staging))
 
     if (!digest || !manifest || manifest.theme !== undefined) {
       await rm(staging, { recursive: true, force: true })
@@ -336,9 +354,18 @@ export async function createBrowserProfile(input: {
     const summary = reviewAccess(manifest, previous?.grants)
     pending = { token, staging, record: { ...record, name, digest, grants: summary.grants } }
 
-    return { type: compatibility.level === "unsupported" ? "unsupported" : "review", token, name, id: record.id, store,
-      icon: await extensionIcon(staging, manifest), replaces: previous?.name ?? previous?.id, compatibility,
-      ...summary.grants, sites: summary.sites, added: summary.added,
+    return {
+      type: compatibility.level === "unsupported" ? "unsupported" : "review",
+      token,
+      name,
+      id: record.id,
+      store,
+      icon: await extensionIcon(staging, manifest),
+      replaces: previous?.name ?? previous?.id,
+      compatibility,
+      ...summary.grants,
+      sites: summary.sites,
+      added: summary.added,
     }
   }
 
@@ -347,7 +374,7 @@ export async function createBrowserProfile(input: {
     const { staging, record } = pending
     pending = undefined
 
-    if (await extensionDigest(staging) !== record.digest) {
+    if ((await extensionDigest(staging)) !== record.digest) {
       await rm(staging, { recursive: true, force: true })
 
       return { type: "failed", reason: "expired" }
@@ -385,7 +412,6 @@ export async function createBrowserProfile(input: {
     finishInstall(result.type === "installed")
 
     if (result.type === "installed") {
-
       if (swapped.backup) void rm(swapped.backup, { recursive: true, force: true }).catch(() => undefined)
 
       return result
@@ -465,7 +491,11 @@ export async function createBrowserProfile(input: {
       const { groupSites } = await import("./sites")
 
       // Safari records no last use, so its list is by name.
-      return { type: "listed", sites: groupSites(hosts, Date.now() / 1000), order: hosts.some((host) => host.used > 0) ? "recent" : "name" }
+      return {
+        type: "listed",
+        sites: groupSites(hosts, Date.now() / 1000),
+        order: hosts.some((host) => host.used > 0) ? "recent" : "name",
+      }
     },
     /** Imports a browser profile's cookies, or with `sites` only those of the chosen sites. */
     async importBrowser(source: string, profile: string, sites?: readonly string[]): Promise<ImportResult> {
@@ -516,14 +546,18 @@ export async function createBrowserProfile(input: {
 
       if (excludeOrigins.length) {
         await session.clearData({ excludeOrigins, originMatchingMode: "origin-in-all-contexts" })
-        await session.clearStorageData({ storages: ["cookies", "filesystem", "indexdb", "localstorage", "shadercache", "cachestorage"] })
+        await session.clearStorageData({
+          storages: ["cookies", "filesystem", "indexdb", "localstorage", "shadercache", "cachestorage"],
+        })
       } else await session.clearStorageData()
       await session.clearCache()
       // HTTP sign-ins (Basic, Digest, NTLM) live in Chromium's auth cache, which neither of those clears.
       await session.clearAuthCache()
       // Remote servers' pages sign out too, whether or not they shared the profile's sign-ins. Their proxy's own
       // sign-in is answered again on demand (network.ts).
-      await Promise.all(signIns.partitions().map((other) => Promise.all([other.clearStorageData(), other.clearAuthCache()])))
+      await Promise.all(
+        signIns.partitions().map((other) => Promise.all([other.clearStorageData(), other.clearAuthCache()])),
+      )
     },
     async browserExtensions(source: string, profile: string) {
       const folder = await chromiumProfileDirectory(source, profile)
@@ -541,7 +575,12 @@ export async function createBrowserProfile(input: {
               name: await displayName(item.directory, manifest),
               version: manifest.version,
               icon: await extensionIcon(item.directory, manifest),
-              installed: stored.value.some((record) => !changed.has(record.id) && record.source === "browser" && record.origin === path.dirname(item.directory)),
+              installed: stored.value.some(
+                (record) =>
+                  !changed.has(record.id) &&
+                  record.source === "browser" &&
+                  record.origin === path.dirname(item.directory),
+              ),
               compatibility: await compatibilityOf(item.directory, manifest),
               access: extensionAccess(manifest),
             },
@@ -562,10 +601,12 @@ export async function createBrowserProfile(input: {
       await discard()
 
       if (request.kind !== "store") {
-        const profile = request.kind === "browser" && await chromiumProfileDirectory(request.source, request.profile)
+        const profile = request.kind === "browser" && (await chromiumProfileDirectory(request.source, request.profile))
 
-        const folder = request.kind === "folder" ? await realpath(request.path).catch(() => undefined) :
-          profile && (await profileExtensions(profile)).find((item) => item.id === request.id)?.directory
+        const folder =
+          request.kind === "folder"
+            ? await realpath(request.path).catch(() => undefined)
+            : profile && (await profileExtensions(profile)).find((item) => item.id === request.id)?.directory
 
         if (!folder) return { type: "failed", reason: "manifest" }
         // An unpacked manifest cannot authenticate its key. Give each local source a private profile identity, stable
@@ -573,19 +614,30 @@ export async function createBrowserProfile(input: {
         const origin = request.kind === "browser" ? path.dirname(folder) : folder
         const previous = stored.value.find((record) => record.source === request.kind && record.origin === origin)
 
-        const key = previous?.localKey ? Buffer.from(previous.localKey, "base64") :
-          generateKeyPairSync("ec", { namedCurve: "prime256v1" }).publicKey.export({ format: "der", type: "spki" })
+        const key = previous?.localKey
+          ? Buffer.from(previous.localKey, "base64")
+          : generateKeyPairSync("ec", { namedCurve: "prime256v1" }).publicKey.export({ format: "der", type: "spki" })
 
         const id = extensionID(key)
 
-        return review({ id, enabled: true, source: request.kind, origin, localKey: key.toString("base64"), directory: path.join(directory, id) }, async (staging) => {
-          await cp(folder, staging, {
-            recursive: true,
-            filter: async (item) => path.basename(item) !== "_metadata" && !(await lstat(item)).isSymbolicLink(),
-          })
+        return review(
+          {
+            id,
+            enabled: true,
+            source: request.kind,
+            origin,
+            localKey: key.toString("base64"),
+            directory: path.join(directory, id),
+          },
+          async (staging) => {
+            await cp(folder, staging, {
+              recursive: true,
+              filter: async (item) => path.basename(item) !== "_metadata" && !(await lstat(item)).isSymbolicLink(),
+            })
 
-          return pinKey(staging, key)
-        })
+            return pinKey(staging, key)
+          },
+        )
       }
 
       const target = storeTarget(request.url)
@@ -596,13 +648,17 @@ export async function createBrowserProfile(input: {
 
       if (!parsed) return { type: "failed", reason: "download" }
 
-      return review({ id: target.id, directory: path.join(directory, target.id), enabled: true, source: "store" }, async (staging) => {
-        await unzip(parsed.zip, staging)
-        // Electron discards store metadata on unpacked loads. Remove it before approval, not from the digest check.
-        await rm(path.join(staging, "_metadata"), { recursive: true, force: true })
+      return review(
+        { id: target.id, directory: path.join(directory, target.id), enabled: true, source: "store" },
+        async (staging) => {
+          await unzip(parsed.zip, staging)
+          // Electron discards store metadata on unpacked loads. Remove it before approval, not from the digest check.
+          await rm(path.join(staging, "_metadata"), { recursive: true, force: true })
 
-        return pinKey(staging, parsed.key)
-      }, target.store)
+          return pinKey(staging, parsed.key)
+        },
+        target.store,
+      )
     },
     async remove(id: string) {
       filters.remove(id)

@@ -52,9 +52,7 @@ const decode = Schema.decodeUnknownSync(Info)
 const document = path.join(import.meta.dir, "mai.json")
 
 describe("config plugin reloads", () => {
-  for (const input of [
-    { root: ".agents", global: false },
-  ]) {
+  for (const input of [{ root: ".agents", global: false }]) {
     it.live(`loads skills when ${input.root} appears after startup`, () =>
       Effect.acquireDisposable(Effect.promise(() => tmpdir())).pipe(
         Effect.flatMap((tmp) =>

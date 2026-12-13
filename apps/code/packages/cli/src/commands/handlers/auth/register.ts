@@ -76,7 +76,7 @@ const runRegister = Effect.fn("cli.auth.register.run")(function* (input: {
   progress.start("Création du compte et envoi du code OTP…")
   const initialStep = yield* Effect.tryPromise(() => client.register(email, usernameInput, secret))
   if (!initialStep.ok) {
-    progress.stop(initialStep.message, 1)
+    progress.stop(initialStep.message)
     return yield* Effect.fail(new Error(initialStep.message))
   }
   progress.stop(`Code de vérification envoyé à ${email}.`)

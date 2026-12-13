@@ -70,7 +70,10 @@ export function transitionPrompts(state: PromptState, event: PromptEvent): Promp
       // A repeat shows the same item again, which the pane treats as new: its input protection starts over.
       if (joined)
         return {
-          state: { ...state, items: state.items.map((item) => (item === joined ? { ...item, asked: item.asked + 1 } : item)) },
+          state: {
+            ...state,
+            items: state.items.map((item) => (item === joined ? { ...item, asked: item.asked + 1 } : item)),
+          },
           id: joined.id,
           ended: [],
         }
@@ -88,7 +91,8 @@ export function transitionPrompts(state: PromptState, event: PromptEvent): Promp
       const kinds = event.kinds
 
       const ended = state.items.filter(
-        (item) => (!kinds || kinds.includes(item.kind)) && (!event.navigation || (item.kind === "auth" && item.navigation)),
+        (item) =>
+          (!kinds || kinds.includes(item.kind)) && (!event.navigation || (item.kind === "auth" && item.navigation)),
       )
 
       if (!ended.length) return { state, ended: [] }
@@ -107,7 +111,9 @@ export function transitionPrompts(state: PromptState, event: PromptEvent): Promp
  */
 export function selectPrompt(state: PromptState) {
   return (
-    state.items.find((item) => item.kind === "leave") ?? state.items.find((item) => item.kind === "auth") ?? state.items[0]
+    state.items.find((item) => item.kind === "leave") ??
+    state.items.find((item) => item.kind === "auth") ??
+    state.items[0]
   )
 }
 
@@ -187,9 +193,18 @@ export function transitionVisit(state: Visit, event: VisitEvent): VisitTransitio
     case "redirected":
       return { state: state.pending === undefined ? state : { ...state, pending: event.url } }
     case "committed":
-      if (event.origin !== state.committed) return { state: createVisit(event.origin), clear: { kinds: ["permission", "leave", "system", "auth"] }, ended: true }
+      if (event.origin !== state.committed)
+        return {
+          state: createVisit(event.origin),
+          clear: { kinds: ["permission", "leave", "system", "auth"] },
+          ended: true,
+        }
 
-      return { state: { ...state, pending: undefined }, clear: { kinds: ["permission", "leave", "system"] }, ended: false }
+      return {
+        state: { ...state, pending: undefined },
+        clear: { kinds: ["permission", "leave", "system"] },
+        ended: false,
+      }
     case "stopped":
       return { state: { ...state, pending: undefined }, clear: { kinds: ["auth"], navigation: true } }
     case "intended":
@@ -211,7 +226,9 @@ export function transitionVisit(state: Visit, event: VisitEvent): VisitTransitio
       return { state: { ...state, attempts: { ...state.attempts, [event.key]: event.attempt } } }
     case "dismissed":
       return {
-        state: state.dismissed.includes(event.origin) ? state : { ...state, dismissed: [...state.dismissed, event.origin] },
+        state: state.dismissed.includes(event.origin)
+          ? state
+          : { ...state, dismissed: [...state.dismissed, event.origin] },
       }
   }
 }
@@ -228,15 +245,21 @@ export function promptSite(url: string, top: string, frame?: { readonly origin: 
   const protocol = URL.canParse(url) ? new URL(url).protocol : ""
 
   // A local preview is its workspace file to the user, wherever Chromium serves it from.
-  if (origin.startsWith(`${previewScheme}:`) || (origin === "null" && (protocol === "file:" || protocol === `${previewScheme}:`)))
+  if (
+    origin.startsWith(`${previewScheme}:`) ||
+    (origin === "null" && (protocol === "file:" || protocol === `${previewScheme}:`))
+  )
     return { kind: "file" as const, host: "", embedded }
 
-  if (origin === "null" || !/^https?:$/.test(new URL(origin).protocol)) return { kind: "page" as const, host: "", embedded }
+  if (origin === "null" || !/^https?:$/.test(new URL(origin).protocol))
+    return { kind: "page" as const, host: "", embedded }
 
   return { kind: "web" as const, host: displayHost(origin), embedded }
 }
 
 /** Page-supplied text the pane shows as text: bounded, without controls that reorder or hide what follows. */
 export function promptText(text: string, max: number) {
-  return text.replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu, "").slice(0, max)
+  return text
+    .replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu, "")
+    .slice(0, max)
 }

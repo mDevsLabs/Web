@@ -134,10 +134,7 @@ describe("diff viewer file tree utilities", () => {
   })
 
   test("collapses expanded unary children under the first visible directory id", () => {
-    const tree = buildFileTree([
-      { file: "packages/mai/src/cli/app.ts" },
-      { file: "packages/mai/src/server/server.ts" },
-    ])
+    const tree = buildFileTree([{ file: "packages/mai/src/cli/app.ts" }, { file: "packages/mai/src/server/server.ts" }])
     const packages = tree.nodes.find((node) => node.kind === "directory" && node.name === "packages")!
 
     expect(flattenFileTree(tree, new Set()).map((row) => row.name)).toEqual(["packages/mai/src"])

@@ -160,6 +160,21 @@ export function createFetch(override?: FetchHandler, events?: ReturnType<typeof 
       })
     if (url.pathname === "/api/reference")
       return json({ location: { directory, project: { id: "proj_test", directory, canonical: directory } }, data: [] })
+    if (url.pathname === "/api/experimental/session/stats")
+      return json({
+        range: { from: new Date(0).toISOString(), to: new Date(0).toISOString() },
+        sessions: 0,
+        subagents: 0,
+        prompts: 0,
+        steps: 0,
+        tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
+        cost: 0,
+        tools: { mode: "none" },
+        activeDays: 0,
+        streak: 0,
+        activity: [],
+        models: [],
+      })
     if (url.pathname === "/api/experimental/usage/limits")
       return json({
         location: { directory, project: { id: "proj_test", directory, canonical: directory } },
@@ -189,6 +204,9 @@ export function createFetch(override?: FetchHandler, events?: ReturnType<typeof 
         apiBase: "https://mai-officiel.vercel.app/api/code",
         source: "none",
       })
+    if (url.pathname === "/mai-auth/plugins" || url.pathname === "/mai-auth/mcp-templates")
+      return json({ ok: false, authenticated: false, requiresRelogin: true }, { status: 401 })
+    if (url.pathname === "/mai-auth/catalog") return json({ ok: false }, { status: 404 })
     throw new Error(`unexpected request: ${url.pathname}`)
   }
   fetch.preconnect = () => {}

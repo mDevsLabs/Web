@@ -65,22 +65,22 @@
 /* An inset overlay keeps the surface colour underneath, the same hover the text input uses. */
 @media (hover: hover) {
   [data-component="select-v2"]:where(:hover):not(
-      [data-disabled],
-      [data-invalid],
-      [data-expanded],
-      [data-appearance="inline"],
-      [data-surface="invisible"]
-    ):not(:focus-within) {
+    [data-disabled],
+    [data-invalid],
+    [data-expanded],
+    [data-appearance="inline"],
+    [data-surface="invisible"]
+  ):not(:focus-within) {
     box-shadow:
       inset 0 0 0 100vmax var(--v2-overlay-simple-overlay-hover),
       var(--v2-elevation-input);
   }
 
   [data-component="select-v2"][data-surface="invisible"]:where(:hover):not(
-      [data-disabled],
-      [data-invalid],
-      [data-expanded]
-    ):not(:focus-within) {
+    [data-disabled],
+    [data-invalid],
+    [data-expanded]
+  ):not(:focus-within) {
     background: var(--v2-overlay-simple-overlay-hover);
   }
 }
@@ -208,8 +208,8 @@
 }
 
 [data-component="select-v2"][data-appearance="inline"]:where(:hover):not([data-disabled], [data-invalid]):not(
-    :focus-within
-  ):not([data-expanded]) {
+  :focus-within
+):not([data-expanded]) {
   background: var(--v2-overlay-simple-overlay-hover);
 }
 
@@ -225,8 +225,8 @@
 }
 
 [data-component="select-v2"][data-appearance="inline"]:where(:active):not([data-disabled], [data-invalid]):not(
-    [data-expanded]
-  ) {
+  [data-expanded]
+) {
   background: var(--v2-overlay-simple-overlay-pressed);
 }
 

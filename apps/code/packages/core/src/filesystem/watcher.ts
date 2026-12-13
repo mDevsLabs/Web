@@ -1,6 +1,6 @@
 export * as Watcher from "./watcher.js"
 
-// @ts-ignore
+// @ts-expect-error
 import { createWrapper } from "@parcel/watcher/wrapper.js"
 import type ParcelWatcher from "@parcel/watcher"
 import { makeGlobalNode } from "@mdevs/mai-util/effect/app-node"

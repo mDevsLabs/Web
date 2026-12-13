@@ -55,8 +55,7 @@ it.live("a deferred transaction lets other connections write while it reads", ()
       yield* db.run(sql`CREATE TABLE probe (value TEXT)`)
 
       const other = yield* db.transaction(
-        (tx) =>
-          tx.all(sql`SELECT * FROM probe`).pipe(Effect.andThen(writeFromOtherConnection(filename, "other"))),
+        (tx) => tx.all(sql`SELECT * FROM probe`).pipe(Effect.andThen(writeFromOtherConnection(filename, "other"))),
         { behavior: "deferred" },
       )
 
@@ -77,11 +76,13 @@ it.live("concurrent nested transactions roll back only their own writes", () =>
         [
           tx
             .transaction((inner) =>
-              inner.run(sql`INSERT INTO probe VALUES ('failed')`).pipe(
-                Effect.andThen(Effect.yieldNow),
-                Effect.andThen(Effect.yieldNow),
-                Effect.andThen(Effect.fail("boom")),
-              ),
+              inner
+                .run(sql`INSERT INTO probe VALUES ('failed')`)
+                .pipe(
+                  Effect.andThen(Effect.yieldNow),
+                  Effect.andThen(Effect.yieldNow),
+                  Effect.andThen(Effect.fail("boom")),
+                ),
             )
             .pipe(Effect.ignore),
           tx.transaction((inner) =>

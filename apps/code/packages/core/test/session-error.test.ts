@@ -80,7 +80,9 @@ describe("toSessionError", () => {
       type: "error",
       error: { type: "FreeUsageLimitError", message: "Rate limit exceeded. Please try again later." },
     }
-    const free = fail("https://mai-officiel.vercel.app/inference/openai/v1/chat/completions", freeBody, { "retry-after": "3600" })
+    const free = fail("https://mai-officiel.vercel.app/inference/openai/v1/chat/completions", freeBody, {
+      "retry-after": "3600",
+    })
     expect(free.isRetryable).toBe(false)
     expect(toSessionError(free)).toEqual({
       type: "provider.free-limit",
@@ -104,7 +106,9 @@ describe("toSessionError", () => {
       error: { type: "GoUsageLimitError", message: "Go usage limit exceeded" },
       metadata: { workspace: "wrk_go_limit", limitName: "5 hour" },
     }
-    const go = fail("https://mai-officiel.vercel.app/inference/go/openai/v1/chat/completions", goBody, { "retry-after": "120" })
+    const go = fail("https://mai-officiel.vercel.app/inference/go/openai/v1/chat/completions", goBody, {
+      "retry-after": "120",
+    })
     expect(go.isRetryable).toBe(false)
     expect(toSessionError(go)).toEqual({
       type: "provider.go-limit",

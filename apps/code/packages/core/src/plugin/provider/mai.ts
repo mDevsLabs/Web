@@ -58,7 +58,11 @@ export const MaiCodePlugin = define({
     if (activeToken) {
       activeModels = DEFAULT_MAI_MODELS
       const synced = yield* Effect.promise(() =>
-        fetchMaiModels(activeToken, { apiV1Base: getMaiCodeApiV1Base() }),
+        fetchMaiModels(activeToken, {
+          apiV1Base: getMaiCodeApiV1Base(),
+          cache: true,
+          env: process.env,
+        }),
       )
       if (synced.requiresRelogin) {
         // Jeton refusé par le backend : aucun modèle disponible tant que la session n'est pas renouvelée.
@@ -78,11 +82,7 @@ export const MaiCodePlugin = define({
     yield* ctx.provider.transform((providers) => {
       const currentToken = resolveActiveMaiToken()
       const hasSession = Boolean(currentToken && activeToken)
-      const resolvedModels = hasSession
-        ? activeModels.length > 0
-          ? activeModels
-          : DEFAULT_MAI_MODELS
-        : []
+      const resolvedModels = hasSession ? (activeModels.length > 0 ? activeModels : DEFAULT_MAI_MODELS) : []
       const info: ProviderSchema.Info = {
         id: Provider.ID.mai,
         integrationID: MAI_INTEGRATION_ID,

@@ -26,7 +26,7 @@ export function siteListMove(key: string, index: number, count: number, page: nu
 export function siteTypeAhead(sites: readonly string[], from: number, typed: string) {
   const text = typed.toLowerCase()
   const repeated = text.length > 1 && [...text].every((letter) => letter === text[0])
-  const prefix = repeated ? text[0] ?? "" : text
+  const prefix = repeated ? (text[0] ?? "") : text
   const start = repeated || text.length === 1 ? from + 1 : from
   const order = [...sites.keys()].map((offset) => (start + offset) % Math.max(1, sites.length))
   const found = order.find((index) => sites[index]?.startsWith(prefix))

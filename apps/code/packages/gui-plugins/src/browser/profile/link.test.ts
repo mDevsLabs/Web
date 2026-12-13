@@ -6,7 +6,11 @@ type Listener = Parameters<MirroredSession["cookies"]["on"]>[1]
 /** While `list` is set, a read of the store's whole list waits for it; a rejection fails the read. */
 type Gate = { list?: Promise<void> }
 
-type Logged = { readonly level: string; readonly message: string; readonly data: Readonly<Record<string, number | string>> }
+type Logged = {
+  readonly level: string
+  readonly message: string
+  readonly data: Readonly<Record<string, number | string>>
+}
 
 const cookie = (site: number, value: string, extra: Partial<Electron.Cookie> = {}): Electron.Cookie => ({
   name: "sid",
@@ -78,7 +82,8 @@ function createStore(initial: readonly Electron.Cookie[] = []) {
           const url = new URL(filter.url)
 
           return [...cookies.values()].filter(
-            (item) => item.name === filter.name && sentTo(item, url.hostname) && url.pathname.startsWith(item.path ?? "/"),
+            (item) =>
+              item.name === filter.name && sentTo(item, url.hostname) && url.pathname.startsWith(item.path ?? "/"),
           )
         }
 
@@ -201,36 +206,44 @@ test("a sign-in only the partition holds goes to the profile, and where both hol
   await mirror.started
   await settled(profile, other)
 
-  expect([profile.value(1), profile.value(2), other.value(1), other.value(2)]).toEqual(["profile", "remote", "profile", "remote"])
+  expect([profile.value(1), profile.value(2), other.value(1), other.value(2)]).toEqual([
+    "profile",
+    "remote",
+    "profile",
+    "remote",
+  ])
   expect(logged[1]?.data).toMatchObject({ profile: 1, remote: 2, toRemote: 1, toProfile: 1 })
   expect(profile.calls.sites + profile.calls.keys + other.calls.sites + other.calls.keys).toBe(0)
   await mirror.stop(false)
 })
 
-test.each([10, 3_000])("a page changes one of %i sign-ins: each store is asked for that one site's cookie, once", async (count) => {
-  const profile = createStore(many(count))
-  const other = createStore()
-  const { mirror } = mirrored(profile, other)
-  await mirror.started
-  await settled(profile, other)
-  const before = { profile: { ...profile.calls }, other: { ...other.calls } }
-  profile.page.set(cookie(7, "v2"))
-  await settled(profile, other)
+test.each([10, 3_000])(
+  "a page changes one of %i sign-ins: each store is asked for that one site's cookie, once",
+  async (count) => {
+    const profile = createStore(many(count))
+    const other = createStore()
+    const { mirror } = mirrored(profile, other)
+    await mirror.started
+    await settled(profile, other)
+    const before = { profile: { ...profile.calls }, other: { ...other.calls } }
+    profile.page.set(cookie(7, "v2"))
+    await settled(profile, other)
 
-  expect(other.value(7)).toBe("v2")
-  // One read per store for the change, one write, and nothing for the write's echo.
-  expect(profile.calls).toEqual({ ...before.profile, sites: 1 })
-  expect(other.calls).toEqual({ ...before.other, sites: 1, sets: before.other.sets + 1 })
+    expect(other.value(7)).toBe("v2")
+    // One read per store for the change, one write, and nothing for the write's echo.
+    expect(profile.calls).toEqual({ ...before.profile, sites: 1 })
+    expect(other.calls).toEqual({ ...before.other, sites: 1, sets: before.other.sets + 1 })
 
-  // The remote server's page signs out: the profile does too, with one read per store again.
-  other.page.remove(cookie(7, "v2"))
-  await settled(profile, other)
+    // The remote server's page signs out: the profile does too, with one read per store again.
+    other.page.remove(cookie(7, "v2"))
+    await settled(profile, other)
 
-  expect(profile.value(7)).toBeUndefined()
-  expect(profile.calls).toEqual({ ...before.profile, sites: 2, removes: 1 })
-  expect(other.calls).toEqual({ ...before.other, sites: 2, sets: before.other.sets + 1 })
-  await mirror.stop(false)
-})
+    expect(profile.value(7)).toBeUndefined()
+    expect(profile.calls).toEqual({ ...before.profile, sites: 2, removes: 1 })
+    expect(other.calls).toEqual({ ...before.other, sites: 2, sets: before.other.sets + 1 })
+    await mirror.stop(false)
+  },
+)
 
 test("a store that reports a sign-in both stores already hold, or the removal of one neither holds, is asked nothing", async () => {
   const profile = createStore(many(10))
@@ -310,7 +323,10 @@ test("a store that cannot be listed fails the copy, which the log says, and its 
   const { mirror, logged } = mirrored(profile, other)
   await mirror.started
 
-  expect(logged.map((line) => `${line.level} ${line.message}`)).toEqual(["info browser sign-in copy started", "warn browser sign-in copy failed"])
+  expect(logged.map((line) => `${line.level} ${line.message}`)).toEqual([
+    "info browser sign-in copy started",
+    "warn browser sign-in copy failed",
+  ])
   expect(logged[1]?.data.cause).toBe("Error: store closed")
   profile.page.set(cookie(1, "v2"))
   await settled(profile, other)
@@ -324,13 +340,18 @@ test("a cookie a store refuses is counted and named in the log, and the rest of 
   const other = createStore()
   const set = other.session.cookies.set
 
-  other.session.cookies.set = (details) => (details.url.includes("site-7.") ? Promise.reject(new Error("refused")) : set(details))
+  other.session.cookies.set = (details) =>
+    details.url.includes("site-7.") ? Promise.reject(new Error("refused")) : set(details)
   const { mirror, logged } = mirrored(profile, other)
   await mirror.started
   await settled(profile, other)
 
   expect(other.size()).toBe(39)
-  expect(logged[1]).toMatchObject({ level: "warn", message: "browser sign-in copy finished", data: { toRemote: 40, refused: 1, cause: "Error: refused" } })
+  expect(logged[1]).toMatchObject({
+    level: "warn",
+    message: "browser sign-in copy finished",
+    data: { toRemote: 40, refused: 1, cause: "Error: refused" },
+  })
   await mirror.stop(false)
 })
 
@@ -350,13 +371,18 @@ test("a shared cookie the partition does not let go is counted in the log", asyn
   const profile = createStore(many(5))
   const other = createStore()
   const remove = other.session.cookies.remove
-  other.session.cookies.remove = (url, name) => (url.includes("site-2.") ? Promise.reject(new Error("held")) : remove(url, name))
+  other.session.cookies.remove = (url, name) =>
+    url.includes("site-2.") ? Promise.reject(new Error("held")) : remove(url, name)
   const { mirror, logged } = mirrored(profile, other)
   await mirror.started
   await mirror.stop(true)
 
   expect(other.size()).toBe(1)
-  expect(logged.at(-1)).toMatchObject({ level: "warn", message: "browser shared sign-ins were not removed", data: { kept: 1, cause: "Error: held" } })
+  expect(logged.at(-1)).toMatchObject({
+    level: "warn",
+    message: "browser shared sign-ins were not removed",
+    data: { kept: 1, cause: "Error: held" },
+  })
 })
 
 // ---- A partition's link: what its pane waits for ----

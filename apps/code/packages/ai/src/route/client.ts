@@ -49,13 +49,9 @@ export interface StreamOptions {
   readonly webSocket?: WebSocketChannelExecutor
 }
 
-export interface StreamMethod {
-  (request: LLMRequest, options?: StreamOptions): Stream.Stream<StreamEvent, AIError>
-}
+export type StreamMethod = (request: LLMRequest, options?: StreamOptions) => Stream.Stream<StreamEvent, AIError>
 
-export interface GenerateMethod {
-  (request: LLMRequest, options?: StreamOptions): Effect.Effect<TextResponse, AIError>
-}
+export type GenerateMethod = (request: LLMRequest, options?: StreamOptions) => Effect.Effect<TextResponse, AIError>
 
 export type CompactOperation = (
   request: LLMRequest,

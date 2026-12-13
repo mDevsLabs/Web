@@ -70,12 +70,7 @@ export const STORY_MAX_STICKERS = 6;
 export const SONDAGE_MAX_OPTIONS = 4;
 
 export type TabId =
-  | "media"
-  | "colors"
-  | "text"
-  | "stickers"
-  | "filters"
-  | "poll";
+  "media" | "colors" | "text" | "stickers" | "filters" | "poll";
 
 type Choix = { fichier: File; objetUrl: string; type: "image" | "video" };
 

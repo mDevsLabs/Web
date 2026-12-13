@@ -95,7 +95,12 @@ const layer = Layer.effect(
         yield* authorize(
           resolved,
           context,
-          fileDiff(resolved.resource, current?.text ?? "", Bom.split(input.content).text, current ? "modified" : "added"),
+          fileDiff(
+            resolved.resource,
+            current?.text ?? "",
+            Bom.split(input.content).text,
+            current ? "modified" : "added",
+          ),
         )
         return yield* commit(resolved, input.content)
       }).pipe(fileMutation.withLock([resolved]))

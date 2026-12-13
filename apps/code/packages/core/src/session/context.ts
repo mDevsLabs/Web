@@ -175,9 +175,7 @@ const layer = Layer.effect(
       const agent = yield* agents.select(session.agent)
       if (!agent.info) return yield* new AgentNotFoundError({ sessionID: session.id, agent: session.agent ?? agent.id })
       const isChat = agent.info.id === Agent.chatID
-      const mcpToolNames = isChat
-        ? (yield* mcp.tools()).map((item) => McpTool.name(item.server, item.name))
-        : []
+      const mcpToolNames = isChat ? (yield* mcp.tools()).map((item) => McpTool.name(item.server, item.name)) : []
       const chatMcpAllow = mcpToolNames.map((action) => ({
         action,
         resource: "*",
@@ -225,6 +223,22 @@ const layer = Layer.effect(
         ...(full && replFlag ? { repl: true, ...(session.parentID !== undefined ? { subagent: true } : {}) } : {}),
       }
       const baseToolsPolicy = modelTools({ model: policyModel, websearch: hasWebSearch, fullCodeMode: mode.full })
+      const CHAT_STATIC_TOOLS = [
+        "skill",
+        "websearch",
+        "webfetch",
+        "question",
+        "mai_list_mcp_resources",
+        "mai_read_mcp_resource",
+        "generate_image",
+        "generate_video",
+        "mai_artifact_create",
+        "mai_artifact_read",
+        "mai_artifact_update",
+        "mai_artifact_delete",
+        "todowrite",
+      ] as const
+
       const tools = yield* registry.snapshot(policy, {
         mode,
         services,
@@ -238,7 +252,7 @@ const layer = Layer.effect(
         tools: isChat
           ? {
               ...baseToolsPolicy,
-              only: new Set(["skill", "websearch", ...mcpToolNames]),
+              only: new Set([...CHAT_STATIC_TOOLS, ...mcpToolNames]),
             }
           : baseToolsPolicy,
       })
@@ -253,11 +267,7 @@ const layer = Layer.effect(
         return {
           session,
           agent: { ...agent, info: agent.info },
-          instructions: Instructions.combine([
-            chatLoaded.mcp,
-            chatLoaded.skills,
-            AgentInstructions.make(agent.info),
-          ]),
+          instructions: Instructions.combine([chatLoaded.mcp, chatLoaded.skills, AgentInstructions.make(agent.info)]),
           tools,
         }
       }

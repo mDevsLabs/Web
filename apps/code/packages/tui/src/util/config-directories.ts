@@ -7,9 +7,7 @@ export function configDirectories(config: string, cwd: string) {
 
 export function projectConfigDirectories(project: string, cwd: string) {
   const directories = ancestors(cwd)
-  return directories
-    .slice(directories.indexOf(path.resolve(project)))
-    .map((directory) => path.join(directory, ".mai"))
+  return directories.slice(directories.indexOf(path.resolve(project))).map((directory) => path.join(directory, ".mai"))
 }
 
 export async function localProjectDirectory(cwd: string) {

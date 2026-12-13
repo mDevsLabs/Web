@@ -305,6 +305,7 @@ export const skill = pgTable(
     icon: text("icon").default("sparkles"),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
     instructions: text("instructions").notNull().default(""),
+    isEnabled: boolean("isEnabled").notNull().default(true),
     isPublic: boolean("isPublic").notNull().default(false),
     lastUsedAt: timestamp("lastUsedAt"),
     mcpServerIds: uuid("mcpServerIds").array().notNull().default([]),

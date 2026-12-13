@@ -18,8 +18,7 @@ type Current = {
 }
 
 export type WebUpdateReport =
-  | { readonly result: "up-to-date" }
-  | { readonly result: "failed"; readonly message: string }
+  { readonly result: "up-to-date" } | { readonly result: "failed"; readonly message: string }
 
 export type WebUpdaterOptions = {
   /** The state changed. */

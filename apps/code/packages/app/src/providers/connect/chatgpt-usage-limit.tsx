@@ -14,7 +14,8 @@ export function DialogChatGPTUsageLimit(_props: { workspace?: boolean }) {
           <DialogTitle>Quota hebdomadaire mAI atteint</DialogTitle>
         </div>
         <p class="mt-3 text-[13px] leading-5 text-v2-text-text-muted">
-          Votre quota de jetons mAI est épuisé pour la période en cours. Attendez sa réinitialisation ou consultez votre forfait sur mAI.
+          Votre quota de jetons mAI est épuisé pour la période en cours. Attendez sa réinitialisation ou consultez votre
+          forfait sur mAI.
         </p>
         <Button
           variant="contrast"

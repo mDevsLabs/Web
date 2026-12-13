@@ -3,12 +3,12 @@
 Génère du code TypeScript depuis une `Effect HttpApi`. Utilisé par
 `packages/client` pour produire ses transports.
 
-| | |
-| --- | --- |
-| Dossier | `packages/httpapi-codegen` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
-| Publication | privé (`private: true`) |
+|             |                            |
+| ----------- | -------------------------- |
+| Dossier     | `packages/httpapi-codegen` |
+| Typecheck   | `bun run typecheck`        |
+| Tests       | `bun run test`             |
+| Publication | privé (`private: true`)    |
 
 ## Structure
 

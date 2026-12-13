@@ -25,14 +25,7 @@ export type ApiNamespace = {
 
 /** A value that crosses between an extension context and main: what structured clone keeps of plain data. */
 export type Wire =
-  | string
-  | number
-  | boolean
-  | null
-  | undefined
-  | Uint8Array
-  | readonly Wire[]
-  | { readonly [key: string]: Wire }
+  string | number | boolean | null | undefined | Uint8Array | readonly Wire[] | { readonly [key: string]: Wire }
 
 /**
  * Who called: an installed extension of the profile, from one of its pages (`contents`, `frame`) or from its
@@ -86,10 +79,13 @@ export type Emit = (event: string, args: readonly Wire[], extension?: string) =>
 
 /** The namespace a `path.member` name belongs to: the one whose path is everything before the member. */
 export function namespaceOf(namespaces: readonly ApiNamespace[], name: string) {
-  return namespaces.find(namespace => {
+  return namespaces.find((namespace) => {
     const member = name.slice(namespace.path.length + 1)
 
-    return name.startsWith(`${namespace.path}.`) && (namespace.methods.includes(member) || namespace.events?.includes(member))
+    return (
+      name.startsWith(`${namespace.path}.`) &&
+      (namespace.methods.includes(member) || namespace.events?.includes(member))
+    )
   })
 }
 

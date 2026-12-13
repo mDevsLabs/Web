@@ -18,7 +18,7 @@ export function parseAddress(value: string): { readonly address: string | undefi
 
   const url = URL.parse(trimmed)
 
-  if (!url || url.protocol !== "https:" || !url.hostname || url.username || url.password || url.search || url.hash)
+  if (url?.protocol !== "https:" || !url.hostname || url.username || url.password || url.search || url.hash)
     return undefined
 
   // A bare "?" or "#" leaves `search` and `hash` empty but still ends the address.

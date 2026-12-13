@@ -1,4 +1,29 @@
+import type { ColorInput } from "@opentui/core"
 import { RGBA } from "@opentui/core"
+
+// Un thème peut être chargé depuis une autre copie de @opentui/core (pnpm installe
+// une variante par contexte de pairs TypeScript). Les couleurs qu'il produit ont donc
+// un autre prototype : `instanceof RGBA` échoue et `RGBA.fromHex` reçoit un objet,
+// d'où « hex.replace is not a function ». On reconnaît la forme, jamais l'identité.
+export function isRgba(value: unknown): value is RGBA {
+  if (typeof value !== "object" || value === null) return false
+  const color = value as { r?: unknown; g?: unknown; b?: unknown; a?: unknown }
+  return (
+    typeof color.r === "number" &&
+    typeof color.g === "number" &&
+    typeof color.b === "number" &&
+    typeof color.a === "number"
+  )
+}
+
+export function toRgba(color: ColorInput): RGBA {
+  if (color instanceof RGBA) return color
+  if (typeof color === "string") return RGBA.fromHex(color)
+  // Le typage dit `RGBA`, mais l'objet peut venir d'une autre copie du paquet.
+  const value: unknown = color
+  if (isRgba(value)) return RGBA.fromValues(value.r, value.g, value.b, value.a)
+  return RGBA.fromValues(0, 0, 0, 1)
+}
 
 export function ansiToRgba(code: number): RGBA {
   if (code < 16) {

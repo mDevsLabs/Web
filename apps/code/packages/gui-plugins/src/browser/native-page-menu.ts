@@ -46,7 +46,11 @@ export function attachPageMenu(
     if (!input.available()) return
     const frame = params.frame
     const frameURL = params.frameURL || params.pageURL
-    const policy = { ...input.policy, resource: (url: string) => extensionResource(url, frame?.origin ?? "", (id) => session.extensions.getExtension(id)) }
+    const policy = {
+      ...input.policy,
+      resource: (url: string) =>
+        extensionResource(url, frame?.origin ?? "", (id) => session.extensions.getExtension(id)),
+    }
 
     const current = () =>
       !contents.isDestroyed() &&
@@ -107,7 +111,8 @@ export function attachPageMenu(
 
       if (!url) return input.failed()
 
-      if (url.startsWith("file:") && !(await workspaceFile(input.verifier, url, input.policy.fileRoots ?? []))) return input.failed()
+      if (url.startsWith("file:") && !(await workspaceFile(input.verifier, url, input.policy.fileRoots ?? [])))
+        return input.failed()
 
       if (!current()) return
 

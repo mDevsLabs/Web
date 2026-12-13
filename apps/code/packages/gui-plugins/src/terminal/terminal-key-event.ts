@@ -43,7 +43,13 @@ export function terminalLinkTarget(
 ) {
   if ((!event.shiftKey && !event.ctrlKey && !event.metaKey) || event.altKey || event.button !== 0 || !text) return
 
-  if (text.length > 4096 || text.trim() !== text || /[\\\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/u.test(text) || !URL.canParse(text)) return "blocked"
+  if (
+    text.length > 4096 ||
+    text.trim() !== text ||
+    /[\\\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/u.test(text) ||
+    !URL.canParse(text)
+  )
+    return "blocked"
   const url = new URL(text)
 
   if (url.username || url.password) return "blocked"
@@ -52,7 +58,8 @@ export function terminalLinkTarget(
 
   if (url.protocol === "mailto:") return "system"
 
-  if (url.protocol === "file:" && /^file:\/\/\/(?!\/)/i.test(text) && !url.host && !/%(?:2f|5c)/i.test(url.pathname)) return "file"
+  if (url.protocol === "file:" && /^file:\/\/\/(?!\/)/i.test(text) && !url.host && !/%(?:2f|5c)/i.test(url.pathname))
+    return "file"
 
   return "blocked"
 }

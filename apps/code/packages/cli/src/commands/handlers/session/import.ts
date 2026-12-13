@@ -15,12 +15,14 @@ export default Runtime.handler(
       try: () =>
         input.file.startsWith("http://") || input.file.startsWith("https://")
           ? fetch(input.file).then((response) => {
-              if (!response.ok) throw new Error(`Failed to fetch session data: ${response.statusText}`)
+              if (!response.ok) throw new Error(`Échec du téléchargement de la session : ${response.statusText}`)
               return response.text()
             })
           : Bun.file(input.file).text(),
       catch: (cause) =>
-        new Error(`Failed to read session data: ${cause instanceof Error ? cause.message : String(cause)}`),
+        new Error(
+          `Impossible de lire les données de session : ${cause instanceof Error ? cause.message : String(cause)}`,
+        ),
     })
     // The server validates the transcript, including exports written by earlier releases.
     const data = yield* Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Record(Schema.String, Schema.Json)))(
@@ -47,13 +49,13 @@ export default Runtime.handler(
       }),
     )
     if (response.status === 409) {
-      process.stderr.write(`Session already exists${EOL}`)
+      process.stderr.write(`La session existe déjà${EOL}`)
       return
     }
-    if (!response.ok) yield* Effect.fail(new Error(`Failed to import session: ${response.statusText}`))
+    if (!response.ok) yield* Effect.fail(new Error(`Échec de l’importation de la session : ${response.statusText}`))
     const imported = yield* Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Struct({ data: Session.Info })))(
       yield* Effect.promise(() => response.text()),
     )
-    process.stdout.write(`Imported session: ${imported.data.id}${EOL}`)
+    process.stdout.write(`Session importée : ${imported.data.id}${EOL}`)
   }),
 )

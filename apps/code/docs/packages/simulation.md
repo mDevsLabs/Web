@@ -4,11 +4,11 @@ Harnais reproductible : un manifeste décrit un scénario, un enregistrement le
 rejoue, un serveur de contrôle pilote l'exécution. Sert à la TUI, à
 l'application et au serveur.
 
-| | |
-| --- | --- |
-| Dossier | `packages/simulation` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
+|           |                       |
+| --------- | --------------------- |
+| Dossier   | `packages/simulation` |
+| Typecheck | `bun run typecheck`   |
+| Tests     | `bun run test`        |
 
 ## Structure
 

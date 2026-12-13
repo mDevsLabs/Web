@@ -43,12 +43,16 @@ test("an extension sees a tab's address only with the tabs permission or host ac
 })
 
 test("filtered queries match only readable fields; non-sensitive filters still enumerate redacted tabs", () => {
-  const tabs = [tab({ id: 1 }), tab({ id: 2, url: "https://other.test/" }), tab({ id: 3, url: "oc-preview://grant/report" })]
+  const tabs = [
+    tab({ id: 1 }),
+    tab({ id: 2, url: "https://other.test/" }),
+    tab({ id: 3, url: "oc-preview://grant/report" }),
+  ]
   const access = { permissions: [], hosts: ["https://example.com/*"] }
 
   for (const query of [{}, { active: true }, { windowId: 1 }]) {
     const result = answerQuery(tabs, query, {}, access)
-    expect(result.map(t => t.id)).toEqual([1, 2, 3])
+    expect(result.map((t) => t.id)).toEqual([1, 2, 3])
 
     for (const t of result.slice(1)) {
       for (const field of ["url", "title", "favIconUrl"]) expect(t).not.toHaveProperty(field)
@@ -56,14 +60,16 @@ test("filtered queries match only readable fields; non-sensitive filters still e
   }
 
   for (const query of [{ url: "<all_urls>" }, { url: ["https://example.com/*"] }, { title: "Ex*" }]) {
-    expect(answerQuery(tabs, query, {}, access).map(t => t.id)).toEqual([1])
+    expect(answerQuery(tabs, query, {}, access).map((t) => t.id)).toEqual([1])
   }
 
   expect(answerQuery(tabs, { title: "No match" }, {}, access)).toEqual([])
 })
 
 test("Manifest V2 host patterns among permissions count as hosts", () => {
-  expect(apiManifest({ manifest: { permissions: ["tabs", "<all_urls>", 7], host_permissions: ["https://a.com/*"] } })).toMatchObject({
+  expect(
+    apiManifest({ manifest: { permissions: ["tabs", "<all_urls>", 7], host_permissions: ["https://a.com/*"] } }),
+  ).toMatchObject({
     permissions: ["tabs", "<all_urls>"],
     hosts: ["https://a.com/*", "<all_urls>"],
   })

@@ -84,7 +84,8 @@ export function matchQuality(query: Query, text: string) {
     if (at < 0) return MISS
 
     // The word starts a word where the mark stands before it: at the place found, or at a later one.
-    if (term.start === undefined || (text.charCodeAt(at - 1) !== MARK_CODE && text.indexOf(term.start, at + 1) < 0)) quality = INSIDE
+    if (term.start === undefined || (text.charCodeAt(at - 1) !== MARK_CODE && text.indexOf(term.start, at + 1) < 0))
+      quality = INSIDE
   }
 
   return quality
@@ -172,7 +173,8 @@ export function markMatches(text: string, query: Query | undefined) {
     .flatMap((word) => {
       const found: [number, number][] = []
 
-      for (let at = lower.indexOf(word); at >= 0; at = lower.indexOf(word, at + word.length)) found.push([at, at + word.length])
+      for (let at = lower.indexOf(word); at >= 0; at = lower.indexOf(word, at + word.length))
+        found.push([at, at + word.length])
 
       return found
     })

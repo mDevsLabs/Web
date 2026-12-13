@@ -11,7 +11,16 @@ import electron, { type BrowserWindow, type WebContents } from "electron"
 import type { Protocol } from "devtools-protocol"
 import { Schema } from "effect"
 import type { Embeds } from "@mdevs/mai-plugin/gui/main"
-import { captureCoordinator, captureScale, cropPixels, FULL_PAGE_DEADLINE_MS, jpegFits, pngFits, undrawable, undrawableMessage } from "./capture"
+import {
+  captureCoordinator,
+  captureScale,
+  cropPixels,
+  FULL_PAGE_DEADLINE_MS,
+  jpegFits,
+  pngFits,
+  undrawable,
+  undrawableMessage,
+} from "./capture"
 import { createCdp, abortError, waitFor } from "./cdp"
 import { navigationDeadline, navigationProgressDeadline, type NavigationOutcome } from "./navigation-deadline"
 import { attachChildren, releaseWorker } from "./child-targets"
@@ -107,10 +116,14 @@ function connectedFunction(fn: string) {
 }
 
 function detachedRef() {
-  return new CodedError(Browser.FailureCode.staleRef, "Element is no longer connected. Take a fresh snapshot and choose a current ref.")
+  return new CodedError(
+    Browser.FailureCode.staleRef,
+    "Element is no longer connected. Take a fresh snapshot and choose a current ref.",
+  )
 }
 
-const noVisibleArea = "Element has no visible screenshot area. Take a fresh snapshot and choose a visible element, or omit ref to capture the viewport."
+const noVisibleArea =
+  "Element has no visible screenshot area. Take a fresh snapshot and choose a visible element, or omit ref to capture the viewport."
 
 /** State every page of the pane shares: the element ref allocator and the owner of the app-wide trace. */
 export type Shared = { ref: () => string; trace?: SharedTrace }
@@ -274,7 +287,12 @@ export function createBrowserPage(
      * Adopts a page the document opened; a background one leaves the current tab selected. `refused` shows this tab
      * why an address could not open, for a link the new tab was opened for and hands back (`opened`).
      */
-    popup: (options: Electron.BrowserWindowConstructorOptions, background: boolean, activity: TabActivity, refused: (url: string) => void) => WebContents
+    popup: (
+      options: Electron.BrowserWindowConstructorOptions,
+      background: boolean,
+      activity: TabActivity,
+      refused: (url: string) => void,
+    ) => WebContents
     activity: TabActivity
     userInput: () => void
     initialize?: boolean
@@ -368,9 +386,11 @@ export function createBrowserPage(
   const pageLifetime = new AbortController()
   contents.once("destroyed", () => pageLifetime.abort())
   constructing.defer(() => pageLifetime.abort())
-  constructing.defer(() => { if (!contents.isDestroyed()) contents.close({ waitForBeforeUnload: false }) })
+  constructing.defer(() => {
+    if (!contents.isDestroyed()) contents.close({ waitForBeforeUnload: false })
+  })
 
-  const rendering = agentRendering(pageLifetime.signal, enabled => contents.setBackgroundThrottling(enabled))
+  const rendering = agentRendering(pageLifetime.signal, (enabled) => contents.setBackgroundThrottling(enabled))
   const opening = agentDriven(options.activity) ? rendering.hold() : undefined
   constructing.defer(() => options.workspace?.dispose())
   constructing.defer(() => options.artifacts?.dispose())
@@ -390,7 +410,9 @@ export function createBrowserPage(
   let press: Press | undefined
   // The link under the pointer, as Chromium reports it.
   let hovered = ""
-  contents.on("update-target-url", (_event, url) => { hovered = url })
+  contents.on("update-target-url", (_event, url) => {
+    hovered = url
+  })
   // Presses the agent sent through the debugger that the page has not reported yet.
   let agentPresses = 0
   contents.on("before-mouse-event", (_event, mouse) => {
@@ -407,7 +429,8 @@ export function createBrowserPage(
     if (activity.agentRuns > 0) return
     documentInput = true
 
-    if (mouse.button === "left" || mouse.button === "middle") press = { type: "mouse", button: mouse.button, at: performance.now() }
+    if (mouse.button === "left" || mouse.button === "middle")
+      press = { type: "mouse", button: mouse.button, at: performance.now() }
     nativeMenu = true
     recordPageInput(activity, "user")
     options.userInput()
@@ -434,7 +457,11 @@ export function createBrowserPage(
     // Chromium opens a link for Enter as for a click with the same modifiers; any other key opens none.
     press =
       input.key === "Enter"
-        ? { type: "key", disposition: clickDisposition({ ...input, middle: false }, process.platform === "darwin"), at: performance.now() }
+        ? {
+            type: "key",
+            disposition: clickDisposition({ ...input, middle: false }, process.platform === "darwin"),
+            at: performance.now(),
+          }
         : undefined
     nativeMenu = true
     recordPageInput(activity, "user")
@@ -443,7 +470,9 @@ export function createBrowserPage(
 
     if (pageReload(input, process.platform === "darwin")) {
       event.preventDefault()
-      void options.menu.navigate("reload").catch((error: Error) => { if (!pageReports(error)) publish(error.message) })
+      void options.menu.navigate("reload").catch((error: Error) => {
+        if (!pageReports(error)) publish(error.message)
+      })
 
       return
     }
@@ -499,7 +528,9 @@ export function createBrowserPage(
 
   const withFrames = captureCoordinator(
     () => contents.beginFrameSubscription(true, () => {}),
-    () => { if (!contents.isDestroyed()) contents.endFrameSubscription() },
+    () => {
+      if (!contents.isDestroyed()) contents.endFrameSubscription()
+    },
   )
 
   let reported: PageDetail | undefined
@@ -525,7 +556,13 @@ export function createBrowserPage(
       reported.viewportNotice === viewportNotice
     )
       return
-    reported = { zoom, viewport, ...(icon && { icon }), ...(retry && { retryOnly: true }), ...(viewportNotice && { viewportNotice }) }
+    reported = {
+      zoom,
+      viewport,
+      ...(icon && { icon }),
+      ...(retry && { retryOnly: true }),
+      ...(viewportNotice && { viewportNotice }),
+    }
     options.detail?.(reported)
   }
 
@@ -564,7 +601,8 @@ export function createBrowserPage(
   constructing.defer(() => void files.dispose().catch(() => undefined))
 
   const diagnostics = createDiagnostics(cdp, displayURL, (id, sessionID) =>
-    Array.from(contexts.values()).some((context) => context.id === id && context.sessionID === sessionID))
+    Array.from(contexts.values()).some((context) => context.id === id && context.sessionID === sessionID),
+  )
 
   const profiling = createProfiling(contents, cdp, files, sourceURLs, options.shared)
   const refs = documentRefs()
@@ -586,14 +624,21 @@ export function createBrowserPage(
 
   const activity = options.activity
 
-  const notices = noticeActions((notice, token) => options.refused(notice, token, destinationOrigin(contents.getURL())), {
-    tab: options.menu.open,
-    app: (url) => electron.shell.openExternal(url),
-    copy: (url) => electron.clipboard.writeText(url),
-  })
+  const notices = noticeActions(
+    (notice, token) => options.refused(notice, token, destinationOrigin(contents.getURL())),
+    {
+      tab: options.menu.open,
+      app: (url) => electron.shell.openExternal(url),
+      copy: (url) => electron.clipboard.writeText(url),
+    },
+  )
 
   constructing.defer(notices.clear)
-  const registerArtifactLinks = artifactLinks(cdp, () => artifactHost, target => notices.show({reason:"popup",target,action:"tab"}))
+  const registerArtifactLinks = artifactLinks(
+    cdp,
+    () => artifactHost,
+    (target) => notices.show({ reason: "popup", target, action: "tab" }),
+  )
   const refused = (url: string) => notices.show(navigationNotice(url, policy, activityOwner(activity), documentInput))
 
   // Whether this tab ends with a first navigation that left it nothing to show (window-open.ts).
@@ -604,17 +649,20 @@ export function createBrowserPage(
     )
 
   let popupReport: Protocol.Page.WindowOpenEvent | undefined
-  cdp.on("Page.windowOpen", (event) => { popupReport = event })
+  cdp.on("Page.windowOpen", (event) => {
+    popupReport = event
+  })
   // Chromium's report that a clicked link's navigation goes to a new tab or window, sent just before that request.
   let linkReport: Protocol.Page.FrameRequestedNavigationEvent | undefined
   cdp.on("Page.frameRequestedNavigation", (event) => {
-    if (event.reason === "anchorClick" && (event.disposition === "newTab" || event.disposition === "newWindow")) linkReport = event
+    if (event.reason === "anchorClick" && (event.disposition === "newTab" || event.disposition === "newWindow"))
+      linkReport = event
   })
   let dialogGate = createDialogGateState()
   // Running commands by run id: the controller that stops their remaining steps, and the wait an interruption ends.
   const runs = new Map<number, { controller: AbortController; interrupted: Interrupted; origin: "user" | "agent" }>()
 
-  const choosers = guardFileChoosers(cdp, activity, message => {
+  const choosers = guardFileChoosers(cdp, activity, (message) => {
     for (const run of runs.values()) {
       if (run.origin !== "agent") continue
       run.interrupted.reject(new Error(message))
@@ -625,11 +673,17 @@ export function createBrowserPage(
   // Set the nested auto-attach policy before the new renderer can create its own children.
   const prepareFrame = async (sessionID: string) => {
     try {
-      await Promise.all([attachFrames(sessionID), choosers.attach(sessionID), media.attach(sessionID), passkeys.attach(sessionID)])
+      await Promise.all([
+        attachFrames(sessionID),
+        choosers.attach(sessionID),
+        media.attach(sessionID),
+        passkeys.attach(sessionID),
+      ])
       await cdp.send("Runtime.runIfWaitingForDebugger", {}, sessionID)
     } catch {
       // A detached target needs no resumption. A live one must not run unguarded or remain invisibly paused.
-      if (!closed() && (extensionTargets.has(sessionID) || Array.from(sessions.values()).includes(sessionID))) end({ cause: "frame-unprepared" })
+      if (!closed() && (extensionTargets.has(sessionID) || Array.from(sessions.values()).includes(sessionID)))
+        end({ cause: "frame-unprepared" })
     }
   }
 
@@ -647,11 +701,15 @@ export function createBrowserPage(
   })
 
   const state = (display = false) =>
-    documentTab(documentState, {
-      id: options.id,
-      canGoBack: contents.navigationHistory.canGoBack(),
-      canGoForward: contents.navigationHistory.canGoForward(),
-    }, display)
+    documentTab(
+      documentState,
+      {
+        id: options.id,
+        canGoBack: contents.navigationHistory.canGoBack(),
+        canGoForward: contents.navigationHistory.canGoForward(),
+      },
+      display,
+    )
 
   // The desktop log's account of this page ending or stalling: its origin, never its address or title.
   const journal = createPageLog({
@@ -662,7 +720,8 @@ export function createBrowserPage(
 
       return { address: tab.url, agentDriven: agentDriven(activity), loading: tab.loading }
     },
-    memory: () => (contents.isDestroyed() ? undefined : processMemory(electron.app.getAppMetrics(), contents.getOSProcessId())),
+    memory: () =>
+      contents.isDestroyed() ? undefined : processMemory(electron.app.getAppMetrics(), contents.getOSProcessId()),
   })
 
   // Every signal that stops the page comes through here: the log hears each one, the pane the first.
@@ -785,7 +844,11 @@ export function createBrowserPage(
     dialog: () => selectUserDialog(dialogGate),
     dialogFrame: () => dialogs.frame(),
     answerDialog: (revision, answer) => answerDialog(revision, answer.accept, answer.text, answer.stop),
-    redo: (action) => execute(action, [], new AbortController().signal, "user").then(() => undefined, () => undefined),
+    redo: (action) =>
+      execute(action, [], new AbortController().signal, "user").then(
+        () => undefined,
+        () => undefined,
+      ),
     close: () => options.closeTab?.(),
     // A page that held the keyboard before a prompt gets it back once its view shows again: a dialog's still hides the
     // view until the page draws, and a hidden view cannot take focus.
@@ -832,7 +895,11 @@ export function createBrowserPage(
       passkeyPage.noticed = true
       const site = address?.hostname ? cookieSite(address.hostname) : undefined
       // On Windows only an enforced tab refuses, and a new tab of the person's would reach the system's dialog.
-      const reason = native ? "browser.passkey.off" : agentDriven(activity) ? "browser.passkey.agent" : "browser.passkey"
+      const reason = native
+        ? "browser.passkey.off"
+        : agentDriven(activity)
+          ? "browser.passkey.agent"
+          : "browser.passkey"
       notices.show(site && site.length <= 255 ? { reason, site } : { reason })
     },
   })
@@ -909,23 +976,36 @@ export function createBrowserPage(
   contents.on("did-fail-load", (_event, code, description, url, isMainFrame) => {
     // ERR_ABORTED is a load that was stopped, replaced or became a download, not one that failed.
     if (isMainFrame && code !== -3 && !closed()) journal.loadFailed(code, description, displayURL(url))
-    dispatch({ type: "navigation.failed", code, description: options.previewFailure?.(url) ?? (options.artifacts?.display(url) ? "browser.artifact.missing" : description), url, preview: preview(url), isMainFrame })
+    dispatch({
+      type: "navigation.failed",
+      code,
+      description:
+        options.previewFailure?.(url) ?? (options.artifacts?.display(url) ? "browser.artifact.missing" : description),
+      url,
+      preview: preview(url),
+      isMainFrame,
+    })
   })
   contents.on("did-navigate-in-page", (_event, url, isMainFrame) => {
     if (!isMainFrame) return
     documentInput = false
-    const report = (address: string) => dispatch({ type: "navigation.in-page", url: address, title: pageTitle(address), isMainFrame })
+    const report = (address: string) =>
+      dispatch({ type: "navigation.in-page", url: address, title: pageTitle(address), isMainFrame })
 
     if (!/^(?:oc-preview|file):/i.test(url)) return report(url)
     const file = preview(url)
 
     if (!file) return
     // History API routes never pass the protocol handler. Keep the last validated address for virtual routes.
-    const exists = file.startsWith("artifact:") ? options.artifacts?.exists(file) : options.workspace?.exists(url, options.signal)
+    const exists = file.startsWith("artifact:")
+      ? options.artifacts?.exists(file)
+      : options.workspace?.exists(url, options.signal)
 
-    void Promise.resolve(exists).catch(() => false).then((target) => {
-      if (target && !closed() && !contents.isDestroyed() && contents.getURL() === url) report(file)
-    })
+    void Promise.resolve(exists)
+      .catch(() => false)
+      .then((target) => {
+        if (target && !closed() && !contents.isDestroyed() && contents.getURL() === url) report(file)
+      })
   })
   contents.on("dom-ready", () => dispatch({ type: "document.ready" }))
   contents.on("page-title-updated", () => dispatch({ type: "title.updated", title: pageTitle() }))
@@ -933,7 +1013,9 @@ export function createBrowserPage(
   contents.on("focus", () => {
     if (!closed()) options.focused?.()
   })
-  contents.on("render-process-gone", (_event, details) => end({ cause: "renderer-gone", reason: details.reason, exitCode: details.exitCode }))
+  contents.on("render-process-gone", (_event, details) =>
+    end({ cause: "renderer-gone", reason: details.reason, exitCode: details.exitCode }),
+  )
   contents.debugger.on("detach", (_event, reason) => end({ cause: "debugger-detached", reason }))
   // The debugger's own report of a crash carries no reason; it is logged only when the process's report did not come first.
   cdp.on("Inspector.targetCrashed", (_event, sessionID) => {
@@ -949,13 +1031,19 @@ export function createBrowserPage(
 
   // Sub-frames keep Chromium's own rules so blob:/data: viewers and sandboxed previews still load,
   // except file: documents, which must stay inside the allowed roots at every depth.
-  const resource = (url: string, origin: string) => extensionResource(url, origin, (id) => contents.session.extensions.getExtension(id))
+  const resource = (url: string, origin: string) =>
+    extensionResource(url, origin, (id) => contents.session.extensions.getExtension(id))
 
   const guard = (event: Electron.Event<Electron.WebContentsWillNavigateEventParams>) => {
     if (artifactHost && !event.url.startsWith(`oc-preview://${artifactHost}/`)) {
       event.preventDefault()
 
-      if (event.isMainFrame && destinationOrigin(event.url)) notices.show({reason:"popup", target:event.url.slice(0,16384), action:event.url.length <= 16384 ? "tab" : undefined})
+      if (event.isMainFrame && destinationOrigin(event.url))
+        notices.show({
+          reason: "popup",
+          target: event.url.slice(0, 16384),
+          action: event.url.length <= 16384 ? "tab" : undefined,
+        })
 
       return
     }
@@ -972,7 +1060,12 @@ export function createBrowserPage(
 
     if (local && preview(event.url)) return
 
-    if (!local && (allowedDestination(event.url, policy) || (!event.isMainFrame && /^(?:blob:|data:|about:srcdoc$)/i.test(event.url)))) return
+    if (
+      !local &&
+      (allowedDestination(event.url, policy) ||
+        (!event.isMainFrame && /^(?:blob:|data:|about:srcdoc$)/i.test(event.url)))
+    )
+      return
     event.preventDefault()
     // The same reason a typed address gets, so a blocked link and a blocked address read alike.
     const notice = navigationNotice(event.url, policy, activityOwner(activity), documentInput)
@@ -1013,7 +1106,8 @@ export function createBrowserPage(
     press = undefined
 
     if (opening.type === "ask") {
-      if (!postBody && destinationOrigin(url) && url.length <= 16384) notices.show({reason:"popup",target:url,action:"tab"})
+      if (!postBody && destinationOrigin(url) && url.length <= 16384)
+        notices.show({ reason: "popup", target: url, action: "tab" })
 
       return { action: "deny" }
     }
@@ -1027,7 +1121,9 @@ export function createBrowserPage(
     if (opening.type === "block") {
       const target = displayURL(url)
       const replay = !postBody && target.length <= 16384 && (!!destinationOrigin(target) || !!preview(url))
-      notices.show(replay ? { reason: "popup", target, action: "tab" } : { reason: "popup", target: target.slice(0, 16384) })
+      notices.show(
+        replay ? { reason: "popup", target, action: "tab" } : { reason: "popup", target: target.slice(0, 16384) },
+      )
 
       return { action: "deny" }
     }
@@ -1144,7 +1240,9 @@ export function createBrowserPage(
     })
   })
   cdp.on("Runtime.executionContextsCleared", (_event, sessionID) => {
-    contexts.forEach((context, key) => { if (context.sessionID === sessionID) contexts.delete(key) })
+    contexts.forEach((context, key) => {
+      if (context.sessionID === sessionID) contexts.delete(key)
+    })
   })
   cdp.on("Target.attachedToTarget", ({ sessionId, targetInfo }, parentSessionID) => {
     // Paused at start by the auto-attach above; it must run, as it did before the tab guarded its children.
@@ -1155,8 +1253,11 @@ export function createBrowserPage(
     // An extension's frame, such as an autofill overlay, stays out of `sessions`: no frame list, snapshot, picker or
     // diagnostics reaches it. Site isolation gives it a process, and so a target, of its own. The context its first
     // document had in the embedding page's process is dropped, so its frameID cannot reach that page instead.
-    if (Browser.extensionOrigin(targetInfo.url) || (parentSessionID && extensionTargets.has(parentSessionID)) ||
-      (targetInfo.parentFrameId && extensionContexts.has(targetInfo.parentFrameId))) {
+    if (
+      Browser.extensionOrigin(targetInfo.url) ||
+      (parentSessionID && extensionTargets.has(parentSessionID)) ||
+      (targetInfo.parentFrameId && extensionContexts.has(targetInfo.parentFrameId))
+    ) {
       extensionTargets.set(sessionId, targetInfo.targetId)
       contexts.delete(targetInfo.targetId)
       // Descendant iframe targets are excluded even if their own document is a web page. Do not enable diagnostics.
@@ -1255,8 +1356,12 @@ export function createBrowserPage(
     open: (url) => {
       const current = contents.getURL()
 
-      if (options.workspace?.host(current) && /^(?:file|workspace):/.test(url) && !options.workspace.permits(current, url)) {
-        notices.show({reason:"browser.preview.restricted"})
+      if (
+        options.workspace?.host(current) &&
+        /^(?:file|workspace):/.test(url) &&
+        !options.workspace.permits(current, url)
+      ) {
+        notices.show({ reason: "browser.preview.restricted" })
 
         return Promise.resolve()
       }
@@ -1264,10 +1369,16 @@ export function createBrowserPage(
       return options.menu.open(url)
     },
     policy: {
-      get fileRoots() { return policy.fileRoots },
-      get extensions() { return policy.extensions },
+      get fileRoots() {
+        return policy.fileRoots
+      },
+      get extensions() {
+        return policy.extensions
+      },
       remote: policy.remote,
-      get previewHost() { return options.workspace?.host(contents.getURL()) },
+      get previewHost() {
+        return options.workspace?.host(contents.getURL())
+      },
       local: options.local,
     },
     cdp,
@@ -1297,18 +1408,40 @@ export function createBrowserPage(
     if (!closed()) options.hidden?.()
   })
 
-  const navigation = navigationTurn(options.waitForFilters, url => {
-    dispatch({ type: "navigation.started", url, isMainFrame: true, isSameDocument: false })
-    dispatch({ type: "loading.started" })
-  }, () => { if (!closed()) dispatch({ type: "loading.stopped", title: pageTitle() }) }, address => {
-    dispatch({ type: "navigation.held-stopped", address })
-  })
+  const navigation = navigationTurn(
+    options.waitForFilters,
+    (url) => {
+      dispatch({ type: "navigation.started", url, isMainFrame: true, isSameDocument: false })
+      dispatch({ type: "loading.started" })
+    },
+    () => {
+      if (!closed()) dispatch({ type: "loading.stopped", title: pageTitle() })
+    },
+    (address) => {
+      dispatch({ type: "navigation.held-stopped", address })
+    },
+  )
 
-  const begin = (signal = options.signal, keepAddress = false) => navigation.begin(AbortSignal.any([pageLifetime.signal, signal, options.signal]), keepAddress)
+  const begin = (signal = options.signal, keepAddress = false) =>
+    navigation.begin(AbortSignal.any([pageLifetime.signal, signal, options.signal]), keepAddress)
 
-  const load = async (url: string, retry = false, commandSignal = options.signal, keepAddress = true, deadlineMs?: number): Promise<NavigationOutcome> => {
+  const load = async (
+    url: string,
+    retry = false,
+    commandSignal = options.signal,
+    keepAddress = true,
+    deadlineMs?: number,
+  ): Promise<NavigationOutcome> => {
     const visit = begin(commandSignal, keepAddress)
-    const destination = url.startsWith("artifact:") ? options.artifacts?.load(url) : localFileURL(url) || url.startsWith("workspace:") ? await options.workspace?.load(url, () => notices.show({ reason: "browser.preview.restricted" }), retry ? contents.getURL() : undefined) : url
+    const destination = url.startsWith("artifact:")
+      ? options.artifacts?.load(url)
+      : localFileURL(url) || url.startsWith("workspace:")
+        ? await options.workspace?.load(
+            url,
+            () => notices.show({ reason: "browser.preview.restricted" }),
+            retry ? contents.getURL() : undefined,
+          )
+        : url
 
     if (!destination) return Promise.reject(new Error("Workspace preview is unavailable."))
     let outcome: NavigationOutcome = "completed"
@@ -1348,20 +1481,27 @@ export function createBrowserPage(
     contents.on("did-stop-loading", onStop)
     contents.once("destroyed", onDestroyed)
 
-    return navigationProgressDeadline(contents.loadURL(destination).catch(async (error: Error) => {
-      if (committedLoad(error, committed)) return
+    return navigationProgressDeadline(
+      contents.loadURL(destination).catch(async (error: Error) => {
+        if (committedLoad(error, committed)) return
 
-      if (destinationOrigin(destination) && await next.after(error, stillLoading())) return
+        if (destinationOrigin(destination) && (await next.after(error, stillLoading()))) return
 
-      if (options.previewFailure?.(destination)) throw new FileVerificationError()
+        if (options.previewFailure?.(destination)) throw new FileVerificationError()
 
-      if (destination.startsWith(`${previewScheme}://`))
-        throw new CodedError(Browser.FailureCode.previewUnavailable, `The preview could not be loaded: ${url}`)
+        if (destination.startsWith(`${previewScheme}://`))
+          throw new CodedError(Browser.FailureCode.previewUnavailable, `The preview could not be loaded: ${url}`)
 
-      if (!committed && "errno" in error && (error.errno === -2 || error.errno === -3))
-        throw new CodedError("navigation_failed", "No page committed. The navigation was cancelled, failed, or became a download. Check the tab and its downloads before navigating again.")
-      throw error
-    }), () => committed, deadlineMs).finally(() => {
+        if (!committed && "errno" in error && (error.errno === -2 || error.errno === -3))
+          throw new CodedError(
+            "navigation_failed",
+            "No page committed. The navigation was cancelled, failed, or became a download. Check the tab and its downloads before navigating again.",
+          )
+        throw error
+      }),
+      () => committed,
+      deadlineMs,
+    ).finally(() => {
       next.stop(false)
       contents.off("destroyed", onDestroyed)
       contents.off("did-stop-loading", onStop)
@@ -1376,44 +1516,60 @@ export function createBrowserPage(
 
     if (documentState.status !== "closed" && documentState.retry) return load(documentState.retry, true, signal)
 
-    if (tab.loadError && /^(?:file|workspace|artifact):/.test(tab.url)) return void await load(tab.url, true, signal)
+    if (tab.loadError && /^(?:file|workspace|artifact):/.test(tab.url)) return void (await load(tab.url, true, signal))
     const actual = contents.getURL()
 
-    if (options.workspace?.host(actual) && options.workspace.display(actual) === tab.url) return void await load(tab.url, true, signal)
-    const address = reloadAddress(actual, tab.url, options.workspace?.host(actual), policy.fileRoots ?? [], policy.remote)
+    if (options.workspace?.host(actual) && options.workspace.display(actual) === tab.url)
+      return void (await load(tab.url, true, signal))
+    const address = reloadAddress(
+      actual,
+      tab.url,
+      options.workspace?.host(actual),
+      policy.fileRoots ?? [],
+      policy.remote,
+    )
 
-    if (address) return void await load(address, true, signal)
+    if (address) return void (await load(address, true, signal))
 
-    return begin(signal)(actual, () => ignoreCache ? contents.reloadIgnoringCache() : contents.reload())
+    return begin(signal)(actual, () => (ignoreCache ? contents.reloadIgnoringCache() : contents.reload()))
   }
 
-  const ready = navigationDeadline(Promise.all([
-    files.ready,
-    ...(initial === undefined
-      ? []
-      : [
-          load(initial).then(async () => {
-            // Stop before the first load leaves no renderer to finish CDP setup. Start only the inert document;
-            // its native events are not a navigation of the saved tab.
-            if (documentState.status !== "restoring" || !documentState.retry || contents.getURL() || closed()) return
-            startingBlank = true
-            await contents.loadURL("about:blank").finally(() => { startingBlank = false })
-          }).catch((error: Error) => {
-            if (!options.restore) throw error
-            // A dev server may have stopped while this page was unloaded. Keep its tab available to retry. The tab
-            // itself reports a load that failed or is still under way; anything else is said beside it.
-            publish(pageReports(error) ? undefined : error.message)
-          }),
-        ]),
-    diagnostics.enable(),
-    choosers.attach(),
-    media.attach(),
-    passkeys.attach(),
-    cdp.send("Page.enable"),
-    cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: RESTORE_PROMPT, runImmediately: true }),
-    cdp.send("DOM.enable"),
-    attachFrames(),
-  ])).then(() => undefined).finally(() => opening?.[Symbol.dispose]())
+  const ready = navigationDeadline(
+    Promise.all([
+      files.ready,
+      ...(initial === undefined
+        ? []
+        : [
+            load(initial)
+              .then(async () => {
+                // Stop before the first load leaves no renderer to finish CDP setup. Start only the inert document;
+                // its native events are not a navigation of the saved tab.
+                if (documentState.status !== "restoring" || !documentState.retry || contents.getURL() || closed())
+                  return
+                startingBlank = true
+                await contents.loadURL("about:blank").finally(() => {
+                  startingBlank = false
+                })
+              })
+              .catch((error: Error) => {
+                if (!options.restore) throw error
+                // A dev server may have stopped while this page was unloaded. Keep its tab available to retry. The tab
+                // itself reports a load that failed or is still under way; anything else is said beside it.
+                publish(pageReports(error) ? undefined : error.message)
+              }),
+          ]),
+      diagnostics.enable(),
+      choosers.attach(),
+      media.attach(),
+      passkeys.attach(),
+      cdp.send("Page.enable"),
+      cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: RESTORE_PROMPT, runImmediately: true }),
+      cdp.send("DOM.enable"),
+      attachFrames(),
+    ]),
+  )
+    .then(() => undefined)
+    .finally(() => opening?.[Symbol.dispose]())
 
   // A page that never became ready stopped too, and says what failed.
   void ready.catch((cause: unknown) => end(setupFailure(cause)))
@@ -1428,7 +1584,8 @@ export function createBrowserPage(
      * The top edge of the page's view in the window's content, once it has been placed, while the page fills the
      * pane's page area. Undefined with a device viewport, whose page sits inside that area, lower than its top.
      */
-    areaTop: () => (metrics.applied().viewport.mode === "auto" && view.getBounds().height > 0 ? view.getBounds().y : undefined),
+    areaTop: () =>
+      metrics.applied().viewport.mode === "auto" && view.getBounds().height > 0 ? view.getBounds().y : undefined,
     state: () => state(true),
     childActivity: () => childActivity(activity),
     answerNotice: notices.answer,
@@ -1510,31 +1667,66 @@ export function createBrowserPage(
       using active = new DisposableStack()
       active.defer(journal.operation(command.action.type, origin))
 
-      const hidden = !view.getVisible() && win.isVisible() && !win.isMinimized() && !(process.platform === "darwin" && electron.app.isHidden())
-      const shouldPaint = () => needsWakeFrame(command.action.type, documentState.status === "loaded" && !documentState.busy && !documentState.pending, !!selectOpenDialog(dialogGate))
+      const hidden =
+        !view.getVisible() &&
+        win.isVisible() &&
+        !win.isMinimized() &&
+        !(process.platform === "darwin" && electron.app.isHidden())
+      const shouldPaint = () =>
+        needsWakeFrame(
+          command.action.type,
+          documentState.status === "loaded" && !documentState.busy && !documentState.pending,
+          !!selectOpenDialog(dialogGate),
+        )
 
-      const hold = origin === "agent" ? active.use(rendering.hold(hidden && shouldPaint() ? async () => {
-        await ready
+      const hold =
+        origin === "agent"
+          ? active.use(
+              rendering.hold(
+                hidden && shouldPaint()
+                  ? async () => {
+                      await ready
 
-        if (!shouldPaint() || agentRefusal({ type: "snapshot" }, mainDocument())) return
-        await withFrames(false, pageLifetime.signal, async stop => {
-          const frame = (await cdp.send("Page.getFrameTree")).frameTree.frame.id
-          const world = await cdp.send("Page.createIsolatedWorld", { frameId: frame, worldName: "mai-browser-paint" })
-          abortError(stop)
-          await cdp.send("Runtime.evaluate", { contextId: world.executionContextId, expression: "new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done())))", awaitPromise: true })
-        })
-      } : undefined)) : undefined
+                      if (!shouldPaint() || agentRefusal({ type: "snapshot" }, mainDocument())) return
+                      await withFrames(false, pageLifetime.signal, async (stop) => {
+                        const frame = (await cdp.send("Page.getFrameTree")).frameTree.frame.id
+                        const world = await cdp.send("Page.createIsolatedWorld", {
+                          frameId: frame,
+                          worldName: "mai-browser-paint",
+                        })
+                        abortError(stop)
+                        await cdp.send("Runtime.evaluate", {
+                          contextId: world.executionContextId,
+                          expression:
+                            "new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done())))",
+                          awaitPromise: true,
+                        })
+                      })
+                    }
+                  : undefined,
+              ),
+            )
+          : undefined
 
-      const saved = navigation.interrupt(command.action.type, documentState.status === "restoring" ? documentState.url : undefined, origin)
+      const saved = navigation.interrupt(
+        command.action.type,
+        documentState.status === "restoring" ? documentState.url : undefined,
+        origin,
+      )
       await Promise.all([ready, hold?.painted])
-      const open = origin === "user" && leavable.includes(command.action.type) ? selectOpenDialog(dialogGate) : undefined
+      const open =
+        origin === "user" && leavable.includes(command.action.type) ? selectOpenDialog(dialogGate) : undefined
 
       // The user leaving the page dismisses its dialog, as a browser's address bar does.
       if (open) await answerDialog(open.revision, false, "", false)
 
       // Registers the run before any further await, and listens for its abort in the same turn, so a dialog or a
       // cancellation that arrives while it still inspects its target interrupts it.
-      const reply = dispatchDialog({ type: "run.started", actionType: command.action.type, aborted: signal.aborted }).reply
+      const reply = dispatchDialog({
+        type: "run.started",
+        actionType: command.action.type,
+        aborted: signal.aborted,
+      }).reply
 
       if (reply?.status !== "accepted") throw runStopError(reply?.reason ?? "closed")
       const runID = reply.runID
@@ -1568,13 +1760,19 @@ export function createBrowserPage(
         return await Promise.race([
           // The agent drives the tab from here on: refuse passkeys in the browser process before its action runs. The
           // refusal is the browser process's own command, which an open dialog does not block.
-          afterRefusal(origin === "agent" ? restrictPasskeys : undefined, command.action.type === "dialog" ? Promise.resolve() : intercepting, () => {
-            abortError(run.controller.signal)
-            const act = () => perform(command, run.controller.signal, origin, saved)
+          afterRefusal(
+            origin === "agent" ? restrictPasskeys : undefined,
+            command.action.type === "dialog" ? Promise.resolve() : intercepting,
+            () => {
+              abortError(run.controller.signal)
+              const act = () => perform(command, run.controller.signal, origin, saved)
 
-            // A resize or screenshot between measuring a ref and clicking it would hit a different point.
-            return pointerOperations.includes(command.action.type) ? metrics.exclusive(() => device.mouse(act)) : act()
-          }),
+              // A resize or screenshot between measuring a ref and clicking it would hit a different point.
+              return pointerOperations.includes(command.action.type)
+                ? metrics.exclusive(() => device.mouse(act))
+                : act()
+            },
+          ),
           run.interrupted.promise,
           ...(signIn ? [signIn.promise] : []),
         ])
@@ -1595,7 +1793,9 @@ export function createBrowserPage(
       notices.clear()
       // Even a failed cleanup of an embed, recorder or already detached debugger must not orphan its native page.
       using closing = new DisposableStack()
-      closing.defer(() => { if (!contents.isDestroyed()) contents.close({ waitForBeforeUnload: false }) })
+      closing.defer(() => {
+        if (!contents.isDestroyed()) contents.close({ waitForBeforeUnload: false })
+      })
       dispatch({ type: "disposed" })
       menu.dispose()
       choosers.dispose()
@@ -1624,9 +1824,11 @@ export function createBrowserPage(
     if (origin === "user") return attempt(command, signal, origin, saved)
 
     // An error document has no inspectable frame. Report the artifact failure before querying Chromium.
-    if (state().loadError === FileVerificationError.code && !leavable.includes(command.action.type)) throw new FileVerificationError()
+    if (state().loadError === FileVerificationError.code && !leavable.includes(command.action.type))
+      throw new FileVerificationError()
 
-    if (state().loadError === "browser.artifact.missing" && !leavable.includes(command.action.type)) throw missingArtifact()
+    if (state().loadError === "browser.artifact.missing" && !leavable.includes(command.action.type))
+      throw missingArtifact()
     const refused = agentRefusal(command.action, mainDocument())
 
     if (refused) throw new Error(refused)
@@ -1660,7 +1862,12 @@ export function createBrowserPage(
     return context
   }
 
-  async function attempt(command: Browser.Command, signal: AbortSignal, origin: "agent" | "user", saved?: string): Promise<Browser.Result> {
+  async function attempt(
+    command: Browser.Command,
+    signal: AbortSignal,
+    origin: "agent" | "user",
+    saved?: string,
+  ): Promise<Browser.Result> {
     abortError(signal)
 
     if (isPickerActive(pickerState) && pointerOperations.includes(command.action.type))
@@ -1742,7 +1949,12 @@ export function createBrowserPage(
           const index = history.getActiveIndex() + (action.type === "back" ? -1 : 1)
           const entry = index >= 0 && index < history.length() && history.getEntryAtIndex(index)
 
-          if (entry) await begin(signal)(entry.url, () => history.goToIndex(index), () => !closed() && contents.isLoading())
+          if (entry)
+            await begin(signal)(
+              entry.url,
+              () => history.goToIndex(index),
+              () => !closed() && contents.isLoading(),
+            )
         }
 
         if (action.type === "reload" && (!saved || action.ignoreCache)) await reload(signal, action.ignoreCache)
@@ -1801,7 +2013,8 @@ export function createBrowserPage(
               context?.sessionID,
             ))
 
-        if (element && value.exceptionDetails?.exception?.description?.startsWith("Error: browser.detached_ref\n")) throw detachedRef()
+        if (element && value.exceptionDetails?.exception?.description?.startsWith("Error: browser.detached_ref\n"))
+          throw detachedRef()
 
         if (value.exceptionDetails)
           throw new Error(
@@ -1911,7 +2124,8 @@ export function createBrowserPage(
           break
         }
 
-        if (action.condition === "url" && action.url === undefined) throw new Error("A URL wait requires a URL pattern.")
+        if (action.condition === "url" && action.url === undefined)
+          throw new Error("A URL wait requires a URL pattern.")
 
         if ((action.condition === "text" || action.condition === "textGone") && !action.text)
           throw new Error(
@@ -2002,7 +2216,10 @@ export function createBrowserPage(
           const open = selectOpenDialog(dialogGate)
 
           // The user may answer it in the pane first; then it is closed for the agent too.
-          if (!open || dispatchDialog({ type: "dialog.answering", revision: open.revision, by: "agent" }).answer !== "accepted")
+          if (
+            !open ||
+            dispatchDialog({ type: "dialog.answering", revision: open.revision, by: "agent" }).answer !== "accepted"
+          )
             throw new Error(
               'This tab has no JavaScript dialog to handle. browser.dialog({tabID,action:"get"}) returns null when none is open; continue without accepting or dismissing one.',
             )
@@ -2112,8 +2329,7 @@ export function createBrowserPage(
 
   async function inspect(action: Browser.Action): Promise<Browser.Target> {
     // Most CDP queries cannot run while a JavaScript dialog blocks the renderer.
-    if (action.type === "dialog")
-      return selectDialogTarget(dialogGate, documentGeneration(documentState), state().url)
+    if (action.type === "dialog") return selectDialogTarget(dialogGate, documentGeneration(documentState), state().url)
 
     const fileIDs =
       action.type === "heap.compare" ? [action.before, action.after] : "fileID" in action ? [action.fileID] : []
@@ -2186,7 +2402,10 @@ export function createBrowserPage(
   }
 
   async function frames() {
-    return agentFrames(await frameTrees()).map((frame) => ({ ...frame, url: frame.parentID ? displayURL(frame.url) : state().url }))
+    return agentFrames(await frameTrees()).map((frame) => ({
+      ...frame,
+      url: frame.parentID ? displayURL(frame.url) : state().url,
+    }))
   }
 
   async function frameTrees() {
@@ -2200,13 +2419,19 @@ export function createBrowserPage(
       }),
     )
 
-    const excluded = await Promise.all(Array.from(extensionTargets.keys(), async (sessionID) => {
-      const tree = await cdp.send("Page.getFrameTree", {}, sessionID).catch(() => undefined)
+    const excluded = await Promise.all(
+      Array.from(extensionTargets.keys(), async (sessionID) => {
+        const tree = await cdp.send("Page.getFrameTree", {}, sessionID).catch(() => undefined)
 
-      return tree ? [tree.frameTree] : []
-    }))
+        return tree ? [tree.frameTree] : []
+      }),
+    )
 
-    return { root: root.frameTree, children: children.flat(), extensions: excludedFrames(extensionFrames(), excluded.flat()) }
+    return {
+      root: root.frameTree,
+      children: children.flat(),
+      extensions: excludedFrames(extensionFrames(), excluded.flat()),
+    }
   }
 
   /** The frame an agent's frameID names; every operation that takes one resolves it here. */
@@ -2261,7 +2486,8 @@ export function createBrowserPage(
         element.sessionID,
       )
 
-      if (result.exceptionDetails?.exception?.description?.startsWith("Error: browser.detached_ref\n")) throw detachedRef()
+      if (result.exceptionDetails?.exception?.description?.startsWith("Error: browser.detached_ref\n"))
+        throw detachedRef()
 
       if (result.exceptionDetails)
         throw new Error(result.exceptionDetails.exception?.description ?? result.exceptionDetails.text)
@@ -2301,7 +2527,7 @@ export function createBrowserPage(
       ),
     }
 
-    const tree = knownTree ?? await frames()
+    const tree = knownTree ?? (await frames())
     let frame = tree.find((frame) => frame.id === element.frameID)
 
     while (frame?.parentID) {
@@ -2339,22 +2565,35 @@ export function createBrowserPage(
 
   async function captureFrame(action: Extract<Browser.Action, { type: "screenshot" }>, signal: AbortSignal) {
     // A resize between measuring and capturing would crop another layout; captures share the viewport writer's queue.
-    return metrics.exclusive(() => withFrames(view.getVisible() && win.isVisible() && !win.isMinimized(), signal, async stop => {
-      if (isNavigationPending(documentState)) await waitFor(() => !isNavigationPending(documentState), stop)
-      abortError(stop)
+    return metrics.exclusive(() =>
+      withFrames(
+        view.getVisible() && win.isVisible() && !win.isMinimized(),
+        signal,
+        async (stop) => {
+          if (isNavigationPending(documentState)) await waitFor(() => !isNavigationPending(documentState), stop)
+          abortError(stop)
 
-      // The restored address never opened (its preview failed, or its load was cancelled before it was issued): the
-      // tab shows no document, so a redraw would pass a blank surface off as the page.
-      if (documentState.status === "restoring")
-        throw new Error("This restored tab has not opened its page. Reload or navigate the tab, then take the screenshot again.")
-      const before = documentState
-      const frame = await screenshot(action, stop)
-      abortError(stop)
+          // The restored address never opened (its preview failed, or its load was cancelled before it was issued): the
+          // tab shows no document, so a redraw would pass a blank surface off as the page.
+          if (documentState.status === "restoring")
+            throw new Error(
+              "This restored tab has not opened its page. Reload or navigate the tab, then take the screenshot again.",
+            )
+          const before = documentState
+          const frame = await screenshot(action, stop)
+          abortError(stop)
 
-      if (!frameStillCurrent(before, documentState)) throw new CodedError(Browser.FailureCode.documentChanged, "The document changed during capture. Check the tab and take a new screenshot.")
+          if (!frameStillCurrent(before, documentState))
+            throw new CodedError(
+              Browser.FailureCode.documentChanged,
+              "The document changed during capture. Check the tab and take a new screenshot.",
+            )
 
-      return frame
-    }, action.fullPage ? FULL_PAGE_DEADLINE_MS : undefined))
+          return frame
+        },
+        action.fullPage ? FULL_PAGE_DEADLINE_MS : undefined,
+      ),
+    )
   }
 
   // A fixed viewport is an emulated device scaled into the pane: CDP captures its own layout at the device's size, in
@@ -2429,17 +2668,24 @@ export function createBrowserPage(
     return captureViewport(action, signal, clip)
   }
 
-  async function captureViewport(action: Extract<Browser.Action, { type: "screenshot" }>, signal: AbortSignal, clip?: Electron.Rectangle) {
+  async function captureViewport(
+    action: Extract<Browser.Action, { type: "screenshot" }>,
+    signal: AbortSignal,
+    clip?: Electron.Rectangle,
+  ) {
     const viewWidth = view.getBounds().width
     const zoom = contents.getZoomFactor()
     const maxWidth = action.maxWidth ?? 2000
     const format = action.format === "png" ? "png" : "jpeg"
     // Request the final encoding when the viewport fits. Use a lossless intermediate for cropping or resizing.
-    const encoding = !clip && viewWidth * electron.screen.getDisplayMatching(win.getNormalBounds()).scaleFactor <= maxWidth ? format : "png"
+    const encoding =
+      !clip && viewWidth * electron.screen.getDisplayMatching(win.getNormalBounds()).scaleFactor <= maxWidth
+        ? format
+        : "png"
 
     const shot = await cdp.send("Page.captureScreenshot", {
       format: encoding,
-      quality: encoding === "jpeg" ? action.quality ?? 80 : undefined,
+      quality: encoding === "jpeg" ? (action.quality ?? 80) : undefined,
       fromSurface: true,
       captureBeyondViewport: false,
       optimizeForSpeed: true,
@@ -2448,7 +2694,11 @@ export function createBrowserPage(
     abortError(signal)
     const bytes = Buffer.from(shot.data, "base64")
 
-    if (!clip && encoding === format && (format === "png" ? pngFits : jpegFits)(bytes, maxWidth, Browser.MAX_FILE_BYTES))
+    if (
+      !clip &&
+      encoding === format &&
+      (format === "png" ? pngFits : jpegFits)(bytes, maxWidth, Browser.MAX_FILE_BYTES)
+    )
       return { format, data: bytes }
 
     const viewportImage = electron.nativeImage.createFromBuffer(bytes)
@@ -2515,19 +2765,28 @@ export function createBrowserPage(
   function dispatchInput(origin: "agent" | "user", signal: AbortSignal) {
     return async (
       method: "Input.dispatchMouseEvent" | "Input.dispatchDragEvent" | "Input.dispatchKeyEvent" | "Input.insertText",
-      params: Protocol.Input.DispatchMouseEventRequest | Protocol.Input.DispatchDragEventRequest | Protocol.Input.DispatchKeyEventRequest | Protocol.Input.InsertTextRequest,
+      params:
+        | Protocol.Input.DispatchMouseEventRequest
+        | Protocol.Input.DispatchDragEventRequest
+        | Protocol.Input.DispatchKeyEventRequest
+        | Protocol.Input.InsertTextRequest,
     ) => {
       if (origin === "user") return cdp.send(method, params)
       // Context-menu delivery can follow the CDP reply. A later user input, not the end of the command, re-arms it.
       nativeMenu = false
 
       if (process.platform === "linux" && "button" in params && params.button === "middle")
-        throw new Error("Middle-click can paste the system selection. Use fill/type to enter text and evaluate to read page text.")
-      const changed = "Input target changed or could not be verified. Take a fresh snapshot and use the page outside extension UI."
+        throw new Error(
+          "Middle-click can paste the system selection. Use fill/type to enter text and evaluate to read page text.",
+        )
+      const changed =
+        "Input target changed or could not be verified. Take a fresh snapshot and use the page outside extension UI."
 
       // The user sees a still of the page under "Leave site?" or a sign-in, not the page the input would reach.
       if (prompts.covered())
-        throw new Error("The user is answering a prompt over this page. Wait for them, or use another tab; no input was sent.")
+        throw new Error(
+          "The user is answering a prompt over this page. Wait for them, or use another tab; no input was sent.",
+        )
 
       if ("x" in params) {
         const version = revision
@@ -2544,7 +2803,13 @@ export function createBrowserPage(
         if (/^(?:iframe|frame|object|embed)$/i.test(node.nodeName)) throw new Error(changed)
         const last = await hitTest()
 
-        if (version !== revision || last.backendNodeId !== hit.backendNodeId || last.frameId !== hit.frameId || extensionFrames().has(hit.frameId)) throw new Error(changed)
+        if (
+          version !== revision ||
+          last.backendNodeId !== hit.backendNodeId ||
+          last.frameId !== hit.frameId ||
+          extensionFrames().has(hit.frameId)
+        )
+          throw new Error(changed)
 
         if (!inputDocument(contents.mainFrame.url, contents.mainFrame.origin)) throw new Error(changed)
         abortError(signal)
@@ -2572,7 +2837,13 @@ export function createBrowserPage(
     }
   }
 
-  async function click(input: ReturnType<typeof dispatchInput>, element: Element, button: Protocol.Input.MouseButton = "left", count = 1, modifiers: readonly string[] = []) {
+  async function click(
+    input: ReturnType<typeof dispatchInput>,
+    element: Element,
+    button: Protocol.Input.MouseButton = "left",
+    count = 1,
+    modifiers: readonly string[] = [],
+  ) {
     const position = await point(element)
     const flags = modifiers.reduce((mask, key) => mask | ({ Alt: 1, Control: 2, Meta: 4, Shift: 8 }[key] ?? 0), 0)
     await input("Input.dispatchMouseEvent", { type: "mouseMoved", ...position, modifiers: flags })
@@ -2726,9 +2997,12 @@ export function createBrowserPage(
     const ax = await cdp.send("Accessibility.getFullAXTree", { frameId: frameID }, sessionID)
     abortError(signal)
 
-    const byNode = (source: Map<string, Element>) => new Map(Array.from(source)
-      .filter(([, element]) => element.frameID === frameID && element.sessionID === sessionID)
-      .map(([ref, element]) => [element.backendID, ref]))
+    const byNode = (source: Map<string, Element>) =>
+      new Map(
+        Array.from(source)
+          .filter(([, element]) => element.frameID === frameID && element.sessionID === sessionID)
+          .map(([ref, element]) => [element.backendID, ref]),
+      )
 
     const snapshot = await accessibilitySnapshot(ax.nodes, {
       root: selected?.backendID,
@@ -2748,17 +3022,24 @@ export function createBrowserPage(
 
         return Schema.is(Field)(field) && readableField(field, name)
       },
-      box: action.type === "snapshot" && action.boxes ? async (backendID) => {
-        abortError(signal)
-        const box = await rect({ backendID, frameID, sessionID }, false, tree).catch(() => undefined)
+      box:
+        action.type === "snapshot" && action.boxes
+          ? async (backendID) => {
+              abortError(signal)
+              const box = await rect({ backendID, frameID, sessionID }, false, tree).catch(() => undefined)
 
-        return box ? ` box=${JSON.stringify(box)}` : ""
-      } : undefined,
+              return box ? ` box=${JSON.stringify(box)}` : ""
+            }
+          : undefined,
     })
 
     abortError(signal)
 
-    if (documentGeneration(documentState) !== generation) throw new CodedError(Browser.FailureCode.documentChanged, "Document changed during snapshot; request a fresh snapshot.")
+    if (documentGeneration(documentState) !== generation)
+      throw new CodedError(
+        Browser.FailureCode.documentChanged,
+        "Document changed during snapshot; request a fresh snapshot.",
+      )
     refs.add(frameID, sessionID, snapshot.refs)
 
     return { content: snapshot.content, truncated: snapshot.truncated }

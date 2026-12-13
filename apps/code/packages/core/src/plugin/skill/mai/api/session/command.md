@@ -5,6 +5,7 @@
 Run a named command in the session. Most commands send a prompt, so like session.prompt this returns before the agent finishes.
 
 Body:
+
 - `name: string`
 - `text: string` The command's arguments.
 - `files?: PromptInput.FileAttachment[]`

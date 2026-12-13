@@ -220,7 +220,7 @@ export function entryBody(commit: StreamCommit, options?: ScrollbackOptions): Ru
     }
 
     if (commit.phase === "final") {
-      return commit.interrupted ? textBody("assistant interrupted") : RUN_ENTRY_NONE
+      return commit.interrupted ? textBody("assistant interrompu") : RUN_ENTRY_NONE
     }
 
     return markdownBody(raw)
@@ -232,7 +232,7 @@ export function entryBody(commit: StreamCommit, options?: ScrollbackOptions): Ru
     }
 
     if (commit.phase === "final") {
-      return commit.interrupted ? textBody("reasoning interrupted") : RUN_ENTRY_NONE
+      return commit.interrupted ? textBody("réflexion interrompue") : RUN_ENTRY_NONE
     }
 
     return reasoningBody(raw, mono, options?.markdown !== "source")

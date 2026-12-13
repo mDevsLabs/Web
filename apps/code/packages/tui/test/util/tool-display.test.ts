@@ -21,15 +21,15 @@ test("normalizes shared tool primitives", () => {
 
 describe("webSearchProviderLabel", () => {
   test("labels known providers", () => {
-    expect(webSearchProviderLabel("parallel")).toBe("Web Search via Parallel")
-    expect(webSearchProviderLabel("exa")).toBe("Web Search via Exa")
-    expect(webSearchProviderLabel("firecrawl")).toBe("Web Search via Firecrawl")
-    expect(webSearchProviderLabel("tavily")).toBe("Web Search via Tavily")
-    expect(webSearchProviderLabel("mai")).toBe("Web Search via mAI Code")
+    expect(webSearchProviderLabel("parallel")).toBe("Recherche Web via Parallel")
+    expect(webSearchProviderLabel("exa")).toBe("Recherche Web via Exa")
+    expect(webSearchProviderLabel("firecrawl")).toBe("Recherche Web via Firecrawl")
+    expect(webSearchProviderLabel("tavily")).toBe("Recherche Web via Tavily")
+    expect(webSearchProviderLabel("mai")).toBe("Recherche Web via mAI Code")
   })
 
   test("labels providers dynamically", () => {
-    expect(webSearchProviderLabel("other")).toBe("Web Search via Other")
+    expect(webSearchProviderLabel("other")).toBe("Recherche Web via Other")
   })
 
   for (const [name, provider] of [
@@ -41,7 +41,7 @@ describe("webSearchProviderLabel", () => {
     ["an empty string", ""],
   ] as const) {
     test(`uses the generic label for ${name}`, () => {
-      expect(webSearchProviderLabel(provider)).toBe("Web Search")
+      expect(webSearchProviderLabel(provider)).toBe("Recherche Web")
     })
   }
 })

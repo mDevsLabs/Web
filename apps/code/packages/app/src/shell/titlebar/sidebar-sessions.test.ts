@@ -13,9 +13,9 @@ const session: SessionInfo = {
 }
 
 test.each([5, 50])("loading metadata with timestamp %i does not move an indexed session", (updated) => {
-  expect(mergeSidebarSessions([session], [{ ...session, title: "Loaded title", time: { created: 1, updated } }])).toEqual(
-    [{ ...session, title: "Loaded title" }],
-  )
+  expect(
+    mergeSidebarSessions([session], [{ ...session, title: "Loaded title", time: { created: 1, updated } }]),
+  ).toEqual([{ ...session, title: "Loaded title" }])
 })
 
 test("includes newly created sessions that are not in the fetched index yet", () => {

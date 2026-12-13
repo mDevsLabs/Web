@@ -5,7 +5,11 @@ import { afterRefusal, agentPasskeyRefusal, guardWebAuthn, type PasskeyAsker } f
 /** The parts of CDP events the gate reads. */
 type CdpEvent = {
   readonly frame?: { readonly id: string }
-  readonly context?: { readonly id: number; readonly origin: string; readonly auxData: { readonly frameId: string; readonly isDefault: boolean } }
+  readonly context?: {
+    readonly id: number
+    readonly origin: string
+    readonly auxData: { readonly frameId: string; readonly isDefault: boolean }
+  }
   readonly name?: string
   readonly payload?: string
   readonly executionContextId?: number
@@ -37,17 +41,28 @@ async function gate(native: boolean, enable: () => Promise<object> = async () =>
   const guard = guardWebAuthn(cdp as unknown as Cdp, { native, refused: (asker) => asked.push(asker) })
   await guard.attach()
   const report = sent.find((item) => item.method === "Runtime.addBinding")?.params.name ?? ""
-  const emit = (method: string, event: CdpEvent, sessionID?: string) => listeners.get(method)?.forEach((listener) => listener(event, sessionID))
+  const emit = (method: string, event: CdpEvent, sessionID?: string) =>
+    listeners.get(method)?.forEach((listener) => listener(event, sessionID))
 
   emit("Page.frameNavigated", { frame: { id: "top" } })
-  emit("Runtime.executionContextCreated", { context: { id: 1, origin: "https://site.test", auxData: { frameId: "top", isDefault: true } } })
-  emit("Runtime.executionContextCreated", { context: { id: 2, origin: "https://ads.test", auxData: { frameId: "ad", isDefault: true } } }, "frame")
+  emit("Runtime.executionContextCreated", {
+    context: { id: 1, origin: "https://site.test", auxData: { frameId: "top", isDefault: true } },
+  })
+  emit(
+    "Runtime.executionContextCreated",
+    { context: { id: 2, origin: "https://ads.test", auxData: { frameId: "ad", isDefault: true } } },
+    "frame",
+  )
 
   const call = (payload: string, context = 1, sessionID?: string, name = report) =>
     emit("Runtime.bindingCalled", { name, payload, executionContextId: context }, sessionID)
 
   const replies = () =>
-    sent.flatMap((item) => (item.method === "Runtime.evaluate" ? [item.params.expression?.match(/detail: \[(\d+), (true|false)\]/)?.slice(1)] : []))
+    sent.flatMap((item) =>
+      item.method === "Runtime.evaluate"
+        ? [item.params.expression?.match(/detail: \[(\d+), (true|false)\]/)?.slice(1)]
+        : [],
+    )
 
   return { guard, sent, call, replies, asked, report }
 }
@@ -62,7 +77,10 @@ test("lets a request reach the system only until the tab must refuse, which the 
   // The agent drives the tab: the environment turns on once, and every later request is refused.
   await Promise.all([windows.guard.enforce(), windows.guard.enforce()])
   windows.call(JSON.stringify({ id: 2, kind: "create" }))
-  expect(windows.replies()).toEqual([["1", "true"], ["2", "false"]])
+  expect(windows.replies()).toEqual([
+    ["1", "true"],
+    ["2", "false"],
+  ])
   expect(windows.sent.filter((item) => item.method === "WebAuthn.enable")).toHaveLength(1)
   expect(windows.asked).toEqual([{ origin: "https://site.test", mainFrame: true }])
 
@@ -88,7 +106,9 @@ test("ignores calls that are not the gate's own, and leaves no fixed name for a 
 })
 
 test("tells an agent which site asked, and what to do instead", () => {
-  expect(agentPasskeyRefusal("accounts.google.com")).toStartWith("accounts.google.com asked for a passkey or security key (WebAuthn).")
+  expect(agentPasskeyRefusal("accounts.google.com")).toStartWith(
+    "accounts.google.com asked for a passkey or security key (WebAuthn).",
+  )
   expect(agentPasskeyRefusal(undefined)).toStartWith("The page asked")
 })
 
@@ -99,7 +119,8 @@ test("an agent's action starts only once Chromium turned the refusal on, and nev
 
   const run = afterRefusal(tab.guard.enforce, Promise.resolve(), () => order.push("action"))
 
-  while (!tab.sent.some((item) => item.method === "WebAuthn.enable")) await new Promise((resolve) => setImmediate(resolve))
+  while (!tab.sent.some((item) => item.method === "WebAuthn.enable"))
+    await new Promise((resolve) => setImmediate(resolve))
   expect(tab.sent.filter((item) => item.method === "WebAuthn.enable")).toHaveLength(1)
   expect(order).toEqual([])
   order.push("enabled")
@@ -110,7 +131,9 @@ test("an agent's action starts only once Chromium turned the refusal on, and nev
   // A failed command stops the action, and the next one sends it again.
   const failing = await gate(true, () => Promise.reject(new Error("WebAuthn.enable failed")))
   const action = { ran: false }
-  await expect(afterRefusal(failing.guard.enforce, Promise.resolve(), () => (action.ran = true))).rejects.toThrow("WebAuthn.enable failed")
+  await expect(afterRefusal(failing.guard.enforce, Promise.resolve(), () => (action.ran = true))).rejects.toThrow(
+    "WebAuthn.enable failed",
+  )
   expect(action.ran).toBe(false)
   await failing.guard.enforce().catch(() => undefined)
   expect(failing.sent.filter((item) => item.method === "WebAuthn.enable")).toHaveLength(2)

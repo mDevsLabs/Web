@@ -18,8 +18,7 @@ import { SessionInstructions } from "../../session/instructions.js"
 const decoder = new TextDecoder()
 
 type Loaded =
-  | { readonly type: "available"; readonly files: InstructionDiscovery.File[] }
-  | { readonly type: "unavailable" }
+  { readonly type: "available"; readonly files: InstructionDiscovery.File[] } | { readonly type: "unavailable" }
 
 export const Plugin = define({
   id: "mai.config.instruction",

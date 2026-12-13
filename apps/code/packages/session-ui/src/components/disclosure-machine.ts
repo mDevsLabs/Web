@@ -32,8 +32,7 @@ type Shared = {
 }
 
 export type DisclosureState =
-  | (Shared & { readonly status: "closed" })
-  | (Shared & { readonly status: "open"; readonly mount: DisclosureMount })
+  (Shared & { readonly status: "closed" }) | (Shared & { readonly status: "open"; readonly mount: DisclosureMount })
 
 export type DisclosureEvent =
   | { readonly type: "props.sync"; readonly props: DisclosureProps }

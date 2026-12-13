@@ -14,9 +14,7 @@ export interface ToolEditor {
     Output extends Tool.ValueSchema<any> | undefined = undefined,
     CMInput extends Tool.ValueSchema<any> = Input,
     CMOutput extends Tool.ValueSchema<any> | undefined = Output,
-  >(
-    tool: Tool.Info<Input, Output, CMInput, CMOutput>,
-  ): void
+  >(tool: Tool.Info<Input, Output, CMInput, CMOutput>): void
   /** Updates an existing tool; missing IDs are ignored. */
   update(id: string, update: (tool: Types.Mutable<Tool.Info>) => void): void
   remove(id: string): void

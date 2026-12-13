@@ -1,7 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/package",
   "name": "@mdevs/mai-script",
-  "version": "0.9.7",
+  "version": "0.9.8",
+  "private": true,
   "description": "Utilitaires de build et de publication mAI Code",
   "type": "module",
   "license": "MIT",
@@ -9,7 +10,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "semver": "^7.6.3"
+    "semver": "^7.8.6"
   },
   "devDependencies": {
     "@types/bun": "catalog:",

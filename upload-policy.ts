@@ -129,13 +129,7 @@ export function sniffRasterImageMime(bytes: Uint8Array): string | null {
  * prouver ce qu'il est.
  */
 export type MediaFamily =
-  | "aac"
-  | "flac"
-  | "mp3"
-  | "mp4"
-  | "ogg"
-  | "wav"
-  | "webm";
+  "aac" | "flac" | "mp3" | "mp4" | "ogg" | "wav" | "webm";
 
 const MEDIA_FAMILY_BY_TYPE: Record<string, MediaFamily> = {
   "audio/aac": "aac",

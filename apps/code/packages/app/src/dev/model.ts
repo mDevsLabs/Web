@@ -81,7 +81,7 @@ export function createDevWorkspaceController() {
     for (const conn of ordered) {
       const server = ServerConnection.key(conn)
       const ctx = global.serverCtx(server)
-      if (!ctx || ctx.sdk.connection.status() !== "connected") continue
+      if (ctx?.sdk.connection.status() !== "connected") continue
       const dirs = [
         ...new Set(
           [
@@ -192,11 +192,7 @@ export function createDevWorkspaceController() {
     }
   }
 
-  const resolveFile = async (
-    filePath: string,
-    strategy: "ours" | "theirs" | "custom",
-    customContent?: string,
-  ) => {
+  const resolveFile = async (filePath: string, strategy: "ours" | "theirs" | "custom", customContent?: string) => {
     const target = targetContext()
     const directory = activeDirectory()
     if (!target || !directory) return
@@ -285,11 +281,13 @@ export function createDevWorkspaceController() {
       "```diff",
       `--- ${file.path} (mAI Code / ours)`,
       `+++ ${file.path} (Upstream / theirs)`,
-      ...file.hunks.slice(0, 4).flatMap((h) => [
-        `@@ Bloc #${h.index} (lignes ${h.startLine}-${h.endLine}) @@`,
-        ...h.ours.split("\n").map((l: string) => `- ${l}`),
-        ...h.theirs.split("\n").map((l: string) => `+ ${l}`),
-      ]),
+      ...file.hunks
+        .slice(0, 4)
+        .flatMap((h) => [
+          `@@ Bloc #${h.index} (lignes ${h.startLine}-${h.endLine}) @@`,
+          ...h.ours.split("\n").map((l: string) => `- ${l}`),
+          ...h.theirs.split("\n").map((l: string) => `+ ${l}`),
+        ]),
       "```",
     ]
     return header.join("\n")

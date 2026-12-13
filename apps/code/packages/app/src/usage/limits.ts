@@ -1,4 +1,9 @@
-import type { UsageLimitsBudget, UsageLimitsGo, UsageLimitsInfo } from "@mdevs/mai-client/promise"
+import type {
+  UsageLimitsAccountUsage,
+  UsageLimitsBudget,
+  UsageLimitsGo,
+  UsageLimitsInfo,
+} from "@mdevs/mai-client/promise"
 
 /** The model the member is using, so a per-model budget shows this model's own counter. */
 export type CurrentModel = { readonly providerID: string; readonly modelID: string; readonly name: string }
@@ -34,8 +39,7 @@ export type BudgetRow = {
 }
 
 export type Callout =
-  | { readonly kind: "credits" }
-  | { readonly kind: "workspace" | "personal"; readonly resetsAt: number }
+  { readonly kind: "credits" } | { readonly kind: "workspace" | "personal"; readonly resetsAt: number }
 
 export type LimitAction =
   | { readonly kind: "other-models"; readonly vendors: readonly string[] }
@@ -48,8 +52,7 @@ export type LimitAction =
     }
 
 export type Footer =
-  | { readonly kind: "resets" | "budgets-reset"; readonly resetsAt: number }
-  | { readonly kind: "credits-only" }
+  { readonly kind: "resets" | "budgets-reset"; readonly resetsAt: number } | { readonly kind: "credits-only" }
 
 export type GoRow = {
   readonly window: "rolling" | "weekly" | "monthly"
@@ -60,6 +63,7 @@ export type GoRow = {
 
 export type UsageView = {
   readonly workspace: string | undefined
+  readonly mai?: UsageLimitsAccountUsage
   readonly callout?: Callout
   readonly go?: readonly GoRow[]
   readonly budgets: readonly BudgetRow[]
@@ -93,6 +97,7 @@ export function usageView(
 
   return {
     workspace: info.workspace.name,
+    mai: info.mai,
     callout,
     go: info.go && goRows(info.go),
     budgets: budgets.map((entry, index) => ({
@@ -120,7 +125,9 @@ export function usageView(
     action: callout || !reachedModels ? undefined : action(reachedModels.budget),
     footer:
       info.budgets.length === 0
-        ? { kind: "credits-only" }
+        ? info.mai
+          ? { kind: "resets", resetsAt: info.mai.ai.resetsAt }
+          : { kind: "credits-only" }
         : { kind: context.credits ? "budgets-reset" : "resets", resetsAt },
   }
 }
@@ -132,8 +139,7 @@ export function goRows(go: UsageLimitsGo): readonly GoRow[] {
 
 /** What the model picker's Go meter says: the highest window's percent, or when Go serves requests again. */
 export type GoMeter =
-  | { readonly kind: "used"; readonly percent: number }
-  | { readonly kind: "limited"; readonly resetsAt: number }
+  { readonly kind: "used"; readonly percent: number } | { readonly kind: "limited"; readonly resetsAt: number }
 
 /**
  * The Go meter for the model picker. Go refuses requests until the last limited window resets. Otherwise the meter
@@ -211,8 +217,7 @@ export function usageLevel(usage: ModelUsage, model: LimitedModel): UsageLevel {
 
 /** What the composer's model trigger says about the model's limits: nothing while there's plenty left. */
 export type ModelBadge =
-  | { readonly kind: "free" }
-  | { readonly kind: "left"; readonly left: number; readonly danger: boolean }
+  { readonly kind: "free" } | { readonly kind: "left"; readonly left: number; readonly danger: boolean }
 
 /** A reached budget shows no badge. */
 export function modelBadge(

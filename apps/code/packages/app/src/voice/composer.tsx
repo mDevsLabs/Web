@@ -13,7 +13,7 @@ import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
 import { Persist, persisted } from "@/runtime/persistence/storage"
 import { Persistence } from "@/runtime/persistence/schema"
-import en from "@/runtime/i18n/en"
+import fr from "@/runtime/i18n/fr"
 import { useVoice } from "./context"
 import {
   canGrabVoicePanel,
@@ -29,9 +29,9 @@ import {
 import "./voice.css"
 
 const toggle = motionTuning.toggle("voice.calls", {
-  label: en["experiment.voiceCalls"],
-  group: "Voice",
-  description: "Call button in the composer",
+  label: fr["experiment.voiceCalls"],
+  group: "Voix",
+  description: "Bouton d’appel dans la zone de saisie",
   target: ".voice-call-action",
   experiment: true,
   value: false,

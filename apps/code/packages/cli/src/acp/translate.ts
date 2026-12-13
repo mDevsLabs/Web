@@ -200,7 +200,7 @@ export function abandon(state: TurnState, ctx: TurnContext): Folded {
             input: tool.input,
             metadata: tool.metadata,
             content: [],
-            error: "Cancelled",
+            error: "Annulé",
             cwd: ctx.cwd,
           }),
         }),

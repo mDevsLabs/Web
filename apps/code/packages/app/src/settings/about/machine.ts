@@ -108,8 +108,7 @@ export function transitionAboutCopy(state: AboutCopyState, event: AboutCopyEvent
 }
 
 export function selectAboutCopyView(state: AboutCopyState) {
-  const copied =
-    state.status === "shown" || state.status === "closing" || (state.status === "copying" && state.copied)
+  const copied = state.status === "shown" || state.status === "closing" || (state.status === "copying" && state.copied)
 
   return {
     disabled: state.status === "copying",

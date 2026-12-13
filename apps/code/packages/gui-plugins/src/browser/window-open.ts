@@ -112,7 +112,8 @@ function linkPressed(request: Request) {
   if (request.disposition === "background-tab") return true
 
   // The middle button never asks for a new window.
-  const front = request.disposition === "foreground-tab" || (request.disposition === "new-window" && press.button === "left")
+  const front =
+    request.disposition === "foreground-tab" || (request.disposition === "new-window" && press.button === "left")
 
   return front && request.hovered === request.url
 }

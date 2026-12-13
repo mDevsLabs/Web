@@ -17,7 +17,6 @@ import { usePluginHost } from "@/runtime/plugin/host"
 import { Contribution } from "@/runtime/plugin/render"
 import { composerLanePlacement, type useComposerLaneAlignment } from "./composer-lane"
 
-
 type Alignment = ReturnType<ReturnType<typeof useComposerLaneAlignment>>
 
 const tones: Record<ComposerPillTone, string> = {

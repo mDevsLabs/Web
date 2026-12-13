@@ -38,10 +38,10 @@ describe("routes HTTP /mai-auth/*", () => {
     const fetchImpl = async (url: string | URL | Request, init?: RequestInit) => {
       const target = typeof url === "string" ? url : url.toString()
       if (target.endsWith("/auth/login")) {
-        return new Response(
-          JSON.stringify({ status: "verification_required", email: "alice@mai.dev" }),
-          { status: 200, headers: { "Content-Type": "application/json" } },
-        )
+        return new Response(JSON.stringify({ status: "verification_required", email: "alice@mai.dev" }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        })
       }
       if (target.endsWith("/auth/verify-login")) {
         return new Response(
@@ -201,10 +201,10 @@ describe("routes HTTP /mai-auth/*", () => {
     const fetchImpl = async (url: string | URL | Request) => {
       const target = typeof url === "string" ? url : url.toString()
       if (target.endsWith("/auth/verify-login")) {
-        return new Response(
-          JSON.stringify({ token: fakeJwt, tier: "free", email: "bob@mai.dev", username: "bob" }),
-          { status: 200, headers: { "Content-Type": "application/json" } },
-        )
+        return new Response(JSON.stringify({ token: fakeJwt, tier: "free", email: "bob@mai.dev", username: "bob" }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        })
       }
       if (target.endsWith("/usage")) {
         return new Response(JSON.stringify({ code: "invalid_token", message: "Session révoquée." }), {
@@ -261,6 +261,149 @@ describe("routes HTTP /mai-auth/*", () => {
       )
       expect(resendRes.status).toBe(429)
       expect(await resendRes.json()).toMatchObject({ ok: false, status: 429, code: "rate_limited" })
+    } finally {
+      await web.dispose()
+    }
+  })
+
+  test("relaye /mai-auth/plugins et /mai-auth/mcp-templates vers mAI Web sans exposer le JWT", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mai-auth-ext-"))
+    tempDirs.push(dir)
+    const sessionFilePath = path.join(dir, "session.json")
+    const fakeJwt = makeJwt({
+      sub: "user_77",
+      email: "claire@mai.dev",
+      username: "claire",
+      tier: "pro",
+      exp: Math.floor(Date.now() / 1000) + 3600,
+    })
+
+    const upstreamCalls: Array<{ path: string; method: string; auth: string | null }> = []
+    const fetchImpl = async (url: string | URL | Request, init?: RequestInit) => {
+      const target = new URL(typeof url === "string" ? url : url.toString())
+      upstreamCalls.push({
+        path: `${target.pathname}${target.search}`,
+        method: init?.method ?? "GET",
+        auth: new Headers(init?.headers).get("Authorization"),
+      })
+      if (target.pathname.endsWith("/api/code/plugins") && (init?.method ?? "GET") === "GET") {
+        return new Response(
+          JSON.stringify({
+            categories: [{ id: "dev", name: "Développement" }],
+            catalog: [{ id: "github", name: "GitHub", installed: false, enabled: false }],
+            personal: [],
+            vaultConfigured: true,
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        )
+      }
+      if (target.pathname.endsWith("/api/code/plugins") && init?.method === "POST") {
+        return new Response(
+          JSON.stringify({
+            categories: [],
+            catalog: [{ id: "github", name: "GitHub", installed: true, enabled: true }],
+            personal: [],
+            vaultConfigured: true,
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        )
+      }
+      if (target.pathname.endsWith("/api/code/mcp-templates") && (init?.method ?? "GET") === "GET") {
+        return new Response(
+          JSON.stringify({
+            categories: [{ id: "dev", label: "Dev" }],
+            templates: [{ id: "context7", name: "Context7", installed: false, enabled: false }],
+            servers: [],
+            vaultConfigured: true,
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        )
+      }
+      // Rafraîchissement du catalogue synchronisé déclenché par
+      // `reloadOnSuccess` après chaque mutation (install / PATCH) :
+      // `fetchMaiSync` recharge le bundle via GET /api/code/sync.
+      if (target.pathname.endsWith("/api/code/sync") && (init?.method ?? "GET") === "GET") {
+        return new Response(
+          JSON.stringify({
+            plugins: [],
+            mcpServers: [],
+            skills: [],
+            endpoints: { pluginsMcpPath: null },
+            syncedAt: "2026-12-13T00:00:00.000Z",
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        )
+      }
+      if (target.pathname.endsWith("/api/code/mcp-templates/srv_1") && init?.method === "PATCH") {
+        return new Response(
+          JSON.stringify({
+            categories: [],
+            templates: [],
+            servers: [{ id: "srv_1", name: "Context7", isEnabled: false }],
+            vaultConfigured: true,
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        )
+      }
+      return new Response("Not Found", { status: 404 })
+    }
+
+    fs.writeFileSync(
+      sessionFilePath,
+      JSON.stringify({ token: fakeJwt, email: "claire@mai.dev", tier: "pro", updatedAt: "2026-12-12T00:00:00Z" }),
+    )
+
+    const clientFactory = () =>
+      new MaiAuthClient({
+        apiBase: "https://mai-officiel.vercel.app/api/code",
+        sessionFilePath,
+        fetchImpl: fetchImpl as typeof fetch,
+        env: {},
+      })
+
+    const layer = MaiAuthRoutes.layer.pipe(
+      Layer.provide(ServerAuth.Config.configLayer({ password: Option.none() })),
+      Layer.provide(Layer.succeed(MaiAuthRoutes.ClientFactory, clientFactory)),
+    )
+    const web = HttpRouter.toWebHandler(layer, { disableLogger: true })
+    try {
+      const listPlugins = await web.handler(new Request("http://mai.local/mai-auth/plugins"))
+      expect(listPlugins.status).toBe(200)
+      const listJson = (await listPlugins.json()) as Record<string, unknown>
+      expect(listJson.ok).toBe(true)
+      expect(JSON.stringify(listJson)).not.toContain(fakeJwt)
+
+      const installRes = await web.handler(
+        new Request("http://mai.local/mai-auth/plugins", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pluginId: "github" }),
+        }),
+      )
+      expect(installRes.status).toBe(200)
+
+      const listTemplates = await web.handler(new Request("http://mai.local/mai-auth/mcp-templates"))
+      expect(listTemplates.status).toBe(200)
+
+      const patchTemplate = await web.handler(
+        new Request("http://mai.local/mai-auth/mcp-templates/srv_1", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ isEnabled: false }),
+        }),
+      )
+      expect(patchTemplate.status).toBe(200)
+      // Après chaque mutation réussie (`reloadOnSuccess`), le relais
+      // invalide le cache puis recharge le bundle synchronisé via
+      // GET /api/code/sync avant de répondre.
+      expect(upstreamCalls).toEqual([
+        { path: "/api/code/plugins", method: "GET", auth: `Bearer ${fakeJwt}` },
+        { path: "/api/code/plugins", method: "POST", auth: `Bearer ${fakeJwt}` },
+        { path: "/api/code/sync", method: "GET", auth: `Bearer ${fakeJwt}` },
+        { path: "/api/code/mcp-templates", method: "GET", auth: `Bearer ${fakeJwt}` },
+        { path: "/api/code/mcp-templates/srv_1", method: "PATCH", auth: `Bearer ${fakeJwt}` },
+        { path: "/api/code/sync", method: "GET", auth: `Bearer ${fakeJwt}` },
+      ])
     } finally {
       await web.dispose()
     }

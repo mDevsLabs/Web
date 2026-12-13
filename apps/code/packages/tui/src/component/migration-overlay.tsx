@@ -43,7 +43,7 @@ export function MigrationOverlay(props: { interval?: number }) {
       setProgress(undefined)
       toast.show({
         variant: "error",
-        title: "Data migration failed",
+        title: "Échec de la migration des données",
         message: errorMessage(error),
         duration: 10_000,
       })

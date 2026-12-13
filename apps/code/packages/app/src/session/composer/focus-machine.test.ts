@@ -85,7 +85,9 @@ test("a session created before the pending composer's first frame still hands fo
     { type: "preparing.mounted", target: A, cursor: 4 },
   ])
 
-  expect(claiming.effects).toEqual([{ type: "frame.preparing", target: A, attempt: attempt(claiming.state), cursor: 4 }])
+  expect(claiming.effects).toEqual([
+    { type: "frame.preparing", target: A, attempt: attempt(claiming.state), cursor: 4 },
+  ])
   const late = preparingFrame("focused").answer(claiming.state)
 
   const handoff = replay([{ type: "preparing.unmounted", target: A, cursor: 4 }], claiming.state)
@@ -178,11 +180,7 @@ test("opening a session focuses its composer at the stored caret", () => {
 test("a composer hidden again before its frame waits again, up to the retry limit", () => {
   const ready: Step[] = [{ type: "real.ready", target: A, cursor: 3 }]
 
-  const opened = replay([
-    { type: "target.changed", target: A },
-    { type: "real.mounted", target: A },
-    ...ready,
-  ])
+  const opened = replay([{ type: "target.changed", target: A }, { type: "real.mounted", target: A }, ...ready])
 
   const retried = Array.from({ length: REAL_FOCUS_RETRY_LIMIT }).reduce<ComposerFocusState>((state, _, index) => {
     const result = replay([realFrame("blocked")], state)

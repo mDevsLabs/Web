@@ -34,9 +34,7 @@ type ZedEditorRow = Schema.Schema.Type<typeof ZedEditorRowSchema>
 type ZedActiveEditorRow = ZedEditorRow & { item_kind: "Editor"; editor_id: number }
 
 export type ZedSelectionResult =
-  | { type: "selection"; selection: EditorSelection }
-  | { type: "empty" }
-  | { type: "unavailable" }
+  { type: "selection"; selection: EditorSelection } | { type: "empty" } | { type: "unavailable" }
 
 export async function resolveZedSelection(dbPath: string, cwd = process.cwd()): Promise<ZedSelectionResult> {
   const active = queryZedActiveEditor(dbPath, cwd)

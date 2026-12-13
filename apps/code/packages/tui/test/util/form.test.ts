@@ -54,27 +54,31 @@ test("validates every supported field constraint", () => {
   const multi = (extra: Partial<Extract<FormAnswerField, { type: "multiselect" }>> = {}) =>
     ({ key: "value", type: "multiselect", options: [], ...extra }) satisfies FormAnswerField
 
-  validate(string({ required: true }), undefined, "Answer required")
-  validate(multi({ required: true }), [], "Select at least one option")
-  validate(string(), true, "Expected text")
-  validate(string({ minLength: 3 }), "ab", "Must be at least 3 characters")
-  validate(string({ maxLength: 2 }), "abc", "Must be at most 2 characters")
-  validate(string({ pattern: "^a+$" }), "bbb", "Must match pattern: ^a+$")
-  validate(string({ pattern: "[" }), "value", "Invalid pattern: [")
-  validate(string({ format: "email" }), "invalid", "Expected an email address")
-  validate(string({ format: "uri" }), "not a URL", "Expected a URL")
-  validate(string({ format: "date" }), "2025-02-29", "Expected a date (YYYY-MM-DD)")
-  validate(string({ format: "date-time" }), "not a date", "Expected a date and time")
-  validate(string({ options: [{ value: "yes", label: "Yes" }] }), "no", "Select an available option")
-  validate({ key: "value", type: "number" }, Number.NaN, "Expected a number")
-  validate({ key: "value", type: "integer" }, 1.5, "Expected an integer")
-  validate({ key: "value", type: "number", minimum: 2 }, 1, "Must be at least 2")
-  validate({ key: "value", type: "number", maximum: 2 }, 3, "Must be at most 2")
-  validate({ key: "value", type: "boolean" }, "yes", "Expected yes or no")
-  validate(multi(), "yes", "Expected selections")
-  validate(multi({ minItems: 2 }), ["one"], "Select at least 2")
-  validate(multi({ maxItems: 1 }), ["one", "two"], "Select at most 1")
-  validate(multi({ options: [{ value: "one", label: "One" }] }), ["two"], "Select only available options")
+  validate(string({ required: true }), undefined, "Réponse requise")
+  validate(multi({ required: true }), [], "Sélectionnez au moins une option")
+  validate(string(), true, "Texte attendu")
+  validate(string({ minLength: 3 }), "ab", "Doit contenir au moins 3 caractères")
+  validate(string({ maxLength: 2 }), "abc", "Doit contenir au plus 2 caractères")
+  validate(string({ pattern: "^a+$" }), "bbb", "Doit correspondre au motif : ^a+$")
+  validate(string({ pattern: "[" }), "value", "Motif invalide : [")
+  validate(string({ format: "email" }), "invalid", "Adresse e-mail attendue")
+  validate(string({ format: "uri" }), "not a URL", "URL attendue")
+  validate(string({ format: "date" }), "2025-02-29", "Date attendue (AAAA-MM-JJ)")
+  validate(string({ format: "date-time" }), "not a date", "Date et heure attendues")
+  validate(string({ options: [{ value: "yes", label: "Yes" }] }), "no", "Sélectionnez une option disponible")
+  validate({ key: "value", type: "number" }, Number.NaN, "Nombre attendu")
+  validate({ key: "value", type: "integer" }, 1.5, "Nombre entier attendu")
+  validate({ key: "value", type: "number", minimum: 2 }, 1, "Doit être au moins 2")
+  validate({ key: "value", type: "number", maximum: 2 }, 3, "Doit être au plus 2")
+  validate({ key: "value", type: "boolean" }, "yes", "Réponse Oui ou Non attendue")
+  validate(multi(), "yes", "Sélections attendues")
+  validate(multi({ minItems: 2 }), ["one"], "Sélectionnez au moins 2")
+  validate(multi({ maxItems: 1 }), ["one", "two"], "Sélectionnez au plus 1")
+  validate(
+    multi({ options: [{ value: "one", label: "One" }] }),
+    ["two"],
+    "Sélectionnez uniquement des options disponibles",
+  )
   validate(multi({ custom: true }), ["custom"], undefined)
 })
 
@@ -85,8 +89,8 @@ test("shares field classification, rows, selection, and display", () => {
   expect([formLabel(text), formLabel(external)]).toEqual(["Name", "https://example.com"])
   expect([formTextual(text), formTextual(option), formCustom(option)]).toEqual([true, false, true])
   expect(formRows({ key: "value", type: "boolean" })).toEqual([
-    { value: true, label: "Yes" },
-    { value: false, label: "No" },
+    { value: true, label: "Oui" },
+    { value: false, label: "Non" },
   ])
   expect(formRows({ ...option, options: [{ value: "one", label: "One", description: "First" }] })).toEqual([
     { value: "one", label: "One", description: "First" },

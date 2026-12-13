@@ -22,26 +22,29 @@ export function cliErrorMessage(input: unknown): string | undefined {
       ? model.suggestions.filter((item): item is string => typeof item === "string")
       : []
     return [
-      `Model not found: ${field(model, "providerID")}/${field(model, "modelID")}`,
-      ...(suggestions.length ? ["Did you mean: " + suggestions.join(", ")] : []),
-      "Try: `mai models` to list available models",
-      "Or check your config (mai.json) provider/model names",
+      `Modèle introuvable : ${field(model, "providerID")}/${field(model, "modelID")}`,
+      ...(suggestions.length ? ["Vouliez-vous dire : " + suggestions.join(", ")] : []),
+      "Essayez : `mai models` pour lister les modèles disponibles",
+      "Ou vérifiez les noms de compte et de modèle dans votre configuration (mai.json)",
     ].join("\n")
   }
 
   const provider = configData(input, "ProviderInitError")
   if (provider)
-    return `Failed to initialize provider "${field(provider, "providerID")}". Check credentials and configuration.`
+    return `Échec de l’initialisation du compte « ${field(provider, "providerID")} ». Vérifiez vos identifiants et la configuration.`
 
   const json = configData(input, "ConfigJsonError")
   if (json) {
     const message = field(json, "message")
-    return `Config file at ${field(json, "path")} is not valid JSON(C)` + (message ? `: ${message}` : "")
+    return (
+      `Le fichier de configuration ${field(json, "path")} n’est pas un JSON(C) valide` +
+      (message ? ` : ${message}` : "")
+    )
   }
 
   const directory = configData(input, "ConfigDirectoryTypoError")
   if (directory) {
-    return `Directory "${field(directory, "dir")}" in ${field(directory, "path")} is not valid. Rename the directory to "${field(directory, "suggestion")}" or remove it. This is a common typo.`
+    return `Le dossier « ${field(directory, "dir")} » dans ${field(directory, "path")} n’est pas valide. Renommez-le en « ${field(directory, "suggestion")} » ou supprimez-le.`
   }
 
   const frontmatter = configData(input, "ConfigFrontmatterError")
@@ -62,7 +65,7 @@ export function cliErrorMessage(input: unknown): string | undefined {
         })
       : []
     return [
-      `Configuration is invalid${path && path !== "config" ? ` at ${path}` : ""}` + (message ? `: ${message}` : ""),
+      `Configuration invalide${path && path !== "config" ? ` dans ${path}` : ""}` + (message ? ` : ${message}` : ""),
       ...issues.map((issue) => "↳ " + issue.message + " " + issue.path.join(".")),
     ].join("\n")
   }
@@ -138,4 +141,77 @@ export function errorMessage(error: unknown): string {
   const formatted = errorFormat(error)
   if (formatted) return formatted
   return "unknown error"
+}
+
+const stripLeadingErrorPrefix = (value: string): string => {
+  let current = value.trim()
+  for (let i = 0; i < 3; i += 1) {
+    const next = current.replace(/^(?:Error|Erreur)\s*:\s*/i, "").trim()
+    if (next === current) break
+    current = next
+  }
+  return current
+}
+
+const parseJsonEnvelope = (text: string): unknown => {
+  const tryParse = (candidate: string): unknown => {
+    try {
+      return JSON.parse(candidate)
+    } catch {
+      return undefined
+    }
+  }
+  const direct = tryParse(text)
+  if (typeof direct === "string") return tryParse(direct.trim())
+  if (direct !== undefined) return direct
+  const start = text.indexOf("{")
+  const end = text.lastIndexOf("}")
+  if (start !== -1 && end > start) {
+    const sliced = tryParse(text.slice(start, end + 1))
+    if (typeof sliced === "string") return tryParse(sliced.trim())
+    return sliced
+  }
+  return undefined
+}
+
+const extractEnvelopeMessage = (envelope: unknown): string | undefined => {
+  if (!isRecord(envelope)) return undefined
+  if (isRecord(envelope.error)) {
+    if (typeof envelope.error.message === "string" && envelope.error.message.trim()) {
+      return envelope.error.message.trim()
+    }
+    if (typeof envelope.error.code === "string" && envelope.error.code.trim()) {
+      return envelope.error.code.trim()
+    }
+    if (typeof envelope.error.type === "string" && envelope.error.type.trim()) {
+      return envelope.error.type.trim()
+    }
+  }
+  if (typeof envelope.error === "string" && envelope.error.trim()) {
+    return envelope.error.trim()
+  }
+  if (typeof envelope.message === "string" && envelope.message.trim()) {
+    return envelope.message.trim()
+  }
+  return undefined
+}
+
+/**
+ * Normalise un message d'erreur pour l'affichage utilisateur TUI :
+ * déplie les enveloppes JSON éventuelles et retire les préfixes anglais redondants.
+ */
+export function formatDisplayError(error: unknown): string {
+  const raw = cliErrorMessage(error) ?? errorMessage(error)
+  const stripped = stripLeadingErrorPrefix(raw)
+  const parsed = parseJsonEnvelope(stripped)
+  const extracted = extractEnvelopeMessage(parsed)
+  const clean = stripLeadingErrorPrefix(extracted ?? stripped)
+  if (!clean || clean === "unknown error") return "erreur inconnue"
+  if (clean === "Unexpected error (unserializable)") return "Erreur inattendue"
+  return clean
+}
+
+export function formatSessionError(error: unknown): string {
+  const text = formatDisplayError(error)
+  return /^erreur(?:\s*:|\b)/i.test(text) ? text : `Erreur : ${text}`
 }

@@ -18,8 +18,7 @@ export const FORM_RATING_MAX = 5;
 export const FORM_MULTI_CHOICE_MAX = 50;
 
 export type FormAnswersValidation =
-  | { ok: true; value: Record<string, unknown> }
-  | { ok: false; error: string };
+  { ok: true; value: Record<string, unknown> } | { ok: false; error: string };
 
 function isAbsent(value: unknown): boolean {
   return value === undefined || value === null || value === "";

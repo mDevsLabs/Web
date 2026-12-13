@@ -28,10 +28,25 @@ test("refusals describe the actual destination without displaying private, misle
 })
 
 test("external app launches need a known scheme and a non-agent request; unsafe targets cannot be copied either", () => {
-  for (const scheme of ["obsidian", "tel", "vscode-insiders", "cursor", "slack", "zoomus", "whatsapp", "github-mac", "jetbrains"]) {
+  for (const scheme of [
+    "obsidian",
+    "tel",
+    "vscode-insiders",
+    "cursor",
+    "slack",
+    "zoomus",
+    "whatsapp",
+    "github-mac",
+    "jetbrains",
+  ]) {
     const url = `${scheme}:fixture`
     expect(externalTarget(url)).toBe("open")
-    expect(navigationNotice(url, {}, "agent")).toEqual({ reason: "external", target: url, source: "page", action: "copy" })
+    expect(navigationNotice(url, {}, "agent")).toEqual({
+      reason: "external",
+      target: url,
+      source: "page",
+      action: "copy",
+    })
   }
 
   expect(externalTarget("unknown:fixture")).toBe("copy")
@@ -77,11 +92,24 @@ test("conversation links use only the conversation subset of the page policy", (
     expect(externalTarget(`${scheme}:fixture`, "page")).toBe("open")
   }
 
-  for (const url of ["obsidian://open?vault=fixture", "obsidian://search?query=fixture", "mailto:fixture", "zoommtg:fixture", "zoomus:fixture"]) {
+  for (const url of [
+    "obsidian://open?vault=fixture",
+    "obsidian://search?query=fixture",
+    "mailto:fixture",
+    "zoommtg:fixture",
+    "zoomus:fixture",
+  ]) {
     expect(navigationNotice(url, {}, "conversation")).toMatchObject({ source: "conversation", action: "open" })
   }
 
-  for (const url of ["obsidian://new?overwrite=true", "obsidian://plugin-command", "obsidian:fixture", "obsidian://open/other", "mailto:user@example.org?attach=fixture", "mailto:user@example.org?subject=ok&%61TTACHMENT=fixture"]) {
+  for (const url of [
+    "obsidian://new?overwrite=true",
+    "obsidian://plugin-command",
+    "obsidian:fixture",
+    "obsidian://open/other",
+    "mailto:user@example.org?attach=fixture",
+    "mailto:user@example.org?subject=ok&%61TTACHMENT=fixture",
+  ]) {
     expect(externalTarget(url, "conversation")).toBe("copy")
     expect(externalTarget(url, "page")).toBe("open")
   }

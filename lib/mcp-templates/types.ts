@@ -12,20 +12,14 @@
 export type McpTemplateTransport = "sse" | "http" | "stdio" | "websocket";
 
 export type McpTemplateAuthType =
-  | "none"
-  | "bearer"
-  | "basic"
-  | "oauth2"
-  | "custom_headers";
+  "none" | "bearer" | "basic" | "oauth2" | "custom_headers";
 
 // Où le credential est injecté côté serveur au moment de l'appel.
 export type McpTemplateCredentialKind = "env" | "auth" | "header";
 
 /** Un modèle est activable, ou documenté mais volontairement bloqué. */
 export type McpTemplateActivation =
-  | "ready"
-  | "requires_oauth_flow"
-  | "requires_vetted_stdio";
+  "ready" | "requires_oauth_flow" | "requires_vetted_stdio";
 
 // Champ de credential attendu par le template (ex : token d'API, paire
 // utilisateur/mot de passe). Affiché dans la fiche de configuration avec son
@@ -37,6 +31,10 @@ export type McpTemplateCredential = {
   label: string;
   /** Destination du secret à l'appel : env stdio, authConfig, en-tête HTTP. */
   kind: McpTemplateCredentialKind;
+  /** Nom de variable d'environnement, quand le secret est injecté via `env`. */
+  envVar?: string;
+  /** Nom d'en-tête HTTP, quand le secret est injecté via `headers`. */
+  headerName?: string;
   /** Indique où récupérer la valeur (étapes concrètes + URL directe). */
   instructions: string;
   /** URL exacte de la page de création/gestion du token. */

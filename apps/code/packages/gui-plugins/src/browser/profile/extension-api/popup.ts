@@ -34,16 +34,25 @@ export function popupBounds(
   size: { width: number; height: number },
   content: { width: number; height: number },
 ) {
-  const whole = (value: number, low: number, high: number) => Math.min(Math.max(Number.isFinite(value) ? Math.round(value) : low, low), Math.max(high, low))
+  const whole = (value: number, low: number, high: number) =>
+    Math.min(Math.max(Number.isFinite(value) ? Math.round(value) : low, low), Math.max(high, low))
   const width = whole(size.width, POPUP_MIN.width, Math.min(POPUP_MAX.width, content.width))
   const height = whole(size.height, POPUP_MIN.height, Math.min(POPUP_MAX.height, content.height))
   const left = whole(placement.anchor.x, 0, content.width)
   const right = whole(placement.anchor.x + placement.anchor.width, left, content.width)
-  const floor = Math.max(whole(placement.anchor.y + placement.anchor.height, 0, content.height), whole(placement.pageTop ?? 0, 0, content.height))
+  const floor = Math.max(
+    whole(placement.anchor.y + placement.anchor.height, 0, content.height),
+    whole(placement.pageTop ?? 0, 0, content.height),
+  )
   // One that would not fit below moves up, as far as the floor, and is cut short at the window's bottom edge after that.
   const y = Math.max(Math.min(whole(placement.top, floor, content.height), content.height - height), floor)
 
-  return { x: whole(placement.rtl ? left : right - width, 0, content.width - width), y, width, height: Math.max(Math.min(height, content.height - y), 0) }
+  return {
+    x: whole(placement.rtl ? left : right - width, 0, content.width - width),
+    y,
+    width,
+    height: Math.max(Math.min(height, content.height - y), 0),
+  }
 }
 
 /** How to close the popup that is open, while one is. */
@@ -77,7 +86,10 @@ export function createPopups(input: { partition: string; tabs: ExtensionTabs }) 
       close()
       const content = window.getContentBounds()
       // A popup an extension opens before any click in this window has no reported place: the window's top right corner.
-      const placement = anchors.get(window.id) ?? { anchor: { x: content.width - 40, y: 0, width: 32, height: 32 }, top: 32 }
+      const placement = anchors.get(window.id) ?? {
+        anchor: { x: content.width - 40, y: 0, width: 32, height: 32 },
+        top: 32,
+      }
 
       const view = new electron.WebContentsView({
         webPreferences: {

@@ -135,7 +135,11 @@ export function transitionLinkOpen(state: LinkOpenState, event: LinkOpenEvent): 
       effects: [
         ...abortActive(state),
         event.path
-          ? { type: event.origin === "file" ? "open-source" : "open-exact", path: event.path, background: event.background }
+          ? {
+              type: event.origin === "file" ? "open-source" : "open-exact",
+              path: event.path,
+              background: event.background,
+            }
           : { type: "toast-failed", path: event.href },
       ],
     }

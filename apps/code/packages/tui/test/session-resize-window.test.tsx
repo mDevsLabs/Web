@@ -114,5 +114,5 @@ test("a resize away from the bottom unmounts rows far from the viewport", async 
   }
   await waitForHighlightedFrame(app, (frame) => /Prompt 0\s/.test(frame))
   app.mockInput.pressKey("END")
-  await waitForHighlightedFrame(app, (frame) => frame.includes("Answer 119") && !frame.includes("Jump to latest"))
+  await waitForHighlightedFrame(app, (frame) => frame.includes("Answer 119") && !frame.includes("Aller au dernier"))
 })

@@ -22,7 +22,11 @@ import {
   untrack,
 } from "solid-js"
 
-const stages = ["Keeping your session safe", "Starting the new background service", "Loading mAI Code"] as const
+const stages = [
+  "Préservation de votre session",
+  "Démarrage du nouveau service d’arrière-plan",
+  "Chargement de mAI Code",
+] as const
 const stageFloor = 480
 const transitionDuration = 420
 const completionHold = 650
@@ -41,7 +45,7 @@ export const make = (): Handle => {
     begin: (from) => {
       if (!process.stdout.isTTY || !process.stdin.isTTY) return false
       session ??= open(from).catch(() => {
-        process.stderr.write("Restarting background server (version mismatch)...\n")
+        process.stderr.write("Redémarrage du serveur d’arrière-plan (version différente)…\n")
         return undefined
       })
       return true
@@ -328,25 +332,25 @@ function UpdateFooter(props: {
   const runningHeader = () =>
     phrase(
       ["mAI Code", colors.muted, true],
-      ["is updating", colors.muted],
+      ["se met à jour", colors.muted],
       ...(props.from
         ? ([
-            ["from", colors.muted],
+            ["de", colors.muted],
             [props.from, colors.accentDim],
           ] as const)
         : []),
-      ["to", colors.muted],
+      ["vers", colors.muted],
       [MAI_CODE_VERSION, colors.accent],
     )
   const completedHeader = phrase(
     ["mAI Code", colors.muted, true],
-    ["updated to", colors.muted],
+    ["mis à jour vers", colors.muted],
     [MAI_CODE_VERSION, colors.accent],
   )
-  const pausedHeader = phrase(["mAI Code", colors.muted, true], ["update paused", colors.muted])
+  const pausedHeader = phrase(["mAI Code", colors.muted, true], ["mise à jour en pause", colors.muted])
   const outcomeStatus = () =>
     props.outcome() === "success"
-      ? [...styled("✓", colors.success), ...styled(" Ready", colors.text)]
+      ? [...styled("✓", colors.success), ...styled(" Prêt", colors.text)]
       : [...styled("!", colors.error), ...styled(" " + props.failure(), colors.text)]
   let previousStage: string = stages[0]
   createEffect(

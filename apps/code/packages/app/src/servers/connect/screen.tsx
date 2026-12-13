@@ -154,7 +154,6 @@ export function ConnectServerForm(props: {
           <Show when={view().draft.method === "link"}>
             <footer>
               <p>{language.t("server.connect.pair.link")}</p>
-              <code dir="ltr">mai pair</code>
             </footer>
           </Show>
         </Show>

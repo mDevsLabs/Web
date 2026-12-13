@@ -19,10 +19,7 @@ const userMessage = (id: string, text: string): SessionMessageUser => ({
   time: { created: 1 },
 })
 
-const assistantMessage = (
-  id: string,
-  content: SessionMessageAssistant["content"],
-): SessionMessageAssistant => ({
+const assistantMessage = (id: string, content: SessionMessageAssistant["content"]): SessionMessageAssistant => ({
   // SAFETY: test fixture constructs synthetic branded SessionMessageID values.
   id: id as SessionMessageAssistant["id"],
   type: "assistant",
@@ -110,9 +107,7 @@ describe("classifySessionLink", () => {
     expect(classifySessionLink("http://172.20.0.2:3000")).toMatchObject({ kind: "local" })
     expect(classifySessionLink("http://100.128.0.1:3000")).toBeUndefined()
 
-    expect(
-      classifySessionLink("workspace://ses_1/preview.html", { sessionID: "ses_1" }),
-    ).toMatchObject({
+    expect(classifySessionLink("workspace://ses_1/preview.html", { sessionID: "ses_1" })).toMatchObject({
       kind: "local",
       title: "preview.html",
       fallbackIcon: "file-document",
@@ -255,9 +250,7 @@ describe("sessionLinks", () => {
 
   test("prefers exact browser visit title and icon over markdown label and fallback", () => {
     const messages: SessionMessageInfo[] = [
-      assistantMessage("msg_1", [
-        { type: "text", text: "Check [the PR](https://github.com/org/repo/pull/42)" },
-      ]),
+      assistantMessage("msg_1", [{ type: "text", text: "Check [the PR](https://github.com/org/repo/pull/42)" }]),
     ]
 
     const visits: Visit[] = [

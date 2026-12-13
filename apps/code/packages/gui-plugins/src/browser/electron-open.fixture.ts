@@ -40,8 +40,7 @@ function createPages() {
 }
 
 type Control =
-  | { type: "attached"; connectionID: string; version: 4 }
-  | { type: "command"; connectionID: string; requestID: string }
+  { type: "attached"; connectionID: string; version: 4 } | { type: "command"; connectionID: string; requestID: string }
 
 type Frame =
   | { type: "server.connected"; data: {} }
@@ -52,7 +51,11 @@ type Outcome = { type: "success" } | { type: "failure"; code: string; message: s
 const frame = (event: Frame) => `data: ${JSON.stringify({ id: `evt_${Date.now()}`, ...event })}\n\n`
 
 // The body of the 400 a server answers a call with while no plugin of the Location has registered the RPC.
-const unavailable = JSON.stringify(Schema.encodeSync(RpcError)(new RpcError({ type: "rpc.unavailable", message: "RPC is unavailable: experimental.browser" })))
+const unavailable = JSON.stringify(
+  Schema.encodeSync(RpcError)(
+    new RpcError({ type: "rpc.unavailable", message: "RPC is unavailable: experimental.browser" }),
+  ),
+)
 
 // The session's server, as far as a pane's attachment asks: the session, the event stream, the plugin list and the
 // browser RPC. It answers `attach` with the `attached` handshake on the stream and then holds the call open, and it
@@ -102,7 +105,9 @@ function createApi(directory: string) {
     if (path === "/api/plugin") {
       startup.listed += 1
       response.writeHead(200, { "content-type": "application/json" })
-      const data = loading() ? [] : [{ id: "mai.browser", source: { type: "builtin" }, features: { server: true }, state: { status: "active" } }]
+      const data = loading()
+        ? []
+        : [{ id: "mai.browser", source: { type: "builtin" }, features: { server: true }, state: { status: "active" } }]
 
       return void response.end(JSON.stringify({ location: session.location, data }))
     }
@@ -111,7 +116,9 @@ function createApi(directory: string) {
     const chunks: Buffer[] = []
     request.on("data", (chunk: Buffer) => chunks.push(chunk))
     request.on("end", () => {
-      const input: { connectionID: string; requestID?: string; outcome?: Outcome } = JSON.parse(Buffer.concat(chunks).toString()).input
+      const input: { connectionID: string; requestID?: string; outcome?: Outcome } = JSON.parse(
+        Buffer.concat(chunks).toString(),
+      ).input
 
       if (path.endsWith("/attach")) {
         if (loading()) {
@@ -128,7 +135,8 @@ function createApi(directory: string) {
 
       response.writeHead(200, { "content-type": "application/json" })
 
-      if (path.endsWith("/command")) return void response.end(JSON.stringify({ output: { action: commands.get(input.requestID ?? ""), files: [] } }))
+      if (path.endsWith("/command"))
+        return void response.end(JSON.stringify({ output: { action: commands.get(input.requestID ?? ""), files: [] } }))
 
       if (path.endsWith("/result") && input.outcome) results.get(input.requestID ?? "")?.(input.outcome)
       response.end("{}")
@@ -236,7 +244,12 @@ void electron.app.whenReady().then(async () => {
   const pane = createBrowserPane({
     toolbar: false,
     navigationDeadlineMs: 300,
-    windows: { get: (id) => (id === win.id ? win : undefined), list: () => [win], focused: () => win, on: () => () => undefined },
+    windows: {
+      get: (id) => (id === win.id ? win : undefined),
+      list: () => [win],
+      focused: () => win,
+      on: () => () => undefined,
+    },
     t: (key) => key,
     serverEndpoints: { get: () => ({ id: "sidecar", url: server, headers: {}, sameMachine: true }) },
     storage,
@@ -262,7 +275,11 @@ void electron.app.whenReady().then(async () => {
   const last = () => reported.at(-1) ?? []
   const view = (tab: Browser.Tab) => ({ url: tab.url, loading: tab.loading, failed: tab.loadError !== undefined })
   const tab = (address: string) => last().find((item) => item.url.endsWith(address))
-  const settle = <A>(work: Promise<A>) => work.then((value) => ({ value }), (error: Error) => ({ error: error.message }))
+  const settle = <A>(work: Promise<A>) =>
+    work.then(
+      (value) => ({ value }),
+      (error: Error) => ({ error: error.message }),
+    )
 
   // Until `check` holds, for at most `ms`: a report that never comes fails the test's comparison, not the fixture.
   const until = async (check: () => boolean, ms: number) => {
@@ -272,7 +289,10 @@ void electron.app.whenReady().then(async () => {
   }
 
   // The person: a link in the conversation.
-  const open = (url: string) => settle(pane.command(win.id, "binding", { type: "tabs.open", url })).then((outcome) => ("error" in outcome ? outcome.error : "settled"))
+  const open = (url: string) =>
+    settle(pane.command(win.id, "binding", { type: "tabs.open", url })).then((outcome) =>
+      "error" in outcome ? outcome.error : "settled",
+    )
   const first = await open(`${origin}/first`)
   const second = await open(`${origin}/second`)
   // The person's two tabs have loaded, however long the first pages of a new process took.
@@ -295,7 +315,12 @@ void electron.app.whenReady().then(async () => {
     const closed = "value" in opened ? await pane.closeTab(win.id, "binding", "plugin", opened.value) : undefined
     await until(() => !tab(address), 3_000)
 
-    return { opened: "value" in opened ? "handle" : opened.error, listed: listed && view(listed), closed, left: !!tab(address) }
+    return {
+      opened: "value" in opened ? "handle" : opened.error,
+      listed: listed && view(listed),
+      closed,
+      left: !!tab(address),
+    }
   }
 
   const plugin = {
@@ -337,7 +362,11 @@ void electron.app.whenReady().then(async () => {
   // The window registers again with the inventory it last took in, as when its session moves or its server signs in
   // again, while the reports of the tabs opened since are still on their way to it.
   const held = last().map((item) => item.url)
-  await pane.register(win.id, "binding-again", { server: "sidecar", session: "ses_fixture", restore: { tabs: heard, focusedTabID: heard[0]?.id ?? null } })
+  await pane.register(win.id, "binding-again", {
+    server: "sidecar",
+    session: "ses_fixture",
+    restore: { tabs: heard, focusedTabID: heard[0]?.id ?? null },
+  })
   const registered = { held, again: last().map((item) => item.url) }
 
   process.stdout.write(

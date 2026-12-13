@@ -3,12 +3,12 @@
 Rendu du markdown **en flux** : les blocs arrivent par morceaux, et le paquet
 répare ce qui est incomplet avant de l'afficher.
 
-| | |
-| --- | --- |
-| Dossier | `packages/patchmark` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
-| Fuzz | `bun run fuzz` |
+|           |                      |
+| --------- | -------------------- |
+| Dossier   | `packages/patchmark` |
+| Typecheck | `bun run typecheck`  |
+| Tests     | `bun run test`       |
+| Fuzz      | `bun run fuzz`       |
 
 ## Structure
 

@@ -55,7 +55,7 @@ function hostForNode(node: EventTarget | null) {
   for (const host of registry.hosts) {
     const el = host.element()
 
-    if (el && el.isConnected && el.contains(node)) return host
+    if (el?.isConnected && el.contains(node)) return host
   }
 }
 

@@ -1,6 +1,5 @@
 export type RestoreStep<T> =
-  | { readonly kind: "adopt"; readonly id: string; readonly entry: T }
-  | { readonly kind: "create"; readonly id: string }
+  { readonly kind: "adopt"; readonly id: string; readonly entry: T } | { readonly kind: "create"; readonly id: string }
 
 /**
  * The first window, created and shown the moment Electron is ready, before the layers load. Restoring adopts it when

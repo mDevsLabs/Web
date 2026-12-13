@@ -60,7 +60,7 @@ export function createAutoScroll(options: AutoScrollOptions) {
   const pin = () => {
     const el = refs.scroll
 
-    if (!el || !el.isConnected) return
+    if (!el?.isConnected) return
     const before = el.scrollTop
 
     if (el.scrollHeight - el.clientHeight - before <= END_EPSILON) return
@@ -77,7 +77,7 @@ export function createAutoScroll(options: AutoScrollOptions) {
   const pause = () => {
     const el = refs.scroll
 
-    if (!el || !el.isConnected) return
+    if (!el?.isConnected) return
     pauseEvent.overflow = canScroll(el)
     dispatch(pauseEvent)
   }
@@ -96,7 +96,7 @@ export function createAutoScroll(options: AutoScrollOptions) {
   const handleScroll = () => {
     const el = refs.scroll
 
-    if (!el || !el.isConnected) return
+    if (!el?.isConnected) return
     scrollEvent.maxScroll = el.scrollHeight - el.clientHeight
     scrollEvent.overflow = canScroll(el)
     scrollEvent.scrollTop = el.scrollTop

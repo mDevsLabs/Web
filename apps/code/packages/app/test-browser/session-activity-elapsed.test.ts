@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test"
-import { dict } from "@mdevs/mai-ui/i18n/en"
+import { dict } from "@mdevs/mai-ui/i18n/fr"
 
 const t = (key: keyof typeof dict, params: Record<string, string>) =>
   dict[key].replace(/{{(\w+)}}/g, (_, name: string) => params[name])
@@ -12,14 +12,14 @@ const { formatElapsed, reuseActivityItems } = await import("@/session/composer/a
 
 describe("formatElapsed", () => {
   test.each([
-    [0, "0s"],
-    [12_400, "12s"],
-    [59_999, "59s"],
-    [60_000, "1m 00s"],
-    [65_000, "1m 05s"],
-    [3_599_000, "59m 59s"],
-    [3_720_000, "1h 02m"],
-    [-5_000, "0s"],
+    [0, "0 s"],
+    [12_400, "12 s"],
+    [59_999, "59 s"],
+    [60_000, "1 min 00 s"],
+    [65_000, "1 min 05 s"],
+    [3_599_000, "59 min 59 s"],
+    [3_720_000, "1 h 02 min"],
+    [-5_000, "0 s"],
   ])("%p ms reads %p", (ms, expected) => expect(formatElapsed(ms, t)).toBe(expected))
 })
 

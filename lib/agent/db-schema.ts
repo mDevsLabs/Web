@@ -82,10 +82,7 @@ export const OCCURRENCE_LEASE_MS = 5 * 60 * 1000;
 // ---------------------------------------------------------------------------
 
 export type ApprovalRequestStatus =
-  | "approved"
-  | "denied"
-  | "expired"
-  | "pending";
+  "approved" | "denied" | "expired" | "pending";
 
 export type ApprovalRequestRecord = {
   createdAt: Date;

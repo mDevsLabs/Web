@@ -42,10 +42,13 @@ export function epilogue(input: { readonly session?: SessionEpilogue; readonly u
     ...wordmark("  "),
     "",
     ...(input.updatedVersion
-      ? [`  ${dim}Run ${reset}${bold}mai${reset}${dim} to use ${reset}${bold}${input.updatedVersion}${reset}`, ""]
+      ? [
+          `  ${dim}Exécuter ${reset}${bold}mai${reset}${dim} pour utiliser ${reset}${bold}${input.updatedVersion}${reset}`,
+          "",
+        ]
       : []),
     ...(input.session
-      ? [row("Session", input.session.title), row("Continue", `mai -s ${input.session.sessionID}`), ""]
+      ? [row("Session", input.session.title), row("Continuer", `mai -s ${input.session.sessionID}`), ""]
       : []),
   ].join("\n")
 }

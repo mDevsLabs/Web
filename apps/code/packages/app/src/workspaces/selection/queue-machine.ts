@@ -111,8 +111,7 @@ export function transitionPriorityQueue(
 }
 
 export type DirectoryCacheEntry<T> =
-  | { readonly status: "loading"; readonly attempt: number }
-  | { readonly status: "ready"; readonly items: readonly T[] }
+  { readonly status: "loading"; readonly attempt: number } | { readonly status: "ready"; readonly items: readonly T[] }
 
 export type PickerLocation = { readonly directory: string; readonly workspace?: string }
 

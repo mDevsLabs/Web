@@ -22,8 +22,7 @@ const SELECT_TIMEOUT_MS = 8000;
 const MAX_FAMILIES = 4;
 
 export type StructuredSelectionResult =
-  | { kind: "ok"; families: AgentToolFamily[] }
-  | { kind: "unavailable" };
+  { kind: "ok"; families: AgentToolFamily[] } | { kind: "unavailable" };
 
 export async function selectFamiliesWithModel(params: {
   availableFamilies: AgentToolFamily[];

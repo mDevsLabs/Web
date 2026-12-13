@@ -1,12 +1,7 @@
 import { Button } from "@mdevs/mai-ui/button"
 import { onMount } from "solid-js"
 import { createStore } from "solid-js/store"
-import {
-  DialogLabRuntime,
-  LAB_DIRECTORY,
-  LAB_PROJECTS,
-  LAB_SERVER,
-} from "@/lab/dialog-runtime"
+import { DialogLabRuntime, LAB_DIRECTORY, LAB_PROJECTS, LAB_SERVER } from "@/lab/dialog-runtime"
 import { createPromptProjectController, type PromptProject, type PromptServer } from "@/new-session/project/selector"
 import { createNewSessionWorkspaceController } from "@/new-session/workspace/controller"
 import { ServerConnection } from "@/runtime/server/registry"

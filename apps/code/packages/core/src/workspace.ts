@@ -82,9 +82,7 @@ export const decideIdle = (input: IdleDecisionInput): IdleDecision => {
 }
 
 export type AlarmDecision =
-  | { readonly _tag: "None" }
-  | { readonly _tag: "Clear" }
-  | { readonly _tag: "Arm"; readonly at: number }
+  { readonly _tag: "None" } | { readonly _tag: "Clear" } | { readonly _tag: "Arm"; readonly at: number }
 
 export interface AlarmDecisionInput {
   readonly earliestIdleAt: number | undefined
@@ -580,7 +578,7 @@ const layer = (options: Options) =>
                 }
 
                 const row = yield* find(workspaceID)
-                if (!row || !row.binding) {
+                if (!row?.binding) {
                   yield* dropConnection(workspaceID)
                   yield* clearIdle(workspaceID)
                   return undefined

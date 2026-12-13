@@ -40,7 +40,10 @@ export const makeEnvSecret = Effect.gen(function* () {
     )
 
   return {
-    list: Effect.fn("EnvSecretHandler.list")(function* (query: ListQuery, request: HttpServerRequest.HttpServerRequest) {
+    list: Effect.fn("EnvSecretHandler.list")(function* (
+      query: ListQuery,
+      request: HttpServerRequest.HttpServerRequest,
+    ) {
       yield* requireEnabled(request)
       return {
         data: yield* secrets.list({

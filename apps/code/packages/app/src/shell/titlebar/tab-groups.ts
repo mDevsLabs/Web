@@ -29,9 +29,7 @@ export const TabGroupOverrideSchema = Persistence.struct({
 export type TabGroupOverride = typeof TabGroupOverrideSchema.Type
 
 export const TabGroupsStateSchema = Persistence.struct({
-  mode: Schema.Literals(TAB_GROUP_MODES).pipe(
-    Schema.catchDecoding(() => Effect.succeed(Option.some("none" as const))),
-  ),
+  mode: Schema.Literals(TAB_GROUP_MODES).pipe(Schema.catchDecoding(() => Effect.succeed(Option.some("none" as const)))),
   groupOrder: Persistence.optional(Persistence.array(Schema.String)),
   collapsed: Persistence.record(Schema.Boolean),
   overrides: Persistence.record(TabGroupOverrideSchema),

@@ -1,11 +1,26 @@
 import type { ModelInfo, SessionMessageAssistant } from "@mdevs/mai-client"
+import { TokenUsage } from "@mdevs/mai-schema/token-usage"
 import { TextAttributes } from "@opentui/core"
-import { createEffect, createMemo, createSignal, For, Match, onCleanup, onMount, Show, Switch } from "solid-js"
+import {
+  createEffect,
+  createMemo,
+  createResource,
+  createSignal,
+  For,
+  Match,
+  onCleanup,
+  onMount,
+  Show,
+  Switch,
+} from "solid-js"
+import { useClient } from "../context/client"
 import { useData } from "../context/data"
 import { Keymap } from "../context/keymap"
 import { useLocal } from "../context/local"
 import { useLocation } from "../context/location"
+import { useRoute } from "../context/route"
 import { useTheme } from "../context/theme"
+import { Locale } from "../util/locale"
 import { SplitBorder } from "../ui/border"
 import { Link } from "../ui/link"
 import { DIALOG_LIST_INSET, DialogHeader, DialogLayout, useDialog } from "../ui/dialog"
@@ -65,16 +80,31 @@ export function limitLabel(usage: ModelUsage | undefined, model: ModelInfo) {
   if (!usage) return undefined
   const level = usageLevel(usage, model)
   if (level === "plenty") return undefined
-  if (level === "reached") return { text: "Limit reached", danger: true }
-  return { text: `${formatDollars(usage.left)} left`, danger: level === "out" }
+  if (level === "reached") return { text: "Limite atteinte", danger: true }
+  return { text: `${formatDollars(usage.left)} restants`, danger: level === "out" }
 }
 
-/** `/usage`: the models the workspace limits, with what each has left. */
+/** `/usage` : affiche l'utilisation réelle de l'IA (compte mAI, session locale et limites éventuelles). */
 export function DialogUsage() {
   const limits = useUsageLimits()
+  const data = useData()
+  const client = useClient()
+  const route = useRoute()
   const dialog = useDialog()
   const theme = useTheme().surface("dialog")
   onMount(() => limits.load(true))
+  const [recentStats] = createResource(async () => {
+    try {
+      return await client.api.experimental.session.stats({
+        from: Date.now() - 30 * 86_400_000,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
+        tools: "none",
+      })
+    } catch {
+      return undefined
+    }
+  })
+
   const key = (model: ModelInfo) => `${model.providerID}/${model.id}`
   const rows = createMemo(() =>
     limits
@@ -85,15 +115,201 @@ export function DialogUsage() {
       })
       .toSorted((a, b) => a.model.name.localeCompare(b.model.name)),
   )
-  // The Go allowance comes first, above the Console limits.
   const go = createMemo(() => {
     const value = limits.go()
     if (!value) return []
     return GO_WINDOWS.map(([window, title]) => ({ title, value: `go:${window}`, meter: value[window] }))
   })
+  const mai = createMemo(() => limits.info()?.mai)
+  const sessionID = createMemo(() => (route.data.type === "session" ? route.data.sessionID : undefined))
+  const sessionUsage = createMemo(() => {
+    const id = sessionID()
+    if (!id) return undefined
+    const messages = data.session.message.list(id)
+    const modelMap = new Map(limits.models().map((item) => [`${item.providerID}/${item.id}`, item.name]))
+    const byModel = new Map<
+      string,
+      { name: string; turns: number; input: number; output: number; reasoning: number; total: number }
+    >()
+    let input = 0
+    let output = 0
+    let reasoning = 0
+    let cache = 0
+    let cost = 0
+    for (const message of messages) {
+      if (message.type !== "assistant" || !message.tokens) continue
+      const tokens = message.tokens
+      const total = TokenUsage.total(tokens)
+      if (total <= 0) continue
+      input += tokens.input
+      output += tokens.output
+      reasoning += tokens.reasoning
+      cache += tokens.cache.read + tokens.cache.write
+      cost += message.cost ?? 0
+      const modelKey = `${message.model.providerID}/${message.model.id}`
+      const name = modelMap.get(modelKey) ?? message.model.id
+      const existing = byModel.get(modelKey)
+      if (existing) {
+        existing.turns += 1
+        existing.input += tokens.input
+        existing.output += tokens.output
+        existing.reasoning += tokens.reasoning
+        existing.total += total
+      } else {
+        byModel.set(modelKey, {
+          name,
+          turns: 1,
+          input: tokens.input,
+          output: tokens.output,
+          reasoning: tokens.reasoning,
+          total,
+        })
+      }
+    }
+    const total = input + output + reasoning + cache
+    if (total <= 0) return undefined
+    return {
+      total,
+      input,
+      output,
+      reasoning,
+      cache,
+      cost,
+      models: [...byModel.values()].toSorted((a, b) => b.total - a.total),
+    }
+  })
+  const localUsageOptions = createMemo(() => {
+    const options: Array<{
+      title: string
+      value: string
+      category: string
+      description?: string
+      footer?: string
+      footerColor?: typeof theme.text.feedback.error.base | undefined
+    }> = []
+    const session = sessionUsage()
+    if (session) {
+      const parts = [
+        `${Locale.number(session.input)} ent.`,
+        `${Locale.number(session.output)} sort.`,
+        ...(session.reasoning > 0 ? [`${Locale.number(session.reasoning)} rais.`] : []),
+        ...(session.cost > 0 ? [formatDollars(session.cost)] : []),
+      ]
+      options.push({
+        title: "Session en cours",
+        value: "session:total",
+        category: "Utilisation IA (session)",
+        description: parts.join(" · "),
+        footer: `${Locale.number(session.total)} jetons`,
+      })
+      for (const item of session.models) {
+        options.push({
+          title: item.name,
+          value: `session:model:${item.name}`,
+          category: "Utilisation IA (session)",
+          description: `${item.turns} tour${item.turns > 1 ? "s" : ""} · ${Locale.number(item.input)} ent. · ${Locale.number(item.output)} sort.`,
+          footer: `${Locale.number(item.total)} jetons`,
+        })
+      }
+    }
+    const recent = recentStats()
+    if (recent && (recent.sessions > 0 || TokenUsage.total(recent.tokens) > 0)) {
+      options.push({
+        title: "Activité récente (30 j)",
+        value: "stats:recent",
+        category: "Historique IA",
+        description: `${recent.sessions} session${recent.sessions > 1 ? "s" : ""} · ${recent.activeDays} j actif${recent.activeDays > 1 ? "s" : ""}`,
+        footer: `${Locale.number(TokenUsage.total(recent.tokens))} jetons`,
+      })
+    }
+    return options
+  })
+  const maiOptions = createMemo(() => {
+    const account = mai()
+    if (!account) return []
+    const pct = (v: number) => Math.min(100, Math.max(0, Math.round(v)))
+    const tierName = (() => {
+      switch (account.tier.trim().toLowerCase()) {
+        case "max":
+          return "Max"
+        case "pro":
+          return "Pro"
+        case "plus":
+          return "Plus"
+        default:
+          return "Free"
+      }
+    })()
+    const category = `Compte mAI · Forfait ${tierName}`
+    const items: Array<{
+      title: string
+      value: string
+      category: string
+      description: string
+      footer: string
+      footerColor?: typeof theme.text.feedback.error.base
+    }> = [
+      {
+        title: "Utilisation de l'IA",
+        value: "mai:ai",
+        category,
+        description: `Réinitialisation hebdomadaire : ${formatReset(account.ai.resetsAt)}`,
+        footer: `${pct(account.ai.percent)}% consommé`,
+        footerColor:
+          pct(account.ai.percent) >= 90
+            ? theme.text.feedback.error.base
+            : pct(account.ai.percent) >= 70
+              ? theme.text.feedback.warning.base
+              : undefined,
+      },
+    ]
+    if (account.images && account.images.dailyLimit > 0) {
+      const p = pct(account.images.percent)
+      items.push({
+        title: "Génération d'images",
+        value: "mai:images",
+        category,
+        description: account.images.resetsAt
+          ? `Réinitialisation automatique : ${formatReset(account.images.resetsAt)}`
+          : "Réinitialisation automatique",
+        footer: `${p}% consommé`,
+        footerColor: p >= 100 ? theme.text.feedback.error.base : p >= 70 ? theme.text.feedback.warning.base : undefined,
+      })
+    }
+    if (account.speech && account.speech.limit > 0) {
+      const p = pct(account.speech.percent)
+      items.push({
+        title: "Création d'audio",
+        value: "mai:speech",
+        category,
+        description: account.speech.resetsAt
+          ? `Réinitialisation hebdomadaire : ${formatReset(account.speech.resetsAt)}`
+          : `Réinitialisation hebdomadaire : ${formatReset(account.ai.resetsAt)}`,
+        footer: `${p}% consommé`,
+        footerColor: p >= 90 ? theme.text.feedback.error.base : p >= 70 ? theme.text.feedback.warning.base : undefined,
+      })
+    }
+    if (account.storage && account.storage.bytesLimit > 0) {
+      const p = pct(account.storage.percent)
+      items.push({
+        title: "Stockage cloud",
+        value: "mai:storage",
+        category,
+        description: `${account.storage.filesCount} fichier${account.storage.filesCount > 1 ? "s" : ""}`,
+        footer: `${p}% consommé`,
+        footerColor: account.storage.overLimit || p >= 90 ? theme.text.feedback.error.base : undefined,
+      })
+    }
+    return items
+  })
   // Spend shared between models would look counted twice on every row, so only the selected one shows it.
   const [active, setActive] = createSignal<string>()
-  const selected = () => active() ?? go()[0]?.value ?? (rows()[0] ? key(rows()[0].model) : undefined)
+  const selected = () =>
+    active() ??
+    maiOptions()[0]?.value ??
+    go()[0]?.value ??
+    localUsageOptions()[0]?.value ??
+    (rows()[0] ? key(rows()[0].model) : undefined)
   const resets = () => Math.min(...rows().map((row) => row.usage.resetsAt))
 
   return (
@@ -101,30 +317,32 @@ export function DialogUsage() {
       <Match when={limits.info()}>
         {(info) => (
           <DialogSelect
-            title="Usage"
+            title="Utilisation de l’IA"
             description={[
-              info().workspace.name ? `Workspace: ${info().workspace.name}` : undefined,
+              info().workspace.name ? `Espace de travail : ${info().workspace.name}` : undefined,
               rows().length > 0
-                ? `${go().length > 0 ? "Console limits reset" : "Resets"} ${formatReset(resets())}`
+                ? `${go().length > 0 ? "Réinitialisation des limites Console" : "Réinitialisation"} ${formatReset(resets())}`
                 : undefined,
             ]
               .filter(Boolean)
               .join(" · ")}
-            placeholder="Search models"
+            placeholder="Rechercher un indicateur ou un modèle"
             options={[
+              ...maiOptions(),
               ...go().map((row) => ({
                 title: row.title,
                 value: row.value,
                 category: "Forfait mAI",
-                description: `resets ${formatReset(row.meter.resetsAt)}`,
-                footer: `${Math.round(row.meter.percent)}% used`,
+                description: `réinitialisation ${formatReset(row.meter.resetsAt)}`,
+                footer: `${Math.round(row.meter.percent)}% utilisé`,
                 footerColor: row.meter.limited ? theme.text.feedback.error.base : undefined,
               })),
+              ...localUsageOptions(),
               ...rows().map((row) => ({
                 title: row.model.name,
                 value: key(row.model),
-                category: go().length > 0 ? "Console limits" : undefined,
-                footer: selected() === key(row.model) ? `${formatDollars(row.usage.left)} left` : undefined,
+                category: go().length > 0 || maiOptions().length > 0 ? "Limites Console" : undefined,
+                footer: selected() === key(row.model) ? `${formatDollars(row.usage.left)} restants` : undefined,
                 footerColor:
                   row.level === "out" || row.level === "reached" ? theme.text.feedback.error.base : undefined,
                 onSelect: () => dialog.replace(() => <DialogUsageModel model={row.model} />),
@@ -134,7 +352,8 @@ export function DialogUsage() {
             emptyView={
               <box paddingLeft={DIALOG_LIST_INSET} paddingRight={DIALOG_LIST_INSET}>
                 <text fg={theme.text.muted} wrapMode="word">
-                  No limits apply to your models. Paid models stop only if the workspace runs out of credits.
+                  Aucune limite ne s’applique à vos modèles. Les modèles payants ne s’arrêtent qu’en cas de crédits
+                  épuisés dans l’espace de travail.
                 </text>
               </box>
             }
@@ -142,15 +361,27 @@ export function DialogUsage() {
         )}
       </Match>
       <Match when={limits.info() === null}>
-        <DialogLayout header={<DialogHeader title="Utilisation" />}>
-          <text fg={theme.text.muted} wrapMode="word">
-            Connectez-vous à votre compte mAI avec /login pour consulter vos limites d'utilisation.
-          </text>
-        </DialogLayout>
+        <Show
+          when={localUsageOptions().length > 0}
+          fallback={
+            <DialogLayout header={<DialogHeader title="Utilisation de l’IA" />}>
+              <text fg={theme.text.muted} wrapMode="word">
+                Connectez-vous à votre compte mAI avec /login pour consulter votre quota et vos usages.
+              </text>
+            </DialogLayout>
+          }
+        >
+          <DialogSelect
+            title="Utilisation de l’IA"
+            description="Connectez-vous avec /login pour afficher votre quota mAI."
+            placeholder="Rechercher un indicateur"
+            options={localUsageOptions()}
+          />
+        </Show>
       </Match>
       <Match when={true}>
-        <DialogLayout header={<DialogHeader title="Usage" />}>
-          <text fg={theme.text.muted}>Loading…</text>
+        <DialogLayout header={<DialogHeader title="Utilisation de l’IA" />}>
+          <text fg={theme.text.muted}>Chargement…</text>
         </DialogLayout>
       </Match>
     </Switch>
@@ -176,24 +407,27 @@ export function DialogUsageModel(props: { model: ModelInfo }) {
         <DialogHeader
           titleView={
             <text fg={theme.text.base}>
-              <span style={{ fg: theme.text.muted }}>Usage › </span>
+              <span style={{ fg: theme.text.muted }}>Utilisation › </span>
               {props.model.name}
             </text>
           }
         />
       }
     >
-      <Show when={usage()} fallback={<text fg={theme.text.muted}>No limits apply to {props.model.name}.</text>}>
+      <Show
+        when={usage()}
+        fallback={<text fg={theme.text.muted}>Aucune limite ne s’applique à {props.model.name}.</text>}
+      >
         {(value) => (
           <box gap={1}>
             <box>
               <text fg={short() ? theme.text.feedback.error.base : theme.text.base} attributes={TextAttributes.BOLD}>
-                {formatDollars(value().left)} remaining
+                {formatDollars(value().left)} restants
               </text>
-              <text fg={theme.text.muted}>Resets {formatReset(value().resetsAt)}</text>
+              <text fg={theme.text.muted}>Réinitialisation {formatReset(value().resetsAt)}</text>
             </box>
             <box>
-              <text fg={theme.text.muted}>Limits</text>
+              <text fg={theme.text.muted}>Limites</text>
               <For each={value().limits}>
                 {(item, index) => (
                   <box>
@@ -210,7 +444,7 @@ export function DialogUsageModel(props: { model: ModelInfo }) {
                       >
                         {index() === 0 ? "•" : "-"}{" "}
                       </span>
-                      {formatDollars(item.spent)} used of {formatDollars(item.budget.limit)}
+                      {formatDollars(item.spent)} utilisés sur {formatDollars(item.budget.limit)}
                     </text>
                     <box paddingLeft={2}>
                       <text fg={theme.text.muted} wrapMode="word">
@@ -229,9 +463,9 @@ export function DialogUsageModel(props: { model: ModelInfo }) {
 }
 
 const GO_WINDOWS = [
-  ["rolling", "5-hour"],
-  ["weekly", "Weekly"],
-  ["monthly", "Monthly"],
+  ["rolling", "5 heures"],
+  ["weekly", "Hebdomadaire"],
+  ["monthly", "Mensuel"],
 ] as const
 
 // Chaque alerte s'affiche une fois par modèle pendant l'exécution de mAI Code, quel que soit le nombre de sessions.
@@ -263,18 +497,18 @@ export function useUsageAlerts(sessionID: () => string) {
     warned.add(key)
     if (level === "reached") {
       toast.show({
-        title: `${model.name} limit reached`,
-        message: `Resets ${formatReset(usage.resetsAt)}`,
+        title: `Limite atteinte pour ${model.name}`,
+        message: `Réinitialisation ${formatReset(usage.resetsAt)}`,
         variant: "error",
-        action: { label: "Switch model", run: () => keymap.dispatch("model.list") },
+        action: { label: "Changer de modèle", run: () => keymap.dispatch("model.list") },
       })
       return
     }
     toast.show({
-      title: `Running low on ${model.name}`,
-      message: `${formatDollars(usage.left)} left · resets ${formatReset(usage.resetsAt)}`,
+      title: `Niveau bas sur ${model.name}`,
+      message: `${formatDollars(usage.left)} restants · réinitialisation ${formatReset(usage.resetsAt)}`,
       variant: "warning",
-      action: { label: "View usage", run: () => keymap.dispatch("usage.show") },
+      action: { label: "Voir l’utilisation", run: () => keymap.dispatch("usage.show") },
     })
   })
 }
@@ -288,29 +522,36 @@ export function useLimitNotice(message: () => SessionMessageAssistant) {
     const error = value.error
     if (!error) return
     const reset = refusalReset(error) ?? retryReset(error, value.time.completed ?? value.time.created)
-    const resets = reset === undefined ? "" : `Resets ${formatReset(reset)}. `
+    const resets = reset === undefined ? "" : `Réinitialisation ${formatReset(reset)}. `
     const name =
       limits.models().find((item) => item.providerID === value.model.providerID && item.id === value.model.id)?.name ??
       value.model.id
     if (error.type === "provider.go-limit")
       return {
-        title: `mAI Code ${[goLimitName(error), "usage limit reached"].filter(Boolean).join(" ")}`,
+        title: `Limite d’utilisation mAI Code ${[goLimitName(error), "atteinte"].filter(Boolean).join(" ")}`,
         body: `${resets}Passez à un modèle gratuit avec`,
         key: shortcut() ?? "/models",
-        link: { label: "Gérez votre forfait ou activez l'usage supplémentaire sur votre compte mAI :", href: goLimitLink(error) },
+        link: {
+          label: "Gérez votre forfait ou activez l’usage supplémentaire sur votre compte mAI :",
+          href: goLimitLink(error),
+        },
       }
     if (error.type === "provider.model-budget-limit")
-      return { title: `${name} usage limit reached`, body: `${resets}Switch model with`, key: shortcut() ?? "/models" }
+      return {
+        title: `Limite d’utilisation de ${name} atteinte`,
+        body: `${resets}Changez de modèle avec`,
+        key: shortcut() ?? "/models",
+      }
     if (error.type === "provider.budget-limit")
       return {
-        title: "Usage limit reached",
-        body: `${resets}Paid models are paused. Switch to a free model with`,
+        title: "Limite d’utilisation atteinte",
+        body: `${resets}Les modèles payants sont en pause. Passez à un modèle gratuit avec`,
         key: shortcut() ?? "/models",
       }
     if (error.status === 402 && limits.served(value.model.providerID))
       return {
-        title: `${limits.info()?.workspace.name ?? "Votre espace"} n'a plus de crédits`,
-        body: "Les modèles payants sont en pause jusqu'à l'ajout de crédits sur votre compte mAI.",
+        title: `${limits.info()?.workspace.name ?? "Votre espace"} n’a plus de crédits`,
+        body: "Les modèles payants sont en pause jusqu’à l’ajout de crédits sur votre compte mAI.",
       }
     return undefined
   })
@@ -337,7 +578,7 @@ export function UsageLimitNotice(props: {
           {(key) => (
             <>
               {" "}
-              <span style={{ fg: theme.text.base }}>{key()}</span> to continue.
+              <span style={{ fg: theme.text.base }}>{key()}</span> pour continuer.
             </>
           )}
         </Show>

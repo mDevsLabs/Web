@@ -591,9 +591,7 @@ describe("SessionInstructions", () => {
       )
       const injected2 = yield* synthetics(s2)
       expect(injected2).toHaveLength(1)
-      expect(injected2[0]!.text).toBe(
-        "Instructions from: pro:/home/worker/code/mai/packages/app/CLAUDE.md\napp-claude",
-      )
+      expect(injected2[0]!.text).toBe("Instructions from: pro:/home/worker/code/mai/packages/app/CLAUDE.md\napp-claude")
     }),
   )
 

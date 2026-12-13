@@ -21,7 +21,7 @@ const replay = (events: readonly DeepLinkEvent[], from = INITIAL_DEEP_LINK_STATE
 
       return { state: next.state, effects: [...acc.effects, ...next.effects] }
     },
-    { state: from, effects: new Array<DeepLinkEffect>() },
+    { state: from, effects: [] as DeepLinkEffect[] },
   )
 
 const target = (link: DeepLink) => (link.type === "session" ? link.sessionID : link.directory)

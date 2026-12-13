@@ -20,8 +20,7 @@ export type SessionForkTarget = { readonly type: "full" } | { readonly type: "be
 
 /** A fork's target with what its composer gets back: nothing for the whole history, the prompt for a prompt's fork. */
 export type SessionForkBoundary =
-  | { readonly type: "full" }
-  | { readonly type: "before"; readonly messageID: string; readonly draft: SessionForkDraft }
+  { readonly type: "full" } | { readonly type: "before"; readonly messageID: string; readonly draft: SessionForkDraft }
 
 export type SessionForkState =
   | { readonly status: "idle"; readonly surface: SessionForkSurface; readonly attempt: number }

@@ -62,6 +62,38 @@ export const Budget = Schema.Struct({
   resetsAt: Instant,
 }).annotate({ identifier: "UsageLimits.Budget" })
 
+/** Utilisation réelle de l'IA et des quotas associés au compte mAI connecté. */
+export interface AccountUsage extends Schema.Schema.Type<typeof AccountUsage> {}
+export const AccountUsage = Schema.Struct({
+  tier: Schema.String,
+  ai: Schema.Struct({
+    tokensUsed: Schema.Finite,
+    limit: Schema.Finite,
+    percent: Percent,
+    resetsAt: Instant,
+    weekStart: Instant.pipe(optional),
+  }),
+  images: Schema.Struct({
+    usedToday: Schema.Finite,
+    dailyLimit: Schema.Finite,
+    percent: Percent,
+    resetsAt: Instant.pipe(optional),
+  }).pipe(optional),
+  speech: Schema.Struct({
+    tokensUsed: Schema.Finite,
+    limit: Schema.Finite,
+    percent: Percent,
+    resetsAt: Instant.pipe(optional),
+  }).pipe(optional),
+  storage: Schema.Struct({
+    bytesUsed: Schema.Finite,
+    bytesLimit: Schema.Finite,
+    percent: Percent,
+    filesCount: Schema.Finite,
+    overLimit: Schema.Boolean,
+  }).pipe(optional),
+}).annotate({ identifier: "UsageLimits.AccountUsage" })
+
 /** The usage limits of the MaiCode Console workspace a location is signed in to. */
 export interface Info extends Schema.Schema.Type<typeof Info> {}
 export const Info = Schema.Struct({
@@ -71,6 +103,7 @@ export const Info = Schema.Struct({
     /** The member's usage page in MaiCode Console. */
     usageURL: Schema.String,
   }),
+  mai: AccountUsage.pipe(optional),
   go: Go.pipe(optional),
   budgets: Schema.Array(Budget),
 }).annotate({ identifier: "UsageLimits.Info" })

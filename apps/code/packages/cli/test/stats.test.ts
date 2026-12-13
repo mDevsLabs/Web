@@ -38,12 +38,12 @@ describe("stats rendering", () => {
   test("keeps the default card shareable", () => {
     const output = renderStats(stats, options())
     expect(output).toContain("mai stats · 2026 so far · all projects")
-    expect(output).toContain("activity")
-    expect(output).toMatch(/Mo .*(?:\r?\n){2}Tu/)
-    expect(output).toMatch(/Su .*(?:\r?\n){2}   less/)
-    expect(output).toContain("less ·░▒▓█ more")
-    expect(output).toContain("2 sessions · 1 subagent")
-    expect(output).toContain("80.0% tool success · 2 active days · best streak 2 days")
+    expect(output).toContain("activité")
+    expect(output).toMatch(/Lu .*(?:\r?\n){2}Ma/)
+    expect(output).toMatch(/Di .*(?:\r?\n){2} {3}moins/)
+    expect(output).toContain("moins ·░▒▓█ plus")
+    expect(output).toContain("2 sessions · 1 sous-agent")
+    expect(output).toContain("80.0% de succès d’outil · 2 jours actifs · série record 2 jours")
     expect(output).not.toContain("private_tool")
     expect(output).not.toContain("$12.34")
   })
@@ -59,19 +59,19 @@ describe("stats rendering", () => {
     )
     expect(output).toContain("    May")
     expect(output).not.toContain("Apr")
-    expect(output.split(/\r?\n/).find((line) => line.startsWith("We "))).toContain("\u2588")
+    expect(output.split(/\r?\n/).find((line) => line.startsWith("Me "))).toContain("\u2588")
   })
 
   test("renders only requested detail tables", () => {
     const output = renderStats(stats, options({ tools: true, cost: true }))
-    expect(output).toContain("COST & TOKENS")
-    expect(output).toContain("TOOL RELIABILITY")
+    expect(output).toContain("COÛT & JETONS")
+    expect(output).toContain("FIABILITÉ DES OUTILS")
     expect(output).toContain("private_tool")
-    expect(output).toContain("tool")
-    expect(output).toContain("calls")
-    expect(output).toContain("cached input        32.3%")
+    expect(output).toContain("outil")
+    expect(output).toContain("appels")
+    expect(output).toContain("entrée en cache     32.3%")
     expect(output).not.toContain("mai stats")
-    expect(output).not.toContain("activity")
+    expect(output).not.toContain("activité")
   })
 
   test("shows when detail tables omit rows", () => {
@@ -95,8 +95,8 @@ describe("stats rendering", () => {
       },
       options({ models: true, tools: true, limit: 1 }),
     )
-    expect(output).toContain("+1 more model")
-    expect(output).toContain("+1 more tool")
+    expect(output).toContain("+1 autre modèle")
+    expect(output).toContain("+1 autre outil")
   })
 
   test("uses the MaiCode palette in color mode", () => {
@@ -108,7 +108,7 @@ describe("stats rendering", () => {
   test("uses compact layouts in narrow terminals", () => {
     const output = renderStats(stats, options({ models: true, width: 48 }))
     expect(output).toContain("anthropic/sonnet")
-    expect(output).toContain("18.5k tokens · 6 steps · $12.34")
+    expect(output).toContain("18.5k jetons · 6 étapes · $12.34")
     expect(output.split(/\r?\n/).every((line) => line.length <= 48)).toBe(true)
   })
 
@@ -117,14 +117,14 @@ describe("stats rendering", () => {
       { ...stats, sessions: 0, subagents: 0, prompts: 0, steps: 0, activeDays: 0, streak: 0, activity: [] },
       options(),
     )
-    expect(output).toContain("no activity in this range")
-    expect(output).not.toContain("less ·░▒▓█ more")
+    expect(output).toContain("aucune activité sur cette période")
+    expect(output).not.toContain("moins ·░▒▓█ plus")
   })
 
   test("does not present uncollected tools as zero calls", () => {
     const output = renderStats({ ...stats, tools: { mode: "none" } }, options())
-    expect(output).toContain("tool stats unavailable")
-    expect(output).not.toContain("no tool calls")
+    expect(output).toContain("statistiques d’outils indisponibles")
+    expect(output).not.toContain("aucun appel d’outil")
   })
 
   test("labels activity when terminal width truncates the requested range", () => {
@@ -132,7 +132,7 @@ describe("stats rendering", () => {
       { ...stats, range: { from: Date.UTC(2020, 0, 1), to: Date.UTC(2026, 0, 8) } },
       options({ width: 20 }),
     )
-    expect(output).toContain("activity · last 16 weeks")
+    expect(output).toContain("activité · 16 dernières semaines")
   })
 })
 
@@ -140,7 +140,7 @@ describe("stats requests", () => {
   test("maps transport failures to the server URL", async () => {
     const cause = new ClientError("Transport")
     const error = await Effect.runPromise(Effect.flip(request("http://localhost:4096", () => Promise.reject(cause))))
-    expect(error).toEqual(new Error("Could not reach server at http://localhost:4096", { cause }))
+    expect(error).toEqual(new Error("Impossible de joindre le serveur à http://localhost:4096", { cause }))
   })
 
   test("preserves declared API errors", async () => {

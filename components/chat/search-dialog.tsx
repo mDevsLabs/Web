@@ -41,12 +41,7 @@ import {
 import { cn } from "@/lib/utils";
 
 type SearchFilter =
-  | "all"
-  | "chats"
-  | "messages"
-  | "projects"
-  | "files"
-  | "tools";
+  "all" | "chats" | "messages" | "projects" | "files" | "tools";
 
 /**
  * Résultats demandés par source à l'index `/api/recherche`.

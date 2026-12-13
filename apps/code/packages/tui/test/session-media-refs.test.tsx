@@ -169,7 +169,9 @@ async function palette(app: App, command: string) {
   app.mockInput.pressKey("p", { ctrl: true })
   await app.waitFor(() => app.renderer.currentFocusedRenderable instanceof InputRenderable)
   await app.mockInput.typeText(command)
-  return app.waitForFrame((frame) => frame.includes(command) && frame.includes("Settings ·"))
+  return app.waitForFrame(
+    (frame) => frame.includes(command) && (frame.includes("Paramètres ·") || frame.includes("Aucun résultat trouvé")),
+  )
 }
 
 async function undoLast(app: App) {
@@ -180,7 +182,7 @@ async function undoLast(app: App) {
 async function undoQueued(app: App) {
   app.mockInput.pressKey("x", { ctrl: true })
   app.mockInput.pressKey("q")
-  await app.waitForFrame((frame) => frame.includes("Queued prompts"))
+  await app.waitForFrame((frame) => frame.includes("Invites en file d’attente"))
   app.mockInput.pressKey("u", { ctrl: true })
   await app.waitForFrame(() => true)
 }
@@ -189,7 +191,7 @@ async function undoQueued(app: App) {
 async function messageAction(app: App, action: string) {
   await app.mockInput.typeText("/timeline")
   app.mockInput.pressEnter()
-  await app.waitForFrame((frame) => frame.includes("Jump to message") || frame.includes("Timeline"))
+  await app.waitForFrame((frame) => frame.includes("Aller au message") || frame.includes("Chronologie"))
   app.mockInput.pressEnter()
   await app.waitForFrame((frame) => frame.includes(action))
   await app.mockInput.typeText(action)
@@ -317,13 +319,13 @@ for (const queued of [false, true]) {
       gone,
       queued,
       (frame, app) =>
-        frame.includes("no longer stored") && !!app.renderer.currentFocusedEditor?.plainText.includes("What is in"),
+        frame.includes("plus stockée") && !!app.renderer.currentFocusedEditor?.plainText.includes("What is in"),
     )
 
     expect(calls).toEqual([`${MEDIA} 404`, queued ? `${CANCEL} 204` : `${REVERT} 200`])
     expect(draft?.text).toBe("What is in [Image 1]")
     expect(draft?.files).toEqual([])
-    expect(frame).toContain("no longer stored")
+    expect(frame).toContain("plus stockée")
   }, 20000)
 
   test(`${name} keeps the message when an image read fails for another reason`, async () => {
@@ -338,7 +340,7 @@ test("a revert the server refuses leaves the composer as it was", async () => {
   await using app = await openSession({
     respond: { [REVERT]: () => json({ name: "BusyError", data: {} }, { status: 409 }) },
   })
-  await messageAction(app, "Revert")
+  await messageAction(app, "Rétablir")
   const frame = await settled(app, () => app.calls.includes(`${REVERT} 409`))
 
   expect(app.calls).toEqual([`${MEDIA} 200`, `${REVERT} 409`])
@@ -347,17 +349,17 @@ test("a revert the server refuses leaves the composer as it was", async () => {
 
 test("a revert goes ahead without an image the server no longer has", async () => {
   await using app = await openSession({ respond: { [MEDIA]: gone } })
-  await messageAction(app, "Revert")
+  await messageAction(app, "Rétablir")
   const frame = await settled(app, (frame) => shown(frame) === 2)
 
   expect(app.calls).toEqual([`${MEDIA} 404`, `${REVERT} 200`])
   expect(shown(frame)).toBe(2)
-  expect(frame).toContain("no longer stored")
+  expect(frame).toContain("plus stockée")
 }, 20000)
 
 test("a revert whose image read fails for another reason does not revert", async () => {
   await using app = await openSession({ respond: { [MEDIA]: unavailable } })
-  await messageAction(app, "Revert")
+  await messageAction(app, "Rétablir")
   const frame = await settled(app, () => app.calls.includes(`${MEDIA} 503`))
 
   expect(app.calls).toEqual([`${MEDIA} 503`])
@@ -366,7 +368,7 @@ test("a revert whose image read fails for another reason does not revert", async
 
 test("forking from a prompt whose image is gone does not fork", async () => {
   await using app = await openSession({ respond: { [MEDIA]: gone } })
-  await messageAction(app, "Fork")
+  await messageAction(app, "Dupliquer")
   await settled(app, () => app.calls.includes(`${MEDIA} 404`))
 
   expect(app.calls).toEqual([`${MEDIA} 404`])
@@ -430,7 +432,7 @@ for (const queued of [false, true]) {
 test("an undo in a session opened with a seeded prompt, such as a fork, lands in its composer", async () => {
   const result = await (async () => {
     await using app = await openSession({})
-    await messageAction(app, "Fork")
+    await messageAction(app, "Dupliquer")
     // The fork opens with the forked-from prompt already in its composer.
     await app.waitForFrame((frame) => frame.includes("Forked ask") && frame.includes("What is in [Image 1]"))
     app.mockInput.pressKey("x", { ctrl: true })
@@ -497,13 +499,13 @@ test("with rich media, each tile opens the viewer at its file in the session's m
   })
   expect(tiles(app)).toEqual([])
 
-  await palette(app, "Transcript images")
+  await palette(app, "Images dans le fil")
   app.mockInput.pressEnter()
-  await app.waitForFrame((frame) => /Transcript images +off /.test(frame))
+  await app.waitForFrame((frame) => /Images dans le fil +désactivé /.test(frame))
   app.mockInput.pressArrow("right")
   await until(app, () => tiles(app).length === 6)
   app.mockInput.pressEscape()
-  await app.waitForFrame((frame) => !frame.includes("Transcript images"))
+  await app.waitForFrame((frame) => !frame.includes("Images dans le fil"))
   const gallery = collectSessionMedia(media.slice(1).toReversed(), { directory }, { exists: () => true }, false)
   // "+3 more" stands in for the tool's last three files, after its text.
   const shown = gallery.filter((item) => !/:tool:call_shots:[4-6]$/.test(item.id))
@@ -511,7 +513,7 @@ test("with rich media, each tile opens the viewer at its file in the session's m
     const view = viewerMedia(gallery, shown[index])
     await app.mockMouse.click(tile.x + 1, tile.y + 1)
     await app.waitForFrame((frame) =>
-      showsHeader(frame, mediaName(view.items[view.index]!), `${view.index + 1} of ${view.items.length}`),
+      showsHeader(frame, mediaName(view.items[view.index]!), `${view.index + 1} sur ${view.items.length}`),
     )
     // Escape closes the viewer, which covers the transcript. A named video sits under the text naming it.
     app.mockInput.pressEscape()
@@ -521,12 +523,12 @@ test("with rich media, each tile opens the viewer at its file in the session's m
   }
   app.mockInput.pressKey("x", { ctrl: true })
   app.mockInput.pressKey("i")
-  await app.waitForFrame((frame) => showsHeader(frame, "image.png", "5 of 5"))
+  await app.waitForFrame((frame) => showsHeader(frame, "image.png", "5 sur 5"))
 })
 
 test("without rich media, the palette offers no View media, and a pasted video's path stays text", async () => {
   await using app = await openSession({ config: { session: { image_preview: true } } })
-  expect((await palette(app, "View media")).match(/View media/g)).toEqual(["View media"])
+  expect((await palette(app, "Voir les médias")).match(/Voir les médias/g)).toEqual(["Voir les médias"])
   app.mockInput.pressEscape()
   app.mockInput.pasteBracketedText(videoFixture)
   const composer = () => app.renderer.currentFocusedEditor?.plainText ?? ""

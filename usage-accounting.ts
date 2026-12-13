@@ -19,8 +19,7 @@ export type ParsedUsageLog = {
 };
 
 export type UsageLogParseResult =
-  | { ok: true; value: ParsedUsageLog }
-  | { ok: false; error: string };
+  { ok: true; value: ParsedUsageLog } | { ok: false; error: string };
 
 function readCount(value: unknown): number | null {
   if (value === undefined || value === null || value === "") {

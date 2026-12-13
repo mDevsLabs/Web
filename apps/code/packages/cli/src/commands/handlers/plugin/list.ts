@@ -12,6 +12,13 @@ import { Npm } from "@mdevs/mai-util/npm"
 import { Host } from "@mdevs/mai-plugin/host"
 import { fileURLToPath } from "node:url"
 import { discoverPluginTargets, localPluginDirectories, localSource } from "@mdevs/mai-tui/plugin/discovery"
+import {
+  fetchMaiPlugins,
+  formatMaiPluginsTable,
+  requireMaiCliSession,
+  resolveOptionalMaiCliSession,
+  unwrapMaiApi,
+} from "../auth/mai-extensions"
 
 export default Runtime.handler(
   Commands.commands.plugin.commands.list,
@@ -29,8 +36,7 @@ export default Runtime.handler(
     const configured = yield* Effect.forEach([...(info.plugins ?? []), ...discovered], (entry) =>
       Effect.gen(function* () {
         const target = typeof entry === "string" ? entry : entry.package
-        if (target.startsWith("-") || target === "*" || target.endsWith(".*") || target.startsWith("mai."))
-          return []
+        if (target.startsWith("-") || target === "*" || target.endsWith(".*") || target.startsWith("mai.")) return []
         const local = localSource(target, path.dirname(config.path))
         if (local) {
           const directory = fileURLToPath(local)
@@ -44,11 +50,38 @@ export default Runtime.handler(
       }),
     )
     const output = format(response.data, configured.flat(), input.builtin)
-    if (!output) {
-      process.stdout.write("No plugins found" + EOL)
+
+    const maiSession = input.mai ? yield* requireMaiCliSession() : resolveOptionalMaiCliSession()
+    const maiSnap = maiSession
+      ? yield* Effect.promise(() => fetchMaiPlugins(maiSession.session.token)).pipe(
+          Effect.flatMap((res) => unwrapMaiApi(res, maiSession.session)),
+          Effect.catch((err) => {
+            if (input.mai) return Effect.fail(err)
+            return Effect.succeed(undefined)
+          }),
+        )
+      : undefined
+
+    const installedMai = maiSnap ? [...maiSnap.catalog.filter((item) => item.installed), ...maiSnap.personal] : []
+
+    if (!output && !input.mai && installedMai.length === 0) {
+      process.stdout.write("Aucun plugin configuré" + EOL)
       return
     }
-    process.stdout.write(output + EOL)
+    if (output) {
+      process.stdout.write(output + EOL)
+    }
+    if (maiSnap && (input.mai || installedMai.length > 0)) {
+      if (output) process.stdout.write(EOL)
+      process.stdout.write(input.mai ? "Catalogue & plugins mAI Web :" + EOL : "Plugins mAI Web installés :" + EOL)
+      const filteredSnap = input.mai
+        ? maiSnap
+        : {
+            ...maiSnap,
+            catalog: maiSnap.catalog.filter((item) => item.installed),
+          }
+      process.stdout.write(formatMaiPluginsTable(filteredSnap) + EOL)
+    }
   }),
 )
 

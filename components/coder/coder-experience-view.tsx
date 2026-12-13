@@ -14,6 +14,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { CoderDesktopRequired } from "@/components/coder/coder-desktop-required";
+import { CoderInstallBar } from "@/components/coder/coder-install-bar";
 import { Button } from "@/components/ui/button";
 import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
 
@@ -31,7 +32,11 @@ function CoderGateSkeleton() {
 
 const GITHUB_RELEASES_URL = "https://github.com/mDevsLabs/Web/releases";
 
-export function CoderExperienceView() {
+export function CoderExperienceView({
+  codeVersion = "0.9.8",
+}: {
+  codeVersion?: string;
+}) {
   const { isDesktop, isChecking, launchMaiCode, openCli } = useIsDesktopApp();
   const [detectedOs, setDetectedOs] = useState<
     "win" | "mac" | "linux" | "mobile"
@@ -59,7 +64,7 @@ export function CoderExperienceView() {
     return <CoderGateSkeleton />;
   }
   if (!isDesktop) {
-    return <CoderDesktopRequired />;
+    return <CoderDesktopRequired codeVersion={codeVersion} />;
   }
 
   const handleLaunchCode = async () => {
@@ -129,10 +134,10 @@ export function CoderExperienceView() {
               mAI Code &amp; mAI CLI
             </h1>
             <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-2xl">
-              Nouvel atelier de développement complet (v0.9.7) sous interface et
-              terminal dédiés : agent de code autonome, fournisseur mAI unique,
-              connexion obligatoire par compte mAI (OTP/2FA), quota hebdomadaire
-              partagé et mise à jour intégrée (
+              Nouvel atelier de développement complet (v{codeVersion}) sous
+              interface et terminal dédiés : agent de code autonome, fournisseur
+              mAI unique, connexion obligatoire par compte mAI (OTP/2FA), quota
+              hebdomadaire partagé, Mode Dev et mise à jour intégrée (
               <code className="font-mono text-foreground">/update</code>).
             </p>
           </div>
@@ -284,6 +289,8 @@ export function CoderExperienceView() {
                   </Button>
                 </div>
               </div>
+
+              <CoderInstallBar />
             </div>
           )}
         </div>

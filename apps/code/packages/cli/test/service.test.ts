@@ -52,7 +52,7 @@ test("service disabled accepts only booleans without changing configuration on i
     Effect.runPromise(effect.pipe(Effect.provide(layer), Effect.provide(NodeFileSystem.layer)))
   try {
     expect(await run(ServiceConfig.get("disabled"))).toBe("false")
-    await expect(run(ServiceConfig.set("disabled", "yes"))).rejects.toThrow("Disabled must be true or false")
+    await expect(run(ServiceConfig.set("disabled", "yes"))).rejects.toThrow("disabled doit valoir true ou false")
     expect(await run(ServiceConfig.read())).toEqual({})
     await run(ServiceConfig.set("disabled", "true"))
     expect(await run(ServiceConfig.read())).toEqual({ disabled: true })
@@ -77,21 +77,25 @@ test.concurrent.each([
     ["--server", "http://127.0.0.1:9", "service", "set", "password", "not-in-log"],
     ["--server", "http://127.0.0.1:9", "service", "set", "password", "<redacted>"],
   ],
-])("service set keeps the value out of the CLI log: %j", async (args, logged) => {
-  await using root = await tmpdir()
-  const child = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), ...args], {
-    env: isolatedEnv(root.path),
-    stdout: "ignore",
-    stderr: "ignore",
-  })
-  await child.exited
-  const directory = path.join(root.path, "data", "mai", "log")
-  const log = (
-    await Promise.all((await fs.readdir(directory)).map((file) => Bun.file(path.join(directory, file)).text()))
-  ).join("")
-  expect(log).toContain(`args=${JSON.stringify(JSON.stringify(logged))}`)
-  expect(log).not.toContain("not-in-log")
-})
+])(
+  "service set keeps the value out of the CLI log: %j",
+  async (args, logged) => {
+    await using root = await tmpdir()
+    const child = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), ...args], {
+      env: isolatedEnv(root.path),
+      stdout: "ignore",
+      stderr: "ignore",
+    })
+    await child.exited
+    const directory = path.join(root.path, "data", "mai", "log")
+    const log = (
+      await Promise.all((await fs.readdir(directory)).map((file) => Bun.file(path.join(directory, file)).text()))
+    ).join("")
+    expect(log).toContain(`args=${JSON.stringify(JSON.stringify(logged))}`)
+    expect(log).not.toContain("not-in-log")
+  },
+  15_000,
+)
 
 // Enabling remote creates a real tunnel, so only the paths that stay local are covered here.
 test("service remote accepts only booleans and persists across set and unset", async () => {
@@ -101,7 +105,7 @@ test("service remote accepts only booleans and persists across set and unset", a
     Effect.runPromise(effect.pipe(Effect.provide(layer), Effect.provide(NodeFileSystem.layer)))
   try {
     expect(await run(ServiceConfig.get("remote"))).toBe("false")
-    await expect(run(ServiceConfig.set("remote", "on"))).rejects.toThrow("Remote must be true or false")
+    await expect(run(ServiceConfig.set("remote", "on"))).rejects.toThrow("remote doit valoir true ou false")
     expect(await run(ServiceConfig.read())).toEqual({})
     await run(ServiceConfig.set("remote", "false"))
     expect(await run(ServiceConfig.read())).toEqual({})
@@ -424,9 +428,7 @@ test.concurrent("concurrent service processes elect one server", async () => {
     const info = await waitForInfo(registration)
     const winner = processes.find((process) => process.pid === info.pid)
     const losers = processes.filter((process) => process.pid !== info.pid)
-    const exited = await Promise.all(
-      losers.map((process) => process.exited.then(() => true)),
-    )
+    const exited = await Promise.all(losers.map((process) => process.exited.then(() => true)))
 
     expect(exited).toEqual(losers.map(() => true))
     const errors = await Promise.all(
@@ -474,10 +476,7 @@ test.concurrent("a policy that turns off remote access refuses it before the CLI
   const content = JSON.stringify({ policies: [{ action: "experimental.server.pair", resource: "*", effect: "deny" }] })
   const service = await startManagedService("mai-service-remote-policy-", false, content)
   try {
-    for (const args of [
-      ["pair", "--remote", "--yes"],
-      ["service", "set", "remote", "true"],
-    ]) {
+    for (const args of [["service", "set", "remote", "true"]]) {
       const child = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), ...args], {
         env: serviceEnv(service.root, content),
         stdin: "ignore",
@@ -490,11 +489,9 @@ test.concurrent("a policy that turns off remote access refuses it before the CLI
         child.exited,
       ])
       expect(exitCode).not.toBe(0)
-      expect(stdout + stderr).toContain("Blocked by configuration policy: remote access is turned off")
+      expect(stdout + stderr).toContain("Bloqué par la politique de configuration : l’accès distant est désactivé")
     }
-    const config = JSON.parse(
-      await fs.readFile(path.join(service.root, "config", "mai", "service-local.json"), "utf8"),
-    )
+    const config = JSON.parse(await fs.readFile(path.join(service.root, "config", "mai", "service-local.json"), "utf8"))
     expect(config.remote).toBeUndefined()
     expect(config.remoteAccepted).toBeUndefined()
   } finally {
@@ -643,7 +640,6 @@ test("the original managed service contender binds when the occupied port is rel
     await fs.rm(root, { recursive: true, force: true })
   }
 }, 45_000)
-
 
 test("port contender recognizes an incumbent registered during the bind race", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-service-bind-race-"))

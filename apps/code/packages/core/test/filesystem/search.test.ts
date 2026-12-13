@@ -204,8 +204,7 @@ describe("FileSystemSearch", () => {
 
   it.live("selects the ripgrep layer for workspace-backed locations even when vcs would pick fff", () =>
     Effect.gen(function* () {
-      const directory = (yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("mai-search-workspace-"))))
-        .path
+      const directory = (yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("mai-search-workspace-")))).path
       // A local file that only an fff index of the server directory could surface.
       // The fff-vs-ripgrep discrimination only bites where Fff.available() is
       // true; elsewhere the layer choice already falls back to ripgrep.
@@ -382,9 +381,7 @@ describe("FileSystemSearch", () => {
         Location.node.replace(
           Layer.succeed(
             Location.Service,
-            Location.Service.of(
-              location({ directory: AbsolutePath.make(path.join(os.tmpdir(), "mai-search-cache")) }),
-            ),
+            Location.Service.of(location({ directory: AbsolutePath.make(path.join(os.tmpdir(), "mai-search-cache")) })),
           ),
         ),
         Ripgrep.node.replace(

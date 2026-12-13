@@ -530,7 +530,7 @@ function agentInfo(value: Agent.Info) {
   }
 }
 
-function located<A>(data: A) {
+export function located<A>(data: A) {
   return {
     location: new Location.Info({
       directory: AbsolutePath.make("/"),

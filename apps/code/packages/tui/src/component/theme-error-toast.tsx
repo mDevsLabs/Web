@@ -10,7 +10,7 @@ export function ThemeErrorToast() {
     themes.onError(({ name, error }) =>
       toast.show({
         variant: "error",
-        title: `Failed to load theme: ${name}`,
+        title: `Impossible de charger le thème : ${name}`,
         message: error.message,
       }),
     ),

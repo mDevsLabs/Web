@@ -181,7 +181,8 @@ export function createProfileJobs(
   const imported = (result: Extract<ImportResult, { type: "imported" }>, browser?: string) => {
     if (!browser) return ctx.plural("signins.imported", result.imported)
 
-    if (result.imported > 0) return ctx.t(result.pages ? "signins.imported.history.from" : "signins.imported.from", { browser })
+    if (result.imported > 0)
+      return ctx.t(result.pages ? "signins.imported.history.from" : "signins.imported.from", { browser })
 
     return ctx.t(result.pages ? "signins.imported.history.only.from" : "signins.imported.none.from", { browser })
   }
@@ -199,12 +200,19 @@ export function createProfileJobs(
 
       if (type === "enable" || type === "remove") return { text: ctx.t("settings.failed.extension"), error: true }
 
-      return { text: ctx.t(type === "import-browser" || type === "import-file" ? "settings.failed.import" : "settings.failed.install"), error: true }
+      return {
+        text: ctx.t(
+          type === "import-browser" || type === "import-file" ? "settings.failed.import" : "settings.failed.install",
+        ),
+        error: true,
+      }
     }
 
     // The sign-out worked; history that stayed behind is said, or "everywhere" would be a false claim.
     if (outcome.type === "cleared")
-      return outcome.history ? { text: ctx.t("settings.cleared"), error: false } : { text: ctx.t("settings.cleared.history"), error: true }
+      return outcome.history
+        ? { text: ctx.t("settings.cleared"), error: false }
+        : { text: ctx.t("settings.cleared.history"), error: true }
 
     if (outcome.type === "installed") {
       const result = outcome.result
@@ -255,7 +263,10 @@ export function createProfileJobs(
     // A cookie file is cookies and says so in counts: how many came, and how many did not. A browser's import never
     // counts cookies.
     if (loss?.reason === "other" && finished.job.type === "import-file")
-      return { text: ctx.plural("signins.imported.incomplete", result.imported, { omitted: loss.count }), error: result.imported === 0 }
+      return {
+        text: ctx.plural("signins.imported.incomplete", result.imported, { omitted: loss.count }),
+        error: result.imported === 0,
+      }
 
     if (result.imported === 0 && loss?.reason === "protected")
       return {
@@ -265,7 +276,10 @@ export function createProfileJobs(
 
     // No sign-in could be brought and no history came with them: nothing was imported.
     if (result.imported === 0 && loss && !result.pages)
-      return { text: browser ? ctx.t("signins.imported.none.from", { browser }) : ctx.t("settings.failed.import"), error: true }
+      return {
+        text: browser ? ctx.t("signins.imported.none.from", { browser }) : ctx.t("settings.failed.import"),
+        error: true,
+      }
 
     // Some sign-ins stayed behind, as Chrome's and Edge's app-bound ones on Windows do: their sites open signed out.
     if (loss)
@@ -316,7 +330,10 @@ export function createProfileJobs(
     /** Whether remote servers share the profile's sign-ins; undefined until main's profile answers. */
     remoteSignIns: () => client()?.state()?.remoteSignIns,
     /** The switch shows main's state, so a call that fails leaves it where it was. */
-    shareSignIns: (enabled: boolean) => void client()?.shareSignIns({ enabled }, { signal: ctx.signal }).catch(() => undefined),
+    shareSignIns: (enabled: boolean) =>
+      void client()
+        ?.shareSignIns({ enabled }, { signal: ctx.signal })
+        .catch(() => undefined),
     /** The sites one browser profile has cookies for, without any cookie's name or value. Rejects while main is away. */
     sites: (source: string, profile: string, signal: AbortSignal) =>
       client()?.sites({ source, profile }, { signal }) ?? Promise.reject(new Error("browser.profile.unavailable")),
@@ -328,14 +345,21 @@ export function createProfileJobs(
 
 /** Runs one job against main and says how it ended. */
 async function perform(client: Client, job: Job, signal: AbortSignal): Promise<Outcome> {
-  if ("token" in job && job.token) return { type: "installed", result: await client.install({ kind: "approve", token: job.token }, { signal }) }
+  if ("token" in job && job.token)
+    return { type: "installed", result: await client.install({ kind: "approve", token: job.token }, { signal }) }
 
   switch (job.type) {
     case "import-browser":
       return {
         type: "imported",
         result: await client.importBrowser(
-          { source: job.source, profile: job.profile, sites: job.sites, cookies: job.signins !== false, history: job.history !== false },
+          {
+            source: job.source,
+            profile: job.profile,
+            sites: job.sites,
+            cookies: job.signins !== false,
+            history: job.history !== false,
+          },
           { signal },
         ),
       }

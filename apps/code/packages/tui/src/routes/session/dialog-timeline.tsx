@@ -34,9 +34,9 @@ export function DialogTimeline(props: { sessionID: string; onMove: (messageID: s
   return (
     <DialogSelect
       onMove={(option) => props.onMove(option.value)}
-      title="Timeline"
+      title="Chronologie"
       searchInTitle
-      titlePlaceholder="Search timeline"
+      titlePlaceholder="Rechercher dans la chronologie"
       options={options()}
     />
   )

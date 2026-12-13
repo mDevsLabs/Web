@@ -51,7 +51,8 @@ export async function checkMaiCodeReleaseUpdate(
       }
     }
     const payload = (await response.json()) as { tag_name?: unknown; name?: unknown; html_url?: unknown }
-    const tagRaw = typeof payload.tag_name === "string" ? payload.tag_name : typeof payload.name === "string" ? payload.name : ""
+    const tagRaw =
+      typeof payload.tag_name === "string" ? payload.tag_name : typeof payload.name === "string" ? payload.name : ""
     const parsed = parseSemverTuple(tagRaw)
     if (!parsed) {
       return {

@@ -3,12 +3,12 @@
 Protocoles de modèle et fournisseur `mai`. Adapte les requêtes du moteur au
 format OpenAI-compatible servi par la plateforme mAI.
 
-| | |
-| --- | --- |
-| Dossier | `packages/ai` |
-| Typecheck | `bun run typecheck` (deux projets) |
-| Tests | `bun run test` |
-| `sideEffects` | `false` |
+|               |                                    |
+| ------------- | ---------------------------------- |
+| Dossier       | `packages/ai`                      |
+| Typecheck     | `bun run typecheck` (deux projets) |
+| Tests         | `bun run test`                     |
+| `sideEffects` | `false`                            |
 
 ## Structure
 

@@ -20,8 +20,20 @@ async function handles() {
   const ffi = await import("ffi-rs")
   ffi.open({ library: "handle-count", path: "kernel32.dll" })
   const count = Buffer.alloc(4)
-  const current = ffi.load({ library: "handle-count", funcName: "GetCurrentProcess", retType: ffi.DataType.I64, paramsType: [], paramsValue: [] })
-  ffi.load({ library: "handle-count", funcName: "GetProcessHandleCount", retType: ffi.DataType.I32, paramsType: [ffi.DataType.I64, ffi.DataType.U8Array], paramsValue: [current, count] })
+  const current = ffi.load({
+    library: "handle-count",
+    funcName: "GetCurrentProcess",
+    retType: ffi.DataType.I64,
+    paramsType: [],
+    paramsValue: [],
+  })
+  ffi.load({
+    library: "handle-count",
+    funcName: "GetProcessHandleCount",
+    retType: ffi.DataType.I32,
+    paramsType: [ffi.DataType.I64, ffi.DataType.U8Array],
+    paramsValue: [current, count],
+  })
   ffi.close("handle-count")
 
   return count.readUInt32LE(0)
@@ -90,7 +102,17 @@ void electron.app.whenReady().then(async () => {
 
     const grown = before === undefined ? 0 : ((await handles()) ?? before) - before
 
-    console.log(JSON.stringify({ opened, closed, reopened, overlapping, afterPrevious, cycles: [...new Set(cycles)], leaked: grown >= LEAK }))
+    console.log(
+      JSON.stringify({
+        opened,
+        closed,
+        reopened,
+        overlapping,
+        afterPrevious,
+        cycles: [...new Set(cycles)],
+        leaked: grown >= LEAK,
+      }),
+    )
   } finally {
     await file.close()
     await rm(dir, { recursive: true, force: true })

@@ -6,8 +6,6 @@ type Labels = { "status.label": string; "action.installRestart": string; "action
 
 const catalogs = import.meta.glob<{ default: Labels }>("../../../../gui-plugins/src/updater/i18n/*.ts", { eager: true })
 
-const rtl = new Set(["ar", "dv", "fa", "he", "ur"])
-
 const locales = Object.entries(catalogs)
   .map(([file, module]) => ({
     locale: file.split("/").pop()!.replace(".ts", ""),
@@ -45,6 +43,7 @@ export default {
               if (action() === "installing") return entry.labels["action.installing"]
 
               if (action() === "install") return entry.labels["action.installRestart"]
+              return undefined
             },
             busy: action() === "installing",
             icon: toggle() ? "terminal" : undefined,
@@ -59,7 +58,7 @@ export default {
           const items = { ids: () => ["update"], item }
 
           return (
-            <div data-locale={entry.locale} dir={rtl.has(entry.locale) ? "rtl" : "ltr"} class="flex items-center gap-4">
+            <div data-locale={entry.locale} dir="ltr" class="flex items-center gap-4">
               <span class="w-10 shrink-0 font-mono text-[11px] text-v2-text-text-weak">{entry.locale}</span>
               <Show when={args.layout !== "vertical"}>
                 <div

@@ -42,9 +42,7 @@ export const Plugin = define({
           description: MaiCodeDescription,
           path: AbsolutePath.make("skill://mai/SKILL.md"),
           // With mai-code:// fetch, its API section points there instead of the `mai api` command.
-          content: api
-            ? MaiCodeContent.replace(/## \[API\][^]*?(?=## \[Client\])/, `${apiContent}\n`)
-            : MaiCodeContent,
+          content: api ? MaiCodeContent.replace(/## \[API\][^]*?(?=## \[Client\])/, `${apiContent}\n`) : MaiCodeContent,
         }),
         api ? files : undefined,
       )

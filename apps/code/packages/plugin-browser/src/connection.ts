@@ -246,10 +246,7 @@ export const make = Effect.fn("BrowserConnection.make")(function* (
           }),
       }),
     )
-  const liveAttachment = (input: {
-    sessionID: Session.ID
-    connectionID: string
-  }): Effect.Effect<Attachment, Error> => {
+  const liveAttachment = (input: { sessionID: Session.ID; connectionID: string }): Effect.Effect<Attachment, Error> => {
     const attempt = BrowserMachine.selectAttachment(machine.state, input.sessionID, input.connectionID)
     const attachment = attempt === undefined ? undefined : attachments.get(attempt)
     return attachment && !attachment.disposed
@@ -274,9 +271,7 @@ export const make = Effect.fn("BrowserConnection.make")(function* (
             return yield* Effect.fail(call.error("unavailable", "Session belongs to another location.", {}))
           // Select experimental streaming + egress policy once at attachment start so disabled releases
           // preserve pre-PR legacy tunnel behavior and active attachments stay coherent across RPCs.
-          const streamEnabled = tunnelHost
-            ? yield* tunnelHost.enabled.pipe(Effect.orElseSucceed(() => false))
-            : false
+          const streamEnabled = tunnelHost ? yield* tunnelHost.enabled.pipe(Effect.orElseSucceed(() => false)) : false
           return yield* Effect.acquireUseRelease(
             lock.withPermit(
               Effect.suspend(() => {

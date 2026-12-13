@@ -10,6 +10,14 @@ export type DownloadPlatform = {
   url: string;
   /** Clé d'icône d'appareil : android | ios | windows | macos | linux | web */
   device?: string;
+  /** Précision de format (.exe, .dmg, .AppImage). */
+  subtitle?: string;
+};
+
+export type AppTerminalCommand = {
+  label: string;
+  command: string;
+  key: string;
 };
 
 export type AppDownload = {
@@ -21,11 +29,8 @@ export type AppDownload = {
   iconKey: string;
   releaseUrl: string;
   platforms?: DownloadPlatform[];
-  terminalCommand?: {
-    label: string;
-    command: string;
-    key: string;
-  };
+  terminalCommand?: AppTerminalCommand;
+  secondaryTerminalCommand?: AppTerminalCommand;
 };
 
 export const OFFICIAL_APPS: AppDownload[] = [
@@ -67,6 +72,30 @@ export const OFFICIAL_APPS: AppDownload[] = [
     ],
   },
   {
+    id: "coder",
+    name: "mAI Code",
+    tagline: "L'atelier de code et terminal natif avec installation cURL en 1 ligne.",
+    description:
+      "Atelier de développement natif combinant agent IA autonome, diff multi-fichiers, terminaux PTY intégrés, gestion Git, plugins mAI Web et support MCP.",
+    iconKey: "code-2",
+    releaseUrl: "https://github.com/mDevsLabs/Web/releases/latest",
+    platforms: [
+      { label: "macOS", subtitle: ".dmg", url: "https://github.com/mDevsLabs/Web/releases/latest", device: "apple" },
+      { label: "Windows", subtitle: ".exe", url: "https://github.com/mDevsLabs/Web/releases/latest", device: "microsoft" },
+      { label: "Linux", subtitle: ".AppImage / .deb", url: "https://github.com/mDevsLabs/Web/releases/latest", device: "linux" },
+    ],
+    terminalCommand: {
+      label: "CLI `mai` (npm)",
+      command: "npm install -g @mdevs/cli",
+      key: "code-npm-cli",
+    },
+    secondaryTerminalCommand: {
+      label: "Bureau + CLI (cURL)",
+      command: "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash -s -- --desktop",
+      key: "code-curl-desktop",
+    },
+  },
+  {
     id: "web",
     name: "mAI Web",
     tagline: "L'assistant IA Web direct, accessible depuis n'importe quel navigateur.",
@@ -87,12 +116,17 @@ export const OFFICIAL_APPS: AppDownload[] = [
     name: "mAI CLI",
     tagline: "Discussions et sessions de codage assistées directement dans votre terminal.",
     description:
-      "Outil CLI professionnel ultra-rapide pour développeurs : analyse de code, scripts automatisés et pipelines CI/CD.",
+      "Outil CLI professionnel ultra-rapide pour développeurs : analyse de code, gestion MCP/plugins et pipelines CI/CD.",
     iconKey: "terminal",
-    releaseUrl: "https://github.com/mDevsLabs/CLI/releases/latest",
+    releaseUrl: "https://github.com/mDevsLabs/Web/releases/latest",
     terminalCommand: {
-      label: "mAI CLI (npm)",
-      command: "npm install -g @mdevs/mai-cli",
+      label: "cURL (recommandé)",
+      command: "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash",
+      key: "cli-curl",
+    },
+    secondaryTerminalCommand: {
+      label: "npm global",
+      command: "npm install -g @mdevs/cli",
       key: "cli-npm",
     },
   },

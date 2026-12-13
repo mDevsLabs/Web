@@ -21,14 +21,14 @@ async function cmd(dir: string, name: string, exec = true) {
 function env(PATH: string): NodeJS.ProcessEnv {
   return {
     PATH,
-    PATHEXT: process.env["PATHEXT"],
+    PATHEXT: process.env.PATHEXT,
   }
 }
 
 function envPath(Path: string): NodeJS.ProcessEnv {
   return {
     Path,
-    PathExt: process.env["PathExt"] ?? process.env["PATHEXT"],
+    PathExt: process.env.PathExt ?? process.env.PATHEXT,
   }
 }
 

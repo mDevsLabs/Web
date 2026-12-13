@@ -126,11 +126,7 @@ export default function SessionFileList(props: {
 
   const resolveContextPath = (event: MouseEvent) => {
     for (const target of event.composedPath()) {
-      if (
-        target instanceof HTMLElement &&
-        target.dataset.slot === "file-tree-v2-row" &&
-        target.dataset.path
-      ) {
+      if (target instanceof HTMLElement && target.dataset.slot === "file-tree-v2-row" && target.dataset.path) {
         return resolveOpenInAppPath(props.screen.file.root, target.dataset.path)
       }
     }

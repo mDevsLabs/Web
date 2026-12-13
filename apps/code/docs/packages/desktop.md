@@ -3,12 +3,12 @@
 Application de bureau Electron : fenêtres, menus natifs, greffons, stockage
 SQLite local, mise à jour.
 
-| | |
-| --- | --- |
-| Dossier | `packages/desktop` |
-| Entrée | `out/main/index.js` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
+|                |                                                 |
+| -------------- | ----------------------------------------------- |
+| Dossier        | `packages/desktop`                              |
+| Entrée         | `out/main/index.js`                             |
+| Typecheck      | `bun run typecheck`                             |
+| Tests          | `bun run test`                                  |
 | Règles locales | [`AGENTS.md`](../../packages/desktop/AGENTS.md) |
 
 ## Structure

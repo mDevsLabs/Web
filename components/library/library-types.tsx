@@ -55,13 +55,7 @@ export function formatDate(dateStr: string) {
 }
 
 export type FileCategory =
-  | "archive"
-  | "audio"
-  | "code"
-  | "document"
-  | "image"
-  | "other"
-  | "video";
+  "archive" | "audio" | "code" | "document" | "image" | "other" | "video";
 
 export const CATEGORY_LABELS: Record<FileCategory, string> = {
   archive: "Archives",
@@ -180,11 +174,7 @@ export function getFileIcon(mimeType: string, filename: string) {
 }
 
 export type LibraryTab =
-  | "dossiers"
-  | "favoris"
-  | "images"
-  | "suggestions"
-  | "tout";
+  "dossiers" | "favoris" | "images" | "suggestions" | "tout";
 export type ExtraCategory = FileCategory | null;
 export type Period = "all" | "30d" | "7d";
 export type SortKey =

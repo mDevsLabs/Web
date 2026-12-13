@@ -105,7 +105,12 @@ export function planCopy(stores: Readonly<Record<LinkSide, readonly ImportedCook
   const writes: CopyWrite[] = []
 
   new Set([...profile.keys(), ...other.keys()]).forEach((key) => {
-    const step = reconcileCookie({ base: undefined, profile: profile.get(key), other: other.get(key), changed: profile.has(key) ? "profile" : "other" })
+    const step = reconcileCookie({
+      base: undefined,
+      profile: profile.get(key),
+      other: other.get(key),
+      changed: profile.has(key) ? "profile" : "other",
+    })
 
     if (step.base) base.set(key, step.base)
 

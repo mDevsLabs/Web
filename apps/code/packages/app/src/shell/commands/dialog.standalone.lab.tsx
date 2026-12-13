@@ -1,12 +1,7 @@
 import { Button } from "@mdevs/mai-ui/button"
 import { useDialog } from "@mdevs/mai-ui/context/dialog"
 import { onMount } from "solid-js"
-import {
-  DialogLabRuntime,
-  LAB_DIRECTORY,
-  LAB_PROJECTS,
-  LAB_SERVER,
-} from "@/lab/dialog-runtime"
+import { DialogLabRuntime, LAB_DIRECTORY, LAB_PROJECTS, LAB_SERVER } from "@/lab/dialog-runtime"
 import { useLanguage } from "@/runtime/i18n/language"
 import { ServerConnection } from "@/runtime/server/registry"
 import { useTabs } from "@/shell/tabs/tabs"

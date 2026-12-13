@@ -41,6 +41,7 @@ const createSkillSchema = z.object({
   description: z.string().max(1000).optional(),
   icon: z.string().max(50).optional(),
   instructions: z.string().min(1).max(20_000),
+  isEnabled: z.boolean().optional(),
   isPublic: z.boolean().optional(),
   mcpServerIds: z.array(z.string().uuid()).max(20).optional(),
   mcpToolFilter: z

@@ -14,7 +14,7 @@ const handler = Effect.fn("cli.stats")(function* (input: Runtime.Input<typeof Co
   const year = Option.getOrUndefined(input.year)
   const project = Option.getOrUndefined(input.project)
   if ([days !== undefined, year !== undefined, input.all].filter(Boolean).length > 1)
-    yield* Effect.fail(new Error("--days, --year, and --all cannot be combined"))
+    yield* Effect.fail(new Error("--days, --year et --all ne peuvent pas être combinés"))
 
   const server = yield* ServerConnection.resolve()
   const client = MaiCode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) })
@@ -44,7 +44,7 @@ const handler = Effect.fn("cli.stats")(function* (input: Runtime.Input<typeof Co
     ? JSON.stringify(stats, null, 2)
     : renderStats(stats, {
         label: range.label,
-        scope: project === undefined ? "all projects" : project === "." ? "current project" : "selected project",
+        scope: project === undefined ? "tous les projets" : project === "." ? "projet actuel" : "projet sélectionné",
         models: input.models || input.full,
         tools: input.tools || input.full,
         cost: input.cost || input.full,
@@ -71,7 +71,7 @@ export function request<A>(url: string, run: (signal: AbortSignal) => Promise<A>
     try: () => run(AbortSignal.timeout(30_000)),
     catch: (cause) =>
       cause instanceof ClientError && cause.reason === "Transport"
-        ? new Error(`Could not reach server at ${url}`, { cause })
+        ? new Error(`Impossible de joindre le serveur à ${url}`, { cause })
         : cause,
   })
 }
@@ -97,15 +97,15 @@ export function renderStats(stats: SessionStatsInfo, options: RenderOptions) {
   const primary = `1;${colors.primary}`
   const sessionLine = [
     metricCount(stats.sessions, "session", options.color),
-    stats.subagents > 0 ? metricCount(stats.subagents, "subagent", options.color) : undefined,
+    stats.subagents > 0 ? metricCount(stats.subagents, "sous-agent", options.color) : undefined,
   ]
     .filter((value) => value !== undefined)
     .join(" · ")
   const toolSummary = !toolTotals
-    ? "tool stats unavailable"
+    ? "statistiques d’outils indisponibles"
     : toolRate === undefined
-      ? "no tool calls"
-      : `${style(formatPercent(toolRate), primary, options.color)} tool success`
+      ? "aucun appel d’outil"
+      : `${style(formatPercent(toolRate), primary, options.color)} de succès d’outil`
   const details = options.models || options.tools || options.cost
   const empty = stats.sessions === 0 && stats.prompts === 0 && stats.steps === 0
   const heading = `${style("mai stats", primary, options.color)} ${style(`· ${options.label} · ${options.scope}`, "2", options.color)}`
@@ -115,7 +115,7 @@ export function renderStats(stats: SessionStatsInfo, options: RenderOptions) {
       ? [
           heading,
           "",
-          style("no activity in this range", "2", options.color),
+          style("aucune activité sur cette période", "2", options.color),
           "",
           style("mai-officiel.vercel.app", "2", options.color),
         ]
@@ -125,8 +125,8 @@ export function renderStats(stats: SessionStatsInfo, options: RenderOptions) {
           ...renderActivity(stats.activity, stats.range.from, stats.range.to, options.color, options.width),
           "",
           sessionLine,
-          `${metricCount(stats.prompts, "prompt", options.color)} · ${metricCount(stats.steps, "step", options.color)} · ${metricCount(totalTokens, "token", options.color)}`,
-          `${toolSummary} · ${metricCount(stats.activeDays, "active day", options.color)} · best streak ${style(stats.streak.toString(), primary, options.color)} day${stats.streak === 1 ? "" : "s"}`,
+          `${metricCount(stats.prompts, "invite", options.color)} · ${metricCount(stats.steps, "étape", options.color)} · ${metricCount(totalTokens, "jeton", options.color)}`,
+          `${toolSummary} · ${metricCount(stats.activeDays, "jour actif", options.color, "jours actifs")} · série record ${style(stats.streak.toString(), primary, options.color)} jour${stats.streak === 1 ? "" : "s"}`,
           "",
           style("mai-officiel.vercel.app", "2", options.color),
         ]
@@ -141,21 +141,21 @@ export function renderStats(stats: SessionStatsInfo, options: RenderOptions) {
 function statsRange(input: { days?: number; year?: number; all: boolean }) {
   const now = new Date()
   const to = now.getTime() + 1
-  if (input.all) return { from: undefined, to, label: "all time" }
+  if (input.all) return { from: undefined, to, label: "toute la période" }
   if (input.days !== undefined) {
     const from = new Date(now.getFullYear(), now.getMonth(), now.getDate())
     from.setDate(from.getDate() - Math.max(0, input.days - 1))
     return {
       from: from.getTime(),
       to,
-      label: input.days === 0 || input.days === 1 ? "today" : `last ${input.days} days`,
+      label: input.days === 0 || input.days === 1 ? "aujourd’hui" : `${input.days} derniers jours`,
     }
   }
   const year = input.year ?? now.getFullYear()
   return {
     from: new Date(year, 0, 1).getTime(),
     to: year === now.getFullYear() ? to : new Date(year + 1, 0, 1).getTime(),
-    label: year === now.getFullYear() ? `${year} so far` : year.toString(),
+    label: year === now.getFullYear() ? `${year} en cours` : year.toString(),
   }
 }
 
@@ -173,10 +173,10 @@ function renderActivity(
     )
     .join("")
     .trimEnd()
-  const weekdays = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
+  const weekdays = ["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"]
   return [
     style(
-      calendar.clipped ? `activity · last ${calendar.weeks.length} weeks` : "activity",
+      calendar.clipped ? `activité · ${calendar.weeks.length} dernières semaines` : "activité",
       `1;${colors.primary}`,
       color,
     ),
@@ -186,7 +186,7 @@ function renderActivity(
       ...(day === weekdays.length - 1 ? [] : [""]),
     ]),
     "",
-    `   ${style("less", "2", color)} ${[0, 1, 2, 3, 4].map((level) => paintActivity(level, color)).join("")} ${style("more", "2", color)}`,
+    `   ${style("moins", "2", color)} ${[0, 1, 2, 3, 4].map((level) => paintActivity(level, color)).join("")} ${style("plus", "2", color)}`,
   ]
 }
 
@@ -194,36 +194,38 @@ function renderCost(stats: SessionStatsInfo) {
   const input = stats.tokens.input + stats.tokens.cache.read + stats.tokens.cache.write
   const cached = input === 0 ? 0 : (stats.tokens.cache.read / input) * 100
   return [
-    "COST & TOKENS",
-    row("cost", `$${stats.cost.toFixed(2)}`),
-    row("input", formatNumber(stats.tokens.input)),
-    row("output", formatNumber(stats.tokens.output)),
-    row("reasoning", formatNumber(stats.tokens.reasoning)),
-    row("cache read", formatNumber(stats.tokens.cache.read)),
-    row("cache write", formatNumber(stats.tokens.cache.write)),
-    row("cached input", formatPercent(cached)),
+    "COÛT & JETONS",
+    row("coût", `$${stats.cost.toFixed(2)}`),
+    row("entrée", formatNumber(stats.tokens.input)),
+    row("sortie", formatNumber(stats.tokens.output)),
+    row("réflexion", formatNumber(stats.tokens.reasoning)),
+    row("lecture cache", formatNumber(stats.tokens.cache.read)),
+    row("écriture cache", formatNumber(stats.tokens.cache.write)),
+    row("entrée en cache", formatPercent(cached)),
   ]
 }
 
 function renderModels(stats: SessionStatsInfo, limit: number, width: number) {
-  if (stats.models.length === 0) return ["MODELS", "  no model usage"]
+  if (stats.models.length === 0) return ["MODÈLES", "  aucune utilisation de modèle"]
   const models = stats.models.slice(0, limit)
   const more = stats.models.length - models.length
   if (width < 68)
     return [
-      "MODELS",
+      "MODÈLES",
       ...models.flatMap((item) => [
         truncate(
           `${item.model.providerID}/${item.model.id}${item.model.variant ? `#${item.model.variant}` : ""}`,
           width,
         ),
-        `  ${formatNumber(TokenUsage.total(item.tokens))} tokens · ${formatNumber(item.steps)} steps · $${item.cost.toFixed(2)}`,
+        `  ${formatNumber(TokenUsage.total(item.tokens))} jetons · ${formatNumber(item.steps)} étapes · $${item.cost.toFixed(2)}`,
       ]),
-      ...(more > 0 ? ["", `+${more.toLocaleString("en-US")} more model${more === 1 ? "" : "s"}`] : []),
+      ...(more > 0
+        ? ["", `+${more.toLocaleString("fr-FR")} autre${more === 1 ? "" : "s"} modèle${more === 1 ? "" : "s"}`]
+        : []),
     ]
   return [
-    "MODELS",
-    tableHeader("model", "tokens", "steps", "cost"),
+    "MODÈLES",
+    tableHeader("modèle", "jetons", "étapes", "coût"),
     ...models.map((item) =>
       tableRow(
         `${item.model.providerID}/${item.model.id}${item.model.variant ? `#${item.model.variant}` : ""}`,
@@ -232,32 +234,36 @@ function renderModels(stats: SessionStatsInfo, limit: number, width: number) {
         `$${item.cost.toFixed(2)}`,
       ),
     ),
-    ...(more > 0 ? ["", `+${more.toLocaleString("en-US")} more model${more === 1 ? "" : "s"}`] : []),
+    ...(more > 0
+      ? ["", `+${more.toLocaleString("fr-FR")} autre${more === 1 ? "" : "s"} modèle${more === 1 ? "" : "s"}`]
+      : []),
   ]
 }
 
 function renderTools(stats: SessionStatsInfo, limit: number, width: number) {
-  if (stats.tools.mode !== "detail") return ["TOOL RELIABILITY", "  tool details unavailable"]
-  if (stats.tools.usage.length === 0) return ["TOOL RELIABILITY", "  no tool calls"]
+  if (stats.tools.mode !== "detail") return ["FIABILITÉ DES OUTILS", "  détails des outils indisponibles"]
+  if (stats.tools.usage.length === 0) return ["FIABILITÉ DES OUTILS", "  aucun appel d’outil"]
   const tools = stats.tools.usage.slice(0, limit)
   const more = stats.tools.usage.length - tools.length
   if (width < 68)
     return [
-      "TOOL RELIABILITY",
+      "FIABILITÉ DES OUTILS",
       ...tools.flatMap((tool) => {
         const terminal = tool.succeeded + tool.failed
         return [
           truncate(tool.name, width),
-          `  ${formatNumber(tool.calls)} calls · ${terminal === 0 ? "-" : formatPercent((tool.failed / terminal) * 100)} error · ${tool.durationP50 === undefined ? "-" : formatDuration(tool.durationP50)} p50`,
+          `  ${formatNumber(tool.calls)} appels · ${terminal === 0 ? "-" : formatPercent((tool.failed / terminal) * 100)} erreur · ${tool.durationP50 === undefined ? "-" : formatDuration(tool.durationP50)} p50`,
         ]
       }),
       "",
-      `${formatNumber(stats.tools.totals.succeeded + stats.tools.totals.failed)} finished calls · ${formatNumber(stats.tools.totals.unfinished)} unfinished`,
-      ...(more > 0 ? [`+${more.toLocaleString("en-US")} more tool${more === 1 ? "" : "s"}`] : []),
+      `${formatNumber(stats.tools.totals.succeeded + stats.tools.totals.failed)} appels terminés · ${formatNumber(stats.tools.totals.unfinished)} non terminé`,
+      ...(more > 0
+        ? [`+${more.toLocaleString("fr-FR")} autre${more === 1 ? "" : "s"} outil${more === 1 ? "" : "s"}`]
+        : []),
     ]
   return [
-    "TOOL RELIABILITY",
-    tableHeader("tool", "calls", "error", "p50"),
+    "FIABILITÉ DES OUTILS",
+    tableHeader("outil", "appels", "erreur", "p50"),
     ...tools.map((tool) => {
       const terminal = tool.succeeded + tool.failed
       return tableRow(
@@ -268,8 +274,10 @@ function renderTools(stats: SessionStatsInfo, limit: number, width: number) {
       )
     }),
     "",
-    `${formatNumber(stats.tools.totals.succeeded + stats.tools.totals.failed)} finished calls · ${formatNumber(stats.tools.totals.unfinished)} unfinished`,
-    ...(more > 0 ? [`+${more.toLocaleString("en-US")} more tool${more === 1 ? "" : "s"}`] : []),
+    `${formatNumber(stats.tools.totals.succeeded + stats.tools.totals.failed)} appels terminés · ${formatNumber(stats.tools.totals.unfinished)} non terminé`,
+    ...(more > 0
+      ? [`+${more.toLocaleString("fr-FR")} autre${more === 1 ? "" : "s"} outil${more === 1 ? "" : "s"}`]
+      : []),
   ]
 }
 
@@ -309,8 +317,8 @@ function formatDuration(value: number) {
   return `${trimDecimal(value / 1_000)}s`
 }
 
-function metricCount(value: number, noun: string, color: boolean) {
-  return `${style(formatNumber(value), `1;${colors.primary}`, color)} ${noun}${value === 1 ? "" : "s"}`
+function metricCount(value: number, noun: string, color: boolean, pluralNoun = `${noun}s`) {
+  return `${style(formatNumber(value), `1;${colors.primary}`, color)} ${value === 1 ? noun : pluralNoun}`
 }
 
 function style(value: string, code: string, color: boolean) {

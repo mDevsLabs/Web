@@ -321,7 +321,10 @@ export function createServerMux(socket: BrowserTunnelHost.BinarySocket, options:
     shutdown(1001, "heartbeat timeout", true)
   })
 
-  const cleanupStream = (stream: ServerStream, sendReset?: { readonly code: StreamWire.ResetCodeValue; readonly reason: string }) => {
+  const cleanupStream = (
+    stream: ServerStream,
+    sendReset?: { readonly code: StreamWire.ResetCodeValue; readonly reason: string },
+  ) => {
     if (stream.status === "closed") return
     const wasConnecting = stream.status === "connecting"
     stream.status = "closed"
@@ -452,11 +455,10 @@ export function createServerMux(socket: BrowserTunnelHost.BinarySocket, options:
     }
     streams.set(stream.id, stream)
 
-    void connectTarget(
-      { host: frame.host, port: frame.port },
-      options.policy,
-      { signal: stream.connectAbort.signal, timeoutMs: options.connectTimeoutMs ?? 10_000 },
-    ).then(
+    void connectTarget({ host: frame.host, port: frame.port }, options.policy, {
+      signal: stream.connectAbort.signal,
+      timeoutMs: options.connectTimeoutMs ?? 10_000,
+    }).then(
       (targetSocket) => {
         if (closed || stream.status !== "connecting") {
           targetSocket.destroy()
@@ -506,7 +508,10 @@ export function createServerMux(socket: BrowserTunnelHost.BinarySocket, options:
         targetSocket.once("close", (hadError: boolean) => {
           if (closed || stream.status !== "open") return
           if (hadError) {
-            cleanupStream(stream, { code: StreamWire.ResetCode.INTERNAL_ERROR, reason: "Target socket closed with error." })
+            cleanupStream(stream, {
+              code: StreamWire.ResetCode.INTERNAL_ERROR,
+              reason: "Target socket closed with error.",
+            })
             return
           }
           if (!stream.outboundFinPending && !stream.outboundFinSent) {
@@ -540,7 +545,10 @@ export function createServerMux(socket: BrowserTunnelHost.BinarySocket, options:
       return
     }
     if (!reserveBytes(len)) {
-      cleanupStream(stream, { code: StreamWire.ResetCode.LIMIT_EXCEEDED, reason: "Attachment inbound buffer limit exceeded." })
+      cleanupStream(stream, {
+        code: StreamWire.ResetCode.LIMIT_EXCEEDED,
+        reason: "Attachment inbound buffer limit exceeded.",
+      })
       return
     }
     stream.recvWindow -= len
@@ -591,7 +599,7 @@ export function createServerMux(socket: BrowserTunnelHost.BinarySocket, options:
 
   const handleFin = (frame: Extract<StreamWire.Frame, { readonly type: typeof StreamWire.FrameType.FIN }>) => {
     const stream = streams.get(frame.streamID)
-    if (!stream || stream.status !== "open" || !stream.target) return
+    if (stream?.status !== "open" || !stream.target) return
     if (stream.inboundFinReceived) return
     stream.inboundFinReceived = true
     stream.target.end()
@@ -990,7 +998,7 @@ export function createClientMux(socket: BrowserTunnelHost.BinarySocket, options:
     switch (frame.type) {
       case StreamWire.FrameType.OPENED: {
         const stream = streams.get(frame.streamID)
-        if (!stream || stream.status !== "opening") return
+        if (stream?.status !== "opening") return
         pendingConnects = Math.max(0, pendingConnects - 1)
         stream.status = "open"
         stream.sendWindow = frame.initialWindow
@@ -1001,7 +1009,7 @@ export function createClientMux(socket: BrowserTunnelHost.BinarySocket, options:
       }
       case StreamWire.FrameType.DATA: {
         const stream = streams.get(frame.streamID)
-        if (!stream || stream.status !== "open" || !stream.duplex) return
+        if (stream?.status !== "open" || !stream.duplex) return
         if (stream.inboundFinReceived) {
           cleanupStream(stream, {
             error: new Error("Server sent DATA after FIN."),
@@ -1032,7 +1040,7 @@ export function createClientMux(socket: BrowserTunnelHost.BinarySocket, options:
       }
       case StreamWire.FrameType.WINDOW_UPDATE: {
         const stream = streams.get(frame.streamID)
-        if (!stream || stream.status !== "open") return
+        if (stream?.status !== "open") return
         if (stream.sendWindow + frame.delta > StreamWire.MAX_STREAM_WINDOW_BYTES) {
           cleanupStream(stream, {
             error: new Error("Server sent overflowing WINDOW_UPDATE."),
@@ -1046,7 +1054,7 @@ export function createClientMux(socket: BrowserTunnelHost.BinarySocket, options:
       }
       case StreamWire.FrameType.FIN: {
         const stream = streams.get(frame.streamID)
-        if (!stream || stream.status !== "open" || !stream.duplex) return
+        if (stream?.status !== "open" || !stream.duplex) return
         stream.inboundFinReceived = true
         stream.duplex.drainInbound()
         return

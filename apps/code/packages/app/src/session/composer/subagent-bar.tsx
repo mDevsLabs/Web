@@ -92,7 +92,7 @@ export function SubagentBar(props: {
                       <Show when={model().variant !== "default" && model().variant}>
                         {(variant) => (
                           <>
-                            <span class="sr-only">{" "}</span>
+                            <span class="sr-only"> </span>
                             <span class="ms-1 shrink-0 capitalize opacity-[0.66]">{variant()}</span>
                           </>
                         )}

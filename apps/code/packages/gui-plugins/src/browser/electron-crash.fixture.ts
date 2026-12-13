@@ -108,20 +108,30 @@ void electron.app.whenReady().then(async () => {
       local: true,
       signal,
       shared: { ref: () => `e${++refs.next}` },
-      menu: { t: (key) => key, extensions: () => [], navigate: async () => undefined, open: async () => undefined, verifier },
+      menu: {
+        t: (key) => key,
+        extensions: () => [],
+        navigate: async () => undefined,
+        open: async () => undefined,
+        verifier,
+      },
       embeds,
       sites,
       system,
     })
 
-    page.contents.on("render-process-gone", (_event, details) => signals.push(`render-process-gone ${details.reason} ${details.exitCode}`))
+    page.contents.on("render-process-gone", (_event, details) =>
+      signals.push(`render-process-gone ${details.reason} ${details.exitCode}`),
+    )
     page.contents.debugger.on("detach", (_event, reason) => signals.push(`detach ${reason}`))
     page.contents.debugger.on("message", (_event, method) => {
       if (method === "Inspector.targetCrashed") signals.push(method)
     })
     await page.ready
     // The agent's navigation: the tab is agent-driven from here on. A load that fails rejects, which the log covers.
-    await page.execute({ action: { type: "navigate", tabID: id, url }, files: [] }, signal, "agent").catch(() => undefined)
+    await page
+      .execute({ action: { type: "navigate", tabID: id, url }, files: [] }, signal, "agent")
+      .catch(() => undefined)
 
     return { page, ends, signals }
   }
@@ -172,7 +182,12 @@ void electron.app.whenReady().then(async () => {
 
   const pane = createBrowserPane({
     toolbar: false,
-    windows: { get: (id) => (id === win.id ? win : undefined), list: () => [win], focused: () => win, on: () => () => undefined },
+    windows: {
+      get: (id) => (id === win.id ? win : undefined),
+      list: () => [win],
+      focused: () => win,
+      on: () => () => undefined,
+    },
     t: (key) => key,
     serverEndpoints: { get: () => undefined },
     storage,
@@ -192,7 +207,9 @@ void electron.app.whenReady().then(async () => {
   const gpu = process.platform === "linux" ? undefined : processes.find((metric) => metric.type === "GPU")
   const child = gpu ?? processes.find((metric) => metric.type === "Utility")
   const gone: string[] = []
-  electron.app.on("child-process-gone", (_event, details) => gone.push(`${details.type} ${details.reason} ${details.exitCode}`))
+  electron.app.on("child-process-gone", (_event, details) =>
+    gone.push(`${details.type} ${details.reason} ${details.exitCode}`),
+  )
 
   if (child) process.kill(child.pid, "SIGKILL")
   await until(() => lines.some((line) => line.message === "browser child process gone"), 10_000)

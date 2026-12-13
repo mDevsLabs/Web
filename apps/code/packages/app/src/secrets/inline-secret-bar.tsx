@@ -135,8 +135,7 @@ export const InlineSecretBar: Component<{
         ? state.scope
         : "global"
 
-    const chosenProject =
-      chosenScope === "project" ? (rotate() ? props.projectID : selectedProject()?.id) : undefined
+    const chosenProject = chosenScope === "project" ? (rotate() ? props.projectID : selectedProject()?.id) : undefined
 
     if (chosenScope === "project" && !chosenProject) {
       setState("error", language.t("settings.secrets.error.missingProject"))

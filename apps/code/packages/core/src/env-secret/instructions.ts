@@ -43,7 +43,9 @@ const layer = Layer.effect(
               if (!(yield* flags.enabled("env_secrets"))) return Instructions.removed
               const list = yield* envSecrets.list({ projectID: location.project.id })
               const effective = new Map<EnvSecret.Name, EnvSecret.Scope>([
-                ...list.filter((item) => item.scope === "global").map((item) => [item.name, "global" as const] as const),
+                ...list
+                  .filter((item) => item.scope === "global")
+                  .map((item) => [item.name, "global" as const] as const),
                 ...list
                   .filter((item) => item.scope === "project")
                   .map((item) => [item.name, "project" as const] as const),

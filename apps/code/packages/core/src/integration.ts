@@ -115,11 +115,7 @@ export interface EnvImplementation {
 }
 
 export type Implementation =
-  | OAuthImplementation
-  | CommandImplementation
-  | KeyImplementation
-  | ExternalImplementation
-  | EnvImplementation
+  OAuthImplementation | CommandImplementation | KeyImplementation | ExternalImplementation | EnvImplementation
 
 export const Attempt = Integration.Attempt
 export type Attempt = Integration.Attempt
@@ -483,7 +479,7 @@ const layer = Layer.effect(
       const now = yield* Clock.currentTimeMillis
       const attempt = yield* SynchronizedRef.modify(ref, (current) => {
         const match = current.get(attemptID)
-        if (!match || match.status !== "pending" || match.persisting) return [undefined, current]
+        if (match?.status !== "pending" || match.persisting) return [undefined, current]
         const next: Pending | TerminalAttempt = Exit.isSuccess(exit)
           ? { ...match, persisting: true }
           : {
@@ -698,7 +694,7 @@ const layer = Layer.effect(
         .get()
         .integrations.get(input.integrationID)
         ?.methods.find((method) => method.type === "command" && method.id === input.methodID)
-      if (!method || method.type !== "command" || !method.command[0]) {
+      if (method?.type !== "command" || !method.command[0]) {
         return yield* Effect.die(new Error(`Command method not found: ${input.integrationID}/${input.methodID}`))
       }
 
@@ -731,7 +727,7 @@ const layer = Layer.effect(
           Stream.tap((chunk) =>
             SynchronizedRef.update(commandAttempts, (current) => {
               const attempt = current.get(attemptID)
-              if (!attempt || attempt.status !== "pending") return current
+              if (attempt?.status !== "pending") return current
               const message = (attempt.message ?? "") + chunk
               return new Map(current).set(attemptID, { ...attempt, message })
             }),

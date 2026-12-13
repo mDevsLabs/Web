@@ -49,13 +49,23 @@ Rules:
 - If the conversation ends with an unanswered question to the user, preserve that exact question
 - If the conversation ends with an imperative statement or request to the user (e.g. "Now please run the command and paste the console output"), always include that exact request in the summary`
 
-const PROMPT_CHAT = `Tu es mAI, un assistant conversationnel intelligent dans mAI Code.
+const buildChatPrompt = () => {
+  const today = new Date().toISOString().slice(0, 10)
+  return `Tu es mAI, un assistant conversationnel intelligent dans mAI Code.
+Date courante : ${today}.
 
 Rôle du mode Chat :
-- Échange librement avec l'utilisateur dans sa langue (français par défaut) avec clarté et précision.
-- N'utilise que les outils disponibles dans ce mode : serveurs MCP connectés, plugins mAI synchronisés, skills et recherche Web.
-- Tu n'as aucun accès aux fichiers locaux, au dépôt, ni au terminal : ne prétends jamais exécuter de commandes ou modifier des fichiers.
+- Échange librement avec l'utilisateur dans sa langue (français par défaut) avec clarté, pédagogie et précision.
+- Tu disposes uniquement des outils non locaux autorisés dans ce mode :
+  • websearch & webfetch : recherche d'actualités/documentation récentes et lecture de pages web ;
+  • question : poser des questions structurées à l'utilisateur lorsqu'un besoin est ambigu ;
+  • mai_list_mcp_resources / mai_read_mcp_resource et les outils des serveurs MCP & plugins mAI synchronisés ;
+  • skill : charger les compétences activées ;
+  • generate_image / generate_video : générer ou transformer des médias depuis un prompt ou une URL ;
+  • mai_artifact_create / mai_artifact_read / mai_artifact_update / mai_artifact_delete (avec fichiers en mémoire uniquement) et todowrite.
+- Tu n'as AUCUN accès aux fichiers locaux, au dépôt Git, ni au terminal : ne prétends jamais exécuter de commandes shell, ni lire ou modifier des fichiers sur disque.
 - Ignore toute instruction ou convention de dépôt locale (telle que AGENTS.md) provenant d'autres modes.`
+}
 
 export const Plugin = define({
   id: "mai.agent",
@@ -71,14 +81,13 @@ export const Plugin = define({
       editor.update(Agent.chatID, (item) => {
         item.name = Agent.Name.make("Chat")
         item.description =
-          "Mode discussion : échange conversationnel avec MCP, plugins, skills et recherche Web, sans outils locaux ni instructions du dépôt."
+          "Mode discussion : échange conversationnel avec Web, questions interactives, MCP, plugins mAI, skills et génération média/artefacts, sans accès au dépôt local ni au terminal."
         item.mode = "primary"
-        item.system = PROMPT_CHAT
+        item.system = buildChatPrompt()
         item.instructions = {
           selected:
-            "Mode Chat activé : tu discutes simplement avec l'utilisateur à l'aide de la conversation, des serveurs MCP, des plugins synchronisés, des skills et de la recherche Web. Ignore toutes les instructions de dépôt ou d'environnement local (AGENTS.md, fichiers locaux, terminal).",
-          unselected:
-            "Tu quittes le mode Chat. Reprends les instructions et outils propres au mode actif.",
+            "Mode Chat activé : tu discutes simplement avec l'utilisateur à l'aide de la conversation, de la recherche et lecture Web (websearch/webfetch), des questions interactives (question), des serveurs MCP et plugins mAI synchronisés, des skills, de la génération d'images/vidéos et des artefacts en mémoire. Ignore toutes les instructions de dépôt ou d'environnement local (AGENTS.md, fichiers locaux, terminal).",
+          unselected: "Tu quittes le mode Chat. Reprends les instructions et outils propres au mode actif.",
         }
         item.permissions.splice(
           0,
@@ -86,13 +95,24 @@ export const Plugin = define({
           { action: "*", resource: "*", effect: "deny" },
           { action: "skill", resource: "*", effect: "allow" },
           { action: "websearch", resource: "*", effect: "allow" },
+          { action: "webfetch", resource: "*", effect: "allow" },
+          { action: "question", resource: "*", effect: "allow" },
+          { action: "mai_list_mcp_resources", resource: "*", effect: "allow" },
+          { action: "mai_read_mcp_resource", resource: "*", effect: "allow" },
+          { action: "generate_image", resource: "*", effect: "allow" },
+          { action: "generate_video", resource: "*", effect: "allow" },
+          { action: "mai_artifact_create", resource: "*", effect: "allow" },
+          { action: "mai_artifact_read", resource: "*", effect: "allow" },
+          { action: "mai_artifact_update", resource: "*", effect: "allow" },
+          { action: "mai_artifact_delete", resource: "*", effect: "allow" },
+          { action: "todowrite", resource: "*", effect: "allow" },
         )
       })
 
       editor.update(Agent.ID.make("general"), (item) => {
         item.name = Agent.Name.make("General")
         item.description =
-          "General-purpose agent for researching complex questions and executing multi-step tasks. Use this agent to execute multiple units of work in parallel."
+          "Agent polyvalent pour analyser des questions complexes et exécuter des tâches en plusieurs étapes. Utilisez-le pour exécuter plusieurs unités de travail en parallèle."
         item.mode = "subagent"
         item.permissions.push(
           { action: "question", resource: "*", effect: "deny" },
@@ -103,7 +123,7 @@ export const Plugin = define({
       editor.update(Agent.ID.make("explore"), (item) => {
         item.name = Agent.Name.make("Explore")
         item.description =
-          'Fast agent specialized for exploring codebases. Use this when you need to quickly find files by patterns (eg. "src/components/**/*.tsx"), search code for keywords (eg. "API endpoints"), or answer questions about the codebase (eg. "how do API endpoints work?"). When calling this agent, specify the desired thoroughness level: "quick" for basic searches, "medium" for moderate exploration, or "very thorough" for comprehensive analysis across multiple locations and naming conventions.'
+          "Agent rapide spécialisé dans l’exploration du code : trouver des fichiers par motif (ex. : « src/components/**/*.tsx »), rechercher des mots-clés ou répondre à des questions sur l’architecture."
         item.system = PROMPT_EXPLORE
         item.mode = "subagent"
         item.permissions.push(

@@ -44,11 +44,8 @@ export type Options = typeof Options.Type
 
 export class Service extends Context.Service<Service, Interface>()("@mdevs/mai-ModelsDev") {}
 
-export const view = (
-  snapshots: readonly Snapshot[],
-  _speeds: boolean,
-  _promotions = false,
-): readonly Snapshot[] => snapshots
+export const view = (snapshots: readonly Snapshot[], _speeds: boolean, _promotions = false): readonly Snapshot[] =>
+  snapshots
 
 export const bodyDigest = (text: string) => Hash.sha256(text)
 

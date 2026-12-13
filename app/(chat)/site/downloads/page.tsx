@@ -118,6 +118,7 @@ export default function DownloadPage() {
                 <motion.section
                   animate={{ opacity: 1, y: 0 }}
                   className={`group bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-8 ${appearance.borderHover} transition-all duration-300 relative overflow-hidden`}
+                  id={app.id}
                   initial={{ opacity: 0, y: 20 }}
                   key={app.id}
                   transition={{ delay: 0.1 * idx }}
@@ -137,41 +138,49 @@ export default function DownloadPage() {
                           {app.description}
                         </p>
 
-                        {/* Commande de terminal si applicable */}
-                        {app.terminalCommand && (
-                          <div className="mt-3 flex flex-col sm:flex-row items-start sm:items-center gap-2 max-w-lg">
-                            <div className="p-2.5 px-3 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs border border-slate-800 shadow-inner flex items-center gap-2 flex-1">
-                              <span className="text-slate-500 text-[10px] uppercase font-bold tracking-wider">
-                                {app.terminalCommand.label}
-                              </span>
-                              <code className="text-slate-100 font-semibold select-all">
-                                {app.terminalCommand.command}
-                              </code>
-                            </div>
-                            <button
-                              className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all shadow-xs flex items-center gap-1.5 cursor-pointer shrink-0"
-                              onClick={() =>
-                                handleCopy(
-                                  app.terminalCommand!.command,
-                                  app.terminalCommand!.key,
-                                  app.name
-                                )
-                              }
+                        {/* Commandes de terminal si applicable */}
+                        {[app.terminalCommand, app.secondaryTerminalCommand]
+                          .filter((cmd): cmd is NonNullable<typeof cmd> =>
+                            Boolean(cmd)
+                          )
+                          .map((cmd) => (
+                            <div
+                              className="mt-2.5 flex flex-col sm:flex-row items-start sm:items-center gap-2 max-w-2xl"
+                              key={cmd.key}
                             >
-                              {copiedKey === app.terminalCommand.key ? (
-                                <>
-                                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                                  <span>Copié !</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Copy className="w-3.5 h-3.5" />
-                                  <span>Copier</span>
-                                </>
-                              )}
-                            </button>
-                          </div>
-                        )}
+                              <div className="p-2.5 px-3 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs border border-slate-800 shadow-inner flex items-center gap-2 flex-1 w-full overflow-x-auto">
+                                <span className="text-slate-400 text-[10px] uppercase font-bold tracking-wider shrink-0">
+                                  {cmd.label}
+                                </span>
+                                <code className="text-slate-100 font-semibold select-all whitespace-nowrap">
+                                  {cmd.command}
+                                </code>
+                              </div>
+                              <button
+                                className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all shadow-xs flex items-center gap-1.5 cursor-pointer shrink-0"
+                                onClick={() =>
+                                  handleCopy(
+                                    cmd.command,
+                                    cmd.key,
+                                    `${app.name} (${cmd.label})`
+                                  )
+                                }
+                                type="button"
+                              >
+                                {copiedKey === cmd.key ? (
+                                  <>
+                                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                    <span>Copié !</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="w-3.5 h-3.5" />
+                                    <span>Copier</span>
+                                  </>
+                                )}
+                              </button>
+                            </div>
+                          ))}
                       </div>
                     </div>
 
@@ -202,6 +211,11 @@ export default function DownloadPage() {
                                 <Download className="w-3.5 h-3.5 opacity-70" />
                               )}
                               <span>{plat.label}</span>
+                              {plat.subtitle && (
+                                <span className="text-[10px] font-medium opacity-70">
+                                  {plat.subtitle}
+                                </span>
+                              )}
                               <ExternalLink className="w-3 h-3 opacity-50" />
                             </a>
                           );

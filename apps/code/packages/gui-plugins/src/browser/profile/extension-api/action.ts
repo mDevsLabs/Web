@@ -126,11 +126,7 @@ export function createActions(input: {
       // Chromium's bitmaps are BGRA; ImageData is RGBA.
       const source = pixels.data
 
-      const data = Buffer.from(
-        source.map((byte, index) =>
-          source[index + (SWAP[index % 4] ?? 0)] ?? byte,
-        ),
-      )
+      const data = Buffer.from(source.map((byte, index) => source[index + (SWAP[index % 4] ?? 0)] ?? byte))
 
       return electron.nativeImage.createFromBitmap(data, { width: pixels.width, height: pixels.height }).toDataURL()
     }
@@ -146,8 +142,9 @@ export function createActions(input: {
       Schema.Tuple([Schema.Struct({ title: Schema.String, tabId: optional(Schema.Number) })]),
       (context, [details]) => update(context, { title: details.title }, details.tabId),
     ),
-    [`${namespace}.getTitle`]: method(Schema.Tuple([optional(Tab)]), (context, [details]) =>
-      read(context, details?.tabId).title ?? context.extension.name,
+    [`${namespace}.getTitle`]: method(
+      Schema.Tuple([optional(Tab)]),
+      (context, [details]) => read(context, details?.tabId).title ?? context.extension.name,
     ),
     [`${namespace}.setIcon`]: method(Schema.Tuple([Icon]), async (context, [details]) => {
       const value = await icon(context, details)
@@ -162,29 +159,33 @@ export function createActions(input: {
         update(context, { popup: details.popup }, details.tabId)
       },
     ),
-    [`${namespace}.getPopup`]: method(Schema.Tuple([optional(Tab)]), (context, [details]) =>
-      extensionPage(context.extension.id, read(context, details?.tabId).popup) ?? "",
+    [`${namespace}.getPopup`]: method(
+      Schema.Tuple([optional(Tab)]),
+      (context, [details]) => extensionPage(context.extension.id, read(context, details?.tabId).popup) ?? "",
     ),
     [`${namespace}.setBadgeText`]: method(
       Schema.Tuple([Schema.Struct({ text: optional(Schema.String), tabId: optional(Schema.Number) })]),
       (context, [details]) => update(context, { badgeText: details.text ?? "" }, details.tabId),
     ),
-    [`${namespace}.getBadgeText`]: method(Schema.Tuple([optional(Tab)]), (context, [details]) =>
-      read(context, details?.tabId).badgeText ?? "",
+    [`${namespace}.getBadgeText`]: method(
+      Schema.Tuple([optional(Tab)]),
+      (context, [details]) => read(context, details?.tabId).badgeText ?? "",
     ),
     [`${namespace}.setBadgeBackgroundColor`]: method(
       Schema.Tuple([Schema.Struct({ color: Color, tabId: optional(Schema.Number) })]),
       (context, [details]) => update(context, { badgeColor: badgeColor(details.color) }, details.tabId),
     ),
-    [`${namespace}.getBadgeBackgroundColor`]: method(Schema.Tuple([optional(Tab)]), (context, [details]) =>
-      read(context, details?.tabId).badgeColor ?? "rgba(0, 0, 0, 0)",
+    [`${namespace}.getBadgeBackgroundColor`]: method(
+      Schema.Tuple([optional(Tab)]),
+      (context, [details]) => read(context, details?.tabId).badgeColor ?? "rgba(0, 0, 0, 0)",
     ),
     [`${namespace}.setBadgeTextColor`]: method(
       Schema.Tuple([Schema.Struct({ color: Color, tabId: optional(Schema.Number) })]),
       (context, [details]) => update(context, { badgeTextColor: badgeColor(details.color) }, details.tabId),
     ),
-    [`${namespace}.getBadgeTextColor`]: method(Schema.Tuple([optional(Tab)]), (context, [details]) =>
-      read(context, details?.tabId).badgeTextColor ?? "#ffffff",
+    [`${namespace}.getBadgeTextColor`]: method(
+      Schema.Tuple([optional(Tab)]),
+      (context, [details]) => read(context, details?.tabId).badgeTextColor ?? "#ffffff",
     ),
     [`${namespace}.enable`]: method(Schema.Tuple([optional(Schema.Number)]), (context, [tab]) =>
       update(context, { enabled: true }, tab),
@@ -198,8 +199,9 @@ export function createActions(input: {
     [`${namespace}.hide`]: method(Schema.Tuple([optional(Schema.Number)]), (context, [tab]) =>
       update(context, { enabled: false }, tab),
     ),
-    [`${namespace}.isEnabled`]: method(Schema.Tuple([optional(Schema.Number)]), (context, [tab]) =>
-      read(context, tab).enabled !== false,
+    [`${namespace}.isEnabled`]: method(
+      Schema.Tuple([optional(Schema.Number)]),
+      (context, [tab]) => read(context, tab).enabled !== false,
     ),
     [`${namespace}.getUserSettings`]: method(none, () => ({ isOnToolbar: true })),
     // A popup opens only from the user's click, so an extension cannot put a page over the app on its own.

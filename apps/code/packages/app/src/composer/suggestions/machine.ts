@@ -3,6 +3,10 @@ import { isAttachment } from "../prompt-parts"
 
 export type ComposerMode = "normal" | "shell"
 
+export type ComposerTransitionOptions = {
+  readonly allowShell?: boolean
+}
+
 /** The draft history replaced, put back when the user browses past the newest entry or cancels a preview. */
 export type ComposerSavedDraft = {
   readonly entry: ComposerHistoryEntry
@@ -134,8 +138,10 @@ export function transitionComposer(
   state: ComposerInteractionState,
   event: ComposerInteractionEvent,
   persisted: ComposerPersistedState,
+  options?: ComposerTransitionOptions,
 ): ComposerEditorTransition {
-  if (event.type === "input.changed") return inputChanged(state, event.value, event.persist !== false, persisted)
+  if (event.type === "input.changed")
+    return inputChanged(state, event.value, event.persist !== false, persisted, options)
 
   if (event.type === "draft.edited")
     return state.popover.type === "browsing" ? changed({ ...state, popover: CLOSED }) : unchanged(state)
@@ -172,7 +178,10 @@ export function transitionComposer(
 
   if (event.type === "key.down") return keyDown(state, event, selectComposerMode(persisted))
 
-  if (event.type === "mode.shell") return enterShell(state, selectComposerMode(persisted))
+  if (event.type === "mode.shell") {
+    if (options?.allowShell === false) return unchanged(state)
+    return enterShell(state, selectComposerMode(persisted))
+  }
 
   if (event.type === "mode.normal") return leaveShell(state, selectComposerMode(persisted))
 
@@ -206,8 +215,9 @@ function inputChanged(
   value: string,
   persist: boolean,
   persisted: ComposerPersistedState,
+  options?: ComposerTransitionOptions,
 ): ComposerEditorTransition {
-  if (selectComposerMode(persisted) === "normal" && value === "!") {
+  if (options?.allowShell !== false && selectComposerMode(persisted) === "normal" && value === "!") {
     return changed({ ...state, popover: CLOSED, focus: "editor" }, [SHELL, { type: "draft.setText", value: "" }])
   }
 

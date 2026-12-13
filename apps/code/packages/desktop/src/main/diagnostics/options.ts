@@ -1,6 +1,11 @@
 import { debugBuild } from "@mdevs/mai-gui-plugins/debug/options"
 
-export function debuggingSwitches(build: { packaged: boolean; channel: string }, env: string | undefined, port: string | undefined, pipe: boolean) {
+export function debuggingSwitches(
+  build: { packaged: boolean; channel: string },
+  env: string | undefined,
+  port: string | undefined,
+  pipe: boolean,
+) {
   if (!debugBuild(build)) return { port: undefined, pipe: false }
 
   return { port: remoteDebuggingPort(build, env) ?? port, pipe }

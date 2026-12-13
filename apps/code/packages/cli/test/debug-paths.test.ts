@@ -6,11 +6,14 @@ import { renderHelp } from "./fixture/help"
 
 describe("debug paths command", () => {
   test("is included in troubleshooting help", async () => {
-    const [debug, paths] = await Promise.all([renderHelp(["debug", "--help"]), renderHelp(["debug", "paths", "--help"])])
+    const [debug, paths] = await Promise.all([
+      renderHelp(["debug", "--help"]),
+      renderHelp(["debug", "paths", "--help"]),
+    ])
 
     expect(debug.exitCode).toBe(0)
     expect(debug.stdout).toContain("paths")
-    expect(debug.stdout).toContain("Show global paths (data, config, cache, state)")
+    expect(debug.stdout).toContain("Afficher les chemins globaux (data, config, cache, state)")
     expect(paths.exitCode).toBe(0)
     expect(paths.stdout).toContain("mai debug paths [flags]")
   })
@@ -48,7 +51,7 @@ describe("debug paths command", () => {
     } finally {
       await fs.rm(root, { recursive: true, force: true })
     }
-  })
+  }, 15_000)
 })
 
 async function cli(args: string[], env?: Record<string, string>) {

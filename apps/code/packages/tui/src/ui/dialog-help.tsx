@@ -10,14 +10,14 @@ export function DialogHelp() {
   Keymap.createLayer(() => ({
     mode: "modal",
     commands: [
-      { bind: "return", title: "Close help", group: "Dialog", run: () => dialog.clear() },
-      { bind: "escape", title: "Close help", group: "Dialog", run: () => dialog.clear() },
+      { bind: "return", title: "Fermer l’aide", group: "Dialogue", run: () => dialog.clear() },
+      { bind: "escape", title: "Fermer l’aide", group: "Dialogue", run: () => dialog.clear() },
     ],
   }))
 
   return (
     <DialogLayout
-      header={<DialogHeader title="Help" closeLabel="esc/enter" />}
+      header={<DialogHeader title="Aide" closeLabel="esc/entrée" />}
       footer={{ actions: { primary: [{ title: "ok", key: "enter", onTrigger: () => dialog.clear() }] } }}
       legacyFooter={
         <box flexDirection="row" justifyContent="flex-end">
@@ -33,7 +33,7 @@ export function DialogHelp() {
       }
     >
       <text fg={theme.text.muted}>
-        Press {shortcuts.get("command.palette.show")} to see all available actions and commands in any context.
+        Appuyez sur {shortcuts.get("command.palette.show")} pour afficher toutes les actions et commandes disponibles.
       </text>
     </DialogLayout>
   )

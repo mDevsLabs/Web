@@ -91,7 +91,11 @@ test("matches, applies and resets a feature's presets", () => {
   }
 
   expect(featurePresets(panel)).toEqual(["shipped", "snappy", "smooth", "calm", "presets.panel.james"])
-  expect(featureControls(panel).map((item) => item.id)).toEqual(["presets.panel", "presets.panel.fade", "presets.panel.style"])
+  expect(featureControls(panel).map((item) => item.id)).toEqual([
+    "presets.panel",
+    "presets.panel.fade",
+    "presets.panel.style",
+  ])
   expect(activeFeaturePreset(panel)).toBe("shipped")
 
   // Trying an experiment's design isn't tuning.

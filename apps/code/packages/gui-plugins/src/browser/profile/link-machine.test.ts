@@ -28,8 +28,22 @@ const sid = (value: string, extra: Partial<ImportedCookie> = {}): ImportedCookie
 })
 
 test.each([
-  { name: "both hold the same", base: undefined, profile: sid("a"), other: sid("a"), changed: "profile", write: undefined },
-  { name: "neither holds it", base: sid("a"), profile: undefined, other: undefined, changed: "other", write: undefined },
+  {
+    name: "both hold the same",
+    base: undefined,
+    profile: sid("a"),
+    other: sid("a"),
+    changed: "profile",
+    write: undefined,
+  },
+  {
+    name: "neither holds it",
+    base: sid("a"),
+    profile: undefined,
+    other: undefined,
+    changed: "other",
+    write: undefined,
+  },
   {
     name: "the profile changed",
     base: sid("a"),
@@ -198,10 +212,17 @@ test("the first copy plans, from each store's list, what reconciling every key b
   const steps = [...new Set([...profile, ...other].map(cookieKey))].map((key) => {
     const mine = profile.find((item) => cookieKey(item) === key)
 
-    return reconcileCookie({ base: undefined, profile: mine, other: other.find((item) => cookieKey(item) === key), changed: mine ? "profile" : "other" })
+    return reconcileCookie({
+      base: undefined,
+      profile: mine,
+      other: other.find((item) => cookieKey(item) === key),
+      changed: mine ? "profile" : "other",
+    })
   })
 
-  expect(plan.writes).toEqual(steps.flatMap((step) => (step.write?.cookie ? [{ to: step.write.to, cookie: step.write.cookie }] : [])))
+  expect(plan.writes).toEqual(
+    steps.flatMap((step) => (step.write?.cookie ? [{ to: step.write.to, cookie: step.write.cookie }] : [])),
+  )
   expect(plan.writes).toEqual([
     { to: "other", cookie: at("profile.example", "p") },
     // Both hold a different one: the profile's wins.
@@ -230,7 +251,13 @@ test.each([
   { name: "a cookie neither store shared yet", base: undefined, cookie: sid("a"), removed: false, settled: false },
   { name: "a removal's echo: nothing was agreed", base: undefined, cookie: sid("a"), removed: true, settled: true },
   { name: "a sign-out", base: sid("a"), cookie: sid("a"), removed: true, settled: false },
-  { name: "the same value that now ends with the session", base: sid("a"), cookie: sid("a", { expires: undefined }), removed: false, settled: false },
+  {
+    name: "the same value that now ends with the session",
+    base: sid("a"),
+    cookie: sid("a", { expires: undefined }),
+    removed: false,
+    settled: false,
+  },
 ])("whether a change needs no read: $name", (row) => {
   expect(settledChange(row.base, { side: "other", cookie: row.cookie, removed: row.removed })).toBe(row.settled)
 })
@@ -258,11 +285,15 @@ const played = (...events: MirrorEvent[]) =>
 
       return { state: next.state, effects: [...run.effects, ...next.effects] }
     },
-    { state: initialMirrorState, effects: new Array<ReturnType<typeof transitionMirror>["effects"][number]>() },
+    { state: initialMirrorState, effects: [] as ReturnType<typeof transitionMirror>["effects"][number][] },
   )
 
 test("changes wait for the first copy, and are reconciled in order once it ends", () => {
-  const waiting = played({ type: "changed", change: changeOf("a") }, { type: "copy.planned" }, { type: "changed", change: changeOf("b") })
+  const waiting = played(
+    { type: "changed", change: changeOf("a") },
+    { type: "copy.planned" },
+    { type: "changed", change: changeOf("b") },
+  )
 
   expect(waiting.effects).toEqual([])
   expect(copyingStores(waiting.state)).toBe(true)
@@ -293,7 +324,14 @@ test("a stopped mirror stays stopped, and the changes that waited are dropped", 
 
   expect(stopped.state).toEqual({ status: "stopped" })
   expect(copyingStores(stopped.state)).toBe(false)
-  expect(played({ type: "changed", change: changeOf("a") }, { type: "stopped" }, { type: "copy.ended" }, { type: "changed", change: changeOf("b") })).toEqual({
+  expect(
+    played(
+      { type: "changed", change: changeOf("a") },
+      { type: "stopped" },
+      { type: "copy.ended" },
+      { type: "changed", change: changeOf("b") },
+    ),
+  ).toEqual({
     state: { status: "stopped" },
     effects: [],
   })

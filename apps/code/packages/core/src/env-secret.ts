@@ -91,9 +91,13 @@ const toSummary = (row: typeof EnvSecretTable.$inferSelect): Summary => ({
 
 const validateScope = (scope: Scope, projectID: ProjectSchema.ID | undefined) => {
   if (scope === "project" && !projectID)
-    return Effect.fail(new InvalidError({ field: "projectID", message: "projectID is required for project-scoped secrets" }))
+    return Effect.fail(
+      new InvalidError({ field: "projectID", message: "projectID is required for project-scoped secrets" }),
+    )
   if (scope === "global" && projectID !== undefined)
-    return Effect.fail(new InvalidError({ field: "projectID", message: "projectID must be omitted for global secrets" }))
+    return Effect.fail(
+      new InvalidError({ field: "projectID", message: "projectID must be omitted for global secrets" }),
+    )
   return Effect.void
 }
 

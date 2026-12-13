@@ -21,20 +21,20 @@ export function DialogMessage(props: { messageID: string; sessionID: string }) {
 
   return (
     <DialogSelect
-      title="Message Actions"
+      title="Actions sur le message"
       searchInTitle
-      titlePlaceholder="Search actions"
+      titlePlaceholder="Rechercher une action"
       options={[
         {
-          title: "Jump to",
+          title: "Aller à",
           value: "message.jump",
-          description: "view message in session",
+          description: "afficher le message dans la session",
           onSelect: (dialog) => dialog.clear(),
         },
         {
-          title: "Revert",
+          title: "Rétablir",
           value: "session.revert",
-          description: "undo messages and file changes",
+          description: "annuler les messages et modifications de fichiers",
           onSelect: (dialog) => {
             const value = message()
             const { sessionID, messageID } = props
@@ -48,9 +48,9 @@ export function DialogMessage(props: { messageID: string; sessionID: string }) {
           },
         },
         {
-          title: "Copy",
+          title: "Copier",
           value: "message.copy",
-          description: "message text to clipboard",
+          description: "texte du message dans le presse-papiers",
           onSelect: async (dialog) => {
             const value = message()
             if (!value) return
@@ -74,12 +74,12 @@ export function DialogMessage(props: { messageID: string; sessionID: string }) {
           },
         },
         {
-          title: "Fork",
+          title: "Dupliquer",
           value: "session.fork",
-          description: "create a new session",
+          description: "créer une nouvelle session",
           onSelect: (dialog) => {
             const value = message()
-            if (!value || value.type !== "user") return
+            if (value?.type !== "user") return
             dialog.replace(() => <DialogFork sessionID={props.sessionID} messageID={props.messageID} />)
           },
         },

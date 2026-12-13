@@ -83,7 +83,7 @@ test("searches settings globally and opens the matching setting", async () => {
     app.mockInput.pressArrow("down")
     for (const key of "image preview") app.mockInput.pressKey(key)
     app.mockInput.pressEnter()
-    await app.waitForFrame((frame) => frame.includes("Settings") && frame.includes("Image previews"))
+    await app.waitForFrame((frame) => frame.includes("Paramètres") && frame.includes("Aperçu des images"))
     app.mockInput.pressEnter()
     await app.waitFor(() => current.prompt?.image_preview === true)
   } finally {

@@ -145,7 +145,7 @@ const globalFormNotification: AttentionNotifyOptions = {
 
 const permissionNotification: AttentionNotifyOptions = {
   title: "Demo session",
-  message: "Permission needs input",
+  message: "Permission requise",
   notification: { when: "blurred" },
   sound: { name: "permission", when: "always" },
 }
@@ -157,7 +157,7 @@ describe("internal notifications TUI plugin", () => {
     harness.emit(executionFailed("failed"))
     harness.emit(executionFailed("duplicate"))
     expect(harness.toasts).toEqual([
-      { sessionID: "session", title: "Session failed", message: "boom", variant: "error" },
+      { sessionID: "session", title: "Échec de la session", message: "boom", variant: "error" },
     ])
     harness.emit(executionStarted("retry"))
     harness.emit(executionFailed("failed-again"))
@@ -209,7 +209,7 @@ describe("internal notifications TUI plugin", () => {
       const harness = await setup(route)
       harness.emit(executionFailed("failed"))
       expect(harness.toasts).toEqual([
-        { sessionID: "session", title: "Session failed", message: "boom", variant: "error" },
+        { sessionID: "session", title: "Échec de la session", message: "boom", variant: "error" },
       ])
       expect(harness.notifications).toHaveLength(1)
     },

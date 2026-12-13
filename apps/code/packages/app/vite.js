@@ -64,7 +64,7 @@ const dropUnloadedOfficeFiles = {
 const bundleNestedWorkerDeps = {
   name: "mai-code-desktop:bundle-nested-worker-deps",
   resolveId(id, importer) {
-    if (!importer || !importer.includes("node_modules")) return
+    if (!importer?.includes("node_modules")) return
     if (!workerDeps.some((dep) => id === dep || id.startsWith(`${dep}/`))) return
 
     try {

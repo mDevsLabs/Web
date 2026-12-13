@@ -7,9 +7,7 @@ const TIMEOUT = 5_000
 type Probe = { type: "Loaded"; value: Record<string, string> } | { type: "Timeout" } | { type: "Unavailable" }
 
 type Run =
-  | { type: "Exited"; status: number | null; stdout: Buffer }
-  | { type: "Error"; error: Error }
-  | { type: "Timeout" }
+  { type: "Exited"; status: number | null; stdout: Buffer } | { type: "Error"; error: Error } | { type: "Timeout" }
 
 export function resolveUserShell(envShell: string | undefined, loginShell: string | null | undefined) {
   const resolvedLoginShell = loginShell && loginShell !== "unknown" ? loginShell : undefined

@@ -29,7 +29,16 @@ export type PromptKeyOwner =
 
 const modifiers: readonly string[] = ["Alt", "AltGraph", "CapsLock", "Control", "Fn", "Meta", "NumLock", "Shift"]
 
-const caret: readonly string[] = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "Backspace", "Delete"]
+const caret: readonly string[] = [
+  "ArrowLeft",
+  "ArrowRight",
+  "ArrowUp",
+  "ArrowDown",
+  "Home",
+  "End",
+  "Backspace",
+  "Delete",
+]
 
 // Text editing on the command key (Ctrl on Windows and Linux): select all, copy, cut, paste, undo; with Shift only redo
 // and paste as plain text.

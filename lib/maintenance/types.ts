@@ -11,10 +11,7 @@ export interface MaintenanceRecord {
 }
 
 export type MaintenancePhase =
-  | "in_progress"
-  | "scheduled"
-  | "completed"
-  | "cancelled";
+  "in_progress" | "scheduled" | "completed" | "cancelled";
 
 export interface MaintenanceStatusResponse {
   currentMaintenance: {

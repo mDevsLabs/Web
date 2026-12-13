@@ -122,9 +122,9 @@ describe("optimistic setting machine", () => {
     const stale = transitionOptimisticSetting(switched.state, { type: "write.failed", attempt: 2, message: "" })
     expect(stale.state).toBe(switched.state)
     expect(stale.effects).toEqual([])
-    expect(transitionOptimisticSetting(switched.state, { type: "load.succeeded", attempt: 1, value: "x", meta: [] }).state).toBe(
-      switched.state,
-    )
+    expect(
+      transitionOptimisticSetting(switched.state, { type: "load.succeeded", attempt: 1, value: "x", meta: [] }).state,
+    ).toBe(switched.state)
 
     const read = replay([{ type: "load.succeeded", attempt: 3, value: "fish", meta: [] }], switched.state)
     expect(selectSettingValue(read.state)).toBe("fish")

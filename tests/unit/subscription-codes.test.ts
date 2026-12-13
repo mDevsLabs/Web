@@ -85,7 +85,7 @@ describe("Backend Deno — /verify-code", () => {
 });
 
 describe("Next — redeemUpgradeCodeForUser", () => {
-  const source = read("lib/auth/server-auth.ts");
+  const source = read("lib/auth/server/plans.ts");
   const fn = source.slice(
     source.indexOf("export async function redeemUpgradeCodeForUser"),
     source.indexOf("export async function downgradeUserToFree")

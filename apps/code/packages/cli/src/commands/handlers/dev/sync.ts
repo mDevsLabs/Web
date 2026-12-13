@@ -37,7 +37,9 @@ export default Runtime.handler(
         lines.push(`  - ${file.path} (${file.hunks.length} bloc(s))`)
       }
       if (!input.prompt) {
-        lines.push("Astuce : exécutez `mai dev status --prompt` ou ouvrez `/dev` dans mAI Code pour le diff interactif.")
+        lines.push(
+          "Astuce : exécutez `mai dev status --prompt` ou ouvrez `/dev` dans mAI Code pour le diff interactif.",
+        )
       }
       process.exitCode = 2
     }

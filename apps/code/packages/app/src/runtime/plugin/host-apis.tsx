@@ -35,7 +35,13 @@ import {
   type StorageScope,
   type Tabs,
 } from "@mdevs/mai-plugin/gui"
-import { BuiltinPanel, BuiltinPromptGate, type BuiltinOpenOptions, type BuiltinStoreFrom, type BuiltinStoreOptions } from "@mdevs/mai-plugin/gui/builtin"
+import {
+  BuiltinPanel,
+  BuiltinPromptGate,
+  type BuiltinOpenOptions,
+  type BuiltinStoreFrom,
+  type BuiltinStoreOptions,
+} from "@mdevs/mai-plugin/gui/builtin"
 import { usePlatform } from "@/runtime/platform/platform"
 import { startDragOut } from "@/runtime/platform/drag-out"
 import { same } from "@/runtime/persistence/equality"
@@ -1105,7 +1111,8 @@ export function createPluginAttachment(apis: HostApis) {
     if (session) {
       await global.sessionPreferences.ready.promise
 
-      const root = global.serverCtx(ServerConnection.Key.make(session.server))?.data.session.root(session.id) ?? session.id
+      const root =
+        global.serverCtx(ServerConnection.Key.make(session.server))?.data.session.root(session.id) ?? session.id
 
       if (
         global.sessionPreferences.muted(session.server, session.id) ||
@@ -1217,7 +1224,11 @@ export function createPluginAttachment(apis: HostApis) {
 
       if (!session) return Promise.resolve()
 
-      return settlePromptGates(untrack(() => host.items(BuiltinPromptGate)), host.builtin, session)
+      return settlePromptGates(
+        untrack(() => host.items(BuiltinPromptGate)),
+        host.builtin,
+        session,
+      )
     },
     closed,
     /** Opens and selects a side tab by key, as a reopened closed tab comes back. */

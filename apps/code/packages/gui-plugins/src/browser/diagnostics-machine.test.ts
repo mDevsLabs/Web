@@ -89,13 +89,23 @@ test("a redirect keeps extension provenance even when the next URL is an ordinar
 
   const next = sent("two", "https://site.test/end", 2, { response: response(302), hasExtraInfo: false })
   expect(replay([first, next])?.hops.map((hop) => hop.extension)).toEqual([false, false])
-  const extension = { ...first, event: { ...first.event, initiator: { type: "script" as const, url: "chrome-extension://example/index.js" } } }
+  const extension = {
+    ...first,
+    event: { ...first.event, initiator: { type: "script" as const, url: "chrome-extension://example/index.js" } },
+  }
   expect(replay([extension, next])?.hops.map((hop) => hop.extension)).toEqual([true, true])
 })
 
 test("a failed request with no HTTP response is valid tool-result JSON", () => {
-  const requests = hops(replay([sent("h1", "workspace://session/file.html", 1), {type:"failed", timestamp:2, errorText:"net::ERR_FAILED"}]))
-  expect(Schema.decodeUnknownSync(Schema.Json)(requests)).toMatchObject([{state:"failed",failure:"net::ERR_FAILED"}])
+  const requests = hops(
+    replay([
+      sent("h1", "workspace://session/file.html", 1),
+      { type: "failed", timestamp: 2, errorText: "net::ERR_FAILED" },
+    ]),
+  )
+  expect(Schema.decodeUnknownSync(Schema.Json)(requests)).toMatchObject([
+    { state: "failed", failure: "net::ERR_FAILED" },
+  ])
   expect(requests[0]).not.toHaveProperty("statusCode")
 })
 
@@ -219,7 +229,9 @@ describe("settling", () => {
   })
 
   test("ExtraInfo for a request that ends unreported is dropped", () => {
-    expect(replay([responseExtra(200), { type: "failed", timestamp: 1, errorText: "net::ERR_ABORTED" }])).toBeUndefined()
+    expect(
+      replay([responseExtra(200), { type: "failed", timestamp: 1, errorText: "net::ERR_ABORTED" }]),
+    ).toBeUndefined()
     expect(replay([requestExtra({}), { type: "finished", timestamp: 1 }])).toBeUndefined()
   })
 })

@@ -53,7 +53,14 @@ test("no foreign origin, path or method can choose where the grant sends credent
   ])
 
   const request = (path: string, method = "GET", origin: string | undefined = "oc-preview://first") =>
-    resolvePreviewRequest(`oc-preview://first/${path}`, method, origin, grants, AbortSignal.timeout(1000), createHandlePath())
+    resolvePreviewRequest(
+      `oc-preview://first/${path}`,
+      method,
+      origin,
+      grants,
+      AbortSignal.timeout(1000),
+      createHandlePath(),
+    )
 
   expect(await request("")).toMatchObject({ route: `${view}/` })
   expect(await request("assets/app.js?location[directory]=other", "HEAD")).toMatchObject({

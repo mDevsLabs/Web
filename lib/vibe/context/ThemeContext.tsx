@@ -18,12 +18,7 @@ import { ApiService } from "@/lib/vibe/services/api";
 export type ThemeMode = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
 export type AccentColor =
-  | "white"
-  | "blue"
-  | "violet"
-  | "emerald"
-  | "rose"
-  | "amber";
+  "white" | "blue" | "violet" | "emerald" | "rose" | "amber";
 export type FontSize = "small" | "medium" | "large";
 
 export type MessageBubbleTheme =

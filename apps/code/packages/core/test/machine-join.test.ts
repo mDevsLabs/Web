@@ -92,7 +92,10 @@ describe("Join", () => {
     expect(Option.getOrThrow(Join.decode(encoded)).reach).toEqual(custom)
 
     const plain = [url("https://home.example"), { type: "iroh" as const }]
-    const plainJson = Buffer.from(Join.encode({ ...value, reach: plain }).slice("ocjoin_".length), "base64url").toString()
+    const plainJson = Buffer.from(
+      Join.encode({ ...value, reach: plain }).slice("ocjoin_".length),
+      "base64url",
+    ).toString()
     expect(plainJson).not.toContain("relays")
 
     // Invalid relay URLs inside an iroh reach entry cause that reach entry to be dropped.

@@ -141,7 +141,9 @@ describe("a close without an id from inside a dialog", () => {
   test("from a dialog a show replaced, closes the replacement, along a chain of replacements", () => {
     const replaced = run(stacked.state, show("c"))
 
-    expect(transitionDialogStack(replaced.state, { type: "close", layer: 1 }).effects).toEqual(closed(3, 100, "before a"))
+    expect(transitionDialogStack(replaced.state, { type: "close", layer: 1 }).effects).toEqual(
+      closed(3, 100, "before a"),
+    )
 
     const again = run(replaced.state, show("d"))
 

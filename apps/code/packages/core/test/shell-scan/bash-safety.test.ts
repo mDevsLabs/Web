@@ -108,15 +108,18 @@ describe("Bash execution safety", () => {
     ["{ printf ok; } &> output", "&> output", "&>"],
     ["(printf ok) > output", "> output", ">"],
     ["{ printf ok; }; X=x > output", "X=x > output", "X=x >"],
-  ] as const)("retains file redirects on compound groups and trailing assignments: %s", (source, redirectResource, head) => {
-    expect(ShellScan.scan(source)).toMatchObject({
-      kind: "scanned",
-      commands: [
-        { resource: "printf ok", words: ["printf", "ok"], rawWords: ["printf", "ok"] },
-        { resource: redirectResource, words: [head], rawWords: [head] },
-      ],
-    })
-  })
+  ] as const)(
+    "retains file redirects on compound groups and trailing assignments: %s",
+    (source, redirectResource, head) => {
+      expect(ShellScan.scan(source)).toMatchObject({
+        kind: "scanned",
+        commands: [
+          { resource: "printf ok", words: ["printf", "ok"], rawWords: ["printf", "ok"] },
+          { resource: redirectResource, words: [head], rawWords: [head] },
+        ],
+      })
+    },
+  )
 
   test.each(["{ printf ok; } 2>&1", "(printf ok) 2>&1", "(printf ok) 2>&-"])(
     "does not invent redirect commands for pure group descriptor duplications: %s",
@@ -283,7 +286,10 @@ describe("Bash real-shell redirect-only statements", () => {
       expect(result.kind).toBe("scanned")
       if (result.kind === "opaque") return
       expect(
-        result.commands.filter((command) => command.redirectPrefixEnd === undefined).map((command) => command.words[0]).sort(),
+        result.commands
+          .filter((command) => command.redirectPrefixEnd === undefined)
+          .map((command) => command.words[0])
+          .sort(),
       ).toEqual(observed)
       expect(result.commands.some((command) => command.redirectPrefixEnd !== undefined)).toBe(true)
     })

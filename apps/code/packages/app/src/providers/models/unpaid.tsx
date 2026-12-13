@@ -45,7 +45,8 @@ export const DialogSelectModelUnpaid: Component<{ model?: ModelState }> = (props
       if (!listEl) return
       const buttons = Array.from(listEl.querySelectorAll<HTMLButtonElement>("button"))
       if (buttons.length === 0) return
-      const index = buttons.findIndex((button) => button === document.activeElement)
+      const active = document.activeElement
+      const index = active instanceof HTMLButtonElement ? buttons.indexOf(active) : -1
       const next =
         index < 0 ? (e.key === "ArrowDown" ? 0 : buttons.length - 1) : index + (e.key === "ArrowDown" ? 1 : -1)
       buttons[(next + buttons.length) % buttons.length]?.focus()
@@ -71,7 +72,8 @@ export const DialogSelectModelUnpaid: Component<{ model?: ModelState }> = (props
               when={maiModels().length > 0}
               fallback={
                 <div class="px-2 py-2 text-xs text-v2-text-text-muted">
-                  Aucun modèle disponible hors connexion. Connectez votre compte mAI pour accéder aux modèles et envoyer des messages.
+                  Aucun modèle disponible hors connexion. Connectez votre compte mAI pour accéder aux modèles et envoyer
+                  des messages.
                 </div>
               }
             >

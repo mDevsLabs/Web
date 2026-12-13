@@ -205,7 +205,11 @@ describe("model dialog flyout", () => {
   })
 
   test("an item the pointer highlights leaves the keys with the rows", () => {
-    const hovered = transitionDialogFlyout(keyboardOpened("a"), { type: "menu.highlighted", index: 1, input: "pointer" })
+    const hovered = transitionDialogFlyout(keyboardOpened("a"), {
+      type: "menu.highlighted",
+      index: 1,
+      input: "pointer",
+    })
     expect(selectFlyoutMenu(hovered.state)).toBe(1)
     expect(selectFlyoutMenuKeys(hovered.state)).toBeUndefined()
 

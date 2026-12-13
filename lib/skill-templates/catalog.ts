@@ -74,6 +74,8 @@ export function filterSkillTemplates<T extends SkillTemplateManifest>(
 export type SkillInstallationLite = {
   name: string;
   id: string;
+  /** État d'activation du Skill (true par défaut). */
+  isEnabled?: boolean | null;
   /** Slug du modèle d'origine (Skill.templateId) — appariement exact. */
   templateId?: string | null;
 };
@@ -100,6 +102,7 @@ export function buildSkillTemplateEntries(
       byTemplateId.get(manifest.id) ?? byName.get(manifest.name);
     return {
       ...manifest,
+      enabled: installation ? installation.isEnabled !== false : false,
       installed: Boolean(installation),
       installedSkillId: installation?.id ?? null,
     };

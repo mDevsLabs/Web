@@ -75,7 +75,7 @@ const layer = Layer.effect(
         Effect.logWarning("Could not read the space epoch", { cause }).pipe(Effect.as(crypto.randomUUID())),
       ),
     )
-    const listeners = new Array<Listener>()
+    const listeners: Listener[] = []
     // Held per space from the commit until listeners have its changes, so they get each space in revision order.
     // Reads and other spaces never wait on it.
     const locks = KeyedMutex.makeUnsafe<Space.Name>()
@@ -212,7 +212,7 @@ const layer = Layer.effect(
         epoch = yield* SpaceRows.resetEpoch(db)
       })(),
       sync: Effect.fn("SpaceStore.sync")(function* (requests) {
-        const pages = new Array<Space.Page>()
+        const pages: Space.Page[] = []
         let budget = BatchSize
         for (const request of requests) {
           if (budget === 0) break

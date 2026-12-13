@@ -49,12 +49,12 @@ test.each([100])("Ctrl-O is immediate, dismissible, and prunes cached deletions 
   })
   try {
     await setup.ready
-    await setup.waitForFrame((frame) => frame.includes("commands"))
+    await setup.waitForFrame((frame) => frame.includes("commandes"))
     setup.mockInput.pressKey("o", { ctrl: true })
     await requested.promise
     await setup.renderOnce()
-    expect(setup.captureCharFrame()).toContain("Search sessions")
-    expect(setup.captureCharFrame()).toContain("Refreshing")
+    expect(setup.captureCharFrame()).toContain("Rechercher des sessions et projets")
+    expect(setup.captureCharFrame()).toContain("Actualisation")
     projects.resolve(
       json([
         {
@@ -75,7 +75,7 @@ test.each([100])("Ctrl-O is immediate, dismissible, and prunes cached deletions 
     await setup.renderOnce()
     expect(setup.captureCharFrame()).not.toContain("Fixture project")
     setup.mockInput.pressKey("o", { ctrl: true })
-    await setup.waitForFrame((frame) => frame.includes("Refreshing"))
+    await setup.waitForFrame((frame) => frame.includes("Actualisation"))
     expect(setup.captureCharFrame()).not.toContain("Disposed")
     setup.mockInput.pressEscape()
     await setup.waitForFrame((frame) => !frame.includes("Fixture project"))
@@ -84,7 +84,7 @@ test.each([100])("Ctrl-O is immediate, dismissible, and prunes cached deletions 
     setup.mockInput.pressEscape()
     await setup.waitForFrame((frame) => !frame.includes("Fixture project"))
     setup.mockInput.pressKey("o", { ctrl: true })
-    await setup.waitForFrame((frame) => frame.includes("Cached") && frame.includes("Refreshing"))
+    await setup.waitForFrame((frame) => frame.includes("Cached") && frame.includes("Actualisation"))
     setup.events.emit({
       id: "evt_deleted",
       created: 1,
@@ -94,12 +94,12 @@ test.each([100])("Ctrl-O is immediate, dismissible, and prunes cached deletions 
     })
     await setup.waitForFrame((frame) => !frame.includes("Cached"))
     refresh.resolve(json({ data: [cachedSession], cursor: {} }))
-    await setup.waitForFrame((frame) => frame.includes("Fixture project") && !frame.includes("Refreshing"))
+    await setup.waitForFrame((frame) => frame.includes("Fixture project") && !frame.includes("Actualisation"))
     expect(setup.captureCharFrame()).not.toContain("Cached")
     setup.mockInput.pressEscape()
     await setup.waitForFrame((frame) => !frame.includes("Fixture project"))
     setup.mockInput.pressKey("o", { ctrl: true })
-    await setup.waitForFrame((frame) => frame.includes("Could not refresh sessions"))
+    await setup.waitForFrame((frame) => frame.includes("Impossible d’actualiser les sessions"))
     expect(setup.captureCharFrame()).not.toContain("Cached")
   } finally {
     response.resolve(json({ data: [], cursor: {} }))
@@ -172,14 +172,14 @@ test.each(["dismissed", "refreshing"])(
     })
     try {
       await setup.ready
-      await setup.waitForFrame((frame) => frame.includes("commands"))
+      await setup.waitForFrame((frame) => frame.includes("commandes"))
       setup.mockInput.pressKey("o", { ctrl: true })
-      await setup.waitForFrame((frame) => frame.includes(cached.title) && !frame.includes("Refreshing"))
+      await setup.waitForFrame((frame) => frame.includes(cached.title) && !frame.includes("Actualisation"))
       setup.mockInput.pressEscape()
-      await setup.waitForFrame((frame) => !frame.includes("Search sessions"))
+      await setup.waitForFrame((frame) => !frame.includes("Rechercher des sessions et projets"))
       if (phase === "refreshing") {
         setup.mockInput.pressKey("o", { ctrl: true })
-        await setup.waitForFrame((frame) => frame.includes(cached.title) && frame.includes("Refreshing"))
+        await setup.waitForFrame((frame) => frame.includes(cached.title) && frame.includes("Actualisation"))
       }
       setup.events.emit({
         id: "evt_cached_moved",
@@ -191,14 +191,14 @@ test.each(["dismissed", "refreshing"])(
       if (phase === "dismissed") {
         setup.mockInput.pressKey("o", { ctrl: true })
         refresh.resolve(new Response("Unavailable", { status: 503 }))
-        await setup.waitForFrame((frame) => frame.includes("Could not refresh sessions"))
+        await setup.waitForFrame((frame) => frame.includes("Impossible d’actualiser les sessions"))
       }
       if (phase === "refreshing") {
         await setup.waitForFrame((frame) =>
           frame.split("\n").some((line) => line.includes(cached.title) && line.includes("New")),
         )
         refresh.resolve(json({ data: [cached], cursor: {} }))
-        await setup.waitForFrame((frame) => frame.includes(cached.title) && !frame.includes("Refreshing"))
+        await setup.waitForFrame((frame) => frame.includes(cached.title) && !frame.includes("Actualisation"))
       }
       await setup.waitForFrame((frame) =>
         frame.split("\n").some((line) => line.includes(cached.title) && line.includes("New")),
@@ -228,7 +228,7 @@ test("boots on the simulation renderer with the terminal title enabled", async (
         yield* Effect.promise(async () => {
           await using app = await createAppFixture({ setup })
           await app.ready
-          await app.waitForFrame((frame) => frame.includes("commands"))
+          await app.waitForFrame((frame) => frame.includes("commandes"))
         })
       }),
     ),
@@ -584,7 +584,7 @@ test("automatic rename refreshes the displayed title before settling, even witho
   })
 
   try {
-    await setup.waitForFrame((frame) => frame.includes(session.title) && frame.includes("Build · Model Provider"))
+    await setup.waitForFrame((frame) => frame.includes(session.title) && frame.includes("Agent · Model Provider"))
     await setup.mockInput.typeText("/rename")
     setup.mockInput.pressEscape()
     setup.mockInput.pressEnter()
@@ -816,7 +816,10 @@ test.each(["show", "hide"] as const)(
     })
     await setup.waitForFrame((frame) => frame.includes("Answer text"))
     if (thinking === "hide") {
-      const row = setup.captureCharFrame().split("\n").findIndex((line) => line.includes("+ Thought"))
+      const row = setup
+        .captureCharFrame()
+        .split("\n")
+        .findIndex((line) => line.includes("+ Réflexion"))
       await setup.mockMouse.click(6, row)
     }
     await setup.waitForFrame((frame) => frame.includes("THOUGHT_START"))
@@ -921,7 +924,7 @@ test("keeps assistant footer metrics current after prepend, refresh, and revert"
       frame.includes("Prepended instructions") &&
       frame.includes("Original answer") &&
       frame.includes("40.0 tok/s") &&
-      !frame.includes("Loading session history…"),
+      !frame.includes("Chargement de l’historique de session…"),
   )
   expect(prepended).toContain("Current input")
   expect(prepended).toContain("Original answer")
@@ -1137,7 +1140,7 @@ test.each([false, true])("uses the resolved launch directory for new prompts (fa
   })
 
   await setup.ready
-  await setup.waitForFrame((frame) => frame.includes("Build · Remote Model Provider"))
+  await setup.waitForFrame((frame) => frame.includes("Agent · Remote Model Provider"))
   setup.mockInput.pressKey("F6")
   await setup.renderOnce()
   await setup.mockInput.typeText("REMOTE_READY")
@@ -1185,17 +1188,17 @@ test("error investigations repeatedly seed editable home drafts without creating
       return undefined
     },
   })
-  await setup.waitForFrame((frame) => frame.includes("commands"))
+  await setup.waitForFrame((frame) => frame.includes("commandes"))
 
   setup.mockInput.pressKey("F6")
-  await setup.waitForFrame((frame) => frame.includes("MCP servers") && frame.includes("alpha"))
+  await setup.waitForFrame((frame) => frame.includes("Serveurs MCP") && frame.includes("alpha"))
   setup.mockInput.pressEnter()
   await setup.waitForFrame((frame) => frame.includes("Alpha connection refused") && frame.includes("investigate i"))
   setup.mockInput.pressKey("i")
   await setup.waitForFrame((frame) => frame.includes("Alpha connection refused") && !frame.includes("investigate i"))
 
   setup.mockInput.pressKey("F6")
-  await setup.waitForFrame((frame) => frame.includes("MCP servers"))
+  await setup.waitForFrame((frame) => frame.includes("Serveurs MCP"))
   setup.mockInput.pressArrow("down")
   setup.mockInput.pressEnter()
   await setup.waitForFrame((frame) => frame.includes("Beta initialization failed") && frame.includes("investigate i"))
@@ -1453,15 +1456,15 @@ test("keeps the prompt display stable while a new location catalog loads", async
     ])
     await setup.renderOnce()
 
-    expect(setup.captureCharFrame()).toContain("Build · Source Model Provider")
+    expect(setup.captureCharFrame()).toContain("Agent · Source Model Provider")
     expect(agentSpan()?.fg.toInts()).toEqual(sourceAgentColor)
 
     catalog.resolve()
-    const resolved = await setup.waitForFrame((frame) => frame.includes("Build · Target Model provider"))
+    const resolved = await setup.waitForFrame((frame) => frame.includes("Agent · Target Model provider"))
     expect(resolved).not.toContain("Source Model")
 
     providerCatalog.resolve()
-    await setup.waitForFrame((frame) => frame.includes("Build · Target Model Provider"))
+    await setup.waitForFrame((frame) => frame.includes("Agent · Target Model Provider"))
   } finally {
     locationCatalog.resolve()
     catalog.resolve()
@@ -1474,23 +1477,23 @@ test("configured app binding opens settings", async () => {
     config: { animations: false, keybinds: { "mai.settings": "f6" } },
   })
   await setup.ready
-  await setup.waitForFrame((frame) => frame.includes("commands"))
+  await setup.waitForFrame((frame) => frame.includes("commandes"))
 
   setup.mockInput.pressKey("F6")
-  const settings = await setup.waitForFrame((frame) => frame.includes("Settings"))
-  expect(settings).toContain("Color mode")
+  const settings = await setup.waitForFrame((frame) => frame.includes("Paramètres"))
+  expect(settings).toContain("Mode d’affichage")
   expect(settings).toContain("Animations")
 })
 
 test("ctrl+c dismisses autocomplete and shell mode before exiting", async () => {
   await using setup = await createAppFixture()
   await setup.ready
-  await setup.waitForFrame((frame) => frame.includes("commands"))
+  await setup.waitForFrame((frame) => frame.includes("commandes"))
   await setup.mockInput.typeText("/theme")
-  await setup.waitForFrame((frame) => frame.includes("Switch theme"))
+  await setup.waitForFrame((frame) => frame.includes("Changer de thème"))
 
   setup.mockInput.pressKey("c", { ctrl: true })
-  await setup.waitForFrame((frame) => !frame.includes("Switch theme"))
+  await setup.waitForFrame((frame) => !frame.includes("Changer de thème"))
   expect(setup.renderer.isDestroyed).toBe(false)
 
   await setup.mockInput.typeText("!")
@@ -1502,10 +1505,10 @@ test("ctrl+c dismisses autocomplete and shell mode before exiting", async () => 
 
 test.skipIf(process.platform === "win32").each(["manual", "select"] as const)(
   "selection copy and pane management respect %s mode in the prompt and terminal pane",
-    async (copy) => {
-      await using state = await tmpdir()
-      const setup = await createTestRenderer({ width: 100, height: 30, kittyKeyboard: true })
-      await setup.renderer.setupTerminal()
+  async (copy) => {
+    await using state = await tmpdir()
+    const setup = await createTestRenderer({ width: 100, height: 30, kittyKeyboard: true })
+    await setup.renderer.setupTerminal()
     setup.renderer.start()
     const ready = Promise.withResolvers<void>()
     const session = {
@@ -1591,7 +1594,7 @@ test.skipIf(process.platform === "win32").each(["manual", "select"] as const)(
       )
 
       await ready.promise
-      await setup.waitForFrame((frame) => frame.includes("commands"))
+      await setup.waitForFrame((frame) => frame.includes("commandes"))
       await setup.mockInput.typeText("selection audit draft")
       setup.mockInput.pressKey("a", { ctrl: true, shift: true })
       expect(setup.renderer.getSelection()?.getSelectedText()).toBe("selection audit draft")
@@ -1607,7 +1610,7 @@ test.skipIf(process.platform === "win32").each(["manual", "select"] as const)(
       expect(setup.renderer.isDestroyed).toBeFalse()
 
       await setup.mockInput.typeText("/terminal")
-      await setup.waitForFrame((frame) => frame.includes("New terminal"))
+      await setup.waitForFrame((frame) => frame.includes("+ Nouveau terminal"))
       setup.mockInput.pressEnter()
       await setup.waitForFrame((frame) => frame.includes("alpha beta gamma"))
       setup.mockInput.pressKey("x", { ctrl: true })
@@ -1647,7 +1650,7 @@ test.skipIf(process.platform === "win32").each(["manual", "select"] as const)(
       )
       setup.mockInput.pressKey("x", { ctrl: true })
       setup.mockInput.pressArrow("down")
-      await setup.waitForFrame((frame) => frame.includes("Subagents") && frame.includes("Terminals"))
+      await setup.waitForFrame((frame) => frame.includes("Sous-agents") && frame.includes("Terminaux"))
       // A failed toBeInstanceOf prints the whole renderable tree, millions of lines.
       expect(setup.renderer.currentFocusedRenderable instanceof EmbeddedTerminalRenderable).toBeFalse()
 
@@ -1660,57 +1663,54 @@ test.skipIf(process.platform === "win32").each(["manual", "select"] as const)(
   },
 )
 
-test.each([100])(
-  "execution failure keeps the empty session composer and draft usable at width %s",
-  async (width) => {
-    await using state = await tmpdir()
-    const session = {
-      id: "ses_failure",
-      projectID: "proj_test",
-      location: { directory },
-      title: "Failure fixture",
-      cost: 0,
-      tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
-      time: { created: 1, updated: 1 },
-    }
-    await using setup = await createAppFixture({
-      width,
-      state: state.path,
-      args: { sessionID: session.id },
-      config: { animations: false, tabs: { mode: "off" } },
-      fetch: (url) => {
-        if (url.pathname === "/api/session") return json({ data: [session], cursor: {} })
-        if (url.pathname === `/api/session/${session.id}`) return json({ data: session })
-        if (url.pathname === `/api/session/${session.id}/message`) return json({ data: [], cursor: {} })
-        if ([`/api/session/${session.id}/inbox`, `/api/session/${session.id}/permission`].includes(url.pathname))
-          return json({ data: [] })
-        return undefined
-      },
-    })
-    await setup.ready
-    await setup.waitForFrame((frame) => frame.includes("commands"))
-    setup.mockInput.pressKey("u", { ctrl: true })
-    await setup.mockInput.typeText("Keep this draft")
-    await setup.waitForFrame((frame) => frame.includes("Keep this draft"))
-    setup.events.emit({
-      id: "evt_execution_failed",
-      created: 2,
-      type: "session.execution.failed",
-      durable: { aggregateID: session.id, seq: 1, version: 1 },
-      data: {
-        sessionID: session.id,
-        error: { type: "unknown", message: 'Plugin "broken-skills" failed during skill.transform.' },
-      },
-    })
-    await setup.waitForFrame((frame) => frame.includes("Session failed"))
-    expect(setup.captureCharFrame()).toContain("broken-skills")
-    expect(setup.captureCharFrame()).toContain("skill.transform")
-    expect(setup.captureCharFrame()).toContain("Keep this draft")
-    expect(setup.captureCharFrame()).not.toContain("Select directory")
-    await setup.mockInput.typeText(" intact")
-    await setup.waitForFrame((frame) => frame.includes("Keep this draft intact"))
-  },
-)
+test.each([100])("execution failure keeps the empty session composer and draft usable at width %s", async (width) => {
+  await using state = await tmpdir()
+  const session = {
+    id: "ses_failure",
+    projectID: "proj_test",
+    location: { directory },
+    title: "Failure fixture",
+    cost: 0,
+    tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
+    time: { created: 1, updated: 1 },
+  }
+  await using setup = await createAppFixture({
+    width,
+    state: state.path,
+    args: { sessionID: session.id },
+    config: { animations: false, tabs: { mode: "off" } },
+    fetch: (url) => {
+      if (url.pathname === "/api/session") return json({ data: [session], cursor: {} })
+      if (url.pathname === `/api/session/${session.id}`) return json({ data: session })
+      if (url.pathname === `/api/session/${session.id}/message`) return json({ data: [], cursor: {} })
+      if ([`/api/session/${session.id}/inbox`, `/api/session/${session.id}/permission`].includes(url.pathname))
+        return json({ data: [] })
+      return undefined
+    },
+  })
+  await setup.ready
+  await setup.waitForFrame((frame) => frame.includes("commandes"))
+  setup.mockInput.pressKey("u", { ctrl: true })
+  await setup.mockInput.typeText("Keep this draft")
+  await setup.waitForFrame((frame) => frame.includes("Keep this draft"))
+  setup.events.emit({
+    id: "evt_execution_failed",
+    created: 2,
+    type: "session.execution.failed",
+    durable: { aggregateID: session.id, seq: 1, version: 1 },
+    data: {
+      sessionID: session.id,
+      error: { type: "unknown", message: 'Plugin "broken-skills" failed during skill.transform.' },
+    },
+  })
+  await setup.waitForFrame((frame) => frame.includes("Session failed"))
+  expect(setup.captureCharFrame()).toContain("broken-skills")
+  expect(setup.captureCharFrame()).toContain("skill.transform")
+  expect(setup.captureCharFrame()).toContain("Keep this draft")
+  expect(setup.captureCharFrame()).not.toContain("Select directory")
+  await setup.mockInput.typeText(" intact")
+  await setup.waitForFrame((frame) => frame.includes("Keep this draft intact"))
+})
 
 test.each([
   [44, true],
@@ -1745,22 +1745,22 @@ test.each([
     },
   })
   await setup.ready
-  await setup.waitForFrame((frame) => frame.includes("commands"))
+  await setup.waitForFrame((frame) => frame.includes("commandes"))
   if (!initial) {
-    expect(setup.captureCharFrame()).not.toContain("Plugin failed")
+    expect(setup.captureCharFrame()).not.toContain("Échec du plugin")
     inventory = inventory.map((plugin) => (plugin.id === "broken" ? { ...plugin, state: failure } : plugin))
     setup.events.emit({ id: "evt_failure", created: 1, type: "plugin.updated", data: {} })
   }
-  await setup.waitForFrame((frame) => frame.includes("Plugin failed:") && frame.includes("broken"))
+  await setup.waitForFrame((frame) => frame.includes("Échec du plugin :") && frame.includes("broken"))
   expect(setup.captureCharFrame()).toContain("/plugins")
-  expect(setup.captureCharFrame()).toContain("1 plugin failed")
+  expect(setup.captureCharFrame()).toContain("1 plugin en échec")
 
   const lines = setup.captureCharFrame().split("\n")
-  const row = lines.findIndex((line) => line.includes("Open plugins"))
+  const row = lines.findIndex((line) => line.includes("Ouvrir les plugins"))
   expect(row).toBeGreaterThanOrEqual(0)
   const line = lines[row]
   if (!line) throw new Error("Open plugins action is missing")
-  await setup.mockMouse.click(line.indexOf("Open plugins"), row)
+  await setup.mockMouse.click(line.indexOf("Ouvrir les plugins"), row)
   await setup.waitForFrame((frame) => frame.includes("ctrl+a") && frame.includes("broken"))
   expect(setup.captureCharFrame()).toContain("broken")
   expect(setup.captureCharFrame()).not.toContain("healthy")
@@ -1773,21 +1773,21 @@ test.each([
   await setup.waitForFrame((frame) => frame.includes("ctrl+a"))
   setup.mockInput.pressEscape()
   await setup.waitForFrame((frame) => !frame.includes("ctrl+a"))
-  expect(setup.captureCharFrame()).toContain("1 plugin failed")
+  expect(setup.captureCharFrame()).toContain("1 plugin en échec")
 
   const seen = requests
   setup.events.emit({ id: "evt_repeat", created: 2, type: "plugin.updated", data: {} })
   setup.events.emit({ id: "evt_reconnect", type: "server.connected", data: {} })
   await setup.waitFor(() => requests >= seen + 2)
   await setup.flush()
-  expect(setup.captureCharFrame()).not.toContain("Plugin failed:")
+  expect(setup.captureCharFrame()).not.toContain("Échec du plugin :")
 
   inventory = inventory.map((plugin) => ({ ...plugin, state: { status: "active" } }))
   setup.events.emit({ id: "evt_recovered", created: 3, type: "plugin.updated", data: {} })
-  await setup.waitForFrame((frame) => !frame.includes("1 plugin failed"))
+  await setup.waitForFrame((frame) => !frame.includes("1 plugin en échec"))
   inventory = inventory.map((plugin) => (plugin.id === "broken" ? { ...plugin, state: failure } : plugin))
   setup.events.emit({ id: "evt_failed_again", created: 4, type: "plugin.updated", data: {} })
-  await setup.waitForFrame((frame) => frame.includes("Plugin failed:") && frame.includes("broken"))
+  await setup.waitForFrame((frame) => frame.includes("Échec du plugin :") && frame.includes("broken"))
 })
 
 test("server plugin failures share one notice and use source names before an ID is known", async () => {
@@ -1814,10 +1814,10 @@ test("server plugin failures share one notice and use source names before an ID 
         : undefined,
   })
   await setup.ready
-  await setup.waitForFrame((frame) => frame.includes("2 plugins failed"))
+  await setup.waitForFrame((frame) => frame.includes("2 plugins en échec"))
   expect(setup.captureCharFrame()).toContain("missing-package")
   expect(setup.captureCharFrame()).toContain("/fixture/broken.ts")
-  expect(setup.captureCharFrame()).toContain("Open plugins")
+  expect(setup.captureCharFrame()).toContain("Ouvrir les plugins")
 })
 
 test("free usage limit offers MaiCode Go once per 24h, transitions Subscribe to Connect Go, and restores focus", async () => {
@@ -2102,9 +2102,7 @@ test("free usage limit offers MaiCode Go once per 24h, transitions Subscribe to 
   setup.mockInput.pressEnter()
   await setup.waitForFrame((frame) => frame.includes("GOGO-1234"))
   expect(openSpy).toHaveBeenCalledWith("https://mai-officiel.vercel.app/go")
-  expect(oauthRequests).toEqual([
-    { methodID: "device", answer: { server: "https://mai-officiel.vercel.app/console" } },
-  ])
+  expect(oauthRequests).toEqual([{ methodID: "device", answer: { server: "https://mai-officiel.vercel.app/console" } }])
   const connectFrame = setup.captureCharFrame()
   expect(connectFrame).toContain("MaiCode Console account")
   expect(connectFrame).not.toContain("Enter Go API key")
@@ -2300,9 +2298,9 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
   expect(openSpy).toHaveBeenCalledWith("https://mai-officiel.vercel.app/go")
   await setup.waitForFrame((frame) => frame.includes("Connect an integration"))
   releaseCatalog()
-  await setup.waitForFrame((frame) => frame.includes("Waiting for authorization…"))
+  await setup.waitForFrame((frame) => frame.includes("En attente d’autorisation…"))
   setup.mockInput.pressEscape()
-  await setup.waitForFrame((frame) => !frame.includes("Waiting for authorization…"))
+  await setup.waitForFrame((frame) => !frame.includes("En attente d’autorisation…"))
   releaseMidAuth()
   await waitForGoUpsellConnect()
   expect(switchedModels).toHaveLength(0)
@@ -2336,10 +2334,10 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
   })
   await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
   setup.mockInput.pressEnter()
-  await setup.waitForFrame((frame) => frame.includes("Waiting for authorization…"))
+  await setup.waitForFrame((frame) => frame.includes("En attente d’autorisation…"))
   await midSyncStarted.promise
   setup.mockInput.pressEscape()
-  await setup.waitForFrame((frame) => !frame.includes("Waiting for authorization…"))
+  await setup.waitForFrame((frame) => !frame.includes("En attente d’autorisation…"))
   releaseMidSync()
   await waitForGoUpsellConnect()
   onModelSyncRequest = undefined
@@ -2347,7 +2345,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
   expect(resentPrompts).toHaveLength(0)
   expect(setup.captureCharFrame().split("Refactor the parser").length).toBe(3)
 
-  // 2. Model-sync rejection: catches the failure, closes "Waiting for authorization…", shows the error, and keeps the recalled prompt.
+  // 2. Model-sync rejection: catches the failure, closes "En attente d’autorisation…", shows the error, and keeps the recalled prompt.
   currentNow = baseNow + 2 * 86_400_000
   modelSyncGate = Promise.resolve()
   failModelSync = true
@@ -2370,7 +2368,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
   await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
   setup.mockInput.pressEnter()
   await setup.waitForFrame(
-    (frame) => !frame.includes("Waiting for authorization…") && frame.includes("UnexpectedStatus: 500"),
+    (frame) => !frame.includes("En attente d’autorisation…") && frame.includes("UnexpectedStatus: 500"),
   )
   expect(switchedModels).toHaveLength(0)
   expect(resentPrompts).toHaveLength(0)
@@ -2393,7 +2391,13 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
     created: 6,
     type: "session.step.started",
     durable: { aggregateID: session.id, seq: 6, version: 1 },
-    data: { sessionID: session.id, assistantMessageID: "msg_free_assistant_expired", agent: "build", model, started: 6 },
+    data: {
+      sessionID: session.id,
+      assistantMessageID: "msg_free_assistant_expired",
+      agent: "build",
+      model,
+      started: 6,
+    },
   })
   setup.events.emit({
     id: "evt_free_limit_expired_fail",
@@ -2405,13 +2409,13 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
   await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
   const oauthCallsBeforeExpired = oauthConnectCalls
   setup.mockInput.pressEnter()
-  await setup.waitForFrame((frame) => frame.includes("Waiting for authorization…") && frame.includes("NOGO-5678"))
+  await setup.waitForFrame((frame) => frame.includes("En attente d’autorisation…") && frame.includes("NOGO-5678"))
   expect(oauthConnectCalls).toBe(oauthCallsBeforeExpired + 1)
   expect(switchedModels).toHaveLength(0)
   expect(resentPrompts).toHaveLength(0)
   // Complete sign-in so the refreshed active credential becomes valid again, then cancel before testing already-connected.
   setup.mockInput.pressEscape()
-  await setup.waitForFrame((frame) => !frame.includes("Waiting for authorization…"))
+  await setup.waitForFrame((frame) => !frame.includes("En attente d’autorisation…"))
   releaseNeedsAuthOAuth()
   await waitForGoUpsellConnect()
 

@@ -35,7 +35,7 @@ function replay(events: readonly JobsEvent[]) {
 
       return { state: next.state, effects: [...result.effects, ...next.effects] }
     },
-    { state: initialJobsState, effects: new Array<JobsEffect>() },
+    { state: initialJobsState, effects: [] as JobsEffect[] },
   )
 }
 
@@ -117,7 +117,10 @@ const ran: JobsEffect = { type: "run", attempt: 1, job: clear, timeoutMs: 60_000
 const asked: JobsEffect = { type: "confirm", attempt: 1, job: clear }
 
 test("clearing asks first: nothing runs until the person confirms, and a no leaves the surface as it was", () => {
-  const before = replay([{ type: "started", job: edge }, { type: "finished", attempt: 1, outcome: imported }])
+  const before = replay([
+    { type: "started", job: edge },
+    { type: "finished", attempt: 1, outcome: imported },
+  ])
   const open = transitionJobs(before.state, { type: "started", job: clear })
 
   // Only the question: no call to main. The last result stays on the surface behind it.
@@ -150,7 +153,12 @@ test("a confirmed clear runs once, however often the button or the answer is pre
     { type: "finished", attempt: 1, outcome: cleared },
   ])
 
-  expect(result.effects).toEqual([asked, ran, { type: "abort", attempt: 1 }, { type: "notify", finished: { job: clear, outcome: cleared } }])
+  expect(result.effects).toEqual([
+    asked,
+    ran,
+    { type: "abort", attempt: 1 },
+    { type: "notify", finished: { job: clear, outcome: cleared } },
+  ])
   expect(lastFinished(result.state)).toEqual({ job: clear, outcome: cleared })
 })
 
@@ -167,16 +175,28 @@ test("an answer to an earlier question, or after the surface went, clears nothin
   expect(stale.state).toMatchObject({ status: "confirming", attempt: 2 })
 
   // The surface goes while the question is open: no call was made, so there is none to abort, and a yes runs nothing.
-  const gone = replay([{ type: "started", job: clear }, { type: "disposed" }, { type: "answered", attempt: 1, confirmed: true }])
+  const gone = replay([
+    { type: "started", job: clear },
+    { type: "disposed" },
+    { type: "answered", attempt: 1, confirmed: true },
+  ])
   expect(gone.effects).toEqual([asked])
   expect(gone.state).toEqual({ status: "disposed" })
 })
 
 test("a confirmed clear that fails or times out ends in an error the surface says", () => {
-  for (const failure of [{ type: "failed" as const, attempt: 1 }, { type: "timed-out" as const, attempt: 1 }]) {
+  for (const failure of [
+    { type: "failed" as const, attempt: 1 },
+    { type: "timed-out" as const, attempt: 1 },
+  ]) {
     const result = replay([{ type: "started", job: clear }, { type: "answered", attempt: 1, confirmed: true }, failure])
 
-    expect(result.effects).toEqual([asked, ran, { type: "abort", attempt: 1 }, { type: "notify", finished: { job: clear, outcome: { type: "error" } } }])
+    expect(result.effects).toEqual([
+      asked,
+      ran,
+      { type: "abort", attempt: 1 },
+      { type: "notify", finished: { job: clear, outcome: { type: "error" } } },
+    ])
     expect(lastFinished(result.state)).toEqual({ job: clear, outcome: { type: "error" } })
   }
 })

@@ -322,7 +322,15 @@ export const Terminal = (props: TerminalProps) => {
     const session = plugin.sessions.current()
     const label = terminalLinkLabel(t)
 
-    if (label !== text && !await plugin.dialogs.confirm({title:plugin.t("link.confirm"), description:text, confirm:plugin.t("link.open")})) return
+    if (
+      label !== text &&
+      !(await plugin.dialogs.confirm({
+        title: plugin.t("link.confirm"),
+        description: text,
+        confirm: plugin.t("link.open"),
+      }))
+    )
+      return
 
     if (plugin.signal.aborted || session?.key !== plugin.sessions.current()?.key) return
 
@@ -331,7 +339,8 @@ export const Terminal = (props: TerminalProps) => {
       const href = new URL(text).href
       const path = files?.resolve(href)
 
-      if (path && files && !files.absolute(path) && !path.split(/[\\/]/).includes("..")) links.open({href,session,exact:true})
+      if (path && files && !files.absolute(path) && !path.split(/[\\/]/).includes(".."))
+        links.open({ href, session, exact: true })
 
       return
     }
@@ -536,7 +545,7 @@ export const Terminal = (props: TerminalProps) => {
     handles.cleanups.push(() => disposeIfDisposable(onData))
 
     const onKey = t.onKey((key) => {
-      if (key.key == "Enter") {
+      if (key.key === "Enter") {
         props.onSubmit?.()
       }
     })

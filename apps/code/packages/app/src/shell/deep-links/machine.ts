@@ -23,8 +23,7 @@ type DeepLinkConfirm =
     }
 
 type DeepLinkServer =
-  | { readonly status: "waiting"; readonly accepted: readonly DeepLink[] }
-  | { readonly status: "ready" }
+  { readonly status: "waiting"; readonly accepted: readonly DeepLink[] } | { readonly status: "ready" }
 
 export type DeepLinkState = { readonly confirm: DeepLinkConfirm; readonly server: DeepLinkServer }
 

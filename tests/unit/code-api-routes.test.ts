@@ -330,9 +330,23 @@ describe("routes /api/code/* (auth Neon, usage, models, chat/completions)", () =
         tier: "Free",
         tokensUsed: 450_000,
       },
-      cloudUsage: null,
-      imagesUsage: null,
-      speechUsage: null,
+      cloudUsage: {
+        bytesLimit: 1024 * 1024 * 1024,
+        bytesUsed: 12_500_000,
+        filesCount: 3,
+        overLimit: false,
+        percentUsed: 1,
+      },
+      imagesUsage: {
+        dailyLimit: 5,
+        plan: "Free",
+        usedToday: 2,
+      },
+      speechUsage: {
+        limit: 100_000,
+        resetAt: "2026-12-14T00:00:00.000Z",
+        tokensUsed: 1500,
+      },
       user: FREE_USER,
       warnings: [],
     });
@@ -344,11 +358,34 @@ describe("routes /api/code/* (auth Neon, usage, models, chat/completions)", () =
     );
     expect(usageRes.status).toBe(200);
     expect(await usageRes.json()).toMatchObject({
+      ai: {
+        limit: 10_000_000,
+        percent: 5,
+        tokensUsed: 450_000,
+      },
       email: "dev@mai.test",
+      images: {
+        dailyLimit: 5,
+        percent: 40,
+        usedToday: 2,
+      },
       limit: 10_000_000,
       ok: true,
+      speech: {
+        limit: 100_000,
+        percent: 2,
+        tokensUsed: 1500,
+      },
+      storage: {
+        bytesLimit: 1024 * 1024 * 1024,
+        bytesUsed: 12_500_000,
+        filesCount: 3,
+        overLimit: false,
+        percent: 1,
+      },
       tier: "Free",
       tokensUsed: 450_000,
+      usageUrl: "https://mai.test/settings",
     });
 
     const logoutRes = await logoutPost(

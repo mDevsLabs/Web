@@ -34,7 +34,14 @@ export function NewTabBar(props: {
       data-component="browser-bar"
       class="h-11 shrink-0 flex items-center gap-2 px-3 border-b-[0.5px] border-v2-border-border-muted"
     >
-      <BrowserNavigation back={false} forward={false} loading={false} reloadable={false} go={() => {}} reload={() => {}} />
+      <BrowserNavigation
+        back={false}
+        forward={false}
+        loading={false}
+        reloadable={false}
+        go={() => {}}
+        reload={() => {}}
+      />
       <AddressField
         model={props.model}
         page={() => BLANK}
@@ -165,7 +172,12 @@ export function NewTabRecent(props: { model: Model; session: SessionRef; open: (
           </h2>
           <For each={recent()}>
             {(visit) => (
-              <PageRow icon={visit.icon} title={visit.title} detail={bare(visit.url)} onClick={() => props.open(visit.url)} />
+              <PageRow
+                icon={visit.icon}
+                title={visit.title}
+                detail={bare(visit.url)}
+                onClick={() => props.open(visit.url)}
+              />
             )}
           </For>
         </section>

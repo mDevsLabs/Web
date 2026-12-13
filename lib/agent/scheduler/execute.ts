@@ -399,10 +399,15 @@ export async function executeScheduledRun(params: {
         (skillId) => typeof skillId === "string"
       )
     : [];
-  const scheduledSkills = await Promise.all(
-    scheduledSkillIds.map((skillId) =>
-      getSkillById({ id: skillId, userId }).catch(() => null)
+  const scheduledSkills = (
+    await Promise.all(
+      scheduledSkillIds.map((skillId) =>
+        getSkillById({ id: skillId, userId }).catch(() => null)
+      )
     )
+  ).filter(
+    (item): item is NonNullable<typeof item> =>
+      item !== null && item.isEnabled !== false
   );
   const scheduledSkillInstructions = scheduledSkills
     .map((skill) => skill?.instructions?.trim())

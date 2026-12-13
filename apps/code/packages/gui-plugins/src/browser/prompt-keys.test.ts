@@ -23,8 +23,11 @@ const press = (chord: string, mac: boolean, as: Partial<PromptKey> & { altGraph?
   }
 }
 
-const owner = (chord: string, mac: boolean, input: { inside?: boolean; text?: boolean; as?: Partial<PromptKey> & { altGraph?: boolean } } = {}) =>
-  promptKeyOwner(press(chord, mac, input.as), { inside: input.inside ?? true, mac, text: input.text ?? true })
+const owner = (
+  chord: string,
+  mac: boolean,
+  input: { inside?: boolean; text?: boolean; as?: Partial<PromptKey> & { altGraph?: boolean } } = {},
+) => promptKeyOwner(press(chord, mac, input.as), { inside: input.inside ?? true, mac, text: input.text ?? true })
 
 describe("keys inside an open page prompt", () => {
   for (const mac of [false, true]) {
@@ -35,14 +38,50 @@ describe("keys inside an open page prompt", () => {
     })
 
     test(`edit its field as text fields do on ${os}`, () => {
-      for (const chord of ["a", "Z", " ", "Backspace", "ArrowLeft", "Shift+Home", "mod+a", "mod+c", "mod+x", "mod+v", "mod+z", "Shift+mod+z", "Shift+mod+v", "mod+Backspace", "Shift+mod+ArrowLeft"])
+      for (const chord of [
+        "a",
+        "Z",
+        " ",
+        "Backspace",
+        "ArrowLeft",
+        "Shift+Home",
+        "mod+a",
+        "mod+c",
+        "mod+x",
+        "mod+v",
+        "mod+z",
+        "Shift+mod+z",
+        "Shift+mod+v",
+        "mod+Backspace",
+        "Shift+mod+ArrowLeft",
+      ])
         expect(owner(chord, mac), chord).toBe("field")
     })
 
     test(`never run the app's or the pane's shortcuts behind it on ${os}`, () => {
       // Reload, the agent switch, find, address field, close and new tab, zoom, palette, model picker, back, and the
       // editing letters with a Shift that edits nothing (select an element, a new incognito-style window).
-      for (const chord of ["mod+r", "mod+.", "mod+f", "mod+w", "mod+t", "mod+=", "mod++", "mod+-", "mod+0", "Shift+mod+p", "mod+k", "mod+'", "F5", "F3", "Shift+mod+r", "Shift+mod+a", "Shift+mod+c", "Shift+mod+x", "Shift+mod+l"])
+      for (const chord of [
+        "mod+r",
+        "mod+.",
+        "mod+f",
+        "mod+w",
+        "mod+t",
+        "mod+=",
+        "mod++",
+        "mod+-",
+        "mod+0",
+        "Shift+mod+p",
+        "mod+k",
+        "mod+'",
+        "F5",
+        "F3",
+        "Shift+mod+r",
+        "Shift+mod+a",
+        "Shift+mod+c",
+        "Shift+mod+x",
+        "Shift+mod+l",
+      ])
         expect(owner(chord, mac), chord).toBe("swallowed")
     })
 
@@ -56,7 +95,8 @@ describe("keys inside an open page prompt", () => {
     })
 
     test(`leave every key to the app when the keyboard is elsewhere on ${os}`, () => {
-      for (const chord of ["mod+r", "mod+.", "Escape", "Enter", "a"]) expect(owner(chord, mac, { inside: false })).toBe("app")
+      for (const chord of ["mod+r", "mod+.", "Escape", "Enter", "a"])
+        expect(owner(chord, mac, { inside: false })).toBe("app")
     })
 
     test(`keep a key that ends an IME composition in the field on ${os}`, () => {
@@ -68,7 +108,12 @@ describe("keys inside an open page prompt", () => {
 
     test(`paste, select all and undo on a layout without Latin letters on ${os}`, () => {
       // A Russian layout names the V, A, Z and C keys by their Cyrillic letters.
-      for (const [key, code] of [["м", "KeyV"], ["ф", "KeyA"], ["я", "KeyZ"], ["с", "KeyC"]])
+      for (const [key, code] of [
+        ["м", "KeyV"],
+        ["ф", "KeyA"],
+        ["я", "KeyZ"],
+        ["с", "KeyC"],
+      ])
         expect(owner(`mod+${key}`, mac, { as: { code } }), key).toBe("field")
       expect(owner("mod+к", mac, { as: { code: "KeyR" } })).toBe("swallowed")
     })
@@ -97,12 +142,27 @@ describe("keys inside an open page prompt", () => {
   })
 
   test("macOS edits text with Option and Control and keeps its window chords", () => {
-    for (const chord of ["Alt+ArrowLeft", "Alt+l", "Alt+e", "Ctrl+a", "Ctrl+e", "Ctrl+k", "Ctrl+b", "Ctrl+f", "Ctrl+d", "Ctrl+h", "Cmd+ArrowLeft", "Ctrl+Cmd+ "])
+    for (const chord of [
+      "Alt+ArrowLeft",
+      "Alt+l",
+      "Alt+e",
+      "Ctrl+a",
+      "Ctrl+e",
+      "Ctrl+k",
+      "Ctrl+b",
+      "Ctrl+f",
+      "Ctrl+d",
+      "Ctrl+h",
+      "Cmd+ArrowLeft",
+      "Ctrl+Cmd+ ",
+    ])
       expect(owner(chord, true), chord).toBe("field")
 
-    for (const chord of ["Cmd+q", "Cmd+h", "Cmd+Alt+h", "Cmd+m", "Cmd+`", "Shift+Cmd+`", "Ctrl+Cmd+f"]) expect(owner(chord, true), chord).toBe("window")
+    for (const chord of ["Cmd+q", "Cmd+h", "Cmd+Alt+h", "Cmd+m", "Cmd+`", "Shift+Cmd+`", "Ctrl+Cmd+f"])
+      expect(owner(chord, true), chord).toBe("window")
 
-    for (const chord of ["Ctrl+Tab", "Ctrl+`", "Cmd+[", "Cmd+]", "Cmd+n", "Cmd+,", "Shift+Cmd+b", "Alt+Cmd+i"]) expect(owner(chord, true), chord).toBe("swallowed")
+    for (const chord of ["Ctrl+Tab", "Ctrl+`", "Cmd+[", "Cmd+]", "Cmd+n", "Cmd+,", "Shift+Cmd+b", "Alt+Cmd+i"])
+      expect(owner(chord, true), chord).toBe("swallowed")
   })
 
   test("macOS Option+Up and Down move the caret in a field and do nothing elsewhere in the prompt", () => {

@@ -1,7 +1,7 @@
 import { createContext, useContext, type Accessor, type ParentProps } from "solid-js"
 import { I18nProvider } from "@kobalte/core/i18n"
-import { dict as en } from "../i18n/en"
-import type { Key, LocaleKey, PluralCategory, PluralKey, PluralLookupKey } from "../i18n/en"
+import { dict as fr } from "../i18n/fr"
+import type { Key, LocaleKey, PluralCategory, PluralKey, PluralLookupKey } from "../i18n/fr"
 
 export type UiI18nKey = Key
 
@@ -88,35 +88,25 @@ export function resolveTemplate(text: string, params?: UiI18nParams) {
 export function createUiI18n(source: UiI18nSource): UiI18n {
   return {
     ...source,
-    tDynamic: (key, value, params) =>
-      source.locale().toLowerCase().split("-")[0] === "en" ? resolveTemplate(value, params) : source.t(key, params),
-    // English tool labels intentionally use comma-only lists; the animated count labels use the same punctuation.
-    list: (items) =>
-      source.locale().toLowerCase().split("-")[0] === "en"
-        ? items.join(", ")
-        : new Intl.ListFormat(source.locale(), { style: "long", type: "conjunction" }).format(items),
-    listSeparator: (index, count) =>
-      source.locale().toLowerCase().split("-")[0] === "en"
-        ? index > 0 && index < count
-          ? ","
-          : ""
-        : localizedListSeparator(source.locale(), index, count),
+    tDynamic: (key, _value, params) => source.t(key, params),
+    list: (items) => new Intl.ListFormat(source.locale(), { style: "long", type: "conjunction" }).format(items),
+    listSeparator: (index, count) => localizedListSeparator(source.locale(), index, count),
   }
 }
 
 const fallbackSource: UiI18nSource = {
-  locale: () => "en",
+  locale: () => "fr",
   t: (key, params) => {
-    // SAFETY: the fallback source only translates keys from the UI dictionary; any other key falls back to itself.
-    const value = en[key as UiI18nKey] ?? String(key)
+    // SAFETY: le repli ne traduit que les clés du dictionnaire UI ; toute autre clé est retournée telle quelle.
+    const value = fr[key as UiI18nKey] ?? String(key)
 
     return resolveTemplate(value, params)
   },
   plural: (key, count, params) =>
     fallback.pluralForm!(key, pluralCategory(fallback.locale(), count), { ...params, count }),
   pluralForm: (key, category, params) => {
-    // SAFETY: locale keys are a subset of the dictionary keys, and every value is a string.
-    const values = en as Partial<Record<UiI18nLocaleKey, string>>
+    // SAFETY: les clés de pluriel sont un sous-ensemble du dictionnaire et chaque valeur est une chaîne.
+    const values = fr as Partial<Record<UiI18nLocaleKey, string>>
     const value = values[pluralKey(key, category)] ?? values[`${key}.other`] ?? `${key}.other`
 
     return resolveTemplate(value, params)

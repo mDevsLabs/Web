@@ -207,7 +207,11 @@ describe("new tab machine", () => {
     expect(shown(empty, { sideOpen: true }, "side")).toBeUndefined()
     expect(selectNewTabFocus(empty, "side")).toBe(false)
 
-    const tab: Region = { sideOpen: true, regionActive: "file://a.ts", side: { active: "file://a.ts", keys: ["file://a.ts"] } }
+    const tab: Region = {
+      sideOpen: true,
+      regionActive: "file://a.ts",
+      side: { active: "file://a.ts", keys: ["file://a.ts"] },
+    }
     const onTab = run([sync({ ...tab, sideOpen: false }), { type: "focus.requested", pane: "side" }, sync(tab)]).state
 
     expect(selectNewTabFocus(onTab, "side")).toBe(false)

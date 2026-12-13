@@ -96,8 +96,7 @@ function isResumeTriggerPart(part: unknown): boolean {
 }
 
 export type SubmitUserInputResult =
-  | { message?: string; ok: true }
-  | { message: string; ok: false };
+  { message?: string; ok: true } | { message: string; ok: false };
 
 // Partie de message Agent telle que produite par le transport : sert
 // uniquement à marquer localement une réponse déjà validée par le serveur.

@@ -1,0 +1,102 @@
+import { z } from "zod";
+import {
+  errorResponse,
+  logError,
+  zodIssuesMessage,
+} from "@/lib/api/error-response";
+import { enforceChatRateLimit } from "@/lib/chat/auth";
+import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
+import {
+  buildCodeSkillsSnapshot,
+  removeCodeSkillTemplate,
+  toggleCodeSkillTemplate,
+} from "@/lib/code/skills";
+
+const patchSkillSchema = z.object({
+  isEnabled: z.boolean(),
+});
+
+/** Active ou désactive un modèle de Skill installé pour mAI Code. */
+export async function PATCH(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const auth = await requireCodeBearerUser(request);
+  if (!auth.ok) {
+    return auth.response;
+  }
+
+  const { id } = await params;
+
+  try {
+    await enforceChatRateLimit(request, auth.userId);
+    const json = await request.json();
+    const parsed = patchSkillSchema.parse(json);
+
+    const updated = await toggleCodeSkillTemplate({
+      id,
+      isEnabled: parsed.isEnabled,
+      tier: auth.user.tier,
+      userId: auth.userId,
+    });
+    if (!updated.ok) {
+      return errorResponse(updated.code, { message: updated.message });
+    }
+
+    const snapshot = await buildCodeSkillsSnapshot({
+      tier: auth.user.tier,
+      userId: auth.userId,
+    });
+    return Response.json(
+      {
+        template:
+          snapshot.templates.find(
+            (item) => item.id === id || item.installedSkillId === id
+          ) ?? null,
+        ...snapshot,
+      },
+      { headers: { "Cache-Control": "no-store" }, status: 200 }
+    );
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      return errorResponse("invalid_request", {
+        message: zodIssuesMessage(error),
+      });
+    }
+    logError(`PATCH /api/code/skill-templates/${id}`, error);
+    return errorResponse("internal_error");
+  }
+}
+
+/** Désinstalle un modèle de Skill du compte mAI depuis mAI Code. */
+export async function DELETE(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const auth = await requireCodeBearerUser(request);
+  if (!auth.ok) {
+    return auth.response;
+  }
+
+  const { id } = await params;
+
+  try {
+    await enforceChatRateLimit(request, auth.userId);
+    const removed = await removeCodeSkillTemplate({ id, userId: auth.userId });
+    if (!removed.ok) {
+      return errorResponse(removed.code, { message: removed.message });
+    }
+
+    const snapshot = await buildCodeSkillsSnapshot({
+      tier: auth.user.tier,
+      userId: auth.userId,
+    });
+    return Response.json(snapshot, {
+      headers: { "Cache-Control": "no-store" },
+      status: 200,
+    });
+  } catch (error) {
+    logError(`DELETE /api/code/skill-templates/${id}`, error);
+    return errorResponse("internal_error");
+  }
+}

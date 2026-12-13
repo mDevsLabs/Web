@@ -63,10 +63,7 @@ export function ProgressBar(props: ProgressBarProps) {
         </div>
       </Show>
       <div data-slot="progress-bar-track">
-        <div
-          data-slot="progress-bar-fill"
-          style={percent() !== undefined ? { width: `${percent()}%` } : undefined}
-        />
+        <div data-slot="progress-bar-fill" style={percent() !== undefined ? { width: `${percent()}%` } : undefined} />
       </div>
     </div>
   )

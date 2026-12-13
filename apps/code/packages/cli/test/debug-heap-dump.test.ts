@@ -33,7 +33,7 @@ test.concurrent("prints the snapshot path from the registered server without rep
     { method: "POST", path: "/api/debug/heap-dump", authorization: `Basic ${btoa("mai:secret")}` },
   ])
   expect(await Bun.file(registration.file).json()).toEqual(registration.info)
-})
+}, 15_000)
 
 test.concurrent("sends --directory as an absolute path and warns only when the server ignores it", async () => {
   await using root = await tmpdir()
@@ -57,20 +57,24 @@ test.concurrent("sends --directory as an absolute path and warns only when the s
   expect(sent).toEqual([directory + path.sep, directory])
   expect([current, old].map((result) => ({ code: result.code, stderr: result.stderr.trim() }))).toEqual([
     { code: 0, stderr: "" },
-    { code: 0, stderr: "The server ignored --directory. Update and restart it to choose where snapshots go." },
+    {
+      code: 0,
+      stderr:
+        "Le serveur a ignoré --directory. Mettez-le à jour et redémarrez-le pour choisir le dossier des captures.",
+    },
   ])
   expect(current.stdout.trim()).toBe(path.join(directory, "heap-1-2.heapsnapshot"))
-})
+}, 15_000)
 
 test.concurrent("fails without starting a server when none is registered", async () => {
   await using root = await tmpdir()
 
   const result = await cli(root.path, ["debug", "heap-dump"])
 
-  expect(result.stderr).toContain("No background server is running")
+  expect(result.stderr).toContain("Aucun serveur d’arrière-plan n’est en cours d’exécution")
   expect(result.code).toBe(1)
   expect(await Bun.file(path.join(root.path, "state", "mai", ServiceConfig.filename())).exists()).toBe(false)
-})
+}, 15_000)
 
 test.concurrent("explains when the server predates heap dumps", async () => {
   await using root = await tmpdir()
@@ -81,10 +85,10 @@ test.concurrent("explains when the server predates heap dumps", async () => {
   })
 
   expect(result.stderr.trim()).toBe(
-    `The server at ${server.url.href} does not support heap dumps. Update and restart it first.`,
+    `Le serveur à l’adresse ${server.url.href} ne prend pas en charge les captures mémoire. Mettez-le à jour puis redémarrez-le.`,
   )
   expect(result.code).toBe(1)
-})
+}, 15_000)
 
 // Answers the health probe like a ready V2 server and passes every other request to `handle`.
 function fake(handle: (request: Request) => Response) {

@@ -172,6 +172,13 @@ describe("web UI", () => {
                     urls: [origin],
                     paths: { tmp: "/tmp/mai" },
                   })
+                if (pathname === "/mai-auth/status")
+                  return HttpServerResponse.jsonUnsafe({ ok: true, authenticated: false })
+                if (pathname === "/mai-auth/login")
+                  return HttpServerResponse.jsonUnsafe(
+                    { ok: false, status: 400, code: "missing_credentials" },
+                    { status: 400 },
+                  )
                 return yield* Effect.fail(
                   new HttpServerError.HttpServerError({
                     reason: new HttpServerError.RouteNotFound({ request }),
@@ -239,21 +246,48 @@ describe("web UI", () => {
           expect(legacy.status).toBe(200)
           expect(yield* Effect.promise(() => legacy.text())).toContain("embedded")
 
-          const malformed = yield* Effect.promise(() =>
-            new Promise<number>((resolve, reject) => {
-              const socket = createConnection({ host: "127.0.0.1", port: Number(new URL(origin).port) })
-              let data = ""
-              socket.on("connect", () => {
-                socket.write("GET //a:b/api/info HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n")
-              })
-              socket.on("data", (chunk) => {
-                data += chunk.toString("utf8")
-              })
-              socket.on("end", () => resolve(Number(/^HTTP\/1\.1 (\d{3})/.exec(data)?.[1] ?? 0)))
-              socket.on("error", reject)
-            }),
+          const malformed = yield* Effect.promise(
+            () =>
+              new Promise<number>((resolve, reject) => {
+                const socket = createConnection({ host: "127.0.0.1", port: Number(new URL(origin).port) })
+                let data = ""
+                socket.on("connect", () => {
+                  socket.write("GET //a:b/api/info HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n")
+                })
+                socket.on("data", (chunk) => {
+                  data += chunk.toString("utf8")
+                })
+                socket.on("end", () => resolve(Number(/^HTTP\/1\.1 (\d{3})/.exec(data)?.[1] ?? 0)))
+                socket.on("error", reject)
+              }),
           )
           expect(malformed).toBe(404)
+
+          // Les routes d'authentification /mai-auth/* doivent être transmises au routeur API
+          // et ne jamais renvoyer l'index HTML ni une erreur HTTP 405 depuis serveUI.
+          const authHeaders = { authorization: `Basic ${btoa("mai:secret")}` }
+          const authStatus = yield* Effect.promise(() => fetch(`${origin}/mai-auth/status`, { headers: authHeaders }))
+          expect(authStatus.status).toBe(200)
+          expect(authStatus.headers.get("content-type")).toContain("application/json")
+          expect(yield* Effect.promise(() => authStatus.json())).toMatchObject({ ok: true, authenticated: false })
+
+          const authLogin = yield* Effect.promise(() =>
+            fetch(`${origin}/mai-auth/login`, {
+              method: "POST",
+              headers: { ...authHeaders, "content-type": "application/json" },
+              body: JSON.stringify({ identifier: "", password: "" }),
+            }),
+          )
+          expect(authLogin.status).toBe(400)
+          expect(authLogin.headers.get("content-type")).toContain("application/json")
+          expect(yield* Effect.promise(() => authLogin.json())).toMatchObject({
+            ok: false,
+            code: "missing_credentials",
+          })
+
+          // Les requêtes non-GET hors routes API/auth continuent d'être refusées en 405 par l'enveloppe Web.
+          const postShell = yield* Effect.promise(() => fetch(`${origin}/workspace/example`, { method: "POST" }))
+          expect(postShell.status).toBe(405)
         }),
       ).pipe(Effect.provide(NodeFileSystem.layer)),
     )

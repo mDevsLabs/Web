@@ -20,7 +20,6 @@ import { AbsolutePath } from "@mdevs/mai-core/schema"
 import { Session } from "@mdevs/mai-core/session"
 import { SessionContext } from "@mdevs/mai-core/session/context"
 import { SessionCwdInstructions } from "@mdevs/mai-core/session/cwd-instructions"
-import { Skill } from "@mdevs/mai-core/skill"
 import { SkillInstructions } from "@mdevs/mai-core/skill/instructions"
 import { Tool } from "@mdevs/mai-core/tool"
 import { SkillTool } from "@mdevs/mai-core/tool/plugin/skill"
@@ -31,7 +30,7 @@ import { AppNodeBuilder } from "@mdevs/mai-core/effect/app-node-builder"
 import { LayerNode } from "@mdevs/mai-util/effect/layer-node"
 import { Effect, Layer, Schema } from "effect"
 import { testEffect } from "./lib/effect"
-import { host } from "./plugin/host"
+import { agentHost, host } from "./plugin/host"
 import { PluginTestLayer } from "./plugin/fixture"
 
 let discoveryCalls = 0
@@ -56,7 +55,7 @@ const fakeMcpTool = {
   server: Mcp.ServerName.make("mai_plugins"),
   name: "get_weather",
   description: "Météo synchronisée",
-  inputSchema: { type: "object", properties: { city: { type: "string" } } },
+  inputSchema: { type: "object" as const, properties: { city: { type: "string" } } },
 }
 
 const makeLayer = () =>
@@ -65,11 +64,11 @@ const makeLayer = () =>
     AppNodeBuilder.build(LayerNode.group([SessionContext.node, FileMutation.node, FileWrite.node, Formatter.node]), [
       Location.node.replace(Location.boundNode({ directory: AbsolutePath.make("/project") })),
       CodeModeApi.node.replace(Layer.succeed(CodeModeApi.Service, CodeModeApi.disabled)),
-      Flag.node.replace(Flag.testLayer(["full_codemode"], { app: { channel: "local" } })),
+      Flag.node.replace(Flag.testLayer([], { app: { channel: "local" }, overrides: "full_codemode" })),
       WebSearch.node.replace(
         Layer.mock(WebSearch.Service, {
           available: () => Effect.succeed(true),
-          search: () => Effect.succeed({ content: "ok", citations: [] }),
+          query: () => Effect.succeed(new WebSearch.Response({ providerID: WebSearch.ID.make("test"), results: [] })),
         }),
       ),
       Mcp.node.replace(
@@ -149,12 +148,7 @@ describe("Agent (ex-Build) et mode Chat", () => {
 
       yield* AgentPlugin.Plugin.effect(
         host({
-          agent: {
-            get: agents.get,
-            list: agents.list,
-            transform: agents.transform,
-            reload: agents.reload,
-          },
+          agent: agentHost(agents),
           tool: {
             list: () => Effect.die("unused"),
             transform: tools.transform,
@@ -165,120 +159,146 @@ describe("Agent (ex-Build) et mode Chat", () => {
       )
 
       const buildAgent = yield* agents.get(Agent.defaultID)
-      expect(buildAgent?.id).toBe("build")
-      expect(buildAgent?.name).toBe("Agent")
+      expect(buildAgent?.id).toBe(Agent.defaultID)
+      expect(buildAgent?.name).toBe(Agent.Name.make("Agent"))
       expect(buildAgent?.mode).toBe("primary")
 
       const chatAgent = yield* agents.get(Agent.chatID)
-      expect(chatAgent?.id).toBe("chat")
-      expect(chatAgent?.name).toBe("Chat")
+      expect(chatAgent?.id).toBe(Agent.chatID)
+      expect(chatAgent?.name).toBe(Agent.Name.make("Chat"))
       expect(chatAgent?.mode).toBe("primary")
       expect(chatAgent?.system).toContain("mode Chat")
     }),
   )
 
-  it.effect("mode Chat n'expose que MCP, skills et websearch, et ignore toutes les instructions AGENTS.md/workspace", () =>
-    Effect.gen(function* () {
-      discoveryCalls = 0
-      builtinsCalls = 0
-      cwdCalls = 0
-      machineCalls = 0
-      referenceCalls = 0
-      secretCalls = 0
+  it.effect(
+    "mode Chat expose uniquement les outils non locaux (Web, question, MCP/ressources, skills, médias, artefacts) et ignore les instructions locales",
+    () =>
+      Effect.gen(function* () {
+        discoveryCalls = 0
+        builtinsCalls = 0
+        cwdCalls = 0
+        machineCalls = 0
+        referenceCalls = 0
+        secretCalls = 0
 
-      const agents = yield* Agent.Service
-      const tools = yield* Tool.Service
-      const sessions = yield* Session.Service
-      const context = yield* SessionContext.Service
+        const agents = yield* Agent.Service
+        const tools = yield* Tool.Service
+        const sessions = yield* Session.Service
+        const context = yield* SessionContext.Service
 
-      yield* AgentPlugin.Plugin.effect(
-        host({
-          agent: {
-            get: agents.get,
-            list: agents.list,
-            transform: agents.transform,
-            reload: agents.reload,
-          },
+        yield* AgentPlugin.Plugin.effect(
+          host({
+            agent: agentHost(agents),
+            tool: {
+              list: () => Effect.die("unused"),
+              transform: tools.transform,
+              reload: tools.reload,
+              hook: () => Effect.succeed({ dispose: Effect.void }),
+            },
+          }),
+        )
+
+        // Enregistrer un panel représentatif d'outils (MCP + outils Chat + outils locaux/Code Mode)
+        const pluginHost = host({
+          agent: agentHost(agents),
           tool: {
             list: () => Effect.die("unused"),
             transform: tools.transform,
             reload: tools.reload,
             hook: () => Effect.succeed({ dispose: Effect.void }),
           },
-        }),
-      )
-
-      // Enregistrer un panel représentatif d'outils (MCP + skill + websearch + shell + read + mai)
-      const pluginHost = host({
-        agent: {
-          get: agents.get,
-          list: agents.list,
-          transform: agents.transform,
-          reload: agents.reload,
-        },
-        tool: {
-          list: () => Effect.die("unused"),
-          transform: tools.transform,
-          reload: tools.reload,
-          hook: () => Effect.succeed({ dispose: Effect.void }),
-        },
-      })
-      yield* SkillTool.Plugin.effect(pluginHost)
-      yield* WebSearchTool.Plugin.effect(pluginHost)
-      // Ajouter directement l'outil MCP simulé et des outils locaux/Code Mode dans le registre
-      yield* tools.transform((editor) => {
-        editor.add({
-          name: fakeMcpTool.name,
-          options: { namespace: McpTool.namespace(fakeMcpTool.server), codemode: false },
-          description: fakeMcpTool.description ?? "MCP",
-          input: Schema.Unknown,
-          output: Schema.Unknown,
-          execute: () => Effect.succeed({ output: "ok" }),
         })
-        for (const name of ["shell", "read", "edit", "execute", "mai_rename"]) {
+        yield* SkillTool.Plugin.effect(pluginHost)
+        yield* WebSearchTool.Plugin.effect(pluginHost)
+        // Ajouter directement l'outil MCP simulé, les outils conversationnels étendus et les outils locaux à exclure
+        yield* tools.transform((editor) => {
           editor.add({
-            name,
-            options: { codemode: false },
-            description: `Outil local ${name}`,
+            name: fakeMcpTool.name,
+            options: { namespace: McpTool.namespace(fakeMcpTool.server), codemode: false },
+            description: fakeMcpTool.description ?? "MCP",
             input: Schema.Unknown,
             output: Schema.Unknown,
-            execute: () => Effect.succeed({ output: name }),
+            execute: () => Effect.succeed({ output: "ok" }),
           })
-        }
-      })
+          for (const name of ["list_mcp_resources", "read_mcp_resource", "artifact_create"]) {
+            editor.add({
+              name,
+              options: { namespace: "mai", codemode: false },
+              description: `Outil Chat mAI ${name}`,
+              input: Schema.Unknown,
+              output: Schema.Unknown,
+              execute: () => Effect.succeed({ output: name }),
+            })
+          }
+          for (const name of ["webfetch", "question", "generate_image", "generate_video", "todowrite"]) {
+            editor.add({
+              name,
+              options: { codemode: false },
+              description: `Outil Chat ${name}`,
+              input: Schema.Unknown,
+              output: Schema.Unknown,
+              execute: () => Effect.succeed({ output: name }),
+            })
+          }
+          for (const name of ["shell", "read", "edit", "execute", "mai_rename"]) {
+            editor.add({
+              name,
+              options: { codemode: false },
+              description: `Outil local ${name}`,
+              input: Schema.Unknown,
+              output: Schema.Unknown,
+              execute: () => Effect.succeed({ output: name }),
+            })
+          }
+        })
 
-      const session = yield* sessions.create({
-        location: Location.Ref.make({ directory: AbsolutePath.make("/project") }),
-        agent: Agent.chatID,
-        model: Model.Ref.make({ providerID: Provider.ID.make("openai"), id: Model.ID.make("gpt-5") }),
-      })
+        const session = yield* sessions.create({
+          location: Location.Ref.make({ directory: AbsolutePath.make("/project") }),
+          agent: Agent.chatID,
+          model: Model.Ref.make({ providerID: Provider.ID.make("openai"), id: Model.ID.make("gpt-5") }),
+        })
 
-      const selection = yield* context.select(session.id)
-      const names = selection.tools.definitions.map((d) => d.name)
+        const selection = yield* context.select(session.id)
+        const names = selection.tools.definitions.map((d) => d.name)
 
-      expect(selection.tools.codeModeCatalog).toBeUndefined()
-      expect(names.sort()).toEqual(["mai_plugins_get_weather", "skill", "websearch"])
-      expect(names).not.toContain("shell")
-      expect(names).not.toContain("read")
-      expect(names).not.toContain("execute")
-      expect(names).not.toContain("mai_rename")
+        expect(selection.tools.codeModeCatalog).toBeUndefined()
+        expect(names.sort()).toEqual([
+          "generate_image",
+          "generate_video",
+          "mai_artifact_create",
+          "mai_list_mcp_resources",
+          "mai_plugins_get_weather",
+          "mai_read_mcp_resource",
+          "question",
+          "skill",
+          "todowrite",
+          "webfetch",
+          "websearch",
+        ])
+        expect(names).not.toContain("shell")
+        expect(names).not.toContain("read")
+        expect(names).not.toContain("edit")
+        expect(names).not.toContain("execute")
+        expect(names).not.toContain("mai_rename")
 
-      // Aucune instruction AGENTS.md, CWD, builtins, secrets, machine ou reference n'a été chargée
-      expect(discoveryCalls).toBe(0)
-      expect(builtinsCalls).toBe(0)
-      expect(cwdCalls).toBe(0)
-      expect(machineCalls).toBe(0)
-      expect(referenceCalls).toBe(0)
-      expect(secretCalls).toBe(0)
+        // Aucune instruction AGENTS.md, CWD, builtins, secrets, machine ou reference n'a été chargée
+        expect(discoveryCalls).toBe(0)
+        expect(builtinsCalls).toBe(0)
+        expect(cwdCalls).toBe(0)
+        expect(machineCalls).toBe(0)
+        expect(referenceCalls).toBe(0)
+        expect(secretCalls).toBe(0)
 
-      const observed = yield* Instructions.read(selection.instructions)
-      const keys = observed.map((o) => String(o.key))
-      expect(keys).toContain("test/skills")
-      expect(keys).toContain("core/agent")
-      const values = observed.map((o) => JSON.stringify(o.value)).join("\n")
-      expect(values).not.toContain("AGENTS_MD_DO_NOT_LOAD")
-      expect(values).not.toContain("CWD_AGENTS_MD_DO_NOT_LOAD")
-      expect(values).not.toContain("BUILTINS_ENV_DO_NOT_LOAD")
-    }),
+        const observed = yield* Instructions.read(selection.instructions)
+        const keys = observed.map((o) => String(o.key))
+        expect(keys).toContain("test/skills")
+        expect(selection.agent.info.system).toContain("Date courante")
+        expect(keys).toContain("core/agent")
+        const values = observed.map((o) => JSON.stringify(o.value)).join("\n")
+        expect(values).not.toContain("AGENTS_MD_DO_NOT_LOAD")
+        expect(values).not.toContain("CWD_AGENTS_MD_DO_NOT_LOAD")
+        expect(values).not.toContain("BUILTINS_ENV_DO_NOT_LOAD")
+      }),
   )
 })

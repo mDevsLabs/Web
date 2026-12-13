@@ -11,7 +11,21 @@ import type { Embeds, Log, Persisted, ServerEndpoints, Windows } from "@mdevs/ma
 import { createBrowserPage, type BrowserPage, type Shared } from "./chromium"
 import { browserFailure, CodedError, keepsOpenedTab, missingArtifact, PageEndedError, pageReports } from "./errors"
 import { createBrowserNetwork, createDirectNetwork, type BrowserNetwork } from "./network"
-import { activityOwner, agentDriven, agentTabShow, agentRefusal, childActivity, createdActivity, destinationOrigin, normalizeURL, recordPageInput, recordTabFocus, refusal, restoreRefusal, type TabActivity } from "./policy"
+import {
+  activityOwner,
+  agentDriven,
+  agentTabShow,
+  agentRefusal,
+  childActivity,
+  createdActivity,
+  destinationOrigin,
+  normalizeURL,
+  recordPageInput,
+  recordTabFocus,
+  refusal,
+  restoreRefusal,
+  type TabActivity,
+} from "./policy"
 import type { Profile } from "./profile"
 import { createRefs } from "./refs"
 import type { FindAction, PaneEvent, PromptAnswer, Viewport } from "./ipc"
@@ -300,7 +314,8 @@ export function createBrowserPane(input: {
 
             handle.source = source
             handle.artifacts = () => artifactPages(previews, server, session.location.directory, abort.signal)
-            handle.workspace = () => workspacePages(previews, input.verifier, session.location.directory, source, abort.signal)
+            handle.workspace = () =>
+              workspacePages(previews, input.verifier, session.location.directory, source, abort.signal)
 
             if (shared) handle.network = createDirectNetwork(input.profile.session)
 
@@ -341,8 +356,10 @@ export function createBrowserPane(input: {
               send(
                 rpc.result({ ...attachment, requestID, outcome: wireOutcome(outcome) }, options).pipe(
                   // An older server can reject a locally valid result. Settle the same request, never rerun it.
-                  Effect.catchIf(error => Schema.isSchemaError(error) || ("type" in error && error.type === "rpc.invalid_input"),
-                    () => rpc.result({ ...attachment, requestID, outcome: invalidReply }, options)),
+                  Effect.catchIf(
+                    (error) => Schema.isSchemaError(error) || ("type" in error && error.type === "rpc.invalid_input"),
+                    () => rpc.result({ ...attachment, requestID, outcome: invalidReply }, options),
+                  ),
                 ),
               )
 
@@ -358,7 +375,9 @@ export function createBrowserPane(input: {
               send(
                 rpc.state({ ...attachment, state }, options).pipe(
                   Effect.retry({
-                    while: (error) => !Schema.isSchemaError(error) && !("type" in error && ["unavailable", "rpc.invalid_input"].includes(error.type)),
+                    while: (error) =>
+                      !Schema.isSchemaError(error) &&
+                      !("type" in error && ["unavailable", "rpc.invalid_input"].includes(error.type)),
                     schedule: Schedule.min([Schedule.exponential("250 millis"), Schedule.spaced("10 seconds")]),
                   }),
                 ),
@@ -376,7 +395,11 @@ export function createBrowserPane(input: {
                       await execute(binding, command, abort.signal, "agent").then(
                         (result) => ({ type: "success" as const, result }),
                         // A command stopped because its tab's page ended hears why, not that it was cancelled.
-                        (cause: unknown) => browserFailure(command.action, abort.signal.reason instanceof PageEndedError ? abort.signal.reason : cause),
+                        (cause: unknown) =>
+                          browserFailure(
+                            command.action,
+                            abort.signal.reason instanceof PageEndedError ? abort.signal.reason : cause,
+                          ),
                       ),
                     )
                   }),
@@ -393,9 +416,17 @@ export function createBrowserPane(input: {
                   Effect.sync(() => {
                     if (abort.signal.aborted) return
                     const error = Option.getOrUndefined(Cause.findErrorOption(cause))
-                    reply(requestID, Schema.isSchemaError(error) ? {
-                      type: "failure", code: "unsupported", message: "This desktop cannot decode the requested browser operation. Check the desktop and server versions.",
-                    } : invalidReply)
+                    reply(
+                      requestID,
+                      Schema.isSchemaError(error)
+                        ? {
+                            type: "failure",
+                            code: "unsupported",
+                            message:
+                              "This desktop cannot decode the requested browser operation. Check the desktop and server versions.",
+                          }
+                        : invalidReply,
+                    )
                   }),
                 ),
                 Effect.forkScoped,
@@ -460,7 +491,9 @@ export function createBrowserPane(input: {
               // plugins and still refuses has no browser. An attachment the server accepted and then dropped stays
               // dropped: the server evicted its idle Location, which another call would start again.
               Effect.catchIf(
-                (error) => attachmentFailure(error) === "unavailable" && selectBinding(machine.state, binding)?.status === "connecting",
+                (error) =>
+                  attachmentFailure(error) === "unavailable" &&
+                  selectBinding(machine.state, binding)?.status === "connecting",
                 () => loaded.pipe(Effect.andThen(attach)),
               ),
               // Once a prewarmed binary WebSocket owns attachment liveness, a reverse-proxy idle timeout on the
@@ -570,15 +603,25 @@ export function createBrowserPane(input: {
       owned(window, binding)
       const handle = handles.get(binding)
       const origin = destinationOrigin(address)
-      const current = () => page(binding, tabID)?.contents.getURL() ?? selectTabSlot(machine.state, binding, tabID)?.tab.url
+      const current = () =>
+        page(binding, tabID)?.contents.getURL() ?? selectTabSlot(machine.state, binding, tabID)?.tab.url
 
       if (!handle || !origin || destinationOrigin(current() ?? "") !== origin) throw new Error("browser.site.changed")
       page(binding, tabID)?.personCommand()
       const session = electron.session.fromPartition(handle.partition)
-      await session.clearData({ origins: [origin], originMatchingMode: "origin-in-all-contexts", dataTypes: ["cache", "serviceWorkers"] })
+      await session.clearData({
+        origins: [origin],
+        originMatchingMode: "origin-in-all-contexts",
+        dataTypes: ["cache", "serviceWorkers"],
+      })
 
       if (handle.abort.signal.aborted || destinationOrigin(current() ?? "") !== origin) return
-      await execute(binding, { action: { type: "reload", tabID, ignoreCache: true }, files: [] }, handle.abort.signal, "user")
+      await execute(
+        binding,
+        { action: { type: "reload", tabID, ignoreCache: true }, files: [] },
+        handle.abort.signal,
+        "user",
+      )
     },
     async clearSite(window: number, binding: string, tabID: Browser.TabID) {
       owned(window, binding)
@@ -588,9 +631,10 @@ export function createBrowserPane(input: {
       owned(window, binding)
       const tab = page(binding, tabID)
       const url = tab?.state().url
-      const file = url && await workspaceFile(input.verifier, url, selectFileRoots(machine.state, binding))
+      const file = url && (await workspaceFile(input.verifier, url, selectFileRoots(machine.state, binding)))
 
-      if (!file || !tab || page(binding, tabID) !== tab || tab.state().url !== url) throw new Error("browser.address.workspace")
+      if (!file || !tab || page(binding, tabID) !== tab || tab.state().url !== url)
+        throw new Error("browser.address.workspace")
       // Reveal a regular file in its folder; never hand even a validated file to its executable association.
       electron.shell.showItemInFolder(file.path)
     },
@@ -606,10 +650,7 @@ export function createBrowserPane(input: {
       const url = command.type === "navigate" || command.type === "tabs.open" ? command.url : undefined
 
       // The window explains a refused address by its code; the agent's commands get main's own message instead.
-      const reason =
-        url === undefined
-          ? undefined
-          : refusal(url, pagePolicy(binding))
+      const reason = url === undefined ? undefined : refusal(url, pagePolicy(binding))
 
       if (reason) throw new Error(reason)
 
@@ -653,7 +694,15 @@ export function createBrowserPane(input: {
       const grant = handle.pluginTabs.reserve(owner)
 
       // Never adopt an existing file tab, even when this plugin opens the same URL as the user.
-      await execute(binding, { action: { type: "tabs.open", url }, files: [] }, handle.abort.signal, "user", "new", undefined, grant.created)
+      await execute(
+        binding,
+        { action: { type: "tabs.open", url }, files: [] },
+        handle.abort.signal,
+        "user",
+        "new",
+        undefined,
+        grant.created,
+      )
       grant.settled()
 
       return grant.id
@@ -676,7 +725,8 @@ export function createBrowserPane(input: {
       const storageKey = `${server}\n${session}`
 
       for (const binding of handles.keys()) {
-        if (selectBinding(machine.state,binding)?.storageKey === storageKey) dispatchBinding(binding,{type:"client.closed"})
+        if (selectBinding(machine.state, binding)?.storageKey === storageKey)
+          dispatchBinding(binding, { type: "client.closed" })
       }
 
       restore.remove(storageKey)
@@ -720,7 +770,9 @@ export function createBrowserPane(input: {
 
   function perform(effect: PaneEffect) {
     if (effect.type === "save-restore") {
-      const activities = Array.from(handles.values()).flatMap((handle) => (handle.storageKey === effect.storageKey ? [handle.activity] : []))
+      const activities = Array.from(handles.values()).flatMap((handle) =>
+        handle.storageKey === effect.storageKey ? [handle.activity] : [],
+      )
 
       return restore.save(effect.storageKey, effect.snapshot, (tabID) =>
         activities.map((activity) => activity.get(tabID)).find((tab) => !!tab && agentDriven(tab)),
@@ -750,7 +802,11 @@ export function createBrowserPane(input: {
       // A binding's last state says why it closed. The window lists no tab of a session another window took or the
       // server lacks, so the log names the reason, and how many tabs the window keeps for its next registration.
       if (effect.event.type === "state")
-        input.log.write("info", "browser pane closed", { session: handle.session, reason: effect.event.error, kept: effect.event.state?.tabs.length ?? 0 })
+        input.log.write("info", "browser pane closed", {
+          session: handle.session,
+          reason: effect.event.error,
+          kept: effect.event.state?.tabs.length ?? 0,
+        })
 
       return emit(effect.binding, effect.event)
     }
@@ -762,7 +818,9 @@ export function createBrowserPane(input: {
     }
 
     if (effect.type === "abort-requests")
-      return effect.requestIDs.forEach((requestID) => handle.requests.get(requestID)?.abort(effect.ended && new PageEndedError(effect.ended)))
+      return effect.requestIDs.forEach((requestID) =>
+        handle.requests.get(requestID)?.abort(effect.ended && new PageEndedError(effect.ended)),
+      )
 
     if (effect.type === "release-pages")
       return effect.attempts.forEach((attempt) => {
@@ -823,7 +881,13 @@ export function createBrowserPane(input: {
   }
 
   function pagePolicy(binding: string) {
-    return { fileRoots: selectFileRoots(machine.state, binding), extensions: extensions(binding), home: homedir(), remote: remoteSource(binding)?.prefix, artifacts: true }
+    return {
+      fileRoots: selectFileRoots(machine.state, binding),
+      extensions: extensions(binding),
+      home: homedir(),
+      remote: remoteSource(binding)?.prefix,
+      artifacts: true,
+    }
   }
 
   /** The tab's current page. */
@@ -846,7 +910,12 @@ export function createBrowserPane(input: {
 
     if (denied && navigateTo === undefined) {
       dispatchBinding(binding, { type: "restore.refused", tabID, reason: denied })
-      throw new CodedError(Browser.FailureCode.previewUnavailable, denied === "browser.restore.outside" ? "This file is now outside the session’s workspace. Open a file in the current workspace instead." : "This saved address is no longer allowed in this session.")
+      throw new CodedError(
+        Browser.FailureCode.previewUnavailable,
+        denied === "browser.restore.outside"
+          ? "This file is now outside the session’s workspace. Open a file in the current workspace instead."
+          : "This saved address is no longer allowed in this session.",
+      )
     }
 
     // The user can replace the refused address. Check the replacement before allocating even a blank page.
@@ -911,7 +980,9 @@ export function createBrowserPane(input: {
     const page = createBrowserPage(win, {
       id,
       activity,
-      userInput: () => { if (current()) handle.pluginTabs.forget(id) },
+      userInput: () => {
+        if (current()) handle.pluginTabs.forget(id)
+      },
       passkeysRestricted: () => handle.passkeys.restricted(id),
       // Every page of the group refuses from now on, or fails where it cannot; one created later refuses from its first
       // document.
@@ -919,7 +990,11 @@ export function createBrowserPane(input: {
         handle.passkeys.restrict(id).forEach((tabID) => {
           const attempt = selectPageAttempt(machine.state, binding, tabID)
 
-          if (attempt !== undefined) void handle.pages.get(attempt)?.restrictPasskeys().catch(() => undefined)
+          if (attempt !== undefined)
+            void handle.pages
+              .get(attempt)
+              ?.restrictPasskeys()
+              .catch(() => undefined)
         }),
       partition: handle.partition,
       network: handle.network,
@@ -940,19 +1015,32 @@ export function createBrowserPane(input: {
       local: handle.shared,
       // What a web page waits for before its load is issued: in the profile its content filters, in a remote server's
       // partition the first copy of the sign-ins, so a restored tab opens signed in.
-      waitForFilters: handle.shared ? input.profile.waitForFilters : (url, signal) => (/^https?:\/\//i.test(url) ? handle.signedIn?.(signal) : undefined),
+      waitForFilters: handle.shared
+        ? input.profile.waitForFilters
+        : (url, signal) => (/^https?:\/\//i.test(url) ? handle.signedIn?.(signal) : undefined),
       signal: handle.abort.signal,
       extensions: () => extensions(binding),
       shared,
       menu: {
         t: input.t,
-        extensions: (contents, params) => handle.shared ? input.profile.extensionMenu(contents, params) : [],
+        extensions: (contents, params) => (handle.shared ? input.profile.extensionMenu(contents, params) : []),
         navigate: async (type) => {
-          const action = type === "hardReload" ? { type: "reload", tabID: id, ignoreCache: true } as const : { type, tabID: id }
+          const action =
+            type === "hardReload" ? ({ type: "reload", tabID: id, ignoreCache: true } as const) : { type, tabID: id }
 
           if (current()) await execute(binding, { action, files: [] }, handle.abort.signal, "user")
         },
-        open: async (url, background) => { if (current()) await execute(binding, { action: { type: "tabs.open", url, ...(background && { focus: false }) }, files: [] }, handle.abort.signal, "user", "new", { activity: childActivity(activity), beside: id }) },
+        open: async (url, background) => {
+          if (current())
+            await execute(
+              binding,
+              { action: { type: "tabs.open", url, ...(background && { focus: false }) }, files: [] },
+              handle.abort.signal,
+              "user",
+              "new",
+              { activity: childActivity(activity), beside: id },
+            )
+        },
         verifier: input.verifier,
       },
       embeds: input.embeds,
@@ -1010,7 +1098,14 @@ export function createBrowserPane(input: {
       popup: (popupOptions, background, activity, refused) => {
         const agent = activityOwner(activity) === "agent"
         // The person's tab stands beside this one. The agent's goes to the end, as its own tabs do.
-        const popup = create(binding, { initialize: false, popupOptions, activity, opener: id, refused, beside: agent ? undefined : { tabID: id, front: !background } })
+        const popup = create(binding, {
+          initialize: false,
+          popupOptions,
+          activity,
+          opener: id,
+          refused,
+          beside: agent ? undefined : { tabID: id, front: !background },
+        })
 
         if (agent) {
           announce(binding, popup.state().id, "none", !background)
@@ -1038,20 +1133,36 @@ export function createBrowserPane(input: {
     }
 
     handle.pages.set(attempt, page)
-    searches.set(page, createPageFind(page.contents, (view) => {
-      if (current()) emit(binding, { type: "find", tabID: id, view })
-    }, () => {
-      if (focused() && win.isFocused() && page.view.getVisible()) page.contents.focus()
-    }))
+    searches.set(
+      page,
+      createPageFind(
+        page.contents,
+        (view) => {
+          if (current()) emit(binding, { type: "find", tabID: id, view })
+        },
+        () => {
+          if (focused() && win.isFocused() && page.view.getVisible()) page.contents.focus()
+        },
+      ),
+    )
     downloads.set(page.contents.id, page.download)
     input.profile.permissions.set(page.contents.id, page.permissions)
-    dispatchBinding(binding, { type: "tab.opened", tabID: id, attempt, tab: options.restore ?? page.state(), beside: options.beside })
+    dispatchBinding(binding, {
+      type: "tab.opened",
+      tabID: id,
+      attempt,
+      tab: options.restore ?? page.state(),
+      beside: options.beside,
+    })
     // Straight to the window, not through the server report: the embed is local to this desktop.
     emit(binding, { type: "embed", tabID: id, embed: page.embed })
     // A page that does not become ready reports that itself, through `fail`.
-    void page.ready.then(() => {
-      if (current()) dispatchBinding(binding, { type: "tab.published", tabID: id, attempt, tab: page.state() })
-    }, () => undefined)
+    void page.ready.then(
+      () => {
+        if (current()) dispatchBinding(binding, { type: "tab.published", tabID: id, attempt, tab: page.state() })
+      },
+      () => undefined,
+    )
 
     registering.move()
 
@@ -1070,11 +1181,19 @@ export function createBrowserPane(input: {
     focused: () => boolean,
   ) {
     const guarded = (url: string, caller: string) => {
-      if (URL.parse(url)?.protocol === "chrome-extension:" && !extensionResource(url, `chrome-extension://${caller}`, (id) => page.contents.session.extensions.getExtension(id)))
+      if (
+        URL.parse(url)?.protocol === "chrome-extension:" &&
+        !extensionResource(url, `chrome-extension://${caller}`, (id) =>
+          page.contents.session.extensions.getExtension(id),
+        )
+      )
         throw new Error("Extensions can open only their own extension pages.")
 
       if (/^file:/i.test(url)) throw new Error("Extensions do not have file access.")
-      const reason = refusal(url, { fileRoots: selectFileRoots(machine.state, binding), extensions: extensions(binding) })
+      const reason = refusal(url, {
+        fileRoots: selectFileRoots(machine.state, binding),
+        extensions: extensions(binding),
+      })
 
       if (reason) throw new Error(`This browser does not open ${url}.`)
 
@@ -1095,7 +1214,9 @@ export function createBrowserPane(input: {
           { activity: page.childActivity() },
         )
 
-        const created = Option.getOrUndefined(Schema.decodeUnknownOption(Schema.Struct({ id: Browser.TabID }))(opened.value))
+        const created = Option.getOrUndefined(
+          Schema.decodeUnknownOption(Schema.Struct({ id: Browser.TabID }))(opened.value),
+        )
         const contents = created ? load(binding, created.id)?.contents : undefined
 
         if (!contents) throw new Error("The tab did not open.")
@@ -1131,7 +1252,15 @@ export function createBrowserPane(input: {
     dispatchBinding(binding, { type: "tab.published", tabID, attempt, tab: page.state() })
   }
 
-  async function execute(binding: string, command: Browser.Command, signal: AbortSignal, origin: "agent" | "user", intent: "present" | "new" = "new", from?: { readonly activity: TabActivity; readonly beside?: Browser.TabID }, created?: (id: Browser.TabID) => void): Promise<Browser.Result> {
+  async function execute(
+    binding: string,
+    command: Browser.Command,
+    signal: AbortSignal,
+    origin: "agent" | "user",
+    intent: "present" | "new" = "new",
+    from?: { readonly activity: TabActivity; readonly beside?: Browser.TabID },
+    created?: (id: Browser.TabID) => void,
+  ): Promise<Browser.Result> {
     const action = command.action
 
     const present = (tabID: Browser.TabID, reveal: "none" | "tab" = "none", active = true) => {
@@ -1157,13 +1286,20 @@ export function createBrowserPane(input: {
     // with: its open made a tab, though it has no page to answer with yet.
     const stillLoading = (unfinished: Error | undefined, tabID: Browser.TabID) => {
       if (unfinished && origin === "agent")
-        throw new Error(`${unfinished.message} The tab stays open as ${tabID}: use that tabID with browser.wait, browser.reload or browser.tabs.close, and do not open the address again.`, { cause: unfinished })
+        throw new Error(
+          `${unfinished.message} The tab stays open as ${tabID}: use that tabID with browser.wait, browser.reload or browser.tabs.close, and do not open the address again.`,
+          { cause: unfinished },
+        )
     }
 
     // Undoes a tab this command made and could show no page in. The log names it: no person and no close tool did.
     const rollback = (tabID: Browser.TabID, opened: BrowserPage) => {
       if (page(binding, tabID) !== opened) return
-      input.log.write("warn", "browser tab closed: its open failed", { session: handles.get(binding)?.session, action: action.type, origin })
+      input.log.write("warn", "browser tab closed: its open failed", {
+        session: handles.get(binding)?.session,
+        action: action.type,
+        origin,
+      })
       dispatchBinding(binding, { type: "tab.closed", tabID })
     }
 
@@ -1188,16 +1324,27 @@ export function createBrowserPane(input: {
         "Browser request was cancelled. Do not repeat a mutating action until you have inspected its outcome.",
       )
 
-    if (action.type === "tabs.list") return { value: inventory(binding, origin === "agent" ? "agent" : "window"), files: [] }
+    if (action.type === "tabs.list")
+      return { value: inventory(binding, origin === "agent" ? "agent" : "window"), files: [] }
 
     // The address a tab loads this workspace file from, once the session is known to read it still.
     const fileURL = async (path: string) => {
       const roots = selectFileRoots(machine.state, binding)
       const remote = remoteSource(binding)
-      const url = remote ? `${remote.prefix}${path.split("/").map(encodeURIComponent).join("/")}` : roots[0] && workspaceFileURL(roots[0], path)
+      const url = remote
+        ? `${remote.prefix}${path.split("/").map(encodeURIComponent).join("/")}`
+        : roots[0] && workspaceFileURL(roots[0], path)
 
-      if (!url || !(remote ? Number.isSafeInteger(await remote.stat(path, signal)) : await workspaceFile(input.verifier, url, roots)))
-        throw new CodedError(Browser.FailureCode.previewUnavailable, "The workspace file no longer exists or cannot be read by this session.")
+      if (
+        !url ||
+        !(remote
+          ? Number.isSafeInteger(await remote.stat(path, signal))
+          : await workspaceFile(input.verifier, url, roots))
+      )
+        throw new CodedError(
+          Browser.FailureCode.previewUnavailable,
+          "The workspace file no longer exists or cannot be read by this session.",
+        )
       signal.throwIfAborted()
       normalizeURL(url, pagePolicy(binding))
 
@@ -1230,7 +1377,8 @@ export function createBrowserPane(input: {
       // The window owns file tabs. A session that is not on screen does not open the file, now or later.
       const win = handles.get(binding)?.win
 
-      if (win && !win.isDestroyed() && win.isVisible() && !win.isMinimized()) emit(binding, { type: "preview", path: action.path })
+      if (win && !win.isDestroyed() && win.isVisible() && !win.isMinimized())
+        emit(binding, { type: "preview", path: action.path })
 
       return { value: { path: action.path }, files: [] }
     }
@@ -1341,7 +1489,13 @@ export function createBrowserPane(input: {
 
     const url = action.type === "navigate.path" ? await fileURL(action.path) : undefined
 
-    if (action.type === "navigate" || action.type === "navigate.path" || action.type === "back" || action.type === "forward" || action.type === "reload")
+    if (
+      action.type === "navigate" ||
+      action.type === "navigate.path" ||
+      action.type === "back" ||
+      action.type === "forward" ||
+      action.type === "reload"
+    )
       handles.get(binding)?.pluginTabs.forget(action.tabID)
     const target = acquire(action.tabID)
 
@@ -1353,7 +1507,10 @@ export function createBrowserPane(input: {
       refresh(binding, action.tabID, target)
       present(action.tabID, "tab")
 
-      return { value: { path: action.path, tabID: action.tabID, url: target.state().url, tab: target.state() }, files: [] }
+      return {
+        value: { path: action.path, tabID: action.tabID, url: target.state().url, tab: target.state() },
+        files: [],
+      }
     }
 
     const result = await target.execute(command, signal, origin)

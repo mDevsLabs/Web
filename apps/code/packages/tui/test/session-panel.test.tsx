@@ -23,7 +23,7 @@ test("/diff focuses the production session panel without sending typing to the p
   expect(setup.requests.base).toHaveLength(0)
   expect(setup.requests.diff).toHaveLength(0)
   await setup.mockInput.typeText("/diff")
-  await setup.waitForFrame((frame) => frame.includes("Open diff viewer"))
+  await setup.waitForFrame((frame) => frame.includes("Ouvrir le lecteur de diff"))
   setup.mockInput.pressEnter()
   await panelReady(setup)
   const panel = node(setup, "session-panel")
@@ -284,8 +284,8 @@ test("narrow terminals show the panel full screen, then compact, and dock again 
   retained()
   expect(setup.renderer.root.findDescendantById("diff-files")).toBeUndefined()
   expect(text(setup, "diff-review-count")).toBe("1/4")
-  expect(text(setup, "diff-footer")).toMatch(/^escape close\s+\? see all$/)
-  expect(text(setup, "diff-footer")).not.toContain("focus prompt")
+  expect(text(setup, "diff-footer")).toMatch(/^escape fermer\s+\? voir tout$/)
+  expect(text(setup, "diff-footer")).not.toContain("focaliser le prompt")
   focus(setup, "left")
   await setup.flush()
   expect(setup.renderer.currentFocusedRenderable).toBe(panel)
@@ -294,7 +294,7 @@ test("narrow terminals show the panel full screen, then compact, and dock again 
   await setup.waitFor(() => panel.width < 108 && panel.x > 0)
   retained()
   expect(setup.renderer.root.findDescendantById("diff-files")).toBeUndefined()
-  expect(text(setup, "diff-footer")).toContain("ctrl+x ← focus prompt")
+  expect(text(setup, "diff-footer")).toContain("ctrl+x ← focaliser le prompt")
   focus(setup, "left")
   await setup.waitFor(() => setup.renderer.currentFocusedEditor === prompt)
   const docked = patches.scrollTop
@@ -353,8 +353,8 @@ test("panel focus, scrolling, and fullscreen use customized keys", async () => {
   const panel = node(setup, "session-panel")
   const patches = scroll(setup)
   const splitWidth = panel.width
-  expect(text(setup, "diff-footer")).toContain("ctrl+space h focus prompt")
-  expect(text(setup, "diff-footer")).toContain("? see all")
+  expect(text(setup, "diff-footer")).toContain("ctrl+space h focaliser le prompt")
+  expect(text(setup, "diff-footer")).toContain("? voir tout")
   setup.mockInput.pressKey("f")
   setup.mockInput.pressKey("j")
   focus(setup, "left")
@@ -415,7 +415,7 @@ test.each(["none", false] as const)(
     expect(text(setup, "diff-review-count")).toBe("0/4")
     expect(prompt.plainText).toBe("")
     expect(setup.renderer.root.findDescendantById("diff-help-shortcut")).toBeUndefined()
-    expect(text(setup, "diff-footer")).not.toMatch(/ctrl\+x|see all/)
+    expect(text(setup, "diff-footer")).not.toMatch(/ctrl\+x|voir tout/)
 
     await setup.mockMouse.click(prompt.x + 1, prompt.y)
     await setup.waitFor(() => setup.renderer.currentFocusedEditor === prompt)
@@ -429,7 +429,7 @@ test.each(["none", false] as const)(
 test("Enter in the diff panel cannot approve a pending permission in either presentation", async () => {
   await using state = await tmpdir()
   await using setup = await createSessionFixture(state.path, { permission: true })
-  await setup.waitForFrame((frame) => frame.includes("Permission required"))
+  await setup.waitForFrame((frame) => frame.includes("Permission requise"))
   const permissionNode = node(setup, "session.permission")
   setup.mockInput.pressKey("F6")
   await panelReady(setup)
@@ -509,7 +509,7 @@ test("disabling the registered diff plugin closes its open panel and removes its
   await setup.waitFor(() => setup.renderer.currentFocusedEditor === prompt)
   await setup.mockInput.typeText("/plugins")
   setup.mockInput.pressEnter()
-  await setup.waitForFrame((frame) => frame.includes("Plugins") && frame.includes("show internal"))
+  await setup.waitForFrame((frame) => frame.includes("Plugins") && frame.includes("afficher internes"))
   setup.mockInput.pressKey("a", { ctrl: true })
   await setup.waitForFrame((frame) => frame.includes("mai.diffs"))
   await setup.waitFor(() => setup.renderer.currentFocusedEditor instanceof InputRenderable)
@@ -667,7 +667,7 @@ type AppFixture = Awaited<ReturnType<typeof createAppFixture>>
 
 async function ready(setup: AppFixture) {
   await setup.ready
-  await setup.waitForFrame((frame) => frame.includes("Transcript item 11") && frame.includes("Build · Model Fixture"), {
+  await setup.waitForFrame((frame) => frame.includes("Transcript item 11") && frame.includes("Agent · Model Fixture"), {
     maxPasses: 120,
   })
   await setup.waitFor(() => setup.renderer.currentFocusedEditor instanceof TextareaRenderable)

@@ -184,8 +184,7 @@ type Declared<T> = { [K in keyof T as string extends K ? never : number extends 
 
 /** Settings for a provider whose key an `authToken` can replace: one or the other, never both. */
 export type AuthTokenSettings =
-  | { readonly authToken?: never }
-  | { readonly apiKey?: never; readonly authToken?: string }
+  { readonly authToken?: never } | { readonly apiKey?: never; readonly authToken?: string }
 
 export interface Input<A extends Apis, C extends Catalog = Catalog> {
   readonly id: string
@@ -338,7 +337,7 @@ export const entrypoint =
 
 const listed = (apis: Apis): ReadonlyArray<Api.AnyApi> => Object.values(apis).flatMap(list)
 
-const list = <T>(value: T | ReadonlyArray<T> | undefined): ReadonlyArray<T> => Array<T>().concat(value ?? [])
+const list = <T>(value: T | ReadonlyArray<T> | undefined): ReadonlyArray<T> => ([] as T[]).concat(value ?? [])
 
 // Every accessor picks from its own kind's APIs only, so a model is never built on an API of another kind.
 const select = <K extends Api.Kind>(input: Input<Apis>, kind: K, name: string | undefined): Api.KindMap[K]["api"] => {

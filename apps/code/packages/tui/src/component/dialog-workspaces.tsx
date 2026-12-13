@@ -21,8 +21,7 @@ import { useRoute } from "../context/route"
 import { DialogWorktreeName } from "./dialog-worktree-name"
 
 export type WorkspaceSelection =
-  | { type: "directory"; directory: string; subdirectory: boolean }
-  | { type: "new"; name: string }
+  { type: "directory"; directory: string; subdirectory: boolean } | { type: "new"; name: string }
 type ProjectDirectory = WorktreeListOutput[number]
 
 type DialogWorkspacesProps = {
@@ -175,10 +174,10 @@ export function DialogWorkspaces(props: DialogWorkspacesProps) {
       return {
         title,
         titleView: isRemoving ? (
-          <span style={{ fg: theme.text.feedback.error.base }}>Deleting {item.location}</span>
+          <span style={{ fg: theme.text.feedback.error.base }}>Suppression de {item.location}</span>
         ) : deleting ? (
           <span style={{ fg: theme.text.action.destructive.base }}>
-            Press {shortcuts.get("dialog.move_session.delete")} again to confirm
+            Appuyez encore sur {shortcuts.get("dialog.move_session.delete")} pour confirmer
           </span>
         ) : suffix ? (
           <>
@@ -192,7 +191,7 @@ export function DialogWorkspaces(props: DialogWorkspacesProps) {
           directory: item.location,
           subdirectory: item.location !== item.root.directory,
         } as const,
-        category: item.root.directory === current ? "Current" : "Other",
+        category: item.root.directory === current ? "Actuel" : "Autres",
         titleWidth,
         truncateTitle: "left" as const,
       }
@@ -224,7 +223,7 @@ export function DialogWorkspaces(props: DialogWorkspacesProps) {
   }
 
   async function remove(option: DialogSelectOption<WorkspaceSelection | undefined>) {
-    if (!option.value || option.value.type !== "directory" || option.value.subdirectory || removing()) return
+    if (option.value?.type !== "directory" || option.value.subdirectory || removing()) return
     const data = directoryData()
     const selected = option.value
     const root = data?.find((item) => item.directory === selected.directory)
@@ -258,9 +257,10 @@ export function DialogWorkspaces(props: DialogWorkspacesProps) {
           .status({ location: { directory: selected.directory } })
           .catch(() => undefined)
         const choice = await DialogWorkspaceFileChanges.show(dialog, status?.data ?? [], {
-          title: "Delete worktree?",
-          message: "This worktree has file changes. Do you want to delete it anyway?",
-          confirm: { title: "delete", key: "d" },
+          title: "Supprimer l’arbre de travail ?",
+          message:
+            "Cet arbre de travail contient des modifications de fichiers. Voulez-vous tout de même le supprimer ?",
+          confirm: { title: "supprimer", key: "d" },
         })
         if (choice !== "yes") {
           reopen()
@@ -279,7 +279,7 @@ export function DialogWorkspaces(props: DialogWorkspacesProps) {
         if (forcedError) {
           toast.show({
             variant: "error",
-            title: "Failed to delete worktree",
+            title: "Impossible de supprimer l’arbre de travail",
             message: errorMessage(forcedError),
           })
           reopen()
@@ -293,7 +293,7 @@ export function DialogWorkspaces(props: DialogWorkspacesProps) {
       }
       toast.show({
         variant: "error",
-        title: "Failed to delete worktree",
+        title: "Impossible de supprimer l’arbre de travail",
         message: errorMessage(error),
       })
       return
@@ -326,11 +326,11 @@ export function DialogWorkspaces(props: DialogWorkspacesProps) {
     <box minHeight={showError() ? 5 : fullHeight()}>
       <DialogSelect
         grow
-        title="Worktrees"
+        title="Arbres de travail"
         titleView={
           <box flexDirection="row" gap={1}>
             <text fg={theme.text.base} attributes={TextAttributes.BOLD}>
-              Worktrees
+              Arbres de travail
             </text>
             <Show when={working() || directories.loading || loadedProject.loading}>
               <Spinner />
@@ -344,24 +344,24 @@ export function DialogWorkspaces(props: DialogWorkspacesProps) {
           showError() ? (
             <box paddingLeft={DIALOG_LIST_INSET} paddingRight={DIALOG_LIST_INSET}>
               <text fg={theme.text.feedback.error.base} attributes={TextAttributes.BOLD}>
-                Could not load worktrees
+                Impossible de charger les arbres de travail
               </text>
               <text fg={theme.text.muted}>{errorMessage(loadError())}</text>
-              <text fg={theme.text.muted}>Close and reopen Worktrees to try again.</text>
+              <text fg={theme.text.muted}>Fermez et rouvrez les arbres de travail pour réessayer.</text>
             </box>
           ) : directories.loading || loadedProject.loading ? (
             <box paddingLeft={DIALOG_LIST_INSET} paddingRight={DIALOG_LIST_INSET}>
-              <text fg={theme.text.muted}>Loading worktrees…</text>
+              <text fg={theme.text.muted}>Chargement des arbres de travail…</text>
             </box>
           ) : (
             <box paddingLeft={DIALOG_LIST_INSET} paddingRight={DIALOG_LIST_INSET}>
-              <text fg={theme.text.muted}>No worktrees available</text>
+              <text fg={theme.text.muted}>Aucun arbre de travail disponible</text>
             </box>
           )
         }
         noMatchView={
           <box paddingLeft={DIALOG_LIST_INSET} paddingRight={DIALOG_LIST_INSET}>
-            <text fg={theme.text.muted}>No worktrees found</text>
+            <text fg={theme.text.muted}>Aucun arbre de travail trouvé</text>
           </box>
         }
         locked={showError() || directories.loading || loadedProject.loading || Boolean(removing())}
@@ -375,27 +375,27 @@ export function DialogWorkspaces(props: DialogWorkspacesProps) {
             ? []
             : [
                 ...(route.data.type === "session"
-                  ? [{ command: "dialog.move_session.move", title: "move", onTrigger: move }]
+                  ? [{ command: "dialog.move_session.move", title: "déplacer", onTrigger: move }]
                   : []),
                 {
                   command: "dialog.move_session.new",
-                  title: "new",
+                  title: "nouveau",
                   selection: "none",
                   onTrigger: () => void create(),
                 },
                 {
                   command: "dialog.move_session.delete",
-                  title: "delete",
+                  title: "supprimer",
                   disabled: (option) => {
                     const value = option?.value
-                    if (!value || value.type !== "directory" || value.subdirectory) return true
+                    if (value?.type !== "directory" || value.subdirectory) return true
                     return !directoryData()?.find((item) => item.directory === value.directory)?.strategy
                   },
                   onTrigger: remove,
                 },
                 {
                   command: "dialog.move_session.refresh",
-                  title: "refresh",
+                  title: "actualiser",
                   selection: "none",
                   onTrigger: () => void refresh().catch(toast.error),
                 },

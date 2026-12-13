@@ -18,7 +18,11 @@ const Options = Schema.Struct({
  * shown with its icon, with the extension's own title as the first line. Clicking one tells the extension through
  * `onClicked`; closing it, `onClosed`. Buttons, images and progress are not shown.
  */
-export function createNotifications(input: { emit: Emit; manifest: Manifests; title: (name: string) => string }): ApiModule {
+export function createNotifications(input: {
+  emit: Emit
+  manifest: Manifests
+  title: (name: string) => string
+}): ApiModule {
   // Shown notifications by extension, then by id.
   const shown = new Map<string, Map<string, Electron.Notification>>()
 
@@ -88,7 +92,9 @@ export function createNotifications(input: { emit: Emit; manifest: Manifests; ti
       "notifications.getAll": method(none, (context) =>
         Object.fromEntries([...(shown.get(context.extension.id)?.keys() ?? [])].map((id) => [id, true])),
       ),
-      "notifications.getPermissionLevel": method(none, () => (electron.Notification.isSupported() ? "granted" : "denied")),
+      "notifications.getPermissionLevel": method(none, () =>
+        electron.Notification.isSupported() ? "granted" : "denied",
+      ),
     },
     forget: (extension) => {
       const list = shown.get(extension)

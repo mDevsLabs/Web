@@ -122,7 +122,11 @@ export type PasskeyAsker = { readonly origin: string | undefined; readonly mainF
  * A command's action, started once the steps it waits for are done and, for the agent's, once the tab refuses
  * passkeys in the browser process (`restrict`); if that failed, the action never starts.
  */
-export function afterRefusal<T>(restrict: (() => Promise<void>) | undefined, steps: Promise<unknown>, action: () => T | Promise<T>) {
+export function afterRefusal<T>(
+  restrict: (() => Promise<void>) | undefined,
+  steps: Promise<unknown>,
+  action: () => T | Promise<T>,
+) {
   return Promise.all([steps, restrict?.()]).then(action)
 }
 
@@ -175,7 +179,8 @@ export function guardWebAuthn(cdp: Cdp, input: { native: boolean; refused: (aske
       const context = contexts.get(key(sessionID, event.executionContextId))
       const allowed = !state.enforced
 
-      if (!allowed) input.refused({ origin: context?.origin, mainFrame: !sessionID && !!context && context.frameId === state.top })
+      if (!allowed)
+        input.refused({ origin: context?.origin, mainFrame: !sessionID && !!context && context.frameId === state.top })
 
       if (!input.native) return
       void cdp

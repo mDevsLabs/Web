@@ -2,7 +2,10 @@ import { expect, test } from "bun:test"
 import { Browser } from "@mdevs/mai-plugin-browser/rpc"
 import { createPasskeyGroups } from "./passkey-groups"
 
-const tab = (n: number) => Browser.TabID.make(`tab_${String(n).repeat(8)}-${String(n).repeat(4)}-${String(n).repeat(4)}-${String(n).repeat(4)}-${String(n).repeat(12)}`)
+const tab = (n: number) =>
+  Browser.TabID.make(
+    `tab_${String(n).repeat(8)}-${String(n).repeat(4)}-${String(n).repeat(4)}-${String(n).repeat(4)}-${String(n).repeat(12)}`,
+  )
 
 test("the agent driving one tab of a pop-up group makes the whole group refuse, and a later pop-up too", () => {
   const groups = createPasskeyGroups()

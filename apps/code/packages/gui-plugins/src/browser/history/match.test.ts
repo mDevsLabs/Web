@@ -18,7 +18,10 @@ test.each([
   ["https://me:secret@example.com/", undefined],
   ["https://me@example.com/", undefined],
   ["not an address", undefined],
-  [`https://example.com/${"a".repeat(MAX_URL_LENGTH - "https://example.com/".length)}`, `example.com/${"a".repeat(MAX_URL_LENGTH - "https://example.com/".length)}`],
+  [
+    `https://example.com/${"a".repeat(MAX_URL_LENGTH - "https://example.com/".length)}`,
+    `example.com/${"a".repeat(MAX_URL_LENGTH - "https://example.com/".length)}`,
+  ],
   [`https://example.com/${"a".repeat(MAX_URL_LENGTH)}`, undefined],
 ])("the page of %p is %p", (url, key) => {
   expect(pageKey(url)).toBe(key)

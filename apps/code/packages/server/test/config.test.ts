@@ -47,15 +47,15 @@ it.live("returns ordered config entries for the requested directory", () =>
     ])
     expect(document?.path).toBe(AbsolutePath.make(config))
     if (!Array.isArray(body)) throw new Error("Expected a config entry array")
-    const raw = body.find((entry) => isRecord(entry) && entry["type"] === "document" && entry["path"] === config)
-    if (!isRecord(raw) || !isRecord(raw["info"])) throw new Error("Expected a config document")
-    expect(raw["info"]).not.toHaveProperty("default_agent")
-    expect(raw["info"]).not.toHaveProperty("model")
-    const mcp = raw["info"]["mcp"]
-    if (!isRecord(mcp) || !isRecord(mcp["servers"]) || !isRecord(mcp["servers"]["docs"]))
+    const raw = body.find((entry) => isRecord(entry) && entry.type === "document" && entry.path === config)
+    if (!isRecord(raw) || !isRecord(raw.info)) throw new Error("Expected a config document")
+    expect(raw.info).not.toHaveProperty("default_agent")
+    expect(raw.info).not.toHaveProperty("model")
+    const mcp = raw.info.mcp
+    if (!isRecord(mcp) || !isRecord(mcp.servers) || !isRecord(mcp.servers.docs))
       throw new Error("Expected an MCP server config")
-    expect(mcp["servers"]["docs"]).not.toHaveProperty("headers")
-    expect(mcp["servers"]["docs"]).not.toHaveProperty("oauth")
+    expect(mcp.servers.docs).not.toHaveProperty("headers")
+    expect(mcp.servers.docs).not.toHaveProperty("oauth")
   }),
 )
 
@@ -127,7 +127,10 @@ it.live("sets and clears the global mcp_apps flag without replacing unrelated JS
 
     expect((yield* patch(true)).status).toBe(204)
     expect(yield* Effect.promise(() => fs.readFile(config, "utf8"))).toContain("// keep this comment")
-    expect((yield* readConfigDoc(server, config))?.info.experimental).toMatchObject({ subagent_depth: 2, mcp_apps: true })
+    expect((yield* readConfigDoc(server, config))?.info.experimental).toMatchObject({
+      subagent_depth: 2,
+      mcp_apps: true,
+    })
 
     expect((yield* patch(false)).status).toBe(204)
     expect((yield* readConfigDoc(server, config))?.info.experimental?.mcp_apps).toBe(false)

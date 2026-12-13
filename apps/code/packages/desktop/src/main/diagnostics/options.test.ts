@@ -9,7 +9,10 @@ const builds = {
 }
 
 test.each([
-  ["dev", "9222", true], ["beta", "0", true], ["packagedDev", undefined, false], ["stable", undefined, false],
+  ["dev", "9222", true],
+  ["beta", "0", true],
+  ["packagedDev", undefined, false],
+  ["stable", undefined, false],
 ] as const)("%s applies its policy to explicit Chromium launch switches too", (build, port, pipe) => {
   expect(debuggingSwitches(builds[build], undefined, "0", true)).toEqual({ port, pipe })
 })

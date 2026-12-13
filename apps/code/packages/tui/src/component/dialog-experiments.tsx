@@ -27,24 +27,24 @@ type Experiment = {
 export const experiments: Experiment[] = [
   {
     id: "new-designs",
-    title: "New designs",
-    description: "Preview the new TUI designs",
+    title: "Nouveau design",
+    description: "Prévisualiser les nouvelles interfaces TUI",
     default: true,
   },
   {
     id: "client-mcp",
-    title: "TUI tools",
-    description: "Let the agent open terminals in this TUI (requires server support)",
+    title: "Outils TUI",
+    description: "Autoriser l’agent à ouvrir des terminaux dans cette TUI (requiert le support serveur)",
   },
   {
     id: "session-find",
-    title: "Find in session",
-    description: "Search the open session's messages with /find or <leader>f",
+    title: "Rechercher dans la session",
+    description: "Rechercher dans les messages de la session ouverte via /find ou <leader>f",
   },
   {
     id: "rich_media",
-    title: "Rich media",
-    description: "Inline video, a fullscreen media viewer and picture-in-picture",
+    title: "Médias enrichis",
+    description: "Vidéo intégrée, visionneuse plein écran et image dans l’image",
     flag: "rich_media",
   },
 ]
@@ -78,7 +78,7 @@ export function DialogExperiments() {
     if (!experiment) return
     if (experiment.flag && flagState(experiment.flag, config.data.experimental, app.channel).source === "env")
       return toast.show({
-        message: `MAI_CODE_FLAGS sets ${experiment.title}, so this setting cannot change it`,
+        message: `MAI_CODE_FLAGS définit ${experiment.title} ; ce réglage ne peut pas le modifier`,
         variant: "warning",
       })
     const next = !enabled(experiment)
@@ -94,30 +94,30 @@ export function DialogExperiments() {
 
   return (
     <DialogSelect
-      title="Experiments"
+      title="Expérimentations"
       options={options()}
       renderFilter={experiments.length > 0}
       onMove={(option) => setSelected(option.value)}
       onSelect={(option) => void change(option.value)}
       emptyView={
         <box paddingLeft={DIALOG_LIST_INSET} paddingRight={DIALOG_LIST_INSET}>
-          <text fg={theme.text.muted}>No experiments available</text>
+          <text fg={theme.text.muted}>Aucune expérimentation disponible</text>
         </box>
       }
-      footerHints={experiments.length > 0 && !newDesigns() ? [{ title: "change", label: "←/→" }] : []}
+      footerHints={experiments.length > 0 && !newDesigns() ? [{ title: "modifier", label: "←/→" }] : []}
       bindings={
         experiments.length > 0
           ? [
               {
                 bind: "left",
-                title: "Previous value",
-                group: "Experiments",
+                title: "Valeur précédente",
+                group: "Expérimentations",
                 run: () => void change(),
               },
               {
                 bind: "right",
-                title: "Next value",
-                group: "Experiments",
+                title: "Valeur suivante",
+                group: "Expérimentations",
                 run: () => void change(),
               },
             ]

@@ -129,7 +129,11 @@ export function transitionDocument(state: DocumentState, event: DocumentEvent): 
 
   switch (event.type) {
     case "navigation.held-stopped":
-      return settle(state, { ...state, retry: state.status === "loaded" ? undefined : event.address, busy: false, pending: undefined }, [PUBLISH])
+      return settle(
+        state,
+        { ...state, retry: state.status === "loaded" ? undefined : event.address, busy: false, pending: undefined },
+        [PUBLISH],
+      )
     case "disposed":
       return { state: CLOSED, effects: [] }
     case "loading.started":
@@ -189,8 +193,15 @@ export function isNavigationPending(state: DocumentState) {
 
 /** A requested redraw can answer only for its original document and route, not a pending or replaced document. */
 export function frameStillCurrent(before: DocumentState, after: DocumentState) {
-  return before.status !== "closed" && before.status !== "restoring" && before.status === after.status && before.pending === undefined &&
-    after.pending === undefined && before.generation === after.generation && before.url === after.url
+  return (
+    before.status !== "closed" &&
+    before.status !== "restoring" &&
+    before.status === after.status &&
+    before.pending === undefined &&
+    after.pending === undefined &&
+    before.generation === after.generation &&
+    before.url === after.url
+  )
 }
 
 /** Whether the native surface holds a document worth exposing over the themed background. */
@@ -321,7 +332,10 @@ function settle(previous: Open, next: Open, effects: readonly DocumentEffect[]):
 
   const siteChanged = retryOnly(previous) !== retryOnly(next) && !effects.includes(DETAIL)
 
-  return { state: next, effects: [...shown, ...(siteChanged ? [DETAIL] : []), ...effects, ...(publish ? [PUBLISH] : [])] }
+  return {
+    state: next,
+    effects: [...shown, ...(siteChanged ? [DETAIL] : []), ...effects, ...(publish ? [PUBLISH] : [])],
+  }
 }
 
 function unchanged(state: DocumentState): DocumentTransition {

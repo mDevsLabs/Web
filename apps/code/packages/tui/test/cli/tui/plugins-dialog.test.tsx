@@ -141,8 +141,8 @@ test("failed TUI plugins keep enter to enable and use space to show the error", 
   )
 
   try {
-    await fixture.app.waitForFrame((frame) => frame.includes("broken.plugin") && frame.includes("view error"))
-    expect(fixture.app.captureCharFrame()).toContain("enable")
+    await fixture.app.waitForFrame((frame) => frame.includes("broken.plugin") && frame.includes("voir l’erreur"))
+    expect(fixture.app.captureCharFrame()).toContain("activer")
 
     fixture.app.mockInput.pressEnter()
     await fixture.app.waitFor(() => fixture.activations.length === 1)
@@ -150,7 +150,7 @@ test("failed TUI plugins keep enter to enable and use space to show the error", 
 
     fixture.app.mockInput.pressKey(" ")
     await fixture.app.waitForFrame(
-      (frame) => frame.includes("TUI plugin error") && frame.includes("Plugin setup failed"),
+      (frame) => frame.includes("Erreur plugin TUI") && frame.includes("Plugin setup failed"),
     )
   } finally {
     fixture.app.renderer.destroy()

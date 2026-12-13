@@ -200,7 +200,10 @@ export function transitionAddress(state: AddressState, event: AddressEvent): Add
       if (state.status !== "editing") return unchanged(state)
       const hold = activeHold(state.hold, event.epoch)
 
-      return { state: hold ? { status: "submitted", asked: state.asked, hold } : { status: "rest", asked: state.asked }, effects: [] }
+      return {
+        state: hold ? { status: "submitted", asked: state.asked, hold } : { status: "rest", asked: state.asked },
+        effects: [],
+      }
     }
 
     case "input.changed": {
@@ -209,17 +212,29 @@ export function transitionAddress(state: AddressState, event: AddressEvent): Add
       const text = event.value
       // Text with nothing to search for asks nothing, and no answer to an earlier text fits it.
       const searching = text.trim().length > 0
-      const next: Editing = { ...state, asked, text, typed: true, list: FOLLOWING, completing: event.completing, answer: searching ? state.answer : [] }
+      const next: Editing = {
+        ...state,
+        asked,
+        text,
+        typed: true,
+        list: FOLLOWING,
+        completing: event.completing,
+        answer: searching ? state.answer : [],
+      }
 
       return {
         state: next,
-        effects: [...(searching ? [{ type: "ask" as const, attempt: asked, query: text }] : []), ...selecting(next, event.visits)],
+        effects: [
+          ...(searching ? [{ type: "ask" as const, attempt: asked, query: text }] : []),
+          ...selecting(next, event.visits),
+        ],
       }
     }
 
     case "answered": {
       // Rows the person moved through stay as they were: Chrome ends its search at the first step.
-      if (state.status !== "editing" || event.attempt !== state.asked || state.list.type === "held") return unchanged(state)
+      if (state.status !== "editing" || event.attempt !== state.asked || state.list.type === "held")
+        return unchanged(state)
       const next: Editing = { ...state, answer: event.pages }
 
       // The answer may bring the page whose address the typing completes.
@@ -235,7 +250,11 @@ export function transitionAddress(state: AddressState, event: AddressEvent): Add
       // Only a page of the history can be forgotten. On any other row the key is the input's own.
       if (picked?.type !== "page") return unchanged(state)
       const key = pageKey(picked.url)
-      const left = listRows(state.text, rows.flatMap((row) => (row.type === "page" && row !== picked ? [row.page] : [])), state.completing)
+      const left = listRows(
+        state.text,
+        rows.flatMap((row) => (row.type === "page" && row !== picked ? [row.page] : [])),
+        state.completing,
+      )
 
       // The row that takes its place is the chosen one, and the list is held: the page may still be in an answer.
       return {
@@ -267,7 +286,16 @@ export function transitionAddress(state: AddressState, event: AddressEvent): Add
         const hold = activeHold(state.hold, event.epoch)
 
         return {
-          state: { ...state, asked: state.asked + 1, text: hold ? hold.text : event.epoch.url, typed: false, list: FOLLOWING, hold, answer: [], completing: false },
+          state: {
+            ...state,
+            asked: state.asked + 1,
+            text: hold ? hold.text : event.epoch.url,
+            typed: false,
+            list: FOLLOWING,
+            hold,
+            answer: [],
+            completing: false,
+          },
           effects: [PREVENT, SELECT],
         }
       }
@@ -277,16 +305,28 @@ export function transitionAddress(state: AddressState, event: AddressEvent): Add
         if (event.key === "Tab" || event.key === "Shift+Tab" || !state.text.trim()) return unchanged(state)
         const asked = state.asked + 1
         // An arrow opens the list for the text in the field. A focused address was not typed, so nothing completes it.
-        const next: Editing = { ...state, asked, typed: true, list: FOLLOWING, completing: state.typed && state.completing }
+        const next: Editing = {
+          ...state,
+          asked,
+          typed: true,
+          list: FOLLOWING,
+          completing: state.typed && state.completing,
+        }
 
-        return { state: next, effects: [PREVENT, { type: "ask", attempt: asked, query: state.text }, ...selecting(next, event.visits)] }
+        return {
+          state: next,
+          effects: [PREVENT, { type: "ask", attempt: asked, query: state.text }, ...selecting(next, event.visits)],
+        }
       }
 
       const line = state.list.type === "held" ? state.list.line : 0
       const by = event.key === "ArrowDown" || event.key === "Tab" ? 1 : -1
 
       // Past either end the choice goes to the other one.
-      return { state: { ...state, list: { type: "held", rows, line: (line + by + rows.length) % rows.length } }, effects: [PREVENT] }
+      return {
+        state: { ...state, list: { type: "held", rows, line: (line + by + rows.length) % rows.length } },
+        effects: [PREVENT],
+      }
     }
 
     case "submitted": {
@@ -378,7 +418,10 @@ export function addressView(state: AddressState, epoch: AddressEpoch, rows: read
      * The chosen row's text once the person moved through the list; else the user's text while editing, with the
      * address it completes after it, a submitted address until the page reports, otherwise the page's URL.
      */
-    field: state.status === "editing" && state.list.type === "held" && picked ? rowText(picked) : typedText(state, epoch) + completed,
+    field:
+      state.status === "editing" && state.list.type === "held" && picked
+        ? rowText(picked)
+        : typedText(state, epoch) + completed,
     /** What the user typed, whose words the pages of the list highlight; empty at rest. */
     query: state.status === "editing" ? state.text : "",
     typed: state.status === "editing" && state.typed,
@@ -415,7 +458,8 @@ function listRows(text: string, pages: readonly Suggestion[], completing: boolea
   const rows = pages.map((page): AddressRow => ({ type: "page", page, url: page.url }))
   const lead = pages[0]
 
-  if (lead && (lead.completion === "" || (completing && lead.completion !== undefined))) return [...rows.slice(0, 1), search, ...rows.slice(1)]
+  if (lead && (lead.completion === "" || (completing && lead.completion !== undefined)))
+    return [...rows.slice(0, 1), search, ...rows.slice(1)]
 
   if (searches(typed)) return [search, ...rows]
 
@@ -464,7 +508,14 @@ function chosen(state: AddressState, rows: readonly AddressRow[]) {
 function completion(state: AddressState, rows: readonly AddressRow[]) {
   const first = rows[0]
 
-  if (state.status !== "editing" || !state.typed || state.list.type !== "following" || !state.completing || first?.type !== "page") return ""
+  if (
+    state.status !== "editing" ||
+    !state.typed ||
+    state.list.type !== "following" ||
+    !state.completing ||
+    first?.type !== "page"
+  )
+    return ""
 
   return first.page.completion ?? ""
 }

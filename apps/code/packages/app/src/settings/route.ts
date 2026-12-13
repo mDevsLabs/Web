@@ -21,14 +21,7 @@ declare const pluginTab: unique symbol
 export type SettingsPluginTab = string & { readonly [pluginTab]: true }
 
 /** Root pages that show one server's settings: the selected server, or the default one. */
-export type SettingsServerTab =
-  | "projects"
-  | "workspaces"
-  | "providers"
-  | "models"
-  | "roles"
-  | "secrets"
-  | "extensions"
+export type SettingsServerTab = "projects" | "workspaces" | "providers" | "models" | "roles" | "secrets" | "extensions"
 
 export type SettingsProjectTab = "general" | "workspaces" | "extensions"
 

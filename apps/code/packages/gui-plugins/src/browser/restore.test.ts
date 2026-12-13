@@ -26,7 +26,13 @@ test("keeps which tabs the agent drove across a restart, so they come back with 
 
   store.save(
     "server\nses_a",
-    { tabs: [{ id: agentTab, url: "https://accounts.example/pk" }, { id: userTab, url: "https://docs.example/" }], focusedTabID: userTab },
+    {
+      tabs: [
+        { id: agentTab, url: "https://accounts.example/pk" },
+        { id: userTab, url: "https://docs.example/" },
+      ],
+      focusedTabID: userTab,
+    },
     (tabID) => (tabID === agentTab ? { agentRuns: 0, control: "agent" } : undefined),
   )
 

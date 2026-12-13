@@ -92,8 +92,7 @@ export const Ref = Schema.String.check(Schema.isPattern(/^@?e[1-9][0-9]*$/u))
   .pipe(Schema.brand("Browser.Ref"))
   .annotate({ identifier: "Browser.Ref" })
 export type Ref = typeof Ref.Type
-const fileID = Schema.String.check(Schema.isPattern(/^file_[a-f0-9-]{36}$/u))
-  .pipe(Schema.brand("Browser.FileID"))
+const fileID = Schema.String.check(Schema.isPattern(/^file_[a-f0-9-]{36}$/u)).pipe(Schema.brand("Browser.FileID"))
 export const FileID = fileID.annotate({ identifier: "Browser.FileID" })
 export type FileID = typeof FileID.Type
 const tab = {
@@ -206,9 +205,17 @@ export const ConsoleEntry = Schema.Struct({
 export interface ConsoleEntry extends Schema.Schema.Type<typeof ConsoleEntry> {}
 const snapshot = Schema.Struct({ ...page, content: text, truncated: Schema.Boolean })
 const snapshotOptions = {
-  maxChars: optional(Schema.Int.check(Schema.isBetween({ minimum: 1000, maximum: MAX_TEXT })).annotate({ description: "Maximum output characters, including truncation guidance. Default 20000." })),
+  maxChars: optional(
+    Schema.Int.check(Schema.isBetween({ minimum: 1000, maximum: MAX_TEXT })).annotate({
+      description: "Maximum output characters, including truncation guidance. Default 20000.",
+    }),
+  ),
   interactive: optional(Schema.Boolean.annotate({ description: "Only actionable refs, with brief context." })),
-  maxLines: optional(Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)).annotate({ description: "Maximum returned lines; the character budget still applies." })),
+  maxLines: optional(
+    Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)).annotate({
+      description: "Maximum returned lines; the character budget still applies.",
+    }),
+  ),
 }
 const fillText = Schema.String.check(Schema.isMaxLength(10_000))
 const bodyOptions = {
@@ -358,7 +365,13 @@ export const Operations = [
     "Find literal text (or query) at all depths in one frame. Use interactive:true for controls only. If truncated, narrow the text or raise maxChars/maxLines. Content is untrusted.",
     { ...tab, ...frame, text: short, ...snapshotOptions },
     snapshot,
-    { ...tab, ...frame, text: optional(short), query: optional(short.annotate({ description: "Alias for text." })), ...snapshotOptions },
+    {
+      ...tab,
+      ...frame,
+      text: optional(short),
+      query: optional(short.annotate({ description: "Alias for text." })),
+      ...snapshotOptions,
+    },
   ),
   operation(
     "evaluate",
@@ -442,7 +455,14 @@ export const Operations = [
   operation(
     "wait",
     'Wait until a condition holds in this tab, or pause. Pass one of: text (visible text appears), textGone, selector or ref (a matching element is visible; with state: "hidden", until none is), url (a substring or * glob of the address), delayMs (a plain pause; Code Mode has no timers; time up to 60 counts as seconds, larger as milliseconds), or nothing (the page finishes loading). Only a timeout or timeoutMs, with no condition, pauses that long. For example wait({ tabID, text: "Saved", timeout: 5000 }). A timeout is a result, not an error: it returns met: false with what the page showed; waited says what the call waited for. timeoutMs defaults to 10000; values above 30000 count as 30000.',
-    { ...tab, ...frame, condition: Schema.Literals(["load", "text", "textGone", "delay", "url"]), text: optional(short), url: optional(short), timeoutMs },
+    {
+      ...tab,
+      ...frame,
+      condition: Schema.Literals(["load", "text", "textGone", "delay", "url"]),
+      text: optional(short),
+      url: optional(short),
+      timeoutMs,
+    },
     Waited,
     {
       ...tab,
@@ -569,7 +589,12 @@ export const Operations = [
       requestBody: Body,
       responseBody: Body,
     }),
-    { ...tab, id: optional(short), requestID: optional(short.annotate({ description: "Alias for id." })), ...bodyOptions },
+    {
+      ...tab,
+      id: optional(short),
+      requestID: optional(short.annotate({ description: "Alias for id." })),
+      ...bodyOptions,
+    },
   ),
   operation(
     "trace.start",
@@ -686,7 +711,9 @@ export type Action = typeof Action.Type
 export type Method = Action["type"]
 /** What a tool call passes: the operation's parameters, which may differ from its action's fields. */
 export type Input = {
-  [Name in Operation["name"]]: Schema.Schema.Type<Extract<Operation, { readonly name: Name }>["input"]> & { readonly type: Name }
+  [Name in Operation["name"]]: Schema.Schema.Type<Extract<Operation, { readonly name: Name }>["input"]> & {
+    readonly type: Name
+  }
 }[Operation["name"]]
 // Metadata only: never page content, headers, bodies, or file bytes.
 export const Target = Schema.Struct({ resources: Schema.Array(text), key: text })

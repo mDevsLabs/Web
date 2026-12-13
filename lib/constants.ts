@@ -81,11 +81,7 @@ export function getTierSpeechLimit(tier?: string | null): number {
 }
 
 export type ChatSuggestionCategory =
-  | "analyse"
-  | "code"
-  | "creation"
-  | "redaction"
-  | "tendances";
+  "analyse" | "code" | "creation" | "redaction" | "tendances";
 
 export type ChatHomeSuggestion = {
   id: string;

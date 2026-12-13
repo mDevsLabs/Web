@@ -97,7 +97,10 @@ export function GoalStatus(props: {
 /** Opens the goal dialog for a Session, or explains how to start one. */
 function showGoal(context: Plugin.Context, sessionID: string, goal: Accessor<Goal.State | undefined>) {
   if (!goal()) {
-    context.ui.toast.show({ message: "No goal is set. Start one with /goal <objective>.", variant: "info" })
+    context.ui.toast.show({
+      message: "Aucun objectif défini. Lancez-en un avec /goal <objectif>.",
+      variant: "info",
+    })
     return
   }
   context.ui.dialog.show(() => <GoalDialog context={context} sessionID={sessionID} goal={goal} />)
@@ -131,7 +134,7 @@ export function GoalDialog(props: {
     if (text === "clear") props.context.ui.dialog.clear()
     void props.context.client.session.command({ sessionID: props.sessionID, name: "goal", text }).catch((error) =>
       props.context.ui.toast.show({
-        title: "Failed to update the goal",
+        title: "Impossible de mettre à jour l’objectif",
         message: error instanceof Error ? error.message : String(error),
         variant: "error",
       }),
@@ -142,8 +145,8 @@ export function GoalDialog(props: {
     if (!current) return []
     return [
       ...(current.status === "active" ? [{ title: "pause", key: "p", onTrigger: () => run("pause") }] : []),
-      ...(current.status === "paused" ? [{ title: "resume", key: "r", onTrigger: () => run("resume") }] : []),
-      { title: "clear", key: "x", onTrigger: () => run("clear") },
+      ...(current.status === "paused" ? [{ title: "reprendre", key: "r", onTrigger: () => run("resume") }] : []),
+      { title: "effacer", key: "x", onTrigger: () => run("clear") },
     ]
   })
 
@@ -152,30 +155,41 @@ export function GoalDialog(props: {
     commands: [
       {
         bind: "p",
-        title: "Pause goal",
-        group: "Dialog",
+        title: "Mettre l’objectif en pause",
+        group: "Dialogue",
         enabled: goal()?.status === "active",
         run: () => run("pause"),
       },
       {
         bind: "r",
-        title: "Resume goal",
-        group: "Dialog",
+        title: "Reprendre l’objectif",
+        group: "Dialogue",
         enabled: goal()?.status === "paused",
         run: () => run("resume"),
       },
-      { bind: "x", title: "Clear goal", group: "Dialog", enabled: goal() !== undefined, run: () => run("clear") },
-      ...["up", "k"].map((bind) => ({ bind, title: "Scroll up", group: "Dialog", run: () => scroll()?.scrollBy(-1) })),
+      {
+        bind: "x",
+        title: "Effacer l’objectif",
+        group: "Dialogue",
+        enabled: goal() !== undefined,
+        run: () => run("clear"),
+      },
+      ...["up", "k"].map((bind) => ({
+        bind,
+        title: "Faire défiler vers le haut",
+        group: "Dialogue",
+        run: () => scroll()?.scrollBy(-1),
+      })),
       ...["down", "j"].map((bind) => ({
         bind,
-        title: "Scroll down",
-        group: "Dialog",
+        title: "Faire défiler vers le bas",
+        group: "Dialogue",
         run: () => scroll()?.scrollBy(1),
       })),
-      { bind: "pageup", title: "Previous page", group: "Dialog", run: () => scroll()?.scrollBy(-maxHeight()) },
-      { bind: "pagedown", title: "Next page", group: "Dialog", run: () => scroll()?.scrollBy(maxHeight()) },
-      { bind: "home", title: "Scroll to top", group: "Dialog", run: () => scroll()?.scrollTo(0) },
-      { bind: "end", title: "Scroll to bottom", group: "Dialog", run: () => scroll()?.scrollTo(Infinity) },
+      { bind: "pageup", title: "Page précédente", group: "Dialogue", run: () => scroll()?.scrollBy(-maxHeight()) },
+      { bind: "pagedown", title: "Page suivante", group: "Dialogue", run: () => scroll()?.scrollBy(maxHeight()) },
+      { bind: "home", title: "Aller tout en haut", group: "Dialogue", run: () => scroll()?.scrollTo(0) },
+      { bind: "end", title: "Aller tout en bas", group: "Dialogue", run: () => scroll()?.scrollTo(Infinity) },
     ],
   }))
 
@@ -183,7 +197,7 @@ export function GoalDialog(props: {
     <Show when={goal()}>
       {(current) => (
         <DialogLayout
-          header={<DialogHeader title="Goal" />}
+          header={<DialogHeader title="Objectif" />}
           footer={{ actions: { primary: actions() } }}
           legacyFooter={<DialogFooter actions={{ primary: actions() }} />}
         >
@@ -198,7 +212,7 @@ export function GoalDialog(props: {
               <text fg={theme.text.base}>{current().objective}</text>
               <box>
                 <text fg={goalColor(theme, current())} wrapMode="none">
-                  ◎ {current().status === "active" ? "Active" : current().status === "paused" ? "Paused" : "Met"}
+                  ◎ {current().status === "active" ? "Actif" : current().status === "paused" ? "En pause" : "Atteint"}
                 </text>
                 <Show when={current().reason}>{(reason) => <text fg={theme.text.muted}>{reason()}</text>}</Show>
               </box>

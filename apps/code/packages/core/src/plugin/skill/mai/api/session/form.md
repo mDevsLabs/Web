@@ -17,6 +17,7 @@ Returns: `{ data: Form.Detail }`
 Submit an answer to a pending form.
 
 Body:
+
 - `answer: Record<string, Form.Value>`
 
 Returns: nothing

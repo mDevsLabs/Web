@@ -11,10 +11,7 @@ import { HOME_SESSIONS_FETCH_TIMEOUT_MS } from "./load-machine"
 
 export const HOME_SESSION_SEARCH_LIMIT = 50
 
-type SessionList = (
-  input: SessionListInput,
-  options: { signal?: AbortSignal },
-) => Promise<{ data: SessionInfo[] }>
+type SessionList = (input: SessionListInput, options: { signal?: AbortSignal }) => Promise<{ data: SessionInfo[] }>
 
 // Keep the immutable result opaque so Solid Query does not recursively unwrap every session on mount.
 const selectSessions = (sessions: SessionInfo[]) => () => sessions

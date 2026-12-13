@@ -229,7 +229,7 @@ describe("Bus", () => {
   it.effect("runs projectors inline", () =>
     Effect.gen(function* () {
       const bus = yield* Bus.Service
-      const received = new Array<Event.Payload>()
+      const received: Event.Payload[] = []
       yield* bus.project(SyncMessage, (event) =>
         Effect.sync(() => {
           received.push(event)
@@ -247,7 +247,7 @@ describe("Bus", () => {
   it.effect("stops running a projector after it is unregistered", () =>
     Effect.gen(function* () {
       const bus = yield* Bus.Service
-      const received = new Array<string>()
+      const received: string[] = []
       const unproject = yield* bus.project(SyncMessage, (event) =>
         Effect.sync(() => {
           received.push(event.data.text)
@@ -265,7 +265,7 @@ describe("Bus", () => {
   it.effect("commits local operational state inside a new durable event transaction", () =>
     Effect.gen(function* () {
       const bus = yield* Bus.Service
-      const received = new Array<string>()
+      const received: string[] = []
       const aggregateID = Event.ID.create()
       yield* bus.project(SyncMessage, () => Effect.sync(() => received.push("projector")))
 
@@ -308,7 +308,7 @@ describe("Bus", () => {
       const bus = yield* Bus.Service
       const { db } = yield* Database.Service
       const aggregateID = Event.ID.create()
-      const received = new Array<Event.Payload>()
+      const received: Event.Payload[] = []
       yield* db.run("CREATE TABLE IF NOT EXISTS event_commit_probe (value text NOT NULL)")
       yield* db.run("DELETE FROM event_commit_probe")
       yield* bus.project(SyncMessage, () =>
@@ -370,7 +370,7 @@ describe("Bus", () => {
   it.effect("runs projectors before publishing to streams", () =>
     Effect.gen(function* () {
       const bus = yield* Bus.Service
-      const received = new Array<string>()
+      const received: string[] = []
       const fiber = yield* bus.subscribe().pipe(
         Stream.take(1),
         Stream.runForEach(() => Effect.sync(() => received.push("stream"))),
@@ -393,7 +393,7 @@ describe("Bus", () => {
   it.effect("runs listeners inline after projectors", () =>
     Effect.gen(function* () {
       const bus = yield* Bus.Service
-      const received = new Array<string>()
+      const received: string[] = []
       yield* bus.project(SyncMessage, () =>
         Effect.sync(() => {
           received.push("projector")
@@ -416,7 +416,7 @@ describe("Bus", () => {
   it.effect("isolates observer defects after durable events commit", () =>
     Effect.gen(function* () {
       const bus = yield* Bus.Service
-      const received = new Array<string>()
+      const received: string[] = []
       yield* bus.listen(() => {
         throw new Error("listener defect")
       })
@@ -438,7 +438,7 @@ describe("Bus", () => {
       const bus = yield* Bus.Service
       const { db } = yield* Database.Service
       const aggregateID = Event.ID.create()
-      const observed = new Array<{ id: string; seq: number }>()
+      const observed: { id: string; seq: number }[] = []
       yield* bus.listen((event) =>
         event.type !== SyncMessage.type
           ? Effect.void
@@ -539,7 +539,7 @@ describe("Bus", () => {
       const bus = yield* Bus.Service
       const { db } = yield* Database.Service
       const aggregateID = Event.ID.create()
-      const observed = new Array<string>()
+      const observed: string[] = []
       yield* bus.project(SyncMessage, (event) =>
         Effect.sync(() => {
           observed.push(`project:${event.data.text}`)
@@ -580,7 +580,7 @@ describe("Bus", () => {
       const bus = yield* Bus.Service
       const { db } = yield* Database.Service
       const aggregateID = Event.ID.create()
-      const notifications = new Array<string>()
+      const notifications: string[] = []
       yield* db.run("CREATE TABLE IF NOT EXISTS event_batch_probe (value text NOT NULL)")
       yield* db.run("DELETE FROM event_batch_probe")
       yield* bus.project(SyncMessage, (event) =>
@@ -620,7 +620,7 @@ describe("Bus", () => {
       const aggregateID = Event.ID.create()
       const firstObserved = yield* Deferred.make<void>()
       const continueNotifications = yield* Deferred.make<void>()
-      const observed = new Array<string>()
+      const observed: string[] = []
       yield* bus.listen((event) => {
         if (event.type !== SyncMessage.type) return Effect.void
         const text = (event.data as { readonly text: string }).text
@@ -775,7 +775,7 @@ describe("Bus", () => {
   it.effect("replays durable events through projectors", () =>
     Effect.gen(function* () {
       const bus = yield* Bus.Service
-      const received = new Array<Event.Payload>()
+      const received: Event.Payload[] = []
       yield* bus.project(DurableMessage, (event) =>
         Effect.sync(() => {
           received.push(event)
@@ -850,7 +850,7 @@ describe("Bus", () => {
         const { db } = yield* Database.Service
         const envelopeAggregateID = Session.ID.create()
         const payloadAggregateID = Session.ID.create()
-        const received = new Array<Event.Payload>()
+        const received: Event.Payload[] = []
         yield* bus.publish(DurableMessage, durableData(payloadAggregateID, "seed"))
         yield* bus.project(DurableMessage, (event) =>
           Effect.sync(() => {
@@ -920,7 +920,7 @@ describe("Bus", () => {
     Effect.gen(function* () {
       const bus = yield* Bus.Service
       const aggregateID = Session.ID.create()
-      const received = new Array<typeof SessionEvent.InstructionsUpdated.Type>()
+      const received: (typeof SessionEvent.InstructionsUpdated.Type)[] = []
       yield* bus.project(SessionEvent.InstructionsUpdated, (event) =>
         Effect.sync(() => {
           received.push(event)
@@ -944,7 +944,7 @@ describe("Bus", () => {
     Effect.gen(function* () {
       const bus = yield* Bus.Service
       const aggregateID = Session.ID.create()
-      const received = new Array<typeof VersionedMessageV2.Type>()
+      const received: (typeof VersionedMessageV2.Type)[] = []
       yield* bus.project(VersionedMessageV2, (event) =>
         Effect.sync(() => {
           received.push(event)
@@ -980,7 +980,7 @@ describe("Bus", () => {
   it.effect("claim fences replay owners", () =>
     Effect.gen(function* () {
       const bus = yield* Bus.Service
-      const received = new Array<Event.Payload>()
+      const received: Event.Payload[] = []
       const aggregateID = Session.ID.create()
       yield* bus.publish(DurableMessage, durableData(aggregateID, "seed"))
       yield* bus.claim(aggregateID, "owner-a")
@@ -1111,7 +1111,7 @@ describe("Bus", () => {
   it.effect("publishes accepted replay with its durable sequence and suppresses stale replay", () =>
     Effect.gen(function* () {
       const bus = yield* Bus.Service
-      const received = new Array<Event.Payload>()
+      const received: Event.Payload[] = []
       const aggregateID = Session.ID.create()
       yield* bus.listen((event) => Effect.sync(() => received.push(event)))
       const replayed = {
@@ -1133,7 +1133,7 @@ describe("Bus", () => {
   it.effect("rejects divergent stale replay without publishing it", () =>
     Effect.gen(function* () {
       const bus = yield* Bus.Service
-      const received = new Array<Event.Payload>()
+      const received: Event.Payload[] = []
       const aggregateID = Session.ID.create()
       const replayed = {
         id: Event.ID.create(),
@@ -1189,7 +1189,7 @@ describe("Bus", () => {
       const bus = yield* Bus.Service
       const { db } = yield* Database.Service
       const aggregateID = Session.ID.create()
-      const received = new Array<Event.Payload>()
+      const received: Event.Payload[] = []
       yield* bus.listen((event) => Effect.sync(() => received.push(event)))
 
       yield* bus.replay(
@@ -1256,7 +1256,7 @@ describe("Bus", () => {
   it.effect("remove clears durable event sequence", () =>
     Effect.gen(function* () {
       const bus = yield* Bus.Service
-      const received = new Array<Event.Payload>()
+      const received: Event.Payload[] = []
       const aggregateID = Session.ID.create()
       yield* bus.publish(DurableMessage, durableData(aggregateID, "seed"))
       yield* bus.remove(aggregateID)

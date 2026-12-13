@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@mdevs/mai-gui-plugins",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "@solid-primitives/media": "catalog:",
     "@solid-primitives/resize-observer": "catalog:",
     "@solid-primitives/scheduled": "1.5.3",
-    "@tanstack/solid-query": "5.91.4",
+    "@tanstack/solid-query": "5.108.7",
     "@tanstack/solid-virtual": "catalog:",
     "effect": "catalog:",
     "ffi-rs": "1.3.7",
@@ -44,7 +44,7 @@
     "ghostty-web": "github:anomalyco/ghostty-web#e91e38a9ceb13c566ddfa15185a9393849f712a9",
     "knobs": "npm:@kitlangton/knobs@0.4.0-next.22",
     "solid-js": "catalog:",
-    "tldts": "7.5.1"
+    "tldts": "7.6.6"
   },
   "devDependencies": {
     "@happy-dom/global-registrator": "20.0.11",
@@ -54,10 +54,10 @@
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
     "@typescript/native": "catalog:",
-    "devtools-protocol": "0.0.1687809",
-    "electron": "44.9.1",
+    "devtools-protocol": "0.0.1768055",
+    "electron": "45.7.0",
     "electron-updater": "6.8.9",
-    "lighthouse": "13.4.1",
+    "lighthouse": "13.8.0",
     "vite": "catalog:"
   },
   "description": "Plugins interface graphique intégrés de mAI Code",

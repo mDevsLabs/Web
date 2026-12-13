@@ -1,7 +1,18 @@
 /** Remote preview requests use portable workspace-relative segments, never a server or OS address. */
 export function previewPath(path: string, windows = false) {
-  return !/^[a-z]:\//i.test(path) && path.split("/").every((part) => !!part && part !== "." && part !== ".." &&
-    !/[\\\u0000-\u001f]/.test(part) && (!windows || windowsPreviewSegment(part)))
+  return (
+    !/^[a-z]:\//i.test(path) &&
+    path
+      .split("/")
+      .every(
+        (part) =>
+          !!part &&
+          part !== "." &&
+          part !== ".." &&
+          !/[\\\u0000-\u001f]/.test(part) &&
+          (!windows || windowsPreviewSegment(part)),
+      )
+  )
 }
 
 export function windowsPreviewSegment(part: string) {

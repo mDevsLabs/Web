@@ -47,18 +47,20 @@ test("scrolls long highlights between a fixed title and footer", async () => {
 
   try {
     app.renderer.start()
-    await app.waitForFrame((frame) => frame.includes("What's new in 2.0.27") && frame.includes("Highlight 1"))
+    await app.waitForFrame(
+      (frame) => frame.includes("Nouveautés de la version 2.0.27") && frame.includes("Highlight 1"),
+    )
     const top = app.captureCharFrame()
     expect(top).toContain("command-1")
-    expect(top).toContain("scroll ↑/↓")
+    expect(top).toContain("défiler ↑/↓")
     expect(top).not.toContain("Highlight 5")
     expect(top).not.toContain("`")
 
     app.mockInput.pressKey("END")
     await app.waitForFrame((frame) => frame.includes("Highlight 5"))
     const bottom = app.captureCharFrame()
-    expect(bottom).toContain("What's new in 2.0.27")
-    expect(bottom).toContain("scroll ↑/↓")
+    expect(bottom).toContain("Nouveautés de la version 2.0.27")
+    expect(bottom).toContain("défiler ↑/↓")
     expect(bottom).not.toContain("Highlight 1")
 
     app.mockInput.pressKey("k")
@@ -66,7 +68,7 @@ test("scrolls long highlights between a fixed title and footer", async () => {
     await app.waitForFrame((frame) => frame.includes("Highlight 1"))
 
     app.mockInput.pressEnter()
-    await app.waitForFrame((frame) => !frame.includes("What's new"))
+    await app.waitForFrame((frame) => !frame.includes("Nouveautés"))
   } finally {
     app.renderer.destroy()
   }

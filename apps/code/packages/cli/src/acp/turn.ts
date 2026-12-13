@@ -32,8 +32,7 @@ import { ACPTranslate } from "./translate"
 
 export type SteeringRequest = { readonly sessionId: string; readonly prompt: PromptRequest["prompt"] }
 export type SteeringResponse =
-  | { readonly outcome: "injected" }
-  | { readonly outcome: "promptRequired"; readonly reason: "noRunningTurn" }
+  { readonly outcome: "injected" } | { readonly outcome: "promptRequired"; readonly reason: "noRunningTurn" }
 
 export interface Interface {
   readonly prompt: (input: PromptRequest, signal: AbortSignal) => Effect.Effect<PromptResponse, ACPError.Failure>
@@ -45,7 +44,7 @@ export interface Interface {
 }
 
 /** Core acknowledges an interrupt before its cleanup settles, and its shell tool waits 3s before SIGKILL. */
-export const CancelDrainTimeout = Context.Reference<Duration.Input>("@mdevs/mai-cli/acp/Turn/CancelDrainTimeout", {
+export const CancelDrainTimeout = Context.Reference<Duration.Input>("@mdevs/cli/acp/Turn/CancelDrainTimeout", {
   defaultValue: () => "5 seconds",
 })
 

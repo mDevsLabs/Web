@@ -76,7 +76,16 @@ SectionEnd
     return exe
   }
 
-  return { dir, run, compile, compiler, plugins, nsisTemplatesDir, config, cleanup: () => rm(dir, { recursive: true, force: true }) }
+  return {
+    dir,
+    run,
+    compile,
+    compiler,
+    plugins,
+    nsisTemplatesDir,
+    config,
+    cleanup: () => rm(dir, { recursive: true, force: true }),
+  }
 }
 
 windows(
@@ -520,9 +529,14 @@ windows(
       const instExe = path.join(installer.dir, "inst.exe")
       await Bun.write(dummyPayload, new Uint8Array([0x37, 0x7a, 0xbc, 0xaf, 0x27, 0x1c]))
       await compileStdin(
-        ["Unicode true", "RequestExecutionLevel user", "SilentInstall silent", `OutFile "${uninstExe}"`, "Section", "SectionEnd"].join(
-          "\n",
-        ),
+        [
+          "Unicode true",
+          "RequestExecutionLevel user",
+          "SilentInstall silent",
+          `OutFile "${uninstExe}"`,
+          "Section",
+          "SectionEnd",
+        ].join("\n"),
       )
 
       const langConfig = new LangConfigurator({ multiLanguageInstaller: false })

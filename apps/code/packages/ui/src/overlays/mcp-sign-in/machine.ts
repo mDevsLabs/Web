@@ -6,8 +6,7 @@ export const MCP_SIGN_IN_SYNC_TIMEOUT_MS = 30_000
 
 /** The server's answer to a status poll of the sign-in attempt. */
 export type McpSignInAttemptStatus =
-  | { readonly status: "pending" | "complete" | "expired" }
-  | { readonly status: "failed"; readonly message: string }
+  { readonly status: "pending" | "complete" | "expired" } | { readonly status: "failed"; readonly message: string }
 
 export type McpSignInPollOutcome =
   | { readonly status: "pending" }
@@ -18,8 +17,7 @@ export type McpSignInPollOutcome =
   | { readonly status: "unreachable"; readonly message: string }
 
 export type McpSignInEntryError =
-  | { readonly type: "required" }
-  | { readonly type: "rejected"; readonly message: string }
+  { readonly type: "required" } | { readonly type: "rejected"; readonly message: string }
 
 export type McpSignInFailure =
   | { readonly type: "auth-expired" }

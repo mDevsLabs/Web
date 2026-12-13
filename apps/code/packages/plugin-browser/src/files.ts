@@ -15,24 +15,59 @@ import { fileURLToPath } from "node:url"
 
 // Match core FileAccess's lexical resources; the plugin SDK exposes permission.assert, not FileAccess.Service.
 export const authorize = Effect.fn("BrowserFiles.authorize")(function* (
-  ctx: Pick<Context, "permission" | "location">, tool: Tool.Context, action: "read" | "edit", paths: readonly string[],
+  ctx: Pick<Context, "permission" | "location">,
+  tool: Tool.Context,
+  action: "read" | "edit",
+  paths: readonly string[],
 ) {
-  if (ctx.location.workspaceID) return yield* new Tool.Error({ message: "Browser file transfers require a server-local workspace." })
+  if (ctx.location.workspaceID)
+    return yield* new Tool.Error({ message: "Browser file transfers require a server-local workspace." })
   const directory = ctx.location.directory
   const project = ctx.location.project.directory
-  const outside = paths.filter((file) => !FSUtil.contains(directory, file) && (project === parse(project).root || !FSUtil.contains(project, file)))
-  const invocation = { sessionID: tool.sessionID, agent: tool.agent, source: { type: "tool" as const, messageID: tool.messageID, id: tool.id }, metadata: { input: { paths } } }
-  if (outside.length) yield* ctx.permission.assert({ ...invocation, action: "external_directory", resources: [...new Set(outside.map((file) => join(dirname(file), "*").replaceAll("\\", "/")))], save: [] })
-  const resources = paths.map((file) => (outside.includes(file) ? file : relative(directory, file) || ".").replaceAll("\\", "/"))
-  yield* ctx.permission.assert({ ...invocation, action, resources, save: outside.length || resources.some((r) => /[*?]/.test(r)) ? [] : resources })
+  const outside = paths.filter(
+    (file) => !FSUtil.contains(directory, file) && (project === parse(project).root || !FSUtil.contains(project, file)),
+  )
+  const invocation = {
+    sessionID: tool.sessionID,
+    agent: tool.agent,
+    source: { type: "tool" as const, messageID: tool.messageID, id: tool.id },
+    metadata: { input: { paths } },
+  }
+  if (outside.length)
+    yield* ctx.permission.assert({
+      ...invocation,
+      action: "external_directory",
+      resources: [...new Set(outside.map((file) => join(dirname(file), "*").replaceAll("\\", "/")))],
+      save: [],
+    })
+  const resources = paths.map((file) =>
+    (outside.includes(file) ? file : relative(directory, file) || ".").replaceAll("\\", "/"),
+  )
+  yield* ctx.permission.assert({
+    ...invocation,
+    action,
+    resources,
+    save: outside.length || resources.some((r) => /[*?]/.test(r)) ? [] : resources,
+  })
 })
 
 export function uploadPath(directory: string, input: string) {
   const path = FSUtil.windowsPath(input)
-  return resolve(directory, path === "~" ? Global.Path.home : /^~\//.test(path) || (process.platform === "win32" && path.startsWith("~\\")) ? join(Global.Path.home, path.slice(2)) : path)
+  return resolve(
+    directory,
+    path === "~"
+      ? Global.Path.home
+      : /^~\//.test(path) || (process.platform === "win32" && path.startsWith("~\\"))
+        ? join(Global.Path.home, path.slice(2))
+        : path,
+  )
 }
 
-export const physical = (paths: readonly string[]) => Effect.tryPromise({ try: () => Promise.all(paths.map((path) => realpath(path))), catch: (error) => failure("read", error) })
+export const physical = (paths: readonly string[]) =>
+  Effect.tryPromise({
+    try: () => Promise.all(paths.map((path) => realpath(path))),
+    catch: (error) => failure("read", error),
+  })
 
 // Files cross machines as bytes. Only this endpoint interprets its local paths.
 export const read = Effect.fn("BrowserFiles.read")((paths: readonly string[], names: readonly string[]) =>
@@ -41,29 +76,29 @@ export const read = Effect.fn("BrowserFiles.read")((paths: readonly string[], na
       const files: Browser.File[] = []
       let remaining = Browser.MAX_FILE_BYTES
       for (const [index, input] of paths.entries()) {
-          const file = await open(input, "r")
-          try {
-            const info = await file.stat()
-            if (!info.isFile()) throw new Error("Upload paths must name regular files.")
-            if (info.size > remaining) throw new Error("The selected upload files exceed 5 MiB in total.")
-            const data = Buffer.alloc(info.size)
-            let offset = 0
-            while (offset < data.length) {
-              const { bytesRead } = await file.read(data, offset, data.length - offset, offset)
-              if (!bytesRead) throw new Error("The upload file changed while it was being read.")
-              offset += bytesRead
-            }
-            remaining -= data.length
-            const name = basename(names[index] ?? input)
-            files.push({
-              id: Browser.FileID.make(`file_${crypto.randomUUID()}`),
-              name,
-              mime: types[extname(name).toLowerCase()] ?? "application/octet-stream",
-              data,
-            })
-          } finally {
-            await file.close()
+        const file = await open(input, "r")
+        try {
+          const info = await file.stat()
+          if (!info.isFile()) throw new Error("Upload paths must name regular files.")
+          if (info.size > remaining) throw new Error("The selected upload files exceed 5 MiB in total.")
+          const data = Buffer.alloc(info.size)
+          let offset = 0
+          while (offset < data.length) {
+            const { bytesRead } = await file.read(data, offset, data.length - offset, offset)
+            if (!bytesRead) throw new Error("The upload file changed while it was being read.")
+            offset += bytesRead
           }
+          remaining -= data.length
+          const name = basename(names[index] ?? input)
+          files.push({
+            id: Browser.FileID.make(`file_${crypto.randomUUID()}`),
+            name,
+            mime: types[extname(name).toLowerCase()] ?? "application/octet-stream",
+            data,
+          })
+        } finally {
+          await file.close()
+        }
       }
       return files
     },
@@ -104,10 +139,18 @@ function localPath(value: string) {
 }
 
 /** Resolve and authorize the exact entry. A missing agent path must not trigger a search of unapproved directories. */
-export const locate = Effect.fn("BrowserFiles.locate")(function* (path: string, directory: string, approve: (absolute: string) => Effect.Effect<void, Tool.Error>) {
+export const locate = Effect.fn("BrowserFiles.locate")(function* (
+  path: string,
+  directory: string,
+  approve: (absolute: string) => Effect.Effect<void, Tool.Error>,
+) {
   const resolved = entry(path, directory)
   if (!resolved) return undefined
-  const invalid = () => new Tool.Error({ metadata: { code: "unresolved_path" }, message: "This path does not resolve to a file inside the workspace." })
+  const invalid = () =>
+    new Tool.Error({
+      metadata: { code: "unresolved_path" },
+      message: "This path does not resolve to a file inside the workspace.",
+    })
   if ("unresolved" in resolved) return yield* invalid()
   const absolute = resolved.absolute
   const missing = { absolute, found: false, directory: false }
@@ -115,8 +158,17 @@ export const locate = Effect.fn("BrowserFiles.locate")(function* (path: string, 
   if ("outside" in resolved) return { ...missing, outside: true }
   if ("invalid" in resolved) return { ...missing, invalid: true }
   yield* approve(absolute)
-  const target = yield* Effect.tryPromise({ try: () => workspaceTarget(absolute, [directory]), catch: cause => cause instanceof Error && "code" in cause && (cause.code === "ENOENT" || cause.code === "ENOTDIR") ? "missing" as const : invalid() }).pipe(
-    Effect.catchIf(error => error === "missing", () => Effect.succeed(null)),
+  const target = yield* Effect.tryPromise({
+    try: () => workspaceTarget(absolute, [directory]),
+    catch: (cause) =>
+      cause instanceof Error && "code" in cause && (cause.code === "ENOENT" || cause.code === "ENOTDIR")
+        ? ("missing" as const)
+        : invalid(),
+  }).pipe(
+    Effect.catchIf(
+      (error) => error === "missing",
+      () => Effect.succeed(null),
+    ),
   )
   if (target === null) return missing
   if (!target) return { ...missing, outside: true }
@@ -160,28 +212,29 @@ export function exportPaths(files: readonly Browser.File[], root: string) {
   return { directory, paths: files.map((file, index) => join(directory, String(index), captureName(file.name))) }
 }
 
-export const save = Effect.fn("BrowserFiles.save")((files: readonly Browser.File[], plan: ReturnType<typeof exportPaths>) =>
-  Effect.tryPromise({
-    try: async () => {
-      if (files.length === 0) return []
-      if (files.reduce((size, file) => size + file.data.byteLength, 0) > Browser.MAX_FILE_BYTES)
-        throw new Error(
-          "Capture files exceed the 5 MiB total transfer limit. Use a smaller screenshot, a shorter trace/profile, or a smaller page for heap capture; do not retry the identical capture.",
+export const save = Effect.fn("BrowserFiles.save")(
+  (files: readonly Browser.File[], plan: ReturnType<typeof exportPaths>) =>
+    Effect.tryPromise({
+      try: async () => {
+        if (files.length === 0) return []
+        if (files.reduce((size, file) => size + file.data.byteLength, 0) > Browser.MAX_FILE_BYTES)
+          throw new Error(
+            "Capture files exceed the 5 MiB total transfer limit. Use a smaller screenshot, a shorter trace/profile, or a smaller page for heap capture; do not retry the identical capture.",
+          )
+        const { mkdir, writeFile } = await import("node:fs/promises")
+        await mkdir(dirname(plan.directory), { recursive: true, mode: 0o700 })
+        await mkdir(plan.directory, { mode: 0o700 })
+        return Promise.all(
+          files.map(async (file, index) => {
+            const path = plan.paths[index]!
+            await mkdir(dirname(path), { mode: 0o700 })
+            await writeFile(path, file.data, { flag: "wx", mode: 0o600 })
+            return { id: file.id, name: file.name, mime: file.mime, bytes: file.data.byteLength, path }
+          }),
         )
-      const { mkdir, writeFile } = await import("node:fs/promises")
-      await mkdir(dirname(plan.directory), { recursive: true, mode: 0o700 })
-      await mkdir(plan.directory, { mode: 0o700 })
-      return Promise.all(
-        files.map(async (file, index) => {
-          const path = plan.paths[index]!
-          await mkdir(dirname(path), { mode: 0o700 })
-          await writeFile(path, file.data, { flag: "wx", mode: 0o600 })
-          return { id: file.id, name: file.name, mime: file.mime, bytes: file.data.byteLength, path }
-        }),
-      )
-    },
-    catch: (error) => failure("save", error),
-  }),
+      },
+      catch: (error) => failure("save", error),
+    }),
 )
 
 // `.`/`..` escape the per-file directory and Windows resolves device names such as CON.txt regardless of directory.

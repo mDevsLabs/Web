@@ -65,7 +65,7 @@ export async function pack(
   await Bun.write(file, JSON.stringify({ ...pkg, exports, ...(imports ? { imports } : {}) }, null, 2) + "\n")
 
   try {
-    await $`bun pm pack --destination ${npmDir}`.cwd(directory)
+    await $`pnpm pack --pack-destination ${npmDir}`.cwd(directory)
   } finally {
     await Bun.write(file, original)
   }

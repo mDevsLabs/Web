@@ -18,8 +18,7 @@ export type SelectHighlightEvent =
   | { readonly type: "disposed" }
 
 export type SelectHighlightEffect =
-  | { readonly type: "preview.apply"; readonly key: string }
-  | { readonly type: "preview.revert" }
+  { readonly type: "preview.apply"; readonly key: string } | { readonly type: "preview.revert" }
 
 export type SelectHighlightTransition = {
   readonly state: SelectHighlightState

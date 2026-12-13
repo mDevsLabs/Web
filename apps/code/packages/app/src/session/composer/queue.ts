@@ -255,8 +255,9 @@ export function createSessionQueue(input: {
       return
     }
 
-    const settled = await (
-      operation.type === "reorder" ? rewrite(attempt, progress, [...operation.inboxIDs]) : sendEdit(operation, progress)
+    const settled = await (operation.type === "reorder"
+      ? rewrite(attempt, progress, [...operation.inboxIDs])
+      : sendEdit(operation, progress)
     ).then(
       () => true,
       () => false,
@@ -603,7 +604,7 @@ async function editedPromptInput(
     // notes as text (a prompt with no display text), the edit owns them and the comments go.
     metadata: {
       ...payload?.metadata,
-      comments: notes ? (payload?.metadata?.["comments"] ?? []) : [],
+      comments: notes ? (payload?.metadata?.comments ?? []) : [],
       displayText: request.displayText,
       attachments: request.attachments,
     },

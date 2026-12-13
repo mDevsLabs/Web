@@ -59,11 +59,7 @@ export const TOOL_FRIENDLY_NAMES: Record<string, string> = {
 export type ToolDisplayCategory = "native" | "agent" | "plugin" | "mcp";
 
 export type ToolSummaryStatus =
-  | "running"
-  | "waiting_approval"
-  | "done"
-  | "denied"
-  | "error";
+  "running" | "waiting_approval" | "done" | "denied" | "error";
 
 export type ToolSummaryPartInput = {
   [key: string]: unknown;

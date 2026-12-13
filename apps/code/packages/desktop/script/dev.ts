@@ -25,7 +25,7 @@ type DevOptions = { server: ServerSource; electron: string[] }
 
 async function main() {
   process.env.MAI_CODE_CHANNEL = "local"
-  process.env.MAI_CODE_VERSION ??= `2.0.0-local-${Date.now()}`
+  process.env.MAI_CODE_VERSION ??= "2.0.0-local"
   process.env.MAI_CODE_DISABLE_CHANNEL_DB = "0"
   const options = selectOptions()
 
@@ -37,11 +37,51 @@ async function main() {
   await startDesktop(options.electron)
 }
 
+async function ensureElectronInstalled(desktopRoot: string) {
+  const { existsSync, readFileSync } = await import("node:fs")
+  const { dirname } = await import("node:path")
+  try {
+    const entry = Bun.fileURLToPath(import.meta.resolve("electron"))
+    const dir = dirname(entry)
+    const rel = readFileSync(join(dir, "path.txt"), "utf8").trim()
+    if (rel && existsSync(join(dir, "dist", rel))) return
+  } catch {
+    // Repli sur le script d'installation Electron si le binaire local est introuvable.
+  }
+  await $`bun run install-electron`.cwd(desktopRoot)
+}
+
+async function ensureIconsCopied(desktopRoot: string, channel: string) {
+  const { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } = await import("node:fs")
+  const marker = join(desktopRoot, "node_modules/.cache/mai-desktop-icons-channel")
+  const sourceChannel = existsSync(join(desktopRoot, "icons", channel, "icon.png")) ? channel : "dev"
+  const srcIcon = join(desktopRoot, "icons", sourceChannel, "icon.png")
+  const dstIcon = join(desktopRoot, "resources/icons/icon.png")
+
+  try {
+    const cached = existsSync(marker) ? readFileSync(marker, "utf8").trim() : ""
+    if (cached === sourceChannel && existsSync(srcIcon) && existsSync(dstIcon)) {
+      const srcStat = statSync(srcIcon)
+      const dstStat = statSync(dstIcon)
+      if (dstStat.size === srcStat.size && dstStat.mtimeMs >= srcStat.mtimeMs) return
+    }
+  } catch {
+    // Recopie les icônes en cas d'erreur de lecture du cache.
+  }
+
+  await $`bun ./script/copy-icons.ts ${channel}`.cwd(desktopRoot)
+  try {
+    mkdirSync(join(desktopRoot, "node_modules/.cache"), { recursive: true })
+    writeFileSync(marker, sourceChannel)
+  } catch {
+    // Cache purement d'optimisation.
+  }
+}
+
 async function prepareDesktop() {
-  await Promise.all([
-    $`bun run install-electron`,
-    $`bun ./script/copy-icons.ts ${process.env.MAI_CODE_CHANNEL ?? "dev"}`,
-  ])
+  const desktopRoot = join(import.meta.dirname, "..")
+  const channel = process.env.MAI_CODE_CHANNEL ?? "dev"
+  await Promise.all([ensureElectronInstalled(desktopRoot), ensureIconsCopied(desktopRoot, channel)])
 
   if (process.platform === "darwin") process.env.ELECTRON_EXEC_PATH = await prepareDevElectron()
 }
@@ -75,9 +115,11 @@ async function prepareDevServer(source: ServerSource) {
 }
 
 async function prepareServer(source: ServerSource) {
-  if (source.type === "download")
-    return downloadCliToResources(source.version, windowsify("resources/mai-cli-dev"))
-  buildWebUi()
+  if (source.type === "download") return downloadCliToResources(source.version, windowsify("resources/mai-cli-dev"))
+  const { existsSync } = await import("node:fs")
+  const webUiIndex = join(import.meta.dirname, "../../app/dist/index.html")
+  const forceWebUi = process.env.MAI_CODE_DESKTOP_BUILD_WEB_UI === "1" || process.argv.includes("--build-web-ui")
+  if (forceWebUi || !existsSync(webUiIndex)) buildWebUi()
   process.env.MAI_CODE_DESKTOP_CLI_DEV = join(import.meta.dirname, "../../cli")
 
   if (process.platform !== "win32") return
@@ -175,7 +217,9 @@ function hasLiveRegisteredService(serviceFile: string) {
   if (!existsSync(serviceFile)) return false
 
   try {
-    const decoded = Option.getOrUndefined(Schema.decodeUnknownOption(RegisteredServicePid)(readFileSync(serviceFile, "utf8")))
+    const decoded = Option.getOrUndefined(
+      Schema.decodeUnknownOption(RegisteredServicePid)(readFileSync(serviceFile, "utf8")),
+    )
 
     return decoded ? isPidAlive(decoded.pid) : false
   } catch {
@@ -190,7 +234,10 @@ function cloneLockedDevProfile() {
   const sourceDir = defaultDevUserData()
 
   if (!isProfileLocked(sourceDir)) return
-  const slug = createHash("sha1").update(import.meta.dirname).digest("hex").slice(0, 8)
+  const slug = createHash("sha1")
+    .update(import.meta.dirname)
+    .digest("hex")
+    .slice(0, 8)
   const cloneDir = join(tmpdir(), `mai-code-desktop-dev-${slug}`)
   mkdirSync(cloneDir, { recursive: true })
 

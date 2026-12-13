@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@mdevs/mai-theme",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -10,7 +10,17 @@
     "directory": "apps/code/packages/theme"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      "./tui": {
+        "types": "./dist/tui/index.d.ts",
+        "import": "./dist/tui/index.js"
+      },
+      "./tui/v1": {
+        "types": "./dist/tui/v1.d.ts",
+        "import": "./dist/tui/v1.js"
+      }
+    }
   },
   "files": [
     "dist"
@@ -20,8 +30,8 @@
     "./tui/v1": "./src/tui/v1.ts"
   },
   "scripts": {
-    "build": "bun run script/build.ts",
-    "pack": "bun run script/pack.ts",
+    "build": "bun run ../script/src/build-cli.ts",
+    "pack": "bun run ../script/src/pack-cli.ts",
     "test": "bun test --timeout 30000",
     "typecheck": "bun check --no-script",
     "typecheck:tsc": "tsc --noEmit"

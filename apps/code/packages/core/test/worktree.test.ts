@@ -245,7 +245,14 @@ describe.concurrent("Worktree", () => {
 
       expect(error).toBeInstanceOf(AppProcess.AppProcessError)
       expect(yield* worktree.list()).toEqual(before)
-      expect(yield* Effect.promise(() => fs.stat(target).then(() => true, () => false))).toBe(false)
+      expect(
+        yield* Effect.promise(() =>
+          fs.stat(target).then(
+            () => true,
+            () => false,
+          ),
+        ),
+      ).toBe(false)
     }),
   )
 
@@ -722,7 +729,14 @@ describe.concurrent("Worktree", () => {
       yield* worktree.remove({ directory: created.directory, force: true })
 
       expect(yield* stored(input.projectID)).not.toContainEqual({ directory: created.directory, strategy: "git" })
-      expect(yield* Effect.promise(() => fs.stat(created.directory).then(() => true, () => false))).toBe(false)
+      expect(
+        yield* Effect.promise(() =>
+          fs.stat(created.directory).then(
+            () => true,
+            () => false,
+          ),
+        ),
+      ).toBe(false)
     }),
   )
 
@@ -925,14 +939,14 @@ describe.concurrent("Worktree", () => {
       yield* config.setEntries(documents)
       const git = yield* WorktreeGit.make
       yield* worktrees.transform((editor) => editor.add({ ...git, id: Worktree.StrategyID.make("custom") }))
-      yield* ConfigObservers.worktree.effect(
-        host({ event: { subscribe: () => bus.subscribe().pipe(Stream.filter(EventManifest.isServer)) } }),
-      ).pipe(
-        Effect.provideService(WorktreeStrategies.Service, {
-          ...strategies,
-          reload: () => worktrees.reload().pipe(Effect.tap(() => Queue.offer(reloaded, undefined))),
-        }),
-      )
+      yield* ConfigObservers.worktree
+        .effect(host({ event: { subscribe: () => bus.subscribe().pipe(Stream.filter(EventManifest.isServer)) } }))
+        .pipe(
+          Effect.provideService(WorktreeStrategies.Service, {
+            ...strategies,
+            reload: () => worktrees.reload().pipe(Effect.tap(() => Queue.offer(reloaded, undefined))),
+          }),
+        )
       const first = yield* worktrees.create({ name: "one" })
       expect(first.directory).toBe(abs(path.join(input.root.path, "copies/one")))
       expect(yield* stored(input.projectID)).toContainEqual({ directory: first.directory, strategy: "custom" })
@@ -976,10 +990,12 @@ describe.concurrent("Worktree", () => {
             info: new Info({ worktree: { directory } }),
           }),
         ])
-        yield* ConfigObservers.worktree.effect(host()).pipe(
-          Effect.provideService(Location.Service, { directory: nested, project }),
-          Effect.provideService(Global.Service, { ...global, home }),
-        )
+        yield* ConfigObservers.worktree
+          .effect(host())
+          .pipe(
+            Effect.provideService(Location.Service, { directory: nested, project }),
+            Effect.provideService(Global.Service, { ...global, home }),
+          )
         const name = `task-${mode}`
         const created = yield* worktrees.create({ name })
         expect(created.directory).toBe(

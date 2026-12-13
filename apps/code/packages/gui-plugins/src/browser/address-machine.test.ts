@@ -147,7 +147,12 @@ describe("submitting the field", () => {
     ])
 
     // The field shows the rest of the address after the typed text, and the page is the first row.
-    expect(view(editing, epoch, visits)).toMatchObject({ listed: true, active: 0, field: "example.com", completion: "mple.com" })
+    expect(view(editing, epoch, visits)).toMatchObject({
+      listed: true,
+      active: 0,
+      field: "example.com",
+      completion: "mple.com",
+    })
     expect(labels(editing, visits)).toEqual(["example.com/", "search: exa", "example.org/"])
 
     expect(transitionAddress(editing, { type: "submitted", epoch, visits, failed: false }).effects[0]).toEqual({
@@ -213,8 +218,14 @@ describe("editing", () => {
     const start = typed("exa", false)
 
     expect(view(keys(start, "ArrowDown"), epoch, visits)).toMatchObject({ active: 1, field: "https://example.com" })
-    expect(view(keys(start, "ArrowDown", "Tab"), epoch, visits)).toMatchObject({ active: 2, field: "https://example.org" })
-    expect(view(keys(start, "ArrowDown", "ArrowDown", "ArrowDown"), epoch, visits)).toMatchObject({ active: 0, field: "exa" })
+    expect(view(keys(start, "ArrowDown", "Tab"), epoch, visits)).toMatchObject({
+      active: 2,
+      field: "https://example.org",
+    })
+    expect(view(keys(start, "ArrowDown", "ArrowDown", "ArrowDown"), epoch, visits)).toMatchObject({
+      active: 0,
+      field: "exa",
+    })
     expect(view(keys(start, "ArrowUp"), epoch, visits)).toMatchObject({ active: 2, field: "https://example.org" })
     expect(view(keys(start, "Shift+Tab", "Shift+Tab"), epoch, visits)).toMatchObject({ active: 1 })
     expect(press(start, "ArrowDown").effects).toEqual([{ type: "prevent-default" }])
@@ -232,9 +243,17 @@ describe("editing", () => {
     const page = reports({ ...blank, url: "https://example.org/" })
     const opened = press(replay([{ type: "focused", epoch: page }]), "ArrowDown", page)
 
-    expect(opened.effects).toEqual([{ type: "prevent-default" }, { type: "ask", attempt: 2, query: "https://example.org/" }])
+    expect(opened.effects).toEqual([
+      { type: "prevent-default" },
+      { type: "ask", attempt: 2, query: "https://example.org/" },
+    ])
     // The address is a page of the list, so that page is the first row: nothing was typed for an address to complete.
-    expect(view(opened.state, page, visits)).toMatchObject({ listed: true, active: 0, field: "https://example.org/", completion: "" })
+    expect(view(opened.state, page, visits)).toMatchObject({
+      listed: true,
+      active: 0,
+      field: "https://example.org/",
+      completion: "",
+    })
     expect(labels(opened.state, visits)).toEqual(["example.org/", "search: https://example.org/"])
   })
 
@@ -250,19 +269,30 @@ describe("editing", () => {
     expect(view(stepped, page, visits)).toMatchObject({ active: 1, field: "exa" })
     const reverted = press(stepped, "Escape", page)
     // The typed text is back with the address it completes, selected again, and the list stays open.
-    expect(view(reverted.state, page, visits)).toMatchObject({ listed: true, active: 0, field: "example.com", completion: "mple.com" })
+    expect(view(reverted.state, page, visits)).toMatchObject({
+      listed: true,
+      active: 0,
+      field: "example.com",
+      completion: "mple.com",
+    })
     expect(reverted.effects).toEqual([{ type: "prevent-default" }, { type: "select-completion", start: 3 }])
 
     const closed = press(reverted.state, "Escape", page)
     // The list closes and the completed part goes with it; Enter then opens the typed text.
     expect(view(closed.state, page, visits)).toMatchObject({ listed: false, active: -1, field: "exa", typed: true })
     expect(closed.effects).toEqual([{ type: "prevent-default" }])
-    expect(transitionAddress(closed.state, { type: "submitted", epoch: page, visits, failed: false }).effects[0]).toMatchObject({
+    expect(
+      transitionAddress(closed.state, { type: "submitted", epoch: page, visits, failed: false }).effects[0],
+    ).toMatchObject({
       url: "https://www.google.com/search?q=exa",
     })
 
     const restored = press(closed.state, "Escape", page)
-    expect(view(restored.state, page, visits)).toMatchObject({ editing: true, typed: false, field: "https://alpha.example/" })
+    expect(view(restored.state, page, visits)).toMatchObject({
+      editing: true,
+      typed: false,
+      field: "https://alpha.example/",
+    })
     expect(restored.effects).toEqual([{ type: "prevent-default" }, { type: "select-input" }])
 
     expect(press(restored.state, "Escape", page).effects).toEqual([{ type: "prevent-default" }, { type: "blur-input" }])
@@ -282,7 +312,12 @@ describe("editing", () => {
 
   test("a caret that leaves the end takes the completed address into the text", () => {
     // The pane reports the field's whole text when the selection is no longer the completed part.
-    const accepted = transitionAddress(typed("exa"), { type: "input.changed", value: "example.com", completing: false, visits })
+    const accepted = transitionAddress(typed("exa"), {
+      type: "input.changed",
+      value: "example.com",
+      completing: false,
+      visits,
+    })
 
     expect(view(accepted.state, epoch, visits)).toMatchObject({ field: "example.com", completion: "", active: 0 })
     // The text is now the page's whole address, so the page stays the first row.
@@ -293,7 +328,9 @@ describe("editing", () => {
     const submitted = replay([{ type: "navigated", url: "https://example.com/", epoch }])
 
     for (const state of [initialAddressState, submitted]) {
-      expect(transitionAddress(state, { type: "input.changed", value: "x", completing: true, visits }).state).toBe(state)
+      expect(transitionAddress(state, { type: "input.changed", value: "x", completing: true, visits }).state).toBe(
+        state,
+      )
       expect(press(state, "Escape").state).toBe(state)
     }
   })
@@ -308,7 +345,11 @@ describe("editing", () => {
 
 describe("main's history answers after the field shows what was typed", () => {
   const epoch = reports(blank)
-  const rune: HistoryPage = { url: "https://github.com/anomalyco/rune-desktop", title: "anomalyco/rune-desktop", score: 5 }
+  const rune: HistoryPage = {
+    url: "https://github.com/anomalyco/rune-desktop",
+    title: "anomalyco/rune-desktop",
+    score: 5,
+  }
   const github: HistoryPage = { url: "https://github.com/", title: "GitHub", score: 17 }
   const gitlab: HistoryPage = { url: "https://gitlab.com/", title: "GitLab", score: 2 }
 
@@ -320,7 +361,8 @@ describe("main's history answers after the field shows what was typed", () => {
   const answer = (state: AddressState, attempt: number, pages: readonly HistoryPage[], local: readonly Visit[] = []) =>
     transitionAddress(state, { type: "answered", attempt, pages, visits: local })
 
-  const asked = (effects: readonly AddressEffect[]) => effects.flatMap((effect) => (effect.type === "ask" ? [effect] : []))
+  const asked = (effects: readonly AddressEffect[]) =>
+    effects.flatMap((effect) => (effect.type === "ask" ? [effect] : []))
 
   const enter = (state: AddressState, local: readonly Visit[] = []) =>
     transitionAddress(state, { type: "submitted", epoch, visits: local, failed: false }).effects[0]
@@ -343,7 +385,12 @@ describe("main's history answers after the field shows what was typed", () => {
     const answered = answer(typed.state, asked(typed.effects)[0]?.attempt ?? -1, [github, rune])
 
     expect(answered.effects).toEqual([{ type: "select-completion", start: 4 }])
-    expect(view(answered.state, epoch)).toMatchObject({ listed: true, active: 0, field: "github.com", completion: "ub.com" })
+    expect(view(answered.state, epoch)).toMatchObject({
+      listed: true,
+      active: 0,
+      field: "github.com",
+      completion: "ub.com",
+    })
     expect(labels(answered.state)).toEqual(["github.com/", "search: gith", "github.com/anomalyco/rune-desktop"])
     expect(enter(answered.state)).toEqual({ type: "navigate", tabID, url: "https://github.com/" })
   })
@@ -357,7 +404,12 @@ describe("main's history answers after the field shows what was typed", () => {
     expect(labels(answered.state)).toEqual(["search: rune", "github.com/anomalyco/rune-desktop"])
     expect(enter(answered.state)).toEqual({ type: "navigate", tabID, url: "https://www.google.com/search?q=rune" })
     // One step down chooses it.
-    const stepped = transitionAddress(answered.state, { type: "key.pressed", key: "ArrowDown", epoch, visits: [] }).state
+    const stepped = transitionAddress(answered.state, {
+      type: "key.pressed",
+      key: "ArrowDown",
+      epoch,
+      visits: [],
+    }).state
     expect(enter(stepped)).toMatchObject({ url: rune.url })
   })
 
@@ -405,7 +457,12 @@ describe("main's history answers after the field shows what was typed", () => {
     const answered = answer(typed.state, asked(typed.effects)[0]?.attempt ?? -1, [github])
 
     expect(answered.effects).toEqual([])
-    expect(view(answered.state, epoch)).toMatchObject({ listed: true, active: 0, field: "gith", chosen: { type: "search" } })
+    expect(view(answered.state, epoch)).toMatchObject({
+      listed: true,
+      active: 0,
+      field: "gith",
+      chosen: { type: "search" },
+    })
     expect(labels(answered.state)).toEqual(["search: gith", "github.com/"])
   })
 
@@ -421,7 +478,12 @@ describe("main's history answers after the field shows what was typed", () => {
     const local: Visit[] = [{ url: "https://github.com/sst/opentui", title: "sst/opentui" }]
     const typed = transitionAddress(focused, { type: "input.changed", value: "gith", completing: true, visits: local })
     // The window's page completes the text; one step down is the search for it.
-    const stepped = transitionAddress(typed.state, { type: "key.pressed", key: "ArrowDown", epoch, visits: local }).state
+    const stepped = transitionAddress(typed.state, {
+      type: "key.pressed",
+      key: "ArrowDown",
+      epoch,
+      visits: local,
+    }).state
 
     expect(view(stepped, epoch, local)).toMatchObject({ active: 1, field: "gith", chosen: { type: "search" } })
     // Chrome ends its search at the first step: the answer changes nothing, as the same state object.
@@ -449,7 +511,11 @@ describe("main's history answers after the field shows what was typed", () => {
     expect(forgotten.effects).toEqual([{ type: "prevent-default" }, { type: "forget", url: "https://github.com/" }])
     // The next page's address begins with the text too, so it takes the first row and stays chosen.
     expect(labels(forgotten.state)).toEqual(["github.com/anomalyco/rune-desktop", "search: gith"])
-    expect(view(forgotten.state, epoch)).toMatchObject({ listed: true, active: 0, field: "https://github.com/anomalyco/rune-desktop" })
+    expect(view(forgotten.state, epoch)).toMatchObject({
+      listed: true,
+      active: 0,
+      field: "https://github.com/anomalyco/rune-desktop",
+    })
     // A later answer that still holds the forgotten page does not bring it back.
     expect(answer(forgotten.state, asked(typed.effects)[0]?.attempt ?? -1, [github, rune]).state).toBe(forgotten.state)
 
@@ -469,8 +535,20 @@ describe("the list and its keys are Chrome's", () => {
 
   const history: readonly PageVisit[] = [
     { url: "https://github.com/", title: "GitHub", visits: 40, typed: 12, visited: now - day },
-    { url: "https://github.com/anomalyco/rune-desktop", title: "anomalyco/rune-desktop", visits: 25, typed: 2, visited: now - day },
-    { url: "https://github.com/anomalyco/rune-desktop/pulls", title: "Pull requests", visits: 9, typed: 0, visited: now - 2 * day },
+    {
+      url: "https://github.com/anomalyco/rune-desktop",
+      title: "anomalyco/rune-desktop",
+      visits: 25,
+      typed: 2,
+      visited: now - day,
+    },
+    {
+      url: "https://github.com/anomalyco/rune-desktop/pulls",
+      title: "Pull requests",
+      visits: 9,
+      typed: 0,
+      visited: now - 2 * day,
+    },
     { url: "https://github.com/sst/opentui", title: "sst/opentui", visits: 5, typed: 0, visited: now - 3 * day },
     { url: "https://github.com/oven-sh/bun", title: "oven-sh/bun", visits: 4, typed: 0, visited: now - 9 * day },
     { url: "https://docs.rune.example/guide", title: "Guide", visits: 6, typed: 0, visited: now - 5 * day },
@@ -504,9 +582,17 @@ describe("the list and its keys are Chrome's", () => {
         if (effect.type === "forget") history.forEach((page, id) => page.url === effect.url && index.remove(id))
 
         if (effect.type !== "ask") return current
-        const read = { shown: (id: number) => history[id], front: (host: string) => history.find((page) => pageKey(page.url) === host) }
+        const read = {
+          shown: (id: number) => history[id],
+          front: (host: string) => history.find((page) => pageKey(page.url) === host),
+        }
 
-        return run(current, { type: "answered", attempt: effect.attempt, pages: findPages(index, effect.query, HISTORY_ANSWER, now, read), visits: [] })
+        return run(current, {
+          type: "answered",
+          attempt: effect.attempt,
+          pages: findPages(index, effect.query, HISTORY_ANSWER, now, read),
+          visits: [],
+        })
       }, transitionAddress(state, event).state)
 
     // What a key leaves of the field's text: a focused address is all selected, as is the completed part.
@@ -534,7 +620,11 @@ describe("the list and its keys are Chrome's", () => {
 
         if (key) return run(current, { type: "key.pressed", key, epoch, visits: [] })
 
-        return [...step].reduce((typing, character) => run(typing, { type: "input.changed", value: typedPart(typing) + character, completing: true, visits: [] }), current)
+        return [...step].reduce(
+          (typing, character) =>
+            run(typing, { type: "input.changed", value: typedPart(typing) + character, completing: true, visits: [] }),
+          current,
+        )
       },
       run(initialAddressState, { type: "focused", epoch }),
     )
@@ -546,7 +636,9 @@ describe("the list and its keys are Chrome's", () => {
       chosen: shown.active,
       field: shown.field,
       selected: shown.completion,
-      enter: transitionAddress(state, { type: "submitted", epoch, visits: [], failed: false }).effects.flatMap((effect) => (effect.type === "navigate" ? [effect.url] : []))[0],
+      enter: transitionAddress(state, { type: "submitted", epoch, visits: [], failed: false }).effects.flatMap(
+        (effect) => (effect.type === "navigate" ? [effect.url] : []),
+      )[0],
     }
 
     return { outcome, opened, left }
@@ -559,29 +651,223 @@ describe("the list and its keys are Chrome's", () => {
   const guide = "docs.rune.example/guide"
 
   const cases: readonly (readonly [name: string, steps: readonly string[], outcome: Outcome])[] = [
-    ["a word that begins no address searches, with the pages that hold it below", ["rune"], { rows: ["search: rune", desktop, pulls, guide], chosen: 0, field: "rune", selected: "", enter: google("rune") }],
-    ["two words search", ["anom rune"], { rows: ["search: anom rune", desktop, pulls], chosen: 0, field: "anom rune", selected: "", enter: google("anom rune") }],
-    ["a question searches", ["how to center a div"], { rows: ["search: how to center a div"], chosen: 0, field: "how to center a div", selected: "", enter: google("how to center a div") }],
-    ["the start of a host completes to the site", ["gith"], { rows: [front, "search: gith", desktop, pulls, "github.com/sst/opentui", "github.com/oven-sh/bun"], chosen: 0, field: "github.com", selected: "ub.com", enter: "https://github.com/" }],
-    ["the start of a path completes to the page", ["github.com/anom"], { rows: [desktop, "search: github.com/anom", pulls], chosen: 0, field: desktop, selected: "alyco/rune-desktop", enter: `https://${desktop}` }],
-    ["a whole address of the history is its page", [desktop], { rows: [desktop, `search: ${desktop}`, pulls], chosen: 0, field: desktop, selected: "", enter: `https://${desktop}` }],
-    ["an address that is not in the history opens as typed", ["example.org"], { rows: ["address: example.org", "search: example.org"], chosen: 0, field: "example.org", selected: "", enter: "example.org" }],
-    ["a host with a port opens as typed", ["localhost:3000"], { rows: ["address: localhost:3000", "search: localhost:3000"], chosen: 0, field: "localhost:3000", selected: "", enter: "localhost:3000" }],
-    ["Backspace removes the completed part and the typed text is first", ["gith", "{Backspace}"], { rows: ["search: gith", front, desktop, pulls, "github.com/sst/opentui", "github.com/oven-sh/bun"], chosen: 0, field: "gith", selected: "", enter: google("gith") }],
-    ["Delete removes the completed part the same way", ["gith", "{Delete}"], { rows: ["search: gith", front, desktop, pulls, "github.com/sst/opentui", "github.com/oven-sh/bun"], chosen: 0, field: "gith", selected: "", enter: google("gith") }],
-    ["typing after a deletion completes again", ["gith", "{Backspace}", "u"], { rows: [front, "search: githu", desktop, pulls, "github.com/sst/opentui", "github.com/oven-sh/bun"], chosen: 0, field: "github.com", selected: "b.com", enter: "https://github.com/" }],
-    ["Down chooses the next row and shows its address", ["rune", "{ArrowDown}"], { rows: ["search: rune", desktop, pulls, guide], chosen: 1, field: `https://${desktop}`, selected: "", enter: `https://${desktop}` }],
-    ["Up from the first row chooses the last", ["rune", "{ArrowUp}"], { rows: ["search: rune", desktop, pulls, guide], chosen: 3, field: `https://${guide}`, selected: "", enter: `https://${guide}` }],
-    ["Down past the last row is the first again", ["rune", "{ArrowUp}", "{ArrowDown}"], { rows: ["search: rune", desktop, pulls, guide], chosen: 0, field: "rune", selected: "", enter: google("rune") }],
-    ["Tab moves as Down does, Shift+Tab as Up", ["rune", "{Tab}", "{Tab}", "{Shift+Tab}"], { rows: ["search: rune", desktop, pulls, guide], chosen: 1, field: `https://${desktop}`, selected: "", enter: `https://${desktop}` }],
-    ["Down from a completed address is the search for the typed text", ["gith", "{ArrowDown}"], { rows: [front, "search: gith", desktop, pulls, "github.com/sst/opentui", "github.com/oven-sh/bun"], chosen: 1, field: "gith", selected: "", enter: google("gith") }],
-    ["Escape on a row brings back the typed text and the first row", ["rune", "{ArrowDown}", "{Escape}"], { rows: ["search: rune", desktop, pulls, guide], chosen: 0, field: "rune", selected: "", enter: google("rune") }],
-    ["Escape on a row brings back the completed address, too", ["gith", "{ArrowDown}", "{ArrowDown}", "{Escape}"], { rows: [front, "search: gith", desktop, pulls, "github.com/sst/opentui", "github.com/oven-sh/bun"], chosen: 0, field: "github.com", selected: "ub.com", enter: "https://github.com/" }],
-    ["Escape on the first row closes the list and drops the completed part", ["gith", "{Escape}"], { rows: [], chosen: -1, field: "gith", selected: "", enter: google("gith") }],
-    ["Escape again brings back the page's address", ["gith", "{Escape}", "{Escape}"], { rows: [], chosen: -1, field: "https://start.example/", selected: "", enter: "https://start.example/" }],
-    ["Shift+Delete forgets the chosen page; the row that takes its place is chosen", ["rune", "{ArrowDown}", "{Shift+Delete}"], { rows: ["search: rune", pulls, guide], chosen: 1, field: `https://${pulls}`, selected: "", enter: `https://${pulls}` }],
-    ["Shift+Delete on the last row chooses the new last row", ["rune", "{ArrowUp}", "{Shift+Delete}"], { rows: ["search: rune", desktop, pulls], chosen: 2, field: `https://${pulls}`, selected: "", enter: `https://${pulls}` }],
-    ["a forgotten page stays gone when typing asks again", ["rune", "{ArrowDown}", "{Shift+Delete}", "{Escape}", "-"], { rows: ["search: rune-", pulls], chosen: 0, field: "rune-", selected: "", enter: google("rune-") }],
+    [
+      "a word that begins no address searches, with the pages that hold it below",
+      ["rune"],
+      { rows: ["search: rune", desktop, pulls, guide], chosen: 0, field: "rune", selected: "", enter: google("rune") },
+    ],
+    [
+      "two words search",
+      ["anom rune"],
+      {
+        rows: ["search: anom rune", desktop, pulls],
+        chosen: 0,
+        field: "anom rune",
+        selected: "",
+        enter: google("anom rune"),
+      },
+    ],
+    [
+      "a question searches",
+      ["how to center a div"],
+      {
+        rows: ["search: how to center a div"],
+        chosen: 0,
+        field: "how to center a div",
+        selected: "",
+        enter: google("how to center a div"),
+      },
+    ],
+    [
+      "the start of a host completes to the site",
+      ["gith"],
+      {
+        rows: [front, "search: gith", desktop, pulls, "github.com/sst/opentui", "github.com/oven-sh/bun"],
+        chosen: 0,
+        field: "github.com",
+        selected: "ub.com",
+        enter: "https://github.com/",
+      },
+    ],
+    [
+      "the start of a path completes to the page",
+      ["github.com/anom"],
+      {
+        rows: [desktop, "search: github.com/anom", pulls],
+        chosen: 0,
+        field: desktop,
+        selected: "alyco/rune-desktop",
+        enter: `https://${desktop}`,
+      },
+    ],
+    [
+      "a whole address of the history is its page",
+      [desktop],
+      {
+        rows: [desktop, `search: ${desktop}`, pulls],
+        chosen: 0,
+        field: desktop,
+        selected: "",
+        enter: `https://${desktop}`,
+      },
+    ],
+    [
+      "an address that is not in the history opens as typed",
+      ["example.org"],
+      {
+        rows: ["address: example.org", "search: example.org"],
+        chosen: 0,
+        field: "example.org",
+        selected: "",
+        enter: "example.org",
+      },
+    ],
+    [
+      "a host with a port opens as typed",
+      ["localhost:3000"],
+      {
+        rows: ["address: localhost:3000", "search: localhost:3000"],
+        chosen: 0,
+        field: "localhost:3000",
+        selected: "",
+        enter: "localhost:3000",
+      },
+    ],
+    [
+      "Backspace removes the completed part and the typed text is first",
+      ["gith", "{Backspace}"],
+      {
+        rows: ["search: gith", front, desktop, pulls, "github.com/sst/opentui", "github.com/oven-sh/bun"],
+        chosen: 0,
+        field: "gith",
+        selected: "",
+        enter: google("gith"),
+      },
+    ],
+    [
+      "Delete removes the completed part the same way",
+      ["gith", "{Delete}"],
+      {
+        rows: ["search: gith", front, desktop, pulls, "github.com/sst/opentui", "github.com/oven-sh/bun"],
+        chosen: 0,
+        field: "gith",
+        selected: "",
+        enter: google("gith"),
+      },
+    ],
+    [
+      "typing after a deletion completes again",
+      ["gith", "{Backspace}", "u"],
+      {
+        rows: [front, "search: githu", desktop, pulls, "github.com/sst/opentui", "github.com/oven-sh/bun"],
+        chosen: 0,
+        field: "github.com",
+        selected: "b.com",
+        enter: "https://github.com/",
+      },
+    ],
+    [
+      "Down chooses the next row and shows its address",
+      ["rune", "{ArrowDown}"],
+      {
+        rows: ["search: rune", desktop, pulls, guide],
+        chosen: 1,
+        field: `https://${desktop}`,
+        selected: "",
+        enter: `https://${desktop}`,
+      },
+    ],
+    [
+      "Up from the first row chooses the last",
+      ["rune", "{ArrowUp}"],
+      {
+        rows: ["search: rune", desktop, pulls, guide],
+        chosen: 3,
+        field: `https://${guide}`,
+        selected: "",
+        enter: `https://${guide}`,
+      },
+    ],
+    [
+      "Down past the last row is the first again",
+      ["rune", "{ArrowUp}", "{ArrowDown}"],
+      { rows: ["search: rune", desktop, pulls, guide], chosen: 0, field: "rune", selected: "", enter: google("rune") },
+    ],
+    [
+      "Tab moves as Down does, Shift+Tab as Up",
+      ["rune", "{Tab}", "{Tab}", "{Shift+Tab}"],
+      {
+        rows: ["search: rune", desktop, pulls, guide],
+        chosen: 1,
+        field: `https://${desktop}`,
+        selected: "",
+        enter: `https://${desktop}`,
+      },
+    ],
+    [
+      "Down from a completed address is the search for the typed text",
+      ["gith", "{ArrowDown}"],
+      {
+        rows: [front, "search: gith", desktop, pulls, "github.com/sst/opentui", "github.com/oven-sh/bun"],
+        chosen: 1,
+        field: "gith",
+        selected: "",
+        enter: google("gith"),
+      },
+    ],
+    [
+      "Escape on a row brings back the typed text and the first row",
+      ["rune", "{ArrowDown}", "{Escape}"],
+      { rows: ["search: rune", desktop, pulls, guide], chosen: 0, field: "rune", selected: "", enter: google("rune") },
+    ],
+    [
+      "Escape on a row brings back the completed address, too",
+      ["gith", "{ArrowDown}", "{ArrowDown}", "{Escape}"],
+      {
+        rows: [front, "search: gith", desktop, pulls, "github.com/sst/opentui", "github.com/oven-sh/bun"],
+        chosen: 0,
+        field: "github.com",
+        selected: "ub.com",
+        enter: "https://github.com/",
+      },
+    ],
+    [
+      "Escape on the first row closes the list and drops the completed part",
+      ["gith", "{Escape}"],
+      { rows: [], chosen: -1, field: "gith", selected: "", enter: google("gith") },
+    ],
+    [
+      "Escape again brings back the page's address",
+      ["gith", "{Escape}", "{Escape}"],
+      { rows: [], chosen: -1, field: "https://start.example/", selected: "", enter: "https://start.example/" },
+    ],
+    [
+      "Shift+Delete forgets the chosen page; the row that takes its place is chosen",
+      ["rune", "{ArrowDown}", "{Shift+Delete}"],
+      {
+        rows: ["search: rune", pulls, guide],
+        chosen: 1,
+        field: `https://${pulls}`,
+        selected: "",
+        enter: `https://${pulls}`,
+      },
+    ],
+    [
+      "Shift+Delete on the last row chooses the new last row",
+      ["rune", "{ArrowUp}", "{Shift+Delete}"],
+      {
+        rows: ["search: rune", desktop, pulls],
+        chosen: 2,
+        field: `https://${pulls}`,
+        selected: "",
+        enter: `https://${pulls}`,
+      },
+    ],
+    [
+      "a forgotten page stays gone when typing asks again",
+      ["rune", "{ArrowDown}", "{Shift+Delete}", "{Escape}", "-"],
+      { rows: ["search: rune-", pulls], chosen: 0, field: "rune-", selected: "", enter: google("rune-") },
+    ],
   ]
 
   test.each(cases)("%s", (_name, steps, outcome) => {

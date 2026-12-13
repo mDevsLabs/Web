@@ -431,9 +431,7 @@ describe("MachineTools", () => {
       )
       expect(writes.slice(beforeEmpty)).toEqual([{ op: "write", bytes: 0 }])
       expect((yield* environment.files.stat(path.join(work, "empty.bin"))).size).toBe(0)
-      expect((yield* environment.files.list(work)).every((entry) => !entry.name.startsWith(".mai-copy-"))).toBe(
-        true,
-      )
+      expect((yield* environment.files.list(work)).every((entry) => !entry.name.startsWith(".mai-copy-"))).toBe(true)
     }).pipe(Effect.provide(makeGraph({ environment, directory: work })))
   })
 
@@ -717,9 +715,9 @@ describe("MachineTools", () => {
 
             expect(order).toEqual([`${stage}-done`, "remove"])
             expect(text((yield* environment.files.read(dest)).bytes)).toBe("keep")
-            expect(
-              (yield* environment.files.list(work)).every((entry) => !entry.name.startsWith(".mai-copy-")),
-            ).toBe(true)
+            expect((yield* environment.files.list(work)).every((entry) => !entry.name.startsWith(".mai-copy-"))).toBe(
+              true,
+            )
           }).pipe(Effect.provide(makeGraph({ environment, directory: work })))
         }
       })

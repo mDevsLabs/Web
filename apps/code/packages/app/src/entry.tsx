@@ -8,17 +8,12 @@ import { PlatformProvider } from "@/runtime/platform/platform"
 import { createWebPlatform } from "@/runtime/platform/web"
 import { isStandalone, PwaRoutePersistence, restorePwaRoute } from "@/runtime/platform/pwa"
 import { KeyboardInsets } from "@/runtime/platform/keyboard"
-import { dict as en } from "@/runtime/i18n/en"
 import { dict as fr } from "@/runtime/i18n/fr"
 import { authFromToken } from "@/runtime/server/api"
 import { resolveCodeAppVersion } from "@/runtime/version"
 import { ServerConnection } from "@/runtime/server/registry"
 
-const getRootNotFoundError = () => {
-  const key = "error.dev.rootNotFound" as const
-
-  return fr[key] ?? en[key]
-}
+const getRootNotFoundError = () => fr["error.dev.rootNotFound"]
 
 const root = document.getElementById("root")
 

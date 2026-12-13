@@ -19,7 +19,10 @@ export function createHandlePath() {
   const unavailable = (cause?: unknown): never => {
     if (!reported) {
       reported = true
-      console.warn(FileVerificationError.code, cause instanceof Error ? cause.message : FileVerificationError.description)
+      console.warn(
+        FileVerificationError.code,
+        cause instanceof Error ? cause.message : FileVerificationError.description,
+      )
     }
 
     throw new FileVerificationError()

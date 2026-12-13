@@ -6,7 +6,7 @@ Nous annonçons aujourd'hui l'arrêt du développement et de la publication de m
 
 ## Ce qui change concrètement
 
-- **Aucune mise à jour future** : les canaux `main` et `canary`, le paquet `@mdevs/mai-cli` ainsi que la commande `mai --update` ne recevront plus de nouvelles publications.
+- **Aucune mise à jour future** : les canaux `main` et `canary`, le paquet `@mdevs/cli` ainsi que la commande `mai --update` ne recevront plus de nouvelles publications.
 - **Retrait de la page Téléchargements** : mAI CLI n'est plus mis en avant parmi les applications actives sur notre portail de téléchargement.
 - **Impact lié à l'arrêt de l'API mAI** : conformément à notre annonce sur [l'arrêt de l'API le 10 décembre 2026](/site/news/arret-api-mai-decembre-2026), les appels dirigés vers l'infrastructure API mAI cesseront de fonctionner à compter du 10 décembre 2026.
 

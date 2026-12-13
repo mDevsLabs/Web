@@ -15,6 +15,7 @@ import {
   type BaseContext,
   type App,
   type Caller,
+  type Catalog,
   type Cleanup,
   type Cli,
   type Embeds,
@@ -82,7 +83,7 @@ export type PluginHost = ReturnType<typeof createHost>
 
 type Loaded = {
   readonly setup: Plugin.MainSetup
-  readonly i18n?: BuiltinCatalog
+  readonly i18n?: BuiltinCatalog | Catalog
   /** A plugin's options from `mai.json`; built-ins have none. */
   readonly options?: PluginOptions
   /** The client of the server that runs a plugin, read each time; built-ins have none. */

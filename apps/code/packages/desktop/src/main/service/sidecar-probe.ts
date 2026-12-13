@@ -16,7 +16,9 @@ export function startSidecarProbe() {
   const version = CHANNEL === "beta" ? undefined : bundledVersion()
 
   if (version === "") return
-  probe = import("@mdevs/mai-client/service").then(({ Service }) => Service.discover({ version })).catch(() => undefined)
+  probe = import("@mdevs/mai-client/service")
+    .then(({ Service }) => Service.discover({ version }))
+    .catch(() => undefined)
 }
 
 /** The probe's result, once: a later connect must not adopt a service that may have exited since boot. */

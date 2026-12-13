@@ -4,7 +4,7 @@ import { isIP } from "node:net"
 export function parseServerURL(value: string) {
   const url = new URL(value)
   if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.search || url.hash)
-    throw new Error("Invalid server URL")
+    throw new Error("URL de serveur invalide")
   return url.href.replace(/\/+$/, "")
 }
 
@@ -13,11 +13,11 @@ export function parseServerURL(value: string) {
 // Checks for "://" because URL.parse reads "localhost:4096" as the scheme "localhost:".
 export function inferServerURL(value: string) {
   if (value.includes("://")) {
-    if (!["http:", "https:"].includes(URL.parse(value)?.protocol ?? "")) throw new Error("Invalid server URL")
+    if (!["http:", "https:"].includes(URL.parse(value)?.protocol ?? "")) throw new Error("URL de serveur invalide")
     return value
   }
   const url = URL.parse(`http://${value}`)
-  if (!url) throw new Error("Invalid server URL")
+  if (!url) throw new Error("URL de serveur invalide")
   return `${isLoopback(url.hostname) ? "http" : "https"}://${value}`
 }
 

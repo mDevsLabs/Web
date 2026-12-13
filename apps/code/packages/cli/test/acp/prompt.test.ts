@@ -272,7 +272,7 @@ describe("acp prompt turns over the wire", () => {
       sessionUpdate: "available_commands_update",
       availableCommands: [
         { name: "review", description: "Review changes" },
-        { name: "compact", description: "Compact the session" },
+        { name: "compact", description: "Compacter la session" },
       ],
     })
   })
@@ -312,7 +312,7 @@ describe("acp prompt turns over the wire", () => {
       sessionUpdate: "available_commands_update",
       availableCommands: [
         { name: "review", description: "Review changes" },
-        { name: "compact", description: "Compact the session" },
+        { name: "compact", description: "Compacter la session" },
         { name: "aws", description: "AWS observability" },
       ],
     })
@@ -602,7 +602,7 @@ describe("acp prompt turns over the wire", () => {
         sessionUpdate: "tool_call_update",
         toolCallId: "call_stuck",
         status: "failed",
-        rawOutput: expect.objectContaining({ error: "Cancelled" }),
+        rawOutput: expect.objectContaining({ error: "Annulé" }),
       }),
     )
     expect(before.filter((update) => update.sessionUpdate.startsWith("compaction_"))).toEqual([

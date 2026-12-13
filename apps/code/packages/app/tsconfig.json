@@ -24,12 +24,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": [
-    "src",
-    "component-tests",
-    "playwright.components.config.ts",
-    "../lab/playwright/*.ts",
-    "package.json"
-  ],
+  "include": ["src", "component-tests", "playwright.components.config.ts", "../lab/playwright/*.ts", "package.json"],
   "exclude": ["dist", "ts-dist"]
 }

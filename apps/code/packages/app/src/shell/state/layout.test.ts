@@ -163,7 +163,8 @@ test("a layout key is open while a shell tab shows or routes its session on the 
   const local = ServerConnection.Key.make("sidecar")
   const remote = ServerConnection.Key.make("https://remote.example")
   const scope = (server: ServerConnection.Key) => ServerScope.fromServerKey(server)
-  const key = (server: ServerConnection.Key, session?: string) => SessionStateKey.from(scope(server), SessionRouteKey.fromRoute("L3Byb2plY3Q", session))
+  const key = (server: ServerConnection.Key, session?: string) =>
+    SessionStateKey.from(scope(server), SessionRouteKey.fromRoute("L3Byb2plY3Q", session))
 
   const tabs = [
     { type: "session" as const, server: local, sessionId: "ses_shown" },
@@ -171,6 +172,10 @@ test("a layout key is open while a shell tab shows or routes its session on the 
     { type: "draft" as const, draftID: "draft", server: local, directory: "/project" },
   ]
 
-  expect(["ses_shown", "ses_parent", "ses_child", "ses_closed", undefined].map((session) => sessionKeyOpen(key(local, session), tabs, scope))).toEqual([true, true, true, false, false])
+  expect(
+    ["ses_shown", "ses_parent", "ses_child", "ses_closed", undefined].map((session) =>
+      sessionKeyOpen(key(local, session), tabs, scope),
+    ),
+  ).toEqual([true, true, true, false, false])
   expect(sessionKeyOpen(key(remote, "ses_shown"), tabs, scope)).toBe(false)
 })

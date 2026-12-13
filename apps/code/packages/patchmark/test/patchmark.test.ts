@@ -198,7 +198,8 @@ describe("patchmark streaming parser", () => {
   })
 
   test("groupHtmlBlocks keeps multi-block <details> disclosures in one display block", () => {
-    const md = "<details>\n<summary>Summary</summary>\n\nHidden paragraph.\n\n```ts\nconst x = 1\n```\n</details>\n\nAfter.\n"
+    const md =
+      "<details>\n<summary>Summary</summary>\n\nHidden paragraph.\n\n```ts\nconst x = 1\n```\n</details>\n\nAfter.\n"
     const stream = createMarkdownStream({ groupHtmlBlocks: true, renderHtml: true })
     const done = stream.update(md, { streaming: false })
     expect(done.blocks).toHaveLength(2)

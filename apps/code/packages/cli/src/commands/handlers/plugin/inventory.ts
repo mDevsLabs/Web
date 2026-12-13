@@ -76,7 +76,8 @@ export const inspect = Effect.fn("cli.plugin.inspect")(function* (selected?: str
     { concurrency: "unbounded" },
   )
   const items = [...serverItems, ...tuiItems]
-  if (selected !== undefined && !items.length) return yield* Effect.fail(new Error(`Plugin is not configured: ${selected}`))
+  if (selected !== undefined && !items.length)
+    return yield* Effect.fail(new Error(`Plugin non configuré : ${selected}`))
   return { client, location, items }
 })
 
@@ -90,10 +91,10 @@ export function format(items: readonly Item[]) {
       const rows = items.filter((item) => item.runtime === runtime)
       if (!rows.length) return []
       return [
-        runtime,
+        runtime === "Server" ? "Serveur" : "TUI",
         ...rows.map(
           (item) =>
-            `  ${item.name}${item.version ? ` ${item.version}` : ""} (${item.error ? "check failed" : item.outdated ? "update available" : "current"})`,
+            `  ${item.name}${item.version ? ` ${item.version}` : ""} (${item.error ? "échec de vérification" : item.outdated ? "mise à jour disponible" : "à jour"})`,
         ),
       ]
     })

@@ -603,7 +603,7 @@ export const { use: useTabs, provider: TabsProvider } = createSimpleContext({
       draft(draftID: string) {
         const tab = store.find((item) => item.type === "draft" && item.draftID === draftID)
 
-        if (!tab || tab.type !== "draft") throw new Error(`Draft not found: ${draftID}`)
+        if (tab?.type !== "draft") throw new Error(`Draft not found: ${draftID}`)
 
         return tab
       },
@@ -866,7 +866,7 @@ export const { use: useTabs, provider: TabsProvider } = createSimpleContext({
                 for (let i = tabs.length - 1; i >= 0; i--) {
                   const tab = tabs[i]
 
-                  if (!tab || tab.type !== "session") continue
+                  if (tab?.type !== "session") continue
 
                   if (tab.server !== targetServer) continue
 

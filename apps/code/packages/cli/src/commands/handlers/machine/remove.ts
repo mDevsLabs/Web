@@ -12,7 +12,7 @@ const handler = Effect.fn("cli.machine.remove")(function* (
     try: (signal) => client.experimental.machine.remove({ name: input.name }, { signal }),
     catch: (cause) => cause,
   })
-  process.stdout.write(`Removed machine ${input.name}.${EOL}`)
+  process.stdout.write(`Machine ${input.name} supprimée.${EOL}`)
 })
 
 export default Runtime.handler(Commands.commands.machine.commands.remove, (input) =>

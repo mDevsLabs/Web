@@ -78,6 +78,7 @@ export type ComposerEditorView = {
     onSubmit: (options?: { alternate?: boolean; first?: boolean }) => void
     onStop: () => void
   }
+  shellEnabled?: Accessor<boolean>
   shell?: {
     onOpen: () => void
     onClose: () => void
@@ -476,7 +477,9 @@ export function createComposerEditor(input: {
 
       if (event.type === "popover.close") cancelFocus()
       const previous = readState()
-      const result = transitionComposer(previous, event, draft.state)
+      const result = transitionComposer(previous, event, draft.state, {
+        allowShell: input.view.shellEnabled?.() !== false,
+      })
       const action = event.type === "popover.select" ? input.onSuggestionSelect?.(event.item) : undefined
 
       if (event.type === "popover.select") {
@@ -780,6 +783,7 @@ export function createComposerEditor(input: {
       dispatch({ type: "context.open" })
     },
     openShell() {
+      if (input.view.shellEnabled?.() === false) return
       dispatch({ type: "mode.shell" })
     },
     submit(options?: { alternate?: boolean; first?: boolean }) {

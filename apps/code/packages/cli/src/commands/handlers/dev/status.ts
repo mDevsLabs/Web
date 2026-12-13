@@ -1,10 +1,6 @@
 import { EOL } from "node:os"
 import path from "node:path"
-import {
-  buildUpstreamConflictPrompt,
-  getDevUpstreamStatus,
-  readSavedCommands,
-} from "@mdevs/mai-server/dev-mode"
+import { buildUpstreamConflictPrompt, getDevUpstreamStatus, readSavedCommands } from "@mdevs/mai-server/dev-mode"
 import { Global } from "@mdevs/mai-util/global"
 import { Effect, Option } from "effect"
 import { Commands } from "../../commands"

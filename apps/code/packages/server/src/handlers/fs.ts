@@ -140,7 +140,7 @@ export function serveFile(
   if (isNotModified(request, etag, lastModified))
     return HttpServerResponse.empty({ status: 304, headers: { ...validators, ...content } })
 
-  const rangeHeader = request.method === "GET" ? request.headers["range"] : undefined
+  const rangeHeader = request.method === "GET" ? request.headers.range : undefined
   const range =
     rangeHeader !== undefined && matchesIfRange(request.headers["if-range"], etag, lastModified)
       ? ByteRange.parse(rangeHeader, file.size)

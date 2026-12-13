@@ -16,7 +16,9 @@ export function rejected(request: HttpServerRequest.HttpServerRequest, options?:
   const site = request.headers["sec-fetch-site"]
   if (site !== "cross-site" && site !== "same-site") return false
   const pathname = requestPathname(request.url).toLowerCase()
-  if (pathname !== "/api" && !pathname.startsWith("/api/")) return false
+  const isApiPath = pathname === "/api" || pathname.startsWith("/api/")
+  const isMaiAuthPath = pathname === "/mai-auth" || pathname.startsWith("/mai-auth/")
+  if (!isApiPath && !isMaiAuthPath) return false
   if (ARTIFACT_VIEW.test(pathname)) return false
   if (request.headers["sec-fetch-mode"] === "navigate") return true
   const origin = request.headers.origin

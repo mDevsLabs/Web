@@ -115,7 +115,7 @@ const FAILURE = {
 
 // Input and output moderation codes: `InputImageSensitiveContentDetected.PrivacyInformation`,
 // `OutputVideoSensitiveContentDetected`, `SensitiveContentDetected`, ...
-const moderated = (code: string | undefined) => code !== undefined && code.includes("SensitiveContentDetected")
+const moderated = (code: string | undefined) => code?.includes("SensitiveContentDetected")
 
 // ---------------------------------------------------------------------------
 // 4. Request body construction

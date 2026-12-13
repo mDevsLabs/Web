@@ -84,7 +84,7 @@ test.each([56, 160])("production footer confirms exit with a visible menu hint a
     expect(app.captureCharFrame()).toContain("ctrl+p menu")
     app.footer.requestExit()
     await app.settle()
-    expect(app.captureCharFrame()).toContain("Press ctrl+c again to exit")
+    expect(app.captureCharFrame()).toContain("Appuyez encore sur ctrl+c pour quitter")
     expect(app.captureCharFrame()).not.toContain("menu")
     expect(app.footer.isClosed).toBe(false)
     app.footer.requestExit()
@@ -165,7 +165,7 @@ test("command palette can clear the screen", async () => {
     await app.settle()
     await app.mockInput.typeText("clear screen")
     await app.settle()
-    expect(app.selected()).toContain("Clear screen")
+    expect(app.selected()).toContain("Effacer l’écran")
     app.mockInput.pressEnter()
     expect(clear).toHaveBeenCalledWith({ clearSavedLines: false })
   } finally {
@@ -186,15 +186,15 @@ test.each([false, true])("production command menu keeps navigation visible acros
       await app.settle()
       expect(app.renderer.footerHeight).toBeLessThanOrEqual(height)
       expect(app.captureCharFrame()).toContain("esc")
-      expect(app.selected()).toContain("Exit")
+      expect(app.selected()).toContain("Quitter")
       expect(app.footer.isClosed).toBe(false)
     }
     for (const [key, title] of [
-      ["ARROW_UP", "Settings"],
-      ["ARROW_DOWN", "Exit"],
-      ["HOME", "Open editor"],
-      ["ARROW_DOWN", "Show status"],
-      ["END", "Exit"],
+      ["ARROW_UP", "Paramètres"],
+      ["ARROW_DOWN", "Quitter"],
+      ["HOME", "Ouvrir l’éditeur"],
+      ["ARROW_DOWN", "Afficher l’état"],
+      ["END", "Quitter"],
     ]) {
       app.mockInput.pressKey(key)
       await app.settle()
@@ -263,7 +263,7 @@ test.each([false, true])(
       await app.mockInput.typeText("switch model")
       app.mockInput.pressEnter()
       await app.settle()
-      expect(app.selected()).toContain("current")
+      expect(app.selected()).toContain("actuel")
       expect(app.selected()).toContain("\u6a21\u578b\u6d4b\u8bd5")
       expect(app.selected()).not.toContain("very-long")
       for (const width of [16, 20, 32, 40]) {
@@ -271,7 +271,7 @@ test.each([false, true])(
         await app.settle()
         expect(app.captureCharFrame()).toContain("esc")
         expect(app.selected()).toContain(title)
-        expect(app.selected().includes("current")).toBe(width >= 24)
+        expect(app.selected().includes("actuel")).toBe(width >= 24)
       }
     } finally {
       app.cleanup()
@@ -315,7 +315,7 @@ test("subagent menu recalculates its twelve-row window after shrink, filter, and
       await app.settle()
       expect(app.renderer.footerHeight).toBeLessThanOrEqual(height)
       expect(app.selected()).toContain("Task 23")
-      expect(app.selected()).toContain("running")
+      expect(app.selected()).toContain("en cours")
     }
     await app.mockInput.typeText("Task 23")
     await app.settle()

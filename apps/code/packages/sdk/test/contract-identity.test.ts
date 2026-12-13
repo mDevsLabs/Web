@@ -119,7 +119,6 @@ test("Core and Server reuse the authoritative Schema and Protocol values", () =>
   expect(Workspace.ID.create()).toStartWith("wrk_")
 })
 
-
 test("re-exports workspace and environment driver contracts from @mdevs/mai-sdk/effect", () => {
   expect(SDKEffect.WorkspaceDriver).toBe(WorkspaceDriver)
   expect(SDKEffect.EnvironmentDriver).toBe(EnvironmentDriver)

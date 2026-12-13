@@ -322,9 +322,9 @@ function nestingOf(ctx: NavigationRowContext, section: Section): Nesting {
   const underProject = section.heading?.type === "project"
 
   // Rows here show no row icon: Detailed rows always, Compact rows under a project.
-  if (!!layout || underProject) {
+  if (layout || underProject) {
     // Outside a project header, Detailed rows can lead a line with the project's avatar; the guide runs through it.
-    return !!layout && !underProject && avatarLine(layout) !== undefined ? "named" : "iconless"
+    return layout && !underProject && avatarLine(layout) !== undefined ? "named" : "iconless"
   }
 
   return "compact"

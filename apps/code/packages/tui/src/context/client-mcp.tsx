@@ -92,7 +92,7 @@ export function ClientMcp() {
                   inputSchema: {
                     type: "object",
                     properties: {
-                      text: { type: "string", description: "Text to send to the terminal, e.g. \"ls\\n\" to run ls." },
+                      text: { type: "string", description: 'Text to send to the terminal, e.g. "ls\\n" to run ls.' },
                     },
                     required: ["text"],
                   },

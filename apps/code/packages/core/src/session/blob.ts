@@ -179,12 +179,7 @@ const loadMeta = Effect.fnUntraced(function* (db: DatabaseService, hashes: Reado
       .where(
         and(
           inArray(BlobTable.hash, batch),
-          exists(
-            db
-              .select({ one: sql`1` })
-              .from(BlobRefTable)
-              .where(eq(BlobRefTable.hash, BlobTable.hash)),
-          ),
+          exists(db.select({ one: sql`1` }).from(BlobRefTable).where(eq(BlobRefTable.hash, BlobTable.hash))),
         ),
       )
       .all()
@@ -230,12 +225,7 @@ export const read = Effect.fnUntraced(function* (db: DatabaseService, hash: stri
     .where(
       and(
         eq(BlobTable.hash, hash),
-        exists(
-          db
-            .select({ one: sql`1` })
-            .from(BlobRefTable)
-            .where(eq(BlobRefTable.hash, BlobTable.hash)),
-        ),
+        exists(db.select({ one: sql`1` }).from(BlobRefTable).where(eq(BlobRefTable.hash, BlobTable.hash))),
       ),
     )
     .get()
@@ -478,12 +468,7 @@ const release = Effect.fnUntraced(function* (db: DatabaseService, ...where: read
       .where(
         and(
           inArray(BlobTable.hash, batch),
-          notExists(
-            db
-              .select({ one: sql`1` })
-              .from(BlobRefTable)
-              .where(eq(BlobRefTable.hash, BlobTable.hash)),
-          ),
+          notExists(db.select({ one: sql`1` }).from(BlobRefTable).where(eq(BlobRefTable.hash, BlobTable.hash))),
         ),
       )
       .run()

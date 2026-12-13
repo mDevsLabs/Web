@@ -251,8 +251,16 @@ describe("MCP pool", () => {
   const sharedEvents = Effect.fnUntraced(function* () {
     const first = yield* serve({ era: "modern", events: true })
     const places = yield* world
-    const a = yield* places.open({ directory: DIRECTORIES[0], servers: { fixture: remote(first.url, { pool: true }) }, reopen: Duration.millis(10) })
-    const b = yield* places.open({ directory: DIRECTORIES[1], servers: { fixture: remote(first.url, { pool: true }) }, reopen: Duration.millis(10) })
+    const a = yield* places.open({
+      directory: DIRECTORIES[0],
+      servers: { fixture: remote(first.url, { pool: true }) },
+      reopen: Duration.millis(10),
+    })
+    const b = yield* places.open({
+      directory: DIRECTORIES[1],
+      servers: { fixture: remote(first.url, { pool: true }) },
+      reopen: Duration.millis(10),
+    })
     yield* a.settled("fixture")
     yield* b.settled("fixture")
     expect(first.seen.lists).toBe(1)
@@ -268,7 +276,11 @@ describe("MCP pool", () => {
     Effect.gen(function* () {
       const { first, a, b, sub } = yield* sharedEvents()
       yield* a.mcp.disconnect("fixture")
-      yield* until("stream closes", Effect.sync(() => first.streams().length), (n) => n === 0)
+      yield* until(
+        "stream closes",
+        Effect.sync(() => first.streams().length),
+        (n) => n === 0,
+      )
       yield* until("subscription ended", a.mcp.subscriptions(), (list) =>
         list.some((item) => item.id === sub.id && item.status.status === "ended"),
       )
@@ -276,23 +288,37 @@ describe("MCP pool", () => {
     }),
   )
 
-  it.live("moves a Location's event subscription on URL replacement while another Location holds the shared connection", () =>
-    Effect.gen(function* () {
-      const { first, a, b } = yield* sharedEvents()
-      const second = yield* serve({ era: "modern", events: true })
-      yield* a.mcp.add("fixture", remote(second.url, { pool: true }))
-      yield* a.settled("fixture")
-      yield* until("first stream closes", Effect.sync(() => first.streams().length), (n) => n === 0)
-      yield* until("second stream opens", Effect.sync(() => second.streams().length), (n) => n === 1)
-      expect(yield* b.mcp.callTool({ server: "fixture", name: "echo" })).toMatchObject({ isError: false })
-    }),
+  it.live(
+    "moves a Location's event subscription on URL replacement while another Location holds the shared connection",
+    () =>
+      Effect.gen(function* () {
+        const { first, a, b } = yield* sharedEvents()
+        const second = yield* serve({ era: "modern", events: true })
+        yield* a.mcp.add("fixture", remote(second.url, { pool: true }))
+        yield* a.settled("fixture")
+        yield* until(
+          "first stream closes",
+          Effect.sync(() => first.streams().length),
+          (n) => n === 0,
+        )
+        yield* until(
+          "second stream opens",
+          Effect.sync(() => second.streams().length),
+          (n) => n === 1,
+        )
+        expect(yield* b.mcp.callTool({ server: "fixture", name: "echo" })).toMatchObject({ isError: false })
+      }),
   )
 
   it.live("ends a Location's event subscription on remove while another Location holds the shared connection", () =>
     Effect.gen(function* () {
       const { first, a, b, sub } = yield* sharedEvents()
       yield* a.mcp.remove("fixture")
-      yield* until("stream closes", Effect.sync(() => first.streams().length), (n) => n === 0)
+      yield* until(
+        "stream closes",
+        Effect.sync(() => first.streams().length),
+        (n) => n === 0,
+      )
       yield* until("subscription ended", a.mcp.subscriptions(), (list) =>
         list.some((item) => item.id === sub.id && item.status.status === "ended"),
       )

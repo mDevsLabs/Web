@@ -8,14 +8,17 @@ import { renderHelp } from "./fixture/help"
 
 describe("debug config command", () => {
   test("is included in troubleshooting help", async () => {
-    const [debug, config] = await Promise.all([renderHelp(["debug", "--help"]), renderHelp(["debug", "config", "--help"])])
+    const [debug, config] = await Promise.all([
+      renderHelp(["debug", "--help"]),
+      renderHelp(["debug", "config", "--help"]),
+    ])
 
     expect(debug.exitCode).toBe(0)
     expect(debug.stdout).toContain("config")
-    expect(debug.stdout).toContain("List configuration sources")
+    expect(debug.stdout).toContain("Lister les sources de configuration")
     expect(config.exitCode).toBe(0)
     expect(config.stdout).toContain("mai debug config [flags]")
-    expect(config.stdout).toContain("List configuration sources")
+    expect(config.stdout).toContain("Lister les sources de configuration")
     expect(config.stdout).not.toContain("--reveal-secrets")
   })
 

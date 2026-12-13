@@ -6,7 +6,12 @@ import { Instructions } from "./index.js"
 
 // Both texts are stored with the value, so the unselected text can still be sent after the agent is edited or removed.
 // `changed` is sent when the same agent's text changes mid-session.
-const Selected = Schema.Struct({ id: Schema.String, active: Schema.String, inactive: Schema.String, changed: Schema.String })
+const Selected = Schema.Struct({
+  id: Schema.String,
+  active: Schema.String,
+  inactive: Schema.String,
+  changed: Schema.String,
+})
 type Selected = typeof Selected.Type
 
 const key = Instructions.Key.make("core/agent")

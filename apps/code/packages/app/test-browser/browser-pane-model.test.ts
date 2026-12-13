@@ -24,7 +24,14 @@ const tab = (digit: string, url = `https://${digit}.example/`): Browser.Tab => (
 // `given` is what the window knows of that server, the sessions' location and the pane's Ipc as the model starts.
 // With `slow`, main takes a registration only once the test calls `answer`, as while it attaches to the server.
 function fixture(
-  given: { connected?: boolean; compatible?: boolean; local?: boolean; located?: boolean; ipc?: "active" | "pending" | "inactive"; slow?: boolean } = {},
+  given: {
+    connected?: boolean
+    compatible?: boolean
+    local?: boolean
+    located?: boolean
+    ipc?: "active" | "pending" | "inactive"
+    slow?: boolean
+  } = {},
 ) {
   const bindings = new Map<string, string>()
   const listeners = new Set<(value: { binding: string; event: PaneEvent }) => void>()
@@ -52,7 +59,9 @@ function fixture(
       on: () => () => undefined,
       session: {
         status: (id: string) => (running().includes(id) ? "running" : "idle"),
-        get: (id: string) => ({ permissions: held().includes(id) ? [{ action: "browser", resource: "*", effect: "allow" }] : [] }),
+        get: (id: string) => ({
+          permissions: held().includes(id) ? [{ action: "browser", resource: "*", effect: "allow" }] : [],
+        }),
       },
     },
   }
@@ -116,7 +125,15 @@ function fixture(
     sessions: { current, list: () => refs },
     screen: { current: () => undefined },
     links: { open: () => undefined },
-    layout: { narrow: () => false, ready: () => false, stored: () => [], state: () => "closed", open() {}, close() {}, side: { opened: () => false } },
+    layout: {
+      narrow: () => false,
+      ready: () => false,
+      stored: () => [],
+      state: () => "closed",
+      open() {},
+      close() {},
+      side: { opened: () => false },
+    },
     stores: { history, tabs },
   }
 
@@ -137,7 +154,22 @@ function fixture(
   // oxlint-disable-next-line anti-slop/no-chained-type-assertions -- see SAFETY above
   const sessions = refs.map((ref) => ref as unknown as SessionRef)
 
-  return { ...owned, sessions, route: setCurrent, refs, emit, send, rejections, setConnected, setIpc, run: (id: string) => setRunning((ids) => [...ids, id]), hold: (id: string, value: boolean) => setHeld((ids) => (value ? [...ids, id] : ids.filter((item) => item !== id))), answer: answered.resolve, registered: () => Array.from(bindings.keys()), binding: (id: string) => bindings.get(id) }
+  return {
+    ...owned,
+    sessions,
+    route: setCurrent,
+    refs,
+    emit,
+    send,
+    rejections,
+    setConnected,
+    setIpc,
+    run: (id: string) => setRunning((ids) => [...ids, id]),
+    hold: (id: string, value: boolean) => setHeld((ids) => (value ? [...ids, id] : ids.filter((item) => item !== id))),
+    answer: answered.resolve,
+    registered: () => Array.from(bindings.keys()),
+    binding: (id: string) => bindings.get(id),
+  }
 }
 
 // Runs the promise jobs queued so far, which the fake clock does not: more turns than a registration takes.
@@ -191,7 +223,12 @@ test.each([
     if (row.error || row.attached) {
       const first = app.model.ready(session, never)
       await turns()
-      app.send(session.id, row.error ? { type: "state", state: null, error: row.error } : { type: "state", state: { tabs: [tab("b")], focusedTabID: tab("b").id } })
+      app.send(
+        session.id,
+        row.error
+          ? { type: "state", state: null, error: row.error }
+          : { type: "state", state: { tabs: [tab("b")], focusedTabID: tab("b").id } },
+      )
       expect(await waits(first)).toBe(false)
     }
 
@@ -454,8 +491,17 @@ test("a passkey notice names the tab's origin and offers the import for the page
     })
     // Where the agent's tab refuses, the new tab opens the origin main reported with the notice and the button names
     // it: not the tab's path, which the page can change without replacing the notice.
-    app.emit("ses_alpha", { tabs: [{ ...page, url: "https://login.github.com/changed?since=notice" }], focusedTabID: page.id })
-    app.send("ses_alpha", { type: "refusal", tabID: page.id, notice: { reason: "browser.passkey.off", site: "github.com" }, token: "off", site: "https://login.github.com" })
+    app.emit("ses_alpha", {
+      tabs: [{ ...page, url: "https://login.github.com/changed?since=notice" }],
+      focusedTabID: page.id,
+    })
+    app.send("ses_alpha", {
+      type: "refusal",
+      tabID: page.id,
+      notice: { reason: "browser.passkey.off", site: "github.com" },
+      token: "off",
+      site: "https://login.github.com",
+    })
     expect(app.model.notice(alpha, page.id)).toEqual({
       token: "off",
       origin: 'notice.site {"site":"https://login.github.com"}',
@@ -466,7 +512,11 @@ test("a passkey notice names the tab's origin and offers the import for the page
     })
     // A page with no web origin has nowhere to reopen.
     app.send("ses_alpha", { type: "refusal", tabID: page.id, notice: { reason: "browser.passkey.off" }, token: "none" })
-    expect(app.model.notice(alpha, page.id)).toEqual({ token: "none", origin: "notice.page", text: "refused.passkey.off" })
+    expect(app.model.notice(alpha, page.id)).toEqual({
+      token: "none",
+      origin: "notice.page",
+      text: "refused.passkey.off",
+    })
   } finally {
     app.dispose()
   }

@@ -20,7 +20,11 @@ test("unauthenticated TUI opens without models and blocks message sending with l
       if (url.pathname === "/api/model") return json({ location, data: [] })
       if (url.pathname === "/api/integration")
         return json({ location, data: [{ id: "mai", name: "mAI", methods: [], connections: [] }] })
-      if (url.pathname.startsWith("/api/session") && url.pathname !== "/api/session" && url.pathname !== "/api/session/active") {
+      if (
+        url.pathname.startsWith("/api/session") &&
+        url.pathname !== "/api/session" &&
+        url.pathname !== "/api/session/active"
+      ) {
         sessionRequests.push(url.pathname)
       }
       if (url.pathname === "/api/session") return json({ data: [], cursor: {} })
@@ -92,7 +96,12 @@ test("TUI /login masks password, validates errors, retries bad OTP and resends c
         return json({ ok: true })
       }
       if (url.pathname === "/mai-auth/status") {
-        return json({ authenticated: verified, email: verified ? "alice@mai.dev" : null, tier: verified ? "pro" : null, source: verified ? "session" : "none" })
+        return json({
+          authenticated: verified,
+          email: verified ? "alice@mai.dev" : null,
+          tier: verified ? "pro" : null,
+          source: verified ? "session" : "none",
+        })
       }
       if (url.pathname === "/mai-auth/login") {
         loginCalls += 1
@@ -131,7 +140,9 @@ test("TUI /login masks password, validates errors, retries bad OTP and resends c
 
   await setup.waitForFrame((frame) => frame.includes("Connexion mAI"), { maxPasses: 120 })
   setup.mockInput.pressEnter()
-  await setup.waitForFrame((frame) => frame.includes("L'identifiant ou l'adresse e-mail est requis."), { maxPasses: 120 })
+  await setup.waitForFrame((frame) => frame.includes("L'identifiant ou l'adresse e-mail est requis."), {
+    maxPasses: 120,
+  })
 
   await setup.mockInput.typeText("alice@mai.dev")
   setup.mockInput.pressEnter()
@@ -199,6 +210,39 @@ test("DialogMaiAccount affiche une erreur explicite si /mai-auth/status échoue"
   setup.mockInput.pressEnter()
 
   await setup.waitForFrame((frame) => frame.includes("Service d'authentification hors ligne."), { maxPasses: 120 })
+  expect(setup.captureCharFrame()).toContain("Réessayer la vérification du compte")
+  takeDraft(undefined)
+}, 45_000)
+
+test("DialogMaiAccount rejette une réponse HTML 200 sur /mai-auth/status", async () => {
+  takeDraft(undefined)
+  await using setup = await createAppFixture({
+    config: { animations: false, experimental: { "new-designs": false } },
+    fetch: async (url) => {
+      if (url.pathname === "/api/agent")
+        return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
+      if (url.pathname === "/api/provider") return json({ location, data: [] })
+      if (url.pathname === "/api/model") return json({ location, data: [] })
+      if (url.pathname === "/api/integration")
+        return json({ location, data: [{ id: "mai", name: "mAI", methods: [], connections: [] }] })
+      if (url.pathname === "/mai-auth/status") {
+        return new Response("<!doctype html><html><body>Web UI</body></html>", {
+          status: 200,
+          headers: { "content-type": "text/html" },
+        })
+      }
+      return undefined
+    },
+  })
+
+  await setup.ready
+  await setup.waitForFrame((frame) => frame.includes("Aucun modèle disponible"), { maxPasses: 120 })
+
+  await setup.mockInput.typeText("/login")
+  await setup.waitForFrame((frame) => frame.includes("/login"), { maxPasses: 120 })
+  setup.mockInput.pressEnter()
+
+  await setup.waitForFrame((frame) => frame.includes("contenu non JSON"), { maxPasses: 120 })
   expect(setup.captureCharFrame()).toContain("Réessayer la vérification du compte")
   takeDraft(undefined)
 }, 45_000)

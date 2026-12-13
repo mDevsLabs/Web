@@ -4,13 +4,13 @@ Ce que la plateforme mAI applique à mAI Code. Le code de référence est **hors
 de `apps/code`** : il vit dans l'application Next de la racine mAI. Une valeur
 citée ici doit se vérifier dans ce code, pas dans ce document.
 
-| Sujet | Autorité |
-| --- | --- |
-| Forfaits, quota hebdomadaire | `lib/plans/tier-limits.ts`, `lib/auth/plan.ts` |
-| Contrôle du quota, erreurs | `lib/chat/auth.ts` (`enforceChatRateLimit`, `enforceWeeklyTokenQuota`) |
-| Routes `/api/code` | `app/api/code/**` |
-| Jeton porteur | `lib/code/auth-bearer.ts` |
-| Relais de réponse | `lib/code/chat-proxy.ts` |
+| Sujet                        | Autorité                                                               |
+| ---------------------------- | ---------------------------------------------------------------------- |
+| Forfaits, quota hebdomadaire | `lib/plans/tier-limits.ts`, `lib/auth/plan.ts`                         |
+| Contrôle du quota, erreurs   | `lib/chat/auth.ts` (`enforceChatRateLimit`, `enforceWeeklyTokenQuota`) |
+| Routes `/api/code`           | `app/api/code/**`                                                      |
+| Jeton porteur                | `lib/code/auth-bearer.ts`                                              |
+| Relais de réponse            | `lib/code/chat-proxy.ts`                                               |
 
 ## 1. Forfaits
 
@@ -45,15 +45,15 @@ silence sur un autre modèle ou sur une clé d'instance.
 
 Flux OTP mAI, servi par les routes Next (`app/api/code/auth/**`) :
 
-| Étape | Route |
-| --- | --- |
-| Connexion (email ou identifiant) | `POST /api/code/auth/login` |
-| Vérification du code | `POST /api/code/auth/verify-login` |
-| Deuxième facteur TOTP | `POST /api/code/auth/verify-totp` |
-| Inscription | `POST /api/code/auth/register` |
-| Vérification de l'inscription | `POST /api/code/auth/verify-register` |
-| Renvoi d'un code | `POST /api/code/auth/resend-code` |
-| Déconnexion | `POST /api/code/auth/logout` |
+| Étape                            | Route                                 |
+| -------------------------------- | ------------------------------------- |
+| Connexion (email ou identifiant) | `POST /api/code/auth/login`           |
+| Vérification du code             | `POST /api/code/auth/verify-login`    |
+| Deuxième facteur TOTP            | `POST /api/code/auth/verify-totp`     |
+| Inscription                      | `POST /api/code/auth/register`        |
+| Vérification de l'inscription    | `POST /api/code/auth/verify-register` |
+| Renvoi d'un code                 | `POST /api/code/auth/resend-code`     |
+| Déconnexion                      | `POST /api/code/auth/logout`          |
 
 Les routes `/v1/*` et `/usage` exigent un **jeton porteur**
 (`Authorization: Bearer …`, `requireCodeBearerUser`). Sans jeton valide, la
@@ -71,12 +71,12 @@ Côté client (`packages/auth`) :
 
 ## 4. Routes servies
 
-| Route | Méthode | Rôle |
-| --- | --- | --- |
-| `/api/code/auth/*` | `POST` | Connexion, inscription, vérification, renvoi, déconnexion. |
-| `/api/code/usage` | `GET` | Forfait et quota hebdomadaire du compte. |
-| `/api/code/v1/models` | `GET` | Catalogue filtré par le forfait. |
-| `/api/code/v1/chat/completions` | `POST` | Complétion compatible OpenAI. |
+| Route                           | Méthode | Rôle                                                       |
+| ------------------------------- | ------- | ---------------------------------------------------------- |
+| `/api/code/auth/*`              | `POST`  | Connexion, inscription, vérification, renvoi, déconnexion. |
+| `/api/code/usage`               | `GET`   | Forfait et quota hebdomadaire du compte.                   |
+| `/api/code/v1/models`           | `GET`   | Catalogue filtré par le forfait.                           |
+| `/api/code/v1/chat/completions` | `POST`  | Complétion compatible OpenAI.                              |
 
 La route de complétion applique : jeton porteur, limite de débit, quota
 hebdomadaire, lecture bornée du corps (**8 Mo**), validation du modèle contre le

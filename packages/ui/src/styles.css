@@ -146,8 +146,14 @@
   .md-portal-scope {display: contents;}
   .md-root *, [class^="md-"], [class*=" md-"] {box-sizing: border-box;}
   :where([class^="md-"], [class*=" md-"]) :where(button, input, select, textarea) {font: inherit;}
-  .md-root :where(h1,h2,h3,h4,p,ul,ol,dl) {margin-block: 0;}
-  .md-root :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  /* Remise à zéro des marges : seulement les éléments du paquet. Un
+     descendant natif appartient au markup de l'hôte, qui gère ses marges. */
+  .md-root :is(h1,h2,h3,h4,p,ul,ol,dl):where([class^="md-"], [class*=" md-"]) {margin-block: 0;}
+  /* Seuls les éléments du paquet portent l'anneau de focus : un descendant
+     natif quelconque vit dans le markup de l'hôte, qui a son propre anneau.
+     Cibler les descendants posait un second rectangle décalé sur les champs
+     de l'hôte (sélecteur de modèle, palette de commandes). */
+  :where([class^="md-"], [class*=" md-"]):focus-visible {
     outline: 1.5px solid var(--md-focus); outline-offset: 2px;
   }
   .md-glass {
@@ -345,7 +351,9 @@
   .md-switch-native:checked {background: var(--md-accent);} .md-switch-native:checked::after {inset-inline-start: 18px;}
   @keyframes md-spin {to {transform: rotate(360deg);}} @keyframes md-pulse {50% {opacity: .5;}} @keyframes md-fade {from {opacity: 0;} to {opacity: 1;}} @keyframes md-indeterminate {from {transform: translateX(-100%);} to {transform: translateX(350%);}}
   @media (prefers-reduced-motion: reduce) {
-    .md-root *, .md-glass {animation: none !important; transition: none !important; scroll-behavior: auto !important;}
+    /* Ne coupe que les animations du paquet : `.md-root *` atteignait aussi
+       le markup de l'hôte (dialogues, popovers), qui a ses propres réglages. */
+    .md-root :is([class^="md-"], [class*=" md-"]), .md-glass {animation: none !important; transition: none !important; scroll-behavior: auto !important;}
   }
   @media (prefers-reduced-transparency: reduce) {
     .md-glass {background: var(--md-solid); backdrop-filter: none; -webkit-backdrop-filter: none;}

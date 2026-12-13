@@ -215,7 +215,7 @@ const layer = Layer.effect(
     ): Effect.fn.Return<string, SignInRequiredError | TokenError> {
       const signIn = (reason?: string) => new SignInRequiredError({ identity: id, name: identity.name, reason })
       const saved = (yield* credentials.list(integrationID(id))).at(-1)
-      if (!saved || saved.value.type !== "oauth") return yield* signIn()
+      if (saved?.value.type !== "oauth") return yield* signIn()
       if (!owns(identity, saved.value)) return yield* signIn("The saved sign-in is for a different identity provider")
       const due = (current: Credential.OAuth, now: number) => Credential.expiring(current, now, REFRESH_AHEAD)
       const value = due(saved.value, yield* Clock.currentTimeMillis)

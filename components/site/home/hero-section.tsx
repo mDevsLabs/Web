@@ -2,16 +2,30 @@
 
 import {
   ArrowRightIcon as ArrowRight,
+  CheckIcon as Check,
+  CopyIcon as Copy,
   CpuIcon as Cpu,
   DatabaseIcon as Database,
   LayersIcon as Layers,
   ShieldCheckIcon as ShieldCheck,
   SparklesIcon as Sparkles,
+  TerminalIcon as Terminal,
 } from "@mdevs/icons";
 import { motion } from "motion/react";
+import { useState } from "react";
 import Link from "@/components/site/router";
 
+const HERO_INSTALL_CMD =
+  "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash";
+
 export function HeroSection() {
+  const [copied, setCopied] = useState(false);
+
+  const copyInstall = () => {
+    void navigator.clipboard?.writeText(HERO_INSTALL_CMD);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
   return (
     <div className="flex flex-col items-center justify-center text-center relative z-10 pt-2 pb-6">
       {/* Titre Principal */}
@@ -71,14 +85,14 @@ export function HeroSection() {
             </motion.button>
           </Link>
 
-          <Link className="w-full sm:w-auto" href="/downloads">
+          <Link className="w-full sm:w-auto" href="/downloads#coder">
             <motion.button
               className="w-full sm:w-auto px-8 py-4 rounded-2xl md:rounded-full bg-white/60 backdrop-blur-md border border-slate-200 text-slate-900 font-bold flex items-center justify-center gap-2.5 hover:bg-white/90 hover:border-purple-300 transition-all shadow-sm"
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
             >
               <Sparkles className="w-5 h-5 text-purple-600" />
-              Télécharger les Applications
+              Télécharger mAI Code
             </motion.button>
           </Link>
 
@@ -92,6 +106,50 @@ export function HeroSection() {
               Écosystème
             </motion.button>
           </Link>
+        </motion.div>
+
+        <motion.div
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-10 w-full max-w-2xl px-4 sm:px-0"
+          initial={{ opacity: 0, y: 12 }}
+          transition={{ delay: 0.4, duration: 0.6 }}
+        >
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 rounded-2xl bg-slate-950/95 border border-slate-800 px-3.5 py-2.5 shadow-md text-left">
+            <div className="flex items-center gap-2 min-w-0 flex-1 overflow-x-auto">
+              <Terminal className="w-4 h-4 text-purple-400 shrink-0" />
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0">
+                mAI Code
+              </span>
+              <code className="font-mono text-xs text-slate-100 whitespace-nowrap select-all">
+                {HERO_INSTALL_CMD}
+              </code>
+            </div>
+            <div className="flex items-center justify-end gap-1.5 shrink-0">
+              <button
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-slate-950 hover:bg-purple-100 text-xs font-bold transition-colors cursor-pointer"
+                onClick={copyInstall}
+                type="button"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Copié</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Copier</span>
+                  </>
+                )}
+              </button>
+              <Link
+                className="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-medium border border-slate-800 transition-colors"
+                href="/downloads"
+              >
+                Desktop &amp; OS
+              </Link>
+            </div>
+          </div>
         </motion.div>
 
         {/* Grille de Statistiques / KPIs */}

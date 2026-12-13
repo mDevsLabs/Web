@@ -1,0 +1,95 @@
+import { z } from "zod";
+import {
+  errorResponse,
+  logError,
+  zodIssuesMessage,
+} from "@/lib/api/error-response";
+import { enforceChatRateLimit } from "@/lib/chat/auth";
+import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
+import { buildCodeSkillsSnapshot } from "@/lib/code/skills";
+import { deleteSkill, setSkillEnabled } from "@/lib/db/queries";
+
+const patchSkillSchema = z.object({
+  isEnabled: z.boolean(),
+});
+
+/** Active ou désactive un skill (personnel ou issu d'un modèle) par UUID. */
+export async function PATCH(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const auth = await requireCodeBearerUser(request);
+  if (!auth.ok) {
+    return auth.response;
+  }
+
+  const { id } = await params;
+
+  try {
+    await enforceChatRateLimit(request, auth.userId);
+    const json = await request.json();
+    const parsed = patchSkillSchema.parse(json);
+
+    const updated = await setSkillEnabled({
+      id,
+      isEnabled: parsed.isEnabled,
+      userId: auth.userId,
+    });
+    if (!updated) {
+      return errorResponse("not_found", { message: "Skill introuvable." });
+    }
+
+    const snapshot = await buildCodeSkillsSnapshot({
+      tier: auth.user.tier,
+      userId: auth.userId,
+    });
+    return Response.json(
+      {
+        skill: snapshot.personal.find((item) => item.id === id) ?? null,
+        ...snapshot,
+      },
+      { headers: { "Cache-Control": "no-store" }, status: 200 }
+    );
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      return errorResponse("invalid_request", {
+        message: zodIssuesMessage(error),
+      });
+    }
+    logError(`PATCH /api/code/skills/${id}`, error);
+    return errorResponse("internal_error");
+  }
+}
+
+/** Supprime un skill du compte depuis mAI Code. */
+export async function DELETE(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const auth = await requireCodeBearerUser(request);
+  if (!auth.ok) {
+    return auth.response;
+  }
+
+  const { id } = await params;
+
+  try {
+    await enforceChatRateLimit(request, auth.userId);
+    const deleted = await deleteSkill({ id, userId: auth.userId });
+    if (!deleted) {
+      return errorResponse("not_found", { message: "Skill introuvable." });
+    }
+
+    const snapshot = await buildCodeSkillsSnapshot({
+      tier: auth.user.tier,
+      userId: auth.userId,
+    });
+    return Response.json(snapshot, {
+      headers: { "Cache-Control": "no-store" },
+      status: 200,
+    });
+  } catch (error) {
+    logError(`DELETE /api/code/skills/${id}`, error);
+    return errorResponse("internal_error");
+  }
+}

@@ -26,7 +26,7 @@ const selected: string[] = []
 const desktopStorage = new Map<string, AsyncStorage>()
 
 const tabs = {
-  store: new Array<Tab>(),
+  store: [] as Tab[],
   addSessionTab: (input: { server: ServerConnection.Key; sessionId: string }) => ({
     type: "session" as const,
     ...input,
@@ -163,9 +163,9 @@ test.each(
     options.scenario === "no tab"
       ? []
       : [{ type: "session", server, sessionId: options.scenario === "root tab" ? "root" : session.id }]
-  const listeners = new Array<(event: MaiCodeEvent) => void>()
+  const listeners: ((event: MaiCodeEvent) => void)[] = []
 
-  const deliveries = new Array<NotificationDelivery>()
+  const deliveries: NotificationDelivery[] = []
 
   const pending = { value: true }
 
@@ -261,7 +261,7 @@ test.each([
 ] as const)("system alert for %s requires an open session tab", async (type, title) => {
   alerts.length = 0
   tabs.store = [{ type: "session", server, sessionId: "another-session" }]
-  const listeners = new Array<(event: MaiCodeEvent) => void>()
+  const listeners: ((event: MaiCodeEvent) => void)[] = []
 
   const emit = (id: string) =>
     listeners.forEach((listener) =>

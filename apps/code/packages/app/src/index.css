@@ -1,3 +1,5 @@
+@layer properties, theme, base, mdevs, components, utilities;
+
 @import "@mdevs/mai-ui/styles/tailwind";
 @import "@mdevs/mai-session-ui/styles";
 @import "@mdevs/mai-ui/styles/tokens";
@@ -19,7 +21,8 @@
 /* Pont entre les jetons Liquid Glass (@mdevs/ui) et les variables de surface de mAI Code */
 :root.md-root {
   --font-family-sans: var(--md-font, Inter, ui-sans-serif, system-ui, sans-serif);
-  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-family-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --background-base: var(--md-bg);
   --text-base: var(--md-text);
   --text-weak: var(--md-muted);

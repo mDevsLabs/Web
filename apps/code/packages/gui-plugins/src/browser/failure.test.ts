@@ -1,13 +1,23 @@
 import { describe, expect, test } from "bun:test"
 import { FileVerificationError } from "./file-verification"
 import { commandFailure, loadFailure } from "./failure"
-import en from "./i18n/en"
+import fr from "./i18n/fr"
 
-// The plugin's English copy, by key.
-const message = (key: string) => Object.entries(en).find((entry) => entry[0] === key)?.[1]
+// Textes français du plugin, par clé.
+const message = (key: string) => Object.entries(fr).find((entry) => entry[0] === key)?.[1]
 
 // Every command the window sends for the person, and a failure main reports with no command.
-const attempts = ["navigate", "tabs.open", "reload", "back", "forward", "stop", "tabs.close", "tabs.focus", undefined] as const
+const attempts = [
+  "navigate",
+  "tabs.open",
+  "reload",
+  "back",
+  "forward",
+  "stop",
+  "tabs.close",
+  "tabs.focus",
+  undefined,
+] as const
 
 describe("a page that did not load", () => {
   test.each([
@@ -101,21 +111,35 @@ describe("a command that failed", () => {
       retry: true,
       known: false,
     })
-    expect(commandFailure("a code nobody has seen yet", "stop")).toMatchObject({ text: "failed.command.stop", retry: false })
-    expect(commandFailure("a code nobody has seen yet", undefined)).toMatchObject({ text: "failed.command.other", known: false })
+    expect(commandFailure("a code nobody has seen yet", "stop")).toMatchObject({
+      text: "failed.command.stop",
+      retry: false,
+    })
+    expect(commandFailure("a code nobody has seen yet", undefined)).toMatchObject({
+      text: "failed.command.other",
+      known: false,
+    })
   })
 
   // The model warns about a code this table does not know. These end a binding in the normal course.
-  test.each(["browser.pane.suspended", "browser.pane.registration.closed", "browser.pane.unsupported", "browser.pane.missing"])(
-    "%s is a step of the attachment, not a failure nobody wrote a sentence for",
-    (code) => {
-      expect(commandFailure(code, undefined)).toEqual({ surface: "none", known: true })
-    },
-  )
+  test.each([
+    "browser.pane.suspended",
+    "browser.pane.registration.closed",
+    "browser.pane.unsupported",
+    "browser.pane.missing",
+  ])("%s is a step of the attachment, not a failure nobody wrote a sentence for", (code) => {
+    expect(commandFailure(code, undefined)).toEqual({ surface: "none", known: true })
+  })
 
   test("a refusal stays to be read; a load the page area explains raises no notice beside it", () => {
-    expect(commandFailure("browser.address.web", "navigate")).toMatchObject({ text: "refused.web", lasting: true, retry: false })
-    expect(commandFailure("ERR_NAME_NOT_RESOLVED (-105) loading 'https://nowhere.example/'", "navigate").surface).toBe("none")
+    expect(commandFailure("browser.address.web", "navigate")).toMatchObject({
+      text: "refused.web",
+      lasting: true,
+      retry: false,
+    })
+    expect(commandFailure("ERR_NAME_NOT_RESOLVED (-105) loading 'https://nowhere.example/'", "navigate").surface).toBe(
+      "none",
+    )
     expect(commandFailure("page_crashed", undefined).surface).toBe("none")
   })
 })

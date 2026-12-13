@@ -36,6 +36,7 @@ export function fakeStdio() {
       const handle = makeHandle({
         pid: ProcessId(state.spawns),
         exitCode: Deferred.await(exited),
+        exitStatus: Effect.succeed({ _tag: "Exited" as const, code: ExitCode(0) }),
         isRunning: Deferred.isDone(exited).pipe(Effect.map((done) => !done)),
         kill: () => Effect.sync(() => exit(143)),
         stdin: Sink.drain,

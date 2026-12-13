@@ -2,7 +2,9 @@ import { Machine, Refusal, type Transport } from "@mdevs/mai-schema/machine"
 import { CrossSpawnSpawner } from "@mdevs/mai-util/cross-spawn-spawner"
 import { posix, win32 } from "node:path"
 import { Cause, Deferred, Duration, Effect, PlatformError, Queue, Redacted, Schema, Sink, Stream, Struct } from "effect"
+import type { Scope } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
+import type { ChildProcessHandle } from "effect/process/ChildProcessSpawner"
 import { Environment } from "../environment/index.js"
 import { Failed, isValidReadRange, NotFound, WrongKind, type DirEntry, type FileInfo } from "../environment/files.js"
 import { Frames } from "./frames.js"
@@ -709,9 +711,10 @@ export const make = (id: Environment.ID): Interface => {
   })
 
   const spawner = ChildProcessSpawner.make((command) =>
-    Effect.gen(function* () {
+    Effect.gen(function* (): Effect.fn.Return<ChildProcessHandle, PlatformError.PlatformError, Scope.Scope> {
       if (command._tag === "PipedCommand") return yield* unsupported("piped commands are")
       const options = command.options
+      if (typeof options.stdin === "number") return yield* unsupported("a numeric stdin descriptor is")
       const killSignal = options.killSignal ?? "SIGTERM"
       const input =
         options.stdin === undefined || typeof options.stdin === "string" || Stream.isStream(options.stdin)
@@ -799,9 +802,10 @@ export const make = (id: Environment.ID): Interface => {
               : input.stream.pipe(Stream.tapError(() => write(null).pipe(Effect.ignore))),
             stdin,
           ).pipe(
-            Effect.tapError((error) =>
-              error.reason.cause instanceof NotSent || error.reason.cause instanceof Unknown ? stop() : Effect.void,
-            ),
+            Effect.tapError((error) => {
+              const cause = PlatformError.isPlatformError(error) ? error.reason.cause : undefined
+              return cause instanceof NotSent || cause instanceof Unknown ? stop() : Effect.void
+            }),
           ),
         )
       // As with local pipes, consume either all or stdout/stderr. Drop the unused view,
@@ -828,6 +832,14 @@ export const make = (id: Environment.ID): Interface => {
         })
       return ChildProcessSpawner.makeHandle({
         pid: ChildProcessSpawner.ProcessId(started.pid),
+        exitStatus: Deferred.await(process.exited).pipe(
+          Effect.map((exit) =>
+            exit.code === null
+              ? { _tag: "Signaled" as const, signal: exit.signal as ChildProcess.Signal }
+              : { _tag: "Exited" as const, code: ChildProcessSpawner.ExitCode(exit.code) },
+          ),
+          Effect.mapError(platform("exitStatus")),
+        ),
         exitCode: Deferred.await(process.exited).pipe(
           Effect.flatMap((exit) =>
             exit.code === null

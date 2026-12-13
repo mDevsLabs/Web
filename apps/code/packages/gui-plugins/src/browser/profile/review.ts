@@ -10,29 +10,41 @@ import type { ReviewedGrants } from "./ipc"
 export function reviewAccess(manifest: Manifest, previous?: ReviewedGrants) {
   const hosts = reviewHosts(manifest)
   const patterns = new Set(hosts)
-  const permissions = (manifest.permissions ?? []).filter(Schema.is(Schema.String)).filter((item) => !patterns.has(item))
+  const permissions = (manifest.permissions ?? [])
+    .filter(Schema.is(Schema.String))
+    .filter((item) => !patterns.has(item))
   const access = extensionAccess(manifest)
   const grants = { hosts, permissions, access }
 
-  const sites = [...new Set(hosts.flatMap((pattern) => {
-    const authority = /^[^:]+:\/\/(\*\.)?([^/]+)\//.exec(pattern)
-    const host = authority?.[2] && URL.parse(`https://${authority[2]}`)?.hostname
+  const sites = [
+    ...new Set(
+      hosts.flatMap((pattern) => {
+        const authority = /^[^:]+:\/\/(\*\.)?([^/]+)\//.exec(pattern)
+        const host = authority?.[2] && URL.parse(`https://${authority[2]}`)?.hostname
 
-    if (!host || host === "*") return []
+        if (!host || host === "*") return []
 
-    // Include private suffixes: github.io tenants are not one site. Keep wildcard public suffixes broad and visible.
-    // Named as every host in the pane is (`displayHost`): ASCII, and the end of a long one kept.
-    const domain = getDomain(host, { allowPrivateDomains: true })
-    const site = displayHost(`https://${domain ?? host}/`)
+        // Include private suffixes: github.io tenants are not one site. Keep wildcard public suffixes broad and visible.
+        // Named as every host in the pane is (`displayHost`): ASCII, and the end of a long one kept.
+        const domain = getDomain(host, { allowPrivateDomains: true })
+        const site = displayHost(`https://${domain ?? host}/`)
 
-    return domain || !authority?.[1] ? site : `*.${site}`
-  }))].sort()
+        return domain || !authority?.[1] ? site : `*.${site}`
+      }),
+    ),
+  ].sort()
 
   const added = previous && {
-    access: access.filter((item) => !previous.access.includes(item) && !(item === "someSites" && previous.access.includes("allSites"))),
+    access: access.filter(
+      (item) => !previous.access.includes(item) && !(item === "someSites" && previous.access.includes("allSites")),
+    ),
     hosts: hosts.filter((item) => !previous.hosts.some((grant) => grant === item || coversPattern(grant, item))),
     permissions: permissions.filter((item) => !previous.permissions.includes(item)),
   }
 
-  return { grants, sites, added: added && (added.access.length || added.hosts.length || added.permissions.length) ? added : undefined }
+  return {
+    grants,
+    sites,
+    added: added && (added.access.length || added.hosts.length || added.permissions.length) ? added : undefined,
+  }
 }

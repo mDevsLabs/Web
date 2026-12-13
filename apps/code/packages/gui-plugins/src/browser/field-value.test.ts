@@ -8,7 +8,13 @@ const plain = { type: "text", autocomplete: "", labels: [], masked: false, maxLe
 const fields = [
   ["email address", "shown", { ...plain, type: "email" }, "Email", "ada@example.com"],
   ["max tokens", "shown", { ...plain, type: "number", labels: ["maxTokens"] }, "Max tokens", "4096"],
-  ["username in a form whose Show password button is not its own", "shown", { ...plain, labels: ["username"] }, "Username", "ada"],
+  [
+    "username in a form whose Show password button is not its own",
+    "shown",
+    { ...plain, labels: ["username"] },
+    "Username",
+    "ada",
+  ],
   ["API key", "hidden", plain, "API key", "sk-1"],
   ["API key by an acronym id", "hidden", { ...plain, labels: ["APIKey"] }, "", "sk-1"],
   ["private key", "hidden", plain, "Private key", "-----BEGIN"],
@@ -24,7 +30,13 @@ const fields = [
   ["split one-time code, text box", "hidden", { ...plain, maxLength: 1 }, "Digit 1", "4"],
   ["split one-time code, tel box", "hidden", { ...plain, type: "tel", maxLength: 1 }, "", "4"],
   ["split one-time code, number box", "hidden", { ...plain, type: "number", maxLength: 1 }, "", "4"],
-  ["revealed password beside Hide password", "hidden", { ...plain, labels: ["field_2"], toggles: ["Hide password"] }, "", "hunter2"],
+  [
+    "revealed password beside Hide password",
+    "hidden",
+    { ...plain, labels: ["field_2"], toggles: ["Hide password"] },
+    "",
+    "hunter2",
+  ],
   ["search box", "shown", { ...plain, type: "search", labels: ["q", "Search pinned items"] }, "Search", "kittens"],
   ["rich text editor", "shown", { ...plain, type: "" }, "Message body", "Dear Ada"],
   ["empty field", "omitted", plain, "Notes", ""],
@@ -34,7 +46,13 @@ const fields = [
   ["revealed new password", "hidden", { ...plain, autocomplete: "section-a new-password" }, "Choose", "hunter2"],
   ["revealed password named by its id", "hidden", { ...plain, labels: ["userPassword"] }, "", "hunter2"],
   ["one-time code", "hidden", { ...plain, autocomplete: "one-time-code" }, "Code", "123456"],
-  ["card number by autocomplete", "hidden", { ...plain, autocomplete: "billing cc-number" }, "Number", "4111111111111111"],
+  [
+    "card number by autocomplete",
+    "hidden",
+    { ...plain, autocomplete: "billing cc-number" },
+    "Number",
+    "4111111111111111",
+  ],
   ["card number by label", "hidden", plain, "Card number", "4111111111111111"],
   ["CVV placeholder", "hidden", { ...plain, labels: ["CVV"] }, "", "987"],
   ["PIN", "hidden", { ...plain, labels: ["pin_code"] }, "", "1234"],
@@ -59,7 +77,17 @@ test.each(fields)("%s: value %s", async (_, expected, field, name, value) => {
   }
 
   const readableValue = async (_: number, label: string) => !!field && readableField(field, label)
-  const content = (await accessibilitySnapshot([textbox], { previous: new Map(), picked: new Map(), ref: () => "e1", readableValue })).content
+  const content = (
+    await accessibilitySnapshot([textbox], { previous: new Map(), picked: new Map(), ref: () => "e1", readableValue })
+  ).content
   const printed = content.match(/ value=(.*)$/)?.[1]
-  expect(printed === undefined ? "omitted" : printed === "<hidden>" ? "hidden" : printed === JSON.stringify(value) ? "shown" : printed).toBe(expected)
+  expect(
+    printed === undefined
+      ? "omitted"
+      : printed === "<hidden>"
+        ? "hidden"
+        : printed === JSON.stringify(value)
+          ? "shown"
+          : printed,
+  ).toBe(expected)
 })

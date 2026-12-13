@@ -361,9 +361,7 @@ describe("Identity", () => {
 
       yield* expire()
       idp.state.refresh = "reject"
-      expect(yield* failure(identities.token("acme"))).toContain(
-        "The sign-in expired. Sign in to Acme SSO in /login.",
-      )
+      expect(yield* failure(identities.token("acme"))).toContain("The sign-in expired. Sign in to Acme SSO in /login.")
       // Only the refused version is invalidated, in place; providers show it as needing a new sign-in.
       const after = yield* saved()
       expect(after.id).toBe(selected.id)

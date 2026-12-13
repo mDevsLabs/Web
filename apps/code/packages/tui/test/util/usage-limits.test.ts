@@ -66,9 +66,7 @@ describe("util.usage-limits", () => {
     })
     expect(modelUsage(limits, { ...sol, id: "claude-opus-5" }, served)).toMatchObject({ left: 0, reached: true })
     // Spend on all models covers what MaiCode Console serves, but not MaiCode Go, a direct provider or a free model.
-    expect(
-      modelUsage(limits, { ...sol, providerID: "mai-go" }, { id: "mai-go", integrationID: "mai" }),
-    ).toBeUndefined()
+    expect(modelUsage(limits, { ...sol, providerID: "mai-go" }, { id: "mai-go", integrationID: "mai" })).toBeUndefined()
     expect(modelUsage(limits, { ...sol, providerID: "openai" }, { id: "openai" })).toBeUndefined()
     expect(modelUsage(limits, { ...sol, cost: [{ input: 0 }] }, served)).toBeUndefined()
   })
@@ -86,20 +84,20 @@ describe("util.usage-limits", () => {
     expect([6, 1.2, 0.004, 0, 1240].map(formatDollars)).toEqual(["$6", "$1.20", "<$0.01", "$0", "$1,240"])
 
     setSystemTime(new Date(2026, 9, 24, 9))
-    expect(formatReset(new Date(2026, 9, 24, 17).getTime())).toBe("5:00 PM today")
-    expect(formatReset(new Date(2026, 10, 1).getTime())).toBe("Nov 1")
-    expect(formatReset(new Date(2026, 9, 31, 19).getTime())).toBe("Oct 31, 7:00 PM")
+    expect(formatReset(new Date(2026, 9, 24, 17).getTime())).toBe("17:00 aujourd’hui")
+    expect(formatReset(new Date(2026, 10, 1).getTime())).toBe("1 nov.")
+    expect(formatReset(new Date(2026, 9, 31, 19).getTime())).toBe("31 oct., 19:00")
   })
 
   test("says who spends from a limit and which models it pools", () => {
     expect(limitScope(budget({ id: "a", coverage: "models", vendors: ["OpenAI"] }), "Acme")).toBe(
-      "Only you · All OpenAI models",
+      "Vous uniquement · Tous les modèles OpenAI",
     )
     expect(limitScope(budget({ id: "b", scope: "combined", shared: true }), "Acme")).toBe(
-      "Everyone in Acme · All models",
+      "Tous les membres de Acme · Tous les modèles",
     )
     expect(limitScope(budget({ id: "c", scope: "combined", coverage: "models", inputPriceAtLeast: 3 }), "Acme")).toBe(
-      "You and others · Models over $3 per 1M",
+      "Vous et d’autres · Modèles au-dessus de $3 par 1 M",
     )
     expect(
       limitScope(
@@ -111,9 +109,9 @@ describe("util.usage-limits", () => {
         }),
         "Acme",
       ),
-    ).toBe("Only you · A, B, C +1 more")
+    ).toBe("Vous uniquement · A, B, C +1 autres")
     expect(limitScope(budget({ id: "e", coverage: "models", per: "model", vendors: ["OpenAI"] }), "Acme")).toBe(
-      "Only you",
+      "Vous uniquement",
     )
   })
 

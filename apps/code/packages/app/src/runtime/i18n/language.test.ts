@@ -12,17 +12,14 @@ describe("rich translations", () => {
   test("keeps list elements intact while localizing punctuation", () => {
     const items = [{ id: 1 }, { id: 2 }, { id: 3 }]
     // oxlint-disable-next-line anti-slop/no-runtime-typeof -- the check is that no element was stringified
-    expect(localizedListParts("en", items).filter((part) => typeof part !== "string")).toEqual(items)
+    expect(localizedListParts("fr", items).filter((part) => typeof part !== "string")).toEqual(items)
   })
 })
 
 describe("dictionaries", () => {
   test("are flat string maps in every locale", async () => {
     const modules = await Promise.all(
-      DESKTOP_NATIVE_LOCALES.flatMap((locale) => [
-        import(`./${locale}`),
-        import(`../../../../ui/src/i18n/${locale}`),
-      ]),
+      DESKTOP_NATIVE_LOCALES.flatMap((locale) => [import(`./${locale}`), import(`../../../../ui/src/i18n/${locale}`)]),
     )
 
     const nested = modules.flatMap((module) =>

@@ -177,9 +177,9 @@ permissions: [{ action: edit, resource: "*", effect: deny }]`,
         resource: "C:\\Users\\test\\p\\**",
         effect: "allow",
       })
-      expect(
-        Permission.evaluate("external_directory", "C:\\Users\\test\\p\\mai\\src\\*", permissions).effect,
-      ).toBe("allow")
+      expect(Permission.evaluate("external_directory", "C:\\Users\\test\\p\\mai\\src\\*", permissions).effect).toBe(
+        "allow",
+      )
       expect(Permission.evaluate("external_directory", "C:\\Users\\test\\cache\\files\\*", permissions).effect).toBe(
         "deny",
       )

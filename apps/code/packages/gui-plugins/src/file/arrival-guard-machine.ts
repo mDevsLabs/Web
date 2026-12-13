@@ -48,7 +48,8 @@ export function transitionArrivalGuard(state: ArrivalGuardState, event: ArrivalG
     return { state: { ...state, status: "timing" }, effects: [{ type: "expire", token: state.token }] }
   }
 
-  if (event.type === "elapsed" && (state.status !== "timing" || state.token !== event.token)) return { state, effects: [] }
+  if (event.type === "elapsed" && (state.status !== "timing" || state.token !== event.token))
+    return { state, effects: [] }
 
   return { state: { status: "none", issued: state.issued }, effects: [] }
 }

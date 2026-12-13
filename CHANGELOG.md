@@ -1,5 +1,24 @@
 # Notes de version
 
+## 0.9.8
+
+### Nouveautés
+
+* **mAI Code (Bêta)** : sortie en bêta de l'atelier de développement mAI Code (`apps/code`) regroupant l'application Electron native, l'interface SolidJS, la TUI terminal et les modes Agent, Plan et Chat.
+* **Paquet npm officiel `@mdevs/cli`** : préparation et publication directe de `apps/code/packages/cli` en un paquet npm autonome doté d'un script `postinstall` vérifiant l'empreinte SHA-256 via `installer-manifest.json` depuis les releases GitHub `mDevsLabs/Web`.
+* **Icônes `@mdevs/icons` dans les applications Desktop** : remplacement des SVG écrits en dur par les icônes SVG du catalogue `@mdevs/icons` dans `apps/desktop` (`about`, `terminal`, `offline`) et enregistrement typé dans `apps/code/packages/desktop`.
+
+### Améliorations
+
+* **Convergence CLI & mAI Code** : suppression du wrapper séparé `apps/cli` ; la compilation, les tests, les workflows CI/CD et l'embarquement dans `apps/desktop` ciblent désormais directement `apps/code/packages/cli`.
+* **Authentification souveraine et isolation shell** : conservation stricte du fournisseur `mai` (OTP, mot de passe, 2FA, `MAI_SESSION_TOKEN`) avec purge des clés API tierces dans `bin/mai.cjs`.
+* **Alignement version 0.9.8** : passage complet des 38 paquets `package.json` du monorepo en version `0.9.8`, avec lancement du billet dédié à la bêta de mAI Code dans les actualités du site.
+
+### Corrections
+
+* **Empaquetage npm sans fuites workspace** : génération d'un manifeste public isolé dans `script/pack-npm.mjs` afin d'exclure les dépendances `workspace:*` et les binaires locaux lors de la publication `@mdevs/cli`.
+* **Compatibilité thématique des icônes Desktop** : normalisation des attributs `color`/`style` sur les SVG bruts de `@mdevs/icons` injectés au build dans `apps/desktop` pour préserver `currentColor` et les couleurs d'état.
+
 ## 0.9.7
 
 ### Corrections

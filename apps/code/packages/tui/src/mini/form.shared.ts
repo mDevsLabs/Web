@@ -48,16 +48,18 @@ export function formSync(state: FormBodyState, form: FormInfo): FormBodyState {
 }
 
 export function formUnsupported(form: FormInfo): string | undefined {
-  if (!Array.isArray(form.fields) || form.fields.length === 0) return "This form has no supported fields."
+  if (!Array.isArray(form.fields) || form.fields.length === 0)
+    return "Ce formulaire ne contient aucun champ pris en charge."
   for (const field of form.fields as ReadonlyArray<FormField | Record<string, unknown>>) {
-    if (!field || typeof field !== "object" || typeof field.type !== "string") return "This form uses an unknown field."
-    if (!("key" in field) || typeof field.key !== "string") return "This form uses an invalid field."
+    if (!field || typeof field !== "object" || typeof field.type !== "string")
+      return "Ce formulaire utilise un champ inconnu."
+    if (!("key" in field) || typeof field.key !== "string") return "Ce formulaire utilise un champ invalide."
     if ("when" in field && Array.isArray(field.when) && field.when.length > 0)
-      return "Conditional forms are not supported in Mini yet."
+      return "Les formulaires conditionnels ne sont pas encore pris en charge dans Mini."
     if (field.type === "string" && "pattern" in field && field.pattern !== undefined)
-      return "Pattern-constrained forms are not supported in Mini yet."
+      return "Les formulaires avec contrainte de motif ne sont pas encore pris en charge dans Mini."
     if (!["string", "number", "integer", "boolean", "multiselect", "external"].includes(field.type))
-      return `Field type ${field.type} is not supported in Mini yet.`
+      return `Le type de champ ${field.type} n’est pas encore pris en charge dans Mini.`
   }
 }
 
@@ -82,8 +84,8 @@ export function formSingle(form: FormInfo) {
 }
 
 export function formPlaceholder(field: FormField | undefined) {
-  if (field?.type === "string") return field.placeholder ?? "Type your answer"
-  return "Enter a number"
+  if (field?.type === "string") return field.placeholder ?? "Saisir votre réponse"
+  return "Saisir un nombre"
 }
 
 export function formMove(state: FormBodyState, form: FormInfo, direction: -1 | 1): FormBodyState {
@@ -128,11 +130,11 @@ export function formValidate(form: FormInfo, state: FormBodyState): string | und
   if (unsupported) return unsupported
   for (const field of form.fields) {
     if (field.type === "external") {
-      if (state.answers[field.key] !== true) return `Acknowledge ${formLabel(field)}`
+      if (state.answers[field.key] !== true) return `Confirmer ${formLabel(field)}`
       continue
     }
     const invalid = formValidateValue(field, state.answers[field.key])
-    if (invalid) return `${formLabel(field)}: ${invalid}`
+    if (invalid) return `${formLabel(field)} : ${invalid}`
   }
 }
 
@@ -237,5 +239,5 @@ export function formErrorMessage(error: unknown) {
     const tag = "_tag" in error ? error._tag : undefined
     if (typeof tag === "string" && tag.trim()) return tag
   }
-  return "Form request failed"
+  return "Échec de la requête du formulaire"
 }

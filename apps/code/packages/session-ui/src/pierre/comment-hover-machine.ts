@@ -14,8 +14,7 @@ export type HoverCommentLine = {
  * - `disposed`: its owner replaced or unmounted it; the document listeners are gone.
  */
 export type HoverCommentState =
-  | { readonly status: "tracking"; readonly line: HoverCommentLine | undefined }
-  | { readonly status: "disposed" }
+  { readonly status: "tracking"; readonly line: HoverCommentLine | undefined } | { readonly status: "disposed" }
 
 /** The line Pierre reports as hovered. Mutable so the driver can reuse one object for every pointer move. */
 export type HoverCommentSync = {

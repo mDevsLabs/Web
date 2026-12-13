@@ -205,18 +205,19 @@ export function createWebLinks(session: () => MountedSession) {
   const language = useLanguage()
   const platform = usePlatform()
 
-  if (platform.platform === "desktop") createAppLinks((href) => {
-    const handler = host.items(BuiltinAppLink)[0]
-    const route = appLinkRoute(href, !!handler)
+  if (platform.platform === "desktop")
+    createAppLinks((href) => {
+      const handler = host.items(BuiltinAppLink)[0]
+      const route = appLinkRoute(href, !!handler)
 
-    if (route === "mail") return platform.openExternal(href)
+      if (route === "mail") return platform.openExternal(href)
 
-    if (route === "review") return handler?.value.review(href)
-    void navigator.clipboard.writeText(href).then(
-      () => showToast({ title: language.t("common.copied") }),
-      () => showToast({ title: language.t("common.requestFailed") }),
-    )
-  })
+      if (route === "review") return handler?.value.review(href)
+      void navigator.clipboard.writeText(href).then(
+        () => showToast({ title: language.t("common.copied") }),
+        () => showToast({ title: language.t("common.requestFailed") }),
+      )
+    })
 
   makeEventListener(document, "click", (event) => {
     const href = webLink(event, session)

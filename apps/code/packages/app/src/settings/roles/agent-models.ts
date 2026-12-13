@@ -111,8 +111,9 @@ export function extractGlobalAgentModels(entries: readonly ConfigEntry[]): Globa
         (agent.mode === "subagent" || agent.mode === "all"),
     )
     .toSorted(([a], [b]) => a.localeCompare(b))
-    .map(([id, agent]): SubagentEntry =>
-      agent.description ? { id, builtin: false, description: agent.description } : { id, builtin: false },
+    .map(
+      ([id, agent]): SubagentEntry =>
+        agent.description ? { id, builtin: false, description: agent.description } : { id, builtin: false },
     )
 
   return {
@@ -168,10 +169,7 @@ export function createAgentModelsController() {
 
     batch(() => {
       setStore("ids", reconcile(snapshot.subagents.map((item) => item.id)))
-      setStore(
-        "entries",
-        reconcile(Object.fromEntries(snapshot.subagents.map((item) => [item.id, item]))),
-      )
+      setStore("entries", reconcile(Object.fromEntries(snapshot.subagents.map((item) => [item.id, item]))))
     })
 
     return snapshot

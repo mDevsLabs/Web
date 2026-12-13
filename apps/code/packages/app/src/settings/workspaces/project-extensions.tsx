@@ -138,10 +138,7 @@ const SharedSection: Component<{
           onClick={() => setOpen((value) => !value)}
         >
           <span class="settings-models-group-chevron">
-            <Icon
-              name="fill-triangle-down"
-              classList={{ "project-settings-shared-chevron": true, open: open() }}
-            />
+            <Icon name="fill-triangle-down" classList={{ "project-settings-shared-chevron": true, open: open() }} />
           </span>
           <span class="project-settings-shared-label">
             <span class="settings-models-group-title">{language.t("project.settings.extensions.shared")}</span>

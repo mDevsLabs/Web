@@ -36,7 +36,8 @@ import {
 const geometry =
   /^(inset|left|right|top|bottom|translate|transform|scale|rotate|margin|padding|flex|grid|gap|row-?gap|column-?gap)|(?:width|height)$/i
 
-const overlay = '[data-floating-overlay], [data-popper-positioner]:not(:has([role="tooltip"])), [aria-modal="true"], dialog[open], :popover-open'
+const overlay =
+  '[data-floating-overlay], [data-popper-positioner]:not(:has([role="tooltip"])), [aria-modal="true"], dialog[open], :popover-open'
 
 type Input = {
   readonly bridge: Bridge | undefined
@@ -325,7 +326,9 @@ function EmbedView(props: EmbedProps & { input: Input; bridge: Bridge }) {
       !props.input.moving() &&
       (clip
         ? clip.width > 0 && clip.height > 0
-        : bounds.width > 0 && bounds.height > 0 && overlaps(rect, { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight }))
+        : bounds.width > 0 &&
+          bounds.height > 0 &&
+          overlaps(rect, { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight }))
 
     // A dialog's scrim covers the box like floating content does, so it dims a still of the page
     // instead of a blank box, and the page does not blink out and back as the dialog opens and closes.
@@ -427,7 +430,9 @@ function EmbedView(props: EmbedProps & { input: Input; bridge: Bridge }) {
   }
 
   const schedule = () => {
-    frame ??= frameLoop.addMeasured(() => { measured = measure() }, tick)
+    frame ??= frameLoop.addMeasured(() => {
+      measured = measure()
+    }, tick)
   }
 
   // A navigation or reload makes the kept still another page's, as does another embed taking the box.
@@ -476,7 +481,7 @@ function EmbedView(props: EmbedProps & { input: Input; bridge: Bridge }) {
     const sizes = new ResizeObserver(schedule)
     const nodes = new Set<Element>()
     const neighbors = new Set<Element>()
-    const removeScroll = () => nodes.forEach(node => node.removeEventListener("scroll", schedule))
+    const removeScroll = () => nodes.forEach((node) => node.removeEventListener("scroll", schedule))
 
     const changes = new MutationObserver((records) => {
       if (!box.isConnected) {
@@ -554,37 +559,47 @@ function EmbedView(props: EmbedProps & { input: Input; bridge: Bridge }) {
       previous = rect
       position?.disconnect()
       const inset = [visible.top, window.innerWidth - visible.right, window.innerHeight - visible.bottom, visible.left]
-      position = new IntersectionObserver(([entry]) => {
-        if (!entry || !box.isConnected) return
-        const next = entry.boundingClientRect
+      position = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry || !box.isConnected) return
+          const next = entry.boundingClientRect
 
-        if (next.x === rect.x && next.y === rect.y && next.width === rect.width && next.height === rect.height) {
-          // With an ancestor scrollport the full box may never intersect. Pin the *visible* rectangle instead.
-          if (!calibrated && entry.intersectionRatio > 0 && entry.intersectionRatio < 1)
-            anchor(rect, entry.intersectionRect, entry.intersectionRatio * 0.999999, true)
+          if (next.x === rect.x && next.y === rect.y && next.width === rect.width && next.height === rect.height) {
+            // With an ancestor scrollport the full box may never intersect. Pin the *visible* rectangle instead.
+            if (!calibrated && entry.intersectionRatio > 0 && entry.intersectionRatio < 1)
+              anchor(rect, entry.intersectionRect, entry.intersectionRatio * 0.999999, true)
 
-          return
-        }
+            return
+          }
 
-        nodes.forEach(track)
-        neighbors.forEach(track)
-        schedule()
+          nodes.forEach(track)
+          neighbors.forEach(track)
+          schedule()
 
-        if (motions.size) {
-          position?.disconnect()
-          previous = undefined
+          if (motions.size) {
+            position?.disconnect()
+            previous = undefined
 
-          return
-        }
+            return
+          }
 
-        anchor(next)
-      }, { rootMargin: inset.map((n) => `${-Math.floor(n)}px`).join(" "), threshold })
+          anchor(next)
+        },
+        { rootMargin: inset.map((n) => `${-Math.floor(n)}px`).join(" "), threshold },
+      )
       position.observe(box)
     }
 
     anchor(box.getBoundingClientRect())
     settlePosition = (rect) => {
-      if (!previous || rect.x !== previous.x || rect.y !== previous.y || rect.width !== previous.width || rect.height !== previous.height) anchor(rect)
+      if (
+        !previous ||
+        rect.x !== previous.x ||
+        rect.y !== previous.y ||
+        rect.width !== previous.width ||
+        rect.height !== previous.height
+      )
+        anchor(rect)
     }
 
     onCleanup(() => {
@@ -594,7 +609,8 @@ function EmbedView(props: EmbedProps & { input: Input; bridge: Bridge }) {
     createEventListener(document, ["transitionrun", "transitionstart", "animationstart"], (event) => {
       const target = event.target
 
-      if (!(target instanceof Element) || (!nodes.has(target) && !neighbors.has(target) && !target.matches(overlay))) return
+      if (!(target instanceof Element) || (!nodes.has(target) && !neighbors.has(target) && !target.matches(overlay)))
+        return
       track(target)
 
       schedule()
@@ -613,9 +629,14 @@ function EmbedView(props: EmbedProps & { input: Input; bridge: Bridge }) {
     density.addEventListener("change", changed)
     onCleanup(() => density.removeEventListener("change", changed))
     createEventListener(window, "resize", schedule)
-    createEventListener(document, "toggle", (event) => {
-      if (event.target instanceof Element && event.target.matches("[popover], dialog")) schedule()
-    }, true)
+    createEventListener(
+      document,
+      "toggle",
+      (event) => {
+        if (event.target instanceof Element && event.target.matches("[popover], dialog")) schedule()
+      },
+      true,
+    )
     createEventListener(window.matchMedia("(prefers-color-scheme: dark)"), "change", schedule)
     onCleanup(() => {
       removeScroll()

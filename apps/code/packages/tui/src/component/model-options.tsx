@@ -1,4 +1,5 @@
 import type { ModelInfo } from "@mdevs/mai-client"
+import * as fuzzysort from "fuzzysort"
 import { For, Show } from "solid-js"
 import { useTheme } from "../context/theme"
 import { modelPreferenceKey } from "../model-preference"
@@ -35,8 +36,126 @@ export function sortModelOptions<
   })
 }
 
-export function isFreeModel(model: { cost: ReadonlyArray<{ input: number }> }) {
-  return model.cost.length > 0 && model.cost.every((cost) => cost.input === 0)
+export function isFreeModel(_model: { cost?: ReadonlyArray<{ input: number }> }) {
+  return false
+}
+
+function normalizeModelQuery(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .replace(/[^\p{Letter}\p{Number}]+/gu, " ")
+    .trim()
+    .replace(/\s+/g, " ")
+}
+
+/** Construit un texte de recherche enrichi (ID, famille, fournisseur, capacités et gratuité). */
+export function modelSearchText(model: ModelInfo, providerName?: string) {
+  const inputCaps = model.capabilities?.input ?? []
+  const tokens: string[] = [model.id, providerName ?? model.providerID, model.providerID]
+  if (model.family) tokens.push(model.family)
+  if (isFreeModel(model)) tokens.push("gratuit", "gratuite", "free")
+  if ((model.variants?.length ?? 0) > 0) tokens.push("raisonnement", "reasoning", "reflexion")
+  if (inputCaps.includes("image")) tokens.push("vision", "image", "images", "photo")
+  if (inputCaps.includes("pdf")) tokens.push("pdf", "document")
+  if (inputCaps.includes("audio")) tokens.push("audio", "voix")
+  if (inputCaps.includes("video")) tokens.push("video")
+  if (model.capabilities?.tools) tokens.push("outils", "tools")
+  return tokens.filter(Boolean).join(" ")
+}
+
+function scoreTuiOption(query: string, fields: readonly (string | undefined)[]): number | undefined {
+  const search = normalizeModelQuery(query)
+  if (!search) return 0
+  const compactSearch = search.replaceAll(" ", "")
+  const normalized = fields.map((value) => (value ? normalizeModelQuery(value) : "")).filter(Boolean)
+  if (normalized.length === 0) return undefined
+
+  let best = -1
+  for (let i = 0; i < normalized.length; i += 1) {
+    const field = normalized[i]!
+    const compact = field.replaceAll(" ", "")
+    const weight = i === 0 ? 4 : i === 1 ? 2 : 1
+    if (field === search || compact === compactSearch) {
+      best = Math.max(best, 10_000 * weight - field.length)
+      continue
+    }
+    if (field.startsWith(search) || compact.startsWith(compactSearch)) {
+      best = Math.max(best, 5_000 * weight - field.length)
+      continue
+    }
+    if (field.includes(search) || compact.includes(compactSearch)) {
+      best = Math.max(best, 2_500 * weight - field.length)
+      continue
+    }
+    if (compactSearch.length >= 3) {
+      const fuzzy = fuzzysort.single(compactSearch, compact) ?? fuzzysort.single(search, field)
+      if (fuzzy && fuzzy.score > -1200) {
+        best = Math.max(best, Math.max(10, (1200 + fuzzy.score) * weight))
+      }
+    }
+  }
+
+  const words = search.split(" ")
+  if (words.length > 1) {
+    const combined = normalized.join(" ")
+    const combinedCompact = combined.replaceAll(" ", "")
+    let tokenScore = 0
+    let matchedAll = true
+    for (const token of words) {
+      if (combined.includes(token) || combinedCompact.includes(token)) {
+        const hitIndex = normalized.findIndex((f) => f.includes(token) || f.replaceAll(" ", "").includes(token))
+        tokenScore += 1_200 * (hitIndex === 0 ? 4 : hitIndex === 1 ? 2 : 1)
+        continue
+      }
+      if (token.length >= 3) {
+        const fuzzyHit = normalized.find((f) => {
+          const hit = fuzzysort.single(token, f)
+          return hit !== null && hit.score > -800
+        })
+        if (fuzzyHit) {
+          tokenScore += 600
+          continue
+        }
+      }
+      matchedAll = false
+      break
+    }
+    if (matchedAll) best = Math.max(best, tokenScore)
+  }
+
+  return best >= 0 ? best : undefined
+}
+
+/** Filtre et ordonne les options modèles TUI par pertinence, avec les favoris en départage à score proche. */
+export function rankTuiModels<
+  T extends {
+    title: string
+    category?: string
+    searchText?: string
+    value: { providerID: string; modelID: string }
+  },
+>(query: string, options: readonly T[], favoritePriority?: ReadonlySet<string>): T[] {
+  if (!normalizeModelQuery(query)) return [...options]
+
+  return options
+    .map((option, index) => ({
+      option,
+      index,
+      score: scoreTuiOption(query, [option.title, option.value.modelID, option.searchText, option.category]),
+      favorite: favoritePriority?.has(modelPreferenceKey(option.value)) ? 1 : 0,
+    }))
+    .filter(
+      (entry): entry is { option: T; index: number; score: number; favorite: number } => entry.score !== undefined,
+    )
+    .toSorted((a, b) => {
+      // Les favoris départagent uniquement les scores équivalents sans masquer une meilleure correspondance exacte.
+      const diff = b.score - a.score
+      if (Math.abs(diff) > 250) return diff
+      return b.favorite - a.favorite || diff || a.index - b.index
+    })
+    .map((entry) => entry.option)
 }
 
 /** The favorite marker. A styled span keeps its color on the highlighted row, where plain trailing text turns secondary. */
@@ -56,16 +175,15 @@ export function ModelDetail(props: {
 }) {
   const theme = useTheme().surface("dialog")
   const price = () => {
-    if (isFreeModel(props.model)) return "Free"
     const cost = props.model.cost[0]
-    if (!cost) return ""
+    if (!cost || cost.input === 0) return ""
     return `$${dollars(cost.input)}/$${dollars(cost.output)}`
   }
   const facts = () =>
     [
       props.model.capabilities.input.map(modality).join(", "),
       tokens(props.model.limit.context),
-      ...(props.model.variants.length > 0 ? ["Reasoning"] : []),
+      ...(props.model.variants.length > 0 ? ["Raisonnement"] : []),
     ].filter(Boolean)
   const list = (items: string[]) => (
     <text fg={theme.text.muted} wrapMode="none" flexShrink={0}>
@@ -98,7 +216,7 @@ export function ModelDetail(props: {
           <text fg={usage().danger ? theme.text.feedback.error.base : theme.text.muted} wrapMode="none">
             {usage().text}
           </text>
-          {list([...(price() && price() !== "Free" ? [`${price()} per 1M`] : [price()]), ...facts()].filter(Boolean))}
+          {list([...(price() ? [`${price()} par 1M`] : []), ...facts()].filter(Boolean))}
         </box>
       )}
     </Show>

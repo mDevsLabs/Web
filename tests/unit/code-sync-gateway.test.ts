@@ -212,15 +212,19 @@ describe("Synchronisation mAI Web -> mAI Code et passerelle MCP", () => {
     expect(bundle.endpoints.pluginsMcpPath).toBe("/api/code/mcp/plugins");
     expect(bundle.plugins).toHaveLength(2);
     expect(bundle.plugins[0]).toMatchObject({
+      endpointPath: "/api/code/mcp/plugin-github-read",
       id: "github-read",
       kind: "builtin",
-      mcpTarget: "plugins",
+      mcpTarget: "plugin-github-read",
+      slug: "github-read",
       toolIds: ["github_search"],
     });
     expect(bundle.plugins[1]).toMatchObject({
+      endpointPath: "/api/code/mcp/plugin-plug-oauth-1",
       hasToken: true,
       id: "plug-oauth-1",
       kind: "oauth",
+      mcpTarget: "plugin-plug-oauth-1",
     });
 
     // Le serveur stdio est écarté quand allowStdio=false, le serveur HTTP est exposé sans secret
@@ -317,6 +321,56 @@ describe("Synchronisation mAI Web -> mAI Code et passerelle MCP", () => {
       result: { content: Array<{ text: string }> };
     };
     expect(callJson.result.content[0]?.text).toContain("Paris");
+  });
+
+  it("expose un plugin unique via /api/code/mcp/plugin-<id> sans mélanger les autres plugins", async () => {
+    mockGetPluginInstallationsByUserId.mockResolvedValue([
+      { isEnabled: true, pluginId: "weather", version: "1.2.0" },
+      { isEnabled: true, pluginId: "chess", version: "1.0.0" },
+    ]);
+    mockCustomPluginChatTools.mockResolvedValue({
+      addendum: "",
+      ids: [],
+      tools: {},
+    });
+    mockCreatePluginTools.mockImplementation(
+      (_deps: unknown, pluginIds?: string[]) => {
+        const result: Record<string, unknown> = {};
+        if (pluginIds?.includes("weather")) {
+          result.get_weather = {
+            description: "Météo actuelle",
+            execute: async () => "Ensoleillé",
+            inputSchema: z.object({ city: z.string() }),
+          };
+        }
+        if (pluginIds?.includes("chess")) {
+          result.play_chess = {
+            description: "Jouer aux échecs",
+            execute: async () => "e2e4",
+            inputSchema: z.object({ move: z.string() }),
+          };
+        }
+        return result;
+      }
+    );
+
+    const listRes = await postMcpTargetRoute(
+      new Request("https://mai.local/api/code/mcp/plugin-weather", {
+        body: JSON.stringify({ id: 1, jsonrpc: "2.0", method: "tools/list" }),
+        headers: { "content-type": "application/json" },
+        method: "POST",
+      }),
+      { params: Promise.resolve({ target: "plugin-weather" }) }
+    );
+    expect(listRes.status).toBe(200);
+    const listJson = (await listRes.json()) as {
+      result: { tools: Array<{ name: string }> };
+    };
+    expect(mockCreatePluginTools).toHaveBeenCalledWith(
+      expect.objectContaining({ userId: "user-1" }),
+      ["weather"]
+    );
+    expect(listJson.result.tools.map((t) => t.name)).toEqual(["get_weather"]);
   });
 
   it("relaye un serveur MCP personnel avec secrets déchiffrés côté serveur uniquement", async () => {

@@ -9,7 +9,11 @@ import { madeUpFirefox } from "./made-up-firefox.fixture"
 import { readSource, readSourceHosts } from "./sources"
 
 // Copies go under the made-up home, as the profile puts them under the app's data.
-const scratch = (home: string): SnapshotScratch => ({ directory: path.join(home, "copies"), live: new Set(), log: () => undefined })
+const scratch = (home: string): SnapshotScratch => ({
+  directory: path.join(home, "copies"),
+  live: new Set(),
+  log: () => undefined,
+})
 
 const saved = { ...process.env }
 
@@ -64,7 +68,9 @@ test("a profile that is not one this system's browsers list reads nothing", asyn
 
   try {
     expect(await readSourceHosts("firefox", "../../elsewhere", scratch(home))).toEqual({ failure: "read" })
-    expect(await readSource("firefox", "Profiles/missing", scratch(home), siteFilter(["github.com"]))).toEqual({ failure: "read" })
+    expect(await readSource("firefox", "Profiles/missing", scratch(home), siteFilter(["github.com"]))).toEqual({
+      failure: "read",
+    })
   } finally {
     await rm(home, { recursive: true, force: true }).catch(() => undefined)
   }
@@ -72,7 +78,10 @@ test("a profile that is not one this system's browsers list reads nothing", asyn
 
 test("sweeps the copies a crash left behind, but never one a read still uses", async () => {
   const home = await mkdtemp(path.join(tmpdir(), "browser-copies-"))
-  const copies = { ...scratch(home), log: (message: string, detail: Record<string, string>) => logged.push([message, detail.directory ?? ""]) }
+  const copies = {
+    ...scratch(home),
+    log: (message: string, detail: Record<string, string>) => logged.push([message, detail.directory ?? ""]),
+  }
   const logged: [string, string][] = []
   const legacy = path.join(home, "temp")
 
@@ -82,7 +91,9 @@ test("sweeps the copies a crash left behind, but never one a read still uses", a
     const oldTemp = path.join(legacy, "mai-browser-import-old")
     const newTemp = path.join(legacy, "mai-browser-import-new")
     const unrelated = path.join(copies.directory, "something-else")
-    await Promise.all([left, reading, oldTemp, newTemp, unrelated].map((directory) => mkdir(directory, { recursive: true })))
+    await Promise.all(
+      [left, reading, oldTemp, newTemp, unrelated].map((directory) => mkdir(directory, { recursive: true })),
+    )
     await writeFile(path.join(left, "cookies.sqlite"), "values")
     // Another app instance's copy in the temporary folder may still be read; one older than a minute is not.
     await utimes(oldTemp, new Date(Date.now() - 120_000), new Date(Date.now() - 120_000))
@@ -127,7 +138,10 @@ test("in the shared temporary directory, a planted link is left and a link insid
     await utimes(victim, old, old)
     const logged: string[] = []
 
-    await sweepSnapshots({ ...scratch(home), log: (_message, detail) => logged.push(path.basename(detail.directory ?? "")) }, [legacy])
+    await sweepSnapshots(
+      { ...scratch(home), log: (_message, detail) => logged.push(path.basename(detail.directory ?? "")) },
+      [legacy],
+    )
 
     expect((await readdir(legacy)).toSorted()).toEqual(["mai-browser-import-nested", "mai-browser-import-planted"])
     expect(await readdir(path.join(nested, "inner"))).toEqual(["kept"])

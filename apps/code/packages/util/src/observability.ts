@@ -34,10 +34,9 @@ export function layer(
     Layer.merge(Layer.succeed(References.MinimumLogLevel, Logging.minimumLogLevel())),
   )
   if (!options.endpoint) return local
-  const logs = Logger.layer(
-    [...Logging.loggers(app.channel === "local", app.channel), ...Otlp.loggers(options, app)],
-    { mergeWithExisting: false },
-  ).pipe(
+  const logs = Logger.layer([...Logging.loggers(app.channel === "local", app.channel), ...Otlp.loggers(options, app)], {
+    mergeWithExisting: false,
+  }).pipe(
     Layer.provide(LayerNode.compile(filesystem)),
     Layer.provide(OtlpSerialization.layerJson),
     Layer.provide(FetchHttpClient.layer),

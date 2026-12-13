@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from "bun:test"
-import { DESKTOP_NATIVE_ENGLISH, DESKTOP_NATIVE_FRENCH } from "@mdevs/mai-app/i18n/desktop-native"
+import { DESKTOP_NATIVE_FRENCH } from "@mdevs/mai-app/i18n/desktop-native"
 import { jumpList, jumpTask } from "./jump-list"
 import { setNativeTranslations } from "./translations"
 
@@ -20,12 +20,12 @@ test("each task starts the app with a flag that a second instance reads back as 
 
 test("task titles follow the app language", () => {
   setNativeTranslations({
-    locale: "de",
+    locale: "fr",
     messages: {
-      ...DESKTOP_NATIVE_ENGLISH,
-      "desktop.menu.newSession": "Neue Sitzung",
-      "desktop.menu.newWindow": "Neues Fenster",
+      ...DESKTOP_NATIVE_FRENCH,
+      "desktop.menu.newSession": "Démarrer une session",
+      "desktop.menu.newWindow": "Ouvrir une fenêtre",
     },
   })
-  expect(tasks().map((item) => item.title)).toEqual(["Neue Sitzung", "Neues Fenster"])
+  expect(tasks().map((item) => item.title)).toEqual(["Démarrer une session", "Ouvrir une fenêtre"])
 })

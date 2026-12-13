@@ -5,6 +5,7 @@
 Retrieve sessions in the requested order. Items keep that order across pages; use cursor.next or cursor.previous to move through the ordered list.
 
 Parameters:
+
 - `limit?: string` Maximum number of sessions to return. Defaults to the newest 50 sessions.
 - `order?: "asc" | "desc"` Session order for the first page. Use desc for newest first or asc for oldest first.
 - `search?: string` Only sessions whose title contains this text, ignoring case. % and _ act as wildcards.
@@ -22,6 +23,7 @@ Returns: `SessionsResponse`
 Create a session at the requested location. A parentID creates a linked child session at its parent's location.
 
 Body:
+
 - `id?: string` If a session with this ID already exists, it is returned unchanged, so retries are safe.
 - `parentID?: string` Creates a child session at the parent's location. Each time the child finishes running, it sends its last reply to the parent as a `<background-result kind="subagent">` message and wakes the parent, unless the parent has a staged revert.
 - `title?: string`
@@ -44,6 +46,7 @@ Returns: `{ data: Session.Info }`
 Update mutable session properties.
 
 Body:
+
 - `title?: string`
 - `metadata?: Record<string, unknown>`
 - `permissions?: Permission.Ruleset`

@@ -1,6 +1,14 @@
 import { writeFile } from "node:fs/promises"
 import path from "node:path"
-import { app, webContents, webFrameMain, type Extension, type ServiceWorkerMain, type Session, type WebContents } from "electron"
+import {
+  app,
+  webContents,
+  webFrameMain,
+  type Extension,
+  type ServiceWorkerMain,
+  type Session,
+  type WebContents,
+} from "electron"
 import type { Log } from "@mdevs/mai-plugin/gui/main"
 import { allowed, apiReply, namespaceOf, type ApiModule, type Emit, type ExtensionContext, type Wire } from "./api"
 import type { Manifests } from "./manifest"
@@ -11,7 +19,9 @@ import frameStyles from "./frame-styles.js?raw"
 import appBadge from "./app-badge.js?raw"
 
 /** A context that listens to an event: a page frame, or the extension's service worker, which is started to hear it. */
-type Subscriber = { readonly kind: "frame"; readonly process: number; readonly routing: number } | { readonly kind: "worker" | "eventPage" }
+type Subscriber =
+  | { readonly kind: "frame"; readonly process: number; readonly routing: number }
+  | { readonly kind: "worker" | "eventPage" }
 
 /**
  * The bridge between extension contexts and the API modules. It writes the profile's preload, which adds each
@@ -54,7 +64,9 @@ export async function createExtensionHost(input: {
   // The modules already listen (to cookies, tabs); a host that cannot start lets them go again.
   await writeFile(
     file,
-    [frameStyles, appBadge, preloadSource.replace('"__NAMESPACES__"', JSON.stringify(JSON.stringify(namespaces)))].join("\n"),
+    [frameStyles, appBadge, preloadSource.replace('"__NAMESPACES__"', JSON.stringify(JSON.stringify(namespaces)))].join(
+      "\n",
+    ),
     "utf8",
   ).catch((cause: unknown) => {
     input.modules.forEach((module) => module.dispose?.())
@@ -120,14 +132,16 @@ export async function createExtensionHost(input: {
         : item.process === subscriber.process && item.routing === subscriber.routing
 
     if (!listen) {
-      byExtension.set(extension.id, list.filter((item) => !same(item)))
+      byExtension.set(
+        extension.id,
+        list.filter((item) => !same(item)),
+      )
 
       return
     }
 
     if (!list.some(same)) byExtension.set(extension.id, [...list, subscriber])
     subscribers.set(name, byExtension)
-
   }
 
   const frameContext = (event: Electron.IpcMainInvokeEvent | Electron.IpcMainEvent) => {
@@ -213,11 +227,14 @@ export async function createExtensionHost(input: {
 
     if (!scope) return false
     const token = crypto.randomUUID()
-    void queueOf(extension).enqueue(async (fresh, signal) => {
-      if (!subscribers.get(name)?.get(extension)?.includes(subscriber)) return
-      await sendBackgroundEvent(input.session, scope, subscriber.kind, token, name, args, fresh, signal)
-    })
-      .catch((cause: unknown) => input.log.write("warn", "extension event was not delivered", { extension, event: name, cause: String(cause) }))
+    void queueOf(extension)
+      .enqueue(async (fresh, signal) => {
+        if (!subscribers.get(name)?.get(extension)?.includes(subscriber)) return
+        await sendBackgroundEvent(input.session, scope, subscriber.kind, token, name, args, fresh, signal)
+      })
+      .catch((cause: unknown) =>
+        input.log.write("warn", "extension event was not delivered", { extension, event: name, cause: String(cause) }),
+      )
 
     return true
   }
@@ -240,15 +257,23 @@ export async function createExtensionHost(input: {
     // Let a newly loaded lazy MV2 page register its listeners, without making it persistent.
     activate(extension: Extension) {
       if (!input.manifest(extension).eventPage) return
-      void queueOf(extension.id).enqueue(async (fresh, signal) => {
-        await eventPage(input.session, extension.url, fresh, signal)
-      }).catch((cause: unknown) => input.log.write("warn", "extension event page did not start", { extension: extension.id, cause: String(cause) }))
+      void queueOf(extension.id)
+        .enqueue(async (fresh, signal) => {
+          await eventPage(input.session, extension.url, fresh, signal)
+        })
+        .catch((cause: unknown) =>
+          input.log.write("warn", "extension event page did not start", {
+            extension: extension.id,
+            cause: String(cause),
+          }),
+        )
     },
     // Only an approved install arms this event, never a startup load. Registration and load completion can race.
     prepareInstall(id: string, previousVersion: string | undefined) {
       const pending = Promise.withResolvers<Install | undefined>()
       installs.set(id, pending.promise)
-      const info: Install = previousVersion === undefined ? { reason: "install" } : { reason: "update", previousVersion }
+      const info: Install =
+        previousVersion === undefined ? { reason: "install" } : { reason: "update", previousVersion }
 
       return (success: boolean) => {
         pending.resolve(success ? info : undefined)

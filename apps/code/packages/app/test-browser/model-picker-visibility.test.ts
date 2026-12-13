@@ -122,7 +122,7 @@ function mount(view: () => JSX.Element) {
           value: platform,
           get children() {
             return createComponent(LanguageProvider, {
-              locale: "en",
+              locale: "fr",
               get children() {
                 return createComponent(UiI18nBridge, {
                   get children() {
@@ -140,8 +140,8 @@ function mount(view: () => JSX.Element) {
   return container
 }
 
-function clickMenuAction(section: HTMLElement, label: "Enable all models" | "Disable all models") {
-  const trigger = section.querySelector<HTMLButtonElement>('button[aria-label="More options"]')
+function clickMenuAction(section: HTMLElement, label: "Activer tous les modèles" | "Désactiver tous les modèles") {
+  const trigger = section.querySelector<HTMLButtonElement>(`button[aria-label="Plus d'options"]`)
   expect(trigger).not.toBeNull()
   trigger!.focus()
   trigger!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }))
@@ -160,12 +160,12 @@ function clickMenuAction(section: HTMLElement, label: "Enable all models" | "Dis
 
 describe("DialogSelectModel visibility filtering", () => {
   test("hides disabled models from Favorites, Recent, provider groups, and search even when active", async () => {
-    const alpha = makeModel({ id: "alpha", name: "Alpha", providerID: "anthropic", providerName: "Anthropic" })
-    const beta = makeModel({ id: "beta", name: "Beta", providerID: "anthropic", providerName: "Anthropic" })
-    const gamma = makeModel({ id: "gamma", name: "Gamma", providerID: "openai", providerName: "OpenAI" })
+    const alpha = makeModel({ id: "alpha", name: "Alpha", providerID: "mai", providerName: "mAI" })
+    const beta = makeModel({ id: "beta", name: "Beta", providerID: "mai", providerName: "mAI" })
+    const gamma = makeModel({ id: "gamma", name: "Gamma", providerID: "mai", providerName: "mAI" })
     const all = [alpha, beta, gamma]
 
-    const [hidden, setHidden] = createSignal(new Set(["anthropic:alpha", "openai:gamma"]))
+    const [hidden, setHidden] = createSignal(new Set(["mai:alpha", "mai:gamma"]))
 
     const selection = {
       ready: Object.assign(() => true, { promise: undefined }),
@@ -231,7 +231,7 @@ describe("DialogSelectModel visibility filtering", () => {
 
     const dialogContent = () => document.querySelector('[data-slot="dialog-container"]')?.textContent ?? ""
 
-    expect(keys()).toEqual(["anthropic:beta"])
+    expect(keys()).toEqual(["mai:beta"])
     expect(dialogContent()).not.toContain("Alpha")
     expect(dialogContent()).not.toContain("Gamma")
 
@@ -246,12 +246,12 @@ describe("DialogSelectModel visibility filtering", () => {
     input!.dispatchEvent(new Event("input", { bubbles: true }))
 
     // Hiding every model leaves no Favorites or Recent rows behind.
-    setHidden(new Set(["anthropic:alpha", "anthropic:beta", "openai:gamma"]))
+    setHidden(new Set(["mai:alpha", "mai:beta", "mai:gamma"]))
     expect(keys()).toEqual([])
 
     // Re-enabling hidden models restores them to Favorites and Recent.
     setHidden(new Set())
-    expect(keys()).toEqual(["openai:gamma", "anthropic:beta", "anthropic:alpha"])
+    expect(keys()).toEqual(["mai:gamma", "mai:beta", "mai:alpha"])
   })
 })
 
@@ -320,25 +320,24 @@ describe("ProviderModelSections direct provider visibility menu", () => {
       "Foo / MaiCode",
       "Foo / Bar",
       "Qux",
-      "MaiCode Free",
     ])
 
-    clickMenuAction(sections[2], "Enable all models")
-    clickMenuAction(sections[2], "Disable all models")
-    clickMenuAction(sections[3], "Disable all models")
-    clickMenuAction(sections[3], "Enable all models")
-    clickMenuAction(sections[1], "Disable all models")
+    clickMenuAction(sections[2], "Activer tous les modèles")
+    clickMenuAction(sections[2], "Désactiver tous les modèles")
+    clickMenuAction(sections[0], "Désactiver tous les modèles")
+    clickMenuAction(sections[0], "Activer tous les modèles")
+    clickMenuAction(sections[1], "Désactiver tous les modèles")
 
     expect(calls).toEqual([
       { providerID: "anthropic", visible: true, free: false },
       { providerID: "anthropic", visible: false, free: false },
-      { providerID: "mai", visible: false, free: true },
-      { providerID: "mai", visible: true, free: true },
+      { providerID: "mai", visible: false, free: false },
+      { providerID: "mai", visible: true, free: false },
       { providerID: "console-google", visible: false, free: false },
     ])
   })
 
-  test("separates paid MaiCode from MaiCode Free", () => {
+  test("keeps all MaiCode models in a single section without a Free subgroup", () => {
     const paid = makeModel({ id: "opus", name: "Opus", providerID: "mai", providerName: "MaiCode", inputCost: 5 })
 
     const free = makeModel({
@@ -363,15 +362,11 @@ describe("ProviderModelSections direct provider visibility menu", () => {
     )
 
     const sections = [...container.querySelectorAll<HTMLElement>('[data-component="settings-models-provider"]')]
-    expect(sections).toHaveLength(2)
+    expect(sections).toHaveLength(1)
 
-    clickMenuAction(sections[0], "Disable all models")
-    clickMenuAction(sections[1], "Disable all models")
+    clickMenuAction(sections[0], "Désactiver tous les modèles")
 
-    expect(calls).toEqual([
-      { providerID: "mai", visible: false, free: false },
-      { providerID: "mai", visible: false, free: true },
-    ])
+    expect(calls).toEqual([{ providerID: "mai", visible: false, free: false }])
   })
 
   test("omits the visibility menu on direct providers when onSetVisibility is not provided", () => {
@@ -387,7 +382,7 @@ describe("ProviderModelSections direct provider visibility menu", () => {
       }),
     )
 
-    expect(container.querySelector('button[aria-label="More options"]')).toBeNull()
+    expect(container.querySelector(`button[aria-label="Plus d'options"]`)).toBeNull()
   })
 
   test("prefers an explicit action prop over the default visibility menu", () => {
@@ -411,7 +406,7 @@ describe("ProviderModelSections direct provider visibility menu", () => {
       }),
     )
 
-    expect(container.querySelector('button[aria-label="More options"]')).toBeNull()
+    expect(container.querySelector(`button[aria-label="Plus d'options"]`)).toBeNull()
     expect(container.textContent).toContain("Custom action")
   })
 })

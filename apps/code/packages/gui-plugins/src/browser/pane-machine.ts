@@ -67,8 +67,7 @@ type AttachedBinding = Extract<BindingState, { readonly status: "attached" }>
 
 /** Every binding of the main process, until the plugin goes away. */
 export type PaneState =
-  | { readonly status: "active"; readonly bindings: ReadonlyMap<string, ActiveBinding> }
-  | { readonly status: "disposed" }
+  { readonly status: "active"; readonly bindings: ReadonlyMap<string, ActiveBinding> } | { readonly status: "disposed" }
 
 /** How the attachment's Effect ended: the attach call's result, or the error it failed with. */
 export type AttachmentOutcome = "closed" | "replaced" | "missing" | "unavailable" | "unsupported"
@@ -118,7 +117,11 @@ export type BindingEvent =
     }
   /** The person gave the tab an address of their own, typed or picked, as opposed to following a link. */
   | { readonly type: "tab.addressed"; readonly tabID: Browser.TabID }
-  | { readonly type: "restore.refused"; readonly tabID: Browser.TabID; readonly reason: "browser.restore.outside" | "browser.restore.refused" }
+  | {
+      readonly type: "restore.refused"
+      readonly tabID: Browser.TabID
+      readonly reason: "browser.restore.outside" | "browser.restore.refused"
+    }
   | {
       readonly type: "tab.published"
       readonly tabID: Browser.TabID
@@ -163,7 +166,12 @@ type StateEvent = Extract<PaneEvent, { readonly type: "state" }>
 export type PaneEffect =
   | { readonly type: "start-timer"; readonly binding: string; readonly ms: number }
   | { readonly type: "resolve-register"; readonly binding: string }
-  | { readonly type: "save-restore"; readonly binding: string; readonly storageKey: string; readonly snapshot: StoredRestore }
+  | {
+      readonly type: "save-restore"
+      readonly binding: string
+      readonly storageKey: string
+      readonly snapshot: StoredRestore
+    }
   | { readonly type: "remove-restore"; readonly storageKey: string }
   /** To the window and, as the server's copy of the inventory, to the server. */
   | {
@@ -174,7 +182,12 @@ export type PaneEffect =
   /** To the window only. */
   | { readonly type: "emit"; readonly binding: string; readonly event: PaneEvent }
   /** `ended` is why the page of the requests' tab stopped, when that is what aborts them. */
-  | { readonly type: "abort-requests"; readonly binding: string; readonly requestIDs: readonly string[]; readonly ended?: PageEnd }
+  | {
+      readonly type: "abort-requests"
+      readonly binding: string
+      readonly requestIDs: readonly string[]
+      readonly ended?: PageEnd
+    }
   | { readonly type: "release-pages"; readonly binding: string; readonly attempts: readonly number[] }
   /** Rejects a pending `register` call, stops the timer and listeners, and ends the attachment. Always last. */
   | { readonly type: "teardown"; readonly binding: string }
@@ -240,7 +253,9 @@ export function transitionPane(state: PaneState, event: PaneMachineEvent): PaneT
     if (state.bindings.has(event.binding)) return { state, effects: [] }
     // A reconnect can arrive before the old attach stream observes the disconnect. The window owns one
     // native pane for this session, even when the renderer lost the IPC that would normally close it.
-    const replaced = Array.from(state.bindings.values()).filter((old) => old.window === event.window && old.storageKey === event.storageKey)
+    const replaced = Array.from(state.bindings.values()).filter(
+      (old) => old.window === event.window && old.storageKey === event.storageKey,
+    )
     const bindings = new Map(Array.from(state.bindings).filter(([, old]) => !replaced.includes(old)))
     // The tabs the binding it replaces still holds, which the window may not have heard of yet.
     const held = replaced.flatMap((old) => Array.from(old.tabs.values(), (slot) => slot.tab))
@@ -336,7 +351,11 @@ function close(state: ActiveBinding, reason: PaneCloseReason, forget: boolean): 
     binding: state.binding,
     event: {
       type: "state",
-      state: reason === "browser.pane.suspended" || (!forget && state.tabs.size > 0 && reason === "browser.pane.registration.closed") ? selectInventory(state) : null,
+      state:
+        reason === "browser.pane.suspended" ||
+        (!forget && state.tabs.size > 0 && reason === "browser.pane.registration.closed")
+          ? selectInventory(state)
+          : null,
       error: reason,
     },
   })
@@ -431,16 +450,22 @@ function transitionAttached(state: AttachedBinding, event: BindingEvent): Bindin
   if (event.type === "tab.addressed") {
     // Chrome forgets every opener when a tab is given an address that is no link (`TabNavigating`), except for the
     // first one given to a new tab at the end of the strip: a quick look-up that returns to where the person was.
-    const lookup = state.tabs.get(event.tabID)?.tab.url === "about:blank" && Array.from(state.tabs.keys()).at(-1) === event.tabID
+    const lookup =
+      state.tabs.get(event.tabID)?.tab.url === "about:blank" && Array.from(state.tabs.keys()).at(-1) === event.tabID
 
-    return state.openers.size === 0 || lookup ? { state, effects: [] } : { state: { ...state, openers: new Map() }, effects: [] }
+    return state.openers.size === 0 || lookup
+      ? { state, effects: [] }
+      : { state: { ...state, openers: new Map() }, effects: [] }
   }
 
   if (event.type === "restore.refused") {
     const slot = state.tabs.get(event.tabID)
 
     if (slot?.status !== "unloaded" || slot.tab.loadError === event.reason) return { state, effects: [] }
-    const tabs = new Map(state.tabs).set(event.tabID, { ...slot, tab: { ...slot.tab, loading: false, loadError: event.reason } })
+    const tabs = new Map(state.tabs).set(event.tabID, {
+      ...slot,
+      tab: { ...slot.tab, loading: false, loadError: event.reason },
+    })
 
     return publish({ ...state, tabs })
   }
@@ -456,11 +481,25 @@ function transitionAttached(state: AttachedBinding, event: BindingEvent): Bindin
     // its strip never picks a neighbour for the closed tab.
     const opener = front && event.opener !== undefined && tabs.has(event.opener) ? event.opener : undefined
     const focusedTabID = front ? (opener ?? tabs.keys().next().value ?? null) : state.focusedTabID
-    const next = withoutTab({ ...state, tabs, openers: openersAfterClose(state.openers, event.tabID), focusedTabID, agentTabID: event.tabID === state.agentTabID ? undefined : state.agentTabID }, event.tabID, closed, undefined)
+    const next = withoutTab(
+      {
+        ...state,
+        tabs,
+        openers: openersAfterClose(state.openers, event.tabID),
+        focusedTabID,
+        agentTabID: event.tabID === state.agentTabID ? undefined : state.agentTabID,
+      },
+      event.tabID,
+      closed,
+      undefined,
+    )
 
     if (!opener) return next
 
-    return { state: next.state, effects: [{ type: "emit", binding: state.binding, event: { type: "focus", tabID: opener } }, ...next.effects] }
+    return {
+      state: next.state,
+      effects: [{ type: "emit", binding: state.binding, event: { type: "focus", tabID: opener } }, ...next.effects],
+    }
   }
 
   if (event.type !== "tab.published" && event.type !== "tab.crashed") return { state, effects: [] }
@@ -473,7 +512,10 @@ function transitionAttached(state: AttachedBinding, event: BindingEvent): Bindin
     // The strip gives the tab its page's title once, when the page has the name it keeps.
     const waiting = slot.unnamed && !named(slot.tab, event.tab)
 
-    return publish({ ...state, tabs: new Map(state.tabs).set(event.tabID, waiting ? { ...next, unnamed: true } : next) }, event.error)
+    return publish(
+      { ...state, tabs: new Map(state.tabs).set(event.tabID, waiting ? { ...next, unnamed: true } : next) },
+      event.error,
+    )
   }
 
   // A crashed page keeps its tab, unloaded, so showing it or an agent command on it loads its address again.
@@ -512,14 +554,21 @@ function named(before: Browser.Tab, tab: Browser.Tab) {
 }
 
 /** Aborts the requests that target a tab whose page went away, releases that page, and publishes the result. */
-function withoutTab(state: AttachedBinding, tabID: Browser.TabID, slot: TabSlot, error: string | undefined, ended?: PageEnd) {
+function withoutTab(
+  state: AttachedBinding,
+  tabID: Browser.TabID,
+  slot: TabSlot,
+  error: string | undefined,
+  ended?: PageEnd,
+) {
   const targeting = Array.from(state.requests).flatMap(([requestID, target]) => (target === tabID ? [requestID] : []))
   const requests = new Map(state.requests)
   targeting.forEach((requestID) => requests.delete(requestID))
   const next = publish({ ...state, requests }, error)
   const effects: PaneEffect[] = []
 
-  if (targeting.length) effects.push({ type: "abort-requests", binding: state.binding, requestIDs: targeting, ...(ended && { ended }) })
+  if (targeting.length)
+    effects.push({ type: "abort-requests", binding: state.binding, requestIDs: targeting, ...(ended && { ended }) })
 
   if (slot.status === "live") effects.push({ type: "release-pages", binding: state.binding, attempts: [slot.attempt] })
 
@@ -532,7 +581,9 @@ function withoutTab(state: AttachedBinding, tabID: Browser.TabID, slot: TabSlot,
  */
 function publish(state: AttachedBinding, error?: string, placed?: StateEvent["placed"]): AttachedTransition {
   const inventory = selectInventory(state)
-  const unnamed = Array.from(state.tabs).flatMap(([tabID, slot]) => (slot.status === "live" && slot.unnamed ? [tabID] : []))
+  const unnamed = Array.from(state.tabs).flatMap(([tabID, slot]) =>
+    slot.status === "live" && slot.unnamed ? [tabID] : [],
+  )
 
   const event = {
     type: "state" as const,
@@ -571,7 +622,10 @@ function publish(state: AttachedBinding, error?: string, placed?: StateEvent["pl
  * while the window registers again, or whose report it had not received, is in neither the window's inventory nor a
  * page any more, and nobody closed it. Each stands after the tab before it in main's order, else at the end.
  */
-function createConnecting(event: Extract<PaneMachineEvent, { readonly type: "registered" }>, held: readonly Browser.Tab[]): ActiveBinding {
+function createConnecting(
+  event: Extract<PaneMachineEvent, { readonly type: "registered" }>,
+  held: readonly Browser.Tab[],
+): ActiveBinding {
   const saved = event.saved.tabs.map((tab) => ({
     id: tab.id,
     url: tab.url,
@@ -597,7 +651,15 @@ function createConnecting(event: Extract<PaneMachineEvent, { readonly type: "reg
       {
         status: "unloaded",
         // A restored page's first navigation takes the next generation.
-        tab: { id: tab.id, url: tab.url, title: tab.title, loading: false, canGoBack: false, canGoForward: false, generation: tab.generation + 1 },
+        tab: {
+          id: tab.id,
+          url: tab.url,
+          title: tab.title,
+          loading: false,
+          canGoBack: false,
+          canGoForward: false,
+          generation: tab.generation + 1,
+        },
       },
     ]),
   )
@@ -639,7 +701,10 @@ export function selectFileRoots(state: PaneState, binding: string): readonly str
 }
 
 export function selectInventory(entry: ActiveBinding, audience: "window" | "agent" = "window"): Browser.State {
-  return { tabs: Array.from(entry.tabs.values(), (slot) => slot.tab), focusedTabID: audience === "agent" ? entry.agentTabID ?? entry.focusedTabID : entry.focusedTabID }
+  return {
+    tabs: Array.from(entry.tabs.values(), (slot) => slot.tab),
+    focusedTabID: audience === "agent" ? (entry.agentTabID ?? entry.focusedTabID) : entry.focusedTabID,
+  }
 }
 
 export function selectTabSlot(state: PaneState, binding: string, tabID: Browser.TabID) {

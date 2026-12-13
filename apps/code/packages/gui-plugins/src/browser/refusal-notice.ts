@@ -1,11 +1,50 @@
 import { destinationOrigin, type Policy } from "./policy"
 
-const apps: readonly string[] = ["mailto", "tel", "sms", "facetime", "slack", "msteams", "zoommtg", "zoomus", "discord", "spotify", "figma", "linear", "notion", "obsidian", "tg", "whatsapp", "x-github-client", "github-windows", "github-mac"]
+const apps: readonly string[] = [
+  "mailto",
+  "tel",
+  "sms",
+  "facetime",
+  "slack",
+  "msteams",
+  "zoommtg",
+  "zoomus",
+  "discord",
+  "spotify",
+  "figma",
+  "linear",
+  "notion",
+  "obsidian",
+  "tg",
+  "whatsapp",
+  "x-github-client",
+  "github-windows",
+  "github-mac",
+]
 
 // Editors can act on a project or remote host, not just show a document. A conversation can offer to copy these.
 const pageOnly: readonly string[] = ["vscode", "vscode-insiders", "cursor", "zed", "jetbrains"]
 
-const denied: readonly string[] = ["http", "https", "file", "javascript", "data", "vbscript", "chrome", "chrome-extension", "oc", "oc-preview", "workspace", "about", "blob", "filesystem", "shell", "ms-msdt", "search-ms", "ms-officecmd"]
+const denied: readonly string[] = [
+  "http",
+  "https",
+  "file",
+  "javascript",
+  "data",
+  "vbscript",
+  "chrome",
+  "chrome-extension",
+  "oc",
+  "oc-preview",
+  "workspace",
+  "about",
+  "blob",
+  "filesystem",
+  "shell",
+  "ms-msdt",
+  "search-ms",
+  "ms-officecmd",
+]
 
 /** Validates the ORIGINAL target; never trim away a bad character or accept a parser-repaired scheme. */
 export function externalTarget(value: string, source: "conversation" | "page" = "page") {
@@ -25,7 +64,11 @@ export function externalTarget(value: string, source: "conversation" | "page" = 
   if (source === "conversation") {
     if (scheme === "obsidian" && !/^\/\/(?:open|search)(?:\?|$)/.test(value.slice(scheme.length + 1))) return "copy"
 
-    if (scheme === "mailto" && Array.from(parsed.searchParams.keys()).some(key => /^(?:attach|attachment)$/i.test(key))) return "copy"
+    if (
+      scheme === "mailto" &&
+      Array.from(parsed.searchParams.keys()).some((key) => /^(?:attach|attachment)$/i.test(key))
+    )
+      return "copy"
   }
 
   // A 320px pane gives the URL its own 296px row: at least 40 default mono glyphs per line, for five lines.
@@ -41,7 +84,12 @@ export function popupActivated(report: { url: string; userGesture: boolean } | u
 }
 
 /** A refused Chromium navigation is an absolute destination, never text to turn into a web search or host name. */
-export function navigationNotice(url: string, policy: Policy, owner: "agent" | "user" | "conversation" = "user", documentInput = false) {
+export function navigationNotice(
+  url: string,
+  policy: Policy,
+  owner: "agent" | "user" | "conversation" = "user",
+  documentInput = false,
+) {
   if (URL.canParse(url) && /^https?:$/i.test(new URL(url).protocol) && !destinationOrigin(url))
     return { reason: "browser.address.credentials" } as const
 
@@ -51,10 +99,15 @@ export function navigationNotice(url: string, policy: Policy, owner: "agent" | "
   if (action) {
     const unattendedEditor = !documentInput && pageOnly.includes(url.slice(0, url.indexOf(":")).toLowerCase())
 
-    return { reason: "external", target: url, source, action: owner === "agent" || unattendedEditor ? "copy" : action } as const
+    return {
+      reason: "external",
+      target: url,
+      source,
+      action: owner === "agent" || unattendedEditor ? "copy" : action,
+    } as const
   }
 
   const reason = policy.fileRoots?.length || policy.remote ? "browser.address.workspace" : "browser.address.web"
 
-  return owner === "conversation" ? { reason, source: "conversation" } as const : { reason } as const
+  return owner === "conversation" ? ({ reason, source: "conversation" } as const) : ({ reason } as const)
 }

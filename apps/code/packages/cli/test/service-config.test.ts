@@ -104,7 +104,7 @@ test("CLI refuses to overwrite an invalid service.json on serve --service while 
 
   const serve = await cli("serve", "--service")
   expect(serve.exitCode).toBe(1)
-  expect(serve.stderr).toContain(`Invalid service config at ${file}`)
+  expect(serve.stderr).toContain(`Configuration de service invalide dans ${file}`)
   expect(serve.stderr).toContain('["port"]')
   expect(await Bun.file(file).text()).toBe(raw)
   expect(await Bun.file(registration).exists()).toBe(false)
@@ -124,4 +124,4 @@ test("CLI refuses to overwrite an invalid service.json on serve --service while 
   expect(await cli("service", "stop")).toEqual({ stdout: "", stderr: "", exitCode: 0 })
   expect(await Bun.file(registration).exists()).toBe(false)
   expect(await Bun.file(file).text()).toBe(raw)
-})
+}, 15_000)

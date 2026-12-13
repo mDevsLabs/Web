@@ -1,23 +1,4 @@
-export const LOCALES = [
-  "en",
-  "zh",
-  "zht",
-  "ko",
-  "de",
-  "es",
-  "fr",
-  "it",
-  "da",
-  "ja",
-  "pl",
-  "ru",
-  "uk",
-  "ar",
-  "no",
-  "br",
-  "th",
-  "tr",
-] as const
+export const LOCALES = ["fr"] as const
 
 export type Locale = (typeof LOCALES)[number]
 
@@ -25,45 +6,11 @@ export const LOCALE_COOKIE = "oc_locale" as const
 export const LOCALE_HEADER = "x-mai-locale" as const
 
 const LABEL = {
-  en: "English",
-  zh: "简体中文",
-  zht: "繁體中文",
-  ko: "한국어",
-  de: "Deutsch",
-  es: "Español",
   fr: "Français",
-  it: "Italiano",
-  da: "Dansk",
-  ja: "日本語",
-  pl: "Polski",
-  ru: "Русский",
-  uk: "Українська",
-  ar: "العربية",
-  no: "Norsk",
-  br: "Português (Brasil)",
-  th: "ไทย",
-  tr: "Türkçe",
 } satisfies Record<Locale, string>
 
 const TAG = {
-  en: "en",
-  zh: "zh-Hans",
-  zht: "zh-Hant",
-  ko: "ko",
-  de: "de",
-  es: "es",
   fr: "fr",
-  it: "it",
-  da: "da",
-  ja: "ja",
-  pl: "pl",
-  ru: "ru",
-  uk: "uk",
-  ar: "ar",
-  no: "no",
-  br: "pt-BR",
-  th: "th",
-  tr: "tr",
 } satisfies Record<Locale, string>
 
 export function fix(pathname: string) {
@@ -99,75 +46,16 @@ export function tag(locale: Locale) {
   return TAG[locale]
 }
 
-export function dir(locale: Locale) {
-  if (locale === "ar") return "rtl"
-  return "ltr"
+export function dir(_locale: Locale) {
+  return "ltr" as const
 }
 
-function match(input: string): Locale | null {
-  const value = input.trim().toLowerCase()
-  if (!value) return null
-
-  if (value.startsWith("zh")) {
-    if (value.includes("hant") || value.includes("-tw") || value.includes("-hk") || value.includes("-mo")) return "zht"
-    return "zh"
-  }
-
-  if (value.startsWith("ko")) return "ko"
-  if (value.startsWith("de")) return "de"
-  if (value.startsWith("es")) return "es"
-  if (value.startsWith("fr")) return "fr"
-  if (value.startsWith("it")) return "it"
-  if (value.startsWith("da")) return "da"
-  if (value.startsWith("ja")) return "ja"
-  if (value.startsWith("pl")) return "pl"
-  if (value.startsWith("ru")) return "ru"
-  if (value.startsWith("uk")) return "uk"
-  if (value.startsWith("ar")) return "ar"
-  if (value.startsWith("tr")) return "tr"
-  if (value.startsWith("th")) return "th"
-  if (value.startsWith("pt")) return "br"
-  if (value.startsWith("no") || value.startsWith("nb") || value.startsWith("nn")) return "no"
-  if (value.startsWith("en")) return "en"
-  return null
+export function detectFromLanguages(_languages: readonly string[]): Locale {
+  return "fr"
 }
 
-export function detectFromLanguages(languages: readonly string[]) {
-  for (const language of languages) {
-    const locale = match(language)
-    if (locale) return locale
-  }
-  return "en" satisfies Locale
-}
-
-export function detectFromAcceptLanguage(header: string | null) {
-  if (!header) return "en" satisfies Locale
-
-  const items = header
-    .split(",")
-    .map((raw) => raw.trim())
-    .filter(Boolean)
-    .map((raw) => {
-      const parts = raw.split(";").map((x) => x.trim())
-      const lang = parts[0] ?? ""
-      const q = parts
-        .slice(1)
-        .find((x) => x.startsWith("q="))
-        ?.slice(2)
-      return {
-        lang,
-        q: q ? Number.parseFloat(q) : 1,
-      }
-    })
-    .sort((a, b) => b.q - a.q)
-
-  for (const item of items) {
-    if (!item.lang || item.lang === "*") continue
-    const locale = match(item.lang)
-    if (locale) return locale
-  }
-
-  return "en" satisfies Locale
+export function detectFromAcceptLanguage(_header: string | null): Locale {
+  return "fr"
 }
 
 export function localeFromCookieHeader(header: string | null) {

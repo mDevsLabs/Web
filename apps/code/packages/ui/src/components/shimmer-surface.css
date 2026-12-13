@@ -3,7 +3,9 @@
   border-radius: 14px;
   padding: 1px;
   background: var(--v2-border-border-base);
-  transition: background 240ms ease, box-shadow 240ms ease;
+  transition:
+    background 240ms ease,
+    box-shadow 240ms ease;
 
   [data-slot="shimmer-surface-inner"] {
     position: relative;

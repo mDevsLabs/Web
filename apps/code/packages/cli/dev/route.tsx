@@ -1,6 +1,6 @@
 import { createEffect, on, type ComponentProps } from "solid-js"
 import { unwrap } from "solid-js/store"
-import { host } from "@mdevs/mai-cli/vite-host"
+import { host } from "@mdevs/cli/vite-host"
 import { RouteProvider, useRoute } from "../../tui/src/context/route"
 
 export {

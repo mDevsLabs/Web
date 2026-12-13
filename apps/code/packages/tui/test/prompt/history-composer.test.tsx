@@ -12,7 +12,7 @@ async function composerWithHistory(state: string) {
   await Bun.write(file, entries.join("\n"))
   const setup = await createAppFixture({ state })
   await setup.ready
-  await setup.waitForFrame((frame) => frame.includes("commands"))
+  await setup.waitForFrame((frame) => frame.includes("commandes"))
   // Loading history rewrites the file with a trailing newline.
   await setup.waitFor(async () => (await Bun.file(file).text()).endsWith("\n"))
   return setup

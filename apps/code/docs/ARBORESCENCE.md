@@ -20,16 +20,16 @@ apps/code/
 
 ## 1. Fichiers de la racine
 
-| Fichier | Rôle |
-| --- | --- |
-| `package.json` | Nom `mai`, version source de vérité du monorepo (`scripts/admin-versions.ts`), `packageManager: bun@1.4.4`, workspaces `packages/*`, catalogue de versions, `patchedDependencies`, `trustedDependencies`. |
-| `bunfig.toml` | `exact = true`, `minimumReleaseAge = 259200` (3 jours, avec exceptions listées), `[test] root = "./do-not-run-tests-from-root"` : un dossier inexistant, pour que les tests ne puissent pas partir de la racine. |
-| `turbo.json` | `transit` replie toutes les dépendances d'espace de travail dans le hash ; `typecheck`, `typecheck:tsc`, `build`, `test` ; `test:components` et le test desktop non cachés. |
-| `tsconfig.json` | Étend `@tsconfig/bun`, `types: ["bun"]`. Chaque paquet a ses propres `tsconfig` et `tsconfig.tests.json`. |
-| `patches/` | Correctifs Bun (`patchedDependencies`) : `solid-js`, `vite`, `@pierre/trees`, `electron-updater`, `bun-pty`, `@modelcontextprotocol/client`… |
-| `script/native-arch.ts` | Résolution de la cible native (`darwin-arm64`, `linux-x64`, `windows-x64`…) pour les builds. |
-| `UPSTREAM.json` | Amont épinglé : dépôt, tag, commit, date d'import, mapping et denylist. |
-| `LICENSE`, `NOTICE.md` | Licence MIT amont et attributions (open source et design system). |
+| Fichier                 | Rôle                                                                                                                                                                                                             |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `package.json`          | Nom `mai`, version source de vérité du monorepo (`scripts/admin-versions.ts`), `packageManager: bun@1.4.4`, workspaces `packages/*`, catalogue de versions, `patchedDependencies`, `trustedDependencies`.        |
+| `bunfig.toml`           | `exact = true`, `minimumReleaseAge = 259200` (3 jours, avec exceptions listées), `[test] root = "./do-not-run-tests-from-root"` : un dossier inexistant, pour que les tests ne puissent pas partir de la racine. |
+| `turbo.json`            | `transit` replie toutes les dépendances d'espace de travail dans le hash ; `typecheck`, `typecheck:tsc`, `build`, `test` ; `test:components` et le test desktop non cachés.                                      |
+| `tsconfig.json`         | Étend `@tsconfig/bun`, `types: ["bun"]`. Chaque paquet a ses propres `tsconfig` et `tsconfig.tests.json`.                                                                                                        |
+| `patches/`              | Correctifs Bun (`patchedDependencies`) : `solid-js`, `vite`, `@pierre/trees`, `electron-updater`, `bun-pty`, `@modelcontextprotocol/client`…                                                                     |
+| `script/native-arch.ts` | Résolution de la cible native (`darwin-arm64`, `linux-x64`, `windows-x64`…) pour les builds.                                                                                                                     |
+| `UPSTREAM.json`         | Amont épinglé : dépôt, tag, commit, date d'import, mapping et denylist.                                                                                                                                          |
+| `LICENSE`, `NOTICE.md`  | Licence MIT amont et attributions (open source et design system).                                                                                                                                                |
 
 ## 2. Forme commune d'un paquet
 
@@ -42,7 +42,8 @@ packages/<paquet>/
 ├── AGENTS.md         règles locales (une dizaine de paquets en ont un)
 ├── src/              code source (seul dossier exporté dans la plupart des cas)
 ├── test/             tests bun (certains paquets)
-├── script/           build, pack, génération, migration
+├── script/           build, pack, génération, migration ; les variantes
+│                     génériques délèguent à `packages/script/src/{build-cli,pack-cli}.ts`
 ├── perf/             benchmarks strobe (app, core, desktop, tui)
 ├── e2e/              suites Playwright (app)
 └── dev/              serveur de développement (cli)
@@ -56,6 +57,7 @@ paquets : le build ne sert qu'à publier. Les sous-chemins `#sqlite`, `#pty`,
 ## 3. Socle : contrats, moteur, modèles
 
 ### `schema` — `@mdevs/mai-schema`
+
 Contrats wire et stockage, sûrs côté navigateur. Un fichier par entité
 (`session.ts`, `permission.ts`, `tool.ts`, `event.ts`, `model.ts`, `mcp.ts`…),
 plus `src/config/` (schéma de configuration, généré vers `script/config-schema.ts`)
@@ -64,6 +66,7 @@ et `src/v1/` (contrats hérités, en cours de retrait).
 identifiants, tests de contrats.
 
 ### `protocol` — `@mdevs/mai-protocol`
+
 Surface HTTP en `Effect HttpApi` : `src/groups/` (session, message, permission,
 form, mcp, model, provider, fs, pty, shell, vcs, worktree, plugin, event…),
 `src/middleware/` (autorisation, erreurs de schéma), `src/simulation/`.
@@ -71,6 +74,7 @@ form, mcp, model, provider, fs, pty, shell, vcs, worktree, plugin, event…),
 découle. `generate` régénère aussi la skill API de `core`.
 
 ### `server` — `@mdevs/mai-server`
+
 Serveur HTTP local (`mai serve`). `src/handlers/` : un fichier par domaine
 (session, permission, mcp, pty, fs, config, agent, skill, usage, voice…).
 `src/middleware/`, `src/api.ts` (assemblage), `src/mai-auth-routes.ts` (routes
@@ -79,6 +83,7 @@ d'authentification mAI), `src/event-feed.ts` (SSE), `src/pairing.ts`,
 `script/workerd-probe.ts` et `workerd-machine-link.ts` vérifient ce mode.
 
 ### `core` — `@mdevs/mai-core`
+
 Le moteur. `src/session/` (boucle d'agent, exécution d'outils, compaction),
 `src/tool/` (service d'outils + `plugin/` des outils intégrés, avec un
 `AGENTS.md`), `src/plugin/` (greffons serveur, `provider/mai.ts`,
@@ -102,6 +107,7 @@ depuis le nom.
 `AGENTS.md` : oui — **SQLite ≤ 3.39.4**, voir §9 de `../AGENTS.md`.
 
 ### `ai` — `@mdevs/mai-ai`
+
 Protocoles de modèle et fournisseur. `src/providers/` (`mai.ts`, OpenAI
 compatible et réponses), `src/protocols/` (chat, embeddings, images,
 transcription), `src/route/`, `src/schema/`, `src/utils/`,
@@ -109,23 +115,27 @@ transcription), `src/route/`, `src/schema/`, `src/utils/`,
 rejouent des échanges enregistrés.
 
 ### `auth` — `@mdevs/mai-auth`
+
 Le pont d'authentification mAI. `api-base.ts` (base d'API et surcharges),
 `session-token.ts` (lecture du jeton, fichier de passation, validation),
 `store.ts` (stockage `0600`), `models.ts` (catalogue de repli),
 `env-sanitize.ts` (suppression des variables tierces), `errors.ts`.
 
 ### `client` — `@mdevs/mai-client`
+
 Client du serveur, trois transports : `src/effect/`, `src/promise/`,
 `src/solid/`. `src/contract.ts` (contrat partagé), `src/service.ts` (découverte
 et version du service), `src/mcp.ts`, `src/pty-handoff.ts`.
 `script/generate.ts` régénère le client depuis le protocole.
 
 ### `sdk` — `@mdevs/mai-sdk`
+
 SDK public : `src/contracts.ts`, `src/tool.ts`, `src/mai.ts`, `src/workerd.ts`,
 `src/logging.ts`, `src/effect/`, `src/environment/`. Empaqueté et vérifié
 (`verify:package` dans turbo).
 
 ### `codemode` — `@mdevs/mai-codemode`
+
 Exécution de code confinée au-dessus d'outils décrits par schéma, appuyée sur le
 paquet `psychoscript` (compilateur et VM externes). `src/codemode/` : outils,
 catalogue, `search`/`scanTools`, OpenAPI, hooks, limite d'appels.
@@ -133,16 +143,17 @@ catalogue, `search`/`scanTools`, OpenAPI, hooks, limite d'appels.
 
 ### Paquets d'outillage du socle
 
-| Paquet | Dossiers et rôle |
-| --- | --- |
-| `util` | `src/` : `uuid.ts`, `path.ts`, `abort.ts`, `flock.ts`, `retry.ts`, `session-turn.ts`, `text-boundary.ts`, `glob.ts`, `process.ts`, `observability.ts` ; `src/effect/`, `src/runtime/`. |
-| `http-recorder` | `src/http/`, `src/websocket/`, `src/cassette/`, `src/replay/`, `src/redaction/` : enregistrement et rejeu déterministes. |
-| `httpapi-codegen` | `src/index.ts` : génération depuis `Effect HttpApi`. |
-| `script` | `src/highlights.ts`, `src/pack.ts` : helpers de build partagés. |
+| Paquet            | Dossiers et rôle                                                                                                                                                                       |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `util`            | `src/` : `uuid.ts`, `path.ts`, `abort.ts`, `flock.ts`, `retry.ts`, `session-turn.ts`, `text-boundary.ts`, `glob.ts`, `process.ts`, `observability.ts` ; `src/effect/`, `src/runtime/`. |
+| `http-recorder`   | `src/http/`, `src/websocket/`, `src/cassette/`, `src/replay/`, `src/redaction/` : enregistrement et rejeu déterministes.                                                               |
+| `httpapi-codegen` | `src/index.ts` : génération depuis `Effect HttpApi`.                                                                                                                                   |
+| `script`          | `src/highlights.ts`, `src/pack.ts` : helpers de build partagés.                                                                                                                        |
 
 ## 4. Interfaces
 
 ### `app` — `@mdevs/mai-app`
+
 Interface Web et de bureau (SolidJS + Vite). `src/runtime/` (serveur, i18n,
 persistance, `persistence/README.md`), `src/session/` (timeline, composeur,
 revue), `src/composer/`, `src/home/`, `src/new-session/`, `src/settings/`
@@ -158,6 +169,7 @@ Suspense, typographie, polices, indicateurs, défilement, stabilité de la
 timeline, i18n, tests.
 
 ### `ui` — `@mdevs/mai-ui`
+
 Design system : `src/components/`, `src/forms/`, `src/overlays/`,
 `src/navigation/`, `src/data-display/`, `src/layout/`, `src/motion/`,
 `src/typography/`, `src/theme/`, `src/styles/`, `src/icons/` (catalogue),
@@ -165,6 +177,7 @@ Design system : `src/components/`, `src/forms/`, `src/overlays/`,
 `AGENTS.md` : oui.
 
 ### `session-ui` — `@mdevs/mai-session-ui`
+
 Composants de session partagés par l'application et les greffons :
 `src/timeline/` et `src/timeline-next/` (projection, rangées, défilement),
 `src/message/`, `src/components/` (markdown, diff, outils, copie),
@@ -173,6 +186,7 @@ diff), `src/context/`, `src/styles/`, `src/v2/`.
 `AGENTS.md` : oui — localisation, machines à états, typographie, stabilité.
 
 ### `tui` — `@mdevs/mai-tui`
+
 Interface terminal (OpenTUI + Solid). `src/component/` (dialogs, listes,
 spinners), `src/routes/`, `src/prompt/`, `src/context/`, `src/config/`,
 `src/plugin/` (découverte des greffons), `src/theme/`, `src/mini/` (interface
@@ -180,7 +194,8 @@ minimale), `src/devtools/`, `src/simulation/`, `src/util/`.
 `AGENTS.md` : oui — les expériences temporaires passent par le registre
 `dialog-experiments.tsx` et restent optionnelles.
 
-### `cli` — `@mdevs/mai-cli`
+### `cli` — `@mdevs/cli`
+
 Binaire `mai` (`bin/mai.cjs`). `src/commands/` (spécification Effect CLI et
 `handlers/`), `src/run/` (`ui.ts` TUI, `run.ts` non interactif),
 `src/services/` (serveur d'arrière-plan, tunnel distant, mise à jour, URL de
@@ -200,6 +215,7 @@ alias racine `login`, `register`, `logout`, `whoami`, `usage`), `session`
 `AGENTS.md` : oui, court.
 
 ### `desktop` — `@mdevs/mai-desktop`
+
 Enveloppe Electron. `src/main/` (cycle de vie, fenêtres, IPC, greffons,
 stockage SQLite, mise à jour), `src/preload/` (pont `window.electron`),
 `src/renderer/` (montage de l'application, API MessagePort), `src/shared/`.
@@ -207,6 +223,7 @@ stockage SQLite, mise à jour), `src/preload/` (pont `window.electron`),
 `perf/startup.bench.ts`. `AGENTS.md` : oui — tests, IPC, i18n des menus natifs.
 
 ### `plugin` — `@mdevs/mai-plugin`
+
 SDK de greffons. `src/effect/` et `src/promise/` (serveur), `src/tui/`,
 `src/gui/` (SDK de fenêtre, contrats `file`, `review`, `browser`, `updater`,
 et les modules internes `host`, `builtin`). `src/runtime-modules.ts` évite de
@@ -214,6 +231,7 @@ charger `gui/` dans le serveur et la TUI.
 `AGENTS.md` : oui.
 
 ### `gui-plugins` — `@mdevs/mai-gui-plugins`
+
 Greffons d'interface **intégrés**, un dossier par greffon : `browser`,
 `terminal`, `file`, `review`, `sources`, `ssh`, `wsl`, `pairing`, `updater`,
 `mcp-app`, `microsoft-office`, `goal`, `btw`, `debug`, `details`, `context`.
@@ -222,23 +240,25 @@ déclare les schémas d'URL avant Electron.
 `AGENTS.md` : oui, et `README.md` est le guide d'auteur.
 
 ### `plugin-browser` — `@mdevs/mai-plugin-browser`
+
 Navigateur intégré : `proxy.ts`, `tunnel.ts`, `machine.ts` (états),
 `egress-policy.ts` (destinations autorisées), `files.ts`, `preview-path.ts`,
 `stream.ts` (multiplexage des flux), `tools.ts` (outils exposés à l'agent).
 
 ### `theme`, `nav-menus`
+
 `theme/src/tui/` : thèmes du terminal. `nav-menus/src/` : `brand.ts`,
 `index.ts`, `nav-menus.css` (styles et marque des menus).
 
 ## 5. Rendu de contenu
 
-| Paquet | Dossiers | Rôle |
-| --- | --- | --- |
-| `patchmark` | `src/` : `blocks.ts`, `inline.ts`, `stream.ts`, `heal.ts`, `html.ts`, `entities.ts` | Rendu et réparation du markdown en flux (parties incomplètes tolérées). |
-| `merman` | `src/core/`, `flowchart/`, `sequence/`, `gantt/`, `state/`, `timeline/`, `gitgraph/`, `test/` | Rendu de diagrammes Mermaid, disposition et palette. |
-| `latex` | `src/parser.ts`, `layout.ts`, `render.ts`, `inline.ts`, `markdown.ts`, `limits.ts` | Rendu LaTeX pour la TUI et l'interface. |
+| Paquet       | Dossiers                                                                                             | Rôle                                                                              |
+| ------------ | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `patchmark`  | `src/` : `blocks.ts`, `inline.ts`, `stream.ts`, `heal.ts`, `html.ts`, `entities.ts`                  | Rendu et réparation du markdown en flux (parties incomplètes tolérées).           |
+| `merman`     | `src/core/`, `flowchart/`, `sequence/`, `gantt/`, `state/`, `timeline/`, `gitgraph/`, `test/`        | Rendu de diagrammes Mermaid, disposition et palette.                              |
+| `latex`      | `src/parser.ts`, `layout.ts`, `render.ts`, `inline.ts`, `markdown.ts`, `limits.ts`                   | Rendu LaTeX pour la TUI et l'interface.                                           |
 | `simulation` | `src/backend/`, `src/frontend/`, `src/protocol/`, `manifest.ts`, `recording.ts`, `control-server.ts` | Scénarios reproductibles (même entrée, même sortie) pour la TUI et l'application. |
-| `locale` | `src/index.ts` | Liste des locales, négociation `Accept-Language`, cookie, sens RTL. |
+| `locale`     | `src/index.ts`                                                                                       | Liste des locales, négociation `Accept-Language`, cookie, sens RTL.               |
 
 ## 6. Ce que git ignore
 

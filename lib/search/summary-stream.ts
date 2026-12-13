@@ -21,13 +21,7 @@ import { sanitizeExternalHttpUrl } from "@/lib/search/url-safety";
 export const MAI_SEARCH_SUMMARY_MODEL_ID = "mai-2.5-omni";
 
 export type SummarySourceType =
-  | "web"
-  | "news"
-  | "image"
-  | "video"
-  | "target"
-  | "github"
-  | "arxiv";
+  "web" | "news" | "image" | "video" | "target" | "github" | "arxiv";
 
 /**
  * Origine d'une source : un article d'encyclopédie n'est pas une page web.

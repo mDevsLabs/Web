@@ -265,7 +265,11 @@ it("writes a hold to the element whose own width reads it, measured from its box
   box.getBoundingClientRect = () => new DOMRect(0, 0, 1000 - painted.width, 10)
   createRoot((dispose) => {
     cleanups.push(dispose)
-    holdLandingWidth(() => box, undefined, () => target)
+    holdLandingWidth(
+      () => box,
+      undefined,
+      () => target,
+    )
     createPanelMotion({ open, paint: (shut) => (painted.width = 300 * (1 - shut)) })
   })
 

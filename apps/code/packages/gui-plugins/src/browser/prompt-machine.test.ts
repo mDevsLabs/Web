@@ -56,7 +56,10 @@ describe("the queue of what a tab waits for", () => {
   test("queues other requests and shows a blocking sign-in before older permission requests", () => {
     const state = replay([
       { type: "requested", request: camera },
-      { type: "requested", request: { ...camera, key: "https://a.example\nnotifications", permissions: ["notifications"] } },
+      {
+        type: "requested",
+        request: { ...camera, key: "https://a.example\nnotifications", permissions: ["notifications"] },
+      },
       { type: "requested", request: signIn },
     ])
 
@@ -83,7 +86,10 @@ describe("the queue of what a tab waits for", () => {
   })
 
   test("gives a new request a new id after the last one settled", () => {
-    const settled = replay([{ type: "requested", request: camera }, { type: "settled", id: 1 }])
+    const settled = replay([
+      { type: "requested", request: camera },
+      { type: "settled", id: 1 },
+    ])
 
     expect(transitionPrompts(settled, { type: "requested", request: camera }).id).toBe(2)
   })
@@ -199,8 +205,16 @@ describe("who asks", () => {
 
   test("marks a frame of another origin as embedded, and names files and pages without a host", () => {
     expect(promptSite("https://ads.example/frame", "https://news.example/").embedded).toBe(true)
-    expect(promptSite("https://bank.example/", "https://bank.example/", { origin: "null", main: true })).toEqual({ kind: "page", host: "", embedded: false })
-    expect(promptSite("file:///C:/repo/page.html", "file:///C:/repo/page.html")).toEqual({ kind: "file", host: "", embedded: false })
+    expect(promptSite("https://bank.example/", "https://bank.example/", { origin: "null", main: true })).toEqual({
+      kind: "page",
+      host: "",
+      embedded: false,
+    })
+    expect(promptSite("file:///C:/repo/page.html", "file:///C:/repo/page.html")).toEqual({
+      kind: "file",
+      host: "",
+      embedded: false,
+    })
     expect(promptSite("data:text/html,x", "https://news.example/")).toEqual({ kind: "page", host: "", embedded: true })
   })
 
@@ -210,13 +224,31 @@ describe("who asks", () => {
       host: "evil.example",
       embedded: true,
     })
-    expect(promptSite("blob:https://bank.example/6d44", "https://bank.example/")).toEqual({ kind: "web", host: "bank.example", embedded: false })
+    expect(promptSite("blob:https://bank.example/6d44", "https://bank.example/")).toEqual({
+      kind: "web",
+      host: "bank.example",
+      embedded: false,
+    })
     // An opaque frame inside a local preview is still another document than the page.
-    expect(promptSite("data:text/html,x", "file:///C:/repo/page.html")).toEqual({ kind: "page", host: "", embedded: true })
+    expect(promptSite("data:text/html,x", "file:///C:/repo/page.html")).toEqual({
+      kind: "page",
+      host: "",
+      embedded: true,
+    })
     // The live frame's origin wins over its address: a sandboxed frame at the bank's address is not the bank.
-    expect(promptSite("https://bank.example/upload", "https://bank.example/", { origin: "null", main: false })).toEqual({ kind: "page", host: "", embedded: true })
-    expect(promptSite("https://bank.example/", "https://bank.example/", { origin: "null", main: true })).toEqual({ kind: "page", host: "", embedded: false })
-    expect(promptSite("file:///C:/repo/page.html", "file:///C:/repo/page.html")).toEqual({ kind: "file", host: "", embedded: false })
+    expect(promptSite("https://bank.example/upload", "https://bank.example/", { origin: "null", main: false })).toEqual(
+      { kind: "page", host: "", embedded: true },
+    )
+    expect(promptSite("https://bank.example/", "https://bank.example/", { origin: "null", main: true })).toEqual({
+      kind: "page",
+      host: "",
+      embedded: false,
+    })
+    expect(promptSite("file:///C:/repo/page.html", "file:///C:/repo/page.html")).toEqual({
+      kind: "file",
+      host: "",
+      embedded: false,
+    })
   })
 
   test("drops controls that reorder or hide page text, and bounds it", () => {

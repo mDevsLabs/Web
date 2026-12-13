@@ -1,6 +1,16 @@
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
-import { addItem, chooseItem, MenuArchive, menuTarget, removeItem, restoredMenus, shownItems, updateItem, type MenuItem } from "./context-menus"
+import {
+  addItem,
+  chooseItem,
+  MenuArchive,
+  menuTarget,
+  removeItem,
+  restoredMenus,
+  shownItems,
+  updateItem,
+  type MenuItem,
+} from "./context-menus"
 
 const params = {
   linkURL: "",
@@ -14,7 +24,9 @@ const params = {
 
 test("menu definitions and choices survive a cold start, but do not carry into a new version", () => {
   const created = addItem([], { id: "selected", type: "checkbox", contexts: ["selection"], checked: true })
-  const saved = Schema.decodeUnknownSync(Schema.fromJsonString(MenuArchive))(JSON.stringify({ version: "1", items: created }))
+  const saved = Schema.decodeUnknownSync(Schema.fromJsonString(MenuArchive))(
+    JSON.stringify({ version: "1", items: created }),
+  )
   expect(restoredMenus(saved, "1")).toMatchObject([{ id: "selected", checked: true, contexts: ["selection"] }])
   expect(restoredMenus(saved, "2")).toEqual([])
 })
@@ -67,7 +79,11 @@ test("a right-click shows the items for what was clicked", () => {
   ].reduce(addItem, [])
 
   expect(shownItems(items, menuTarget(params)).map((item) => item.id)).toEqual(["page"])
-  expect(shownItems(items, menuTarget({ ...params, selectionText: "word" })).map((item) => item.id)).toEqual(["selection"])
-  expect(shownItems(items, menuTarget({ ...params, linkURL: "https://github.com/x" })).map((item) => item.id)).toEqual(["link"])
+  expect(shownItems(items, menuTarget({ ...params, selectionText: "word" })).map((item) => item.id)).toEqual([
+    "selection",
+  ])
+  expect(shownItems(items, menuTarget({ ...params, linkURL: "https://github.com/x" })).map((item) => item.id)).toEqual([
+    "link",
+  ])
   expect(shownItems(items, menuTarget({ ...params, linkURL: "https://gitlab.com/x" }))).toEqual([])
 })

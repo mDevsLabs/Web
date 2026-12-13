@@ -418,3 +418,14 @@ test("the draft's mode is the only mode, and an outside change ends browsing", (
     type: "closed",
   })
 })
+
+test("disables shell transitions when allowShell is false (chat mode)", () => {
+  const state = { ...createComposerInteractionState(), focus: "editor" as const }
+  const bang = transitionComposer(state, { type: "input.changed", value: "!" }, persisted(), { allowShell: false })
+  expect(bang.commands).toEqual([])
+  expect(bang.state.popover).toEqual({ type: "closed" })
+
+  const toggled = transitionComposer(state, { type: "mode.shell" }, persisted(), { allowShell: false })
+  expect(toggled.commands).toEqual([])
+  expect(toggled.handled).toBe(false)
+})

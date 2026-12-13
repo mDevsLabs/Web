@@ -31,8 +31,7 @@ export interface DiagramCanvasTextSize {
 }
 
 export type DiagramCanvasTextMetadata<Metadata extends object> =
-  | Partial<Metadata>
-  | ((x: number, y: number) => Partial<Metadata>)
+  Partial<Metadata> | ((x: number, y: number) => Partial<Metadata>)
 
 export interface DiagramCanvasRunOptions<Style extends string, Metadata extends object = object> {
   key?: (cell: DiagramCanvasCell<Style, Metadata>) => readonly unknown[]

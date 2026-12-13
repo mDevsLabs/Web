@@ -311,9 +311,7 @@ it.live(
           [
             mai.experimental.session.log({ sessionID: missingSessionID }).pipe(Stream.runHead, Effect.flip),
             mai.sessions.interrupt({ sessionID: missingSessionID }).pipe(Effect.flip),
-            mai.sessions.message
-              .get({ sessionID: missingSessionID, messageID: modelMessage.id })
-              .pipe(Effect.flip),
+            mai.sessions.message.get({ sessionID: missingSessionID, messageID: modelMessage.id }).pipe(Effect.flip),
             mai.experimental.session.instructions.entry.list({ sessionID: missingSessionID }).pipe(Effect.flip),
             mai.sessions.inbox.list({ sessionID: missingSessionID }).pipe(Effect.flip),
           ],

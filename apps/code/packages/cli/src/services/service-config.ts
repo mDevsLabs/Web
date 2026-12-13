@@ -34,7 +34,7 @@ export class InvalidError extends Schema.TaggedError<InvalidError>()("ServiceCon
   issue: Schema.String,
 }) {
   override get message() {
-    return `Invalid service config at ${this.path}: ${this.issue}`
+    return `Configuration de service invalide dans ${this.path} : ${this.issue}`
   }
 }
 
@@ -112,7 +112,7 @@ export const migrateConfig = Effect.fnUntraced(function* (legacy: string, file: 
 function configKey(key: string): Key {
   const found = keys.find((candidate) => candidate === key)
   if (found !== undefined) return found
-  throw new Error(`Unknown service config key: ${key}`)
+  throw new Error(`Clé de configuration de service inconnue : ${key}`)
 }
 
 const paths = Effect.gen(function* () {
@@ -180,7 +180,7 @@ export const assertRemoteAllowed = Effect.fn("cli.service-config.assert-remote-a
     .flatMap((entry) => entry.info.policies ?? [])
     .findLast((item) => item.action === "experimental.server.pair" && matchesStar.test(item.resource))
   if (policy?.effect === "deny")
-    return yield* Effect.fail(new Error("Blocked by configuration policy: remote access is turned off"))
+    return yield* Effect.fail(new Error("Bloqué par la politique de configuration : l’accès distant est désactivé"))
 })
 
 export const read = Effect.fn("cli.service-config.read")(function* () {
@@ -257,7 +257,7 @@ export const get = Effect.fn("cli.service-config.get")(function* (key?: string, 
     return JSON.stringify(safe.remote === undefined ? safe : { ...safe, remote: {} }, null, 2)
   }
   const selected = configKey(key)
-  if (selected !== "env" && name !== undefined) throw new Error(`Usage: mai service get ${selected}`)
+  if (selected !== "env" && name !== undefined) throw new Error(`Utilisation : mai service get ${selected}`)
   switch (selected) {
     case "disabled": {
       return String((yield* read()).disabled ?? false)
@@ -288,16 +288,16 @@ export const get = Effect.fn("cli.service-config.get")(function* (key?: string, 
 export const set = Effect.fn("cli.service-config.set")(function* (key: string, value: string, nestedValue?: string) {
   const selected = configKey(key)
   if (selected !== "env" && nestedValue !== undefined)
-    throw new Error(`Usage: mai service set ${selected} <value>`)
+    throw new Error(`Utilisation : mai service set ${selected} <valeur>`)
   switch (selected) {
     case "disabled": {
-      if (value !== "true" && value !== "false") throw new Error("Disabled must be true or false")
+      if (value !== "true" && value !== "false") throw new Error("disabled doit valoir true ou false")
       if (value === "true") yield* Service.stop(yield* options())
       yield* write({ ...(yield* read()), disabled: value === "true" })
       return
     }
     case "remote": {
-      if (value !== "true" && value !== "false") throw new Error("Remote must be true or false")
+      if (value !== "true" && value !== "false") throw new Error("remote doit valoir true ou false")
       const stopOptions = yield* options()
       // A tunnel that cannot be created leaves remote access off instead of a service that keeps retrying.
       if (value === "true") yield* RemoteTunnel.ensure()
@@ -316,7 +316,8 @@ export const set = Effect.fn("cli.service-config.set")(function* (key: string, v
     }
     case "port": {
       const port = Number(value)
-      if (!Number.isInteger(port) || port < 1 || port > 65_535) throw new Error("Port must be between 1 and 65535")
+      if (!Number.isInteger(port) || port < 1 || port > 65_535)
+        throw new Error("Le port doit être compris entre 1 et 65535")
       yield* Service.stop(yield* options())
       yield* write({ ...(yield* read()), port })
       return
@@ -327,7 +328,7 @@ export const set = Effect.fn("cli.service-config.set")(function* (key: string, v
       return
     }
     case "env": {
-      if (nestedValue === undefined) throw new Error("Usage: mai service set env <key> <value>")
+      if (nestedValue === undefined) throw new Error("Utilisation : mai service set env <clé> <valeur>")
       yield* Service.stop(yield* options())
       const existing = yield* read()
       yield* write({ ...existing, env: { ...existing.env, [value]: nestedValue } })
@@ -341,7 +342,9 @@ export const set = Effect.fn("cli.service-config.set")(function* (key: string, v
           return !url || (url.protocol !== "http:" && url.protocol !== "https:") || url.origin !== origin
         })
       )
-        throw new Error("CORS must be a comma-separated list of HTTP(S) origins without paths or trailing slashes")
+        throw new Error(
+          "CORS doit être une liste d’origines HTTP(S) séparées par des virgules, sans chemin ni slash final",
+        )
       yield* Service.stop(yield* options())
       yield* write({ ...(yield* read()), cors })
       return
@@ -351,7 +354,7 @@ export const set = Effect.fn("cli.service-config.set")(function* (key: string, v
 
 export const unset = Effect.fn("cli.service-config.unset")(function* (key: string, name?: string) {
   const selected = configKey(key)
-  if (selected !== "env" && name !== undefined) throw new Error(`Usage: mai service unset ${selected}`)
+  if (selected !== "env" && name !== undefined) throw new Error(`Utilisation : mai service unset ${selected}`)
   switch (selected) {
     case "disabled": {
       const { disabled: _disabled, ...next } = yield* read()
@@ -382,7 +385,7 @@ export const unset = Effect.fn("cli.service-config.unset")(function* (key: strin
       return
     }
     case "env": {
-      if (name === undefined) throw new Error("Usage: mai service unset env <key>")
+      if (name === undefined) throw new Error("Utilisation : mai service unset env <clé>")
       yield* Service.stop(yield* options())
       const existing = yield* read()
       const { [name]: _removed, ...env } = existing.env ?? {}

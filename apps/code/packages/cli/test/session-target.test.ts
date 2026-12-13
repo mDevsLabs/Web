@@ -60,7 +60,7 @@ describe("session target resolver", () => {
     const create = spyOn(client.session, "create")
 
     await expect(resolveSessionTarget({ client, session: "ses_chosen", fork: true, prepare })).rejects.toThrow(
-      "Session not found",
+      "Session introuvable",
     )
     expect(create).not.toHaveBeenCalled()
   })

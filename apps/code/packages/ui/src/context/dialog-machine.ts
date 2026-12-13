@@ -162,7 +162,8 @@ function open<F, R>(
   if (event.aborted) return { state, effects: [{ type: "discard", request: event.request, notify: true }] }
 
   // A deferred open must not mount after the provider is gone.
-  if (state.status === "disposed") return { state, effects: [{ type: "discard", request: event.request, notify: false }] }
+  if (state.status === "disposed")
+    return { state, effects: [{ type: "discard", request: event.request, notify: false }] }
   const attempt = state.issued + 1
   const replace = event.mode === "show"
   const first = state.entries[0]

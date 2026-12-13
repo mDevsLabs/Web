@@ -151,7 +151,13 @@ describe("Code Mode Bun", () => {
               await notes.delete()
               return [...first, second, await notes.exists(), new Bun.Glob("notes.txt").scanSync()]`,
           },
-          { sessionID, ...toolIdentity, id: Tool.CallID.make("call_bun"), progress: () => Effect.void, tool: noToolCalls },
+          {
+            sessionID,
+            ...toolIdentity,
+            id: Tool.CallID.make("call_bun"),
+            progress: () => Effect.void,
+            tool: noToolCalls,
+          },
         )
 
         expect(JSON.parse(result.output.output)).toEqual([4, 4, "one\n", true, 4, true, "two\n", false, []])

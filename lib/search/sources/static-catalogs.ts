@@ -105,11 +105,11 @@ export const CLI_STATIC_ENTRIES = [
   },
   {
     description:
-      "Installation via npm install -g @mdevs/mai-cli ou directement depuis le terminal intégré de mAI Desktop.",
+      "Installation via npm install -g @mdevs/cli ou directement depuis le terminal intégré de mAI Desktop.",
     href: "/coder#cli",
     id: "cli-install-npm",
     meta: "Installation",
-    title: "Installer mAI CLI (@mdevs/mai-cli)",
+    title: "Installer mAI CLI (@mdevs/cli)",
   },
   {
     description:

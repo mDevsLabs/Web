@@ -5,9 +5,7 @@ export const HISTORY_MAX_LIMIT = 50;
 
 /** `all` : aucun filtre ; `none` : sans projet ; `project` : un projet précis. */
 export type HistoryProjectFilter =
-  | { kind: "all" }
-  | { kind: "none" }
-  | { kind: "project"; id: string };
+  { kind: "all" } | { kind: "none" } | { kind: "project"; id: string };
 
 const triState = z
   .enum(["true", "false"])
@@ -78,8 +76,7 @@ export interface HistoryQuery {
 }
 
 export type HistoryQueryResult =
-  | { success: true; data: HistoryQuery }
-  | { success: false; message: string };
+  { success: true; data: HistoryQuery } | { success: false; message: string };
 
 export function parseHistoryQuery(
   searchParams: URLSearchParams

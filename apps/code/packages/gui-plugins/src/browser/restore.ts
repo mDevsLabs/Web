@@ -6,11 +6,13 @@ import type { TabActivity } from "./policy"
 const Stored = Schema.Struct({
   // Who drove the tab, which keeps every agent-driven limit when it comes back: `control` says whether the person took
   // it over since.
-  tabs: Schema.Array(Schema.Struct({
-    id: Browser.TabID,
-    url: Browser.Tab.fields.url,
-    control: Schema.optionalKey(Schema.Literals(["agent", "reclaimed"])),
-  })),
+  tabs: Schema.Array(
+    Schema.Struct({
+      id: Browser.TabID,
+      url: Browser.Tab.fields.url,
+      control: Schema.optionalKey(Schema.Literals(["agent", "reclaimed"])),
+    }),
+  ),
   focusedTabID: Schema.NullOr(Browser.TabID),
 })
 
@@ -27,9 +29,7 @@ const empty: Stored = { tabs: [], focusedTabID: null }
  */
 export function restoredActivity(saved: Stored) {
   return new Map<Browser.TabID, TabActivity>(
-    saved.tabs.flatMap((tab) =>
-      tab.control ? [[tab.id, { agentRuns: 0, control: tab.control }]] : [],
-    ),
+    saved.tabs.flatMap((tab) => (tab.control ? [[tab.id, { agentRuns: 0, control: tab.control }]] : [])),
   )
 }
 

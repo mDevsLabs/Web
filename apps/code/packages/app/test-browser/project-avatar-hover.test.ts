@@ -95,7 +95,10 @@ test("stores a project's generated icon once and keeps drawing the stored one", 
   first.dispose()
 
   // A stored icon is used as is, even when today's generator would produce something else.
-  const stored = { ...generateProjectIcon("other-seed"), params: { ...generateProjectIcon("other-seed").params, scale: 2 } }
+  const stored = {
+    ...generateProjectIcon("other-seed"),
+    params: { ...generateProjectIcon("other-seed").params, scale: 2 },
+  }
   const kept = memoryStore({ "atlas-web": stored })
   mount(kept.store, ["a"]).dispose()
   expect(kept.remembered).toEqual([])
@@ -110,11 +113,10 @@ test("animates only the hovered avatar when several rows show the same project",
   // @ts-expect-error - records which canvas receives an animation frame; the happy-dom mock draws nothing
   HTMLCanvasElement.prototype.getContext = function () {
     const context = getContext.call(this, "2d")
-    const canvas = this
 
     if (!context) return context
 
-    return { ...context, putImageData: () => canvas.isConnected && animated.add(canvas) }
+    return { ...context, putImageData: () => this.isConnected && animated.add(this) }
   }
 
   const { root, canvases, dispose } = mount(memoryStore().store, ["a", "b"])

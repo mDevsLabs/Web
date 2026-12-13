@@ -26,7 +26,10 @@ test("a file an agent selects takes no input until the delay after the person ca
 })
 
 test("an old timer or one that never started cannot end a newer guard", () => {
-  const first = replay([{ type: "arrived", key: "a" }, { type: "shown", key: "a" }])
+  const first = replay([
+    { type: "arrived", key: "a" },
+    { type: "shown", key: "a" },
+  ])
   const second = replay([{ type: "arrived", key: "b" }], first)
   expect(selectArrivalGuard(second, "a")).toBeUndefined()
   expect(selectArrivalGuard(second, "b")).toBe(2)

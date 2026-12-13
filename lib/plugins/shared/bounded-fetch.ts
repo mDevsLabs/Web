@@ -53,8 +53,7 @@ export type BoundedFetchFailure = {
 };
 
 export type BoundedFetchResult =
-  | { bytes: Uint8Array; ok: true; status: number }
-  | BoundedFetchFailure;
+  { bytes: Uint8Array; ok: true; status: number } | BoundedFetchFailure;
 
 export type BoundedJsonResult<T> =
   | { data: T; ok: true; status: number }

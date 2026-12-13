@@ -496,6 +496,14 @@ export type WebSearchID = string
 
 export type WebSearchResult = { url: string; title?: string; content?: string; time: { published?: number } }
 
+export type UsageLimitsAccountUsage = {
+  tier: string
+  ai: { tokensUsed: number; limit: number; percent: number; resetsAt: number; weekStart?: number }
+  images?: { usedToday: number; dailyLimit: number; percent: number; resetsAt?: number }
+  speech?: { tokensUsed: number; limit: number; percent: number; resetsAt?: number }
+  storage?: { bytesUsed: number; bytesLimit: number; percent: number; filesCount: number; overLimit: boolean }
+}
+
 export type UsageLimitsMeter = { percent: number; limited: boolean; resetsAt: number }
 
 export type ConfigModelShort = string
@@ -3113,6 +3121,7 @@ export type AutomationAction = AutomationActionPrompt | AutomationActionCode | A
 
 export type UsageLimitsInfo = {
   workspace: { id: string; name?: string; usageURL: string }
+  mai?: UsageLimitsAccountUsage
   go?: UsageLimitsGo
   budgets: Array<UsageLimitsBudget>
 }

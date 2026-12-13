@@ -1,9 +1,14 @@
 // Runs only in a pane document's sandboxed isolated preload world. No function or IPC channel is exposed to
 // page JS. The native keys belong to this document (including in an out-of-process child), never to a URL.
-if (process.type === "renderer" && process.contextIsolated && process.sandboxed && /^(https?:|about:)/.test(location.protocol)) {
+if (
+  process.type === "renderer" &&
+  process.contextIsolated &&
+  process.sandboxed &&
+  /^(https?:|about:)/.test(location.protocol)
+) {
   const { ipcRenderer, webFrame } = require("electron")
   const sheets = new Map()
-  const forget = id => {
+  const forget = (id) => {
     const keys = sheets.get(id)
     keys?.forEach((key, name) => {
       // Keep the record for live USER keys until the document goes away (see removal below).
@@ -19,10 +24,10 @@ if (process.type === "renderer" && process.contextIsolated && process.sandboxed 
     try {
       if (acknowledge) ipcRenderer.send(`${channel}:received`)
       if (at !== "document_start" && document.readyState === "loading") {
-        await new Promise(resolve => addEventListener("DOMContentLoaded", resolve, { once: true }))
+        await new Promise((resolve) => addEventListener("DOMContentLoaded", resolve, { once: true }))
       }
       if (at === "document_idle" && document.readyState !== "complete") {
-        await new Promise(resolve => requestIdleCallback(resolve, { timeout: 200 }))
+        await new Promise((resolve) => requestIdleCallback(resolve, { timeout: 200 }))
       }
       const item = await ipcRenderer.invoke(channel)
       if (!item) return ipcRenderer.send(channel, false)
@@ -41,6 +46,8 @@ if (process.type === "renderer" && process.contextIsolated && process.sandboxed 
         sheets.set(item.id, keys)
       }
       ipcRenderer.send(channel, true)
-    } catch { ipcRenderer.send(channel, false) }
+    } catch {
+      ipcRenderer.send(channel, false)
+    }
   })
 }

@@ -96,7 +96,9 @@ export function readSafariHistory(database: string, scratch: SnapshotScratch, ke
 /** Whether a table has a column, so a browser version that lacks or renamed one still imports what it has. */
 function columns(db: DatabaseSync, table: string) {
   // SAFETY: `table_info` returns one row per column, whose `name` is text.
-  const names = new Set((db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).map((column) => column.name))
+  const names = new Set(
+    (db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).map((column) => column.name),
+  )
 
   return (name: string) => names.has(name)
 }
@@ -137,7 +139,13 @@ function collect(db: DatabaseSync, select: string, kept: Kept) {
     const page = webPage(row.url)
 
     if (!page || (kept.keep && !kept.keep(page.host))) continue
-    pages.push({ url: row.url, title: row.title, visits: row.visits, typed: Math.min(row.typed, row.visits), visited: row.visited })
+    pages.push({
+      url: row.url,
+      title: row.title,
+      visits: row.visits,
+      typed: Math.min(row.typed, row.visits),
+      visited: row.visited,
+    })
 
     if (pages.length === MAX_PAGES) break
   }

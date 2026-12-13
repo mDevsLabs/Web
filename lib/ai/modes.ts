@@ -7,11 +7,7 @@ import {
 } from "@mdevs/icons";
 
 export type AIModeId =
-  | "standard"
-  | "creative"
-  | "precise"
-  | "code"
-  | "reasoning";
+  "standard" | "creative" | "precise" | "code" | "reasoning";
 
 export type AIMode = {
   id: AIModeId;

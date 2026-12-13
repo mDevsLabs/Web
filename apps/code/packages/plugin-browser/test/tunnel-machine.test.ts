@@ -3,10 +3,10 @@ import { BrowserTunnelMachine } from "../src/tunnel-machine.js"
 import { BrowserProxyMachine } from "../src/proxy-machine.js"
 
 const replay = (events: readonly BrowserTunnelMachine.Event[], state = BrowserTunnelMachine.initial()) =>
-  events.reduce<BrowserTunnelMachine.Transition>(
-    (last, event) => BrowserTunnelMachine.transition(last.state, event),
-    { state, effects: [] },
-  )
+  events.reduce<BrowserTunnelMachine.Transition>((last, event) => BrowserTunnelMachine.transition(last.state, event), {
+    state,
+    effects: [],
+  })
 
 const opened = (id: string): BrowserTunnelMachine.Event[] => [
   { type: "open.started", id },
@@ -40,7 +40,14 @@ describe("tunnel pool", () => {
 
     expect(entries(result.state)).toBe(0)
     expect(BrowserTunnelMachine.openError(result.state)).toBeUndefined()
-    expect(BrowserTunnelMachine.transition(result.state, { type: "read.settled", id: "t0", outcome: "eof", socketClosed: true }).effects).toEqual([])
+    expect(
+      BrowserTunnelMachine.transition(result.state, {
+        type: "read.settled",
+        id: "t0",
+        outcome: "eof",
+        socketClosed: true,
+      }).effects,
+    ).toEqual([])
   })
 
   test("frees a tunnel on a read error, and on a peer close once EOF was read", () => {
@@ -87,7 +94,11 @@ describe("tunnel pool", () => {
 
   test("rejects a connect that lands after disposal", () => {
     // dispose() raced the socket's "connect"; open used to return a dead id.
-    const result = replay([{ type: "open.started", id: "a" }, { type: "disposed" }, { type: "open.connected", id: "a" }])
+    const result = replay([
+      { type: "open.started", id: "a" },
+      { type: "disposed" },
+      { type: "open.connected", id: "a" },
+    ])
 
     expect(result.state.status).toBe("disposed")
     expect(result.effects).toEqual([{ type: "destroy-socket", id: "a" }])
@@ -107,7 +118,10 @@ describe("tunnel pool", () => {
   })
 
   test("frees the slot of a failed connect", () => {
-    const result = replay([{ type: "open.started", id: "a" }, { type: "open.failed", id: "a" }])
+    const result = replay([
+      { type: "open.started", id: "a" },
+      { type: "open.failed", id: "a" },
+    ])
 
     expect(entries(result.state)).toBe(0)
     expect(result.effects).toEqual([{ type: "destroy-socket", id: "a" }])
@@ -124,7 +138,10 @@ describe("tunnel pool", () => {
       "Only one write may be pending per browser tunnel.",
     )
 
-    const ended = replay([{ type: "write.settled", id: "a", end: true, outcome: "ok", socketClosed: false }], writing.state)
+    const ended = replay(
+      [{ type: "write.settled", id: "a", end: true, outcome: "ok", socketClosed: false }],
+      writing.state,
+    )
     expect(BrowserTunnelMachine.writeError(ended.state, "a")?.message).toBe("Browser tunnel is not writable.")
 
     const error = new Error("reset")

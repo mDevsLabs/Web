@@ -8,8 +8,16 @@ const providers = [{ id: "mai" }, { id: "ollama" }]
 describe("hasConnectedProvider", () => {
   test.each<[string, Parameters<typeof hasConnectedProvider>[0], boolean]>([
     ["nothing listed", { integrations: [], providers: [], models: [] }, false],
-    ["signed-out MaiCode with no active models", { integrations: [{ connections: [] }], providers: [], models: [] }, false],
-    ["signed-in MaiCode active provider and models", { integrations: [{ connections: [] }], providers, models: [mai] }, true],
+    [
+      "signed-out MaiCode with no active models",
+      { integrations: [{ connections: [] }], providers: [], models: [] },
+      false,
+    ],
+    [
+      "signed-in MaiCode active provider and models",
+      { integrations: [{ connections: [] }], providers, models: [mai] },
+      true,
+    ],
     [
       "a stored credential",
       {

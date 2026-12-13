@@ -1,6 +1,5 @@
 import { Schema } from "effect"
 import { Plugin, Store } from "@mdevs/mai-plugin/gui"
-import en from "./i18n/en"
 import fr from "./i18n/fr"
 
 const ChatModel = Schema.Struct({
@@ -28,5 +27,5 @@ export default Plugin.define({
     // Each open /btw tab's chat (its question and answer), kept until its tab closes.
     chats: Store.session(Chats, { chats: [] }),
   },
-  i18n: { en, fr },
+  i18n: { fr },
 })

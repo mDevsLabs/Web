@@ -45,7 +45,7 @@ export function createTypeahead<T>(props: {
       }
 
       if (delta !== 0 && items.length > 0) {
-        const index = items.findIndex((item) => item === activeItem())
+        const index = items.indexOf(activeItem())
         setStore("active", props.key(items[(index + delta + items.length) % items.length]))
       }
 

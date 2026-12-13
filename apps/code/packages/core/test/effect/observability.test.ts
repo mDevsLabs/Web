@@ -35,8 +35,7 @@ describe("resource", () => {
   })
 
   test("keeps built-in attributes when env values conflict", () => {
-    process.env.OTEL_RESOURCE_ATTRIBUTES =
-      "mai.client=web,service.instance.id=override,service.namespace=anomalyco"
+    process.env.OTEL_RESOURCE_ATTRIBUTES = "mai.client=web,service.instance.id=override,service.namespace=anomalyco"
 
     const app = { client: "cli", version: "1.2.3", channel: "beta" }
     expect(resource(app).attributes).toMatchObject({
@@ -135,7 +134,7 @@ test("file logger flattens nested objects", async () => {
   expect(line).toContain('message="request complete"')
   expect(line).toContain("request.method=GET")
   expect(line).toContain("request.timing.duration=42")
-  expect(line).toContain('tags="[\\\"api\\\",\\\"test\\\"]"')
+  expect(line).toContain('tags="[\\"api\\",\\"test\\"]"')
   expect(line).toContain("session.id=session-1")
   expect(line).not.toContain("request={")
 })

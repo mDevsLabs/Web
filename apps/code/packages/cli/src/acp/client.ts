@@ -42,7 +42,7 @@ export function classify(error: unknown): Effect.Effect<never, ACPError.Error> {
 
 export function decodeSessionID(value: string) {
   return Schema.decodeUnknownEffect(Session.ID)(value).pipe(
-    Effect.mapError(() => new ACPError.InvalidRequestError({ message: "Invalid session ID", field: "sessionID" })),
+    Effect.mapError(() => new ACPError.InvalidRequestError({ message: "ID de session invalide", field: "sessionID" })),
   )
 }
 

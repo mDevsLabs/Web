@@ -81,8 +81,7 @@
 }
 
 @media (hover: hover) {
-  [data-titlebar-tab]:is(:hover, :has(:focus-visible))
-    [data-slot="tab-close"]:has(> button) [data-slot="tab-status"] {
+  [data-titlebar-tab]:is(:hover, :has(:focus-visible)) [data-slot="tab-close"]:has(> button) [data-slot="tab-status"] {
     opacity: 0;
   }
 }
@@ -136,10 +135,9 @@
   margin-block: auto;
 }
 
-[data-titlebar-tab]:is(
-    :hover,
-    :has(> [data-slot="tab-link"]:focus-visible)
-  ):not([data-state="pressed"]):not([data-dragging="true"]):not([data-editing="true"]) {
+[data-titlebar-tab]:is(:hover, :has(> [data-slot="tab-link"]:focus-visible)):not([data-state="pressed"]):not(
+  [data-dragging="true"]
+):not([data-editing="true"]) {
   --tab-overlay: var(--v2-overlay-simple-overlay-hover);
 }
 
@@ -514,7 +512,9 @@
   filter: none;
 }
 
-[data-shortcut-hints] [data-titlebar-tab] [data-slot="project-avatar-initial"]:has(~ [data-slot="project-avatar-label"]),
+[data-shortcut-hints]
+  [data-titlebar-tab]
+  [data-slot="project-avatar-initial"]:has(~ [data-slot="project-avatar-label"]),
 [data-shortcut-hints] [data-titlebar-tab] [data-slot="tab-icon-face"]:has(~ [data-slot="tab-shortcut-face"]) {
   opacity: 0;
   transform: translateY(-6px);

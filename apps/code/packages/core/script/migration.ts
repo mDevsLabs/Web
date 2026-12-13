@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 
+import fsSync from "fs"
 import fs from "fs/promises"
 import os from "os"
 import path from "path"
@@ -185,29 +186,28 @@ function escapeTemplate(line: string) {
   return line.replaceAll("\\", "\\\\").replaceAll("`", "\\`").replaceAll("${", "\\${")
 }
 
-async function formatTypescript(input: string) {
-  const prettier = await import("prettier")
-  const typescript = await import("prettier/plugins/typescript")
-  const estree = await import("prettier/plugins/estree")
-  return prettier.format(input, {
-    parser: "typescript",
-    plugins: [typescript.default, estree.default],
-    semi: false,
-    printWidth: 120,
+async function formatWithBiome(input: string, filePath: string) {
+  const candidates = [path.join(root, "node_modules/.bin/biome"), path.resolve(root, "../../node_modules/.bin/biome")]
+  const biomeBin = candidates.find((candidate) => fsSync.existsSync(candidate)) ?? Bun.which("biome") ?? "biome"
+  const proc = Bun.spawnSync([biomeBin, "format", "--stdin-file-path", filePath], {
+    cwd: root,
+    stdin: new TextEncoder().encode(input),
+    stdout: "pipe",
+    stderr: "pipe",
   })
+  if (proc.exitCode !== 0) {
+    throw new Error(`Échec du formatage Biome (${filePath}) : ${proc.stderr.toString().trim()}`)
+  }
+  return proc.stdout.toString()
 }
 
-// Drizzle emits every array multi-line; format the snapshot so regeneration
-// diffs stay minimal against the prettier-styled checked-in copy.
+async function formatTypescript(input: string) {
+  return formatWithBiome(input, registry)
+}
+
+// Formate le snapshot JSON avec Biome pour limiter les diffs lors de la régénération.
 async function formatJson(input: string) {
-  const prettier = await import("prettier")
-  const babel = await import("prettier/plugins/babel")
-  const estree = await import("prettier/plugins/estree")
-  return prettier.format(input, {
-    parser: "json",
-    plugins: [babel.default, estree.default],
-    printWidth: 120,
-  })
+  return formatWithBiome(input, snapshot)
 }
 
 function renderRegistry(names: string[]) {

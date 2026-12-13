@@ -8,7 +8,10 @@ type Language = ReturnType<typeof useLanguage>
  * Splits a schedule label into before / time / after so the wall-clock time can show the timezone in a tooltip.
  * Intervals like "Every hour" or event triggers don't carry a wall-clock time and return undefined.
  */
-export function triggerTimeSpan(row: AutomationInfo, label: string): { before: string; time: string; after: string } | undefined {
+export function triggerTimeSpan(
+  row: AutomationInfo,
+  label: string,
+): { before: string; time: string; after: string } | undefined {
   if (row.trigger.type === "event" || row.trigger.type === "every") return
 
   if (row.trigger.type === "at") return { before: "", time: label, after: "" }

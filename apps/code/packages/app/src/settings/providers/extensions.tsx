@@ -33,6 +33,7 @@ import { SettingsList } from "@/settings/list"
 import { createExtensionLoad, ExtensionLoadFailed } from "@/settings/extension-load"
 import type { SettingsView } from "@/settings/surface"
 import { ConsoleName, ConsoleReplaced, createConsoleSources } from "./console-link"
+import { MaiMcpTemplatesCatalog, MaiPluginsCatalog, MaiSkillsCatalog } from "./mai-extensions"
 import {
   createPluginUpdateState,
   pluginUpdateChecking,
@@ -333,6 +334,12 @@ export const SettingsExtensions: Component<{
                 />
               </Show>
             </div>
+            <MaiMcpTemplatesCatalog
+              onSynced={() => {
+                void data.location.mcp.server.sync(data.location.default()).catch(() => undefined)
+                if (props.directory) void data.location.mcp.server.sync(location()).catch(() => undefined)
+              }}
+            />
           </Tabs.Content>
 
           <Tabs.Content value="plugins">
@@ -376,6 +383,7 @@ export const SettingsExtensions: Component<{
                 />
               </Show>
             </div>
+            <MaiPluginsCatalog />
           </Tabs.Content>
 
           <Tabs.Content value="skills">
@@ -384,7 +392,10 @@ export const SettingsExtensions: Component<{
                 <span class="settings-extension-heading text-13-medium">
                   {language.t("settings.extensions.availableAll")}
                 </span>
-                <ExternalLink class="settings-extension-link text-13-regular" href="https://mai-officiel.vercel.app/docs/skills">
+                <ExternalLink
+                  class="settings-extension-link text-13-regular"
+                  href="https://mai-officiel.vercel.app/docs/skills"
+                >
                   {language.t("settings.extensions.addSkills")}
                 </ExternalLink>
               </div>
@@ -417,6 +428,11 @@ export const SettingsExtensions: Component<{
                 />
               </Show>
             </div>
+            <MaiSkillsCatalog
+              onSynced={() => {
+                void data.location.skill.sync().catch(() => undefined)
+              }}
+            />
           </Tabs.Content>
         </Tabs>
       </div>

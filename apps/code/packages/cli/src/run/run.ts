@@ -57,9 +57,9 @@ export function runNonInteractive(input: RunCommandInput, signal: AbortSignal) {
 }
 
 async function run(input: RunCommandInput, signal: AbortSignal) {
-  if (input.fork && !input.continue && !input.session) fail("--fork requires --continue or --session")
+  if (input.fork && !input.continue && !input.session) fail("--fork requiert --continue ou --session")
   if (input.worktree !== undefined && (input.continue || input.session))
-    fail("--worktree starts a new session and cannot be combined with --continue or --session")
+    fail("--worktree démarre une nouvelle session et ne peut pas être combiné avec --continue ou --session")
   const directory = process.cwd()
   const argument = input.message.join(" ") || undefined
   // With a message argument, stdin is extra context: a shell pipe is read in full, but the open, silent
@@ -71,7 +71,7 @@ async function run(input: RunCommandInput, signal: AbortSignal) {
       : await readStdin(signal)
   if (signal.aborted) return
   const message = mergeInput(argument, piped)
-  if (!message?.trim()) fail("You must provide a message")
+  if (!message?.trim()) fail("Vous devez fournir un message")
   const files = await Promise.all(input.file.map((file) => prepareFile(file, directory)))
   if (signal.aborted) return
   return execute(input, { directory, message, files }, input.server.endpoint, signal)
@@ -94,7 +94,7 @@ async function execute(input: RunCommandInput, prepared: Prepared, endpoint: End
           location,
           name: input.worktree === true ? undefined : input.worktree,
         })
-  if (worktree) UI.println(UI.Style.TEXT_DIM + "worktree " + worktree.root + UI.Style.TEXT_NORMAL)
+  if (worktree) UI.println(UI.Style.TEXT_DIM + "arbre de travail " + worktree.root + UI.Style.TEXT_NORMAL)
   const target = await resolveSessionTarget({
     client,
     location: worktree ? { directory: worktree.directory } : location,
@@ -108,7 +108,7 @@ async function execute(input: RunCommandInput, prepared: Prepared, endpoint: End
     environment: input.server.service ? Env.session() : undefined,
     prepare: async (next) => {
       if (explicit?.variant && !next.model)
-        throw new RunTargetError("Cannot select a variant before selecting a model", next.session?.id)
+        throw new RunTargetError("Impossible de sélectionner une variante avant de choisir un modèle", next.session?.id)
       return { model: next.model, agent: next.agent }
     },
   }).catch((error) => {
@@ -164,12 +164,12 @@ async function prepareFile(input: string, directory: string): Promise<FilePart> 
   const file = path.resolve(directory, input)
   // A FIFO must reach the regular-file check without waiting for a writer.
   const handle = await open(file, process.platform === "win32" ? "r" : constants.O_RDONLY | constants.O_NONBLOCK).catch(
-    () => fail(`File not found: ${input}`),
+    () => fail(`Fichier introuvable : ${input}`),
   )
   try {
     const stat = await handle.stat()
     if (!stat.isFile() || stat.size > ATTACH_FILE_MAX_BYTES)
-      fail(`Cannot attach a directory, special file, or file larger than 10 MiB: ${input}`)
+      fail(`Impossible de joindre un dossier, un fichier spécial ou un fichier de plus de 10 Mio : ${input}`)
     const content = Buffer.alloc(Number(stat.size))
     let offset = 0
     while (offset < content.length) {
@@ -218,7 +218,7 @@ async function renderTool(part: SessionMessageAssistantTool, directory: string) 
 
 async function renderToolError(part: SessionMessageAssistantTool, directory: string) {
   const info = toolInlineInfo(part, directory)
-  UI.println(UI.Style.TEXT_NORMAL + "✗", UI.Style.TEXT_NORMAL + `${info.title} failed`)
+  UI.println(UI.Style.TEXT_NORMAL + "✗", UI.Style.TEXT_NORMAL + `échec de ${info.title}`)
 }
 
 export function reportRunError(input: Pick<RunCommandInput, "format">, message: string, sessionID?: string) {

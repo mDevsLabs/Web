@@ -25,8 +25,7 @@ export type GeocodedCity = {
 };
 
 export type HttpJsonResult<T> =
-  | { ok: true; data: T }
-  | { ok: false; error: string };
+  { ok: true; data: T } | { ok: false; error: string };
 
 function describeFailure(
   failure: {

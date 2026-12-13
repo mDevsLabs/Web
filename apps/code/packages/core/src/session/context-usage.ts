@@ -764,11 +764,13 @@ function attributeEpoch(items: readonly EpochItem[], prompt: ResolvedPrompt, top
       items: b.items
         .toSorted((a, c) => c.tokens - a.tokens)
         .slice(0, topItems)
-        .map(({ inTok, outTok, ...r }): SCU.BucketItem => ({
-          ...r,
-          ...(id === "codemode" && inTok > 0 ? { inTok } : {}),
-          ...(id === "codemode" && outTok > 0 ? { outTok } : {}),
-        })),
+        .map(
+          ({ inTok, outTok, ...r }): SCU.BucketItem => ({
+            ...r,
+            ...(id === "codemode" && inTok > 0 ? { inTok } : {}),
+            ...(id === "codemode" && outTok > 0 ? { outTok } : {}),
+          }),
+        ),
     }))
     .toSorted((a, b) => b.tokens - a.tokens)
 

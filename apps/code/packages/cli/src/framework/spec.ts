@@ -33,9 +33,7 @@ export function make<
   const params = options.params ?? ({} as Config)
   const command = Command.make(name, params)
   const described = options.description ? command.pipe(Command.withDescription(options.description)) : command
-  const flagged = options.globalFlags?.length
-    ? described.pipe(Command.withGlobalFlags(options.globalFlags))
-    : described
+  const flagged = options.globalFlags?.length ? described.pipe(Command.withGlobalFlags(options.globalFlags)) : described
   const listed = options.hidden ? flagged.pipe(Command.unlisted) : flagged
   // Effect supports a single native alias, shown inline as `name, alias` in help.
   // Extra aliases become sibling commands sharing params and subcommands.

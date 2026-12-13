@@ -28,10 +28,7 @@ const it = testEffect(
 const load = (directory: AbsolutePath) =>
   Effect.gen(function* () {
     const locations = yield* LocationServiceMap.Service
-    return yield* Location.Service.pipe(
-      Effect.provide(locations.get(Location.Ref.make({ directory }))),
-      Effect.scoped,
-    )
+    return yield* Location.Service.pipe(Effect.provide(locations.get(Location.Ref.make({ directory }))), Effect.scoped)
   })
 
 describe("Location missing project persistence", () => {

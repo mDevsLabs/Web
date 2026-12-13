@@ -47,14 +47,14 @@ curl -fsSL https://mai-officiel.vercel.app/install.sh | bash
 
 ## Lire la suite
 
-| Document | Contenu |
-| --- | --- |
-| [`AGENTS.md`](AGENTS.md) | Règles impératives pour les agents : outils, fournisseur unique, auth, tests, génération, interdits. |
-| [`docs/README.md`](docs/README.md) | Description du dépôt : architecture, commandes, paquets, auth, quotas. |
-| [`docs/ARBORESCENCE.md`](docs/ARBORESCENCE.md) | Carte dossier par dossier. |
-| [`docs/PRODUIT.md`](docs/PRODUIT.md) | Forfaits, quota hebdomadaire, routes `/api/code`, erreurs. |
-| [`docs/packages/`](docs/packages/README.md) | Une fiche par paquet. |
-| [`../../docs/4-code/README.md`](../../docs/4-code/README.md) | Vue produit, intégration à mAI Desktop, synchronisation amont. |
+| Document                                                     | Contenu                                                                                              |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| [`AGENTS.md`](AGENTS.md)                                     | Règles impératives pour les agents : outils, fournisseur unique, auth, tests, génération, interdits. |
+| [`docs/README.md`](docs/README.md)                           | Description du dépôt : architecture, commandes, paquets, auth, quotas.                               |
+| [`docs/ARBORESCENCE.md`](docs/ARBORESCENCE.md)               | Carte dossier par dossier.                                                                           |
+| [`docs/PRODUIT.md`](docs/PRODUIT.md)                         | Forfaits, quota hebdomadaire, routes `/api/code`, erreurs.                                           |
+| [`docs/packages/`](docs/packages/README.md)                  | Une fiche par paquet.                                                                                |
+| [`../../docs/4-code/README.md`](../../docs/4-code/README.md) | Vue produit, intégration à mAI Desktop, synchronisation amont.                                       |
 
 ## Licence
 

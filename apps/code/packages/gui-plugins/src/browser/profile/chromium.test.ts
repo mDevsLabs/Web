@@ -65,14 +65,18 @@ test("lists from a cookie table without any value column, and leaves no copy beh
 
   try {
     // The columns the list may read, and no other: a query that read a value would fail on this table.
-    db.exec("CREATE TABLE cookies (host_key, expires_utc INTEGER, has_expires INTEGER, last_access_utc INTEGER, top_frame_site_key TEXT)")
+    db.exec(
+      "CREATE TABLE cookies (host_key, expires_utc INTEGER, has_expires INTEGER, last_access_utc INTEGER, top_frame_site_key TEXT)",
+    )
     const insert = db.prepare("INSERT INTO cookies VALUES (?, ?, ?, ?, ?)")
     insert.run(".github.com", 0, 0, 13_300_000_000_000_000, "")
     // A damaged row whose host is not text names no site, and leaves the rest of the list alone.
     insert.run(Buffer.from("github.com"), 0, 0, 0, "")
     insert.run(42, 0, 0, 0, null)
 
-    expect(await readChromiumHosts(file, copies)).toEqual([{ host: ".github.com", expires: undefined, used: 1_655_526_400 }])
+    expect(await readChromiumHosts(file, copies)).toEqual([
+      { host: ".github.com", expires: undefined, used: 1_655_526_400 },
+    ])
     expect((await readdir(copies.directory)).filter((entry) => entry.startsWith("mai-browser-import-"))).toEqual([])
   } finally {
     db.close()
@@ -91,7 +95,20 @@ test("lists hosts without reading a value, and imports only the chosen sites' co
       "CREATE TABLE cookies (host_key TEXT, name TEXT, value TEXT, encrypted_value BLOB, path TEXT, expires_utc INTEGER, has_expires INTEGER, is_secure INTEGER, is_httponly INTEGER, samesite INTEGER, top_frame_site_key TEXT, last_access_utc INTEGER)",
     )
     const insert = db.prepare("INSERT INTO cookies VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-    insert.run(".github.com", "user_session", "", gcm(key.key, ".github.com", "secret"), "/", 13_300_000_000_000_000, 1, 1, 1, 1, "", 13_300_000_000_000_000)
+    insert.run(
+      ".github.com",
+      "user_session",
+      "",
+      gcm(key.key, ".github.com", "secret"),
+      "/",
+      13_300_000_000_000_000,
+      1,
+      1,
+      1,
+      1,
+      "",
+      13_300_000_000_000_000,
+    )
     insert.run("github.com", "host_only", "", gcm(key.key, "github.com", "host"), "/", 0, 0, 1, 1, 1, "", 0)
     // Values no key decrypts: listing must not try, and an import of other sites must not either.
     insert.run("bank.test", "session", "", Buffer.from("v20aaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), "/", 0, 0, 1, 1, 1, "", 0)
@@ -110,7 +127,12 @@ test("lists hosts without reading a value, and imports only the chosen sites' co
       { host: "github.com", expires: undefined, used: 0 },
     ])
 
-    const read = await readChromiumCookies(file, key, scratch(directory), (host) => host.replace(/^\./, "") === "github.com")
+    const read = await readChromiumCookies(
+      file,
+      key,
+      scratch(directory),
+      (host) => host.replace(/^\./, "") === "github.com",
+    )
 
     expect(read.cookies.map((cookie) => [cookie.host, cookie.name, cookie.value])).toEqual([
       [".github.com", "user_session", "secret"],
@@ -126,7 +148,11 @@ test("lists hosts without reading a value, and imports only the chosen sites' co
     const all = await readChromiumCookies(file, key, scratch(directory))
 
     expect(all.cookies.map((cookie) => cookie.name)).toEqual(["user_session", "host_only"])
-    expect({ protected: all.protected, failed: all.failed, skipped: all.skipped }).toEqual({ protected: 1, failed: 3, skipped: 1 })
+    expect({ protected: all.protected, failed: all.failed, skipped: all.skipped }).toEqual({
+      protected: 1,
+      failed: 3,
+      skipped: 1,
+    })
   } finally {
     db.close()
     await rm(directory, { recursive: true, force: true }).catch(() => undefined)

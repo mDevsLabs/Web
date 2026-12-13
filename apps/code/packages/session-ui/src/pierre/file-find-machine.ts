@@ -248,8 +248,7 @@ export type FindHostRegistryEvent<H> =
   | { readonly type: "host.deactivated"; readonly host: H }
 
 export type FindHostRegistryEffect<H> =
-  | { readonly type: "close-host"; readonly host: H }
-  | { readonly type: "clear-shared-highlights" }
+  { readonly type: "close-host"; readonly host: H } | { readonly type: "clear-shared-highlights" }
 
 export type FindHostRegistryTransition<H> = {
   readonly state: FindHostRegistryState<H>

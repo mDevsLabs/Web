@@ -94,7 +94,9 @@ export function createCliAuthClient(env: Record<string, string | undefined> = pr
   })
 }
 
-export function resolveActiveCliSession(env: Record<string, string | undefined> = process.env): ActiveCliSession | null {
+export function resolveActiveCliSession(
+  env: Record<string, string | undefined> = process.env,
+): ActiveCliSession | null {
   const handoff = readSessionTokenFromHandoff({ argv: process.argv.slice(2), env })
   if (handoff.valid && handoff.token && validateMaiSessionToken(handoff.token).valid) {
     const claims = handoff.payload ?? decodeMaiJwtPayload(handoff.token) ?? {}
@@ -128,7 +130,7 @@ export function formatTierLabel(tier: string | undefined): string {
     case "plus":
       return "Plus"
     default:
-      return "Gratuit"
+      return "Free"
   }
 }
 
@@ -136,19 +138,46 @@ export function formatTokensCount(value: number): string {
   return Math.max(0, Math.round(value)).toLocaleString("fr-FR")
 }
 
+function computePercent(used: number, limit: number): number {
+  if (!Number.isFinite(limit) || limit <= 0) return 0
+  if (!Number.isFinite(used) || used <= 0) return 0
+  return Math.min(100, Math.max(0, Math.round((used / limit) * 100)))
+}
+
 export function formatUsageReport(usage: MaiUsageSnapshot): string {
-  const limit = Math.max(0, usage.limit)
-  const used = Math.max(0, usage.tokensUsed)
-  const percent = limit > 0 ? Math.min(100, Math.round((used / limit) * 1000) / 10) : 0
+  const aiPercent =
+    typeof usage.ai?.percent === "number"
+      ? Math.min(100, Math.max(0, Math.round(usage.ai.percent)))
+      : computePercent(usage.tokensUsed, usage.limit)
+  const tierLabel = formatTierLabel(usage.tier)
   const lines = [
     `Compte mAI : ${usage.email || usage.username || "Connecté"}`,
     ...(usage.username ? [`Nom d’utilisateur : @${usage.username}`] : []),
-    `Forfait : ${formatTierLabel(usage.tier)}`,
-    `Utilisation hebdomadaire : ${formatTokensCount(used)} / ${formatTokensCount(limit)} jetons (${percent.toLocaleString("fr-FR")} %)`,
+    `Forfait : ${tierLabel}`,
+    `Utilisation de l’IA (Forfait ${tierLabel}) : ${aiPercent} % consommé`,
   ]
-  if (usage.weekStart) lines.push(`Début de semaine : ${usage.weekStart}`)
-  if (usage.resetAt) lines.push(`Réinitialisation du quota : ${usage.resetAt}`)
-  if (limit > 0 && used >= limit) {
+  const aiReset = usage.ai?.resetAt ?? usage.resetAt
+  if (aiReset) lines.push(`  Réinitialisation hebdomadaire : ${aiReset}`)
+
+  if (usage.images && usage.images.dailyLimit > 0) {
+    const imgPct = Math.min(100, Math.max(0, Math.round(usage.images.percent)))
+    lines.push(`Génération d’images (Forfait ${tierLabel}) : ${imgPct} % consommé`)
+    if (usage.images.resetAt) lines.push(`  Réinitialisation automatique : ${usage.images.resetAt}`)
+  }
+
+  if (usage.speech && usage.speech.limit > 0) {
+    const speechPct = Math.min(100, Math.max(0, Math.round(usage.speech.percent)))
+    lines.push(`Création d’audio (Forfait ${tierLabel}) : ${speechPct} % consommé`)
+    if (usage.speech.resetAt) lines.push(`  Réinitialisation hebdomadaire : ${usage.speech.resetAt}`)
+  }
+
+  if (usage.storage && usage.storage.bytesLimit > 0) {
+    const storagePct = Math.min(100, Math.max(0, Math.round(usage.storage.percent)))
+    const files = `${usage.storage.filesCount} fichier${usage.storage.filesCount > 1 ? "s" : ""}`
+    lines.push(`Stockage cloud (${files}) : ${storagePct} % consommé`)
+  }
+
+  if (aiPercent >= 100) {
     lines.push("Avertissement : quota hebdomadaire mAI atteint. Aucun fournisseur de repli tiers n’est utilisé.")
   }
   return lines.join("\n")
@@ -160,10 +189,9 @@ export function formatCliReloginMessage(message: string, requiresRelogin: boolea
   return `${message} Exécutez « mai login » pour vous reconnecter (OTP).`
 }
 
-export const runInteractiveCliLogin = Effect.fn("cli.auth.interactive-login")(function* (input: {
-  readonly identifier?: string
-  readonly code?: string
-} = {}) {
+export const runInteractiveCliLogin = Effect.fn("cli.auth.interactive-login")(function* (
+  input: { readonly identifier?: string; readonly code?: string } = {},
+) {
   yield* requireInteractive(
     "La connexion mAI requiert un terminal interactif pour saisir votre mot de passe et votre code OTP.",
   )
@@ -187,7 +215,7 @@ export const runInteractiveCliLogin = Effect.fn("cli.auth.interactive-login")(fu
   progress.start("Connexion à mAI…")
   const initialStep = yield* Effect.tryPromise(() => client.login(identifier, secret))
   if (!initialStep.ok) {
-    progress.stop(initialStep.message, 1)
+    progress.stop(initialStep.message)
     return yield* Effect.fail(new Error(initialStep.message))
   }
   progress.stop(
@@ -225,7 +253,9 @@ export const ensureCliMaiAuthenticated = Effect.fn("cli.auth.require-session")(f
 
   if (!process.stdin.isTTY || !process.stdout.isTTY) {
     return yield* Effect.fail(
-      new Error("Authentification mAI requise pour lancer mAI Code CLI. Exécutez d’abord « mai login » ou connectez-vous via mAI Desktop."),
+      new Error(
+        "Authentification mAI requise pour lancer mAI Code CLI. Exécutez d’abord « mai login » ou connectez-vous via mAI Desktop.",
+      ),
     )
   }
 
@@ -260,32 +290,33 @@ export const completeOtpAndTotp = Effect.fn("cli.auth.complete-otp")(function* (
     suppliedCode = undefined
 
     if (!code) {
-      yield* requireInteractive("An OTP verification code is required (--code <OTP> in non-interactive mode).")
-      log.info(`A 6-digit verification code has been sent to ${email}.`)
+      yield* requireInteractive("Un code de vérification OTP est requis (--code <OTP> en mode non interactif).")
+      log.info(`Un code de vérification à 6 chiffres a été envoyé à ${email}.`)
       const entered: string = yield* prompt(() =>
         text({
-          message: "OTP code (or type 'resend' for a new code)",
+          message: "Code OTP (ou tapez « resend » pour recevoir un nouveau code)",
           placeholder: "123456",
           validate: (value) => {
             const cleaned = (value ?? "").trim().toLowerCase()
-            if (!cleaned) return "Please enter the code sent to your email."
-            if (cleaned === "resend" || cleaned === "r") return undefined
-            if (!/^[a-zA-Z0-9]{4,12}$/.test(cleaned)) return "Invalid code format."
+            if (!cleaned) return "Veuillez saisir le code envoyé par e-mail."
+            if (cleaned === "resend" || cleaned === "renvoyer" || cleaned === "r") return undefined
+            if (!/^[a-zA-Z0-9]{4,12}$/.test(cleaned)) return "Format de code invalide."
             return undefined
           },
         }),
       )
       const normalized = entered.trim()
-      if (normalized.toLowerCase() === "resend" || normalized.toLowerCase() === "r") {
+      const lower = normalized.toLowerCase()
+      if (lower === "resend" || lower === "renvoyer" || lower === "r") {
         const resendSpinner = spinner()
-        resendSpinner.start("Resending verification code...")
+        resendSpinner.start("Renvoi du code de vérification…")
         const resend = yield* Effect.tryPromise(() => input.client.resendCode(email, input.action))
-        resendSpinner.stop(resend.message, resend.ok ? 0 : 1)
+        resendSpinner.stop(resend.message)
         if (!resend.ok) {
           const retry: boolean = yield* prompt(() =>
-            confirm({ message: "Try entering an OTP code again?", initialValue: true }),
+            confirm({ message: "Réessayer de saisir un code OTP ?", initialValue: true }),
           )
-          if (!retry) return yield* Effect.fail(new Error("OTP verification cancelled."))
+          if (!retry) return yield* Effect.fail(new Error("Vérification OTP annulée."))
         }
         continue
       }
@@ -294,15 +325,15 @@ export const completeOtpAndTotp = Effect.fn("cli.auth.complete-otp")(function* (
 
     const otpCode: string = code
     const progress = spinner()
-    progress.start("Verifying OTP code...")
+    progress.start("Vérification du code OTP…")
     const next: MaiAuthStepResult = yield* Effect.tryPromise(() => input.verifyCode(email, otpCode))
     if (!next.ok) {
-      progress.stop(next.message, 1)
+      progress.stop(next.message)
       if (!process.stdin.isTTY || !process.stdout.isTTY) {
         return yield* Effect.fail(new Error(next.message))
       }
       const wantsResend: boolean = yield* prompt(() =>
-        confirm({ message: "Send a new OTP code by email?", initialValue: false }),
+        confirm({ message: "Envoyer un nouveau code OTP par e-mail ?", initialValue: false }),
       )
       if (wantsResend) {
         const resend = yield* Effect.tryPromise(() => input.client.resendCode(email, input.action))
@@ -310,7 +341,7 @@ export const completeOtpAndTotp = Effect.fn("cli.auth.complete-otp")(function* (
       }
       continue
     }
-    progress.stop("OTP code verified.")
+    progress.stop("Code OTP vérifié.")
     step = next
   }
 
@@ -320,12 +351,12 @@ export const completeOtpAndTotp = Effect.fn("cli.auth.complete-otp")(function* (
     suppliedCode = undefined
 
     if (!totpCode) {
-      yield* requireInteractive("A 2FA TOTP code is required (--code <TOTP>).")
+      yield* requireInteractive("Un code 2FA TOTP est requis (--code <TOTP>).")
       const entered: string = yield* prompt(() =>
         text({
-          message: "Two-factor authentication code (2FA / TOTP)",
+          message: "Code d’authentification à deux facteurs (2FA / TOTP)",
           placeholder: "123456",
-          validate: (value) => ((value ?? "").trim().length >= 6 ? undefined : "Enter the 6-digit code."),
+          validate: (value) => ((value ?? "").trim().length >= 6 ? undefined : "Saisissez le code à 6 chiffres."),
         }),
       )
       totpCode = entered.trim()
@@ -336,7 +367,7 @@ export const completeOtpAndTotp = Effect.fn("cli.auth.complete-otp")(function* (
     progress.start("Vérification du code 2FA…")
     const next: MaiAuthStepResult = yield* Effect.tryPromise(() => input.client.verifyTotp(challengeToken, codeValue))
     if (!next.ok) {
-      progress.stop(next.message, 1)
+      progress.stop(next.message)
       if (!process.stdin.isTTY || !process.stdout.isTTY) {
         return yield* Effect.fail(new Error(next.message))
       }
@@ -350,18 +381,19 @@ export const completeOtpAndTotp = Effect.fn("cli.auth.complete-otp")(function* (
     return yield* Effect.fail(new Error("Échec de l’authentification mAI."))
   }
 
-  const usage = yield* Effect.tryPromise(() => input.client.fetchUsage(step.token))
   return {
     step,
-    usage: "ok" in usage && !usage.ok ? undefined : usage,
+    usage: undefined as MaiUsageSnapshot | undefined,
   }
 })
 
 export async function loadCliModels(
   env: Record<string, string | undefined> = process.env,
+  options?: { readonly refresh?: boolean },
 ): Promise<{
   readonly models: readonly MaiModelEntry[]
   readonly fromFallback: boolean
+  readonly fromCache?: boolean
   readonly requiresRelogin: boolean
   readonly warning?: string
 }> {
@@ -377,6 +409,9 @@ export async function loadCliModels(
 
   const fetched = await fetchMaiModels(session.token, {
     apiV1Base: getMaiCodeApiV1Base(env),
+    cache: true,
+    env,
+    refresh: options?.refresh,
   })
   if (fetched.requiresRelogin) {
     return {
@@ -389,6 +424,7 @@ export async function loadCliModels(
   return {
     models: fetched.models.length > 0 ? fetched.models : [...DEFAULT_MAI_MODELS],
     fromFallback: fetched.fromFallback,
+    fromCache: fetched.fromCache,
     requiresRelogin: false,
     warning: fetched.error,
   }

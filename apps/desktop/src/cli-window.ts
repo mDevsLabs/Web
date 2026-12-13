@@ -68,9 +68,18 @@ export function resolveBundledCliCandidates(options?: {
   }
 
   const appPath = options?.appPath ?? app.getAppPath();
+  const mappedPlatform = platform === "win32" ? "windows" : platform;
   return [
     path.resolve(appPath, `build/cli-${arch}/bin/${exe}`),
-    path.resolve(appPath, `../cli/dist/bin/${exe}`),
+    path.resolve(appPath, `../code/packages/cli/dist/bin/${exe}`),
+    path.resolve(
+      appPath,
+      `../code/packages/cli/dist/cli-${mappedPlatform}-${arch}-baseline/bin/${exe}`
+    ),
+    path.resolve(
+      appPath,
+      `../code/packages/cli/dist/cli-${mappedPlatform}-${arch}/bin/${exe}`
+    ),
   ];
 }
 

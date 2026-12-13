@@ -13,8 +13,7 @@ import { zonedTimeToUtc } from "./occurrence";
 // Les erreurs sont explicites et n'exposent aucune donnée interne.
 
 export type OnceResolution =
-  | { dueAt: Date; ok: true }
-  | { error: string; ok: false };
+  { dueAt: Date; ok: true } | { error: string; ok: false };
 
 const RUN_AT_PATTERN = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/;
 

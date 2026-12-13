@@ -31,7 +31,7 @@ import {
   type Speed,
 } from "./presets"
 import { ProviderModelIcon } from "./provider-group"
-import { matchesModelSearch } from "./search"
+import { modelSearchFields, scoreModelSearch } from "./search"
 import type { ModelSelection } from "./selection"
 import { orderedSpeeds } from "./speed"
 import "./preset-menu.css"
@@ -505,18 +505,20 @@ function ModelPresetMenu(props: { controller: ReturnType<typeof createModelPrese
     if (query() && offerQuery(query()).offers) {
       const asked = offerQuery(query())
 
-      const hits = offers()
+      const scored = offers()
         .filter((entry) => asked.offers !== "free" || entry.offer.free)
-        .filter(
-          (entry) =>
-            !asked.text || matchesModelSearch(asked.text, [entry.item.name, entry.item.id, entry.item.provider.name]),
-        )
-        .map((entry) => catalogRow(entry.item, entry.speed))
+        .flatMap((entry) => {
+          if (!asked.text) return [{ row: catalogRow(entry.item, entry.speed), score: 0 }]
+          const score = scoreModelSearch(asked.text, modelSearchFields(entry.item))
+          return score === undefined ? [] : [{ row: catalogRow(entry.item, entry.speed), score }]
+        })
+      const hits = (asked.text ? scored.toSorted((a, b) => b.score - a.score) : scored).map((entry) => entry.row)
 
-      const rows = grouped(
-        byProvider(hits.map((row) => row.item)).flatMap((item) => hits.filter((row) => row.item === item)),
-        true,
-      ).map((entry, _, list): Entry => {
+      const orderedRows = asked.text
+        ? hits
+        : byProvider(hits.map((row) => row.item)).flatMap((item) => hits.filter((row) => row.item === item))
+
+      const rows = grouped(orderedRows, true).map((entry, _, list): Entry => {
         if (entry.type !== "row") return entry
 
         const place = list.filter((other) => other.type === "row").indexOf(entry)
@@ -530,17 +532,24 @@ function ModelPresetMenu(props: { controller: ReturnType<typeof createModelPrese
     if (query()) {
       const asked = speedQuery(query())
 
-      const hits = byProvider(controller.listed()).flatMap((item) => {
-        const names = [item.name, item.id, item.provider.name]
+      const hits = byProvider(controller.listed())
+        .flatMap((item) => {
+          const fields = modelSearchFields(item)
+          const direct = scoreModelSearch(query(), fields)
 
-        if (matchesModelSearch(query(), names)) return [catalogRow(item)]
+          if (direct !== undefined) return [{ row: catalogRow(item), score: direct }]
 
-        const speed = asked.speeds && speedFor(asked.speeds, controller.speedsOf(item))
+          const speed = asked.speeds && speedFor(asked.speeds, controller.speedsOf(item))
 
-        if (!speed || (asked.text && !matchesModelSearch(asked.text, names))) return []
+          if (!speed) return []
 
-        return [catalogRow(item, speed)]
-      })
+          const remainder = asked.text ? scoreModelSearch(asked.text, fields) : 1
+          if (remainder === undefined) return []
+
+          return [{ row: catalogRow(item, speed), score: remainder }]
+        })
+        .toSorted((a, b) => b.score - a.score)
+        .map((entry) => entry.row)
 
       // Search results count down the list, whether or not they are presets.
       const rows = grouped(hits, true).map((entry, _, list): Entry => {

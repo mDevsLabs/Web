@@ -1,8 +1,10 @@
 /* This file is a durable source concatenated into styles.css at build time. */
 @layer mdevs {
   .md-dialog > *, .md-drawer > * {min-width: 0;}
-  :where([class^="md-"], [class*=" md-"]) :where(button,a,input,select,textarea,summary,[tabindex]):focus-visible,
-  :where(.md-input,.md-textarea,.md-select,.md-button,.md-scroll-area,.md-table-wrap):focus-visible {
+  /* Pas de clause descendante ici non plus : elle atteignait les champs de
+     l'hôte placés sous `.md-root` et doublait leur anneau de focus. */
+  :where(.md-input,.md-textarea,.md-select,.md-button,.md-scroll-area,.md-table-wrap):focus-visible,
+  :where(.md-column-menu, .md-panel) > summary:focus-visible {
     outline: 1.5px solid var(--md-focus); outline-offset: 2px;
   }
   .md-form-section {border: 1px solid var(--md-border); border-radius: 12px; padding: 1.15rem; margin: 0; min-width: 0; display: grid; gap: 1rem;}

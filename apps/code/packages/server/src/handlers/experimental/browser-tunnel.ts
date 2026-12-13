@@ -168,7 +168,8 @@ export const makeBrowserTunnel = Effect.gen(function* () {
       return HttpServerResponse.empty({ status: 403 })
     }
 
-    const rawSession = request.headers[BROWSER_TUNNEL_SESSION_HEADER]?.trim() ?? url.searchParams.get("sessionID")?.trim()
+    const rawSession =
+      request.headers[BROWSER_TUNNEL_SESSION_HEADER]?.trim() ?? url.searchParams.get("sessionID")?.trim()
     const connectionID =
       request.headers[BROWSER_TUNNEL_CONNECTION_HEADER]?.trim() ?? url.searchParams.get("connectionID")?.trim()
     const rawProtocol =

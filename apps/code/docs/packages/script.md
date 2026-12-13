@@ -3,10 +3,10 @@
 Assistants de build partagés : empaquetage et surlignage. Petit paquet, utilisé
 par la CLI et le SDK.
 
-| | |
-| --- | --- |
-| Dossier | `packages/script` |
-| Tests | `bun run test` |
+|             |                                                               |
+| ----------- | ------------------------------------------------------------- |
+| Dossier     | `packages/script`                                             |
+| Tests       | `bun run test`                                                |
 | Publication | paquet de l'espace de travail (`dependencies` de `apps/code`) |
 
 ## Structure

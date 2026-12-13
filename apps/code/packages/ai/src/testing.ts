@@ -25,10 +25,7 @@ import {
 import { Context, Deferred, Effect, Latch, Layer, Queue, Scope, Stream } from "effect"
 
 export type Response =
-  | readonly StreamEvent[]
-  | Stream.Stream<StreamEvent, AIError>
-  | CompactionResponse
-  | CompactionCheckpointResponse
+  readonly StreamEvent[] | Stream.Stream<StreamEvent, AIError> | CompactionResponse | CompactionCheckpointResponse
 
 export type Gate = Readonly<{ started: Effect.Effect<void>; release: Effect.Effect<void> }>
 

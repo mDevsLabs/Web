@@ -26,6 +26,7 @@ export function getViewSelectedFieldsRuntime(view: SQLiteViewBase) {
   return (view as unknown as Record<symbol, { selectedFields: Record<string, unknown>; name: string }>)[ViewBaseConfig]
 }
 
+// biome-ignore lint/correctness/noUnusedVariables: paramètre générique attendu par les appelants Drizzle
 export function orderSelectedFields<TColumn extends Column>(
   fields: Record<string, unknown>,
   pathPrefix?: string[],

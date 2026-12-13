@@ -31,7 +31,11 @@ export type MirroredSession = {
 }
 
 /** Writes the desktop log. Each field is a number or a string, and none names a cookie or a site. */
-export type MirrorLog = (level: "info" | "warn", message: string, data: Readonly<Record<string, number | string>>) => void
+export type MirrorLog = (
+  level: "info" | "warn",
+  message: string,
+  data: Readonly<Record<string, number | string>>,
+) => void
 
 /** The mirror's current state; only its `dispatch` replaces it. */
 type MirrorMachine = { state: MirrorState }
@@ -71,7 +75,9 @@ export function createCookieMirror(input: { profile: MirroredSession; other: Mir
 
     // With an address the store answers from that site's cookies. Without one it fetches every cookie it holds.
     const found = await sessions[side].cookies.get(
-      url ? { url, name: cookie.name } : { domain: cookie.host.replace(/^\./, ""), path: cookie.path, name: cookie.name },
+      url
+        ? { url, name: cookie.name }
+        : { domain: cookie.host.replace(/^\./, ""), path: cookie.path, name: cookie.name },
     )
 
     const match = found.find((item) => (item.domain ?? "") === cookie.host && (item.path ?? "/") === cookie.path)
@@ -91,7 +97,7 @@ export function createCookieMirror(input: { profile: MirroredSession; other: Mir
 
   // At most `WRITE_BATCH` keys are reconciled at a time, so a burst of changes, as an import's, takes its turn. A
   // finished reconcile hands its place to the one that waited longest.
-  const places = { taken: 0, waiting: new Array<() => void>() }
+  const places = { taken: 0, waiting: [] as (() => void)[] }
 
   const place = () => {
     if (places.taken >= WRITE_BATCH) return new Promise<void>((resolve) => places.waiting.push(resolve))
@@ -133,7 +139,11 @@ export function createCookieMirror(input: { profile: MirroredSession; other: Mir
         failures.count += 1
 
         if (/^10*$/.test(String(failures.count)))
-          input.log("warn", "browser sign-in change was not copied", { copy, failures: failures.count, cause: String(cause) })
+          input.log("warn", "browser sign-in change was not copied", {
+            copy,
+            failures: failures.count,
+            cause: String(cause),
+          })
       })
 
     queues.set(key, next)
@@ -198,7 +208,11 @@ export function createCookieMirror(input: { profile: MirroredSession; other: Mir
       await turn()
 
       if (stopped())
-        return input.log("info", "browser sign-in copy cancelled", { copy, written: Math.min(at + WRITE_BATCH, plan.writes.length), ms: ms() })
+        return input.log("info", "browser sign-in copy cancelled", {
+          copy,
+          written: Math.min(at + WRITE_BATCH, plan.writes.length),
+          ms: ms(),
+        })
     }
 
     const counts = {
@@ -218,7 +232,9 @@ export function createCookieMirror(input: { profile: MirroredSession; other: Mir
   // The copy always ends: finished, cancelled, or failed, which the log says. The stores are then followed from where
   // they are, and the changes that waited for the copy are reconciled.
   const started = copyStores()
-    .catch((cause: unknown) => input.log("warn", "browser sign-in copy failed", { copy, cause: String(cause), ms: ms() }))
+    .catch((cause: unknown) =>
+      input.log("warn", "browser sign-in copy failed", { copy, cause: String(cause), ms: ms() }),
+    )
     .then(() => dispatch({ type: "copy.ended" }))
 
   return {
@@ -255,7 +271,8 @@ export function createCookieMirror(input: { profile: MirroredSession; other: Mir
 
       base.clear()
 
-      if (kept.count) input.log("warn", "browser shared sign-ins were not removed", { copy, kept: kept.count, cause: kept.cause })
+      if (kept.count)
+        input.log("warn", "browser shared sign-ins were not removed", { copy, kept: kept.count, cause: kept.cause })
     },
   }
 }
@@ -317,7 +334,9 @@ export function createSignInLinks<Partition extends MirroredSession>(input: {
           const close = () => canceled.reject(signal.reason)
           signal.addEventListener("abort", close, { once: true })
 
-          return Promise.race([current.started, canceled.promise]).finally(() => signal.removeEventListener("abort", close))
+          return Promise.race([current.started, canceled.promise]).finally(() =>
+            signal.removeEventListener("abort", close),
+          )
         },
         /** Ends the partition's mirror, and its first copy when that is still under way. The partition keeps its cookies. */
         unlink() {

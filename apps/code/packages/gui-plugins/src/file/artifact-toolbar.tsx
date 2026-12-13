@@ -140,9 +140,7 @@ export function ArtifactToolbar(props: {
                 </Show>
                 <Show when={browser()}>
                   {(pane) => (
-                    <Menu.Item
-                      onSelect={() => pane().openFile(props.session, props.path)}
-                    >
+                    <Menu.Item onSelect={() => pane().openFile(props.session, props.path)}>
                       {ctx.t("view.openInBrowser")}
                     </Menu.Item>
                   )}

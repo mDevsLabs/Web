@@ -28,14 +28,20 @@ export async function verifyPreviewBinding(resources: string, platform: string, 
   try {
     const wrapper = createRequire(path.join(unpacked, "out/main/index.js")).resolve("ffi-rs")
     const binding = createRequire(wrapper).resolve(pkg)
-    const declared = manifest(await readFile(path.join(path.dirname(wrapper), "package.json"), "utf8")).optionalDependencies?.[pkg]
+    const declared = manifest(await readFile(path.join(path.dirname(wrapper), "package.json"), "utf8"))
+      .optionalDependencies?.[pkg]
     const version = manifest(await readFile(path.join(path.dirname(binding), "package.json"), "utf8")).version
 
     if (!inside(wrapper) || !inside(binding) || path.basename(binding) !== addon || !declared || version !== declared)
-      throw new Error(`Expected the packaged ffi-rs loader to resolve ${pkg}@${declared} to ${addon} inside ${unpacked}, found ${binding}@${version}`)
+      throw new Error(
+        `Expected the packaged ffi-rs loader to resolve ${pkg}@${declared} to ${addon} inside ${unpacked}, found ${binding}@${version}`,
+      )
     await NativeArch.verify(binding, arch)
   } catch (cause) {
-    throw new Error(`Invalid unpacked preview binding for ${target}: ${addon} (${cause instanceof Error ? cause.message : cause})`, { cause })
+    throw new Error(
+      `Invalid unpacked preview binding for ${target}: ${addon} (${cause instanceof Error ? cause.message : cause})`,
+      { cause },
+    )
   }
 }
 

@@ -35,10 +35,7 @@ export function Wordmark(
             {/* m */}
             <path pathLength={props.outline ? 1 : undefined} d="M0 6H30V36H24V12H18V36H12V12H6V36H0V6Z" />
             {/* A */}
-            <path
-              pathLength={props.outline ? 1 : undefined}
-              d="M36 6H66V36H60V24H42V36H36V6ZM42 12V18H60V12H42Z"
-            />
+            <path pathLength={props.outline ? 1 : undefined} d="M36 6H66V36H60V24H42V36H36V6ZM42 12V18H60V12H42Z" />
             {/* I */}
             <path pathLength={props.outline ? 1 : undefined} d="M72 6H90V12H84V30H90V36H72V30H78V12H72V6Z" />
             {/* C */}
@@ -46,10 +43,7 @@ export function Wordmark(
             {/* o */}
             <path pathLength={props.outline ? 1 : undefined} d="M168 12H156V30H168V12ZM174 36H150V6H174V36Z" />
             {/* d */}
-            <path
-              pathLength={props.outline ? 1 : undefined}
-              d="M198 12H186V30H198V12ZM204 36H180V6H198V0H204V36Z"
-            />
+            <path pathLength={props.outline ? 1 : undefined} d="M198 12H186V30H198V12ZM204 36H180V6H198V0H204V36Z" />
             {/* e */}
             <path
               pathLength={props.outline ? 1 : undefined}

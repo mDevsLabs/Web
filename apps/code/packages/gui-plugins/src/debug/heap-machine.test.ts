@@ -39,9 +39,7 @@ describe("transitionHeapCapture", () => {
     const started = transitionHeapCapture(createHeapCaptureState(), command(first))
     const joined = transitionHeapCapture(started.state, command(second))
 
-    expect(started.effects).toEqual([
-      { type: "capture.run", attempt: 1, root: "/downloads", includeServer: true },
-    ])
+    expect(started.effects).toEqual([{ type: "capture.run", attempt: 1, root: "/downloads", includeServer: true }])
     expect(joined.effects).toEqual([])
     expect(transitionHeapCapture(joined.state, { type: "capture.succeeded", attempt: 1, result })).toEqual({
       state: { status: "idle", attempt: 1 },
@@ -158,9 +156,9 @@ describe("transitionHeapCommand", () => {
     })
     expect(failed.effects).toEqual([{ type: "toast.failed", attempt: 1 }])
     expect(isHeapCommandEnabled(succeeded.state)).toBe(true)
-    expect(transitionHeapCommand(commandAfter({ type: "run" }, { type: "failed", attempt: 1 }), { type: "run" })).toEqual(
-      { state: { status: "capturing", attempt: 2 }, effects: [{ type: "capture.start", attempt: 2 }] },
-    )
+    expect(
+      transitionHeapCommand(commandAfter({ type: "run" }, { type: "failed", attempt: 1 }), { type: "run" }),
+    ).toEqual({ state: { status: "capturing", attempt: 2 }, effects: [{ type: "capture.start", attempt: 2 }] })
   })
 
   test("disposing dismisses the loading toast and silences a late failure", () => {

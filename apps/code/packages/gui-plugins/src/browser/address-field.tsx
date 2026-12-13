@@ -4,7 +4,17 @@ import { IconButton } from "@mdevs/mai-ui/icon-button"
 import { Keybind } from "@mdevs/mai-ui/keybind"
 import { Loader } from "@mdevs/mai-ui/loader"
 import { Tooltip } from "@mdevs/mai-ui/tooltip"
-import { createMemo, createSignal, createUniqueId, For, onCleanup, Show, untrack, type Accessor, type JSX } from "solid-js"
+import {
+  createMemo,
+  createSignal,
+  createUniqueId,
+  For,
+  onCleanup,
+  Show,
+  untrack,
+  type Accessor,
+  type JSX,
+} from "solid-js"
 import type { Browser } from "@mdevs/mai-plugin-browser/rpc"
 import { createKeyed, usePlugin, type IconName } from "@mdevs/mai-plugin/gui"
 import { addressParts } from "./address"
@@ -92,7 +102,8 @@ export function AddressField(props: {
       if (effect.type === "select-input") return input?.select()
 
       // The caret stays after the typed text, as Chrome's does, so the next key replaces the completed part.
-      if (effect.type === "select-completion") return input?.setSelectionRange(effect.start, input.value.length, "backward")
+      if (effect.type === "select-completion")
+        return input?.setSelectionRange(effect.start, input.value.length, "backward")
 
       if (effect.type === "blur-input") return input?.blur()
 
@@ -106,7 +117,8 @@ export function AddressField(props: {
         // The field already shows what was typed and what the window knows; main's pages join when they come. A
         // question main cannot answer, as on the web, is answered with none.
         const answer = (pages: readonly HistoryPage[]) => {
-          if (!asking.signal.aborted) dispatchAddress({ type: "answered", attempt: effect.attempt, pages, visits: props.model.visits() })
+          if (!asking.signal.aborted)
+            dispatchAddress({ type: "answered", attempt: effect.attempt, pages, visits: props.model.visits() })
         }
 
         return void props.model.searchHistory(effect.query, asking.signal).then(answer, () => answer([]))
@@ -206,10 +218,7 @@ export function AddressField(props: {
         }}
       >
         {/* Editing shows the icon of what Enter would open: the page's own, or the chosen row's. */}
-        <Show
-          when={site()}
-          fallback={<RowIcon search={addressBar().chosen?.type === "search"} icon={fieldIcon()} />}
-        >
+        <Show when={site()} fallback={<RowIcon search={addressBar().chosen?.type === "search"} icon={fieldIcon()} />}>
           {props.site?.()}
         </Show>
         <div data-slot="browser-address-text">
@@ -256,14 +265,29 @@ export function AddressField(props: {
               const modified = event.ctrlKey || event.altKey || event.metaKey
 
               // Shift with an arrow selects text, and a modified Tab is a shortcut of the app's.
-              if (((event.key === "ArrowDown" || event.key === "ArrowUp") && !event.shiftKey && !modified) || event.key === "Escape")
-                dispatchAddress({ type: "key.pressed", key: event.key, epoch: epoch(), visits: props.model.visits() }, event)
+              if (
+                ((event.key === "ArrowDown" || event.key === "ArrowUp") && !event.shiftKey && !modified) ||
+                event.key === "Escape"
+              )
+                dispatchAddress(
+                  { type: "key.pressed", key: event.key, epoch: epoch(), visits: props.model.visits() },
+                  event,
+                )
 
               if (event.key === "Tab" && !modified)
-                dispatchAddress({ type: "key.pressed", key: event.shiftKey ? "Shift+Tab" : "Tab", epoch: epoch(), visits: props.model.visits() }, event)
+                dispatchAddress(
+                  {
+                    type: "key.pressed",
+                    key: event.shiftKey ? "Shift+Tab" : "Tab",
+                    epoch: epoch(),
+                    visits: props.model.visits(),
+                  },
+                  event,
+                )
 
               // Shift+Delete forgets the chosen row's page, as in other browsers; on any other row it is the field's.
-              if (event.key === "Delete" && event.shiftKey) dispatchAddress({ type: "forget.pressed", visits: props.model.visits() }, event)
+              if (event.key === "Delete" && event.shiftKey)
+                dispatchAddress({ type: "forget.pressed", visits: props.model.visits() }, event)
             }}
             onKeyUp={caretMoved}
             onPointerUp={caretMoved}
@@ -272,9 +296,18 @@ export function AddressField(props: {
               input shows its own text so selection and the caret need no mirror. */}
           <Show when={!addressBar().editing && addressBar().field}>
             <div aria-hidden="true" data-slot="browser-address-display">
-              <span data-slot="browser-address-url" data-host={parts().host ? "" : undefined} data-web={webParts() ? "" : undefined} dir="ltr">
-                <span data-slot="browser-address-authority"><span data-slot="browser-address-muted">{parts().scheme}</span>
-                <span data-slot="browser-address-host" title={parts().host}><bdi dir="ltr">{parts().host}</bdi></span></span>
+              <span
+                data-slot="browser-address-url"
+                data-host={parts().host ? "" : undefined}
+                data-web={webParts() ? "" : undefined}
+                dir="ltr"
+              >
+                <span data-slot="browser-address-authority">
+                  <span data-slot="browser-address-muted">{parts().scheme}</span>
+                  <span data-slot="browser-address-host" title={parts().host}>
+                    <bdi dir="ltr">{parts().host}</bdi>
+                  </span>
+                </span>
                 <span data-slot="browser-address-rest">{parts().rest}</span>
               </span>
             </div>
@@ -391,7 +424,10 @@ export function PageRow(props: {
 }) {
   const body = () => (
     <>
-      <Show when={props.leadingIcon} fallback={<RowIcon search={!!props.search} icon={props.icon} fallbackIcon={props.fallbackIcon} />}>
+      <Show
+        when={props.leadingIcon}
+        fallback={<RowIcon search={!!props.search} icon={props.icon} fallbackIcon={props.fallbackIcon} />}
+      >
         {props.leadingIcon}
       </Show>
       <span data-slot="browser-page-row-text">
@@ -444,7 +480,10 @@ function rowTitle(row: AddressRow) {
 /** The icon of a row of the address field's list, and of the field while that row is chosen: the search glyph, or a page's own. */
 function RowIcon(props: { search: boolean; icon: string | undefined; fallbackIcon?: IconName }) {
   return (
-    <Show when={props.search} fallback={<PageIcon icon={props.icon} fallback={props.fallbackIcon} class="text-v2-icon-icon-muted" />}>
+    <Show
+      when={props.search}
+      fallback={<PageIcon icon={props.icon} fallback={props.fallbackIcon} class="text-v2-icon-icon-muted" />}
+    >
       <Icon name="magnifying-glass" class="pointer-events-none size-4 shrink-0 text-v2-icon-icon-muted" />
     </Show>
   )

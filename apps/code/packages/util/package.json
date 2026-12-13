@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@mdevs/mai-util",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -10,7 +10,29 @@
     "directory": "apps/code/packages/util"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      "./effect/layer-node": {
+        "types": "./dist/effect/layer-node.d.ts",
+        "import": "./dist/effect/layer-node.js"
+      },
+      "./*": {
+        "types": "./dist/*.d.ts",
+        "import": "./dist/*.js"
+      }
+    },
+    "imports": {
+      "#global-roots": {
+        "workerd": "./dist/global-roots.workerd.js",
+        "default": "./dist/global-roots.js"
+      },
+      "#runtime-import": {
+        "workerd": "./dist/runtime/import.workerd.js",
+        "bun": "./dist/runtime/import.bun.js",
+        "node": "./dist/runtime/import.node.js",
+        "default": "./dist/runtime/import.bun.js"
+      }
+    }
   },
   "files": [
     "dist"
@@ -32,8 +54,8 @@
     }
   },
   "scripts": {
-    "build": "bun run script/build.ts",
-    "pack": "bun run script/pack.ts",
+    "build": "bun run ../script/src/build-cli.ts",
+    "pack": "bun run ../script/src/pack-cli.ts",
     "test": "bun test --only-failures",
     "typecheck": "bun check --no-script",
     "typecheck:tsc": "tsc --noEmit",

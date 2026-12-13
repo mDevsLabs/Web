@@ -53,80 +53,78 @@ export function NavigationSettingsSection() {
     ))
 
   return (
-    <>
-      <section class="settings-section" aria-label={language.t("navigation.page.title")}>
-        <h3 class="settings-section-title">{language.t("navigation.page.title")}</h3>
-        <SettingsList>
-          <NavigationModeRow />
-          <Show when={navigation().mode === "tabs"}>
-            <SettingsRow
-              title={language.t("navigation.setting.tabPosition.title")}
-              description={language.t("navigation.setting.tabPosition.description")}
-            >
+    <section class="settings-section" aria-label={language.t("navigation.page.title")}>
+      <h3 class="settings-section-title">{language.t("navigation.page.title")}</h3>
+      <SettingsList>
+        <NavigationModeRow />
+        <Show when={navigation().mode === "tabs"}>
+          <SettingsRow
+            title={language.t("navigation.setting.tabPosition.title")}
+            description={language.t("navigation.setting.tabPosition.description")}
+          >
+            <Select
+              data-action="settings-navigation-tab-position"
+              options={[...TAB_POSITIONS]}
+              current={navigation().tabPosition}
+              label={(value) => language.t(`navigation.setting.tabPosition.${value}`)}
+              onSelect={(value) => value && settings.navigation.set({ tabPosition: value })}
+              placement="bottom-end"
+              gutter={6}
+            />
+          </SettingsRow>
+        </Show>
+        <Show when={navigation().mode === "sessions"}>
+          <SettingsRow
+            title={language.t("navigation.setting.groupBy.title")}
+            description={language.t("navigation.setting.groupBy.description")}
+          >
+            <Select
+              data-action="settings-navigation-group-by"
+              options={groupBysFor(servers())}
+              current={effectiveGroupBy(navigation().groupBy, servers())}
+              label={(value) => language.t(`navigation.setting.groupBy.${value}`)}
+              onSelect={(value) => value && settings.navigation.set({ groupBy: value })}
+              placement="bottom-end"
+              gutter={6}
+            />
+          </SettingsRow>
+          <SettingsRow
+            title={language.t("navigation.setting.rowDetails.title")}
+            description={language.t("navigation.setting.rowDetails.description")}
+          >
+            <div class="flex items-center gap-1">
+              <Show when={navigation().rowDetails === "custom"}>
+                <Button
+                  type="button"
+                  size="small"
+                  variant="ghost"
+                  data-action="settings-navigation-edit-layout"
+                  onClick={editLayout}
+                >
+                  {language.t("navigation.setting.rowDetails.edit")}
+                </Button>
+              </Show>
               <Select
-                data-action="settings-navigation-tab-position"
-                options={[...TAB_POSITIONS]}
-                current={navigation().tabPosition}
-                label={(value) => language.t(`navigation.setting.tabPosition.${value}`)}
-                onSelect={(value) => value && settings.navigation.set({ tabPosition: value })}
-                placement="bottom-end"
-                gutter={6}
-              />
-            </SettingsRow>
-          </Show>
-          <Show when={navigation().mode === "sessions"}>
-            <SettingsRow
-              title={language.t("navigation.setting.groupBy.title")}
-              description={language.t("navigation.setting.groupBy.description")}
-            >
-              <Select
-                data-action="settings-navigation-group-by"
-                options={groupBysFor(servers())}
-                current={effectiveGroupBy(navigation().groupBy, servers())}
-                label={(value) => language.t(`navigation.setting.groupBy.${value}`)}
-                onSelect={(value) => value && settings.navigation.set({ groupBy: value })}
-                placement="bottom-end"
-                gutter={6}
-              />
-            </SettingsRow>
-            <SettingsRow
-              title={language.t("navigation.setting.rowDetails.title")}
-              description={language.t("navigation.setting.rowDetails.description")}
-            >
-              <div class="flex items-center gap-1">
-                <Show when={navigation().rowDetails === "custom"}>
-                  <Button
-                    type="button"
-                    size="small"
-                    variant="ghost"
-                    data-action="settings-navigation-edit-layout"
-                    onClick={editLayout}
-                  >
-                    {language.t("navigation.setting.rowDetails.edit")}
-                  </Button>
-                </Show>
-                <Select
-                  data-action="settings-navigation-row-details"
-                  options={[...ROW_DETAILS]}
-                  current={navigation().rowDetails}
-                  label={(value) => language.t(`navigation.setting.rowDetails.${value}`)}
-                  onSelect={(value) => {
-                    if (value === "custom") return editLayout()
+                data-action="settings-navigation-row-details"
+                options={[...ROW_DETAILS]}
+                current={navigation().rowDetails}
+                label={(value) => language.t(`navigation.setting.rowDetails.${value}`)}
+                onSelect={(value) => {
+                  if (value === "custom") return editLayout()
 
-                    if (value) settings.navigation.set({ rowDetails: value })
-                  }}
-                  placement="bottom-end"
-                  gutter={6}
-                />
-              </div>
-            </SettingsRow>
-          </Show>
-          <Show when={navigation().mode === "sessions"}>
-            <SessionListRows />
-          </Show>
-        </SettingsList>
-      </section>
-    </>
+                  if (value) settings.navigation.set({ rowDetails: value })
+                }}
+                placement="bottom-end"
+                gutter={6}
+              />
+            </div>
+          </SettingsRow>
+        </Show>
+        <Show when={navigation().mode === "sessions"}>
+          <SessionListRows />
+        </Show>
+      </SettingsList>
+    </section>
   )
 }
 

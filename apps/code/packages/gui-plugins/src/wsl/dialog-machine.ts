@@ -316,7 +316,5 @@ export function selectWslDialogInstallingCatalog(state: WslDialogState) {
 }
 
 export function selectWslDialogInstallingMaiCode(state: WslDialogState, distro: string | null) {
-  return (
-    !!distro && state.status === "main-running" && state.op.kind === "install-mai" && state.op.distro === distro
-  )
+  return !!distro && state.status === "main-running" && state.op.kind === "install-mai" && state.op.distro === distro
 }

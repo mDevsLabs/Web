@@ -236,7 +236,7 @@ const fixtures = [
   "export X=${!prefix*}; scan_probe",
   "export X=${x@Q}; scan_probe",
   "export X=\"${unset:+${x['\"']}}\"; scan_probe; : '\"}]}'",
-  'export X="${unset:+${x[\'}}\"; scan_probe; : \"\']}}"',
+  'export X="${unset:+${x[\'}}"; scan_probe; : "\']}}"',
   'echo $(case x in x) echo ")" ;; esac; scan_probe)',
   "echo \"$(case x in (x) echo ')' ;; esac; scan_probe)\"",
   'echo "`echo \\"$(scan_probe)\\"`"',

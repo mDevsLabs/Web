@@ -33,12 +33,14 @@ import { cn } from "@/lib/utils";
 
 export default function SkillDetailClient({
   categoryLabel,
+  enabled = true,
   installedSkillId,
   locked,
   manifest,
   installed,
 }: {
   categoryLabel: string;
+  enabled?: boolean;
   installedSkillId: string | null;
   locked: boolean;
   manifest: SkillTemplateManifest;
@@ -46,24 +48,27 @@ export default function SkillDetailClient({
 }) {
   const [isBusy, setIsBusy] = useState(false);
   const [skillId, setSkillId] = useState(installedSkillId);
-  const [state, setState] = useState({ installed });
+  const [state, setState] = useState({ enabled, installed });
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   const runAction = async (
     action: () => Promise<Response>,
-    onSuccess: () => void,
+    onSuccess: (payload: Record<string, unknown> | null) => void,
     successMessage: string
   ) => {
     setIsBusy(true);
     try {
       const response = await action();
+      const payload = (await response.json().catch(() => null)) as Record<
+        string,
+        unknown
+      > | null;
       if (!response.ok) {
-        const payload = await response.json().catch(() => null);
         throw new Error(
           extractApiErrorMessage(payload) || "Action impossible."
         );
       }
-      onSuccess();
+      onSuccess(payload);
       toast.success(successMessage);
     } catch (error) {
       toast.error(
@@ -82,8 +87,38 @@ export default function SkillDetailClient({
           headers: { "Content-Type": "application/json" },
           method: "POST",
         }),
-      () => setState({ installed: true }),
+      (payload) => {
+        const installedSkill = payload?.skill as
+          | { id?: string; isEnabled?: boolean }
+          | undefined;
+        if (installedSkill?.id) {
+          setSkillId(installedSkill.id);
+        }
+        setState({
+          enabled: installedSkill?.isEnabled !== false,
+          installed: true,
+        });
+      },
       `« ${manifest.name} » installé — utilisez-le dans le chat avec @.`
+    );
+  };
+
+  const handleToggleEnabled = () => {
+    if (!skillId) {
+      return;
+    }
+    const nextEnabled = !state.enabled;
+    runAction(
+      () =>
+        fetch(`/api/skills/${skillId}`, {
+          body: JSON.stringify({ isEnabled: nextEnabled }),
+          headers: { "Content-Type": "application/json" },
+          method: "PATCH",
+        }),
+      () => setState((prev) => ({ ...prev, enabled: nextEnabled })),
+      nextEnabled
+        ? `« ${manifest.name} » activé.`
+        : `« ${manifest.name} » désactivé.`
     );
   };
 
@@ -95,7 +130,7 @@ export default function SkillDetailClient({
       () => fetch(`/api/skills/${skillId}`, { method: "DELETE" }),
       () => {
         setSkillId(null);
-        setState({ installed: false });
+        setState({ enabled: false, installed: false });
       },
       `« ${manifest.name} » désinstallé.`
     );
@@ -155,12 +190,18 @@ export default function SkillDetailClient({
         )}
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="text-sm font-semibold text-foreground">
-            {state.installed ? "Installé" : "Non installé"}
+            {state.installed
+              ? state.enabled
+                ? "Installé et actif"
+                : "Installé (désactivé)"
+              : "Non installé"}
           </span>
           <span className="text-xs text-muted-foreground">
             {state.installed
-              ? "Ce skill est disponible dans le chat (mention @) et dans Agent."
-              : "Installez ce skill pour l'utiliser dans vos conversations."}
+              ? state.enabled
+                ? "Ce skill est actif dans le chat (mention @), dans Agent et dans mAI Code."
+                : "Ce skill est installé mais désactivé dans vos conversations et dans mAI Code."
+              : "Installez ce skill pour l'utiliser dans vos conversations et dans mAI Code."}
           </span>
         </div>
         {locked ? (
@@ -174,18 +215,37 @@ export default function SkillDetailClient({
       {/* Actions */}
       <div className="flex flex-wrap items-center gap-2">
         {locked ? null : state.installed ? (
-          <Button
-            disabled={isBusy}
-            onClick={() => setConfirmDelete(true)}
-            variant="destructive"
-          >
-            {isBusy ? (
-              <Loader2Icon className="size-4 animate-spin" />
-            ) : (
-              <Trash2Icon className="size-4" />
-            )}
-            Désinstaller
-          </Button>
+          <>
+            <Button
+              disabled={isBusy}
+              onClick={handleToggleEnabled}
+              variant="outline"
+            >
+              {isBusy ? (
+                <Loader2Icon className="size-4 animate-spin" />
+              ) : (
+                <CheckCircle2Icon
+                  className={cn(
+                    "size-4",
+                    state.enabled ? "text-success" : "text-muted-foreground"
+                  )}
+                />
+              )}
+              {state.enabled ? "Désactiver" : "Activer"}
+            </Button>
+            <Button
+              disabled={isBusy}
+              onClick={() => setConfirmDelete(true)}
+              variant="destructive"
+            >
+              {isBusy ? (
+                <Loader2Icon className="size-4 animate-spin" />
+              ) : (
+                <Trash2Icon className="size-4" />
+              )}
+              Désinstaller
+            </Button>
+          </>
         ) : (
           <Button disabled={isBusy} onClick={handleInstall}>
             {isBusy ? (

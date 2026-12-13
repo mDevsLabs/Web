@@ -564,6 +564,7 @@ describe("host values with overridden methods still cross as copies", () => {
   }
 
   test("an array whose map returns itself is still copied by index, holes and all", async () => {
+    // biome-ignore lint/suspicious/noSparseArray: test volontaire d'un tableau creux
     const host = [1, , 3, ,]
     Object.defineProperty(host, "map", { value: () => host })
     expect(
@@ -577,9 +578,7 @@ describe("host values with overridden methods still cross as copies", () => {
     const host = [1, 2]
     Object.defineProperty(host, "constructor", {
       value: {
-        [Symbol.species]: function () {
-          return kept
-        },
+        [Symbol.species]: () => kept,
       },
     })
     expect(await value(`const x = sample(); x[0] = 99; return x`, returning(host))).toEqual([99, 2])

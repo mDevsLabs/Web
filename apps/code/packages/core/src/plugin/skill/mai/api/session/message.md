@@ -11,6 +11,7 @@ Returns: `{ data: Session.Message.Info }`
 List a session's messages, optionally filtered by type. Follow cursor.next or cursor.previous with the same type filter. Items still in the inbox aren't included.
 
 Parameters:
+
 - `limit?: string` Maximum number of messages to return. When omitted, the endpoint returns its default page size.
 - `order?: "asc" | "desc"` Message order for the first page. Use desc for newest first or asc for oldest first.
 - `cursor?: string` Opaque pagination cursor returned as cursor.previous or cursor.next in the previous response. Do not combine with order.

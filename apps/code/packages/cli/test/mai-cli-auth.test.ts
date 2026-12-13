@@ -73,9 +73,7 @@ describe("mAI CLI — single login, mandatory launch auth, JWT handoff, quota, /
     expect(requiresCliMaiAuthentication(["upgrade"])).toBe(false)
   })
 
-  test(
-    "refuses headless `mai run` without a valid mAI session",
-    async () => {
+  test("refuses headless `mai run` without a valid mAI session", async () => {
     const tmp = mkdtempSync(path.join(os.tmpdir(), "mai-cli-auth-gate-"))
     try {
       const env = {
@@ -105,7 +103,7 @@ describe("mAI CLI — single login, mandatory launch auth, JWT handoff, quota, /
     }
   }, 30_000)
 
-  test("mai --version prints 0.9.7", async () => {
+  test("mai --version prints 0.9.8", async () => {
     const tmp = mkdtempSync(path.join(os.tmpdir(), "mai-cli-version-"))
     try {
       const res = await runCli(["--version"], {
@@ -115,7 +113,7 @@ describe("mAI CLI — single login, mandatory launch auth, JWT handoff, quota, /
         XDG_STATE_HOME: path.join(tmp, "state"),
       })
       expect(res.exitCode).toBe(0)
-      expect(res.stdout.trim()).toBe("mai v0.9.7")
+      expect(res.stdout.trim()).toBe("mai v0.9.8")
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
@@ -180,7 +178,14 @@ describe("mAI CLI — single login, mandatory launch auth, JWT handoff, quota, /
           return Response.json({
             data: [
               { id: "mai-2", name: "mAI 2", maxContext: 128000, maxOutput: 16384, reasoning: true, toolcall: true },
-              { id: "mai-2.5-apex", name: "mAI 2.5 Apex", maxContext: 200000, maxOutput: 32768, reasoning: true, toolcall: true },
+              {
+                id: "mai-2.5-apex",
+                name: "mAI 2.5 Apex",
+                maxContext: 200000,
+                maxOutput: 32768,
+                reasoning: true,
+                toolcall: true,
+              },
             ],
           })
         }
@@ -272,7 +277,10 @@ describe("mAI CLI — single login, mandatory launch auth, JWT handoff, quota, /
         NO_PROXY: "127.0.0.1,localhost,::1",
         no_proxy: "127.0.0.1,localhost,::1",
       }
-      writeStoredMaiSession({ token: jwt, email: "bob@mai.fr", tier: "free", updatedAt: new Date().toISOString() }, { env })
+      writeStoredMaiSession(
+        { token: jwt, email: "bob@mai.fr", tier: "free", updatedAt: new Date().toISOString() },
+        { env },
+      )
       const sessionPath = resolveMaiSessionFilePath(env)
       expect(existsSync(sessionPath)).toBe(true)
 
@@ -286,4 +294,99 @@ describe("mAI CLI — single login, mandatory launch auth, JWT handoff, quota, /
       rmSync(tmp, { recursive: true, force: true })
     }
   })
+
+  test("whoami, auth list et models en cache fonctionnent sans dépendre du site", async () => {
+    const tmp = mkdtempSync(path.join(os.tmpdir(), "mai-cli-offline-"))
+    const jwt = makeJwt({
+      sub: "user_offline_1",
+      email: "offline@mai.fr",
+      username: "offline_dev",
+      tier: "pro",
+      exp: Math.floor(Date.now() / 1000) + 3600,
+    })
+    let siteRequests = 0
+    const server = Bun.serve({
+      port: 0,
+      hostname: "127.0.0.1",
+      fetch(req) {
+        siteRequests += 1
+        const url = new URL(req.url)
+        if (url.pathname === "/api/code/v1/models") {
+          return Response.json({
+            data: [
+              {
+                id: "mai-2.5-apex",
+                name: "mAI 2.5 Apex",
+                ownedBy: "mai",
+                maxContext: 512000,
+                maxOutput: 64000,
+                reasoning: true,
+                toolcall: true,
+                vision: true,
+              },
+            ],
+          })
+        }
+        return Response.json({ error: "unexpected site request" }, { status: 500 })
+      },
+    })
+    try {
+      const env = {
+        HOME: tmp,
+        XDG_CONFIG_HOME: path.join(tmp, "config"),
+        XDG_DATA_HOME: path.join(tmp, "data"),
+        XDG_STATE_HOME: path.join(tmp, "state"),
+        MAI_CODE_API_BASE: `http://127.0.0.1:${server.port}/api/code`,
+        NO_PROXY: "127.0.0.1,localhost,::1",
+        no_proxy: "127.0.0.1,localhost,::1",
+      }
+      writeStoredMaiSession(
+        {
+          token: jwt,
+          email: "offline@mai.fr",
+          username: "offline_dev",
+          tier: "pro",
+          updatedAt: new Date().toISOString(),
+        },
+        { env },
+      )
+
+      // 1. whoami et auth list n'appellent jamais le site.
+      const whoamiRes = await runCli(["whoami", "--format", "json"], env)
+      expect(whoamiRes.exitCode).toBe(0)
+      expect(JSON.parse(whoamiRes.stdout)).toMatchObject({
+        authenticated: true,
+        email: "offline@mai.fr",
+        username: "offline_dev",
+        tier: "pro",
+        source: "session",
+      })
+
+      const authListRes = await runCli(["auth", "list", "--format", "json"], env)
+      expect(authListRes.exitCode).toBe(0)
+      expect(JSON.parse(authListRes.stdout)).toMatchObject({
+        authenticated: true,
+        provider: "mai",
+        email: "offline@mai.fr",
+        tier: "pro",
+      })
+      expect(siteRequests).toBe(0)
+
+      // 2. Premier appel à `mai models` remplit le cache disque local.
+      const firstModels = await runCli(["models"], env)
+      expect(firstModels.exitCode).toBe(0)
+      expect(firstModels.stdout).toContain("mai/mai-2.5-apex")
+      expect(siteRequests).toBe(1)
+
+      // 3. Arrêt complet du site : `whoami`, `auth list` et `models` (cache) continuent à fonctionner.
+      server.stop(true)
+      const offlineModels = await runCli(["models"], { ...env, MAI_CODE_OFFLINE: "1" })
+      expect(offlineModels.exitCode).toBe(0)
+      expect(offlineModels.stdout).toContain("mai/mai-2.5-apex")
+      expect(siteRequests).toBe(1)
+    } finally {
+      server.stop(true)
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 20_000)
 })

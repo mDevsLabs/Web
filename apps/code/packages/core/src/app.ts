@@ -25,7 +25,6 @@ export function useragent(app: Info) {
 
 export const layer = (input?: Partial<Info>) => Layer.succeed(Service, make(input))
 
-export const configured = (input?: Partial<Info>) =>
-  makeGlobalNode({ service: Service, layer: layer(input), deps: [] })
+export const configured = (input?: Partial<Info>) => makeGlobalNode({ service: Service, layer: layer(input), deps: [] })
 
 export const node = configured()

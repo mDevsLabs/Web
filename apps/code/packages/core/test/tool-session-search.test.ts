@@ -31,7 +31,12 @@ const encode = Schema.encodeSync(SessionMessage.Info)
 const documents = (on?: boolean) =>
   on === undefined
     ? []
-    : [new Document({ type: "document", info: new Info({ experimental: new ConfigExperimental.Info({ sqlite_fts: on }) }) })]
+    : [
+        new Document({
+          type: "document",
+          info: new Info({ experimental: new ConfigExperimental.Info({ sqlite_fts: on }) }),
+        }),
+      ]
 
 const it = testEffect(SessionSearch.layer.pipe(Layer.provideMerge(makePluginTestLayer())))
 
@@ -52,36 +57,38 @@ const runCode = (registry: Tool.Interface, code: string) =>
   })
 
 describe("SessionSearchTools", () => {
-  it.live("registers session_search and session_read only when sqlite_fts is enabled, and reloads on config.updated", () =>
-    Effect.gen(function* () {
-      const bus = yield* Bus.Service
-      const config = yield* Config.Test
-      const plugins = yield* Plugin.Service
-      const tools = yield* Tool.Service
-      yield* config.setEntries(documents(false))
-      yield* SessionSearchTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
+  it.live(
+    "registers session_search and session_read only when sqlite_fts is enabled, and reloads on config.updated",
+    () =>
+      Effect.gen(function* () {
+        const bus = yield* Bus.Service
+        const config = yield* Config.Test
+        const plugins = yield* Plugin.Service
+        const tools = yield* Tool.Service
+        yield* config.setEntries(documents(false))
+        yield* SessionSearchTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
 
-      expect(yield* paths(tools)).not.toContain("mai.session.search")
-      expect(yield* paths(tools)).not.toContain("mai.session.read")
+        expect(yield* paths(tools)).not.toContain("mai.session.search")
+        expect(yield* paths(tools)).not.toContain("mai.session.read")
 
-      yield* config.setEntries(documents(true))
-      yield* bus.publish(Event.Updated, {})
-      const deadline = Date.now() + 5_000
-      while (!(yield* paths(tools)).includes("mai.session.search") && Date.now() < deadline) {
-        yield* Effect.sleep("5 millis")
-      }
+        yield* config.setEntries(documents(true))
+        yield* bus.publish(Event.Updated, {})
+        const deadline = Date.now() + 5_000
+        while (!(yield* paths(tools)).includes("mai.session.search") && Date.now() < deadline) {
+          yield* Effect.sleep("5 millis")
+        }
 
-      expect(yield* paths(tools)).toContain("mai.session.search")
-      expect(yield* paths(tools)).toContain("mai.session.read")
+        expect(yield* paths(tools)).toContain("mai.session.search")
+        expect(yield* paths(tools)).toContain("mai.session.read")
 
-      const listed = yield* tools.list()
-      const searchTool = listed.find((def) => def.name === "search")
-      const readTool = listed.find((def) => def.name === "read")
-      expect(searchTool?.options?.namespace).toBe("mai.session")
-      expect(searchTool?.options?.codemode).toEqual({ idempotent: true })
-      expect(readTool?.options?.namespace).toBe("mai.session")
-      expect(readTool?.options?.codemode).toEqual({ idempotent: true })
-    }),
+        const listed = yield* tools.list()
+        const searchTool = listed.find((def) => def.name === "search")
+        const readTool = listed.find((def) => def.name === "read")
+        expect(searchTool?.options?.namespace).toBe("mai.session")
+        expect(searchTool?.options?.codemode).toEqual({ idempotent: true })
+        expect(readTool?.options?.namespace).toBe("mai.session")
+        expect(readTool?.options?.codemode).toEqual({ idempotent: true })
+      }),
   )
 
   it.effect("executes session_search and session_read through Code Mode", () =>
@@ -164,9 +171,14 @@ describe("SessionSearchTools", () => {
       expect(searched.status).toBe("completed")
       const scoped = JSON.parse(searched.content?.[0]?.type === "text" ? searched.content[0].text : "")
       expect(scoped.results.map((r: { sessionID: string }) => r.sessionID)).toEqual([targetSession])
-      const everywhere = yield* runCode(tools, `return await tools.mai.session.search({ query: "walrus", scope: "all" })`)
+      const everywhere = yield* runCode(
+        tools,
+        `return await tools.mai.session.search({ query: "walrus", scope: "all" })`,
+      )
       const all = JSON.parse(everywhere.content?.[0]?.type === "text" ? everywhere.content[0].text : "")
-      expect(all.results.map((r: { sessionID: string }) => r.sessionID).toSorted()).toEqual(["ses_elsewhere", targetSession].toSorted())
+      expect(all.results.map((r: { sessionID: string }) => r.sessionID).toSorted()).toEqual(
+        ["ses_elsewhere", targetSession].toSorted(),
+      )
 
       const read = yield* runCode(
         tools,

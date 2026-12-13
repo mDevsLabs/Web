@@ -3,11 +3,11 @@
 Client du serveur local, en trois transports : Promise, Effect et Solid. Le
 contrat vient du protocole et le code généré couvre chaque route.
 
-| | |
-| --- | --- |
-| Dossier | `packages/client` |
-| Typecheck | `bun run typecheck` |
-| Tests | `bun run test` |
+|             |                                |
+| ----------- | ------------------------------ |
+| Dossier     | `packages/client`              |
+| Typecheck   | `bun run typecheck`            |
+| Tests       | `bun run test`                 |
 | Publication | `publishConfig.access: public` |
 
 ## Structure

@@ -136,7 +136,7 @@ export function ungroup(state: PinsState, groupId: string): PinsState {
   const index = state.items.findIndex((item) => item.type === "group" && item.id === groupId)
   const group = state.items[index]
 
-  if (!group || group.type !== "group") return state
+  if (group?.type !== "group") return state
 
   return withItems(
     state,

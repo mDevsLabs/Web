@@ -93,7 +93,12 @@ export function ConsoleIcon() {
     >
       <rect width="512" height="512" rx="96" fill="#131010" />
       <path d="M320 224V352H192V224H320Z" fill="#5A5858" />
-      <path fill-rule="evenodd" clip-rule="evenodd" d="M384 416H128V96H384V416ZM320 160H192V352H320V160Z" fill="white" />
+      <path
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        d="M384 416H128V96H384V416ZM320 160H192V352H320V160Z"
+        fill="white"
+      />
     </svg>
   )
 }

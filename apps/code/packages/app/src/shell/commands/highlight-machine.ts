@@ -14,8 +14,7 @@ export type PaletteHighlightEvent =
   | { readonly type: "disposed" }
 
 export type PaletteHighlightEffect =
-  | { readonly type: "preview.apply"; readonly entryID: string }
-  | { readonly type: "preview.revert" }
+  { readonly type: "preview.apply"; readonly entryID: string } | { readonly type: "preview.revert" }
 
 export type PaletteHighlightTransition = {
   readonly state: PaletteHighlightState

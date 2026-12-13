@@ -1,6 +1,6 @@
 {
   "name": "@mdevs/mai-session-ui",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -86,9 +86,9 @@
     "@solid-primitives/resize-observer": "catalog:",
     "diff": "catalog:",
     "effect": "catalog:",
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.1",
     "marked": "catalog:",
-    "pele": "1.7.0",
+    "pele": "1.13.0",
     "solid-js": "catalog:"
   },
   "description": "Composants de session, timeline et diff `@pierre/diffs` mAI Code",

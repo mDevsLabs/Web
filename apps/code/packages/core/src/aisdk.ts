@@ -194,10 +194,9 @@ function prepareOptions(model: RuntimeInfo, pkg: string, outbound: Fetch, bearer
     if (certified) Object.assign(opts, certified.init, { redirect: "error" })
     const send: Fetch = certified ? certified.fetch : isFetch(customFetch) ? customFetch : outbound
     const middleware = httpMiddleware.getStore()
-    const res = await (
-      middleware
-        ? throughMiddleware(middleware, send, target.input, { ...opts, timeout: false })
-        : send(target.input, { ...opts, timeout: false })
+    const res = await (middleware
+      ? throughMiddleware(middleware, send, target.input, { ...opts, timeout: false })
+      : send(target.input, { ...opts, timeout: false })
     ).finally(() => clearTimeout(headerTimer))
     if (timeouts.chunkTimeout === false) return res
     return wrapSSE(res, timeouts.chunkTimeout, chunks)

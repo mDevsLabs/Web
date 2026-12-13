@@ -13,9 +13,9 @@ import { descendants, header, image, renderMedia, video } from "../fixture/media
 const kinds = {
   image: { item: (id: string) => image(id) },
   video: { item: (id: string) => video(id) },
-  webm: { item: (id: string) => other(id, "video", "video/webm"), failure: "Can't play video/webm" },
-  pdf: { item: (id: string) => other(id, "other", "application/pdf"), failure: "No preview for this file" },
-  broken: { item: (id: string) => video(id, { path: import.meta.path }), failure: "Can't play this video" },
+  webm: { item: (id: string) => other(id, "video", "video/webm"), failure: "Impossible de lire video/webm" },
+  pdf: { item: (id: string) => other(id, "other", "application/pdf"), failure: "Aucun aperçu pour ce fichier" },
+  broken: { item: (id: string) => video(id, { path: import.meta.path }), failure: "Impossible de lire cette vidéo" },
 } as const
 const keys = ["[", "]", "left", "right", "up", "down", " ", ".", "9", "m", "l", "+", "+", "-", "r", "i", "?", "c", "x"]
 const size = FastCheck.tuple(FastCheck.integer({ min: 30, max: 160 }), FastCheck.integer({ min: 8, max: 50 }))
@@ -102,8 +102,12 @@ test("the viewer follows a model of its keys, clicks and sizes, and keeps the ke
           await click(viewer.find("media-viewer")!.getChildren()[0]!.getChildren()[0]!)
           await viewer.app.renderOnce()
           const path = !panels.keys && mediaPath(items[model.index]!)
-          const menu = texts(viewer.app.renderer.root).filter((text) => /^(Copy path|Open folder) /.test(text))
-          expect(menu).toEqual(path ? [`Copy path ${path}`, "Open folder in system file manager"] : [])
+          const menu = texts(viewer.app.renderer.root).filter((text) =>
+            /^(Copier le chemin|Ouvrir le dossier) /.test(text),
+          )
+          expect(menu).toEqual(
+            path ? [`Copier le chemin ${path}`, "Ouvrir le dossier dans l’explorateur de fichiers"] : [],
+          )
           if (path) viewer.app.mockInput.pressEnter()
           if (path) copied.push(path)
         } else if (typeof operation === "string") await viewer.press(operation)
@@ -114,12 +118,12 @@ test("the viewer follows a model of its keys, clicks and sizes, and keeps the ke
           const panel = viewer.find("media-viewer-keys")!
           for (const _ of Array(40)) await viewer.app.mockMouse.scroll(panel.x, panel.y, operation.wheel)
           await viewer.app.renderOnce()
-          expect(viewer.frame()).toContain(operation.wheel === "up" ? "Playback" : "?      Keys")
+          expect(viewer.frame()).toContain(operation.wheel === "up" ? "Lecture" : "?      Touches")
         } else if ("card" in operation) {
           const card = viewer.find("media-viewer-filmstrip")?.getChildren()[operation.card % items.length]
           if (!card) continue
           await click({ x: card.x + 1, y: card.y + 1 })
-          if (!panels.keys) go(Number.parseInt(texts(card).at(-1)!))
+          if (!panels.keys) go(Number.parseInt(texts(card).at(-1)!, 10))
         } else if ("dialog" in operation) {
           // A dialog over the viewer takes every key, the comma too, and leaves the viewer as it was.
           let field: TextareaRenderable | undefined
@@ -138,7 +142,7 @@ test("the viewer follows a model of its keys, clicks and sizes, and keeps the ke
         }
         await viewer.app.renderOnce()
         if (typeof operation === "string") effects[operation]?.()
-        if (operation === "c" && mediaPath(items[model.index]!)) expect(viewer.frame()).toContain("Path copied")
+        if (operation === "c" && mediaPath(items[model.index]!)) expect(viewer.frame()).toContain("Chemin copié")
         viewer.toast().dismiss()
         expect(viewer.media().viewer() !== undefined).toBe(model.open)
         if (!model.open) break
@@ -146,7 +150,7 @@ test("the viewer follows a model of its keys, clicks and sizes, and keeps the ke
         await viewer.app.renderOnce()
         // Plain values only: a failed assertion on a renderable makes Bun print its whole graph, which runs out of memory.
         const item = items[model.index]!
-        const position = `${model.index + 1} of ${items.length}`
+        const position = `${model.index + 1} sur ${items.length}`
         const [box, stage] = [viewer.find("media-viewer")!, viewer.find("media-viewer-stage")!]
         const [info, keys, osd] = ["info", "keys", "osd"].map((id) => viewer.find(`media-viewer-${id}`))
         const video = playable() ? player() : undefined
@@ -174,18 +178,18 @@ test("the viewer follows a model of its keys, clicks and sizes, and keeps the ke
         // At any size: the viewer fills the terminal, and its header, panels, controls and filmstrip fit and show.
         const frame = viewer.frame()
         const cards = viewer.find("media-viewer-filmstrip")?.getChildren() ?? []
-        const strip = cards.map((card) => Number.parseInt(texts(card).at(-1)!))
+        const strip = cards.map((card) => Number.parseInt(texts(card).at(-1)!, 10))
         const broken = Object.entries({
           size: box.width === terminal.width && box.height === terminal.height,
           header: keys || new RegExp(`^${model.index}-\\S+ {2,}${position}  esc$`).test(header(frame)),
           info: !info || within(info, stage),
           keys: !keys || within(keys, { x: 1, y: 1, width: terminal.width - 2, height: terminal.height - 2 }),
-          scroll: !keys || keys.height >= terminal.height - 2 || frame.includes("Playback"),
+          scroll: !keys || keys.height >= terminal.height - 2 || frame.includes("Lecture"),
           controls: keys || !video || /[▶⏸] {2}\d:\d\d {2}[━●]/.test(frame),
           filmstrip: cards.length > 0 === (items.length > 1 && terminal.height >= 24),
           run: strip.every((index, at) => index === strip[0]! + at) && (!cards.length || strip.includes(model.index)),
           cards: cards.every((card) => within(card, terminal)),
-          notice: operation !== "c" || !!mediaPath(item) || texts(osd).join() === "No file to copy",
+          notice: operation !== "c" || !!mediaPath(item) || texts(osd).join() === "Aucun fichier à copier",
         }).flatMap(([name, holds]) => (holds ? [] : [name]))
         expect(broken).toEqual([])
       }

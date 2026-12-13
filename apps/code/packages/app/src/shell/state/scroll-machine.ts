@@ -1,8 +1,7 @@
 // Session scroll positions wait in a debounce before they are written to the layout store. `dirty` holds the sessions
 // with a write still waiting.
 export type ScrollPersistenceState =
-  | { readonly status: "active"; readonly dirty: ReadonlySet<string> }
-  | { readonly status: "disposed" }
+  { readonly status: "active"; readonly dirty: ReadonlySet<string> } | { readonly status: "disposed" }
 
 export type ScrollPersistenceEvent =
   | { readonly type: "edited"; readonly sessionKey: string }

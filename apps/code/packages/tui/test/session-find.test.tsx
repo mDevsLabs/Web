@@ -271,8 +271,8 @@ test("Find highlights prompts and markdown, moves between matches, and clears on
   // Find takes the prompt's place.
   await app.waitForFrame(
     (frame) =>
-      frame.includes("Find in session...") &&
-      frame.includes("shift+enter previous") &&
+      frame.includes("Rechercher dans la session...") &&
+      frame.includes("maj+entrée précédent") &&
       !frame.includes("Demo Model") &&
       app.renderer.currentFocusedRenderable instanceof InputRenderable,
   )
@@ -280,30 +280,31 @@ test("Find highlights prompts and markdown, moves between matches, and clears on
   // The first match is the oldest, so the transcript scrolls up to it.
   await waitForHighlightedFrame(
     app,
-    (frame) => frame.includes("Find · 1 of 5") && frame.includes("Where is the needle?") && painted().length === 4,
+    (frame) =>
+      frame.includes("Rechercher · 1 sur 5") && frame.includes("Where is the needle?") && painted().length === 4,
   )
   expect(painted()).toEqual(["needle", "Needle", "needle", "needle"])
   await app.waitFor(() => currentOn().length === 1)
   expect(currentOn()).toEqual(["Where is the needle?"])
 
   app.mockInput.pressEnter()
-  await app.waitForFrame((frame) => frame.includes("Find · 2 of 5"))
+  await app.waitForFrame((frame) => frame.includes("Rechercher · 2 sur 5"))
   await app.waitFor(() => currentOn()[0] === "The Needle is in the code:")
   app.mockInput.pressEnter()
-  await app.waitForFrame((frame) => frame.includes("Find · 3 of 5"))
+  await app.waitForFrame((frame) => frame.includes("Rechercher · 3 sur 5"))
   await app.waitFor(() => currentOn()[0] === "const needle = 1")
   // The cell's text also appears in the code block above it.
   app.mockInput.pressEnter()
-  await app.waitForFrame((frame) => frame.includes("Find · 4 of 5"))
+  await app.waitForFrame((frame) => frame.includes("Rechercher · 4 sur 5"))
   await app.waitFor(() => currentOn().length === 1 && currentOn()[0]!.includes("hay"))
   app.mockInput.pressArrow("up")
   app.mockInput.pressArrow("up")
   app.mockInput.pressArrow("up")
   app.mockInput.pressArrow("up")
-  await app.waitForFrame((frame) => frame.includes("Find · 5 of 5") && frame.includes("Last needle here"))
+  await app.waitForFrame((frame) => frame.includes("Rechercher · 5 sur 5") && frame.includes("Last needle here"))
 
   app.mockInput.pressEscape()
-  await app.waitForFrame((frame) => !frame.includes("shift+enter previous") && frame.includes("Demo Model"))
+  await app.waitForFrame((frame) => !frame.includes("maj+entrée précédent") && frame.includes("Demo Model"))
   // The prompt comes back with focus.
   await app.waitFor(() => {
     const focused = app.renderer.currentFocusedRenderable
@@ -317,12 +318,13 @@ test("Find highlights prompts and markdown, moves between matches, and clears on
     app.mockInput.pressKey("f")
     await app.waitForFrame(
       (frame) =>
-        frame.includes("Find in session...") && app.renderer.currentFocusedRenderable instanceof InputRenderable,
+        frame.includes("Rechercher dans la session...") &&
+        app.renderer.currentFocusedRenderable instanceof InputRenderable,
     )
     await app.mockInput.typeText(query)
   }
   await search("typescript")
-  await app.waitForFrame((frame) => frame.includes("Find · 1 of 1"))
+  await app.waitForFrame((frame) => frame.includes("Rechercher · 1 sur 1"))
   await app.waitFor(() => currentOn("typescript")[0] === "We use typescript, foobar.")
   // A code block streamed in after the current match while Find is open is counted and painted.
   app.events.emit({
@@ -331,10 +333,7 @@ test("Find highlights prompts and markdown, moves between matches, and clears on
     type: "session.text.delta",
     data: { sessionID, assistantMessageID: "message-01a", ordinal: 0, delta: "\n\n```sh\necho typescript\n```" },
   })
-  await waitForHighlightedFrame(
-    app,
-    (frame) => frame.includes("Find · 1 of 2") && painted("typescript").length === 2,
-  )
+  await waitForHighlightedFrame(app, (frame) => frame.includes("Find · 1 of 2") && painted("typescript").length === 2)
   app.mockInput.pressEscape()
   await app.waitForFrame((frame) => frame.includes("Demo Model"))
   await search("foobar")

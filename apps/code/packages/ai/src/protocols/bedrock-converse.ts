@@ -45,10 +45,7 @@ type BedrockToolUseBlock = {
 }
 
 type BedrockToolResultContentItem =
-  | { readonly text: string }
-  | { readonly json: unknown }
-  | BedrockMedia.ImageBlock
-  | BedrockMedia.DocumentBlock
+  { readonly text: string } | { readonly json: unknown } | BedrockMedia.ImageBlock | BedrockMedia.DocumentBlock
 
 type BedrockToolResultBlock = {
   readonly toolResult: {
@@ -341,7 +338,6 @@ const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest, breakpoi
         }
         if (part.type === "media") {
           content.push(...(yield* BedrockMedia.lower(part, documentNames)))
-          continue
         }
       }
       const previous = messages.at(-1)
@@ -377,7 +373,6 @@ const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest, breakpoi
         }
         if (part.type === "tool-call") {
           content.push(lowerToolCall(part, normalizeID))
-          continue
         }
       }
       if (content.length > 0) messages.push({ role: "assistant", content })

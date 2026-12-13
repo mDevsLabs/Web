@@ -701,7 +701,7 @@ function Icon(props: { style: ProjectIconStyle; name: string; size: number; anim
     const tick = (now: number) => {
       const seconds = Math.min((now - last) / 1000, 0.1)
       last = now
-      time = hovering ? time + seconds : time * Math.pow(0.002, seconds)
+      time = hovering ? time + seconds : time * 0.002 ** seconds
 
       if (!hovering && time < 0.01) {
         time = 0

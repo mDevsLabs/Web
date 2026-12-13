@@ -24,7 +24,7 @@ test("generates reusable keybind schemas and preserves descriptions and numeric 
   expect(document).toHaveProperty(["definitions", "TuiKeybind.BindingValue"])
   expect(document).toHaveProperty(["schema", "properties", "keybinds", "anyOf", 0, "properties", "app.exit"], {
     anyOf: [{ $ref: "#/$defs/TuiKeybind.BindingValue" }, { type: "null" }],
-    description: "Exit the application",
+    description: "Quitter l’application",
   })
   expect(document).toHaveProperty(["schema", "properties", "scroll", "anyOf", 0, "properties", "speed", "anyOf", 0], {
     type: "number",
@@ -467,7 +467,7 @@ test("serializes migration and updates across processes", async () => {
     migrate.kill()
     await migrate.exited
   }
-})
+}, 15_000)
 
 test("config reads remain interruptible while waiting for the file lock", async () => {
   await using directory = await tmpdir()

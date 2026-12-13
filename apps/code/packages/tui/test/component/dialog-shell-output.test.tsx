@@ -120,9 +120,9 @@ async function setup(width: number, output = "", newDesigns = false) {
 
 test.each([40, 100])("shell output opens, follows, scrolls, and survives exit at %s columns", async (width) => {
   await using app = await setup(width, Array.from({ length: 50 }, (_, i) => `Frame ${i + 1}\n`).join(""))
-  expect(app.captureCharFrame()).toContain("output")
+  expect(app.captureCharFrame()).toContain("sortie")
   app.mockInput.pressEnter()
-  await app.waitForFrame((frame) => frame.includes("Shell output") && frame.includes("Frame 50"))
+  await app.waitForFrame((frame) => frame.includes("Sortie shell") && frame.includes("Frame 50"))
   const scroll = app.renderer.root.findDescendantById("shell-output-scroll")
   if (!(scroll instanceof ScrollBoxRenderable)) throw new Error("Output scrollbox missing")
   expect(scroll.scrollTop).toBeGreaterThan(0)
@@ -167,7 +167,7 @@ test.each([40, 100])("shell output opens, follows, scrolls, and survives exit at
   expect(reads.every((request) => request.url.searchParams.has("location[workspace]") === false)).toBe(true)
 
   app.mockInput.pressEscape()
-  await app.waitForFrame((frame) => !frame.includes("Shell output") && frame.includes("No shell commands"))
+  await app.waitForFrame((frame) => !frame.includes("Sortie shell") && frame.includes("Aucune commande shell"))
   const count = app.requests.length
   await Bun.sleep(60)
   expect(app.requests).toHaveLength(count)
@@ -176,16 +176,16 @@ test.each([40, 100])("shell output opens, follows, scrolls, and survives exit at
 test("empty output explains redirection, retries errors, and preserves output after removal", async () => {
   await using app = await setup(100)
   app.mockInput.pressEnter()
-  await app.waitForFrame((frame) => frame.includes("No captured output") && frame.includes("redirected"))
+  await app.waitForFrame((frame) => frame.includes("Aucune sortie capturée") && frame.includes("redirigées"))
   app.state.failure = true
-  await app.waitForFrame((frame) => frame.includes("Retrying"), { maxPasses: 100 })
+  await app.waitForFrame((frame) => frame.includes("Nouvel essai"), { maxPasses: 100 })
   app.state.failure = false
   app.state.output = "Recovered output\n"
-  await app.waitForFrame((frame) => frame.includes("Recovered output") && !frame.includes("Retrying"), {
+  await app.waitForFrame((frame) => frame.includes("Recovered output") && !frame.includes("Nouvel essai"), {
     maxPasses: 100,
   })
   app.state.missing = true
-  await app.waitForFrame((frame) => frame.includes("no longer available"), { maxPasses: 100 })
+  await app.waitForFrame((frame) => frame.includes("plus disponible"), { maxPasses: 100 })
   expect(app.captureCharFrame()).toContain("Recovered output")
   const count = app.requests.length
   await Bun.sleep(60)
@@ -195,7 +195,7 @@ test("empty output explains redirection, retries errors, and preserves output af
 test.each([40, 100])("mouse-wheel scrolling pauses and resumes output following at %s columns", async (width) => {
   await using app = await setup(width, Array.from({ length: 50 }, (_, i) => `Frame ${i + 1}\n`).join(""))
   app.mockInput.pressEnter()
-  await app.waitForFrame((frame) => frame.includes("Shell output") && frame.includes("Frame 50"))
+  await app.waitForFrame((frame) => frame.includes("Sortie shell") && frame.includes("Frame 50"))
   const scroll = app.renderer.root.findDescendantById("shell-output-scroll")
   if (!(scroll instanceof ScrollBoxRenderable)) throw new Error("Output scrollbox missing")
   const bottom = scroll.scrollTop
@@ -207,7 +207,7 @@ test.each([40, 100])("mouse-wheel scrolling pauses and resumes output following 
   app.state.output += "Frame 51\n"
   await app.waitFor(() => scroll.scrollHeight > height, { maxPasses: 100 })
   expect(scroll.scrollTop).toBe(paused)
-  expect(app.captureCharFrame()).toContain("Shell output")
+  expect(app.captureCharFrame()).toContain("Sortie shell")
 
   await app.mockMouse.scroll(scroll.viewport.x + 2, scroll.viewport.y + 2, "down")
   await app.mockMouse.scroll(scroll.viewport.x + 2, scroll.viewport.y + 2, "down")
@@ -226,7 +226,7 @@ test("large captures open at a bounded tail and clicking a shell opens the viewe
     .split("\n")
     .findIndex((line) => line.includes(app.shell.command))
   await app.mockMouse.click(6, row)
-  await app.waitForFrame((frame) => frame.includes("Latest frame") && frame.includes("Earlier output omitted"))
+  await app.waitForFrame((frame) => frame.includes("Latest frame") && frame.includes("Sortie antérieure omise"))
   const reads = app.requests.filter((request) => request.url.pathname.endsWith("/output"))
   expect(reads[0]?.url.searchParams.get("cursor")).toBe(String(Number.MAX_SAFE_INTEGER))
   expect(reads[1]?.url.searchParams.get("cursor")).toBe(String(Buffer.byteLength(app.state.output) - 65536))
@@ -236,22 +236,22 @@ test("large captures open at a bounded tail and clicking a shell opens the viewe
 test("new designs show footer actions instead of the legacy hint line", async () => {
   await using app = await setup(100, "Frame 1\n", true)
   app.mockInput.pressEnter()
-  await app.waitForFrame((frame) => frame.includes("Shell output") && frame.includes("Frame 1"))
+  await app.waitForFrame((frame) => frame.includes("Sortie shell") && frame.includes("Frame 1"))
   const frame = app.captureCharFrame()
-  expect(frame).toContain("follow end")
-  expect(frame).toContain("copy command c")
-  expect(frame).toContain("copy output o")
-  expect(frame).not.toContain("back esc")
+  expect(frame).toContain("suivre end")
+  expect(frame).toContain("copier la commande c")
+  expect(frame).toContain("copier la sortie o")
+  expect(frame).not.toContain("retour esc")
 })
 
 test("the retained 64 KiB tail starts on a whole character", async () => {
   await using app = await setup(100, "😀", true)
   app.mockInput.pressEnter()
-  await app.waitForFrame((frame) => frame.includes("Shell output") && frame.includes("😀"))
+  await app.waitForFrame((frame) => frame.includes("Sortie shell") && frame.includes("😀"))
   // The second page brings the text to 64 KiB + 1 code units, so the tail would start on the emoji's second half.
   const rest = ("x".repeat(1023) + "\n").repeat(63) + "x".repeat(1023)
   app.state.output += rest
-  await app.waitForFrame((frame) => frame.includes("Earlier output omitted"), { maxPasses: 100 })
+  await app.waitForFrame((frame) => frame.includes("Sortie antérieure omise"), { maxPasses: 100 })
   app.mockInput.pressKey("o")
   await app.waitFor(() => app.copied.length > 0)
   expect(app.copied).toEqual([rest])

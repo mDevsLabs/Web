@@ -82,7 +82,7 @@ const decodeBell = Schema.decodeUnknownOption(Push.Bell)
 
 const validURL = (callbackURL: string) => {
   const url = URL.parse(callbackURL)
-  if (!url || url.protocol !== "https:") return false
+  if (url?.protocol !== "https:") return false
   return !url.username && !url.password
 }
 

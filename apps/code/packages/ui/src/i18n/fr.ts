@@ -1,4 +1,4 @@
-export const dict = {
+const source = {
   "ui.common.fileCount.one": "{{count}} fichier",
   "ui.common.fileCount.other": "{{count}} fichiers",
   "ui.common.fileCount.many": "{{count}} fichiers",
@@ -7,7 +7,7 @@ export const dict = {
   "ui.messagePart.compaction.failed": "Échec du compactage de la session",
   "ui.messagePart.compaction.cancelled": "Compactage de session annulé",
   "ui.messagePart.compaction.interrupted": "Compactage de session interrompu",
-  "ui.messagePart.providerCompaction": "Session compactée par le fournisseur",
+  "ui.messagePart.providerCompaction": "Session compactée par le compte",
   "ui.messagePart.compaction.usage": "Entrée {{input}} · Sortie {{output}}",
   "ui.messagePart.tools.used.one": "{{count}} {{tools}} utilisé",
   "ui.messagePart.tools.used.other": "{{count}} {{tools}} utilisés",
@@ -167,6 +167,8 @@ export const dict = {
   "ui.promptInput.removeAttachment": "Supprimer la pièce jointe",
   "ui.promptInput.label": "Invite",
   "ui.promptInput.placeholder.shell": "Entrez une commande shell…",
+  "ui.promptInput.placeholder.chat":
+    "Discutez librement avec mAI, {{slash}} pour les commandes, {{at}} pour vos skills…",
   "ui.promptInput.placeholder.normal":
     "Demandez n'importe quoi, {{slash}} pour les commandes, {{at}} pour le contexte…",
   "ui.promptInput.add": "Ajouter des images et des fichiers",
@@ -481,7 +483,8 @@ export const dict = {
   "ui.secret.scope.project": "Projet",
   "ui.secret.card.global": "Secret · Global",
   "ui.secret.card.project": "Secret · Projet",
-  "ui.secret.card.tooltip": "Enregistré dans les secrets mAI Code ; retirer cette puce la détache uniquement de ce message.",
+  "ui.secret.card.tooltip":
+    "Enregistré dans les secrets mAI Code ; retirer cette puce la détache uniquement de ce message.",
   "ui.secret.status.saved": "Enregistré · Écriture seule",
   "ui.secret.status.alreadySet": "Déjà défini · Écriture seule",
   "ui.secret.status.declined": "Refusé",
@@ -493,4 +496,20 @@ export const dict = {
   "ui.secret.save": "Enregistrer",
   "ui.secret.dismiss": "Ignorer",
   "ui.secret.add": "Ajouter un secret",
-}
+} satisfies Record<string, string>
+
+export type Key = keyof typeof source
+
+export type PluralCategory = "zero" | "one" | "two" | "few" | "many" | "other"
+
+export type PluralKey = {
+  [Entry in Key]: Entry extends `${infer Base}.other` ? (`${Base}.one` extends Key ? Base : never) : never
+}[Key]
+
+export type PluralLookupKey = `${PluralKey}.${PluralCategory}`
+
+export type LocaleKey = Key | PluralLookupKey
+
+export const dict: typeof source & Record<string, string> = source
+
+export default dict

@@ -11,6 +11,7 @@ Returns: `{ data: Session.Inbox.Info[] }`
 Change a pending inbox item's delivery mode. Steering wakes session execution.
 
 Body:
+
 - `delivery: "steer" | "queue"` steer delivers before the agent's next model call, even mid-work. queue waits until the agent finishes its current work, then delivers one queued item at a time. Sending defaults to steer.
 
 Returns: nothing

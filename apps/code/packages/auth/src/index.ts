@@ -1,4 +1,6 @@
 export * from "./api-base.js"
+export * from "./cache.js"
+export * from "./catalog.generated.js"
 export * from "./env-sanitize.js"
 export * from "./errors.js"
 export * from "./models.js"

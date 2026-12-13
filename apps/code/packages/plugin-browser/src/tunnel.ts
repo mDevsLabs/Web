@@ -73,7 +73,8 @@ export function make(policy?: EgressPolicy.AttachmentPolicy) {
           )
           dispatch({ type: "open.connected", id })
           // Disposal or `close(id)` can win the race with the connect.
-          if (!BrowserTunnelMachine.isOpen(state, id)) return yield* Effect.fail(new Error("Browser attachment is closed."))
+          if (!BrowserTunnelMachine.isOpen(state, id))
+            return yield* Effect.fail(new Error("Browser attachment is closed."))
           return id
         }).pipe(Effect.onError(() => Effect.sync(() => dispatch({ type: "open.failed", id }))))
       }
@@ -131,7 +132,8 @@ export function make(policy?: EgressPolicy.AttachmentPolicy) {
             const data: Buffer = socket.read(size)
             return done(Effect.succeed({ data, eof: false }), "chunk")
           }
-          if (socket.readableEnded || socket.destroyed) done(Effect.succeed({ data: new Uint8Array(), eof: true }), "eof")
+          if (socket.readableEnded || socket.destroyed)
+            done(Effect.succeed({ data: new Uint8Array(), eof: true }), "eof")
         }
         const cleanup = () => {
           socket.off("readable", pull)

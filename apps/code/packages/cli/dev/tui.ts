@@ -117,7 +117,7 @@ export const run: Run = Effect.fn("Tui.vite")(function* (input: Parameters<Run>[
                 "@opentui/core",
                 "@opentui/core/testing",
                 "effect",
-                "@mdevs/mai-cli/vite-host",
+                "@mdevs/cli/vite-host",
                 "@mdevs/mai-client",
                 "@mdevs/mai-client/effect/service",
                 "@mdevs/mai-client/promise",
