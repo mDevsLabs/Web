@@ -19,7 +19,7 @@ export function BasePathRouter(props: BaseRouterProps) {
     return {
       value: stripBasePath(location.pathname + location.search + location.hash),
       // The router marks its own entries with only a depth; that is not app state.
-      state: state && state._depth && Object.keys(state).length === 1 ? undefined : state,
+      state: state?._depth && Object.keys(state).length === 1 ? undefined : state,
     }
   }
 

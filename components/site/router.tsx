@@ -102,4 +102,12 @@ export function Link({ href, children, ...props }: SiteLinkProps) {
   );
 }
 
+/**
+ * Lien vers l'hôte mAI (hors de `/site`). À utiliser pour l'authentification :
+ * `Link` préfixe tout chemin avec `/site`, ce qui renverrait `/login` vers une
+ * route inexistante (`/site/login`). L'autorité de session est l'hôte, pas le
+ * site vitrine.
+ */
+export const HostLink = NextLink;
+
 export default Link;

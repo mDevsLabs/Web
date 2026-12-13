@@ -438,10 +438,9 @@ export function DialogSelectModel(props: { provider?: string; model?: ModelState
     const stuckEntry = stuck >= 0 ? headerMetrics[stuck] : undefined
 
     // How far the rows under the stuck header have scrolled beneath it, from where its first row rests.
-    const hidden =
-      stuckEntry && stuckEntry.firstRow
-        ? stuckEntry.headerHeight + 4 - (stuckEntry.firstRow.getBoundingClientRect().top - origin)
-        : 0
+    const hidden = stuckEntry?.firstRow
+      ? stuckEntry.headerHeight + 4 - (stuckEntry.firstRow.getBoundingClientRect().top - origin)
+      : 0
 
     return { entries: headerMetrics, tops, stuck, hidden }
   }

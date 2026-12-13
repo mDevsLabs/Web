@@ -319,7 +319,7 @@ describe("Integration", () => {
       const credentials = yield* Credential.Service
       const integrationID = Integration.ID.make("openai")
       const methodID = Integration.MethodID.make("chatgpt")
-      const revoked = new Array<string>()
+      const revoked: string[] = []
       yield* integrations.transform((editor) =>
         editor.method.update({
           integrationID,
@@ -708,7 +708,7 @@ describe("Integration", () => {
         })
 
         const bus = yield* Bus.Service
-        const events = new Array<{ type: string; data: unknown }>()
+        const events: { type: string; data: unknown }[] = []
         yield* bus.listen((event) => Effect.sync(() => events.push({ type: event.type, data: event.data })))
         yield* integrations.connection.activate(work.id)
 

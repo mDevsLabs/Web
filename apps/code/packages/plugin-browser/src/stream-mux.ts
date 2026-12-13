@@ -599,7 +599,7 @@ export function createServerMux(socket: BrowserTunnelHost.BinarySocket, options:
 
   const handleFin = (frame: Extract<StreamWire.Frame, { readonly type: typeof StreamWire.FrameType.FIN }>) => {
     const stream = streams.get(frame.streamID)
-    if (!stream || stream.status !== "open" || !stream.target) return
+    if (stream?.status !== "open" || !stream.target) return
     if (stream.inboundFinReceived) return
     stream.inboundFinReceived = true
     stream.target.end()
@@ -998,7 +998,7 @@ export function createClientMux(socket: BrowserTunnelHost.BinarySocket, options:
     switch (frame.type) {
       case StreamWire.FrameType.OPENED: {
         const stream = streams.get(frame.streamID)
-        if (!stream || stream.status !== "opening") return
+        if (stream?.status !== "opening") return
         pendingConnects = Math.max(0, pendingConnects - 1)
         stream.status = "open"
         stream.sendWindow = frame.initialWindow
@@ -1009,7 +1009,7 @@ export function createClientMux(socket: BrowserTunnelHost.BinarySocket, options:
       }
       case StreamWire.FrameType.DATA: {
         const stream = streams.get(frame.streamID)
-        if (!stream || stream.status !== "open" || !stream.duplex) return
+        if (stream?.status !== "open" || !stream.duplex) return
         if (stream.inboundFinReceived) {
           cleanupStream(stream, {
             error: new Error("Server sent DATA after FIN."),
@@ -1040,7 +1040,7 @@ export function createClientMux(socket: BrowserTunnelHost.BinarySocket, options:
       }
       case StreamWire.FrameType.WINDOW_UPDATE: {
         const stream = streams.get(frame.streamID)
-        if (!stream || stream.status !== "open") return
+        if (stream?.status !== "open") return
         if (stream.sendWindow + frame.delta > StreamWire.MAX_STREAM_WINDOW_BYTES) {
           cleanupStream(stream, {
             error: new Error("Server sent overflowing WINDOW_UPDATE."),
@@ -1054,7 +1054,7 @@ export function createClientMux(socket: BrowserTunnelHost.BinarySocket, options:
       }
       case StreamWire.FrameType.FIN: {
         const stream = streams.get(frame.streamID)
-        if (!stream || stream.status !== "open" || !stream.duplex) return
+        if (stream?.status !== "open" || !stream.duplex) return
         stream.inboundFinReceived = true
         stream.duplex.drainInbound()
         return

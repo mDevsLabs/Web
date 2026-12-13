@@ -69,7 +69,7 @@ export const makeBlob = Effect.gen(function* () {
       const ifRange = request.headers["if-range"]
       const range =
         ifRange === undefined || ifRange.trim() === etag
-          ? ByteRange.parse(request.headers["range"], blob.bytes)
+          ? ByteRange.parse(request.headers.range, blob.bytes)
           : undefined
       if (range === "unsatisfiable")
         return HttpServerResponse.empty({

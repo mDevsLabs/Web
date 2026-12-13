@@ -824,7 +824,7 @@ export function Prompt(props: PromptProps) {
     onCleanup(registerComposer(stashSessionID, ref))
     const saved = takeDraft(stashSessionID)
     if (store.prompt.text) return
-    if (saved && saved.prompt.text) {
+    if (saved?.prompt.text) {
       input.setText(saved.prompt.text)
       setStore("prompt", saved.prompt)
       restoreExtmarksFromPrompt(saved.prompt)

@@ -93,7 +93,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
   let review: ScrollBoxRenderable | undefined
 
   const message = createMemo(() => {
-    const value = props.form.metadata?.["message"]
+    const value = props.form.metadata?.message
     return typeof value === "string" ? value : undefined
   })
   const fields = createMemo(() => {
@@ -451,7 +451,7 @@ export function FormPrompt(props: { form: FormWithLocation }) {
 
   function selectTabFromMouse(target?: FormField) {
     const targetIndex = () => {
-      const index = target ? fields().findIndex((field) => field === target) : fields().length
+      const index = target ? fields().indexOf(target) : fields().length
       return index === -1 ? fields().length : index
     }
     const move = () => selectTab(targetIndex())

@@ -652,17 +652,15 @@ function workspaceIcon(value: string) {
 
 function WorkspaceRow(props: { title: string; value: string; description: string }) {
   return (
-    <>
-      <div class="command-palette-row-main">
-        <Icon name={workspaceIcon(props.value)} class="command-palette-row-icon" />
-        <div class="command-palette-row-text">
-          <span class="command-palette-title palette-menu-title">{props.title}</span>
-          <span class="command-palette-description" dir="ltr">
-            {props.description}
-          </span>
-        </div>
+    <div class="command-palette-row-main">
+      <Icon name={workspaceIcon(props.value)} class="command-palette-row-icon" />
+      <div class="command-palette-row-text">
+        <span class="command-palette-title palette-menu-title">{props.title}</span>
+        <span class="command-palette-description" dir="ltr">
+          {props.description}
+        </span>
       </div>
-    </>
+    </div>
   )
 }
 

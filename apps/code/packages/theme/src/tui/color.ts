@@ -14,12 +14,12 @@ function hue(value: number) {
 
 function linearToSrgb(value: number) {
   if (value <= 0.0031308) return value * 12.92
-  return 1.055 * Math.pow(value, 1 / 2.4) - 0.055
+  return 1.055 * value ** (1 / 2.4) - 0.055
 }
 
 function srgbToLinear(value: number) {
   if (value <= 0.04045) return value / 12.92
-  return Math.pow((value + 0.055) / 1.055, 2.4)
+  return ((value + 0.055) / 1.055) ** 2.4
 }
 
 export function rgbToOklch(red: number, green: number, blue: number): OklchColor {
@@ -60,7 +60,7 @@ function fitOklch(color: OklchColor): OklchColor {
 
   const fitted = Array.from({ length: 24 }).reduce<OklchColor | undefined>((result, _, index) => {
     if (result) return result
-    const next = { ...base, c: base.c * Math.pow(0.9, index + 1) }
+    const next = { ...base, c: base.c * 0.9 ** (index + 1) }
     const output = oklchToRgb(next)
     if (output.r >= 0 && output.r <= 1 && output.g >= 0 && output.g <= 1 && output.b >= 0 && output.b <= 1) return next
   }, undefined)

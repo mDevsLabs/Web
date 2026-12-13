@@ -48,7 +48,7 @@ export function stepEffort(input: {
   const options = [undefined, ...input.scale.filter((name) => input.variants.includes(name))]
   const index = options.indexOf(input.current)
 
-  return options[Math.max(0, Math.min(options.length - 1, (index < 0 ? 0 : index) + input.delta))]
+  return options[Math.max(0, Math.min(options.length - 1, Math.max(index, 0) + input.delta))]
 }
 
 /** A speed a model can run at, with its price as a multiple of the standard speed's when known. */

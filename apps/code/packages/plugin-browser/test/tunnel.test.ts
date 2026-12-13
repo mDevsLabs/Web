@@ -90,7 +90,7 @@ test("finished tunnels free their slots without tunnel.close", async () => {
   const finish = async () => {
     const id = await Effect.runPromise(tunnel.open({ host: "127.0.0.1", port: address.port }))
     await Effect.runPromise(tunnel.write(id, new Uint8Array([1]), true))
-    while (!(await Effect.runPromise(tunnel.read(id))).eof) continue
+    while (!(await Effect.runPromise(tunnel.read(id))).eof);
   }
   try {
     await Promise.all(Array.from({ length: 64 }, finish))

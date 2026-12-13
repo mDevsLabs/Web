@@ -98,9 +98,7 @@ describe("ToolOutput", () => {
             { type: "text", text: text.slice(0, 20) },
             {
               type: "text",
-              text: expect.stringMatching(
-                new RegExp("^\\[showing lines 1-1 of 1 \\(last line cut\\); full output saved to .+\\]$"),
-              ),
+              text: expect.stringMatching(/^\[showing lines 1-1 of 1 \(last line cut\); full output saved to .+\]$/),
             },
           ])
         }),

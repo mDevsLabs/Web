@@ -35,7 +35,7 @@ function replay(events: readonly JobsEvent[]) {
 
       return { state: next.state, effects: [...result.effects, ...next.effects] }
     },
-    { state: initialJobsState, effects: new Array<JobsEffect>() },
+    { state: initialJobsState, effects: [] as JobsEffect[] },
   )
 }
 

@@ -77,7 +77,7 @@ describe("Credential", () => {
       const credentials = yield* Credential.Service
       const bus = yield* Bus.Service
       const integrationID = Integration.ID.make("openai")
-      const events = new Array<Event.Payload>()
+      const events: Event.Payload[] = []
       yield* bus.listen((event) => Effect.sync(() => events.push(event)))
 
       const older = yield* credentials
@@ -162,7 +162,7 @@ describe("Credential", () => {
         .run()
         .pipe(Effect.orDie)
 
-      const events = new Array<Event.Payload>()
+      const events: Event.Payload[] = []
       yield* bus.listen((event) => Effect.sync(() => events.push(event)))
       yield* credentials.activate(newest.id)
       yield* credentials.remove(oldest.id)
@@ -230,7 +230,7 @@ describe("Credential", () => {
       const bus = yield* Bus.Service
       const database = yield* Database.Service
       const integrationID = Integration.ID.make("openai")
-      const events = new Array<Event.Payload>()
+      const events: Event.Payload[] = []
       yield* bus.listen((event) => Effect.sync(() => events.push(event)))
 
       const first = yield* credentials.create({

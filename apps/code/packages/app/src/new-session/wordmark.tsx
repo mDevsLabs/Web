@@ -1212,6 +1212,6 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v))
 
 const seg = (t: number, from: number, to: number) => clamp01((t - from) / (to - from))
 
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
+const easeOut = (t: number) => 1 - (1 - t) ** 3
 
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)

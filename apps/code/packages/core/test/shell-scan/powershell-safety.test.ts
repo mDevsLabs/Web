@@ -94,7 +94,7 @@ describe("PowerShell scanner safety", () => {
     'ForEach-Object { Write-Output "it\'s } literal"; Remove-Item victim }',
     'ForEach-Object { Write-Output "a\'b{c}"; Remove-Item victim }',
     "ForEach-Object { Write-Output '`'; Remove-Item victim }",
-    'ForEach-Object { Write-Output "a`\"}b"; Remove-Item victim }',
+    'ForEach-Object { Write-Output "a`"}b"; Remove-Item victim }',
     'ForEach-Object { Write-Output "a""}b"; Remove-Item victim }',
   ])("keeps block delimiters inside strings: %s", (input) => {
     const result = ShellScan.scanPowerShell(input)

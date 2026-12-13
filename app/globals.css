@@ -561,6 +561,18 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
+/*
+ * Un champ placé dans un InputGroup porte l'anneau de son groupe, arrondi.
+ *
+ * `outline-hidden` du composant vit dans `@layer utilities` : il perd contre
+ * la règle globale non stratifiée ci-dessus, et un rectangle net décalé
+ * s'affichait autour du champ de recherche (sélecteur de modèle).
+ */
+[data-slot="input-group-control"]:focus-visible,
+[data-slot="command-input"]:focus-visible {
+  outline: none;
+}
+
 @utility text-balance {
   text-wrap: balance;
 }

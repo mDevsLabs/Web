@@ -30,7 +30,7 @@ const mapEndpointSubscribeError = (error: unknown) =>
       : new ClientError({ cause: error })
 const EndpointSubscribe = (raw: RawGroup) => () =>
   Stream.unwrap(
-    raw["subscribe"]({}).pipe(
+    raw.subscribe({}).pipe(
       Effect.mapError(mapEndpointSubscribeError),
       Effect.map((stream) => stream.pipe(Stream.mapError(mapEndpointSubscribeError))),
     ),

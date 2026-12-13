@@ -326,7 +326,7 @@ export class PatchmarkStream {
         }
         if (!hasVisibleAfter) {
           const lastChild = children[children.length - 1]
-          const openAfter = lastChild && lastChild.open && children.length - 1 > last ? lastChild : null
+          const openAfter = lastChild?.open && children.length - 1 > last ? lastChild : null
           if (!openAfter && !visible) break
           const mayBeDef =
             (openAfter && openAfter.type === "paragraph" && openAfter.content.charCodeAt(0) === 0x5b) ||
@@ -576,7 +576,7 @@ export class PatchmarkStream {
   ): { blocks: MarkdownBlock[]; refmap: RefMap | null; refsAdded: string[] } {
     const children = this.parser.doc.children
     const last = children[children.length - 1]
-    const openChild = last && last.open ? last : null
+    const openChild = last?.open ? last : null
     const openIndex = openChild ? children.length - 1 : -1
     if (this.settledNodes >= children.length && !visible) {
       return { blocks: [], refmap: null, refsAdded: [] }

@@ -2503,7 +2503,7 @@ describe("ShellTool", () => {
         )
         expect(settled.metadata).toMatchObject({ exit: 0, truncated: true })
         const content = settled.content?.[0]
-        if (!content || content.type !== "text") throw new Error("Expected text content")
+        if (content?.type !== "text") throw new Error("Expected text content")
         // Windows shells emit CRLF; the assertion targets line limits, not line endings.
         expect(content.text.replaceAll("\r\n", "\n")).toMatch(
           /^one\n\n\[line 2 of 3 cut \(\d+ bytes\); full output saved to [^\]]+\]\n\nthree$/,
@@ -2521,7 +2521,7 @@ describe("ShellTool", () => {
       )
       expect(settled.metadata).toMatchObject({ exit: 0, truncated: true })
       const content = settled.content?.[0]
-      if (!content || content.type !== "text") throw new Error("Expected text content")
+      if (content?.type !== "text") throw new Error("Expected text content")
       return content.text
     })
 

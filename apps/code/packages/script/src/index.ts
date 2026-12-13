@@ -18,8 +18,8 @@ if (!semver.satisfies(process.versions.bun, expectedBunVersionRange)) {
 }
 
 const env = {
-  MAI_CODE_CHANNEL: process.env["MAI_CODE_CHANNEL"],
-  MAI_CODE_VERSION: process.env["MAI_CODE_VERSION"],
+  MAI_CODE_CHANNEL: process.env.MAI_CODE_CHANNEL,
+  MAI_CODE_VERSION: process.env.MAI_CODE_VERSION,
 }
 const CHANNEL = await (async () => {
   if (env.MAI_CODE_CHANNEL) return env.MAI_CODE_CHANNEL

@@ -652,7 +652,7 @@ function effectType(schema: Schema.Top, references: ReturnType<typeof effectType
   const expand = (type: string, seen = new Set<string>()): string => {
     for (const [name, value] of source) {
       const pattern = new RegExp(
-        `(?<![A-Za-z0-9_$.'\"])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_$.'\"])`,
+        `(?<![A-Za-z0-9_$.'"])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_$.'"])`,
         "g",
       )
       if (!pattern.test(type)) continue

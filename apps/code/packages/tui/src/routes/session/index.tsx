@@ -1356,16 +1356,14 @@ export function Session(props: {
       palette: undefined,
       run: () => {
         const messages = data.session.message.list(route.sessionID)
-        if (!messages || !messages.length) return
+        if (!messages?.length) return
 
         // Find the most recent user message with non-ignored, non-synthetic text parts
         for (let i = messages.length - 1; i >= 0; i--) {
           const message = messages[i]
-          if (!message || message.type !== "user" || !message.text.trim()) continue
-          {
-            jumpToMessage(message.id)
-            break
-          }
+          if (message?.type !== "user" || !message.text.trim()) continue
+          jumpToMessage(message.id)
+          break
         }
       },
     },

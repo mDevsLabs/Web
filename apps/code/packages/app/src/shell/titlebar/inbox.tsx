@@ -677,7 +677,8 @@ export function InboxSessionList(props: {
                 event.currentTarget.querySelectorAll<HTMLButtonElement>('[data-slot="sidebar-inbox-item"]'),
               )
 
-              const index = rows.findIndex((row) => row === event.target)
+              const target = event.target
+              const index = target instanceof HTMLButtonElement ? rows.indexOf(target) : -1
 
               if (index === -1) return
 

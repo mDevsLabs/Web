@@ -138,8 +138,8 @@ describe("mini command", () => {
     const result = await renderHelp(["--help"])
 
     expect(result.exitCode).toBe(0)
-    expect(result.stdout).toMatch(/^  mini[ \t]+Démarrer l’interface interactive minimale\r?$/m)
-    expect(result.stdout).toMatch(/^  run[ \t]+Exécuter mAI Code avec un message\r?$/m)
+    expect(result.stdout).toMatch(/^ {2}mini[ \t]+Démarrer l’interface interactive minimale\r?$/m)
+    expect(result.stdout).toMatch(/^ {2}run[ \t]+Exécuter mAI Code avec un message\r?$/m)
   })
 
   test("exposes run without legacy interactive, attach, or command modes", async () => {

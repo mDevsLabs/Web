@@ -1411,7 +1411,7 @@ describe("V1Migration database workflow", () => {
   })
 
   test("processes root, child, archived, empty, malformed-only, subtask-only, and incomplete-compaction sessions", async () => {
-    const output = new Array<ReturnType<typeof Logger.formatStructured.log>>()
+    const output: ReturnType<typeof Logger.formatStructured.log>[] = []
     await database(
       Effect.gen(function* () {
         const { db } = yield* Database.Service

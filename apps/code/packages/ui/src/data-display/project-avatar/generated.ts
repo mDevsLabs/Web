@@ -127,7 +127,7 @@ export function drawProjectIcon(
       const [nx, ny, nz] = normalize(-(height(x + e, y) - h) / e, -(height(x, y + e) - h) / e, 1.4)
       const lit = nx * lx + ny * ly + nz * lz
       const shade = 1 + (0.78 + 0.38 * lit - 1) * light
-      const gloss = Math.pow(Math.max(lit, 0), 18) * 0.25 * light
+      const gloss = Math.max(lit, 0) ** 18 * 0.25 * light
       // Film grain in coarse cells, `across` cells over the whole icon, offset per project.
       const gx = Math.floor((column * across) / px)
       const gy = Math.floor((row * across) / px)

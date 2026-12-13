@@ -128,7 +128,7 @@ function install(namespaces, bridge) {
   const call = (name, sync) => {
     const scripting = name === "scripting.insertCSS" || name === "scripting.removeCSS"
     const native = scripting && chrome.scripting?.[name.slice("scripting.".length)]?.bind(chrome.scripting)
-    return function (...args) {
+    return (...args) => {
       const callback = typeof args.at(-1) === "function" ? args.pop() : undefined
 
       if (sync && args[0] && typeof args[0] === "object" && args[0].id === undefined)

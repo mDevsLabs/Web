@@ -47,15 +47,15 @@ it.live("returns ordered config entries for the requested directory", () =>
     ])
     expect(document?.path).toBe(AbsolutePath.make(config))
     if (!Array.isArray(body)) throw new Error("Expected a config entry array")
-    const raw = body.find((entry) => isRecord(entry) && entry["type"] === "document" && entry["path"] === config)
-    if (!isRecord(raw) || !isRecord(raw["info"])) throw new Error("Expected a config document")
-    expect(raw["info"]).not.toHaveProperty("default_agent")
-    expect(raw["info"]).not.toHaveProperty("model")
-    const mcp = raw["info"]["mcp"]
-    if (!isRecord(mcp) || !isRecord(mcp["servers"]) || !isRecord(mcp["servers"]["docs"]))
+    const raw = body.find((entry) => isRecord(entry) && entry.type === "document" && entry.path === config)
+    if (!isRecord(raw) || !isRecord(raw.info)) throw new Error("Expected a config document")
+    expect(raw.info).not.toHaveProperty("default_agent")
+    expect(raw.info).not.toHaveProperty("model")
+    const mcp = raw.info.mcp
+    if (!isRecord(mcp) || !isRecord(mcp.servers) || !isRecord(mcp.servers.docs))
       throw new Error("Expected an MCP server config")
-    expect(mcp["servers"]["docs"]).not.toHaveProperty("headers")
-    expect(mcp["servers"]["docs"]).not.toHaveProperty("oauth")
+    expect(mcp.servers.docs).not.toHaveProperty("headers")
+    expect(mcp.servers.docs).not.toHaveProperty("oauth")
   }),
 )
 

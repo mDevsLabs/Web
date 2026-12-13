@@ -931,7 +931,7 @@ describe("SubagentTool reporting", () => {
       const childID = outputSessionID(first.metadata)
       yield* fixture.sessions.wait(childID)
       yield* fixture.sessions.wait(fixture.parent.id)
-      const firstReports = (yield* fixture.notices).filter((notice) => notice.metadata?.["source"] === "subagent")
+      const firstReports = (yield* fixture.notices).filter((notice) => notice.metadata?.source === "subagent")
       expect(firstReports).toHaveLength(1)
       expect(firstReports[0]?.text).toContain("first answer")
 
@@ -944,7 +944,7 @@ describe("SubagentTool reporting", () => {
       yield* fixture.sessions.wait(childID)
       yield* fixture.sessions.wait(fixture.parent.id)
 
-      const reports = (yield* fixture.notices).filter((notice) => notice.metadata?.["source"] === "subagent")
+      const reports = (yield* fixture.notices).filter((notice) => notice.metadata?.source === "subagent")
       expect(reports).toHaveLength(2)
       expect(reports[1]?.text).toContain(childText)
       expect(reports[1]?.text).not.toContain("first answer")
@@ -972,7 +972,7 @@ describe("SubagentTool reporting", () => {
       yield* fixture.sessions.wait(childID)
       yield* fixture.sessions.wait(fixture.parent.id)
 
-      const reports = (yield* fixture.notices).filter((notice) => notice.metadata?.["source"] === "subagent")
+      const reports = (yield* fixture.notices).filter((notice) => notice.metadata?.source === "subagent")
       expect(reports).toHaveLength(1)
       expect(reports[0]?.text).toContain(`<background-result kind="subagent" sessionID="${childID}" state="error"`)
       expect(reports[0]?.text).toContain("provider exploded")

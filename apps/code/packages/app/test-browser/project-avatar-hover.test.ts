@@ -113,11 +113,10 @@ test("animates only the hovered avatar when several rows show the same project",
   // @ts-expect-error - records which canvas receives an animation frame; the happy-dom mock draws nothing
   HTMLCanvasElement.prototype.getContext = function () {
     const context = getContext.call(this, "2d")
-    const canvas = this
 
     if (!context) return context
 
-    return { ...context, putImageData: () => canvas.isConnected && animated.add(canvas) }
+    return { ...context, putImageData: () => this.isConnected && animated.add(this) }
   }
 
   const { root, canvases, dispose } = mount(memoryStore().store, ["a", "b"])

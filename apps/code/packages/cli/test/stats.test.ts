@@ -40,7 +40,7 @@ describe("stats rendering", () => {
     expect(output).toContain("mai stats · 2026 so far · all projects")
     expect(output).toContain("activité")
     expect(output).toMatch(/Lu .*(?:\r?\n){2}Ma/)
-    expect(output).toMatch(/Di .*(?:\r?\n){2}   moins/)
+    expect(output).toMatch(/Di .*(?:\r?\n){2} {3}moins/)
     expect(output).toContain("moins ·░▒▓█ plus")
     expect(output).toContain("2 sessions · 1 sous-agent")
     expect(output).toContain("80.0% de succès d’outil · 2 jours actifs · série record 2 jours")

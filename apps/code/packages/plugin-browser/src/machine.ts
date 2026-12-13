@@ -188,7 +188,7 @@ export function transitionConnection(state: ConnectionState, event: ConnectionEv
   const entry = state.sessions.get(event.sessionID)
 
   if (state.status === "disposed") {
-    if (!entry || entry.status !== "revoking") return { state, effects: [] }
+    if (entry?.status !== "revoking") return { state, effects: [] }
     const step = transitionRevoking(entry, event, state.nextAttempt)
 
     if (!step) return { state, effects: [] }

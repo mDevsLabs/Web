@@ -285,7 +285,7 @@ const played = (...events: MirrorEvent[]) =>
 
       return { state: next.state, effects: [...run.effects, ...next.effects] }
     },
-    { state: initialMirrorState, effects: new Array<ReturnType<typeof transitionMirror>["effects"][number]>() },
+    { state: initialMirrorState, effects: [] as ReturnType<typeof transitionMirror>["effects"][number][] },
   )
 
 test("changes wait for the first copy, and are reconciled in order once it ends", () => {

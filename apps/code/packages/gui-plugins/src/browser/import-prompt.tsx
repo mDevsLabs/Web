@@ -45,8 +45,7 @@ export function SignInOffer(props: { variant: "bar" | "card"; imported: () => vo
     const last = jobs.last()
 
     if (
-      !last ||
-      last.job.type !== "import-browser" ||
+      last?.job.type !== "import-browser" ||
       last.outcome.type !== "imported" ||
       last.outcome.result.type !== "imported"
     )

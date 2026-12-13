@@ -131,7 +131,7 @@ export function transitionOverlay(state: OverlayState, event: OverlayEvent): Ove
     case "note.opened": {
       const tab = event.context.tab
 
-      if (!tab || !tab.url || tab.url === "about:blank") return unchanged(state)
+      if (!tab?.url || tab.url === "about:blank") return unchanged(state)
 
       // The editor is already open: the button keeps what the user wrote.
       if (owns(state, "noting", event.context.sessionKey, tab.id)) return unchanged(state)

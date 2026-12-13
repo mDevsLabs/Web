@@ -128,7 +128,14 @@ export const CHEMINS_STATIQUES_PUBLICS = [
   "/logo.png",
   "/manifest.webmanifest",
   "/offline",
+  // Vidéo d'illustration de /login et /register : asset public, pas une route
+  // applicative. Sans cette entrée exacte, le proxy redirigeait la requête
+  // <video> vers /site?connexion=1 — le navigateur recevait du HTML au lieu
+  // d'un video/mp4. Chemin EXACT, jamais une extension (BUG-M33).
+  "/preview.mp4",
   "/robots.txt",
+  // Repli de la vidéo d'authentification (public/site/logo.png).
+  "/site/logo.png",
   "/sitemap.xml",
   "/sw.js",
 ] as const;

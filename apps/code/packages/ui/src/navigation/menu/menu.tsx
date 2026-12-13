@@ -162,7 +162,9 @@ function MenuItemRow(props: ParentProps<MenuItemRowProps>) {
       ...event.currentTarget.querySelectorAll<HTMLElement>('[data-component="menu-v2-item"]:not([data-disabled])'),
     ]
     const forward = (event.key === "ArrowRight") !== event.currentTarget.matches(":dir(rtl)")
-    const next = items[items.findIndex((item) => item === document.activeElement) + (forward ? 1 : -1)]
+    const active = document.activeElement
+    const at = active instanceof HTMLElement ? items.indexOf(active) : -1
+    const next = items[at + (forward ? 1 : -1)]
 
     // Past either end the key keeps its meaning for the menu, such as closing a submenu.
     if (!next) return

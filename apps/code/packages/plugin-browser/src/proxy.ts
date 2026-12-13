@@ -319,7 +319,7 @@ async function forward(
     return
   }
   const url = parseURL(incoming.url)
-  if (!url || url.protocol !== "http:") {
+  if (url?.protocol !== "http:") {
     response.writeHead(400, { "Content-Length": "0", Connection: "close" })
     response.end()
     return

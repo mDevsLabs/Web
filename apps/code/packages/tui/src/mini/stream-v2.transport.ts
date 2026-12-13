@@ -1290,7 +1290,7 @@ export async function createSessionTransport(input: StreamInput): Promise<Sessio
     }
     if (event.type === "session.tool.input.delta" || event.type === "session.tool.input.ended") {
       const current = state.tools.get(streamPartKey(event.data.assistantMessageID, event.data.id))
-      if (!current || current.part.state.status !== "streaming") return
+      if (current?.part.state.status !== "streaming") return
       renderTool(event.data.assistantMessageID, {
         ...current.part,
         state: {

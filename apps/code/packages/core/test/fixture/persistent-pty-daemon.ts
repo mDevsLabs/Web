@@ -151,7 +151,7 @@ export const fakeDaemon = Effect.fn(function* () {
   const find = (id: unknown) => processes.find((item) => item.id === id)
   const exit = (id: number, exitCode: number | null, signal?: string) => {
     const found = find(id)
-    if (!found || found.lifecycle.status !== "running") return
+    if (found?.lifecycle.status !== "running") return
     found.lifecycle = { status: "exited", exit_code: exitCode, signal }
     found.exited_at = Date.now()
     const reply = exited(found)

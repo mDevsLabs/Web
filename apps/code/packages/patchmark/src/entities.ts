@@ -2191,7 +2191,7 @@ export function decodeEntity(entity: string): string {
     return entity
   }
   const name = entity.slice(1, -1)
-  return Object.prototype.hasOwnProperty.call(HTML_ENTITIES, name) ? HTML_ENTITIES[name]! : entity
+  return Object.hasOwn(HTML_ENTITIES, name) ? HTML_ENTITIES[name]! : entity
 }
 
 export const ESCAPABLE = "[!\"#$%&'()*+,./:;<=>?@[\\\\\\]^_`{|}~-]"

@@ -26,9 +26,9 @@ export type RpcClient<D extends Rpc.Definition, E = never, Options = RpcCallOpti
   }
 }
 
-export interface RpcApi<E = never, Options = RpcCallOptions, EventError = E> {
-  <D extends Rpc.Definition>(definition: D): RpcClient<D, E, Options, EventError>
-}
+export type RpcApi<E = never, Options = RpcCallOptions, EventError = E> = <D extends Rpc.Definition>(
+  definition: D,
+) => RpcClient<D, E, Options, EventError>
 
 export function make<CallError, EventError>(
   call: (input: RpcCallInput, options?: RpcCallOptions) => Effect.Effect<RpcCallOutput, CallError>,

@@ -1105,7 +1105,7 @@ const TOOL_RULES = {
 } as const satisfies ToolRegistry
 
 function key(name: string): name is ToolName {
-  return Object.prototype.hasOwnProperty.call(TOOL_RULES, name)
+  return Object.hasOwn(TOOL_RULES, name)
 }
 
 function rule(name?: string): AnyToolRule | undefined {

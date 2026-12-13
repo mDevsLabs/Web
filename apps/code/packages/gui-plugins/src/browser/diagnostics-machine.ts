@@ -160,7 +160,7 @@ export function transitionChain(chain: Chain | undefined, event: ChainEvent): Ch
     case "response.extra":
       return responseExtra(chain, current, event.wire)
     case "response": {
-      if (!latest || latest.phase.status !== "pending") return chain
+      if (latest?.phase.status !== "pending") return chain
       const headers = trimHeaders({ ...event.event.response.headers, ...latest.response?.headers })
 
       return {
@@ -177,7 +177,7 @@ export function transitionChain(chain: Chain | undefined, event: ChainEvent): Ch
     }
 
     case "ws.request": {
-      if (!latest || latest.resourceType !== "websocket" || !open(latest)) return chain
+      if (latest?.resourceType !== "websocket" || !open(latest)) return chain
       const headers = trimHeaders({ ...event.event.request.headers, ...latest.request.headers })
 
       return {
@@ -194,7 +194,7 @@ export function transitionChain(chain: Chain | undefined, event: ChainEvent): Ch
 
     case "ws.response": {
       // A WebSocket's handshake is its whole request lifecycle; later frame errors and closes do not change it.
-      if (!latest || latest.resourceType !== "websocket" || !open(latest)) return chain
+      if (latest?.resourceType !== "websocket" || !open(latest)) return chain
       const headers = trimHeaders({ ...event.event.response.headers, ...latest.response?.headers })
 
       return {
@@ -211,7 +211,7 @@ export function transitionChain(chain: Chain | undefined, event: ChainEvent): Ch
 
     case "ws.error":
     case "ws.closed":
-      if (!latest || latest.resourceType !== "websocket" || !open(latest)) return chain
+      if (latest?.resourceType !== "websocket" || !open(latest)) return chain
 
       return {
         ...current,

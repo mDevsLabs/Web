@@ -313,7 +313,8 @@ export function installNavMenus(options: NavMenusOptions = {}) {
     }
     if (event.key === "Tab") return close()
     const list = items()
-    const at = list.findIndex((item) => item === document.activeElement)
+    const active = document.activeElement
+    const at = active instanceof HTMLElement ? list.indexOf(active) : -1
     const next = { ArrowDown: at + 1, ArrowUp: at < 0 ? -1 : at - 1, Home: 0, End: -1 }[event.key]
     if (next === undefined) return
     event.preventDefault()

@@ -394,7 +394,7 @@ export function convertHTMLToMarkdown(html: string) {
       }
       if (name === "ul" || name === "ol") {
         suspendLink(frame)
-        const start = Number.parseInt(attributes.start ?? "1")
+        const start = Number.parseInt(attributes.start ?? "1", 10)
         frame.list = { ordered: name === "ol", next: Number.isNaN(start) ? 1 : start, previous: activeList }
         activeList = frame.list
         block()
@@ -402,7 +402,7 @@ export function convertHTMLToMarkdown(html: string) {
       }
       if (name === "li") {
         block()
-        const value = Number.parseInt(attributes.value ?? "")
+        const value = Number.parseInt(attributes.value ?? "", 10)
         if (activeList?.ordered && !Number.isNaN(value)) activeList.next = value
         const marker = activeList?.ordered ? `${activeList.next++}.` : "-"
         const prefix = `${(activeItem?.indent ?? "").slice(0, 24)}${marker} `

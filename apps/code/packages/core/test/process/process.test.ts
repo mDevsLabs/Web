@@ -307,7 +307,7 @@ describe("AppProcess", () => {
         if (!Exit.isFailure(exit)) return
         const reason = exit.cause.reasons[0]
         expect(reason?._tag).toBe("Fail")
-        if (!reason || reason._tag !== "Fail") return
+        if (reason?._tag !== "Fail") return
         expect(reason.error).toBeInstanceOf(AppProcess.AppProcessError)
         expect(reason.error.stderr).toBe("stderr-line\ndiagnost")
       }),

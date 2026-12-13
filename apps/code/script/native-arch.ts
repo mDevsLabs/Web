@@ -8,9 +8,9 @@ type Image = {
   readonly end?: number
 }
 
-const PE_MACHINES: Record<number, string> = { 0x8664: "x64", 0xaa64: "arm64", 0x014c: "x86", 0x01c4: "arm" }
+const PE_MACHINES: Record<number, string> = { 34404: "x64", 43620: "arm64", 332: "x86", 452: "arm" }
 const ELF_MACHINES: Record<number, string> = { 62: "x64", 183: "arm64", 3: "x86", 40: "arm" }
-const MACHO_CPUS: Record<number, string> = { 0x01000007: "x64", 0x0100000c: "arm64", 7: "x86", 12: "arm" }
+const MACHO_CPUS: Record<number, string> = { 16777223: "x64", 16777228: "arm64", 7: "x86", 12: "arm" }
 
 export namespace NativeArch {
   /** Every PE, ELF and Mach-O image in `bytes`, including the libraries Bun embeds in a compiled executable. */

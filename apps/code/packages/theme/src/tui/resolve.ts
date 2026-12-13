@@ -94,8 +94,8 @@ function tokens(definition: ThemeTokensDefinition): ThemeTokensDefinition {
 
 function contextualize(base: ThemeTokensDefinition, override: ThemeTokensDefinition) {
   const result = mergeTheme(base, override)
-  const text = result["text"] as NonNullable<ThemeTokensDefinition["text"]>
-  const background = result["background"] as NonNullable<ThemeTokensDefinition["background"]>
+  const text = result.text as NonNullable<ThemeTokensDefinition["text"]>
+  const background = result.background as NonNullable<ThemeTokensDefinition["background"]>
   return {
     ...result,
     text: { ...text, action: contextualActions(base.text?.action, override.text?.action) },

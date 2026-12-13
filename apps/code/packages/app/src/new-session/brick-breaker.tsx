@@ -278,7 +278,7 @@ function mountGame(
   const serve = (drop: number) => {
     const r = ball.radius()
     b.x = pad.x
-    b.y = pad.y - r - Math.pow(1 - drop, 2) * 110
+    b.y = pad.y - r - (1 - drop) ** 2 * 110
     b.vx = 0
     b.vy = 0
     b.curl = 1
@@ -543,9 +543,9 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
 const seg = (t: number, from: number, to: number) => Math.max(0, Math.min(1, (t - from) / (to - from)))
 
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
+const easeOut = (t: number) => 1 - (1 - t) ** 3
 
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
 
 // An underdamped spring that settles by t = 1, overshooting about 9% on the way.
 const spring = (t: number) => (t >= 1 ? 1 : 1 - Math.exp(-7 * t) * Math.cos(9 * t))

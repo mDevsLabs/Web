@@ -804,7 +804,7 @@ export class BlockParser {
         const charsToTab = 4 - (this.column % 4)
         if (columns) {
           this.partiallyConsumedTab = charsToTab > count
-          const charsToAdvance = charsToTab > count ? count : charsToTab
+          const charsToAdvance = Math.min(charsToTab, count)
           this.column += charsToAdvance
           this.offset += this.partiallyConsumedTab ? 0 : 1
           count -= charsToAdvance

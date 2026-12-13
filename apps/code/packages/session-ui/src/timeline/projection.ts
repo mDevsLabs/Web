@@ -461,7 +461,7 @@ export namespace Timeline {
         if (turn.shell)
           return [
             ...(index > 0 ? [new TimelineRow.TurnGap({ userMessageID: turn.id })] : []),
-            ...(!detail || detail.shell.placement !== "hidden" || shellFailed(turn.shell)
+            ...(detail?.shell.placement !== "hidden" || shellFailed(turn.shell)
               ? [new TimelineRow.Shell({ userMessageID: turn.id, messageID: turn.shell.id })]
               : []),
             ...turn.entries.flatMap((entry) =>

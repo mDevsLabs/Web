@@ -79,7 +79,7 @@ export function DialogMessage(props: { messageID: string; sessionID: string }) {
           description: "créer une nouvelle session",
           onSelect: (dialog) => {
             const value = message()
-            if (!value || value.type !== "user") return
+            if (value?.type !== "user") return
             dialog.replace(() => <DialogFork sessionID={props.sessionID} messageID={props.messageID} />)
           },
         },

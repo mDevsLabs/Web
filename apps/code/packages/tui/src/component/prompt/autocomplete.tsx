@@ -586,10 +586,7 @@ export function Autocomplete(props: {
           const displayResult = objResults[0]
           let score = objResults.score
           const prefix = store.visible === "reference" ? "@" : store.visible === "command" ? "/" : ""
-          if (
-            (displayResult && displayResult.target.startsWith(prefix + searchValue)) ||
-            matchedAlias(objResults.obj, searchValue)
-          ) {
+          if (displayResult?.target.startsWith(prefix + searchValue) || matchedAlias(objResults.obj, searchValue)) {
             score *= 2
           }
           const frecencyScore = objResults.obj.path ? frecency.getFrecency(objResults.obj.path) : 0

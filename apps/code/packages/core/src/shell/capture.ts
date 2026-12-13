@@ -73,7 +73,7 @@ export const sweepRemoteOutputDir = (
         Effect.gen(function* () {
           const file = target.path.join(dir, name)
           const info = yield* target.files.stat(file).pipe(Effect.orElseSucceed(() => undefined))
-          if (!info || info.type !== "file" || info.mtimeMs >= cutoff) return
+          if (info?.type !== "file" || info.mtimeMs >= cutoff) return
           yield* target.files.remove(file).pipe(Effect.ignore)
         }),
       { concurrency: 4, discard: true },

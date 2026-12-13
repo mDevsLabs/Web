@@ -707,7 +707,7 @@ export const makeFactory = Effect.fn("PluginHost.makeFactory")(function* (plugin
       // The bus only delivers the requested types, which TypeScript cannot follow through the generic signature.
       subscribe: ((input?: { readonly types?: ReadonlyArray<string> }) => {
         if (!input?.types?.length) return bus.subscribe().pipe(Stream.filter(isPublicEvent))
-        const unknown = new Array<string>()
+        const unknown: string[] = []
         const [first, ...rest] = input.types.flatMap((type) => {
           if (isRpcType(type)) return [Rpc.eventDefinition(type)]
           const definition = EventManifest.Server.get(type)

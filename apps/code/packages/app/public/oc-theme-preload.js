@@ -1,4 +1,4 @@
-;(function () {
+;(() => {
   var key = "mai-theme-id"
   var themeId = localStorage.getItem(key) || "oc-2"
 

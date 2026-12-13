@@ -275,7 +275,7 @@ const makeCrossSpawnSpawner = Effect.gen(function* () {
         const tap = new PassThrough()
         // Retain errors raised before anyone reads, e.g. a failed write on a duplex fd, so they neither go uncaught
         // nor leave later readers hanging.
-        let error: unknown = undefined
+        let error: unknown
         tap.on("error", (cause) => {
           error ??= cause
         })

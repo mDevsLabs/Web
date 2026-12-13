@@ -19,11 +19,11 @@ export const FILE_TICKET_TTL_SECONDS = 60 * 60
 
 export class Config extends Context.Service<Config, Info>()("@mdevs/mai-ServerAuthConfig") {
   static configLayer(input: Pick<Info, "password">) {
-    return Layer.succeed(this, this.of({ ...input, username: "mai" }))
+    return Layer.succeed(Config, Config.of({ ...input, username: "mai" }))
   }
 
   static get layer() {
-    return this.configLayer({ password: Option.none() })
+    return Config.configLayer({ password: Option.none() })
   }
 }
 

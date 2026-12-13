@@ -337,7 +337,7 @@ export const entrypoint =
 
 const listed = (apis: Apis): ReadonlyArray<Api.AnyApi> => Object.values(apis).flatMap(list)
 
-const list = <T>(value: T | ReadonlyArray<T> | undefined): ReadonlyArray<T> => Array<T>().concat(value ?? [])
+const list = <T>(value: T | ReadonlyArray<T> | undefined): ReadonlyArray<T> => ([] as T[]).concat(value ?? [])
 
 // Every accessor picks from its own kind's APIs only, so a model is never built on an API of another kind.
 const select = <K extends Api.Kind>(input: Input<Apis>, kind: K, name: string | undefined): Api.KindMap[K]["api"] => {

@@ -180,7 +180,7 @@ function blockerCategory(event: V2Event): "permission" | "form" | undefined {
 
 function childSessionID(metadata: Record<string, unknown> | undefined) {
   const sessionID = text(metadata?.sessionID)
-  if (!sessionID || !sessionID.startsWith("ses")) return undefined
+  if (!sessionID?.startsWith("ses")) return undefined
   const status = metadata?.status
   if (status !== "running" && status !== "completed") return undefined
   return { sessionID, running: status === "running" }
@@ -768,7 +768,7 @@ export function createSubagentTracker(input: SubagentTrackerInput): SubagentTrac
     }
     if (event.type === "session.tool.input.delta" || event.type === "session.tool.input.ended") {
       const current = child.tools.get(sourceKey(event.data.assistantMessageID, event.data.id))
-      if (!current || current.part.state.status !== "streaming") return
+      if (current?.part.state.status !== "streaming") return
       childTool(
         child,
         {

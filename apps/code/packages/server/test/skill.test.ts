@@ -32,8 +32,8 @@ it.live("lists configured skills and reads their files", () =>
 
     expect(response.status).toBe(200)
     const body: unknown = yield* Effect.promise(() => response.json())
-    if (!isRecord(body) || !Array.isArray(body["data"])) throw new Error("Expected a skill list response")
-    expect(body["data"].some((skill) => isRecord(skill) && skill["name"] === "demo")).toBeTrue()
+    if (!isRecord(body) || !Array.isArray(body.data)) throw new Error("Expected a skill list response")
+    expect(body.data.some((skill) => isRecord(skill) && skill.name === "demo")).toBeTrue()
 
     const file = (id: string, name: string) => {
       const url = new URL(`/api/experimental/skill/${id}/file/${name}`, "http://mai.local")

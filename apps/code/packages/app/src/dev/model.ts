@@ -81,7 +81,7 @@ export function createDevWorkspaceController() {
     for (const conn of ordered) {
       const server = ServerConnection.key(conn)
       const ctx = global.serverCtx(server)
-      if (!ctx || ctx.sdk.connection.status() !== "connected") continue
+      if (ctx?.sdk.connection.status() !== "connected") continue
       const dirs = [
         ...new Set(
           [

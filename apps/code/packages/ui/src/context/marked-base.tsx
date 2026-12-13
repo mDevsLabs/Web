@@ -45,7 +45,7 @@ export function parseSmallMarkdown(text: string) {
   // Any possible block opener, HTML, table, or reference definition stays on it.
   if (
     !/[<|]/.test(paragraphs) &&
-    !/^(?:[ \t>\d\[\-=]|#{1,6}(?:[ \t]|$)|[`~]{3}|[+*](?:[ \t]|$)|(?:[*_][ \t]*){3,}$)/m.test(paragraphs)
+    !/^(?:[ \t>\d[\-=]|#{1,6}(?:[ \t]|$)|[`~]{3}|[+*](?:[ \t]|$)|(?:[*_][ \t]*){3,}$)/m.test(paragraphs)
   ) {
     return paragraphs
       .replace(/^\n+|\n+$/g, "")

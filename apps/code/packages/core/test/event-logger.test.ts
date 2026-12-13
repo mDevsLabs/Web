@@ -16,7 +16,7 @@ const UnlistedUpdated = Bus.ephemeral({ type: "test.updated", schema: {} })
 
 describe("EventLogger", () => {
   test("logs explicitly listed updated events", async () => {
-    const output = new Array<ReturnType<typeof Logger.formatStructured.log>>()
+    const output: ReturnType<typeof Logger.formatStructured.log>[] = []
     const logger = Logger.map(Logger.formatStructured, (entry) => {
       output.push(entry)
     })

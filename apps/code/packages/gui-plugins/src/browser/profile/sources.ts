@@ -469,7 +469,7 @@ async function chromiumKey(definition: Definition): Promise<ChromiumKey | undefi
     const encrypted = (await localState(definition.root))?.os_crypt?.encrypted_key
     const wrapped = encrypted ? Buffer.from(encrypted, "base64") : undefined
 
-    if (!wrapped || wrapped.subarray(0, 5).toString("latin1") !== "DPAPI") return undefined
+    if (wrapped?.subarray(0, 5).toString("latin1") !== "DPAPI") return undefined
 
     return { type: "gcm", key: await unprotect(wrapped.subarray(5)) }
   }

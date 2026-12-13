@@ -543,7 +543,7 @@ const lowerServerToolResult = Effect.fnUntraced(function* (part: ToolResultPart,
     return yield* invalid(`Anthropic Messages does not know how to round-trip server tool result for ${part.name}`)
   // Prefer the provider-owned replay payload; fall back to the result value for
   // histories constructed directly from provider events.
-  const payload = part.native?.[metadataKey]?.["result"] ?? part.result.value
+  const payload = part.native?.[metadataKey]?.result ?? part.result.value
   return {
     type: wireType,
     tool_use_id: scrubToolCallID(part.id),
@@ -803,7 +803,6 @@ const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest, breakpoi
         }
         if (part.type === "media") {
           content.push(yield* lowerMedia(part, request, breakpoints))
-          continue
         }
       }
       if (content.length > 0) messages.push({ role: "user", content })

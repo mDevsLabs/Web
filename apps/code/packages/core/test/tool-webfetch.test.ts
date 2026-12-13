@@ -293,11 +293,11 @@ describe("WebFetchTool helpers", () => {
       ),
     ).toBe(`**\` socket = new  \`[\`WebSocket\`](#constructor)\`(url)\`**\n: Creates one.`)
     expect(WebFetchTool.convertHTMLToMarkdown(`<code>a<a href="/x">b<a href="/y">c</a>d</a>e</code>`)).toBe(
-      `\`a\`[\`b\`](\/x)[\`c\`](\/y)\`de\``,
+      `\`a\`[\`b\`](/x)[\`c\`](/y)\`de\``,
     )
-    expect(WebFetchTool.convertHTMLToMarkdown(`<code>a<a href="/x">b</code>c`)).toBe(`\`a\`[\`b\`](\/x)c`)
+    expect(WebFetchTool.convertHTMLToMarkdown(`<code>a<a href="/x">b</code>c`)).toBe(`\`a\`[\`b\`](/x)c`)
     expect(WebFetchTool.convertHTMLToMarkdown(`<code>a<a href="/x"><div>b</div>c</a>d</code>`)).toBe(
-      `\`a\`[](\/x)\n\n\`bcd\``,
+      `\`a\`[](/x)\n\n\`bcd\``,
     )
   })
 

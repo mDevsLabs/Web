@@ -578,9 +578,7 @@ describe("host values with overridden methods still cross as copies", () => {
     const host = [1, 2]
     Object.defineProperty(host, "constructor", {
       value: {
-        [Symbol.species]: function () {
-          return kept
-        },
+        [Symbol.species]: () => kept,
       },
     })
     expect(await value(`const x = sample(); x[0] = 99; return x`, returning(host))).toEqual([99, 2])

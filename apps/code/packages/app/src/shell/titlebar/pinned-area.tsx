@@ -106,7 +106,7 @@ export const { use: usePins, provider: PinsProvider } = createSimpleContext({
           const ctx = ctxOf(ref)
           const key = pinKey(ref)
 
-          if (!ctx || ctx.sdk.connection.status() !== "connected") return
+          if (ctx?.sdk.connection.status() !== "connected") return
 
           if (ctx.data.session.get(ref.sessionId) || loads.get(key) === ctx) return
           loads.set(key, ctx)

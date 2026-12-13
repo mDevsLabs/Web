@@ -45,7 +45,7 @@ function impulse(context: AudioContext, seconds: number, decay: number) {
   const buffer = context.createBuffer(2, length, context.sampleRate)
   for (let channel = 0; channel < 2; channel++) {
     const data = buffer.getChannelData(channel)
-    for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay)
+    for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length) ** decay
   }
   return buffer
 }
@@ -94,7 +94,7 @@ function pebble(
 }
 
 const note = (step: number) =>
-  440 * Math.pow(2, (74 + 12 * Math.floor(step / 5) + PENTATONIC[((step % 5) + 5) % 5] - 69) / 12)
+  440 * 2 ** ((74 + 12 * Math.floor(step / 5) + PENTATONIC[((step % 5) + 5) % 5] - 69) / 12)
 const panOf = (x: number, width: number) => (width ? (x / width) * 1.6 - 0.8 : 0)
 
 export const PinSound = {

@@ -123,7 +123,7 @@ test("the viewer follows a model of its keys, clicks and sizes, and keeps the ke
           const card = viewer.find("media-viewer-filmstrip")?.getChildren()[operation.card % items.length]
           if (!card) continue
           await click({ x: card.x + 1, y: card.y + 1 })
-          if (!panels.keys) go(Number.parseInt(texts(card).at(-1)!))
+          if (!panels.keys) go(Number.parseInt(texts(card).at(-1)!, 10))
         } else if ("dialog" in operation) {
           // A dialog over the viewer takes every key, the comma too, and leaves the viewer as it was.
           let field: TextareaRenderable | undefined
@@ -178,7 +178,7 @@ test("the viewer follows a model of its keys, clicks and sizes, and keeps the ke
         // At any size: the viewer fills the terminal, and its header, panels, controls and filmstrip fit and show.
         const frame = viewer.frame()
         const cards = viewer.find("media-viewer-filmstrip")?.getChildren() ?? []
-        const strip = cards.map((card) => Number.parseInt(texts(card).at(-1)!))
+        const strip = cards.map((card) => Number.parseInt(texts(card).at(-1)!, 10))
         const broken = Object.entries({
           size: box.width === terminal.width && box.height === terminal.height,
           header: keys || new RegExp(`^${model.index}-\\S+ {2,}${position}  esc$`).test(header(frame)),

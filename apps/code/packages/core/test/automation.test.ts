@@ -115,7 +115,7 @@ let agentRules: Permission.Ruleset = [{ action: "*", resource: "*", effect: "all
 let availableModels: Model.Info[] = []
 let activationGate: Effect.Effect<void> = Effect.void
 let helperGone = false
-let helperModel: Model.Ref | undefined = undefined
+let helperModel: Model.Ref | undefined
 let threadGone = false
 
 const configureAgent = Layer.effectDiscard(

@@ -337,7 +337,7 @@ function isArmedCombineLocked(
   if (!armedKey || !geometry.freeform || x < geometry.listLeft + 12) return false
   const target = geometry.rows.find((row) => row.kind === "tab" && row.tabKey === armedKey)
 
-  if (!target || target.kind !== "tab" || target.manualId) return false
+  if (target?.kind !== "tab" || target.manualId) return false
 
   // Generous 60px lock-on hysteresis band once dwell has armed grouping, so finger release never slips out.
   return contentY >= target.tabTop - 16 && contentY <= target.tabBottom + 16

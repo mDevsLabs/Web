@@ -219,7 +219,6 @@ const lowerUser = Effect.fnUntraced(function* (message: UserMessage) {
     }
     if (part.type === "media") {
       content.push(yield* lowerMedia(part))
-      continue
     }
   }
   if (content.every((part) => part.type === "text"))

@@ -86,7 +86,7 @@ function permissionReply(
     sessionID,
     requestID,
     decision,
-    ...(message && message.trim() ? { message: message.trim() } : {}),
+    ...(message?.trim() ? { message: message.trim() } : {}),
   }
 }
 

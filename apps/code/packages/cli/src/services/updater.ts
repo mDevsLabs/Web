@@ -432,8 +432,7 @@ export async function applyMaiUpdate(
   }
   if (method === "npm" || method === "pnpm") {
     const cmd = method === "pnpm" ? "pnpm" : "npm"
-    const args =
-      method === "pnpm" ? ["add", "-g", `@mdevs/cli@${clean}`] : ["install", "-g", `@mdevs/cli@${clean}`]
+    const args = method === "pnpm" ? ["add", "-g", `@mdevs/cli@${clean}`] : ["install", "-g", `@mdevs/cli@${clean}`]
     const result = spawnSync(cmd, args, { encoding: "utf8", timeout: 120_000 })
     if (result.status !== 0) {
       throw new Error(result.stderr?.trim() || `Échec de ${cmd} ${args.join(" ")}`)

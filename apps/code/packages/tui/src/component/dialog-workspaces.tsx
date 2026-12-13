@@ -223,7 +223,7 @@ export function DialogWorkspaces(props: DialogWorkspacesProps) {
   }
 
   async function remove(option: DialogSelectOption<WorkspaceSelection | undefined>) {
-    if (!option.value || option.value.type !== "directory" || option.value.subdirectory || removing()) return
+    if (option.value?.type !== "directory" || option.value.subdirectory || removing()) return
     const data = directoryData()
     const selected = option.value
     const root = data?.find((item) => item.directory === selected.directory)
@@ -388,7 +388,7 @@ export function DialogWorkspaces(props: DialogWorkspacesProps) {
                   title: "supprimer",
                   disabled: (option) => {
                     const value = option?.value
-                    if (!value || value.type !== "directory" || value.subdirectory) return true
+                    if (value?.type !== "directory" || value.subdirectory) return true
                     return !directoryData()?.find((item) => item.directory === value.directory)?.strategy
                   },
                   onTrigger: remove,

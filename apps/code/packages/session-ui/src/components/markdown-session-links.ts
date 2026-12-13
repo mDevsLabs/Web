@@ -156,7 +156,7 @@ export function sessionReferenceClipboardText(root: HTMLElement, ranges: readonl
   })
   // `innerText` needs layout to keep line breaks.
   root.append(container)
-  const text = container.innerText
+  const text = container.textContent
   container.remove()
 
   return text

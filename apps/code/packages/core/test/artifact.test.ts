@@ -549,7 +549,7 @@ describe("experimental.artifacts service and tools", () => {
       const dir = (yield* tmpdirScoped("mai-artifact-manifest-")).path
       yield* Effect.gen(function* () {
         const artifacts = yield* Artifact.Service
-        const inputs = new Array<Parameters<Artifact.ProviderImplementation["create"]>[0]>()
+        const inputs: Parameters<Artifact.ProviderImplementation["create"]>[0][] = []
         yield* artifacts.transform((editor) => editor.add(cloud(inputs)))
         const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
         const files = {
@@ -665,7 +665,7 @@ describe("experimental.artifacts service and tools", () => {
       const dir = (yield* tmpdirScoped("mai-artifact-carry-")).path
       yield* Effect.gen(function* () {
         const artifacts = yield* Artifact.Service
-        const inputs = new Array<Parameters<Artifact.ProviderImplementation["create"]>[0]>()
+        const inputs: Parameters<Artifact.ProviderImplementation["create"]>[0][] = []
         yield* artifacts.transform((editor) => editor.add(cloud(inputs)))
         const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
         // Past the inline limit, so a read leaves the server bundle out too.
@@ -738,7 +738,7 @@ describe("experimental.artifacts service and tools", () => {
         const registry = yield* Tool.Service
         const sessions = yield* Session.Service
         const session = yield* sessions.create({ location: Location.Ref.make({ directory: AbsolutePath.make(dir) }) })
-        const inputs = new Array<Parameters<Artifact.ProviderImplementation["create"]>[0]>()
+        const inputs: Parameters<Artifact.ProviderImplementation["create"]>[0][] = []
         yield* artifacts.transform((editor) => editor.add(cloud(inputs)))
         yield* registerToolPlugin(ArtifactTools.Plugin, { event: { subscribe: () => Stream.never } })
         const publishes = () => asserted.filter((input) => input.action === "artifact_publish")

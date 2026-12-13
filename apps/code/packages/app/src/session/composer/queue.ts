@@ -604,7 +604,7 @@ async function editedPromptInput(
     // notes as text (a prompt with no display text), the edit owns them and the comments go.
     metadata: {
       ...payload?.metadata,
-      comments: notes ? (payload?.metadata?.["comments"] ?? []) : [],
+      comments: notes ? (payload?.metadata?.comments ?? []) : [],
       displayText: request.displayText,
       attachments: request.attachments,
     },

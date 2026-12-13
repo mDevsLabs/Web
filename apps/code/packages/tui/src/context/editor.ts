@@ -160,7 +160,7 @@ export const { use: useEditorContext, provider: EditorContextProvider } = create
     }
 
     const send = (payload: JsonRpcMessage) => {
-      if (!socket || socket.readyState !== 1) return
+      if (socket?.readyState !== 1) return
       socket.send(JSON.stringify({ jsonrpc: "2.0", ...payload }))
     }
 

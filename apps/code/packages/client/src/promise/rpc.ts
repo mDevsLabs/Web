@@ -46,9 +46,9 @@ export type RpcEventPayload<
   Name extends keyof D["events"] & string = keyof D["events"] & string,
 > = { [K in Name]: RpcEventPayloadFor<D, K> }[Name]
 
-export interface RpcApi<Options = RpcCallOptions> {
-  <D extends Rpc.PortableDefinition>(definition: D): RpcClient<D, Options>
-}
+export type RpcApi<Options = RpcCallOptions> = <D extends Rpc.PortableDefinition>(
+  definition: D,
+) => RpcClient<D, Options>
 
 export function makeRpc(
   raw: ReturnType<typeof make>,

@@ -52,7 +52,7 @@ export function decode(body: string | undefined) {
 // Any provider can send an error body, so only an action that opens MaiCode Console is offered.
 function consoleAction(action: Action | undefined) {
   const url = action && URL.parse(action.url)
-  if (!url || url.protocol !== "https:" || url.username !== "" || url.password !== "") return undefined
+  if (url?.protocol !== "https:" || url.username !== "" || url.password !== "") return undefined
   return url.hostname === "mai-officiel.vercel.app" || url.hostname.endsWith(".mai-officiel.vercel.app")
     ? { ...action, url: url.href }
     : undefined

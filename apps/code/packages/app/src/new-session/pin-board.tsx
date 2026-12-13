@@ -430,7 +430,7 @@ function mountPinBoard(
           continue
         }
 
-        const e = 1 - Math.pow(1 - k, 3)
+        const e = 1 - (1 - k) ** 3
         p.x = lerp(p.x0, p.hx, e)
         p.y = lerp(p.y0, p.hy, e) - Math.sin(k * Math.PI) * p.lift
         p.rot = lerp(wrapQuarter(p.rot0), 0, e)
@@ -676,7 +676,7 @@ function mountPinBoard(
 
         if (!grow) continue
         p.bd = 1
-        p.fd = 1 - height * (1 - Math.pow(1 - grow, 3))
+        p.fd = 1 - height * (1 - (1 - grow) ** 3)
       }
 
       if (entrance !== "sweep" || closeAge >= 0) {
@@ -993,7 +993,7 @@ function chainOf(p: Pin, age: number) {
 
   if (u >= 1) return 1
 
-  return 1 - Math.pow(1 - u, 3)
+  return 1 - (1 - u) ** 3
 }
 
 // Reverse wave reeling pins from left ("o") back into the "e" hole when the lodger is tucked back in.

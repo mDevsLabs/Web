@@ -14,7 +14,7 @@ import toast from "react-hot-toast";
 import { handleAccountAnchorClick } from "@/components/site/navbar/account-anchor";
 import { StorageMeter } from "@/components/site/navbar/storage-meter";
 import type { NavbarAccount } from "@/components/site/navbar/use-navbar-account";
-import Link from "@/components/site/router";
+import { HostLink, Link } from "@/components/site/router";
 
 interface AccountMenuProps {
   account: NavbarAccount;
@@ -32,6 +32,9 @@ function isKeyboardFocus(target: EventTarget | null): boolean {
 
 export function AccountMenu({ pathname, account }: AccountMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
+  // Un visiteur anonyme doit rejoindre le login de l'HÔTE : le `Link` du site
+  // préfixerait /login en /site/login (route inexistante).
+  const AccountLink = account.isAuthenticated ? Link : HostLink;
 
   useEffect(() => {
     setIsOpen(false);
@@ -58,14 +61,14 @@ export function AccountMenu({ pathname, account }: AccountMenuProps) {
       onMouseEnter={() => setIsOpen(true)}
       onMouseLeave={() => setIsOpen(false)}
     >
-      <Link
+      <AccountLink
         aria-expanded={isOpen}
         className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] ${
           pathname.startsWith("/account")
             ? "border-purple-300 bg-purple-50 text-purple-700 shadow-2xs"
             : "border-black/10 bg-black/5 text-slate-700 hover:bg-black/10 hover:scale-105"
         }`}
-        href={account.accountHref}
+        href={account.isAuthenticated ? account.accountHref : account.authHref}
         onClick={() => setIsOpen(false)}
         title={
           account.isAuthenticated
@@ -94,7 +97,7 @@ export function AccountMenu({ pathname, account }: AccountMenuProps) {
             isOpen ? "rotate-180" : ""
           }`}
         />
-      </Link>
+      </AccountLink>
 
       {/* Menu déroulant Compte */}
       <div
@@ -202,20 +205,20 @@ export function AccountMenu({ pathname, account }: AccountMenuProps) {
             </>
           ) : (
             <div className="p-2 space-y-1">
-              <Link
+              <HostLink
                 className="w-full px-4 py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs transition-all flex items-center justify-center gap-2 shadow-2xs"
-                href="/account/login"
+                href={account.authHref}
                 onClick={() => setIsOpen(false)}
               >
                 Se connecter
-              </Link>
-              <Link
+              </HostLink>
+              <HostLink
                 className="w-full px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-all flex items-center justify-center gap-2"
-                href="/account/register"
+                href={account.authHref}
                 onClick={() => setIsOpen(false)}
               >
                 Créer un compte
-              </Link>
+              </HostLink>
             </div>
           )}
         </div>

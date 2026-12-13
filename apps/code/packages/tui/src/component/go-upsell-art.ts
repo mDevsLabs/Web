@@ -32,7 +32,7 @@ const LOGO_REACH = Math.hypot(LOGO_WIDTH, LOGO_HEIGHT * 2) + 3
 const SPACE = 32
 const UPPER_HALF = "▀".codePointAt(0)!
 
-const enum Glyph {
+enum Glyph {
   None,
   Shadow,
   ShadowTop,

@@ -235,7 +235,7 @@ function createMcpController(
       const integration = await api.integration.get({ integrationID, location: ref }, { signal })
       const method = integration.data?.methods.find((item) => item.type === "oauth" && !item.form?.length)
 
-      if (!method || method.type !== "oauth") throw new Error(input.language.t("mcp.auth.interactiveForm", { name }))
+      if (method?.type !== "oauth") throw new Error(input.language.t("mcp.auth.interactiveForm", { name }))
 
       const started = await api.integration.oauth.connect(
         { integrationID, methodID: method.id, location: ref },

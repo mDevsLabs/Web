@@ -219,7 +219,7 @@ export function configured(options?: Options) {
           typed: new Map<string, Set<PubSub.PubSub<Event.Payload>>>(),
         }
         const projectors = new Map<string, Subscriber[]>()
-        const listeners = new Array<Subscriber>()
+        const listeners: Subscriber[] = []
         const durableLocks = KeyedMutex.makeUnsafe<string>()
         const { db } = yield* Database.Service
         const logReadPageSize = options?.logReadPageSize ?? 512
@@ -591,7 +591,7 @@ export function configured(options?: Options) {
                             durable: envelope(aggregateID, firstSeq + index, item.definition.durable.version),
                           }))
                           const route = yield* prepareRoutes(queued)
-                          const rows = new Array<typeof EventTable.$inferInsert>()
+                          const rows: (typeof EventTable.$inferInsert)[] = []
                           const ids = new Set<Event.ID>()
                           for (const [index, item] of payloads.entries()) {
                             const seq = firstSeq + index

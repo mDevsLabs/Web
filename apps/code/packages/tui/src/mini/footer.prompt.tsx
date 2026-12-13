@@ -1134,7 +1134,7 @@ export function createPromptState(input: PromptInput): PromptState {
 
   const expand = () => {
     const next = options()[menu.selected()]
-    if (!next || next.kind !== "mention" || !next.directory || !area || area.isDestroyed) {
+    if (next?.kind !== "mention" || !next.directory || !area || area.isDestroyed) {
       return
     }
 

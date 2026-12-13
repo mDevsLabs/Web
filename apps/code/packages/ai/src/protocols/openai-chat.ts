@@ -469,7 +469,6 @@ const lowerUserMessage = Effect.fnUntraced(function* (message: UserMessage, opti
     }
     if (part.type === "media") {
       content.push(yield* lowerMedia(part))
-      continue
     }
   }
   if (content.every((part) => part.type === "text" && part.cache_control === undefined))
@@ -502,7 +501,6 @@ const lowerAssistantMessage = Effect.fnUntraced(function* (
     }
     if (part.type === "tool-call") {
       toolCalls.push(lowerToolCall(part, options))
-      continue
     }
   }
   const text = reasoning.map((part) => part.text).join("")

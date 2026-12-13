@@ -59,7 +59,7 @@ export function computeLogoShimmerColor(input: {
   const coord = (input.col * 0.045 + input.row * 0.08) % 1
   const rawDistance = Math.abs(coord - waveCenter)
   const wrappedDistance = Math.min(rawDistance, 1 - rawDistance)
-  const band = Math.exp(-Math.pow(wrappedDistance / 0.14, 2))
+  const band = Math.exp(-((wrappedDistance / 0.14) ** 2))
   const strength = (input.strength ?? 0.42) * band
   if (strength < 0.015) return input.base
   const accent = samplePrism(input.phase + coord * 0.35)

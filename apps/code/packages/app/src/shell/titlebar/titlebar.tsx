@@ -511,13 +511,15 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
               const current = tabbed ? currentTab() : undefined
 
               const closeCurrent = () => {
+                if (!current) return
+
                 if (current === tabs.preview()) {
                   tabs.closePreview()
 
                   return
                 }
 
-                tabsStoreActions.closeTab(tabsStore.findIndex((tab) => current === tab))
+                tabsStoreActions.closeTab(tabsStore.indexOf(current))
               }
 
               return [

@@ -39,7 +39,7 @@ function SessionListLab(props: {
     selected: props.selectedSession,
     expanded: props.workingExpanded,
     archivedExpanded: false,
-    removed: new Array<string>(),
+    removed: [] as string[],
     action: "",
     recentExpanded: props.recentExpanded,
   })

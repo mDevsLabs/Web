@@ -590,7 +590,7 @@ function cleanRawURL(raw: string) {
   while (value.length > 0) {
     const last = value[value.length - 1]
 
-    if (/[.,;:!?'"\]>\`]/.test(last)) {
+    if (/[.,;:!?'"\]>`]/.test(last)) {
       value = value.slice(0, -1)
       continue
     }

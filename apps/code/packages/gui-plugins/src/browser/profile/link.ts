@@ -97,7 +97,7 @@ export function createCookieMirror(input: { profile: MirroredSession; other: Mir
 
   // At most `WRITE_BATCH` keys are reconciled at a time, so a burst of changes, as an import's, takes its turn. A
   // finished reconcile hands its place to the one that waited longest.
-  const places = { taken: 0, waiting: new Array<() => void>() }
+  const places = { taken: 0, waiting: [] as (() => void)[] }
 
   const place = () => {
     if (places.taken >= WRITE_BATCH) return new Promise<void>((resolve) => places.waiting.push(resolve))

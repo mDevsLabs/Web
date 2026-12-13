@@ -1190,7 +1190,7 @@ test("compact gutter help leaves the full patch viewport available when the side
     // No padding: the header and footer sit on the first and last rows.
     expect(viewer.app.captureCharFrame().split("\n")[0]).toContain("Tout")
     expect(footer.y).toBe(23)
-    expect(viewer.app.captureCharFrame().split("\n")[footer.y]).toMatch(/^  escape fermer\s+\? voir tout $/)
+    expect(viewer.app.captureCharFrame().split("\n")[footer.y]).toMatch(/^ {2}escape fermer\s+\? voir tout $/)
     viewer.app.mockInput.pressKey("d")
     await viewer.app.waitForFrame((frame) => frame.includes("Source du diff"))
     viewer.app.mockInput.pressEscape()
@@ -1227,7 +1227,7 @@ test("full screen keeps its tree down to 88 columns and uses the compact layout 
     ).toEqual(Array.from({ length: 87 }, () => second.backgroundColor))
     expect(viewer.app.renderer.root.findDescendantById("diff-review-count")!.y).toBe(0)
     const footer = viewer.app.renderer.root.findDescendantById("diff-footer")!
-    expect(viewer.app.captureCharFrame().split("\n")[footer.y]).toMatch(/^  escape fermer\s+\? voir tout $/)
+    expect(viewer.app.captureCharFrame().split("\n")[footer.y]).toMatch(/^ {2}escape fermer\s+\? voir tout $/)
     expect(viewer.app.captureCharFrame()).toContain("1/3")
     viewer.app.mockInput.pressKey("b")
     await viewer.app.flush()

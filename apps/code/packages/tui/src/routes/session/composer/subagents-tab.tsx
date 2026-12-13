@@ -88,7 +88,7 @@ export function SubagentsTab(props: { sessionID: string }) {
     const list = entries()
     if (selectedSessionID !== route.sessionID && list.length > 0) {
       const currentIdx = list.findIndex((e) => e.current)
-      const next = currentIdx >= 0 ? currentIdx : 0
+      const next = Math.max(currentIdx, 0)
       selectedSessionID = route.sessionID
       setStore("selected", next)
       const scrollCurrentIntoView = () => scrollToIndex(next, true)

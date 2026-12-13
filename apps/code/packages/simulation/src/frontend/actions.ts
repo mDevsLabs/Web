@@ -265,7 +265,7 @@ export const execute = Effect.fn("SimulationActions.execute")(function* (harness
     }
     case "ui.click": {
       const target = all(harness.renderer.root).find((item) => item.num === action.target)
-      if (!target || !target.visible || target.isDestroyed)
+      if (!target?.visible || target.isDestroyed)
         return yield* Effect.fail(new Error(`click target is stale or unavailable: ${action.target}`))
       if (action.semantic) {
         const current = snapshot(harness).nodes.find((node) => node.element === action.target)

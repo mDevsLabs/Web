@@ -7,7 +7,7 @@ type Mention = Extract<RunPromptPart, { type: "file" | "agent" | "skill" }>
 
 export function resolveEditorSlashValue(text: string) {
   const head = parseSlashHead(text)
-  if (!head || head.name.toLowerCase() !== "editor") {
+  if (head?.name.toLowerCase() !== "editor") {
     return text
   }
 

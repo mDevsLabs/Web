@@ -91,19 +91,18 @@ test("the authenticated read under a server base path names exactly the file val
   try {
     for (const path of names) {
       const url = previewAddress(workspaceFileURL("/work", path, "ses_x"), "grant", [], source.prefix)
+      if (!url) throw new Error("expected remote file")
 
-      const file =
-        url &&
-        (await resolvePreviewRequest(
-          `${url}?ignored=yes`,
-          "GET",
-          undefined,
-          grants,
-          controller.signal,
-          createHandlePath(),
-        ))
+      const file = await resolvePreviewRequest(
+        `${url}?ignored=yes`,
+        "GET",
+        undefined,
+        grants,
+        controller.signal,
+        createHandlePath(),
+      )
 
-      if (!file || file.type !== "remote") throw new Error("expected remote file")
+      if (file?.type !== "remote") throw new Error("expected remote file")
       expect(await (await file.read(file.path, undefined, controller.signal)).text()).toBe("x")
     }
 

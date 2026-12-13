@@ -310,35 +310,83 @@ ${shortcuts}
     );
   }
 
+  // Capacitor 9 génère un cycle de vie SwiftUI : `AppDelegate` n'expose plus `window`
+  // et les URL sont livrées à `App.swift` via `.onOpenURL`. Le lien profond est donc
+  // résolu par un point d'entrée unique, retrouvant le contrôleur Capacitor dans la
+  // hiérarchie de la scène (la WebView n'est pas la racine de la fenêtre).
+  const helperMAI = `
+// mAI : charge la route d'un lien mai:// dans la WebView Capacitor.
+func maiOuvrirLien(_ url: URL) -> Bool {
+    guard url.scheme == "mai",
+          let route = URL(string: "https://mai-officiel.vercel.app" + url.path)
+    else { return false }
+    guard let racine = UIApplication.shared.connectedScenes
+        .compactMap({ $0 as? UIWindowScene })
+        .flatMap({ $0.windows })
+        .first(where: { $0.isKeyWindow })?
+        .rootViewController
+    else { return false }
+    func chercher(_ controleur: UIViewController) -> CAPBridgeViewController? {
+        if let bridge = controleur as? CAPBridgeViewController { return bridge }
+        return controleur.children.lazy.compactMap(chercher).first
+    }
+    guard let bridge = chercher(racine) else { return false }
+    DispatchQueue.main.async { bridge.bridgedWebView?.load(URLRequest(url: route)) }
+    return true
+}
+`;
+
   const delegatePath = join(iosApp, "AppDelegate.swift");
   if (existsSync(delegatePath)) {
     let delegate = readFileSync(delegatePath, "utf8");
-    if (!delegate.includes("mai-officiel.vercel.app")) {
-      const needle = "        return ApplicationDelegateProxy.shared.application(app, open: url, options: options)";
-      const addition = `        if url.scheme == "mai", let controller = window?.rootViewController as? CAPBridgeViewController, let route = URL(string: "https://mai-officiel.vercel.app" + url.path) {
-            DispatchQueue.main.async { controller.bridgedWebView?.load(URLRequest(url: route)) }
-        }
-${needle}`;
-      if (delegate.includes(needle)) {
-        delegate = delegate.replace(needle, addition);
-      } else {
-        delegate = delegate.replace(
+    if (!delegate.includes("func maiOuvrirLien")) {
+      // Migration d'un `ios/` local déjà patché par l'ancienne version Capacitor 8.
+      delegate = delegate
+        .replace(
+          /\n    func application\(_ app: UIApplication, open url: URL, options: \[UIApplication\.OpenURLOptionsKey: Any\] = \[:\]\) -> Bool \{[\s\S]*?\n    \}\n/,
+          "\n"
+        )
+        .replace(
           "import Capacitor",
-          `import Capacitor
-import WebKit`
+          delegate.includes("import WebKit")
+            ? "import Capacitor"
+            : "import Capacitor\nimport WebKit"
         );
+      delegate = `${delegate.trimEnd()}\n${helperMAI}`;
+    }
+    if (!delegate.includes("maiOuvrirLien(url)")) {
+      const needle =
+        "        return ApplicationDelegateProxy.shared.application(app, open: url, options: options)";
+      if (delegate.includes(needle)) {
+        delegate = delegate.replace(
+          needle,
+          `        if maiOuvrirLien(url) { return true }\n${needle}`
+        );
+      } else {
         const method = `
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:]) -> Bool {
-        if url.scheme == "mai", let controller = window?.rootViewController as? CAPBridgeViewController, let route = URL(string: "https://mai-officiel.vercel.app" + url.path) {
-            controller.bridgedWebView?.load(URLRequest(url: route))
-            return true
-        }
+        if maiOuvrirLien(url) { return true }
         return ApplicationDelegateProxy.shared.application(app, open: url, options: options)
     }
 `;
         delegate = delegate.replace("\n}", `${method}\n}`);
       }
-      writeFileSync(delegatePath, delegate);
+    }
+    writeFileSync(delegatePath, delegate);
+  }
+
+  const appSwiftPath = join(iosApp, "App.swift");
+  if (existsSync(appSwiftPath)) {
+    let appSwift = readFileSync(appSwiftPath, "utf8");
+    if (
+      appSwift.includes("SceneDelegateProxy.shared.handle(openURL: url)") &&
+      !appSwift.includes("maiOuvrirLien(url)")
+    ) {
+      appSwift = appSwift.replace(
+        "SceneDelegateProxy.shared.handle(openURL: url)",
+        "if !maiOuvrirLien(url) { SceneDelegateProxy.shared.handle(openURL: url) }"
+      );
+      writeFileSync(appSwiftPath, appSwift);
     }
   }
 

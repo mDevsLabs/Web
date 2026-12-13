@@ -19,7 +19,7 @@ export function startSettingsSearchReveal(
       view.target ? `[data-action="${CSS.escape(view.target)}"]` : ".settings-tab-header-row, .settings-about-intro",
     )
 
-    if (!panel || !control || !control.getClientRects().length) return false
+    if (!panel || !control?.getClientRects().length) return false
 
     const row =
       control.closest<HTMLElement>('[data-component="settings-row"], [data-component="settings-list"] > *') ?? control

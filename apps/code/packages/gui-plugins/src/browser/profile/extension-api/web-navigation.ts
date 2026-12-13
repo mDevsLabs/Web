@@ -11,7 +11,7 @@ export function frameIds(frame: FrameNode | null | undefined, main: boolean) {
   if (main || !frame) return { frameId: 0, parentFrameId: -1 }
   const parent = frame.parent
 
-  return { frameId: frame.frameTreeNodeId, parentFrameId: !parent || !parent.parent ? 0 : parent.frameTreeNodeId }
+  return { frameId: frame.frameTreeNodeId, parentFrameId: !parent?.parent ? 0 : parent.frameTreeNodeId }
 }
 
 /** Whether an in-page navigation only moved to another fragment of the same document. */

@@ -151,7 +151,7 @@ export function createPinnedSessions(input: {
 
       const ctx = global.serverCtx(server)
 
-      if (!ctx || ctx.sdk.connection.status() !== "connected") return
+      if (ctx?.sdk.connection.status() !== "connected") return
 
       if (ctx.data.session.missing(pin.sessionID)) {
         input.pins.unpin(pin.server, pin.sessionID)
