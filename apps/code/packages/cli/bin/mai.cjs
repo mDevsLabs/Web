@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Point d'entrée npm/CLI de `@mdevs/mai-cli`.
+ * Point d'entrée npm/CLI de `@mdevs/cli`.
  *
  * Résout le binaire natif `mai` (variable d'environnement explicite, binaire
  * téléchargé par `postinstall`, build monorepo ou fallback Bun en dev) tout en
@@ -250,7 +250,7 @@ function main(argv = process.argv.slice(2)) {
     [
       "Le binaire natif `mai` est introuvable pour cette machine.",
       "Réessayez l'installation du paquet :",
-      "  npm install -g @mdevs/mai-cli --foreground-scripts",
+      "  npm install -g @mdevs/cli --foreground-scripts",
       "Ou lancez le script postinstall manuellement :",
       `  node "${path.resolve(__dirname, "..", "script", "postinstall.mjs")}" --force`,
     ].join("\n"),

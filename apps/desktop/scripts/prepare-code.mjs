@@ -90,7 +90,7 @@ function runBun(args, cwd, label, env = desktopEnv) {
   }
 }
 
-// 1. Compiler le binaire natif `mai` dans apps/code/packages/cli/dist (embarqué Desktop et publication npm @mdevs/mai-cli)
+// 1. Compiler le binaire natif `mai` dans apps/code/packages/cli/dist (embarqué Desktop et publication npm @mdevs/cli)
 runBun(
   ["run", "script/build.ts", "--skip-install", "--skip-web-ui", "--skip-ripgrep"],
   codeCliDir,

@@ -85,9 +85,9 @@ export const OFFICIAL_APPS: AppDownload[] = [
       { label: "Linux", subtitle: ".AppImage / .deb", url: "https://github.com/mDevsLabs/Web/releases/latest", device: "linux" },
     ],
     terminalCommand: {
-      label: "CLI `mai` (cURL)",
-      command: "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash",
-      key: "code-curl-cli",
+      label: "CLI `mai` (npm)",
+      command: "npm install -g @mdevs/cli",
+      key: "code-npm-cli",
     },
     secondaryTerminalCommand: {
       label: "Bureau + CLI (cURL)",
@@ -126,7 +126,7 @@ export const OFFICIAL_APPS: AppDownload[] = [
     },
     secondaryTerminalCommand: {
       label: "npm global",
-      command: "npm install -g @mdevs/mai-cli",
+      command: "npm install -g @mdevs/cli",
       key: "cli-npm",
     },
   },

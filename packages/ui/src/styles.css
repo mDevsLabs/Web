@@ -147,7 +147,11 @@
   .md-root *, [class^="md-"], [class*=" md-"] {box-sizing: border-box;}
   :where([class^="md-"], [class*=" md-"]) :where(button, input, select, textarea) {font: inherit;}
   .md-root :where(h1,h2,h3,h4,p,ul,ol,dl) {margin-block: 0;}
-  .md-root :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  /* Seuls les éléments du paquet portent l'anneau de focus : un descendant
+     natif quelconque vit dans le markup de l'hôte, qui a son propre anneau.
+     Cibler les descendants posait un second rectangle décalé sur les champs
+     de l'hôte (sélecteur de modèle, palette de commandes). */
+  :where([class^="md-"], [class*=" md-"]):focus-visible {
     outline: 1.5px solid var(--md-focus); outline-offset: 2px;
   }
   .md-glass {

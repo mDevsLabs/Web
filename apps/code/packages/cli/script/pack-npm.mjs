@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Prépare un répertoire autonome pour publier `@mdevs/mai-cli` sur npm sans
+ * Prépare un répertoire autonome pour publier `@mdevs/cli` sur npm sans
  * aucune dépendance `workspace:*` interne ni binaire natif mis en cache.
  *
  * Usage :
@@ -18,7 +18,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const PKG_DIR = path.resolve(__dirname, "..")
 
 /**
- * Construit le manifeste npm public pour `@mdevs/mai-cli`, débarrassé des
+ * Construit le manifeste npm public pour `@mdevs/cli`, débarrassé des
  * dépendances `workspace:*` et des exports réservés au monorepo.
  *
  * @param {Record<string, unknown>} sourcePkg
@@ -26,7 +26,7 @@ const PKG_DIR = path.resolve(__dirname, "..")
  */
 export function buildPublicNpmManifest(sourcePkg) {
   return {
-    name: sourcePkg.name ?? "@mdevs/mai-cli",
+    name: sourcePkg.name ?? "@mdevs/cli",
     version: sourcePkg.version,
     description: sourcePkg.description,
     type: "module",

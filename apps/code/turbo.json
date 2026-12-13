@@ -23,7 +23,7 @@
     "typecheck:tsc": {
       "dependsOn": ["transit"]
     },
-    "@mdevs/mai-cli#typecheck:tsc": {
+    "@mdevs/cli#typecheck:tsc": {
       "dependsOn": ["transit", "@mdevs/mai-core#typecheck:tsc"]
     },
     "@mdevs/mai-sdk#typecheck:tsc": {

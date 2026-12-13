@@ -18,7 +18,7 @@ const wrapper = require("../bin/mai.cjs") as {
   sanitizeChildEnv: (env?: NodeJS.ProcessEnv) => NodeJS.ProcessEnv
 }
 
-describe("@mdevs/mai-cli wrapper & pack-npm", () => {
+describe("@mdevs/cli wrapper & pack-npm", () => {
   test("sanitizeChildEnv supprime les clés API tierces et conserve les variables mAI", () => {
     const cleaned = wrapper.sanitizeChildEnv({
       PATH: "/usr/bin",
@@ -91,7 +91,7 @@ describe("@mdevs/mai-cli wrapper & pack-npm", () => {
     const pkgJson = JSON.parse(await fsp.readFile(path.join(pkgDir, "package.json"), "utf8")) as Record<string, unknown>
 
     const manifest = buildPublicNpmManifest(pkgJson)
-    expect(manifest.name).toBe("@mdevs/mai-cli")
+    expect(manifest.name).toBe("@mdevs/cli")
     expect(manifest.version).toBe(pkgJson.version)
     expect(manifest.dependencies).toBeUndefined()
     expect(manifest.devDependencies).toBeUndefined()

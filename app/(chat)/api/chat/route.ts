@@ -18,7 +18,6 @@ import {
   enforceChatRateLimit,
   enforceWeeklyTokenQuota,
 } from "@/lib/chat/auth";
-import { evaluateCompareBudget } from "@/lib/chat/compare";
 import { buildChatContext } from "@/lib/chat/context";
 import { loadMcpContext } from "@/lib/chat/mcp";
 import { buildMemoryContext } from "@/lib/chat/memory";
@@ -90,8 +89,6 @@ export async function POST(request: Request) {
       temperatureOverride?: number | null;
       enabledTools?: string[];
       isGhostMode?: boolean;
-      compareRole?: "primary" | "secondary";
-      compareSecondaryModel?: string;
     };
 
     const { auth, error } = await authenticateChatRequest();
@@ -129,11 +126,7 @@ export async function POST(request: Request) {
         )
       : null;
 
-    // Lot I : la branche secondaire d'une comparaison de modèles suit
-    // strictement le chemin fantôme (aucune persistance tant que l'utilisateur
-    // ne choisit pas « Garder » ou « Garder les deux » via fork).
-    const effectiveGhostMode =
-      body.compareRole === "secondary" ? true : (body.isGhostMode ?? false);
+    const effectiveGhostMode = body.isGhostMode ?? false;
 
     // 2. Résolution du contexte (chat, projet, skill, agent, mémoire utilisateur)
     const ctx = await buildChatContext(request, auth, {
@@ -212,59 +205,6 @@ export async function POST(request: Request) {
       });
     }
 
-    // Lot I : vérification pré-vol du double décompte et de l'éligibilité du
-    // second modèle AVANT tout appel fournisseur.
-    if (
-      body.compareRole === "primary" &&
-      typeof body.compareSecondaryModel === "string" &&
-      body.compareSecondaryModel.trim().length > 0
-    ) {
-      const secondaryModelId = body.compareSecondaryModel.trim();
-      const secondaryCatalogModel = models.find(
-        (candidate) =>
-          candidate.id === secondaryModelId ||
-          candidate.id.toLowerCase() === secondaryModelId.toLowerCase()
-      );
-      const secondaryAllowed = isModelAllowedForTier(
-        secondaryModelId,
-        ctx.maiUser.tier,
-        {
-          fournisseur: secondaryCatalogModel?.fournisseur,
-          isFree: secondaryCatalogModel?.isFree,
-        }
-      );
-      const promptChars = JSON.stringify(
-        body.message ?? body.messages ?? ""
-      ).length;
-      const compareDecision = evaluateCompareBudget({
-        primaryModelAllowed: true,
-        primaryModelId: ctx.chatModel,
-        promptChars,
-        secondaryModelAllowed: secondaryAllowed,
-        secondaryModelId,
-        tier: ctx.maiUser.tier,
-        tokensUsed: auth.maiUser.tokensUsed ?? 0,
-      });
-      if (!compareDecision.allowed) {
-        const status =
-          compareDecision.reason === "model_not_allowed"
-            ? 403
-            : compareDecision.reason === "same_model"
-              ? 400
-              : 402;
-        return Response.json(
-          {
-            canRunSingle: compareDecision.canRunSingle,
-            code: compareDecision.reason,
-            error: compareDecision.message,
-            estimatedDoubleTokens: compareDecision.estimatedDoubleTokens,
-            remainingTokens: compareDecision.remainingTokens,
-            singleRunTokens: compareDecision.singleRunTokens,
-          },
-          { status }
-        );
-      }
-    }
     const effectiveModelId = requestedCatalogModel?.id ?? ctx.chatModel;
     const modelCapabilities = getModelCapabilitiesFor(effectiveModelId, models);
     const toolsSupported = modelCapabilities.tools;

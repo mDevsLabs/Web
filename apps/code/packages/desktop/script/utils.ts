@@ -83,7 +83,7 @@ export function nodePtyPackage(target?: string) {
 
 export async function downloadCliToResources(version = CLI_VERSION, dest = windowsify("resources/mai-cli")) {
   throw new Error(
-    `Le téléchargement externe de CLI (@mdevs/mai-cli@${version} -> ${dest}) est désactivé dans mAI Code. Compilez apps/code/packages/cli localement.`,
+    `Le téléchargement externe de CLI (@mdevs/cli@${version} -> ${dest}) est désactivé dans mAI Code. Compilez apps/code/packages/cli localement.`,
   )
 }
 

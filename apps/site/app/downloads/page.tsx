@@ -86,9 +86,9 @@ const OFFICIAL_APPS: AppDownload[] = [
       { label: "Linux", subtitle: ".AppImage / .deb", url: "https://github.com/mDevsLabs/Web/releases/latest" },
     ],
     terminalCommand: {
-      label: "CLI `mai` (cURL)",
-      command: "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash",
-      key: "code-curl-cli",
+      label: "CLI `mai` (npm)",
+      command: "npm install -g @mdevs/cli",
+      key: "code-npm-cli",
     },
     secondaryTerminalCommand: {
       label: "Bureau + CLI (cURL)",
@@ -131,7 +131,7 @@ const OFFICIAL_APPS: AppDownload[] = [
     },
     secondaryTerminalCommand: {
       label: "npm global",
-      command: "npm install -g @mdevs/mai-cli",
+      command: "npm install -g @mdevs/cli",
       key: "cli-npm",
     },
   },
@@ -208,67 +208,6 @@ export default function DownloadPage() {
             <p className="text-xs text-slate-500 mt-0.5">
               Installez les applications officielles mAI sur tous vos appareils.
             </p>
-          </div>
-
-          <div className="bg-slate-950 text-slate-100 rounded-3xl p-5 md:p-6 border border-slate-800 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-purple-300">
-                <Terminal className="w-4 h-4" />
-                <span>Installation rapide mAI Code en 1 ligne (macOS / Linux / WSL)</span>
-              </div>
-              <p className="text-xs text-slate-400">
-                Télécharge le binaire signé, vérifie son empreinte SHA-256 et prépare{" "}
-                <code className="text-slate-200 font-mono">mai</code> (ajoutez{" "}
-                <code className="text-slate-200 font-mono">--desktop</code> pour l&apos;interface graphique).
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  handleCopy(
-                    "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash",
-                    "banner-curl-cli",
-                    "mAI Code CLI (cURL)"
-                  )
-                }
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-950 hover:bg-purple-100 font-bold text-xs transition-colors cursor-pointer"
-              >
-                {copiedKey === "banner-curl-cli" ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-600" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5" />
-                )}
-                <span>Copier CLI (`mai`)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  handleCopy(
-                    "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash -s -- --desktop",
-                    "banner-curl-desktop",
-                    "mAI Code Bureau + CLI"
-                  )
-                }
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 text-slate-100 hover:bg-slate-700 border border-slate-700 font-bold text-xs transition-colors cursor-pointer"
-              >
-                {copiedKey === "banner-curl-desktop" ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5" />
-                )}
-                <span>Copier Bureau + CLI</span>
-              </button>
-              <a
-                href="https://mai-officiel.vercel.app/install.sh"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 text-xs font-medium transition-colors"
-              >
-                <span>install.sh</span>
-                <ExternalLink className="w-3 h-3 opacity-70" />
-              </a>
-            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-6">

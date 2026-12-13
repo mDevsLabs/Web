@@ -4,7 +4,6 @@ import {
   ArchiveIcon,
   ArchiveRestoreIcon,
   BrainIcon,
-  Columns2Icon,
   CopyIcon,
   DownloadIcon,
   Edit2Icon,
@@ -44,7 +43,6 @@ import { confirmInApp, promptInApp } from "@/lib/ui/app-dialog";
 import { forceUnlockDOMSchedule } from "@/lib/ui/unlock-dom";
 import { cn, fetcher } from "@/lib/utils";
 import { EconomyStatusPill } from "../common/economy-status-pill";
-import { CompareModelsModal } from "./compare-models-modal";
 import { NotificationBell } from "./notification-bell";
 import { PublicChatSharePanel } from "./public-share-dialog";
 import { getChatHistoryPaginationKey } from "./sidebar-history";
@@ -96,7 +94,6 @@ function PureChatHeader({
 
   const [_isRenaming, _setIsRenaming] = useState(false);
   const [showPublicShare, setShowPublicShare] = useState(false);
-  const [showCompareModels, setShowCompareModels] = useState(false);
 
   // Préférence « mémoire en mode fantôme » (persistée en base via /api/user/preferences)
   const { data: ghostPrefsData, mutate: mutateGhostPrefs } = useSWR(
@@ -565,18 +562,6 @@ function PureChatHeader({
       )}
 
       <div className="ml-auto flex items-center gap-2">
-        {!isReadonly && !isGhostMode ? (
-          <Button
-            aria-label="Comparer deux modèles"
-            className="rounded-xl text-xs gap-1.5 h-8 border-border/60 hover:bg-muted"
-            onClick={() => setShowCompareModels(true)}
-            size="sm"
-            variant="outline"
-          >
-            <Columns2Icon className="size-3.5" />
-            <span className="hidden md:inline">Comparer</span>
-          </Button>
-        ) : null}
         {!isHome && !isReadonly ? (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -656,12 +641,6 @@ function PureChatHeader({
             <PublicChatSharePanel chatId={chatId} />
           </div>
         </div>
-      )}
-      {showCompareModels && (
-        <CompareModelsModal
-          chatId={chatId}
-          onClose={() => setShowCompareModels(false)}
-        />
       )}
     </header>
   );

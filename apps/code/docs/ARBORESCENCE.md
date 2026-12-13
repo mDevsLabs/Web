@@ -194,7 +194,7 @@ minimale), `src/devtools/`, `src/simulation/`, `src/util/`.
 `AGENTS.md` : oui — les expériences temporaires passent par le registre
 `dialog-experiments.tsx` et restent optionnelles.
 
-### `cli` — `@mdevs/mai-cli`
+### `cli` — `@mdevs/cli`
 
 Binaire `mai` (`bin/mai.cjs`). `src/commands/` (spécification Effect CLI et
 `handlers/`), `src/run/` (`ui.ts` TUI, `run.ts` non interactif),

@@ -1,4 +1,4 @@
-# `cli` — `@mdevs/mai-cli`
+# `cli` — `@mdevs/cli`
 
 Binaire `mai` : commandes, TUI, serveur d'arrière-plan, appairage, mise à jour,
 Agent Client Protocol.

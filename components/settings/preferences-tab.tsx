@@ -98,8 +98,24 @@ export function PreferencesTab() {
   // Le mode économie est un réglage d'APPAREIL : il vit dans le
   // `localStorage`, pas dans le compte. Un portable et un poste fixe n'ont
   // pas les mêmes ressources.
-  const { isEconomyRequested: economyRequested, setEconomyRequested } =
-    useEconomy();
+  const {
+    isBatterySaver: economyBatterySaver,
+    isEconomy,
+    isEconomyRequested: economyRequested,
+    isTabHidden: economyTabHidden,
+    isVeille: economyVeille,
+    setEconomyRequested,
+  } = useEconomy();
+  // L'économie a des déclencheurs AUTOMATIQUES que l'interrupteur ne coupe
+  // pas : quand elle tourne sans que l'utilisateur l'ait demandée, la carte
+  // doit dire pourquoi, sinon elle paraît « toujours activée ».
+  const economyReason = economyVeille
+    ? "une activité lourde (Blackline) tourne"
+    : economyTabHidden
+      ? "l'onglet est en arrière-plan"
+      : economyBatterySaver
+        ? "la batterie est faible et non branchée"
+        : null;
   const favoriteAppOptions = WEB_FAVORITE_OPTIONS;
 
   const [defaultModelId, setDefaultModelId] =
@@ -732,7 +748,7 @@ export function PreferencesTab() {
               className="text-xs font-medium cursor-pointer"
               htmlFor="prefs-economy-switch"
             >
-              Activé
+              {economyRequested ? "Activé" : "Désactivé"}
             </Label>
           </div>
         </div>
@@ -741,6 +757,9 @@ export function PreferencesTab() {
           travaillez, et ne suit pas le compte. L&apos;économie automatique
           (onglet caché, application lourde) s&apos;applique quoi qu&apos;il
           arrive.
+          {!economyRequested && isEconomy && economyReason
+            ? ` En ce moment, elle est active parce que ${economyReason}.`
+            : ""}
         </p>
       </div>
 

@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   ECONOMY_MODE_STORAGE_KEY,
   readEconomyPreference,
+  writeEconomyPreference,
 } from "@/lib/resources/economy";
 
 /**
@@ -12,9 +13,10 @@ import {
  * l'autre n'aurait aucun sens. Il vit donc dans le `localStorage`, comme la
  * largeur de la barre latérale.
  *
- * Ces tests verrouillent deux choses : la clé (elle est lue par le
- * navigateur, elle n'est pas renommable) et le fail-safe (une valeur
- * illisible vaut « désactivé », jamais « activé »).
+ * Ces tests verrouillent trois choses : la clé (elle est lue par le
+ * navigateur, elle n'est pas renommable), le fail-safe (une valeur illisible
+ * vaut « désactivé », jamais « activé ») et l'aller-retour écriture/lecture
+ * (le choix doit survivre au rechargement).
  */
 describe("mode économie — réglage d'appareil", () => {
   it("utilise une clé stable", () => {
@@ -33,5 +35,30 @@ describe("mode économie — réglage d'appareil", () => {
     // Le comportement par défaut est « désactivé » : l'économie automatique
     // (onglet caché, activité lourde) s'applique de toute façon.
     expect(readEconomyPreference()).toBe(false);
+  });
+
+  it("enregistre puis relit le choix d'appareil", () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, value: string) => {
+          store.set(key, value);
+        },
+      },
+    });
+    try {
+      writeEconomyPreference(true);
+      expect(store.get(ECONOMY_MODE_STORAGE_KEY)).toBe("true");
+      expect(readEconomyPreference()).toBe(true);
+
+      // Désactiver doit vraiment réécrire la valeur : l'interrupteur ne peut
+      // pas être « non désactivable ».
+      writeEconomyPreference(false);
+      expect(store.get(ECONOMY_MODE_STORAGE_KEY)).toBe("false");
+      expect(readEconomyPreference()).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

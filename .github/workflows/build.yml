@@ -6,11 +6,6 @@ on:
       - canary
     tags:
       - "v*"
-  pull_request:
-    types:
-      - opened
-      - synchronize
-      - reopened
   workflow_dispatch:
     inputs:
       build_ios:
@@ -34,8 +29,8 @@ concurrency:
 env:
   CSC_IDENTITY_AUTO_DISCOVERY: "false"
 jobs:
-  # Les événements `push` étant restreints aux branches protégées (`main`, `canary`)
-  # et aux tags `v*`, les pull requests (internes et forks) s'exécutent via `pull_request`.
+  # Ce workflow ne se déclenche jamais sur une pull request : uniquement sur
+  # `push` (branches protégées `main`/`canary`, tags `v*`) et en manuel.
   version:
     name: Vérifier la version à publier
     runs-on: ubuntu-latest
@@ -46,7 +41,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Vérifier la nouvelle version stable
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main'
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
@@ -65,18 +60,14 @@ jobs:
     name: Filtrer les chemins modifiés
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Tous les builds d'applications tournent à CHAQUE commit: un changement
-    # partagé (packages/ui, icônes, contrat d'API) casse une application même
-    # quand son dossier n'a pas bougé, et le filtre par chemins laissait passer
-    # ces régressions. Le filtre reste exécuté pour l'information, mais ne
-    # conditionne plus les jobs.
-    # Filtrage RÉEL : les sorties viennent du filtre de chemins, plus d'un
-    # « true » codé en dur qui lançait tous les builds natifs coûteux à chaque
-    # commit. Un filtre non exécuté (tag, workflow_dispatch) retombe sur « true »
-    # pour ne jamais sauter un build par accident.
+    # Vibe et mobile sont compilés à CHAQUE exécution, sans passer par ce
+    # filtre : un changement partagé (packages/ui, icônes, contrat d'API) casse
+    # ces applications même quand leur dossier n'a pas bougé. Leurs jobs n'ont
+    # donc ni `needs: [changes]` ni condition sur les sorties ci-dessous.
+    # Les autres applications restent filtrées par chemins ; un filtre non
+    # exécuté (tag, workflow_dispatch) retombe sur « true » pour ne jamais
+    # sauter un build par accident.
     outputs:
-      vibe: ${{ steps.filter.outputs.vibe || 'true' }}
-      mobile: ${{ steps.filter.outputs.mobile || 'true' }}
       desktop: ${{ steps.filter.outputs.desktop || 'true' }}
       code: ${{ steps.filter.outputs.code || 'true' }}
       cli: ${{ steps.filter.outputs.cli || 'true' }}
@@ -84,23 +75,17 @@ jobs:
       web: ${{ steps.web.outputs.web || 'true' }}
     steps:
       - name: Checkout du code
-        if: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && !startsWith(github.ref, 'refs/tags/')) }}
+        if: ${{ github.event_name == 'push' && !startsWith(github.ref, 'refs/tags/') }}
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
       - name: Détecter les applications modifiées
         id: filter
-        if: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && !startsWith(github.ref, 'refs/tags/')) }}
+        if: ${{ github.event_name == 'push' && !startsWith(github.ref, 'refs/tags/') }}
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
         with:
-          base: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.ref || github.event.before }}
+          base: ${{ github.event.before }}
           filters: |-
-            vibe:
-              - "apps/vibe/**"
-              - "packages/ui/**"
-              - "packages/icons/**"
-              - ".github/workflows/build.yml"
-              - "package.json"
             desktop:
               - "apps/desktop/**"
               - "apps/code/**"
@@ -110,10 +95,6 @@ jobs:
               - "public/logo.png"
               - ".github/workflows/build.yml"
               - "package.json"
-            mobile:
-              - "apps/mobile/**"
-              - "public/logo.png"
-              - ".github/workflows/build.yml"
             code:
               - "apps/code/**"
               - "tools/mai-rename/**"
@@ -312,13 +293,12 @@ jobs:
       # créé dans `lib/db/migrations/`. Un échec de migration ou de garde de schéma
       # BLOQUE le build et le déploiement : livrer une application incompatible
       # avec le schéma de production produirait des 500 et des corruptions.
-      # Ce job ne s'exécute jamais sur `pull_request` (voir la condition du job) :
-      # la branche `pull_request` ci-dessous est un filet historique, pas une
-      # autorisation de migrer une base preview depuis une PR.
+      # Ce workflow ne se déclenche jamais sur une pull request : aucune
+      # migration n'est donc appliquée depuis une PR sur une base partagée.
       - name: Détecter les nouvelles migrations
         id: migrations
         env:
-          BEFORE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          BEFORE_SHA: ${{ github.event.before }}
         run: |-
           if [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
             NEW_MIGRATIONS=$(git diff --name-only --no-renames --diff-filter=A "$BEFORE_SHA" HEAD -- ':(glob)lib/db/migrations/*.sql' ':(glob)lib/db/migrations/**/*.sql')
@@ -344,17 +324,13 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - name: Migrer la base de données
         if: steps.migrations.outputs.has_new == 'true'
-        run: |-
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            echo "::warning::Migration appliquee depuis une pull_request sur la base Preview partagee (MIGRATIONS_STRICT=false, tolerance limitee a ce cas)."
-          fi
-          pnpm exec tsx lib/db/migrate.ts
+        run: pnpm exec tsx lib/db/migrate.ts
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           POSTGRES_URL: ${{ secrets.DATABASE_URL }}
-          # Strict PARTOUT sauf la preview partagee des PR, ou une migration
-          # abandonnee d'une branche ne doit pas bloquer les autres.
-          MIGRATIONS_STRICT: ${{ github.event_name == 'pull_request' && 'false' || 'true' }}
+          # Strict partout : le workflow ne tourne plus sur pull request,
+          # il n'existe donc plus de base preview partagée à tolérer.
+          MIGRATIONS_STRICT: "true"
       - name: Garde de schéma après migration
         id: guard
         if: steps.migrations.outputs.has_new == 'true'
@@ -548,9 +524,6 @@ jobs:
           path: |
             apps/mobile/android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-    needs:
-      - changes
-    if: needs.changes.outputs.mobile == 'true'
   mobile-ios:
     name: Mobile iOS (IPA non signé)
     runs-on: macos-latest
@@ -625,9 +598,7 @@ jobs:
           path: |
             apps/mobile/ios/App/build/*.ipa
           if-no-files-found: error
-    needs:
-      - changes
-    if: needs.changes.outputs.mobile == 'true' && (github.event_name != 'workflow_dispatch' || inputs.build_ios)
+    if: github.event_name != 'workflow_dispatch' || inputs.build_ios
   # La publication de la release est gérée par le job 'publish' en fin de workflow après toutes les validations de paquets et déploiements.
 
   # ─────────────────────────────────────────────────────────────────────────────
@@ -685,14 +656,11 @@ jobs:
           name: vibe-android-apk
           path: apps/vibe/android/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
-    needs:
-      - changes
-    if: needs.changes.outputs.vibe == 'true'
   build-ios:
     name: Vibe iOS (IPA non signé)
     runs-on: macos-latest
     timeout-minutes: 45
-    if: ${{ needs.changes.outputs.vibe == 'true' && ((github.event_name == 'workflow_dispatch' && inputs.build_ios) || github.event_name == 'push' || github.event_name == 'pull_request') }}
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_ios }}
     defaults:
       run:
         working-directory: apps/vibe
@@ -760,8 +728,6 @@ jobs:
           name: vibe-ios-ipa
           path: apps/vibe/vibe-ios-unsigned.ipa
           if-no-files-found: error
-    needs:
-      - changes
 
   # mAI Code et mAI CLI sont validés avant les installateurs et le paquet Desktop.
   code-check:
@@ -815,7 +781,7 @@ jobs:
         run: |
           bun run build
           ! grep -rl "OpenMono\|Getting started\|@opencode/" dist/
-      - name: Compiler et tester la CLI mAI (@mdevs/mai-cli)
+      - name: Compiler et tester la CLI mAI (@mdevs/cli)
         run: |
           EXPECTED_VER="$(node -p "require('./apps/code/packages/cli/package.json').version")"
           (cd apps/code/packages/cli && MAI_CODE_VERSION="$EXPECTED_VER" bun run script/build.ts --single --skip-install --skip-web-ui --skip-ripgrep)
@@ -1145,9 +1111,6 @@ jobs:
             const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
             const version = validateReleaseVersion(pkg.version);
 
-            if (context.eventName === 'pull_request') {
-              throw new Error('Publication interdite depuis une pull_request.');
-            }
             const isApprovedTag = context.ref.startsWith('refs/tags/v');
             const isApprovedMain = context.ref === 'refs/heads/main';
             if (!isApprovedTag && !isApprovedMain) {
@@ -1196,7 +1159,7 @@ jobs:
 
             const title = releaseTitle(tag);
             const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-            const channelBadge = channel === 'stable'? ' Stable': channel === 'beta'? ' Bêta': ' Pull Request';
+            const channelBadge = channel === 'stable'? ' Stable': ' Bêta';
 
             const body = [
               marker,
@@ -1210,7 +1173,7 @@ jobs:
               '---',
               '',
               '### Applications et Paquets inclus',
-              'Les chemins modifiés déterminent les applications compilées. Les fichiers joints correspondent aux builds réussis de cette exécution:',
+              'Vibe et mobile sont compilés à chaque exécution ; les autres applications selon les chemins modifiés. Les fichiers joints correspondent aux builds réussis de cette exécution:',
               '- **mAI Desktop**: Windows (`.exe`), macOS (`.dmg`, `.zip`), Linux (`.AppImage`, `.deb`, `.rpm`)',
               '- **mAI Code**: Windows (`.exe`, `.msi`), macOS (`.dmg`, `.zip`), Linux (`.AppImage`, `.deb`)',
               '- **mAI CLI**: Binaires natifs `mai` (Windows `.zip`, macOS / Linux `.tar.gz`)',
@@ -1469,18 +1432,18 @@ jobs:
               console.log("::endgroup::");
             }
           '
-      - name: Tester @mdevs/mai-cli avant publication NPM
+      - name: Tester @mdevs/cli avant publication NPM
         if: steps.versions.outputs.cli == 'true'
         run: |
           (cd apps/code/packages/cli && pnpm run typecheck && pnpm run test)
           node apps/code/packages/cli/script/pack-npm.mjs --prepare
-      - name: Vérifier l'empaquetage @mdevs/mai-cli
+      - name: Vérifier l'empaquetage @mdevs/cli
         if: steps.versions.outputs.cli == 'true'
         working-directory: apps/code/packages/cli/dist/npm-package
         env:
           MAI_CLI_SKIP_POSTINSTALL: "1"
         run: pnpm pack --dry-run
-      - name: Publier @mdevs/mai-cli sur NPM
+      - name: Publier @mdevs/cli sur NPM
         if: steps.versions.outputs.cli == 'true'
         working-directory: apps/code/packages/cli/dist/npm-package
         env:

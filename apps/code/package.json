@@ -3,7 +3,6 @@
   "name": "mai",
   "description": "Outil de développement et agent de code souverain mAI Code",
   "version": "0.9.8",
-  "private": true,
   "type": "module",
   "author": "mDevsLabs <contact@mdevslabs.com>",
   "homepage": "https://mai-officiel.vercel.app/coder",
@@ -19,7 +18,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "pnpm --filter @mdevs/mai-cli run dev",
+    "dev": "pnpm --filter @mdevs/cli run dev",
     "dev:vite": "bun run --cwd packages/cli --conditions=browser dev/vite.ts",
     "dev:desktop": "pnpm --filter @mdevs/mai-desktop run dev",
     "dev:web": "pnpm --filter @mdevs/mai-app run dev",
@@ -28,8 +27,8 @@
     "typecheck": "pnpm --filter './packages/*' --workspace-concurrency=3 --if-present run typecheck",
     "typecheck:tsc": "pnpm --filter './packages/*' --workspace-concurrency=3 --if-present run typecheck:tsc",
     "pack:npm": "node packages/cli/script/pack-npm.mjs --pack --dry-run",
-    "publish:packages": "pnpm --filter './packages/*' --filter '!@mdevs/mai-cli' publish --access public --no-git-checks",
-    "publish:npm": "pnpm run publish:packages && pnpm --filter @mdevs/mai-cli run publish:npm",
+    "publish:packages": "pnpm --filter './packages/*' --filter '!@mdevs/cli' publish --access public --no-git-checks",
+    "publish:npm": "pnpm run publish:packages && pnpm --filter @mdevs/cli run publish:npm",
     "postinstall": "pnpm --filter @mdevs/mai-core run fix-node-pty",
     "test": "echo 'ne pas lancer les tests depuis la racine apps/code' && exit 1"
   },

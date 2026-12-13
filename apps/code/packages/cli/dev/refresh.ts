@@ -2,7 +2,7 @@
 import { createComponent, createSignal, ErrorBoundary, onCleanup, Show, type JSX } from "solid-js"
 import { $$component, $$refresh, type Registry } from "solid-refresh/dist/solid-refresh.mjs"
 import type { ErrorOverlay } from "./error-overlay"
-import { host } from "@mdevs/mai-cli/vite-host"
+import { host } from "@mdevs/cli/vite-host"
 
 let overlay: typeof ErrorOverlay
 const [activeError, setActiveError] = createSignal<symbol>()

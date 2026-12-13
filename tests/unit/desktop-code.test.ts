@@ -15,7 +15,7 @@ vi.mock("electron", () => ({
   shell: { openExternal: vi.fn() },
 }));
 
-describe("mAI Desktop — intégration mAI Code (apps/code) et CLI (@mdevs/mai-cli)", () => {
+describe("mAI Desktop — intégration mAI Code (apps/code) et CLI (@mdevs/cli)", () => {
   const dirsToClean: string[] = [];
 
   afterEach(() => {

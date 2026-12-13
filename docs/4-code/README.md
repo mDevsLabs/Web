@@ -1,13 +1,13 @@
-# mAI Code (`apps/code`) & mAI CLI (`@mdevs/mai-cli`)
+# mAI Code (`apps/code`) & mAI CLI (`@mdevs/cli`)
 
-Documentation de référence du couple **`mAI Code`** (application Desktop et cœur d'agent de code) et **`mAI CLI`** (`mai`, CLI terminal distribué sous `@mdevs/mai-cli`). La version est lue dynamiquement depuis [`apps/code/package.json`](../../apps/code/package.json) et synchronisée sur les 38 `package.json` du monorepo via [`scripts/admin-versions.ts`](../../scripts/admin-versions.ts).
+Documentation de référence du couple **`mAI Code`** (application Desktop et cœur d'agent de code) et **`mAI CLI`** (`mai`, CLI terminal distribué sous `@mdevs/cli`). La version est lue dynamiquement depuis [`apps/code/package.json`](../../apps/code/package.json) et synchronisée sur les 38 `package.json` du monorepo via [`scripts/admin-versions.ts`](../../scripts/admin-versions.ts).
 
 > Règles pour les agents et description des dossiers :
 > [`apps/code/AGENTS.md`](../../apps/code/AGENTS.md),
 > [`apps/code/docs/README.md`](../../apps/code/docs/README.md) et
 > [`apps/code/docs/ARBORESCENCE.md`](../../apps/code/docs/ARBORESCENCE.md).
 >
-> Note d'architecture : **`mAI Code`** (`apps/code/`) et **`@mdevs/mai-cli`** (`apps/code/packages/cli/`) remplacent intégralement l'ancienne application Electron `mAI Coder` (`apps/coder/` et `docs/4-coder/` retirés) ainsi que l'ancien wrapper `apps/cli/`.
+> Note d'architecture : **`mAI Code`** (`apps/code/`) et **`@mdevs/cli`** (`apps/code/packages/cli/`) remplacent intégralement l'ancienne application Electron `mAI Coder` (`apps/coder/` et `docs/4-coder/` retirés) ainsi que l'ancien wrapper `apps/cli/`.
 
 ---
 
@@ -36,7 +36,7 @@ apps/
 │       ├── ai/         Adaptateur fournisseur `mai` unique OpenAI-compatible + nettoyage clés tierces
 │       ├── core/       Moteur sessions, outils, MCP, LSP, Mode Dev upstream (`dev/dev-mode.ts`), politiques `provider.use: deny * / allow mai`
 │       ├── server/     Serveur HTTP/OpenAPI local (`mai serve`) + routes `/mai/*` et `/api/dev/*`
-│       ├── cli/        `@mdevs/mai-cli` (`bin/mai.cjs`, `postinstall.mjs`), binaire compilé `mai`, `mai dev status|sync|commands`, `mai upgrade` (SHA-256), `mai run` protégé
+│       ├── cli/        `@mdevs/cli` (`bin/mai.cjs`, `postinstall.mjs`), binaire compilé `mai`, `mai dev status|sync|commands`, `mai upgrade` (SHA-256), `mai run` protégé
 │       ├── tui/        Interface terminal OpenTUI/SolidJS en français, logo shimmer prismatique `mAI Code`, `/dev` (`DialogDev`)
 │       ├── ui/         Composants SolidJS (`@mdevs/mai-ui`), animations, primitives Dev (`BrandBadge`, `ConflictDiffCard`, `SavedCommandBar`, `ProgressBar`, `ShimmerSurface`), icônes `@mdevs/icons/svg/*`
 │       ├── app/        Application Web/Desktop SolidJS en français (`fr/`), route `/dev` (diff 3-voies Pierre + prompt IA + commandes) et `/update`
@@ -108,7 +108,7 @@ La commande de mise à jour est unifiée sur les releases GitHub `mDevsLabs/Web`
 
 ### 5.1 Outils de renommage (`tools/mai-rename/`)
 
-- [`mapping.json`](../../tools/mai-rename/mapping.json) : règles littérales, regex (`mAI Code` pour l'affichage, `MaiCode` pour les préfixes d'identifiants TypeScript) et renommage de chemins ordonnés (`@opencode/` → `@mdevs/mai-`, `opencode-ai` → `@mdevs/mai-cli`, `~/.config/opencode/` → `~/.config/mai/`, `opencode.json(c)` → `mai.json(c)`, `.opencode/` → `.mai/`, `OPENCODE_*` → `MAI_CODE_*`, `ai.opencode.desktop` → `app.mai.officiel.code`), plus `preserveLiterals` pour les dépendances tierces externes (`@opencode/pty`, URLs de licence MIT).
+- [`mapping.json`](../../tools/mai-rename/mapping.json) : règles littérales, regex (`mAI Code` pour l'affichage, `MaiCode` pour les préfixes d'identifiants TypeScript) et renommage de chemins ordonnés (`@opencode/` → `@mdevs/mai-`, `opencode-ai` → `@mdevs/cli`, `~/.config/opencode/` → `~/.config/mai/`, `opencode.json(c)` → `mai.json(c)`, `.opencode/` → `.mai/`, `OPENCODE_*` → `MAI_CODE_*`, `ai.opencode.desktop` → `app.mai.officiel.code`), plus `preserveLiterals` pour les dépendances tierces externes (`@opencode/pty`, URLs de licence MIT).
 - [`denylist.json`](../../tools/mai-rename/denylist.json) : motifs de fichiers et dossiers purgés, réappliqués avant le codemod lors de chaque mise à jour upstream.
 - [`codemod.mjs`](../../tools/mai-rename/codemod.mjs) : script idempotent vérifié en CI par `node tools/mai-rename/codemod.mjs --dir apps/code --check` (`0` diff attendu).
 
@@ -190,7 +190,7 @@ pnpm --dir apps/desktop run typecheck && pnpm --dir apps/desktop run build
 Dans **mAI Desktop (`apps/desktop`)** :
 - Le menu **Applications**, le menu système (**Tray**) et le sélecteur d'applications Web proposent **mAI Code** et **mAI CLI**.
 - `code-launcher.ts` injecte le jeton de session mAI via `MAI_SESSION_TOKEN` et un fichier temporaire `0600` (`--mai-session-token-file`, supprimé sous 120 s) et supprime toute clé fournisseur tierce.
-- Le terminal intégré (`cli-window.ts`) lance le binaire embarqué `build/cli-<arch>/bin/mai` (`Resources/cli/bin/mai` packagé) avec le jeton de session actif (plus jamais `npm install -g @mdevs/mai-cli`).
+- Le terminal intégré (`cli-window.ts`) lance le binaire embarqué `build/cli-<arch>/bin/mai` (`Resources/cli/bin/mai` packagé) avec le jeton de session actif (plus jamais `npm install -g @mdevs/cli`).
 
 ---
 

@@ -176,7 +176,7 @@ describe("fenêtre CLI bureau", () => {
     mocks.windows[0].destroy();
     expect(terminal.kill).toHaveBeenCalledOnce();
   });
-  it("ne propose pas d'installer l'ancien paquet global npm gelé @mdevs/mai-cli", async () => {
+  it("ne propose pas d'installer l'ancien paquet global npm gelé @mdevs/cli", async () => {
     for (const command of ["npm", "node"]) {
       mocks.detected.add(command);
     }

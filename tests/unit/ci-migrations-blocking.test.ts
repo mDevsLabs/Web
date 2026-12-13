@@ -8,8 +8,8 @@ import { describe, expect, it } from "vitest";
  * puis construisait et déployait. Une application incompatible avec le schéma
  * de production répondait 500 partout, avec un risque de corruption.
  *
- * La tolérance ne subsiste que pour la base preview partagée des PR, où une
- * migration abandonnée d'une branche ne doit pas bloquer les autres.
+ * Le workflow ne se déclenche plus sur pull request : il n'existe donc plus
+ * de base preview partagée tolérée, `MIGRATIONS_STRICT` vaut toujours `true`.
  */
 
 const workflow = readFileSync(
@@ -32,18 +32,18 @@ describe("CI — les migrations bloquent le déploiement", () => {
     expect(step).toContain("MIGRATIONS_STRICT");
   });
 
-  it("MIGRATIONS_STRICT ne vaut false QUE pour une pull_request", () => {
+  it("MIGRATIONS_STRICT vaut toujours true (aucun déclenchement sur pull request)", () => {
     const step = stepBlock("Migrer la base de données");
     const line = step
       .split("\n")
       .find((ligne) => ligne.includes("MIGRATIONS_STRICT:"));
     expect(line).toBeTruthy();
-    // La valeur est une expression conditionnelle : `false` ne peut être
-    // produit que par l'événement pull_request.
-    expect(line).toContain("github.event_name == 'pull_request'");
-    expect(line).toContain("'false'");
-    expect(line).toContain("'true'");
-    expect(line).not.toMatch(/MIGRATIONS_STRICT:\s*"false"/);
+    // Le trigger pull_request a été supprimé du workflow : plus aucune
+    // branche conditionnelle ne peut produire `false`.
+    expect(line).not.toContain("pull_request");
+    expect(line).not.toContain("'false'");
+    expect(line).toMatch(/MIGRATIONS_STRICT:\s*"true"/);
+    expect(workflow).not.toContain("pull_request");
   });
 
   it("la garde de schéma n'est plus tolérée en échec", () => {

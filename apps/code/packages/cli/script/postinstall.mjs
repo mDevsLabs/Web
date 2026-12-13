@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Script postinstall npm pour `@mdevs/mai-cli`.
+ * Script postinstall npm pour `@mdevs/cli`.
  *
  * Télécharge le binaire compilé `mai` correspondant à la plateforme depuis les
  * releases GitHub `mDevsLabs/Web` (ou un miroir configuré via
@@ -348,7 +348,7 @@ export async function installBinary(options = {}) {
 
   const candidateAssets = resolveCliAssetCandidates(platform, arch)
   if (candidateAssets.length === 0) {
-    throw new Error(`Plateforme non prise en charge pour @mdevs/mai-cli : ${platform}/${arch}`)
+    throw new Error(`Plateforme non prise en charge pour @mdevs/cli : ${platform}/${arch}`)
   }
 
   let assetName = candidateAssets[0]

@@ -1,6 +1,6 @@
 # mAI Code passe en bêta avec la version 0.9.8
 
-Nous ouvrons aujourd'hui la bêta publique de **mAI Code**, l'atelier de développement intégré de l'écosystème mAI, accompagné du passage de l'ensemble de la plateforme en version **0.9.8** et du lancement du paquet npm unifié **`@mdevs/mai-cli`**.
+Nous ouvrons aujourd'hui la bêta publique de **mAI Code**, l'atelier de développement intégré de l'écosystème mAI, accompagné du passage de l'ensemble de la plateforme en version **0.9.8** et du lancement du paquet npm unifié **`@mdevs/cli`**.
 
 Conçu directement dans `apps/code`, **mAI Code** rassemble une application de bureau Electron native, une interface Web SolidJS, une interface terminal interactive (TUI) et un outil en ligne de commande (`mai`) adossés au fournisseur souverain **mAI** et à la synchronisation de votre espace mAI Web.
 
@@ -16,17 +16,17 @@ Avec **mAI Code (Bêta)**, l'ancien wrapper séparé laisse place à une archite
 
 ---
 
-## Distribution npm directe avec `@mdevs/mai-cli`
+## Distribution npm directe avec `@mdevs/cli`
 
 Vous pouvez désormais installer et lancer `mai` directement depuis npm :
 
 ```bash
-npm install -g @mdevs/mai-cli
+npm install -g @mdevs/cli
 mai auth login
 mai
 ```
 
-Le paquet `@mdevs/mai-cli` n'embarque aucune dépendance tierce superflue :
+Le paquet `@mdevs/cli` n'embarque aucune dépendance tierce superflue :
 
 1. À l'installation, son script `postinstall` résout automatiquement l'archive correspondant à votre système (Linux x64/arm64, macOS arm64/x64, Windows x64) depuis les releases GitHub **`mDevsLabs/Web`**.
 2. Chaque archive est contrôlée par empreinte **SHA-256** via `installer-manifest.json` avant son installation locale.
@@ -56,7 +56,7 @@ mAI Code ne vit pas isolé du reste de la plateforme :
 
 Pour découvrir **mAI Code (Bêta)** dès aujourd'hui :
 
-- Installez le CLI via `npm install -g @mdevs/mai-cli` (Node.js >= 20 requis).
+- Installez le CLI via `npm install -g @mdevs/cli` (Node.js >= 20 requis).
 - Ou téléchargez l'installateur **mAI Desktop** / **mAI Code** correspondant à votre plateforme depuis la page [Téléchargements](/site/downloads).
 
 N'hésitez pas à nous faire part de vos retours sur cette phase bêta : les prochaines itérations de la série **0.9.x** continueront de consolider les performances de l'agent, l'expérience multi-fichiers et l'intégration bureau.

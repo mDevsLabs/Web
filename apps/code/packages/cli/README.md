@@ -1,4 +1,4 @@
-# `@mdevs/mai-cli`
+# `@mdevs/cli`
 
 Interface en ligne de commande officielle de **mAI Code** (`mai`), l'assistant de développement terminal et IDE de **mDevsLabs**. Sa version est lue depuis [`package.json`](package.json) et synchronisée avec `apps/code/package.json` via `scripts/admin-versions.ts`.
 
@@ -15,7 +15,7 @@ curl -fsSL https://mai-officiel.vercel.app/install.sh | bash -s -- --desktop
 ## Installation via npm / npx
 
 ```bash
-npm install -g @mdevs/mai-cli
+npm install -g @mdevs/cli
 ```
 
 Lors de l'installation, le script `postinstall` télécharge le binaire natif correspondant à votre plateforme (Linux x64/arm64, macOS arm64/x64, Windows x64) depuis les releases GitHub `mDevsLabs/Web` et vérifie son empreinte SHA-256 via `installer-manifest.json`.
@@ -23,7 +23,7 @@ Lors de l'installation, le script `postinstall` télécharge le binaire natif co
 Vous pouvez également exécuter `mai` ponctuellement via `npx` :
 
 ```bash
-npx @mdevs/mai-cli --version
+npx @mdevs/cli --version
 ```
 
 ## Démarrage rapide

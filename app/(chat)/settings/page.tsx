@@ -243,6 +243,7 @@ function SettingsPageInner() {
         return [
           { id: "prefs-defaults", label: "Modèle & visibilité" },
           { id: "prefs-favorite-app", label: "Menu favori" },
+          { id: "prefs-economy", label: "Mode économie" },
           { id: "prefs-instructions", label: "Instructions personnalisées" },
           { id: "prefs-audio", label: "Synthèse vocale" },
           { id: "prefs-languages", label: "Langues" },

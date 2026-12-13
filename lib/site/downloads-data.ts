@@ -110,9 +110,9 @@ export const OFFICIAL_APPS: AppDownload[] = [
     tagline:
       "L'atelier de code et terminal natif avec installation cURL en 1 ligne.",
     terminalCommand: {
-      command: "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash",
-      key: "code-curl-cli",
-      label: "CLI `mai` (cURL)",
+      command: "npm install -g @mdevs/cli",
+      key: "code-npm-cli",
+      label: "CLI `mai` (npm)",
     },
   },
   {

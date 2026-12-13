@@ -30,7 +30,7 @@ async function createSampleTarGz(tmpDir: string, outputVersion: string) {
   return fsp.readFile(tarPath)
 }
 
-describe("@mdevs/mai-cli postinstall", () => {
+describe("@mdevs/cli postinstall", () => {
   test("résout les cibles de release et valide les tags stable/beta", () => {
     expect(resolveCliAssetCandidates("darwin", "arm64", { musl: false })).toEqual(["mai-cli-darwin-arm64.tar.gz"])
     expect(resolveCliAssetCandidates("linux", "x64", { musl: false })).toContain("mai-cli-linux-x64-baseline.tar.gz")
@@ -61,7 +61,7 @@ describe("@mdevs/mai-cli postinstall", () => {
     await fsp.mkdir(pkgDir, { recursive: true })
     await fsp.writeFile(
       path.join(pkgDir, "package.json"),
-      JSON.stringify({ name: "@mdevs/mai-cli", version: "0.9.8" }),
+      JSON.stringify({ name: "@mdevs/cli", version: "0.9.8" }),
       "utf8",
     )
 

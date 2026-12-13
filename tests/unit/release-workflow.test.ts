@@ -71,6 +71,32 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
     expect(trigger).toMatch(/tags:\s*\n\s*-\s*["']?v\*["']?/);
   });
 
+  it("ne se déclenche jamais sur pull request", () => {
+    const trigger = yaml.slice(
+      yaml.indexOf("on:"),
+      yaml.indexOf("permissions:")
+    );
+    expect(trigger).not.toContain("pull_request");
+    // Aucune branche morte ne doit subsister dans le workflow.
+    expect(yaml).not.toContain("pull_request");
+  });
+
+  it("compile toujours Vibe et mobile, sans passer par le filtre de chemins", () => {
+    // Les jobs Vibe (build-android/build-ios) et mobile
+    // (mobile-android/mobile-ios) ne sont conditionnés ni par
+    // `needs.changes.outputs.vibe|mobile`, ni par le job `changes`.
+    expect(yaml).not.toMatch(/needs\.changes\.outputs\.(vibe|mobile)/);
+    expect(yaml).not.toMatch(/^\s+(vibe|mobile):\s+\$\{\{/m);
+    for (const job of [
+      "mobile-android",
+      "mobile-ios",
+      "build-android",
+      "build-ios",
+    ]) {
+      expect(yaml).toContain(`  ${job}:`);
+    }
+  });
+
   it("limite les permissions globales à contents: read et réserve contents: write au job publish", () => {
     const topPermissionsMatch = yaml.match(
       /^permissions:\s*\n(?:\s{2}[^\n]+\n)+/m

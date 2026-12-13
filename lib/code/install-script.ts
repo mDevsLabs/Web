@@ -75,7 +75,7 @@ trap cleanup EXIT INT TERM
 print_banner() {
   printf "\n"
   printf "  %s╭──────────────────────────────────────────────────────────────╮%s\n" "@DOLLAR@{C_DIM}@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}"
-  printf "  %s│%s  %smAI%s %sCode & CLI%s   %s·  Assistant de développement souverain%s    %s│%s\n" \
+  printf "  %s│%s  %smAI%s %sCode & CLI%s   %s·  Assistant de développement et codage%s    %s│%s\n" \
     "@DOLLAR@{C_DIM}@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}" \
     "@DOLLAR@{C_BOLD}@DOLLAR@{C_PURPLE}" "@DOLLAR@{C_RESET}" \
     "@DOLLAR@{C_BOLD}@DOLLAR@{C_CYAN}" "@DOLLAR@{C_RESET}" \

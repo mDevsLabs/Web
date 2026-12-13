@@ -11,5 +11,12 @@ export interface SearchFieldProps extends Omit<HTMLAttributes<HTMLDivElement>, '
     pending?: boolean;
     placeholder?: string;
 }
+/**
+ * Champ de recherche avec ses deux actions.
+ *
+ * Les boutons restent HORS du `<label>` : un élément interactif dans un label
+ * déclenche aussi l'action du label, donc un clic sur « Rechercher » volait le
+ * focus du champ avant d'envoyer la requête. Le label ne désigne que l'input.
+ */
 export function SearchField({ label, value, onValueChange, onSearch, pending = false, placeholder = 'Rechercher…', className, ...props }: SearchFieldProps) { const id = useId(); const input = useRef<HTMLInputElement>(null); return <div {...props} className={className}><form role="search" aria-label={label} onSubmit={event => { event.preventDefault(); if (!pending)
-    onSearch(value.trim()); }}><label className="md-field" htmlFor={id}>{label}<span className="md-input-group"><input ref={input} id={id} className="md-input" type="search" value={value} placeholder={placeholder} disabled={pending} onChange={event => onValueChange(event.target.value)}/><button type="submit" className="md-button" disabled={pending}>Rechercher</button>{value && <button type="button" className="md-button md-button-ghost" disabled={pending} aria-label="Effacer la recherche" onClick={() => { onValueChange(''); input.current?.focus(); }}>Effacer</button>}</span></label></form></div>; }
+    onSearch(value.trim()); }}><div className="md-field"><label htmlFor={id}>{label}</label><span className="md-input-group"><input ref={input} id={id} className="md-input" type="search" value={value} placeholder={placeholder} disabled={pending} onChange={event => onValueChange(event.target.value)}/><button type="submit" className="md-button" disabled={pending}>Rechercher</button>{value && <button type="button" className="md-button md-button-ghost" disabled={pending} aria-label="Effacer la recherche" onClick={() => { onValueChange(''); input.current?.focus(); }}>Effacer</button>}</span></div></form></div>; }

@@ -8,8 +8,8 @@ function SearchField({ label, value, onValueChange, onSearch, pending = false, p
     event.preventDefault();
     if (!pending)
       onSearch(value.trim());
-  }, children: /* @__PURE__ */ jsxs("label", { className: "md-field", htmlFor: id, children: [
-    label,
+  }, children: /* @__PURE__ */ jsxs("div", { className: "md-field", children: [
+    /* @__PURE__ */ jsx("label", { htmlFor: id, children: label }),
     /* @__PURE__ */ jsxs("span", { className: "md-input-group", children: [
       /* @__PURE__ */ jsx("input", { ref: input, id, className: "md-input", type: "search", value, placeholder, disabled: pending, onChange: (event) => onValueChange(event.target.value) }),
       /* @__PURE__ */ jsx("button", { type: "submit", className: "md-button", disabled: pending, children: "Rechercher" }),

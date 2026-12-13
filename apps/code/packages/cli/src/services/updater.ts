@@ -68,7 +68,7 @@ export interface Interface {
   ) => { readonly command: ReadonlyArray<string>; readonly run: Effect.Effect<void, Error> } | undefined
 }
 
-export class Service extends Context.Service<Service, Interface>()("@mdevs/mai-cli/Updater") {}
+export class Service extends Context.Service<Service, Interface>()("@mdevs/cli/Updater") {}
 
 export function decodePolicy(text: string): Policy | undefined {
   const errors: ParseError[] = []
@@ -129,7 +129,10 @@ export function resolveCliAssetName(
 export function detectInstallMethod(execPath = process.execPath, argv1 = process.argv[1] ?? ""): Method | undefined {
   const full = `${execPath} ${argv1}`.replaceAll("\\", "/").toLowerCase()
   if (full.includes("/.pnpm/") || full.includes("pnpm")) return "pnpm"
-  if (full.includes("node_modules/@mdevs/mai-cli")) return "npm"
+  // Le paquet s'appelait `@mdevs/mai-cli` avant 0.9.8 : une installation
+  // existante doit encore être reconnue comme npm, sinon `mai upgrade`
+  // basculerait sur le chemin « curl » et échouerait.
+  if (full.includes("node_modules/@mdevs/cli") || full.includes("node_modules/@mdevs/mai-cli")) return "npm"
   const execBase = path.basename(execPath).toLowerCase()
   const normalizedExec = execPath.replaceAll("\\", "/").toLowerCase()
   if (
@@ -430,7 +433,7 @@ export async function applyMaiUpdate(
   if (method === "npm" || method === "pnpm") {
     const cmd = method === "pnpm" ? "pnpm" : "npm"
     const args =
-      method === "pnpm" ? ["add", "-g", `@mdevs/mai-cli@${clean}`] : ["install", "-g", `@mdevs/mai-cli@${clean}`]
+      method === "pnpm" ? ["add", "-g", `@mdevs/cli@${clean}`] : ["install", "-g", `@mdevs/cli@${clean}`]
     const result = spawnSync(cmd, args, { encoding: "utf8", timeout: 120_000 })
     if (result.status !== 0) {
       throw new Error(result.stderr?.trim() || `Échec de ${cmd} ${args.join(" ")}`)

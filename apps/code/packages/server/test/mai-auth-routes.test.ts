@@ -319,6 +319,21 @@ describe("routes HTTP /mai-auth/*", () => {
           { status: 200, headers: { "Content-Type": "application/json" } },
         )
       }
+      // Rafraîchissement du catalogue synchronisé déclenché par
+      // `reloadOnSuccess` après chaque mutation (install / PATCH) :
+      // `fetchMaiSync` recharge le bundle via GET /api/code/sync.
+      if (target.pathname.endsWith("/api/code/sync") && (init?.method ?? "GET") === "GET") {
+        return new Response(
+          JSON.stringify({
+            plugins: [],
+            mcpServers: [],
+            skills: [],
+            endpoints: { pluginsMcpPath: null },
+            syncedAt: "2026-12-13T00:00:00.000Z",
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        )
+      }
       if (target.pathname.endsWith("/api/code/mcp-templates/srv_1") && init?.method === "PATCH") {
         return new Response(
           JSON.stringify({
@@ -378,11 +393,16 @@ describe("routes HTTP /mai-auth/*", () => {
         }),
       )
       expect(patchTemplate.status).toBe(200)
+      // Après chaque mutation réussie (`reloadOnSuccess`), le relais
+      // invalide le cache puis recharge le bundle synchronisé via
+      // GET /api/code/sync avant de répondre.
       expect(upstreamCalls).toEqual([
         { path: "/api/code/plugins", method: "GET", auth: `Bearer ${fakeJwt}` },
         { path: "/api/code/plugins", method: "POST", auth: `Bearer ${fakeJwt}` },
+        { path: "/api/code/sync", method: "GET", auth: `Bearer ${fakeJwt}` },
         { path: "/api/code/mcp-templates", method: "GET", auth: `Bearer ${fakeJwt}` },
         { path: "/api/code/mcp-templates/srv_1", method: "PATCH", auth: `Bearer ${fakeJwt}` },
+        { path: "/api/code/sync", method: "GET", auth: `Bearer ${fakeJwt}` },
       ])
     } finally {
       await web.dispose()
