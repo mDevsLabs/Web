@@ -192,6 +192,12 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
   it("configure le cache Gradle et le miroir Maven Central sur les builds Android", () => {
     expect(existsSync(GRADLE_MIRROR_SCRIPT_PATH)).toBe(true);
     const initScript = readFileSync(GRADLE_MIRROR_SCRIPT_PATH, "utf8");
+    expect(initScript).toContain(
+      "import org.gradle.api.artifacts.dsl.RepositoryHandler"
+    );
+    expect(initScript).toContain(
+      "import org.gradle.api.artifacts.repositories.MavenArtifactRepository"
+    );
     expect(initScript).toContain("repo.maven.apache.org/maven2");
     expect(initScript).toContain(
       "https://maven-central.storage-download.googleapis.com/maven2/"
