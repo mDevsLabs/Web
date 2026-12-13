@@ -1,4 +1,7 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+// Volontairement sans Bun : ce script ne tourne que sur des API Node, et
+// Node >= 24 exécute le .ts nativement. Le postinstall de apps/code doit
+// donc réussir lors d'un `pnpm install` sans Bun dans le PATH (CI web).
 
 import fs from "fs/promises"
 import path from "path"

@@ -83,7 +83,7 @@
   "scripts": {
     "db": "bun drizzle-kit",
     "migration": "bun run script/migration.ts",
-    "fix-node-pty": "bun run script/fix-node-pty.ts",
+    "fix-node-pty": "node script/fix-node-pty.ts",
     "build": "bun run script/build.ts",
     "pack": "bun run script/pack.ts",
     "generate:api-skill": "bun run script/generate-api-skill.ts",
