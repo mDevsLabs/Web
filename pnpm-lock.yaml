@@ -230,9 +230,6 @@ patchedDependencies:
   solid-js@1.9.17:
     hash: 8c25ae5b542df14000ecc3b2a5f3571f6153b8ed3ad15ab8c63a1dd6e60d31e4
     path: apps/code/patches/solid-js@1.9.17.patch
-  vite@8.2.4:
-    hash: 730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07
-    path: apps/code/patches/vite@8.2.4.patch
 
 importers:
 
@@ -899,7 +896,7 @@ importers:
         version: 1.65.2
       '@tailwindcss/vite':
         specifier: 4.3.5
-        version: 4.3.5(vite@8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+        version: 4.3.5(vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
       '@types/bun':
         specifier: 1.4.5
         version: 1.4.5
@@ -928,14 +925,14 @@ importers:
         specifier: 1.4.0
         version: 1.4.0
       vite:
-        specifier: 8.2.4
-        version: 8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
+        specifier: 8.4.2
+        version: 8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
       vite-plugin-pwa:
         specifier: 2.0.0
-        version: 2.0.0(vite@8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1)
+        version: 2.0.0(vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1)
       vite-plugin-solid:
         specifier: 2.11.17
-        version: 2.11.17(solid-js@1.9.17(patch_hash=8c25ae5b542df14000ecc3b2a5f3571f6153b8ed3ad15ab8c63a1dd6e60d31e4))(vite@8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+        version: 2.11.17(solid-js@1.9.17(patch_hash=8c25ae5b542df14000ecc3b2a5f3571f6153b8ed3ad15ab8c63a1dd6e60d31e4))(vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
 
   apps/code/packages/auth:
     devDependencies:
@@ -1394,7 +1391,7 @@ importers:
     devDependencies:
       '@brendonovich/vite-plugin-opencode':
         specifier: 0.1.3
-        version: 0.1.3(patch_hash=7d6ec6f898364e5056a4684d1bb50c6af752016f722d9914b3fd16498ad6791c)(effect@4.2.1)(solid-js@1.9.17(patch_hash=8c25ae5b542df14000ecc3b2a5f3571f6153b8ed3ad15ab8c63a1dd6e60d31e4))(vite@8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+        version: 0.1.3(patch_hash=7d6ec6f898364e5056a4684d1bb50c6af752016f722d9914b3fd16498ad6791c)(effect@4.2.1)(solid-js@1.9.17(patch_hash=8c25ae5b542df14000ecc3b2a5f3571f6153b8ed3ad15ab8c63a1dd6e60d31e4))(vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
       '@effect/platform-node':
         specifier: 'catalog:'
         version: 4.2.1(bufferutil@4.2.0)(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.10.0))
@@ -1460,7 +1457,7 @@ importers:
         version: 26.15.7(electron-builder-squirrel-windows@26.15.7)
       electron-vite:
         specifier: 6.0.0
-        version: 6.0.0(vite@8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+        version: 6.0.0(vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
       magic-string:
         specifier: 0.30.21
         version: 0.30.21
@@ -1471,8 +1468,8 @@ importers:
         specifier: 'catalog:'
         version: '@typescript/typescript6@6.0.2'
       vite:
-        specifier: 8.2.4
-        version: 8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
+        specifier: 8.4.2
+        version: 8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
     optionalDependencies:
       '@lydell/node-pty-darwin-arm64':
         specifier: 1.2.0-beta.18
@@ -2478,9 +2475,6 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
-      react-hot-toast:
-        specifier: ^2.6.1
-        version: 2.6.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-markdown:
         specifier: ^10.1.0
         version: 10.1.0(@types/react@19.3.3)(react@19.3.1)
@@ -13198,49 +13192,6 @@ packages:
       yaml:
         optional: true
 
-  vite@8.2.4:
-    resolution: {integrity: sha512-lfauXnrf2x0p+UoA+wXh0dgFWnUjCyG6Js95KBkgaCwUU9k0DAHI4W6Q0WCx+h+5g+Alce1y4Zi2QjjK0UvGBw==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    hasBin: true
-    peerDependencies:
-      '@types/node': ^20.19.0 || >=22.12.0
-      '@vitejs/devtools': ^0.4.0 || ^0.5.0
-      esbuild: ^0.27.0 || ^0.28.0
-      jiti: '>=1.21.0'
-      less: ^4.0.0
-      sass: ^1.70.0
-      sass-embedded: ^1.70.0
-      stylus: '>=0.54.8'
-      sugarss: ^5.0.0
-      terser: ^5.16.0
-      tsx: ^4.8.1
-      yaml: ^2.4.2
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-      '@vitejs/devtools':
-        optional: true
-      esbuild:
-        optional: true
-      jiti:
-        optional: true
-      less:
-        optional: true
-      sass:
-        optional: true
-      sass-embedded:
-        optional: true
-      stylus:
-        optional: true
-      sugarss:
-        optional: true
-      terser:
-        optional: true
-      tsx:
-        optional: true
-      yaml:
-        optional: true
-
   vite@8.4.2:
     resolution: {integrity: sha512-d4dCHvfwICKgIMhjM/z7jeDck0b8i/Wx+gXXKNPeJ/kWiwssd8b0euHVSV1AXPJfnT/WcTIaxsueWBemexUpzw==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -14799,11 +14750,11 @@ snapshots:
 
   '@braintree/sanitize-url@7.1.2': {}
 
-  '@brendonovich/vite-plugin-opencode@0.1.3(patch_hash=7d6ec6f898364e5056a4684d1bb50c6af752016f722d9914b3fd16498ad6791c)(effect@4.2.1)(solid-js@1.9.17(patch_hash=8c25ae5b542df14000ecc3b2a5f3571f6153b8ed3ad15ab8c63a1dd6e60d31e4))(vite@8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))':
+  '@brendonovich/vite-plugin-opencode@0.1.3(patch_hash=7d6ec6f898364e5056a4684d1bb50c6af752016f722d9914b3fd16498ad6791c)(effect@4.2.1)(solid-js@1.9.17(patch_hash=8c25ae5b542df14000ecc3b2a5f3571f6153b8ed3ad15ab8c63a1dd6e60d31e4))(vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
       '@babel/core': 7.29.19
       '@opencode-ai/client': 0.0.0-beta-18050(effect@4.2.1)(solid-js@1.9.17(patch_hash=8c25ae5b542df14000ecc3b2a5f3571f6153b8ed3ad15ab8c63a1dd6e60d31e4))
-      vite: 8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
+      vite: 8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
     transitivePeerDependencies:
       - effect
       - solid-js
@@ -18038,12 +17989,12 @@ snapshots:
       postcss-selector-parser: 7.2.1
       tailwindcss: 4.3.5
 
-  '@tailwindcss/vite@4.3.5(vite@8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))':
+  '@tailwindcss/vite@4.3.5(vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
       '@tailwindcss/node': 4.3.5
       '@tailwindcss/oxide': 4.3.5
       tailwindcss: 4.3.5
-      vite: 8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
+      vite: 8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
 
   '@tailwindcss/vite@4.3.5(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
@@ -20262,7 +20213,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  electron-vite@6.0.0(vite@8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)):
+  electron-vite@6.0.0(vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)):
     dependencies:
       '@babel/core': 7.29.19
       '@babel/plugin-transform-arrow-functions': 7.29.17(@babel/core@7.29.19)
@@ -20270,7 +20221,7 @@ snapshots:
       magic-string: 1.4.5
       picocolors: 1.1.1
       rolldown: 1.2.19
-      vite: 8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
+      vite: 8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -24820,12 +24771,12 @@ snapshots:
       tinyexec: 0.3.2
       vite: 7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
 
-  vite-plugin-pwa@2.0.0(vite@8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1):
+  vite-plugin-pwa@2.0.0(vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1):
     dependencies:
       debug: 4.4.3
       pretty-bytes: 6.1.1
       tinyglobby: 0.2.17
-      vite: 8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
+      vite: 8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
       workbox-build: 7.4.1(@types/babel__core@7.20.5)
       workbox-window: 7.4.1
     transitivePeerDependencies:
@@ -24857,7 +24808,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  vite-plugin-solid@2.11.17(solid-js@1.9.17(patch_hash=8c25ae5b542df14000ecc3b2a5f3571f6153b8ed3ad15ab8c63a1dd6e60d31e4))(vite@8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)):
+  vite-plugin-solid@2.11.17(solid-js@1.9.17(patch_hash=8c25ae5b542df14000ecc3b2a5f3571f6153b8ed3ad15ab8c63a1dd6e60d31e4))(vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)):
     dependencies:
       '@babel/core': 7.29.19
       '@types/babel__core': 7.20.5
@@ -24865,8 +24816,8 @@ snapshots:
       merge-anything: 5.1.7
       solid-js: 1.9.17(patch_hash=8c25ae5b542df14000ecc3b2a5f3571f6153b8ed3ad15ab8c63a1dd6e60d31e4)
       solid-refresh: 0.6.3(solid-js@1.9.17(patch_hash=8c25ae5b542df14000ecc3b2a5f3571f6153b8ed3ad15ab8c63a1dd6e60d31e4))
-      vite: 8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
-      vitefu: 1.1.4(vite@8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+      vite: 8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
+      vitefu: 1.1.4(vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
     transitivePeerDependencies:
       - supports-color
 
@@ -24904,22 +24855,6 @@ snapshots:
       tsx: 4.23.16
       yaml: 2.9.1
 
-  vite@8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1):
-    dependencies:
-      lightningcss: 1.33.0
-      picomatch: 4.0.7
-      postcss: 8.5.35
-      rolldown: 1.2.19
-      tinyglobby: 0.2.17
-    optionalDependencies:
-      '@types/node': 24.12.2
-      esbuild: 0.28.2
-      fsevents: 2.3.3
-      jiti: 2.7.0
-      terser: 5.51.4
-      tsx: 4.23.16
-      yaml: 2.9.1
-
   vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
@@ -24936,7 +24871,6 @@ snapshots:
       terser: 5.51.4
       tsx: 4.23.16
       yaml: 2.9.1
-    optional: true
 
   vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1):
     dependencies:
@@ -24963,9 +24897,9 @@ snapshots:
     optionalDependencies:
       vite: 7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
 
-  vitefu@1.1.4(vite@8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)):
+  vitefu@1.1.4(vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)):
     optionalDependencies:
-      vite: 8.2.4(patch_hash=730accbcaa4958ede73eb780cea25bf20f755f04c898dbbfcd63c8af9c82bc07)(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
+      vite: 8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
 
   vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@24.12.2)(@vitest/coverage-v8@5.1.2)(happy-dom@20.11.1(bufferutil@4.2.0))(jsdom@25.0.1(bufferutil@4.2.0))(vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)):
     dependencies:
